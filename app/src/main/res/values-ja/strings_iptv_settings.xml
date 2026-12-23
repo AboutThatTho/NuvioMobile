@@ -781,6 +781,9 @@
     <string name="iptv_gear_info_bar_stays_for">情報バーの表示時間</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">チャンネル変更後またはOKを押した後</string>
     <string name="iptv_side_menu_menu_features">"メニューと機能"</string>
+    <string name="phone_same_menu">"ランチャーと同じメニュー"</string>
+    <string name="phone_same_menu_on">"ここまたはテレビでメニューや最初に開くページを変えると、両方が変わります。オフにすると、このスマホ専用にできます。"</string>
+    <string name="phone_same_menu_off">"このスマホ専用のメニューと最初に開くページを使っています。オンにすると、ランチャーの設定に戻ります。"</string>
     <string name="iptv_side_menu_when_the_app_starts">"アプリの起動時"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"アプリはこのページで直接開きます。戻ると通常通りメニューが開きます。次回アプリを起動したときに反映されます。"</string>
     <string name="iptv_side_menu_pages">"ページ"</string>

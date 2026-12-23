@@ -784,6 +784,9 @@
     <string name="iptv_gear_info_bar_stays_for">Панель информации остаётся на</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">После смены канала или нажатия OK</string>
     <string name="iptv_side_menu_menu_features">«Меню и функции»</string>
+    <string name="phone_same_menu">"То же меню, что в лаунчере"</string>
+    <string name="phone_same_menu_on">"Изменение меню или стартовой страницы здесь или на телевизоре меняет и то, и другое. Выключите, чтобы у этого телефона были свои."</string>
+    <string name="phone_same_menu_off">"У этого телефона своё меню и стартовая страница. Включите, чтобы вернуться к настройкам лаунчера."</string>
     <string name="iptv_side_menu_when_the_app_starts">«Когда приложение запускается»</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">«Приложение открывается сразу на этой странице; «Назад» открывает меню как обычно. Вступает в силу при следующем запуске приложения.»</string>
     <string name="iptv_side_menu_pages">«Страницы»</string>

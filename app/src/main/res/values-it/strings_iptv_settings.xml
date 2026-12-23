@@ -783,6 +783,9 @@
     <string name="iptv_gear_info_bar_stays_for">La barra info resta per</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Dopo aver cambiato canale o premuto OK</string>
     <string name="iptv_side_menu_menu_features">"Menu e funzioni"</string>
+    <string name="phone_same_menu">"Stesso menu del launcher"</string>
+    <string name="phone_same_menu_on">"Se cambi il menu o la pagina iniziale qui o sulla TV, cambiano entrambi. Disattiva per dare a questo telefono i propri."</string>
+    <string name="phone_same_menu_off">"Questo telefono ha un menu e una pagina iniziale propri. Attiva per tornare a quelli del launcher."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Quando parte l\'app"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"L\'app si apre direttamente su questa pagina; Indietro apre il menu come al solito. Ha effetto alla prossima apertura dell\'app."</string>
     <string name="iptv_side_menu_pages">"Pagine"</string>

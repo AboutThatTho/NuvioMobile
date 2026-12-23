@@ -786,6 +786,9 @@
     <string name="iptv_gear_info_bar_stays_for">يبقى شريط المعلومات لمدة</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">بعد تغيير القناة أو الضغط على OK</string>
     <string name="iptv_side_menu_menu_features">"القائمة والميزات"</string>
+    <string name="phone_same_menu">"نفس قائمة المشغّل"</string>
+    <string name="phone_same_menu_on">"تغيير القائمة أو صفحة البدء هنا أو على التلفاز يغيّرهما معًا. أوقفه ليكون لهذا الهاتف إعداده الخاص."</string>
+    <string name="phone_same_menu_off">"لهذا الهاتف قائمته وصفحة بدء خاصة به. شغّله للعودة إلى إعداد المشغّل."</string>
     <string name="iptv_side_menu_when_the_app_starts">"عند بدء التطبيق"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"يفتح التطبيق مباشرة على هذه الصفحة؛ وزر رجوع يفتح القائمة كالمعتاد. يسري مفعوله عند بدء التطبيق في المرة التالية."</string>
     <string name="iptv_side_menu_pages">"الصفحات"</string>

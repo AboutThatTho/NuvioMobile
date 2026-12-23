@@ -781,6 +781,9 @@
     <string name="iptv_gear_info_bar_stays_for">信息条保留</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">切换频道或按 OK 之后</string>
     <string name="iptv_side_menu_menu_features">菜单与功能</string>
+    <string name="phone_same_menu">"与桌面使用相同菜单"</string>
+    <string name="phone_same_menu_on">"在这里或电视上更改菜单或启动页面，两边都会改变。关闭后，此手机可使用自己的设置。"</string>
+    <string name="phone_same_menu_off">"此手机使用自己的菜单和启动页面。开启即可恢复为桌面的设置。"</string>
     <string name="iptv_side_menu_when_the_app_starts">应用启动时</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">应用会直接打开此页面；按返回会照常打开菜单。下次启动应用时生效。</string>
     <string name="iptv_side_menu_pages">页面</string>

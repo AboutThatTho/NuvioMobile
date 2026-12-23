@@ -780,6 +780,9 @@
     <string name="iptv_gear_info_bar_stays_for">Info traka ostaje</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Nakon promjene kanala ili pritiska na OK</string>
     <string name="iptv_side_menu_menu_features">Meni i funkcije</string>
+    <string name="phone_same_menu">"Isti meni kao na launcheru"</string>
+    <string name="phone_same_menu_on">"Promjena menija ili početne stranice ovdje ili na TV-u mijenja oba. Isključite da ovaj telefon ima svoje."</string>
+    <string name="phone_same_menu_off">"Ovaj telefon ima svoj meni i početnu stranicu. Uključite za povratak na one s launchera."</string>
     <string name="iptv_side_menu_when_the_app_starts">Kad se aplikacija pokrene</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">Aplikacija se otvara direktno na ovoj stranici; Nazad otvara meni kao i obično. Stupa na snagu sljedeći put kad se aplikacija pokrene.</string>
     <string name="iptv_side_menu_pages">Stranice</string>

@@ -779,6 +779,9 @@
     <string name="iptv_gear_info_bar_stays_for">ইনফো বার থাকবে</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">চ্যানেল বদলানো বা OK চাপার পর</string>
     <string name="iptv_side_menu_menu_features">"মেনু ও ফিচার"</string>
+    <string name="phone_same_menu">"লঞ্চারের মতো একই মেনু"</string>
+    <string name="phone_same_menu_on">"এখানে বা টিভিতে মেনু বা শুরুর পাতা বদলালে দুটোতেই বদলাবে। এই ফোনের নিজস্ব মেনু রাখতে বন্ধ করুন।"</string>
+    <string name="phone_same_menu_off">"এই ফোনের নিজস্ব মেনু ও শুরুর পাতা আছে। লঞ্চারেরটিতে ফিরতে চালু করুন।"</string>
     <string name="iptv_side_menu_when_the_app_starts">"অ্যাপ শুরু হলে"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"অ্যাপ সরাসরি এই পাতায় খোলে; Back যথারীতি মেনু খোলে। অ্যাপ পরেরবার শুরু হলে কার্যকর হবে।"</string>
     <string name="iptv_side_menu_pages">"পাতা"</string>

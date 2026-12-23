@@ -782,6 +782,9 @@
     <string name="iptv_gear_info_bar_stays_for">Infobalk blijft staan gedurende</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Na het wisselen van zender of het indrukken van OK</string>
     <string name="iptv_side_menu_menu_features">"Menu &amp; functies"</string>
+    <string name="phone_same_menu">"Zelfde menu als de launcher"</string>
+    <string name="phone_same_menu_on">"Het menu of de openingspagina hier of op je tv wijzigen verandert beide. Zet uit om deze telefoon een eigen menu te geven."</string>
+    <string name="phone_same_menu_off">"Deze telefoon heeft een eigen menu en openingspagina. Zet aan om weer die van de launcher te gebruiken."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Wanneer de app start"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"De app opent direct op deze pagina; Terug opent het menu zoals gewoonlijk. Wordt van kracht als de app de volgende keer start."</string>
     <string name="iptv_side_menu_pages">"Pagina\'s"</string>

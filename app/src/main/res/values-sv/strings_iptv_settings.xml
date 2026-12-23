@@ -779,6 +779,9 @@
     <string name="iptv_gear_info_bar_stays_for">Infofältet stannar i</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Efter kanalbyte eller när du trycker på OK</string>
     <string name="iptv_side_menu_menu_features">"Meny &amp; funktioner"</string>
+    <string name="phone_same_menu">"Samma meny som launchern"</string>
+    <string name="phone_same_menu_on">"Ändrar du menyn eller startsidan här eller på tv:n ändras båda. Stäng av för att ge den här telefonen en egen."</string>
+    <string name="phone_same_menu_off">"Den här telefonen har en egen meny och startsida. Slå på för att gå tillbaka till launcherns."</string>
     <string name="iptv_side_menu_when_the_app_starts">"När appen startar"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Appen öppnas direkt på den här sidan; Tillbaka öppnar menyn som vanligt. Gäller från nästa gång appen startar."</string>
     <string name="iptv_side_menu_pages">"Sidor"</string>

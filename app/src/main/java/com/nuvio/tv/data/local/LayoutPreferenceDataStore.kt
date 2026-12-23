@@ -277,11 +277,11 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[heroSectionEnabledKey] ?: true
     }
 
-    val discoverLocation: Flow<DiscoverLocation> = profileFlow { prefs ->
+    val discoverLocation: Flow<DiscoverLocation> = com.nuvio.tv.mobile.PhoneOwnMenu.choose(profileFlow { prefs ->
         val stored = prefs[discoverLocationKey] ?: DiscoverLocation.IN_SEARCH.name
         runCatching { DiscoverLocation.valueOf(stored) }
             .getOrDefault(DiscoverLocation.IN_SEARCH)
-    }
+    }, profileManager.activeProfileId) { own -> runCatching { DiscoverLocation.valueOf(own.discover) }.getOrDefault(DiscoverLocation.IN_SEARCH) }
 
     val lastNonOffDiscoverLocation: Flow<DiscoverLocation> = profileFlow { prefs ->
         val stored = prefs[lastNonOffDiscoverLocationKey]
@@ -659,6 +659,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     }
 
     suspend fun setDiscoverLocation(location: DiscoverLocation) {
+        if (com.nuvio.tv.mobile.PhoneOwnMenu.edit(profileManager.activeProfileId.value) { it.copy(discover = location.name) }) return
         store().edit { prefs ->
             prefs[discoverLocationKey] = location.name
             if (location != DiscoverLocation.OFF) {

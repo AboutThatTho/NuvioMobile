@@ -814,6 +814,9 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">"Cualquier grupo de cualquier playlist, también los tuyos"</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">"Tras cambiar de canal o presionar OK"</string>
     <string name="iptv_side_menu_menu_features">"Menú y funciones"</string>
+    <string name="phone_same_menu">"Mismo menú que el launcher"</string>
+    <string name="phone_same_menu_on">"Si cambias el menú o la página de inicio aquí o en la TV, cambian en ambos. Desactívalo para que este teléfono tenga los suyos."</string>
+    <string name="phone_same_menu_off">"Este teléfono tiene su propio menú y página de inicio. Actívalo para volver a los del launcher."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Al iniciar la app"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"La app se abre directo en esta página; Atrás abre el menú como siempre. Se aplica la próxima vez que inicies la app."</string>
     <string name="iptv_side_menu_pages">"Páginas"</string>

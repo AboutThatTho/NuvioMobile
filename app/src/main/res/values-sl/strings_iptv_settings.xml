@@ -781,6 +781,9 @@
     <string name="iptv_gear_info_bar_stays_for">Vrstica z informacijami ostane</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Po menjavi kanala ali pritisku OK</string>
     <string name="iptv_side_menu_menu_features">"Meni in funkcije"</string>
+    <string name="phone_same_menu">"Isti meni kot v zaganjalniku"</string>
+    <string name="phone_same_menu_on">"Sprememba menija ali začetne strani tukaj ali na televizorju spremeni oboje. Izklopite, da bo imel ta telefon svoje."</string>
+    <string name="phone_same_menu_off">"Ta telefon ima svoj meni in začetno stran. Vklopite za vrnitev na tiste iz zaganjalnika."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Ko se aplikacija zažene"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Aplikacija se odpre neposredno na tej strani; Nazaj odpre meni kot običajno. Velja od naslednjega zagona aplikacije."</string>
     <string name="iptv_side_menu_pages">"Strani"</string>

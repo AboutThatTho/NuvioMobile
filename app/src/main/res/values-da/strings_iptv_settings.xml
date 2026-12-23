@@ -779,6 +779,9 @@
     <string name="iptv_gear_info_bar_stays_for">Infobjælken bliver i</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Efter kanalskift eller tryk på OK</string>
     <string name="iptv_side_menu_menu_features">"Menu og funktioner"</string>
+    <string name="phone_same_menu">"Samme menu som launcheren"</string>
+    <string name="phone_same_menu_on">"Ændrer du menuen eller startsiden her eller på dit tv, ændres begge. Slå fra for at give denne telefon sin egen."</string>
+    <string name="phone_same_menu_off">"Denne telefon har sin egen menu og startside. Slå til for at gå tilbage til launcherens."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Når appen starter"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Appen åbner direkte på denne side; Tilbage åbner menuen som sædvanligt. Træder i kraft næste gang appen starter."</string>
     <string name="iptv_side_menu_pages">"Sider"</string>

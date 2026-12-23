@@ -781,6 +781,9 @@
     <string name="iptv_gear_info_bar_stays_for">Thanh thông tin hiển thị trong</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Sau khi đổi kênh hoặc nhấn OK</string>
     <string name="iptv_side_menu_menu_features">"Menu &amp; Tính năng"</string>
+    <string name="phone_same_menu">"Cùng menu với launcher"</string>
+    <string name="phone_same_menu_on">"Đổi menu hoặc trang mở đầu ở đây hay trên TV sẽ đổi cả hai. Tắt để điện thoại này có menu riêng."</string>
+    <string name="phone_same_menu_off">"Điện thoại này có menu và trang mở đầu riêng. Bật để quay lại menu của launcher."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Khi ứng dụng khởi động"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Ứng dụng mở thẳng trên trang này; Quay lại mở menu như thường lệ. Có hiệu lực từ lần khởi động ứng dụng tiếp theo."</string>
     <string name="iptv_side_menu_pages">"Trang"</string>

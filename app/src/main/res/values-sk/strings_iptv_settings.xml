@@ -781,6 +781,9 @@
     <string name="iptv_gear_info_bar_stays_for">Informačná lišta zostane zobrazená</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Po zmene kanála alebo stlačení OK</string>
     <string name="iptv_side_menu_menu_features">„Ponuka a funkcie“</string>
+    <string name="phone_same_menu">"Rovnaká ponuka ako v launcheri"</string>
+    <string name="phone_same_menu_on">"Zmena ponuky alebo úvodnej stránky tu či na televízore zmení oboje. Vypnite, aby mal tento telefón vlastné."</string>
+    <string name="phone_same_menu_off">"Tento telefón má vlastnú ponuku a úvodnú stránku. Zapnutím sa vrátite k tým z launchera."</string>
     <string name="iptv_side_menu_when_the_app_starts">„Keď sa aplikácia spustí“</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">„Aplikácia sa otvorí rovno na tejto stránke; Späť otvorí ponuku ako obvykle. Prejaví sa pri ďalšom spustení aplikácie.“</string>
     <string name="iptv_side_menu_pages">„Stránky“</string>

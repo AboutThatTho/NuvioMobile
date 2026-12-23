@@ -147,6 +147,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.settings.sharing.SharingPolicy.install(sharingPrefs.getString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,null)) {
             sharingPrefs.edit().putString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,it).commit()
         }
+        com.nuvio.tv.mobile.PhoneOwnMenu.init(this)
         MemoryBudget.init(this)
         PerformanceMode.init(this)
         com.nuvio.tv.livetv.sports.SportsStrings.init(this)

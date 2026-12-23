@@ -784,6 +784,9 @@
     <string name="iptv_gear_info_bar_stays_for">Pasek informacji widoczny przez</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Po zmianie kanału lub naciśnięciu OK</string>
     <string name="iptv_side_menu_menu_features">"Menu i funkcje"</string>
+    <string name="phone_same_menu">"To samo menu co w launcherze"</string>
+    <string name="phone_same_menu_on">"Zmiana menu lub strony startowej tutaj albo na telewizorze zmienia oba. Wyłącz, aby ten telefon miał własne."</string>
+    <string name="phone_same_menu_off">"Ten telefon ma własne menu i stronę startową. Włącz, aby wrócić do tych z launchera."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Gdy aplikacja startuje"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Aplikacja otwiera się od razu na tej stronie; Wstecz otwiera menu jak zwykle. Działa od następnego uruchomienia aplikacji."</string>
     <string name="iptv_side_menu_pages">"Strony"</string>

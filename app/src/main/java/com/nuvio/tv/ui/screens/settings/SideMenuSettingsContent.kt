@@ -202,6 +202,9 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
+            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) item(key = "same") {
+                com.nuvio.tv.mobile.SameMenuCard(s, sportsSettings.showInSidebar, discover, pinnedPages.pinned)
+            }
             item(key = "start") {
                 SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_when_the_app_starts)) {
                     SettingsActionRow(

@@ -780,6 +780,9 @@
     <string name="iptv_gear_info_bar_stays_for">Bara de informații rămâne</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">După schimbarea canalului sau apăsarea OK</string>
     <string name="iptv_side_menu_menu_features">„Meniu și funcții”</string>
+    <string name="phone_same_menu">"Același meniu ca în launcher"</string>
+    <string name="phone_same_menu_on">"Dacă schimbi meniul sau pagina de pornire aici ori pe televizor, se schimbă ambele. Dezactivează pentru ca acest telefon să le aibă pe ale lui."</string>
+    <string name="phone_same_menu_off">"Acest telefon are propriul meniu și propria pagină de pornire. Activează pentru a reveni la cele din launcher."</string>
     <string name="iptv_side_menu_when_the_app_starts">„Când pornește aplicația”</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">„Aplicația se deschide direct pe această pagină; Înapoi deschide meniul ca de obicei. Intră în vigoare la următoarea pornire a aplicației.”</string>
     <string name="iptv_side_menu_pages">„Pagini”</string>

@@ -782,6 +782,9 @@
     <string name="iptv_gear_info_bar_stays_for">Bilgi çubuğu şu süre görünür</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Kanal değiştirdikten veya OK\'e bastıktan sonra</string>
     <string name="iptv_side_menu_menu_features">"Menü ve Özellikler"</string>
+    <string name="phone_same_menu">"Launcher ile Aynı Menü"</string>
+    <string name="phone_same_menu_on">"Menüyü veya açılış sayfasını burada ya da TV'de değiştirmek ikisini de değiştirir. Bu telefonun kendi menüsü olsun diye kapatın."</string>
+    <string name="phone_same_menu_off">"Bu telefonun kendi menüsü ve açılış sayfası var. Launcher'ınkine dönmek için açın."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Uygulama Başladığında"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Uygulama doğrudan bu sayfada açılır; Geri menüyü her zamanki gibi açar. Uygulama bir dahaki açılışında geçerli olur."</string>
     <string name="iptv_side_menu_pages">"Sayfalar"</string>

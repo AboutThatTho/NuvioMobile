@@ -779,6 +779,9 @@
     <string name="iptv_gear_info_bar_stays_for">Shiriti i infos qëndron për</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Pas ndërrimit të kanalit ose shtypjes së OK</string>
     <string name="iptv_side_menu_menu_features">"Menuja dhe Veçoritë"</string>
+    <string name="phone_same_menu">"E njëjta meny si në launcher"</string>
+    <string name="phone_same_menu_on">"Ndryshimi i menysë ose i faqes së hapjes këtu ose në TV i ndryshon të dyja. Çaktivizoje që ky telefon të ketë të vetat."</string>
+    <string name="phone_same_menu_off">"Ky telefon ka menynë dhe faqen e hapjes të vetat. Aktivizoje për t'u kthyer te ato të launcher-it."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Kur nis aplikacioni"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Aplikacioni hapet drejtpërdrejt në këtë faqe; Prapa hap menynë si zakonisht. Hyn në fuqi herën tjetër që nis aplikacioni."</string>
     <string name="iptv_side_menu_pages">"Faqet"</string>
