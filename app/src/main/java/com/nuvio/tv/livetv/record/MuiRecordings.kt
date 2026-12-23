@@ -110,7 +110,7 @@ internal fun MuiRecordingsHeader(
         // Coming in from above or below lands on the tab you're on; highlighting a tab opens it.
         Row(
             Modifier.focusProperties { enter = { tabReqs[tab] } }.focusGroup(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Tabs always show their names, with the count after it.

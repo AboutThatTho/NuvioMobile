@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -41,21 +42,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -327,32 +324,14 @@ fun LibraryScreen(
                 trailing = {
                     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                     if (viewMode == LibraryViewMode.Cloud) {
-                        Button(
+                        NuvioTab(
+                            text = stringResource(if (uiState.cloudLibrary.isRefreshing) R.string.library_syncing_btn else R.string.cloud_library_refresh),
+                            selected = false,
                             onClick = viewModel::refreshCloudLibrary,
-                            enabled = !uiState.cloudLibrary.isRefreshing,
-                            colors = ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.BackgroundCard,
-                                contentColor = NuvioTheme.colors.TextPrimary
-                            )
-                        ) {
-                            Text(
-                                if (uiState.cloudLibrary.isRefreshing) {
-                                    stringResource(R.string.library_syncing_btn)
-                                } else {
-                                    stringResource(R.string.cloud_library_refresh)
-                                }
-                            )
-                        }
-                    }
-                    Button(
-                        onClick = onOpenDownloads,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
+                            enabled = !uiState.cloudLibrary.isRefreshing
                         )
-                    ) {
-                        Text(stringResource(R.string.iptv_od_downloads))
                     }
+                    NuvioTab(text = stringResource(R.string.iptv_od_downloads), selected = false, onClick = onOpenDownloads)
                     }
                 }
             )

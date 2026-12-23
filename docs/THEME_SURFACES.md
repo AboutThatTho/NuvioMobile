@@ -368,8 +368,10 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 13 in 10 files.
+`NuvioTab`, `NuvioTabSurface`. 17 in 13 files.
 
+- `livetv/ondemand/`
+  - `OnDemandHomeScreen.kt`
 - `livetv/sports/`
   - `SportsDesign.kt`
   - `SportsGameParts.kt`
@@ -379,6 +381,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/discover/`
   - `DiscoverKindPicker.kt`
   - `DiscoverPageParts.kt` ×2
+- `ui/screens/library/`
+  - `LibraryScreen.kt` ×2
+  - `LibrarySelectors.kt`
 - `ui/screens/player/`
   - `SubtitleSlots.kt` ×2
 - `ui/screens/settings/`
@@ -390,11 +395,11 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 224 in 97 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 223 in 97 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
-  - `OnDemandHomeScreen.kt` ×4
+  - `OnDemandHomeScreen.kt` ×3
   - `OnDemandSeeAll.kt`
 - `livetv/sports/`
   - `SportsChannelDialogs.kt`

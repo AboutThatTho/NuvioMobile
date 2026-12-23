@@ -1169,7 +1169,7 @@ private fun MuiBrowse(
             }
             // Tabs always show their names.
             MuiTopRound(Icons.Filled.CalendarMonth, stringResource(R.string.iptv_settings_guide), selected = tab == 1, modifier = downToList, requester = tabReq1, showName = true, onClick = { onTab(1) })
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(MuiTopBarGap))
             MuiTopRound(Icons.Filled.Tv, stringResource(R.string.iptv_settings_channels), selected = tab == 0, modifier = downToList, requester = tabReq0, showName = true, onClick = { onTab(0) })
             if (guide) {
                 Spacer(Modifier.width(MuiTopBarGap))

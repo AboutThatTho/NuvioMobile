@@ -94,6 +94,7 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - **One size for every page:** main tabs are `NUVIO_TAB_ROUND` tall and second rows `NUVIO_SUB_TAB_HEIGHT`
   (`NuvioTabs.kt`); the redesigned pages' `MuiTopRound` and `MuiSubTab` work theirs out from those. Never type a tab's
   height or text size in a page, or pad the bar's row above and below (it squashes them).
+  `scripts/gen_theme_surfaces.py --check` fails on a page that draws a tab by hand; Nuvio's own strips are named there.
 - **Tabs always show their names.** Only Sports' sport icons are round until picked (there are too many to fit). Round
   buttons that aren't tabs (search, settings, tools) stay icons.
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`

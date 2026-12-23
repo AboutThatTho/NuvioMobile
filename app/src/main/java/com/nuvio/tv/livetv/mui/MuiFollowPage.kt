@@ -141,7 +141,7 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
                         size = 16, color = Mui.Dim, modifier = Modifier.padding(top = 2.dp),
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap), verticalAlignment = Alignment.CenterVertically) {
                     if (!upright) pageTabs()
                     MuiRoundButton(Icons.Filled.Close, stringResource(R.string.action_close), size = MuiTopBarHeight, onClick = onClose)
                 }

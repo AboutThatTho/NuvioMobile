@@ -120,7 +120,7 @@ internal fun MuiDownloadsHeader(
     MuiTopLine(tabs = {
         Row(
             Modifier.focusProperties { enter = { tabReqs[tab] } }.focusGroup(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Tabs always show their names.

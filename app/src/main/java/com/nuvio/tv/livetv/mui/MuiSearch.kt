@@ -192,7 +192,7 @@ internal fun MuiSearchTabs(
     Row(
         // Upright on a phone the tabs and the gear are wider than the screen: a finger slides them.
         if (upright) modifier.fillMaxWidth().mobileRowScroll().padding(horizontal = 16.dp) else modifier.fillMaxWidth().padding(horizontal = 52.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         model.tabs.forEachIndexed { i, t ->

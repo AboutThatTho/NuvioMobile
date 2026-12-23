@@ -15,6 +15,7 @@ import com.nuvio.tv.ui.components.NUVIO_SUB_TAB_HEIGHT
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.tv.material3.MaterialTheme
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.SkinPageColors
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -429,8 +430,9 @@ internal fun Modifier.muiTopBarRow(): Modifier =
 /** The top bar row's height (the buttons inside are [MuiTopBarHeight]). */
 internal val MuiTopBarRowHeight: Dp
     @Composable get() = MuiTopBarHeight + 6.dp
-/** Space between the round buttons on the right of a top bar, and before the clock. */
-internal val MuiTopBarGap = 10.dp
+/** Space between the tabs and round buttons of a top bar (as [com.nuvio.tv.ui.components.NuvioTabRow]), and before the clock. */
+internal val MuiTopBarGap: Dp
+    @Composable get() = NuvioTheme.spacing.md / muiFit()
 internal val MuiTopBarClockGap = 18.dp
 
 /** The top-bar clock, the same on every page. */
@@ -1291,6 +1293,19 @@ internal fun Modifier.muiEdgeFade(start: androidx.compose.ui.unit.Dp, end: andro
             }
         }
 
+/** The room at a main tab's sides: the TV button's own (NuvioTab). */
+private val MuiTabSide: Dp
+    @Composable get() = NuvioTheme.spacing.lg / muiFit()
+
+/** A main tab's name, in the TV button's own type (NuvioTab). */
+@Composable
+private fun MuiTabText(text: String, color: Color) {
+    val style = MaterialTheme.typography.labelLarge
+    val fit = muiFit()
+    Text(text, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        style = style.copy(fontSize = style.fontSize / fit, lineHeight = style.lineHeight / fit, letterSpacing = style.letterSpacing / fit))
+}
+
 /**
  * A round top-bar button (Sports board): an icon, and its name beside it while it is highlighted. Used on every new-look top bar.
  * [showName]: always show the name, as every tab does; only Sports' sport icons show it on the picked one alone.
@@ -1318,11 +1333,11 @@ internal fun MuiTopRound(
         Box {
             Row(
                 Modifier.height(MuiTopBarHeight).widthIn(min = MuiTopBarHeight).muiButton(focused, selected, Mui.Card)
-                    .padding(horizontal = if (named) 14.dp else 0.dp),
+                    .padding(horizontal = if (named) MuiTabSide else 0.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
             ) {
                 Icon(vector, label.takeUnless { named }, tint = fg, modifier = Modifier.size(20.dp))
-                if (named) { Spacer(Modifier.width(8.dp)); MuiText(label, size = muiTextSize(MaterialTheme.typography.labelLarge), color = fg) }
+                if (named) { Spacer(Modifier.width(8.dp)); MuiTabText(label, fg) }
             }
             if (!named && badge != null) {
                 Box(

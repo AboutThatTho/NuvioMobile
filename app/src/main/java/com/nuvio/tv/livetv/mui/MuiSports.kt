@@ -511,13 +511,13 @@ internal fun MuiSportsScreen(
                 // My Sports, All Events and League Networks always show their names and stay put: only the sport
                 // icons after them scroll, so these three are never pushed off the screen.
                 // Hold OK on My Sports: which buttons the top bar shows.
-                Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap), verticalAlignment = Alignment.CenterVertically) {
                     mainTabs()
                 }
                 LazyRow(
                     Modifier.weight(1f).muiEdgeFade(start = if (barBefore) 40.dp else 0.dp, end = if (barAfter) 56.dp else 0.dp),
-                    state = barState, horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically,
-                    contentPadding = PaddingValues(start = 9.dp, end = 48.dp, top = 3.dp, bottom = 3.dp),
+                    state = barState, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap), verticalAlignment = Alignment.CenterVertically,
+                    contentPadding = PaddingValues(start = MuiTopBarGap, end = 48.dp, top = 3.dp, bottom = 3.dp),
                 ) {
                     // The sports are round icons (the picked one shows its name, the others theirs while highlighted).
                     items(sportsInBar, key = { it.name }) { sp ->
