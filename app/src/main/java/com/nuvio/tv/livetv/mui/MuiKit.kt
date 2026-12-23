@@ -1293,10 +1293,11 @@ internal fun Modifier.muiEdgeFade(start: androidx.compose.ui.unit.Dp, end: andro
  * A round top-bar button (Sports board): an icon, and its name beside it while it is highlighted. Used on every new-look top bar.
  * [showName]: always show the name, as every tab does; only Sports' sport icons show it on the picked one alone.
  * [badge]: a small count on the round icon while the name is hidden (Recordings' Scheduled / Series).
+ * [vector]: null shows the name alone, where the icons don't fit.
  */
 @Composable
 internal fun MuiTopRound(
-    vector: ImageVector,
+    vector: ImageVector?,
     label: String,
     selected: Boolean = false,
     modifier: Modifier = Modifier,
@@ -1319,8 +1320,8 @@ internal fun MuiTopRound(
                     .padding(horizontal = if (named) 14.dp else 0.dp),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
             ) {
-                Icon(vector, label.takeUnless { named }, tint = fg, modifier = Modifier.size(20.dp))
-                if (named) { Spacer(Modifier.width(8.dp)); MuiText(label, size = muiTextSize(MaterialTheme.typography.labelLarge), color = fg) }
+                if (vector != null) Icon(vector, label.takeUnless { named }, tint = fg, modifier = Modifier.size(20.dp))
+                if (named) { if (vector != null) Spacer(Modifier.width(8.dp)); MuiText(label, size = muiTextSize(MaterialTheme.typography.labelLarge), color = fg) }
             }
             if (!named && badge != null) {
                 Box(

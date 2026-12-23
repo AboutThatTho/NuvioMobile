@@ -11,7 +11,11 @@ import android.speech.SpeechRecognizer
 import android.widget.Toast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -24,7 +28,9 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -148,18 +154,29 @@ private fun listenIntent(context: Context) = Intent(RecognizerIntent.ACTION_RECO
     putExtra(RecognizerIntent.EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS, PAUSE_MS)
 }
 
-/** Round the microphone button while it listens: one thin ring that brightens with your voice. */
+/**
+ * Round the microphone button while it listens: one thin ring with a light that keeps running round it, so it shows the
+ * microphone is on even in silence. It brightens with your voice.
+ */
 @Composable
 internal fun Modifier.listeningGlow(search: YouTubeVoiceSearch): Modifier {
     if (!search.listening) return this
     val ring = NuvioTheme.colors.FocusRing
     val level = animateFloatAsState(search.level, tween(300), label = "level") // theme-check: ok (animation label)
+    val turn = rememberInfiniteTransition(label = "listening") // theme-check: ok (animation label)
+        .animateFloat(0f, 360f, infiniteRepeatable(tween(SHIMMER_MS, easing = LinearEasing)), label = "turn") // theme-check: ok (animation label)
     return drawWithContent {
         drawContent()
         val width = RING_WIDTH.toPx()
-        drawCircle(ring.copy(alpha = 0.35f + 0.45f * level.value), radius = (size.minDimension + width) / 2f + RING_GAP.toPx(), style = Stroke(width))
+        val radius = (size.minDimension + width) / 2f + RING_GAP.toPx()
+        val dim = ring.copy(alpha = 0.2f + 0.5f * level.value)
+        rotate(turn.value) {
+            drawCircle(Brush.sweepGradient(0f to dim, 0.55f to dim, 0.9f to ring, 1f to dim), radius, style = Stroke(width))
+        }
     }
 }
 
+/** Once round. */
+private const val SHIMMER_MS = 1_600
 private val RING_GAP = 2.dp
-private val RING_WIDTH = 1.5.dp
+private val RING_WIDTH = 2.dp

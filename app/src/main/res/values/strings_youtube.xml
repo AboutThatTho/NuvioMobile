@@ -184,8 +184,8 @@
     <string name="nutube_settings_sign_in">"Sign In"</string>
     <string name="nutube_settings_thumbnail_previews">Preview on Highlight</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">A short clip plays on the card you stop on</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">Preview Sound</string>
-    <string name="nutube_settings_off_plays_previews_muted">Previews are silent unless this is on</string>
+    <string name="nutube_preview_with_sound">With Sound</string>
+    <string name="nutube_preview_no_sound">No Sound</string>
     <string name="nutube_settings_automatically_select_subtitles">Subtitles On by Default</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">Turns on your subtitle language whenever a video has it</string>
     <string name="nutube_settings_content_region">Country for Videos</string>
@@ -205,7 +205,7 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">A still taken from inside the video</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">Filter what the nuTube page shows. History is never filtered.</string>
     <string name="nutube_settings_hide_shorts">"Hide Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">Vertical clips under a minute</string>
+    <string name="nutube_settings_short_vertical_videos">Vertical clips under a minute. Search still has a row for them</string>
     <string name="nutube_settings_hide_watched_videos">Hide What You\'ve Seen</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">Leaves out videos you\'ve nearly finished, here or on your account</string>
     <string name="nutube_settings_hide_upcoming_videos">Hide Not-Yet-Live Videos</string>

@@ -146,9 +146,10 @@ private fun YouTubeViewModel.searchGrid(groups: List<MediaGroup>?): Feed =
 /**
  * Everything a search finds, a row for each kind: videos, channels, live, then Shorts. Each row is its own filtered
  * search (all at once), under our own title: YouTube's unfiltered answer mixes in sections of its choosing
- * ("Over 20 minutes", a second row of channels) ahead of the videos.
+ * ("Over 20 minutes", a second row of channels) ahead of the videos. nuTube's own search has the Shorts row whatever
+ * Hide Shorts says, as it has the Shorts filter; the app-wide search leaves it out ([withShorts]).
  */
-private fun YouTubeViewModel.searchAll(query: String): Feed {
+private fun YouTubeViewModel.searchAll(query: String, withShorts: Boolean = true): Feed {
     class Section(val title: Int, val shorts: Boolean = false, val find: () -> List<MediaGroup>?)
     fun filtered(options: Int) = { content.getSearchObserve(query, options).blockingFirst() }
     val sections = listOfNotNull(
@@ -156,7 +157,7 @@ private fun YouTubeViewModel.searchAll(query: String): Feed {
         Section(YtSearchFilter.CHANNELS.labelRes, find = filtered(SearchOptions.TYPE_CHANNEL)),
         Section(YtSearchFilter.LIVE.labelRes, find = filtered(SearchOptions.FEATURE_LIVE)),
         Section(YtSearchFilter.SHORTS.labelRes, shorts = true) { NuTubeSearch.shorts(query) }
-            .takeUnless { YouTubeSettings.hideShorts(context) }
+            .takeIf { withShorts }
     )
     val answers = sections.map { section ->
         // Asked again when it fails, as the feeds are; a kind that still fails is left out, not the whole search.
@@ -174,7 +175,7 @@ private fun YouTubeViewModel.searchAll(query: String): Feed {
 internal suspend fun YouTubeViewModel.searchRows(query: String, everyKind: Boolean): List<YtRow> = withContext(Dispatchers.IO) {
     refreshHidden()
     runCatching {
-        if (everyKind) (searchAll(query) as? Feed.Rows)?.rows.orEmpty()
+        if (everyKind) (searchAll(query, withShorts = !YouTubeSettings.hideShorts(context)) as? Feed.Rows)?.rows.orEmpty()
         else rowOf(YtSearchFilter.VIDEOS, content.getSearchObserve(query, SearchOptions.TYPE_VIDEO).blockingFirst())
     }.onFailure { Log.w(TAG, "search failed", it) }.getOrDefault(emptyList())
 }
@@ -243,7 +244,7 @@ fun YouTubeViewModel.open(item: YtItem) {
         openedPlaylistId = playlistId
         _state.update {
             it.copy(loading = true, error = null, rows = emptyList(), grid = emptyList(), canLoadMore = false,
-                subTitle = item.title)
+                subTitle = item.title, isPlaylist = true)
         }
         load(item.title) {
             val byId = runCatching { content.getPlaylist(playlistId) }.getOrNull()
@@ -263,7 +264,7 @@ fun YouTubeViewModel.open(item: YtItem) {
     if (item.kind == YtKind.PLAYLIST) openedPlaylistId = item.source.playlistId
     _state.update {
         it.copy(loading = true, error = null, rows = emptyList(), grid = emptyList(), canLoadMore = false,
-            subTitle = item.title)
+            subTitle = item.title, isPlaylist = item.kind == YtKind.PLAYLIST)
     }
     // Fork: a channel's page gets its header (NuTubeChannelPage.kt); the card already has its picture and count.
     if (item.kind == YtKind.CHANNEL && item.channelId != null) {
@@ -317,7 +318,7 @@ fun YouTubeViewModel.openPlaylistById(playlistId: String, title: String) {
     pushPage()
     openedPlaylistId = playlistId
     _state.update {
-        it.copy(loading = true, error = null, rows = emptyList(), grid = emptyList(), canLoadMore = false, subTitle = title)
+        it.copy(loading = true, error = null, rows = emptyList(), grid = emptyList(), canLoadMore = false, subTitle = title, isPlaylist = true)
     }
     load(title) { grid(content.getPlaylist(playlistId)) }
 }
@@ -328,7 +329,7 @@ internal fun YouTubeViewModel.pushPage() {
     val returnKey = pendingReturnKey.also { pendingReturnKey = null }
     if (!_state.value.loading) backStack.addLast(Page(_state.value, currentGroup, channelBlockOn, returnKey))
     // A channel's header, the Subscriptions rows and the search chips are their page's alone.
-    _state.update { it.copy(channel = null, subs = null, search = null) }
+    _state.update { it.copy(channel = null, subs = null, search = null, isPlaylist = false) }
 }
 /** Takes the top page off. Returns false when there's nothing to go back to. */
 fun YouTubeViewModel.back(): Boolean {

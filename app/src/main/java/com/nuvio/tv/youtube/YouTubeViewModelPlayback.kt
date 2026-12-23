@@ -119,9 +119,18 @@ fun YouTubeViewModel.prepareNext(currentVideoId: String) {
         if (upNextFor == currentVideoId) _nextReady.value = currentVideoId to ready.copy(isShorts = next.isShorts)
     }
 }
-/** The video after [currentVideoId]: on the feeds YouTube's related pick, else the list's next. */
+/** Whether [videoId] is playing from a playlist: the player then has Previous and Next. */
+fun YouTubeViewModel.playsFromPlaylist(videoId: String): Boolean = playlist.any { it.videoId == videoId }
+/** The playable video [step] (1 or -1) from [videoId] in the playlist it was started from. */
+private fun YouTubeViewModel.inPlaylist(videoId: String, step: Int): YtItem? {
+    val at = playlist.indexOfFirst { it.videoId == videoId }
+    if (at < 0) return null
+    return generateSequence(at + step) { it + step }.map { playlist.getOrNull(it) }.takeWhile { it != null }.firstOrNull { it?.isLive == false }
+}
+/** The video after [currentVideoId]: in a playlist the next one, on the feeds YouTube's related pick, else the list's next. */
 internal suspend fun YouTubeViewModel.pickNext(currentVideoId: String): YtItem? {
     played += currentVideoId
+    inPlaylist(currentVideoId, 1)?.let { return it }
     // After a Short comes the next one in its list, then that list's next page, then YouTube's Shorts feed.
     if (currentVideoId in shortIds) {
         (nextShortInQueue(currentVideoId) ?: moreShorts(currentVideoId))?.let { return it }
@@ -165,20 +174,11 @@ internal fun YouTubeViewModel.rememberPlayed(item: YtItem) {
     while (history.size > MAX_HISTORY) history.removeFirst()
 }
 /**
- * Plays the video before [currentVideoId] in this session. Going back drops the current video
+ * Plays the video before [currentVideoId]: in its playlist, else in this session. There, going back drops the current video
  * from the history, so repeated presses keep walking back instead of bouncing between two.
  */
 fun YouTubeViewModel.playPrevious(currentVideoId: String, onReady: (YtPlayable) -> Unit, onNone: () -> Unit): Job {
-    history.removeAll { it.videoId == currentVideoId }
-    var previous: YtItem? = null
-    while (history.isNotEmpty()) {
-        val candidate = history.removeLast()
-        if (candidate.kind == YtKind.VIDEO && !candidate.isLive && candidate.videoId != null) {
-            previous = candidate
-            break
-        }
-    }
-    val target = previous
+    val target = if (playsFromPlaylist(currentVideoId)) inPlaylist(currentVideoId, -1) else lastPlayedBefore(currentVideoId)
     if (target == null) {
         onNone()
         return Job().apply { complete() }
@@ -192,6 +192,14 @@ fun YouTubeViewModel.playPrevious(currentVideoId: String, onReady: (YtPlayable) 
             onFailure = { onNone() }
         )
     }
+}
+private fun YouTubeViewModel.lastPlayedBefore(currentVideoId: String): YtItem? {
+    history.removeAll { it.videoId == currentVideoId }
+    while (history.isNotEmpty()) {
+        val candidate = history.removeLast()
+        if (candidate.kind == YtKind.VIDEO && !candidate.isLive && candidate.videoId != null) return candidate
+    }
+    return null
 }
 /** YouTube's own "up next", or the first suggestion that hasn't played yet. */
 internal fun YouTubeViewModel.upNext(currentVideoId: String): YtItem? {
@@ -252,6 +260,7 @@ private fun YouTubeViewModel.queueFrom(item: YtItem, from: List<YtItem>) {
     val page = _state.value
     queueGroup = page.rows.firstOrNull { r -> r.items.any { it.videoId == item.videoId } }?.group
         ?: currentGroup.takeIf { page.grid.any { it.videoId == item.videoId } }
+    playlist = if (page.isPlaylist && page.grid.any { it.videoId == item.videoId }) queue else emptyList()
     queueAllShorts = queue.isNotEmpty() && queue.all { it.isShorts }
     queueUsedShortsFeed = false
     played.clear()

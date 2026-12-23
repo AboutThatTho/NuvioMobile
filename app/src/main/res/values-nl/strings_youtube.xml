@@ -198,8 +198,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Ontkoppelt dit account alleen op deze tv"</string>
     <string name="nutube_settings_thumbnail_previews">"Voorbeeld bij markeren"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Op de kaart waar je stopt, speelt een korte clip"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Geluid van voorbeeld"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Voorbeelden zijn stil, tenzij dit aan staat"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Ondertiteling standaard aan"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Zet ondertiteling in jouw taal aan als een video die heeft"</string>
     <string name="nutube_settings_content_region">"Land voor video\'s"</string>

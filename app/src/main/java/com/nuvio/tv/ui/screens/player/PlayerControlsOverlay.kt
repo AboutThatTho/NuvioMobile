@@ -34,17 +34,12 @@ import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
 import androidx.compose.material.icons.automirrored.filled.OpenInNew
 import androidx.compose.material.icons.automirrored.filled.VolumeUp
 import androidx.compose.material.icons.filled.Album
-import androidx.compose.material.icons.filled.Headphones
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.HighQuality
-import androidx.compose.material.icons.filled.StopCircle
 import androidx.compose.material.icons.filled.AspectRatio
 import androidx.compose.material.icons.filled.ZoomIn
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.PictureInPictureAlt
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.Speed
@@ -53,7 +48,6 @@ import androidx.compose.material.icons.rounded.Groups
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.mutableFloatStateOf
@@ -92,18 +86,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.graphics.Shadow
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.PersonAdd
-import androidx.compose.material.icons.filled.ThumbUp
-import androidx.compose.material.icons.filled.ThumbDown
-import androidx.compose.material.icons.filled.Forum
-import androidx.compose.material.icons.filled.RepeatOne
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.filled.AccountCircle
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.PlaylistAdd
 
 /** How far above the controls the dark fade behind them starts. */
@@ -368,159 +350,42 @@ internal fun PlayerControlsOverlay(
                 }
             }
 
-            if (!com.nuvio.tv.youtube.LocalNuTubeUpright.current) Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
+            // nuTube: room for the name shown above a highlighted button, clear of the text over it.
+            if (!com.nuvio.tv.youtube.LocalNuTubeUpright.current) Spacer(modifier = Modifier.height(if (showYouTubeButton) NuvioTheme.spacing.xl else NuvioTheme.spacing.md))
 
             // nuTube: Down from its action row goes to the seek bar, or to Play on a live stream.
             val youtubeDown = if (isLivePlayback) playPauseFocusRequester else progressBarFocusRequester
             val underVideo = com.nuvio.tv.youtube.LocalNuTubeUpright.current // Phone: the page under an upright video has these buttons
             // YouTube actions, above the seek bar.
             if (showYouTubeButton) {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Ltr, LocalControlLabelAbove provides true) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().mobileRowScroll(), // Phone: the buttons past the edge scroll into view
-                        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        // Order (owner, Dec 17): playlist previous/next, channel, like, dislike, comments, find similar, then the rest.
-                        onYouTubePrevious?.let { previous ->
-                            ControlButton(Icons.Default.SkipPrevious, contentDescription = stringResource(R.string.nutube_label_previous), onClick = previous, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
-                        }
-                        onYouTubeNext?.let { next ->
-                            ControlButton(Icons.Default.SkipNext, contentDescription = stringResource(R.string.nutube_label_next), onClick = next, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
-                        }
-                        if (!underVideo) onYouTubeChannel?.let { channel ->
-                            ControlButton(
-                                icon = Icons.Default.AccountCircle,
-                                avatarUrl = youtubeChannelImage,
-                                contentDescription = stringResource(R.string.nutube_label_channel),
-                                onClick = channel,
-                                // Hold OK hides the channel from the nuTube page (it moved here from the side menu).
-                                onLongClick = onYouTubeHideChannel,
-                                downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                        }
-                        if (!underVideo) onYouTubeLike?.let { like ->
-                            ControlButton(
-                                icon = Icons.Default.ThumbUp,
-                                contentDescription = if (youtubeLiked) stringResource(R.string.nutube_label_unlike) else stringResource(R.string.nutube_label_like),
-                                onClick = like,
-                                focusRequester = youtubeActionsFocusRequester,
-                                downFocusRequester = youtubeDown,
-                                onFocused = onResetHideTimer,
-                                contentColor = if (youtubeLiked) NuvioTheme.colors.Secondary else Color.White
-                            )
-                        }
-                        if (!underVideo) onYouTubeDislike?.let { dislike ->
-                            ControlButton(
-                                icon = Icons.Default.ThumbDown,
-                                contentDescription = if (youtubeDisliked) stringResource(R.string.nutube_label_undislike) else stringResource(R.string.nutube_label_dislike),
-                                onClick = dislike,
-                                downFocusRequester = youtubeDown,
-                                onFocused = onResetHideTimer,
-                                contentColor = if (youtubeDisliked) NuvioTheme.colors.Secondary else Color.White
-                            )
-                        }
-                        if (!underVideo) onYouTubeComments?.let { comments ->
-                            ControlButton(
-                                icon = Icons.Default.Forum,
-                                contentDescription = stringResource(R.string.nutube_label_comments),
-                                onClick = comments,
-                                downFocusRequester = youtubeDown,
-                                onFocused = onResetHideTimer
-                            )
-                        }
-                        if (!underVideo && YouTubePageScrollUi.ENABLED) {
-                            ControlButton(
-                                Icons.Default.Explore, contentDescription = stringResource(R.string.nutube_label_related),
-                                onClick = onShowYouTubeRecommendations,
-                                downFocusRequester = youtubeDown,
-                                onFocused = onResetHideTimer
-                            )
-                        }
-                        if (!underVideo) onYouTubeSubscribe?.let { subscribe ->
-                            ControlButton(
-                                icon = if (youtubeSubscribed) Icons.Default.NotificationsActive else Icons.Default.PersonAdd,
-                                contentDescription = if (youtubeSubscribed) stringResource(R.string.nutube_label_subscribed) else stringResource(R.string.nutube_label_subscribe),
-                                onClick = subscribe, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                        }
-                        if (!isLivePlayback) onYouTubeDownload?.let { download ->
-                            ControlButton(
-                                icon = Icons.Default.Download,
-                                contentDescription = stringResource(R.string.nutube_download),
-                                onClick = download, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                        }
-                        // Quality and speed sit with the YouTube actions, as SmartTube shows them.
-                        onYouTubeQuality?.let { quality ->
-                            ControlButton(
-                                icon = Icons.Default.HighQuality,
-                                contentDescription = stringResource(R.string.nutube_quality),
-                                onClick = quality, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                        }
-                        if (!isLivePlayback) {
-                            ControlButton(
-                                icon = Icons.Default.Speed,
-                                contentDescription = stringResource(R.string.cd_playback_speed),
-                                onClick = onShowSpeedDialog, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                        }
-                        // Background audio and picture-in-picture, chosen for this video as in SmartTube.
-                        if (!isLivePlayback) onYouTubeCarryOn?.let { carryOn ->
-                            ControlButton(
-                                icon = Icons.Default.Headphones,
-                                contentDescription = stringResource(R.string.nutube_label_background_audio),
-                                onClick = { carryOn(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO) },
-                                downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                            ControlButton(
-                                icon = Icons.Default.PictureInPictureAlt,
-                                contentDescription = stringResource(R.string.pip_title),
-                                onClick = { carryOn(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) },
-                                downFocusRequester = youtubeDown, onFocused = onResetHideTimer
-                            )
-                        }
-                        onYouTubeLoop?.let { loop ->
-                            // Steps through Play Next, Repeat This Video and Stop After This Video, as SmartTube's does.
-                            ControlButton(
-                                icon = when (youtubeRepeat) {
-                                    com.nuvio.tv.youtube.NuTubeRepeat.NEXT -> Icons.Default.Repeat
-                                    com.nuvio.tv.youtube.NuTubeRepeat.ONE -> Icons.Default.RepeatOne
-                                    com.nuvio.tv.youtube.NuTubeRepeat.STOP -> Icons.Default.StopCircle
-                                },
-                                contentDescription = stringResource(
-                                    when (youtubeRepeat) {
-                                        com.nuvio.tv.youtube.NuTubeRepeat.NEXT -> R.string.nutube_repeat_next
-                                        com.nuvio.tv.youtube.NuTubeRepeat.ONE -> R.string.nutube_repeat_one
-                                        com.nuvio.tv.youtube.NuTubeRepeat.STOP -> R.string.nutube_repeat_stop
-                                    }
-                                ),
-                                onClick = loop, downFocusRequester = youtubeDown, onFocused = onResetHideTimer,
-                                contentColor = if (youtubeRepeat == com.nuvio.tv.youtube.NuTubeRepeat.NEXT) Color.White else NuvioTheme.colors.Secondary
-                            )
-                        }
-                        onYouTubeChat?.let { chat ->
-                            ControlButton(
-                                icon = Icons.Default.Forum,
-                                contentDescription = if (youtubeChatOn) stringResource(R.string.nutube_label_chat_hide) else stringResource(R.string.nutube_label_chat_show),
-                                onClick = chat, downFocusRequester = youtubeDown, onFocused = onResetHideTimer,
-                                contentColor = if (youtubeChatOn) NuvioTheme.colors.Secondary else Color.White
-                            )
-                        }
-                        // Hide this channel was hold-OK only; now a visible control too.
-                        onYouTubeHideChannel?.let { hide ->
-                            ControlButton(
-                                // Crossed-out eye while hidden; open eye when shown. Press again to toggle.
-                                icon = if (youtubeChannelHidden) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = if (youtubeChannelHidden) stringResource(R.string.nutube_label_channel_show) else stringResource(R.string.nutube_label_channel_hide),
-                                onClick = hide,
-                                downFocusRequester = youtubeDown,
-                                onFocused = onResetHideTimer
-                            )
-                        }
-                    }
-                }
+                PlayerNuTubeActions(
+                    live = isLivePlayback,
+                    actionsFocusRequester = youtubeActionsFocusRequester,
+                    down = youtubeDown,
+                    onShowSpeedDialog = onShowSpeedDialog,
+                    onShowYouTubeRecommendations = onShowYouTubeRecommendations,
+                    youtubeSubscribed = youtubeSubscribed,
+                    onYouTubeSubscribe = onYouTubeSubscribe,
+                    youtubeLiked = youtubeLiked,
+                    youtubeDisliked = youtubeDisliked,
+                    onYouTubeLike = onYouTubeLike,
+                    onYouTubeDislike = onYouTubeDislike,
+                    onYouTubeComments = onYouTubeComments,
+                    onYouTubeDownload = onYouTubeDownload,
+                    onYouTubeChannel = onYouTubeChannel,
+                    onYouTubeHideChannel = onYouTubeHideChannel,
+                    youtubeChannelHidden = youtubeChannelHidden,
+                    youtubeChannelImage = youtubeChannelImage,
+                    onYouTubeChat = onYouTubeChat,
+                    youtubeChatOn = youtubeChatOn,
+                    onYouTubeLoop = onYouTubeLoop,
+                    onYouTubeCarryOn = onYouTubeCarryOn,
+                    youtubeRepeat = youtubeRepeat,
+                    onYouTubeQuality = onYouTubeQuality,
+                    onYouTubePrevious = onYouTubePrevious,
+                    onYouTubeNext = onYouTubeNext,
+                    onResetHideTimer = onResetHideTimer,
+                )
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
             }
 

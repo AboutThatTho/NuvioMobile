@@ -200,8 +200,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Odłącza to konto tylko na tym telewizorze"</string>
     <string name="nutube_settings_thumbnail_previews">"Podgląd po podświetleniu"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Na karcie, na której się zatrzymasz, gra krótki klip"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Dźwięk podglądu"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Podglądy są nieme, chyba że to włączysz"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Napisy domyślnie włączone"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Włącza napisy w twoim języku, gdy film je ma"</string>
     <string name="nutube_settings_content_region">"Kraj filmów"</string>

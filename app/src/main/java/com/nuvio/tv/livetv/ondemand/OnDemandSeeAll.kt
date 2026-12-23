@@ -21,6 +21,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
@@ -51,6 +52,7 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.PosterCardStyle
+import com.nuvio.tv.ui.components.fittedTo
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -161,9 +163,11 @@ internal fun OnDemandSeeAll(
             return@Column
         }
 
+        BoxWithConstraints {
+        val fitted = posterCardStyle.fittedTo(maxWidth - NuvioTheme.spacing.xxxl - NuvioTheme.spacing.xl, NuvioTheme.spacing.md, landscape = false)
         LazyVerticalGrid(
             state = gridState,
-            columns = GridCells.Adaptive(minSize = posterCardStyle.width),
+            columns = GridCells.Adaptive(minSize = fitted.width),
             contentPadding = PaddingValues(
                 start = NuvioTheme.spacing.xxxl,
                 end = NuvioTheme.spacing.xl,
@@ -176,7 +180,7 @@ internal fun OnDemandSeeAll(
             itemsIndexed(items, key = { index, item -> "$index:${item.id}" }) { index, item ->
                 GridContentCard(
                     item = item,
-                    posterCardStyle = posterCardStyle,
+                    posterCardStyle = fitted,
                     showLabel = showLabels,
                     focusRequester = if (index == 0) firstFocus else null,
                     isWatched = isWatched(item),
@@ -193,6 +197,7 @@ internal fun OnDemandSeeAll(
                     ) { LoadingIndicator() }
                 }
             }
+        }
         }
     }
 }

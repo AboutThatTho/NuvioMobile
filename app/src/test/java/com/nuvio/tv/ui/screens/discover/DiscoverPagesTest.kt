@@ -8,6 +8,11 @@ import com.nuvio.tv.core.discover.DiscoverTime
 import com.nuvio.tv.core.discover.DiscoverWatch
 import com.nuvio.tv.core.discover.DiscoverTasteSummary
 import com.nuvio.tv.core.discover.DiscoverTastePerson
+import com.nuvio.tv.core.discover.DiscoverStats
+import com.nuvio.tv.core.discover.DiscoverStatsGenre
+import com.nuvio.tv.core.discover.DiscoverStatsMonth
+import com.nuvio.tv.core.discover.DiscoverStatsSpan
+import com.nuvio.tv.core.discover.DiscoverStatsTitle
 import com.nuvio.tv.core.discover.DiscoverTasteBar
 import androidx.compose.ui.text.TextLayoutResult
 import android.graphics.Bitmap
@@ -21,6 +26,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocusable
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onLast
@@ -70,6 +76,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.time.DayOfWeek
 import java.time.LocalDate
 
 /** Discover's page as the remote walks it: the picks, the channels and the country. */
@@ -155,9 +162,25 @@ class DiscoverPagesTest {
         shaping = List(12) { DiscoverShapingTitle("tt$it", "series", "Shaping $it", poster, DiscoverRating.LOVE) },
         nudge = pick(300)
     )
+    private val taste = MutableStateFlow(tasteState)
+    private val shows = List(4) { DiscoverStatsTitle("s$it", "series", if (it == 3) "Only Murders in the Building" else "Show $it", poster, backdrop, 142 - it * 40) }
+    private val stats = MutableStateFlow<DiscoverStats?>(
+        DiscoverStats(
+            titles = 44, episodes = 386, showMinutes = 10_800, filmMinutes = 2_040,
+            genres = listOf(35 to 35, 18 to 19, 99 to 10, 10751 to 9, 28 to 7, 16 to 6, null to 14).map { (genre, percent) -> DiscoverStatsGenre(genre, percent, percent / 100f, percent, shows) },
+            mostWatched = shows,
+            decades = listOf(1960, 1980, 1990, 2000, 2010, 2020).mapIndexed { index, decade -> DiscoverTasteBar("$decade", (index + 1) / 6f) },
+            countries = tasteState.summary.countries,
+            month = DiscoverStatsMonth(LocalDate.of(2026, 12, 1), LocalDate.of(2026, 12, 23), DayOfWeek.MONDAY, List(23) { if (it == 19) 7 else if (it % 7 == 0) 0 else it % 7 })
+        )
+    )
+    private val span = MutableStateFlow(DiscoverStatsSpan.ALL)
     private val tasteRow = MutableStateFlow<TasteRowChoice?>(null)
     private val tasteModel = mockk<DiscoverTasteViewModel>(relaxed = true).also { model ->
-        every { model.state } returns MutableStateFlow(tasteState)
+        every { model.state } returns taste
+        every { model.stats } returns stats
+        every { model.statsSpan } returns span
+        every { model.showSpan(any()) } answers { span.value = firstArg() }
         every { model.rowShown } returns tasteRow
         every { model.showRow(any()) } answers { tasteRow.value = TasteRowChoice(0, firstArg()) }
     }
@@ -362,19 +385,19 @@ class DiscoverPagesTest {
     fun `Rate opens out in place, and closes on a choice, on Back and on leaving it`() {
         show()
         press(listOf(Key.DirectionDown, Key.DirectionRight, Key.DirectionRight, Key.DirectionCenter))
-        compose.onNodeWithText("I like this").assertIsFocused()
+        compose.onNodeWithText("I Like This").assertIsFocused()
         press(listOf(Key.DirectionRight, Key.DirectionCenter))
         verify { ratings.setRating(match { it.id == "tmdb:0" }, DiscoverRating.LOVE) }
         named("Rate").assertIsFocused()
-        compose.onNodeWithText("I like this").assertDoesNotExist()
+        compose.onNodeWithText("I Like This").assertDoesNotExist()
         press(Key.DirectionCenter)
-        compose.onNodeWithText("I like this").assertExists()
+        compose.onNodeWithText("I Like This").assertExists()
         compose.runOnIdle { back.onBackPressed() }
         settle()
         named("Rate").assertIsFocused()
         press(listOf(Key.DirectionCenter, Key.DirectionRight, Key.DirectionRight))
         named("Add to Channel").assertIsFocused()
-        compose.onNodeWithText("I like this").assertDoesNotExist()
+        compose.onNodeWithText("I Like This").assertDoesNotExist()
     }
 
     @Test
@@ -391,18 +414,94 @@ class DiscoverPagesTest {
         named("Any length").assertIsFocused()
     }
 
-    @Test
-    fun `Your Taste shows every name whole and its charts clear of the row below`() {
+    private fun wholeText(vararg names: String) = names.forEach { name ->
+        val layouts = mutableListOf<TextLayoutResult>()
+        compose.onAllNodesWithText(name, useUnmergedTree = true)[0].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+        assertFalse(name, layouts.single().run { hasVisualOverflow || isLineEllipsized(lineCount - 1) })
+    }
+
+    private fun showTaste() {
         state.update { it.copy(tab = DiscoverTab.Taste) }
         show()
-        listOf("United States", "United Kingdom", "Animation", "Start fresh").forEach { name ->
-            val layouts = mutableListOf<TextLayoutResult>()
-            compose.onAllNodesWithText(name, useUnmergedTree = true)[0].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
-            assertFalse(name, layouts.single().isLineEllipsized(0))
-        }
-        val decade = compose.onNodeWithText("2010s").getUnclippedBoundsInRoot()
-        assertTrue(decade.bottom < compose.onNodeWithText("Shaping your picks").getUnclippedBoundsInRoot().top)
-        assertTrue(compose.onNodeWithText("Start fresh").getUnclippedBoundsInRoot().right <= 960.dp)
+        compose.onNodeWithText("Titles").performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+    }
+
+    @Test
+    fun `Your Taste opens on what shapes the picks, and Down walks to the way to the stats`() {
+        showTaste()
+        wholeText("Your Taste", "You mostly watch Comedy and Animation from the 2010s and 2020s. Lately, more Comedy and more from United Kingdom.", "Directors & Creators", "Your Thumbs (12)", "Start Fresh", "Not For Me", "Haven't Seen It", "Press Down")
+        assertTrue(compose.onNodeWithText("Start Fresh").getUnclippedBoundsInRoot().right <= 960.dp)
+        val poster = named("Shaping 0").getUnclippedBoundsInRoot()
+        val seen = compose.onNodeWithText("Not For Me").getUnclippedBoundsInRoot()
+        val bar = compose.onNodeWithText("Your Stats").getUnclippedBoundsInRoot()
+        assertTrue("$poster $seen $bar", poster.height > 110.dp && poster.bottom < seen.top && seen.bottom < bar.top && bar.bottom <= 540.dp)
+        press(Key.DirectionDown)
+        named("Shaping 0").assertIsFocused()
+        press(Key.DirectionDown)
+        compose.onNodeWithText("Not For Me").assertIsFocused()
+        press(listOf(Key.DirectionDown, Key.DirectionDown))
+        compose.onNodeWithText("Your Stats").assertIsFocused()
+        press(Key.DirectionDown)
+        compose.onNodeWithText("Taste DNA").assertExists()
+        compose.onNodeWithText("Start Fresh").assertDoesNotExist()
+    }
+
+    @Test
+    fun `Your Stats walks its genres and what each offers, and goes back to the bar it came from`() {
+        showTaste()
+        compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+        compose.onNode(hasText("Comedy") and isFocusable()).assertIsFocused()
+        wholeText("Everything Else", "Documentary", "Busiest day: Sunday, Dec 20", "19 of 23 days active", "United Kingdom", "What your titles are made of", "Not For You", "1960s", "Only Murders in the Building")
+        assertTrue(compose.onNodeWithText("United Kingdom").getUnclippedBoundsInRoot().bottom <= 540.dp)
+        press(listOf(Key.DirectionDown, Key.DirectionRight))
+        compose.onNodeWithText("See More").assertIsFocused()
+        press(listOf(Key.DirectionRight, Key.DirectionCenter))
+        verify { tasteModel.toggleLeaveOut(18) }
+        press(listOf(Key.DirectionLeft, Key.DirectionLeft))
+        compose.onNode(hasText("Drama") and isFocusable()).assertIsFocused()
+        press(List(8) { Key.DirectionDown })
+        compose.onNode(hasText("Everything Else") and isFocusable()).assertIsFocused()
+        compose.onNodeWithText("See More").assertDoesNotExist()
+        press(List(7) { Key.DirectionUp })
+        compose.onNodeWithText("All Time").assertIsFocused()
+        press(listOf(Key.DirectionRight, Key.DirectionCenter))
+        verify { tasteModel.showSpan(DiscoverStatsSpan.MONTH) }
+        press(listOf(Key.DirectionRight, Key.DirectionRight))
+        compose.onNodeWithText("Shaping Your Picks").assertIsFocused()
+        press(Key.DirectionDown)
+        compose.onNode(hasText("Loved") and isFocusable()).assertIsFocused()
+        press(listOf(Key.DirectionUp, Key.DirectionUp))
+        settle()
+        compose.onNodeWithText("Your Stats").assertIsFocused()
+        compose.onNodeWithText("Start Fresh").assertExists()
+    }
+
+    @Test
+    fun `Back from the stats lands on the bar, and a rated last title hands the highlight on`() {
+        showTaste()
+        compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+        compose.runOnIdle { back.onBackPressed() }
+        settle(10)
+        compose.onNodeWithText("Your Stats").assertIsFocused()
+        press(Key.DirectionUp)
+        every { tasteModel.rate(any(), any()) } answers { taste.update { it.copy(nudge = null) } }
+        compose.onNodeWithText("Love This").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+        compose.onNodeWithText("Love This").assertDoesNotExist()
+        compose.onNodeWithText("Titles").assertIsFocused()
+    }
+
+    @Test
+    fun `stats with nothing in them say so`() {
+        stats.value = DiscoverStats()
+        showTaste()
+        compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+        compose.onNodeWithText("Nothing watched in this time yet").assertExists()
+        compose.onNodeWithText("All Time").assertIsFocused()
     }
 
     @Test
