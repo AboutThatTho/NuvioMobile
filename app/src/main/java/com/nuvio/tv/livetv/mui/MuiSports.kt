@@ -1233,7 +1233,7 @@ private fun Sections(
         state = listState,
         verticalAnimation = verticalAnimation,
         gamesOnly = true,
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(if (rememberIsMobileView()) 4.dp else 18.dp),
         contentPadding = PaddingValues(start = GLOW_ROOM, bottom = 60.dp),
     ) {
         if (leagueObj != null) item(key = "league-head") {
@@ -1720,10 +1720,12 @@ private fun MyRows(
     // A whole card, 56dp of spacing/badges, and the scaled heading and caption. Two rows share the
     // height only where both fit; otherwise rows keep their own and the next one peeks in, as on Home.
     val minRowHeight = CARD_H + 56.dp + 46.dp * LocalDensity.current.fontScale
-    val fitPair = maxHeight >= minRowHeight * 2
+    // An upright phone is tall: rows sharing its height would leave big gaps, so there they follow one another.
+    val upright = rememberIsMobileView()
+    val fitPair = !upright && maxHeight >= minRowHeight * 2
     fun LazyItemScope.rowPlacement(): Modifier {
         val height = if (fitPair) Modifier.fillParentMaxHeight(0.5f) else Modifier
-        return height.padding(bottom = 4.dp).focusGroup()
+        return height.padding(bottom = if (upright) 0.dp else 4.dp).focusGroup()
     }
     SportsColumn(
         Modifier.fillMaxSize().glowRoom().gameListFade(right = true),
@@ -1828,7 +1830,7 @@ private fun MyRows(
         // Your leagues (hold OK to move one) and Follow more, under the games.
         item(key = "followed") {
             MuiRowScroll {
-            val placement = if (hasGames) Modifier.fillParentMaxHeight().landingGroup("followed") else Modifier
+            val placement = if (hasGames && !upright) Modifier.fillParentMaxHeight().landingGroup("followed") else Modifier
             LazyRow(placement.glowRoom().muiRememberFocus().keepFocusIn(right = true).muiBackRow(), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = ROW_END) {
                 items(followed, key = { it.id }) { l -> LeagueBubble(l, l.name, LEAGUE_D, Modifier.width(136.dp), onLong = { onMoveLeague(l) }) { onLeague(l) } }
                 item { LeagueBubble(null, stringResource(R.string.mui_follow_more), LEAGUE_D, Modifier.width(136.dp).stopAtSportsRowEnd(true), icon = Icons.Filled.Add, onClick = onFollow) }
