@@ -41,6 +41,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.components.distanceToEnd
 import com.nuvio.tv.ui.components.distanceToStart
@@ -163,18 +164,20 @@ internal fun IconChip(
 internal fun Modifier.tabStripEdgeFade(state: ScrollState): Modifier =
     tabStripEdgeFade(before = { state.value.toFloat() }, after = { (state.maxValue - state.value).toFloat() })
 
-/** The same fade for a lazy row. */
+/** The same fade for a lazy row, at full strength once the row's end padding is used up: from there on a tab is cut by the edge. */
 internal fun Modifier.tabStripEdgeFade(state: LazyListState): Modifier =
-    tabStripEdgeFade(before = state::distanceToStart, after = state::distanceToEnd)
+    tabStripEdgeFade(before = state::distanceToStart, after = state::distanceToEnd, full = {
+        state.layoutInfo.afterContentPadding.toFloat().takeIf { it > 0f } ?: TAB_FADE_WIDTH.toPx()
+    })
 
-/** [before] and [after]: how far the strip can still scroll each way, in pixels. */
-private fun Modifier.tabStripEdgeFade(before: () -> Float, after: () -> Float): Modifier =
+/** [before] and [after]: how far the strip can still scroll each way, in pixels. From [full] pixels on, the edge is fully faded. */
+private fun Modifier.tabStripEdgeFade(before: () -> Float, after: () -> Float, full: Density.() -> Float = { TAB_FADE_WIDTH.toPx() }): Modifier =
     graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithContent {
             drawContent()
             val width = TAB_FADE_WIDTH.toPx()
-            val start = (before() / width).coerceIn(0f, 1f)
-            val end = (after() / width).coerceIn(0f, 1f)
+            val start = (before() / full()).coerceIn(0f, 1f)
+            val end = (after() / full()).coerceIn(0f, 1f)
             if (start <= 0f && end <= 0f) return@drawWithContent
             val edge = (width / size.width).coerceAtMost(0.5f)
             val opaque = NuTubeColors.Shade // theme-check: ok (a mask, not a colour on screen)
