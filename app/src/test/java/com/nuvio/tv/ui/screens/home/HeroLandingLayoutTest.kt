@@ -45,7 +45,7 @@ import java.io.File
 @OptIn(ExperimentalTestApi::class, DelicateCoilApi::class)
 @RunWith(ParameterizedRobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 class HeroLandingLayoutTest(private val style: ContinueWatchingCardStyle) {
     @get:Rule val compose = createComposeRule()
 

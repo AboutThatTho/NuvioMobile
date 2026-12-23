@@ -29,7 +29,7 @@ import org.robolectric.annotation.GraphicsMode
 /** The comments panel over a nuTube video, driven by the remote's keys. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class NuTubeCommentsTest {
     @get:Rule val compose = createComposeRule()

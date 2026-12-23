@@ -25,7 +25,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /** The rows above nuTube's cards while the search is open: recent searches, then Pinned. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // real text sizes
 class NuTubeHeaderRowsTest {
     @get:Rule val compose = createComposeRule()
