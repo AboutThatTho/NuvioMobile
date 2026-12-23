@@ -123,7 +123,7 @@ fun NuvioMenuRow(
                 Box(Modifier.padding(end = NuvioTheme.spacing.md)) { leading() }
             }
             Column(Modifier.weight(1f)) {
-                Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(label, maxLines = 2, overflow = TextOverflow.Ellipsis) // Two lines: a phone is too narrow for the longer ones
                 if (description != null) {
                     Text(
                         description,
