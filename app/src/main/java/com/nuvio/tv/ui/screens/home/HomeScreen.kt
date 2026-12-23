@@ -559,8 +559,8 @@ fun HomeScreen(
             isLibraryPending = statusKey in uiState.posterLibraryPending,
             isWatched = movieWatchedStatus[statusKey] == true,
             isWatchedPending = statusKey in uiState.movieWatchedPending,
-            scoutItem = item.takeIf { playlist == null },
-            scoutAddonBaseUrl = selectedPoster.addonBaseUrl,
+            discoverItem = item.takeIf { playlist == null },
+            discoverAddonBaseUrl = selectedPoster.addonBaseUrl,
             onDismiss = { posterOptionsTarget = null },
             onDetails = {
                 posterOptionsTarget = null

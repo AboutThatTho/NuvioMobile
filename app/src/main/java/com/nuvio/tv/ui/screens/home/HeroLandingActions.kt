@@ -55,12 +55,12 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.MetaPreview
-import com.nuvio.tv.domain.model.ScoutFeature
-import com.nuvio.tv.domain.model.ScoutRating
-import com.nuvio.tv.domain.model.ScoutTitle
-import com.nuvio.tv.ui.scout.ScoutRatingIcon
-import com.nuvio.tv.ui.scout.ScoutRatingViewModel
-import com.nuvio.tv.ui.scout.labelRes
+import com.nuvio.tv.domain.model.DiscoverFeature
+import com.nuvio.tv.domain.model.DiscoverRating
+import com.nuvio.tv.domain.model.DiscoverTitle
+import com.nuvio.tv.ui.discover.DiscoverRatingIcon
+import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
+import com.nuvio.tv.ui.discover.labelRes
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 
@@ -77,8 +77,8 @@ internal class HeroTitleActions(
     val inLibrary: (MetaPreview) -> Boolean,
     val onToggleLibrary: (MetaPreview) -> Unit,
     /** Null while rating is turned off: no Rate button. */
-    val rating: ((MetaPreview) -> ScoutRating?)?,
-    val onRate: (MetaPreview, ScoutRating?) -> Unit,
+    val rating: ((MetaPreview) -> DiscoverRating?)?,
+    val onRate: (MetaPreview, DiscoverRating?) -> Unit,
     /** The title came on show: look up its library state and the id its rating is kept under. */
     val onShown: suspend (MetaPreview) -> Unit
 )
@@ -88,31 +88,31 @@ internal class HeroTitleActions(
 internal fun rememberHeroTitleActions(
     viewModel: HomeViewModel,
     uiState: HomeUiState,
-    ratings: ScoutRatingViewModel = hiltViewModel()
+    ratings: DiscoverRatingViewModel = hiltViewModel()
 ): HeroTitleActions {
     val profile by ratings.profile.collectAsStateWithLifecycle()
     // The id a title's rating is kept under, which can differ from the catalog's.
-    val saved = remember { mutableStateMapOf<String, ScoutTitle>() }
+    val saved = remember { mutableStateMapOf<String, DiscoverTitle>() }
     val membership = uiState.posterLibraryMembership
     return remember(viewModel, ratings, profile, membership) {
         HeroTitleActions(
             inLibrary = { membership[homeItemStatusKey(it.id, it.apiType)] == true },
             onToggleLibrary = { viewModel.togglePosterLibrary(it, it.sourceAddonBaseUrl) },
-            rating = if (!ScoutFeature.available || !profile.settings.ratingsEnabled) null
+            rating = if (!DiscoverFeature.available || !profile.settings.ratingsEnabled) null
             else ({ item -> saved[item.id]?.let { profile.rating(it.id) } ?: profile.rating(item.id) }),
             onRate = { item, rating ->
-                val title = saved[item.id] ?: item.toScoutTitle()
+                val title = saved[item.id] ?: item.toDiscoverTitle()
                 ratings.setRatingMerging(title, setOf(item.id) - title.id, rating)
             },
             onShown = { item ->
                 viewModel.refreshPosterLibraryStatus(item)
-                if (item.id !in saved) saved[item.id] = ratings.savedTitle(item.toScoutTitle(), item.sourceAddonBaseUrl)
+                if (item.id !in saved) saved[item.id] = ratings.savedTitle(item.toDiscoverTitle(), item.sourceAddonBaseUrl)
             }
         )
     }
 }
 
-private fun MetaPreview.toScoutTitle() = ScoutTitle(id, apiType, name, poster)
+private fun MetaPreview.toDiscoverTitle() = DiscoverTitle(id, apiType, name, poster)
 
 /**
  * Which hero button is highlighted. The hero itself holds the focus, so this is what Left and Right move: along the
@@ -123,7 +123,7 @@ internal class HeroButtons {
         private set
 
     /** The rating highlighted while the three choices are open; null while they are closed. */
-    var choice by mutableStateOf<ScoutRating?>(null)
+    var choice by mutableStateOf<DiscoverRating?>(null)
         private set
 
     fun reset() {
@@ -131,7 +131,7 @@ internal class HeroButtons {
         choice = null
     }
 
-    fun openChoices(current: ScoutRating?) { choice = current ?: ScoutRating.LIKE }
+    fun openChoices(current: DiscoverRating?) { choice = current ?: DiscoverRating.LIKE }
 
     fun closeChoices() { choice = null }
 
@@ -142,7 +142,7 @@ internal class HeroButtons {
     fun move(forward: Boolean, shown: List<HeroButton>): Boolean {
         val step = if (forward) 1 else -1
         choice?.let {
-            choice = ScoutRating.entries.getOrNull(it.ordinal + step)
+            choice = DiscoverRating.entries.getOrNull(it.ordinal + step)
             if (choice != null) return true
         }
         selected = shown.getOrNull(shown.indexOf(selected) + step) ?: return false
@@ -157,7 +157,7 @@ internal fun HeroLandingButtons(
     shown: List<HeroButton>,
     focused: Boolean,
     inLibrary: Boolean,
-    rating: ScoutRating?
+    rating: DiscoverRating?
 ) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         shown.forEach { button ->
@@ -184,14 +184,14 @@ internal fun HeroLandingButtons(
                     label = "heroRate" // theme-check: ok: animation debug label, not shown
                 ) { open ->
                     if (open) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                        ScoutRating.entries.forEach { choice ->
+                        DiscoverRating.entries.forEach { choice ->
                             HeroPill(focused && buttons.choice == choice, marked = rating == choice) {
-                                ScoutRatingIcon(choice, 14.dp)
+                                DiscoverRatingIcon(choice, 14.dp)
                                 HeroPillLabel(stringResource(choice.labelRes()))
                             }
                         }
-                    } else HeroCircle(highlighted, stringResource(rating?.labelRes() ?: R.string.scout_rate), marked = rating != null) {
-                        ScoutRatingIcon(rating, 15.dp)
+                    } else HeroCircle(highlighted, stringResource(rating?.labelRes() ?: R.string.discover_rate), marked = rating != null) {
+                        DiscoverRatingIcon(rating, 15.dp)
                     }
                 }
             }

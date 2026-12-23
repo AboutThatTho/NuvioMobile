@@ -130,7 +130,7 @@ internal fun navigateToDrawerRoute(
 }
 
 /** Discover, and Discover opened on its Channels. */
-internal val DISCOVER_PAGES = setOf(Screen.Discover.route, Screen.ScoutMixes.route)
+internal val DISCOVER_PAGES = setOf(Screen.Discover.route, Screen.DiscoverMixes.route)
 
 /** Menu pages other pages open too: Live TV has a Search, a Recordings and a Settings button, Search has Discover. */
 private val MENU_PAGES_OPENED_OVER_OTHERS =

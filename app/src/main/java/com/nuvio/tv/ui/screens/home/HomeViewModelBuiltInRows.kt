@@ -18,7 +18,7 @@ import kotlinx.coroutines.launch
 private const val SETTLE_MS = 500L
 
 /**
- * Reads Scout's rows again when their titles change, while at least one of them is switched on. Changes that arrive
+ * Reads Discover's rows again when their titles change, while at least one of them is switched on. Changes that arrive
  * while a film plays or another app is in front wait, and any number of them count as one.
  */
 @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)

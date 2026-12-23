@@ -148,8 +148,8 @@ data class CollectionFolder(
     val heroTypeText: String? = null,
     val heroYearText: String? = null,
     val heroPlaceText: String? = null,
-    /** A Scout Mix tile: its picture and the shows it names. */
-    val scoutMix: ScoutMixTile? = null
+    /** A Discover Mix tile: its picture and the shows it names. */
+    val discoverMix: DiscoverMixTile? = null
 ) {
     val catalogSources: List<CollectionCatalogSource>
         get() = sources.mapNotNull { source ->

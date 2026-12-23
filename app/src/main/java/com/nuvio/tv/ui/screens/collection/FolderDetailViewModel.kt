@@ -110,7 +110,7 @@ class FolderDetailViewModel @Inject constructor(
     internal val backgroundTrailerController: com.nuvio.tv.core.player.BackgroundTrailerController,
     val posterOptions: com.nuvio.tv.ui.components.posteroptions.PosterOptionsController,
     internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None,
-    private val scoutFolders: com.nuvio.tv.core.scout.ScoutFolderSupport? = null
+    private val discoverFolders: com.nuvio.tv.core.discover.DiscoverFolderSupport? = null
 ) : ViewModel() {
 
     internal val collectionId: String = savedStateHandle["collectionId"] ?: ""
@@ -182,18 +182,18 @@ class FolderDetailViewModel @Inject constructor(
         }
     }
 
-    /** The Scout tile this page shows, if it is one. */
-    private val scoutSliceId: String? get() = scoutFolders?.sliceId(collectionId, folderId)
-    val scoutSliceSaved: kotlinx.coroutines.flow.Flow<Boolean>?
-        get() = scoutSliceId?.let { id -> scoutFolders?.isSaved(id) }
+    /** The Discover tile this page shows, if it is one. */
+    private val discoverSliceId: String? get() = discoverFolders?.sliceId(collectionId, folderId)
+    val discoverSliceSaved: kotlinx.coroutines.flow.Flow<Boolean>?
+        get() = discoverSliceId?.let { id -> discoverFolders?.isSaved(id) }
 
-    fun toggleScoutSlice() {
-        val id = scoutSliceId ?: return
-        viewModelScope.launch { scoutFolders?.toggleSaved(id) }
+    fun toggleDiscoverSlice() {
+        val id = discoverSliceId ?: return
+        viewModelScope.launch { discoverFolders?.toggleSaved(id) }
     }
 
-    internal suspend fun scoutVisible(items: List<MetaPreview>): List<MetaPreview> =
-        if (scoutSliceId != null) scoutFolders?.withoutSeen(items) ?: items else items
+    internal suspend fun discoverVisible(items: List<MetaPreview>): List<MetaPreview> =
+        if (discoverSliceId != null) discoverFolders?.withoutSeen(items) ?: items else items
 
     internal val hasAllTab: Boolean
         get() {

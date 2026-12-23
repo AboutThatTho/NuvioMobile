@@ -23,7 +23,7 @@ import java.util.Locale
 
 enum class PlayerExitReason {
     StillWatchingPrompt,
-    ScoutMixNext
+    DiscoverMixNext
 }
 
 enum class PlaybackIssueReportStatus {

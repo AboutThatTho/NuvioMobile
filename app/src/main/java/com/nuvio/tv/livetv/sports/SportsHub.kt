@@ -6,7 +6,7 @@ import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.structuralEqualityPolicy
 import com.nuvio.tv.livetv.ondemand.query
-import com.nuvio.tv.ui.scout.labelRes
+import com.nuvio.tv.ui.discover.labelRes
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import com.nuvio.tv.R

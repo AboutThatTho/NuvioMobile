@@ -72,8 +72,8 @@ data class HeroPreview(
     val frozenBackdropUrl: String? = null,
     /** Same idea for the logo URL. */
     val frozenLogoUrl: String? = null,
-    /** Why Scout picked the title. */
-    val scoutReason: String? = null,
+    /** Why Discover picked the title. */
+    val discoverReason: String? = null,
     /** Several shows' logos in a row, for a hero that stands for more than one title (a Mix). */
     val logos: StableList<String> = emptyList<String>().asStable()
 )
@@ -107,7 +107,7 @@ sealed class ModernPayload {
         val coverEmoji: String? = null,
         val textCardTint: Long? = null,
         val textCardLocked: Boolean = false,
-        val scoutMix: com.nuvio.tv.domain.model.ScoutMixTile? = null
+        val discoverMix: com.nuvio.tv.domain.model.DiscoverMixTile? = null
     ) : ModernPayload()
 }
 
@@ -604,7 +604,7 @@ internal fun buildCatalogItem(
         mdbListRatingOrder = item.mdbListRatingOrder,
         frozenBackdropUrl = frozenBackdrop,
         frozenLogoUrl = frozenLogo,
-        scoutReason = item.scoutReason
+        discoverReason = item.discoverReason
     )
 
     return ModernCarouselItem(
@@ -646,7 +646,7 @@ internal fun buildCollectionFolderItem(
     // Don't use it as a static poster — it would still animate via Coil's GIF decoder.
     val imageUrl = firstNonBlank(folder.coverImageUrl, collection.backdropImageUrl)
     val heroBackdrop = firstNonBlank(folder.heroBackdropUrl, folder.coverImageUrl, collection.backdropImageUrl)
-    val mix = folder.scoutMix
+    val mix = folder.discoverMix
 
     return ModernCarouselItem(
         key = "collection_${collection.id}_${folder.id}_$occurrence",
@@ -683,7 +683,7 @@ internal fun buildCollectionFolderItem(
             coverEmoji = folder.coverEmoji,
             textCardTint = folder.textCardTint,
             textCardLocked = folder.textCardLocked,
-            scoutMix = mix
+            discoverMix = mix
         )
     )
 }

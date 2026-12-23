@@ -100,7 +100,7 @@ class StreamScreenViewModel @Inject constructor(
     internal val serverPlayback: ServerPlayback,
     party: com.nuvio.tv.core.party.PartyRepository,
     profileManager: com.nuvio.tv.core.profile.ProfileManager,
-    private val scoutMixSession: com.nuvio.tv.core.player.ScoutMixSession,
+    private val discoverMixSession: com.nuvio.tv.core.player.DiscoverMixSession,
     savedStateHandle: SavedStateHandle
 ) : ViewModel() {
     private val _mixHasNoSources = MutableStateFlow(false)
@@ -169,7 +169,7 @@ class StreamScreenViewModel @Inject constructor(
     val downloadMode: Boolean = savedStateHandle.get<String>("downloadMode") == "true"
     private val manualSelection: Boolean = downloadMode ||
         savedStateHandle.get<String>("manualSelection") == "true"
-    /** A Scout Mix asked for the episode with "pick sources for me" on. */
+    /** A Discover Mix asked for the episode with "pick sources for me" on. */
     private val pickForMe: Boolean = !manualSelection && savedStateHandle.get<String>("pickForMe") == "true"
     internal val streamCacheKey: String = "${contentType.lowercase()}|$videoId"
     private val partyKey: String = com.nuvio.tv.core.party.partyMediaKey(
@@ -1018,7 +1018,7 @@ class StreamScreenViewModel @Inject constructor(
                 if (downloadMode) updateUiStateIfChanged { it.copy(isLoading = false) }
                 markRemainingSourceChipsAsError()
                 noteOnDemandOnly(lastSuccessData)
-                if (pickForMe && _uiState.value.allStreams.isEmpty() && scoutMixSession.noSources(contentId, videoId)) {
+                if (pickForMe && _uiState.value.allStreams.isEmpty() && discoverMixSession.noSources(contentId, videoId)) {
                     _mixHasNoSources.value = true
                 }
                 if (directAutoPlayFlowEnabledForSession && !resolvedAutoPlayTarget) {

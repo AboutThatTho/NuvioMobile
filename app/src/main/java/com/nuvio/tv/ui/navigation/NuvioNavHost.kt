@@ -136,7 +136,7 @@ fun NuvioNavHost(
                 com.nuvio.tv.livetv.home.HomePreviewHost(navController) {
                 PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
                 }
-                ScoutAskOverlay(navController)
+                DiscoverAskOverlay(navController)
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
             }
         }
@@ -213,8 +213,8 @@ private fun PlaybackNavHost(
     // Live TV fork: every new-look page lines its top bar up with the floating navigation pill the same way.
     androidx.compose.runtime.SideEffect { com.nuvio.tv.livetv.mui.MuiChrome.reserveNavPill = hideBuiltInHeaders }
     val context = LocalContext.current
-    val scoutNav: com.nuvio.tv.ui.screens.scout.ScoutNavViewModel = androidx.hilt.navigation.compose.hiltViewModel()
-    val scoutMixNav: com.nuvio.tv.ui.screens.scout.ScoutMixNavViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+    val discoverNav: com.nuvio.tv.ui.screens.discover.DiscoverNavViewModel = androidx.hilt.navigation.compose.hiltViewModel()
+    val discoverMixNav: com.nuvio.tv.ui.screens.discover.DiscoverMixNavViewModel = androidx.hilt.navigation.compose.hiltViewModel()
 
     // Music follows the user only when they asked for it, and never plays over a
     // full-screen video. Both checks are cheap and idempotent.
@@ -652,7 +652,7 @@ private fun PlaybackNavHost(
                     navController.navigate(Screen.CatalogSeeAll.createRoute(catalogId, addonId, type))
                 },
                 onNavigateToFolderDetail = { collectionId, folderId ->
-                    openHomeFolder(navController, scoutNav, collectionId, folderId)
+                    openHomeFolder(navController, discoverNav, collectionId, folderId)
                 }
             )
             }
@@ -663,16 +663,16 @@ private fun PlaybackNavHost(
 
         streamDestination(navController)
 
-        playerDestination(navController, scoutMixNav, ::openPartyMedia)
+        playerDestination(navController, discoverMixNav, ::openPartyMedia)
 
-        scoutPages(navController)
+        discoverPages(navController)
 
         rootComposable(Screen.Search.route) { backStackEntry ->
             val searchViewModel: com.nuvio.tv.ui.screens.search.SearchViewModel =
                 androidx.hilt.navigation.compose.hiltViewModel(backStackEntry)
             SearchScreen(
                 viewModel = searchViewModel,
-                onAskScout = { question -> navController.navigate(Screen.ScoutAskQuestion.createRoute(question)) },
+                onAskDiscover = { question -> navController.navigate(Screen.DiscoverAskQuestion.createRoute(question)) },
                 onPlayNuTube = { item -> navController.navigate(youtubeStartRoute(item)) },
                 onOpenNuTube = { item ->
                     com.nuvio.tv.youtube.NuTubeLinks.linkTo(item)?.let {
@@ -736,9 +736,9 @@ private fun PlaybackNavHost(
             )
         }
 
-        rootComposable(Screen.Discover.route) { ScoutMenuPage(navController, inMenu = discoverInMenu) }
+        rootComposable(Screen.Discover.route) { DiscoverMenuPage(navController, inMenu = discoverInMenu) }
 
-        rootComposable(Screen.ScoutMixes.route) { ScoutMixesPage(navController) }
+        rootComposable(Screen.DiscoverMixes.route) { DiscoverMixesPage(navController) }
 
         composable(Screen.PlaylistDownloads.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
@@ -1208,8 +1208,8 @@ private fun PlaybackNavHost(
                         launchSingleTop = true
                     }
                 },
-                onNavigateToScoutTaste = { navController.navigate(Screen.ScoutTaste.route) },
-                onNavigateToScoutRoute = { route -> navController.navigate(route) },
+                onNavigateToDiscoverTaste = { navController.navigate(Screen.DiscoverTaste.route) },
+                onNavigateToDiscoverRoute = { route -> navController.navigate(route) },
                 onNavigateToAddons = { navController.navigate(Screen.AddonManager.route) },
                 onNavigateToPlugins = { navController.navigate(Screen.Plugins.route) },
                 onNavigateToCatalogOrder = { navController.navigate(Screen.CatalogOrder.route) },

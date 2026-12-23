@@ -34,6 +34,7 @@ import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
+import org.junit.Before
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -53,7 +54,7 @@ class HomeTopBarTestApp : android.app.Application(), GeneratedComponentManager<A
     override fun generatedComponent(): Any = object : HomeSportsEntryPoint, GeneratedComponent { override fun sportsRepository() = sports }
 }
 
-/** Home's top bar follows Arrange the Bar, and its settings button and the gear panel show the profile. */
+/** Home's top bar follows Arrange Your Info Bar, and its settings button and the gear panel show the profile. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = HomeTopBarTestApp::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // real text sizes
@@ -65,9 +66,10 @@ class HomeTopBarOrderTest {
     private val profile = HomeProfile("Christopher", "#1E88E5", null) { switched++ }
     private val stock = HomeTopBarItem.entries.toList()
 
-    @After fun reset() {
-        HomeTopBarOrder.set(context, stock)
-        LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS, true)
+    @Before @After fun reset() {
+        context.getSharedPreferences("launcher_clock", Context.MODE_PRIVATE).edit().clear().commit()
+        HomeTopBarOrder.reload(context)
+        LauncherClockVisibility.reload(context)
     }
 
     @Test fun `nothing stored is the stock order`() {
@@ -92,6 +94,22 @@ class HomeTopBarOrderTest {
         assertEquals(order, HomeTopBarOrder.get(context))
     }
 
+    @Test fun `a bar arranged before 1_2_6 is replaced by the stock look, with the bell and the inputs hidden`() {
+        context.getSharedPreferences("launcher_clock", Context.MODE_PRIVATE).edit()
+            .putString("top_bar_order", "CLOCK,SETTINGS").putBoolean("hide_home_now_playing", true).putBoolean("hide_home_clock", true).commit()
+        HomeTopBarOrder.reload(context)
+        LauncherClockVisibility.reload(context)
+        assertEquals(listOf(NOW_PLAYING, WEATHER, SETTINGS, CLOCK), HomeTopBarOrder.get(context).filter { item ->
+            item != HomeTopBarItem.VPN && item != HomeTopBarItem.PROFILE && (item.hiddenBy?.let { LauncherClockVisibility.isShown(context, it) } ?: true)
+        })
+    }
+
+    @Test fun `the time ends in line with the fourth Continue Watching card`() {
+        showBar(profile)
+        // 52 dp to the first card, then four stock cards (126 dp posters) with 12 dp between them.
+        assertEquals(52f + 4 * 126f * 1.24f * 1.34f + 3 * 12f, bounds(clock).right.value, 1f)
+    }
+
     private fun showBar(profile: HomeProfile?) {
         compose.setContent {
             NuvioTheme {
@@ -109,6 +127,7 @@ class HomeTopBarOrderTest {
 
     @Test fun `the bar follows the order, with the clock closer than a button and no hole where nothing is playing`() {
         HomeTopBarOrder.set(context, listOf(CLOCK, NOW_PLAYING, SETTINGS, NOTIFICATIONS) + (stock - setOf(CLOCK, NOW_PLAYING, SETTINGS, NOTIFICATIONS)))
+        LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON, true)
         showBar(profile)
         val bell = bounds(hasContentDescription("Notifications") and hasClickAction())
         assertEquals(8f, (bounds(settings).left - bounds(clock).right).value, 1f)

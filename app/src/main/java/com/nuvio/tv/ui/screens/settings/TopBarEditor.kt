@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyRow
@@ -89,7 +90,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 
 /**
- * Settings → Launcher → Quick Settings Bar → Arrange the Bar: Home's top bar as it looks, laid out as it is, to put in
+ * Settings → Launcher → Quick Settings Bar → Arrange Your Info Bar: Home's top bar as it looks, laid out as it is, to put in
  * order and to hide pieces of. The strip handles the remote itself: Left and Right choose a piece, OK picks it up, Left
  * and Right then move it, OK puts it down. Down goes to the button that hides or shows the chosen piece. Pieces this TV
  * can't have (no HDMI inputs, no VPN set up) are left out, keeping their place in the order.
@@ -248,12 +249,13 @@ private fun HomeTopBarItem.note(hasProfile: Boolean, together: Boolean): Int? = 
     HomeTopBarItem.PROFILE -> R.string.top_bar_editor_profile_note
     HomeTopBarItem.SETTINGS -> if (!hasProfile) null else if (together) R.string.top_bar_editor_together_note else R.string.top_bar_editor_apart_note
     HomeTopBarItem.NOTIFICATIONS -> R.string.top_bar_editor_notifications_note
+    HomeTopBarItem.TV_INPUTS -> R.string.top_bar_editor_inputs_note
     HomeTopBarItem.WEATHER -> R.string.top_bar_editor_weather_note
     HomeTopBarItem.VPN -> R.string.top_bar_editor_vpn_note
     else -> null
 }
 
-/** A piece's place in the strip: ringed when chosen, filled in the accent while carried, faded with a mark when hidden. */
+/** A piece's place in the strip: ringed when chosen, filled in the accent while carried, faded with a small mark on its corner when hidden. */
 @Composable
 private fun PieceSlot(chosen: Boolean, focused: Boolean, grabbed: Boolean, hidden: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
     val shape = RoundedCornerShape(NuvioTheme.radii.lg)
@@ -268,8 +270,18 @@ private fun PieceSlot(chosen: Boolean, focused: Boolean, grabbed: Boolean, hidde
             .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.sm),
         contentAlignment = Alignment.Center
     ) {
-        Box(Modifier.height(PIECE_HEIGHT).alpha(if (hidden) 0.3f else 1f), contentAlignment = Alignment.Center) { content() }
-        if (hidden) Icon(Icons.Default.VisibilityOff, contentDescription = null, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(20.dp))
+        Box(Modifier.height(PIECE_HEIGHT).alpha(if (hidden) 0.5f else 1f), contentAlignment = Alignment.Center) { content() }
+        // Off the corner, like the notification dot, so what the piece is can still be seen.
+        if (hidden) Box(
+            Modifier
+                .align(Alignment.BottomEnd)
+                .offset(NuvioTheme.spacing.xs, NuvioTheme.spacing.xs)
+                .size(16.dp)
+                .background(NuvioTheme.colors.Secondary, CircleShape),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(Icons.Default.VisibilityOff, contentDescription = null, tint = NuvioTheme.colors.OnSecondary, modifier = Modifier.size(10.dp))
+        }
     }
 }
 

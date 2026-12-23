@@ -25,7 +25,7 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.LocalOpenSidebar
-import com.nuvio.tv.domain.model.ScoutRating
+import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.screens.ambient.AmbientSlide
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -113,7 +113,7 @@ class HeroLandingKeysTest {
         every { viewModel.slideIndex = any() } answers { index = firstArg() }
         val opened = mutableListOf<String>()
         val saved = mutableListOf<String>()
-        val rated = mutableListOf<Pair<String, ScoutRating?>>()
+        val rated = mutableListOf<Pair<String, DiscoverRating?>>()
         val actions = HeroTitleActions(
             inLibrary = { false },
             onToggleLibrary = { saved += it.id },
@@ -140,7 +140,7 @@ class HeroLandingKeysTest {
         press(Key.DirectionCenter) // the three choices, on Like
         press(Key.DirectionRight)
         press(Key.DirectionCenter)
-        assertEquals(listOf("0" to ScoutRating.LOVE), rated)
+        assertEquals(listOf("0" to DiscoverRating.LOVE), rated)
         assertEquals(0, index)
         press(Key.DirectionRight)
         assertEquals(1, index)

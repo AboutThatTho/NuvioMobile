@@ -49,10 +49,10 @@ fun PosterOptionsDialog(
     /** One more option (On Demand's "Fix Match"), when offered. */
     extraLabel: String? = null,
     onExtra: () -> Unit = {},
-    /** The title for Scout's rating row, the ids it may be rated under, and the item for Add to a Mix. */
-    scoutTitle: com.nuvio.tv.domain.model.ScoutTitle? = null,
-    scoutAddonBaseUrl: String? = null,
-    scoutAliasId: String? = null,
+    /** The title for Discover's rating row, the ids it may be rated under, and the item for Add to a Mix. */
+    discoverTitle: com.nuvio.tv.domain.model.DiscoverTitle? = null,
+    discoverAddonBaseUrl: String? = null,
+    discoverAliasId: String? = null,
     mixItem: com.nuvio.tv.domain.model.MetaPreview? = null,
     onMoreLike: (() -> Unit)? = null
 ) {
@@ -77,10 +77,10 @@ fun PosterOptionsDialog(
             enabled = !isWatchedPending,
             onClick = onToggleWatched
         )
-        if (onMoreLike != null) NuvioMenuRow(stringResource(R.string.scout_pick_more_like), onClick = onMoreLike)
-        mixItem?.let { com.nuvio.tv.ui.screens.scout.ScoutAddToMixLine(it, onDone = onDismiss) }
-        scoutTitle?.let {
-            com.nuvio.tv.ui.scout.ScoutPosterRateLine(it, addonBaseUrl = scoutAddonBaseUrl, aliasId = scoutAliasId, onDone = onDismiss)
+        if (onMoreLike != null) NuvioMenuRow(stringResource(R.string.discover_pick_more_like), onClick = onMoreLike)
+        mixItem?.let { com.nuvio.tv.ui.screens.discover.DiscoverAddToMixLine(it, onDone = onDismiss) }
+        discoverTitle?.let {
+            com.nuvio.tv.ui.discover.DiscoverPosterRateLine(it, addonBaseUrl = discoverAddonBaseUrl, aliasId = discoverAliasId, onDone = onDismiss)
         }
     }
 }
@@ -95,7 +95,7 @@ fun PosterOptionsHost(
     /** One more option at the end (On Demand's "Fix Match"). */
     extraLabel: String? = null,
     onExtra: () -> Unit = {},
-    /** Scout's "more like this", on its own page. */
+    /** Discover's "more like this", on its own page. */
     onMoreLike: ((com.nuvio.tv.domain.model.MetaPreview) -> Unit)? = null
 ) {
     val target = state.target
@@ -138,9 +138,9 @@ fun PosterOptionsHost(
                 controller.dismiss()
                 onExtra()
             },
-            scoutTitle = com.nuvio.tv.domain.model.ScoutTitle(target.id, target.apiType, target.name, target.poster),
-            scoutAddonBaseUrl = state.addonBaseUrl.takeIf { it.isNotBlank() },
-            scoutAliasId = state.originalItemId,
+            discoverTitle = com.nuvio.tv.domain.model.DiscoverTitle(target.id, target.apiType, target.name, target.poster),
+            discoverAddonBaseUrl = state.addonBaseUrl.takeIf { it.isNotBlank() },
+            discoverAliasId = state.originalItemId,
             mixItem = target,
             onMoreLike = onMoreLike?.let { more -> { more(target); controller.dismiss() } }
         )

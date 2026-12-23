@@ -111,7 +111,7 @@ class HomeViewModel @Inject constructor(
         tmdbMetadataService,
         mdbListRepository
     ),
-    // Scout's rows.
+    // Discover's rows.
     internal val builtInCatalogs: com.nuvio.tv.core.catalog.BuiltInCatalogs = com.nuvio.tv.core.catalog.BuiltInCatalogs.None
 ) : ViewModel() {
     companion object {

@@ -98,7 +98,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.graphics.painter.Painter
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import com.nuvio.tv.domain.model.ScoutTitle
+import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.offset
@@ -133,7 +133,7 @@ fun HeroContentSection(
     onToggleMovieWatched: () -> Unit,
     ratingState: TrackingRatingState = TrackingRatingState(),
     onRateClick: () -> Unit = {},
-    /** The id the page was opened with, which Scout may have kept the rating under. */
+    /** The id the page was opened with, which Discover may have kept the rating under. */
     openedWithId: String? = null,
     trailerAvailable: Boolean = false,
     onTrailerClick: () -> Unit = {},
@@ -318,7 +318,7 @@ fun HeroContentSection(
                     com.nuvio.tv.mobile.MobileActionRow( // Play takes a whole line on a phone
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                         verticalAlignment = Alignment.CenterVertically,
-                        // Scout's rating choices open in the row and can run past the screen's edge.
+                        // Discover's rating choices open in the row and can run past the screen's edge.
                         tvModifier = Modifier
                             .offset(x = -ACTION_ROW_FOCUS_ROOM)
                             .horizontalScroll(rememberScrollState())
@@ -404,8 +404,8 @@ fun HeroContentSection(
                             )
                         }
 
-                        ScoutDetailRating(
-                            title = ScoutTitle(meta.id, meta.apiType, meta.name, meta.poster),
+                        DiscoverDetailRating(
+                            title = DiscoverTitle(meta.id, meta.apiType, meta.name, meta.poster),
                             aliasId = openedWithId,
                             onFocused = onHeroActionFocused
                         )

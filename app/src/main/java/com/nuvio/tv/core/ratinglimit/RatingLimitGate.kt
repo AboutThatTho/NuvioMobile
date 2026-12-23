@@ -32,7 +32,7 @@ private const val LOOKUPS_AT_ONCE = 3
 data class TitleRating(val rank: Int?, val certification: String?)
 
 /**
- * Looks up US ratings for Scout: Family night keeps to PG and under, and a profile with a limit only sees picks that
+ * Looks up US ratings for Discover: Family night keeps to PG and under, and a profile with a limit only sees picks that
  * fit it. No screen sets a limit yet, so [limits] stays empty until [setLimit] is called.
  */
 @Singleton
@@ -42,7 +42,7 @@ class RatingLimitGate @Inject constructor(
     private val tmdbService: TmdbService,
     private val profileManager: ProfileManager
 ) {
-    private val prefs by lazy { context.getSharedPreferences("scout_rating_limit", Context.MODE_PRIVATE) }
+    private val prefs by lazy { context.getSharedPreferences("discover_rating_limit", Context.MODE_PRIVATE) }
     private val _limits = MutableStateFlow<Map<Int, RatingLimit>>(emptyMap())
     val limits: StateFlow<Map<Int, RatingLimit>> = _limits.asStateFlow()
     @Volatile private var loaded = false

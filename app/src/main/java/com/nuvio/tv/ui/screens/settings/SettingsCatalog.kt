@@ -19,7 +19,7 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
     CONTENT_DISCOVERY(SettingsRailGroup.APP),
     PLAYBACK(SettingsRailGroup.APP),
     DOWNLOADS(SettingsRailGroup.APP),
-    SCOUT(SettingsRailGroup.APP), // Discover
+    DISCOVER(SettingsRailGroup.APP), // Discover
     CALENDAR(SettingsRailGroup.APP), // Live TV fork
     LIVE_TV(SettingsRailGroup.APP), // Live TV fork
     SPORTS(SettingsRailGroup.APP), // Live TV fork
@@ -41,7 +41,7 @@ internal fun visibleSettingsCategories(
     isWatchPartyAvailable: Boolean = false
 ): List<SettingsCategory> = SettingsCategory.entries.filter { category ->
     when (category) {
-        SettingsCategory.SCOUT -> com.nuvio.tv.domain.model.ScoutFeature.available
+        SettingsCategory.DISCOVER -> com.nuvio.tv.domain.model.DiscoverFeature.available
         SettingsCategory.WATCH_PARTY -> isWatchPartyAvailable
         SettingsCategory.DEBUG -> isDebugBuild && !isEssentialMode
         SettingsCategory.EXPERIENCE -> false

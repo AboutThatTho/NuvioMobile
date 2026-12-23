@@ -332,7 +332,7 @@
     <string name="quick_settings_accessibility">Accessibility</string>
     <string name="quick_settings_google_home">Google Home</string>
     <string name="launcher_settings_section_clock_weather">Quick Settings Bar</string>
-    <string name="launcher_settings_top_bar_order">Arrange the Bar</string>
+    <string name="launcher_settings_top_bar_order">Arrange Your Info Bar</string>
     <string name="launcher_settings_top_bar_order_desc">Choose what shows at the top right of Home, and in what order.</string>
     <string name="top_bar_editor_hint">Left and Right choose a piece. OK picks it up to move it, and OK again puts it down. Press Down to hide or show it.</string>
     <string name="top_bar_editor_hint_touch">Tap a piece to choose it, then tap the place it should go.</string>
@@ -353,6 +353,7 @@
     <string name="top_bar_editor_always">Always Shown</string>
     <string name="top_bar_editor_hidden">%1$s (Hidden)</string>
     <string name="top_bar_editor_notifications_note">When hidden, your notifications are listed in Quick Settings instead.</string>
+    <string name="top_bar_editor_inputs_note">When hidden, your TV inputs are in Quick Settings instead.</string>
     <string name="top_bar_editor_weather_note">Hiding it also takes it out of Quick Settings.</string>
     <string name="top_bar_editor_vpn_note">The VPN keeps working when its badge is hidden.</string>
     <string name="launcher_settings_hidden_tiles">Hidden Tiles</string>
