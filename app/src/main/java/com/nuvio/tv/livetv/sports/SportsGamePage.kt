@@ -442,6 +442,7 @@ internal fun GamePage(
                 Spacer(Modifier.width(10.dp))
                 Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
                     Row(
+                        // clip-check: ok: its buttons keep their size when highlighted
                         Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState()),
                         verticalAlignment = Alignment.CenterVertically
                     ) {

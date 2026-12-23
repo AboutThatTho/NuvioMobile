@@ -591,7 +591,7 @@ internal fun DiscoverTopRow(
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     // The words begin where the row of moods below them does.
     MobileTwoLines(Modifier.fillMaxWidth().discoverRowExit(down = down), NuvioTheme.spacing.sm, Alignment.Top, fill = true, start = {
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = FOCUS_ROOM)) {
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = FOCUS_ROOM)) {
             DiscoverKindPicker(
                 watch = answers.watch,
                 regional = regional,
