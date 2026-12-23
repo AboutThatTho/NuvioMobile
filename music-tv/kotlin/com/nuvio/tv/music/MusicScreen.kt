@@ -148,6 +148,9 @@ fun MusicScreen(
     var lastAccountKey by remember { mutableStateOf<String?>(null) }
     var openPlaylistId by remember { mutableStateOf<String?>(null) }
     val topNavFocus = remember { FocusRequester() }
+    // The top bar's own buttons, and the one whose window is open: closing it goes back there, not to the tab.
+    val barButtons = remember { MusicBarButtons() }
+    var cameFrom by remember { mutableStateOf<FocusRequester?>(null) }
     // The Search page's search bar: Down from the top bar goes straight to it while the Search page is showing.
     val searchBoxFocus = remember { FocusRequester() }
     var searchBoxShown by remember { mutableStateOf(false) }
@@ -362,7 +365,8 @@ fun MusicScreen(
     LaunchedEffect(state.tab, musicOverlayOpen) {
         if (!musicOverlayOpen) {
             kotlinx.coroutines.delay(250)
-            topNavFocus.tryRequestFocus()
+            (cameFrom ?: topNavFocus).tryRequestFocus()
+            cameFrom = null
         }
     }
 
@@ -402,10 +406,11 @@ fun MusicScreen(
                 partyRunning = party.running,
                 onOpenNowPlaying = { showNowPlaying = true },
                 onStopAndClear = { MusicPlaybackService.stopAndClear(context) },
-                onOpenAccount = { showAccount = true },
-                onOpenSettings = { showSettings = true },
-                onOpenParty = { showParty = true },
+                onOpenAccount = { cameFrom = barButtons.account; showAccount = true },
+                onOpenSettings = { cameFrom = barButtons.settings; showSettings = true },
+                onOpenParty = { cameFrom = barButtons.party; showParty = true },
                 onOpenNuvioMenu = { openNuvioSidebar() },
+                barButtons = barButtons,
                 initialFocus = topNavFocus,
                 downTarget = if (searchBoxShown) searchBoxFocus else null
             )
@@ -849,6 +854,7 @@ private fun MusicTopNavigation(
     onOpenSettings: () -> Unit,
     onOpenParty: () -> Unit,
     onOpenNuvioMenu: () -> Unit,
+    barButtons: MusicBarButtons,
     initialFocus: FocusRequester,
     downTarget: FocusRequester? = null
 ) {
@@ -882,12 +888,12 @@ private fun MusicTopNavigation(
     }
     val buttons: @Composable () -> Unit = {
         // Party stays lit while a party is running.
-        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, toSearch, active = partyRunning)
+        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, toSearch.focusRequester(barButtons.party), active = partyRunning)
         MusicRoundButton(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
-            onOpenAccount, toSearch, picture = accountAvatar
+            onOpenAccount, toSearch.focusRequester(barButtons.account), picture = accountAvatar
         )
-        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, toSearch)
+        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, toSearch.focusRequester(barButtons.settings))
     }
     MusicNuvioSize {
         if (upright) Column(Modifier.padding(horizontal = NuvioTheme.spacing.sm)) {
@@ -919,6 +925,13 @@ private fun MusicTopNavigation(
     }
 }
 
+
+/** The top bar's round buttons, so closing the window one opened can go back to it. */
+private class MusicBarButtons {
+    val party = FocusRequester()
+    val account = FocusRequester()
+    val settings = FocusRequester()
+}
 
 /** The browse id prefixes YouTube Music uses, for cards that don't carry a type. */
 private fun browseTypeOf(browseId: String): BrowseType = when {
