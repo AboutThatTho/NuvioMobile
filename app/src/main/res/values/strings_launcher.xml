@@ -225,8 +225,8 @@
 <string name="preflight_ready_body_fire">Scan the code with your phone. When the TV shows a connection request and then Allow debugging, press Down, then OK on each.</string>
 <string name="setup_slogan_first" translatable="false">Everything Nuvio.</string>
 <string name="setup_slogan_second" translatable="false">Right at Home.</string>
-<string name="setup_scan_heading">Scan with Your Phone</string>
-<string name="setup_scan_body">Sign in to Nuvio and make Nuvio Launcher your TV\'s Home screen.</string>
+<string name="setup_scan_heading">Scan to Get Started</string>
+<string name="setup_scan_body">We\'ll get you signed in to Nuvio and make Nuvio Launcher your device\'s home screen.</string>
 <string name="setup_failed_retry">Press Try Again on your phone, or choose ? for help.</string>
 <string name="setup_phone_late">Phone not connecting? Choose ? for help.</string>
 <string name="setup_help_title">Need Help?</string>

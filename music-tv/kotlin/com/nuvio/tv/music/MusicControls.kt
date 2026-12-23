@@ -45,6 +45,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -67,6 +68,7 @@ import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioSubTab
+import com.nuvio.tv.ui.components.nuvioLift
 import com.nuvio.tv.ui.components.skinControlBorder
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
@@ -136,15 +138,18 @@ internal fun MusicButton(
     compact: Boolean = false
 ) = MusicNuvioSize {
     val accent = NuvioTheme.colors.Secondary
+    var width by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
     Button(
         onClick = onClick,
         enabled = enabled,
         modifier = modifier
             .musicReturnFocus()
+            .onSizeChanged { width = with(density) { it.width.toDp() } }
             .then(if (enabled) Modifier.mobileTap(onClick = onClick) else Modifier),
         colors = musicButtonColors(active),
         border = ButtonDefaults.border(border = skinControlBorder(CircleShape)),
-        scale = if (lift) ButtonDefaults.scale() else ButtonDefaults.scale(focusedScale = 1f),
+        scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width) else 1f),
         contentPadding = if (compact) PaddingValues(horizontal = NuvioTheme.spacing.md) else if (icon != null) ButtonDefaults.ButtonWithIconContentPadding else ButtonDefaults.ContentPadding
     ) {
         if (icon != null) {

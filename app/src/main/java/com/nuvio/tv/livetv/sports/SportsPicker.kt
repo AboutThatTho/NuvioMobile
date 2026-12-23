@@ -366,6 +366,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
             }
             if (phone) {
                 Column(Modifier.fillMaxSize()) {
+                    // clip-check: ok: its buttons keep their size when highlighted
                     androidx.compose.foundation.lazy.LazyRow(Modifier.keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(sports, key = { it.name }) { s ->
                             val count = follows.teams.count { SportsCatalog.league(it.leagueId)?.sport == s } +
@@ -542,6 +543,7 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
             if (entries.isEmpty()) {
                 LiveText(sportsText(R.string.sportsui_nothing_yet), color = colors.TextSecondary, size = SportsType.Small)
             } else {
+                // clip-check: ok: its buttons keep their size when highlighted
                 LazyRow(Modifier.weight(1f).keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(entries.size, key = { entries[it].key }) { i ->
                         val e = entries[i]

@@ -474,6 +474,7 @@ internal fun MusicNowPlayingScreen(
                             Row(
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(4.dp),
+                                // clip-check: ok: its buttons keep their size when highlighted (lift = false)
                                 modifier = Modifier.horizontalScroll(rememberScrollState()).then(if (canOpenArtist) {
                                     Modifier.onPreviewKeyEvent { event ->
                                         if (event.type == KeyEventType.KeyDown &&

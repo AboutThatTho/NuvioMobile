@@ -313,6 +313,7 @@ internal fun ProgramInfoDialog(
         // Scrolls sideways if the buttons don't all fit.
         Row(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
+            // clip-check: ok: its buttons keep their size when highlighted
             modifier = Modifier.horizontalScroll(androidx.compose.foundation.rememberScrollState())
         ) {
             val live = schedule == null && block != null && now >= block.startMs && now < block.stopMs

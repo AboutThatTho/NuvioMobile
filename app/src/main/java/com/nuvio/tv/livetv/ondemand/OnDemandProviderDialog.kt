@@ -162,6 +162,7 @@ internal fun ProviderDetailDialog(
                     val seasons = episodes.map { it.season }.distinct()
                     val current = season ?: seasons.firstOrNull()
                     if (seasons.isNotEmpty()) {
+                        // clip-check: ok: its buttons keep their size when highlighted
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(seasons) { s ->
                                 DialogPill(stringResource(R.string.iptv_od_season, s), s == current) { season = s }
