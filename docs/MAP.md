@@ -90,6 +90,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AreaLink.kt`: AreaLink
 
+## tv/core/di
+
+- `MusicGeminiModule.kt`: MusicGeminiModule
+
 ## tv/core/image
 
 - `ScoutMixArt.kt`: ScoutMixArt
@@ -404,6 +408,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/mui
 
+- `MuiCardSize.kt`: rememberMuiWideCardSize()
 - `MuiGamePageInfo.kt`: infoTab(), playersTab(), chanceTab()
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), MuiSwitchRow(), +1
 
@@ -1144,6 +1149,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LiveVideoZoomViewModelTest.kt`: LiveVideoZoomViewModelTest
 
+## app/src/test/java/com/nuvio/tv/livetv/sync
+
+- `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
+
 ## app/src/test/java/com/nuvio/tv/livetv/ui
 
 - `PlainErrorTest.kt`: PlainErrorTest
@@ -1378,12 +1387,43 @@ shared helpers: `docs/HELPERS.md`.
 
 ## music-tv/kotlin/com/nuvio/tv/music
 
+- `GeminiKeyStore.kt`: GeminiKeyStore
 - `InAppMusic.kt`: InAppMusic
+- `MusicControls.kt`: LocalNuvioDensity, MusicNuvioSize(), rememberMusicCoverSize(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
+- `MusicEmby.kt`: EmbyMusicConfig, EmbyAlbum, MusicEmbyStore
+- `MusicEmbyScreen.kt`: MusicEmbyScreen()
+- `MusicFilePicker.kt`: rememberMusicFilePicker()
+- `MusicGemini.kt`: MusicGeminiState, MusicGeminiStore
+- `MusicGeminiCache.kt`: MusicGeminiCache
+- `MusicGeminiCard.kt`: MusicGeminiCard()
+- `MusicGeminiClient.kt`: GeminiSuggestion, MusicGeminiClient
+- `MusicGeminiRepository.kt`: GeminiMusicPicks, MusicGeminiRepository
+- `MusicGeminiSettings.kt`: GeminiSettings, MusicGeminiSettings
+- `MusicHomeRowSettings.kt`: MusicHomeRowSettings()
+- `MusicHomeRows.kt`: MusicHomeRow, MusicHomeRowConfig, MusicHomeRows
 - `MusicImport.kt`: MusicImport
 - `MusicLinks.kt`: MusicLinks, searchMusic()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
+- `MusicMatchKeys.kt`: MusicMatchKeys
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
+- `MusicSpotifyCard.kt`: MusicSpotifyCard(), MusicSpotifyImportText(), CardLine()
+- `MusicSpotifyImport.kt`: SpotifyImportState, MusicSpotifyImportStore
+- `MusicSpotifyWebSession.kt`: SpotifyWebSessionState, MusicSpotifyWebSessionStore
+- `MusicSpotifyWebSync.kt`: SpotifyWebSyncState, MusicSpotifyWebSyncStore
 - `MusicType.kt`: MusicType
+- `SpotifyLoginActivity.kt`: SpotifyLoginActivity
+
+## music-tv/kotlin/com/nuvio/tv/music/spotifyweb
+
+- `SpotifyWebClient.kt`: SpotifyTrack, SpotifyPlaylist, SpotifySource, SpotifyEntry, SpotifyAccount, SpotifyWebClient
+
+## music-tv/test/com/nuvio/tv/music
+
+- `MusicEmbyTest.kt`: MusicEmbyTest
+- `MusicGeminiClientTest.kt`: MusicGeminiClientTest
+- `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
+- `MusicLibraryLikedDedupeTest.kt`: MusicLibraryLikedDedupeTest
+- `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 
 ## vpn-android/src/main/java/com/nuvio/vpn/android
 
@@ -1557,7 +1597,6 @@ shared helpers: `docs/HELPERS.md`.
 - `LibrarySyncModule.kt`: LibrarySyncModule
 - `MdbListModule.kt`: MdbListModule
 - `MediaServerModule.kt`: MediaServerModule
-- `MusicGeminiModule.kt`: MusicGeminiModule
 - `NetworkModule.kt`: NetworkModule
 - `ProfileModule.kt`: ProfileModule
 - `RepositoryModule.kt`: RepositoryModule
@@ -2427,7 +2466,6 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideTimeline.kt`: LIVE_LOOKBACK, guideLiveSlot(), GuideTimeline, guideJumpTime()
 - `MuiBackups.kt`: MuiBackupFlyout(), MuiBackupHeading(), MuiBackupRow()
 - `MuiCardMath.kt`: CardStyle, CardCfg, CardLook, Stop, Layer, CardArt, Lch, rgbToLab(), rgbToLch(), lchArgb(), +3
-- `MuiCardSize.kt`: rememberMuiWideCardSize()
 - `MuiCardStyles.kt`: CardStyles, matchPalette(), MatchCardArt()
 - `MuiCategoryOptions.kt`: MuiCategoryOptions(), MuiChecklist()
 - `MuiChannelExtras.kt`: archiveDay(), MuiArchiveSheet(), MuiCopyOne(), MuiCopySeveral(), MuiChannelVisibility()
