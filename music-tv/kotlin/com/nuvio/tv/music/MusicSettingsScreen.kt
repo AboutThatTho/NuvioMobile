@@ -7,8 +7,10 @@
 
 package com.nuvio.tv.music
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -16,56 +18,92 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.mui.MuiActionRow
+import com.nuvio.tv.livetv.mui.MuiReturnFocusOnClose
+import com.nuvio.tv.ui.components.NuvioMenuDialog
+import com.nuvio.tv.ui.components.NuvioMenuHeading
+import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.screens.settings.AllSettingsRow
 import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.SettingsCategory
-import com.nuvio.tv.livetv.mui.MuiChoiceRow
-import com.nuvio.tv.livetv.mui.MuiSettingsGroup
-import com.nuvio.tv.livetv.mui.MuiSidePanel
+import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
- * Playback, sound and timer preferences for the Music section, in the Modern drawer from the right (like the other
- * pages' settings). Left/Right (or OK) change a value, Up/Down move between rows, Back closes.
+ * Playback, sound and timer preferences for the Music section, in the small panel every page's settings button opens.
+ * Left/Right (or OK, or a tap) change a value, Up/Down move between rows, Back closes.
  */
 @Composable
 internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> Unit) {
     val runtime = MusicRuntime.current ?: return
     val firstFocus = remember { FocusRequester() }
+    MuiReturnFocusOnClose()
     LaunchedEffect(Unit) {
         kotlinx.coroutines.delay(120)
         runCatching { firstFocus.requestFocus() }
     }
-    MuiSidePanel(
+    NuvioMenuDialog(
         title = stringResource(R.string.music_settings_screen_title),
         subtitle = stringResource(R.string.music_settings_subtitle),
-        onClose = onClose,
+        onDismiss = onClose,
+        suppressFirstKeyUp = false,
     ) {
         MusicSettingsBody(
             profile = runtime.profile,
             runtime = runtime,
             first = firstFocus,
             choice = { title, detail, options, selected, onSelect, requester ->
-                MuiChoiceRow(title, detail, options, selected, onSelect, requester = requester)
+                ChoiceRow(title, detail, options, selected, onSelect, requester)
             },
-            action = { title, detail, value, modifier, onClick -> MuiActionRow(title, detail, onClick, modifier, value) },
-            group = { title, content -> MuiSettingsGroup(title = title, content = content) },
+            action = { title, detail, value, modifier, onClick ->
+                NuvioMenuRow(title, onClick = onClick, modifier = modifier, value = value, description = detail)
+            },
+            group = { title, content -> Group(title, content) },
         )
         // Where downloaded songs are saved and their quality: Settings › Downloads, with every other download.
         // Last.fm, music sources and your own server (Navidrome, WebDAV): they used to sit in the tab row.
-        MuiSettingsGroup(title = stringResource(R.string.music_integrations_title)) {
-            MuiActionRow(
-                title = stringResource(R.string.music_integrations_title),
-                subtitle = stringResource(R.string.music_integrations_subtitle),
-                onClick = onOpenIntegrations,
-            )
-        }
+        NuvioMenuRow(
+            stringResource(R.string.music_integrations_title), onClick = onOpenIntegrations,
+            description = stringResource(R.string.music_integrations_subtitle),
+        )
         val allSettings = LocalAllSettings.current
-        MuiActionRow(title = stringResource(R.string.quick_settings_all_settings), subtitle = null, onClick = { onClose(); allSettings(SettingsCategory.MUSIC) })
+        AllSettingsRow { onClose(); allSettings(SettingsCategory.MUSIC) }
     }
+}
+
+@Composable
+private fun Group(title: String, content: @Composable ColumnScope.() -> Unit) =
+    Column(Modifier.padding(bottom = NuvioTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+        NuvioMenuHeading(title)
+        content()
+    }
+
+/** A choice from a short list: Left/Right, OK or a tap step through it and wrap round. */
+@Composable
+private fun ChoiceRow(title: String, detail: String?, options: List<String>, selected: Int, onSelect: (Int) -> Unit, requester: FocusRequester?) {
+    val at = selected.coerceIn(0, (options.size - 1).coerceAtLeast(0))
+    fun step(by: Int) { if (options.isNotEmpty()) onSelect((at + by + options.size) % options.size) }
+    val keys = Modifier.onPreviewKeyEvent { event ->
+        val by = when (event.key) {
+            Key.DirectionLeft -> -1
+            Key.DirectionRight -> 1
+            else -> return@onPreviewKeyEvent false
+        }
+        if (event.type == KeyEventType.KeyDown) step(by)
+        true
+    }
+    NuvioMenuRow(
+        title, onClick = { step(1) }, value = options.getOrElse(at) { "" }, description = detail,
+        modifier = (if (requester != null) Modifier.focusRequester(requester) else Modifier).then(keys),
+    )
 }
 
 /** Set by Settings › Music's Integrations row; the Music page opens on Integrations once. */
