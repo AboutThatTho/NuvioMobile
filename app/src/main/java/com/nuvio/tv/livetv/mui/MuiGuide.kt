@@ -629,7 +629,8 @@ internal fun MuiGuide(
     // visible guide. Accessibility services still get the full text of every programme.
     val accessibility = androidx.compose.ui.platform.LocalContext.current
         .getSystemService(android.view.accessibility.AccessibilityManager::class.java)
-    val exposeAll = accessibility?.isEnabled == true
+    // The launcher's own Home-button service counts as one of them, but reads nothing.
+    val exposeAll = accessibility?.isEnabled == true && !com.nuvio.tv.core.launcher.LocalAccessibilityTreeHidden.current
     val renderWindow by remember(hScroll, ppmPx, windowStart, baseStart, exposeAll, wPx, nameWPx) {
         val scroll = hScroll
         androidx.compose.runtime.derivedStateOf(androidx.compose.runtime.structuralEqualityPolicy()) {
