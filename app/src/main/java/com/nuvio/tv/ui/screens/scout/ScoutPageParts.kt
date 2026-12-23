@@ -302,7 +302,7 @@ private object ScoutNoBringIntoView : BringIntoViewSpec {
  * whole: the row always rests with a chip at its start edge, never one cut in half.
  */
 internal suspend fun LazyListState.showWhole(index: Int) {
-    repeat(2) {
+    repeat(2) { pass ->
         val info = layoutInfo
         val end = info.viewportEndOffset - info.afterContentPadding
         val visible = info.visibleItemsInfo
@@ -310,7 +310,11 @@ internal suspend fun LazyListState.showWhole(index: Int) {
         when {
             item == null && visible.isNotEmpty() && index > visible.last().index -> animateScrollBy(end / 2f)
             item == null || item.offset < 0 -> return animateScrollToItem(index)
-            item.offset + item.size <= end -> return
+            item.offset + item.size <= end -> {
+                // The first pass only brought it on screen, wherever that left the row.
+                if (pass > 0) visible.firstOrNull { it.offset >= 0 }?.let { animateScrollToItem(it.index) }
+                return
+            }
             else -> return animateScrollToItem(visible.first { item.offset + item.size - it.offset <= end || it.index == index }.index)
         }
     }

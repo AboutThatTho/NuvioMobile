@@ -141,7 +141,6 @@ internal fun ScoutHeroBlock(
 @Composable
 private fun ScoutHeroRate(rating: ScoutRating?, onRate: (ScoutRating?) -> Unit, button: Modifier) {
     var open by remember { mutableStateOf(false) }
-    var entered by remember { mutableStateOf(false) }
     val circle = remember { FocusRequester() }
     val first = remember { FocusRequester() }
     val scope = rememberCoroutineScope()
@@ -158,11 +157,15 @@ private fun ScoutHeroRate(rating: ScoutRating?, onRate: (ScoutRating?) -> Unit, 
         if (choices) {
             BackHandler(enabled = open) { close() }
             LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
+            // Moving between the choices drops the focus for a moment, so it only counts as left once that has settled.
+            var inside by remember { mutableStateOf(false) }
+            var entered by remember { mutableStateOf(false) }
+            LaunchedEffect(inside) {
+                if (inside) entered = true
+                else if (entered) open = false
+            }
             Row(
-                modifier = Modifier.height(CIRCLE).onFocusChanged {
-                    if (entered && !it.hasFocus) open = false
-                    entered = it.hasFocus
-                },
+                modifier = Modifier.height(CIRCLE).onFocusChanged { inside = it.hasFocus },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {

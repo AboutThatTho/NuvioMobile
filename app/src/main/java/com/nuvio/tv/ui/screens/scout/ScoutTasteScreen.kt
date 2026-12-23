@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.scout
 
+import androidx.compose.foundation.layout.heightIn
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.rememberTextMeasurer
@@ -260,21 +261,24 @@ internal fun ScoutTasteBottom(
             }
         }
         val faces = (height - FACE_NAME_ROOM).coerceAtLeast(FACE_SMALLEST)
-        when (row) {
-            SCOUT_ROW_DIRECTORS -> ScoutFaceRow(state.summary.directors, faces, slot, focus, onOpenPerson)
-            SCOUT_ROW_ACTORS -> ScoutFaceRow(state.summary.actors, faces, slot, focus, onOpenPerson)
-            SCOUT_ROW_LEARN -> state.nudge?.let { pick ->
-                Box(Modifier.padding(horizontal = ScoutFocusRoom).padding(top = NuvioTheme.spacing.xs)) {
-                    ScoutLearn(pick, height, onRate = { viewModel.rate(pick, it) }, onSkip = { viewModel.skip(pick) }, focus = null)
+        // One height for all four, so the words above stay where they are as the row under them changes.
+        Box(Modifier.heightIn(min = height + NuvioTheme.spacing.sm)) {
+            when (row) {
+                SCOUT_ROW_DIRECTORS -> ScoutFaceRow(state.summary.directors, faces, slot, focus, onOpenPerson)
+                SCOUT_ROW_ACTORS -> ScoutFaceRow(state.summary.actors, faces, slot, focus, onOpenPerson)
+                SCOUT_ROW_LEARN -> state.nudge?.let { pick ->
+                    Box(Modifier.padding(horizontal = ScoutFocusRoom).padding(top = NuvioTheme.spacing.xs)) {
+                        ScoutLearn(pick, height, onRate = { viewModel.rate(pick, it) }, onSkip = { viewModel.skip(pick) }, focus = null)
+                    }
                 }
-            }
-            else -> LazyRow(
-                modifier = Modifier.scoutRowBounds(),
-                contentPadding = PaddingValues(horizontal = ScoutFocusRoom, vertical = NuvioTheme.spacing.xs),
-                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
-            ) {
-                items(state.shaping, key = { it.id }) { title ->
-                    ScoutPosterTile(title, slot, onClick = { onOpenTitle(title.id, title.type) }, modifier = focus("taste_title_${title.id}"))
+                else -> LazyRow(
+                    modifier = Modifier.scoutRowBounds(),
+                    contentPadding = PaddingValues(horizontal = ScoutFocusRoom, vertical = NuvioTheme.spacing.xs),
+                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+                ) {
+                    items(state.shaping, key = { it.id }) { title ->
+                        ScoutPosterTile(title, slot, onClick = { onOpenTitle(title.id, title.type) }, modifier = focus("taste_title_${title.id}"))
+                    }
                 }
             }
         }
