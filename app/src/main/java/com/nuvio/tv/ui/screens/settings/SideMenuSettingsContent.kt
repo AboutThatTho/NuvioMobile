@@ -70,6 +70,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     val s by prefs.settings.collectAsStateWithLifecycle(initialValue = LiveTvSettings())
     val sportsSettings by sports.settings.collectAsStateWithLifecycle()
     val follows by calendar.follows.collectAsStateWithLifecycle()
+    val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val discover by layout.discoverLocation.collectAsStateWithLifecycle(initialValue = DiscoverLocation.IN_SEARCH)
     val onDemandHas by onDemand.hasContent.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -202,7 +203,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) item(key = "same") {
+            if (phone) item(key = "same") {
                 com.nuvio.tv.mobile.SameMenuCard(s, sportsSettings.showInSidebar, discover, pinnedPages.pinned)
             }
             item(key = "start") {
