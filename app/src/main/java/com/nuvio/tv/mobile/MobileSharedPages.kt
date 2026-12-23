@@ -14,7 +14,7 @@ internal data class AppPagesSetup(
     val navController: NavHostController,
     val startDestination: String,
     val hideBuiltInHeaders: Boolean,
-    val discoverIsRoot: Boolean
+    val discoverInMenu: Boolean
 )
 
 /**
@@ -30,11 +30,11 @@ internal fun rememberPhonePages(): (@Composable (AppPagesSetup) -> Unit)? {
 
 /** The pages, for whichever layout is showing. */
 @Composable
-internal fun AppPages(navController: NavHostController, startDestination: String, hideBuiltInHeaders: Boolean, discoverIsRoot: Boolean = false) {
-    val setup = AppPagesSetup(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
+internal fun AppPages(navController: NavHostController, startDestination: String, hideBuiltInHeaders: Boolean, discoverInMenu: Boolean) {
+    val setup = AppPagesSetup(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
     LocalPhonePages.current?.invoke(setup) ?: Pages(setup)
 }
 
 @Composable
 private fun Pages(setup: AppPagesSetup) =
-    NuvioNavHost(setup.navController, setup.startDestination, setup.hideBuiltInHeaders, setup.discoverIsRoot)
+    NuvioNavHost(setup.navController, setup.startDestination, setup.hideBuiltInHeaders, setup.discoverInMenu)

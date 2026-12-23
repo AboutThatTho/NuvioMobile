@@ -1257,7 +1257,7 @@ open class MainActivity : ComponentActivity() {
                     // so the menus' wiring is unchanged; nothing opens a sub-list any more.)
                     var liveTvGroupOpen by remember { mutableStateOf(false) }
                     var sidebarOpenNow by remember { mutableStateOf(false) }
-                    val rootRoutes = remember(discoverLocation, liveTvInSidebar, onDemandInSidebar, recordingsFromGuide) {
+                    val rootRoutes = remember(liveTvInSidebar, onDemandInSidebar, recordingsFromGuide) {
                         buildSet {
                             add(Screen.Home.route)
                             if (!recordingsFromGuide) add(Screen.Recordings.route)
@@ -1275,9 +1275,7 @@ open class MainActivity : ComponentActivity() {
                             add(Screen.Library.route)
                             add(Screen.Apps.route)
                             add(Screen.Settings.route)
-                            if (discoverLocation == DiscoverLocation.IN_SIDEBAR) {
-                                add(Screen.Discover.route)
-                            }
+                            addAll(DISCOVER_PAGES) // Keeps the side menu, also when Discover is opened from Search or Home
                         }
                     }
 
@@ -1363,8 +1361,10 @@ open class MainActivity : ComponentActivity() {
                             )
                         }
                     }
-                    // Recordings belongs to Live TV in the menu.
-                    val menuRoute = if (currentRoute == Screen.Recordings.route && (recordingsFromGuide || !recordingsInSidebar)) Screen.LiveTv.route else currentRoute
+                    // Recordings belongs to Live TV in the menu, and Discover to Search while it has no entry of its own.
+                    val menuRoute = if (currentRoute == Screen.Recordings.route && (recordingsFromGuide || !recordingsInSidebar)) Screen.LiveTv.route
+                    else if (currentRoute !in DISCOVER_PAGES) currentRoute
+                    else if (discoverLocation == DiscoverLocation.IN_SIDEBAR) Screen.Discover.route else Screen.Search.route
                     val selectedDrawerRoute = drawerItems.firstOrNull { item ->
                         menuRoute == item.route || menuRoute?.startsWith("${item.route}/") == true
                     }?.route

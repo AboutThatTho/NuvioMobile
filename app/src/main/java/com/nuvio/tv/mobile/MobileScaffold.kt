@@ -154,7 +154,7 @@ fun MobileScaffold(
                     navController = navController,
                     startDestination = startDestination,
                     hideBuiltInHeaders = hideBuiltInHeaders,
-                    discoverIsRoot = com.nuvio.tv.ui.navigation.Screen.Discover.route in rootRoutes,
+                    discoverInMenu = drawerItems.any { it.route == com.nuvio.tv.ui.navigation.Screen.Discover.route },
                 )
             }
             // A title's page is drawn behind the clock and scrolls under it: a dark fade keeps the two apart.

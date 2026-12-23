@@ -49,7 +49,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LocaleCache.kt`: LocaleCache
 - `MainSidebarLegacy.kt`: LegacySidebarScaffold(), classicSidebarRoom()
 - `MainSidebarModern.kt`: ModernSidebarScaffold()
-- `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), isBlockedContentKey(), DrawerItemIcon()
+- `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), DISCOVER_PAGES, isBlockedContentKey(), DrawerItemIcon()
 - `ModernSidebarOpenScroll.kt`: ModernSidebarOpenScroll()
 - `NuTubeLabel.kt`: NUTUBE_LABEL, sidebarLabelText(), sidebarLabelInline()
 - `StartupSplashOverlay.kt`: StartupSplashOverlay()
@@ -598,7 +598,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/navigation
 
-- `DiscoverNavGraph.kt`: discoverPages(), DiscoverMenuPage(), DiscoverAskOverlay(), openHomeFolder(), backToMix(), endToMix()
+- `DiscoverNavGraph.kt`: discoverPages(), DiscoverMenuPage(), DiscoverMixesPage(), DiscoverAskOverlay(), openHomeFolder(), backToMix(), endToMix()
 - `NuTubePlayerTransition.kt`: NuTubePlayerTransition
 - `NuvioNavDetailRoute.kt`: detailDestination()
 - `NuvioNavDownloads.kt`: playDownload(), RecordingsRoute()
@@ -655,6 +655,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverCountryPage.kt`: DiscoverCountryState, DiscoverCountryViewModel, discoverCountryName(), discoverCountryRowName(), discoverCountryWhy(), DiscoverCountryTabs(), discoverCountryTabKey(), DiscoverCountryTiles(), DiscoverCountryFirstFocus()
 - `DiscoverDropDown.kt`: DiscoverDropDownTallest, DiscoverDropDown()
 - `DiscoverHero.kt`: LOGO_TALL, LOGO_SMALL, DiscoverHeroBlock(), DiscoverHeroActions(), DiscoverCircleIcon(), DiscoverHeroKind(), DISCOVER_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +3
+- `DiscoverKindPicker.kt`: DiscoverKindPicker()
 - `DiscoverMixNavViewModel.kt`: DiscoverMixNavViewModel
 - `DiscoverMixOwnScreen.kt`: DiscoverMixOwnState, DiscoverMixOwnViewModel, discoverFamilyRecipe(), DiscoverMixOwnScreen()
 - `DiscoverMixScreen.kt`: DiscoverMixScreen()

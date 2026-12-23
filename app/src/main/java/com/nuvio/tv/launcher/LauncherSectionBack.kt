@@ -17,7 +17,8 @@ private val MENU_ON_BACK = setOf(
 /**
  * Back on Search, Library, Discover and Apps opens the side menu, as it already does on Live TV, On Demand, Sports,
  * nuTube and Music. The page's own Back steps (Search moving back to its field, say) still come first. Search
- * opened from the guide or On Demand keeps going back there. Called by Nuvio One's root page wrapper for menu pages.
+ * opened from the guide or On Demand keeps going back there, and Discover opened from another page while it is off the
+ * menu goes back to that (DiscoverNavGraph). Called by Nuvio One's root page wrapper for menu pages.
  */
 @Composable
 fun LauncherSectionBack(route: String) {

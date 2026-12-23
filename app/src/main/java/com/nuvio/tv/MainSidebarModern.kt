@@ -461,7 +461,8 @@ internal fun ModernSidebarScaffold(
                 com.nuvio.tv.mobile.AppPages( // NuvioNavHost, kept when a phone turns
                     navController = navController,
                     startDestination = startDestination,
-                    hideBuiltInHeaders = hideBuiltInHeaders
+                    hideBuiltInHeaders = hideBuiltInHeaders,
+                    discoverInMenu = drawerItems.any { it.route == Screen.Discover.route }
                 )
             }
         }

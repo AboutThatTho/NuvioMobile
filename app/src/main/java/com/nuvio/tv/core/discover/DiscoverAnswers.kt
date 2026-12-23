@@ -9,7 +9,7 @@ import java.util.Locale
 enum class DiscoverSide { MOVIE, SERIES }
 
 enum class DiscoverWatch(val code: String, @StringRes val labelRes: Int, @StringRes val titleRes: Int) {
-    ANYTHING("a", R.string.discover_watch_anything, R.string.discover_watch_anything),
+    ANYTHING("a", R.string.library_type_all, R.string.library_type_all),
     MOVIE("m", R.string.discover_title_movies, R.string.discover_title_movies),
     SERIES("s", R.string.discover_watch_series, R.string.discover_title_series),
     ANIME("n", R.string.discover_watch_anime, R.string.discover_watch_anime),

@@ -365,7 +365,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 16 in 11 files.
+`NuvioTab`, `NuvioTabSurface`. 17 in 12 files.
 
 - `livetv/calendar/`
   - `CalendarParts.kt` ×3
@@ -378,6 +378,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/components/`
   - `NuvioTabs.kt` ×2
 - `ui/screens/discover/`
+  - `DiscoverKindPicker.kt`
   - `DiscoverPageParts.kt` ×2
 - `ui/screens/player/`
   - `SubtitleSlots.kt` ×2
