@@ -294,13 +294,13 @@ internal fun MuiMyNowPlaying(
             }
             Spacer(if (upright) Modifier.height(4.dp) else Modifier.weight(1f))
             Row(Modifier.mobileRowScroll(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                MuiPill(stringResource(R.string.msp_full_screen), selected = true, height = 36.dp, vector = Icons.Filled.Fullscreen, onClick = onFullScreen)
+                MuiPill(stringResource(R.string.msp_full_screen), selected = true, small = true, vector = Icons.Filled.Fullscreen, onClick = onFullScreen)
                 if (ev != null) {
                     val opener = remember { FocusRequester() }
-                    MuiPill(stringResource(R.string.msp_game_page), selected = false, height = 36.dp, off = Color(0x73000000),
+                    MuiPill(stringResource(R.string.msp_game_page), selected = false, small = true, off = Color(0x73000000),
                         requester = opener, onClick = { onGamePage(ev, opener) })
                 }
-                MuiPill(stringResource(R.string.msp_stop), selected = false, height = 36.dp, off = Color(0x73000000), onClick = onStop)
+                MuiPill(stringResource(R.string.msp_stop), selected = false, small = true, off = Color(0x73000000), onClick = onStop)
             }
         }
     }

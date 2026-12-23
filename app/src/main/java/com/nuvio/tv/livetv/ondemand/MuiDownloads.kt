@@ -166,7 +166,7 @@ internal fun MuiDownloadingNow(entry: VodDownload, onCancel: () -> Unit, onMenu:
         MuiText(label, size = 15, color = Mui.Text.copy(alpha = 0.8f), modifier = Modifier.weight(1f))
         if (!com.nuvio.tv.mobile.rememberIsMobileView()) MuiProgress(entry.fraction(), Modifier.width(220.dp))
         MuiText(progress, size = 14, color = Mui.Dim)
-        MuiPill(stringResource(R.string.iptv_od_cancel), selected = false, height = 32.dp, onLong = onMenu, onClick = onCancel)
+        MuiPill(stringResource(R.string.iptv_od_cancel), selected = false, small = true, onLong = onMenu, onClick = onCancel)
     }
 }
 

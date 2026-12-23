@@ -185,8 +185,8 @@ internal fun MuiRecordingNow(
         )
     }
     val buttons: @Composable () -> Unit = {
-        MuiPill(stringResource(R.string.iptv_rec_watch), selected = true, modifier = upMod, requester = watchRequester, height = 32.dp, onLong = onMenu, onClick = onWatch)
-        MuiPill(stringResource(R.string.iptv_rec_stop), selected = false, modifier = upMod, height = 32.dp, onLong = onMenu, onClick = onStop)
+        MuiPill(stringResource(R.string.iptv_rec_watch), selected = true, modifier = upMod, requester = watchRequester, small = true, onLong = onMenu, onClick = onWatch)
+        MuiPill(stringResource(R.string.iptv_rec_stop), selected = false, modifier = upMod, small = true, onLong = onMenu, onClick = onStop)
     }
     val strip = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mui.LiveBg)
     if (upright) Column(strip.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {

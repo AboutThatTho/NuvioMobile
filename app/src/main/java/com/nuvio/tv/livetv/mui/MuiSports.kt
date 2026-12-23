@@ -1304,7 +1304,7 @@ private fun Sections(
             Column(Modifier.landingGroup("leagues")) {
                 Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(end = 48.dp)) {
                     SectionTitle(stringResource(R.string.mui_leagues), Modifier.weight(1f))
-                    MuiPill(stringResource(R.string.mui_all_leagues), false, height = 40.dp, onClick = onSeeAll)
+                    MuiPill(stringResource(R.string.mui_all_leagues), false, small = true, onClick = onSeeAll)
                 }
                 Spacer(Modifier.height(10.dp))
                 MuiRowScroll {

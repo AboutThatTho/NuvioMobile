@@ -1172,7 +1172,7 @@ private fun MuiBrowse(
             MuiTab(stringResource(R.string.iptv_settings_channels), selected = tab == 0, modifier = downToList, requester = tabReq0, onClick = { onTab(0) })
             if (guide) {
                 Spacer(Modifier.width(MuiTopBarGap))
-                MuiRoundButton(Icons.Filled.Search, stringResource(R.string.nav_search), size = MuiTopBarHeight, onClick = onSearch)
+                MuiRoundButton(Icons.Filled.Search, stringResource(R.string.nav_search), onClick = onSearch)
                 Spacer(Modifier.width(MuiTopBarGap))
             } else Spacer(Modifier.weight(1f))
             MuiTopRound(Icons.Filled.Tune, stringResource(R.string.mui_guide_tools), requester = toolsFocus, onClick = onTools)
@@ -1665,10 +1665,10 @@ private fun PreviewInfo(
             val pastDays = playing.catchup?.days?.coerceIn(1, 14)
             if (pastDays != null) {
                 Spacer(Modifier.width(12.dp))
-                MuiPill(stringResource(R.string.mui_past_pill, pastDays), selected = false, vector = Icons.Filled.History, height = 42.dp, off = Mui.Raised, onClick = onPastShows)
+                MuiPill(stringResource(R.string.mui_past_pill, pastDays), selected = false, vector = Icons.Filled.History, small = true, off = Mui.Raised, onClick = onPastShows)
             }
             Spacer(Modifier.width(12.dp))
-            MuiPill(stringResource(R.string.mui_options), selected = false, vector = Icons.Filled.MoreHoriz, height = 42.dp, off = Mui.Raised, onClick = onOptions)
+            MuiPill(stringResource(R.string.mui_options), selected = false, vector = Icons.Filled.MoreHoriz, small = true, off = Mui.Raised, onClick = onOptions)
         }
     }
 }

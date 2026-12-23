@@ -204,7 +204,7 @@ fun LiveTvLoadingHost(navController: NavController) {
                             text = stringResource(R.string.action_retry),
                             selected = false,
                             requester = retryFocus,
-                            height = 36.dp,
+                            small = true,
                             onClick = {
                                 com.nuvio.tv.livetv.record.LiveTvNotice.clear(n)
                                 entry.liveTvRepository().refreshAll()

@@ -396,11 +396,11 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 219 in 96 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 217 in 95 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
-  - `OnDemandHomeScreen.kt` ×3
+  - `OnDemandHomeScreen.kt` ×2
   - `OnDemandSeeAll.kt`
 - `livetv/sports/`
   - `SportsChannelDialogs.kt`
@@ -452,7 +452,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 - `ui/screens/discover/`
   - `DiscoverPageParts.kt`
   - `DiscoverPickerScreen.kt`
-  - `DiscoverScreen.kt`
   - `DiscoverTasteScreen.kt`
 - `ui/screens/discover/ask/`
   - `AskScreen.kt` ×4
@@ -517,12 +516,12 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 102 in 56 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 101 in 56 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
 - `livetv/calendar/`
-  - `MuiCalendar.kt` ×8
+  - `MuiCalendar.kt` ×7
   - `MuiCalendarPhone.kt`
 - `livetv/home/`
   - `LiveTvHomeRow.kt`

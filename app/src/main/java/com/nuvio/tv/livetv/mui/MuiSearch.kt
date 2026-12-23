@@ -227,7 +227,7 @@ private fun Choices(options: List<Pair<String, String>>, picked: String, first: 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         options.forEachIndexed { i, (key, label) ->
             MuiPill(
-                text = label, selected = picked == key, height = 40.dp,
+                text = label, selected = picked == key, small = true,
                 modifier = if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier,
                 onClick = { onPick(key) },
             )

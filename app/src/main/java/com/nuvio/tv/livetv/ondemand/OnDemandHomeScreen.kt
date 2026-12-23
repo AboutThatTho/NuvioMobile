@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.ui.components.skinControlRing
@@ -822,23 +823,8 @@ internal fun FixMatchFor(item: VodItem, viewModel: OnDemandViewModel, onDone: ()
 }
 
 @Composable
-private fun TopButton(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    val colors = NuvioTheme.colors
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(12.dp)
-    Box(
-        modifier = modifier
-            .size(48.dp)
-            .clip(shape)
-            .background(if (focused) colors.FocusBackground else LiveLook.Shade.copy(alpha = 0.45f))
-            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(icon, contentDescription = label, tint = colors.TextPrimary, modifier = Modifier.size(24.dp))
-    }
-}
+private fun TopButton(icon: ImageVector, label: String, modifier: Modifier = Modifier, onClick: () -> Unit) =
+    NuvioRoundButton(icon, label, onClick, modifier)
 
 /** The playlist button at the top of the page and its list, opened just below it. */
 @Composable

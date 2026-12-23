@@ -124,7 +124,7 @@ internal fun MuiProviderTitle(
                             if (isMovie) {
                                 MuiPill(
                                     text = stringResource(R.string.iptv_od_play), selected = true, requester = first,
-                                    vector = Icons.Filled.PlayArrow, height = 46.dp,
+                                    vector = Icons.Filled.PlayArrow,
                                     onClick = {
                                         scope.launch {
                                             val adult = viewModel.isAdult(item)
@@ -133,19 +133,19 @@ internal fun MuiProviderTitle(
                                     },
                                 )
                                 if (canDownload) MuiPill(
-                                    text = stringResource(R.string.iptv_od_download), selected = false, height = 46.dp,
+                                    text = stringResource(R.string.iptv_od_download), selected = false,
                                     onClick = { download(PlaylistDownloadPick(chosen.uid)) },
                                 )
                             }
-                            onFixMatch?.let { fix -> MuiPill(text = stringResource(R.string.iptv_od_fix_match), selected = false, height = 46.dp, onClick = fix) }
-                            onRemoveFromHome?.let { remove -> MuiPill(text = removeLabel, selected = false, height = 46.dp, onClick = remove) }
+                            onFixMatch?.let { fix -> MuiPill(text = stringResource(R.string.iptv_od_fix_match), selected = false, onClick = fix) }
+                            onRemoveFromHome?.let { remove -> MuiPill(text = removeLabel, selected = false, onClick = remove) }
                         }
                         if (isMovie && versions.size > 1) {
                             val v = versions[picked.coerceIn(0, versions.lastIndex)]
                             MuiPill(
                                 text = "$playFrom  ${v.label}" + (if (v.detail.isNotBlank()) " · ${v.detail}" else "") +
                                     "   ·   " + stringResource(R.string.mui_od_copies, versions.size),
-                                selected = false, height = 38.dp,
+                                selected = false, small = true,
                                 onClick = { copiesOpen = true },
                             )
                         }

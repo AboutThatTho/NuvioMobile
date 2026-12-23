@@ -365,9 +365,6 @@ internal val MuiTopBarHeight: Dp
 @Composable
 private fun muiFit(): Float = if (LocalMuiScaled.current) LocalMuiK.current / ModernPrefs.sizeFactor else 1f
 
-/** The redesign's text size that looks as big as Nuvio's [style]. */
-@Composable
-private fun muiTextSize(style: androidx.compose.ui.text.TextStyle): Int = (style.fontSize.value / muiFit()).roundToInt()
 
 internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp = 14.dp): Modifier =
     if (!enabled) this else this.layout { measurable, constraints ->
@@ -902,7 +899,7 @@ internal fun MuiSubTab(
     onClick: () -> Unit,
 ) = MuiPill(
     text, selected, modifier, requester, onFocusChange = onFocusChange, onLong = onLong, onClick = onClick,
-    height = NUVIO_SUB_TAB_HEIGHT / muiFit(), off = off, size = muiTextSize(MaterialTheme.typography.labelMedium),
+    small = true, off = off,
 )
 
 /**
@@ -932,11 +929,11 @@ internal fun MuiPill(
     onFocusChange: (Boolean) -> Unit = {},
     onLong: (() -> Unit)? = null,
     onClick: () -> Unit,
-    height: Dp = 50.dp,
+    /** The second of the app's two sizes: a second row, or a button inside a card. A page can't type its own. */
+    small: Boolean = false,
     off: Color = Mui.Card,
     /** The text and icon colour while the pill is off (not selected). Null: the normal text colour. */
     offFg: Color? = null,
-    size: Int = 17,
 ) {
     if (LocalInNuvioDialog.current) {
         NuvioDialogButton(text, selected, onClick, modifier, requester, onFocusChange, onLong)
@@ -954,7 +951,7 @@ internal fun MuiPill(
     ) { focused ->
         val fg = if (!focused && !selected && offFg != null) offFg else muiButtonText(focused, selected)
         Row(
-            Modifier.height(height).muiButton(focused, selected, off).padding(horizontal = 15.dp),
+            Modifier.height(muiButtonHeight(small)).muiButton(focused, selected, off).padding(horizontal = MuiTabSide),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (vector != null) {
@@ -964,7 +961,7 @@ internal fun MuiPill(
                 MuiText(icon, size = 15, color = fg)
                 Spacer(Modifier.size(10.dp))
             }
-            MuiText(text, size = size, strong = selected, color = fg)
+            MuiButtonText(text, fg, small)
         }
     }
 }
@@ -975,9 +972,10 @@ internal fun MuiRoundButton(
     vector: ImageVector,
     label: String,
     modifier: Modifier = Modifier,
-    size: Dp = 50.dp,
+    small: Boolean = false,
     onClick: () -> Unit,
 ) {
+    val size = muiButtonHeight(small)
     MuiFocusBox(modifier = modifier, shape = CircleShape, scale = MUI_BUTTON_LIFT, ring = false, onClick = onClick) { focused ->
         Box(Modifier.size(size).muiButton(focused, false, Mui.Card), contentAlignment = Alignment.Center) {
             Icon(vector, label, tint = muiButtonText(focused), modifier = Modifier.size(size * 0.42f))
@@ -1300,10 +1298,14 @@ internal fun Modifier.muiEdgeFade(start: androidx.compose.ui.unit.Dp, end: andro
 private val MuiTabSide: Dp
     @Composable get() = NuvioTheme.spacing.lg / muiFit()
 
-/** A main tab's name, in the TV button's own type (NuvioTab). */
+/** How tall a button or tab is on the redesigned pages: the app's two sizes ([NUVIO_TAB_ROUND], [NUVIO_SUB_TAB_HEIGHT]). */
 @Composable
-private fun MuiTabText(text: String, color: Color) {
-    val style = MaterialTheme.typography.labelLarge
+internal fun muiButtonHeight(small: Boolean = false): Dp = if (small) NUVIO_SUB_TAB_HEIGHT / muiFit() else MuiTopBarHeight
+
+/** A button's or tab's name, in the TV button's own type (NuvioTab, NuvioSubTab when [small]). */
+@Composable
+internal fun MuiButtonText(text: String, color: Color, small: Boolean = false) {
+    val style = if (small) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge
     val fit = muiFit()
     Text(text, color = color, maxLines = 1, overflow = TextOverflow.Ellipsis,
         style = style.copy(fontSize = style.fontSize / fit, lineHeight = style.lineHeight / fit, letterSpacing = style.letterSpacing / fit))
@@ -1327,7 +1329,7 @@ internal fun MuiTab(
         Row(
             Modifier.height(MuiTopBarHeight).muiButton(focused, selected, Mui.Card).padding(horizontal = MuiTabSide),
             verticalAlignment = Alignment.CenterVertically,
-        ) { MuiTabText(text, muiButtonText(focused, selected)) }
+        ) { MuiButtonText(text, muiButtonText(focused, selected)) }
     }
 }
 
@@ -1362,7 +1364,7 @@ internal fun MuiTopRound(
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
             ) {
                 Icon(vector, label.takeUnless { named }, tint = fg, modifier = Modifier.size(20.dp))
-                if (named) { Spacer(Modifier.width(8.dp)); MuiTabText(label, fg) }
+                if (named) { Spacer(Modifier.width(8.dp)); MuiButtonText(label, fg) }
             }
             if (!named && badge != null) {
                 Box(
@@ -1387,12 +1389,13 @@ internal fun MuiActionRound(
     modifier: Modifier = Modifier,
     requester: FocusRequester? = null,
     tint: Color? = null,
-    size: Dp = 40.dp,
+    small: Boolean = true,
     /** On (Recording set, Following…): filled with the theme colour, like a selected pill. */
     selected: Boolean = false,
     onLong: (() -> Unit)? = null,
     onClick: () -> Unit,
 ) {
+    val size = muiButtonHeight(small)
     MuiFocusBox(
         modifier, shape = RoundedCornerShape(50), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onLong = onLong, onClick = onClick,
     ) { focused ->
@@ -1403,7 +1406,7 @@ internal fun MuiActionRound(
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
         ) {
             Icon(vector, label.takeUnless { focused }, tint = if (focused) fg else tint ?: fg, modifier = Modifier.size(18.dp))
-            if (focused) { Spacer(Modifier.width(8.dp)); MuiText(label, size = 15, strong = true, color = fg) }
+            if (focused) { Spacer(Modifier.width(8.dp)); MuiButtonText(label, fg, small) }
         }
     }
 }

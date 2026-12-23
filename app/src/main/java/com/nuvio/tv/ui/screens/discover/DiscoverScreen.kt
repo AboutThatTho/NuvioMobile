@@ -2,11 +2,10 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.pageBackground
-import com.nuvio.tv.ui.components.skinControlRing
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -23,9 +21,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Explore
@@ -51,7 +47,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
@@ -64,9 +59,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -791,47 +783,10 @@ internal fun DiscoverChip(
     icon: (@Composable () -> Unit)? = null,
     trailing: (@Composable (focused: Boolean) -> Unit)? = null
 ) {
-    val secondary = NuvioTheme.colors.Secondary
     var focused by remember { mutableStateOf(false) }
-    val press = { if (enabled) onClick() }
-    val chip = modifier
-        .onFocusChanged { focused = it.isFocused }
-        .alpha(if (enabled) 1f else .45f)
-    val shape = RoundedCornerShape(NuvioTheme.radii.full)
-    Button(
-        onClick = press,
-        modifier = chip,
-        shape = ButtonDefaults.shape(shape),
-        scale = ButtonDefaults.scale(focusedScale = 1f),
-        colors = ButtonDefaults.colors(
-            containerColor = when {
-                primary -> secondary
-                on -> NuvioTheme.colors.FocusBackground
-                else -> NuvioTheme.colors.BackgroundCard
-            },
-            focusedContainerColor = NuvioTheme.colors.TextPrimary,
-            contentColor = if (primary) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.Background
-        ),
-        border = ButtonDefaults.border(
-            border = if (on) Border(androidx.compose.foundation.BorderStroke(1.dp, secondary), shape = shape) else Border.None,
-            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs, filled = primary), shape = shape)
-        ),
-        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp)
-    ) {
-        DiscoverChipContent(label, icon, MaterialTheme.typography.labelLarge)
-        trailing?.let {
-            Spacer(Modifier.width(8.dp))
-            it(focused)
-        }
-    }
-}
-
-@Composable
-private fun DiscoverChipContent(label: String, icon: (@Composable () -> Unit)?, style: androidx.compose.ui.text.TextStyle) {
-    if (icon != null) {
-        icon()
-        Spacer(Modifier.width(8.dp))
-    }
-    Text(label, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    NuvioActionButton(
+        label, onClick, modifier.onFocusChanged { focused = it.isFocused }, selected = on, primary = primary, enabled = enabled,
+        lift = false, // a chip that grows counts as being above or below its neighbours
+        leading = icon, trailing = trailing?.let { { it(focused) } }
+    )
 }

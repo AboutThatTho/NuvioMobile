@@ -93,7 +93,7 @@ internal fun MuiMiniPill(
         val fg = if (!enabled && !focused) Mui.Dim else muiButtonText(focused)
         Row(
             Modifier.then(if (center) Modifier.fillMaxWidth() else Modifier)
-                .height(34.dp).muiButton(focused, selected && !subtle, off).padding(horizontal = 16.dp),
+                .height(muiButtonHeight(small = true)).muiButton(focused, selected && !subtle, off).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = if (center) Arrangement.Center else Arrangement.Start,
         ) {
@@ -101,7 +101,7 @@ internal fun MuiMiniPill(
                 Icon(icon, null, tint = fg, modifier = Modifier.size(15.dp))
                 Spacer(Modifier.width(7.dp))
             }
-            MuiText(text, size = 14, strong = selected, color = fg)
+            MuiButtonText(text, fg, small = true)
         }
     }
 }
@@ -111,7 +111,7 @@ internal fun MuiMiniPill(
 internal fun MuiLayoutPill(label: String, modifier: Modifier = Modifier, icon: @Composable () -> Unit, onClick: () -> Unit) {
     MuiFocusBox(modifier = modifier, shape = RoundedCornerShape(50), scale = 1f, onClick = onClick) { _ ->
         Row(
-            Modifier.height(34.dp).muiButton(focused = false, selected = false, off = Mui.Card).padding(horizontal = 14.dp),
+            Modifier.height(muiButtonHeight(small = true)).muiButton(focused = false, selected = false, off = Mui.Card).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             icon()

@@ -95,7 +95,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -197,13 +196,12 @@ private fun GameAction(
     text: String,
     selected: Boolean,
     off: Color = Mui.Raised,
-    height: Dp = 46.dp,
     vector: ImageVector,
     tint: Color? = null,
     requester: FocusRequester? = null,
     onClick: () -> Unit,
 ) {
-    MuiActionRound(vector, text, requester = requester, tint = tint, size = height, selected = selected, onClick = onClick)
+    MuiActionRound(vector, text, requester = requester, tint = tint, small = false, selected = selected, onClick = onClick)
 }
 
 /** Board 1: the sheet takes 780 of 1280 px. */
@@ -460,14 +458,14 @@ internal fun MuiGamePage(
                     LazyRow(Modifier.muiGlowRoom().muiRememberFocus(), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = muiGlowPadding(top = 4.dp, bottom = 4.dp)) {
                         if (ev.state == GameState.PRE && ev.hasTime) {
                             item {
-                                GameAction(if (reminded) stringResource(R.string.mui7_reminder_on) else stringResource(R.string.mui7_reminder_set), reminded, off = Mui.Raised, height = 46.dp,
+                                GameAction(if (reminded) stringResource(R.string.mui7_reminder_on) else stringResource(R.string.mui7_reminder_set), reminded, off = Mui.Raised,
                                     vector = if (reminded) Icons.Filled.NotificationsActive else Icons.Filled.NotificationsNone,
                                     requester = if (!rowsFirst) entry else null,
                                     onClick = { vm.repo.toggleReminder(ev) })
                             }
                             if (reminded) item {
                                 val auto = follows.reminders.firstOrNull { it.eventId == ev.id }?.autoSwitch ?: settings.autoSwitch
-                                GameAction(if (auto) stringResource(R.string.msp_auto_switch_on) else stringResource(R.string.msp_auto_switch), auto, off = Mui.Raised, height = 46.dp,
+                                GameAction(if (auto) stringResource(R.string.msp_auto_switch_on) else stringResource(R.string.msp_auto_switch), auto, off = Mui.Raised,
                                     vector = Icons.Filled.FastForward, onClick = {
                                         vm.repo.setAutoSwitch(ev, !auto)
                                         LiveTvNotice.show(ctx.getString(if (auto) R.string.iptv_sports_will_ask_before_switching else R.string.iptv_sports_will_switch_before_start))
@@ -475,7 +473,7 @@ internal fun MuiGamePage(
                             }
                         }
                         if (ev.hasTime && !finished && ownChannels.isNotEmpty()) item {
-                            GameAction(if (rec) stringResource(R.string.msp_recording_set) else stringResource(R.string.mui_record), rec, off = Mui.Raised, height = 46.dp,
+                            GameAction(if (rec) stringResource(R.string.msp_recording_set) else stringResource(R.string.mui_record), rec, off = Mui.Raised,
                                 vector = Icons.Filled.FiberManualRecord, tint = Mui.Live,
                                 requester = if (!rowsFirst && ev.state != GameState.PRE) entry else null,
                                 onClick = {
@@ -484,12 +482,12 @@ internal fun MuiGamePage(
                         }
                         val fromStart = matches.firstOrNull { it.catchup }
                         if (fromStart != null && ev.state == GameState.LIVE) item {
-                            GameAction(stringResource(R.string.mui_from_the_start), false, off = Mui.Raised, height = 46.dp, vector = Icons.Filled.Replay, onClick = {
+                            GameAction(stringResource(R.string.mui_from_the_start), false, off = Mui.Raised, vector = Icons.Filled.Replay, onClick = {
                                 if (vm.watchFromStart(ev, fromStart)) { SportsLaunch.openedFromSports(ev.id); onWatch(fromStart) }
                             })
                         }
                         if (!finished && two && !hideScores && !vm.repo.alertsFromFollows(ev, follows)) item {
-                            GameAction(if (alertsOn) stringResource(R.string.msp_score_alerts_on) else stringResource(R.string.msp_score_alerts), alertsOn, off = Mui.Raised, height = 46.dp,
+                            GameAction(if (alertsOn) stringResource(R.string.msp_score_alerts_on) else stringResource(R.string.msp_score_alerts), alertsOn, off = Mui.Raised,
                                 vector = Icons.Filled.Campaign, onClick = {
                                     vm.repo.toggleGameAlerts(ev)
                                     LiveTvNotice.show(ctx.getString(if (alertsOn) R.string.iptv_sports_score_alerts_off else R.string.iptv_sports_score_alerts_notice))
@@ -497,7 +495,7 @@ internal fun MuiGamePage(
                         }
                         if (ev.state == GameState.LIVE && two && showScore && settings.pinnedScores) item {
                             val pinned = ev.id in pins
-                            GameAction(if (pinned) stringResource(R.string.msp_pinned) else stringResource(R.string.mpb_pin), pinned, off = Mui.Raised, height = 46.dp,
+                            GameAction(if (pinned) stringResource(R.string.msp_pinned) else stringResource(R.string.mpb_pin), pinned, off = Mui.Raised,
                                 vector = Icons.Filled.PushPin, onClick = {
                                     val on = SportsLive.togglePin(ev.id)
                                     LiveTvNotice.show(ctx.getString(if (on) R.string.iptv_sports_score_pinned_notice else R.string.iptv_sports_score_unpinned))
@@ -507,17 +505,17 @@ internal fun MuiGamePage(
                             item(key = "follow:${sd.team.id}") {
                                 val on = follows.followedTeam(sd.team) != null
                                 GameAction(if (on) stringResource(R.string.msp_following_team, sd.team.name) else stringResource(R.string.msp_follow_team, sd.team.name), on,
-                                    off = Mui.Raised, height = 46.dp, vector = if (on) Icons.Filled.Star else Icons.Filled.StarBorder,
+                                    off = Mui.Raised, vector = if (on) Icons.Filled.Star else Icons.Filled.StarBorder,
                                     requester = if (!rowsFirst && finished && sd == sides[0]) entry else null,
                                     onClick = { vm.repo.toggleTeam(sd.team) })
                             }
                         }
                         // As on the classic page: a game the scores call finished may still be on (overtime, the broadcast running on).
                         if (finished) item {
-                            GameAction(stringResource(R.string.iptv_sports_watch_live_channel), false, off = Mui.Raised, height = 46.dp, vector = Icons.Filled.LiveTv, onClick = { liveOpen = true })
+                            GameAction(stringResource(R.string.iptv_sports_watch_live_channel), false, off = Mui.Raised, vector = Icons.Filled.LiveTv, onClick = { liveOpen = true })
                         }
                         if (!finished) item {
-                            GameAction(stringResource(R.string.iptv_sports_fix_channel), false, off = Mui.Raised, height = 46.dp, vector = Icons.Filled.Build, onClick = { fixOpen = true })
+                            GameAction(stringResource(R.string.iptv_sports_fix_channel), false, off = Mui.Raised, vector = Icons.Filled.Build, onClick = { fixOpen = true })
                         }
                     }
                     if (reminded && ev.state == GameState.PRE) ReminderLine(ev, settings.remindMinutes, use24h)
@@ -534,7 +532,7 @@ internal fun MuiGamePage(
                     ) {
                         tabs.forEachIndexed { _, (key, label) ->
                             item(key = key) {
-                                MuiPill(label, tabKey == key, height = 42.dp, off = Color.Transparent, vector = gameTabIcon(key),
+                                MuiPill(label, tabKey == key, small = true, off = Color.Transparent, vector = gameTabIcon(key),
                                     requester = if (key == tabKey) firstTab else null,
                                     onFocusChange = { if (it) tab = key },
                                     onClick = { tab = key })
@@ -906,7 +904,7 @@ internal fun GameChannelHeader(title: String, onSort: () -> Unit) {
     // The button sits at the far right. Give it the whole row as a vertical focus target.
     Row(Modifier.focusGroup(), verticalAlignment = Alignment.CenterVertically) {
         SectionHead(title, Modifier.weight(1f))
-        MuiPill(stringResource(R.string.msp_sort_recheck), false, height = 38.dp, off = Mui.Raised, vector = Icons.Filled.SwapVert, onClick = onSort)
+        MuiPill(stringResource(R.string.msp_sort_recheck), false, small = true, off = Mui.Raised, vector = Icons.Filled.SwapVert, onClick = onSort)
     }
 }
 
@@ -983,7 +981,7 @@ private fun LazyListScope.channelsTab(
     if (regionChoice.isNotBlank() && !noneInRegion && elsewhere > 0) item(key = "ch:regions") {
         val name = ChannelRegions.shortNameRes(regionChoice)?.let { stringResource(it) } ?: ChannelRegions.shortName(regionChoice)
         MuiPill(if (otherRegions) stringResource(R.string.iptv_sports_only_region_channels, name) else stringResource(R.string.iptv_sports_more_other_regions, elsewhere).trim(),
-            false, height = 40.dp, off = Mui.Raised, onClick = onOtherRegions)
+            false, small = true, off = Mui.Raised, onClick = onOtherRegions)
     }
 }
 
@@ -1120,7 +1118,7 @@ private fun LazyListScope.replaysTab(
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             MuiText(stringResource(R.string.msp_no_replays), size = 15, color = Color(0xFFD6DBE4), maxLines = 3)
-            MuiPill(stringResource(R.string.msp_get_nuvio_sports), false, height = 40.dp, off = Mui.Card, requester = if (none) entry else null, onClick = onOpenAddons)
+            MuiPill(stringResource(R.string.msp_get_nuvio_sports), false, small = true, off = Mui.Card, requester = if (none) entry else null, onClick = onOpenAddons)
         }
     }
 }
@@ -1238,7 +1236,7 @@ private fun LazyListScope.overviewTab(
     }
     if (!hideScores && x != null && x.lineups.isNotEmpty()) item(key = "ov:lineups") {
         Column {
-            MuiPill(stringResource(R.string.iptv_sports_tab_lineups), lineupsOpen, height = 40.dp, off = Mui.Raised, onClick = onLineups)
+            MuiPill(stringResource(R.string.iptv_sports_tab_lineups), lineupsOpen, small = true, off = Mui.Raised, onClick = onLineups)
             if (lineupsOpen) {
                 Spacer(Modifier.height(10.dp))
                 ReadBlock {
@@ -1441,7 +1439,7 @@ private fun LazyListScope.tableTab(st: Standings?, cut: TableCut?, x: GameExtras
                 }
             }
             if (!full && (from > 0 || to < g.rows.size)) item(key = "tb:more:${g.name}") {
-                MuiPill(stringResource(R.string.msp_full_table), false, height = 40.dp, off = Mui.Raised, onClick = onFull)
+                MuiPill(stringResource(R.string.msp_full_table), false, small = true, off = Mui.Raised, onClick = onFull)
             }
         }
         item(key = "tb:hint") { MuiText(if (full) stringResource(R.string.msp_table_shaded) else if (com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.msp_table_hint) else stringResource(R.string.msp_table_shaded), size = 14, color = Mui.Dim) }

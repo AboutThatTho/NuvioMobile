@@ -213,7 +213,7 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
             if (custom) {
                 Row(Modifier.padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     WEEK.forEach { d ->
-                        MuiPill(shortDays[d].take(3), selected = d in customDays, height = 40.dp, onClick = {
+                        MuiPill(shortDays[d].take(3), selected = d in customDays, small = true, onClick = {
                             customDays = if (d in customDays) customDays - d else customDays + d; problem = null
                         })
                     }

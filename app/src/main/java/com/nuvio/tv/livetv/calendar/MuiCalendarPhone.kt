@@ -165,7 +165,7 @@ private fun dayGroup(day: LocalDate, byDay: Map<LocalDate, List<CalendarEntry>>,
 private fun Turner(title: String, home: String?, onBack: () -> Unit, onNext: () -> Unit, onHome: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         MuiText(title, Modifier.weight(1f).padding(start = 2.dp), size = 17, strong = true)
-        if (home != null) MuiPill(home, selected = false, height = 34.dp, onClick = onHome)
+        if (home != null) MuiPill(home, selected = false, small = true, onClick = onHome)
         MuiNavButton(Icons.Default.ChevronLeft, label = stringResource(R.string.music_p2_previous), onClick = onBack)
         MuiNavButton(Icons.Default.ChevronRight, label = stringResource(R.string.music_p2_next), onClick = onNext)
     }

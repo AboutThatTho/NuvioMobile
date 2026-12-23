@@ -142,7 +142,7 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap), verticalAlignment = Alignment.CenterVertically) {
                     if (!upright) pageTabs()
-                    MuiRoundButton(Icons.Filled.Close, stringResource(R.string.action_close), size = MuiTopBarHeight, onClick = onClose)
+                    MuiRoundButton(Icons.Filled.Close, stringResource(R.string.action_close), onClick = onClose)
                 }
             }
             if (upright) Row(Modifier.padding(top = 10.dp).mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) { pageTabs() }
@@ -276,7 +276,7 @@ private fun TeamsPane(vm: SportsViewModel, sport: Sport, leagues: List<League>, 
             MuiText(league.name, size = 22, strong = true, modifier = Modifier.weight(1f))
             MuiPill(
                 if (every) stringResource(R.string.mfo_following_every_game) else stringResource(R.string.mfo_follow_every_game), every,
-                height = 40.dp, vector = if (every) Icons.Filled.Check else Icons.Filled.Add,
+                small = true, vector = if (every) Icons.Filled.Check else Icons.Filled.Add,
                 onClick = {
                     // Followed with the old "every game" (league) switch: turned off there; otherwise the pin.
                     if (league.id in follows.leagues) vm.repo.toggleLeague(league.id)
@@ -496,9 +496,9 @@ private fun LeagueListPane(vm: SportsViewModel, sport: Sport, leagues: List<Leag
                 MuiText(stringResource(R.string.mfo_on_of, on, leagues.size), size = 15, color = Mui.Dim)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                MuiPill(stringResource(R.string.mfo_turn_all_on), false, height = 40.dp,
+                MuiPill(stringResource(R.string.mfo_turn_all_on), false, small = true,
                     onClick = { vm.repo.updateSettings { SportsCatalog.setShown(leagues, true, mine, it) } })
-                MuiPill(stringResource(R.string.mfo_turn_all_off), false, height = 40.dp,
+                MuiPill(stringResource(R.string.mfo_turn_all_off), false, small = true,
                     onClick = { vm.repo.updateSettings { SportsCatalog.setShown(leagues, false, mine, it) } })
             }
         }

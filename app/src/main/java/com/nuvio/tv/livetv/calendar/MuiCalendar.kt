@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.livetv.mui.MuiRoundButton
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.mui.muiScreenBackground
@@ -194,7 +195,7 @@ internal fun MuiCalEmpty(text: String, headline: String? = null, action: String?
         MuiText(text, size = 15, color = Mui.Dim, maxLines = 3, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.widthIn(max = 560.dp))
         if (action != null) {
             Spacer(Modifier.height(6.dp))
-            MuiPill(action, selected = true, height = 38.dp, requester = actionFocus, onClick = onAction)
+            MuiPill(action, selected = true, small = true, requester = actionFocus, onClick = onAction)
         }
     }
 }
@@ -572,12 +573,12 @@ private fun MuiCalBanner(
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                MuiPill(stringResource(R.string.tmdb_details_title), selected = false, height = 34.dp, off = Mui.Raised, onClick = onOpen)
+                MuiPill(stringResource(R.string.tmdb_details_title), selected = false, small = true, off = Mui.Raised, onClick = onOpen)
                 MuiPill(
                     if (st.recording || st.series) stringResource(R.string.iptv_gear_recording)
                     else if (st.reminder) stringResource(R.string.iptv_guide_reminder_set)
                     else stringResource(R.string.mpb_more),
-                    selected = false, height = 34.dp, off = Mui.Raised, onClick = onOptions,
+                    selected = false, small = true, off = Mui.Raised, onClick = onOptions,
                 )
             }
         }
@@ -755,7 +756,7 @@ internal fun MuiWeek(
             MuiText(range, size = 17, strong = true)
             MuiNavButton(Icons.Default.ChevronRight) { start = start.plusWeeks(1) }
             if (start != thisWeek) {
-                MuiPill(stringResource(R.string.iptv_calendar_this_week), selected = false, height = 32.dp, onClick = { runCatching { prevFocus.requestFocus() }; start = thisWeek })
+                MuiPill(stringResource(R.string.iptv_calendar_this_week), selected = false, small = true, onClick = { runCatching { prevFocus.requestFocus() }; start = thisWeek })
             }
         }
         Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -818,13 +819,8 @@ internal fun MuiWeek(
 }
 
 @Composable
-internal fun MuiNavButton(icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier, label: String? = null, onClick: () -> Unit) {
-    MuiFocusBox(modifier, shape = CircleShape, scale = 1f, onClick = onClick) { focused ->
-        Box(Modifier.size(34.dp).skinCard(CircleShape, if (focused) Mui.Focus else Mui.Raised), contentAlignment = Alignment.Center) {
-            Icon(icon, label, tint = Mui.Text, modifier = Modifier.size(18.dp))
-        }
-    }
-}
+internal fun MuiNavButton(icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier, label: String? = null, onClick: () -> Unit) =
+    MuiRoundButton(icon, label.orEmpty(), modifier, small = true, onClick = onClick)
 
 // -------------------------------------------------------------------- month
 
@@ -875,7 +871,7 @@ internal fun MuiMonth(
                 MuiText(shown.format(DateTimeFormatter.ofPattern("MMMM yyyy", locale)), size = 17, strong = true)
                 MuiNavButton(Icons.Default.ChevronRight) { shown = shown.plusMonths(1) }
                 if (shown != YearMonth.now()) {
-                    MuiPill(stringResource(R.string.calendar_today), selected = false, height = 32.dp, onClick = { runCatching { prevFocus.requestFocus() }; shown = YearMonth.now() })
+                    MuiPill(stringResource(R.string.calendar_today), selected = false, small = true, onClick = { runCatching { prevFocus.requestFocus() }; shown = YearMonth.now() })
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
