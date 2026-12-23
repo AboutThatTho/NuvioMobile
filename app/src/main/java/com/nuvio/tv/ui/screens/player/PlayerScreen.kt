@@ -673,6 +673,7 @@ fun PlayerScreen(
                 if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true // OneTube
                 // Pause and More/Back update the controller before Compose can
                 // attach the buttons. An outgoing seek bar must not see this press.
+                if (controlFocus.ownsConfirm(keyEvent.nativeKeyEvent)) return@onPreviewKeyEvent true
                 val arrow = keyEvent.nativeKeyEvent
                 if (arrow.keyCode == KeyEvent.KEYCODE_DPAD_LEFT || arrow.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT) {
                     if (arrow.action == KeyEvent.ACTION_UP && controlFocus.releaseArrow(arrow.keyCode)) {
@@ -923,6 +924,7 @@ fun PlayerScreen(
                             KeyEvent.KEYCODE_NUMPAD_ENTER,
                             KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE -> {
                                 // Resume directly from pause overlay in one click.
+                                controlFocus.beginConfirm(keyEvent.nativeKeyEvent.keyCode)
                                 viewModel.onEvent(PlayerEvent.OnSetPlaybackPaused(paused = false))
                             }
                             KeyEvent.KEYCODE_MEDIA_PLAY -> viewModel.setRemotePaused(false)
@@ -937,6 +939,7 @@ fun PlayerScreen(
                     when (keyEvent.nativeKeyEvent.keyCode) {
                         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
                             if (!uiState.showControls) {
+                                controlFocus.beginConfirm(keyEvent.nativeKeyEvent.keyCode)
                                 viewModel.onEvent(PlayerEvent.OnPlayPause)
                                 true
                             } else {

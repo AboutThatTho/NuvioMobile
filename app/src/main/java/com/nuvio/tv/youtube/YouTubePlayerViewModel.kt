@@ -397,6 +397,7 @@ class YouTubePlayerViewModel @Inject constructor(
                     _state.update { s ->
                         s.copy(
                             comments = s.comments.map { if (it.replyKey == key) it.withLikeFlipped() else it },
+                            replies = s.replies.map { if (it.replyKey == key) it.withLikeFlipped() else it },
                             message = if (comment.liked) text(R.string.onetube_like_removed) else text(R.string.onetube_liked)
                         )
                     }

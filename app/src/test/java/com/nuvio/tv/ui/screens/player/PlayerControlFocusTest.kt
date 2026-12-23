@@ -1,9 +1,37 @@
 package com.nuvio.tv.ui.screens.player
 
+import android.view.KeyEvent
+import io.mockk.every
+import io.mockk.mockk
 import org.junit.Assert.*
 import org.junit.Test
 
 class PlayerControlFocusTest {
+    private fun ok(action: Int, repeat: Int = 0) = mockk<KeyEvent> {
+        every { keyCode } returns KeyEvent.KEYCODE_DPAD_CENTER
+        every { this@mockk.action } returns action
+        every { repeatCount } returns repeat
+    }
+
+    @Test fun okThatResumedWithHiddenControlsNeverReachesPlay() {
+        val focus = PlayerControlFocus()
+        assertFalse(focus.ownsConfirm(ok(KeyEvent.ACTION_DOWN)))
+        focus.beginConfirm(KeyEvent.KEYCODE_DPAD_CENTER)
+        focus.reset() // The controls coming up doesn't hand the press over.
+        assertTrue(focus.ownsConfirm(ok(KeyEvent.ACTION_DOWN, repeat = 1)))
+        assertTrue(focus.ownsConfirm(ok(KeyEvent.ACTION_UP)))
+        // The next press is Play's own.
+        assertFalse(focus.ownsConfirm(ok(KeyEvent.ACTION_DOWN)))
+        assertFalse(focus.ownsConfirm(ok(KeyEvent.ACTION_UP)))
+    }
+
+    @Test fun aLostReleaseCannotSwallowTheNextOk() {
+        val focus = PlayerControlFocus()
+        focus.beginConfirm(KeyEvent.KEYCODE_DPAD_CENTER)
+        assertFalse(focus.ownsConfirm(ok(KeyEvent.ACTION_DOWN)))
+        assertFalse(focus.ownsConfirm(ok(KeyEvent.ACTION_UP)))
+    }
+
     @Test fun menuBackOwnsOneReleaseAndDoesNotLeakToTheNextPanel() {
         val pending = PlayerControlFocus()
         pending.beginMenuBack(4)

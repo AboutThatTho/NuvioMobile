@@ -24,6 +24,7 @@ changed youtubeapi com/liskovsoft/youtubeapi/app/potokennp2/misc/JavaScriptUtil.
 changed youtubeapi com/liskovsoft/youtubeapi/auth/V2/AuthService.java ac136e4d210dd066f273a4a032e3d8c998c60e61
 changed youtubeapi com/liskovsoft/youtubeapi/browse/v2/BrowseApiHelper.kt 496b3aede17957e043c9af75b883f9042a567cd8
 changed youtubeapi com/liskovsoft/youtubeapi/browse/v2/BrowseService2.kt 815d69f3b83586ff528d92ace7a2f15902c3e751
+changed youtubeapi com/liskovsoft/youtubeapi/comments/CommentsServiceInt.kt 9e15f54040070323204d0f881ef5b4d32f0b7d29
 changed youtubeapi com/liskovsoft/youtubeapi/comments/gen/CommentsResult.kt 9bf14015969a048daf6129cd12b9594acd1a9e5f
 changed youtubeapi com/liskovsoft/youtubeapi/comments/impl/CommentGroupImpl.kt fb9a9cc3bf2786a15410596f13e1459dc673dc1b
 changed youtubeapi com/liskovsoft/youtubeapi/comments/impl/CommentItemImpl.kt 004e44d1b6d1f36b3d6e854c8df882e65a97dd7a

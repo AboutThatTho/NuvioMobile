@@ -74,6 +74,7 @@ import com.nuvio.tv.livetv.ui.spokenTap
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.util.spokenHeading
+import kotlinx.coroutines.delay
 
 private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
@@ -330,7 +331,7 @@ fun BoxScope.YouTubePlayerPanel(
                     }
                     state.replies.forEachIndexed { i, c ->
                         val place = if (i == state.replies.lastIndex) CommentRow.Place.LAST_REPLY else CommentRow.Place.REPLY
-                        add(PanelEntry(c.text, null, comment = CommentRow(c, place)))
+                        add(PanelEntry(c.text, null, comment = CommentRow(c, place), onLongClick = { viewModel.toggleCommentLike(c) }))
                     }
                 }
             }
@@ -392,7 +393,7 @@ fun BoxScope.YouTubePlayerPanel(
             state.message?.let {
                 Text(it, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.Warning)
             }
-            if (mode == PanelMode.COMMENTS && entries.isNotEmpty()) {
+            if (inComments && entries.isNotEmpty()) {
                 Text(
                     if (state.signedIn) stringResource(com.nuvio.tv.mobile.touchHint(R.string.onetube_hold_ok_like, R.string.onetube_hold_like_touch)) else stringResource(R.string.onetube_sign_in_like_comments),
                     style = MaterialTheme.typography.bodySmall, color = TextMuted
@@ -666,6 +667,9 @@ internal fun formatChapterTime(timeMs: Long): String {
     else "%d:%02d".format(minutes, seconds)
 }
 
+/** How long OK is held on a row before it counts as a hold: a little under Android's own long press. */
+private const val HOLD_OK_MS = 350L
+
 /**
  * A list that handles the remote itself. Up and Down move a highlight and scroll it into view, OK presses
  * the highlighted row, and Left and Right do nothing. Focus never leaves the list, so scrolling a long list
@@ -693,6 +697,16 @@ private fun NavigableList(
     // OK is held down on a row (and whether that already counted as a long press).
     var pressed by remember { mutableStateOf(false) }
     var longFired by remember { mutableStateOf(false) }
+    val currentEntries by rememberUpdatedState(entries)
+    // Timed here instead of by the remote's key repeats, which come later and which some remotes never send.
+    LaunchedEffect(pressed) {
+        if (!pressed || onHeader) return@LaunchedEffect
+        delay(HOLD_OK_MS)
+        currentEntries.getOrNull(selected)?.onLongClick?.let { onLong ->
+            longFired = true
+            onLong()
+        }
+    }
 
     // This list keeps the remote for as long as it's showing.
     LaunchedEffect(Unit) { runCatching { focus.requestFocus() } }
@@ -734,11 +748,6 @@ private fun NavigableList(
                         if (e.nativeKeyEvent.repeatCount == 0) {
                             pressed = true
                             longFired = false
-                        } else if (pressed && !longFired && !onHeader) {
-                            entries.getOrNull(selected)?.onLongClick?.let { onLong ->
-                                longFired = true
-                                onLong()
-                            }
                         }
                     } else if (e.type == KeyEventType.KeyUp) {
                         if (pressed && !longFired && !onHeader) entries.getOrNull(selected)?.onClick?.invoke()

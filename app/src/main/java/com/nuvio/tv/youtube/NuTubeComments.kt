@@ -24,9 +24,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
@@ -84,39 +84,49 @@ internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifi
     val reply = row.place == CommentRow.Place.REPLY || row.place == CommentRow.Place.LAST_REPLY
     val replies = c.replyCount?.takeIf { row.place == CommentRow.Place.COMMENT && c.replyKey != null }
     val avatar = if (reply) AVATAR_SMALL else AVATAR
-    val thread = colors.TextSecondary.copy(alpha = 0.45f)
+    // Solid, so a line running on over another row's or its own bend never shows brighter.
+    val thread = colors.TextSecondary.copy(alpha = 0.45f).compositeOver(CommentsBackground)
     val shape = RoundedCornerShape(NuvioTheme.radii.lg)
     Box(
         modifier.fillMaxWidth().drawBehind {
             val x = THREAD_AT.toPx()
             val middle = PADDING.toPx() + avatar.toPx() / 2
+            val underPicture = middle + avatar.toPx() / 2 + PADDING.toPx() / 2
+            // One path per row, so where the line and the bend share their way they're drawn once.
+            val path = Path()
             when (row.place) {
                 CommentRow.Place.COMMENT -> if (replies != null) {
-                    threadTo(thread, x, middle + avatar.toPx() / 2 + PADDING.toPx() / 2, size.height - PADDING.toPx() - REPLIES_LINE.toPx() / 2, (PADDING + AVATAR + GAP).toPx() - PADDING.toPx() / 2)
+                    threadTo(path, x, underPicture, size.height - PADDING.toPx() - REPLIES_LINE.toPx() / 2, (PADDING + AVATAR).toPx())
                 }
-                CommentRow.Place.ABOVE_REPLIES -> threadDown(thread, x, middle + avatar.toPx() / 2 + PADDING.toPx() / 2, size.height)
+                CommentRow.Place.ABOVE_REPLIES -> threadDown(path, x, underPicture, size.height)
                 CommentRow.Place.REPLY, CommentRow.Place.LAST_REPLY -> {
-                    threadTo(thread, x, 0f, middle, (PADDING + AVATAR + GAP).toPx())
-                    if (row.place == CommentRow.Place.REPLY) threadDown(thread, x, 0f, size.height)
+                    threadTo(path, x, 0f, middle, (PADDING + AVATAR + GAP).toPx())
+                    if (row.place == CommentRow.Place.REPLY) threadDown(path, x, 0f, size.height)
                 }
             }
+            drawPath(path, thread, style = Stroke(THREAD_WIDTH.toPx()))
         }
     ) {
         Row(
             Modifier
-                .padding(start = if (reply) AVATAR + GAP else 0.dp)
+                .padding(start = PADDING + if (reply) AVATAR + GAP else 0.dp)
                 .fillMaxWidth()
-                .border(if (selected) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
-                .padding(PADDING)
         ) {
             AsyncImage(
                 model = c.photo,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.size(avatar).clip(CircleShape).background(colors.BackgroundCard)
+                modifier = Modifier.padding(top = PADDING).size(avatar).clip(CircleShape).background(colors.BackgroundCard)
             )
-            Spacer(Modifier.width(GAP))
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+            // The highlight goes round the comment only, clear of the picture and the line that ends at it.
+            Spacer(Modifier.width(GAP - PADDING))
+            Column(
+                Modifier
+                    .weight(1f)
+                    .border(if (selected) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+                    .padding(PADDING),
+                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+            ) {
                 Text(
                     listOfNotNull(c.author.takeIf { it.isNotBlank() }, c.published).joinToString(" • "),
                     style = MaterialTheme.typography.bodySmall, color = colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis
@@ -151,24 +161,19 @@ private fun repliesLabel(count: String): String =
     else pluralStringResource(R.plurals.nutube_comment_replies, count.trim().toIntOrNull() ?: 2, count.trim())
 
 /** The line straight down from [from] to [to]. */
-private fun DrawScope.threadDown(color: Color, x: Float, from: Float, to: Float) {
-    val at = mirrored(x)
-    drawLine(color, Offset(at, from), Offset(at, to), THREAD_WIDTH.toPx())
+private fun DrawScope.threadDown(path: Path, x: Float, from: Float, to: Float) {
+    path.moveTo(mirrored(x), from)
+    path.lineTo(mirrored(x), to)
 }
 
 /** The line down from [from], bending at [y] towards [end]. */
-private fun DrawScope.threadTo(color: Color, x: Float, from: Float, y: Float, end: Float) {
+private fun DrawScope.threadTo(path: Path, x: Float, from: Float, y: Float, end: Float) {
     val curve = CURVE.toPx().coerceAtMost((y - from).coerceAtLeast(0f))
     val side = if (layoutDirection == LayoutDirection.Rtl) -1 else 1
-    drawPath(
-        Path().apply {
-            moveTo(mirrored(x), from)
-            lineTo(mirrored(x), y - curve)
-            quadraticTo(mirrored(x), y, mirrored(x) + side * curve, y)
-            lineTo(mirrored(end), y)
-        },
-        color, style = Stroke(THREAD_WIDTH.toPx())
-    )
+    path.moveTo(mirrored(x), from)
+    path.lineTo(mirrored(x), y - curve)
+    path.quadraticTo(mirrored(x), y, mirrored(x) + side * curve, y)
+    path.lineTo(mirrored(end), y)
 }
 
 private fun DrawScope.mirrored(x: Float) = if (layoutDirection == LayoutDirection.Rtl) size.width - x else x
