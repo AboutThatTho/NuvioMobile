@@ -89,6 +89,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -686,7 +687,7 @@ private fun GameHeader(
         }
     }
     Box(Modifier.fillMaxWidth().height(if (compact) 186.dp else 130.dp).clip(RoundedCornerShape(22.dp)).sportsGradient(c1, c2)) {
-        Row(Modifier.fillMaxSize().padding(horizontal = 32.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxSize().padding(horizontal = if (compact) 18.dp else 32.dp), verticalAlignment = Alignment.CenterVertically) {
             MuiTeamLogo(sides[0].team, if (compact) 64.dp else 80.dp)
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 when (ev.state) {
@@ -694,7 +695,11 @@ private fun GameHeader(
                     GameState.PRE -> MuiText(startLabel(ctx, ev, use24h), size = 17, weight = FontWeight.SemiBold, color = Color(0xFFE6E8EC))
                     else -> MuiText(cornerStatus(ctx, ev, use24h, hideScores).uppercase(Locale.getDefault()), size = 15, strong = true, color = Color(0xFFE6E8EC))
                 }
-                if (ev.hasScore && !hideScores) MuiText("${sides[0].score} – ${sides[1].score}", size = 46, weight = FontWeight.Black)
+                // Smaller when it has to be: the whole score always shows.
+                if (ev.hasScore && !hideScores) com.nuvio.tv.ui.components.AutoResizeText(
+                    "${sides[0].score} – ${sides[1].score}", Mui.Text,
+                    style = androidx.tv.material3.LocalTextStyle.current.copy(fontSize = 46.sp),
+                )
                 else MuiText(stringResource(R.string.iptv_calendar_vs), size = 30, weight = FontWeight.Black)
                 Row(
                     Modifier.clip(RoundedCornerShape(50)).background(Color(0xCC000000)).padding(horizontal = 14.dp, vertical = 5.dp),

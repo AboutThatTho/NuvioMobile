@@ -472,7 +472,7 @@ internal fun MuiSportsScreen(
                 // My Sports, All Events and League Networks always show their names and stay put: only the sport
                 // icons after them scroll, so these three are never pushed off the screen.
                 // Hold OK on My Sports: which buttons the top bar shows.
-                Row(Modifier.padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
                     MuiTopRound(Icons.Filled.Star, stringResource(R.string.mui_my_sports), selected = view == "home" && chip == CHIP_MINE, showName = true,
                         onLong = { manageOpen = true },
                         onClick = { chipSaved = CHIP_MINE; view = "home"; sportPick = null; leaguePick = null })
