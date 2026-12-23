@@ -932,6 +932,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
 - `SettingsLockGate.kt`: SettingsLockGate()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
+- `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
 - `TopBarEditor.kt`: TopBarEditor(), movedTo()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
@@ -1305,6 +1306,8 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
+- `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
+- `SettingsScreenTest.kt`: SettingsScreenTest
 - `TopBarEditorTest.kt`: TopBarEditorTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/setup
@@ -3604,7 +3607,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsScreen.kt`: SettingsSectionSpec, SettingsScreen(), SettingsOpenAt
 - `SettingsScrollIndicators.kt`: settingsArrowRoom(), settingsRowArrowRoom(), SettingsVerticalScrollIndicators(), SettingsHorizontalScrollIndicators()
 - `SettingsSearchCatalogue.kt`: settingsSearchCatalogue()
-- `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `SettingsSectionComponents.kt`: SettingsRowContentInset, SettingsNoteTone, SettingsCollapsibleSection(), SettingsSectionLabel(), SettingsNote(), SettingsRailDivider(), SettingsTopBarDivider(), SettingsResetButton()
 - `SettingsValueRows.kt`: SliderSettingsItem(), ColorSettingsItem()
 - `SharingSettingsContent.kt`: SharingSections, SharingSettingsContent()
