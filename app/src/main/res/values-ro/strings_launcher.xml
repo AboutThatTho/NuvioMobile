@@ -177,11 +177,8 @@
     <string name="launcher_tool_restore">"Revino la lansatorul TV-ului"</string>
     <string name="launcher_tool_restore_desc">"Home va deschide din nou lansatorul cu care a venit TV-ul. Fă asta înainte de a dezinstala Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Oprește lansatorul TV-ului"</string>
-    <string name="launcher_tool_disable_stock_desc">"Atunci Home poate deschide doar Nuvio. Dacă Home arată un ecran negru, repornește-l de aici."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Oprești lansatorul TV-ului? Dacă Home arată un ecran negru, repornește-l din Setări → Lansator → Depanare."</string>
     <string name="launcher_tool_uninstall_stock">"Elimină lansatorul TV-ului"</string>
     <string name="launcher_tool_uninstall_stock_desc">"La fel ca oprirea, dar rămâne oprit și după repornire (un Chromecast îl pornește la loc). Mai riscant, din același motiv."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Elimini lansatorul TV-ului pentru acest utilizator? Dacă Home arată un ecran negru, repornește-l din Setări → Lansator → Depanare."</string>
     <string name="launcher_tool_enable_stock">"Repornește lansatorul TV-ului"</string>
     <string name="launcher_tool_enable_stock_desc">"Anulează ambele opțiuni de mai sus. Folosește dacă Home arată un ecran negru."</string>
     <string name="launcher_tool_needs_pairing">"Pentru aceste unelte, configurarea cu telefonul trebuie făcută o dată pe acest TV. Selectează Butonul Home mai sus, configurează cu telefonul, apoi încearcă din nou."</string>

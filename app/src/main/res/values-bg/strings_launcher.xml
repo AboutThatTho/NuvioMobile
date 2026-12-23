@@ -176,11 +176,8 @@
     <string name="launcher_tool_restore">"Връщане към стартера на телевизора"</string>
     <string name="launcher_tool_restore_desc">"„Начало“ отново ще отваря стартера, с който е дошъл телевизорът. Направете го, преди да деинсталирате Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Изключване на стартера на телевизора"</string>
-    <string name="launcher_tool_disable_stock_desc">"Тогава „Начало“ може да отваря само Nuvio. Ако някога видите черен екран, включете го отново оттук."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Да се изключи ли стартерът на телевизора? Ако „Начало“ покаже черен екран, включете го отново от Настройки → Стартер → Отстраняване на неизправности."</string>
     <string name="launcher_tool_uninstall_stock">"Премахване на стартера на телевизора"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Като изключването, но остава изключен и след рестартиране (Chromecast го включва отново). По-рисковано по същата причина."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Да се премахне ли стартерът на телевизора за този потребител? Ако „Начало“ покаже черен екран, включете го отново от Настройки → Стартер → Отстраняване на неизправности."</string>
     <string name="launcher_tool_enable_stock">"Повторно включване на стартера на телевизора"</string>
     <string name="launcher_tool_enable_stock_desc">"Отменя и двете действия по-горе. Използвайте го, ако „Начало“ показва черен екран."</string>
     <string name="launcher_tool_needs_pairing">"За тези инструменти настройването от телефон трябва да е минало веднъж на този телевизор. Изберете бутона „Начало“ по-горе, настройте с телефона си и опитайте отново."</string>

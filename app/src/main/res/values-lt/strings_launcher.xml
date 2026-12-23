@@ -175,11 +175,8 @@
     <string name="launcher_tool_restore">"Grįžti prie TV paleidiklio"</string>
     <string name="launcher_tool_restore_desc">"Pradžios mygtukas vėl atidarys paleidiklį, su kuriuo buvo TV. Atlikite tai prieš pašalindami Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Išjungti TV paleidiklį"</string>
-    <string name="launcher_tool_disable_stock_desc">"Tada pradžios mygtukas galės atidaryti tik Nuvio. Jei kada pasirodys juodas ekranas, vėl įjunkite jį čia."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Išjungti TV paleidiklį? Jei paspaudus pradžios mygtuką pasirodys juodas ekranas, vėl įjunkite jį: Nustatymai → Paleidiklis → Trikčių šalinimas."</string>
     <string name="launcher_tool_uninstall_stock">"Pašalinti TV paleidiklį"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Panašu į išjungimą, bet lieka išjungta ir paleidus iš naujo (Chromecast vėl jį įjungia). Dėl to paties rizikingiau."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Pašalinti TV paleidiklį šiam naudotojui? Jei paspaudus pradžios mygtuką pasirodys juodas ekranas, vėl įjunkite jį: Nustatymai → Paleidiklis → Trikčių šalinimas."</string>
     <string name="launcher_tool_enable_stock">"Vėl įjungti TV paleidiklį"</string>
     <string name="launcher_tool_enable_stock_desc">"Atšaukia abu aukščiau nurodytus veiksmus. Naudokite, jei pradžios mygtukas rodo juodą ekraną."</string>
     <string name="launcher_tool_needs_pairing">"Šiems įrankiams reikia, kad šiame TV kartą būtų atliktas nustatymas telefonu. Aukščiau pasirinkite „Pradžios mygtukas“, nustatykite telefonu ir bandykite dar kartą."</string>

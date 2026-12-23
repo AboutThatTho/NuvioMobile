@@ -175,11 +175,8 @@
     <string name="launcher_tool_restore">"Vrati se na launcher TV-a"</string>
     <string name="launcher_tool_restore_desc">"Početna ponovo otvara launcher s kojim je TV došao. Uradi ovo prije deinstalacije Nuvia."</string>
     <string name="launcher_tool_disable_stock">"Isključi launcher TV-a"</string>
-    <string name="launcher_tool_disable_stock_desc">"Početna onda može otvoriti samo Nuvio. Ako Početna ikad prikaže crni ekran, uključi ga ponovo ovdje."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Isključiti launcher TV-a? Ako Početna ikad prikaže crni ekran, uključi ga ponovo u Postavke → Launcher → Rješavanje problema."</string>
     <string name="launcher_tool_uninstall_stock">"Ukloni launcher TV-a"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Kao isključivanje, ali ostaje isključen i nakon ponovnog pokretanja (Chromecast ga ponovo uključi). Rizičnije iz istog razloga."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Ukloniti launcher TV-a za ovog korisnika? Ako Početna ikad prikaže crni ekran, uključi ga ponovo u Postavke → Launcher → Rješavanje problema."</string>
     <string name="launcher_tool_enable_stock">"Ponovo uključi launcher TV-a"</string>
     <string name="launcher_tool_enable_stock_desc">"Poništava oboje iznad. Koristi ako Početna prikazuje crni ekran."</string>
     <string name="launcher_tool_needs_pairing">"Za ove alate podešavanje telefonom mora jednom biti urađeno na ovom TV-u. Odaberi Tipka Početna iznad, podesi telefonom, pa pokušaj ponovo."</string>

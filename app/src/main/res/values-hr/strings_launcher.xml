@@ -177,11 +177,8 @@
     <string name="launcher_tool_restore">"Vrati se na pokretač TV-a"</string>
     <string name="launcher_tool_restore_desc">"Home će opet otvarati pokretač s kojim je TV došao. Napravi to prije deinstalacije Nuvija."</string>
     <string name="launcher_tool_disable_stock">"Isključi pokretač TV-a"</string>
-    <string name="launcher_tool_disable_stock_desc">"Tada Home može otvoriti samo Nuvio. Ako Home ikad prikaže crni zaslon, ovdje ga ponovno uključi."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Isključiti pokretač TV-a? Ako Home ikad prikaže crni zaslon, ponovno ga uključi u Postavke → Pokretač → Rješavanje problema."</string>
     <string name="launcher_tool_uninstall_stock">"Ukloni pokretač TV-a"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Kao isključivanje, ali ostaje isključen i nakon ponovnog pokretanja (Chromecast ga opet uključi). Rizičnije iz istog razloga."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Ukloniti pokretač TV-a za ovog korisnika? Ako Home ikad prikaže crni zaslon, ponovno ga uključi u Postavke → Pokretač → Rješavanje problema."</string>
     <string name="launcher_tool_enable_stock">"Ponovno uključi pokretač TV-a"</string>
     <string name="launcher_tool_enable_stock_desc">"Poništava oba gornja postupka. Koristi ako Home prikazuje crni zaslon."</string>
     <string name="launcher_tool_needs_pairing">"Ovi alati traže da je postavljanje mobitelom jednom obavljeno na ovom TV-u. Odaberi Tipka Home iznad, postavi mobitelom i pokušaj ponovno."</string>

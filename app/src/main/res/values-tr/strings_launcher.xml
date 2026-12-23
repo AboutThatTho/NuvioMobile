@@ -182,11 +182,8 @@
     <string name="launcher_tool_restore">"TV\'nin Kendi Launcher\'ına Dön"</string>
     <string name="launcher_tool_restore_desc">"Home yeniden TV ile gelen launcher\'ı açar. Nuvio\'yu kaldırmadan önce bunu yap."</string>
     <string name="launcher_tool_disable_stock">"TV\'nin Kendi Launcher\'ını Kapat"</string>
-    <string name="launcher_tool_disable_stock_desc">"O zaman Home yalnızca Nuvio\'yu açabilir. Home siyah ekran gösterirse buradan yeniden aç."</string>
-    <string name="launcher_tool_disable_stock_confirm">"TV\'nin kendi launcher\'ı kapatılsın mı? Home siyah ekran gösterirse Ayarlar → Launcher → Sorun Giderme\'den yeniden aç."</string>
     <string name="launcher_tool_uninstall_stock">"TV\'nin Kendi Launcher\'ını Kaldır"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Kapatmak gibidir ama yeniden başlatınca da öyle kalır (Chromecast yeniden açar). Aynı nedenle daha risklidir."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"TV\'nin kendi launcher\'ı bu kullanıcı için kaldırılsın mı? Home siyah ekran gösterirse Ayarlar → Launcher → Sorun Giderme\'den yeniden aç."</string>
     <string name="launcher_tool_enable_stock">"TV\'nin Kendi Launcher\'ını Yeniden Aç"</string>
     <string name="launcher_tool_enable_stock_desc">"Yukarıdakilerin ikisini de geri alır. Home siyah ekran gösteriyorsa bunu kullan."</string>
     <string name="launcher_tool_needs_pairing">"Bu araçlar için telefonla kurulumun bu TV\'de bir kez yapılmış olması gerekir. Yukarıdan Home Tuşu\'nu seç, telefonunla kur ve yeniden dene."</string>

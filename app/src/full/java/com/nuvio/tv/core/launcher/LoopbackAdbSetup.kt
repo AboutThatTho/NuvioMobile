@@ -2,9 +2,12 @@ package com.nuvio.tv.core.launcher
 
 import android.content.ComponentName
 import android.content.Context
+import android.net.ConnectivityManager
+import android.net.NetworkCapabilities
 import android.os.Build
 import android.util.Log
 import com.nuvio.tv.MainActivity
+import com.nuvio.tv.R
 import io.github.muntashirakon.adb.AbsAdbConnectionManager
 import io.github.muntashirakon.adb.AdbPairingRequiredException
 import kotlinx.coroutines.CoroutineScope
@@ -251,23 +254,26 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
                 else -> "The Home button opens ${resolved ?: holder ?: "another launcher"}, not this launcher."
             }
         }
-        DeviceAction.DISABLE_STOCK -> {
-            DeviceCommands.disableStock.forEach { shell(manager, it) }
-            "The TV's own launcher is turned off. If the TV shows a black screen or a recovery screen, turn it back on from this page."
-        }
-        DeviceAction.UNINSTALL_STOCK -> {
-            DeviceCommands.uninstallStock.forEach { shell(manager, it) }
-            "The TV's own launcher is removed for this user and stays off after a restart. If the TV shows a black screen or a recovery screen, turn it back on from this page."
-        }
+        DeviceAction.DISABLE_STOCK -> turnStockOff(manager) { it.turnOff(remove = false) }
+        DeviceAction.UNINSTALL_STOCK -> turnStockOff(manager) { it.turnOff(remove = true) }
+        DeviceAction.FIX_HOME -> turnStockOff(manager) { it.finishTurningOff() }
         DeviceAction.ENABLE_STOCK -> {
-            DeviceCommands.enableStock.forEach { shell(manager, it) }
-            "The TV's own launcher is on."
+            turnStockOn(manager)
+            // The TV's launcher outranks this app again: the override keeps Home here.
+            if (AccessibilityWatchdog.isOptedIn(context)) enableOverride(manager)
+            context.getString(R.string.launcher_tool_stock_on)
         }
         DeviceAction.RESTORE_ORIGINAL -> {
+            // On first: a launcher that is off can't be gone back to.
+            turnStockOn(manager)
             val other = DeviceCommands.otherHomeComponent(shell(manager, DeviceCommands.listHomes), context.packageName)
             if (other == null) {
-                "No other launcher found on this TV (the stock one may be turned off; turn it back on first)."
+                context.getString(R.string.launcher_tool_no_other_launcher)
             } else {
+                // The user's own choice: stop taking Home over, now and after the next update.
+                AccessibilityWatchdog.setOptIn(context, false)
+                disableOverride(manager)
+                HomeKeeper.forget(context)
                 shell(manager, DeviceCommands.setHome(other))
                 if (DebuggingStatus.family(context) == TvFamily.FIRE_TV) {
                     DeviceCommands.fireAlarmDefault.forEach { runCatching { shell(manager, it) } }
@@ -275,6 +281,36 @@ internal class LoopbackAdbSetup(private val context: Context) : LocalAdbSetup {
                 "The Home button now opens $other."
             }
         }
+    }
+
+    private fun stockSwitch(manager: AbsAdbConnectionManager) = StockLauncherSwitch(
+        ownPackage = context.packageName,
+        ownHome = ComponentName(context, MainActivity::class.java).flattenToShortString(),
+        onWifi = {
+            val network = context.getSystemService(ConnectivityManager::class.java)
+            network?.getNetworkCapabilities(network.activeNetwork)?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) != false
+        },
+        shell = { shell(manager, it) }
+    )
+
+    /** The override goes on first: some TVs turn their launcher back on at a restart, and then it takes Home over. */
+    private fun turnStockOff(manager: AbsAdbConnectionManager, turnOff: (StockLauncherSwitch) -> StockLauncherSwitch.Outcome): String {
+        enableOverride(manager)
+        val outcome = turnOff(stockSwitch(manager))
+        if (outcome == StockLauncherSwitch.Outcome.OFF) LauncherSetup.setStockTurnedOff(context, true)
+        return context.getString(
+            when (outcome) {
+                StockLauncherSwitch.Outcome.OFF -> R.string.launcher_tool_stock_off
+                StockLauncherSwitch.Outcome.WIFI_BELONGS_TO_SETUP -> R.string.launcher_tool_stock_wifi
+                StockLauncherSwitch.Outcome.WIFI_UNKNOWN -> R.string.launcher_tool_stock_wifi_unknown
+                StockLauncherSwitch.Outcome.HOME_NOT_OURS -> R.string.launcher_tool_stock_undone
+            }
+        )
+    }
+
+    private fun turnStockOn(manager: AbsAdbConnectionManager) {
+        stockSwitch(manager).turnOn()
+        LauncherSetup.setStockTurnedOff(context, false)
     }
 
     /** Lets recordings, updates and sync run on time with the TV idle: see [DeviceCommands.keepRunning]. Best effort. */

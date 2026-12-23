@@ -177,11 +177,8 @@
     <string name="launcher_tool_restore">"Vrni se na zaganjalnik televizorja"</string>
     <string name="launcher_tool_restore_desc">"Domov spet odpre zaganjalnik, s katerim je prišel televizor. To naredite, preden odstranite Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Izklopi zaganjalnik televizorja"</string>
-    <string name="launcher_tool_disable_stock_desc">"Domov lahko potem odpre samo Nuvio. Če kdaj pokaže črn zaslon, ga znova vklopite tukaj."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Izklopim zaganjalnik televizorja? Če Domov kdaj pokaže črn zaslon, ga znova vklopite v Nastavitve → Zaganjalnik → Odpravljanje težav."</string>
     <string name="launcher_tool_uninstall_stock">"Odstrani zaganjalnik televizorja"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Kot izklop, a ostane izklopljen tudi po ponovnem zagonu (Chromecast ga znova vklopi). Bolj tvegano iz istega razloga."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Odstranim zaganjalnik televizorja za tega uporabnika? Če Domov kdaj pokaže črn zaslon, ga znova vklopite v Nastavitve → Zaganjalnik → Odpravljanje težav."</string>
     <string name="launcher_tool_enable_stock">"Znova vklopi zaganjalnik televizorja"</string>
     <string name="launcher_tool_enable_stock_desc">"Razveljavi obe dejanji zgoraj. Uporabite, če Domov pokaže črn zaslon."</string>
     <string name="launcher_tool_needs_pairing">"Za ta orodja mora biti na tem televizorju enkrat opravljena nastavitev s telefonom. Zgoraj izberite Gumb Domov, nastavite s telefonom in poskusite znova."</string>

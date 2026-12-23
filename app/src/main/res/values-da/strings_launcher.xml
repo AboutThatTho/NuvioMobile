@@ -175,11 +175,8 @@
     <string name="launcher_tool_restore">"Gå tilbage til tv\'ets egen launcher"</string>
     <string name="launcher_tool_restore_desc">"Hjem åbner igen den launcher, tv\'et kom med. Gør det, før du afinstallerer Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Slå tv\'ets egen launcher fra"</string>
-    <string name="launcher_tool_disable_stock_desc">"Så har Hjem kun Nuvio at åbne. Hvis Hjem nogensinde viser en sort skærm, kan du slå den til igen her."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Slå tv\'ets egen launcher fra? Hvis Hjem nogensinde viser en sort skærm, kan du slå den til igen under Indstillinger → Launcher → Fejlfinding."</string>
     <string name="launcher_tool_uninstall_stock">"Fjern tv\'ets egen launcher"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Som at slå den fra, men den forbliver slået fra efter en genstart (en Chromecast slår den til igen). Mere risikabelt af samme grund."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Fjern tv\'ets egen launcher for denne bruger? Hvis Hjem nogensinde viser en sort skærm, kan du slå den til igen under Indstillinger → Launcher → Fejlfinding."</string>
     <string name="launcher_tool_enable_stock">"Slå tv\'ets egen launcher til igen"</string>
     <string name="launcher_tool_enable_stock_desc">"Fortryder begge dele ovenfor. Brug det, hvis Hjem viser en sort skærm."</string>
     <string name="launcher_tool_needs_pairing">"Disse værktøjer kræver, at telefonopsætningen har kørt én gang på dette tv. Vælg Hjem-knap ovenfor, sæt op med telefonen, og prøv igen."</string>

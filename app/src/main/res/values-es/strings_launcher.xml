@@ -180,11 +180,8 @@
     <string name="launcher_tool_restore">"Volver al launcher propio de la TV"</string>
     <string name="launcher_tool_restore_desc">"Inicio vuelve a abrir el launcher que traía tu TV. Hazlo antes de desinstalar Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Desactivar el launcher propio de la TV"</string>
-    <string name="launcher_tool_disable_stock_desc">"Entonces Inicio solo puede abrir Nuvio. Si alguna vez ves una pantalla negra, vuelve a activarlo aquí."</string>
-    <string name="launcher_tool_disable_stock_confirm">"¿Desactivar el launcher propio de la TV? Si alguna vez Inicio muestra una pantalla negra, vuelve a activarlo en Ajustes → Launcher → Solución de problemas."</string>
     <string name="launcher_tool_uninstall_stock">"Quitar el launcher propio de la TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Como desactivarlo, pero sigue así tras reiniciar (un Chromecast lo vuelve a activar). Más arriesgado por el mismo motivo."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"¿Quitar el launcher propio de la TV para este usuario? Si alguna vez Inicio muestra una pantalla negra, vuelve a activarlo en Ajustes → Launcher → Solución de problemas."</string>
     <string name="launcher_tool_enable_stock">"Volver a activar el launcher propio de la TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Deshace las dos opciones anteriores. Úsalo si Inicio muestra una pantalla negra."</string>
     <string name="launcher_tool_needs_pairing">"Estas herramientas necesitan que la configuración con el teléfono se haya hecho una vez en esta TV. Selecciona Botón Inicio arriba, configúralo con el teléfono e inténtalo de nuevo."</string>

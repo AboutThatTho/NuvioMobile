@@ -179,11 +179,8 @@
     <string name="launcher_tool_restore">"Vrátit se k vlastnímu launcheru TV"</string>
     <string name="launcher_tool_restore_desc">"Tlačítko Domů znovu otevře launcher, se kterým se TV prodává. Udělejte to před odinstalací Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Vypnout vlastní launcher TV"</string>
-    <string name="launcher_tool_disable_stock_desc">"Tlačítko Domů pak může otevřít jen Nuvio. Pokud se někdy objeví černá obrazovka, zapněte ho zde znovu."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Vypnout vlastní launcher TV? Pokud tlačítko Domů někdy ukáže černou obrazovku, zapněte ho znovu v Nastavení → Launcher → Řešení potíží."</string>
     <string name="launcher_tool_uninstall_stock">"Odebrat vlastní launcher TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Jako vypnutí, ale zůstane vypnutý i po restartu (Chromecast ho znovu zapne). Ze stejného důvodu riskantnější."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Odebrat vlastní launcher TV pro tohoto uživatele? Pokud tlačítko Domů někdy ukáže černou obrazovku, zapněte ho znovu v Nastavení → Launcher → Řešení potíží."</string>
     <string name="launcher_tool_enable_stock">"Znovu zapnout vlastní launcher TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Vrátí obojí výše. Použijte to, pokud tlačítko Domů ukáže černou obrazovku."</string>
     <string name="launcher_tool_needs_pairing">"Tyto nástroje potřebují, aby na této TV jednou proběhlo nastavení telefonem. Vyberte výše Tlačítko Domů, nastavte ho telefonem a zkuste to znovu."</string>

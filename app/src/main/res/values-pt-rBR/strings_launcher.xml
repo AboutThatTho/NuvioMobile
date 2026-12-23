@@ -171,11 +171,8 @@
     <string name="launcher_tool_restore">"Voltar ao launcher da TV"</string>
     <string name="launcher_tool_restore_desc">"Home volta a abrir o launcher que veio com a TV. Faça isso antes de desinstalar o Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Desativar o launcher da TV"</string>
-    <string name="launcher_tool_disable_stock_desc">"Assim Home só tem o Nuvio para abrir. Se Home mostrar uma tela preta, reative aqui."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Desativar o launcher da TV? Se Home mostrar uma tela preta, reative em Configurações → Launcher → Solução de problemas."</string>
     <string name="launcher_tool_uninstall_stock">"Remover o launcher da TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"É como desativar, mas continua desativado após reiniciar (um Chromecast reativa). Mais arriscado pelo mesmo motivo."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Remover o launcher da TV para este usuário? Se Home mostrar uma tela preta, reative em Configurações → Launcher → Solução de problemas."</string>
     <string name="launcher_tool_enable_stock">"Reativar o launcher da TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Desfaz as duas opções acima. Use se Home mostrar uma tela preta."</string>
     <string name="launcher_tool_needs_pairing">"Estas ferramentas precisam que a configuração pelo celular tenha sido feita uma vez nesta TV. Selecione Botão Home acima, configure com o celular e tente de novo."</string>

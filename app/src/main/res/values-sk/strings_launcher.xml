@@ -178,11 +178,8 @@
     <string name="launcher_tool_restore">"Vrátiť sa k spúšťaču televízora"</string>
     <string name="launcher_tool_restore_desc">"Home bude znova otvárať spúšťač, s ktorým televízor prišiel. Urobte to pred odinštalovaním Nuvia."</string>
     <string name="launcher_tool_disable_stock">"Vypnúť spúšťač televízora"</string>
-    <string name="launcher_tool_disable_stock_desc">"Home potom môže otvoriť len Nuvio. Ak Home niekedy ukáže čiernu obrazovku, zapnite ho znova tu."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Vypnúť spúšťač televízora? Ak Home niekedy ukáže čiernu obrazovku, zapnite ho znova v Nastavenia → Spúšťač → Riešenie problémov."</string>
     <string name="launcher_tool_uninstall_stock">"Odstrániť spúšťač televízora"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Ako vypnutie, ale ostane vypnutý aj po reštarte (Chromecast ho znova zapne). Z rovnakého dôvodu riskantnejšie."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Odstrániť spúšťač televízora pre tohto používateľa? Ak Home niekedy ukáže čiernu obrazovku, zapnite ho znova v Nastavenia → Spúšťač → Riešenie problémov."</string>
     <string name="launcher_tool_enable_stock">"Znova zapnúť spúšťač televízora"</string>
     <string name="launcher_tool_enable_stock_desc">"Vráti späť obe možnosti vyššie. Použite, ak Home ukazuje čiernu obrazovku."</string>
     <string name="launcher_tool_needs_pairing">"Tieto nástroje vyžadujú, aby na tomto televízore raz prebehlo nastavenie telefónom. Vyberte Tlačidlo Home vyššie, nastavte telefónom a skúste to znova."</string>

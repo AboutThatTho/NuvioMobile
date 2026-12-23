@@ -175,11 +175,8 @@
     <string name="launcher_tool_restore">"Gå tillbaka till TV:ns egen startapp"</string>
     <string name="launcher_tool_restore_desc">"Home öppnar startappen som följde med TV:n igen. Gör det innan du avinstallerar Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Stäng av TV:ns egen startapp"</string>
-    <string name="launcher_tool_disable_stock_desc">"Då har Home bara Nuvio att öppna. Om Home visar en svart skärm slår du på den igen här."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Stänga av TV:ns egen startapp? Om Home visar en svart skärm slår du på den igen i Inställningar → Startapp → Felsökning."</string>
     <string name="launcher_tool_uninstall_stock">"Ta bort TV:ns egen startapp"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Som att stänga av den, men den förblir av efter omstart (en Chromecast slår på den igen). Mer riskabelt av samma skäl."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Ta bort TV:ns egen startapp för den här användaren? Om Home visar en svart skärm slår du på den igen i Inställningar → Startapp → Felsökning."</string>
     <string name="launcher_tool_enable_stock">"Slå på TV:ns egen startapp igen"</string>
     <string name="launcher_tool_enable_stock_desc">"Ångrar båda ovan. Använd det om Home visar en svart skärm."</string>
     <string name="launcher_tool_needs_pairing">"Verktygen kräver att telefoninställningen har körts en gång på TV:n. Välj Home-knappen ovan, ställ in med telefonen och försök igen."</string>

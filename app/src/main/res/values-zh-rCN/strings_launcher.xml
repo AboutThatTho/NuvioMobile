@@ -178,11 +178,8 @@
     <string name="launcher_tool_restore">"恢复电视自带的启动器"</string>
     <string name="launcher_tool_restore_desc">"主页键会重新打开电视原装的启动器。请在卸载 Nuvio 之前执行此操作。"</string>
     <string name="launcher_tool_disable_stock">"关闭电视自带的启动器"</string>
-    <string name="launcher_tool_disable_stock_desc">"这样主页键就只能打开 Nuvio。如果主屏幕出现黑屏，请在这里重新打开。"</string>
-    <string name="launcher_tool_disable_stock_confirm">"关闭电视自带的启动器？如果主屏幕出现黑屏，请从设置 → 启动器 → 故障排除中重新打开。"</string>
     <string name="launcher_tool_uninstall_stock">"移除电视自带的启动器"</string>
     <string name="launcher_tool_uninstall_stock_desc">"类似于关闭，但重启后仍保持关闭（Chromecast 会重新打开它）。出于同样原因，风险更高。"</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"为此用户移除电视自带的启动器？如果主屏幕出现黑屏，请从设置 → 启动器 → 故障排除中重新打开。"</string>
     <string name="launcher_tool_enable_stock">"重新打开电视自带的启动器"</string>
     <string name="launcher_tool_enable_stock_desc">"撤销以上两项。如果主屏幕出现黑屏，请使用此项。"</string>
     <string name="launcher_tool_needs_pairing">"这些工具需要先在此电视上完成一次手机设置。请选择上方的“主页键”，用手机完成设置，然后重试。"</string>

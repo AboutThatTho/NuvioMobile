@@ -83,7 +83,7 @@ internal class WakeHomeRecovery(private val service: AccessibilityService, priva
         if (homeWindow && enabled(service) && restorePreviousApp()) return
         when {
             homeWindow -> foregroundApp = null
-            pkg != service.packageName && pkg !in SETUP_RECOVERY -> {
+            pkg != service.packageName && pkg !in DeviceCommands.SETUP_FALLBACKS -> {
                 if (pkg != appAtSleep) clearWakeTarget()
                 foregroundApp = pkg
             }
@@ -139,7 +139,6 @@ internal class WakeHomeRecovery(private val service: AccessibilityService, priva
         private const val KEY_ON = "on"
         private const val RESTORE_WINDOW_MS = 5_000L
         private val CHECKS_MS = listOf(400L, 1_200L, 2_500L)
-        private val SETUP_RECOVERY = setOf("com.google.android.tungsten.setupwraith", "com.google.android.setupwraith")
         private val NAVIGATION_KEYS = setOf(
             KeyEvent.KEYCODE_HOME, KeyEvent.KEYCODE_BACK, KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER,
             KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_DPAD_UP, KeyEvent.KEYCODE_DPAD_DOWN

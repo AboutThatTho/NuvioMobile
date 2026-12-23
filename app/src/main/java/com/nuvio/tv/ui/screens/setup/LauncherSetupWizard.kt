@@ -23,6 +23,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableLongStateOf
@@ -51,6 +52,7 @@ import com.nuvio.tv.MainActivity
 import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.AccessibilityWatchdog
 import com.nuvio.tv.core.launcher.DeviceCommands
+import com.nuvio.tv.core.launcher.HomeKeeper
 import com.nuvio.tv.core.launcher.LauncherAccessibilityService
 import com.nuvio.tv.core.launcher.LauncherSetup
 import com.nuvio.tv.core.launcher.LauncherSelfSetup
@@ -120,6 +122,7 @@ object LauncherSetupWizardPrefs {
             context.getSharedPreferences(FILE, Context.MODE_PRIVATE).edit()
                 .putBoolean(KEY_DONE, false).putBoolean(KEY_STARTED, true).apply()
         }
+        openRequests.value++
     }
 }
 
@@ -359,8 +362,8 @@ private fun SetupFlowScreen(onBack: () -> Unit, onDone: () -> Unit) {
         LauncherSetup.restrictedSettingsBlocked(context) == true || LauncherSetup.overrideAttemptFailed(context)
     }
     // An update can switch the override off without telling anyone: say so.
-    val overrideLost = remember(revision) { LauncherSetup.overrideLostNotice(context) }
-    LaunchedEffect(overrideOn) { if (overrideOn) LauncherSetup.clearOverrideLostNotice(context) }
+    val problem by HomeKeeper.problem.collectAsState()
+    val overrideLost = problem == HomeKeeper.Problem.LOST_AFTER_UPDATE
 
     var skipped by remember { mutableStateOf(setOf<SetupStepId>()) }
     val isDone = mapOf(

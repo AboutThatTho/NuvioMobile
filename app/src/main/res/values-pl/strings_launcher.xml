@@ -181,11 +181,8 @@
     <string name="launcher_tool_restore">"Wróć do własnego launchera telewizora"</string>
     <string name="launcher_tool_restore_desc">"Home znów otworzy launcher dostarczony z telewizorem. Zrób to przed odinstalowaniem Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Wyłącz własny launcher telewizora"</string>
-    <string name="launcher_tool_disable_stock_desc">"Home będzie wtedy otwierać tylko Nuvio. Jeśli kiedyś pojawi się czarny ekran, włącz go tutaj ponownie."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Wyłączyć własny launcher telewizora? Jeśli Home pokaże czarny ekran, włącz go ponownie w Ustawienia → Launcher → Rozwiązywanie problemów."</string>
     <string name="launcher_tool_uninstall_stock">"Usuń własny launcher telewizora"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Jak wyłączenie, ale zostaje po ponownym uruchomieniu (Chromecast włącza go z powrotem). Z tego samego powodu bardziej ryzykowne."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Usunąć własny launcher telewizora dla tego użytkownika? Jeśli Home pokaże czarny ekran, włącz go ponownie w Ustawienia → Launcher → Rozwiązywanie problemów."</string>
     <string name="launcher_tool_enable_stock">"Włącz ponownie własny launcher telewizora"</string>
     <string name="launcher_tool_enable_stock_desc">"Cofa obie powyższe opcje. Użyj, jeśli Home pokazuje czarny ekran."</string>
     <string name="launcher_tool_needs_pairing">"Te narzędzia wymagają, by konfiguracja telefonem była raz przeprowadzona na tym telewizorze. Wybierz powyżej Przycisk Home, skonfiguruj telefonem i spróbuj ponownie."</string>

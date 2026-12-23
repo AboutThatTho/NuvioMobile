@@ -178,11 +178,8 @@
     <string name="launcher_tool_restore">"Vissza a TV saját indítójához"</string>
     <string name="launcher_tool_restore_desc">"A Home újra a TV eredeti indítóját nyitja meg. Ezt a Nuvio eltávolítása előtt tedd meg."</string>
     <string name="launcher_tool_disable_stock">"A TV saját indítójának kikapcsolása"</string>
-    <string name="launcher_tool_disable_stock_desc">"Így a Home csak a Nuviót tudja megnyitni. Ha a Home fekete képernyőt mutat, itt kapcsold vissza."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Kikapcsolod a TV saját indítóját? Ha a Home fekete képernyőt mutat, itt kapcsold vissza: Beállítások → Indító → Hibaelhárítás."</string>
     <string name="launcher_tool_uninstall_stock">"A TV saját indítójának eltávolítása"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Mint a kikapcsolás, de újraindítás után is kikapcsolva marad (a Chromecast visszakapcsolja). Ugyanezért kockázatosabb."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Eltávolítod a TV saját indítóját ennél a felhasználónál? Ha a Home fekete képernyőt mutat, itt kapcsold vissza: Beállítások → Indító → Hibaelhárítás."</string>
     <string name="launcher_tool_enable_stock">"A TV saját indítójának visszakapcsolása"</string>
     <string name="launcher_tool_enable_stock_desc">"Mindkét fentit visszavonja. Akkor használd, ha a Home fekete képernyőt mutat."</string>
     <string name="launcher_tool_needs_pairing">"Ezekhez egyszer végig kell menni a telefonos beállításon ezen a TV-n. Válaszd fent a Home gomb lehetőséget, állítsd be a telefonoddal, majd próbáld újra."</string>
