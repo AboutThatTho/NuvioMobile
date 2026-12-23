@@ -72,8 +72,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Chỉ hủy liên kết tài khoản này trên TV này"</string>
     <string name="nutube_settings_thumbnail_previews">"Xem trước khi chọn"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Một đoạn ngắn sẽ phát trên thẻ bạn dừng lại"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Âm thanh xem trước"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Bản xem trước không có tiếng trừ khi bật mục này"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Mặc định bật phụ đề"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Bật phụ đề ngôn ngữ của bạn mỗi khi video có sẵn"</string>
     <string name="nutube_settings_content_region">"Quốc gia cho video"</string>
@@ -92,7 +90,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Hình tĩnh lấy từ trong video"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Lọc nội dung hiện trên trang nuTube. Lịch sử không bao giờ bị lọc."</string>
     <string name="nutube_settings_hide_shorts">"Ẩn Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Video dọc dưới một phút"</string>
+    <string name="nutube_settings_short_vertical_videos">"Video dọc dưới một phút. Tìm kiếm vẫn có một hàng cho chúng"</string>
+    <string name="nutube_preview_with_sound">"Có âm thanh"</string>
+    <string name="nutube_preview_no_sound">"Không âm thanh"</string>
     <string name="nutube_settings_hide_watched_videos">"Ẩn video đã xem"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Bỏ các video bạn gần xem hết, ở đây hoặc trên tài khoản của bạn"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Ẩn video chưa phát trực tiếp"</string>

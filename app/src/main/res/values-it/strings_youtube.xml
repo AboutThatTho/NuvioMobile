@@ -196,8 +196,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Scollega questo account solo su questa TV"</string>
     <string name="nutube_settings_thumbnail_previews">"Anteprima all\'evidenziazione"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Sulla scheda su cui ti fermi parte una breve clip"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Audio dell\'anteprima"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Le anteprime sono mute a meno che questo sia attivo"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Sottotitoli attivi per impostazione predefinita"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Attiva i sottotitoli nella tua lingua quando un video li ha"</string>
     <string name="nutube_settings_content_region">"Paese dei video"</string>
@@ -216,7 +214,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Un fotogramma preso dal video stesso"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtra ciò che mostra la pagina di nuTube. La cronologia non viene mai filtrata."</string>
     <string name="nutube_settings_hide_shorts">"Nascondi gli Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Clip verticali sotto il minuto"</string>
+    <string name="nutube_settings_short_vertical_videos">"Clip verticali sotto il minuto. La ricerca ha comunque una riga per loro"</string>
+    <string name="nutube_preview_with_sound">"Con audio"</string>
+    <string name="nutube_preview_no_sound">"Senza audio"</string>
     <string name="nutube_settings_hide_watched_videos">"Nascondi ciò che hai visto"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Esclude i video che hai quasi finito, qui o sul tuo account"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Nascondi i video non ancora in diretta"</string>

@@ -198,8 +198,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Ontkoppelt dit account alleen op deze tv"</string>
     <string name="nutube_settings_thumbnail_previews">"Voorbeeld bij markeren"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Op de kaart waar je stopt, speelt een korte clip"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Geluid van voorbeeld"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Voorbeelden zijn stil, tenzij dit aan staat"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Ondertiteling standaard aan"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Zet ondertiteling in jouw taal aan als een video die heeft"</string>
     <string name="nutube_settings_content_region">"Land voor video\'s"</string>
@@ -218,7 +216,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Een stilstaand beeld uit de video zelf"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filter wat de nuTube-pagina toont. Geschiedenis wordt nooit gefilterd."</string>
     <string name="nutube_settings_hide_shorts">"Shorts verbergen"</string>
-    <string name="nutube_settings_short_vertical_videos">"Verticale clips van minder dan een minuut"</string>
+    <string name="nutube_settings_short_vertical_videos">"Verticale clips van minder dan een minuut. Zoeken heeft er nog steeds een rij voor"</string>
+    <string name="nutube_preview_with_sound">"Met geluid"</string>
+    <string name="nutube_preview_no_sound">"Zonder geluid"</string>
     <string name="nutube_settings_hide_watched_videos">"Verbergen wat je hebt gezien"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Laat video\'s weg die je hier of op je account bijna hebt afgekeken"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Nog niet gestarte video\'s verbergen"</string>

@@ -74,8 +74,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"仅在此电视上取消关联此账户"</string>
     <string name="nutube_settings_thumbnail_previews">"高亮时预览"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"停留在卡片上时播放一小段视频"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"预览声音"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"除非开启此项，否则预览为静音"</string>
     <string name="nutube_settings_automatically_select_subtitles">"默认开启字幕"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"只要视频有你的字幕语言就会开启"</string>
     <string name="nutube_settings_content_region">"视频的国家/地区"</string>
@@ -94,7 +92,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"取自视频内部的静止画面"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"筛选 nuTube 页面显示的内容。历史记录从不筛选。"</string>
     <string name="nutube_settings_hide_shorts">"隐藏 Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"不到一分钟的竖屏短片"</string>
+    <string name="nutube_settings_short_vertical_videos">"不到一分钟的竖屏短片。搜索中仍有一行显示它们"</string>
+    <string name="nutube_preview_with_sound">"有声"</string>
+    <string name="nutube_preview_no_sound">"无声"</string>
     <string name="nutube_settings_hide_watched_videos">"隐藏已看过的内容"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"排除你在此处或你的账户上几乎看完的视频"</string>
     <string name="nutube_settings_hide_upcoming_videos">"隐藏尚未开始的直播视频"</string>

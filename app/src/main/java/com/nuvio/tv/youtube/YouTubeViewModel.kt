@@ -115,7 +115,9 @@ data class YtUiState(
     /** The Subscriptions page's rows and channel list; null on every other page. */
     val subs: YtSubsPage? = null,
     /** What was searched and which filter chip is picked, while the page is a search. */
-    val search: YtSearch? = null
+    val search: YtSearch? = null,
+    /** The page is an opened playlist: a video started from it plays on through it. */
+    val isPlaylist: Boolean = false
 ) {
     val isEmpty get() = rows.isEmpty() && grid.isEmpty() &&
         (subs == null || (subs.relevant.isEmpty() && subs.shorts.isEmpty() && subs.channels.isEmpty()))
@@ -395,6 +397,9 @@ class YouTubeViewModel @Inject constructor(
     /** What plays after the video that's on now: the rest of the list it was picked from, then YouTube's pick. */
     internal var queue: List<YtItem> = emptyList()
     internal val played = HashSet<String>()
+
+    /** The playlist a video was started from, for Previous and Next; empty when it came from anywhere else. */
+    internal var playlist: List<YtItem> = emptyList()
 
     /** What will play after the video on now, once it's been picked. Shown as the "up next" card. */
     internal val _upNext = MutableStateFlow<YtItem?>(null)

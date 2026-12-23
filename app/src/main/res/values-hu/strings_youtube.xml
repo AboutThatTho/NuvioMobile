@@ -73,8 +73,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Csak ezen a TV-n választja le ezt a fiókot"</string>
     <string name="nutube_settings_thumbnail_previews">"Előnézet kijelöléskor"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Rövid klip indul azon a kártyán, amelyiken megállsz"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Előnézet hangja"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Az előnézetek némák, hacsak ez nincs bekapcsolva"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Feliratok alapból bekapcsolva"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Bekapcsolja a feliratnyelvedet, ha van a videóhoz"</string>
     <string name="nutube_settings_content_region">"Videók országa"</string>
@@ -93,7 +91,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Egy képkocka magából a videóból"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Szűrd, mit mutat a nuTube oldala. Az előzményeket sosem szűri."</string>
     <string name="nutube_settings_hide_shorts">"Shorts elrejtése"</string>
-    <string name="nutube_settings_short_vertical_videos">"Egy percnél rövidebb álló klipek"</string>
+    <string name="nutube_settings_short_vertical_videos">"Egy percnél rövidebb álló klipek. A keresésben továbbra is van soruk"</string>
+    <string name="nutube_preview_with_sound">"Hanggal"</string>
+    <string name="nutube_preview_no_sound">"Hang nélkül"</string>
     <string name="nutube_settings_hide_watched_videos">"A már látottak elrejtése"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Kihagyja a videókat, amelyeket itt vagy a fiókodban majdnem végignéztél"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Még nem élő videók elrejtése"</string>

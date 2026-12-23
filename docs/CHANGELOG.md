@@ -59,6 +59,11 @@ Everything since 1.2.6-beta.1.
 - Hold OK on a tab to move or hide it.
 - SponsorBlock can ask first for each kind of segment and can jump to the highlight, and there's an "Are you still watching?" check.
 - Not Interested always takes the video away.
+- The player's row of buttons is shorter: More Actions slides out Video Quality, Chapters and Related, Download, Play the Next Video and Hide This Channel.
+- Previous and Next only show when you're playing from a playlist, and follow its order.
+- Quick settings drop down from your profile picture.
+- Preview on Highlight is one setting: With Sound, No Sound or Off. Your current choice carries over.
+- Pressing Down from the search microphone goes to the first video on the page.
 
 ### Music
 

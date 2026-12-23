@@ -5,8 +5,8 @@ the J2V8 JavaScript engine for stream signatures) is SmartTube's, pinned unchang
 `third_party/MediaServiceCore`; our changes to it are in `mediaservicecore/<module>/ours/`. See `docs/NUTUBE_ENGINE.md`
 before touching it.
 
-- Browse: `YouTubeScreen` (parts in `YouTubeScreen<Part>.kt`: Content, Panels, Chips, Menu, Cards) + `YouTubeViewModel` (Home, tabs, channels, search; methods in `YouTubeViewModel<Part>.kt`: Browse, Rows, Menu, Items, Playback), account in `YouTubeAccountViewModel`.
-- Play: `YouTubePlayerViewModel`, the side panel `YouTubePlayerPanel`, entry from elsewhere `YouTubePlaybackEntryPoint`;
+- Browse: `YouTubeScreen` (parts in `YouTubeScreen<Part>.kt`: Content, Panels, Chips, Menu, Cards, Overlays) + `YouTubeViewModel` (Home, tabs, channels, search; methods in `YouTubeViewModel<Part>.kt`: Browse, Rows, Menu, Items, Playback), account in `YouTubeAccountViewModel`.
+- Play: the buttons over the video `ui/screens/player/PlayerNuTubeActions.kt`, `YouTubePlayerViewModel`, the side panel `YouTubePlayerPanel`, entry from elsewhere `YouTubePlaybackEntryPoint`;
   DASH manifests are served locally by `YouTubeMpdServer`; start-up buffering `NuTubeStartupBufferPolicy`.
 - Phone: upright player `NuTubeUpright`; drag up or down on the video for full screen `NuTubeFullScreenDrag`.
 - Carrying on after the player closes (audio, or the picture-in-picture window): `NuTubeBackground`, picture `NuTubeWindowPicture`;

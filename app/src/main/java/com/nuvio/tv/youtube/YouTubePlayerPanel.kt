@@ -392,9 +392,6 @@ fun BoxScope.YouTubePlayerPanel(
             if (busy) Box(Modifier.fillMaxSize(), Alignment.Center) { LoadingIndicator() }
             }
 
-            state.message?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.Warning)
-            }
             if (inComments && entries.isNotEmpty()) {
                 Text(
                     if (state.signedIn) stringResource(com.nuvio.tv.mobile.touchHint(R.string.nutube_hold_ok_like, R.string.nutube_hold_like_touch)) else stringResource(R.string.nutube_sign_in_like_comments),

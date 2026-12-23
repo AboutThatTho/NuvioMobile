@@ -72,8 +72,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Desassocia esta conta só nesta TV"</string>
     <string name="nutube_settings_thumbnail_previews">"Pré-visualização ao realçar"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Um pequeno clipe passa no cartão em que parar"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Som da pré-visualização"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"As pré-visualizações não têm som, a menos que isto esteja ligado"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Legendas ligadas por predefinição"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Liga o seu idioma de legendas sempre que o vídeo o tiver"</string>
     <string name="nutube_settings_content_region">"País dos vídeos"</string>
@@ -92,7 +90,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Uma imagem tirada de dentro do vídeo"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtre o que a página do nuTube mostra. O histórico nunca é filtrado."</string>
     <string name="nutube_settings_hide_shorts">"Ocultar Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Clipes verticais com menos de um minuto"</string>
+    <string name="nutube_settings_short_vertical_videos">"Clipes verticais com menos de um minuto. A pesquisa continua a ter uma linha para eles"</string>
+    <string name="nutube_preview_with_sound">"Com som"</string>
+    <string name="nutube_preview_no_sound">"Sem som"</string>
     <string name="nutube_settings_hide_watched_videos">"Ocultar o que já viu"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Deixa de fora os vídeos que quase terminou, aqui ou na sua conta"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Ocultar vídeos que ainda não estão no ar"</string>

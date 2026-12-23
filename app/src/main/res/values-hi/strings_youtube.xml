@@ -61,8 +61,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"इस अकाउंट को सिर्फ़ इस टीवी पर अनलिंक करता है"</string>
     <string name="nutube_settings_thumbnail_previews">"हाइलाइट पर झलक"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"जिस कार्ड पर आप रुकते हैं उस पर छोटी क्लिप चलती है"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"झलक की आवाज़"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"यह चालू न हो तो झलक बिना आवाज़ चलती है"</string>
     <string name="nutube_settings_automatically_select_subtitles">"सबटाइटल डिफ़ॉल्ट रूप से चालू"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"वीडियो में आपकी भाषा के सबटाइटल होने पर उन्हें चालू करता है"</string>
     <string name="nutube_settings_content_region">"वीडियो के लिए देश"</string>
@@ -81,7 +79,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"वीडियो के अंदर से ली गई एक तस्वीर"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"nuTube पेज क्या दिखाए, यह फ़िल्टर करें। हिस्ट्री कभी फ़िल्टर नहीं होती।"</string>
     <string name="nutube_settings_hide_shorts">"Shorts छिपाएँ"</string>
-    <string name="nutube_settings_short_vertical_videos">"एक मिनट से छोटी खड़ी क्लिप"</string>
+    <string name="nutube_settings_short_vertical_videos">"एक मिनट से छोटी खड़ी क्लिप। खोज में इनके लिए एक पंक्ति रहती है"</string>
+    <string name="nutube_preview_with_sound">"आवाज़ के साथ"</string>
+    <string name="nutube_preview_no_sound">"बिना आवाज़"</string>
     <string name="nutube_settings_hide_watched_videos">"देखा हुआ छिपाएँ"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"वे वीडियो हटाता है जिन्हें आप यहाँ या अपने अकाउंट पर लगभग पूरा देख चुके हैं"</string>
     <string name="nutube_settings_hide_upcoming_videos">"जो वीडियो अभी लाइव नहीं हुए उन्हें छिपाएँ"</string>

@@ -68,8 +68,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Prekine povezavo s tem računom samo na tem televizorju"</string>
     <string name="nutube_settings_thumbnail_previews">"Predogled ob označitvi"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Na kartici, na kateri se ustavite, se predvaja kratek posnetek"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Zvok predogleda"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Predogledi so brez zvoka, razen če je to vklopljeno"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Podnapisi privzeto vklopljeni"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Vklopi podnapise v vašem jeziku, kadar jih video ima"</string>
     <string name="nutube_settings_content_region">"Država za videe"</string>
@@ -88,7 +86,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Sličica, vzeta iz samega videa"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtrirajte, kaj prikazuje stran nuTube. Zgodovina se nikoli ne filtrira."</string>
     <string name="nutube_settings_hide_shorts">"Skrij Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Pokončni posnetki, krajši od minute"</string>
+    <string name="nutube_settings_short_vertical_videos">"Pokončni posnetki, krajši od minute. Iskanje ima zanje še vedno vrstico"</string>
+    <string name="nutube_preview_with_sound">"Z zvokom"</string>
+    <string name="nutube_preview_no_sound">"Brez zvoka"</string>
     <string name="nutube_settings_hide_watched_videos">"Skrij ogledano"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Izpusti videe, ki ste jih skoraj do konca pogledali tukaj ali v svojem računu"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Skrij videe, ki še niso v živo"</string>

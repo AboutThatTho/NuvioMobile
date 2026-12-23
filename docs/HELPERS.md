@@ -152,6 +152,7 @@ to change a line, change the KDoc.
   - `NuvioMenuDialog()`: A long-press menu.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
   - `NuvioMenuRow()`: One action: a Nuvio button.
+  - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture ([anchor], its place on the screen in pixel...
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
 - `NuvioTabs.kt`
