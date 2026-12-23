@@ -227,11 +227,11 @@ internal fun ScoutCircle(
     }
 }
 
-private val CIRCLE = 44.dp
+internal val CIRCLE = 44.dp
 
 internal data class ScoutTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null)
 
-/** The row of tabs, drawn as the details page draws its Seasons. */
+/** The row of tabs, drawn as the details page draws its Seasons. [under] is for a [ScoutDropDown] below one of them. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun ScoutTabs(
@@ -242,7 +242,8 @@ internal fun ScoutTabs(
     selected: FocusRequester = FocusRequester.Default,
     entry: (ScoutTabItem) -> FocusRequester? = { null },
     whole: Boolean = false,
-    down: FocusRequester? = null
+    down: FocusRequester? = null,
+    under: @Composable (ScoutTabItem) -> Unit = {}
 ) {
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -255,13 +256,16 @@ internal fun ScoutTabs(
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             itemsIndexed(items, key = { _, item -> item.key }) { index, item ->
-                ScoutTab(item, focus(item.key), {
-                    onFocused(item)
-                    if (whole) scope.launch { list.showWhole(index) }
-                }, {
-                    if (!com.nuvio.tv.mobile.keyHintsShown) onFocused(item) // A finger has no highlight to rest on a tab
-                    onClick(item)
-                })
+                Box {
+                    ScoutTab(item, focus(item.key), {
+                        onFocused(item)
+                        if (whole) scope.launch { list.showWhole(index) }
+                    }, {
+                        if (!com.nuvio.tv.mobile.keyHintsShown) onFocused(item) // A finger has no highlight to rest on a tab
+                        onClick(item)
+                    })
+                    under(item)
+                }
             }
         }
     }

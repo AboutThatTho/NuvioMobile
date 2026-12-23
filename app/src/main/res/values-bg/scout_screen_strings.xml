@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Вижте какво е научил „Открийте“ и го променете</string>
     <string name="scout_q_who">Кой гледа</string>
     <string name="scout_watch_anything">Каквото и да е</string>
-    <string name="scout_watch_movie">Филм</string>
     <string name="scout_watch_series">Сериал</string>
     <string name="scout_watch_anime">Аниме</string>
     <string name="scout_watch_documentary">Документален филм</string>
@@ -72,7 +71,6 @@
     <string name="scout_region_africa">Африка</string>
     <string name="scout_region_latin_america">Латинска Америка</string>
     <string name="scout_region_australia_nz">Австралия и НЗ</string>
-    <string name="scout_q_how_long">Колко дълго</string>
     <string name="scout_slice_action">Пълно с екшън</string>
     <string name="scout_slice_scary">Страшно</string>
     <string name="scout_slice_romantic">Романтично</string>

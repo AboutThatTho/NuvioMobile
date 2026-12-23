@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Lihat apa yang dipelajari “Penemuan” dan sesuaikan</string>
     <string name="scout_q_who">Siapa yang menonton</string>
     <string name="scout_watch_anything">Apa saja</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Serial</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Dokumenter</string>
@@ -69,7 +68,6 @@
     <string name="scout_region_africa">Afrika</string>
     <string name="scout_region_latin_america">Amerika Latin</string>
     <string name="scout_region_australia_nz">Australia dan NZ</string>
-    <string name="scout_q_how_long">Berapa lama</string>
     <string name="scout_slice_action">Penuh aksi</string>
     <string name="scout_slice_scary">Seram</string>
     <string name="scout_slice_romantic">Romantis</string>

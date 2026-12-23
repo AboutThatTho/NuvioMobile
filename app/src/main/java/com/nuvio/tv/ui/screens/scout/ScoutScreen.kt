@@ -31,7 +31,9 @@ import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.material.icons.filled.Public
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import com.nuvio.tv.domain.model.ScoutRating
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
@@ -82,11 +84,9 @@ import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.ScoutPick
 import com.nuvio.tv.domain.model.ScoutTitle
 import com.nuvio.tv.domain.model.UserProfile
-import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsHost
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsViewModel
-import com.nuvio.tv.ui.scout.ScoutRateRow
 import com.nuvio.tv.ui.scout.ScoutRatingViewModel
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.scout.ask.AskInputBar
@@ -126,7 +126,6 @@ private const val FOCUS_TRIES = 8
 private const val WORD_MIXES = "word_mixes"
 private const val WORD_COUNTRY = "word_country"
 private val COMPACT_PAGE = 680.dp
-private const val PICK_TILES = 3
 private const val TASTE_TILES = 4
 private const val TASTE_ACROSS = 10
 /** The strip of tiles along the bottom, as a part of the page's height. */
@@ -136,7 +135,6 @@ private val MOBILE_TASTE_TILE = 150.dp
 private val MOBILE_TASTE_SLOT = 92.dp
 private val TOP_CIRCLE = 36.dp
 private val HERO_PLACE = BiasAlignment(-1f, 0f)
-private const val TASTE_BLOCK_BIAS = -.2f
 
 /** Room for the focus edge. Goes inside a scroll modifier, which clips, and comes off the padding outside it. */
 internal val ScoutFocusRoom = 20.dp
@@ -179,7 +177,6 @@ fun ScoutScreen(
     var showThumbs by rememberSaveable { mutableStateOf(false) }
     var chosenGenre by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmFresh by rememberSaveable { mutableStateOf(false) }
-    var rating by remember { mutableStateOf<ScoutPick?>(null) }
     var mixesOpen by rememberSaveable { mutableStateOf(startOnMixes) }
     var mixesOpened by remember { mutableStateOf(false) }
     if (mixesOpen) mixesOpened = true
@@ -249,6 +246,8 @@ fun ScoutScreen(
         return
     }
 
+    fun rate(pick: ScoutPick, chosen: ScoutRating?) =
+        ratings.setRating(ScoutTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie", pick.name, pick.poster), chosen)
     fun openPick(pick: ScoutPick) = onOpenTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie")
     val onTaste = !mixesOpen && !countryOpen && state.tab == ScoutTab.Taste && !state.surprise && state.moreLike == null
     if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) page@{
@@ -276,7 +275,6 @@ fun ScoutScreen(
         ) {
         val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
         val stripHeight = (this@page.maxHeight * STRIP_SHARE).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
-        val tasteRowHeight = scoutTileHeight(maxWidth, PICK_TILES).coerceAtMost(tallest)
         val tasteTileHeight = if (phone) MOBILE_TASTE_TILE else scoutTileHeight(maxWidth, TASTE_TILES).coerceAtMost(tallest)
         val tasteSlot = if (phone) MOBILE_TASTE_SLOT else (maxWidth - FOCUS_ROOM * 2 - NuvioTheme.spacing.lg * (TASTE_ACROSS - 1)) / TASTE_ACROSS
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
@@ -316,6 +314,11 @@ fun ScoutScreen(
                 },
                 asking = state.asking && !mixesOpen && !countryOpen,
                 onLength = { choosing = CHOOSING_LENGTH },
+                lengthOpen = choosing == CHOOSING_LENGTH,
+                onTime = {
+                    if (it != null) viewModel.pressTime(it)
+                    choosing = null
+                },
                 onWho = { choosing = CHOOSING_WHO },
                 onTaste = onTaste,
                 onOpenTaste = {
@@ -328,7 +331,7 @@ fun ScoutScreen(
                     countryOpen = false
                     mixesOpen = true
                 },
-                country = countryState.country.takeIf { countryState.on },
+                regional = countryState.on,
                 countryOn = countryOpen,
                 onCountry = {
                     mixesOpen = false
@@ -353,7 +356,10 @@ fun ScoutScreen(
             } else if (countryOpen) {
                 val row = countryState.shownTab
                 val title = countryState.focusedTitle
-                ScoutCountryTabs(countryState, ::focus, entry, onTab = countryModel::focusTab, onChange = { choosing = CHOOSING_COUNTRY })
+                ScoutCountryTabs(countryState, ::focus, entry, onTab = countryModel::focusTab, changing = choosing == CHOOSING_COUNTRY, onChanging = { choosing = CHOOSING_COUNTRY.takeIf { _ -> it } }, onChoose = {
+                    countryModel.choose(it)
+                    choosing = null
+                })
                 Box(heroBox.weight(1f), contentAlignment = HERO_PLACE) {
                     if (row != null && title != null) {
                         val pick = title.pick
@@ -366,7 +372,7 @@ fun ScoutScreen(
                             focus = ::focus,
                             controller = posterOptions.controller,
                             onOpen = { openPick(pick) },
-                            onRate = { rating = pick }
+                            onRate = { rate(pick, it) }
                         )
                     } else if (!countryState.loading) {
                         ScoutPageMessage(
@@ -387,7 +393,7 @@ fun ScoutScreen(
                 )
                 key(countryState.country) { ScoutCountryFirstFocus(countryState, viewModel.focusKey, entry) }
             } else if (onTaste) {
-                val hero: @Composable () -> Unit = { if (taste != null) ScoutTasteHero(taste, ::focus) { chosenGenre = it } }
+                val hero: @Composable () -> Unit = { if (taste != null && tasteModel != null) ScoutTasteHero(taste, ::focus, chosenGenre, onGenre = { chosenGenre = it }, onOpenSlice = onOpenSlice, onLeaveOut = tasteModel::leaveOut) }
                 val bottom: @Composable () -> Unit = {
                     if (taste != null && tasteModel != null) ScoutTasteBottom(
                         state = taste,
@@ -406,8 +412,8 @@ fun ScoutScreen(
                     Spacer(Modifier.height(NuvioTheme.spacing.xl))
                     bottom()
                 } else {
-                    Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = FOCUS_ROOM), contentAlignment = BiasAlignment(-1f, TASTE_BLOCK_BIAS)) { hero() }
-                    if (taste != null && tasteModel != null) Box(Modifier.height(tasteRowHeight + NuvioTheme.spacing.md)) { bottom() }
+                    Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = FOCUS_ROOM), contentAlignment = Alignment.TopStart) { hero() }
+                    bottom()
                 }
             } else {
                 if (state.asking) Box(Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM)) {
@@ -452,7 +458,7 @@ fun ScoutScreen(
                             focus = ::focus,
                             controller = posterOptions.controller,
                             onOpen = { openPick(hero.pick) },
-                            onRate = { rating = hero.pick },
+                            onRate = { rate(hero.pick, it) },
                             kind = when {
                                 state.moreLike != null -> stringResource(R.string.scout_more_like, state.moreLike!!)
                                 state.surprise -> stringResource(R.string.scout_tile_surprise)
@@ -474,41 +480,14 @@ fun ScoutScreen(
         ScoutTasteDialogs(
             viewModel = tasteModel,
             thumbs = taste.thumbs,
-            chosenGenre = chosenGenre,
-            onCloseGenre = { chosenGenre = null },
-            onOpenSlice = onOpenSlice,
             confirmFresh = confirmFresh,
             onCloseFresh = { confirmFresh = false },
             onFresh = { requesters[TAB_TASTE]?.let { runCatching { it.requestFocus() } } }
         )
     }
 
-    if (state.pinFor == null) when (choosing) {
-        CHOOSING_LENGTH -> ScoutLengthDialog(state.answers, onChoose = {
-            viewModel.pressTime(it)
-            choosing = null
-        }, onDismiss = { choosing = null })
-        CHOOSING_COUNTRY -> ScoutCountryDialog(countryState.country, countryState.box, onChoose = {
-            countryModel.choose(it)
-            choosing = null
-        }, onDismiss = { choosing = null })
-        CHOOSING_WHO -> ScoutWhoDialog(state, profiles, pictures, activeId, viewModel, onDismiss = { choosing = null })
-    }
-
-    rating?.let { pick ->
-        val first = remember { FocusRequester() }
-        val id = "tmdb:${pick.tmdbId}"
-        NuvioDialog(onDismiss = { rating = null }, title = pick.name) {
-            ScoutRateRow(
-                current = scoutProfile.rating(id),
-                onRate = {
-                    ratings.setRating(ScoutTitle(id, if (pick.tv) "series" else "movie", pick.name, pick.poster), it)
-                    rating = null
-                },
-                firstFocus = first
-            )
-        }
-        LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
+    if (state.pinFor == null && choosing == CHOOSING_WHO) {
+        ScoutWhoDialog(state, profiles, pictures, activeId, viewModel, onDismiss = { choosing = null })
     }
 
     val optionsState by posterOptions.controller.state.collectAsState()
@@ -589,41 +568,44 @@ internal fun ScoutTopRow(
     onAsk: (() -> Unit)?,
     asking: Boolean,
     onLength: () -> Unit,
+    lengthOpen: Boolean,
+    onTime: (ScoutTime?) -> Unit,
     onWho: () -> Unit,
     onTaste: Boolean,
     onOpenTaste: () -> Unit,
     mixesOn: Boolean,
     onMixes: () -> Unit,
-    country: String?,
+    regional: Boolean,
     countryOn: Boolean,
     onCountry: () -> Unit
 ) {
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
-    MobileTwoLines(Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM - NuvioTheme.spacing.md).scoutRowExit(down = down), NuvioTheme.spacing.sm, Alignment.Top, start = {
-        Row(Modifier.mobileScrollX()) {
-        ScoutWatch.entries.forEach { watch ->
-            ScoutWord(
-                label = stringResource(watch.labelRes),
-                onClick = { onWatch(watch) },
-                modifier = focus("watch_${watch.code}"),
-                on = !mixesOn && !countryOn && !onTaste && answers.watch == watch
-            )
-        }
-        if (com.nuvio.tv.domain.model.ScoutMixes.available) {
-            ScoutWord(stringResource(R.string.scout_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
-        }
+    // The words begin where the row of moods below them does.
+    MobileTwoLines(Modifier.fillMaxWidth().scoutRowExit(down = down), NuvioTheme.spacing.sm, Alignment.Top, fill = true, start = {
+        Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = FOCUS_ROOM)) {
+            ScoutWatch.entries.forEach { watch ->
+                ScoutWord(
+                    label = stringResource(watch.labelRes),
+                    onClick = { onWatch(watch) },
+                    modifier = focus("watch_${watch.code}"),
+                    on = !mixesOn && !countryOn && !onTaste && answers.watch == watch
+                )
+                if (watch == ScoutWatch.SERIES && com.nuvio.tv.domain.model.ScoutMixes.available) {
+                    ScoutWord(stringResource(R.string.scout_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
+                }
+            }
+            if (regional) ScoutWord(stringResource(R.string.scout_regional), onCountry, focus(WORD_COUNTRY), on = countryOn)
         }
     }, end = {
-        Row(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.md), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, if (upright) Alignment.Start else Alignment.End)) {
+        Row(Modifier.padding(start = if (upright) FOCUS_ROOM else NuvioTheme.spacing.md, end = FOCUS_ROOM), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             if (onAsk != null) {
                 ScoutCircle(stringResource(R.string.scout_or_just_ask), onAsk, focus("ask"), TOP_CIRCLE, on = asking, quiet = true) { ScoutCircleIcon(Icons.Default.Mic) }
             }
-            if (country != null) {
-                val name = scoutCountryName(country).ifBlank { stringResource(R.string.scout_group_country) }
-                ScoutCircle(name, onCountry, focus(WORD_COUNTRY), TOP_CIRCLE, on = countryOn, quiet = true) { ScoutCircleIcon(Icons.Default.Public) }
-            }
-            ScoutCircle(stringResource(answers.time.labelRes), onLength, focus("word_length"), TOP_CIRCLE, on = answers.time != ScoutTime.ANY, quiet = true) {
-                ScoutCircleIcon(Icons.Default.Schedule)
+            Box {
+                ScoutCircle(stringResource(answers.time.labelRes), onLength, focus("word_length"), TOP_CIRCLE, on = answers.time != ScoutTime.ANY, quiet = true) {
+                    ScoutCircleIcon(Icons.Default.Schedule)
+                }
+                if (lengthOpen) ScoutLengthDropDown(answers, onChoose = onTime, onDismiss = { onTime(null) })
             }
             ScoutCircle(stringResource(R.string.scout_your_taste), onOpenTaste, focus(TAB_TASTE), TOP_CIRCLE, on = onTaste, quiet = true) { ScoutCircleIcon(Icons.Default.Insights) }
             val joined = profiles.filter { it.id in others }

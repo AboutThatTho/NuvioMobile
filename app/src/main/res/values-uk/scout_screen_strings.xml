@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Перегляньте, що дізнався «Навігатор», і підкоригуйте</string>
     <string name="scout_q_who">Хто дивиться</string>
     <string name="scout_watch_anything">Що завгодно</string>
-    <string name="scout_watch_movie">Фільм</string>
     <string name="scout_watch_series">Серіал</string>
     <string name="scout_watch_anime">Аніме</string>
     <string name="scout_watch_documentary">Документальний</string>
@@ -78,7 +77,6 @@
     <string name="scout_region_africa">Африка</string>
     <string name="scout_region_latin_america">Латинська Америка</string>
     <string name="scout_region_australia_nz">Австралія та НЗ</string>
-    <string name="scout_q_how_long">Тривалість</string>
     <string name="scout_slice_action">Багато екшену</string>
     <string name="scout_slice_scary">Страшне</string>
     <string name="scout_slice_romantic">Романтичне</string>

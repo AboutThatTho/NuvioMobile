@@ -10,7 +10,6 @@
     <string name="scout_your_taste_sub">Discover கற்றதைப் பார்த்துச் சரிசெய்யுங்கள்</string>
     <string name="scout_q_who">யார் பார்க்கிறார்கள்</string>
     <string name="scout_watch_anything">எதுவானாலும்</string>
-    <string name="scout_watch_movie">திரைப்படம்</string>
     <string name="scout_watch_series">தொடர்</string>
     <string name="scout_watch_anime">அனிமே</string>
     <string name="scout_watch_documentary">ஆவணப்படம்</string>
@@ -77,7 +76,6 @@
     <string name="scout_region_africa">ஆப்பிரிக்கா</string>
     <string name="scout_region_latin_america">லத்தீன் அமெரிக்கா</string>
     <string name="scout_region_australia_nz">ஆஸ்திரேலியா &amp; NZ</string>
-    <string name="scout_q_how_long">எவ்வளவு நேரம்</string>
     <string name="scout_slice_action">அதிரடி நிறைந்தவை</string>
     <string name="scout_slice_scary">பயமுறுத்துபவை</string>
     <string name="scout_slice_romantic">காதல்</string>

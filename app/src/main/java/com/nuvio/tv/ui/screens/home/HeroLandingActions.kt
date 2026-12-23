@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.animation.ContentTransform
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.CornerRadius
@@ -177,11 +178,7 @@ internal fun HeroLandingButtons(
                 // The circle opens out into its three choices, and closes back into it.
                 HeroButton.RATE -> AnimatedContent(
                     targetState = buttons.choice != null,
-                    transitionSpec = {
-                        (fadeIn(tween(RATE_MS)) + slideInHorizontally(tween(RATE_MS)) { -it / 4 })
-                            .togetherWith(fadeOut(tween(RATE_MS / 2)))
-                            .using(SizeTransform(clip = true) { _, _ -> tween(RATE_MS, easing = FastOutSlowInEasing) })
-                    },
+                    transitionSpec = { heroRateMotion(clip = true) },
                     contentAlignment = Alignment.CenterStart,
                     label = "heroRate" // theme-check: ok: animation debug label, not shown
                 ) { open ->
@@ -200,6 +197,12 @@ internal fun HeroLandingButtons(
         }
     }
 }
+
+/** How Rate opens out into its choices and closes back. [clip] false leaves room for what is drawn past its edges. */
+internal fun heroRateMotion(clip: Boolean): ContentTransform =
+    (fadeIn(tween(RATE_MS)) + slideInHorizontally(tween(RATE_MS)) { -it / 4 })
+        .togetherWith(fadeOut(tween(RATE_MS / 2)))
+        .using(SizeTransform(clip = clip) { _, _ -> tween(RATE_MS, easing = FastOutSlowInEasing) })
 
 @Composable
 private fun HeroPillLabel(text: String) =

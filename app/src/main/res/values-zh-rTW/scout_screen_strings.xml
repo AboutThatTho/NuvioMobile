@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">查看 「探索」 學到了什麼，並進行調整</string>
     <string name="scout_q_who">誰在看</string>
     <string name="scout_watch_anything">都可以</string>
-    <string name="scout_watch_movie">電影</string>
     <string name="scout_watch_series">影集</string>
     <string name="scout_watch_anime">動畫</string>
     <string name="scout_watch_documentary">紀錄片</string>
@@ -69,7 +68,6 @@
     <string name="scout_region_africa">非洲</string>
     <string name="scout_region_latin_america">拉丁美洲</string>
     <string name="scout_region_australia_nz">澳洲和紐西蘭</string>
-    <string name="scout_q_how_long">長度</string>
     <string name="scout_slice_action">動作十足</string>
     <string name="scout_slice_scary">恐怖</string>
     <string name="scout_slice_romantic">浪漫</string>

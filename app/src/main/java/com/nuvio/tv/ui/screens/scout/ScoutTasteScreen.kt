@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.scout
 
+import com.nuvio.tv.ui.components.NuvioMenuRow
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -76,10 +79,9 @@ import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.util.Locale
 
-private val TASTE_CHART_WIDTH = 290.dp
-private val TASTE_DECADES_WIDTH = 270.dp
+private val PHONE_CHART_WIDTH = 290.dp
+private val NAMES_WIDEST = 160.dp
 private val CHART_GAP = 40.dp
-private val CHARTS_DROP = 28.dp
 private val CHART_BODY = 112.dp
 private val CHART_LINE = 26.dp
 private val LEARN_BUTTON = 150.dp
@@ -110,9 +112,16 @@ private const val SCOUT_ROW_LEARN = "learn"
 
 /** The upper part of the Your taste tab: the headline and three charts, straight on the picture. */
 @Composable
-internal fun ScoutTasteHero(state: ScoutTasteState, focus: (String) -> Modifier, onGenre: (String) -> Unit) {
+internal fun ScoutTasteHero(
+    state: ScoutTasteState,
+    focus: (String) -> Modifier,
+    chosenGenre: String?,
+    onGenre: (String?) -> Unit,
+    onOpenSlice: (String) -> Unit,
+    onLeaveOut: (Int) -> Unit
+) {
     val summary = state.summary
-    Column(Modifier.offset(y = NuvioTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         when {
             state.working -> Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
                 Text(stringResource(R.string.scout_taste_working, state.done, state.total), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.SemiBold, color = NuvioTheme.colors.TextPrimary)
@@ -126,26 +135,34 @@ internal fun ScoutTasteHero(state: ScoutTasteState, focus: (String) -> Modifier,
         }
         if (summary.isEmpty) return@Column
         ScoutTasteHead(state)
+        // A TV shares its width between the three; a phone scrolls sideways through them.
+        val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
         Row(
-            modifier = Modifier.mobileRowScroll().offset(x = -NuvioTheme.spacing.xs).padding(top = CHARTS_DROP),
+            modifier = Modifier.fillMaxWidth().mobileRowScroll().offset(x = -NuvioTheme.spacing.xs),
             horizontalArrangement = Arrangement.spacedBy(CHART_GAP)
         ) {
+            val chart = if (phone) Modifier.width(PHONE_CHART_WIDTH) else Modifier.weight(1f)
             val genres = summary.genres.mapNotNull { bar -> genreName(bar.key)?.let { bar to it } }.take(TASTE_LINES)
-            ScoutChart(stringResource(R.string.scout_taste_genres), TASTE_CHART_WIDTH) {
+            ScoutChart(stringResource(R.string.scout_taste_genres), chart) {
+                val names = nameColumn(genres.map { it.second })
                 ScoutChartLines(genres.size) {
                     genres.forEachIndexed { index, (bar, name) ->
-                        ScoutGenreRow(name, bar.share, index == 0, onClick = { onGenre(bar.key) }, modifier = focus("taste_genre_${bar.key}"))
+                        Box {
+                            ScoutGenreRow(name, names, bar.share, index == 0, onClick = { onGenre(bar.key) }, modifier = focus("taste_genre_${bar.key}"))
+                            if (chosenGenre == bar.key) ScoutGenreDropDown(name, onDismiss = { onGenre(null) }, onShow = { onOpenSlice("genre_${bar.key}") }, onLeaveOut = { bar.key.toIntOrNull()?.let(onLeaveOut) })
+                        }
                     }
                 }
             }
-            ScoutChart(stringResource(R.string.scout_taste_decades), TASTE_DECADES_WIDTH) {
+            ScoutChart(stringResource(R.string.scout_taste_decades), chart) {
                 ScoutDecades(summary.decades)
             }
             val countries = summary.countries.take(TASTE_LINES)
-            ScoutChart(stringResource(R.string.scout_taste_from), TASTE_CHART_WIDTH) {
+            ScoutChart(stringResource(R.string.scout_taste_from), chart) {
+                val names = nameColumn(countries.map { countryName(it.key) })
                 ScoutChartLines(countries.size) {
                     countries.forEachIndexed { index, bar ->
-                        ScoutBarLine(countryName(bar.key), bar.share, index == 0, Modifier.padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xxs))
+                        ScoutBarLine(countryName(bar.key), names, bar.share, index == 0, Modifier.padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xxs))
                     }
                 }
             }
@@ -153,10 +170,32 @@ internal fun ScoutTasteHero(state: ScoutTasteState, focus: (String) -> Modifier,
     }
 }
 
+/** What pressing a genre offers, below it. */
+@Composable
+private fun ScoutGenreDropDown(name: String, onDismiss: () -> Unit, onShow: () -> Unit, onLeaveOut: () -> Unit) {
+    val first = remember { FocusRequester() }
+    ScoutDropDown(onDismiss) {
+        NuvioMenuRow(stringResource(R.string.scout_genre_show, name), onClick = { onDismiss(); onShow() }, modifier = Modifier.focusRequester(first))
+        NuvioMenuRow(stringResource(R.string.scout_genre_leave_out, name), onClick = { onDismiss(); onLeaveOut() })
+    }
+    LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
+}
+
+/** Room for the longest of a chart's names, so every name is whole and the bars start close beside them, in line. */
+@Composable
+private fun nameColumn(names: List<String>): Dp {
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.bodySmall
+    val density = LocalDensity.current
+    return remember(names, style, density) {
+        with(density) { (names.maxOfOrNull { measurer.measure(it, style, maxLines = 1).size.width } ?: 0).toDp() + 1.dp }.coerceAtMost(NAMES_WIDEST)
+    }
+}
+
 /** Same title line and same body height for every chart, however much each one has to show. */
 @Composable
-private fun ScoutChart(title: String, width: Dp, body: @Composable () -> Unit) {
-    Column(Modifier.width(width), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+private fun ScoutChart(title: String, modifier: Modifier, body: @Composable () -> Unit) {
+    Column(modifier, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         Text(title, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xs))
         Box(Modifier.fillMaxWidth().height(CHART_BODY)) { body() }
     }
@@ -203,12 +242,9 @@ internal fun ScoutTasteBottom(
     }
     val showOnRest: (String) -> Unit = { wanted -> if (row != wanted) viewModel.showRow(wanted) }
     Column(Modifier.padding(top = NuvioTheme.spacing.xs), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        // On a line of its own: beside the words it left no room for Start Fresh at the end.
+        Text(stringResource(R.string.scout_taste_shaping_short), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.Secondary, maxLines = 1, modifier = Modifier.padding(horizontal = ScoutFocusRoom))
         Row(Modifier.fillMaxWidth().mobileScrollX().padding(horizontal = ScoutFocusRoom), verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.padding(vertical = NuvioTheme.spacing.xs)) {
-                Text(stringResource(R.string.scout_taste_shaping_short), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.Secondary, maxLines = 1)
-                Spacer(Modifier.padding(top = NuvioTheme.spacing.xxs).height(NuvioTheme.spacing.xxs))
-            }
-            Spacer(Modifier.width(NuvioTheme.spacing.sm))
             ScoutWord(stringResource(R.string.scout_taste_titles), { showOnRest(SCOUT_ROW_TITLES) }, focus("taste_row_titles"), on = row == SCOUT_ROW_TITLES, onFocused = { showOnRest(SCOUT_ROW_TITLES) })
             ScoutWord(stringResource(R.string.scout_taste_directors), { showOnRest(SCOUT_ROW_DIRECTORS) }, focus("taste_row_directors"), on = row == SCOUT_ROW_DIRECTORS, onFocused = { showOnRest(SCOUT_ROW_DIRECTORS) })
             ScoutWord(stringResource(R.string.scout_taste_actors), { showOnRest(SCOUT_ROW_ACTORS) }, focus("taste_row_actors"), on = row == SCOUT_ROW_ACTORS, onFocused = { showOnRest(SCOUT_ROW_ACTORS) })
@@ -292,43 +328,15 @@ private fun ScoutFaceRow(people: List<ScoutTastePerson>, size: Dp, slot: Dp, foc
     }
 }
 
-/** What pressing a genre offers, and the question before starting over. */
+/** The question before starting over. */
 @Composable
 internal fun ScoutTasteDialogs(
     viewModel: ScoutTasteViewModel,
     thumbs: Int,
-    chosenGenre: String?,
-    onCloseGenre: () -> Unit,
-    onOpenSlice: (String) -> Unit,
     confirmFresh: Boolean,
     onCloseFresh: () -> Unit,
     onFresh: () -> Unit
 ) {
-    chosenGenre?.let { key ->
-        val name = genreName(key).orEmpty()
-        val show = remember { FocusRequester() }
-        NuvioDialog(onDismiss = onCloseGenre, title = name) {
-            Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                ScoutChip(
-                    stringResource(R.string.scout_genre_show, name),
-                    onClick = {
-                        onCloseGenre()
-                        onOpenSlice("genre_$key")
-                    },
-                    modifier = Modifier.fillMaxWidth().focusRequester(show)
-                )
-                ScoutChip(
-                    stringResource(R.string.scout_genre_leave_out, name),
-                    onClick = {
-                        onCloseGenre()
-                        key.toIntOrNull()?.let(viewModel::leaveOut)
-                    },
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-        }
-        LaunchedEffect(Unit) { show.requestFocusAfterFrames() }
-    }
     if (confirmFresh) {
         val cancel = remember { FocusRequester() }
         NuvioDialog(
@@ -402,7 +410,7 @@ private fun ScoutStat(value: Int, label: String) {
 }
 
 @Composable
-private fun ScoutGenreRow(name: String, share: Float, strongest: Boolean, onClick: () -> Unit, modifier: Modifier) {
+private fun ScoutGenreRow(name: String, names: Dp, share: Float, strongest: Boolean, onClick: () -> Unit, modifier: Modifier) {
     val shape = RoundedCornerShape(NuvioTheme.radii.sm)
     Card(
         onClick = onClick,
@@ -415,19 +423,19 @@ private fun ScoutGenreRow(name: String, share: Float, strongest: Boolean, onClic
             focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
         )
     ) {
-        ScoutBarLine(name, share, strongest, Modifier.padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xxs))
+        ScoutBarLine(name, names, share, strongest, Modifier.padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xxs))
     }
 }
 
 @Composable
-private fun ScoutBarLine(name: String, share: Float, strongest: Boolean, modifier: Modifier) {
+private fun ScoutBarLine(name: String, names: Dp, share: Float, strongest: Boolean, modifier: Modifier) {
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
-        Text(name, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(.42f))
-        ScoutTrack(share, Modifier.weight(.58f), strongest)
+        Text(name, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(names))
+        ScoutTrack(share, Modifier.weight(1f), strongest)
     }
 }
 

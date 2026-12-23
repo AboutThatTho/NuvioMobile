@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Xem “Khám phá” đã học được gì và điều chỉnh</string>
     <string name="scout_q_who">Ai đang xem</string>
     <string name="scout_watch_anything">Gì cũng được</string>
-    <string name="scout_watch_movie">Phim</string>
     <string name="scout_watch_series">Phim bộ</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Phim tài liệu</string>
@@ -69,7 +68,6 @@
     <string name="scout_region_africa">Châu Phi</string>
     <string name="scout_region_latin_america">Mỹ Latinh</string>
     <string name="scout_region_australia_nz">Úc và NZ</string>
-    <string name="scout_q_how_long">Bao lâu</string>
     <string name="scout_slice_action">Đầy hành động</string>
     <string name="scout_slice_scary">Đáng sợ</string>
     <string name="scout_slice_romantic">Lãng mạn</string>

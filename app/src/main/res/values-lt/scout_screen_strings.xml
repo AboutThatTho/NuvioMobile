@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Pažiūrėkite, ką sužinojo „Atrasti“, ir pakoreguokite</string>
     <string name="scout_q_who">Kas žiūri</string>
     <string name="scout_watch_anything">Bet ką</string>
-    <string name="scout_watch_movie">Filmas</string>
     <string name="scout_watch_series">Serialas</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Dokumentinis</string>
@@ -78,7 +77,6 @@
     <string name="scout_region_africa">Afrika</string>
     <string name="scout_region_latin_america">Lotynų Amerika</string>
     <string name="scout_region_australia_nz">Australija ir NZ</string>
-    <string name="scout_q_how_long">Kiek laiko</string>
     <string name="scout_slice_action">Daug veiksmo</string>
     <string name="scout_slice_scary">Baisu</string>
     <string name="scout_slice_romantic">Romantiška</string>

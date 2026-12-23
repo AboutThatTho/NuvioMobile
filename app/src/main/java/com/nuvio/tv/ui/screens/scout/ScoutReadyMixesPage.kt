@@ -50,7 +50,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 private const val NAMES_SHOWN = 4
-private const val READY_PREFIX = "ready_"
 private const val READY_TILE_PREFIX = "ready_tile_"
 private const val READY_TAB_PREFIX = "ready_tab_"
 private const val READY_FOCUS_TRIES = 8
@@ -321,14 +320,14 @@ internal fun ScoutReadyTiles(
 }
 
 /**
- * Focus lands on the first tile when the page opens, as it does on the picks. Coming back from a channel or from making one it
- * returns to what was pressed. Tries for a while, as the page may still be sliding in.
+ * Focus stays on the word that opened the page, and coming back from a channel or from making one it returns to what
+ * was pressed. With neither, it lands on the first tile. Tries for a while, as the page may still be sliding in.
  */
 @Composable
 internal fun ScoutReadyFirstFocus(state: ScoutReadyState, last: String?, entry: (String) -> FocusRequester) {
     val first = state.tiles.firstOrNull()?.mix?.id ?: return
     LaunchedEffect(Unit) {
-        val back = last?.takeIf { it.startsWith(READY_PREFIX) }
+        val back = last?.takeIf { it != SCOUT_FOCUS_FOR_YOU }
         if (back != null) repeat(READY_FOCUS_TRIES) {
             if (entry(back).requestFocusAfterFrames()) return@LaunchedEffect
         }

@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Se, hvad ”Opdag” har lært, og juster det</string>
     <string name="scout_q_who">Hvem ser med</string>
     <string name="scout_watch_anything">Hvad som helst</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Serie</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Dokumentar</string>
@@ -72,7 +71,6 @@
     <string name="scout_region_africa">Afrika</string>
     <string name="scout_region_latin_america">Latinamerika</string>
     <string name="scout_region_australia_nz">Australien og NZ</string>
-    <string name="scout_q_how_long">Hvor længe</string>
     <string name="scout_slice_action">Fuld af action</string>
     <string name="scout_slice_scary">Uhyggelig</string>
     <string name="scout_slice_romantic">Romantisk</string>

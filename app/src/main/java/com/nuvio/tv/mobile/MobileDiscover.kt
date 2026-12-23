@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -31,15 +32,16 @@ internal fun discoverWidth(tv: Float): Float = if (rememberIsMobileView()) 1f el
 @Composable
 internal fun Modifier.mobilePageScroll(): Modifier = if (rememberIsPhoneDevice()) verticalScroll(rememberScrollState()) else this
 
-/** [start] and [end] beside each other, or one under the other on an upright phone. */
+/** [start] and [end] beside each other, or one under the other on an upright phone. [fill]: start takes the room end leaves. */
 @Composable
 internal fun MobileTwoLines(
     modifier: Modifier,
     gap: Dp,
     align: Alignment.Vertical = Alignment.CenterVertically,
+    fill: Boolean = false,
     start: @Composable () -> Unit,
     end: @Composable () -> Unit,
 ) {
     if (rememberIsMobileView()) Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(gap)) { start(); end() }
-    else Row(modifier, verticalAlignment = align) { start(); end() }
+    else Row(modifier, verticalAlignment = align) { if (fill) Box(Modifier.weight(1f)) { start() } else start(); end() }
 }

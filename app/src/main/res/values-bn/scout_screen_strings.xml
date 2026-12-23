@@ -10,7 +10,6 @@
     <string name="scout_your_taste_sub">Discover কী শিখেছে দেখুন ও ঠিক করুন</string>
     <string name="scout_q_who">কে কে দেখছেন</string>
     <string name="scout_watch_anything">যেকোনো কিছু</string>
-    <string name="scout_watch_movie">সিনেমা</string>
     <string name="scout_watch_series">সিরিজ</string>
     <string name="scout_watch_anime">অ্যানিমে</string>
     <string name="scout_watch_documentary">তথ্যচিত্র</string>
@@ -77,7 +76,6 @@
     <string name="scout_region_africa">আফ্রিকা</string>
     <string name="scout_region_latin_america">লাতিন আমেরিকা</string>
     <string name="scout_region_australia_nz">অস্ট্রেলিয়া ও নিউজিল্যান্ড</string>
-    <string name="scout_q_how_long">কতক্ষণ</string>
     <string name="scout_slice_action">অ্যাকশনে ভরা</string>
     <string name="scout_slice_scary">ভয়ের</string>
     <string name="scout_slice_romantic">রোমান্টিক</string>

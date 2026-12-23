@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Pozrite sa, čo sa „Objavovať“ naučil, a upravte to</string>
     <string name="scout_q_who">Kto pozerá</string>
     <string name="scout_watch_anything">Čokoľvek</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Seriál</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Dokumentárny</string>
@@ -78,7 +77,6 @@
     <string name="scout_region_africa">Afrika</string>
     <string name="scout_region_latin_america">Latinská Amerika</string>
     <string name="scout_region_australia_nz">Austrália a NZ</string>
-    <string name="scout_q_how_long">Ako dlho</string>
     <string name="scout_slice_action">Plné akcie</string>
     <string name="scout_slice_scary">Strašidelné</string>
     <string name="scout_slice_romantic">Romantické</string>

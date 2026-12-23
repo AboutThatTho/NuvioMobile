@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">「ディスカバー」が学んだ内容を確認して調整</string>
     <string name="scout_q_who">誰が見る</string>
     <string name="scout_watch_anything">何でも</string>
-    <string name="scout_watch_movie">映画</string>
     <string name="scout_watch_series">シリーズ</string>
     <string name="scout_watch_anime">アニメ</string>
     <string name="scout_watch_documentary">ドキュメンタリー</string>
@@ -69,7 +68,6 @@
     <string name="scout_region_africa">アフリカ</string>
     <string name="scout_region_latin_america">ラテンアメリカ</string>
     <string name="scout_region_australia_nz">オーストラリアとNZ</string>
-    <string name="scout_q_how_long">長さ</string>
     <string name="scout_slice_action">アクション満載</string>
     <string name="scout_slice_scary">怖い</string>
     <string name="scout_slice_romantic">ロマンチック</string>

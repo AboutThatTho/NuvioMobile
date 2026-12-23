@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="scout_mood_question">What are you in the mood for?</string>
+    <string name="scout_regional">Regional</string>
     <string name="scout_your_taste">Your Taste</string>
     <string name="scout_your_taste_sub">See what Discover has learnt and adjust it</string>
     <string name="scout_q_who">Who is watching</string>
     <string name="scout_watch_anything">Anything</string>
-    <string name="scout_watch_movie">Movie</string>
     <string name="scout_watch_series">Series</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Documentary</string>
@@ -72,7 +72,6 @@
     <string name="scout_region_africa">Africa</string>
     <string name="scout_region_latin_america">Latin America</string>
     <string name="scout_region_australia_nz">Australia and NZ</string>
-    <string name="scout_q_how_long">How long</string>
     <string name="scout_slice_action">Action-packed</string>
     <string name="scout_slice_scary">Scary</string>
     <string name="scout_slice_romantic">Romantic</string>
