@@ -106,7 +106,9 @@ internal fun HomeQuickSettingsPanel(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
     /** The tile being carried (hold OK, Move), as the apps are; the drawer leaves Back to it meanwhile. */
-    move: AppMoveState = rememberAppMoveState()
+    move: AppMoveState = rememberAppMoveState(),
+    /** The tile whose page Back just left: it has the highlight again. */
+    cameFrom: HomeQuickTile? = null
 ) {
     val context = LocalContext.current
     val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
@@ -267,6 +269,7 @@ internal fun HomeQuickSettingsPanel(
         ).filterNotNull()
         val arranged = rememberHomeQuickTiles()
         val visible = arranged.order.filterNot { it in arranged.hidden }.mapNotNull { id -> tiles.firstOrNull { it.id == id } }
+        val landing = visible.indexOfFirst { it.id == cameFrom }.coerceAtLeast(0)
         var menuFor by remember { mutableStateOf<HomeQuickTile?>(null) }
         // The tile with the highlight was hidden: the first one takes it.
         var hides by remember { mutableIntStateOf(0) }
@@ -292,7 +295,7 @@ internal fun HomeQuickSettingsPanel(
                         tile.copy(onClick = { if (!move.placeAt(tile.id.name, visible.map { it.id.name })) tile.onClick() }),
                         moving = move.carrying == tile.id.name,
                         onLongClick = { menuFor = tile.id },
-                        modifier = Modifier.weight(1f).then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
+                        modifier = Modifier.weight(1f).then(if (index == landing) Modifier.focusRequester(firstFocus) else Modifier)
                     )
                 }
             }
