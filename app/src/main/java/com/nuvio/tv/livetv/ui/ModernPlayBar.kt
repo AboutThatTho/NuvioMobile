@@ -283,9 +283,8 @@ internal fun ModernPlayBar(
                                 PanelControl.SPORTS -> ModernPill(Icons.Default.GridView, stringResource(R.string.mpb_multiview), f, iconOnly = io)
                                 PanelControl.PIN -> ModernPill(if (pinOn) Icons.Default.PushPin else Icons.Outlined.PushPin, stringResource(R.string.mpb_pin), f, on = pinOn, iconOnly = io)
                                 PanelControl.BELL -> ModernPill(if (bellOn) Icons.Default.NotificationsActive else Icons.Default.NotificationsNone, stringResource(R.string.mpb_remind), f, on = bellOn, iconOnly = io)
-                                // Drawn on a phone only so far: a TV's bar leaves these two out.
-                                PanelControl.PIP -> if (touch != null) ModernPill(Icons.Default.PictureInPictureAlt, stringResource(R.string.pip_title), f, iconOnly = true)
-                                PanelControl.SOURCES -> if (touch != null) ModernPill(Icons.Default.Cloud, stringResource(R.string.iptv_player_a11y_sources), f, iconOnly = true)
+                                PanelControl.PIP -> ModernPill(Icons.Default.PictureInPictureAlt, stringResource(R.string.pip_title), f, iconOnly = true)
+                                PanelControl.SOURCES -> ModernPill(Icons.Default.Cloud, stringResource(R.string.iptv_player_a11y_sources), f, iconOnly = true)
                                 PanelControl.MORE -> ModernPill(Icons.Default.MoreHoriz, stringResource(R.string.mpb_more), f, iconOnly = true)
                                 else -> Unit
                             } }
