@@ -85,6 +85,9 @@ internal fun SearchInputField(
     var isDiscoverButtonFocused by remember { mutableStateOf(false) }
     var isVoiceButtonFocused by remember { mutableStateOf(false) }
     val isRtl = isRtlLayout()
+    // Upright on a phone the buttons are smaller, so the box has room for a line of text.
+    val buttonSize = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.huge, 48.dp)
+    val gap = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.md, NuvioTheme.spacing.sm)
     Row(
         modifier = modifier
             .fillMaxWidth()
@@ -100,7 +103,7 @@ internal fun SearchInputField(
                         discoverFocusRequester?.let { Modifier.focusRequester(it) } ?: Modifier
                     )
                     .onFocusChanged { isDiscoverButtonFocused = it.isFocused }
-                    .size(NuvioTheme.spacing.huge)
+                    .size(buttonSize)
                     .border(
                         width = if (isDiscoverButtonFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.hairline,
                         color = if (isDiscoverButtonFocused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border,
@@ -118,7 +121,7 @@ internal fun SearchInputField(
                 )
             }
 
-            Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+            Spacer(modifier = Modifier.width(gap))
         }
 
         if (showVoiceSearch) {
@@ -154,7 +157,7 @@ internal fun SearchInputField(
 
             Box(
                 contentAlignment = Alignment.Center,
-                modifier = Modifier.size(72.dp) // extra room for rings
+                modifier = Modifier.size(com.nuvio.tv.mobile.mobileDp(72.dp, 48.dp)) // extra room for rings
             ) {
                 // Layer 1: Pulsating ring (constant rhythm)
                 if (isVoiceListening) {
@@ -196,7 +199,7 @@ internal fun SearchInputField(
                             isVoiceButtonFocused = it.isFocused
                             onVoiceFocusChanged(it.isFocused)
                         }
-                        .size(NuvioTheme.spacing.huge)
+                        .size(buttonSize)
                         .border(
                             width = if (isVoiceButtonFocused || isVoiceListening) NuvioTheme.spacing.xxs else NuvioTheme.spacing.hairline,
                             color = if (isVoiceListening) themeAccent else if (isVoiceButtonFocused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border,
@@ -215,7 +218,7 @@ internal fun SearchInputField(
                 }
             }
 
-            Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+            Spacer(modifier = Modifier.width(gap))
         }
 
         // The Leanback IME restarts its input session when the field regains focus or is selected
@@ -310,6 +313,8 @@ internal fun SearchInputField(
             placeholder = {
                 Text(
                     text = placeholder,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     color = NuvioTheme.colors.TextTertiary
                 )
             },
@@ -331,7 +336,7 @@ internal fun SearchInputField(
         // icon so it is reachable with the D-pad, matching the voice button's treatment.
         if (query.isNotEmpty()) {
             var isClearButtonFocused by remember { mutableStateOf(false) }
-            Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
+            Spacer(modifier = Modifier.width(gap))
             IconButton(
                 onClick = {
                     // Clearing drops this button from the row, so hand focus back first.
@@ -340,7 +345,7 @@ internal fun SearchInputField(
                 },
                 modifier = Modifier
                     .onFocusChanged { isClearButtonFocused = it.isFocused }
-                    .size(NuvioTheme.spacing.huge)
+                    .size(buttonSize)
                     .border(
                         width = if (isClearButtonFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.hairline,
                         color = if (isClearButtonFocused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border,
