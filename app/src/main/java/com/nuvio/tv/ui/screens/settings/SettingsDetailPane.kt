@@ -52,8 +52,8 @@ internal fun SettingsDetailPane(
     onNavigateToPlugins: () -> Unit,
     onNavigateToCatalogOrder: () -> Unit,
     onNavigateToCollections: () -> Unit,
-    onNavigateToScoutTaste: () -> Unit,
-    onNavigateToScoutRoute: (String) -> Unit,
+    onNavigateToDiscoverTaste: () -> Unit,
+    onNavigateToDiscoverRoute: (String) -> Unit,
     isAddonManagementReadOnly: Boolean,
     isPrimaryProfile: Boolean,
     onNavigateToAuthQrSignIn: () -> Unit,
@@ -178,10 +178,10 @@ internal fun SettingsDetailPane(
                 experienceModeViewModel = experienceModeViewModel
             )
         }
-        SettingsCategory.SCOUT -> ScoutSettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.SCOUT] else null,
-            onOpenTaste = onNavigateToScoutTaste,
-            onOpenRoute = onNavigateToScoutRoute
+        SettingsCategory.DISCOVER -> DiscoverSettingsContent(
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.DISCOVER] else null,
+            onOpenTaste = onNavigateToDiscoverTaste,
+            onOpenRoute = onNavigateToDiscoverRoute
         )
         SettingsCategory.INTEGRATION -> IntegrationSettingsContent(
             selectedSection = integrationSection,

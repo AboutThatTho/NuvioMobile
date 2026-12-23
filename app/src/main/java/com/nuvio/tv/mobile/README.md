@@ -138,5 +138,5 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `livetv/ui/LiveTvOverlayMode.kt` | Phone: `MobileOverlayTouch` and `overlayTap` on each row |
 | `launcher/PipWindowHost.kt`, `cameras/CameraView.kt`, `youtube/ShortsPlayer.kt` | Phone: picture-in-picture, cameras and Shorts by touch |
 | `ui/components/AppMoveMode.kt` | Phone: a picked-up tile goes where you tap (`placeAt`) |
-| `ui/screens/scout/*` | Phone: Discover upright and by touch |
+| `ui/screens/discover/*` | Phone: Discover upright and by touch |
 | Any hint about remote keys | Hidden, or said for touch (`keyHintsShown`, `touchHint`) |

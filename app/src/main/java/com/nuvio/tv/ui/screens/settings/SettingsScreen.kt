@@ -159,7 +159,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.APPEARANCE -> SettingsSectionSpec(category, stringResource(R.string.appearance_title), Icons.Default.Palette)
     SettingsCategory.LAYOUT -> SettingsSectionSpec(category, stringResource(R.string.settings_layout), Icons.Default.GridView)
     SettingsCategory.CONTENT_DISCOVERY -> SettingsSectionSpec(category, stringResource(R.string.settings_content_discovery), Icons.Default.Explore)
-    SettingsCategory.SCOUT -> SettingsSectionSpec(category, stringResource(R.string.nav_discover), Icons.Default.Explore)
+    SettingsCategory.DISCOVER -> SettingsSectionSpec(category, stringResource(R.string.nav_discover), Icons.Default.Explore)
     SettingsCategory.PLAYBACK -> SettingsSectionSpec(category, stringResource(R.string.settings_playback), Icons.Rounded.PlayArrow)
     SettingsCategory.INTEGRATION -> SettingsSectionSpec(category, stringResource(R.string.settings_integration), Icons.Default.Link)
     SettingsCategory.DEFAULT_LAUNCHER -> SettingsSectionSpec(category, stringResource(R.string.settings_default_launcher), Icons.Default.Home)
@@ -188,8 +188,8 @@ fun SettingsScreen(
     onNavigateToPlugins: () -> Unit = {},
     onNavigateToCatalogOrder: () -> Unit = {},
     onNavigateToCollections: () -> Unit = {},
-    onNavigateToScoutTaste: () -> Unit = {},
-    onNavigateToScoutRoute: (String) -> Unit = {},
+    onNavigateToDiscoverTaste: () -> Unit = {},
+    onNavigateToDiscoverRoute: (String) -> Unit = {},
     onNavigateToAuthQrSignIn: () -> Unit = {},
     onNavigateToManageProfiles: () -> Unit = {},
     onNavigateToSupportersContributors: () -> Unit = {},
@@ -261,7 +261,7 @@ fun SettingsScreen(
             SettingsCategory.WATCH_PARTY to FocusRequester(),
             SettingsCategory.LAYOUT to FocusRequester(),
             SettingsCategory.CONTENT_DISCOVERY to FocusRequester(),
-            SettingsCategory.SCOUT to FocusRequester(),
+            SettingsCategory.DISCOVER to FocusRequester(),
             SettingsCategory.INTEGRATION to FocusRequester(),
             SettingsCategory.LIVE_TV to FocusRequester(),
             SettingsCategory.ON_DEMAND to FocusRequester(),
@@ -847,8 +847,8 @@ fun SettingsScreen(
                                 onNavigateToPlugins = onNavigateToPlugins,
                                 onNavigateToCatalogOrder = onNavigateToCatalogOrder,
                                 onNavigateToCollections = onNavigateToCollections,
-                                onNavigateToScoutTaste = onNavigateToScoutTaste,
-                                onNavigateToScoutRoute = onNavigateToScoutRoute,
+                                onNavigateToDiscoverTaste = onNavigateToDiscoverTaste,
+                                onNavigateToDiscoverRoute = onNavigateToDiscoverRoute,
                                 onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
                                 onNavigateToSupportersContributors = onNavigateToSupportersContributors,
                                 onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,
@@ -1020,8 +1020,8 @@ fun SettingsScreen(
                         onNavigateToPlugins = onNavigateToPlugins,
                         onNavigateToCatalogOrder = onNavigateToCatalogOrder,
                         onNavigateToCollections = onNavigateToCollections,
-                        onNavigateToScoutTaste = onNavigateToScoutTaste,
-                        onNavigateToScoutRoute = onNavigateToScoutRoute,
+                        onNavigateToDiscoverTaste = onNavigateToDiscoverTaste,
+                        onNavigateToDiscoverRoute = onNavigateToDiscoverRoute,
                         onNavigateToAuthQrSignIn = onNavigateToAuthQrSignIn,
                         onNavigateToSupportersContributors = onNavigateToSupportersContributors,
                         onNavigateToLicensesAttributions = onNavigateToLicensesAttributions,

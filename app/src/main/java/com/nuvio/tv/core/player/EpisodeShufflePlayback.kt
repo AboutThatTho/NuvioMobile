@@ -28,12 +28,12 @@ class EpisodeShufflePlayback @Inject constructor(
     private val progressRepository: WatchProgressRepository,
     private val watchedPreferences: WatchedItemsPreferences,
     private val profileManager: ProfileManager,
-    private val mixSession: ScoutMixSession = ScoutMixSession()
+    private val mixSession: DiscoverMixSession = DiscoverMixSession()
 ) {
     /** A mix chooses what plays after this episode, so nothing else should. */
     fun inMix(profileId: Int, contentId: String?, videoId: String?): Boolean = mixSession.matches(profileId, contentId, videoId)
 
-    fun mixUpNext(profileId: Int, contentId: String?, videoId: String?): ScoutMixUpNext? =
+    fun mixUpNext(profileId: Int, contentId: String?, videoId: String?): DiscoverMixUpNext? =
         mixSession.upNextFor(profileId, contentId, videoId)
 
     private var lastNoted: Pair<String, Boolean>? = null

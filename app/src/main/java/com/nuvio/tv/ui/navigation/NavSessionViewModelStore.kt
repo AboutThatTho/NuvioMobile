@@ -56,7 +56,7 @@ class NavSessionViewModelStoreHolder : ViewModel() {
 
 /**
  * The session's store, with the activity's factory: hiltViewModel() on an owner without one falls back to a no-argument
- * constructor, which closed the app as soon as a profile was picked (Scout asks for its ViewModels here).
+ * constructor, which closed the app as soon as a profile was picked (Discover asks for its ViewModels here).
  */
 private class NavSessionViewModelStoreOwner(
     private val holder: NavSessionViewModelStoreHolder,

@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-/* Discover's pages (`ui/screens/scout`) on a phone: narrower edges, text across the whole width, and pages that scroll. */
+/* Discover's pages (`ui/screens/discover`) on a phone: narrower edges, text across the whole width, and pages that scroll. */
 
 /** The page's edges at the sides. */
 @Composable

@@ -172,7 +172,7 @@ class MetaDetailsViewModel @Inject constructor(
     internal val _optimisticUnmarks = mutableSetOf<Pair<Int, Int>>()
 
     init {
-        if (com.nuvio.tv.domain.model.ScoutFeature.available) com.nuvio.tv.core.scout.ScoutOpenedLog.mark(context, itemId, itemType)
+        if (com.nuvio.tv.domain.model.DiscoverFeature.available) com.nuvio.tv.core.discover.DiscoverOpenedLog.mark(context, itemId, itemType)
         applyTrailerHandoff()
         posterOptions.bind(viewModelScope)
         observeMetaViewSettings()

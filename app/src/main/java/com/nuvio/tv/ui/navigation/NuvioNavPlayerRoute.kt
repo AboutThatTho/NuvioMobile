@@ -100,7 +100,7 @@ import com.nuvio.tv.youtube.prefetchFirstContinueWatching
 /** The Player route, split out of NuvioNavHost.kt. */
 internal fun NavGraphBuilder.playerDestination(
     navController: NavHostController,
-    scoutMixNav: com.nuvio.tv.ui.screens.scout.ScoutMixNavViewModel,
+    discoverMixNav: com.nuvio.tv.ui.screens.discover.DiscoverMixNavViewModel,
     openPartyMedia: (PartyMedia) -> Unit
 ) {
     composable(
@@ -623,7 +623,7 @@ internal fun NavGraphBuilder.playerDestination(
                     navController.popBackStack()
                     return@PlayerScreen
                 }
-                if (scoutMixNav.backToMix(navController, args?.getString("contentId"), playbackCompleted)) return@PlayerScreen
+                if (discoverMixNav.backToMix(navController, args?.getString("contentId"), playbackCompleted)) return@PlayerScreen
                 val initialSeason = args?.getString("season")?.toIntOrNull()
                 val initialEpisode = args?.getString("episode")?.toIntOrNull()
                 val episodeChangedInPlace = (currentSeason != null || currentEpisode != null) &&
@@ -740,7 +740,7 @@ internal fun NavGraphBuilder.playerDestination(
             },
             onPlaybackEnded = { nextVideoId, nextSeason, nextEpisode, exitReason ->
                 val args = backStackEntry.arguments
-                if (scoutMixNav.endToMix(navController, args?.getString("contentId"), nextVideoId, exitReason)) return@PlayerScreen
+                if (discoverMixNav.endToMix(navController, args?.getString("contentId"), nextVideoId, exitReason)) return@PlayerScreen
                 // A video that ends by itself carries on with the next one, if autoplay is on.
                 val endedYouTubeId = args?.getString("contentId")
                     ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }

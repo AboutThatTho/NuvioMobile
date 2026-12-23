@@ -252,23 +252,23 @@ sealed class Screen(val route: String) {
         }
     }
 
-    data object ScoutAsk : Screen("scout_ask")
-    data object ScoutAskQuestion : Screen("scout_ask_question/{q}") {
+    data object DiscoverAsk : Screen("discover_ask")
+    data object DiscoverAskQuestion : Screen("discover_ask_question/{q}") {
         fun createRoute(question: String): String =
-            "scout_ask_question/" + URLEncoder.encode(question, "UTF-8").replace("+", "%20")
+            "discover_ask_question/" + URLEncoder.encode(question, "UTF-8").replace("+", "%20")
     }
-    data object ScoutPicker : Screen("scout_picker")
-    data object ScoutTaste : Screen("scout_taste")
-    data object ScoutQuickStart : Screen("scout_quick_start")
-    data object ScoutWords : Screen("scout_words")
-    data object ScoutMix : Screen("scout_mix/{mixId}?play={play}") {
+    data object DiscoverPicker : Screen("discover_picker")
+    data object DiscoverTaste : Screen("discover_taste")
+    data object DiscoverQuickStart : Screen("discover_quick_start")
+    data object DiscoverWords : Screen("discover_words")
+    data object DiscoverMix : Screen("discover_mix/{mixId}?play={play}") {
         fun createRoute(mixId: String, play: Boolean = false): String =
-            "scout_mix/${URLEncoder.encode(mixId, "UTF-8")}" + if (play) "?play=1" else ""
+            "discover_mix/${URLEncoder.encode(mixId, "UTF-8")}" + if (play) "?play=1" else ""
     }
-    data object ScoutMixes : Screen("scout_mixes")
-    data object ScoutMixOwn : Screen("scout_mix_own?recipe={recipe}") {
+    data object DiscoverMixes : Screen("discover_mixes")
+    data object DiscoverMixOwn : Screen("discover_mix_own?recipe={recipe}") {
         fun createRoute(recipe: String?): String =
-            "scout_mix_own" + (recipe?.let { "?recipe=" + URLEncoder.encode(it, "UTF-8") } ?: "")
+            "discover_mix_own" + (recipe?.let { "?recipe=" + URLEncoder.encode(it, "UTF-8") } ?: "")
     }
 
     data object ProfileSelection : Screen("profile_selection")

@@ -39,6 +39,7 @@ import androidx.compose.material.icons.filled.Bluetooth
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsEthernet
+import androidx.compose.material.icons.filled.SettingsInputHdmi
 import androidx.compose.material.icons.filled.Tv
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.Videocam
@@ -185,11 +186,14 @@ internal fun HomeQuickSettingsPanel(
         }
     }
     // Home's weather switch (Settings → Launcher) covers the weather here too.
-    val showWeather = LauncherClockVisibility.Spot.HOME_WEATHER !in rememberHiddenClockSpots()
+    val hiddenInBar = rememberHiddenClockSpots()
+    val showWeather = LauncherClockVisibility.Spot.HOME_WEATHER !in hiddenInBar
     val timeText = remember(now) { formatQuickSettingsTime(context, now) }
     val dateText = remember(now) { SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEMMMMd"), Locale.getDefault()).format(Date(now)) }
     val audioOutput = remember(now) { activeAudioOutputName(context) }
     val googleHomePanel = remember { googleHomePanelIntent(context) }
+    val tvInputs = remember { loadPassthroughInputs(context) }
+    val openTvInputs = rememberTvInputsOpener(tvInputs, onOpened = onDismiss)
     val audioOutputPicker = remember { audioOutputPickerIntent(context) }
 
     // Scrolls once the notifications below the tiles outgrow the panel; focus carries the scroll.
@@ -268,6 +272,9 @@ internal fun HomeQuickSettingsPanel(
             QuickTile(HomeQuickTile.NETWORK, Icons.Default.SettingsEthernet, null) { openSystem(Settings.ACTION_WIFI_SETTINGS) },
             QuickTile(HomeQuickTile.BLUETOOTH, Icons.Default.Bluetooth, null) { openSystem(Settings.ACTION_BLUETOOTH_SETTINGS, BLUETOOTH_PAGES) },
             QuickTile(HomeQuickTile.DISPLAY, Icons.Default.Tv, null) { openSystem(Settings.ACTION_DISPLAY_SETTINGS, DISPLAY_PAGES) },
+            if (tvInputs.isNotEmpty() && LauncherClockVisibility.Spot.HOME_TV_INPUTS in hiddenInBar) {
+                QuickTile(HomeQuickTile.TV_INPUTS, Icons.Default.SettingsInputHdmi, null, onClick = openTvInputs)
+            } else null,
             // The TV's own output picker (speakers, HDMI, Bluetooth headphones) where it has one, else Display & Sound.
             QuickTile(HomeQuickTile.AUDIO_OUTPUT, Icons.Default.VolumeUp, audioOutput) {
                 // Shield answers the standard Sound page with nothing at all, so its own page comes first.
@@ -330,7 +337,7 @@ internal fun HomeQuickSettingsPanel(
                 onHome = onDismiss
             )
         }
-        if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in rememberHiddenClockSpots()) QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
+        if (LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hiddenInBar) QuickSettingsNotifications(firstFocus, onDismissPanel = onDismiss)
     }
 }
 

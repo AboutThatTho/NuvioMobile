@@ -47,7 +47,7 @@ internal fun List<String>.withLocalServerKeys(local: List<String>): List<String>
 /**
  * Home rows the Nuvio account never hears about, so they keep their place when the account's
  * row order comes in: media-server catalogs, (Live TV fork) Live TV and Sports rows, the launcher's
- * Apps row, Scout's rows, and Continue Watching, nuTube's and Upcoming. A pull rebuilds the order, the off list
+ * Apps row, Discover's rows, and Continue Watching, nuTube's and Upcoming. A pull rebuilds the order, the off list
  * and the custom titles from what the server has, so these are carried over from the local copy (an
  * Apps row you turned off came back after every restart's pull).
  */
