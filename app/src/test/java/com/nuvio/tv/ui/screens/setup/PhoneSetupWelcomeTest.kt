@@ -20,6 +20,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import java.net.URL
 import org.junit.After
 import org.junit.Assert.assertEquals
+import org.junit.Assume.assumeFalse
 import org.junit.Assume.assumeNotNull
 import org.junit.Rule
 import org.junit.Test
@@ -31,7 +32,7 @@ import org.robolectric.annotation.GraphicsMode
 /** The setup's first screen: the QR code, "Not Now", and everything else behind the "?" or shown when it's needed. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class PhoneSetupWelcomeTest {
     @get:Rule val compose = createComposeRule()
@@ -77,6 +78,7 @@ class PhoneSetupWelcomeTest {
         session.startPhoneServer()
         val url = session.phoneUrl
         assumeNotNull(url) // A machine without a network has no page to open.
+        assumeFalse(session.readSwitches().debugging) // An emulator on this machine answers on the debugging port.
         show()
         compose.onNodeWithText("Check TV Settings").assertDoesNotExist()
         URL(url).readText()
