@@ -8,6 +8,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -66,6 +67,7 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.legacyKey
 import com.nuvio.tv.domain.model.stableItemKeys
 import com.nuvio.tv.domain.model.stableKey
+import com.nuvio.tv.ui.components.fittedTo
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.roundToInt
@@ -89,7 +91,7 @@ fun CatalogSeeAllScreen(
     val uiState by viewModel.uiState.collectAsState()
     val fullCatalogRows by viewModel.fullCatalogRows.collectAsState()
     val focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(PosterCardDefaults.Style.focusedBorderWidth, 0.dp) // No highlight on a phone
-    val posterCardStyle = remember(uiState.posterCardWidthDp, uiState.posterCardCornerRadiusDp, focusedBorderWidth) {
+    val usualCardStyle = remember(uiState.posterCardWidthDp, uiState.posterCardCornerRadiusDp, focusedBorderWidth) {
         val computedHeightDp = (uiState.posterCardWidthDp * 1.5f).roundToInt()
         PosterCardStyle(
             width = uiState.posterCardWidthDp.dp,
@@ -255,16 +257,20 @@ fun CatalogSeeAllScreen(
             val seeAllItemKeys = remember(catalogRow?.items) {
                 catalogRow?.stableItemKeys().orEmpty()
             }
-            Box(modifier = Modifier.fillMaxSize()) {
+            BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+                val landscapeCards = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
+                val gridStart = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 12.dp)
+                val gridEnd = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 12.dp)
+                val posterCardStyle = if (com.nuvio.tv.mobile.rememberIsMobileView()) usualCardStyle else usualCardStyle.fittedTo(maxWidth - gridStart - gridEnd, NuvioTheme.spacing.md, landscapeCards)
                 LazyVerticalGrid(
                     state = gridState,
                     columns = GridCells.Adaptive(
-                        minSize = com.nuvio.tv.mobile.mobileDp(if (com.nuvio.tv.ui.components.LocalLandscapePosterMode.current) posterCardStyle.height else posterCardStyle.width, 100.dp) // Three across on a phone
+                        minSize = com.nuvio.tv.mobile.mobileDp(if (landscapeCards) posterCardStyle.height else posterCardStyle.width, 100.dp) // Three across on a phone
                     ),
                     modifier = Modifier.dpadRepeatThrottle(),
                     contentPadding = PaddingValues(
-                        start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 12.dp),
-                        end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 12.dp),
+                        start = gridStart,
+                        end = gridEnd,
                         top = NuvioTheme.spacing.md,
                         bottom = NuvioTheme.spacing.xxl
                     ),

@@ -699,7 +699,7 @@ Other values of the theme (`NuvioTheme.skin`). 44 in 25 files.
   - `LightweightCard.kt`
   - `NuvioTabs.kt` ×4
 - `ui/navigation/`
-  - `NuvioNavHost.kt`
+  - `PageBesideMenu.kt`
 - `ui/screens/home/`
   - `HomeSettingsDrawer.kt` ×2
   - `HomeTopBarHeader.kt` ×4
