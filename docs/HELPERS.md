@@ -166,6 +166,18 @@ to change a line, change the KDoc.
   - `NuvioTabDefaults`
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
+- `PageCards.kt`
+  - `CardPage`: The pages that can have their own card size and corners (Settings › Layout › Poster Card).
+  - `OwnCards`: A page's own poster width and corner radius in dp; null follows Home.
+  - `PageCardChoices`: Every page's own choices, kept as one setting.
+  - `PageCardStyle`: What the page on screen draws its cards with: Home's choices with the page's own on top.
+  - `LocalPageCards`: Null outside the pages above (Home itself, Settings, a player).
+  - `WithPageCards()`: Draws [content] with the card choices of the page at [route]; any other route is left as it is.
+  - `pageCardWidth()`: The poster width for the page on screen: its own, or [home].
+  - `pageCorner()`: The card corners for the page on screen: its own, or Home's; [elsewhere] outside those pages.
+  - `pageCardShape()`
+  - `pageCardScale()`: How much bigger or smaller than usual a page's own size makes cards that are fitted to the screen; 1 without one.
+  - `pageColumns()`: [usual] columns, more or fewer when the page has its own size.
 - `PlaceholderShimmer.kt`
   - `rememberPlaceholderShimmerOffsetState()`
   - `placeholderCardShimmer()`
