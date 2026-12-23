@@ -202,6 +202,8 @@ fun DiscoverScreen(
 
     BackHandler(enabled = showThumbs) { showThumbs = false }
     BackHandler(enabled = !showThumbs && (state.surprise || state.moreLike != null || state.asking)) { viewModel.backToMoods() }
+    // Each of these is left with Back (the handlers around here).
+    com.nuvio.tv.mobile.MobileInnerPage((mixesOpen && !startOnMixes) || countryOpen || showThumbs || state.surprise || state.moreLike != null || state.asking || (!startOnTaste && state.tab == DiscoverTab.Taste))
     LaunchedEffect(state.askFailure) { if (state.askFailure == AskFailure.NO_KEY) onAsk?.invoke() }
 
     LaunchedEffect(Unit) {

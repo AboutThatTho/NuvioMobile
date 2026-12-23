@@ -270,6 +270,7 @@ internal fun RecordedShowPage(
     pageFocus: FocusRequester? = null
 ) {
     androidx.activity.compose.BackHandler(onBack = onClose)
+    com.nuvio.tv.mobile.MobileInnerPage()
     val colors = NuvioTheme.colors
     val states = remember(show, resumeTick) {
         show.episodes.associate { it.id to EpisodeState(isWatched(it), resumeOf(it)) }

@@ -15,18 +15,14 @@ import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.asPaddingValues
-import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.Icon
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.collectAsState
@@ -124,13 +120,17 @@ fun MobileScaffold(
             iconRes = com.nuvio.tv.R.raw.sidebar_settings,
             pinnedBottom = true,
         )
+    // A page opened from a menu page (a title, Discover from Search) belongs to it: that button stays lit.
+    var lastMenuRoute by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf<String?>(null) }
+    androidx.compose.runtime.LaunchedEffect(currentRoute, selectedDrawerRoute) { if (currentRoute in rootRoutes) lastMenuRoute = selectedDrawerRoute }
+    val litRoute = selectedDrawerRoute ?: lastMenuRoute
     val ownMenus by PhoneOwnMenu.state.collectAsState()
     val ownOrder = com.nuvio.tv.core.profile.ActiveProfile.id in ownMenus
     var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     if (showMore) {
         MobileMoreSheet(
             pages = morePages(pageItems(items), ownOrder),
-            selectedRoute = selectedDrawerRoute,
+            selectedRoute = litRoute,
             onSelect = { showMore = false; onSelect(it) },
             onDismiss = { showMore = false },
         )
@@ -146,7 +146,7 @@ fun MobileScaffold(
         Box(Modifier.fillMaxSize()) {
             // Each page keeps clear of the bar and the clock itself (mobilePage), so it doesn't change size as the bar goes.
             androidx.compose.runtime.CompositionLocalProvider(
-                LocalMobileBarRoom provides MobileBarRoom(rootRoutes, if (liveFullNow) 0.dp else barHeight, topInset, liveFullNow)
+                LocalMobileBarRoom provides MobileBarRoom(if (liveFullNow) 0.dp else barHeight, topInset, liveFullNow)
             ) {
                 AppPages(
                     navController = navController,
@@ -161,17 +161,9 @@ fun MobileScaffold(
                     androidx.compose.ui.graphics.Brush.verticalGradient(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background.let { listOf(it.copy(alpha = 0.9f), it.copy(alpha = 0.7f), it.copy(alpha = 0f)) })
                 )
             )
-            if (currentRoute != null && currentRoute.substringBefore('?') in routesNeedingBack) {
-                Box(
-                    Modifier.align(Alignment.TopStart).statusBarsPadding().padding(8.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(Color.Black.copy(alpha = 0.55f))
-                        .clickable(role = Role.Button) { navController.popBackStack() },
-                    contentAlignment = Alignment.Center,
-                ) { Icon(androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = Color.White) }
-            }
         }
         if (!liveFullNow) androidx.compose.animation.AnimatedVisibility(
-            visible = currentRoute in rootRoutes,
+            visible = hasBottomBar(currentRoute),
             modifier = Modifier.align(Alignment.BottomCenter),
             enter = androidx.compose.animation.fadeIn(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()),
             exit = androidx.compose.animation.fadeOut(com.nuvio.tv.ui.theme.NuvioMotion.mediumTween()), // With the page it belongs to
@@ -188,11 +180,11 @@ fun MobileScaffold(
                 val inBar = barItems(pages, ownOrder)
                 val more = morePages(pages, ownOrder)
                 inBar.forEach { item ->
-                    MobileBarButton(item, selected = selectedDrawerRoute == item.route, onClick = { onSelect(item) })
+                    MobileBarButton(item, selected = litRoute == item.route, onClick = { onSelect(item) })
                 }
                 if (more.isNotEmpty()) {
                     MobileMoreButton(
-                        selected = more.any { it.route == selectedDrawerRoute },
+                        selected = more.any { it.route == litRoute },
                         onClick = { showMore = true },
                     )
                 }
@@ -202,7 +194,7 @@ fun MobileScaffold(
                     MobileProfileButton(
                         profile = activeProfile,
                         label = settingsItem.label,
-                        selected = selectedDrawerRoute == settingsItem.route,
+                        selected = litRoute == settingsItem.route,
                         onClick = { onSelect(settingsItem) },
                     )
                 }
@@ -302,14 +294,6 @@ private fun MobileMoreSheet(pages: List<DrawerItem>, selectedRoute: String?, onS
 @Composable
 private fun Modifier.androidx_verticalScroll(): Modifier =
     this.verticalScroll(androidx.compose.foundation.rememberScrollState())
-
-/** Pages pushed from a menu that have no back button of their own; the phone floats one over their top-left corner. */
-private val routesNeedingBack = setOf(
-    "live_tv_settings", "recordings", "tmdb_settings", "theme_settings", "playback_settings", "about",
-    "supporters_contributors", "licenses_attributions", "addon_manager", "catalog_order", "plugins", "layout_selection",
-    "layout_settings", "account", "manage_profiles", "auth_sign_in", "auth_qr_sign_in", "sync_code_generate",
-    "sync_code_claim", "collections", "collection_editor", "trakt", "watch_party", "on_demand",
-)
 
 /** Pages that play full screen, sideways on a phone ([MobileMode.hold]). */
 internal val routesHoldingLandscape = setOf("player", "live_tv_player", "live_tv_multiview", "sports_multiview")

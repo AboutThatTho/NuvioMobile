@@ -814,6 +814,7 @@ private fun DownloadShowPage(
 ) {
     val context = LocalContext.current
     androidx.activity.compose.BackHandler(onBack = onClose)
+    com.nuvio.tv.mobile.MobileInnerPage()
     val colors = NuvioTheme.colors
     val first = remember { FocusRequester() }
     LaunchedEffect(show.key) { kotlinx.coroutines.delay(80); runCatching { first.requestFocus() } }

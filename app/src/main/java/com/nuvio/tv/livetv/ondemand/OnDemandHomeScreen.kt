@@ -445,6 +445,7 @@ fun OnDemandHomeScreen(
     androidx.activity.compose.BackHandler(enabled = !sidebarOpen) { if (!rowBack()) openSidebar() }
     // In a folder's page: Back returns to Tidy View (See all over it handles its own Back).
     androidx.activity.compose.BackHandler(enabled = inFolder && seeAllUid == null) { folderId = null }
+    com.nuvio.tv.mobile.MobileInnerPage(inFolder)
 
     if (adultPin) {
         com.nuvio.tv.livetv.ui.TextInputDialog(

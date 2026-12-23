@@ -394,6 +394,7 @@ internal fun MuiGamePage(
     }
     LaunchedEffect(zipUp) { if (zipUp) { delay(8_000); zipUp = false } }
     val upright = rememberIsMobileView()
+    com.nuvio.tv.mobile.MobileInnerPage(upright)
     MuiScale {
     Box(Modifier.fillMaxSize().pageBackground(Modifier.background(Mui.Veil)).muiOwnsRemote(onClose)) {
         GamePageColumn(

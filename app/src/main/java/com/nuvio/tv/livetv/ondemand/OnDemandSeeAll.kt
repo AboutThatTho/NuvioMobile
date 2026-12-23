@@ -82,6 +82,7 @@ internal fun OnDemandSeeAll(
     headerExtra: (@Composable () -> Unit)? = null
 ) {
     BackHandler { onBack() }
+    com.nuvio.tv.mobile.MobileInnerPage()
 
     val gridState = rememberLazyGridState()
     val firstFocus = remember { FocusRequester() }

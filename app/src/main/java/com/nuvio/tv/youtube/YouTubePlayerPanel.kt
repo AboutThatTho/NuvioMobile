@@ -159,6 +159,7 @@ fun BoxScope.YouTubePlayerPanel(
         }
     }
     BackHandler { goBack() }
+    com.nuvio.tv.mobile.MobileFillsPage()
 
     // Comments look like YouTube's phone app, on black (NuTubeComments.kt).
     val inComments = mode == PanelMode.COMMENTS || mode == PanelMode.REPLIES

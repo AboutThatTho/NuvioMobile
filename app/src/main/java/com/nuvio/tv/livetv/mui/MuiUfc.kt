@@ -306,6 +306,7 @@ internal fun MuiUfcEventPage(
 ) {
     val noneShow = stringResource(R.string.mui_none_of_channels)
     BackHandler(onBack = onBack)
+    com.nuvio.tv.mobile.MobileInnerPage()
     val matches by vm.matches.collectAsStateWithLifecycle()
     val vod by vm.repo.vodMatches.collectAsStateWithLifecycle()
     val vids by vm.repo.videoMatches.collectAsStateWithLifecycle()

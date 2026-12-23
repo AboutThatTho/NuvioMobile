@@ -349,6 +349,7 @@ fun YouTubeScreen(
 
     // Back goes up from a channel, playlist or search before it leaves the page.
     BackHandler(enabled = state.subTitle == null && !suggestionsOpen && !searchExpanded && !sidebarExpanded) { openNuvioSidebar() }
+    com.nuvio.tv.mobile.MobileInnerPage(state.subTitle != null)
     BackHandler(enabled = state.subTitle != null) {
         viewModel.back()
         // Back onto the card that opened the page (it's highlighted by the feed); otherwise put focus back on the tab
