@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
 import android.app.Application
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -110,6 +111,7 @@ internal class SettingsScreenHarness(
         })
     }
 
+    @OptIn(ExperimentalFoundationApi::class) // LocalBringIntoViewSpec
     @Composable
     fun Content() {
         val context = LocalContext.current
