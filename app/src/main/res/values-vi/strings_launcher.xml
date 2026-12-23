@@ -129,9 +129,6 @@
     <string name="setup_flow_welcome_body">"Chỉ vài bước nhanh để nút Home mở Nuvio và hiện thông báo của TV. Mỗi bước chỉ mất một lát, và bạn có thể làm sau trong Cài đặt → Trình khởi chạy."</string>
     <string name="setup_compile_title">"Đang chuẩn bị mọi thứ cho bạn…"</string>
     <string name="setup_compile_body">"Chỉ mất khoảng một phút."</string>
-    <string name="preflight_button">"Kiểm tra trước khi cất cánh"</string>
-    <string name="preflight_title">"Kiểm tra trước khi cất cánh"</string>
-    <string name="preflight_button_hint">"Lần đầu làm việc này? Bạn cần bật vài cài đặt nhà phát triển của Android trước khi bắt đầu."</string>
     <string name="preflight_item_dev">"Tùy chọn nhà phát triển"</string>
     <string name="preflight_place_fire">"Cài đặt → My Fire TV"</string>
     <string name="preflight_place_google">"Cài đặt → Hệ thống"</string>
@@ -150,8 +147,6 @@
     <string name="preflight_ready_title">"Sẵn sàng cất cánh"</string>
     <string name="preflight_ready_body">"Quét mã bằng điện thoại, phần còn lại điện thoại sẽ lo."</string>
     <string name="preflight_ready_body_fire">"Quét mã bằng điện thoại. Khi TV hiện yêu cầu kết nối rồi cho phép gỡ lỗi, nhấn Xuống rồi OK ở mỗi lần."</string>
-    <string name="setup_phone_first_heading">"Thiết lập bằng điện thoại"</string>
-    <string name="setup_phone_first_body">"Quét mã. Điện thoại sẽ đăng nhập Nuvio cho bạn trước, rồi hướng dẫn phần còn lại trong khi TV tự làm."</string>
     <string name="setup_phone_first_tv_instead">"Thiết lập trên TV này"</string>
     <string name="setup_flow_welcome_heading">"Cùng thiết lập nào"</string>
     <string name="setup_home_body">"Android sẽ yêu cầu bạn chọn ứng dụng màn hình chính. Chọn Nuvio TV Launcher, rồi Đặt làm mặc định."</string>
@@ -413,7 +408,6 @@
     <string name="preflight_is_off">%1$s chưa bật</string>
     <string name="preflight_item_pairing">Ghép nối điện thoại</string>
     <string name="preflight_pairing_body">Vào %1$s → Tùy chọn cho nhà phát triển → Gỡ lỗi không dây và chọn Ghép nối thiết bị bằng mã ghép nối. Để mã trên màn hình và nhập trên điện thoại.</string>
-    <string name="self_setup_help_failed">Mở Danh sách kiểm tra để xem mọi thứ còn bật không, rồi nhấn Thử lại trên điện thoại. Trang còn có cách khắc phục khác.</string>
     <string name="self_setup_help_phone">Điện thoại không mở được trang? Hãy kết nối cùng Wi-Fi với TV này, không dùng mạng khách, và tắt dữ liệu di động cũng như VPN.</string>
     <string name="setup_sync_title">Đồng bộ thiết lập</string>
     <string name="setup_sync_body">Tài khoản Nuvio đưa thiết lập trình khởi chạy, TV trực tiếp, Nhạc và nuTube sang TV này và giữ mọi TV bạn đăng nhập giống nhau.</string>

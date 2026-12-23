@@ -126,9 +126,6 @@
     <string name="setup_flow_welcome_body">"Beberapa langkah cepat membuat tombol Beranda membuka Nuvio dan menampilkan notifikasi TV Anda. Tiap langkah hanya sebentar, dan bisa dilakukan nanti di Pengaturan → Launcher."</string>
     <string name="setup_compile_title">"Menyiapkan semuanya untuk Anda…"</string>
     <string name="setup_compile_body">"Ini hanya perlu sekitar satu menit."</string>
-    <string name="preflight_button">"Pemeriksaan Sebelum Mulai"</string>
-    <string name="preflight_title">"Pemeriksaan Sebelum Mulai"</string>
-    <string name="preflight_button_hint">"Baru pertama kali? Beberapa pengaturan pengembang Android perlu dinyalakan sebelum mulai."</string>
     <string name="preflight_item_dev">"Opsi Pengembang"</string>
     <string name="preflight_place_fire">"Pengaturan → Fire TV Saya"</string>
     <string name="preflight_place_google">"Pengaturan → Sistem"</string>
@@ -147,8 +144,6 @@
     <string name="preflight_ready_title">"Siap Diluncurkan"</string>
     <string name="preflight_ready_body">"Pindai kode dengan ponsel, sisanya ditangani ponsel."</string>
     <string name="preflight_ready_body_fire">"Pindai kode dengan ponsel. Saat TV menampilkan permintaan koneksi lalu Izinkan proses debug, tekan Bawah, lalu OK pada masing-masing."</string>
-    <string name="setup_phone_first_heading">"Siapkan dengan Ponsel"</string>
-    <string name="setup_phone_first_body">"Pindai kodenya. Ponsel memasukkan Anda ke Nuvio dulu, lalu memandu sisanya sementara TV mengerjakannya."</string>
     <string name="setup_phone_first_tv_instead">"Siapkan di TV Ini Saja"</string>
     <string name="setup_flow_welcome_heading">"Mari kita siapkan"</string>
     <string name="setup_home_body">"Android akan meminta Anda memilih aplikasi Beranda. Pilih Nuvio TV Launcher, lalu Setel sebagai default."</string>
@@ -413,7 +408,6 @@
     <string name="preflight_is_off">%1$s belum aktif</string>
     <string name="preflight_item_pairing">Penyandingan Ponsel</string>
     <string name="preflight_pairing_body">Buka %1$s → Opsi developer → Proses debug nirkabel lalu pilih Sambungkan perangkat dengan kode penyambungan. Biarkan kode di layar dan ketik di ponsel.</string>
-    <string name="self_setup_help_failed">Buka Daftar Periksa untuk melihat apakah semuanya masih aktif, lalu tekan Coba Lagi di ponsel. Halamannya memberi saran lain.</string>
     <string name="self_setup_help_phone">Halaman tidak bisa dibuka di ponsel? Hubungkan ke Wi-Fi yang sama dengan TV ini, bukan jaringan tamu, dan matikan data seluler serta VPN.</string>
     <string name="setup_sync_title">Sinkronisasi Penyiapan</string>
     <string name="setup_sync_body">Akun Nuvio membawa penyiapan launcher, TV Langsung, Musik, dan nuTube ke TV ini, serta menjaga setiap TV tempat Anda masuk tetap sama.</string>

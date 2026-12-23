@@ -132,9 +132,6 @@
     <string name="setup_flow_welcome_body">"Birkaç hızlı adımla Home tuşu Nuvio\'yu açar ve TV\'nin bildirimleri görünür. Her biri kısa sürer ve hepsini sonra Ayarlar → Launcher\'dan yapabilirsin."</string>
     <string name="setup_compile_title">"Senin için hazırlanıyor…"</string>
     <string name="setup_compile_body">"Bu yalnızca bir dakika sürer."</string>
-    <string name="preflight_button">"Başlamadan Önce"</string>
-    <string name="preflight_title">"Başlamadan Önce"</string>
-    <string name="preflight_button_hint">"Yeni misin? Başlamadan önce birkaç Android geliştirici ayarının açılması gerekiyor."</string>
     <string name="preflight_item_dev">"Geliştirici Seçenekleri"</string>
     <string name="preflight_place_fire">"Ayarlar → Fire TV\'m"</string>
     <string name="preflight_place_google">"Ayarlar → Sistem"</string>
@@ -153,8 +150,6 @@
     <string name="preflight_ready_title">"Başlamaya Hazır"</string>
     <string name="preflight_ready_body">"Kodu telefonunla tara, gerisini o yapar."</string>
     <string name="preflight_ready_body_fire">"Kodu telefonunla tara. TV bir bağlantı isteği, sonra Hata ayıklamaya izin ver gösterince her birinde Aşağı, sonra OK\'e bas."</string>
-    <string name="setup_phone_first_heading">"Telefonunla Kur"</string>
-    <string name="setup_phone_first_body">"Kodu tara. Telefonun önce Nuvio\'ya giriş yapmanı sağlar, sonra TV işi yaparken seni yönlendirir."</string>
     <string name="setup_phone_first_tv_instead">"Bunun Yerine Bu TV\'de Kur"</string>
     <string name="setup_flow_welcome_heading">"Hadi kuralım"</string>
     <string name="setup_home_body">"Android bir ana ekran uygulaması seçmeni isteyecek. Nuvio TV Launcher\'ı, sonra Varsayılan olarak ayarla\'yı seç."</string>
@@ -416,7 +411,6 @@
     <string name="preflight_is_off">%1$s henüz açık değil</string>
     <string name="preflight_item_pairing">Telefon eşleştirme</string>
     <string name="preflight_pairing_body">%1$s → Geliştirici seçenekleri → Kablosuz hata ayıklama yolunu izleyip Cihazı eşleme koduyla eşle\'yi seçin. Kod ekranda kalsın, telefonunuza yazın.</string>
-    <string name="self_setup_help_failed">Her şeyin hâlâ açık olduğunu görmek için Ön Kontrol Listesi\'ni açın, ardından telefonunuzda Tekrar Dene\'ye basın. Sayfasında başka öneriler de var.</string>
     <string name="self_setup_help_phone">Sayfa telefonunuzda açılmıyor mu? Telefonu bu TV ile aynı Wi-Fi\'ye (misafir ağı değil) bağlayın, mobil veriyi ve VPN\'i kapatın.</string>
     <string name="setup_sync_title">Kurulum eşitleme</string>
     <string name="setup_sync_body">Nuvio hesabınız başlatıcı, Canlı TV, Müzik ve nuTube kurulumunuzu bu TV\'ye getirir ve giriş yaptığınız tüm TV\'leri aynı tutar.</string>

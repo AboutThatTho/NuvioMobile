@@ -125,9 +125,6 @@
     <string name="setup_flow_welcome_body">"Et par hurtige trin får Hjem-knappen til at åbne Nuvio og viser tv\'ets notifikationer. Hvert trin tager et øjeblik, og du kan gøre det senere under Indstillinger → Launcher."</string>
     <string name="setup_compile_title">"Gør alt klar til dig…"</string>
     <string name="setup_compile_body">"Det burde kun tage et minut."</string>
-    <string name="preflight_button">"Tjekliste før start"</string>
-    <string name="preflight_title">"Tjekliste før start"</string>
-    <string name="preflight_button_hint">"Er det nyt for dig? Et par Android-udviklerindstillinger skal slås til, før du begynder."</string>
     <string name="preflight_item_dev">"Udviklerindstillinger"</string>
     <string name="preflight_place_fire">"Indstillinger → Mit Fire TV"</string>
     <string name="preflight_place_google">"Indstillinger → System"</string>
@@ -146,8 +143,6 @@
     <string name="preflight_ready_title">"Klar til start"</string>
     <string name="preflight_ready_body">"Scan koden med din telefon, så klarer den resten."</string>
     <string name="preflight_ready_body_fire">"Scan koden med din telefon. Når tv\'et viser en anmodning om forbindelse og derefter Tillad fejlfinding, skal du trykke på Ned og så OK hver gang."</string>
-    <string name="setup_phone_first_heading">"Sæt op med din telefon"</string>
-    <string name="setup_phone_first_body">"Scan koden. Telefonen logger dig først ind på Nuvio og guider dig så gennem resten, mens tv\'et gør arbejdet."</string>
     <string name="setup_phone_first_tv_instead">"Sæt op på dette tv i stedet"</string>
     <string name="setup_flow_welcome_heading">"Lad os sætte det op"</string>
     <string name="setup_home_body">"Android beder dig vælge en startskærmsapp. Vælg Nuvio TV Launcher og derefter Angiv som standard."</string>
@@ -416,7 +411,6 @@
     <string name="preflight_is_off">%1$s er ikke slået til endnu</string>
     <string name="preflight_item_pairing">Parring med telefon</string>
     <string name="preflight_pairing_body">Gå til %1$s → Udviklerindstillinger → Trådløs fejlfinding, og vælg Par enhed med parringskode. Lad koden blive på skærmen, og skriv den på din telefon.</string>
-    <string name="self_setup_help_failed">Åbn tjeklisten for at se, om alt stadig er slået til, og tryk så på Prøv igen på din telefon. Siden viser flere løsninger.</string>
     <string name="self_setup_help_phone">Kan du ikke åbne siden på telefonen? Sæt den på samme wi-fi som dette tv, ikke et gæstenetværk, og slå mobildata og VPN fra.</string>
     <string name="setup_sync_title">Synkronisering af opsætning</string>
     <string name="setup_sync_body">Din Nuvio-konto henter din opsætning af launcher, live-tv, Musik og nuTube til dette tv og holder alle tv, du logger ind på, ens.</string>

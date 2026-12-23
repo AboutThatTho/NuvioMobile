@@ -128,9 +128,6 @@
     <string name="setup_flow_welcome_body">"Με λίγα γρήγορα βήματα το κουμπί Home ανοίγει το Nuvio και εμφανίζονται οι ειδοποιήσεις της τηλεόρασης. Το καθένα θέλει μια στιγμή και μπορείτε να τα κάνετε αργότερα στις Ρυθμίσεις → Εκκινητής."</string>
     <string name="setup_compile_title">"Τα ετοιμάζουμε όλα για εσάς…"</string>
     <string name="setup_compile_body">"Θα χρειαστεί μόνο ένα λεπτό."</string>
-    <string name="preflight_button">"Έλεγχος πριν την απογείωση"</string>
-    <string name="preflight_title">"Έλεγχος πριν την απογείωση"</string>
-    <string name="preflight_button_hint">"Πρώτη φορά; Πρέπει να ενεργοποιηθούν μερικές ρυθμίσεις προγραμματιστή του Android πριν ξεκινήσετε."</string>
     <string name="preflight_item_dev">"Επιλογές για προγραμματιστές"</string>
     <string name="preflight_place_fire">"Ρυθμίσεις → My Fire TV"</string>
     <string name="preflight_place_google">"Ρυθμίσεις → Σύστημα"</string>
@@ -149,8 +146,6 @@
     <string name="preflight_ready_title">"Έτοιμοι για εκτόξευση"</string>
     <string name="preflight_ready_body">"Σαρώστε τον κωδικό με το κινητό και θα κάνει τα υπόλοιπα."</string>
     <string name="preflight_ready_body_fire">"Σαρώστε τον κωδικό με το κινητό. Όταν η τηλεόραση δείξει αίτημα σύνδεσης και μετά άδεια εντοπισμού σφαλμάτων, πατήστε Κάτω και μετά OK σε καθένα."</string>
-    <string name="setup_phone_first_heading">"Ρύθμιση με το κινητό"</string>
-    <string name="setup_phone_first_body">"Σαρώστε τον κωδικό. Το κινητό σάς συνδέει πρώτα στο Nuvio και μετά σας καθοδηγεί στα υπόλοιπα, ενώ η τηλεόραση κάνει τη δουλειά."</string>
     <string name="setup_phone_first_tv_instead">"Ρύθμιση σε αυτή την τηλεόραση"</string>
     <string name="setup_flow_welcome_heading">"Ας το ρυθμίσουμε"</string>
     <string name="setup_home_body">"Το Android θα σας ζητήσει να επιλέξετε εφαρμογή αρχικής οθόνης. Επιλέξτε Nuvio TV Launcher και μετά Ορισμός ως προεπιλογής."</string>
@@ -416,7 +411,6 @@
     <string name="preflight_is_off">%1$s: όχι ενεργό ακόμη</string>
     <string name="preflight_item_pairing">Σύζευξη τηλεφώνου</string>
     <string name="preflight_pairing_body">Μεταβείτε στο %1$s → Επιλογές προγραμματιστή → Ασύρματος εντοπισμός σφαλμάτων και επιλέξτε «Σύζευξη συσκευής με κωδικό σύζευξης». Αφήστε τον κωδικό στην οθόνη και πληκτρολογήστε τον στο τηλέφωνο.</string>
-    <string name="self_setup_help_failed">Ανοίξτε τη λίστα ελέγχου για να δείτε αν όλα είναι ακόμη ενεργά και πατήστε Δοκιμή ξανά στο τηλέφωνο. Η σελίδα έχει κι άλλες λύσεις.</string>
     <string name="self_setup_help_phone">Δεν ανοίγει η σελίδα στο τηλέφωνο; Συνδέστε το στο ίδιο Wi-Fi με την τηλεόραση (όχι δίκτυο επισκεπτών) και απενεργοποιήστε τα δεδομένα κινητής και το VPN.</string>
     <string name="setup_sync_title">Συγχρονισμός ρυθμίσεων</string>
     <string name="setup_sync_body">Ο λογαριασμός Nuvio φέρνει τις ρυθμίσεις του launcher, της ζωντανής τηλεόρασης, της Μουσικής και του nuTube σε αυτή την τηλεόραση και κρατά ίδιες όλες τις τηλεοράσεις όπου συνδέεστε.</string>
