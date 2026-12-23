@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.geometry.Offset
@@ -199,7 +200,7 @@ internal fun HeroLandingButtons(
 }
 
 /** How Rate opens out into its choices and closes back. [clip] false leaves room for what is drawn past its edges. */
-internal fun heroRateMotion(clip: Boolean): ContentTransform =
+internal fun AnimatedContentTransitionScope<*>.heroRateMotion(clip: Boolean): ContentTransform =
     (fadeIn(tween(RATE_MS)) + slideInHorizontally(tween(RATE_MS)) { -it / 4 })
         .togetherWith(fadeOut(tween(RATE_MS / 2)))
         .using(SizeTransform(clip = clip) { _, _ -> tween(RATE_MS, easing = FastOutSlowInEasing) })
