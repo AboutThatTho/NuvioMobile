@@ -1,5 +1,15 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material3.Icon
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.ContentScale
+import coil3.compose.AsyncImage
+import com.nuvio.tv.ui.components.NuvioMenuDropDown
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -31,14 +41,14 @@ import kotlinx.coroutines.delay
 
 /*
  * A page's settings button opens a small panel over the page: what you change most, then All Settings
- * (docs/THEME.md). The panels of Sports, nuTube, Recordings and Downloads; Home, Live TV, Calendar, Search, Music
+ * (docs/THEME.md). The panels of Sports, nuTube ([NuTubePanel], opened by its page), Recordings and Downloads; Home, Live TV, Calendar, Search, Music
  * and On Demand have their own, with the same last row ([AllSettingsRow]).
  */
 
 /** Opens Settings over the page you're on, at one of its sections (null: where it was). Set by NuvioNavHost. */
 internal val LocalAllSettings = staticCompositionLocalOf<(SettingsCategory?) -> Unit> { {} }
 
-internal enum class SettingsPanelPage { SPORTS, NUTUBE, RECORDINGS, DOWNLOADS }
+internal enum class SettingsPanelPage { SPORTS, RECORDINGS, DOWNLOADS }
 
 /** The page's settings button: what this returns opens [page]'s panel. [onAll]: its All Settings row. */
 @Composable
@@ -49,7 +59,6 @@ internal fun pageSettingsButton(page: SettingsPanelPage, onAll: () -> Unit): () 
         val all = { open = false; onAll() }
         when (page) {
             SettingsPanelPage.SPORTS -> SportsPanel(close, all)
-            SettingsPanelPage.NUTUBE -> NuTubePanel(close, all)
             SettingsPanelPage.RECORDINGS -> RecordingsPanel(close, all)
             SettingsPanelPage.DOWNLOADS -> DownloadsPanel(close, all)
         }
@@ -111,18 +120,21 @@ private fun SportsPanel(onClose: () -> Unit, onAll: () -> Unit, viewModel: Sport
     }
 }
 
+/** nuTube's quick settings, open round the [profile] picture at the page's top right (its place on the screen). */
 @Composable
-private fun NuTubePanel(
+internal fun NuTubePanel(
+    profile: Rect,
+    picture: String?,
+    accounts: YouTubeAccountViewModel,
+    page: YouTubeViewModel,
     onClose: () -> Unit,
-    onAll: () -> Unit,
-    accounts: YouTubeAccountViewModel = hiltViewModel(),
-    page: YouTubeViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
+    val settings = LocalAllSettings.current
     // Signing in (the code to type on another device) is in Settings.
     val account by accounts.state.collectAsState()
     var accountMenu by remember { mutableStateOf(false) }
-    var previews by remember { mutableStateOf(YouTubeSettings.videoPreviews(context)) }
+    var preview by remember { mutableStateOf(YouTubeSettings.previewMode(context)) }
     var autoplay by remember { mutableStateOf(YouTubeSettings.autoplayNext(context)) }
     var skip by remember { mutableStateOf(YouTubeSettings.sponsorBlockEnabled(context)) }
     var hideShorts by remember { mutableStateOf(YouTubeSettings.hideShorts(context)) }
@@ -130,16 +142,26 @@ private fun NuTubePanel(
     val before = remember { hideShorts to hideWatched }
     // What's left out of the page changed: load its videos again.
     val apply = { if (before != hideShorts to hideWatched) page.refreshNow() }
-    Panel(stringResource(R.string.nutube_settings_title), { apply(); onClose() }, { apply(); onAll() }) { first ->
+    val onAll = { apply(); onClose(); settings(SettingsCategory.YOUTUBE) }
+    val first = remember { FocusRequester() }
+    NuvioMenuDropDown(
+        title = stringResource(R.string.nutube_settings_title), anchor = profile, onDismiss = { apply(); onClose() },
+        picture = {
+            if (picture != null) AsyncImage(picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            else Icon(Icons.Default.Settings, contentDescription = null, tint = NuvioTheme.colors.TextPrimary)
+        },
+    ) {
+        LaunchedEffect(Unit) { delay(80); first.tryRequestFocus() }
         if (account.signedIn) NuvioMenuRow(
             stringResource(R.string.nutube_settings_account), onClick = { accountMenu = true },
             modifier = Modifier.focusRequester(first), value = account.accountName,
         ) else NuvioMenuRow(
             stringResource(R.string.nutube_settings_sign_in), onClick = onAll, modifier = Modifier.focusRequester(first),
         )
-        Switch(stringResource(R.string.nutube_settings_thumbnail_previews), previews) {
-            previews = !previews; YouTubeSettings.setVideoPreviews(context, previews)
-        }
+        NuvioMenuRow(
+            stringResource(R.string.nutube_settings_thumbnail_previews), value = stringResource(preview.labelRes),
+            onClick = { preview = preview.next(); YouTubeSettings.setPreviewMode(context, preview) },
+        )
         Switch(stringResource(R.string.nutube_settings_autoplay_next_video), autoplay) {
             autoplay = !autoplay; YouTubeSettings.setAutoplayNext(context, autoplay)
         }
@@ -152,6 +174,7 @@ private fun NuTubePanel(
         Switch(stringResource(R.string.nutube_settings_hide_watched_videos), hideWatched) {
             hideWatched = !hideWatched; YouTubeSettings.setHideWatched(context, hideWatched)
         }
+        AllSettingsRow(onAll)
         if (accountMenu) NuTubeAccountMenu(account, accounts, onAdd = onAll) { accountMenu = false }
     }
 }

@@ -75,8 +75,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"מנתק את החשבון הזה רק בטלוויזיה הזו"</string>
     <string name="nutube_settings_thumbnail_previews">"תצוגה מקדימה בסימון"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"קטע קצר מתנגן בכרטיס שעצרתם עליו"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"צליל בתצוגה מקדימה"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"תצוגות מקדימות שקטות אלא אם זה פועל"</string>
     <string name="nutube_settings_automatically_select_subtitles">"כתוביות פועלות כברירת מחדל"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"מפעיל כתוביות בשפה שלכם בכל פעם שיש אותן בסרטון"</string>
     <string name="nutube_settings_content_region">"מדינה לסרטונים"</string>

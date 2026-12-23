@@ -79,7 +79,12 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.unit.toSize
+import com.nuvio.tv.ui.screens.settings.NuTubePanel
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -128,13 +133,11 @@ private val CHANNEL_BACKDROP_HEIGHT = 340.dp
 fun YouTubeScreen(
     onPlay: (YtItem) -> Unit,
     onPlayId: (videoId: String, title: String, picture: String?) -> Unit,
-    onOpenSettings: () -> Unit,
     viewModel: YouTubeViewModel = hiltViewModel()
 ) {
     val state by viewModel.state.collectAsState()
     val error by viewModel.error.collectAsState()
     val cardMenu by viewModel.menu.collectAsState()
-    var downloading by remember { mutableStateOf<YtDownloadTarget?>(null) }
     val searchFilterFocus = remember { FocusRequester() }
     // Links, search results and Open Channel on a saved video in Downloads come here.
     LaunchedEffect(viewModel) {
@@ -623,7 +626,9 @@ fun YouTubeScreen(
                         IconChip(
                             Icons.Default.Mic,
                             stringResource(R.string.nutube_voice_search),
-                            downFocusRequester = searchDownFocus,
+                            // Down leaves the search for the page's first card. Leaving closes the recent searches, so
+                            // going into them from here lost the highlight, which then jumped to the Home tab.
+                            downFocusRequester = headerDownFocus,
                             onFocusChange = { micFocused = it; if (!it) collapseCheck++ },
                             modifier = Modifier.listeningGlow(voiceSearch),
                             onClick = voiceSearch::press
@@ -686,16 +691,22 @@ fun YouTubeScreen(
                         }
                     }
                 }
-                // Your YouTube profile picture shows who is signed in; it opens the settings, as the gear did.
+                // Your YouTube profile picture shows who is signed in; the quick settings open round it.
+                val profilePicture = account.accounts.firstOrNull { it.selected }?.avatar?.takeIf { it.isNotBlank() }
+                var settingsOpen by remember { mutableStateOf(false) }
+                var profileBounds by remember { mutableStateOf(Rect.Zero) }
+                val ringRoom = with(contentDensity) { CHIP_FOCUS_GAP.toPx() }
                 IconChip(
                     Icons.Default.Settings,
                     stringResource(R.string.nutube_settings_title),
                     downFocusRequester = searchDownFocus,
-                    pictureUrl = account.accounts.firstOrNull { it.selected }?.avatar?.takeIf { it.isNotBlank() }
+                    pictureUrl = profilePicture,
+                    modifier = Modifier.onGloballyPositioned { profileBounds = Rect(it.positionOnScreen(), it.size.toSize()).deflate(ringRoom) }
                 ) {
                     collapseSearch()
-                    onOpenSettings()
+                    settingsOpen = true
                 }
+                if (settingsOpen) NuTubePanel(profileBounds, profilePicture, accountViewModel, viewModel) { settingsOpen = false }
             }
             // The suggestions sit right under the search box, above the tabs.
             if (suggestionsOpen && suggestions.isNotEmpty()) {
@@ -736,22 +747,7 @@ fun YouTubeScreen(
 
         // A search's filter chips, as YouTube has them. Picking one swaps the results in place.
         state.search?.let { search -> LineUnderHeader(!scrolledDown) {
-            val downToResults = if (state.isEmpty) null else firstCardFocus
-            Row(
-                Modifier.fillMaxWidth().focusGroup().padding(bottom = HEADER_GAP, start = CARD_EDGE),
-                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
-            ) {
-                YtSearchFilter.entries.forEach { filter ->
-                    TabChip(
-                        stringResource(filter.labelRes),
-                        selected = search.filter == filter,
-                        focusRequester = if (search.filter == filter) searchFilterFocus else null,
-                        upFocusRequester = searchIconFocus,
-                        downFocusRequester = downToResults,
-                        second = true
-                    ) { viewModel.setSearchFilter(filter) }
-                }
-            }
+            SearchFilterChips(search.filter, searchFilterFocus, searchIconFocus, if (state.isEmpty) null else firstCardFocus, viewModel::setSearchFilter)
         } }
 
         error?.let {
@@ -804,60 +800,7 @@ fun YouTubeScreen(
     } // Box (channel backdrop)
     }
 
-    cardMenu?.let { open ->
-        YouTubeItemMenuDialog(
-            menu = open,
-            onClose = { viewModel.closeMenu() },
-            onOpenChannel = {
-                open.item.channelId?.let { id ->
-                    viewModel.openChannel(id, open.item.author?.takeIf { it.isNotBlank() } ?: open.item.title)
-                }
-                viewModel.closeMenu()
-            },
-            onOpenItem = {
-                viewModel.open(open.item)
-                viewModel.closeMenu()
-            },
-            onToggleSubscribe = { viewModel.menuToggleSubscribe() },
-            onTogglePlaylist = { viewModel.menuTogglePlaylist(it) },
-            onNewPlaylist = { viewModel.menuCreatePlaylist(it) },
-            onTogglePinned = { viewModel.menuTogglePinned() },
-            onDeletePlaylist = { viewModel.menuDeletePlaylist() },
-            onNotInterested = { viewModel.menuNotInterested() },
-            onBlockChannel = { viewModel.menuBlockChannel() },
-            onRemoveFromPlaylist = { viewModel.menuRemoveFromThisPlaylist() },
-            onDownload = {
-                viewModel.closeMenu()
-                downloading = open.item.videoId?.let { id ->
-                    YtDownloadTarget(id, open.item.title, open.item.author, open.item.channelId, open.item.thumbnail, (open.item.source.durationMs / 1000L).toInt())
-                }
-            },
-            rowTitle = viewModel.menuRowTitle,
-            onHideRow = { viewModel.menuHideRow() }
-        )
-    }
-    downloading?.let { target -> NuTubeDownloadSheet(target, viewModel) { downloading = null } }
-
-    val short by viewModel.short.collectAsState()
-    short?.let { playing ->
-        val details: YouTubePlayerViewModel = hiltViewModel()
-        // A Short has its own sound: music and a nuTube video carried on in the background stop for it.
-        LaunchedEffect(Unit) {
-            com.nuvio.tv.music.InAppMusic.pauseForVideo()
-            NuTubeBackground.stop()
-        }
-        ShortsPlayer(
-            video = playing,
-            feed = viewModel,
-            details = details,
-            onPlay = { viewModel.switchShort(it) },
-            onOpenVideo = { item, related ->
-                if (!item.isShorts) viewModel.closeShorts()
-                viewModel.openCard(item, related, onPlay)
-            },
-            onClose = { viewModel.closeShorts() }
-        )
-    }
+    YouTubePageOverlays(viewModel, onPlay)
 }
 
 /** A line between the header and the cards, which slides away while you browse further down. */

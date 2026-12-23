@@ -73,8 +73,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Прекъсва връзката с този профил само на този телевизор"</string>
     <string name="nutube_settings_thumbnail_previews">"Преглед при открояване"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"На картата, на която спрете, се пуска кратък клип"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Звук на прегледа"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Прегледите са без звук, освен ако това е включено"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Субтитри, включени по подразбиране"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Включва субтитрите на вашия език винаги, когато видеото ги има"</string>
     <string name="nutube_settings_content_region">"Държава за видеоклиповете"</string>
