@@ -695,19 +695,18 @@ fun MusicScreen(
     }
 
     if (showSettings) {
-        MusicOverlayDialog(onDismiss = { showSettings = false }) {
-            MusicSettingsScreen(
-                onClose = { showSettings = false },
-                // Integrations (Last.fm, music sources, your own server) live in ⚙ now, not in the tab row.
-                onOpenIntegrations = {
-                    showSettings = false
-                    showIntegrations = true
-                    showWebDav = false
-                    showNavidrome = false
-                    showEmby = false
-                }
-            )
-        }
+        // Its own window already: inside a second one, the highlight came back to Home instead of ⚙.
+        MusicSettingsScreen(
+            onClose = { showSettings = false },
+            // Integrations (Last.fm, music sources, your own server) live in ⚙ now, not in the tab row.
+            onOpenIntegrations = {
+                showSettings = false
+                showIntegrations = true
+                showWebDav = false
+                showNavidrome = false
+                showEmby = false
+            }
+        )
     }
 
     // A song was picked to download before any download folder was chosen: ask where downloads go, then carry on.
