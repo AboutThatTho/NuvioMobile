@@ -27,6 +27,7 @@ to change a line, change the KDoc.
   - `BackgroundTrailerRequestEffect()`
 - `BrandGradientBackground.kt`
   - `brandGradientBackground()`: The purple-to-black diagonal gradient the sign-in screen uses behind the Nuvio logo, so the launcher setup looks like the rest of first-run instead of a plai...
+  - `promoGlowBackground()`: The launcher's promo art behind the setup's first screen: near-black violet, lit purple top left and teal bottom right.
 - `BrandWordmark.kt`
   - `BrandWordmark()`
 - `CardDepthEffect.kt`

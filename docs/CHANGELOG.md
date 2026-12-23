@@ -23,3 +23,6 @@ One plain line per change, added in the commit that makes it. This is the source
 - Live TV guide: with channel names hidden, the channel column is much narrower. Stars and catch-up marks only take room when a channel in the list has one, and the quality tag sits under the channel number.
 - Live TV guide: Hold Left for Groups works again. A tap of Left opens the side menu, holding it opens the groups.
 - Live TV guide: the red clock no longer covers the time next to it.
+- First setup screen: a cleaner look with just the QR code and two buttons, in the style of our promo art with "Everything Nuvio. Right at Home."
+- First setup screen: the pre-flight checklist is gone from the start. If your phone connects and the TV's debugging setting is off, the TV now shows you where to turn it on.
+- First setup screen: a ? button has the help for when your phone won't connect, and setting up without a phone.

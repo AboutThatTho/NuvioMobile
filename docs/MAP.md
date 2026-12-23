@@ -573,7 +573,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
 - `AppIconChoiceDialog.kt`: AppIconChoiceDialog()
 - `AppMoveMode.kt`: AppMoveState, rememberAppMoveState(), appMoveKeys(), clampedStep()
-- `BrandGradientBackground.kt`: brandGradientBackground()
+- `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
 - `CardFit.kt`: fittedCardWidth(), fittedTo()
 - `ContinueWatchingOptionsDialog.kt`: ContinueWatchingOptionsDialog()
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
@@ -915,10 +915,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
+- `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage()
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
 - `PreflightChecklist.kt`: PreflightChecklist(), AllSetCheck()
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
 - `SetupFinish.kt`: canOptimizeNow(), SetupFinish()
+- `SetupHelpDialog.kt`: SetupHelpDialog()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
 - `SetupSuggestions.kt`: SetupSuggestions()
 - `SetupSyncPage.kt`: SetupSyncPage()
@@ -1254,6 +1256,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
 - `TopBarEditorTest.kt`: TopBarEditorTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/setup
+
+- `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
 
 ## app/src/test/java/com/nuvio/tv/ui/theme
 
