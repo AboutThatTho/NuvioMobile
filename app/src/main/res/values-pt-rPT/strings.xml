@@ -451,11 +451,9 @@
     <string name="settings_content_discovery">Conteúdo &amp; Extensões</string>
     <string name="settings_content_discovery_subtitle">Extensões, plugins, catálogos e fontes de descoberta</string>
     <string name="settings_content_discovery_plugins_subtitle">Gere repositórios e fornecedores de fontes</string>
-    <string name="settings_integration">Integrações &amp; Acompanhamento</string>
     <string name="settings_playback">Reprodução</string>
     <string name="settings_tracking_title">Acompanhamento</string>
     <string name="settings_tracking_description">Ligue fornecedores de acompanhamento e escolha qual alimenta a sua Biblioteca e Continuar a ver.</string>
-    <string name="tracking_accounts_title">Contas</string>
     <string name="tracking_accounts_subtitle">Liga e gere serviços de acompanhamento</string>
     <string name="tracking_sources_title">Fontes</string>
     <string name="tracking_sources_subtitle">Escolha onde o Nuvio lê a sua biblioteca e o progresso de visualização. A reprodução faz scrobble para todos os serviços ligados.</string>

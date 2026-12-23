@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -71,7 +70,9 @@ fun TrackingSettingsContent(
     mdbListViewModel: MdbListTrackerViewModel = hiltViewModel(),
     trackingViewModel: TrackingSettingsViewModel = hiltViewModel(),
     initialFocusRequester: FocusRequester? = null,
-    /** Cards above the tracking ones, making this the Integrations & Tracking page. */
+    /** Opens scrolled to [integrationItems]: coming back from one of their pages. */
+    openAtIntegrations: Boolean = false,
+    /** Cards below the tracking ones, making this the Integrations page. */
     integrationItems: (LazyListScope.() -> Unit)? = null
 ) {
     val traktState by traktViewModel.uiState.collectAsStateWithLifecycle()
@@ -244,6 +245,7 @@ fun TrackingSettingsContent(
             restoreFocusTarget = TrackingFocusTarget.RATINGS
             showRatingSourceDialog = true
         },
+        openAtIntegrations = openAtIntegrations,
         integrationItems = integrationItems
     )
 
@@ -569,13 +571,18 @@ internal fun TrackingSettingsOverview(
     onMdbListLibraryListsClick: () -> Unit = {},
     ratingsFocusRequester: FocusRequester? = null,
     onRatingsClick: () -> Unit = {},
+    openAtIntegrations: Boolean = false,
     integrationItems: (LazyListScope.() -> Unit)? = null
 ) {
-    val listState = rememberLazyListState()
+    val mdbListConnected = mdbListState.isConnected
+    val simklConnected = simklState.mode == SimklConnectionMode.CONNECTED
+    val traktConnected = traktState.mode == TraktConnectionMode.CONNECTED
+    // The cards above the integrations' one: tracking, sources, and one for each connected service's own settings.
+    val trackingCards = 2 + listOf(traktConnected, simklConnected, mdbListConnected).count { it }
+    val listState = rememberSettingsSearchListState(if (openAtIntegrations) trackingCards else 0)
     val traktPresentation = traktConnectionPresentation(traktState)
     val simklPresentation = simklConnectionPresentation(simklState)
     val mdbListPresentation = mdbListConnectionPresentation(mdbListState)
-    val traktConnected = traktState.mode == TraktConnectionMode.CONNECTED
     val traktProgressActive = trackingState.watchProgressSource == WatchProgressSource.TRAKT
 
     Column(
@@ -583,8 +590,8 @@ internal fun TrackingSettingsOverview(
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
         SettingsDetailHeader(
-            title = stringResource(if (integrationItems != null) R.string.settings_integration else R.string.settings_tracking_title),
-            subtitle = stringResource(R.string.settings_tracking_description)
+            title = stringResource(if (integrationItems != null) R.string.settings_integrations_section else R.string.settings_tracking_title),
+            subtitle = stringResource(if (integrationItems != null) R.string.settings_integrations_subtitle else R.string.settings_tracking_description)
         )
         Box(modifier = Modifier.weight(1f)) {
             LazyColumn(
@@ -595,10 +602,9 @@ internal fun TrackingSettingsOverview(
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.md),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                integrationItems?.invoke(this)
                 item(key = "tracking_accounts") {
                     SettingsGroupCard(
-                        title = stringResource(R.string.tracking_accounts_title),
+                        title = stringResource(R.string.settings_tracking_title),
                         subtitle = stringResource(R.string.tracking_accounts_subtitle)
                     ) {
                         SettingsActionRow(
@@ -664,7 +670,7 @@ internal fun TrackingSettingsOverview(
                                 .focusRequester(watchProgressFocusRequester)
                                 .testTag(TrackingSettingsTestTags.WATCH_PROGRESS_SOURCE)
                         )
-                        if (traktConnected || simklState.mode == SimklConnectionMode.CONNECTED) {
+                        if (traktConnected || simklConnected) {
                             SettingsActionRow(
                                 title = stringResource(R.string.trakt_more_like_this_source_title),
                                 subtitle = stringResource(R.string.trakt_more_like_this_source_subtitle),
@@ -722,7 +728,7 @@ internal fun TrackingSettingsOverview(
                         }
                     }
                 }
-                if (simklState.mode == SimklConnectionMode.CONNECTED) {
+                if (simklConnected) {
                     item(key = "tracking_simkl_features") {
                         SettingsGroupCard(
                             title = stringResource(R.string.tracking_simkl_features_title),
@@ -767,7 +773,7 @@ internal fun TrackingSettingsOverview(
                         }
                     }
                 }
-                if (mdbListState.isConnected) {
+                if (mdbListConnected) {
                     item(key = "tracking_mdblist_features") {
                         SettingsGroupCard(
                             title = stringResource(R.string.tracking_mdblist_features_title),
@@ -800,6 +806,7 @@ internal fun TrackingSettingsOverview(
                         }
                     }
                 }
+                integrationItems?.invoke(this)
             }
             SettingsVerticalScrollIndicators(state = listState)
         }

@@ -469,11 +469,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Kiegészítők telepítése, eltávolítása és sorrendjük beállítása</string>
     <string name="settings_content_discovery_section_sources">Források</string>
     <string name="settings_content_discovery_plugins_subtitle">Tárolók és streamszolgáltatók kezelése</string>
-    <string name="settings_integration">Integrációk &amp; Aktivitáskövetés</string>
     <string name="settings_playback">Lejátszás</string>
     <string name="settings_tracking_title">Aktivitáskövetés</string>
     <string name="settings_tracking_description">Követési szolgáltatások csatlakoztatása, valamint a Könyvtár és a Nézés folytatása forrásának kiválasztása</string>
-    <string name="tracking_accounts_title">Fiókok</string>
     <string name="tracking_accounts_subtitle">Követési szolgáltatások csatlakoztatása és kezelése</string>
     <string name="tracking_sources_title">Források</string>
     <string name="tracking_sources_subtitle">Válaszd ki, honnan töltse be a Nuvio a könyvtáradat és a megtekintési állapotot. A lejátszási adatokat minden csatlakoztatott szolgáltatásnak elküldi.</string>

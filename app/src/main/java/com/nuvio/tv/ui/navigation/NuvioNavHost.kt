@@ -17,6 +17,7 @@ import com.nuvio.tv.core.player.LocalBackgroundTrailerController
 import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.SettingsCategory
 import com.nuvio.tv.ui.screens.settings.SettingsPanelPage
+import com.nuvio.tv.ui.screens.settings.PlaybackSection
 import com.nuvio.tv.ui.screens.settings.settingsPanel
 import com.nuvio.tv.ui.screens.home.HOME_HERO_TRAILER_OWNER
 import com.nuvio.tv.ui.components.BackgroundTrailerLayer
@@ -756,14 +757,14 @@ private fun PlaybackNavHost(
         composable(Screen.PlaylistDownloads.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
                 onLeave = { navController.popBackStack() },
-                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.DOWNLOADS)
+                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.PLAYBACK, PlaybackSection.DOWNLOADS)
             ) { play -> playDownload(navController, play) }
         }
 
         // The same page from the side menu: a menu page (Back opens the menu).
         forkPageComposable(Screen.DownloadsPage.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
-                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.DOWNLOADS)
+                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.PLAYBACK, PlaybackSection.DOWNLOADS)
             ) { play -> playDownload(navController, play) }
         }
 

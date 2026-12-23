@@ -377,7 +377,6 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profile</string>
     <string name="settings_layout">Layout</string>
-    <string name="settings_integration">Integrationen &amp; Tracking</string>
     <string name="settings_playback">Wiedergabe</string>
 <string name="settings_advanced">Erweitert</string>
 <string name="settings_advanced_subtitle">Netzwerkgeschwindigkeit testen</string>
@@ -2232,7 +2231,6 @@
     <string name="settings_content_discovery_plugins_subtitle">"Repositorys und Stream-Anbieter verwalten"</string>
     <string name="settings_tracking_title">"Tracking"</string>
     <string name="settings_tracking_description">"Verbinde Tracking-Dienste und wähle, welcher Bibliothek und „Weiter ansehen“ speist."</string>
-    <string name="tracking_accounts_title">"Konten"</string>
     <string name="tracking_accounts_subtitle">"Tracking-Dienste verbinden und verwalten"</string>
     <string name="tracking_sources_title">"Quellen"</string>
     <string name="tracking_sources_subtitle">"Wähle, woher Nuvio Bibliothek und Fortschritt liest. Die Wiedergabe scrobbelt an jeden verbundenen Dienst."</string>

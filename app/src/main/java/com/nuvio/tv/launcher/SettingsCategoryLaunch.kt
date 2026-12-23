@@ -2,6 +2,7 @@ package com.nuvio.tv.launcher
 
 import androidx.navigation.NavHostController
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.screens.settings.PlaybackSection
 import com.nuvio.tv.ui.screens.settings.SettingsCategory
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -11,6 +12,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
  */
 internal object SettingsCategoryLaunch {
     val pending = MutableStateFlow<SettingsCategory?>(null)
+
+    /** The section of [pending]'s page to open and land on (Playback's Downloads), if any. */
+    var pendingSection: PlaybackSection? = null
 
     private const val OPENED_OVER = "settings_opened_over_page"
 

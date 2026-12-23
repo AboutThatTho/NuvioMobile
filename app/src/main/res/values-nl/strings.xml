@@ -470,11 +470,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Installeer, verwijder en orden je add-ons</string>
     <string name="settings_content_discovery_section_sources">Bronnen</string>
     <string name="settings_content_discovery_plugins_subtitle">Beheer repositories en streamproviders</string>
-    <string name="settings_integration">Integraties &amp; Tracking</string>
     <string name="settings_playback">Afspelen</string>
     <string name="settings_tracking_title">Tracking</string>
     <string name="settings_tracking_description">Verbind trackingproviders en kies welke je bibliotheek en Verder kijken aanstuurt.</string>
-    <string name="tracking_accounts_title">Accounts</string>
     <string name="tracking_accounts_subtitle">Trackingservices verbinden en beheren</string>
     <string name="tracking_sources_title">Bronnen</string>
     <string name="tracking_sources_subtitle">Kies waar Nuvio je bibliotheek en kijkvoortgang uitleest. Tijdens het afspelen wordt naar elke verbonden service gescrobbeld.</string>

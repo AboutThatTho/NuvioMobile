@@ -86,7 +86,7 @@ internal fun youTubeDownloadChoices(formats: List<MediaFormat>, userAgent: Strin
 private enum class DownloadPage { QUALITY, SAVE_TO }
 
 /**
- * "NuTube video quality" in Settings › Downloads, kept on this TV: 0 asks each time (the sheet lists the sizes),
+ * "nuTube Video Quality" in Settings › Playback › Downloads, kept on this TV: 0 asks each time (the sheet lists the sizes),
  * otherwise the tallest picture up to that height is saved straight away.
  */
 internal object NuTubeDownloadQuality {
@@ -153,7 +153,7 @@ internal fun NuTubeDownloadSheet(target: YtDownloadTarget, feed: YouTubeViewMode
             if (error == null) onClose()
         }
     }
-    // A quality set in Settings › Downloads: save that one without asking.
+    // A quality set in Settings › Playback › Downloads: save that one without asking.
     LaunchedEffect(choices) {
         val list = choices ?: return@LaunchedEffect
         if (existing == null) NuTubeDownloadQuality.pick(app, list)?.let { start(it) }

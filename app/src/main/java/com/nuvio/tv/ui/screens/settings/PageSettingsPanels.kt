@@ -57,11 +57,14 @@ internal fun pageSettingsButton(page: SettingsPanelPage, onAll: () -> Unit): () 
     return { open = true }
 }
 
-/** [pageSettingsButton] whose All Settings opens Settings at [category]. */
+/** [pageSettingsButton] whose All Settings opens Settings at [category], and at one [section] of Playback. */
 @Composable
-internal fun settingsPanel(page: SettingsPanelPage, category: SettingsCategory): () -> Unit {
+internal fun settingsPanel(page: SettingsPanelPage, category: SettingsCategory, section: PlaybackSection? = null): () -> Unit {
     val all = LocalAllSettings.current
-    return pageSettingsButton(page) { all(category) }
+    return pageSettingsButton(page) {
+        com.nuvio.tv.launcher.SettingsCategoryLaunch.pendingSection = section
+        all(category)
+    }
 }
 
 /** The last row of every page's panel. */

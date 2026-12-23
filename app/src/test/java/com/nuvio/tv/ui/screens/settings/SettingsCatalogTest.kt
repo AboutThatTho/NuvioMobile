@@ -23,16 +23,15 @@ class SettingsCatalogTest {
                 SettingsCategory.SIDE_MENU,
                 SettingsCategory.DEFAULT_LAUNCHER,
                 SettingsCategory.CONTENT_DISCOVERY,
+                SettingsCategory.INTEGRATION,
                 SettingsCategory.PLAYBACK,
-                SettingsCategory.DOWNLOADS,
                 SettingsCategory.DISCOVER,
-                SettingsCategory.CALENDAR,
                 SettingsCategory.LIVE_TV,
                 SettingsCategory.SPORTS,
                 SettingsCategory.YOUTUBE,
                 SettingsCategory.MUSIC,
                 SettingsCategory.ON_DEMAND,
-                SettingsCategory.INTEGRATION,
+                SettingsCategory.CALENDAR,
                 SettingsCategory.LAUNCHER_BUTTONS,
                 SettingsCategory.VPN,
                 SettingsCategory.ADVANCED,
@@ -85,8 +84,9 @@ class SettingsCatalogTest {
 
         assertEquals(
             listOf(
-                SettingsCategory.APPEARANCE,
-                SettingsCategory.INTEGRATION
+                SettingsCategory.CONTENT_DISCOVERY,
+                SettingsCategory.DISCOVER,
+                SettingsCategory.LAUNCHER_BUTTONS
             ),
             dividerBefore
         )
@@ -100,7 +100,7 @@ class SettingsCatalogTest {
             isDebugBuild = false
         )
         assertFalse(categories.startsNewGroup(0))
-        assertTrue(categories.startsNewGroup(categories.indexOf(SettingsCategory.INTEGRATION)))
+        assertTrue(categories.startsNewGroup(categories.indexOf(SettingsCategory.CONTENT_DISCOVERY)))
     }
 
     @Test

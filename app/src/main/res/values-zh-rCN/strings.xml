@@ -444,11 +444,9 @@
     <string name="settings_content_discovery">内容 &amp; 扩展</string>
     <string name="settings_content_discovery_subtitle">扩展、插件、目录与发现来源</string>
     <string name="settings_content_discovery_plugins_subtitle">管理仓库和流提供者</string>
-    <string name="settings_integration">集成 &amp; 追踪</string>
     <string name="settings_playback">播放</string>
     <string name="settings_tracking_title">追踪</string>
     <string name="settings_tracking_description">连接追踪提供者，并选择由哪一个为您提供媒体库和继续观看数据。</string>
-    <string name="tracking_accounts_title">账户</string>
     <string name="tracking_accounts_subtitle">连接并管理追踪服务</string>
     <string name="tracking_sources_title">来源</string>
     <string name="tracking_sources_subtitle">选择 Nuvio 从哪里读取您的媒体库和观看进度。播放记录会同步到所有已连接的服务。</string>

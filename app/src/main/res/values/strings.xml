@@ -479,11 +479,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Install, remove, and order your add-ons</string>
     <string name="settings_content_discovery_section_sources">Sources</string>
     <string name="settings_content_discovery_plugins_subtitle">Manage repositories and stream providers</string>
-    <string name="settings_integration">Integrations &amp; Tracking</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_tracking_title">Tracking</string>
     <string name="settings_tracking_description">Connect tracking providers and choose which one powers your Library and Continue Watching.</string>
-    <string name="tracking_accounts_title">Accounts</string>
     <string name="tracking_accounts_subtitle">Connect and manage tracking services</string>
     <string name="tracking_sources_title">Sources</string>
     <string name="tracking_sources_subtitle">Choose where Nuvio reads your library and watch progress. Playback scrobbles to every connected service.</string>
@@ -657,6 +655,7 @@
     <string name="account_stat_progress">progress</string>
     <string name="account_stat_watched">watched</string>
     <string name="settings_integrations_section">Integrations</string>
+    <string name="settings_integrations_subtitle">Your tracking accounts, and the services Nuvio works with</string>
     <string name="settings_tmdb_subtitle">Metadata enrichment controls</string>
     <string name="settings_mdblist_subtitle">External ratings providers</string>
     <string name="settings_animeskip_subtitle">Anime intro/outro skip timestamps</string>
@@ -3290,7 +3289,6 @@
     <string name="iptv_recording_optimization_heading">Recording optimization</string>
     <string name="main_settings_search_title">Search Settings</string>
     <string name="main_settings_search_hint">Enter a setting name or keyword</string>
-    <string name="main_settings_search_submit">Search</string>
     <string name="main_settings_search_empty">No settings found.</string>
     <string name="music_settings_detail_hide_explicit">Skip songs marked explicit in playlists, shuffle, radio and the queue. Songs a source does not mark are still played.</string>
     <string name="music_settings_hide_explicit">Hide Explicit Songs</string>

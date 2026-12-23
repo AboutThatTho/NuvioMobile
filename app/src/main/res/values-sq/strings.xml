@@ -380,11 +380,9 @@
     <string name="settings_content_discovery">Përmbajtja &amp; Shtesa</string>
     <string name="settings_content_discovery_subtitle">Shtesa, shtojca, katalogë dhe burime zbulimi</string>
     <string name="settings_content_discovery_plugins_subtitle">Menaxho depot dhe ofruesit e transmetimeve</string>
-    <string name="settings_integration">Integrimet &amp; Gjurmimi</string>
     <string name="settings_playback">Riprodhimi</string>
     <string name="settings_tracking_title">Gjurmimi</string>
     <string name="settings_tracking_description">Lidh ofruesit e gjurmimit dhe zgjidh cili prej tyre furnizon Bibliotekën dhe Vazhdo shikimin.</string>
-    <string name="tracking_accounts_title">Llogaritë</string>
     <string name="tracking_accounts_subtitle">Lidh dhe menaxho shërbimet e gjurmimit</string>
     <string name="tracking_sources_title">Burimet</string>
     <string name="tracking_sources_subtitle">Zgjidh nga ku Nuvio lexon bibliotekën dhe progresin e shikimit. Scrobbling i riprodhimit mbetet aktiv për çdo shërbim të lidhur.</string>

@@ -261,7 +261,6 @@
     <string name="settings_account">Račun</string>
     <string name="settings_profiles">Profili</string>
     <string name="settings_layout">Raspored</string>
-    <string name="settings_integration">Integracije &amp; Tracking</string>
     <string name="settings_playback">Playback</string>
     <string name="settings_advanced">Napredno</string>
     <string name="settings_advanced_subtitle">Pokreni dijagnostiku brzine mreže</string>
@@ -1585,7 +1584,6 @@
     <string name="settings_content_discovery_plugins_subtitle">"Upravljaj repozitorijima i provajderima streamova"</string>
     <string name="settings_tracking_title">"Praćenje"</string>
     <string name="settings_tracking_description">"Poveži servise za praćenje i odaberi koji pokreće tvoju Biblioteku i Nastavi gledati."</string>
-    <string name="tracking_accounts_title">"Računi"</string>
     <string name="debrid_section_account">"Računi"</string>
     <string name="tracking_accounts_subtitle">"Poveži servise za praćenje i upravljaj njima"</string>
     <string name="tracking_sources_subtitle">"Odaberi odakle Nuvio čita tvoju biblioteku i napredak gledanja. Gledanja se bilježe u svaki povezani servis."</string>

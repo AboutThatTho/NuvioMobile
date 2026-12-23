@@ -414,11 +414,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Installa, rimuovi e ordina i tuoi addon</string>
     <string name="settings_content_discovery_section_sources">Sorgenti</string>
     <string name="settings_content_discovery_plugins_subtitle">Gestisci repository e provider di stream</string>
-    <string name="settings_integration">Integrazioni &amp; Tracciamento</string>
     <string name="settings_playback">Riproduzione</string>
     <string name="settings_tracking_title">Tracciamento</string>
     <string name="settings_tracking_description">Collega i provider di tracciamento e scegli quale gestisce la tua Libreria e Continua a guardare.</string>
-    <string name="tracking_accounts_title">Account</string>
     <string name="tracking_accounts_subtitle">Collega e gestisci i servizi di tracciamento</string>
     <string name="tracking_sources_title">Fonti</string>
     <string name="tracking_sources_subtitle">Scegli da dove Nuvio legge la tua libreria e i progressi di visione. La riproduzione viene sincronizzata (scrobbling) su ogni servizio collegato.</string>

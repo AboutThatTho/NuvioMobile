@@ -265,11 +265,9 @@
     <string name="settings_content_discovery">Innehåll &amp; Tillägg</string>
     <string name="settings_content_discovery_subtitle">Tillägg, insticksmoduler, kataloger och källor till nytt innehåll</string>
     <string name="settings_content_discovery_plugins_subtitle">Hantera kodförråd och uppspelningskällor</string>
-    <string name="settings_integration">Integrationer &amp; Visningshistorik och synkronisering</string>
     <string name="settings_playback">Uppspelning</string>
     <string name="settings_tracking_title">Visningshistorik och synkronisering</string>
     <string name="settings_tracking_description">Anslut tjänster för visningshistorik och välj vilken som ska användas för Bibliotek och Fortsätt titta.</string>
-    <string name="tracking_accounts_title">Konton</string>
     <string name="tracking_accounts_subtitle">Anslut och hantera tjänster för visningshistorik</string>
     <string name="tracking_sources_title">Källor</string>
     <string name="tracking_sources_subtitle">Välj varifrån Nuvio hämtar ditt bibliotek och dina uppspelningspositioner. Det du tittar på registreras hos alla anslutna tjänster.</string>

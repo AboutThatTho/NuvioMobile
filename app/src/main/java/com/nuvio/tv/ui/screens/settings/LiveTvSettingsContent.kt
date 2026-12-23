@@ -1901,7 +1901,7 @@ internal fun LiveTvSettingsContent(
                 }
             }
 
-            // Downloads (where they save, quality): Settings › Downloads.
+            // Downloads (where they save, quality): Settings › Playback › Downloads.
 
             // ------------------------------------------------------------ Help
             if (show(LiveTvPage.MAIN)) item(key = "help") {
