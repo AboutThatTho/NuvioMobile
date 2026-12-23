@@ -319,7 +319,7 @@ data class CalendarShowInfo(
     val upcoming: Map<Pair<Int, Int>, Long> = emptyMap()
 )
 
-/** The side menu's pages that can be moved or taken off (Settings → Menu Bar). */
+/** The side menu's pages that can be moved or taken off (Settings → Sidebar). */
 object SideMenuPages {
     const val HOME = "home"
     const val SEARCH = "search"

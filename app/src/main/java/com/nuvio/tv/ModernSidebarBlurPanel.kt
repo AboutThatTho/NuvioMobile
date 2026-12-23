@@ -17,9 +17,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.fillMaxSize
 import com.nuvio.tv.livetv.ui.shrinkToFit
+import com.nuvio.tv.livetv.ui.sideMenuArrangement
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -45,7 +46,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
@@ -55,7 +55,6 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
-import com.nuvio.tv.ui.components.BrandWordmark
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioRadii
@@ -154,27 +153,9 @@ internal fun ModernSidebarBlurPanel(
             )
             .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs)
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .offset(y = NuvioTheme.spacing.md),
-            contentAlignment = Alignment.Center
-        ) {
-            BrandWordmark(
-                contentDescription = stringResource(R.string.app_name),
-                modifier = Modifier
-                    .fillMaxWidth(0.72f)
-                    .height(36.dp),
-                alpha = sidebarLabelAlpha
-            )
-        }
-
-        Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
-
         // Every page in one menu. Slimmer items, a thin line between Nuvio's pages
-        // and the Live TV pages, Settings kept at the bottom, and the list starts under the logo
-        // (scrolling if it ever doesn't fit) instead of being centred, which grew up into the
-        // logo as pages were added.
+        // and the Live TV pages, Settings kept at the bottom, and the list in the middle of the
+        // menu (scrolling if it ever doesn't fit).
         val renderItem: @Composable (Int, DrawerItem) -> Unit = { index, item ->
             key(item.route) {
                 Column(
@@ -223,7 +204,7 @@ internal fun ModernSidebarBlurPanel(
                 }
             }
         }
-        // Shrinks a little to fit when the pages don't (Settings → Menu Bar).
+        // Shrinks a little to fit when the pages don't (Settings → Sidebar).
         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
         androidx.compose.foundation.layout.BoxWithConstraints(
             Modifier
@@ -242,8 +223,9 @@ internal fun ModernSidebarBlurPanel(
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .shrinkToFit(fitMenu, room, 0.5f),
-                    verticalArrangement = Arrangement.spacedBy(4.dp),
+                        .shrinkToFit(fitMenu, room, 0.5f)
+                        .heightIn(min = room),
+                    verticalArrangement = sideMenuArrangement(drawerItems.count { it.pinnedBottom }),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     drawerItems.forEachIndexed { index, item -> if (!item.pinnedBottom) renderItem(index, item) }

@@ -223,12 +223,6 @@
     <string name="launcher_settings_clock_format_desc">"في الرئيسية ولوحة الترس وشاشة التوقف. يتبع الخيار التلقائي إعداد التاريخ والوقت في التلفزيون."</string>
     <string name="launcher_settings_clock_12">"12 ساعة"</string>
     <string name="launcher_settings_clock_24">"24 ساعة"</string>
-    <string name="launcher_settings_show_home_clock">"عرض الساعة في الرئيسية"</string>
-    <string name="launcher_settings_show_home_clock_desc">"الوقت أعلى يمين الرئيسية."</string>
-    <string name="launcher_settings_show_home_weather">"عرض الطقس في الرئيسية"</string>
-    <string name="launcher_settings_show_home_weather_desc">"درجة الحرارة بجانب الساعة في الرئيسية وفي لوحة الترس."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"عرض شارة VPN في الرئيسية"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"شارة VPN في الشريط العلوي للرئيسية أثناء تشغيل VPN. يستمر VPN في العمل عند إخفائها."</string>
     <string name="launcher_settings_show_ambient_clock">"عرض الساعة في الوضع المحيطي"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"الوقت والتاريخ أعلى يمين شاشة التوقف."</string>
     <string name="launcher_settings_show_ambient_weather">"عرض الطقس في الوضع المحيطي"</string>
@@ -402,8 +396,6 @@
     <string name="button_mapper_global_status_inactive_value">"إعداد"</string>
     <string name="layout_hero_landing">"عرض رئيسي بملء الشاشة"</string>
     <string name="layout_hero_landing_sub">"تفتح الرئيسية على عرض دوّار بملء الشاشة وتظهر أطراف صفوفك أسفله. اضغط أعلى من صفوفك للعودة إليه."</string>
-    <string name="launcher_settings_notifications_in_gear">"الإشعارات في لوحة الترس"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"يخفي زر الإشعارات في الرئيسية ويعرض إشعاراتك في لوحة الترس بدلًا منه."</string>
     <string name="launcher_settings_section_apps_desc">"صف التطبيقات في الرئيسية وصفحة التطبيقات: النمط والحجم والخلفية وحزمة الأيقونات."</string>
     <string name="launcher_settings_section_clock_weather_desc">"الساعة والطقس والشارات أعلى الرئيسية وفي الوضع المحيطي."</string>
     <string name="launcher_settings_section_now_playing_desc">"ما تعرضه الرئيسية أثناء تشغيل شيء ما."</string>
@@ -455,7 +447,6 @@
     <string name="preflight_ready_body_paired">هاتفك ينهي الإعداد.</string>
     <string name="launcher_settings_top_bar_order">ترتيب الأزرار</string>
     <string name="launcher_settings_top_bar_order_desc">ترتيب الأزرار والساعة والطقس أعلى يمين الشاشة الرئيسية.</string>
-    <string name="launcher_settings_top_bar_order_hint">أعلى القائمة هو يسار الشريط. اضغط OK لالتقاط عنصر، وأعلى وأسفل لنقله، ثم OK لوضعه. اضغط الرجوع عند الانتهاء.</string>
     <string name="launcher_settings_hidden_tiles">المربعات المخفية</string>
     <string name="launcher_settings_hidden_tiles_desc">المربعات التي أخفيتها من قائمة الترس. اضغط مطولًا على OK فوق مربع هناك لنقله أو إخفائه.</string>
     <string name="launcher_settings_hidden_tiles_hint">اختر واحدًا لإظهاره مجددًا</string>

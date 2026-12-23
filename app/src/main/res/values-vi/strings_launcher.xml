@@ -219,12 +219,6 @@
     <string name="launcher_settings_clock_format_desc">"Trên Trang chủ, trong bảng bánh răng và trên trình bảo vệ màn hình. Tự động theo cài đặt Ngày &amp; Giờ của TV."</string>
     <string name="launcher_settings_clock_12">"12 giờ"</string>
     <string name="launcher_settings_clock_24">"24 giờ"</string>
-    <string name="launcher_settings_show_home_clock">"Hiện đồng hồ trên Trang chủ"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Giờ ở góc trên bên phải Trang chủ."</string>
-    <string name="launcher_settings_show_home_weather">"Hiện thời tiết trên Trang chủ"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Nhiệt độ cạnh đồng hồ trên Trang chủ và trong bảng bánh răng."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Hiện huy hiệu VPN trên Trang chủ"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Huy hiệu VPN ở thanh trên cùng của Trang chủ khi VPN đang bật. VPN vẫn hoạt động khi ẩn huy hiệu."</string>
     <string name="launcher_settings_show_ambient_clock">"Hiện đồng hồ ở chế độ môi trường xung quanh"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Ngày giờ ở góc trên bên phải trình bảo vệ màn hình."</string>
     <string name="launcher_settings_show_ambient_weather">"Hiện thời tiết ở chế độ môi trường xung quanh"</string>
@@ -398,8 +392,6 @@
     <string name="button_mapper_global_status_inactive_value">"Cấu hình"</string>
     <string name="layout_hero_landing">"Băng chuyền nổi bật toàn màn hình"</string>
     <string name="layout_hero_landing_sub">"Trang chủ mở bằng băng chuyền nổi bật toàn màn hình, các hàng của bạn ló ra bên dưới. Nhấn Lên từ các hàng để quay lại."</string>
-    <string name="launcher_settings_notifications_in_gear">"Thông báo trong bảng bánh răng"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Ẩn nút Thông báo trên Trang chủ và liệt kê thông báo trong bảng bánh răng."</string>
     <string name="launcher_settings_section_apps_desc">"Hàng ứng dụng trên Trang chủ và trang ứng dụng: kiểu ô, kích cỡ, nền và gói biểu tượng."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Đồng hồ, thời tiết và huy hiệu ở đầu Trang chủ và trong chế độ môi trường xung quanh."</string>
     <string name="launcher_settings_section_now_playing_desc">"Trang chủ hiện gì khi đang phát nội dung."</string>
@@ -440,7 +432,6 @@
     <string name="preflight_ready_body_paired">Điện thoại đang hoàn tất thiết lập.</string>
     <string name="launcher_settings_top_bar_order">Thứ tự nút</string>
     <string name="launcher_settings_top_bar_order_desc">Thứ tự các nút, đồng hồ và thời tiết ở góc trên bên phải Trang chủ.</string>
-    <string name="launcher_settings_top_bar_order_hint">Đầu danh sách là bên trái thanh. Nhấn OK để nhấc một mục, Lên và Xuống để di chuyển, OK để đặt xuống. Quay lại khi xong.</string>
     <string name="launcher_settings_hidden_tiles">Ô đã ẩn</string>
     <string name="launcher_settings_hidden_tiles_desc">Các ô bạn đã ẩn từ menu bánh răng. Giữ OK trên một ô ở đó để di chuyển hoặc ẩn.</string>
     <string name="launcher_settings_hidden_tiles_hint">Chọn một ô để hiện lại</string>

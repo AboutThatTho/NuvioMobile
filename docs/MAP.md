@@ -583,7 +583,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `SkinFrost.kt`: Frost, rememberFrost()
-- `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), skinControlBorder(), skinFocusFill(), skinControlRing(), skinNavFill(), skinNavContent()
+- `SkinSurfaces.kt`: SkinPanelKind, skinPanel(), LocalDarkPanels, panelFill(), skinControlBorder(), skinFocusFill(), skinControlRing(), skinNavFill(), skinNavContent()
 - `ThemeGlow.kt`: dimGlow(), ProfileGlowBackground()
 
 ## tv/ui/components/posteroptions
@@ -672,7 +672,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeShortRows.kt`: HomeShortRows
 - `HomeSportsCard.kt`: HomeSportsEntryPoint, HomeSportsScores, homeDismissKey(), pickHomeGames(), HomeSportsTicker, HomeGoal, HomeSportsState, rememberHomeSportsState(), HomeSportsCardBody()
 - `HomeStartRow.kt`: isHomeStartRow(), homeStartRow()
-- `HomeTopBarHeader.kt`: HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), downFromHomeTopBar(), upToHomeTopBar(), HomeTopBarHeader(), ScreensaverClock(), topBarTextStyle(), LauncherClockFormat
+- `HomeTopBarHeader.kt`: loadPassthroughInputs(), HomeTopBarFocus, HomeTopBarScroll, ReportHomeContentScrolled(), downFromHomeTopBar(), upToHomeTopBar(), HomeTopBarHeader(), BAR_GAP, barGap(), ScreensaverClock(), +3
 - `HomeTopBarOrder.kt`: HomeProfile, LocalHomeProfile, HomeTopBarItem, HomeTopBarOrder, rememberHomeTopBarOrder()
 - `HomeTopBarPlayingSlot.kt`: HomeTopBarPlayingSlot()
 - `HomeTopBarWeather.kt`: HomeWeather, HomeWeatherRefresher(), HomeTopBarWeather(), HomeWeatherInline()
@@ -685,7 +685,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeViewModelNextUp.kt`: shouldUseAsCompletedSeed(), CompletedEpisodeSeed, shouldTreatAsActiveInProgressForNextUpSuppression(), logNextUpDecision(), shouldTraceNextUpSeries(), choosePreferredNextUpSeed(), buildLightweightNextUpItems(), buildNextUpItem(), buildNextUpSeedCacheKey(), toProgressSeed()
 - `HomeViewModelNextUpEpisodes.kt`: NextUpTmdbData, NextUpResolution, NextUpReleaseState, findNextUpEpisodeFromMetaSeed(), resolveNextUpVideoFromMeta(), CW_NEXT_UP_NEW_SEASON_UNAIRED_WINDOW_DAYS, isNextUpEpisodeUnaired(), resolveTmdbIdForNextUp(), resolveNextUpReleaseState(), recalculateCachedReleaseBadge(), +3
 - `HomeViewModelYouTubeContinueWatching.kt`: observeYouTubeContinueWatching()
-- `HomeVpnChip.kt`: HomeVpnChip()
+- `HomeVpnChip.kt`: rememberVpnActive(), rememberVpnConfigured(), HomeVpnChip(), HomeVpnBadge()
 - `LauncherClockVisibility.kt`: LauncherClockVisibility, rememberHiddenClockSpots()
 - `LauncherHomeOverlays.kt`: LauncherHomeOverlays()
 - `LauncherRowEndEase.kt`: rememberRowEndEase()
@@ -904,7 +904,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
-- `PreflightChecklist.kt`: PreflightChecklist(), DrawnCheck()
+- `PreflightChecklist.kt`: PreflightChecklist(), AllSetCheck()
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
 - `SetupFinish.kt`: canOptimizeNow(), SetupFinish()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
@@ -2859,7 +2859,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnScreenClock.kt`: OnScreenClock()
 - `RemoteButtonTester.kt`: RemoteButtonTester()
 - `SearchResultCard.kt`: SearchResultsRow(), SearchResultCard(), SearchResultWideCard(), SearchResultListRow()
-- `SideMenuFit.kt`: LocalSideMenuFit, shrinkToFit()
+- `SideMenuFit.kt`: LocalSideMenuFit, sideMenuArrangement(), shrinkToFit()
 - `SimpleLiveTvPanel.kt`: SimpleLiveTvPanel()
 - `StalkerGuideRows.kt`: StalkerGuideRows()
 - `UsStationAliases.kt`: isUsAffiliateGroup(), isUsNhlPackage(), normalizeNhlTeam(), usAffiliateIdentity(), normalizeUsStationLabel()

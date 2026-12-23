@@ -287,7 +287,7 @@ internal fun HeroLandingHost(
                     .upToHomeTopBar() // Up reaches the launcher's top bar (HomeTopBarHeader.kt)
                     .onPreviewKeyEvent { event ->
                         when {
-                            // An open rating closes on Back; the rest of the page isn't reachable from it.
+                            // An open rating closes on Back, and when the highlight moves off it any way.
                             event.key == Key.Back && buttons.choice != null -> {
                                 if (event.type == KeyEventType.KeyUp) buttons.closeChoices()
                                 true
@@ -320,8 +320,9 @@ internal fun HeroLandingHost(
                                 true
                             }
                             event.key == menuKey -> { if (!buttons.move(forward = false, shownButtons)) openSideMenu(); true }
-                            buttons.choice != null -> event.key == Key.DirectionDown || event.key == Key.DirectionUp
+                            event.key == Key.DirectionUp -> { buttons.closeChoices(); false }
                             event.key == Key.DirectionDown -> {
+                                buttons.closeChoices()
                                 downIntent = true
                                 if (!rowsRequester.tryRequestFocus() && !focusManager.moveFocus(FocusDirection.Down)) downIntent = false
                                 true

@@ -1186,7 +1186,7 @@ open class MainActivity : ComponentActivity() {
                         .collectAsState().value
                     val onDemandInSidebar = onDemandHasContent && liveTvSettingsNow.onDemandEnabled && liveTvSettingsNow.onDemandInSidebar
                     // Recordings, in the menu once anything is recorded or set to record
-                    // (switched off in Settings → Menu Bar it only leaves the menu: recording
+                    // (switched off in Settings → Sidebar it only leaves the menu: recording
                     // still works, and it's always in Live TV by the guide's ⚙).
                     // Keep subscriptions stable. Progress, filenames and schedule edits don't
                     // change the navigation tree unless presence or the live badge changes.
@@ -1207,18 +1207,18 @@ open class MainActivity : ComponentActivity() {
                         com.nuvio.tv.livetv.calendar.SideMenuPages.hidden(sideMenuHidden)
                     }
                     // Downloads, in the menu once this profile has anything downloaded
-                    // (or downloading), unless taken off it in Settings → Menu Bar.
+                    // (or downloading), unless taken off it in Settings → Sidebar.
                     val hasDownloads = com.nuvio.tv.livetv.ondemand.rememberHasDownloads()
                     val downloadsInSidebar = hasDownloads && com.nuvio.tv.livetv.calendar.SideMenuPages.DOWNLOADS !in
                         hiddenPages
                     // Opened from the guide's ● button, Back goes back to the guide; from the menu it's a menu page.
                     val recordingsFromGuide = currentRoute == Screen.Recordings.route &&
                         navController.previousBackStackEntry?.destination?.route == Screen.LiveTv.route
-                    // The Sports page (on unless switched off in Settings → Menu Bar).
+                    // The Sports page (on unless switched off in Settings → Sidebar).
                     val sportsSettings by sportsRepository.get().settings.collectAsState()
                     val sportsInSidebar by remember { derivedStateOf { sportsSettings.showInSidebar } }
                     // The Calendar shows in the menu once a show's bell is rung (or
-                    // when switched on in Settings → Menu Bar).
+                    // when switched on in Settings → Sidebar).
                     val calendarFollows by calendarRepository.get().follows.collectAsState()
                     val hasCalendarFollows by remember { derivedStateOf { calendarFollows.isNotEmpty() } }
                     val calendarOff = com.nuvio.tv.livetv.calendar.SideMenuPages.CALENDAR in
@@ -1249,7 +1249,7 @@ open class MainActivity : ComponentActivity() {
                         navController.addOnDestinationChangedListener(listener)
                         onDispose { navController.removeOnDestinationChangedListener(listener) }
                     }
-                    // The menu's order and the pages taken off it (Settings → Menu Bar).
+                    // The menu's order and the pages taken off it (Settings → Sidebar).
                     val sideMenuOrder = liveTvSettingsNow.sideMenuOrder
                     val sideMenuLine = liveTvSettingsNow.sideMenuLine
                     // (The Live TV sub-list is gone: every page is in the one menu again. These stay
@@ -1293,7 +1293,7 @@ open class MainActivity : ComponentActivity() {
                     val strNavApps = stringResource(R.string.apps_title)
                     val strNavLive = com.nuvio.tv.launcher.liveMenuNames()
                     // Home first and Settings at the bottom; the pages between in the
-                    // order set in Settings → Menu Bar, with a thin line above Live TV's own pages.
+                    // order set in Settings → Sidebar, with a thin line above Live TV's own pages.
                     val drawerItems = remember(
                         strNavHome,
                         strNavDiscover,
@@ -1334,7 +1334,7 @@ open class MainActivity : ComponentActivity() {
                             pages.SPORTS -> if (sportsInSidebar) DrawerItem(route = Screen.Sports.route, label = strNavLive.sports, icon = Icons.Default.EmojiEvents) else null
                             pages.ON_DEMAND -> if (onDemandInSidebar) DrawerItem(route = Screen.OnDemand.route, label = strNavLive.onDemand, icon = Icons.Default.VideoLibrary) else null
                             pages.DOWNLOADS -> if (downloadsInSidebar) DrawerItem(route = Screen.DownloadsPage.route, label = strNavDownloads, icon = Icons.Default.Download) else null
-                            // OneTube and Music are ordinary menu pages, so Menu Bar can switch them off and move them.
+                            // OneTube and Music are ordinary menu pages, so Sidebar can switch them off and move them.
                             pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = true, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
                             else -> null
@@ -1350,7 +1350,7 @@ open class MainActivity : ComponentActivity() {
                                 add(if (line) item.copy(sectionStart = true) else item)
                             }
                             launcherMenu.unpinnedPlaying?.let { add(it) } // The app playing, if not pinned
-                            // Settings can be taken off the menu (Settings → Menu Bar); the gear at the top
+                            // Settings can be taken off the menu (Settings → Sidebar); the gear at the top
                             // of Home still opens it.
                             if (pages.SETTINGS !in hiddenPages) add(
                                 DrawerItem(

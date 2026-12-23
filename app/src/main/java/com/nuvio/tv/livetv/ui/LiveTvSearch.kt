@@ -760,7 +760,7 @@ fun rememberSearchScope(): SearchScope {
         LiveTvSearchBridge.LIVE_TV -> SearchScope(live = true, catalog = false, onDemand = false)
         else -> SearchScope(live = true, catalog = true, onDemand = true, nuTube = true, music = true).onMenu(s)
     }.let { if (!it.live && !it.catalog && !it.onDemand) SearchScope(true, true, true) else it }
-        // Live TV or On Demand switched off (Settings → Menu Bar): none of their results.
+        // Live TV or On Demand switched off (Settings → Sidebar): none of their results.
         .let { it.copy(live = it.live && s.showInSidebar, onDemand = it.onDemand && s.onDemandEnabled) }
         .let { if (!it.live && !it.catalog && !it.onDemand) it.copy(catalog = true) else it }
         .copy(order = parseSearchOrder(s.searchOrder))

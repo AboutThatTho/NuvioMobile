@@ -102,7 +102,9 @@ fun NuvioMenuRow(
     onLongClick: (() -> Unit)? = null,
     enabled: Boolean = true,
     description: String? = null,
-    leading: (@Composable () -> Unit)? = null
+    leading: (@Composable () -> Unit)? = null,
+    /** How much it grows with the highlight: less for a row that fills a panel, which would cut off its sides. */
+    focusedScale: Float = 1.1f
 ) {
     Button(
         onClick = onClick,
@@ -111,6 +113,7 @@ fun NuvioMenuRow(
         // TV buttons take no touch: a finger on the phone goes through mobileTap.
         modifier = modifier.fillMaxWidth()
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
+        scale = ButtonDefaults.scale(focusedScale = focusedScale),
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             contentColor = NuvioTheme.colors.TextPrimary,

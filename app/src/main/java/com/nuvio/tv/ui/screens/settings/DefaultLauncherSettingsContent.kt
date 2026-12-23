@@ -75,7 +75,7 @@ import kotlinx.coroutines.launch
  * Settings → Launcher. Everything the launcher adds, in one place and in Nuvio's own settings look, each row with a
  * line saying what it does: whether the Home button opens Nuvio (selecting it runs the phone setup that makes it), then
  * folding sections: the app tiles' look, Now Playing, the Quick Settings Bar, and Advanced Launcher Options (navigation
- * sounds, going back to the profile picker and the Home-button tools, with the phone page's, LauncherDeviceTools). Settings → Appearance and Menu Bar no longer carry launcher cards.
+ * sounds, going back to the profile picker and the Home-button tools, with the phone page's, LauncherDeviceTools). Settings → Appearance and Sidebar no longer carry launcher cards.
  */
 @Composable
 internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequester? = null) {
@@ -205,6 +205,67 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 onSelect = { AppNameModeStore.set(context, it) }
             )
         }
+        PageChoice(
+            label = stringResource(R.string.launcher_settings_row_size),
+            icon = Icons.Default.PhotoSizeSelectLarge,
+            description = stringResource(R.string.launcher_settings_row_size_desc),
+            options = AppsRowSize.values().toList(),
+            selected = rowSize,
+            optionLabel = { it.label() },
+            onSelect = { AppsRowSize.set(context, it) }
+        )
+        // Landscape or portrait tiles, apart from the posters' landscape mode.
+        PageChoice(
+            label = stringResource(R.string.launcher_settings_row_orientation),
+            icon = Icons.Default.ViewModule,
+            description = stringResource(R.string.launcher_settings_row_orientation_desc),
+            options = com.nuvio.tv.core.apps.AppsRowOrientation.values().toList(),
+            selected = rowOrientation,
+            optionLabel = {
+                stringResource(
+                    if (it.landscape) R.string.launcher_settings_row_orientation_landscape else R.string.launcher_settings_row_orientation_portrait
+                )
+            },
+            onSelect = { com.nuvio.tv.core.apps.AppsRowOrientation.set(context, it) }
+        )
+        PageChoice(
+            label = stringResource(R.string.launcher_settings_app_background),
+            icon = Icons.Default.Wallpaper,
+            description = stringResource(
+                when (background) {
+                    AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow_desc
+                    AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork_desc
+                    AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom_desc
+                }
+            ),
+            options = AppsBackdropMode.values().toList(),
+            selected = background,
+            optionLabel = { it.label() },
+            // Only the choice changes here; the picture is picked from its own row below, when asked.
+            onSelect = { AppsRowBackdropStore.setMode(context, it) }
+        )
+        if (background == AppsBackdropMode.CUSTOM) {
+            PageRow(
+                label = stringResource(R.string.launcher_settings_wallpaper),
+                icon = Icons.Default.Image,
+                description = stringResource(R.string.launcher_settings_wallpaper_desc),
+                value = stringResource(if (wallpaper != null) R.string.launcher_settings_change else R.string.launcher_settings_choose),
+                chevron = true,
+                onClick = { showWallpaperPicker = true }
+            )
+        }
+        PageRow(
+            label = stringResource(R.string.appearance_icon_pack_row_title),
+            icon = Icons.Default.Palette,
+            description = stringResource(R.string.launcher_settings_icon_pack_desc),
+            value = packName ?: stringResource(R.string.launcher_settings_none),
+            chevron = true,
+            onClick = {
+                iconPacks.refresh()
+                showIconPackDialog = true
+            }
+        )
+        }
 
         Section("playing", R.string.launcher_settings_section_now_playing, R.string.launcher_settings_section_now_playing_desc, Icons.Default.MusicNote) {
         PageToggle(
@@ -329,69 +390,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 )
             }
         }
-        PageChoice(
-            label = stringResource(R.string.launcher_settings_row_size),
-            icon = Icons.Default.PhotoSizeSelectLarge,
-            description = stringResource(R.string.launcher_settings_row_size_desc),
-            options = AppsRowSize.values().toList(),
-            selected = rowSize,
-            optionLabel = { it.label() },
-            onSelect = { AppsRowSize.set(context, it) }
-        )
-        // Landscape or portrait tiles, apart from the posters' landscape mode.
-        PageChoice(
-            label = stringResource(R.string.launcher_settings_row_orientation),
-            icon = Icons.Default.ViewModule,
-            description = stringResource(R.string.launcher_settings_row_orientation_desc),
-            options = com.nuvio.tv.core.apps.AppsRowOrientation.values().toList(),
-            selected = rowOrientation,
-            optionLabel = {
-                stringResource(
-                    if (it.landscape) R.string.launcher_settings_row_orientation_landscape else R.string.launcher_settings_row_orientation_portrait
-                )
-            },
-            onSelect = { com.nuvio.tv.core.apps.AppsRowOrientation.set(context, it) }
-        )
-        PageChoice(
-            label = stringResource(R.string.launcher_settings_app_background),
-            icon = Icons.Default.Wallpaper,
-            description = stringResource(
-                when (background) {
-                    AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow_desc
-                    AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork_desc
-                    AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom_desc
-                }
-            ),
-            options = AppsBackdropMode.values().toList(),
-            selected = background,
-            optionLabel = { it.label() },
-            // Only the choice changes here; the picture is picked from its own row below, when asked.
-            onSelect = { AppsRowBackdropStore.setMode(context, it) }
-        )
-        if (background == AppsBackdropMode.CUSTOM) {
-            PageRow(
-                label = stringResource(R.string.launcher_settings_wallpaper),
-                icon = Icons.Default.Image,
-                description = stringResource(R.string.launcher_settings_wallpaper_desc),
-                value = stringResource(if (wallpaper != null) R.string.launcher_settings_change else R.string.launcher_settings_choose),
-                chevron = true,
-                onClick = { showWallpaperPicker = true }
-            )
-        }
-        PageRow(
-            label = stringResource(R.string.appearance_icon_pack_row_title),
-            icon = Icons.Default.Palette,
-            description = stringResource(R.string.launcher_settings_icon_pack_desc),
-            value = packName ?: stringResource(R.string.launcher_settings_none),
-            chevron = true,
-            onClick = {
-                iconPacks.refresh()
-                showIconPackDialog = true
-            }
-        )
-
-        }
-
         }
         }
     }

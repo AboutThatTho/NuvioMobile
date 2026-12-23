@@ -71,7 +71,8 @@ internal fun CamerasPanel(firstFocus: FocusRequester, onDismiss: () -> Unit) {
                 camera.name,
                 onClick = { watch(camera, fullScreen = true) },
                 onLongClick = { menuFor = camera },
-                modifier = Modifier.fillMaxWidth().then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
+                modifier = Modifier.fillMaxWidth().then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier),
+                focusedScale = PANEL_ROW_SCALE
             )
         }
         NuvioMenuHeading(stringResource(R.string.cameras_add))
@@ -115,7 +116,10 @@ internal fun CamerasPanel(firstFocus: FocusRequester, onDismiss: () -> Unit) {
 
 @Composable
 private fun AddRow(label: Int, description: Int, modifier: Modifier = Modifier, onClick: () -> Unit) =
-    NuvioMenuRow(stringResource(label), onClick = onClick, description = stringResource(description), modifier = modifier.fillMaxWidth())
+    NuvioMenuRow(stringResource(label), onClick = onClick, description = stringResource(description), modifier = modifier.fillMaxWidth(), focusedScale = PANEL_ROW_SCALE)
+
+/** As much as the panel's own tiles grow: its sides cut off anything more. */
+private const val PANEL_ROW_SCALE = 1.03f
 
 @Composable
 private fun Note(text: Int) = Text(stringResource(text), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)

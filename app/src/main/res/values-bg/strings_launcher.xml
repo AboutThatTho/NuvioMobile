@@ -216,12 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"В Начало, в панела със зъбното колело и на скрийнсейвъра. „Автоматично“ следва настройката за дата и час на телевизора."</string>
     <string name="launcher_settings_clock_12">"12-часов"</string>
     <string name="launcher_settings_clock_24">"24-часов"</string>
-    <string name="launcher_settings_show_home_clock">"Часовник в Начало"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Часът горе вдясно в Начало."</string>
-    <string name="launcher_settings_show_home_weather">"Време в Начало"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Температурата до часовника в Начало и в панела със зъбното колело."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Значка за VPN в Начало"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Значката за VPN в горната лента на Начало, докато VPN е включен. VPN продължава да работи и когато е скрита."</string>
     <string name="launcher_settings_show_ambient_clock">"Часовник в атмосферен режим"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Часът и датата горе вдясно на скрийнсейвъра."</string>
     <string name="launcher_settings_show_ambient_weather">"Време в атмосферен режим"</string>
@@ -395,8 +389,6 @@
     <string name="button_mapper_global_status_inactive_value">"Настройване"</string>
     <string name="layout_hero_landing">"Голяма въртележка на цял екран"</string>
     <string name="layout_hero_landing_sub">"Начало се отваря с въртележка на цял екран, а редовете ви надничат отдолу. Нагоре от редовете връща към нея."</string>
-    <string name="launcher_settings_notifications_in_gear">"Известия в панела със зъбното колело"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Скрива бутона „Известия“ в Начало и показва известията в панела със зъбното колело."</string>
     <string name="launcher_settings_section_apps_desc">"Редът с приложения в Начало и страницата с приложения: стил, размер, фон и пакет с икони."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Часовникът, времето и значките горе в Начало и в атмосферен режим."</string>
     <string name="launcher_settings_section_now_playing_desc">"Какво показва Начало, докато нещо се възпроизвежда."</string>
@@ -443,7 +435,6 @@
     <string name="preflight_ready_body_paired">Телефонът ви довършва настройката.</string>
     <string name="launcher_settings_top_bar_order">Ред на бутоните</string>
     <string name="launcher_settings_top_bar_order_desc">Редът на бутоните, часовника и времето горе вдясно на началния екран.</string>
-    <string name="launcher_settings_top_bar_order_hint">Горната част на списъка е лявата страна на лентата. OK за вдигане, Нагоре и Надолу за преместване, OK за поставяне. „Назад“, когато приключите.</string>
     <string name="launcher_settings_hidden_tiles">Скрити плочки</string>
     <string name="launcher_settings_hidden_tiles_desc">Плочки, скрити от менюто със зъбно колело. Задръжте OK върху плочка там, за да я преместите или скриете.</string>
     <string name="launcher_settings_hidden_tiles_hint">Изберете, за да се покаже отново</string>

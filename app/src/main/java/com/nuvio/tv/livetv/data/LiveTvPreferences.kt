@@ -360,7 +360,7 @@ class LiveTvPreferences @Inject internal constructor(
         /** Sports: settings and channel fixes (shared by every profile), as JSON. */
         val sports = stringPreferencesKey("sports")
         /**
-         * Sports on or off (Settings → Menu Bar), kept per profile like the other menu
+         * Sports on or off (Settings → Sidebar), kept per profile like the other menu
          * choices. The shared Sports settings above still carry the first profile's choice, so
          * older versions and sync keep working; a profile with no copy here follows that one.
          */
@@ -393,7 +393,7 @@ class LiveTvPreferences @Inject internal constructor(
     )
 
     /**
-     * The Menu Bar choices (Settings → Menu Bar), kept per profile: which pages are
+     * The Sidebar choices (Settings → Sidebar), kept per profile: which pages are
      * on, their order, the page the app opens on, and how the menu looks. The first profile keeps
      * the original keys; the others use "<key>_p<id>". Sports on/off is [Keys.sportsInSidebar].
      */
@@ -757,7 +757,7 @@ class LiveTvPreferences @Inject internal constructor(
     val sportsSettingsJson: Flow<String?> = store.data.map { it[Keys.sports] }.distinctUntilChanged()
 
     /**
-     * Sports on/off for the profile in use (Settings → Menu Bar): its own copy when it has
+     * Sports on/off for the profile in use (Settings → Sidebar): its own copy when it has
      * one, null when it hasn't chosen yet (then the shared Sports settings' choice stands).
      */
     val sportsShowInSidebar: Flow<Boolean?> =

@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Not downloaded yet"</string>
     <string name="iptv_settings_updating">"Updating…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV Is Turned Off"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"The guide, its row on Home and everything else of Live TV\'s is off. It\'s switched on and off in Settings → Menu Bar."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"The guide, its row on Home and everything else of Live TV\'s is off. It\'s switched on and off in Settings → Sidebar."</string>
     <string name="iptv_settings_turn_on">"Turn On"</string>
     <string name="iptv_settings_import_from_google_drive">"Import from Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Your Google Drive backup is combined with this TV\'s setup and saved. Nothing is deleted from your Google Drive."</string>
@@ -784,7 +784,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">"Any group from any playlist, your own too"</string>
     <string name="iptv_gear_info_bar_stays_for">"Info bar stays for"</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">"After changing channel or pressing OK"</string>
-    <string name="iptv_side_menu_menu_features">"Menu Bar"</string>
+    <string name="iptv_side_menu_menu_features">"Sidebar"</string>
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"What's in the app, its order in the side menu, and the page it opens on. A page that's off is off everywhere."</string>
     <string name="iptv_side_menu_when_the_app_starts">"When the App Starts"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"The app opens straight on this page; Back opens the menu as usual. Takes effect the next time the app starts."</string>

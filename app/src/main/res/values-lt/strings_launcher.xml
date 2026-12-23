@@ -215,12 +215,6 @@
     <string name="launcher_settings_clock_format_desc">"Pagrindiniame, krumpliaračio skydelyje ir ekrano užsklandoje. „Automatiškai“ naudoja TV datos ir laiko nustatymą."</string>
     <string name="launcher_settings_clock_12">"12 val."</string>
     <string name="launcher_settings_clock_24">"24 val."</string>
-    <string name="launcher_settings_show_home_clock">"Rodyti laikrodį Pagrindiniame"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Laikas Pagrindinio viršuje dešinėje."</string>
-    <string name="launcher_settings_show_home_weather">"Rodyti orus Pagrindiniame"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Temperatūra šalia laikrodžio Pagrindiniame ir krumpliaračio skydelyje."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Rodyti VPN ženklelį Pagrindiniame"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"VPN ženklelis Pagrindinio viršutinėje juostoje, kai VPN įjungtas. VPN veikia ir jį paslėpus."</string>
     <string name="launcher_settings_show_ambient_clock">"Rodyti laikrodį aplinkos režimu"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Laikas ir data ekrano užsklandos viršuje dešinėje."</string>
     <string name="launcher_settings_show_ambient_weather">"Rodyti orus aplinkos režimu"</string>
@@ -394,8 +388,6 @@
     <string name="button_mapper_global_status_inactive_value">"Konfigūruoti"</string>
     <string name="layout_hero_landing">"Viso ekrano karuselė"</string>
     <string name="layout_hero_landing_sub">"Pagrindinis atsidaro su viso ekrano karusele, o apačioje matyti jūsų eilučių kraštas. Aukštyn iš eilučių grąžina į ją."</string>
-    <string name="launcher_settings_notifications_in_gear">"Pranešimai krumpliaračio skydelyje"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Paslepia Pranešimų mygtuką Pagrindiniame ir rodo pranešimus krumpliaračio skydelyje."</string>
     <string name="launcher_settings_section_apps_desc">"Programų eilutė Pagrindiniame ir Programų puslapis: plytelių stilius, dydis, fonas ir piktogramų paketas."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Laikrodis, orai ir ženkleliai Pagrindinio viršuje ir aplinkos režimu."</string>
     <string name="launcher_settings_section_now_playing_desc">"Ką Pagrindinis rodo, kai kas nors leidžiama."</string>
@@ -449,7 +441,6 @@
     <string name="preflight_ready_body_paired">Telefonas baigia sąranką.</string>
     <string name="launcher_settings_top_bar_order">Mygtukų tvarka</string>
     <string name="launcher_settings_top_bar_order_desc">Mygtukų, laikrodžio ir orų tvarka pradžios ekrano viršuje dešinėje.</string>
-    <string name="launcher_settings_top_bar_order_hint">Sąrašo viršus yra juostos kairė. OK – paimti, „Aukštyn“ ir „Žemyn“ – perkelti, OK – padėti. Baigę – „Atgal“.</string>
     <string name="launcher_settings_hidden_tiles">Paslėptos plytelės</string>
     <string name="launcher_settings_hidden_tiles_desc">Plytelės, paslėptos krumpliaračio meniu. Laikykite OK ant plytelės, kad ją perkeltumėte ar paslėptumėte.</string>
     <string name="launcher_settings_hidden_tiles_hint">Pasirinkite, kad vėl rodytų</string>

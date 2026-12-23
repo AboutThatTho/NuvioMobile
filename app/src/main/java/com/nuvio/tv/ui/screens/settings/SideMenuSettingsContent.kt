@@ -49,11 +49,11 @@ import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.calendar.refresh
 
-/** One page's row in Menu Bar: a switch, or a choice when [value] is set. */
+/** One page's row in Sidebar: a switch, or a choice when [value] is set. */
 private data class PageRow(val title: String, val subtitle: String, val on: Boolean, val value: String? = null, val onClick: () -> Unit)
 
 /**
- * Settings → Menu Bar: the one place that decides which pages are in the app (each
+ * Settings → Sidebar: the one place that decides which pages are in the app (each
  * switch turns its whole feature on or off, not just its menu entry), their order in the side
  * menu, and the page the app opens on. Settings is always there, at the bottom.
  */

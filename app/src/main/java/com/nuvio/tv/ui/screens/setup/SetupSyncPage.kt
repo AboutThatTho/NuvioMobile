@@ -80,7 +80,7 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: () -> Unit, onDone: ()
                 }
             } else {
                 if (synced) {
-                    DrawnCheck(56.dp)
+                    AllSetCheck(56.dp)
                     Spacer(Modifier.height(16.dp))
                 }
                 Text(

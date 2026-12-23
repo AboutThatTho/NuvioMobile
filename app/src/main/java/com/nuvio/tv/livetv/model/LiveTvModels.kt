@@ -675,7 +675,7 @@ data class LiveTvSettings(
     /** Recordings in the side menu (once anything is recorded or set to record). */
     val recordingsInSidebar: Boolean = true,
     /**
-     * The side menu's order (Settings → Menu Bar): page ids, comma separated ("search,library,
+     * The side menu's order (Settings → Sidebar): page ids, comma separated ("search,library,
      * calendar,livetv,sports,ondemand,discover"). Home stays first and Settings last. Empty = the usual order.
      */
     val sideMenuOrder: String = "",

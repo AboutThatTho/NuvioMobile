@@ -84,7 +84,7 @@ class HomeQuickTilesTest {
         show()
         tile("Apps").performSemanticsAction(SemanticsActions.OnLongClick)
         compose.waitForIdle()
-        tile("Hide from the gear menu").performSemanticsAction(SemanticsActions.OnClick)
+        tile("Hide From Quick Settings").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         tile("Apps").assertDoesNotExist()
         assertEquals(setOf(HomeQuickTile.APPS), HomeQuickTiles.get(context).hidden)

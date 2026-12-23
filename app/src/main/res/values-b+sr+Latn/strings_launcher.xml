@@ -218,12 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"Na Početnoj, u panelu zupčanika i na čuvaru ekrana. Automatski prati podešavanje datuma i vremena TV-a."</string>
     <string name="launcher_settings_clock_12">"12-satni"</string>
     <string name="launcher_settings_clock_24">"24-satni"</string>
-    <string name="launcher_settings_show_home_clock">"Prikaži sat na Početnoj"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Vreme gore desno na Početnoj."</string>
-    <string name="launcher_settings_show_home_weather">"Prikaži vremensku prognozu na Početnoj"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Temperatura pored sata na Početnoj i u panelu zupčanika."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Prikaži VPN bedž na Početnoj"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"VPN bedž u gornjoj traci Početne dok je VPN uključen. VPN radi i kad je bedž skriven."</string>
     <string name="launcher_settings_show_ambient_clock">"Prikaži sat u ambijentalnom režimu"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Vreme i datum gore desno na čuvaru ekrana."</string>
     <string name="launcher_settings_show_ambient_weather">"Prikaži prognozu u ambijentalnom režimu"</string>
@@ -397,8 +391,6 @@
     <string name="button_mapper_global_status_inactive_value">"Podesi"</string>
     <string name="layout_hero_landing">"Istaknuti karusel preko celog ekrana"</string>
     <string name="layout_hero_landing_sub">"Početna se otvara karuselom preko celog ekrana, a tvoji redovi vire ispod. Gore iz redova vraća na njega."</string>
-    <string name="launcher_settings_notifications_in_gear">"Obaveštenja u panelu zupčanika"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Skriva dugme Obaveštenja na Početnoj i prikazuje obaveštenja u panelu zupčanika."</string>
     <string name="launcher_settings_section_apps_desc">"Red aplikacija na Početnoj i stranica Aplikacije: stil pločica, veličina, pozadina i paket ikona."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Sat, prognoza i bedževi na vrhu Početne i u ambijentalnom režimu."</string>
     <string name="launcher_settings_section_now_playing_desc">"Šta Početna prikazuje dok nešto svira."</string>
@@ -446,7 +438,6 @@
     <string name="preflight_ready_body_paired">Telefon dovršava postavljanje.</string>
     <string name="launcher_settings_top_bar_order">Redosled dugmadi</string>
     <string name="launcher_settings_top_bar_order_desc">Redosled dugmadi, sata i vremena gore desno na početnom ekranu.</string>
-    <string name="launcher_settings_top_bar_order_hint">Vrh liste je leva strana trake. OK za podizanje, Gore i Dole za pomeranje, OK za spuštanje. Nazad kad završiš.</string>
     <string name="launcher_settings_hidden_tiles">Skrivene pločice</string>
     <string name="launcher_settings_hidden_tiles_desc">Pločice sakrivene iz menija zupčanika. Drži OK na pločici za pomicanje ili skrivanje.</string>
     <string name="launcher_settings_hidden_tiles_hint">Odaberi jednu za ponovni prikaz</string>

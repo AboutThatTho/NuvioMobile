@@ -58,6 +58,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -87,7 +88,7 @@ import java.util.Locale
 import kotlinx.coroutines.delay
 
 /** HDMI/CEC-style inputs only; tuner and app-provided inputs can't be switched to this way. */
-private fun loadPassthroughInputs(context: Context): List<TvInputInfo> = runCatching {
+internal fun loadPassthroughInputs(context: Context): List<TvInputInfo> = runCatching {
     val manager = context.getSystemService(Context.TV_INPUT_SERVICE) as? TvInputManager
     manager?.tvInputList.orEmpty().filter { it.isPassthroughInput }
 }.getOrDefault(emptyList())
@@ -269,9 +270,12 @@ fun HomeTopBarHeader(
             shown.last() == HomeTopBarItem.CLOCK || shown.last() == HomeTopBarItem.WEATHER -> shown.takeLast(1)
             else -> emptyList()
         }
-        shown.dropLast(ending.size).forEach { item ->
+        // The ones showing nothing now (nothing playing, no VPN): the gap is measured to the piece before them.
+        val empty = remember { androidx.compose.runtime.mutableStateMapOf<HomeTopBarItem, Boolean>() }
+        shown.dropLast(ending.size).forEachIndexed { i, item ->
             androidx.compose.runtime.key(item) {
-                Box(Modifier.gapBeforeUnlessEmpty(BAR_GAP)) {
+                val before = shown.take(i).lastOrNull { empty[it] != true }
+                Box(Modifier.gapBeforeUnlessEmpty(barGap(before, item)).onSizeChanged { empty[item] = it.width == 0 }) {
                     when (item) {
                         // What Spotify (or any other app) is playing, and your teams' score (HomeSportsCard).
                         HomeTopBarItem.NOW_PLAYING -> HomeTopBarPlayingSlot()
@@ -383,10 +387,11 @@ fun HomeTopBarHeader(
                                     focusedContainerColor = NuvioTheme.colors.FocusBackground,
                                         pressedContainerColor = NuvioTheme.colors.FocusBackground
                                 ),
-                                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+                                // Grows a little too: a ring alone was easy to miss around a colourful picture.
+                                scale = ClickableSurfaceDefaults.scale(focusedScale = 1.12f),
                                 border = ClickableSurfaceDefaults.border(
                                     border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)), shape = settingsShape),
-                                    focusedBorder = Border(skinControlRing(2.dp), shape = settingsShape)
+                                    focusedBorder = Border(skinControlRing(3.dp, filled = true), shape = settingsShape)
                                 )
                             ) {
                                 Box(
@@ -437,14 +442,19 @@ fun HomeTopBarHeader(
         if (ending.isNotEmpty()) ClockWithWeather(
             showClock = HomeTopBarItem.CLOCK in ending,
             showWeather = HomeTopBarItem.WEATHER in ending,
-            modifier = Modifier.padding(start = BAR_GAP).offset(x = -CLOCK_PULL)
+            modifier = Modifier.padding(start = BAR_GAP).offset(x = TEXT_GAP - BAR_GAP)
         )
         // Ambient Mode shows the weather this bar fetches, so it keeps fetching for it when Home's own is off.
         if (HomeTopBarItem.WEATHER in shown || LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden) HomeWeatherRefresher()
     }
 }
 
-private val BAR_GAP = 14.dp
+internal val BAR_GAP = 14.dp
+/** Beside the clock or the weather, which have no button around them: the same on either side of a button. */
+private val TEXT_GAP = 8.dp
+
+/** The gap between two neighbours in the bar. */
+internal fun barGap(before: HomeTopBarItem?, item: HomeTopBarItem) = if (before?.isText == true || item.isText) TEXT_GAP else BAR_GAP
 
 /** The gap before an item in the bar; none for one that shows nothing now, so it leaves no hole wherever it is in the order. */
 private fun Modifier.gapBeforeUnlessEmpty(gap: androidx.compose.ui.unit.Dp): Modifier = layout { measurable, constraints ->
@@ -453,8 +463,6 @@ private fun Modifier.gapBeforeUnlessEmpty(gap: androidx.compose.ui.unit.Dp): Mod
     layout(item.width + before, item.height) { item.placeRelative(before, 0) }
 }
 
-private val WEATHER_GAP = 8.dp
-private val CLOCK_PULL = 6.dp
 /** How far the weather may reach into the bar's 48 dp end padding, keeping 8 dp from the screen's edge. */
 private val WEATHER_OVERHANG = 40.dp
 
@@ -471,7 +479,7 @@ private fun ClockWithWeather(showClock: Boolean, showWeather: Boolean, modifier:
         // The weather draws nothing until it has a reading, so it may be missing from the list.
         val clock = if (showClock) measurables.getOrNull(0)?.measure(loose) else null
         val weather = measurables.getOrNull(if (showClock) 1 else 0)?.measure(loose)
-        val gap = if (clock != null) WEATHER_GAP.roundToPx() else 0
+        val gap = if (clock != null) TEXT_GAP.roundToPx() else 0
         val reach = if (weather == null || weather.width == 0) 0 else gap + weather.width
         val extra = (reach - WEATHER_OVERHANG.roundToPx()).coerceAtLeast(0)
         val clockWidth = clock?.width ?: 0
@@ -537,7 +545,7 @@ internal fun ScreensaverClock(modifier: Modifier = Modifier) {
 }
 
 @Composable
-private fun HomeTopBarClock() {
+internal fun HomeTopBarClock() {
     val context = LocalContext.current
     val clockMode by LauncherClockFormat.mode.collectAsState()
     val time by produceState(initialValue = formatClock(context), clockMode) {

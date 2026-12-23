@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.scout
 
+import com.nuvio.tv.youtube.tabStripEdgeFade
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -249,7 +250,7 @@ internal fun ScoutTabs(
     CompositionLocalProvider(LocalBringIntoViewSpec provides if (whole) ScoutNoBringIntoView else NuvioScrollDefaults.smoothScrollSpec) {
         LazyRow(
             state = list,
-            modifier = Modifier.fillMaxWidth().scoutRowBounds(down = down).focusRestorer(landing),
+            modifier = Modifier.fillMaxWidth().tabStripEdgeFade(list).scoutRowBounds(down = down).focusRestorer(landing),
             contentPadding = PaddingValues(horizontal = ScoutFocusRoom, vertical = NuvioTheme.spacing.sm),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {

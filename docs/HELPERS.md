@@ -224,6 +224,8 @@ to change a line, change the KDoc.
 - `SkinSurfaces.kt`
   - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.
   - `skinPanel()`: The body of a panel: clipped to [shape], filled and edged as the theme draws panels.
+  - `LocalDarkPanels`: True for what opens from Quick Settings: its pop-ups are drawn like the panel itself, dark and slightly see-through.
+  - `panelFill()`: The Classic fill of a panel or dialog: black and slightly see-through under [LocalDarkPanels], so its solid buttons stand out.
   - `skinControlBorder()`: The edge of a small control (tab, tile, top bar button): the theme's light rim, or [classic].
   - `skinFocusFill()`: Fill of a highlighted button, row or tile whose own look only gains a ring: the theme's highlight, or [classic].
   - `skinControlRing()`: Edge of a highlighted button, row or tile: the theme's light rim, or the accent ring.

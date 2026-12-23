@@ -51,7 +51,7 @@ class HomeTopBarTestApp : android.app.Application(), GeneratedComponentManager<A
     override fun generatedComponent(): Any = object : HomeSportsEntryPoint, GeneratedComponent { override fun sportsRepository() = sports }
 }
 
-/** Home's top bar follows Button Order, and its settings button and the gear panel show the profile. */
+/** Home's top bar follows Arrange the Bar, and its settings button and the gear panel show the profile. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = HomeTopBarTestApp::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // real text sizes
@@ -102,15 +102,20 @@ class HomeTopBarOrderTest {
     private val clock = hasText(":", substring = true)
     private fun bounds(matcher: androidx.compose.ui.test.SemanticsMatcher) = compose.onNode(matcher).getUnclippedBoundsInRoot()
 
-    @Test fun `the bar follows the order, with even gaps and no hole where nothing is playing`() {
+    @Test fun `the bar follows the order, with the clock closer than a button and no hole where nothing is playing`() {
         HomeTopBarOrder.set(context, listOf(CLOCK, NOW_PLAYING, SETTINGS, NOTIFICATIONS) + (stock - setOf(CLOCK, NOW_PLAYING, SETTINGS, NOTIFICATIONS)))
         showBar(profile)
         val bell = bounds(hasContentDescription("Notifications") and hasClickAction())
-        assertEquals(14f, (bounds(settings).left - bounds(clock).right).value, 1f)
+        assertEquals(8f, (bounds(settings).left - bounds(clock).right).value, 1f)
         assertEquals(14f, (bell.left - bounds(settings).right).value, 1f)
         compose.runOnIdle { HomeTopBarOrder.set(context, stock) }
         compose.waitForIdle()
         assertTrue(bounds(settings).right < bounds(clock).left)
+    }
+
+    @Test fun `the weather sits as close to the settings button as the clock does`() {
+        assertEquals(barGap(SETTINGS, CLOCK), barGap(WEATHER, SETTINGS))
+        assertTrue(barGap(WEATHER, SETTINGS) < barGap(NOTIFICATIONS, SETTINGS))
     }
 
     @Test fun `with more than one profile the settings button is the profile's picture`() {

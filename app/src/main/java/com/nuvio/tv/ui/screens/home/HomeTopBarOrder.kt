@@ -24,20 +24,23 @@ val LocalHomeProfile = compositionLocalOf<HomeProfile?> { null }
 
 /**
  * What sits at the top right of Home, in its stock order, left to right. [hiddenBy] is the switch that takes it away
- * ([LauncherClockVisibility]); null: no switch.
+ * ([LauncherClockVisibility]); null: it always shows.
  */
 internal enum class HomeTopBarItem(@StringRes val labelRes: Int, val hiddenBy: LauncherClockVisibility.Spot? = null) {
-    NOW_PLAYING(R.string.home_top_bar_now_playing),
+    NOW_PLAYING(R.string.home_top_bar_now_playing, LauncherClockVisibility.Spot.HOME_NOW_PLAYING),
     VPN(R.string.home_top_bar_vpn, LauncherClockVisibility.Spot.HOME_VPN_BADGE),
-    TV_INPUTS(R.string.profile_tv_inputs_label),
+    TV_INPUTS(R.string.profile_tv_inputs_label, LauncherClockVisibility.Spot.HOME_TV_INPUTS),
     NOTIFICATIONS(R.string.top_bar_notifications, LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON),
     SETTINGS(R.string.home_top_bar_profile_settings),
     CLOCK(R.string.home_top_bar_clock, LauncherClockVisibility.Spot.HOME_CLOCK),
-    WEATHER(R.string.home_top_bar_weather, LauncherClockVisibility.Spot.HOME_WEATHER)
+    WEATHER(R.string.home_top_bar_weather, LauncherClockVisibility.Spot.HOME_WEATHER);
+
+    /** Plain text on the page, with no button around it. */
+    val isText: Boolean get() = this == CLOCK || this == WEATHER
 }
 
 /**
- * The order of Home's top bar (Settings → Launcher → Quick Settings Bar → Button Order), stored in the same file as
+ * The order of Home's top bar (Settings → Launcher → Quick Settings Bar → Arrange the Bar), stored in the same file as
  * [LauncherClockVisibility] so Settings Sync carries it to the other TVs.
  */
 internal object HomeTopBarOrder {

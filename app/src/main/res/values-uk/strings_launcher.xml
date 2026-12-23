@@ -218,12 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"На Головній, у панелі шестерні та на заставці. «Автоматично» — за налаштуваннями дати й часу телевізора."</string>
     <string name="launcher_settings_clock_12">"12-годинний"</string>
     <string name="launcher_settings_clock_24">"24-годинний"</string>
-    <string name="launcher_settings_show_home_clock">"Показувати годинник на Головній"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Час угорі праворуч на Головній."</string>
-    <string name="launcher_settings_show_home_weather">"Показувати погоду на Головній"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Температура біля годинника на Головній та в панелі шестерні."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Показувати значок VPN на Головній"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Значок VPN на верхній панелі Головної, коли VPN увімкнено. VPN працює, навіть якщо значок приховано."</string>
     <string name="launcher_settings_show_ambient_clock">"Показувати годинник у режимі Ambient"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Час і дата вгорі праворуч на заставці."</string>
     <string name="launcher_settings_show_ambient_weather">"Показувати погоду в режимі Ambient"</string>
@@ -397,8 +391,6 @@
     <string name="button_mapper_global_status_inactive_value">"Налаштувати"</string>
     <string name="layout_hero_landing">"Повноекранна головна карусель"</string>
     <string name="layout_hero_landing_sub">"Головна відкривається повноекранною каруселлю, а ваші рядки визирають унизу. Вгору з рядків повертає до неї."</string>
-    <string name="launcher_settings_notifications_in_gear">"Сповіщення в панелі шестерні"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Приховує кнопку «Сповіщення» на Головній і показує сповіщення в панелі шестерні."</string>
     <string name="launcher_settings_section_apps_desc">"Рядок застосунків на Головній і сторінка застосунків: стиль плиток, розмір, фон і набір значків."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Годинник, погода та значки вгорі Головної та в режимі Ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Що показує Головна, коли щось відтворюється."</string>
@@ -449,7 +441,6 @@
     <string name="preflight_ready_body_paired">Телефон завершує налаштування.</string>
     <string name="launcher_settings_top_bar_order">Порядок кнопок</string>
     <string name="launcher_settings_top_bar_order_desc">Порядок кнопок, годинника й погоди праворуч угорі на головному екрані.</string>
-    <string name="launcher_settings_top_bar_order_hint">Верх списку — лівий край панелі. OK — взяти, «Вгору» й «Вниз» — перемістити, OK — поставити. «Назад», коли закінчите.</string>
     <string name="launcher_settings_hidden_tiles">Приховані плитки</string>
     <string name="launcher_settings_hidden_tiles_desc">Плитки, приховані через меню шестірні. Утримуйте OK на плитці, щоб перемістити або сховати її.</string>
     <string name="launcher_settings_hidden_tiles_hint">Виберіть, щоб повернути</string>

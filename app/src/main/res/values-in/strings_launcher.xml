@@ -216,12 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"Di Beranda, di panel roda gigi, dan di screensaver. Otomatis mengikuti pengaturan Tanggal &amp; Waktu TV."</string>
     <string name="launcher_settings_clock_12">"12 Jam"</string>
     <string name="launcher_settings_clock_24">"24 Jam"</string>
-    <string name="launcher_settings_show_home_clock">"Tampilkan Jam di Beranda"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Waktu di kanan atas Beranda."</string>
-    <string name="launcher_settings_show_home_weather">"Tampilkan Cuaca di Beranda"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Suhu di samping jam di Beranda dan di panel roda gigi."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Tampilkan Lencana VPN di Beranda"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Lencana VPN di bilah atas Beranda saat VPN aktif. VPN tetap bekerja meski lencananya disembunyikan."</string>
     <string name="launcher_settings_show_ambient_clock">"Tampilkan Jam di Mode Ambient"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Waktu dan tanggal di kanan atas screensaver."</string>
     <string name="launcher_settings_show_ambient_weather">"Tampilkan Cuaca di Mode Ambient"</string>
@@ -395,8 +389,6 @@
     <string name="button_mapper_global_status_inactive_value">"Konfigurasikan"</string>
     <string name="layout_hero_landing">"Korsel Unggulan Penuh"</string>
     <string name="layout_hero_landing_sub">"Beranda terbuka dengan korsel unggulan layar penuh, dan baris Anda mengintip di bawahnya. Atas dari baris Anda kembali ke sana."</string>
-    <string name="launcher_settings_notifications_in_gear">"Notifikasi di Panel Roda Gigi"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Menyembunyikan tombol Notifikasi di Beranda dan menampilkan notifikasi Anda di panel roda gigi."</string>
     <string name="launcher_settings_section_apps_desc">"Baris aplikasi di Beranda dan halaman Aplikasi: gaya ubin, ukuran, latar, dan paket ikon."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Jam, cuaca, dan lencana di atas Beranda dan di Mode Ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Yang ditampilkan Beranda saat ada yang diputar."</string>
@@ -440,7 +432,6 @@
     <string name="preflight_ready_body_paired">Ponsel Anda sedang menyelesaikan penyiapan.</string>
     <string name="launcher_settings_top_bar_order">Urutan Tombol</string>
     <string name="launcher_settings_top_bar_order_desc">Urutan tombol, jam, dan cuaca di kanan atas Beranda.</string>
-    <string name="launcher_settings_top_bar_order_hint">Atas daftar adalah kiri bar. Tekan OK untuk mengambil, Atas dan Bawah untuk memindah, lalu OK untuk meletakkan. Kembali jika sudah.</string>
     <string name="launcher_settings_hidden_tiles">Ubin Tersembunyi</string>
     <string name="launcher_settings_hidden_tiles_desc">Ubin yang Anda sembunyikan dari menu roda gigi. Tahan OK pada ubin di sana untuk memindah atau menyembunyikan.</string>
     <string name="launcher_settings_hidden_tiles_hint">Pilih salah satu untuk menampilkannya lagi</string>

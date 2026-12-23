@@ -32,17 +32,15 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.home.HomeQuickTiles
-import com.nuvio.tv.ui.screens.home.HomeTopBarOrder
 import com.nuvio.tv.ui.screens.home.HomeWeather
 import com.nuvio.tv.ui.screens.home.LauncherClockFormat
 import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
 import com.nuvio.tv.ui.screens.home.rememberHiddenClockSpots
 import com.nuvio.tv.ui.screens.home.rememberHomeQuickTiles
-import com.nuvio.tv.ui.screens.home.rememberHomeTopBarOrder
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.launch
 
-/** Settings → Launcher → Quick Settings Bar: the order of Home's top bar, what shows on Home and in Ambient Mode, 12/24-hour, °C/°F and where the weather is for. */
+/** Settings → Launcher → Quick Settings Bar: Home's top bar ([TopBarEditor]), what shows in Ambient Mode, 12/24-hour, °C/°F and where the weather is for. */
 @Composable
 internal fun LauncherClockWeatherSettings() {
     val context = LocalContext.current
@@ -62,37 +60,11 @@ internal fun LauncherClockWeatherSettings() {
         description = stringResource(R.string.launcher_settings_top_bar_order_desc),
         onClick = { ordering = true }
     )
-    if (ordering) {
-        OrderEditor(
-            title = stringResource(R.string.launcher_settings_top_bar_order),
-            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.launcher_settings_top_bar_order_hint, R.string.mobile_order_hint_touch)),
-            order = rememberHomeTopBarOrder(),
-            label = { stringResource(it.labelRes) },
-            isHidden = { it.hiddenBy in hidden },
-            onChange = { HomeTopBarOrder.set(context, it) },
-            onDone = { ordering = false }
-        )
-    }
+    if (ordering) TopBarEditor(onDone = { ordering = false })
     HiddenTilesSettingsRow()
-    // Off by default: Notifications keep their own button. On, the button goes and the gear panel lists them.
-    SettingsToggleRow(
-        title = stringResource(R.string.launcher_settings_notifications_in_gear),
-        subtitle = stringResource(R.string.launcher_settings_notifications_in_gear_desc),
-        checked = LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden,
-        onToggle = {
-            LauncherClockVisibility.setShown(
-                context,
-                LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON,
-                LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON in hidden
-            )
-        }
-    )
     listOf(
-        Triple(LauncherClockVisibility.Spot.HOME_CLOCK, R.string.launcher_settings_show_home_clock, R.string.launcher_settings_show_home_clock_desc),
-        Triple(LauncherClockVisibility.Spot.HOME_WEATHER, R.string.launcher_settings_show_home_weather, R.string.launcher_settings_show_home_weather_desc),
         Triple(LauncherClockVisibility.Spot.AMBIENT_CLOCK, R.string.launcher_settings_show_ambient_clock, R.string.launcher_settings_show_ambient_clock_desc),
-        Triple(LauncherClockVisibility.Spot.AMBIENT_WEATHER, R.string.launcher_settings_show_ambient_weather, R.string.launcher_settings_show_ambient_weather_desc),
-        Triple(LauncherClockVisibility.Spot.HOME_VPN_BADGE, R.string.launcher_settings_show_home_vpn_badge, R.string.launcher_settings_show_home_vpn_badge_desc)
+        Triple(LauncherClockVisibility.Spot.AMBIENT_WEATHER, R.string.launcher_settings_show_ambient_weather, R.string.launcher_settings_show_ambient_weather_desc)
     ).forEach { (spot, label, description) ->
         SettingsToggleRow(
             title = stringResource(label),

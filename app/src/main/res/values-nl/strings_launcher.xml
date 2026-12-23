@@ -222,12 +222,6 @@
     <string name="launcher_settings_clock_format_desc">"Op Home, in het tandwielpaneel en op de screensaver. Automatisch volgt de instelling Datum en tijd van de tv."</string>
     <string name="launcher_settings_clock_12">"12 uur"</string>
     <string name="launcher_settings_clock_24">"24 uur"</string>
-    <string name="launcher_settings_show_home_clock">"Klok tonen op Home"</string>
-    <string name="launcher_settings_show_home_clock_desc">"De tijd rechtsboven op Home."</string>
-    <string name="launcher_settings_show_home_weather">"Weer tonen op Home"</string>
-    <string name="launcher_settings_show_home_weather_desc">"De temperatuur naast de klok op Home en in het tandwielpaneel."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"VPN-badge tonen op Home"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"De VPN-badge in de bovenbalk van Home als de VPN aan staat. De VPN blijft werken als de badge verborgen is."</string>
     <string name="launcher_settings_show_ambient_clock">"Klok tonen in de sfeermodus"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"De tijd en datum rechtsboven op de screensaver."</string>
     <string name="launcher_settings_show_ambient_weather">"Weer tonen in de sfeermodus"</string>
@@ -401,8 +395,6 @@
     <string name="button_mapper_global_status_inactive_value">"Instellen"</string>
     <string name="layout_hero_landing">"Volledige uitgelichte carrousel"</string>
     <string name="layout_hero_landing_sub">"Home opent met een schermvullende carrousel, met je rijen net zichtbaar eronder. Omhoog vanuit je rijen gaat ernaar terug."</string>
-    <string name="launcher_settings_notifications_in_gear">"Meldingen in het tandwielpaneel"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Verbergt de knop Meldingen op Home en toont je meldingen in het tandwielpaneel."</string>
     <string name="launcher_settings_section_apps_desc">"De Apps-rij op Home en de Apps-pagina: tegelstijl, grootte, achtergrond en pictogrampakket."</string>
     <string name="launcher_settings_section_clock_weather_desc">"De klok, het weer en de badges bovenaan Home en in de sfeermodus."</string>
     <string name="launcher_settings_section_now_playing_desc">"Wat Home toont terwijl er iets speelt."</string>
@@ -443,7 +435,6 @@
     <string name="preflight_ready_body_paired">Je telefoon rondt de installatie af.</string>
     <string name="launcher_settings_top_bar_order">Volgorde van knoppen</string>
     <string name="launcher_settings_top_bar_order_desc">De volgorde van de knoppen, klok en het weer rechtsboven op het startscherm.</string>
-    <string name="launcher_settings_top_bar_order_hint">De bovenkant van de lijst is de linkerkant van de balk. OK om op te pakken, Omhoog en Omlaag om te verplaatsen, OK om neer te zetten. Terug als je klaar bent.</string>
     <string name="launcher_settings_hidden_tiles">Verborgen tegels</string>
     <string name="launcher_settings_hidden_tiles_desc">Tegels die je via het tandwielmenu hebt verborgen. Houd daar OK op een tegel ingedrukt om te verplaatsen of verbergen.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selecteer er een om weer te tonen</string>

@@ -217,12 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"ホーム、歯車パネル、スクリーンセーバーに表示します。「自動」はテレビの日付と時刻の設定に従います。"</string>
     <string name="launcher_settings_clock_12">"12時間制"</string>
     <string name="launcher_settings_clock_24">"24時間制"</string>
-    <string name="launcher_settings_show_home_clock">"ホームに時計を表示"</string>
-    <string name="launcher_settings_show_home_clock_desc">"ホーム右上の時刻。"</string>
-    <string name="launcher_settings_show_home_weather">"ホームに天気を表示"</string>
-    <string name="launcher_settings_show_home_weather_desc">"ホームの時計の横と歯車パネルに表示する気温。"</string>
-    <string name="launcher_settings_show_home_vpn_badge">"ホームにVPNバッジを表示"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"VPNがオンの間、ホーム上部のバーに表示するVPNバッジ。非表示でもVPNは動作します。"</string>
     <string name="launcher_settings_show_ambient_clock">"アンビエントモードに時計を表示"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"スクリーンセーバー右上の時刻と日付。"</string>
     <string name="launcher_settings_show_ambient_weather">"アンビエントモードに天気を表示"</string>
@@ -396,8 +390,6 @@
     <string name="button_mapper_global_status_inactive_value">"設定する"</string>
     <string name="layout_hero_landing">"全画面カルーセル"</string>
     <string name="layout_hero_landing_sub">"ホームを全画面カルーセルで開き、下に行を少し見せます。行から上を押すとカルーセルに戻ります。"</string>
-    <string name="launcher_settings_notifications_in_gear">"歯車パネルに通知を表示"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"ホームの通知ボタンを隠し、代わりに歯車パネルに通知を表示します。"</string>
     <string name="launcher_settings_section_apps_desc">"ホームのアプリ行とアプリページ：タイルのスタイル、サイズ、背景、アイコンパック。"</string>
     <string name="launcher_settings_section_clock_weather_desc">"ホーム上部とアンビエントモードの時計、天気、バッジ。"</string>
     <string name="launcher_settings_section_now_playing_desc">"再生中にホームに表示するもの。"</string>
@@ -440,7 +432,6 @@
     <string name="preflight_ready_body_paired">スマホで設定を完了しています。</string>
     <string name="launcher_settings_top_bar_order">ボタンの順序</string>
     <string name="launcher_settings_top_bar_order_desc">ホーム右上のボタン、時計、天気の順序。</string>
-    <string name="launcher_settings_top_bar_order_hint">リストの上がバーの左側です。OKでつかみ、上下で移動し、OKで置きます。終わったら戻るを押してください。</string>
     <string name="launcher_settings_hidden_tiles">非表示のタイル</string>
     <string name="launcher_settings_hidden_tiles_desc">歯車メニューで非表示にしたタイルです。そこでタイルのOKを長押しすると移動や非表示ができます。</string>
     <string name="launcher_settings_hidden_tiles_hint">選ぶともう一度表示します</string>

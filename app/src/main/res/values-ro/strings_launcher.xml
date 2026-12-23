@@ -217,12 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"În Acasă, în panoul rotiță și pe economizorul de ecran. Automat urmează setarea de dată și oră a TV-ului."</string>
     <string name="launcher_settings_clock_12">"12 ore"</string>
     <string name="launcher_settings_clock_24">"24 de ore"</string>
-    <string name="launcher_settings_show_home_clock">"Afișează ceasul în Acasă"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Ora din dreapta sus în Acasă."</string>
-    <string name="launcher_settings_show_home_weather">"Afișează vremea în Acasă"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Temperatura de lângă ceas în Acasă și în panoul rotiță."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Afișează insigna VPN în Acasă"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Insigna VPN din bara de sus a paginii Acasă cât timp VPN-ul este pornit. VPN-ul funcționează și când este ascunsă."</string>
     <string name="launcher_settings_show_ambient_clock">"Afișează ceasul în modul ambiental"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Ora și data din dreapta sus pe economizorul de ecran."</string>
     <string name="launcher_settings_show_ambient_weather">"Afișează vremea în modul ambiental"</string>
@@ -396,8 +390,6 @@
     <string name="button_mapper_global_status_inactive_value">"Configurează"</string>
     <string name="layout_hero_landing">"Carusel pe tot ecranul"</string>
     <string name="layout_hero_landing_sub">"Acasă se deschide cu un carusel pe tot ecranul, iar rândurile tale se văd puțin dedesubt. Sus din rânduri revine la el."</string>
-    <string name="launcher_settings_notifications_in_gear">"Notificări în panoul rotiță"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Ascunde butonul Notificări din Acasă și le listează în panoul rotiță."</string>
     <string name="launcher_settings_section_apps_desc">"Rândul de aplicații din Acasă și pagina Aplicații: stil, mărime, fundal și pachet de pictograme."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Ceasul, vremea și insignele din partea de sus a paginii Acasă și din modul ambiental."</string>
     <string name="launcher_settings_section_now_playing_desc">"Ce arată Acasă cât timp se redă ceva."</string>
@@ -446,7 +438,6 @@
     <string name="preflight_ready_body_paired">Telefonul tău finalizează configurarea.</string>
     <string name="launcher_settings_top_bar_order">Ordinea butoanelor</string>
     <string name="launcher_settings_top_bar_order_desc">Ordinea butoanelor, a ceasului și a vremii din dreapta sus a ecranului principal.</string>
-    <string name="launcher_settings_top_bar_order_hint">Capul listei este stânga barei. OK pentru a ridica unul, Sus și Jos pentru mutare, OK pentru a-l pune. Înapoi când termini.</string>
     <string name="launcher_settings_hidden_tiles">Dale ascunse</string>
     <string name="launcher_settings_hidden_tiles_desc">Dale ascunse din meniul roții dințate. Ține apăsat OK pe o dală acolo pentru a o muta sau ascunde.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selectează una pentru a o afișa din nou</string>

@@ -218,12 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"显示在首页、齿轮面板和屏幕保护程序上。“自动”跟随电视的日期和时间设置。"</string>
     <string name="launcher_settings_clock_12">"12 小时制"</string>
     <string name="launcher_settings_clock_24">"24 小时制"</string>
-    <string name="launcher_settings_show_home_clock">"在首页显示时钟"</string>
-    <string name="launcher_settings_show_home_clock_desc">"首页右上角的时间。"</string>
-    <string name="launcher_settings_show_home_weather">"在首页显示天气"</string>
-    <string name="launcher_settings_show_home_weather_desc">"首页时钟旁边以及齿轮面板中的温度。"</string>
-    <string name="launcher_settings_show_home_vpn_badge">"在首页显示 VPN 徽章"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"VPN 开启时首页顶栏中的 VPN 徽章。隐藏后 VPN 仍会继续工作。"</string>
     <string name="launcher_settings_show_ambient_clock">"在环境模式下显示时钟"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"屏幕保护程序右上角的时间和日期。"</string>
     <string name="launcher_settings_show_ambient_weather">"在环境模式下显示天气"</string>
@@ -397,8 +391,6 @@
     <string name="button_mapper_global_status_inactive_value">"配置"</string>
     <string name="layout_hero_landing">"全屏主打轮播"</string>
     <string name="layout_hero_landing_sub">"首页以全屏主打轮播打开，你的各行在下方露出。从各行按上键可返回轮播。"</string>
-    <string name="launcher_settings_notifications_in_gear">"齿轮面板中的通知"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"隐藏首页上的通知按钮，改为在齿轮面板中列出你的通知。"</string>
     <string name="launcher_settings_section_apps_desc">"首页的应用行和应用页面：磁贴样式、大小、背景和图标包。"</string>
     <string name="launcher_settings_section_clock_weather_desc">"首页顶部和环境模式中的时钟、天气和徽章。"</string>
     <string name="launcher_settings_section_now_playing_desc">"播放内容时首页显示什么。"</string>
@@ -440,7 +432,6 @@
     <string name="preflight_ready_body_paired">你的手机正在完成设置。</string>
     <string name="launcher_settings_top_bar_order">按钮顺序</string>
     <string name="launcher_settings_top_bar_order_desc">主页右上角按钮、时钟和天气的顺序。</string>
-    <string name="launcher_settings_top_bar_order_hint">列表顶部对应栏的左侧。按 OK 拿起，用上下键移动，再按 OK 放下。完成后按返回。</string>
     <string name="launcher_settings_hidden_tiles">已隐藏的磁贴</string>
     <string name="launcher_settings_hidden_tiles_desc">你从齿轮菜单中隐藏的磁贴。在那里长按 OK 可移动或隐藏磁贴。</string>
     <string name="launcher_settings_hidden_tiles_hint">选择一项即可重新显示</string>

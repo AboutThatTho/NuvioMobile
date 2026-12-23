@@ -49,7 +49,7 @@ suspend fun LiveTvPreferences.saveListChannelDefs(profileId: Int, json: String) 
 
 // ---------- settings ----------
 internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSettings) {
-    // Menu Bar choices belong to the profile in use (matched profiles: their group's
+    // Sidebar choices belong to the profile in use (matched profiles: their group's
     // one copy). Every other setting stays shared, exactly as before. A menu choice is only
     // written to a profile's own copy when it changed, so saving some other setting never
     // freezes today's menu into that profile or touches another profile's menu.

@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
@@ -158,12 +159,33 @@ internal fun IconChip(
 
 /** Fades the tab strip's edge on each side that has more tabs beyond it, by how far it can still scroll that way. */
 internal fun Modifier.tabStripEdgeFade(state: ScrollState): Modifier =
+    tabStripEdgeFade(before = { state.value.toFloat() }, after = { (state.maxValue - state.value).toFloat() })
+
+/** The same fade for a lazy row. */
+internal fun Modifier.tabStripEdgeFade(state: LazyListState): Modifier = tabStripEdgeFade(
+    before = {
+        val first = state.layoutInfo.visibleItemsInfo.firstOrNull()
+        if (first == null) 0f else if (first.index > 0) Float.MAX_VALUE else -first.offset.toFloat()
+    },
+    after = {
+        val info = state.layoutInfo
+        val last = info.visibleItemsInfo.lastOrNull()
+        when {
+            last == null -> 0f
+            last.index < info.totalItemsCount - 1 -> Float.MAX_VALUE
+            else -> (last.offset + last.size + info.afterContentPadding - info.viewportEndOffset).toFloat()
+        }
+    }
+)
+
+/** [before] and [after]: how far the strip can still scroll each way, in pixels. */
+private fun Modifier.tabStripEdgeFade(before: () -> Float, after: () -> Float): Modifier =
     graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
         .drawWithContent {
             drawContent()
             val width = TAB_FADE_WIDTH.toPx()
-            val start = (state.value / width).coerceIn(0f, 1f)
-            val end = ((state.maxValue - state.value) / width).coerceIn(0f, 1f)
+            val start = (before() / width).coerceIn(0f, 1f)
+            val end = (after() / width).coerceIn(0f, 1f)
             if (start <= 0f && end <= 0f) return@drawWithContent
             val edge = (width / size.width).coerceAtMost(0.5f)
             val opaque = OneTubeColors.Shade // theme-check: ok (a mask, not a colour on screen)

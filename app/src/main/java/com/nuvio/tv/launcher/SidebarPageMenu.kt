@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
 
 /**
  * Holding OK on a page in the side menu (Home, Search, Live TV, ...) opens its menu: Move and Hide From
- * Menu, the same as Settings › Menu Bar › Pages. Move works as on the Apps row: it picks the page
+ * Menu, the same as Settings › Sidebar › Pages. Move works as on the Apps row: it picks the page
  * up, Up and Down carry it, and OK or Back puts it down. Pinned apps keep their own menu
  * ([LauncherSidebarAppMenu]), whose Move does the same here. Settings and the Live TV list's pages have
  * no menu. The side menus publish what they show ([publish]) so a step goes over pages that are hidden;

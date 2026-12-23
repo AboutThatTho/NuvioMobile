@@ -214,12 +214,6 @@
     <string name="launcher_settings_clock_format_desc">"Auf der Startseite, im Zahnradfeld und auf dem Bildschirmschoner. Automatisch folgt der Einstellung Datum und Uhrzeit des Fernsehers."</string>
     <string name="launcher_settings_clock_12">"12 Stunden"</string>
     <string name="launcher_settings_clock_24">"24 Stunden"</string>
-    <string name="launcher_settings_show_home_clock">"Uhr auf der Startseite anzeigen"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Die Uhrzeit oben rechts auf der Startseite."</string>
-    <string name="launcher_settings_show_home_weather">"Wetter auf der Startseite anzeigen"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Die Temperatur neben der Uhr auf der Startseite und im Zahnradfeld."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"VPN-Symbol auf der Startseite anzeigen"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Das VPN-Symbol in der oberen Leiste der Startseite, solange das VPN an ist. Das VPN läuft auch weiter, wenn es ausgeblendet ist."</string>
     <string name="launcher_settings_show_ambient_clock">"Uhr im Ambiente-Modus anzeigen"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Uhrzeit und Datum oben rechts auf dem Bildschirmschoner."</string>
     <string name="launcher_settings_show_ambient_weather">"Wetter im Ambiente-Modus anzeigen"</string>
@@ -393,8 +387,6 @@
     <string name="button_mapper_global_status_inactive_value">"Einrichten"</string>
     <string name="layout_hero_landing">"Großes Hero-Karussell"</string>
     <string name="layout_hero_landing_sub">"Die Startseite öffnet mit einem bildschirmfüllenden Karussell, darunter schauen deine Reihen hervor. Hoch aus den Reihen führt dorthin zurück."</string>
-    <string name="launcher_settings_notifications_in_gear">"Benachrichtigungen im Zahnradfeld"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Blendet die Schaltfläche Benachrichtigungen auf der Startseite aus und zeigt sie stattdessen im Zahnradfeld."</string>
     <string name="launcher_settings_section_apps_desc">"Die Apps-Reihe auf der Startseite und die Apps-Seite: Kachelstil, Größe, Hintergrund und Symbolpaket."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Uhr, Wetter und Symbole oben auf der Startseite und im Ambiente-Modus."</string>
     <string name="launcher_settings_section_now_playing_desc">"Was die Startseite zeigt, während etwas läuft."</string>
@@ -443,7 +435,6 @@
     <string name="preflight_ready_body_paired">Dein Handy schließt die Einrichtung ab.</string>
     <string name="launcher_settings_top_bar_order">Reihenfolge der Tasten</string>
     <string name="launcher_settings_top_bar_order_desc">Die Reihenfolge von Tasten, Uhr und Wetter oben rechts auf der Startseite.</string>
-    <string name="launcher_settings_top_bar_order_hint">Oben in der Liste ist links in der Leiste. Mit OK aufnehmen, mit Hoch und Runter verschieben, mit OK ablegen. Zurück, wenn du fertig bist.</string>
     <string name="launcher_settings_hidden_tiles">Ausgeblendete Kacheln</string>
     <string name="launcher_settings_hidden_tiles_desc">Kacheln, die du im Zahnradmenü ausgeblendet hast. Halte dort OK auf einer Kachel, um sie zu verschieben oder auszublenden.</string>
     <string name="launcher_settings_hidden_tiles_hint">Zum Einblenden auswählen</string>
