@@ -384,19 +384,18 @@ private fun ModernChip(text: String) {
 }
 
 /**
- * A button on the bar: a rounded pill with an icon and its name. Where the remote is: the theme's
- * focus ring around it; switched on (pinned, reminder set): the theme's accent on the icon.
+ * A button on the bar: a rounded pill with an icon and its name. Where the remote is: white
+ * with dark text, as Nuvio's other buttons; switched on (pinned, reminder set): the theme's accent on the icon.
  */
 @Composable
 private fun ModernPill(icon: ImageVector?, label: String, focused: Boolean, on: Boolean = false, iconOnly: Boolean = false, dot: Boolean = false, tint: Color? = null) {
     val colors = NuvioTheme.colors
     val shape = RoundedCornerShape(16.dp)
-    val bg = if (focused) colors.FocusBackground else Color.White.copy(alpha = 0.08f)
-    val fg = colors.TextPrimary
+    val bg = if (focused) com.nuvio.tv.livetv.mui.Mui.ButtonFocus else Color.White.copy(alpha = 0.08f)
+    val fg = if (focused) com.nuvio.tv.livetv.mui.Mui.OnButtonFocus else colors.TextPrimary
     Row(
         Modifier.height(if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) 38.dp else 30.dp)
             .background(bg, shape)
-            .border(if (focused) 2.dp else 0.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
             .padding(horizontal = if (iconOnly) 7.dp else 11.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp)
