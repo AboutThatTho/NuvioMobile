@@ -92,7 +92,7 @@ internal fun MuiProviderTitle(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         MuiTheme {
-            MuiScale(1280f) {
+            MuiScale {
                 val side = com.nuvio.tv.mobile.mobileDp(56.dp, 20.dp)
                 Box(Modifier.fillMaxSize().background(Mui.Bg)) {
                     val picture = info?.backdrop?.takeIf { it.isNotBlank() } ?: poster?.takeIf { it.isNotBlank() } ?: info?.cover?.takeIf { it.isNotBlank() }
@@ -161,7 +161,7 @@ internal fun MuiProviderTitle(
                             if (seasons.isNotEmpty()) {
                                 LazyRow(contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     items(seasons) { s ->
-                                        MuiPill(text = stringResource(R.string.iptv_od_season, s), selected = s == current, height = com.nuvio.tv.livetv.mui.MuiSubTabHeight, onClick = { season = s })
+                                        com.nuvio.tv.livetv.mui.MuiSubTab(text = stringResource(R.string.iptv_od_season, s), selected = s == current, onClick = { season = s })
                                     }
                                 }
                                 val list = episodes.filter { it.season == current }

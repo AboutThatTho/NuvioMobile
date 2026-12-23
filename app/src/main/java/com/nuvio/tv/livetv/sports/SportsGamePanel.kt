@@ -222,7 +222,7 @@ internal fun LiveGamePanel(
 
     if (com.nuvio.tv.livetv.ui.ModernLook.on) {
         com.nuvio.tv.livetv.mui.MuiTheme {
-            com.nuvio.tv.livetv.mui.MuiScale(designWidthDp = 1280f) {
+            com.nuvio.tv.livetv.mui.MuiScale {
                 Box(Modifier.fillMaxSize().mobileTapBeside(onClose)) {
                     MuiGamePanelCard(
                         game = game, sport = sport, hideScores = settings.hideScores,

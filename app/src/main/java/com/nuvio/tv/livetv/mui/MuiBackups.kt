@@ -62,7 +62,7 @@ internal fun MuiBackupFlyout(
     list: LazyListScope.() -> Unit,
 ) {
     MuiTheme {
-        MuiScale(designWidthDp = 1280f) {
+        MuiScale {
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
                 Column(
                     Modifier.align(Alignment.BottomEnd)

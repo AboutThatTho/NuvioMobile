@@ -162,7 +162,7 @@ internal fun MuiGuideDisplayPanel(
                 MuiDisplayTab.GUIDE to stringResource(R.string.mui_guide),
                 MuiDisplayTab.LOOK to stringResource(R.string.mui_disp_tab_look),
             ).forEach { (t, label) ->
-                MuiPill(label, selected = tab == t, requester = tabReqs[t], height = MuiSubTabHeight, off = Mui.Raised, onClick = { tab = t })
+                MuiSubTab(label, selected = tab == t, requester = tabReqs[t], off = Mui.Raised, onClick = { tab = t })
             }
         }
         if (tab != MuiDisplayTab.LOOK) {

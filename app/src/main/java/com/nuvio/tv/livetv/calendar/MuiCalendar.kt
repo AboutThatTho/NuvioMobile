@@ -65,7 +65,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiFocusBox
 import com.nuvio.tv.livetv.mui.MuiGlowRoom
-import com.nuvio.tv.livetv.mui.MuiSubTabHeight
+import com.nuvio.tv.livetv.mui.MuiSubTab
+import com.nuvio.tv.livetv.mui.muiTabStrip
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
@@ -130,27 +131,28 @@ internal fun MuiCalendarChrome(
 ) {
     Column(Modifier.fillMaxSize().muiScreenBackground().muiPageFrame()) {
         Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
-            if (viewsShown) {
-                // Tabs always show their names.
-                listOf(
-                    Triple("LIST", stringResource(R.string.calendar_view_agenda), Icons.Filled.ViewAgenda),
-                    Triple("WEEK", stringResource(R.string.iptv_calendar_view_week), Icons.Filled.ViewWeek),
-                    Triple("MONTH", stringResource(R.string.calendar_view_month), Icons.Filled.CalendarViewMonth),
-                ).forEach { (v, text, icon) ->
-                    MuiTopRound(
-                        icon, text, selected = view == v, showName = true,
-                        requester = if (view == v) viewFocus else null,
-                        onClick = { onView(v) },
-                    )
+            Row(Modifier.weight(1f).muiTabStrip(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+                if (viewsShown) {
+                    // Tabs always show their names.
+                    listOf(
+                        Triple("LIST", stringResource(R.string.calendar_view_agenda), Icons.Filled.ViewAgenda),
+                        Triple("WEEK", stringResource(R.string.iptv_calendar_view_week), Icons.Filled.ViewWeek),
+                        Triple("MONTH", stringResource(R.string.calendar_view_month), Icons.Filled.CalendarViewMonth),
+                    ).forEach { (v, text, icon) ->
+                        MuiTopRound(
+                            icon, text, selected = view == v, showName = true,
+                            requester = if (view == v) viewFocus else null,
+                            onClick = { onView(v) },
+                        )
+                    }
+                }
+                // The filters show their names too.
+                filters.forEach { f ->
+                    val icon = f.icon
+                    if (icon != null) MuiTopRound(icon, f.label, selected = f.selected, showName = true, onClick = f.onClick)
+                    else MuiPill(f.label, selected = f.selected, height = MuiTopBarHeight, onClick = f.onClick)
                 }
             }
-            // The filters show their names too.
-            filters.forEach { f ->
-                val icon = f.icon
-                if (icon != null) MuiTopRound(icon, f.label, selected = f.selected, showName = true, onClick = f.onClick)
-                else MuiPill(f.label, selected = f.selected, height = MuiTopBarHeight, onClick = f.onClick)
-            }
-            Spacer(Modifier.weight(1f))
             // A plain round ⚙ beside the clock, like the other round buttons; its name shows while highlighted.
             MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_cal_settings), onClick = onSettings)
             MuiBarClock(clock, Modifier.padding(start = MuiTopBarClockGap - MuiTopBarGap))
@@ -164,8 +166,8 @@ internal fun MuiCalendarChrome(
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             tabs.forEach { t ->
-                MuiPill(
-                    text = t.label, selected = t.selected, height = MuiSubTabHeight, requester = t.requester,
+                MuiSubTab(
+                    text = t.label, selected = t.selected, requester = t.requester,
                     onClick = t.onClick,
                 )
             }

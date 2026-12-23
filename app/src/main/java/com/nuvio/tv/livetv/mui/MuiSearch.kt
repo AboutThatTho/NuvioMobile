@@ -206,7 +206,7 @@ internal fun MuiSearchTabs(
         }
         if (!upright) Spacer(Modifier.weight(1f))
         MuiFocusBox(keep, shape = CircleShape, scale = 1f, requester = gearFocus, onClick = onGear) { _ ->
-            Box(Modifier.size(44.dp).clip(CircleShape).background(Mui.Card), contentAlignment = Alignment.Center) {
+            Box(Modifier.size(MuiTopBarHeight).clip(CircleShape).background(Mui.Card), contentAlignment = Alignment.Center) {
                 Icon(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), tint = Mui.Text, modifier = Modifier.size(20.dp))
             }
         }

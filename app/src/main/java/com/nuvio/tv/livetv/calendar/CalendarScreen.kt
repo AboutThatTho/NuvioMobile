@@ -402,7 +402,7 @@ fun CalendarScreen(
                 MuiCalTabItem(stringResource(R.string.trakt_unaired_hidden), tab == CalTab.HIDDEN, if (tab == CalTab.HIDDEN) tabFocus else null) { tab = CalTab.HIDDEN }
                     .takeIf { hidden.isNotEmpty() || tab == CalTab.HIDDEN },
             )
-            com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale(1280f) {
+            com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale {
                 MuiCalendarChrome(
                     viewsShown = mine, view = view,
                     onView = { v -> viewModel.setView(v); heroKey = null; if (v != "LIST") tab = CalTab.UPCOMING },

@@ -59,5 +59,5 @@ internal fun repeatTime(minuteOfDay: Int, use24h: Boolean): String {
 /** The Modern Interface draws this page at the design's size (like the guide and Sports); the classic look is left alone. */
 @Composable
 internal fun ModernWrap(on: Boolean, content: @Composable () -> Unit) {
-    if (on) com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale(1280f) { content() } } else content()
+    if (on) com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale { content() } } else content()
 }

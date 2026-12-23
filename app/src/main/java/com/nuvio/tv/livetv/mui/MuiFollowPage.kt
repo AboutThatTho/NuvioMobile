@@ -111,7 +111,7 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
         Column(
             // Level with the floating navigation pill, and starting after it, like the Sports top bar.
             Modifier.fillMaxSize().muiScreenBackground().muiSideKeysInside()
-                .muiTopBarInset(reserveNavPill, 27.dp, 50.dp)
+                .muiTopBarInset(reserveNavPill, 27.dp, MuiTopBarRowHeight)
                 .padding(start = MuiMargin, end = MuiMargin)
                 .focusProperties { exit = { FocusRequester.Cancel } }
                 .focusGroup(),

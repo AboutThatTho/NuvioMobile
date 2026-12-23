@@ -421,7 +421,7 @@ internal fun MuiSportsScreen(
         MuiScale {
         // Design frame: the same start margin as Live TV, pills 27 from the top. Nothing is padded on the right
         // for the card rows: they run to the edge of the screen so you can see there is more to scroll to.
-        Column(Modifier.fillMaxSize().muiKeySound().muiScreenBackground().muiTopBarInset(reserveNavPill, 27.dp, 50.dp).padding(start = MuiMargin).muiHoldLeftStopsAtEdge()
+        Column(Modifier.fillMaxSize().muiKeySound().muiScreenBackground().muiTopBarInset(reserveNavPill, 27.dp, MuiTopBarRowHeight).padding(start = MuiMargin).muiHoldLeftStopsAtEdge()
             .onPreviewKeyEvent { e ->
                 // Play / Pause (as on the classic page): pauses or resumes what plays in the video window.
                 if (e.key == Key.MediaPlayPause || e.key == Key.MediaPlay || e.key == Key.MediaPause) {
@@ -459,7 +459,7 @@ internal fun MuiSportsScreen(
           Box(Modifier.fillMaxSize()) {
           Column(Modifier.fillMaxSize()) {
             // ---- top bar: it starts after the navigation pill's measured edge and runs to the right edge
-            Row(Modifier.fillMaxWidth().height(50.dp).muiNavPillInset(reserveNavPill, MuiMargin)
+            Row(Modifier.fillMaxWidth().height(MuiTopBarRowHeight).muiNavPillInset(reserveNavPill, MuiMargin)
                 .onPreviewKeyEvent { e ->
                     e.key == Key.DirectionUp && e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount > 0
                 },
@@ -472,21 +472,21 @@ internal fun MuiSportsScreen(
                 // My Sports, All Events and League Networks always show their names and stay put: only the sport
                 // icons after them scroll, so these three are never pushed off the screen.
                 // Hold OK on My Sports: which buttons the top bar shows.
-                Row(Modifier.padding(start = 8.dp, top = 6.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MuiPill(stringResource(R.string.mui_my_sports), view == "home" && chip == CHIP_MINE, vector = Icons.Filled.Star, height = MuiTopBarHeight,
+                Row(Modifier.padding(start = 8.dp), horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                    MuiTopRound(Icons.Filled.Star, stringResource(R.string.mui_my_sports), selected = view == "home" && chip == CHIP_MINE, showName = true,
                         onLong = { manageOpen = true },
                         onClick = { chipSaved = CHIP_MINE; view = "home"; sportPick = null; leaguePick = null })
-                    if (showAll) MuiPill(stringResource(R.string.mui_all_events), view == "home" && chip == CHIP_ALL && sportPick == null, vector = Icons.Filled.Schedule, height = MuiTopBarHeight,
+                    if (showAll) MuiTopRound(Icons.Filled.Schedule, stringResource(R.string.mui_all_events), selected = view == "home" && chip == CHIP_ALL && sportPick == null, showName = true,
                         onLong = { pillMenu = ALL_PILL },
                         onClick = { chipSaved = CHIP_ALL; view = "home"; sportPick = null; leaguePick = null })
                     // Each league's own channel (board 5): sits with My Sports and All Events, always showing its name.
-                    MuiPill(stringResource(R.string.iptv_sports_league_networks), view == "networks", vector = Icons.Outlined.SettingsInputAntenna, height = MuiTopBarHeight,
+                    MuiTopRound(Icons.Outlined.SettingsInputAntenna, stringResource(R.string.iptv_sports_league_networks), selected = view == "networks", showName = true,
                         onClick = { view = "networks"; sportPick = null; leaguePick = null })
                 }
                 LazyRow(
                     Modifier.weight(1f).muiEdgeFade(start = if (barBefore) 40.dp else 0.dp, end = if (barAfter) 56.dp else 0.dp),
                     state = barState, horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically,
-                    contentPadding = PaddingValues(start = 9.dp, end = 48.dp, top = 6.dp, bottom = 6.dp),
+                    contentPadding = PaddingValues(start = 9.dp, end = 48.dp, top = 3.dp, bottom = 3.dp),
                 ) {
                     // The sports are round icons (the picked one shows its name, the others theirs while highlighted).
                     items(sportsInBar, key = { it.name }) { sp ->
@@ -828,7 +828,7 @@ private fun DayPills(repo: SportsRepository, day: Int, modifier: Modifier = Modi
     ) {
         items(days, key = { it }) { off ->
             val label = when (off) { 0 -> stringResource(R.string.mui_today); 1 -> stringResource(R.string.mui_tomorrow); -1 -> stringResource(R.string.mui_yesterday); else -> fmt.format(Date(repo.dayStart(off))) }
-            MuiPill(label, off == day, modifier = Modifier.stopAtSportsRowEnd(off == days.last()), height = MuiSubTabHeight, requester = if (off == day) pickedReq else null, onClick = { onDay(off) })
+            MuiSubTab(label, off == day, modifier = Modifier.stopAtSportsRowEnd(off == days.last()), requester = if (off == day) pickedReq else null, onClick = { onDay(off) })
         }
     }
     }

@@ -515,7 +515,7 @@ internal fun MuiLiveTvScreen(
         com.nuvio.tv.livetv.ui.LocalChannelAbout provides { ch, title -> vm.channelAbout(ch, title) },
     ) {
     MuiTheme {
-    MuiScale(designWidthDp = 1280f) {
+    MuiScale {
     // Guide display > Background color: "Auto" keeps the new look's flat background; any other choice paints that backdrop.
     androidx.compose.runtime.SideEffect { Mui.backdrop = settings.guideBackdrop }
     val backdrop = if (full) Modifier.background(Color.Black) else Modifier.muiScreenBackground()
@@ -1143,7 +1143,7 @@ private fun MuiBrowse(
     // Design frame: the same margin on both sides (and the bottom), so Channels and Guide line up and
     // nothing touches or passes the screen edge; the pills sit 27 from the top.
     Column(
-        Modifier.fillMaxSize().muiTopBarInset(reserveNavPill, 27.dp, 50.dp).padding(start = MuiMargin, end = MuiMargin, bottom = if (tab == 1) 4.dp else MuiMargin)
+        Modifier.fillMaxSize().muiTopBarInset(reserveNavPill, 27.dp, MuiTopBarRowHeight).padding(start = MuiMargin, end = MuiMargin, bottom = if (tab == 1) 4.dp else MuiMargin)
             .onFocusChanged { browseHasFocus = it.hasFocus }
             .muiHoldLeftStopsAtEdge(),
     ) {

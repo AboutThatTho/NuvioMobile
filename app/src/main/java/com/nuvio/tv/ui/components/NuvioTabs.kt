@@ -136,7 +136,10 @@ fun NuvioTabLook(text: String, selected: Boolean, focused: Boolean, modifier: Mo
  */
 val NUVIO_TAB_LIFT_ROOM = 12.dp
 
-/** An icon-only tab ([NuvioTabSurface] at this size, no padding): round, the TV button's own height. */
+/**
+ * How tall a page's main tabs and round buttons are, on every page (the redesigned ones' `MuiTopBarHeight` comes from
+ * it): the TV button's own height. An icon-only tab is [NuvioTabSurface] at this size, no padding: round.
+ */
 val NUVIO_TAB_ROUND = 40.dp
 
 /** The TV button's lift when focused (ButtonDefaults.scale). */
@@ -155,17 +158,17 @@ fun NuvioTabRow(modifier: Modifier = Modifier, content: @Composable RowScope.() 
 
 /**
  * A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's
- * Songs / Videos): [NuvioTab]'s look and focus, a size smaller. The redesigned pages' is a `MuiPill` at `MuiSubTabHeight`.
+ * Songs / Videos): [NuvioTab]'s look and focus, a size smaller. The redesigned pages' is `MuiSubTab`.
  */
 @Composable
 fun NuvioSubTab(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     NuvioTabSurface(selected, onClick, modifier.height(NUVIO_SUB_TAB_HEIGHT), contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg)) {
-        Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis, style = androidx.tv.material3.MaterialTheme.typography.labelMedium)
     }
 }
 
-/** How tall a [NuvioSubTab] is. */
-private val NUVIO_SUB_TAB_HEIGHT = 32.dp
+/** How tall a second-row tab is, on every page. */
+val NUVIO_SUB_TAB_HEIGHT = 28.dp
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 object NuvioTabDefaults {

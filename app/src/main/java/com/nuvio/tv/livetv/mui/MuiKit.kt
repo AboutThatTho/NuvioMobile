@@ -2,6 +2,11 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
+import com.nuvio.tv.ui.components.NUVIO_SUB_TAB_HEIGHT
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.ui.theme.SkinPageColors
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -226,11 +231,11 @@ internal object Mui {
 }
 
 /**
- * Lays everything inside out as if the screen were [designWidthDp] wide (the width the design was
- * drawn at), so sizes, text and spacing keep the design's proportions on a small TV.
+ * Lays everything inside out as if the screen were [MUI_DESIGN_WIDTH] wide (the width the design was
+ * drawn at, the same for every page: a page with its own would have its own size of tabs and text), so sizes, text and spacing keep the design's proportions on a small TV.
  */
 @Composable
-internal fun MuiScale(designWidthDp: Float = 1200f, force: Boolean = false, content: @Composable () -> Unit) {
+internal fun MuiScale(force: Boolean = false, content: @Composable () -> Unit) {
     // A menu opened on top of an already scaled screen uses that screen's scale ([force]: scale again, for a
     // screen drawn inside one that set its own density, like overlay mode over the full-screen player).
     if (LocalMuiScaled.current && !force) { content(); return }
@@ -243,8 +248,8 @@ internal fun MuiScale(designWidthDp: Float = 1200f, force: Boolean = false, cont
         val hDp = constraints.maxHeight / d.density
         // Fit both ways: a 16:10 monitor, a 4:3 or an ultrawide screen keeps the design's
         // proportions (nothing is cut at the bottom) and the spare width just shows more content.
-        val designHeightDp = designWidthDp * 9f / 16f
-        val k = ((com.nuvio.tv.mobile.mobileMuiFactor(wDp, designWidthDp) ?: minOf(wDp / designWidthDp, hDp / designHeightDp)) * level).coerceIn(0.5f, 2.4f)
+        val designHeightDp = MUI_DESIGN_WIDTH * 9f / 16f
+        val k = ((com.nuvio.tv.mobile.mobileMuiFactor(wDp, MUI_DESIGN_WIDTH) ?: minOf(wDp / MUI_DESIGN_WIDTH, hDp / designHeightDp)) * level).coerceIn(0.5f, 2.4f)
         CompositionLocalProvider(
             LocalDensity provides Density(d.density * k, d.fontScale),
             LocalMuiK provides k,
@@ -252,6 +257,9 @@ internal fun MuiScale(designWidthDp: Float = 1200f, force: Boolean = false, cont
         ) { content() }
     }
 }
+
+/** The width the redesigned pages are drawn at, in dp. */
+private const val MUI_DESIGN_WIDTH = 1280f
 
 /** How much [MuiScale] enlarged (or shrank) the design; real dp = design dp * k. */
 internal val LocalMuiK = androidx.compose.runtime.compositionLocalOf { 1f }
@@ -318,7 +326,19 @@ internal fun Modifier.muiCard(radius: Dp = 26.dp): Modifier {
 internal val MuiMargin = 28.dp
 
 /** The height of everything in a new-look top bar: the tabs and the round buttons are the same height. */
-internal val MuiTopBarHeight = 44.dp
+internal val MuiTopBarHeight: Dp
+    @Composable get() = NUVIO_TAB_ROUND / muiFit()
+
+/**
+ * How much smaller than Nuvio's sizes the redesign is drawn here, without the user's Interface size. Dividing one of
+ * Nuvio's sizes by it gives the same size on the screen, so both kinds of page share NuvioTabs.kt's numbers.
+ */
+@Composable
+private fun muiFit(): Float = if (LocalMuiScaled.current) LocalMuiK.current / ModernPrefs.sizeFactor else 1f
+
+/** The redesign's text size that looks as big as Nuvio's [style]. */
+@Composable
+private fun muiTextSize(style: androidx.compose.ui.text.TextStyle): Int = (style.fontSize.value / muiFit()).roundToInt()
 
 internal fun Modifier.muiNavPillInset(enabled: Boolean, startEdge: Dp, gap: Dp = 14.dp): Modifier =
     if (!enabled) this else this.layout { measurable, constraints ->
@@ -381,7 +401,8 @@ internal fun Modifier.muiTopBarRow(): Modifier =
     this.fillMaxWidth().height(MuiTopBarRowHeight).muiNavPillInset(MuiChrome.reserveNavPill, MuiMargin)
 
 /** The top bar row's height (the buttons inside are [MuiTopBarHeight]). */
-internal val MuiTopBarRowHeight = 50.dp
+internal val MuiTopBarRowHeight: Dp
+    @Composable get() = MuiTopBarHeight + 6.dp
 /** Space between the round buttons on the right of a top bar, and before the clock. */
 internal val MuiTopBarGap = 10.dp
 internal val MuiTopBarClockGap = 18.dp
@@ -832,8 +853,39 @@ internal fun Modifier.muiButton(focused: Boolean, selected: Boolean, off: Color)
 /** How much a focused button grows: the TV button's lift. */
 internal const val MUI_BUTTON_LIFT = 1.1f
 
-/** Every second row of tabs (Calendar's Upcoming / Recently aired, Sports' days): [MuiPill]s this tall, under the top bar's. */
-internal val MuiSubTabHeight = 32.dp
+/**
+ * A tab of a second row, under the top bar (Calendar's Upcoming / Recently aired, Sports' days): Nuvio's `NuvioSubTab`
+ * for the redesigned pages, the same size on the screen. A page can't pick its own size.
+ */
+@Composable
+internal fun MuiSubTab(
+    text: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    requester: FocusRequester? = null,
+    onFocusChange: (Boolean) -> Unit = {},
+    onLong: (() -> Unit)? = null,
+    off: Color = Mui.Card,
+    onClick: () -> Unit,
+) = MuiPill(
+    text, selected, modifier, requester, onFocusChange = onFocusChange, onLong = onLong, onClick = onClick,
+    height = NUVIO_SUB_TAB_HEIGHT / muiFit(), off = off, size = muiTextSize(MaterialTheme.typography.labelMedium),
+)
+
+/**
+ * A tab strip that can be longer than its room (other languages): it slides to the highlighted tab. Its edges are a
+ * little outside its place, so the first tab's lift isn't cut and it still lines up with the page.
+ */
+@Composable
+internal fun Modifier.muiTabStrip(): Modifier = this
+    .layout { measurable, constraints ->
+        val room = 8.dp.roundToPx()
+        val placeable = measurable.measure(constraints.copy(minWidth = 0, maxWidth = constraints.maxWidth + room))
+        val width = (placeable.width - room).coerceIn(constraints.minWidth, constraints.maxWidth)
+        layout(width, placeable.height) { placeable.placeRelative(-room, 0) }
+    }
+    .horizontalScroll(rememberScrollState())
+    .padding(horizontal = 8.dp)
 
 /** A rounded button or tab, drawn as Nuvio's, with an optional icon. */
 @Composable
@@ -851,6 +903,7 @@ internal fun MuiPill(
     off: Color = Mui.Card,
     /** The text and icon colour while the pill is off (not selected). Null: the normal text colour. */
     offFg: Color? = null,
+    size: Int = 17,
 ) {
     if (LocalInNuvioDialog.current) {
         NuvioDialogButton(text, selected, onClick, modifier, requester, onFocusChange, onLong)
@@ -878,7 +931,7 @@ internal fun MuiPill(
                 MuiText(icon, size = 15, color = fg)
                 Spacer(Modifier.size(10.dp))
             }
-            MuiText(text, size = 17, strong = selected, color = fg)
+            MuiText(text, size = size, strong = selected, color = fg)
         }
     }
 }
@@ -1241,7 +1294,7 @@ internal fun MuiTopRound(
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
             ) {
                 Icon(vector, label.takeUnless { named }, tint = fg, modifier = Modifier.size(20.dp))
-                if (named) { Spacer(Modifier.width(8.dp)); MuiText(label, size = 16, color = fg) }
+                if (named) { Spacer(Modifier.width(8.dp)); MuiText(label, size = muiTextSize(MaterialTheme.typography.labelLarge), color = fg) }
             }
             if (!named && badge != null) {
                 Box(

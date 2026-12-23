@@ -81,7 +81,10 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
   suggestions, its Pinned line) passes `lift = false`: 10% of a long name covers the tab beside it.
 - **Second rows of tabs** (Calendar's Upcoming / Recently aired and All / Shows / Movies, Sports' days, Music search's
   All / Songs / Videos, a player's Lyrics / Up next) look the same everywhere: the tab's own look, a size smaller.
-  `NuvioSubTab`, or on the redesigned pages a `MuiPill` at `MuiSubTabHeight`. No underlines.
+  `NuvioSubTab`, or `MuiSubTab` on the redesigned pages. No underlines.
+- **One size for every page:** main tabs are `NUVIO_TAB_ROUND` tall and second rows `NUVIO_SUB_TAB_HEIGHT`
+  (`NuvioTabs.kt`); the redesigned pages' `MuiTopRound` and `MuiSubTab` work theirs out from those. Never type a tab's
+  height or text size in a page, or pad the bar's row above and below (it squashes them).
 - **Tabs always show their names.** Only Sports' sport icons are round until picked (there are too many to fit). Round
   buttons that aren't tabs (search, settings, tools) stay icons.
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`

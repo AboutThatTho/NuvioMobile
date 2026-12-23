@@ -476,7 +476,7 @@ fun OnDemandHomeScreen(
             }
     ) {
         when {
-            modernTidy -> com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale(1280f) {
+            modernTidy -> com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale {
                 Column(
                     Modifier.fillMaxSize().muiScreenBackground().muiPageFrame(),
                     verticalArrangement = Arrangement.spacedBy(18.dp)
