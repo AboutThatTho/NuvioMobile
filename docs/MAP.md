@@ -556,12 +556,13 @@ shared helpers: `docs/HELPERS.md`.
 - `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons()
 - `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), SportsPageHolder(), hiddenWhileTurning(), mobileMuiFactor(), MobileSportsTurn
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
-- `MobileScaffold.kt`: MobileScaffold(), routesHoldingLandscape
+- `MobileScaffold.kt`: MobileScaffold(), routesHoldingLandscape, routesBehindStatusBar
 - `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, findRoot(), mobileSemanticTapFork()
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSharedPages.kt`: LocalPhonePages, AppPagesSetup, rememberPhonePages(), AppPages()
 - `MobileSignIn.kt`: MobileSignIn()
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
+- `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +10
@@ -830,6 +831,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ScoutAddToMix.kt`: ScoutAddToMixViewModel, scoutMixPreview(), HideDialogWindowWhile(), ScoutAddToMixLine(), ScoutAddToMixDialog(), ScoutMixNameDialog()
 - `ScoutCountryPage.kt`: ScoutCountryState, ScoutCountryViewModel, scoutCountryName(), scoutCountryRowName(), scoutCountryWhy(), ScoutCountryTabs(), scoutCountryTabKey(), ScoutCountryTiles(), ScoutCountryFirstFocus()
+- `ScoutDropDown.kt`: ScoutDropDownTallest, ScoutDropDown()
 - `ScoutHero.kt`: LOGO_TALL, LOGO_SMALL, ScoutHeroBlock(), ScoutHeroActions(), ScoutCircleIcon(), ScoutHeroKind(), SCOUT_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +3
 - `ScoutMixNavViewModel.kt`: ScoutMixNavViewModel
 - `ScoutMixOwnScreen.kt`: ScoutMixOwnState, ScoutMixOwnViewModel, scoutFamilyRecipe(), ScoutMixOwnScreen()
@@ -1011,6 +1013,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LauncherUpdateBannerHost.kt`: LauncherUpdateBannerHost()
 
+## app/src/test/java/com/nuvio/tv
+
+- `StartupSplashOverlayTest.kt`: StartupSplashOverlayTest
+
 ## app/src/test/java/com/nuvio/tv/cameras
 
 - `CameraPhoneServerTest.kt`: CameraPhoneServerTest
@@ -1179,6 +1185,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileNoHighlightTest.kt`: MobileNoHighlightTest
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
+- `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
 
 ## app/src/test/java/com/nuvio/tv/ui/components
 
@@ -3403,10 +3410,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, AdminPinPurpose, ProfilePinEntryStage, ProfileSelectionScreen()
 - `ProfileSelectionViewModel.kt`: CreateProfileResult, ProfileSelectionViewModel
 - `ProfileSettingsCopyDialogs.kt`: ProfileSettingsSourceDialog(), CopyProfileSettingsDialog()
-
-## tv/ui/screens/scout
-
-- `ScoutDropDown.kt`: ScoutDropDownTallest, ScoutDropDown()
 
 ## tv/ui/screens/search
 
