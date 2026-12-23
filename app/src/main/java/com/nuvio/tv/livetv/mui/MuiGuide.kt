@@ -988,8 +988,7 @@ internal fun MuiGuide(
                     // far into catch-up. A hold that starts on an earlier show follows the remote, like Right.
                     if (left && !held) leftRepeats.start(fromLive = sel?.second?.isLive(now) == true && !onName)
                     if (left && held && leftTap && settings.groupsOnHoldLeft) {
-                        leftTap = false
-                        holdingLeft = false
+                        leftTap = false; holdingLeft = false
                         swallowHeldLeft = true
                         openGroups()
                         return@onPreviewKeyEvent true

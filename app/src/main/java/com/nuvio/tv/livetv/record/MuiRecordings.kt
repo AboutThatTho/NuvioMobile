@@ -133,7 +133,7 @@ internal fun MuiRecordingsHeader(
         if (freeText != null && !com.nuvio.tv.mobile.rememberIsMobileView()) MuiText(freeText, size = 14, color = Mui.Dim)
         // A plain round ⚙ like the other round buttons; its name shows beside it while highlighted.
         MuiTopRound(Icons.Default.Settings, stringResource(R.string.iptv_rec_settings_cd), onClick = onSettings)
-        MuiTopRound(Icons.Filled.Add, stringResource(R.string.iptv_rec_new_button), requester = newRequester, onClick = onNew)
+        MuiTopRound(Icons.Filled.Add, stringResource(R.string.iptv_rec_new_button).removePrefix("+").trim(), requester = newRequester, onClick = onNew)
     })
 }
 
