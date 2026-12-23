@@ -408,6 +408,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/mui
 
+- `GuideTitlePace.kt`: GuideTitlePace
 - `MuiCardSize.kt`: rememberMuiWideCardSize()
 - `MuiGamePageInfo.kt`: infoTab(), playersTab(), chanceTab()
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), MuiSwitchRow(), +1
@@ -2477,7 +2478,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiGamePage.kt`: MuiGamePage(), GamePageColumn(), SectionHead(), ReadBlock(), playingKeyForPage(), gamePageFocus(), GameChannelHeader()
 - `MuiGamePanel.kt`: MuiGamePanelCard()
 - `MuiGearPanel.kt`: MuiGearTile(), MuiGearButton(), MuiGearGrid()
-- `MuiGuide.kt`: MuiGuide(), MuiGuideShowMenu(), GuideProgramDescription(), guideRenderWindow(), archiveRenderWindow(), guideHistoryStart(), guideRowShows(), adjacentGuideShow(), canStepLeft(), GuideTitlePace, +6
+- `MuiGuide.kt`: MuiGuide(), MuiGuideShowMenu(), GuideProgramDescription(), guideRenderWindow(), archiveRenderWindow(), guideHistoryStart(), guideRowShows(), adjacentGuideShow(), canStepLeft(), GuideLeftRepeats, +5
 - `MuiGuideDisplay.kt`: MuiDisplayTab, MuiGuideDisplayPanel()
 - `MuiHighlights.kt`: HighlightsRow()
 - `MuiKit.kt`: MuiThemeColors, Mui, MuiScale(), LocalMuiK, LocalMuiScaled, MuiTopClock(), muiScreenBackground(), muiCard(), MuiMargin, MuiTopBarHeight, +49
