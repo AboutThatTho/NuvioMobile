@@ -146,11 +146,18 @@ to change a line, change the KDoc.
   - `rememberMemberBadgeGradientBrush()`
 - `MonochromePosterPlaceholder.kt`
   - `MonochromePosterPlaceholder()`
+- `NuvioButtons.kt`
+  - `NuvioActionButton()`: A button with a name.
+  - `NuvioRoundButton()`: A round button with only an icon, as tall as a page's tabs.
+  - `NUVIO_ROUND_ICON`: The icon in a round button.
+  - `NuvioButtonSurface()`: What both buttons are drawn on.
+  - `nuvioButtonColors()`: A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere.
 - `NuvioDialog.kt`
   - `NuvioDialog()`
 - `NuvioMenu.kt`
   - `NuvioMenuDialog()`: A long-press menu.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
+  - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
   - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture ([anchor], its place on the screen in pixel...
 - `NuvioScrollDefaults.kt`
@@ -166,6 +173,7 @@ to change a line, change the KDoc.
   - `NUVIO_SUB_TAB_HEIGHT`: How tall a second-row tab is, on every page.
   - `skinTabFill()`: Fill of the tab you are on.
   - `skinTabInk()`: Text and icon of the tab you are on.
+  - `skinTabBorder()`: Edge of a tab at rest: the accent's round the one you are on where the theme outlines it.
   - `NuvioTabDefaults`
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
