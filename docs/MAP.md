@@ -932,6 +932,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/theme
 
+- `MaterialTones.kt`: hue(), isGrey(), MaterialTones
 - `NuvioButtonColors.kt`: NuvioButtonColors
 - `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, NuvioSkin, NuvioSkins
 

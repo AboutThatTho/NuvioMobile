@@ -405,6 +405,10 @@ to change a line, change the KDoc.
   - `NuvioMediaTokens`
   - `NuvioLayout`
   - `NuvioMedia`
+- `MaterialTones.kt`
+  - `hue()`: 0 to 360.
+  - `isGrey()`: White, black, or too grey to have a hue worth using.
+  - `MaterialTones`: The dark Material scheme of one [hue].
 - `MotionFocusTokens.kt`
   - `NuvioMotionDurations`
   - `NuvioMotionEasings`
