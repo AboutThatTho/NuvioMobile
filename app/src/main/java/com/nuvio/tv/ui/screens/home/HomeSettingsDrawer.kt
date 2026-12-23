@@ -4,8 +4,6 @@ package com.nuvio.tv.ui.screens.home
 
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,7 +32,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -53,6 +51,8 @@ import com.nuvio.tv.ui.components.clampedStep
 import com.nuvio.tv.ui.components.rememberAppMoveState
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.quietTap
+import com.nuvio.tv.ui.util.spokenHeading
 
 private enum class DrawerMode { MENU, APPS, CAMERAS }
 
@@ -107,7 +107,7 @@ fun HomeSettingsDrawer(
                     if (native.keyCode == AndroidKeyEvent.KEYCODE_HOME && native.action == AndroidKeyEvent.ACTION_UP) onDismiss()
                     false
                 }
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onDismiss() }
+                .quietTap(onDismiss)
         ) {
             Surface(
                 modifier = Modifier
@@ -117,7 +117,7 @@ fun HomeSettingsDrawer(
                     .width(440.dp)
                     .padding(24.dp)
                     .skinPanel(RoundedCornerShape(NuvioTheme.skin.drawerCorner))
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { },
+                    .quietTap(),
                 // Drawn by skinPanel: Nuvio's dialog surface (docs/THEME.md), or the theme's glass.
                 shape = androidx.compose.ui.graphics.RectangleShape,
                 colors = SurfaceDefaults.colors(containerColor = Color.Transparent)
@@ -138,7 +138,8 @@ fun HomeSettingsDrawer(
                         Text(
                             stringResource(R.string.apps_title),
                             style = MaterialTheme.typography.headlineSmall,
-                            color = NuvioTheme.colors.TextPrimary
+                            color = NuvioTheme.colors.TextPrimary,
+                            modifier = Modifier.spokenHeading()
                         )
                         if (apps.isEmpty()) {
                             Text(stringResource(R.string.apps_empty), color = NuvioTheme.colors.TextSecondary)
@@ -160,7 +161,7 @@ fun HomeSettingsDrawer(
                                     InstalledAppCard(
                                         app = app,
                                         loadImage = appsViewModel::image,
-                                        onClick = { if (appsViewModel.launch(app)) onDismiss() },
+                                        onClick = { if (!move.placeAt(app.packageName, apps.map { it.packageName }) && appsViewModel.launch(app)) onDismiss() },
                                         onLongClick = { actionsFor = app },
                                         modifier = if (app == apps.first()) Modifier.focusRequester(first) else Modifier,
                                         moving = move.carrying == app.packageName,
@@ -182,7 +183,7 @@ fun HomeSettingsDrawer(
                 onOpen = { if (appsViewModel.launch(app)) onDismiss() },
                 onMove = {
                     move.pickUp(app.packageName)
-                    android.widget.Toast.makeText(context, R.string.app_move_hint, android.widget.Toast.LENGTH_SHORT).show()
+                    android.widget.Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
                 },
                 onAppInfo = { appsViewModel.openAppInfo(app) },
             onRename = { appsViewModel.rename(app, it) },

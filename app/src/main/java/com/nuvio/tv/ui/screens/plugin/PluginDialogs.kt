@@ -54,6 +54,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 internal fun QrCodeOverlay(
@@ -189,7 +190,8 @@ internal fun ConfirmRepoChangesDialog(
                 Text(
                     text = stringResource(R.string.plugin_confirm_title),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
@@ -384,7 +386,8 @@ internal fun ConfirmScraperEnableDialog(
                 Text(
                     text = stringResource(R.string.plugin_risky_enable_title),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))

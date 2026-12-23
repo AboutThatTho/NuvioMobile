@@ -189,4 +189,9 @@
     <string name="scout_country_setting">Arată țara mea în „Descoperă”</string>
     <string name="scout_country_setting_sub">Un Top 10 de urmărit online, ce rulează la cinema și ce se produce în țara setată pe Android TV</string>
     <string name="licenses_attributions_justwatch_body">Date despre disponibilitatea pe streaming de la JustWatch.</string>
+    <string name="scout_country_change">Schimbă țara</string>
+    <string name="scout_country_choose">Alege o țară</string>
+    <string name="scout_country_this_tv">Acest TV</string>
+    <string name="scout_country_empty">Nimic de afișat pentru %1$s momentan</string>
+    <string name="scout_country_empty_sub">Încearcă mai târziu sau schimbă țara.</string>
 </resources>

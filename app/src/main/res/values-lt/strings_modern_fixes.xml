@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d d.</string>
     <string name="mui_past_loading">Įkeliamos ankstesnės laidos…</string>
     <string name="mui_past_hint">OK: leisti nuo pradžios · Laikykite OK: įrašyti arba rasti · ▲ / ▼ per dienas</string>
+    <string name="mui_disp_artwork">Paveikslas informacijos skydelyje</string>
+    <string name="mui_disp_artwork_note">Išjunkite, kad peržiūra būtų didesnė</string>
 </resources>

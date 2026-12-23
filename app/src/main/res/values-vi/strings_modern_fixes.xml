@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">xem lại %1$d ngày</string>
     <string name="mui_past_loading">Đang tải chương trình đã phát…</string>
     <string name="mui_past_hint">OK: phát từ đầu · Giữ OK: ghi hoặc tìm · ▲ / ▼ qua các ngày</string>
+    <string name="mui_disp_artwork">Ảnh ở bảng thông tin</string>
+    <string name="mui_disp_artwork_note">Tắt để xem trước lớn hơn</string>
 </resources>

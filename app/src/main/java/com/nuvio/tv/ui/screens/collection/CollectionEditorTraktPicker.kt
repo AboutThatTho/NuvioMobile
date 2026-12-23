@@ -37,6 +37,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.trakt.TraktPublicListSearchResult
 import com.nuvio.tv.domain.model.TmdbCollectionMediaType
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -86,6 +87,7 @@ fun TraktSourcePickerContent(
                             ),
                             style = MaterialTheme.typography.headlineMedium.copy(textDirection = TextDirection.Content),
                             color = NuvioTheme.colors.TextPrimary,
+                            modifier = Modifier.spokenHeading(),
                         )
                         NuvioButton(
                             onClick = onBack,
@@ -311,7 +313,7 @@ private fun TraktMediaSortControls(
 
 @Composable
 private fun TraktSectionTitle(title: String) {
-    Text(title, style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary)
+    Text(title, style = MaterialTheme.typography.labelLarge, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.spokenHeading())
 }
 
 @Composable

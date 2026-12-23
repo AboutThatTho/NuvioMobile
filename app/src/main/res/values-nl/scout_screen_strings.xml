@@ -186,4 +186,9 @@
     <string name="scout_country_setting">Mijn land tonen in “Ontdekken”</string>
     <string name="scout_country_setting_sub">Een top 10 om te streamen, wat er in de bioscoop draait en wat er gemaakt wordt in het land van je Android TV</string>
     <string name="licenses_attributions_justwatch_body">Gegevens over streamingbeschikbaarheid van JustWatch.</string>
+    <string name="scout_country_change">Land wijzigen</string>
+    <string name="scout_country_choose">Kies een land</string>
+    <string name="scout_country_this_tv">Deze tv</string>
+    <string name="scout_country_empty">Nu niets te tonen voor %1$s</string>
+    <string name="scout_country_empty_sub">Probeer het later opnieuw of wijzig het land.</string>
 </resources>

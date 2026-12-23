@@ -34,4 +34,12 @@
     <string name="iptv_player_a11y_bell">বেল বাজান</string>
     <string name="iptv_player_a11y_bell_on">বেল চালু</string>
     <string name="iptv_player_a11y_back">পিছনে</string>
+    <string name="iptv_player_notice_torrent_only">"এই শিরোনাম শুধু পিয়ার-টু-পিয়ার টরেন্ট হিসেবে আছে, যা তালিকা চ্যানেল এখনও চালাতে পারে না"</string>
+    <string name="iptv_player_a11y_back_30">"30 সেকেন্ড পিছনে"</string>
+    <string name="iptv_player_a11y_forward_30">"30 সেকেন্ড সামনে"</string>
+    <string name="iptv_player_a11y_pin">"পিন করুন"</string>
+    <string name="iptv_player_a11y_settings">"প্লেয়ার সেটিংস"</string>
+    <string name="iptv_player_rec">"● REC"</string>
+    <string name="iptv_player_live">"লাইভ"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

@@ -321,6 +321,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
     cancelInFlightCatalogLoads()
     discardOpeningCatalogLoad()
     pendingCatalogLoads = 0
+    catalogsFailure.value = null
 
     // On reload (not first load), keep existing UI data visible while new
     // catalogs load in the background to avoid a flash of empty content.
@@ -529,7 +530,7 @@ internal suspend fun HomeViewModel.loadAllCatalogsPipeline(
         startupFirstSuccessFlushJob?.cancel()
         startupFirstSuccessFlushJob = null
         catalogsLoadInProgress = false
-        _uiState.update { it.copy(isLoading = false, error = e.message) }
+        _uiState.update { it.copy(isLoading = false, error = e.message.orEmpty()) }
     }
 }
 
@@ -736,6 +737,7 @@ internal fun HomeViewModel.loadCatalogPipeline(
                                 pendingCatalogLoads = (pendingCatalogLoads - 1).coerceAtLeast(0)
                                 hasCountedCompletion = true
                             }
+                            catalogsFailure.value = result.message
                             Log.w(
                                 HomeViewModel.TAG,
                                 "Home catalog failed addonId=${addon.id} type=${catalog.apiType} catalogId=${catalog.id} code=${result.code} message=${result.message}"

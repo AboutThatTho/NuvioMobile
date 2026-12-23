@@ -123,7 +123,6 @@
     <string name="iptv_calendar_out_at_home">Zu Hause ansehbar</string>
     <string name="iptv_calendar_episodes_count">%1$d Folgen</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d Folgen (ganze Staffel)</string>
-    <string name="iptv_calendar_vs">vs</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Diese Woche</string>
     <string name="iptv_calendar_next_week">Nächste Woche</string>
@@ -419,9 +418,7 @@
     <string name="iptv_calendar_now">jetzt</string>
     <string name="iptv_calendar_today_at">heute %1$s</string>
     <string name="iptv_calendar_tomorrow_at">morgen %1$s</string>
-    <string name="iptv_calendar_badge_rec">● AUFN.</string>
     <string name="iptv_calendar_badge_series_dot">● SERIE</string>
-    <string name="iptv_calendar_badge_reminder">⏰ ERINNERUNG</string>
     <string name="iptv_calendar_picker_record_title">AUFNAHME · SENDER WÄHLEN</string>
     <string name="iptv_calendar_picker_watch_title">ANSEHEN · SENDER WÄHLEN</string>
     <string name="iptv_calendar_not_found_in_guide">nicht in deinem Guide gefunden</string>
@@ -449,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s nutzt wieder die Sender aus deinem Guide</string>
     <string name="iptv_calendar_saved_channels_note">Sender, die du dem Kalender vorgegeben hast, für ein Netzwerk oder für eine Sendung. OK vergisst einen: Der Kalender wählt den Sender wieder selbst.</string>
     <string name="iptv_calendar_label_network">%1$s (Netzwerk)</string>
-    <string name="iptv_calendar_ok_forget">OK: vergessen</string>
     <string name="iptv_sports_remind_when_starts">Wenn es beginnt</string>
     <string name="iptv_sports_remind_minutes_before">%1$d Minuten vorher</string>
     <string name="iptv_sports_channel_check_off_hint">Keine automatische Prüfung.</string>
@@ -615,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Alle Bereiche</string>
     <string name="iptv_multiview_full_screen">Vollbild</string>
     <string name="iptv_multiview_exit">Beenden</string>
-    <string name="iptv_multiview_paused">Pausiert</string>
-    <string name="iptv_multiview_sound_pane">Ton: B%1$d</string>
     <string name="iptv_multiview_playback_paused">Wiedergabe pausiert. Wähle einen Bereich, um den Ton erneut zu versuchen.</string>
     <string name="iptv_multiview_hint_back_all_panes">Zurück: alle Bereiche</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">OK halten: Vollbild</string>
@@ -814,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$s-Tabelle</string>
     <string name="iptv_sports_league_table">%1$s-Tabelle</string>
     <string name="iptv_multiview_other_streams">Andere Streams</string>
-    <string name="iptv_multiview_hint_search">OK: in B%1$d abspielen · Zurück: Suche schließen</string>
     <string name="iptv_multiview_hint_choose">OK: wählen · Zurück: Spiele</string>
-    <string name="iptv_multiview_hint_stream">OK: diesen Stream in B%1$d abspielen · Zurück: Spiele</string>
     <string name="iptv_multiview_hint_games">OK: in B%1$d abspielen · OK halten: weitere Optionen · Zurück: schließen</string>
-    <string name="iptv_multiview_hint_channels">OK: öffnen oder in B%1$d abspielen · Links: einklappen · Zurück: schließen</string>
     <string name="iptv_multiview_view_sports_hub">Im Sports Hub ansehen</string>
     <string name="iptv_multiview_view_sports_hub_hint">Öffnet die Seite des Spiels; Zurück kehrt hierher zurück</string>
     <string name="iptv_multiview_no_streams_available">Keine Streams für dieses Spiel verfügbar.</string>
@@ -826,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Keine Live-Spiele verfügbar</string>
     <string name="iptv_multiview_no_live_games_hint">Deine Sports-Spiele erscheinen hier, wenn sie live sind oder gleich beginnen.</string>
     <string name="iptv_multiview_no_channels">Keine Sender verfügbar. Füge eine Playlist in den Live TV-Einstellungen hinzu.</string>
-    <string name="iptv_multiview_pane_short">B%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 Bildschirm</string>
     <string name="iptv_multiview_layout_two_screens">2 Bildschirme</string>
     <string name="iptv_multiview_layout_three_screens">3 Bildschirme</string>
@@ -990,10 +980,6 @@
     <string name="iptv_player_err_http_other">Anbieter antwortete HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">Der Anbieter sendet diesen Sender gerade nicht richtig</string>
     <string name="iptv_player_err_no_connection">Der Anbieter ist gerade nicht erreichbar</string>
-    <string name="iptv_player_err_no_stream">Der Anbieter hat den Stream dieses Senders gerade nicht</string>
-    <string name="iptv_player_err_protected">Dieser Sender ist geschützt und konnte nicht entsperrt werden</string>
-    <string name="iptv_player_err_cant_play">Dieser TV konnte Bild oder Ton dieses Senders nicht abspielen</string>
-    <string name="iptv_player_err_not_playing">Dieser Sender läuft gerade nicht</string>
     <string name="iptv_player_captions_none_found">In diesem Stream nichts gefunden</string>
     <string name="iptv_player_captions_checking">Wird geprüft…</string>
     <string name="iptv_player_captions_none">Keine</string>
@@ -1001,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Audio</string>
     <string name="iptv_player_track_number">Spur %1$d</string>
     <string name="iptv_multiview_press_ok">OK drücken</string>
-    <string name="iptv_multiview_stream_unavailable">Stream nicht verfügbar</string>
     <string name="iptv_multiview_add_channel">Sender hinzufügen</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK zum Ersetzen oder erneuten Versuchen dieses Bereichs</string>
     <string name="iptv_crash_title_freeze_recovered">Eingefrorener Filmstart wiederhergestellt</string>
@@ -1041,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Live TV-Optionen (Aufnehmen, Erinnern, Sender…)</string>
     <string name="iptv_calendar_series_premiere">Serienpremiere</string>
     <string name="iptv_calendar_season_premieres">Staffel %1$s startet</string>
-    <string name="iptv_calendar_next_episode_finale">Nächste Folge (Finale)</string>
-    <string name="iptv_calendar_next_episode">Nächste Folge</string>
     <string name="iptv_rec_channel_description">Wird gezeigt, während Live TV aufnimmt</string>
     <string name="iptv_rec_notification_recording">Live TV wird aufgenommen</string>
     <string name="iptv_rec_show_already_on">Diese Sendung lief bereits</string>
@@ -1139,7 +1122,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Die Werbemarken konnten nicht in den Netzwerkordner kopiert werden</string>
     <string name="iptv_rec_markers_copy_from_failed">Die Werbemarken konnten nicht aus dem Netzwerkordner kopiert werden</string>
     <string name="iptv_calendar_today_failed">Heutige Sendungen konnten nicht geladen werden. Prüfe deine Verbindung.</string>
-    <string name="iptv_calendar_channel_gone">Ein Sender, der nicht mehr in deiner Playlist ist</string>
     <string name="iptv_calendar_using_channel_for">%1$s wird für %2$s verwendet (von dir eingestellt)</string>
     <string name="iptv_calendar_always_using_channel_for">Immer %1$s für %2$s verwenden</string>
     <string name="iptv_calendar_channel_no_longer">Dieser Sender ist nicht mehr in deiner Playlist</string>
@@ -1157,16 +1139,10 @@
     <string name="iptv_calendar_movie_aired">Dieser Film lief bereits</string>
     <string name="iptv_calendar_on_calendar">%1$s ist in deinem Kalender (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s aus deinem Kalender genommen</string>
-    <string name="iptv_calendar_score_final">Endergebnis</string>
     <string name="iptv_calendar_score_final_with">Finale · %1$s</string>
-    <string name="iptv_calendar_score_live">Live</string>
     <string name="iptv_calendar_score_live_with">Live · %1$s</string>
-    <string name="iptv_calendar_day_of">Tag %1$d von %2$d</string>
     <string name="iptv_calendar_at_home_date">Zu Hause %1$s</string>
     <string name="iptv_calendar_not_out_yet">Noch nicht zu Hause ansehbar</string>
-    <string name="iptv_calendar_status_ended">Abgeschlossen</string>
-    <string name="iptv_calendar_status_waiting">Wartet auf Neuigkeiten zu einer weiteren Staffel</string>
-    <string name="iptv_calendar_status_running">Noch keine neuen Folgen angekündigt</string>
     <string name="iptv_calendar_status_in_development">In Entwicklung</string>
     <string name="iptv_multiview_stream_lost">Verbindung zu diesem Stream verloren. Erneut versuchen oder einen anderen Sender wählen.</string>
     <string name="iptv_multiview_provider_refused">Der Anbieter hat diesen Stream abgelehnt. Prüfe das Konto oder versuch einen anderen Sender.</string>
@@ -1457,9 +1433,6 @@
     <string name="iptv_sports_age_min">%1$d Min.</string>
     <string name="iptv_sports_age_hours">%1$d Std.</string>
     <string name="iptv_sports_age_days">%1$d Tage</string>
-    <string name="iptv_multiview_queue_full">Multiview hat bereits %1$d Sender. Öffne Multiview, um sie zu ändern.</string>
-    <string name="iptv_multiview_queue_already">Bereits in Multiview (%1$d von %2$d).</string>
-    <string name="iptv_multiview_queue_added">Zu Multiview hinzugefügt (%1$d von %2$d). Öffne Multiview über die oberste Zeile des Guides.</string>
     <string name="iptv_multiview_couldnt_start">Dieser TV konnte diesen Stream nicht starten. Versuch einen anderen Sender.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Sender</string>

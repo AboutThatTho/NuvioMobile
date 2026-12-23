@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Legg til i favorittgrupper\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Fjern fra favorittgrupper\"</string>
+    <string name="iptv_guide_add_favorite_group">"Legg til i favorittgrupper"</string>
+    <string name="iptv_guide_remove_favorite_group">"Fjern fra favorittgrupper"</string>
     <string name="iptv_guide_sort_a_z">"Sorter etter navn (A–Å)"</string>
     <string name="iptv_guide_no_description">Ingen beskrivelse tilgjengelig.</string>
     <string name="iptv_guide_no_playlists_yet">Ingen spillelister ennå</string>
@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Ny gruppe</string>
     <string name="iptv_guide_group_name">Gruppenavn</string>
     <string name="iptv_guide_rename_group">Gi gruppen nytt navn</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Ingen informasjon</string>
     <string name="iptv_guide_search">Søk</string>
     <string name="iptv_guide_assign_epg">Tildel EPG</string>
@@ -75,7 +75,7 @@
     <string name="iptv_guide_unassigned_channels">Utilordnede kanaler</string>
     <string name="iptv_guide_unassigned_no_guide">Utilordnet: ingen guide (Automatisk setter den tilbake)</string>
     <string name="iptv_guide_assign_search">Søk</string>
-    <string name="iptv_guide_assign_all_channels">\"Alle kanaler\"</string>
+    <string name="iptv_guide_assign_all_channels">"Alle kanaler"</string>
     <string name="iptv_guide_assign_unassigned">Utilordnet</string>
     <string name="iptv_guide_assign_full_scan">Full skanning</string>
     <string name="iptv_channel_edit_rename_channel">Endre navn på kanal</string>
@@ -129,6 +129,9 @@
     <string name="iptv_guide_notice_recent_cleared">Nylig sett tømt</string>
     <string name="iptv_guide_notice_no_channels_in">Ingen kanaler i %1$s</string>
     <string name="iptv_guide_shows_matching">Viser treff på «%1$s»</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Hvor Endre logo leter. Slå av dem du ikke vil ha i listen."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Ingen programguide tilgjengelig</string>
     <string name="iptv_guide_add_to_group_title">Legg til «%1$s» i …</string>
     <string name="iptv_guide_added_to_favorites">La til %1$d i Favoritter</string>
     <string name="iptv_guide_all_guides">Alle guider</string>
@@ -323,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Ned for å lese mer</string>
     <string name="iptv_guide_read_back_up">▲  Opp for å gå tilbake</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Opp / Ned for å lese</string>
-    <string name="iptv_guide_no_program_guide">Ingen programguide tilgjengelig</string>
     <string name="iptv_guide_recording_still_starting">Opptaket starter fortsatt — prøv igjen om noen sekunder</string>
 </resources>

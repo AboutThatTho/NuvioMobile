@@ -79,6 +79,7 @@ import com.nuvio.tv.ui.components.ErrorState
 import com.nuvio.tv.ui.components.MetaDetailsSkeleton
 import com.nuvio.tv.ui.components.posteroptions.TrackingRemovalConfirmationDialog
 import com.nuvio.tv.core.tracking.supportsMembershipFor
+import com.nuvio.tv.ui.util.spokenButton
 import kotlinx.coroutines.delay
 
 internal enum class RestoreTarget {
@@ -453,6 +454,7 @@ fun MetaDetailsScreen(
                             contentScale = ContentScale.Crop,
                             alignment = Alignment.TopEnd
                         )
+                        com.nuvio.tv.mobile.MobileDetailLoadingShade()
                     } else if (loadingTrailerUrl != null) {
                         Box(
                             modifier = Modifier
@@ -482,7 +484,8 @@ fun MetaDetailsScreen(
             uiState.error != null -> {
                 ErrorState(
                     message = uiState.error ?: stringResource(R.string.error_generic),
-                    onRetry = { viewModel.onEvent(MetaDetailsEvent.OnRetry) }
+                    onRetry = { viewModel.onEvent(MetaDetailsEvent.OnRetry) },
+                    focusRetry = true
                 )
             }
             uiState.meta != null -> {
@@ -961,10 +964,12 @@ fun MetaDetailsScreen(
 
         // The hero trailer has no controls surface; in the mobile view a tap anywhere closes it.
         if (uiState.isTrailerPlaying && !uiState.showTrailerControls && com.nuvio.tv.mobile.rememberIsMobileView()) {
+            val closeTrailer = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) }
             Box(
                 Modifier
                     .fillMaxSize()
-                    .mobileTap(onClick = { restorePlayFocusAfterTrailerBackToken += 1; isTrailerPaused = false; viewModel.onEvent(MetaDetailsEvent.OnTrailerBackPress) })
+                    .mobileTap(onClick = closeTrailer)
+                    .spokenButton(stringResource(R.string.action_close), closeTrailer)
             )
         }
 

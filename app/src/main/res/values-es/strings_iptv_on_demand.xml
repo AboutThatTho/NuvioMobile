@@ -19,7 +19,7 @@
     <string name="iptv_od_sort_default">Predeterminado (%1$s)</string>
     <string name="iptv_od_sort_button">Orden: %1$s</string>
     <string name="iptv_od_default">Predeterminado</string>
-    <string name="iptv_od_fix_match">Corregir coincidencia</string>
+    <string name="iptv_od_fix_match">Corregir ficha</string>
     <string name="iptv_od_manage_groups">Gestionar grupos VOD</string>
     <string name="iptv_od_fix_scope">Su póster, imágenes y detalles, y lo que abre</string>
     <string name="iptv_od_all_playlists">Todas las playlists</string>
@@ -202,6 +202,11 @@
     <string name="iptv_on_demand_search_row">"A la carta"</string>
     <string name="iptv_on_demand_kind_movie">Película</string>
     <string name="iptv_od_dl_folder_failed">No se pudo abrir la carpeta de descargas.</string>
+    <string name="iptv_od_download_badge">"DESC"</string>
+    <string name="iptv_od_adding_genres">"Añadiendo géneros… faltan %1$s"</string>
+    <string name="iptv_od_find_in">Buscar en A la carta</string>
+    <string name="iptv_od_find_none">No se ha encontrado nada. Prueba con un nombre más corto o con el que usa tu proveedor.</string>
+    <string name="iptv_on_demand_kind_series">"Series"</string>
     <string name="iptv_ondemand_adding_genres">Añadiendo géneros… quedan %1$,d</string>
     <string name="iptv_ondemand_other_category">Otros</string>
     <string name="iptv_ondemand_http_error">HTTP %1$d</string>
@@ -213,4 +218,7 @@
     <string name="iptv_od_header">\"A la carta\"</string>
     <string name="iptv_od_header_playlist">A la carta - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">No se pudo abrir la carpeta de descargas.</string>
+    <string name="iptv_od_err_link">La fuente devolvió HTTP %1$d. Vuelve a elegir la fuente para obtener un enlace nuevo.</string>
+    <string name="iptv_od_err_transfer">Se interrumpió la conexión. Reintenta la descarga o elige otra fuente.</string>
+    <string name="iptv_od_err_write">No se pudo guardar la descarga. Comprueba el espacio libre y vuelve a conectar la unidad o la carpeta de red.</string>
 </resources>

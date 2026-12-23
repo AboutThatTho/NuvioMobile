@@ -111,7 +111,7 @@ fun YouTubeViewModel.menuCreatePlaylist(name: String) {
             } else {
                 current.copy(
                     busy = false,
-                    message = if (ok) "Saved to $trimmed" else "Couldn't create the playlist."
+                    message = if (ok) text(R.string.onetube_saved_to, trimmed) else text(R.string.onetube_playlist_create_failed)
                 )
             }
         }

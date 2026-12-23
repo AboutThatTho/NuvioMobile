@@ -12,8 +12,7 @@ find the nearest upstream screen and match it.
 - Colours, spacing, corner radii, shapes, text styles, sizes and the focus ring come from `NuvioTheme`
   (`ui/theme`): `NuvioTheme.colors`, `.spacing`, `.radii`, `.shapes`, `.textStyles`, `.sizes`, `.focusRing`.
 - No colour, size or font literals in a screen. A value the theme doesn't have goes into `ui/theme` with a name,
-  or, for a single feature's palette, into that feature's named set (`SportsLook`, `GuideColors`, `OneTubeColors`)
-  until Step 6 of `docs/CLEANUP_PLAN.md` folds those into the theme.
+  or, for a single feature's palette, into that feature's named set (`SportsLook`, `LiveLook`, `GuideColors`, `OneTubeColors`).
 - Dialogs, panels, menus and highlights are drawn by the shared pieces, so that they follow the theme the user picked
   (Classic or Glass): `docs/THEMES.md`, checked by `scripts/gen_theme_surfaces.py`.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
@@ -54,6 +53,9 @@ Menu rules:
   row focused. The parent stays drawn in place; it doesn't reload or jump to the top.
 - An action that leaves the menu calls `onDismiss()` first, then does its work.
 - Pass `onHome` so the Home key closes the menu.
+- A page's settings button always opens a small panel over the page: the few choices people change most, then
+  **All Settings** (`AllSettingsRow`), which opens Settings at that page's section. New pages use `settingsPanel`
+  (`ui/screens/settings/PageSettingsPanels.kt`); never send the button straight to Settings.
 - More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
 - Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).
   Don't copy it into a new row. `NuvioMenuRow` takes phone taps itself (`mobileTap`).
@@ -61,7 +63,7 @@ Menu rules:
 ## 3. Other dialogs use `NuvioDialog`
 
 Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/components/NuvioDialog.kt`).
-`LiveDialog` (Live TV) and `SportsDialog` (Sports) are being replaced in Step 6: don't add new uses.
+`LiveDialog` (Live TV) and `SportsDialog` (Sports) draw the same frame: don't add new uses.
 
 ## 4. Focus (TV remote)
 
@@ -80,16 +82,20 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - A scrolling strip keeps `NUVIO_TAB_LIFT_ROOM` in its content padding and is at least the tab's lifted height, so a
   focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`. A strip of long names (nuTube's search
   suggestions, its Pinned line) passes `lift = false`: 10% of a long name covers the tab beside it.
-- A second row under a strip of tabs (Calendar's All / Shows / Movies, Sports' days) uses `NuvioSubTab`: the name,
-  an accent line under the selected one, `FocusBackground` and the focus ring when focused.
+- **Second rows of tabs** (Calendar's Upcoming / Recently aired and All / Shows / Movies, Sports' days, Music search's
+  All / Songs / Videos, nuTube's Pinned line and search filters, a player's Lyrics / Up next) look the same everywhere: the tab's own look, a size smaller.
+  `NuvioSubTab`, or `MuiSubTab` on the redesigned pages. No underlines.
+- **One size for every page:** main tabs are `NUVIO_TAB_ROUND` tall and second rows `NUVIO_SUB_TAB_HEIGHT`
+  (`NuvioTabs.kt`); the redesigned pages' `MuiTopRound` and `MuiSubTab` work theirs out from those. Never type a tab's
+  height or text size in a page, or pad the bar's row above and below (it squashes them).
+- **Tabs always show their names.** Only Sports' sport icons are round until picked (there are too many to fit). Round
+  buttons that aren't tabs (search, settings, tools) stay icons.
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
-- Scout's pages have their own tabs, words and round icon buttons (`ScoutTabs`, `ScoutWord`, `ScoutCircle` in
-  `ui/screens/scout/ScoutPageParts.kt`), at the owner's request: focused is white with dark text inside the focus
-  ring, without the lift. Resting colours are the ones above; round buttons are see-through, never glass.
-- Upstream's own tab strips (Settings top bar, season tabs, profile editor) and Music's are theirs:
-  leave them as they are.
+- Upstream's own tab strips (Settings top bar, season tabs, profile editor) are theirs: leave them as they are.
+- Music's pages are laid out a little smaller than the app; its tabs, buttons and cards come from `MusicControls.kt`
+  (`music-tv/`), which draws Nuvio's pieces at Nuvio's own size.
 
 ## 5. Text and phones
 
@@ -97,7 +103,7 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Phone-only changes are gated with `MobileMode.scaffoldShown`; taps use `Modifier.mobileTap`. The TV must not
   change (`mobile/README.md`).
 
-## 6. Menus moved (Step 6)
+## 6. Menus moved
 
 Every menu of actions is a `NuvioMenuDialog`: apps (Home, Apps page, side menu), posters, Home posters,
 Continue Watching, seasons, Play manual override, profile options, the Live TV guide's channel menu and action
@@ -112,8 +118,17 @@ which draw `NuvioDialog`'s frame (Sports keeps the game's team-colour band on to
 
 ### The redesigned pages (NuvioPlusIPTV 1.2.0)
 
-Live TV, Sports, On Demand, Recordings, Downloads and Calendar keep NuvioPlusIPTV's redesign (`Mui*.kt`, colours in
-`Mui`). Only the pages do: everything that opens over them is Nuvio's. `MuiMenu`, `MuiDialogFrame`, `MuiSidePanel`,
+Live TV, Sports, On Demand, Recordings, Downloads, Calendar and Discover keep NuvioPlusIPTV's page layouts (`Mui*.kt`,
+`ui/screens/scout`), drawn with Nuvio's theme:
+
+- **Colours:** `Mui.*` reads `NuvioTheme.colors` (set in `MuiTheme`), and so does `ModernLook` for code outside
+  composition. No second set of greys.
+- **Buttons and tabs** (`MuiPill`, `MuiRoundButton`, `MuiMiniPill`, or `Modifier.muiButton` for a hand-made one): white
+  with dark text when focused, `FocusBackground` when selected, slightly bigger when focused, no ring. Discover uses `NuvioTab`.
+- **Cards and rows** (`MuiFocusBox`): one 2 dp ring in the theme's `FocusRing`, no glow. The accent colour is for badges,
+  progress and switches, not for filling a button.
+
+Everything that opens over those pages is Nuvio's too. `MuiMenu`, `MuiDialogFrame`, `MuiSidePanel`,
 `MuiConfirmDialog` and the rest in `livetv/mui/MuiNuvioMenus.kt` keep upstream's names, so its code ports easily, but
 draw `NuvioMenuDialog`, `NuvioDialog` and Nuvio's rows: text only, no icons. When taking a later release, keep this file
 and leave out upstream's versions of those functions. `AppColors` (`ui/theme/Theme.kt`) gives a pop-up the app's colours
@@ -135,3 +150,39 @@ it screen by screen, then `python scripts/check_hardcoded.py --update` lowers th
 let new hard-coding in. Meant on purpose (a QR code's white, a brand's colour): mark the line
 `// theme-check: ok: <why>`. A file that is a table of colours (team colours) has `theme-check: off` at the top.
 Run it before committing a UI change: `python scripts/check_hardcoded.py`.
+
+## 8. Cards and tiles: one size across the app
+
+A card of the same kind is the same size on every page, and follows the user's poster size (Settings > Layout,
+`posterCardWidthDp`, 126 by default). Never write a card's width or height into a screen.
+
+- **Posters:** the poster size setting, through `PosterCardStyle` (`ui/components/PosterCardDefaults.kt`).
+- **Wide cards** (Sports, Calendar, Live TV and the like): `rememberHomeWideCardSize()` (`livetv/ui/HomeCardSize.kt`), the
+  size of Home's: poster width x 1.24 x 1.34, 16:9.
+- **Video cards:** `rememberNuTubeCardWidth()` (`youtube/NuTubeCardSize.kt`): Continue Watching's thumbnail size, or
+  nuTube's own Card Size setting.
+- **Music:** square covers are as wide as Home's posters, `rememberMusicCoverSize()`; videos are the wide card,
+  `rememberMusicVideoWidth()` (`music-tv/`, `MusicControls.kt`).
+- **App tiles:** the launcher's tile size and shape settings (`core/apps`).
+- Corners, the gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
+- On a phone, sizes come from `mobile/` (`mobileDp`), never a second set in the screen.
+
+## 9. Bringing in someone else's code
+
+For a merge from another branch, a port from another app, or a pasted screen. What it does is kept; how it looks is
+ours. This includes a whole redesign (Music): keep its pages, order and features, drawn with our pieces.
+
+1. **List before merging:** what each change adds, changes or removes. The owner picks. A merge never removes a feature,
+   a setting, the phone layout or a translation without the owner saying so.
+2. **Restyle before it lands on our branch:**
+   - its theme, colours and fonts go: `NuvioTheme` only, with no second theme file or "new look" switch;
+   - hold-OK and options menus become `NuvioMenuDialog` and `NuvioMenuRow`, other pop-ups `NuvioDialog`;
+   - tabs and filter chips become `NuvioTab` and `NuvioSubTab`; settings use Nuvio's settings rows;
+   - cards take their size from section 8;
+   - it uses our helper where we have one (`docs/HELPERS.md`), and its copy is deleted.
+3. **Text** goes into string resources, in all the app's languages, with no duplicate names.
+4. **It works everywhere:** remote (section 4), phone by touch upright and sideways, and for Home rows all three layouts.
+5. **Checks:** `scripts/check_hardcoded.py` with the baseline not raised, `scripts/gen_map.py --check`, both flavors
+   build, all unit tests pass, and screenshots of each changed page beside one of ours.
+
+Something that can't follow a rule is the owner's decision: ask, and write the exception down here.

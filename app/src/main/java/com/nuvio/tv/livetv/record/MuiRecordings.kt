@@ -111,7 +111,7 @@ internal fun MuiRecordingsHeader(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The tab you're on shows its name (and count); the others are round icons with the count as a small badge.
+            // Tabs always show their names, with the count after it.
             fun label(base: String, count: Int) = if (count > 0) "$base · $count" else base
             data class RecTab(val text: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val count: Int, val index: Int)
             listOf(
@@ -123,8 +123,7 @@ internal fun MuiRecordingsHeader(
                     t.icon, label(t.text, t.count),
                     selected = tab == t.index,
                     requester = tabReqs[t.index],
-                    showName = tab == t.index,
-                    badge = if (t.count > 0) (if (t.count > 99) "99+" else t.count.toString()) else null,
+                    showName = true,
                     onFocusChange = { if (it && tab != t.index) onTab(t.index) },
                     onClick = { onTab(t.index) },
                 )
@@ -472,7 +471,7 @@ internal fun MuiRecordedTab(
                     }
                 }
             }
-            MuiText(stringResource(R.string.mui_rec_hold_hint), size = 12, color = Mui.Dim, modifier = Modifier.padding(horizontal = 26.dp, vertical = 10.dp))
+            MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.mui_rec_hold_hint, R.string.iptv_calendar_hold_more_touch)), size = 12, color = Mui.Dim, modifier = Modifier.padding(horizontal = 26.dp, vertical = 10.dp))
         }
     }
 }
@@ -616,6 +615,8 @@ internal fun MuiTitleRow(
     state: (@Composable () -> Unit)? = null,
     /** A wide (16:9) picture instead of a poster, for a NuTube video. */
     wide: Boolean = false,
+    /** Phone: a tap shows a title beside the list first, a second opens it; true where nothing is beside it. */
+    alone: Boolean = false,
 ) {
     MuiFocusBox(
         modifier = modifier.fillMaxWidth().onPreviewKeyEvent { e ->
@@ -626,7 +627,7 @@ internal fun MuiTitleRow(
         requester = requester,
         onFocusChange = { if (it) onFocus() },
         onLong = onLong,
-        onClick = onClick,
+        onClick = if (com.nuvio.tv.mobile.MobileMode.phoneDevice && !selected && !alone) onFocus else onClick,
     ) { focused ->
         Row(
             Modifier.fillMaxWidth().height(132.dp).clip(RoundedCornerShape(14.dp))

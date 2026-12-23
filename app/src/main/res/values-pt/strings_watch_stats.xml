@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="watch_stats_title">Estatísticas de visualização</string>
+    <string name="watch_stats_title">Estatísticas</string>
     <string name="watch_stats_entry_detail">Totais assistidos e atividade de exibição por perfil</string>
     <string name="watch_stats_track">Registrar o que você assiste</string>
     <string name="watch_stats_track_detail">Salva contagens de reprodução e tempo de exibição nesta TV para todos os perfis. Desligado por padrão.</string>

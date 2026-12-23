@@ -48,6 +48,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.first
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * The Sports page's right side when nothing is playing in the video window: the highlighted game
@@ -328,7 +329,7 @@ private fun MiniTable(table: Standings, marked: Set<String>, league: League?, mo
                 if (w.title != null) {
                     LiveText(
                         w.title.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black,
-                        modifier = Modifier.padding(start = 6.dp, top = if (wi == 0) 2.dp else 6.dp, bottom = 2.dp)
+                        modifier = Modifier.spokenHeading().padding(start = 6.dp, top = if (wi == 0) 2.dp else 6.dp, bottom = 2.dp)
                     )
                 } else if (wi > 0) {
                     LiveText("···", color = SportsLook.Faint, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.padding(start = 12.dp))

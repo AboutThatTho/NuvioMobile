@@ -6,6 +6,7 @@ package com.nuvio.tv.ui.screens.settings
 import com.nuvio.tv.core.network.NetworkConnectionKind
 import com.nuvio.tv.core.network.NetworkTransport
 import com.nuvio.tv.core.network.networkConnectionKind
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.keepLtr
 
@@ -324,7 +325,7 @@ fun AdvancedSettingsContent(
 
                 streamTestState = "Done"
             } catch (e: java.lang.Exception) {
-                streamErrorMessage = e.localizedMessage ?: unknownError
+                streamErrorMessage = plainError(context, e, unknownError)
                 streamTestState = "Error"
             }
         }
@@ -399,7 +400,7 @@ fun AdvancedSettingsContent(
                 testState = NetworkTestState.Done
 
             } catch (e: Exception) {
-                errorMessage = e.localizedMessage ?: unknownError
+                errorMessage = plainError(context, e, unknownError)
                 testState = NetworkTestState.Error
             }
         }
@@ -685,7 +686,7 @@ fun AdvancedSettingsContent(
                         Text(
                             text = stringResource(R.string.network_powered_by_fast),
                             style = MaterialTheme.typography.labelSmall,
-                            color = NuvioTheme.colors.TextSecondary.copy(alpha = 0.45f)
+                            color = NuvioTheme.colors.TextTertiary
                         )
                     }
                 }

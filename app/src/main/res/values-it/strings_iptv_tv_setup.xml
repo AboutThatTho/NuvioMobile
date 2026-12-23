@@ -72,4 +72,6 @@
         <item quantity="many">"%d cambiate"</item>
         <item quantity="other">"%d cambiate"</item>
     </plurals>
+    <string name="best_match_title">"Scelta migliore"</string>
+    <string name="best_match_sub">"Cerca le sorgenti appena si apre la pagina di un titolo e sceglie la migliore per questa TV, così è pronta quando premi Riproduci. La scelta appare sotto il titolo e come Riproduci la migliore in cima all\'elenco delle sorgenti. Disattivala se un componente aggiuntivo aggiunge o scarica contenuti durante la ricerca."</string>
 </resources>

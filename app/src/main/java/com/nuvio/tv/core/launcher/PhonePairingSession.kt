@@ -117,7 +117,7 @@ internal class PhonePairingSession(
             } else ""
             mutableState.value = result.fold(
                 onSuccess = { verified(checks) },
-                onFailure = { if (it is PairingCodeNeededException) State.NeedsCode else State.Failed(friendlyError(it)) }
+                onFailure = { if (it is PairingCodeNeededException) State.NeedsCode else State.Failed(friendlyError(appContext, it)) }
             )
         }
         return true
@@ -263,7 +263,7 @@ internal class PhonePairingSession(
 }
 
 /** Turns a raw network or ADB error into something a person can act on. */
-internal fun friendlyError(t: Throwable): String {
+internal fun friendlyError(context: Context, t: Throwable): String {
     val raw = t.message ?: t.javaClass.simpleName
     val low = raw.lowercase()
     return when {
@@ -273,6 +273,6 @@ internal fun friendlyError(t: Throwable): String {
             "The TV didn't answer in time. If it asked \"Allow debugging?\", choose Allow, then try again."
         "unreachable" in low || "no route" in low ->
             "The TV couldn't be reached. Check that your phone is on the same Wi-Fi."
-        else -> raw
+        else -> com.nuvio.tv.livetv.ui.plainError(context, t, context.getString(R.string.error_unknown))
     }
 }

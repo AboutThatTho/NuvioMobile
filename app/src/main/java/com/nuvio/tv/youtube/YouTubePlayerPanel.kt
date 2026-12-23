@@ -44,7 +44,9 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -64,8 +66,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.spokenCursor
+import com.nuvio.tv.livetv.ui.spokenTap
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.util.spokenHeading
 
 private enum class PanelMode { HOME, PLAYLISTS, COMMENTS, REPLIES }
 
@@ -192,7 +200,7 @@ fun BoxScope.YouTubePlayerPanel(
             val pageScroll by animateFloatAsState(
                 targetValue = if (started) scrollFraction else 0f,
                 animationSpec = tween(460),
-                label = "youtube-page-scroll"
+                label = "youtube-page-scroll" // theme-check: ok (an animation label, never shown)
             )
             val rootFocus = remember { FocusRequester() }
             val firstItemFocus = remember { FocusRequester() }
@@ -252,9 +260,9 @@ fun BoxScope.YouTubePlayerPanel(
 
             // The heading for this level. The list below it is always there, so it always owns the remote.
             when (mode) {
-                PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain)
-                PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain)
-                PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain)
+                PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
+                PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
+                PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
                 PanelMode.REPLIES -> Text(stringResource(R.string.onetube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
             }
 
@@ -265,6 +273,7 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.REPLIES -> state.repliesLoading && state.replies.isEmpty()
             }
 
+            val panelContext = androidx.compose.ui.platform.LocalContext.current
             val entries: List<PanelEntry> = when (mode) {
                 PanelMode.HOME -> buildList {
                     val chapters = info?.chapters.orEmpty()
@@ -351,8 +360,16 @@ fun BoxScope.YouTubePlayerPanel(
                     startAt = if (mode == PanelMode.COMMENTS) commentsIndex else 0,
                     onSelectedChange = { if (mode == PanelMode.COMMENTS) commentsIndex = it },
                     header = if (mode == PanelMode.COMMENTS) {
-                        { focused -> CommentsSortBar(sort = state.commentsSort, focused = focused) }
+                        { focused ->
+                            CommentsSortBar(sort = state.commentsSort, focused = focused) { next ->
+                                if (next != state.commentsSort) {
+                                    commentsIndex = 0
+                                    viewModel.loadComments(newest = next == 1)
+                                }
+                            }
+                        }
                     } else null,
+                    headerSpoken = stringResource(R.string.onetube_sort_by) + ", " + stringResource(if (state.commentsSort == 1) R.string.onetube_newest else R.string.onetube_top),
                     onHeaderStep = { delta ->
                         val next = (state.commentsSort + delta).coerceIn(0, 1)
                         if (next != state.commentsSort) {
@@ -408,7 +425,7 @@ private fun RecommendationsContent(
                 color = TextMain,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f)
+                modifier = Modifier.spokenHeading().weight(1f)
             )
             Text(stringResource(R.string.onetube_back_return), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
@@ -522,7 +539,7 @@ private fun RecommendationCard(
                 scaleY = scale
             }
             // No ripple or dim: the selection border is the focus indication.
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
             .focusable(interactionSource = interaction)
     ) {
         Box(
@@ -597,7 +614,7 @@ private fun ChannelRecommendationCard(
                 scaleY = scale
             }
             // No ripple or dim: the selection border is the focus indication.
-            .clickable(interactionSource = interaction, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
             .focusable(interactionSource = interaction)
     ) {
         Box(
@@ -616,14 +633,14 @@ private fun ChannelRecommendationCard(
             }
             Text(
                 stringResource(R.string.onetube_channel_tag),
-                color = Color.White,
+                color = OneTubeColors.OnImage,
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(6.dp)
                     .clip(RoundedCornerShape(4.dp))
-                    .background(Color.Black.copy(alpha = 0.75f))
+                    .background(OneTubeColors.Shade.copy(alpha = 0.75f))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             )
         }
@@ -640,7 +657,7 @@ private fun ChannelRecommendationCard(
 /** Room around a row of cards, so the highlighted one can grow without its edges being cut off by the row. */
 private val CARD_ROW_ROOM = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp)
 
-private fun formatChapterTime(timeMs: Long): String {
+internal fun formatChapterTime(timeMs: Long): String {
     val totalSeconds = (timeMs / 1000L).coerceAtLeast(0L)
     val hours = totalSeconds / 3600L
     val minutes = (totalSeconds % 3600L) / 60L
@@ -665,6 +682,8 @@ private fun NavigableList(
     onSelectedChange: (Int) -> Unit = {},
     header: (@Composable (focused: Boolean) -> Unit)? = null,
     onHeaderStep: (Int) -> Unit = {},
+    /** What TalkBack says on the [header]. */
+    headerSpoken: String? = null,
     onNearEnd: () -> Unit = {}
 ) {
     val listState = rememberLazyListState()
@@ -690,11 +709,22 @@ private fun NavigableList(
         val fullyVisible = row != null && row.offset >= 0 && row.offset + row.size <= info.viewportEndOffset
         if (!fullyVisible) listState.animateScrollToItem(selected)
     }
+    // Phone: a finger scrolls the list without moving the highlight, so the next page loads by what's in view.
+    if (rememberIsPhoneDevice()) {
+        val nearEnd by rememberUpdatedState(onNearEnd)
+        LaunchedEffect(listState, entries.size) {
+            snapshotFlow { listState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: 0 }
+                .collect { if (listState.isScrollInProgress && it >= entries.lastIndex - 2) nearEnd() }
+        }
+    }
 
     Column(
         modifier = modifier
             .fillMaxWidth()
             .focusRequester(focus)
+            .spokenCursor(
+                if (onHeader) headerSpoken else entries.getOrNull(selected)?.let { listOfNotNull(it.comment?.comment?.author, it.title, it.detail, it.extraDetail).joinToString(", ") }
+            )
             .focusable()
             .onPreviewKeyEvent { e ->
                 // OK presses the row when it's let go; holding it (long press) does the row's other action, if
@@ -754,12 +784,15 @@ private fun NavigableList(
         ) {
             itemsIndexed(entries) { index, entry ->
                 val isSelected = index == selected && !onHeader
+                // Phone: tap a row, or press and hold it (likes a comment)
+                val touch = Modifier.mobileTap(onClick = { selected = index; entry.onClick() }, onLongPress = { entry.onLongClick?.invoke() })
+                    .spokenTap(Role.Button, onHold = entry.onLongClick) { selected = index; entry.onClick() }
                 if (entry.comment != null) {
-                    CommentItemRow(entry.comment, isSelected)
+                    CommentItemRow(entry.comment, isSelected, touch)
                     return@itemsIndexed
                 }
                 Row(
-                    Modifier
+                    touch
                         .fillMaxWidth()
                         .clip(RowShape)
                         .background(if (isSelected) RowFocusedBg else RowBg)
@@ -781,7 +814,7 @@ private fun NavigableList(
                         )
                     }
                     Column(
-                        Modifier
+                        modifier
                             .weight(1f)
                             .padding(horizontal = if (entry.thumbnail.isNullOrBlank()) 6.dp else 0.dp, vertical = 3.dp)
                     ) {

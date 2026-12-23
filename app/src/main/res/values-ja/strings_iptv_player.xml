@@ -16,7 +16,7 @@
     <string name="iptv_player_backups">バックアップ</string>
     <string name="iptv_player_watching">視聴中</string>
     <string name="iptv_player_stops_playback_after">再生を停止するまでの時間</string>
-    <string name="iptv_player_tv_guide">\"番組表\"</string>
+    <string name="iptv_player_tv_guide">"番組表"</string>
     <string name="iptv_player_no_channels_here_yet">まだチャンネルがありません</string>
     <string name="iptv_player_watching_caps">視聴中</string>
     <string name="iptv_player_clear">クリア</string>
@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell_on">ベルがオン</string>
     <string name="iptv_player_a11y_now">%1$s、%2$s</string>
     <string name="iptv_player_a11y_back">"戻る"</string>
+    <string name="iptv_player_live">"LIVE"</string>
+    <string name="iptv_player_notice_torrent_only">"この作品はピアツーピアのトレントしかなく、リストチャンネルではまだ再生できません"</string>
+    <string name="iptv_player_a11y_back_30">"30秒戻る"</string>
+    <string name="iptv_player_a11y_forward_30">"30秒進む"</string>
+    <string name="iptv_player_a11y_pin">"固定する"</string>
+    <string name="iptv_player_a11y_settings">"プレーヤー設定"</string>
 </resources>

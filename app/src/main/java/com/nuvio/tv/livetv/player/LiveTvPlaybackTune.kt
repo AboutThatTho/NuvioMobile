@@ -35,7 +35,7 @@ internal fun LiveTvPlaybackController.playListChannel(channel: LiveChannel) {
             throw cancel
         } catch (error: Exception) {
             com.nuvio.tv.livetv.record.LiveTvNotice.show(
-                context.getString(com.nuvio.tv.R.string.live_tv_list_unavailable_reason, com.nuvio.tv.livetv.lists.ListChannels.lastFailure.orEmpty())
+                text(R.string.live_tv_list_unavailable_reason, com.nuvio.tv.core.util.KnownText.of(context, com.nuvio.tv.livetv.lists.ListChannels.lastFailure.orEmpty()))
             )
             return@launch
         }
@@ -384,7 +384,8 @@ fun LiveTvPlaybackController.seekArchiveTo(programStartMs: Long, offsetMs: Long)
     p.seekTo(target)
     return true
 }
-/** Plain words for playback errors, with the provider's HTTP status when there is one. */
+/** Plain words for playback errors, with the provider's HTTP status when there is one. English, for the
+ *  Start-Up Report too; the screen translates them by their words (KnownText), so change both together. */
 internal fun LiveTvPlaybackController.describe(error: PlaybackException): String {
     var cause: Throwable? = error
     while (cause != null) {

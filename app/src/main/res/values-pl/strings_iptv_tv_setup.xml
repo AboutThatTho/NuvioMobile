@@ -74,4 +74,6 @@
         <item quantity="many">"%d zmienionych"</item>
         <item quantity="other">"%d zmienione"</item>
     </plurals>
+    <string name="best_match_title">"Najlepszy wybór"</string>
+    <string name="best_match_sub">"Szuka źródeł od razu po otwarciu strony tytułu i wybiera najlepsze dla tego telewizora, by było gotowe, gdy naciśniesz Odtwórz. Wybór widać pod tytułem i jako Odtwórz najlepsze na górze listy źródeł. Wyłącz, jeśli dodatek przy wyszukiwaniu dodaje lub pobiera treści."</string>
 </resources>

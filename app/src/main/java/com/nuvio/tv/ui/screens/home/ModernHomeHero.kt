@@ -676,7 +676,7 @@ private fun HeroTitleContent(
                 contentDescription = preview.title,
                 onError = { logoLoadFailed = true },
                 modifier = Modifier
-                    .height(com.nuvio.tv.mobile.mobileDp(100.dp, 130.dp)) // Bigger logo on a phone
+                    .height(com.nuvio.tv.mobile.mobileHeroLogoHeight(100.dp)) // Its own size on a phone
                     .widthIn(min = 100.dp, max = com.nuvio.tv.mobile.mobileDp(220.dp, 300.dp))
                     .fillMaxWidth(),
                 contentScale = ContentScale.Fit,

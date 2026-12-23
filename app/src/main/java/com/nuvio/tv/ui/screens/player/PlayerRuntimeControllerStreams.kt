@@ -9,6 +9,7 @@ import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.scraperIdFromPluginBingeGroup
 import com.nuvio.tv.domain.model.StreamDebridCacheState
 import com.nuvio.tv.domain.model.Video
+import com.nuvio.tv.livetv.ui.plainError
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.firstOrNull
@@ -284,10 +285,10 @@ private fun PlayerRuntimeController.openExternalStreamInBrowser(
         _uiState.update {
             if (fromEpisodePanel) {
                 it.finishEpisodeAutoPlaySearch(showStreamPicker = true).copy(
-                    episodeStreamsError = error.message ?: context.getString(com.nuvio.tv.R.string.player_stream_error_open_external_link_failed)
+                    episodeStreamsError = plainError(context, error, context.getString(com.nuvio.tv.R.string.player_stream_error_open_external_link_failed))
                 )
             } else {
-                it.copy(sourceStreamsError = error.message ?: context.getString(com.nuvio.tv.R.string.player_stream_error_open_external_link_failed))
+                it.copy(sourceStreamsError = plainError(context, error, context.getString(com.nuvio.tv.R.string.player_stream_error_open_external_link_failed)))
             }
         }
     }
@@ -517,7 +518,7 @@ internal fun PlayerRuntimeController.switchToSourceStream(
                     playbackIdentity = stream.getEffectiveInfoHash() ?: playbackUrl
                 )
             } catch (e: Exception) {
-                _uiState.update { it.copy(error = e.message ?: context.getString(com.nuvio.tv.R.string.player_error_play_stream_failed)) }
+                _uiState.update { it.copy(error = plainError(context, e, context.getString(com.nuvio.tv.R.string.player_error_play_stream_failed))) }
             }
         }
     } ?: run {

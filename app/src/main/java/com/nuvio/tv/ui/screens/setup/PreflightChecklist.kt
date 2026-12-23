@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
@@ -55,7 +55,6 @@ import androidx.tv.material3.Button
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.OutlinedButton
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.launcher.DebuggingStatus
@@ -153,7 +152,7 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
     LaunchedEffect(at == READY, rowOff, at) { if (at < READY) focus.requestFocusAfterFrames() }
 
     NuvioDialog(onDismiss = onClose, title = stringResource(R.string.preflight_title), width = 560.dp) {
-        AnimatedContent(targetState = at == READY, transitionSpec = { fadeIn(tween(300)) togetherWith fadeOut(tween(150)) }) { ready ->
+        AnimatedContent(targetState = at == READY, transitionSpec = { (fadeIn(tween(300)) togetherWith fadeOut(tween(150))).using(SizeTransform(clip = false)) }) { ready ->
             if (ready) {
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                     DrawnCheck(84.dp)
@@ -172,7 +171,7 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
                     )
                 }
             } else {
-                Column(Modifier.fillMaxWidth().animateContentSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
+                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
                     PreflightRow(
                         mark(CHECK_DEV), stringResource(R.string.preflight_item_dev),
                         body = stringResource(R.string.preflight_dev_body, place, buildItem),
@@ -194,7 +193,8 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
                             onOpen = { openDeveloperOptions(context, family) }
                         )
                     }
-                    OutlinedButton(onClick = onClose, modifier = Modifier.fillMaxWidth().then(if (rowOff) Modifier else Modifier.focusRequester(focus))) {
+                    // Its own width and nothing clipping it: a focused button lifts past its edges.
+                    Button(onClick = onClose, modifier = Modifier.align(Alignment.End).then(if (rowOff) Modifier else Modifier.focusRequester(focus))) {
                         Text(stringResource(R.string.self_setup_close))
                     }
                 }

@@ -9,7 +9,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
@@ -19,9 +18,9 @@ fun YouTubeLiveBadge(modifier: Modifier = Modifier) {
     Box(
         modifier = modifier
             .padding(20.dp)
-            .background(Color(0xFFE50914), RoundedCornerShape(4.dp))
+            .background(OneTubeColors.Red, RoundedCornerShape(4.dp))
             .padding(horizontal = 8.dp, vertical = 3.dp)
     ) {
-        Text(stringResource(R.string.onetube_live_badge), color = Color.White, style = androidx.tv.material3.MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
+        Text(stringResource(R.string.onetube_live_badge), color = OneTubeColors.OnImage, style = androidx.tv.material3.MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold)
     }
 }

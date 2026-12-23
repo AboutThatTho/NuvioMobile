@@ -49,13 +49,16 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.ui.LIVE_RED
 import com.nuvio.tv.livetv.ui.LiveTag
 import com.nuvio.tv.livetv.ui.LiveText
+import com.nuvio.tv.livetv.ui.spokenName
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenChosen
 import kotlinx.coroutines.delay
 import java.time.LocalDate
 import java.time.YearMonth
@@ -136,12 +139,12 @@ internal fun MonthView(
         Column(Modifier.weight(1f).fillMaxHeight()) {
             // ‹ December 2026 ›                                  Today
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                Pill("‹", false) { showMonth(shown.minusMonths(1), null) }
+                Pill("‹", false, Modifier.spokenName(stringResource(R.string.calendar_previous_month))) { showMonth(shown.minusMonths(1), null) }
                 LiveText(
                     shown.format(DateTimeFormatter.ofPattern("MMMM yyyy", locale)), size = CalendarType.Title, weight = FontWeight.SemiBold,
                     align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.widthIn(min = 180.dp).padding(horizontal = 8.dp)
                 )
-                Pill("›", false) { showMonth(shown.plusMonths(1), null) }
+                Pill("›", false, Modifier.spokenName(stringResource(R.string.calendar_next_month))) { showMonth(shown.plusMonths(1), null) }
                 Spacer(Modifier.weight(1f))
                 Pill(stringResource(R.string.iptv_calendar_ui_today), false) { showMonth(YearMonth.now(), today) }
             }
@@ -263,7 +266,8 @@ private fun DayCell(
                 shape
             )
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() }
-            .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .spokenChosen(selected)
+            .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(5.dp)
     ) {
         Box(Modifier.fillMaxSize().graphicsLayer { alpha = if (inMonth) 1f else 0.4f }) {
@@ -286,15 +290,17 @@ private fun DayCell(
                 if (recording) Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).background(LIVE_RED))
                 if (reminder) Box(Modifier.size(6.dp).clip(RoundedCornerShape(50)).border(1.5.dp, CalendarLook.Reminder, RoundedCornerShape(50)))
             }
-            if (entries.isNotEmpty()) ArtStack(entries, Modifier.align(Alignment.BottomStart))
+            // A sideways phone's cells are as short as the pictures: one, beside the number instead of over it.
+            val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+            if (entries.isNotEmpty()) ArtStack(entries, if (phone) Modifier.align(Alignment.CenterStart).padding(start = 23.dp) else Modifier.align(Alignment.BottomStart), if (phone) 1 else 3)
         }
     }
 }
 
-/** Up to three small pictures of a day's releases stacked side by side (a game: its two colours), then "+2". */
+/** Up to three ([most]) small pictures of a day's releases stacked side by side (a game: its two colours), then "+2". */
 @Composable
-private fun ArtStack(entries: List<CalendarEntry>, modifier: Modifier = Modifier) {
-    val shown = entries.take(3)
+private fun ArtStack(entries: List<CalendarEntry>, modifier: Modifier = Modifier, most: Int = 3) {
+    val shown = entries.take(most)
     val more = entries.size - shown.size
     val shape = RoundedCornerShape(3.dp)
     val outline = NuvioTheme.colors.Background
@@ -318,7 +324,7 @@ private fun ArtStack(entries: List<CalendarEntry>, modifier: Modifier = Modifier
                 }
             }
         }
-        if (more > 0) LiveText("+$more", size = CalendarType.Tiny, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(start = 3.dp))
+        if (more > 0 && most > 1) LiveText("+$more", size = CalendarType.Tiny, color = NuvioTheme.colors.TextSecondary, modifier = Modifier.padding(start = 3.dp))
     }
 }
 
@@ -416,7 +422,7 @@ private fun PanelRow(
             .background(if (focused) theme.FocusBackground else Color.Transparent)
             .focusRing(focused, shape)
             .onFocusChanged { focused = it.isFocused }
-            .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
+            .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
             .padding(6.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)

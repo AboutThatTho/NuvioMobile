@@ -12,6 +12,7 @@ import android.os.Looper
 import com.nuvio.tv.R
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.ui.plainError
 import fi.iki.elonen.NanoHTTPD
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -87,7 +88,7 @@ class MusicNavidromeSetupStore internal constructor(private val library: MusicRu
             runCatching { candidate.stop() }
             server = null
             _state.value = NavidromeSetupState(
-                error = it.message ?: app.withAppLocale().getString(R.string.music_phone_setup_failed)
+                error = plainError(app, it, app.withAppLocale().getString(R.string.music_phone_setup_failed))
             )
             _state.value
         }
@@ -159,12 +160,13 @@ private class NavidromeSetupServer(
                 json(JSONObject().put("ok", true).put("status", "connected"))
             },
             onFailure = { error ->
-                MusicNavidromeSetup.onPageError(error.message ?: "Couldn't connect.")
+                val why = plainError(context, error, context.withAppLocale().getString(R.string.music_navidrome_connect_failed))
+                MusicNavidromeSetup.onPageError(why)
                 json(
                     JSONObject()
                         .put("ok", false)
                         .put("status", "error")
-                        .put("message", error.message ?: "Couldn't connect.")
+                        .put("message", why)
                 )
             }
         )

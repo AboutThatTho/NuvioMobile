@@ -199,10 +199,14 @@
     <string name="iptv_od_not_connected">Не е свързано · включете %1$s</string>
     <string name="iptv_on_demand_choose_version">Изберете версия</string>
     <string name="iptv_on_demand_choose_version_hint">Доставчикът ви има това заглавие повече от веднъж.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Сериали</string>
     <string name="iptv_on_demand_kind_movie">Филм</string>
     <string name="iptv_od_dl_folder_failed">Папката за изтегляния не можа да се отвори.</string>
+    <string name="iptv_od_download_badge">"ИЗТ"</string>
+    <string name="iptv_od_adding_genres">"Добавяне на жанрове… остават %1$s"</string>
+    <string name="iptv_od_find_in">Намери в On Demand</string>
+    <string name="iptv_od_find_none">Нищо не е намерено. Опитайте с по-кратко име или с името, което използва доставчикът ви.</string>
     <string name="iptv_ondemand_adding_genres">Добавям жанрове… остават %1$,d</string>
     <string name="iptv_ondemand_other_category">Други</string>
     <string name="iptv_ondemand_http_error">HTTP %1$d</string>
@@ -214,4 +218,7 @@
     <string name="iptv_od_header">On Demand</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">Папката за изтегляния не можа да се отвори.</string>
+    <string name="iptv_od_err_link">Източникът върна HTTP %1$d. Изберете източника отново, за да получите нов линк.</string>
+    <string name="iptv_od_err_transfer">Връзката беше прекъсната. Опитайте изтеглянето пак или изберете друг източник.</string>
+    <string name="iptv_od_err_write">Изтеглянето не може да се запази. Проверете свободното място и свържете отново диска или мрежовата папка.</string>
 </resources>

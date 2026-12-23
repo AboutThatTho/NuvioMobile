@@ -187,13 +187,13 @@ object CrashCatcher {
     }
 
     private fun saveSlowStart(app: Context, snapshot: String) {
-        val description = "The UI answered at least ${MovieStartupTrace.SLOW_STARTUP_MS / 1000}s into player startup with no first picture reported. " +
+        val description = "The UI answered at least ${MovieStartupTrace.SLOW_STARTUP_MS / 1000}s into player startup with no first picture reported. " + // theme-check: ok (a crash report)
             "This sample is separate from any saved crash."
         saveStartupIncident(app, SLOW_START_FILE, SLOW_START_HEADING, "$description\n$snapshot")
     }
 
     private fun saveStartupIncident(app: Context, name: String, heading: String, snapshot: String) {
-        val text = "$heading (observed: ${reportTime(System.currentTimeMillis())})\n" +
+        val text = "$heading (observed: ${reportTime(System.currentTimeMillis())})\n" + // theme-check: ok (a crash report)
             "Nuvio TV Launcher ${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · kit ${com.nuvio.tv.livetv.model.LiveTvLoadReport.KIT_STAMP}\n" +
             "Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT}) · ${Build.MANUFACTURER} ${Build.MODEL}\n$snapshot"
         synchronized(startupFileLock) {

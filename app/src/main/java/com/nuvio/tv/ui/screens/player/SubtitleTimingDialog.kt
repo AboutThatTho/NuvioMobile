@@ -52,6 +52,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlin.math.abs
 
@@ -163,7 +164,8 @@ private fun SyncPromptPanel(
         Text(
             text = stringResource(R.string.subtitle_timing_press_sync),
             style = MaterialTheme.typography.headlineSmall,
-            color = Color.White
+            color = Color.White,
+            modifier = Modifier.spokenHeading()
         )
 
         Card(

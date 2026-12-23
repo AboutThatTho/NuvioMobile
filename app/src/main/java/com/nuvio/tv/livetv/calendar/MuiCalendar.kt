@@ -64,6 +64,9 @@ import coil3.compose.AsyncImage
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiFocusBox
+import com.nuvio.tv.livetv.mui.MuiGlowRoom
+import com.nuvio.tv.livetv.mui.MuiSubTab
+import com.nuvio.tv.livetv.mui.muiTabStrip
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
@@ -128,27 +131,28 @@ internal fun MuiCalendarChrome(
 ) {
     Column(Modifier.fillMaxSize().muiScreenBackground().muiPageFrame()) {
         Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
-            if (viewsShown) {
-                // The view you're on shows its name; the others are round icons until highlighted.
-                listOf(
-                    Triple("LIST", stringResource(R.string.calendar_view_agenda), Icons.Filled.ViewAgenda),
-                    Triple("WEEK", stringResource(R.string.iptv_calendar_view_week), Icons.Filled.ViewWeek),
-                    Triple("MONTH", stringResource(R.string.calendar_view_month), Icons.Filled.CalendarViewMonth),
-                ).forEach { (v, text, icon) ->
-                    MuiTopRound(
-                        icon, text, selected = view == v, showName = view == v,
-                        requester = if (view == v) viewFocus else null,
-                        onClick = { onView(v) },
-                    )
+            Row(Modifier.weight(1f).muiTabStrip(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+                if (viewsShown) {
+                    // Tabs always show their names.
+                    listOf(
+                        Triple("LIST", stringResource(R.string.calendar_view_agenda), Icons.Filled.ViewAgenda),
+                        Triple("WEEK", stringResource(R.string.iptv_calendar_view_week), Icons.Filled.ViewWeek),
+                        Triple("MONTH", stringResource(R.string.calendar_view_month), Icons.Filled.CalendarViewMonth),
+                    ).forEach { (v, text, icon) ->
+                        MuiTopRound(
+                            icon, text, selected = view == v, showName = true,
+                            requester = if (view == v) viewFocus else null,
+                            onClick = { onView(v) },
+                        )
+                    }
+                }
+                // The filters show their names too.
+                filters.forEach { f ->
+                    val icon = f.icon
+                    if (icon != null) MuiTopRound(icon, f.label, selected = f.selected, showName = true, onClick = f.onClick)
+                    else MuiPill(f.label, selected = f.selected, height = MuiTopBarHeight, onClick = f.onClick)
                 }
             }
-            // A filter that is on keeps its name; filters that are off are round icons.
-            filters.forEach { f ->
-                val icon = f.icon
-                if (icon != null) MuiTopRound(icon, f.label, selected = f.selected, showName = f.selected, onClick = f.onClick)
-                else MuiPill(f.label, selected = f.selected, height = MuiTopBarHeight, onClick = f.onClick)
-            }
-            Spacer(Modifier.weight(1f))
             // A plain round ⚙ beside the clock, like the other round buttons; its name shows while highlighted.
             MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_cal_settings), onClick = onSettings)
             MuiBarClock(clock, Modifier.padding(start = MuiTopBarClockGap - MuiTopBarGap))
@@ -162,9 +166,9 @@ internal fun MuiCalendarChrome(
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             tabs.forEach { t ->
-                MuiPill(
-                    text = t.label, selected = t.selected, height = 32.dp, requester = t.requester,
-                    off = Mui.Raised, onClick = t.onClick,
+                MuiSubTab(
+                    text = t.label, selected = t.selected, requester = t.requester,
+                    onClick = t.onClick,
                 )
             }
             Spacer(Modifier.weight(1f))
@@ -459,20 +463,21 @@ private fun MuiCalCard(
 ) {
     val shape = RoundedCornerShape(12.dp)
     MuiFocusBox(
-        modifier, shape = shape, scale = 1f, glow = true,
+        modifier, shape = shape, scale = 1f, card = true,
         onFocusChange = { if (it) onFocused() }, onClick = onOpen, onLong = onLong,
     ) { focused ->
         Column(
-            Modifier.fillMaxWidth().clip(shape).background(if (focused) Mui.Focus else Mui.Card).padding(5.dp),
+            Modifier.fillMaxWidth().clip(shape).background(if (focused) Mui.Focus else Mui.Card),
             verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
-            Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(9.dp))) {
+            // The picture is the card's full width, as on the other pages' cards.
+            Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(shape)) {
                 MuiCalArt(e, Modifier.fillMaxSize(), logoWidth)
                 if (pill != null) MuiArtPill(pill, Modifier.align(Alignment.TopStart).padding(6.dp), on = pillOn)
                 MuiArtMarks(e, st, now, Modifier.align(Alignment.TopEnd).padding(6.dp))
                 MuiChannelChip(e, Modifier.align(Alignment.BottomEnd).padding(6.dp))
             }
-            Column(Modifier.padding(horizontal = 3.dp).padding(bottom = 2.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Column(Modifier.padding(horizontal = 8.dp).padding(bottom = 7.dp), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 MuiText(muiCardTitle(e), size = titleSize, strong = true, marquee = focused)
                 val line = if (st.recording || st.series) stringResource(R.string.iptv_gear_recording) else muiCardLine(e)
                 if (line != null) MuiText(line, size = titleSize - 2, color = if (st.recording || st.series) Mui.Live else Mui.Dim, marquee = focused)
@@ -609,7 +614,9 @@ internal fun MuiAgenda(
                 MuiCalRail(earlier, all.filter { it.day.isBefore(today.minusDays(6)) }),
             )
         } else {
-            val all = entries.distinctBy { it.key }.sortedBy { whenOf(it) }
+            // A game that is over is under Recently aired only, never "Up next".
+            val over = recent.filter { it.kind == CalendarKind.GAME && !it.live }.mapTo(HashSet()) { it.key }
+            val all = entries.distinctBy { it.key }.filter { it.key !in over }.sortedBy { whenOf(it) }
             listOf(
                 MuiCalRail(comingUp, all.filter { !it.day.isAfter(today.plusDays(6)) }),
                 MuiCalRail(later, all.filter { it.day.isAfter(today.plusDays(6)) }),
@@ -652,7 +659,7 @@ internal fun MuiAgenda(
                 item(key = "rail|" + rail.label) {
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                         MuiText(rail.label, size = 16, strong = true, modifier = Modifier.padding(start = 2.dp))
-                        MuiRowScroll(0.dp) {
+                        MuiRowScroll(MuiGlowRoom) {
                             LazyRow(
                                 Modifier.fillMaxWidth().muiGlowRoom().keepFocusIn(right = true),
                                 state = rowStates[r],
@@ -666,7 +673,7 @@ internal fun MuiAgenda(
                                         pill = listOfNotNull(muiDayShort(context, e.day, today), muiAirTime(e, use24h)).joinToString(" · ").uppercase(),
                                         pillOn = !newestFirst && r == 0 && i == 0,
                                         now = now,
-                                        modifier = (if (home) Modifier.focusRequester(firstFocus).homeMark() else Modifier).cardFocus(e.key).width(226.dp),
+                                        modifier = (if (home) Modifier.focusRequester(firstFocus).homeMark() else Modifier).cardFocus(e.key).width(com.nuvio.tv.livetv.mui.CARD_W),
                                         logoWidth = 140.dp, titleSize = 14,
                                         onFocused = { shownKey = e.key },
                                         onOpen = { onOpen(e) }, onLong = { onOptions(e) },

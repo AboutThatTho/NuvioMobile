@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.core.network.NetworkResult
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
+import com.nuvio.tv.core.util.plainMessage
 import com.nuvio.tv.data.local.PlayerSettings
 import com.nuvio.tv.data.local.StreamAutoPlayMode
 import com.nuvio.tv.domain.model.AddonStreams
@@ -128,7 +129,7 @@ internal fun PlayerRuntimeController.loadEpisodesIfNeeded() {
             }
 
             is NetworkResult.Error -> {
-                _uiState.update { it.copy(isLoadingEpisodes = false, episodesError = result.message) }
+                _uiState.update { it.copy(isLoadingEpisodes = false, episodesError = plainMessage(context, result.message)) }
             }
 
             NetworkResult.Loading -> {
@@ -310,7 +311,7 @@ internal fun PlayerRuntimeController.loadStreamsForEpisode(
                     _uiState.update {
                         it.copy(
                             isLoadingEpisodeStreams = false,
-                            episodeStreamsError = result.message
+                            episodeStreamsError = plainMessage(context, result.message)
                         )
                     }
                 }

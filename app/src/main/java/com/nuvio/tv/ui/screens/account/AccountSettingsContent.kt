@@ -56,6 +56,8 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.AuthState
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import kotlinx.coroutines.launch
@@ -230,6 +232,7 @@ private fun ProfileSyncRow(profile: ProfileSyncStats) {
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused }
             .focusable()
+            .semantics(mergeDescendants = true) {}
             .background(
                 color = if (isFocused) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundElevated,
                 shape = rowShape
@@ -253,7 +256,8 @@ private fun ProfileSyncRow(profile: ProfileSyncStats) {
                 text = profile.profileName.firstGraphemeOrNull()?.uppercase() ?: "?",
                 color = Color.White,
                 fontSize = 11.sp,
-                fontWeight = FontWeight.Bold
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.clearAndSetSemantics {}
             )
         }
 

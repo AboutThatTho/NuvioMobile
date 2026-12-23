@@ -121,11 +121,8 @@
     <string name="iptv_calendar_on_now">Nu op tv</string>
     <string name="iptv_calendar_watched_badge">✓ GEKEKEN</string>
     <string name="iptv_calendar_out_at_home">Thuis te bekijken</string>
-    <string name="iptv_calendar_streaming">streaming</string>
-    <string name="iptv_calendar_minutes">%1$d min</string>
     <string name="iptv_calendar_episodes_count">%1$d afleveringen</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d afleveringen (heel seizoen)</string>
-    <string name="iptv_calendar_vs">vs</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Deze week</string>
     <string name="iptv_calendar_next_week">Volgende week</string>
@@ -421,9 +418,7 @@
     <string name="iptv_calendar_now">nu</string>
     <string name="iptv_calendar_today_at">vandaag %1$s</string>
     <string name="iptv_calendar_tomorrow_at">morgen %1$s</string>
-    <string name="iptv_calendar_badge_rec">● OPN</string>
     <string name="iptv_calendar_badge_series_dot">● SERIE</string>
-    <string name="iptv_calendar_badge_reminder">⏰ HERINNERING</string>
     <string name="iptv_calendar_picker_record_title">OPNEMEN · KIES DE ZENDER</string>
     <string name="iptv_calendar_picker_watch_title">KIJKEN · KIES DE ZENDER</string>
     <string name="iptv_calendar_not_found_in_guide">niet gevonden in je gids</string>
@@ -451,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s gebruikt weer de zenders uit je gids</string>
     <string name="iptv_calendar_saved_channels_note">Zenders waarvan je de Agenda hebt gezegd ze te gebruiken, voor een netwerk of voor één programma. OK vergeet er een: de Agenda kiest zelf weer de zender.</string>
     <string name="iptv_calendar_label_network">%1$s (netwerk)</string>
-    <string name="iptv_calendar_ok_forget">OK: vergeten</string>
     <string name="iptv_sports_remind_when_starts">Wanneer het begint</string>
     <string name="iptv_sports_remind_minutes_before">%1$d minuten vóór</string>
     <string name="iptv_sports_channel_check_off_hint">Geen automatische controle.</string>
@@ -617,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Alle panelen</string>
     <string name="iptv_multiview_full_screen">Volledig scherm</string>
     <string name="iptv_multiview_exit">Afsluiten</string>
-    <string name="iptv_multiview_paused">Gepauzeerd</string>
-    <string name="iptv_multiview_sound_pane">Geluid: P%1$d</string>
     <string name="iptv_multiview_playback_paused">Afspelen gepauzeerd. Selecteer een paneel om het geluid opnieuw te proberen.</string>
     <string name="iptv_multiview_hint_back_all_panes">Terug: alle panelen</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Houd OK ingedrukt: volledig scherm</string>
@@ -816,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$s-stand</string>
     <string name="iptv_sports_league_table">%1$s-tabel</string>
     <string name="iptv_multiview_other_streams">Andere streams</string>
-    <string name="iptv_multiview_hint_search">OK: afspelen in P%1$d · Terug: zoekopdracht sluiten</string>
     <string name="iptv_multiview_hint_choose">OK: kiezen · Terug: wedstrijden</string>
-    <string name="iptv_multiview_hint_stream">OK: speel deze stream af in P%1$d · Terug: wedstrijden</string>
     <string name="iptv_multiview_hint_games">OK: afspelen in P%1$d · Houd OK ingedrukt: meer opties · Terug: sluiten</string>
-    <string name="iptv_multiview_hint_channels">OK: openen of afspelen in P%1$d · Links: inklappen · Terug: sluiten</string>
     <string name="iptv_multiview_view_sports_hub">Bekijken in de Sporthub</string>
     <string name="iptv_multiview_view_sports_hub_hint">Open de pagina van de wedstrijd; Terug brengt je hier terug</string>
     <string name="iptv_multiview_no_streams_available">Geen streams beschikbaar voor deze wedstrijd.</string>
@@ -828,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Geen livewedstrijden beschikbaar</string>
     <string name="iptv_multiview_no_live_games_hint">Je sportwedstrijden verschijnen hier als ze live zijn of bijna beginnen.</string>
     <string name="iptv_multiview_no_channels">Geen beschikbare zenders. Voeg een afspeellijst toe in de Live TV-instellingen.</string>
-    <string name="iptv_multiview_pane_short">P%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 scherm</string>
     <string name="iptv_multiview_layout_two_screens">2 schermen</string>
     <string name="iptv_multiview_layout_three_screens">3 schermen</string>
@@ -992,10 +980,6 @@
     <string name="iptv_player_err_http_other">Provider antwoordde HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">De provider stuurt deze zender op dit moment niet goed door</string>
     <string name="iptv_player_err_no_connection">De provider is op dit moment niet bereikbaar</string>
-    <string name="iptv_player_err_no_stream">De provider heeft de stream van deze zender op dit moment niet</string>
-    <string name="iptv_player_err_protected">Deze zender is beveiligd en kon niet worden ontgrendeld</string>
-    <string name="iptv_player_err_cant_play">Deze tv kon het beeld of geluid van deze zender niet afspelen</string>
-    <string name="iptv_player_err_not_playing">Deze zender speelt op dit moment niet</string>
     <string name="iptv_player_captions_none_found">Niets gevonden in deze stream</string>
     <string name="iptv_player_captions_checking">Controleren…</string>
     <string name="iptv_player_captions_none">Geen</string>
@@ -1003,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Audio</string>
     <string name="iptv_player_track_number">Spoor %1$d</string>
     <string name="iptv_multiview_press_ok">Druk op OK</string>
-    <string name="iptv_multiview_stream_unavailable">Stream niet beschikbaar</string>
     <string name="iptv_multiview_add_channel">Zender toevoegen</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK om dit paneel te vervangen of opnieuw te proberen</string>
     <string name="iptv_crash_title_freeze_recovered">Vastloper bij het opstarten van de film hersteld</string>
@@ -1043,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Live TV-opties (opnemen, herinneren, zender…)</string>
     <string name="iptv_calendar_series_premiere">Seriepremière</string>
     <string name="iptv_calendar_season_premieres">Seizoen %1$s gaat in première</string>
-    <string name="iptv_calendar_next_episode_finale">Volgende aflevering (finale)</string>
-    <string name="iptv_calendar_next_episode">Volgende aflevering</string>
     <string name="iptv_rec_channel_description">Getoond tijdens het opnemen van Live TV</string>
     <string name="iptv_rec_notification_recording">Live TV opnemen</string>
     <string name="iptv_rec_show_already_on">Dat programma is al geweest</string>
@@ -1141,7 +1122,6 @@
     <string name="iptv_rec_markers_copy_to_failed">De reclamemarkeringen konden niet naar de netwerkmap worden gekopieerd</string>
     <string name="iptv_rec_markers_copy_from_failed">De reclamemarkeringen konden niet uit de netwerkmap worden gekopieerd</string>
     <string name="iptv_calendar_today_failed">De programma\'s van vandaag konden niet worden opgehaald. Controleer je verbinding.</string>
-    <string name="iptv_calendar_channel_gone">een zender die niet meer in je afspeellijst staat</string>
     <string name="iptv_calendar_using_channel_for">%1$s gebruiken voor %2$s (door jou ingesteld)</string>
     <string name="iptv_calendar_always_using_channel_for">Altijd %1$s gebruiken voor %2$s</string>
     <string name="iptv_calendar_channel_no_longer">Die zender staat niet meer in je afspeellijst</string>
@@ -1159,16 +1139,10 @@
     <string name="iptv_calendar_movie_aired">Deze film is al uitgezonden</string>
     <string name="iptv_calendar_on_calendar">%1$s staat op je Agenda (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s van je Agenda gehaald</string>
-    <string name="iptv_calendar_score_final">Finale</string>
     <string name="iptv_calendar_score_final_with">Finale · %1$s</string>
-    <string name="iptv_calendar_score_live">Live</string>
     <string name="iptv_calendar_score_live_with">Live · %1$s</string>
-    <string name="iptv_calendar_day_of">Dag %1$d van %2$d</string>
     <string name="iptv_calendar_at_home_date">Thuis %1$s</string>
     <string name="iptv_calendar_not_out_yet">Nog niet thuis te bekijken</string>
-    <string name="iptv_calendar_status_ended">Afgelopen</string>
-    <string name="iptv_calendar_status_waiting">Wachten op nieuws over een nieuw seizoen</string>
-    <string name="iptv_calendar_status_running">Nog geen nieuwe afleveringen aangekondigd</string>
     <string name="iptv_calendar_status_in_development">In ontwikkeling</string>
     <string name="iptv_multiview_stream_lost">De verbinding met deze stream is verbroken. Probeer het opnieuw of kies een andere zender.</string>
     <string name="iptv_multiview_provider_refused">De provider heeft deze stream geweigerd. Controleer het account of probeer een andere zender.</string>
@@ -1459,9 +1433,6 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d u</string>
     <string name="iptv_sports_age_days">%1$d dagen</string>
-    <string name="iptv_multiview_queue_full">Multiview heeft al %1$d zenders. Open Multiview om ze te wijzigen.</string>
-    <string name="iptv_multiview_queue_already">Al in Multiview (%1$d van %2$d).</string>
-    <string name="iptv_multiview_queue_added">Toegevoegd aan Multiview (%1$d van %2$d). Open Multiview vanuit de bovenste rij van de gids.</string>
     <string name="iptv_multiview_couldnt_start">Deze tv kon deze stream niet starten. Probeer een andere zender.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Zender</string>

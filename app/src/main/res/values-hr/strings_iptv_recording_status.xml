@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">Snimke</string>
     <string name="iptv_rec_notif_channel_desc">Prikazuje se dok Live TV snima</string>
     <string name="iptv_rec_notif_recording">Snimanje Live TV-a</string>
+    <string name="iptv_rec_hevc_conversion_failed">pretvorba nije uspjela</string>
 </resources>

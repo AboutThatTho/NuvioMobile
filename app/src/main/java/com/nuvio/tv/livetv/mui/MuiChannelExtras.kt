@@ -125,7 +125,7 @@ internal fun MuiArchiveSheet(
         ) {
             items(days.size) { i ->
                 val (k, l) = days[i]
-                MuiPill(dayName(l.first().startMs, long = false), selected = (pickedDay ?: days.first().first) == k, height = 34.dp, off = Mui.Raised,
+                MuiSubTab(dayName(l.first().startMs, long = false), selected = (pickedDay ?: days.first().first) == k, off = Mui.Raised,
                     onClick = { pickedDay = k; scope.launch { state.scrollToItem(headingAt[k] ?: 0) } })
             }
         }
@@ -154,7 +154,7 @@ internal fun MuiArchiveSheet(
                 }
             }
         }
-        MuiText(stringResource(R.string.mui_past_hint), size = 13, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(top = 8.dp))
+        if (com.nuvio.tv.mobile.keyHintsShown) MuiText(stringResource(R.string.mui_past_hint), size = 13, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(top = 8.dp))
     }
     menuFor?.let { p ->
         MuiMenu(

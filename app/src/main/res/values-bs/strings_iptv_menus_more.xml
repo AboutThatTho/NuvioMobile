@@ -10,4 +10,10 @@
     <string name="iptv_mx_watching">Gledanje</string>
     <string name="iptv_mx_channels">Kanali</string>
     <string name="iptv_mx_a11y_playing">Prikazuje se</string>
+    <string name="iptv_mx_tag_upcoming">"USKORO"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Odgovara još %d kanal"</item>
+        <item quantity="few">"Odgovaraju još %d kanala"</item>
+        <item quantity="other">"Odgovara još %d kanala"</item>
+    </plurals>
 </resources>

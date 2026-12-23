@@ -80,6 +80,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.input.key.key
+import androidx.compose.ui.semantics.Role
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -417,7 +418,7 @@ internal fun SportsHub(
                 SportsScoresToggle(settings.hideScores, labelPadding = labelPadding) {
                     viewModel.repo.updateSettings { it.copy(hideScores = !it.hideScores) }
                 }
-                if (!com.nuvio.tv.mobile.MobileMode.scaffoldShown) FilterIcon("", sportsText(R.string.sportsui_multiview), false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // No multiview on a phone
+                if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) FilterIcon("", sportsText(R.string.sportsui_multiview), false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // No multiview on a phone
                 // Follow Teams & Leagues, on every page.
                 FilterIcon("", sportsText(R.string.sportsui_follow_teams_leagues), false, labelPadding = labelPadding, vector = Icons.Outlined.Edit, labelOnFocus = true, onClick = onPick)
             }
@@ -459,7 +460,9 @@ internal fun SportsHub(
             emptyChip = effectiveChip,
             byDate = leagueView != null || pageData?.nextDay != null,
             notice = leagueNotice,
-            emptyText = leagueEmpty,
+            // No scores came in at all: that, and Retry, rather than "Nothing on this day."
+            emptyText = problem?.takeIf { dayEvents.isEmpty() } ?: leagueEmpty,
+            onRetry = if (problem != null && dayEvents.isEmpty()) ({ viewModel.repo.refreshNow() }) else null,
             anyToday = dayEvents.isNotEmpty(),
             onShowAll = { onChip(CHIP_ALL) },
             onPick = onPick,
@@ -548,8 +551,8 @@ internal fun SportsHub(
                 onQuickWatch = onGameHold,
                 onPick = onPick
             )
-            LiveText(
-                sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
+            if (status == null || !com.nuvio.tv.mobile.MobileMode.phoneDevice) LiveText( // On a phone both would sit on one line
+                sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
                     else if (videoOn) R.string.sportsui_hint_row_window else R.string.sportsui_hint_row),
                 color = NuvioTheme.colors.TextTertiary, size = SportsType.Tiny,
                 modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
@@ -604,12 +607,12 @@ internal fun SportsHub(
             dayBar(Modifier.fillMaxWidth())
             sportBar()
             Spacer(Modifier.height(SportsSpace.RowGap))
-            if (videoOn) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Phone player under the bars
+            if (videoOn && playingKey != null) { videoSlot(Modifier.fillMaxWidth().aspectRatio(16f / 9f)); Spacer(Modifier.height(8.dp)) } // Phone player under the bars, once something is on
             list(Modifier.weight(1f))
         }
     }
-    LiveText(
-        sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
+    if (status == null || !com.nuvio.tv.mobile.MobileMode.phoneDevice) LiveText( // On a phone both would sit on one line
+        sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) { if (videoOn) R.string.sportsui_hint_touch_window else R.string.sportsui_hint_touch } // Touch words on a phone
             else if (videoOn) R.string.sportsui_hint_window else R.string.sportsui_hint_watch),
         color = NuvioTheme.colors.TextTertiary, size = SportsType.Tiny,
         modifier = Modifier.align(Alignment.BottomStart).padding(start = com.nuvio.tv.mobile.mobileDp(60.dp, 12.dp), bottom = 8.dp)
@@ -655,7 +658,7 @@ internal fun SportsHubHeader(
 ) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         filters(Modifier.weight(1f))
-        Box(
+        if (!com.nuvio.tv.mobile.rememberIsMobileView()) Box( // The upright phone's status bar has the time; the pages need the width
             modifier = Modifier.padding(start = 12.dp).widthIn(min = if (use24h) 46.dp else 64.dp),
             contentAlignment = Alignment.CenterEnd
         ) {
@@ -688,6 +691,7 @@ private fun GameList(
     notice: Pair<String, String>? = null,
     /** What the empty page says instead of the usual (a picked league with nothing coming up). */
     emptyText: String? = null,
+    onRetry: (() -> Unit)? = null,
     onShowAll: () -> Unit,
     onPick: () -> Unit,
     onOpen: (SportsEvent) -> Unit,
@@ -803,7 +807,7 @@ private fun GameList(
         }
         val hasContent = sections.live.isNotEmpty() || sections.upcoming.isNotEmpty() || sections.finished.isNotEmpty() || sections.weekLong.isNotEmpty()
         if (!hasContent) item(key = "empty") {
-            EmptyDay(chip = emptyChip, loading = false, anyToday = anyToday, followsEmpty = follows.isEmpty, onShowAll = onShowAll, onPick = onPick, text = emptyText)
+            EmptyDay(chip = emptyChip, loading = false, anyToday = anyToday, followsEmpty = follows.isEmpty, onShowAll = onShowAll, onPick = onPick, text = emptyText, onRetry = onRetry)
         }
     }
 }
@@ -819,7 +823,7 @@ private fun LeaguesBar(line: String, modifier: Modifier = Modifier, onClick: () 
             .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else NuvioColors.TextPrimary.copy(alpha = 0.05f))
             .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.08f)), SportsLook.SmallShape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .height(SportsSpace.Control)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -1029,7 +1033,7 @@ internal fun ScoreboardStrip(
 }
 
 @Composable
-private fun EmptyDay(chip: String, loading: Boolean, anyToday: Boolean, followsEmpty: Boolean, onShowAll: () -> Unit, onPick: () -> Unit, text: String? = null) {
+private fun EmptyDay(chip: String, loading: Boolean, anyToday: Boolean, followsEmpty: Boolean, onShowAll: () -> Unit, onPick: () -> Unit, text: String? = null, onRetry: (() -> Unit)? = null) {
     Column(Modifier.padding(top = 24.dp, start = 4.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
         LiveText(
             when {
@@ -1043,6 +1047,7 @@ private fun EmptyDay(chip: String, loading: Boolean, anyToday: Boolean, followsE
             size = SportsType.Title, weight = FontWeight.Bold, maxLines = 2
         )
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            if (onRetry != null) SportsAction(sportsText(R.string.action_retry), onClick = onRetry)
             if (chip != CHIP_ALL && anyToday) SportsAction(sportsText(R.string.sportsui_see_everything), onClick = onShowAll)
             if (chip == CHIP_MINE) SportsAction("✎  " + sportsText(R.string.sportsui_follow_teams_leagues), onClick = onPick)
         }

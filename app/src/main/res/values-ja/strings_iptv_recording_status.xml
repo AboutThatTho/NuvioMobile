@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">"録画"</string>
     <string name="iptv_rec_notif_channel_desc">Live TVの録画中に表示されます</string>
     <string name="iptv_rec_notif_recording">Live TVを録画中</string>
+    <string name="iptv_rec_hevc_conversion_failed">変換に失敗しました</string>
 </resources>

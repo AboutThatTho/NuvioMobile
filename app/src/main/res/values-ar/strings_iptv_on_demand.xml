@@ -199,10 +199,14 @@
     <string name="iptv_od_not_connected">غير موصول · وصّل %1$s</string>
     <string name="iptv_on_demand_choose_version">اختر إصدارًا</string>
     <string name="iptv_on_demand_choose_version_hint">لدى مزوّدك هذا العنوان أكثر من مرة.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"مسلسلات"</string>
     <string name="iptv_on_demand_kind_movie">فيلم</string>
     <string name="iptv_od_dl_folder_failed">تعذّر فتح مجلد التنزيل.</string>
+    <string name="iptv_od_download_badge">"تنزيل"</string>
+    <string name="iptv_od_adding_genres">"جارٍ إضافة الأنواع… بقي %1$s"</string>
+    <string name="iptv_od_find_in">البحث في On Demand</string>
+    <string name="iptv_od_find_none">لم يتم العثور على شيء. جرّب اسمًا أقصر أو الاسم الذي يستخدمه مزوّدك.</string>
     <string name="iptv_ondemand_adding_genres">جارٍ إضافة الأنواع… بقي %1$,d</string>
     <string name="iptv_ondemand_other_category">أخرى</string>
     <string name="iptv_ondemand_http_error">HTTP %1$d</string>
@@ -214,4 +218,7 @@
     <string name="iptv_od_header">\"On Demand\"</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">تعذّر فتح مجلد التنزيل.</string>
+    <string name="iptv_od_err_link">أرجع المصدر HTTP %1$d. اختر المصدر مجددًا للحصول على رابط جديد.</string>
+    <string name="iptv_od_err_transfer">انقطع الاتصال. أعد محاولة التنزيل أو اختر مصدرًا آخر.</string>
+    <string name="iptv_od_err_write">تعذر حفظ التنزيل. تحقق من المساحة الفارغة وأعد توصيل القرص أو مجلد الشبكة.</string>
 </resources>

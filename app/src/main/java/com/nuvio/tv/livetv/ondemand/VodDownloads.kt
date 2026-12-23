@@ -21,6 +21,7 @@ import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.parental.ParentalControls
 import com.nuvio.tv.livetv.stalker.StalkerGateway
 import com.nuvio.tv.livetv.stalker.StalkerPlayback
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.vpn.android.VpnHttpClient
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
@@ -792,7 +793,7 @@ class VodDownloads @Inject constructor(
             }
         } catch (e: CancellationException) { throw e }
         catch (e: Exception) {
-            problem = (e as? VodDownloadError)?.displayMessage(context) ?: e.message ?: text(R.string.iptv_od_err_interrupted)
+            problem = (e as? VodDownloadError)?.displayMessage(context) ?: plainError(context, e, text(R.string.iptv_od_err_interrupted))
             com.nuvio.tv.livetv.model.LiveTvLoadReport.add("Moving downloads to ${target.label} stopped: ${e.javaClass.simpleName}")
         } finally {
             _move.value = null
@@ -1174,10 +1175,10 @@ class VodDownloads @Inject constructor(
                     val whole = r.code == 200
                     if (r.code != 206 && !(whole && offset == 0L)) throw VodHttpFailure(r.code, false, r.header("Retry-After") != null)
                     if (size < 0) size = r.header("Content-Range")?.substringAfter('/', "")?.toLongOrNull()
-                        ?: if (whole) r.body.contentLength() else -1L
+                        ?: if (whole) checkNotNull(r.body).contentLength() else -1L
                     val expected = if (whole) size else end - offset + 1
                     val got = try {
-                        copyVodVideo(r.body.byteStream(), out, expected) { written ->
+                        copyVodVideo(checkNotNull(r.body).byteStream(), out, expected) { written ->
                             if (SystemClock.elapsedRealtime() - lastUpdate >= 500) {
                                 checkRunning()
                                 val done = before + offset + written

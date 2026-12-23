@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Dodajte v priljubljene skupine\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Odstranite iz priljubljenih skupin\"</string>
+    <string name="iptv_guide_add_favorite_group">"Dodajte v priljubljene skupine"</string>
+    <string name="iptv_guide_remove_favorite_group">"Odstranite iz priljubljenih skupin"</string>
     <string name="iptv_guide_sort_a_z">"Razvrsti po imenu (A–Z)"</string>
     <string name="iptv_guide_no_description">Opis ni na voljo.</string>
     <string name="iptv_guide_no_playlists_yet">Ni še seznamov predvajanja</string>
@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Nova skupina</string>
     <string name="iptv_guide_group_name">Ime skupine</string>
     <string name="iptv_guide_rename_group">Preimenuj skupino</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Ni informacij</string>
     <string name="iptv_guide_search">Iskanje</string>
     <string name="iptv_guide_assign_epg">Dodeli EPG</string>
@@ -75,7 +75,7 @@
     <string name="iptv_guide_unassigned_channels">Nedodeljeni kanali</string>
     <string name="iptv_guide_unassigned_no_guide">Nedodeljeno: ni vodnika (Samodejno ga vrne nazaj)</string>
     <string name="iptv_guide_assign_search">Iskanje</string>
-    <string name="iptv_guide_assign_all_channels">\"Vsi kanali\"</string>
+    <string name="iptv_guide_assign_all_channels">"Vsi kanali"</string>
     <string name="iptv_guide_assign_unassigned">Nedodeljeno</string>
     <string name="iptv_guide_assign_full_scan">Celotno skeniranje</string>
     <string name="iptv_channel_edit_rename_channel">Preimenuj kanal</string>
@@ -129,6 +129,9 @@
     <string name="iptv_guide_notice_recent_cleared">Nedavno gledano počiscano</string>
     <string name="iptv_guide_notice_no_channels_in">Ni kanalov v %1$s</string>
     <string name="iptv_guide_shows_matching">Oddaje, ki se ujemajo z »%1$s«</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Kje išče Spremeni logotip. Izklopite vire, ki jih ne želite na seznamu."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Programski vodnik ni na voljo</string>
     <string name="iptv_guide_add_to_group_title">Dodaj »%1$s« v …</string>
     <string name="iptv_guide_added_to_favorites">Dodanih %1$d v Priljubljene</string>
     <string name="iptv_guide_all_guides">Vsi vodniki</string>
@@ -323,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Dol za branje več</string>
     <string name="iptv_guide_read_back_up">▲  Gor za vrnitev</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Gor / Dol za branje</string>
-    <string name="iptv_guide_no_program_guide">Ni razpoložljivega programskega vodnika</string>
     <string name="iptv_guide_recording_still_starting">Snemanje se še zaganja — poskusi znova čez nekaj sekund</string>
 </resources>

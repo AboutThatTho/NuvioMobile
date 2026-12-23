@@ -31,4 +31,7 @@
     <string name="iptv_bar_mv_full_screen">Πλήρης οθόνη</string>
     <string name="iptv_bar_mv_exit">Έξοδος</string>
     <string name="iptv_bar_tied">ισοπαλία</string>
+    <string name="iptv_bar_mv_live_tv">"ΖΩΝΤΑΝΗ TV"</string>
+    <string name="iptv_bar_tag_catchup">"CATCH-UP"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
 </resources>

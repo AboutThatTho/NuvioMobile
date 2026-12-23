@@ -8,6 +8,7 @@ before touching it.
 - Browse: `YouTubeScreen` (parts in `YouTubeScreen<Part>.kt`: Content, Panels, Chips, Menu, Cards) + `YouTubeViewModel` (Home, tabs, channels, search; methods in `YouTubeViewModel<Part>.kt`: Browse, Rows, Menu, Items, Playback), account in `YouTubeAccountViewModel`.
 - Play: `YouTubePlayerViewModel`, the side panel `YouTubePlayerPanel`, entry from elsewhere `YouTubePlaybackEntryPoint`;
   DASH manifests are served locally by `YouTubeMpdServer`; start-up buffering `OneTubeStartupBufferPolicy`.
+- Phone: upright player `NuTubeUpright`; drag up or down on the video for full screen `NuTubeFullScreenDrag`.
 - Carrying on after the player closes (audio, or the picture-in-picture window): `OneTubeBackground`, picture `NuTubeWindowPicture`;
   the window itself is `launcher/PipWindow*.kt`, shared with Live TV (`livetv/ui/LiveTvPip.kt`).
 - From NuvioPlusIPTV 1.2.0: the full-screen Shorts player (`ShortsPlayer`), search filters (`NuTubeSearch`), the Subscriptions page

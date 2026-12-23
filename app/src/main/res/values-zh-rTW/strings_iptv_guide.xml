@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">新建分組</string>
     <string name="iptv_guide_group_name">分組名稱</string>
     <string name="iptv_guide_rename_group">重新命名分組</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">無資訊</string>
     <string name="iptv_guide_search">搜尋</string>
     <string name="iptv_guide_assign_epg">分配 EPG</string>
@@ -130,6 +130,8 @@
     <string name="iptv_guide_notice_recent_cleared">最近觀看已清除</string>
     <string name="iptv_guide_notice_no_channels_in">%1$s 中沒有頻道</string>
     <string name="iptv_guide_shows_matching">與“%1$s”匹配的節目</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"「更換標誌」尋找的位置。關閉你不想在清單中看到的來源。"</string>
+    <string name="iptv_guide_no_program_guide">沒有節目表</string>
     <string name="iptv_guide_add_to_group_title">將“%1$s”新增到…</string>
     <string name="iptv_guide_added_to_favorites">已將 %1$d 個新增到收藏</string>
     <string name="iptv_guide_all_guides">全部節目單</string>
@@ -324,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  向下檢視更多</string>
     <string name="iptv_guide_read_back_up">▲  向上返回</string>
     <string name="iptv_guide_read_up_down">▲ ▼  上 / 下閱讀</string>
-    <string name="iptv_guide_no_program_guide">沒有可用的節目單</string>
     <string name="iptv_guide_recording_still_starting">該錄影仍在啟動中 — 請幾秒後再試</string>
 </resources>

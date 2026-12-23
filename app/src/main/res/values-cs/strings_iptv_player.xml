@@ -16,7 +16,7 @@
     <string name="iptv_player_backups">Zálohy</string>
     <string name="iptv_player_watching">Sleduji</string>
     <string name="iptv_player_stops_playback_after">Zastaví přehrávání po</string>
-    <string name="iptv_player_tv_guide">\"TV program\"</string>
+    <string name="iptv_player_tv_guide">"TV program"</string>
     <string name="iptv_player_no_channels_here_yet">Zatím tu žádné kanály</string>
     <string name="iptv_player_watching_caps">SLEDUJI</string>
     <string name="iptv_player_clear">Vymazat</string>
@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell">Zapnout zvonek</string>
     <string name="iptv_player_a11y_bell_on">Zvonek zapnut</string>
     <string name="iptv_player_a11y_back">"Zpět"</string>
+    <string name="iptv_player_notice_torrent_only">"Tento titul je dostupný jen jako peer-to-peer torrent, který kanály ze seznamů zatím neumějí přehrát"</string>
+    <string name="iptv_player_a11y_back_30">"Zpět o 30 sekund"</string>
+    <string name="iptv_player_a11y_forward_30">"Vpřed o 30 sekund"</string>
+    <string name="iptv_player_a11y_pin">"Připnout"</string>
+    <string name="iptv_player_a11y_settings">"Nastavení přehrávače"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

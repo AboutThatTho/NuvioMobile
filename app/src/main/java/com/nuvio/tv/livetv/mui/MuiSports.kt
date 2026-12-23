@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.findChannelsNow
 import com.nuvio.tv.livetv.sports.focusLeague
 import com.nuvio.tv.livetv.sports.leagueSettled
@@ -15,10 +16,10 @@ import com.nuvio.tv.livetv.sports.updateFollows
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.dpadVerticalFastScroll
 import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import androidx.activity.compose.BackHandler
-import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationSpec
 import androidx.compose.animation.core.snap
 import androidx.compose.foundation.focusGroup
@@ -50,7 +51,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.offset
-import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -63,7 +63,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListPrefetchStrategy
 import androidx.compose.foundation.lazy.LazyItemScope
@@ -88,7 +87,6 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.NotificationsNone
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.SportsBaseball
 import androidx.compose.material.icons.filled.SportsBasketball
@@ -104,7 +102,6 @@ import androidx.compose.material.icons.filled.SportsTennis
 import androidx.compose.material3.Icon
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Star
 import com.nuvio.tv.livetv.sports.EventArt
 import com.nuvio.tv.livetv.sports.SportsFeeds
@@ -172,7 +169,6 @@ import com.nuvio.tv.livetv.sports.SportsRepository
 import com.nuvio.tv.livetv.sports.SportsViewModel
 import com.nuvio.tv.livetv.sports.Standings
 import com.nuvio.tv.livetv.sports.TeamInfo
-import com.nuvio.tv.livetv.sports.cornerStatus
 import com.nuvio.tv.livetv.sports.sportsPageFor
 import com.nuvio.tv.livetv.sports.startLabel
 import com.nuvio.tv.livetv.sports.teamColor
@@ -183,10 +179,9 @@ import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
 
-// The card in design dp (the 1200 dp design width), so the screen scale (MuiScale) carries it to any TV or monitor with the
-// same proportions. Sized so five cards sit across and two rows of games fit under My Sports' top section (was 248 x 137).
-internal val CARD_W = 200.dp
-internal val CARD_H = 110.dp
+// Home's wide card, so a card is the same size on every page (docs/THEME.md, section 8).
+internal val CARD_W: Dp @Composable get() = rememberMuiWideCardSize().width
+internal val CARD_H: Dp @Composable get() = rememberMuiWideCardSize().height
 private val CARD_R = 15.dp
 private val gameCardShape = RoundedCornerShape(CARD_R)
 private val CARD_GAP = 18.dp
@@ -319,6 +314,7 @@ internal fun MuiSportsScreen(
         replayReopened = true
         if (drawer == null) drawer = found
     }
+    com.nuvio.tv.mobile.MobileSportsTurn.Opened(drawer?.id, origin)
     BackHandler(enabled = origin != null && drawer == null) { origin?.let { onReturnTo(it.route) } }
 
     fun watch(ev: SportsEvent, m: ChannelMatch) {
@@ -410,6 +406,7 @@ internal fun MuiSportsScreen(
         sportsActive.filter { it.name !in sportHidden }.sortedBy { sp -> sportOrder.indexOf(sp.name).let { i -> if (i < 0) 999 else i } }
     }
     val dayRange = remember(day, now / 3_600_000L) { vm.repo.dayStart(day) to vm.repo.dayStart(day + 1) }
+    val upright = rememberIsMobileView()
     val showTables = TABLES_PILL !in sportHidden
     val showAll = ALL_PILL !in sportHidden
     val showUfc = UFC_PILL !in sportHidden
@@ -426,7 +423,7 @@ internal fun MuiSportsScreen(
         MuiScale {
         // Design frame: the same start margin as Live TV, pills 27 from the top. Nothing is padded on the right
         // for the card rows: they run to the edge of the screen so you can see there is more to scroll to.
-        Column(Modifier.fillMaxSize().muiKeySound().muiScreenBackground().muiTopBarInset(reserveNavPill, 27.dp, 50.dp).padding(start = MuiMargin).muiHoldLeftStopsAtEdge()
+        Column(Modifier.fillMaxSize().muiKeySound().muiScreenBackground().muiTopBarInset(reserveNavPill, if (upright) 6.dp else 27.dp, MuiTopBarRowHeight).padding(start = if (upright) UPRIGHT_EDGE else MuiMargin).muiHoldLeftStopsAtEdge()
             .onPreviewKeyEvent { e ->
                 // Play / Pause (as on the classic page): pauses or resumes what plays in the video window.
                 if (e.key == Key.MediaPlayPause || e.key == Key.MediaPlay || e.key == Key.MediaPause) {
@@ -463,8 +460,44 @@ internal fun MuiSportsScreen(
           // through a soft dark veil (see MuiMatchDrawer) so the drawer reads as the thing in front.
           Box(Modifier.fillMaxSize()) {
           Column(Modifier.fillMaxSize()) {
+            // The top bar's parts, for its two shapes: one row, or on an upright phone the buttons over the tabs.
+            val mainTabs: @Composable () -> Unit = {
+                MuiTopRound(Icons.Filled.Star, stringResource(R.string.mui_my_sports), selected = view == "home" && chip == CHIP_MINE, showName = true,
+                    onLong = { manageOpen = true },
+                    onClick = { chipSaved = CHIP_MINE; view = "home"; sportPick = null; leaguePick = null })
+                if (showAll) MuiTopRound(Icons.Filled.Schedule, stringResource(R.string.mui_all_events), selected = view == "home" && chip == CHIP_ALL && sportPick == null, showName = true,
+                    onLong = { pillMenu = ALL_PILL },
+                    onClick = { chipSaved = CHIP_ALL; view = "home"; sportPick = null; leaguePick = null })
+                // Each league's own channel (board 5): sits with My Sports and All Events, always showing its name.
+                MuiTopRound(Icons.Outlined.SettingsInputAntenna, stringResource(R.string.iptv_sports_league_networks), selected = view == "networks", showName = true,
+                    onClick = { view = "networks"; sportPick = null; leaguePick = null })
+            }
+            val sportTab: @Composable (Sport) -> Unit = { sp ->
+                MuiTopRound(sportVector(sp), stringResource(sp.labelRes), selected = (view == "home" && chip == CHIP_ALL && sportPick == sp.name), showName = (view == "home" && chip == CHIP_ALL && sportPick == sp.name),
+                    onLong = { moveSport = sp },
+                    onClick = { chipSaved = CHIP_ALL; view = "home"; sportPick = sp.name; leaguePick = null })
+            }
+            val ufcTab: @Composable () -> Unit = {
+                MuiTopRound(Icons.Filled.SportsMma, "UFC", selected = (view == "ufc"), showName = (view == "ufc"),
+                        onLong = { pillMenu = UFC_PILL },
+                        onClick = { chipSaved = CHIP_ALL; view = "ufc"; ufcEvent = null; sportPick = null; leaguePick = null })
+            }
+            val pageButtons: @Composable () -> Unit = {
+                MuiTopRound(Icons.Filled.EmojiEvents, stringResource(R.string.mui_tables), selected = view == "tables") { view = "tables" }
+                MuiTopRound(if (settings.hideScores) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
+                    if (settings.hideScores) stringResource(R.string.sports_hub_show_scores) else stringResource(R.string.sports_hub_hide_scores),
+                    selected = settings.hideScores) { vm.repo.updateSettings { it.copy(hideScores = !it.hideScores) } }
+                if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) MuiTopRound(Icons.Outlined.GridView, stringResource(R.string.mui_multiview)) { onOpenMultiview(vm.prepareMultiview()) }
+                MuiTopRound(Icons.Filled.StarBorder, stringResource(R.string.mui_follow)) { followTab = MuiFollowTab.TEAMS; followOpen = true }
+                MuiTopRound(Icons.Filled.Settings, stringResource(R.string.msp_sports_settings)) { onOpenSettings() }
+            }
+            if (upright) MuiSportsUprightBar(pageButtons) {
+                mainTabs()
+                sportsInBar.forEach { sp -> sportTab(sp) }
+                if (showUfc) ufcTab()
+            } else
             // ---- top bar: it starts after the navigation pill's measured edge and runs to the right edge
-            Row(Modifier.fillMaxWidth().height(50.dp).muiNavPillInset(reserveNavPill, MuiMargin)
+            Row(Modifier.fillMaxWidth().height(MuiTopBarRowHeight).muiNavPillInset(reserveNavPill, MuiMargin)
                 .onPreviewKeyEvent { e ->
                     e.key == Key.DirectionUp && e.type == KeyEventType.KeyDown && e.nativeKeyEvent.repeatCount > 0
                 },
@@ -477,42 +510,24 @@ internal fun MuiSportsScreen(
                 // My Sports, All Events and League Networks always show their names and stay put: only the sport
                 // icons after them scroll, so these three are never pushed off the screen.
                 // Hold OK on My Sports: which buttons the top bar shows.
-                Row(Modifier.padding(start = 8.dp, top = 6.dp, bottom = 6.dp), horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
-                    MuiPill(stringResource(R.string.mui_my_sports), view == "home" && chip == CHIP_MINE, vector = Icons.Filled.Star, height = MuiTopBarHeight,
-                        onLong = { manageOpen = true },
-                        onClick = { chipSaved = CHIP_MINE; view = "home"; sportPick = null; leaguePick = null })
-                    if (showAll) MuiPill(stringResource(R.string.mui_all_events), view == "home" && chip == CHIP_ALL && sportPick == null, vector = Icons.Filled.Schedule, height = MuiTopBarHeight,
-                        onLong = { pillMenu = ALL_PILL },
-                        onClick = { chipSaved = CHIP_ALL; view = "home"; sportPick = null; leaguePick = null })
-                    // Each league's own channel (board 5): sits with My Sports and All Events, always showing its name.
-                    MuiPill(stringResource(R.string.iptv_sports_league_networks), view == "networks", vector = Icons.Outlined.SettingsInputAntenna, height = MuiTopBarHeight,
-                        onClick = { view = "networks"; sportPick = null; leaguePick = null })
+                Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                    mainTabs()
                 }
                 LazyRow(
                     Modifier.weight(1f).muiEdgeFade(start = if (barBefore) 40.dp else 0.dp, end = if (barAfter) 56.dp else 0.dp),
                     state = barState, horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically,
-                    contentPadding = PaddingValues(start = 9.dp, end = 48.dp, top = 6.dp, bottom = 6.dp),
+                    contentPadding = PaddingValues(start = 9.dp, end = 48.dp, top = 3.dp, bottom = 3.dp),
                 ) {
                     // The sports are round icons (the picked one shows its name, the others theirs while highlighted).
                     items(sportsInBar, key = { it.name }) { sp ->
-                        MuiTopRound(sportVector(sp), stringResource(sp.labelRes), selected = (view == "home" && chip == CHIP_ALL && sportPick == sp.name), showName = (view == "home" && chip == CHIP_ALL && sportPick == sp.name),
-                            onLong = { moveSport = sp },
-                            onClick = { chipSaved = CHIP_ALL; view = "home"; sportPick = sp.name; leaguePick = null })
+                        sportTab(sp)
                     }
                     // The UFC page (its own events, trailers and posters), as in the design.
-                    if (showUfc) item { MuiTopRound(Icons.Filled.SportsMma, "UFC", selected = (view == "ufc"), showName = (view == "ufc"),
-                        onLong = { pillMenu = UFC_PILL },
-                        onClick = { chipSaved = CHIP_ALL; view = "ufc"; ufcEvent = null; sportPick = null; leaguePick = null }) }
+                    if (showUfc) item { ufcTab() }
                 }
                 // Round buttons on the right (boards 5 and 19): each shows its name while highlighted.
                 Row(horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap), verticalAlignment = Alignment.CenterVertically) {
-                    MuiTopRound(Icons.Filled.EmojiEvents, stringResource(R.string.mui_tables), selected = view == "tables") { view = "tables" }
-                    MuiTopRound(if (settings.hideScores) Icons.Filled.VisibilityOff else Icons.Filled.Visibility,
-                        if (settings.hideScores) stringResource(R.string.sports_hub_show_scores) else stringResource(R.string.sports_hub_hide_scores),
-                        selected = settings.hideScores) { vm.repo.updateSettings { it.copy(hideScores = !it.hideScores) } }
-                    MuiTopRound(Icons.Outlined.GridView, stringResource(R.string.mui_multiview)) { onOpenMultiview(vm.prepareMultiview()) }
-                    MuiTopRound(Icons.Filled.StarBorder, stringResource(R.string.mui_follow)) { followTab = MuiFollowTab.TEAMS; followOpen = true }
-                    MuiTopRound(Icons.Filled.Settings, stringResource(R.string.msp_sports_settings)) { onOpenSettings() }
+                    pageButtons()
                     // As on the classic page: only when the scores haven't updated for a while does the bar say how old they
                     // are; while today's games are being matched to your channels, it says so.
                     val updatedAt by vm.updatedAt.collectAsStateWithLifecycle()
@@ -527,7 +542,7 @@ internal fun MuiSportsScreen(
                     MuiBarClock(formatClock(now, use24h), Modifier.padding(start = MuiTopBarClockGap - MuiTopBarGap, end = MuiMargin))
                 }
             }
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(if (upright) 10.dp else 24.dp))
 
             // The UFC league (from its circle or the fighting sport) opens the UFC page too: hero, trailers and posters.
             val effView = if (view == "home" && chip != CHIP_MINE && leaguePick == UFC_LEAGUE_ID) "ufc" else view
@@ -549,7 +564,12 @@ internal fun MuiSportsScreen(
                 else -> {
                     // The day row is only as wide as the games under it (it stops where the panel on the right starts), as it
                     // was before the past days came back; the day you are on sits in the middle of it.
-                    if (chip != CHIP_MINE) DayPills(vm.repo, day, Modifier.padding(end = SIDE_PANEL_ROOM)) { day = it }
+                    if (chip != CHIP_MINE) DayPills(vm.repo, day, Modifier.padding(end = if (upright) 0.dp else SIDE_PANEL_ROOM)) { day = it }
+                    // No room for the panel beside the games: what plays goes above them.
+                    val playing = window?.takeIf { upright && chip != CHIP_MINE && settings.videoWindow && drawer == null }
+                    if (playing != null) MuiMyNowPlaying(vm, (known + events).firstOrNull { it.id == playing.eventId }, matches, playing.key, now, use24h, settings.hideScores,
+                        onFullScreen = { com.nuvio.tv.livetv.ui.LiveTvFullscreen.request(); onOpenLive() }, onGamePage = { event, opener -> gameOpener = opener; openGame(event) },
+                        onStop = { vm.stopWindow() }, modifier = Modifier.padding(end = UPRIGHT_EDGE, bottom = 12.dp))
 
                     val d = data
                     when {
@@ -577,7 +597,7 @@ internal fun MuiSportsScreen(
                             onTable = { id -> tableLeague = id; view = "tables" },
                             pending = leagueLoading && !leagueWaitOver,
                             hasTable = leagueHasTable,
-                            panel = { hl, m -> MuiSportsSidePanel(vm, hl, remember(known, events) { (known + events).distinctBy { it.id } }, matches, follows, now, use24h, settings.hideScores, settings.videoWindow && drawer == null, m) },
+                            panel = if (upright) null else { hl, m -> MuiSportsSidePanel(vm, hl, remember(known, events) { (known + events).distinctBy { it.id } }, matches, follows, now, use24h, settings.hideScores, settings.videoWindow && drawer == null, m) },
                             onHold = { ev -> holdPlay(ev) })
                     }
                 }
@@ -632,7 +652,7 @@ internal fun MuiSportsScreen(
             if (key in sportHidden && sportPick == key) { sportPick = null; leaguePick = null }
         }
         MuiMenu(
-            title = stringResource(R.string.mui_top_bar), subtitle = stringResource(R.string.mui_top_bar_hint), onClose = { manageOpen = false },
+            title = stringResource(R.string.mui_top_bar), subtitle = if (com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.mui_top_bar_hint) else null, onClose = { manageOpen = false },
             items = buildList {
                 add(MuiItem(stringResource(R.string.mui_all_events), hint = if (showAll) stringResource(R.string.live_in_the_bar) else stringResource(R.string.live_not_in_the_bar), selected = showAll, icon = Icons.Filled.Schedule) { toggle(ALL_PILL) })
                 add(MuiItem("UFC", hint = if (showUfc) stringResource(R.string.live_in_the_bar) else stringResource(R.string.live_not_in_the_bar), selected = showUfc, icon = Icons.Filled.SportsMma) { toggle(UFC_PILL) })
@@ -794,7 +814,7 @@ private fun Modifier.gameListFade(right: Boolean, bottom: Boolean = false): Modi
 internal fun Modifier.rightEdgeFade(): Modifier = sportsFades(right = true, bottom = false)
 
 @Composable
-private fun Note(text: String) {
+internal fun Note(text: String) {
     MuiText(text, size = 16, color = Mui.Dim, modifier = Modifier.padding(top = 24.dp))
 }
 
@@ -833,7 +853,7 @@ private fun DayPills(repo: SportsRepository, day: Int, modifier: Modifier = Modi
     ) {
         items(days, key = { it }) { off ->
             val label = when (off) { 0 -> stringResource(R.string.mui_today); 1 -> stringResource(R.string.mui_tomorrow); -1 -> stringResource(R.string.mui_yesterday); else -> fmt.format(Date(repo.dayStart(off))) }
-            MuiPill(label, off == day, modifier = Modifier.stopAtSportsRowEnd(off == days.last()), height = 40.dp, requester = if (off == day) pickedReq else null, onClick = { onDay(off) })
+            MuiSubTab(label, off == day, modifier = Modifier.stopAtSportsRowEnd(off == days.last()), requester = if (off == day) pickedReq else null, onClick = { onDay(off) })
         }
     }
     }
@@ -856,7 +876,7 @@ internal fun sportVector(sp: Sport): ImageVector = when (sp) {
 
 /** The round league badge: its official colour, flat from top to bottom, a white logo, the name under it. */
 @Composable
-private fun LeagueDisc(league: League?, size: Dp, icon: ImageVector? = null, label: String = "") {
+internal fun LeagueDisc(league: League?, size: Dp, icon: ImageVector? = null, label: String = "") {
     val base = officialLeagueColor(league)
     val logo = rememberLeagueLogo(league)
     Box(
@@ -916,19 +936,6 @@ private fun LeagueBubble(league: League?, label: String, size: Dp, modifier: Mod
             }
         }
       }
-    }
-}
-
-@Composable
-private fun LeagueCircle(text: String, league: League?, selected: Boolean, modifier: Modifier, onLong: (() -> Unit)? = null, onClick: () -> Unit) {
-    MuiFocusBox(modifier.size(56.dp), shape = CircleShape, scale = 1f, onClick = onClick, onLong = onLong) { focused ->
-        Box(
-            Modifier.fillMaxSize()
-                .drawBehind { if (selected && !focused) drawCircle(Mui.accent, radius = size.minDimension / 2f + 2.dp.toPx(), style = androidx.compose.ui.graphics.drawscope.Stroke(2.5.dp.toPx())) },
-            contentAlignment = Alignment.Center,
-        ) {
-            LeagueDisc(league, 52.dp, null, text)
-        }
     }
 }
 
@@ -1063,7 +1070,7 @@ private fun LeagueHeader(league: League, onTable: ((String) -> Unit)?) {
 private fun LeagueTile(l: League, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val base = officialLeagueColor(l)
     val logo = rememberLeagueLogo(l)
-    MuiFocusBox(modifier.size(width = 182.dp, height = 74.dp), shape = RoundedCornerShape(18.dp), scale = 1f, glow = true, onClick = onClick) { _ ->
+    MuiFocusBox(modifier.size(width = 182.dp, height = 74.dp), shape = RoundedCornerShape(18.dp), scale = 1f, card = true, onClick = onClick) { _ ->
         Box(
             Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp))
                 .leagueCircleGradient(l),
@@ -1101,8 +1108,7 @@ private fun GameRowScroll(content: @Composable (PaddingValues) -> Unit) {
  */
 private fun Modifier.fadeOffLeft(state: androidx.compose.foundation.lazy.LazyListState, index: Int): Modifier = graphicsLayer {
     val info = state.layoutInfo.visibleItemsInfo.firstOrNull { it.index == index }
-    val span = (CARD_W + CARD_GAP).toPx()
-    alpha = if (info == null || info.offset >= 0) 1f else (1f + info.offset / span).coerceIn(0f, 1f)
+    alpha = if (info == null || info.offset >= 0) 1f else (1f + info.offset / (info.size + CARD_GAP.toPx())).coerceIn(0f, 1f)
 }
 
 /** Fading arrows in the space left of a row, one to three, for the games off to the left (Left goes back to them). */
@@ -1227,7 +1233,7 @@ private fun Sections(
         state = listState,
         verticalAnimation = verticalAnimation,
         gamesOnly = true,
-        verticalArrangement = Arrangement.spacedBy(18.dp),
+        verticalArrangement = Arrangement.spacedBy(if (rememberIsMobileView()) 4.dp else 18.dp),
         contentPadding = PaddingValues(start = GLOW_ROOM, bottom = 60.dp),
     ) {
         if (leagueObj != null) item(key = "league-head") {
@@ -1320,7 +1326,7 @@ private fun Sections(
         }
     }
     }
-    if (panel != null) MuiText(stringResource(R.string.msp_sections_hint), size = 13, color = Mui.Dim, modifier = Modifier.padding(top = 6.dp, bottom = 10.dp))
+    if (panel != null) MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.msp_sections_hint, R.string.sportsui_hint_touch)), size = 13, color = Mui.Dim, modifier = Modifier.padding(top = 6.dp, bottom = 10.dp))
     }
 }
 
@@ -1660,8 +1666,8 @@ private fun MyRows(
     onFullScreen: () -> Unit = {},
     onHold: ((SportsEvent) -> Unit)? = null,
 ) {
-    val page = d.rows
     val dates = rememberCardDates(now)
+    val page = remember(d.rows, now / 60_000L) { d.rows?.todayOnTop(now) }
     val window by vm.sportsWindow.collectAsStateWithLifecycle()
     // Followed leagues in the order of My Sports (move one with a long OK).
     val followed = remember(follows) {
@@ -1692,29 +1698,34 @@ private fun MyRows(
     // The game playing in the video window says so on its card.
     val current = window.takeIf { videoOn }
     val playingId = current?.eventId
+    val topEnd = if (rememberIsMobileView()) UPRIGHT_EDGE else 48.dp
     Column(Modifier.fillMaxSize()) {
     if (current != null) {
         // Board 34: the video and what's playing, with Full screen, Game page and Stop.
         MuiMyNowPlaying(vm, events.firstOrNull { it.id == playingId }, matches, current.key, now, use24h, hideScores, onFullScreen = onFullScreen, onGamePage = onOpen, onStop = { vm.stopWindow() },
-            modifier = Modifier.padding(end = 48.dp))
+            modifier = Modifier.padding(end = topEnd))
         Spacer(Modifier.height(12.dp))
     } else {
         SportsHighlight(spotId, listState) { id ->
             val spot = id?.let { page?.heroes?.firstOrNull { it.id == id } ?: page?.byId?.get(id) } ?: firstGame
             if (spot != null) {
-                MuiMySpotlight(vm, spot, follows, matches, now, use24h, hideScores, Modifier.padding(end = 48.dp))
+                val spotOpener = remember { FocusRequester() }
+                MuiMySpotlight(vm, spot, follows, matches, now, use24h, hideScores, Modifier.padding(end = topEnd)
+                    .mobileTap(onClick = { onOpen(spot, spotOpener) }, onLongPress = onHold?.let { h -> { h(spot) } }))
                 Spacer(Modifier.height(12.dp))
             }
         }
     }
     BoxWithConstraints(Modifier.fillMaxSize()) {
-    // Budget 80dp of artwork, 56dp of spacing/badges, and the scaled heading
-    // and caption. Use natural heights when two rows would squeeze the artwork.
-    val minRowHeight = 80.dp + 56.dp + 46.dp * LocalDensity.current.fontScale
-    val fitPair = maxHeight >= minRowHeight * 2
+    // A whole card, 56dp of spacing/badges, and the scaled heading and caption. Two rows share the
+    // height only where both fit; otherwise rows keep their own and the next one peeks in, as on Home.
+    val minRowHeight = CARD_H + 56.dp + 46.dp * LocalDensity.current.fontScale
+    // An upright phone is tall: rows sharing its height would leave big gaps, so there they follow one another.
+    val upright = rememberIsMobileView()
+    val fitPair = !upright && maxHeight >= minRowHeight * 2
     fun LazyItemScope.rowPlacement(): Modifier {
         val height = if (fitPair) Modifier.fillParentMaxHeight(0.5f) else Modifier
-        return height.padding(bottom = 4.dp).focusGroup()
+        return height.padding(bottom = if (upright) 0.dp else 4.dp).focusGroup()
     }
     SportsColumn(
         Modifier.fillMaxSize().glowRoom().gameListFade(right = true),
@@ -1819,7 +1830,7 @@ private fun MyRows(
         // Your leagues (hold OK to move one) and Follow more, under the games.
         item(key = "followed") {
             MuiRowScroll {
-            val placement = if (hasGames) Modifier.fillParentMaxHeight().landingGroup("followed") else Modifier
+            val placement = if (hasGames && !upright) Modifier.fillParentMaxHeight().landingGroup("followed") else Modifier
             LazyRow(placement.glowRoom().muiRememberFocus().keepFocusIn(right = true).muiBackRow(), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = ROW_END) {
                 items(followed, key = { it.id }) { l -> LeagueBubble(l, l.name, LEAGUE_D, Modifier.width(136.dp), onLong = { onMoveLeague(l) }) { onLeague(l) } }
                 item { LeagueBubble(null, stringResource(R.string.mui_follow_more), LEAGUE_D, Modifier.width(136.dp).stopAtSportsRowEnd(true), icon = Icons.Filled.Add, onClick = onFollow) }
@@ -1896,7 +1907,7 @@ internal fun MuiMatchCard(
     Column(modifier, horizontalAlignment = Alignment.CenterHorizontally) {
         // Measure the caption and badges first. Only the artwork gives up space.
         val artwork = if (fitPair) Modifier.weight(1f, fill = false) else Modifier
-        MuiFocusBox(artwork.fillMaxWidth().height(CARD_H), shape = gameCardShape, scale = 1f, glow = true, requester = requester, onLong = onLong, onClick = onClick) { focused ->
+        MuiFocusBox(artwork.fillMaxWidth().height(CARD_H), shape = gameCardShape, scale = 1f, card = true, requester = requester, onLong = onLong, onClick = onClick) { focused ->
             // The glow margin retains a completely faded previous game. Keep its
             // real focus target, dimensions and text so Left still works immediately.
             if (!focused && faded?.value == true) return@MuiFocusBox
@@ -2075,73 +2086,6 @@ internal fun ChannelPlayRow(m: ChannelMatch, tag: String?, tagColor: Color, requ
 }
 
 // ------------------------------------------------------------------ tables
-
-@Composable
-private fun MuiTables(
-    vm: SportsViewModel,
-    selected: String?,
-    follows: com.nuvio.tv.livetv.sports.SportsFollows,
-    onMenu: (League) -> Unit,
-    /** OK on a team: its card. */
-    onTeam: (String, com.nuvio.tv.livetv.sports.StandingsRow, com.nuvio.tv.livetv.sports.Standings) -> Unit = { _, _, _ -> },
-    onSelect: (String) -> Unit,
-) {
-    val leagues = remember(follows) {
-        vm.repo.tableLeagues(follows).ifEmpty { vm.repo.activeLeagues().filter { vm.repo.mayHaveTable(it) }.take(30) }
-    }
-    val current = selected?.takeIf { id -> leagues.any { it.id == id } } ?: leagues.firstOrNull()?.id
-    if (leagues.isEmpty()) { Note("No tables for your leagues yet. Follow a league or team first."); return }
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(start = 4.dp, end = 48.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-        itemsIndexed(leagues, key = { _, l -> l.id }) { i, l ->
-            LeagueCircle(l.short, l, current == l.id, Modifier.stopAtSportsRowEnd(i == leagues.lastIndex),
-                onLong = { onMenu(l) }, onClick = { onSelect(l.id) })
-        }
-    }
-    if (current == null) return
-    val league = SportsCatalog.league(current)
-    // Done (true) once the answer is in: a league with no table then says so, instead of "Loading" for ever.
-    val st by produceState<Pair<Boolean, Standings?>>(false to null, current) {
-        value = false to null
-        value = true to runCatching { vm.repo.standings(current) }.getOrNull()
-    }
-    MuiText(league?.name ?: "", size = 20, weight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
-    val table = st.second
-    if (table == null) { Note(if (st.first) "No table for ${league?.name ?: "this league"}." else "Loading the table…"); return }
-    val cols = table.columns.take(8)
-    LazyColumn(Modifier.fillMaxSize().padding(end = 48.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        table.groups.forEach { g ->
-            if (table.groups.size > 1) item(key = "g:${g.name}") { MuiText(g.name, size = 15, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.padding(top = 10.dp, bottom = 2.dp)) }
-            item(key = "c:${g.name}") {
-                Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp)) {
-                    Spacer(Modifier.width(120.dp)); Spacer(Modifier.weight(1f))
-                    cols.forEach { MuiText(it.label, size = 12, color = Mui.Dim, modifier = Modifier.width(58.dp), weight = FontWeight.SemiBold) }
-                }
-            }
-            items(g.rows, key = { "r:${g.name}:${it.id}" }) { r ->
-                MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), scale = 1f, onClick = { onTeam(current, r, table) }) { focused ->
-                    Row(
-                        Modifier.fillMaxWidth().height(46.dp).clip(RoundedCornerShape(12.dp)).background(if (focused) Mui.Raised else Mui.Card)
-                            .drawBehind { r.zone?.let { drawRect(Color(it.color), size = androidx.compose.ui.geometry.Size(4.dp.toPx(), size.height)) } }
-                            .padding(horizontal = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        MuiText("${r.pos}", size = 15, weight = FontWeight.Bold, modifier = Modifier.width(36.dp))
-                        Box(Modifier.size(28.dp)) {
-                            // The table's own crest when it has one; every club without one (CAF Confederation Cup, Brasileirao,
-                            // the Algerian league...) is looked up through the logo providers.
-                            val rowTeam = remember(r.id, current) { TeamInfo(current, r.id, r.name, r.name, r.abbr, null, null, null, r.logo) }
-                            val rowLogo = rememberTeamLogoUrl(rowTeam)
-                            if (!rowLogo.isNullOrBlank()) AsyncImage(model = com.nuvio.tv.livetv.sports.SportsImages.secure(rowLogo), contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize())
-                        }
-                        Spacer(Modifier.width(12.dp))
-                        MuiText(r.name, size = 15, weight = FontWeight.Medium, modifier = Modifier.weight(1f))
-                        cols.forEach { c -> MuiText(r.values[c.key] ?: "", size = 14, modifier = Modifier.width(58.dp)) }
-                    }
-                }
-            }
-        }
-    }
-}
 
 // ------------------------------------------------------------------ all leagues
 

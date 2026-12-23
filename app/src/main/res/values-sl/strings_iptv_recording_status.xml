@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">Posnetki</string>
     <string name="iptv_rec_notif_channel_desc">Prikazano, medtem ko Live TV snema</string>
     <string name="iptv_rec_notif_recording">Snemanje Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">pretvorba ni uspela</string>
 </resources>

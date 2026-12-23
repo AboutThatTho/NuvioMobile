@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.KnownText
 import com.nuvio.tv.livetv.record.FoundComputer
 import com.nuvio.tv.livetv.record.NetworkFolderConfig
 import com.nuvio.tv.livetv.record.NetworkFolderFinder

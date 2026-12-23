@@ -19,7 +19,7 @@
     <string name="iptv_recui_keep_last">Garder les %1$d derniers</string>
     <string name="iptv_recui_keep_all">Tout garder</string>
     <string name="iptv_recui_stopping">Arrêt en cours</string>
-    <string name="iptv_recui_of_count">\" (%1$d sur %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d sur %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s sur %2$s</string>
     <string name="iptv_recui_stops_when_done">S\'arrête quand cet enregistrement est terminé</string>
     <string name="iptv_recui_stopping_dots">Arrêt…</string>
@@ -55,7 +55,7 @@
     <string name="iptv_recui_information">Informations</string>
     <string name="iptv_recui_delete">Supprimer</string>
     <string name="iptv_recui_fix_match_scope">Utilisé pour tous les enregistrements de ce programme, maintenant et plus tard</string>
-    <string name="iptv_recui_move_busy_network">\" Vers ou depuis le dossier réseau, l\'opération s\'arrête une fois l\'enregistrement en cours de déplacement terminé.\"</string>
+    <string name="iptv_recui_move_busy_network">" Vers ou depuis le dossier réseau, l\'opération s\'arrête une fois l\'enregistrement en cours de déplacement terminé."</string>
     <string name="iptv_recui_stop_moving">Arrêter le déplacement</string>
     <string name="iptv_recui_keep_going">Continuer</string>
     <string name="iptv_recui_move_one">Déplacer « %1$s »</string>
@@ -112,4 +112,14 @@
         <item quantity="one">%d épisode</item>
         <item quantity="other">%d épisodes</item>
     </plurals>
+    <string name="iptv_recui_info_playlist">"Liste de lecture"</string>
+    <string name="iptv_recui_n_new">"%1$d nouveaux"</string>
+    <string name="iptv_recui_keep_last_value">"Les %1$d derniers"</string>
+    <string name="iptv_recui_move_busy_detail">"« %1$s »%2$s · %3$s. Les enregistrements déjà déplacés le restent ; les autres ne bougent pas."</string>
+    <string name="iptv_recui_add_recording">"+ Nouvel enregistrement"</string>
+    <string name="iptv_recui_nothing_yet_why">"« %1$s » n\'a encore rien enregistré : %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"« %1$s » n\'a encore rien enregistré. Patientez quelques secondes."</string>
+    <string name="iptv_recui_minutes">"%1$d min"</string>
+    <string name="iptv_recui_setting_value">"%1$s : %2$s"</string>
+    <string name="iptv_recui_duration_h">"%1$d h %2$d min"</string>
 </resources>

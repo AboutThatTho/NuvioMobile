@@ -199,10 +199,14 @@
     <string name="iptv_od_not_connected">Není připojeno · připojte %1$s</string>
     <string name="iptv_on_demand_choose_version">Vyberte verzi</string>
     <string name="iptv_on_demand_choose_version_hint">Váš poskytovatel má tento titul více než jednou.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"Seriály"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Složku stahování se nepodařilo otevřít.</string>
+    <string name="iptv_od_download_badge">"STAŽ."</string>
+    <string name="iptv_od_adding_genres">"Přidávání žánrů… zbývá %1$s"</string>
+    <string name="iptv_od_find_in">Najít v On Demand</string>
+    <string name="iptv_od_find_none">Nic nenalezeno. Zkuste kratší název nebo ten, který používá váš poskytovatel.</string>
     <string name="iptv_ondemand_adding_genres">Přidávám žánry… zbývá %1$,d</string>
     <string name="iptv_ondemand_other_category">Ostatní</string>
     <string name="iptv_ondemand_http_error">HTTP %1$d</string>
@@ -214,4 +218,7 @@
     <string name="iptv_od_header">\"On Demand\"</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">Složku stahování se nepodařilo otevřít.</string>
+    <string name="iptv_od_err_link">Zdroj vrátil HTTP %1$d. Vyberte zdroj znovu, abyste získali nový odkaz.</string>
+    <string name="iptv_od_err_transfer">Spojení bylo přerušeno. Zopakujte stahování nebo vyberte jiný zdroj.</string>
+    <string name="iptv_od_err_write">Stažený soubor se nepodařilo uložit. Zkontrolujte volné místo a znovu připojte disk nebo síťovou složku.</string>
 </resources>

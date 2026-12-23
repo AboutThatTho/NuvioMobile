@@ -121,7 +121,6 @@
     <string name="iptv_calendar_on_now">Zdaj na sporedu</string>
     <string name="iptv_calendar_watched_badge">✓ OGLEDANO</string>
     <string name="iptv_calendar_out_at_home">Za ogled doma ob izidu</string>
-    <string name="iptv_calendar_minutes">%1$d min</string>
     <string name="iptv_calendar_episodes_count">%1$d epizod</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d epizod (cela sezona)</string>
     <string name="iptv_calendar_live_badge">● V ŽIVO</string>
@@ -419,9 +418,7 @@
     <string name="iptv_calendar_now">zdaj</string>
     <string name="iptv_calendar_today_at">danes %1$s</string>
     <string name="iptv_calendar_tomorrow_at">jutri %1$s</string>
-    <string name="iptv_calendar_badge_rec">● SNEMANJE</string>
     <string name="iptv_calendar_badge_series_dot">● SERIJA</string>
-    <string name="iptv_calendar_badge_reminder">⏰ OPOMNIK</string>
     <string name="iptv_calendar_picker_record_title">SNEMAJ · IZBERI KANAL</string>
     <string name="iptv_calendar_picker_watch_title">GLEJ · IZBERI KANAL</string>
     <string name="iptv_calendar_not_found_in_guide">ni najdeno v vašem vodniku</string>
@@ -449,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s spet uporablja kanale iz vašega vodnika</string>
     <string name="iptv_calendar_saved_channels_note">Kanali, ki ste jih koledarju naročili uporabljati, za omrežje ali za eno oddajo. OK enega pozabi: koledar spet sam izbere kanal.</string>
     <string name="iptv_calendar_label_network">%1$s (omrežje)</string>
-    <string name="iptv_calendar_ok_forget">OK: pozabi</string>
     <string name="iptv_sports_remind_when_starts">Ko se začne</string>
     <string name="iptv_sports_remind_minutes_before">%1$d minut prej</string>
     <string name="iptv_sports_channel_check_off_hint">Preskoči samodejna preverjanja.</string>
@@ -615,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Vsa okna</string>
     <string name="iptv_multiview_full_screen">Celoten zaslon</string>
     <string name="iptv_multiview_exit">Izhod</string>
-    <string name="iptv_multiview_paused">Zaustavljeno</string>
-    <string name="iptv_multiview_sound_pane">Zvok: O%1$d</string>
     <string name="iptv_multiview_playback_paused">Predvajanje zaustavljeno. Izberite okno za ponovni poskus zvoka.</string>
     <string name="iptv_multiview_hint_back_all_panes">Nazaj: vsa okna</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Držite OK: celoten zaslon</string>
@@ -814,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$s lestvica</string>
     <string name="iptv_sports_league_table">%1$s lestvica</string>
     <string name="iptv_multiview_other_streams">Drugi tokovi</string>
-    <string name="iptv_multiview_hint_search">OK: predvajaj v O%1$d · Nazaj: zapri iskanje</string>
     <string name="iptv_multiview_hint_choose">OK: izberi · Nazaj: tekme</string>
-    <string name="iptv_multiview_hint_stream">OK: predvajaj ta tok v O%1$d · Nazaj: tekme</string>
     <string name="iptv_multiview_hint_games">OK: predvajaj v O%1$d · Držite OK: več možnosti · Nazaj: zapri</string>
-    <string name="iptv_multiview_hint_channels">OK: odpri ali predvajaj v O%1$d · Levo: zloži · Nazaj: zapri</string>
     <string name="iptv_multiview_view_sports_hub">Ogled v Športnem središču</string>
     <string name="iptv_multiview_view_sports_hub_hint">Odpre stran tekme; Nazaj se vrne sem</string>
     <string name="iptv_multiview_no_streams_available">Ni razpoložljivih tokov za to tekmo.</string>
@@ -826,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Ni razpoložljivih tekem v živo</string>
     <string name="iptv_multiview_no_live_games_hint">Vaše športne tekme se prikažejo tukaj, ko so v živo ali se bodo kmalu začele.</string>
     <string name="iptv_multiview_no_channels">Ni razpoložljivih kanalov. Dodajte seznam predvajanja v nastavitvah Live TV.</string>
-    <string name="iptv_multiview_pane_short">O%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 zaslon</string>
     <string name="iptv_multiview_layout_two_screens">2 zaslona</string>
     <string name="iptv_multiview_layout_three_screens">3 zasloni</string>
@@ -990,10 +980,6 @@
     <string name="iptv_player_err_http_other">Ponudnik je odgovoril HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">Ponudnik trenutno ne pošilja tega kanala pravilno</string>
     <string name="iptv_player_err_no_connection">Ponudnika trenutno ni mogoče doseči</string>
-    <string name="iptv_player_err_no_stream">Ponudnik trenutno nima toka tega kanala</string>
-    <string name="iptv_player_err_protected">Ta kanal je zaščiten in ga ni bilo mogoče odkleniti</string>
-    <string name="iptv_player_err_cant_play">Ta televizor ni mogel predvajati slike ali zvoka tega kanala</string>
-    <string name="iptv_player_err_not_playing">Ta kanal trenutno ne predvaja</string>
     <string name="iptv_player_captions_none_found">V tem toku ni ničesar najdenega</string>
     <string name="iptv_player_captions_checking">Preverjanje …</string>
     <string name="iptv_player_captions_none">Brez</string>
@@ -1001,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Zvok</string>
     <string name="iptv_player_track_number">Steza %1$d</string>
     <string name="iptv_multiview_press_ok">Pritisnite OK</string>
-    <string name="iptv_multiview_stream_unavailable">Tok ni na voljo</string>
     <string name="iptv_multiview_add_channel">Dodaj kanal</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK za zamenjavo ali ponovni poskus tega okna</string>
     <string name="iptv_crash_title_freeze_recovered">Zamrznitev ob zagonu filma odpravljena</string>
@@ -1041,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Možnosti Live TV (snemanje, opomnik, kanal …)</string>
     <string name="iptv_calendar_series_premiere">Premiera serije</string>
     <string name="iptv_calendar_season_premieres">Sezona %1$s ima premiero</string>
-    <string name="iptv_calendar_next_episode_finale">Naslednja epizoda (finale)</string>
-    <string name="iptv_calendar_next_episode">Naslednja epizoda</string>
     <string name="iptv_rec_channel_description">Prikazano, medtem ko Live TV snema</string>
     <string name="iptv_rec_notification_recording">Snemanje Live TV</string>
     <string name="iptv_rec_show_already_on">Ta oddaja je že bila na sporedu</string>
@@ -1139,7 +1122,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Oznak za oglase ni bilo mogoče kopirati v omrežno mapo</string>
     <string name="iptv_rec_markers_copy_from_failed">Oznak za oglase ni bilo mogoče kopirati iz omrežne mape</string>
     <string name="iptv_calendar_today_failed">Današnjih oddaj ni bilo mogoče pridobiti. Preverite povezavo.</string>
-    <string name="iptv_calendar_channel_gone">kanal, ki ni več v vašem seznamu predvajanja</string>
     <string name="iptv_calendar_using_channel_for">Uporaba %1$s za %2$s (nastavili ste vi)</string>
     <string name="iptv_calendar_always_using_channel_for">Vedno uporabljam %1$s za %2$s</string>
     <string name="iptv_calendar_channel_no_longer">Ta kanal ni več v vašem seznamu predvajanja</string>
@@ -1157,16 +1139,10 @@
     <string name="iptv_calendar_movie_aired">Ta film je že bil predvajan</string>
     <string name="iptv_calendar_on_calendar">%1$s je v vašem koledarju (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s odstranjeno iz vašega koledarja</string>
-    <string name="iptv_calendar_score_final">Konec</string>
     <string name="iptv_calendar_score_final_with">Konec · %1$s</string>
-    <string name="iptv_calendar_score_live">V živo</string>
     <string name="iptv_calendar_score_live_with">V živo · %1$s</string>
-    <string name="iptv_calendar_day_of">Dan %1$d od %2$d</string>
     <string name="iptv_calendar_at_home_date">Doma %1$s</string>
     <string name="iptv_calendar_not_out_yet">Za ogled doma še ni na voljo</string>
-    <string name="iptv_calendar_status_ended">Zaključeno</string>
-    <string name="iptv_calendar_status_waiting">Čakanje na novice o novi sezoni</string>
-    <string name="iptv_calendar_status_running">Novih epizod še ni napovedanih</string>
     <string name="iptv_calendar_status_in_development">V pripravi</string>
     <string name="iptv_multiview_stream_lost">Povezava s tem tokom je bila izgubljena. Poskusite znova ali izberite drug kanal.</string>
     <string name="iptv_multiview_provider_refused">Ponudnik je zavrnil ta tok. Preverite račun ali poskusite drug kanal.</string>
@@ -1457,9 +1433,6 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d h</string>
     <string name="iptv_sports_age_days">%1$d dni</string>
-    <string name="iptv_multiview_queue_full">Multiview že ima %1$d kanalov. Odprite Multiview, da jih spremenite.</string>
-    <string name="iptv_multiview_queue_already">Že v Multiview (%1$d od %2$d).</string>
-    <string name="iptv_multiview_queue_added">Dodano v Multiview (%1$d od %2$d). Odprite Multiview iz zgornje vrstice vodnika.</string>
     <string name="iptv_multiview_couldnt_start">Ta televizor ni mogel zagnati tega toka. Poskusite drug kanal.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanal</string>

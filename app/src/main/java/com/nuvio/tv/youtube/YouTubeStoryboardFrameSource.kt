@@ -133,7 +133,7 @@ internal class YouTubeStoryboardFrameSource(
                     Log.w(TAG, "sheet $group -> HTTP ${response.code}")
                     null
                 } else {
-                    val data = response.body.source()
+                    val data = checkNotNull(response.body).source()
                     if (data.request(2L * 1024 * 1024 + 1)) null else data.readByteArray()
                 }
             }

@@ -10,4 +10,9 @@
     <string name="iptv_mx_watching">Наблюдава се</string>
     <string name="iptv_mx_channels">Канали</string>
     <string name="iptv_mx_a11y_playing">Възпроизвежда се</string>
+    <string name="iptv_mx_tag_upcoming">"ПРЕДСТОЯЩО"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Още %d канал съвпада"</item>
+        <item quantity="other">"Още %d канала съвпадат"</item>
+    </plurals>
 </resources>

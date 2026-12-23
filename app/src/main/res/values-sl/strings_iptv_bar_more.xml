@@ -33,4 +33,5 @@
     <string name="iptv_bar_catchup">Zamik</string>
     <string name="iptv_bar_mv_exit">Izhod</string>
     <string name="iptv_bar_tied">izenačeno</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
 </resources>

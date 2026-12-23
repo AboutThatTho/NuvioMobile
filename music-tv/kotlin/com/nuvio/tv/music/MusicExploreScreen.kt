@@ -6,7 +6,7 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.livetv.mui.Mui
+import com.nuvio.tv.ui.util.tryRequestFocus
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -27,8 +27,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -48,14 +46,18 @@ import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.MoodGenre
 import com.nuvio.tv.R
+import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -63,9 +65,6 @@ import kotlinx.coroutines.withContext
 
 /** Mood tiles fetch their cover two at a time; the repository caches the shelves. */
 private val moodCoverGate = Semaphore(2)
-
-/** Tile is 109 dp tall with 15 dp padding, so the cover fills the inner height. */
-private val MoodCoverSize = 79.dp
 
 @Composable
 internal fun MusicExploreScreen(
@@ -88,7 +87,8 @@ internal fun MusicExploreScreen(
             !hasAnything -> MusicEmptyState(
                 title = stringResource(R.string.music_p2_nothing_to_explore),
                 message = stringResource(R.string.music_p2_service_no_moods),
-                modifier = modifier
+                modifier = modifier,
+                onRetry = onRetry
             )
             else -> MoodList(
                 state = state,
@@ -117,6 +117,7 @@ private fun MoodList(
     modifier: Modifier = Modifier
 ) {
     val firstMoodFocus = remember { FocusRequester() }
+    val columns = if (rememberIsMobileView()) 2 else 3
     LazyColumn(
         modifier = modifier.fillMaxSize(),
         contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
@@ -137,13 +138,13 @@ private fun MoodList(
                     Spacer(Modifier.height(10.dp))
                 }
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    section.items.chunked(3).forEachIndexed { rowIndex, row ->
+                    section.items.chunked(columns).forEachIndexed { rowIndex, row ->
                         Row(
                             Modifier.fillMaxWidth().padding(horizontal = 26.dp),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
                         ) {
                             row.forEachIndexed { columnIndex, mood ->
-                                val absoluteIndex = rowIndex * 3 + columnIndex
+                                val absoluteIndex = rowIndex * columns + columnIndex
                                 MoodTile(
                                     mood = mood,
                                     modifier = Modifier
@@ -158,7 +159,7 @@ private fun MoodList(
                                     onClick = { onMoodClick(mood) }
                                 )
                             }
-                            repeat(3 - row.size) {
+                            repeat(columns - row.size) {
                                 Spacer(Modifier.weight(1f))
                             }
                         }
@@ -199,7 +200,7 @@ private fun MoodList(
                 Text(
                     text = stringResource(R.string.music_explore_loading),
                     color = MusicPalette.textSecondary,
-                    fontSize = 10.5.sp,
+                    fontSize = MusicType.Tiny,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
             }
@@ -214,15 +215,16 @@ private fun ExploreHeader() {
             text = stringResource(R.string.music_tab_explore),
             color = MusicPalette.text,
             fontFamily = MusicDisplay,
-            fontSize = 40.sp,
-            lineHeight = 43.sp,
-            fontWeight = FontWeight.Bold
+            fontSize = MusicType.Display,
+            lineHeight = MusicType.HeadingLine,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.spokenHeading()
         )
         Spacer(Modifier.height(5.dp))
         Text(
             text = stringResource(R.string.music_p2_moods_moments_and_genres_for),
             color = MusicPalette.textSecondary,
-            fontSize = 14.sp
+            fontSize = MusicType.Body
         )
     }
 }
@@ -259,12 +261,14 @@ private fun MoodTile(
         animationSpec = tween(140),
         label = "moodTileScale"
     )
-    val base = mood.stripeColor?.let { Color(it) } ?: MusicPalette.accentPurple
+    val base = mood.stripeColor?.let { Color(it) } ?: MusicPalette.accent
     // YouTube's stripe colours range from near-black to pale yellow. Keep every tile
     // recognisably its own hue, but pull the whole set toward ink so the title can stay white.
     val light = lerp(base, MusicPalette.background, 0.46f)
     val dark = lerp(base, MusicPalette.background, 0.64f)
     val shape = RoundedCornerShape(15.dp)
+    // The tile is 109 dp tall with 15 dp padding, so the cover fills the inner height; a phone's tile is narrow.
+    val coverSize = mobileDp(79.dp, 52.dp)
     val background = Brush.linearGradient(listOf(light, dark))
     Box(
         modifier
@@ -276,12 +280,12 @@ private fun MoodTile(
             .clip(shape)
             .background(background)
             .border(
-                width = if (focused) 3.dp else 1.dp,
-                color = if (focused) Mui.accent else Color.White.copy(alpha = 0.12f),
-                shape = shape
+                if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
+                else BorderStroke(NuvioTheme.spacing.xxs, MusicLook.OnImage.copy(alpha = 0.12f)),
+                shape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(15.dp)
     ) {
         // YouTube's covers are square and often carry their own printed title, so show the
@@ -290,30 +294,30 @@ private fun MoodTile(
             url = coverUrl,
             modifier = Modifier
                 .align(Alignment.CenterEnd)
-                .size(MoodCoverSize),
+                .size(coverSize),
             cornerRadius = 10.dp,
             iconSize = 26.dp,
             artworkPx = 240
         )
         Text(
             text = mood.title,
-            color = Color.White,
+            color = MusicLook.OnImage,
             fontFamily = MusicDisplay,
-            fontSize = 22.sp,
-            lineHeight = 24.sp,
+            fontSize = MusicType.Large,
+            lineHeight = MusicType.TitleLine,
             fontWeight = FontWeight.Bold,
             maxLines = 2,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             modifier = Modifier
                 .align(Alignment.TopStart)
-                .padding(end = MoodCoverSize + 12.dp)
+                .padding(end = coverSize + 12.dp)
         )
         Text(
             text = stringResource(R.string.music_p2_browse),
-            color = Color.White.copy(alpha = 0.68f),
-            fontSize = 10.5.sp,
+            color = MusicLook.OnImage.copy(alpha = 0.68f),
+            fontSize = MusicType.Tiny,
             fontWeight = FontWeight.Bold,
-            letterSpacing = 1.2.sp,
+            letterSpacing = MusicType.LabelSpacing,
             modifier = Modifier.align(Alignment.BottomStart)
         )
     }
@@ -331,7 +335,7 @@ private fun MoodDetail(
     val mood = state.selected ?: return
     val backFocus = remember { FocusRequester() }
     LaunchedEffect(mood.browseId) {
-        runCatching { backFocus.requestFocus() }
+        backFocus.tryRequestFocus()
     }
     LazyColumn(
         modifier = modifier.fillMaxSize(),
@@ -344,34 +348,12 @@ private fun MoodDetail(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                var focused by remember { mutableStateOf(false) }
-                Box(
-                    Modifier
-                        .size(38.dp)
-                        .clip(RoundedCornerShape(50))
-                        .background(if (focused) Mui.Focus else MusicPalette.surfaceRaised)
-                        .border(
-                            2.dp,
-                            if (focused) Mui.accent else MusicPalette.border,
-                            RoundedCornerShape(50)
-                        )
-                        .focusRequester(backFocus)
-                        .onFocusChanged { focused = it.isFocused }
-                        .clickable(onClick = onBack),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        Icons.AutoMirrored.Filled.ArrowBack,
-                        contentDescription = stringResource(R.string.music_p2_back),
-                        tint = if (focused) Mui.Text else MusicPalette.text,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
+                MusicBackButton(onBack, Modifier.focusRequester(backFocus))
                 Text(
                     text = mood.title,
                     color = MusicPalette.text,
                     fontFamily = MusicDisplay,
-                    fontSize = 30.sp,
+                    fontSize = MusicType.Big,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
@@ -389,6 +371,14 @@ private fun MoodDetail(
                     message = state.selectedError,
                     onRetry = onRetry,
                     modifier = Modifier.height(260.dp)
+                )
+            }
+            state.selectedShelves.isEmpty() -> item(key = "mood-empty") {
+                MusicEmptyState(
+                    title = stringResource(R.string.music_p2_nothing_to_play),
+                    message = stringResource(R.string.music_p2_this_page_didn_t_list),
+                    modifier = Modifier.height(300.dp),
+                    onRetry = onRetry
                 )
             }
             else -> itemsIndexed(

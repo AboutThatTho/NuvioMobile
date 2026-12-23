@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Grup baru</string>
     <string name="iptv_guide_group_name">Nama grup</string>
     <string name="iptv_guide_rename_group">Ganti nama grup</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Tidak ada informasi</string>
     <string name="iptv_guide_search">Pencarian</string>
     <string name="iptv_guide_assign_epg">Tetapkan EPG</string>
@@ -129,6 +129,9 @@
     <string name="iptv_guide_notice_recent_cleared">Yang baru ditonton dihapus</string>
     <string name="iptv_guide_notice_no_channels_in">Tidak ada saluran di %1$s</string>
     <string name="iptv_guide_shows_matching">Acara yang cocok dengan “%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Tempat Ganti Logo mencari. Matikan yang tidak Anda inginkan dalam daftar."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Panduan program tidak tersedia</string>
     <string name="iptv_guide_add_to_group_title">Tambah \"%1$s\" ke…</string>
     <string name="iptv_guide_added_to_favorites">Menambahkan %1$d ke Favorit</string>
     <string name="iptv_guide_all_guides">Semua panduan</string>
@@ -323,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Turun untuk membaca lebih banyak</string>
     <string name="iptv_guide_read_back_up">▲  Naik untuk kembali</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Atas / Bawah untuk membaca</string>
-    <string name="iptv_guide_no_program_guide">Tidak Ada Panduan Acara</string>
     <string name="iptv_guide_recording_still_starting">Rekaman itu masih dimulai — coba lagi dalam beberapa detik</string>
 </resources>

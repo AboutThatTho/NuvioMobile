@@ -28,6 +28,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioButtonColors
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * Nuvio's long-press menu (docs/THEME.md): a NuvioDialog with the item's name, then one Nuvio button per action,
@@ -84,7 +85,7 @@ fun NuvioMenuHeading(text: String) {
         text,
         style = MaterialTheme.typography.labelMedium,
         color = NuvioTheme.colors.TextSecondary,
-        modifier = Modifier.padding(top = NuvioTheme.spacing.sm)
+        modifier = Modifier.spokenHeading().padding(top = NuvioTheme.spacing.sm)
     )
 }
 
@@ -122,7 +123,7 @@ fun NuvioMenuRow(
                 Box(Modifier.padding(end = NuvioTheme.spacing.md)) { leading() }
             }
             Column(Modifier.weight(1f)) {
-                Text(label, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(label, maxLines = 2, overflow = TextOverflow.Ellipsis) // Two lines: a phone is too narrow for the longer ones
                 if (description != null) {
                     Text(
                         description,

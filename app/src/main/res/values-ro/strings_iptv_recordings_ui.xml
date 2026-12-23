@@ -33,10 +33,10 @@
     <string name="iptv_recui_episodes_to_keep">Episoade de păstrat</string>
     <string name="iptv_recui_record_new_only">Înregistrează: doar episoadele noi</string>
     <string name="iptv_recui_record_all">Înregistrează: toate episoadele</string>
-    <string name="iptv_recui_keep_all_value">\"Toate\"</string>
-    <string name="iptv_recui_start_early">\"Începe înregistrarea mai devreme\"</string>
+    <string name="iptv_recui_keep_all_value">"Toate"</string>
+    <string name="iptv_recui_start_early">"Începe înregistrarea mai devreme"</string>
     <string name="iptv_recui_default_value">Implicit (%1$s)</string>
-    <string name="iptv_recui_keep_after">\"Continuă înregistrarea după\"</string>
+    <string name="iptv_recui_keep_after">"Continuă înregistrarea după"</string>
     <string name="iptv_recui_repeat_detail">%1$s · %2$s la %3$s. Oprirea anulează și difuzările setate care n-au început încă; ce s-a înregistrat rămâne.</string>
     <string name="iptv_recui_stop_repeating">Oprește repetarea</string>
     <string name="iptv_recui_pad_pre_detail">%1$s: pornește cu atât mai devreme înainte de fiecare episod. Episoadele deja setate se modifică și ele. Valoarea implicită urmează Setări › Live TV › Înregistrări.</string>
@@ -47,7 +47,7 @@
     <string name="iptv_recui_resume">Continuă</string>
     <string name="iptv_recui_play">Redă</string>
     <string name="iptv_recui_play_from_beginning">Redă de la început</string>
-    <string name="iptv_recui_stop_recording">\"Oprește înregistrarea\"</string>
+    <string name="iptv_recui_stop_recording">"Oprește înregistrarea"</string>
     <string name="iptv_recui_mark_unwatched">Marchează ca nevizionat</string>
     <string name="iptv_recui_mark_watched">Marchează ca vizionat</string>
     <string name="iptv_recui_move_to">Mută în…</string>
@@ -94,7 +94,7 @@
     <string name="iptv_recui_live_other_tv">În direct, cum s-a difuzat, pe alt televizor</string>
     <string name="iptv_recui_live_aired">În direct, cum s-a difuzat</string>
     <string name="iptv_recui_kept_forever">Pentru totdeauna (nu se șterge niciodată după vechime)</string>
-    <string name="iptv_recui_this_device">\"Acest dispozitiv\"</string>
+    <string name="iptv_recui_this_device">"Acest dispozitiv"</string>
     <string name="iptv_recui_drive_unplugged">O unitate care nu este conectată</string>
     <string name="iptv_recui_today">Azi</string>
     <string name="iptv_recui_tomorrow">Mâine</string>
@@ -107,4 +107,20 @@
     <string name="iptv_recui_mark_all_watched">Marchează toate ca vizionate</string>
     <string name="iptv_recui_move_all">Mută tot în…</string>
     <string name="iptv_recui_delete_all_episodes">Șterge toate episoadele</string>
+    <string name="iptv_recui_n_new">"%1$d noi"</string>
+    <string name="iptv_recui_keep_last_value">"Ultimele %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"„%1$s”%2$s · %3$s. Înregistrările deja mutate rămân mutate; restul rămân unde sunt."</string>
+    <string name="iptv_recui_add_recording">"+ Înregistrare nouă"</string>
+    <string name="iptv_recui_nothing_yet_why">"„%1$s” nu a înregistrat încă nimic: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"„%1$s” nu a înregistrat încă nimic. Așteaptă câteva secunde."</string>
+    <string name="iptv_recui_minutes">"%1$d min"</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_info_aired">"Difuzat"</string>
+    <string name="iptv_recui_yesterday">"Ieri"</string>
+    <string name="iptv_recui_duration_h">"%1$d h %2$d min"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%d episod"</item>
+        <item quantity="few">"%d episoade"</item>
+        <item quantity="other">"%d de episoade"</item>
+    </plurals>
 </resources>

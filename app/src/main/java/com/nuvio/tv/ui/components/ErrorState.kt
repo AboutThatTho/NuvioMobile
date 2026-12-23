@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -25,18 +30,30 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.tryRequestFocus
+
+private const val ID_LINE = "\n\nID: "
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 fun ErrorState(
     message: String,
     onRetry: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** The page has nothing else to focus: the remote starts on Retry. */
+    focusRetry: Boolean = false
 ) {
+    // A details page adds the title's id under the reason: the reason is read without it.
+    val reason = message.substringBeforeLast(ID_LINE)
     val displayMessage = buildErrorStatePresentation(
-        message = message,
+        message = com.nuvio.tv.core.util.plainStateMessage(androidx.compose.ui.platform.LocalContext.current, reason),
         strings = rememberErrorStateStrings()
-    ).annotated
+    ).annotated + AnnotatedString(message.removePrefix(reason))
+    val retryFocus = remember { FocusRequester() }
+    if (focusRetry) LaunchedEffect(Unit) {
+        withFrameNanos { }
+        retryFocus.tryRequestFocus()
+    }
 
     Column(
         modifier = modifier.fillMaxSize(),
@@ -52,6 +69,7 @@ fun ErrorState(
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
         Button(
             onClick = onRetry,
+            modifier = Modifier.focusRequester(retryFocus),
             colors = ButtonDefaults.colors(
                 containerColor = NuvioTheme.colors.BackgroundCard,
                 contentColor = NuvioTheme.colors.TextPrimary,

@@ -121,10 +121,8 @@
     <string name="iptv_calendar_on_now">Sedang tayang</string>
     <string name="iptv_calendar_watched_badge">✓ DITONTON</string>
     <string name="iptv_calendar_out_at_home">Tayang untuk ditonton di rumah</string>
-    <string name="iptv_calendar_streaming">streaming</string>
     <string name="iptv_calendar_episodes_count">%1$d episode</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d episode (satu musim penuh)</string>
-    <string name="iptv_calendar_vs">vs</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Minggu ini</string>
     <string name="iptv_calendar_next_week">Minggu depan</string>
@@ -420,9 +418,7 @@
     <string name="iptv_calendar_now">sekarang</string>
     <string name="iptv_calendar_today_at">hari ini %1$s</string>
     <string name="iptv_calendar_tomorrow_at">besok %1$s</string>
-    <string name="iptv_calendar_badge_rec">● REC</string>
     <string name="iptv_calendar_badge_series_dot">● SERIAL</string>
-    <string name="iptv_calendar_badge_reminder">⏰ PENGINGAT</string>
     <string name="iptv_calendar_picker_record_title">REKAM · PILIH CHANNEL</string>
     <string name="iptv_calendar_picker_watch_title">TONTON · PILIH CHANNEL</string>
     <string name="iptv_calendar_not_found_in_guide">tidak ditemukan di panduanmu</string>
@@ -450,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s memakai lagi channel yang ditemukan di panduanmu</string>
     <string name="iptv_calendar_saved_channels_note">Channel yang kamu suruh Kalender pakai, untuk jaringan atau satu acara. OK melupakan satu: Kalender memilih channel sendiri lagi.</string>
     <string name="iptv_calendar_label_network">%1$s (jaringan)</string>
-    <string name="iptv_calendar_ok_forget">OK: lupakan</string>
     <string name="iptv_sports_remind_when_starts">Saat mulai</string>
     <string name="iptv_sports_remind_minutes_before">%1$d menit sebelum</string>
     <string name="iptv_sports_channel_check_off_hint">Tanpa pemeriksaan otomatis.</string>
@@ -616,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Semua panel</string>
     <string name="iptv_multiview_full_screen">Layar penuh</string>
     <string name="iptv_multiview_exit">Keluar</string>
-    <string name="iptv_multiview_paused">Dijeda</string>
-    <string name="iptv_multiview_sound_pane">Suara: P%1$d</string>
     <string name="iptv_multiview_playback_paused">Pemutaran dijeda. Pilih panel untuk mencoba suara lagi.</string>
     <string name="iptv_multiview_hint_back_all_panes">Kembali: semua panel</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Tahan OK: layar penuh</string>
@@ -815,11 +808,8 @@
     <string name="iptv_sports_league_standings">Klasemen %1$s</string>
     <string name="iptv_sports_league_table">Klasemen %1$s</string>
     <string name="iptv_multiview_other_streams">Stream lain</string>
-    <string name="iptv_multiview_hint_search">OK: putar di P%1$d · Kembali: tutup pencarian</string>
     <string name="iptv_multiview_hint_choose">OK: pilih · Kembali: pertandingan</string>
-    <string name="iptv_multiview_hint_stream">OK: putar stream ini di P%1$d · Kembali: pertandingan</string>
     <string name="iptv_multiview_hint_games">OK: putar di P%1$d · Tahan OK: opsi lainnya · Kembali: tutup</string>
-    <string name="iptv_multiview_hint_channels">OK: buka atau putar di P%1$d · Kiri: lipat · Kembali: tutup</string>
     <string name="iptv_multiview_view_sports_hub">Lihat di Sports hub</string>
     <string name="iptv_multiview_view_sports_hub_hint">Buka halaman pertandingan; Kembali untuk ke sini</string>
     <string name="iptv_multiview_no_streams_available">Tidak ada stream yang tersedia untuk pertandingan ini.</string>
@@ -827,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Tidak ada pertandingan live yang tersedia</string>
     <string name="iptv_multiview_no_live_games_hint">Pertandingan Olahragamu muncul di sini saat live atau hampir mulai.</string>
     <string name="iptv_multiview_no_channels">Tidak ada channel yang tersedia. Tambahkan playlist di pengaturan Live TV.</string>
-    <string name="iptv_multiview_pane_short">P%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 layar</string>
     <string name="iptv_multiview_layout_two_screens">2 layar</string>
     <string name="iptv_multiview_layout_three_screens">3 layar</string>
@@ -991,10 +980,6 @@
     <string name="iptv_player_err_http_other">Penyedia menjawab HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">Penyedia tidak mengirim saluran ini dengan benar saat ini</string>
     <string name="iptv_player_err_no_connection">Penyedia tidak dapat dijangkau saat ini</string>
-    <string name="iptv_player_err_no_stream">Penyedia tidak punya stream channel ini saat ini</string>
-    <string name="iptv_player_err_protected">Saluran ini dilindungi dan tidak dapat dibuka</string>
-    <string name="iptv_player_err_cant_play">TV ini tidak bisa memutar gambar atau suara channel ini</string>
-    <string name="iptv_player_err_not_playing">Saluran ini sedang tidak tayang</string>
     <string name="iptv_player_captions_none_found">Tidak ditemukan di stream ini</string>
     <string name="iptv_player_captions_checking">Memeriksa…</string>
     <string name="iptv_player_captions_none">Tidak Ada</string>
@@ -1002,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Audio</string>
     <string name="iptv_player_track_number">Trek %1$d</string>
     <string name="iptv_multiview_press_ok">Tekan OK</string>
-    <string name="iptv_multiview_stream_unavailable">Stream tidak tersedia</string>
     <string name="iptv_multiview_add_channel">Tambah channel</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK untuk mengganti atau mencoba lagi panel ini</string>
     <string name="iptv_crash_title_freeze_recovered">Pembekuan saat memulai film berhasil dipulihkan</string>
@@ -1042,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Opsi Live TV (rekam, ingatkan, channel…)</string>
     <string name="iptv_calendar_series_premiere">Tayang perdana serial</string>
     <string name="iptv_calendar_season_premieres">Musim %1$s tayang perdana</string>
-    <string name="iptv_calendar_next_episode_finale">Episode berikutnya (final)</string>
-    <string name="iptv_calendar_next_episode">Episode berikutnya</string>
     <string name="iptv_rec_channel_description">Ditampilkan saat Live TV merekam</string>
     <string name="iptv_rec_notification_recording">Merekam Live TV</string>
     <string name="iptv_rec_show_already_on">Acara itu sudah tayang</string>
@@ -1139,7 +1121,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Penanda iklan gagal disalin ke folder jaringan</string>
     <string name="iptv_rec_markers_copy_from_failed">Penanda iklan gagal disalin dari folder jaringan</string>
     <string name="iptv_calendar_today_failed">Acara hari ini gagal dimuat. Periksa koneksimu.</string>
-    <string name="iptv_calendar_channel_gone">channel yang sudah tidak ada di playlist-mu</string>
     <string name="iptv_calendar_using_channel_for">Memakai %1$s untuk %2$s (kamu yang mengatur)</string>
     <string name="iptv_calendar_always_using_channel_for">Selalu menggunakan %1$s untuk %2$s</string>
     <string name="iptv_calendar_channel_no_longer">Channel itu sudah tidak ada di playlist-mu</string>
@@ -1157,16 +1138,10 @@
     <string name="iptv_calendar_movie_aired">Film ini sudah tayang</string>
     <string name="iptv_calendar_on_calendar">%1$s ada di Kalendermu (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s dihapus dari Kalendermu</string>
-    <string name="iptv_calendar_score_final">Akhir</string>
     <string name="iptv_calendar_score_final_with">Akhir · %1$s</string>
-    <string name="iptv_calendar_score_live">Live</string>
     <string name="iptv_calendar_score_live_with">Live · %1$s</string>
-    <string name="iptv_calendar_day_of">Hari ke-%1$d dari %2$d</string>
     <string name="iptv_calendar_at_home_date">Di rumah %1$s</string>
     <string name="iptv_calendar_not_out_yet">Belum bisa ditonton di rumah</string>
-    <string name="iptv_calendar_status_ended">Tamat</string>
-    <string name="iptv_calendar_status_waiting">Menunggu kabar musim berikutnya</string>
-    <string name="iptv_calendar_status_running">Belum ada episode baru yang diumumkan</string>
     <string name="iptv_calendar_status_in_development">Dalam pengembangan</string>
     <string name="iptv_multiview_stream_lost">Koneksi ke stream ini terputus. Coba lagi atau pilih channel lain.</string>
     <string name="iptv_multiview_provider_refused">Penyedia menolak stream ini. Periksa akun atau coba channel lain.</string>
@@ -1457,9 +1432,6 @@
     <string name="iptv_sports_age_min">%1$d mnt</string>
     <string name="iptv_sports_age_hours">%1$d jam</string>
     <string name="iptv_sports_age_days">%1$d hari</string>
-    <string name="iptv_multiview_queue_full">Multiview sudah punya %1$d channel. Buka Multiview untuk mengubahnya.</string>
-    <string name="iptv_multiview_queue_already">Sudah ada di Multiview (%1$d dari %2$d).</string>
-    <string name="iptv_multiview_queue_added">Ditambahkan ke Multiview (%1$d dari %2$d). Buka Multiview dari baris atas panduan.</string>
     <string name="iptv_multiview_couldnt_start">TV ini tidak bisa memulai stream ini. Coba channel lain.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Channel</string>

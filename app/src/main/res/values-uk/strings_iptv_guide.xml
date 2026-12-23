@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">Нова група</string>
     <string name="iptv_guide_group_name">Назва групи</string>
     <string name="iptv_guide_rename_group">Перейменувати групу</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Немає інформації</string>
     <string name="iptv_guide_search">Пошук</string>
     <string name="iptv_guide_assign_epg">Призначити EPG</string>
@@ -130,6 +130,8 @@
     <string name="iptv_guide_notice_recent_cleared">Нещодавно переглянуте очищено</string>
     <string name="iptv_guide_notice_no_channels_in">У %1$s немає каналів</string>
     <string name="iptv_guide_shows_matching">Шоу, що збігаються з «%1$s»</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Де шукає «Змінити логотип». Вимкніть джерела, які не потрібні у списку."</string>
+    <string name="iptv_guide_no_program_guide">Телепрограма недоступна</string>
     <string name="iptv_guide_add_to_group_title">Додати «%1$s» до…</string>
     <string name="iptv_guide_added_to_favorites">Додано %1$d до Обраного</string>
     <string name="iptv_guide_all_guides">Усі гіди</string>
@@ -324,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Вниз, щоб читати далі</string>
     <string name="iptv_guide_read_back_up">▲  Вгору, щоб повернутися</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Вгору/Вниз, щоб читати</string>
-    <string name="iptv_guide_no_program_guide">Немає доступного гіда програм</string>
     <string name="iptv_guide_recording_still_starting">Запис ще запускається — спробуй знову за кілька секунд</string>
 </resources>

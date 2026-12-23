@@ -316,8 +316,6 @@
     
 <string name="wizard_welcome_points">• Home opens the launcher\'s home page\n• Double-tap Home to switch profile\n• Back never drops you out of the launcher</string>
     
-    <string name="layout_pill_shows_profile">Floating Pill Shows Profile</string>
-    <string name="layout_pill_shows_profile_sub">Show your profile picture and name in the floating pill instead of the page name, on Home only (other pages show no pill, so it never covers a title). It needs more than one profile.</string>
     <string name="appearance_app_tile_shape_banner">Banner</string>
     <string name="appearance_app_tile_shape_rounded_square">Rounded square</string>
     <string name="appearance_app_tile_shape_circle">Circle</string>
@@ -657,7 +655,6 @@
     <string name="search_placeholder_music">Search Music</string>
     <string name="search_start_subtitle_nutube">Type a video, channel or playlist</string>
     <string name="search_start_subtitle_music">Type a song, artist, album or playlist</string>
-    <string name="search_still_searching">Still Searching…</string>
     <string name="search_still_searching_subtitle">Results show here as they come in</string>
     <!-- Links into Music, Live TV, nuTube and search (docs/LINKS.md) -->
     <string name="link_music_not_found">Couldn\'t find “%1$s” in Music</string>

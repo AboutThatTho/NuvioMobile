@@ -47,6 +47,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -92,7 +93,8 @@ fun GenrePickerContent(
                 Text(
                     text = stringResource(R.string.collections_editor_genre_filter),
                     style = MaterialTheme.typography.headlineMedium,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
                 Text(
                     text = title,
@@ -295,7 +297,8 @@ fun EmojiPickerContent(
             Text(
                 text = stringResource(R.string.collections_editor_choose_emoji),
                 style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             NuvioButton(
                 onClick = onBack,

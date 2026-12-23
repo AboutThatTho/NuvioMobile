@@ -12,6 +12,7 @@ import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -45,6 +46,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
@@ -268,6 +271,7 @@ fun SportsScreen(
         }
         true
     }
+    com.nuvio.tv.mobile.MobileSportsTurn.Opened(openId, fromRoute?.let { SportsLaunch.Origin(it, fromLabel.orEmpty()) })
     var fixFor by remember { mutableStateOf<SportsEvent?>(null) }
     var overtimeFor by remember { mutableStateOf<SportsEvent?>(null) }
     // A game opened from the row of games across the top of a game page (the highlight stays there).
@@ -288,6 +292,9 @@ fun SportsScreen(
     // The card last highlighted (not page state: moving the highlight mustn't redraw the page).
     val rowFocus = remember { arrayOfNulls<String>(1) }
     var rowsReturning by remember { mutableStateOf(false) }
+    // The side menu closing: back to the game you were on, unless the menu was opened from the top bar.
+    val menuContentFocus = com.nuvio.tv.LocalContentFocusRequester.current
+    val lastOnTopBar = remember { booleanArrayOf(false) }
     // The top bar's first button (My Sports): where Back goes if the page's own button can't take it.
     val sportsFirstChip = remember { FocusRequester() }
     val hubFocusManager = androidx.compose.ui.platform.LocalFocusManager.current
@@ -537,7 +544,7 @@ fun SportsScreen(
     com.nuvio.tv.livetv.ui.FrameMeter("Sports")
     // A finished game's replays are looked for as soon as its card is highlighted.
     DisposableEffect(viewModel) {
-        val warm: (SportsEvent) -> Unit = { hubFocus.value = it.id; viewModel.repo.warmGame(it) }
+        val warm: (SportsEvent) -> Unit = { lastOnTopBar[0] = false; hubFocus.value = it.id; viewModel.repo.warmGame(it) }
         val focus: (Any, SportsEvent, Boolean) -> Unit = { owner, event, focused ->
             val previous = focusedGameId
             val current = gameCardFocus.update(owner, event.id, focused)
@@ -673,7 +680,12 @@ fun SportsScreen(
             // Left moves along the row and never up to the top bar; once there's nowhere further left, it opens
             // Nuvio's menu, as on every other page. From the top bar, Left opens the menu as before.
             else -> Box(
-                Modifier.fillMaxSize().onKeyEvent { e ->
+                Modifier.fillMaxSize().focusRequester(menuContentFocus).focusProperties {
+                    onEnter = {
+                        // My Sports knows its cards by row and game, the other pages by game.
+                        if (!lastOnTopBar[0]) listOfNotNull(rowFocus[0], hubFocus.value).any { requesterFor(it).tryRequestFocus() }
+                    }
+                }.focusGroup().onKeyEvent { e ->
                     if (e.key != Key.DirectionLeft || e.type != KeyEventType.KeyDown || topBarFocused) {
                         return@onKeyEvent false
                     }
@@ -686,12 +698,12 @@ fun SportsScreen(
                 pageChip = sportsPageChip,
                 topBarFocused = topBarFocused,
                 onBackToTop = { hubToTop(toPage = true) },
-                onTopBarFocus = { topBarFocused = it },
+                onTopBarFocus = { topBarFocused = it; if (it) lastOnTopBar[0] = true },
                 events = events,
                 rowsState = rowsState,
                 rowState = { key, start -> rowStates.getOrPut(key) { androidx.compose.foundation.lazy.LazyListState(start) } },
                 lastRowFocus = rowFocus[0],
-                onRowFocus = { rowFocus[0] = it },
+                onRowFocus = { lastOnTopBar[0] = false; rowFocus[0] = it },
                 rowsReturning = rowsReturning,
                 onRowsReturned = { rowsReturning = false },
                 matches = matches,
@@ -857,7 +869,7 @@ private fun VideoLayer(
                 LiveText("▶", color = SportsLook.Dim, size = SportsType.Big)
                 Spacer(Modifier.height(6.dp))
                 LiveText(sportsText(R.string.sportsui_pick_game_here), color = NuvioColors.TextPrimary, size = SportsType.Body, weight = FontWeight.Bold)
-                LiveText(sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.sportsui_hold_game_touch else R.string.sportsui_hold_ok_game), color = SportsLook.Dim, size = SportsType.Small)
+                LiveText(sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) R.string.sportsui_hold_game_touch else R.string.sportsui_hold_ok_game), color = SportsLook.Dim, size = SportsType.Small)
             }
         }
     }

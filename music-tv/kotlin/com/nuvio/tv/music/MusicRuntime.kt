@@ -37,8 +37,10 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     val musicAddonRegistry by lazy { MusicAddonRegistryStore(this) }
     val musicDownloads by lazy { MusicDownloadsStore(this) }
     val musicDriveUploader by lazy { MusicDriveUploaderStore(this) }
+    val musicEmby by lazy { MusicEmbyStore(this) }
     val musicEqualizer by lazy { MusicEqualizerStore(this) }
     val musicFeedCache by lazy { MusicFeedCacheStore(this) }
+    val musicGemini by lazy { MusicGeminiStore(this) }
     val musicLibrary by lazy { MusicLibraryStore(this) }
     val musicListeningStore by lazy { MusicListeningStorage(this) }
     val musicLosslessOutput by lazy { MusicLosslessOutputStore(this) }
@@ -54,6 +56,9 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     val musicSecurePreferences by lazy { MusicSecurePreferencesStore(this) }
     val musicSettings by lazy { MusicSettingsStore(profile, job) }
     val musicShareServerManager by lazy { MusicShareServerManagerStore(this) }
+    val musicSpotifyImport by lazy { MusicSpotifyImportStore(this) }
+    val musicSpotifyWebSession by lazy { MusicSpotifyWebSessionStore(this) }
+    val musicSpotifyWebSync by lazy { MusicSpotifyWebSyncStore(this) }
     val musicStreamResolver by lazy { MusicStreamResolverStore(this) }
     val musicWebDav by lazy { MusicWebDavStore(this) }
 
@@ -61,9 +66,11 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     // keystore must not take IPTV or the personal file picker down with it.
     fun prepare(app: Context) {
         MusicImport.run(app, this)
+        MusicHomeRows.init(app)
+        MusicHomeRows.useProfile(profile)
         for (store in listOf("nuvio_music_queue", "nuvio_music_library", "nuvio_music_addons_secure",
                 "nuvio_music_lastfm_secure", "nuvio_music_webdav", "nuvio_music_navidrome",
-                "nuvio_music_drive")) {
+                "nuvio_music_drive", "nuvio_music_emby", "music_spotify_web_secure")) {
             musicSecurePreferences.open(app, store)
         }
     }
@@ -111,8 +118,10 @@ val MusicAccountRepository get() = library.musicAccountRepository
 val MusicAddonRegistry get() = library.musicAddonRegistry
 val MusicDownloads get() = library.musicDownloads
 val MusicDriveUploader get() = library.musicDriveUploader
+val MusicEmby get() = library.musicEmby
 val MusicEqualizer get() = library.musicEqualizer
 internal val MusicFeedCache get() = library.musicFeedCache
+val MusicGemini get() = library.musicGemini
 val MusicLibrary get() = library.musicLibrary
 internal val MusicListeningStore get() = library.musicListeningStore
 val MusicLosslessOutput get() = library.musicLosslessOutput
@@ -128,5 +137,8 @@ val MusicScrobbler get() = library.musicScrobbler
 internal val MusicSecurePreferences get() = library.musicSecurePreferences
 val MusicSettings get() = library.musicSettings
 val MusicShareServerManager get() = library.musicShareServerManager
+val MusicSpotifyImport get() = library.musicSpotifyImport
+val MusicSpotifyWebSession get() = library.musicSpotifyWebSession
+val MusicSpotifyWebSync get() = library.musicSpotifyWebSync
 val MusicStreamResolver get() = library.musicStreamResolver
 val MusicWebDav get() = library.musicWebDav

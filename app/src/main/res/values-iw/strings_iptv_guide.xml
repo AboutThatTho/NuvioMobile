@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">קבוצה חדשה</string>
     <string name="iptv_guide_group_name">שם הקבוצה</string>
     <string name="iptv_guide_rename_group">שינוי שם הקבוצה</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">אין מידע</string>
     <string name="iptv_guide_search">חיפוש</string>
     <string name="iptv_guide_assign_epg">שיוך EPG</string>
@@ -130,6 +130,8 @@
     <string name="iptv_guide_notice_recent_cleared">נצפים לאחרונה נוקו</string>
     <string name="iptv_guide_notice_no_channels_in">אין ערוצים ב-%1$s</string>
     <string name="iptv_guide_shows_matching">תוכניות שתואמות ל-“%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"איפה שינוי הלוגו מחפש. כבו את אלה שלא רוצים ברשימה."</string>
+    <string name="iptv_guide_no_program_guide">אין מדריך תוכניות זמין</string>
     <string name="iptv_guide_add_to_group_title">הוספת \"%1$s\" אל…</string>
     <string name="iptv_guide_added_to_favorites">נוספו %1$d למועדפים</string>
     <string name="iptv_guide_all_guides">כל המדריכים</string>
@@ -324,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  למטה כדי לקרוא עוד</string>
     <string name="iptv_guide_read_back_up">▲  למעלה כדי לחזור</string>
     <string name="iptv_guide_read_up_down">▲ ▼  למעלה / למטה כדי לקרוא</string>
-    <string name="iptv_guide_no_program_guide">אין מדריך תוכניות זמין</string>
     <string name="iptv_guide_recording_still_starting">ההקלטה עדיין מתחילה — נסה שוב בעוד כמה שניות</string>
 </resources>

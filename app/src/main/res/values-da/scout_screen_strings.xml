@@ -186,4 +186,9 @@
     <string name="scout_country_setting">Vis mit land i ”Opdag”</string>
     <string name="scout_country_setting_sub">En top 10 at streame, hvad der går i biografen, og hvad der laves i det land, dit Android TV er indstillet til</string>
     <string name="licenses_attributions_justwatch_body">Data om streamingtilgængelighed fra JustWatch.</string>
+    <string name="scout_country_change">Skift land</string>
+    <string name="scout_country_choose">Vælg et land</string>
+    <string name="scout_country_this_tv">Dette tv</string>
+    <string name="scout_country_empty">Intet at vise for %1$s lige nu</string>
+    <string name="scout_country_empty_sub">Prøv igen senere, eller skift land.</string>
 </resources>

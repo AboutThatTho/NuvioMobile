@@ -1,7 +1,8 @@
 package com.nuvio.tv.livetv.multiview
 
-import android.content.Context
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.R
+import android.content.Context
 import com.nuvio.tv.livetv.model.ChannelPlacement
 import com.nuvio.tv.livetv.record.LiveTvNotice
 
@@ -40,12 +41,13 @@ object MultiviewQueue {
     fun take(): List<String> = keys.toList().also { keys.clear() }
 
     fun addAndAnnounce(context: Context, key: String) {
+        val c = context.withAppLocale()
         val original = ChannelPlacement.baseKeyOf(key)
         val (before, count) = synchronized(this) { (original in keys) to add(original) }
         LiveTvNotice.show(when {
-            count < 0 -> context.getString(R.string.iptv_multiview_queue_full, MAX)
-            before -> context.getString(R.string.iptv_multiview_queue_already, count, MAX)
-            else -> context.getString(R.string.iptv_multiview_queue_added, count, MAX)
+            count < 0 -> c.getString(R.string.iptv_multiview_queue_full, MAX)
+            before -> c.getString(R.string.iptv_multiview_queue_already, count, MAX)
+            else -> c.getString(R.string.iptv_multiview_queue_added, count, MAX)
         })
     }
 }

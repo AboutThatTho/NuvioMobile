@@ -55,6 +55,7 @@ import com.nuvio.tv.ui.screens.detail.formatPlaybackTime
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.player.DialogButton
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun PartyPanel(
@@ -97,6 +98,7 @@ fun PartyPanel(
                     text = stringResource(R.string.party_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading(),
                 )
                 DialogButton(
                     text = stringResource(R.string.action_close),
@@ -172,6 +174,7 @@ private fun StartContent(
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.SemiBold,
             color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.spokenHeading(),
         )
         Text(
             text = stringResource(R.string.party_start_description),

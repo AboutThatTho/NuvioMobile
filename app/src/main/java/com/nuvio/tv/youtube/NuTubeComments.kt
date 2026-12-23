@@ -34,7 +34,10 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.livetv.ui.spokenTap
+import com.nuvio.tv.mobile.mobileTap
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -75,7 +78,7 @@ private val THREAD_AT = PADDING + AVATAR / 2
 
 /** One comment or reply. [selected] when the remote is on it. */
 @Composable
-internal fun CommentItemRow(row: CommentRow, selected: Boolean) {
+internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifier = Modifier) {
     val c = row.comment
     val colors = NuvioTheme.colors
     val reply = row.place == CommentRow.Place.REPLY || row.place == CommentRow.Place.LAST_REPLY
@@ -84,7 +87,7 @@ internal fun CommentItemRow(row: CommentRow, selected: Boolean) {
     val thread = colors.TextSecondary.copy(alpha = 0.45f)
     val shape = RoundedCornerShape(NuvioTheme.radii.lg)
     Box(
-        Modifier.fillMaxWidth().drawBehind {
+        modifier.fillMaxWidth().drawBehind {
             val x = THREAD_AT.toPx()
             val middle = PADDING.toPx() + avatar.toPx() / 2
             when (row.place) {
@@ -172,7 +175,7 @@ private fun DrawScope.mirrored(x: Float) = if (layoutDirection == LayoutDirectio
 
 /** The "Top / Newest" choice above the comments: the picked one in a highlighted tab's white. */
 @Composable
-internal fun CommentsSortBar(sort: Int, focused: Boolean) {
+internal fun CommentsSortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit = {}) {
     val scheme = MaterialTheme.colorScheme
     Row(
         Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xs),
@@ -192,6 +195,8 @@ internal fun CommentsSortBar(sort: Int, focused: Boolean) {
                     .clip(CircleShape)
                     .background(if (picked) scheme.onSurface else NuvioTheme.colors.BackgroundCard)
                     .padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm)
+                    .mobileTap(onClick = { onTap(index) })
+                    .spokenTap(Role.Tab, chosen = picked) { onTap(index) }
             )
         }
         if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.onetube_switch_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)

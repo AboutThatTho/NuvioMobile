@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -16,7 +18,6 @@ import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -41,6 +42,7 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.semantics.Role
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.CatalogRow
@@ -49,6 +51,7 @@ import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 /**
@@ -133,7 +136,8 @@ internal fun OnDemandSeeAll(
             Text(
                 text = row?.catalogName ?: title ?: stringResource(R.string.home_rows_type_vod),
                 style = MaterialTheme.typography.headlineLarge,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             // Sort: Up from the first row of posters reaches it.
             if (headerExtra != null) {
@@ -150,7 +154,7 @@ internal fun OnDemandSeeAll(
         if (items.isEmpty()) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 if (empty) com.nuvio.tv.livetv.ui.LiveText(
-                    stringResource(R.string.iptv_od_folder_empty), size = 18.sp, color = NuvioTheme.colors.TextSecondary
+                    stringResource(R.string.iptv_od_folder_empty), size = LiveType.Title, color = NuvioTheme.colors.TextSecondary
                 ) else LoadingIndicator()
             }
             return@Column
@@ -202,10 +206,10 @@ private fun SortButton(label: String, onClick: () -> Unit) {
         modifier = Modifier
             .height(40.dp)
             .clip(shape)
-            .background(if (focused) colors.FocusBackground else androidx.compose.ui.graphics.Color.White.copy(alpha = 0.08f))
-            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = 0.18f)), shape)
+            .background(if (focused) colors.FocusBackground else LiveLook.Tint.copy(alpha = 0.08f))
+            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -216,7 +220,7 @@ private fun SortButton(label: String, onClick: () -> Unit) {
         )
         Spacer(Modifier.width(8.dp))
         com.nuvio.tv.livetv.ui.LiveText(
-            stringResource(R.string.iptv_od_sort_button, label), size = 14.sp, weight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+            stringResource(R.string.iptv_od_sort_button, label), size = LiveType.Body, weight = androidx.compose.ui.text.font.FontWeight.SemiBold,
             color = colors.TextPrimary
         )
     }

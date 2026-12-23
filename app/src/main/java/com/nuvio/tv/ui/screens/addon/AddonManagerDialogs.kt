@@ -54,6 +54,7 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -209,6 +210,7 @@ internal fun ConfirmAddonChangesDialog(
                     text = stringResource(R.string.addon_confirm_title),
                     style = MaterialTheme.typography.headlineSmall.copy(textDirection = TextDirection.Content),
                     color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading(),
                 )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))

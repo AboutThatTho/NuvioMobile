@@ -418,9 +418,7 @@
     <string name="iptv_calendar_now">الآن</string>
     <string name="iptv_calendar_today_at">اليوم %1$s</string>
     <string name="iptv_calendar_tomorrow_at">غدًا %1$s</string>
-    <string name="iptv_calendar_badge_rec">● تسجيل</string>
     <string name="iptv_calendar_badge_series_dot">● مسلسل</string>
-    <string name="iptv_calendar_badge_reminder">⏰ تذكير</string>
     <string name="iptv_calendar_picker_record_title">تسجيل · اختر القناة</string>
     <string name="iptv_calendar_picker_watch_title">مشاهدة · اختر القناة</string>
     <string name="iptv_calendar_not_found_in_guide">غير موجود في دليلك</string>
@@ -448,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s يستخدم قنوات دليلك مجددًا</string>
     <string name="iptv_calendar_saved_channels_note">القنوات التي طلبت من التقويم استخدامها، لشبكة أو لعرض واحد. زر OK ينسى واحدة: يختار التقويم القناة بنفسه مجددًا.</string>
     <string name="iptv_calendar_label_network">%1$s (شبكة)</string>
-    <string name="iptv_calendar_ok_forget">OK: نسيان</string>
     <string name="iptv_sports_remind_when_starts">عند بدئه</string>
     <string name="iptv_sports_remind_minutes_before">قبل %1$d دقيقة</string>
     <string name="iptv_sports_channel_check_off_hint">بلا فحص تلقائي.</string>
@@ -614,8 +611,6 @@
     <string name="iptv_multiview_all_panes">كل الأجزاء</string>
     <string name="iptv_multiview_full_screen">ملء الشاشة</string>
     <string name="iptv_multiview_exit">خروج</string>
-    <string name="iptv_multiview_paused">متوقف مؤقتًا</string>
-    <string name="iptv_multiview_sound_pane">الصوت: جزء %1$d</string>
     <string name="iptv_multiview_playback_paused">التشغيل متوقف مؤقتًا. اختر جزءًا لإعادة محاولة الصوت.</string>
     <string name="iptv_multiview_hint_back_all_panes">رجوع: كل الأجزاء</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">اضغط مطولًا على OK: ملء الشاشة</string>
@@ -813,11 +808,8 @@
     <string name="iptv_sports_league_standings">ترتيب %1$s</string>
     <string name="iptv_sports_league_table">جدول %1$s</string>
     <string name="iptv_multiview_other_streams">مصادر بث أخرى</string>
-    <string name="iptv_multiview_hint_search">OK: تشغيل في الجزء %1$d · رجوع: إغلاق البحث</string>
     <string name="iptv_multiview_hint_choose">OK: اختيار · رجوع: المباريات</string>
-    <string name="iptv_multiview_hint_stream">OK: تشغيل هذا البث في الجزء %1$d · رجوع: المباريات</string>
     <string name="iptv_multiview_hint_games">OK: تشغيل في الجزء %1$d · اضغط مطولًا على OK: المزيد من الخيارات · رجوع: إغلاق</string>
-    <string name="iptv_multiview_hint_channels">OK: فتح أو تشغيل في الجزء %1$d · يسار: طيّ · رجوع: إغلاق</string>
     <string name="iptv_multiview_view_sports_hub">عرض في مركز الرياضة</string>
     <string name="iptv_multiview_view_sports_hub_hint">فتح صفحة المباراة؛ زر رجوع يعيدك إلى هنا</string>
     <string name="iptv_multiview_no_streams_available">لا توجد بثوث متاحة لهذه المباراة.</string>
@@ -825,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">لا توجد مباريات مباشرة متاحة</string>
     <string name="iptv_multiview_no_live_games_hint">تظهر مبارياتك الرياضية هنا عندما تكون مباشرة أو على وشك البدء.</string>
     <string name="iptv_multiview_no_channels">لا توجد قنوات متاحة. أضف قائمة تشغيل في إعدادات Live TV.</string>
-    <string name="iptv_multiview_pane_short">الجزء %1$d</string>
     <string name="iptv_multiview_layout_one_screen">شاشة واحدة</string>
     <string name="iptv_multiview_layout_two_screens">شاشتان</string>
     <string name="iptv_multiview_layout_three_screens">3 شاشات</string>
@@ -989,10 +980,6 @@
     <string name="iptv_player_err_http_other">أجاب المزوّد HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">المزود لا يرسل هذه القناة بشكل صحيح الآن</string>
     <string name="iptv_player_err_no_connection">لا يمكن الوصول إلى المزود الآن</string>
-    <string name="iptv_player_err_no_stream">لا يملك المزوّد بث هذه القناة الآن</string>
-    <string name="iptv_player_err_protected">هذه القناة محمية وتعذر فتحها</string>
-    <string name="iptv_player_err_cant_play">تعذّر على هذا التلفاز تشغيل صورة هذه القناة أو صوتها</string>
-    <string name="iptv_player_err_not_playing">هذه القناة لا تبث الآن</string>
     <string name="iptv_player_captions_none_found">لم يتم العثور على أي شيء في هذا البث</string>
     <string name="iptv_player_captions_checking">جارٍ الفحص…</string>
     <string name="iptv_player_captions_none">بدون</string>
@@ -1000,7 +987,6 @@
     <string name="iptv_player_audio_fallback">الصوت</string>
     <string name="iptv_player_track_number">المسار %1$d</string>
     <string name="iptv_multiview_press_ok">اضغط OK</string>
-    <string name="iptv_multiview_stream_unavailable">البث غير متاح</string>
     <string name="iptv_multiview_add_channel">إضافة قناة</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK لاستبدال هذا الجزء أو إعادة المحاولة</string>
     <string name="iptv_crash_title_freeze_recovered">تمت استعادة تجمّد بدء الفيلم</string>
@@ -1040,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">خيارات Live TV (تسجيل، تذكير، قناة…)</string>
     <string name="iptv_calendar_series_premiere">العرض الأول للمسلسل</string>
     <string name="iptv_calendar_season_premieres">الموسم %1$s يُعرض أول مرة</string>
-    <string name="iptv_calendar_next_episode_finale">الحلقة التالية (الختامية)</string>
-    <string name="iptv_calendar_next_episode">الحلقة التالية</string>
     <string name="iptv_rec_channel_description">يظهر أثناء تسجيل Live TV</string>
     <string name="iptv_rec_notification_recording">تسجيل Live TV</string>
     <string name="iptv_rec_show_already_on">تم عرض ذلك العرض مسبقًا</string>
@@ -1142,7 +1126,6 @@
     <string name="iptv_rec_markers_copy_to_failed">تعذّر نسخ علامات الإعلانات إلى مجلد الشبكة</string>
     <string name="iptv_rec_markers_copy_from_failed">تعذّر نسخ علامات الإعلانات من مجلد الشبكة</string>
     <string name="iptv_calendar_today_failed">تعذّر جلب عروض اليوم. تحقّق من اتصالك.</string>
-    <string name="iptv_calendar_channel_gone">قناة لم تعد في قائمة التشغيل لديك</string>
     <string name="iptv_calendar_using_channel_for">يستخدم %1$s لـ%2$s (قمت بضبطه)</string>
     <string name="iptv_calendar_always_using_channel_for">يتم دائمًا استخدام %1$s لـ %2$s</string>
     <string name="iptv_calendar_channel_no_longer">هذه القناة لم تعد في قائمة التشغيل لديك</string>
@@ -1160,16 +1143,10 @@
     <string name="iptv_calendar_movie_aired">تم عرض هذا الفيلم مسبقًا</string>
     <string name="iptv_calendar_on_calendar">%1$s في تقويمك (%2$s)</string>
     <string name="iptv_calendar_off_calendar">تمت إزالة %1$s من تقويمك</string>
-    <string name="iptv_calendar_score_final">نهائي</string>
     <string name="iptv_calendar_score_final_with">نهائي · %1$s</string>
-    <string name="iptv_calendar_score_live">مباشر</string>
     <string name="iptv_calendar_score_live_with">مباشر · %1$s</string>
-    <string name="iptv_calendar_day_of">اليوم %1$d من %2$d</string>
     <string name="iptv_calendar_at_home_date">في المنزل %1$s</string>
     <string name="iptv_calendar_not_out_yet">ليس متاحًا للمشاهدة في المنزل بعد</string>
-    <string name="iptv_calendar_status_ended">مكتمل</string>
-    <string name="iptv_calendar_status_waiting">بانتظار أخبار عن موسم آخر</string>
-    <string name="iptv_calendar_status_running">لم يُعلن عن حلقات جديدة بعد</string>
     <string name="iptv_calendar_status_in_development">قيد التطوير</string>
     <string name="iptv_multiview_stream_lost">فقدت الاتصال بهذا البث. أعد المحاولة أو اختر قناة أخرى.</string>
     <string name="iptv_multiview_provider_refused">رفض المزوّد هذا البث. تحقّق من الحساب أو جرّب قناة أخرى.</string>
@@ -1460,9 +1437,6 @@
     <string name="iptv_sports_age_min">%1$d د</string>
     <string name="iptv_sports_age_hours">%1$d ساعة</string>
     <string name="iptv_sports_age_days">%1$d أيام</string>
-    <string name="iptv_multiview_queue_full">يحتوي العرض المتعدد مسبقًا على %1$d قنوات. افتح العرض المتعدد لتغييرها.</string>
-    <string name="iptv_multiview_queue_already">موجود مسبقًا في العرض المتعدد (%1$d من %2$d).</string>
-    <string name="iptv_multiview_queue_added">تمت الإضافة إلى العرض المتعدد (%1$d من %2$d). افتح العرض المتعدد من الصف العلوي للدليل.</string>
     <string name="iptv_multiview_couldnt_start">تعذّر على هذا التلفاز بدء هذا البث. جرّب قناة أخرى.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">القناة</string>

@@ -10,4 +10,11 @@
     <string name="iptv_mx_watching">Sledujem</string>
     <string name="iptv_mx_channels">Kanály</string>
     <string name="iptv_mx_a11y_playing">Prehráva sa</string>
+    <string name="iptv_mx_tag_upcoming">"PRIPRAVUJE SA"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Zodpovedá ešte %d kanál"</item>
+        <item quantity="few">"Zodpovedajú ešte %d kanály"</item>
+        <item quantity="many">"Zodpovedá ešte %d kanála"</item>
+        <item quantity="other">"Zodpovedá ešte %d kanálov"</item>
+    </plurals>
 </resources>

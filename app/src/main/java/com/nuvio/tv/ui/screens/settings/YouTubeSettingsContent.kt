@@ -146,29 +146,7 @@ internal fun YouTubeSettingsContent(
                         modifier = first
                     )
                     if (showAccounts) {
-                        NuvioMenuDialog(
-                            title = stringResource(R.string.onetube_settings_account),
-                            onDismiss = { showAccounts = false },
-                            suppressFirstKeyUp = false
-                        ) {
-                            state.accounts.forEach { a ->
-                                NuvioMenuRow(
-                                    label = a.name,
-                                    description = a.detail,
-                                    value = if (a.selected) stringResource(R.string.onetube_settings_in_use) else null,
-                                    onClick = { showAccounts = false; viewModel.selectAccount(a.id) }
-                                )
-                            }
-                            NuvioMenuRow(
-                                label = stringResource(R.string.onetube_add_account),
-                                onClick = { showAccounts = false; viewModel.startSignIn() }
-                            )
-                            NuvioMenuRow(
-                                label = stringResource(R.string.onetube_settings_sign_out),
-                                description = stringResource(R.string.onetube_settings_removes_the_account_from_this_device),
-                                onClick = { showAccounts = false; viewModel.signOut() }
-                            )
-                        }
+                        NuTubeAccountMenu(state, viewModel, onAdd = viewModel::startSignIn) { showAccounts = false }
                     }
                 }
                 else -> {
@@ -248,9 +226,9 @@ internal fun YouTubeSettingsContent(
             SettingsActionRow(
                 title = stringResource(R.string.onetube_settings_video_format),
                 subtitle = if (YouTubeSettings.compatibilityActive(context))
-                    "Auto uses H.264 on this device for smoother playback. Pick H.264 if video stutters."
-                else "Auto prefers VP9, then H.264, and leaves AV1 for last. Pick H.264 if video stutters.",
-                value = YouTubeSettings.codecLabel(codec),
+                    stringResource(R.string.onetube_codec_sub_compat)
+                else stringResource(R.string.onetube_codec_sub),
+                value = YouTubeSettings.codecLabel(context, codec),
                 onClick = {
                     val before = compatibility
                     val choices = YouTubeSettings.codecChoices
@@ -261,7 +239,7 @@ internal fun YouTubeSettingsContent(
                     if (before != "off" && compatibility == "off") {
                         Toast.makeText(
                             context,
-                            "Compatibility mode off for full codec quality",
+                            context.getString(R.string.onetube_compat_off_codec),
                             Toast.LENGTH_SHORT,
                         ).show()
                     }
@@ -270,9 +248,9 @@ internal fun YouTubeSettingsContent(
             SettingsActionRow(
                 title = stringResource(R.string.onetube_settings_default_quality),
                 subtitle = if (quality <= 0 && YouTubeSettings.compatibilityActive(context))
-                    "Auto currently starts at ${YouTubeSettings.compatibilityMaxHeight(context)}p on this device. You can still change it in the player."
-                else "The video size to start at. You can still change it in the player.",
-                value = YouTubeSettings.qualityLabel(quality),
+                    stringResource(R.string.onetube_quality_sub_auto, YouTubeSettings.compatibilityMaxHeight(context))
+                else stringResource(R.string.onetube_quality_sub),
+                value = YouTubeSettings.qualityLabel(context, quality),
                 onClick = {
                     val before = compatibility
                     val choices = YouTubeSettings.qualityCycle(context)
@@ -284,13 +262,13 @@ internal fun YouTubeSettingsContent(
                         before != "off" && compatibility == "off" ->
                             Toast.makeText(
                                 context,
-                                "Compatibility mode off for higher quality",
+                                context.getString(R.string.onetube_compat_off_quality),
                                 Toast.LENGTH_SHORT,
                             ).show()
                         before == "off" && compatibility == "auto" && quality <= 0 ->
                             Toast.makeText(
                                 context,
-                                "Compatibility mode back on Automatic",
+                                context.getString(R.string.onetube_compat_back_auto),
                                 Toast.LENGTH_SHORT,
                             ).show()
                     }
@@ -325,7 +303,7 @@ internal fun YouTubeSettingsContent(
                 com.nuvio.tv.youtube.NuTubeSponsorChoiceRows() // Per kind: ask or skip; and the Highlight
                 SettingsToggleRow(
                     title = stringResource(R.string.onetube_settings_show_a_notice_when_skipping),
-                    subtitle = "A short message such as \"Skipped: Sponsor\"",
+                    subtitle = stringResource(R.string.onetube_skip_notice_sub),
                     checked = sponsorNotice,
                     onToggle = {
                         sponsorNotice = !sponsorNotice
@@ -337,7 +315,7 @@ internal fun YouTubeSettingsContent(
                 SettingsActionRow(
                     title = stringResource(R.string.onetube_settings_what_to_skip),
                     subtitle = stringResource(R.string.onetube_settings_pick_which_kinds_of_marked_segments_are_skipped),
-                    value = "${YouTubeSettings.sponsorCategories.count { it.first in categories }} of ${YouTubeSettings.sponsorCategories.size}",
+                    value = stringResource(R.string.onetube_x_of_y, YouTubeSettings.sponsorCategories.count { it.first in categories }, YouTubeSettings.sponsorCategories.size),
                     onClick = { pickingSkips = true }
                 )
             }
@@ -383,7 +361,7 @@ internal fun YouTubeSettingsContent(
                 // A Nuvio dialog over the page, not rows in the middle of the scrolling settings.
                 OrderEditor(
                     title = stringResource(R.string.onetube_settings_change_the_order),
-                    subtitle = stringResource(R.string.launcher_mx_tab_order_hint),
+                    subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.launcher_mx_tab_order_hint, R.string.nutube_tab_order_hint_touch)),
                     order = tabOrder,
                     label = { stringResource(it.titleRes) },
                     isHidden = { it.name in hiddenTabs },
@@ -397,7 +375,7 @@ internal fun YouTubeSettingsContent(
             SettingsActionRow(
                 title = stringResource(R.string.onetube_settings_shown_tabs),
                 subtitle = stringResource(R.string.onetube_settings_pick_which_tabs_show_along_the_top),
-                value = "${tabOrder.count { it.name !in hiddenTabs }} of ${tabOrder.size}",
+                value = stringResource(R.string.onetube_x_of_y, tabOrder.count { it.name !in hiddenTabs }, tabOrder.size),
                 onClick = { pickingTabs = true }
             )
         }
@@ -544,7 +522,7 @@ internal fun YouTubeSettingsContent(
             title = stringResource(R.string.onetube_settings_shown_tabs),
             subtitle = stringResource(R.string.onetube_settings_at_least_one_tab_has_to_stay_on),
             options = tabOrder.map { tab ->
-                SettingsPickerOption(tab, stringResource(tab.titleRes), description = if (tab.needsSignIn) "Needs a signed-in account" else null)
+                SettingsPickerOption(tab, stringResource(tab.titleRes), description = if (tab.needsSignIn) stringResource(R.string.onetube_needs_account) else null)
             },
             selectedValues = tabOrder.filter { it.name !in hiddenTabs },
             onValuesSelected = { shown ->
@@ -561,7 +539,7 @@ internal fun YouTubeSettingsContent(
     if (pickingSkips) {
         SettingsMultiChoiceDialog(
             title = stringResource(R.string.onetube_settings_what_to_skip),
-            options = YouTubeSettings.sponsorCategories.map { (key, label) -> SettingsPickerOption(key, label) },
+            options = YouTubeSettings.sponsorCategories.map { (key, label) -> SettingsPickerOption(key, stringResource(label)) },
             selectedValues = YouTubeSettings.sponsorCategories.map { it.first }.filter { it in categories },
             onValuesSelected = { keys ->
                 YouTubeSettings.sponsorCategories.forEach { (key, _) -> YouTubeSettings.setSponsorCategory(context, key, key in keys) }
@@ -631,3 +609,24 @@ private fun contentRegionLabel(region: String): String =
     else runCatching {
         Locale.Builder().setRegion(region).build().getDisplayCountry(Locale.getDefault())
     }.getOrNull()?.takeIf { it.isNotBlank() } ?: region
+
+/** Your nuTube accounts: pick one, add one, or sign out. */
+@Composable
+internal fun NuTubeAccountMenu(state: com.nuvio.tv.youtube.YouTubeAccountState, viewModel: YouTubeAccountViewModel, onAdd: () -> Unit, onDismiss: () -> Unit) {
+    NuvioMenuDialog(title = stringResource(R.string.onetube_settings_account), onDismiss = onDismiss, suppressFirstKeyUp = false) {
+        state.accounts.forEach { a ->
+            NuvioMenuRow(
+                label = a.name,
+                description = a.detail,
+                value = if (a.selected) stringResource(R.string.onetube_settings_in_use) else null,
+                onClick = { onDismiss(); viewModel.selectAccount(a.id) }
+            )
+        }
+        NuvioMenuRow(label = stringResource(R.string.onetube_add_account), onClick = { onDismiss(); onAdd() })
+        NuvioMenuRow(
+            label = stringResource(R.string.onetube_settings_sign_out),
+            description = stringResource(R.string.onetube_settings_removes_the_account_from_this_device),
+            onClick = { onDismiss(); viewModel.signOut() }
+        )
+    }
+}

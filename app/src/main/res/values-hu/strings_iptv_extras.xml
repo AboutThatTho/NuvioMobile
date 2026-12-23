@@ -121,10 +121,8 @@
     <string name="iptv_calendar_on_now">Most megy</string>
     <string name="iptv_calendar_watched_badge">✓ MEGNÉZVE</string>
     <string name="iptv_calendar_out_at_home">Otthon nézhető</string>
-    <string name="iptv_calendar_streaming">streaming</string>
     <string name="iptv_calendar_episodes_count">%1$d rész</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d rész (teljes évad)</string>
-    <string name="iptv_calendar_vs">vs</string>
     <string name="iptv_calendar_live_badge">● ÉLŐ</string>
     <string name="iptv_calendar_this_week">Ezen a héten</string>
     <string name="iptv_calendar_next_week">Következő hét</string>
@@ -420,9 +418,7 @@
     <string name="iptv_calendar_now">most</string>
     <string name="iptv_calendar_today_at">ma %1$s</string>
     <string name="iptv_calendar_tomorrow_at">holnap %1$s</string>
-    <string name="iptv_calendar_badge_rec">● FELV</string>
     <string name="iptv_calendar_badge_series_dot">● SOROZAT</string>
-    <string name="iptv_calendar_badge_reminder">⏰ EMLÉKEZTETŐ</string>
     <string name="iptv_calendar_picker_record_title">FELVÉTEL · VÁLASSZ CSATORNÁT</string>
     <string name="iptv_calendar_picker_watch_title">NÉZÉS · VÁLASSZ CSATORNÁT</string>
     <string name="iptv_calendar_not_found_in_guide">nem található a műsorújságodban</string>
@@ -450,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s újra a műsorújságodban talált csatornákat használja</string>
     <string name="iptv_calendar_saved_channels_note">Csatornák, amelyeket a Naptárnak mondtál, egy csatornához vagy egy műsorhoz. Az OK elfelejt egyet: a Naptár újra maga választ csatornát.</string>
     <string name="iptv_calendar_label_network">%1$s (csatorna)</string>
-    <string name="iptv_calendar_ok_forget">OK: elfelejtés</string>
     <string name="iptv_sports_remind_when_starts">Amikor kezdődik</string>
     <string name="iptv_sports_remind_minutes_before">%1$d perccel korábban</string>
     <string name="iptv_sports_channel_check_off_hint">Nincs automatikus ellenőrzés.</string>
@@ -616,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Összes ablak</string>
     <string name="iptv_multiview_full_screen">Teljes képernyő</string>
     <string name="iptv_multiview_exit">Kilépés</string>
-    <string name="iptv_multiview_paused">Szüneteltetve</string>
-    <string name="iptv_multiview_sound_pane">Hang: %1$d. ablak</string>
     <string name="iptv_multiview_playback_paused">A lejátszás szünetel. Válassz egy ablakot a hang újrapróbálásához.</string>
     <string name="iptv_multiview_hint_back_all_panes">Vissza: összes ablak</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">OK lenyomva: teljes képernyő</string>
@@ -815,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$s tabella</string>
     <string name="iptv_sports_league_table">%1$s tabella</string>
     <string name="iptv_multiview_other_streams">Egyéb streamek</string>
-    <string name="iptv_multiview_hint_search">OK: lejátszás a(z) %1$d. ablakban · Vissza: keresés bezárása</string>
     <string name="iptv_multiview_hint_choose">OK: választás · Vissza: meccsek</string>
-    <string name="iptv_multiview_hint_stream">OK: ennek a streamnek a lejátszása a(z) %1$d. ablakban · Vissza: meccsek</string>
     <string name="iptv_multiview_hint_games">OK: lejátszás a(z) %1$d. ablakban · OK lenyomva: további lehetőségek · Vissza: bezárás</string>
-    <string name="iptv_multiview_hint_channels">OK: megnyitás vagy lejátszás a(z) %1$d. ablakban · Balra: összecsukás · Vissza: bezárás</string>
     <string name="iptv_multiview_view_sports_hub">Megtekintés a Sport Hubban</string>
     <string name="iptv_multiview_view_sports_hub_hint">A meccs oldalának megnyitása; a Vissza ide tér vissza</string>
     <string name="iptv_multiview_no_streams_available">Nincsenek elérhető streamek ehhez a meccshez.</string>
@@ -827,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Nincsenek elérhető élő meccsek</string>
     <string name="iptv_multiview_no_live_games_hint">A Sport meccseid itt jelennek meg, amikor élőben mennek, vagy hamarosan kezdődnek.</string>
     <string name="iptv_multiview_no_channels">Nincsenek elérhető csatornák. Adj hozzá egy lejátszási listát a Live TV beállításaiban.</string>
-    <string name="iptv_multiview_pane_short">%1$d. ablak</string>
     <string name="iptv_multiview_layout_one_screen">1 képernyő</string>
     <string name="iptv_multiview_layout_two_screens">2 képernyő</string>
     <string name="iptv_multiview_layout_three_screens">3 képernyő</string>
@@ -991,10 +980,6 @@
     <string name="iptv_player_err_http_other">A szolgáltató HTTP %1$d választ adott</string>
     <string name="iptv_player_err_bad_stream">A szolgáltató most nem küldi megfelelően ezt a csatornát</string>
     <string name="iptv_player_err_no_connection">A szolgáltató most nem érhető el</string>
-    <string name="iptv_player_err_no_stream">A szolgáltatónak most nincs meg ennek a csatornának a streamje</string>
-    <string name="iptv_player_err_protected">Ez a csatorna védett, és nem sikerült feloldani</string>
-    <string name="iptv_player_err_cant_play">Ez a tévé nem tudta lejátszani ennek a csatornának a képét vagy hangját</string>
-    <string name="iptv_player_err_not_playing">Ez a csatorna most nem sugároz</string>
     <string name="iptv_player_captions_none_found">Semmi nem található ebben a streamben</string>
     <string name="iptv_player_captions_checking">Ellenőrzés…</string>
     <string name="iptv_player_captions_none">Nincs</string>
@@ -1002,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Hang</string>
     <string name="iptv_player_track_number">%1$d. sáv</string>
     <string name="iptv_multiview_press_ok">Nyomd meg az OK gombot</string>
-    <string name="iptv_multiview_stream_unavailable">A stream nem elérhető</string>
     <string name="iptv_multiview_add_channel">Csatorna hozzáadása</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK: ennek az ablaknak a cseréje vagy újrapróbálása</string>
     <string name="iptv_crash_title_freeze_recovered">Filmindítási lefagyás helyreállítva</string>
@@ -1042,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Live TV lehetőségek (felvétel, emlékeztető, csatorna…)</string>
     <string name="iptv_calendar_series_premiere">Sorozatpremier</string>
     <string name="iptv_calendar_season_premieres">A(z) %1$s. évad premierje</string>
-    <string name="iptv_calendar_next_episode_finale">Következő rész (finálé)</string>
-    <string name="iptv_calendar_next_episode">Következő rész</string>
     <string name="iptv_rec_channel_description">Megjelenik, miközben a Live TV vesz fel</string>
     <string name="iptv_rec_notification_recording">Live TV felvétele</string>
     <string name="iptv_rec_show_already_on">Ez a műsor már adásban volt</string>
@@ -1140,7 +1122,6 @@
     <string name="iptv_rec_markers_copy_to_failed">A reklámjelölőket nem sikerült a hálózati mappába másolni</string>
     <string name="iptv_rec_markers_copy_from_failed">A reklámjelölőket nem sikerült a hálózati mappából másolni</string>
     <string name="iptv_calendar_today_failed">Nem sikerült betölteni a mai műsorokat. Ellenőrizd a kapcsolatot.</string>
-    <string name="iptv_calendar_channel_gone">egy csatorna, amely már nincs a lejátszási listádban</string>
     <string name="iptv_calendar_using_channel_for">%1$s használata ehhez: %2$s (te állítottad be)</string>
     <string name="iptv_calendar_always_using_channel_for">Mindig ez van használva (%1$s) ehhez: %2$s</string>
     <string name="iptv_calendar_channel_no_longer">Ez a csatorna már nincs a lejátszási listádban</string>
@@ -1158,16 +1139,10 @@
     <string name="iptv_calendar_movie_aired">Ez a film már adásban volt</string>
     <string name="iptv_calendar_on_calendar">%1$s a Naptáradon van (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s levéve a Naptárodról</string>
-    <string name="iptv_calendar_score_final">Végeredmény</string>
     <string name="iptv_calendar_score_final_with">Vége · %1$s</string>
-    <string name="iptv_calendar_score_live">Élő</string>
     <string name="iptv_calendar_score_live_with">Élő · %1$s</string>
-    <string name="iptv_calendar_day_of">%1$d. nap / %2$d</string>
     <string name="iptv_calendar_at_home_date">Otthon %1$s</string>
     <string name="iptv_calendar_not_out_yet">Még nem nézhető otthon</string>
-    <string name="iptv_calendar_status_ended">Befejeződött</string>
-    <string name="iptv_calendar_status_waiting">Várakozás egy újabb évad hírére</string>
-    <string name="iptv_calendar_status_running">Még nincsenek bejelentett új részek</string>
     <string name="iptv_calendar_status_in_development">Fejlesztés alatt</string>
     <string name="iptv_multiview_stream_lost">Megszakadt a kapcsolat ezzel a streammel. Próbáld újra, vagy válassz másik csatornát.</string>
     <string name="iptv_multiview_provider_refused">A szolgáltató elutasította ezt a streamet. Ellenőrizd a fiókot, vagy próbálj másik csatornát.</string>
@@ -1458,9 +1433,6 @@
     <string name="iptv_sports_age_min">%1$d p</string>
     <string name="iptv_sports_age_hours">%1$d ó</string>
     <string name="iptv_sports_age_days">%1$d nap</string>
-    <string name="iptv_multiview_queue_full">A Többnézetben már %1$d csatorna van. Nyisd meg a Többnézetet a módosításhoz.</string>
-    <string name="iptv_multiview_queue_already">Már a Többnézetben van (%1$d / %2$d).</string>
-    <string name="iptv_multiview_queue_added">Hozzáadva a Többnézethez (%1$d / %2$d). Nyisd meg a Többnézetet a műsorújság felső sorából.</string>
     <string name="iptv_multiview_couldnt_start">Ez a tévé nem tudta elindítani ezt a streamet. Próbálj másik csatornát.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Csatorna</string>

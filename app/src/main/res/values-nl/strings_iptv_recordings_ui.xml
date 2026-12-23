@@ -19,7 +19,7 @@
     <string name="iptv_recui_keep_last">Bewaar laatste %1$d</string>
     <string name="iptv_recui_keep_all">Alles bewaren</string>
     <string name="iptv_recui_stopping">Stoppen</string>
-    <string name="iptv_recui_of_count">\" (%1$d van %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d van %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s van %2$s</string>
     <string name="iptv_recui_stops_when_done">Stopt als deze opname klaar is</string>
     <string name="iptv_recui_stopping_dots">Stoppen…</string>
@@ -55,7 +55,7 @@
     <string name="iptv_recui_information">Informatie</string>
     <string name="iptv_recui_delete">Verwijderen</string>
     <string name="iptv_recui_fix_match_scope">Wordt gebruikt voor elke opname van deze serie, nu en later</string>
-    <string name="iptv_recui_move_busy_network">\" Naar of van de netwerkmap stopt het zodra de opname die nu wordt verplaatst klaar is.\"</string>
+    <string name="iptv_recui_move_busy_network">" Naar of van de netwerkmap stopt het zodra de opname die nu wordt verplaatst klaar is."</string>
     <string name="iptv_recui_stop_moving">Verplaatsen stoppen</string>
     <string name="iptv_recui_keep_going">Doorgaan</string>
     <string name="iptv_recui_move_one">Verplaats \"%1$s\"</string>
@@ -113,4 +113,13 @@
         <item quantity="one">%d aflevering</item>
         <item quantity="other">%d afleveringen</item>
     </plurals>
+    <string name="iptv_recui_info_playlist">"Afspeellijst"</string>
+    <string name="iptv_recui_n_new">"%1$d nieuw"</string>
+    <string name="iptv_recui_keep_last_value">"Laatste %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. Al verplaatste opnames blijven verplaatst; de rest blijft waar die is."</string>
+    <string name="iptv_recui_add_recording">"+ Nieuwe opname"</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" heeft nog niets opgenomen: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" heeft nog niets opgenomen. Wacht een paar seconden."</string>
+    <string name="iptv_recui_minutes">"%1$d min"</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
 </resources>

@@ -612,8 +612,6 @@
     <string name="iptv_multiview_all_panes">All panes</string>
     <string name="iptv_multiview_full_screen">Full screen</string>
     <string name="iptv_multiview_exit">Exit</string>
-    <string name="iptv_multiview_paused">Paused</string>
-    <string name="iptv_multiview_sound_pane">Sound: P%1$d</string>
     <string name="iptv_multiview_playback_paused">Playback paused. Select a pane to retry sound.</string>
     <string name="iptv_multiview_hint_back_all_panes">Back: all panes</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Hold OK: full screen</string>
@@ -811,11 +809,8 @@
 <string name="iptv_sports_league_standings">%1$s standings</string>
 <string name="iptv_sports_league_table">%1$s table</string>
 <string name="iptv_multiview_other_streams">Other streams</string>
-<string name="iptv_multiview_hint_search">OK: play in P%1$d · Back: close search</string>
 <string name="iptv_multiview_hint_choose">OK: choose · Back: games</string>
-<string name="iptv_multiview_hint_stream">OK: play this stream in P%1$d · Back: games</string>
 <string name="iptv_multiview_hint_games">OK: play in P%1$d · Hold OK: more options · Back: close</string>
-<string name="iptv_multiview_hint_channels">OK: open or play in P%1$d · Left: fold · Back: close</string>
 <string name="iptv_multiview_view_sports_hub">View in Sports hub</string>
 <string name="iptv_multiview_view_sports_hub_hint">Open the game\'s page; Back returns here</string>
 <string name="iptv_multiview_no_streams_available">No streams available for this game.</string>
@@ -823,7 +818,6 @@
 <string name="iptv_multiview_no_live_games">No live games available</string>
 <string name="iptv_multiview_no_live_games_hint">Your Sports games appear here when they are live or about to start.</string>
 <string name="iptv_multiview_no_channels">No available channels. Add a playlist in Live TV settings.</string>
-<string name="iptv_multiview_pane_short">P%1$d</string>
 <string name="iptv_multiview_layout_one_screen">1 screen</string>
 <string name="iptv_multiview_layout_two_screens">2 screens</string>
 <string name="iptv_multiview_layout_three_screens">3 screens</string>
@@ -987,10 +981,6 @@
 <string name="iptv_player_err_http_other">Provider answered HTTP %1$d</string>
 <string name="iptv_player_err_bad_stream">The provider isn\'t sending this channel properly right now</string>
 <string name="iptv_player_err_no_connection">Can\'t reach the provider right now</string>
-<string name="iptv_player_err_no_stream">The provider doesn\'t have this channel\'s stream right now</string>
-<string name="iptv_player_err_protected">This channel is protected and couldn\'t be unlocked</string>
-<string name="iptv_player_err_cant_play">This TV couldn\'t play this channel\'s picture or sound</string>
-<string name="iptv_player_err_not_playing">This channel isn\'t playing right now</string>
 <string name="iptv_player_captions_none_found">None found in this stream</string>
 <string name="iptv_player_captions_checking">Checking…</string>
 <string name="iptv_player_captions_none">None</string>
@@ -998,7 +988,6 @@
 <string name="iptv_player_audio_fallback">Audio</string>
 <string name="iptv_player_track_number">Track %1$d</string>
 <string name="iptv_multiview_press_ok">Press OK</string>
-<string name="iptv_multiview_stream_unavailable">Stream unavailable</string>
 <string name="iptv_multiview_add_channel">Add a channel</string>
 <string name="iptv_multiview_ok_replace_or_retry">OK to replace or retry this pane</string>
 <string name="iptv_crash_title_freeze_recovered">Movie startup freeze recovered</string>
@@ -1454,9 +1443,6 @@
 <string name="iptv_sports_age_min">%1$d min</string>
 <string name="iptv_sports_age_hours">%1$d h</string>
 <string name="iptv_sports_age_days">%1$d days</string>
-<string name="iptv_multiview_queue_full">Multiview already has %1$d channels. Open Multiview to change them.</string>
-<string name="iptv_multiview_queue_already">Already in Multiview (%1$d of %2$d).</string>
-<string name="iptv_multiview_queue_added">Added to Multiview (%1$d of %2$d). Open Multiview from the guide\'s top row.</string>
 <string name="iptv_multiview_couldnt_start">This TV couldn\'t start this stream. Try another channel.</string>
 <string name="iptv_od_streams_group">📡 On Demand</string>
 <string name="iptv_channel_fallback">Channel</string>

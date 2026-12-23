@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_calendar_ok_show_it_on_the_calendar_again">OK: அதை நாட்காட்டியில் மீண்டும் காட்டவும்</string>
-    <string name="iptv_calendar_calendar">\"நாட்காட்டி\"</string>
+    <string name="iptv_calendar_calendar">"நாட்காட்டி"</string>
     <string name="iptv_calendar_final">இறுதி</string>
     <string name="iptv_calendar_live">● நேரலை</string>
     <string name="iptv_calendar_today">இன்று</string>
@@ -125,12 +125,12 @@
     <string name="iptv_calendar_ui_looking_up_progress">உங்கள் நிகழ்ச்சிகளைப் பார்க்கிறது… %1$d / %2$d</string>
     <string name="iptv_calendar_ui_following_empty">நீங்கள் பார்த்துக்கொண்டிருக்கும் நிகழ்ச்சிகள் அல்லது உங்கள் நூலகத்தில் வைத்திருக்கும் நிகழ்ச்சிகள் (மற்றும் உங்கள் Trakt, Simkl அல்லது MDBList பட்டியல்கள்) உங்களுக்காகப் பின்தொடரப்படுகின்றன. ஒன்றைச் சேர்க்க, ஒரு நிகழ்ச்சியின் பக்கத்தில், Live TV-யில் அல்லது தேடலில் (OK-ஐ அழுத்திப் பிடிக்கவும்) மணியை அடிக்கவும்.</string>
     <string name="iptv_calendar_ui_nothing_on_day">இந்த நாளில் எதுவும் இல்லை</string>
-    <string name="iptv_calendar_ui_day_count">\"%1$s · %2$s\"</string>
+    <string name="iptv_calendar_ui_day_count">"%1$s · %2$s"</string>
     <string name="iptv_calendar_ui_week_back">‹ வாரம்</string>
     <string name="iptv_calendar_ui_week_forward">வாரம் ›</string>
     <string name="iptv_calendar_ui_following">பின்தொடர்கிறது</string>
     <string name="iptv_calendar_ui_hidden_shows">மறைக்கப்பட்ட நிகழ்ச்சிகள்</string>
-    <string name="iptv_calendar_ui_calendar">\"நாட்காட்டி\"</string>
+    <string name="iptv_calendar_ui_calendar">"நாட்காட்டி"</string>
     <string name="iptv_calendar_ui_left_off_your_calendar">உங்கள் நாட்காட்டியிலிருந்து விடுபட்டது</string>
     <string name="iptv_calendar_ui_looking_up_your_shows">உங்கள் நிகழ்ச்சிகளைத் தேடுகிறது…</string>
     <string name="iptv_calendar_ui_times_in_your_time_zone">நேரங்கள் உங்கள் நேர மண்டலத்தில்</string>
@@ -176,4 +176,41 @@
     <string name="iptv_calendar_ui_at_home">வீட்டில்</string>
     <string name="iptv_calendar_ui_all_day">நாள் முழுவதும்</string>
     <string name="iptv_calendar_ui_week">வாரம்</string>
+    <string name="iptv_calendar_channel_gone">இனி உங்கள் பிளேலிஸ்ட்டில் இல்லாத சேனல்</string>
+    <string name="iptv_calendar_next_episode_finale">அடுத்த அத்தியாயம் (இறுதி)</string>
+    <string name="iptv_calendar_next_episode">அடுத்த அத்தியாயம்</string>
+    <string name="iptv_calendar_ok_forget">OK: மறந்துவிடவும்</string>
+    <string name="iptv_calendar_tag_new">"புதியது"</string>
+    <string name="iptv_calendar_why_watching">"பார்க்கிறது"</string>
+    <string name="iptv_calendar_score_final">இறுதி</string>
+    <string name="iptv_calendar_score_live">நேரலை</string>
+    <string name="iptv_calendar_day_of">%2$d-இல் %1$d-ஆம் நாள்</string>
+    <string name="iptv_calendar_status_ended">முடிந்தது</string>
+    <string name="iptv_calendar_status_waiting">மற்றொரு சீசனின் செய்திக்காகக் காத்திருக்கிறது</string>
+    <string name="iptv_calendar_status_running">புதிய அத்தியாயங்கள் எதுவும் இன்னும் அறிவிக்கப்படவில்லை</string>
+    <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
+    <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"வழிகாட்டியில் இதைக் காட்டும் உங்கள் சேனல் எதுவும் கிடைக்கவில்லை. கீழே சேனலைத் தேடவும்: இனி இந்த நிகழ்ச்சிக்கு அதுவே பயன்படும்."</string>
+    <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"கிடைக்காத சேனலுக்கு: இனி இந்த நிகழ்ச்சிக்கு அதுவே பயன்படும்"</string>
+    <string name="iptv_calendar_type_part_of_the_channel_s_name">"சேனல் பெயரின் ஒரு பகுதியை உள்ளிடவும்"</string>
+    <string name="iptv_calendar_use_the_guide_s_channels_again">"வழிகாட்டியின் சேனல்களை மீண்டும் பயன்படுத்து"</string>
+    <string name="iptv_calendar_badge_reminder">"நினைவூட்டல்"</string>
+    <string name="iptv_calendar_saved_network">"%1$s (நெட்வொர்க்)"</string>
+    <string name="iptv_calendar_tag_series_premiere">"தொடர் தொடக்கம்"</string>
+    <string name="iptv_calendar_tag_season_premiere">"சீசன் தொடக்கம்"</string>
+    <string name="iptv_calendar_tag_season_finale">"சீசன் இறுதி"</string>
+    <string name="iptv_calendar_tag_series_finale">"தொடர் இறுதி"</string>
+    <string name="iptv_calendar_tag_on_tv">"டிவியில்"</string>
+    <string name="iptv_calendar_why_library">"நூலகம்"</string>
+    <string name="iptv_calendar_why_lists">"உங்கள் பட்டியல்கள்"</string>
+    <string name="iptv_calendar_home_out_now">"இப்போது கிடைக்கும்"</string>
+    <string name="iptv_calendar_vs">"எதிர்"</string>
+    <string name="iptv_calendar_nothing_airing">"ஒளிபரப்பு எதுவுமில்லை"</string>
+    <string name="iptv_calendar_badge_rec">"REC"</string>
+    <string name="iptv_calendar_day_yesterday">"நேற்று"</string>
+    <string name="iptv_calendar_ui_agenda">"நிரல்"</string>
+    <string name="iptv_calendar_ui_month">"மாதம்"</string>
+    <plurals name="iptv_calendar_ui_on_your_calendar">
+        <item quantity="one">"உங்கள் நாட்காட்டியில் %d"</item>
+        <item quantity="other">"உங்கள் நாட்காட்டியில் %d"</item>
+    </plurals>
 </resources>

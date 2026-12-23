@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">Înregistrări</string>
     <string name="iptv_rec_notif_channel_desc">Afișat în timp ce Live TV înregistrează</string>
     <string name="iptv_rec_notif_recording">Se înregistrează Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">conversia a eșuat</string>
 </resources>

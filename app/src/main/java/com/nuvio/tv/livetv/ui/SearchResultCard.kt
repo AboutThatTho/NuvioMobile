@@ -29,6 +29,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -46,6 +47,7 @@ import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * A search results row for Live TV and On Demand, laid out like Nuvio's own catalog rows in
@@ -68,7 +70,8 @@ internal fun SearchResultsRow(
                 text = title,
                 style = MaterialTheme.typography.headlineMedium,
                 color = NuvioTheme.colors.TextPrimary,
-                maxLines = 1, overflow = TextOverflow.Ellipsis
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading()
             )
         }
         LazyRow(
@@ -100,6 +103,8 @@ internal fun SearchResultCard(
     var focused by remember { mutableStateOf(false) }
     val shape = remember(posterCardStyle.cornerRadius) { RoundedCornerShape(posterCardStyle.cornerRadius) }
     val depth = LocalCardDepthStyle.current
+    val spoken = (listOf(title) + lines).joinToString(", ")
+    val pictured = !poster.isNullOrBlank() || !logo.isNullOrBlank()
     Column(modifier = Modifier.width(posterCardStyle.width)) {
         Card(
             onClick = onClick,
@@ -126,13 +131,13 @@ internal fun SearchResultCard(
                 when {
                     !poster.isNullOrBlank() -> AsyncImage(
                         model = poster,
-                        contentDescription = title,
+                        contentDescription = spoken,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize()
                     )
                     !logo.isNullOrBlank() -> AsyncImage(
                         model = logo,
-                        contentDescription = title,
+                        contentDescription = spoken,
                         contentScale = ContentScale.Fit,
                         modifier = Modifier.fillMaxSize().padding(18.dp)
                     )
@@ -149,7 +154,8 @@ internal fun SearchResultCard(
                 badge?.invoke(this)
             }
         }
-        Column(modifier = Modifier.fillMaxWidth().padding(top = NuvioTheme.spacing.sm)) {
+        // Under the card, not in it: with a picture, the card says all of this itself.
+        Column(modifier = Modifier.fillMaxWidth().padding(top = NuvioTheme.spacing.sm).then(if (pictured) Modifier.clearAndSetSemantics { } else Modifier)) {
             FocusMarqueeText(
                 text = title,
                 focused = focused,
@@ -212,8 +218,8 @@ internal fun SearchResultWideCard(
                 contentAlignment = Alignment.Center
             ) {
                 when {
-                    !poster.isNullOrBlank() -> AsyncImage(model = poster, contentDescription = title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    !logo.isNullOrBlank() -> AsyncImage(model = logo, contentDescription = title, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(8.dp))
+                    !poster.isNullOrBlank() -> AsyncImage(model = poster, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    !logo.isNullOrBlank() -> AsyncImage(model = logo, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(8.dp))
                     else -> Text(text = thumbText, style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
                 }
                 badge?.invoke(this)
@@ -293,8 +299,8 @@ internal fun SearchResultListRow(
                 contentAlignment = Alignment.Center
             ) {
                 when {
-                    !poster.isNullOrBlank() -> AsyncImage(model = poster, contentDescription = title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
-                    !logo.isNullOrBlank() -> AsyncImage(model = logo, contentDescription = title, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(6.dp))
+                    !poster.isNullOrBlank() -> AsyncImage(model = poster, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+                    !logo.isNullOrBlank() -> AsyncImage(model = logo, contentDescription = null, contentScale = ContentScale.Fit, modifier = Modifier.fillMaxSize().padding(6.dp))
                     else -> Text(text = thumbText, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
                 }
                 badge?.invoke(this)

@@ -6,7 +6,7 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.livetv.mui.Mui
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -41,7 +41,6 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,7 +55,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseType
@@ -66,7 +64,15 @@ import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
+import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.mobileSp
+import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 internal fun MusicSearchScreen(
@@ -93,7 +99,7 @@ internal fun MusicSearchScreen(
     val playback by MusicPlayer.state.collectAsState()
 
     LaunchedEffect(editing) {
-        if (editing) runCatching { textFocus.requestFocus() }
+        if (editing) textFocus.tryRequestFocus()
     }
 
     BackHandler(enabled = editing) {
@@ -120,10 +126,9 @@ internal fun MusicSearchScreen(
                 .padding(start = 26.dp, end = 26.dp, top = 22.dp)
                 .height(52.dp)
                 .clip(RoundedCornerShape(26.dp))
-                .background(MusicPalette.surface)
+                .background(NuvioTheme.colors.Field)
                 .border(
-                    2.dp,
-                    if (boxFocused || editing) MusicPalette.accent else MusicPalette.border,
+                    if (boxFocused || editing) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, MusicPalette.border),
                     RoundedCornerShape(26.dp)
                 )
                 .focusProperties { down = firstFilterFocus }
@@ -131,7 +136,7 @@ internal fun MusicSearchScreen(
                 .onFocusChanged { boxFocused = it.isFocused }
                 .clickable {
                     editing = true
-                    runCatching { textFocus.requestFocus() }
+                    textFocus.tryRequestFocus()
                     keyboard?.show()
                 }
                 .padding(horizontal = 18.dp),
@@ -154,7 +159,7 @@ internal fun MusicSearchScreen(
                     singleLine = true,
                     textStyle = TextStyle(
                         color = MusicPalette.text,
-                        fontSize = 16.sp,
+                        fontSize = MusicType.Title,
                         fontFamily = MusicSans
                     ),
                     cursorBrush = SolidColor(MusicPalette.accent),
@@ -163,7 +168,7 @@ internal fun MusicSearchScreen(
                         keyboard?.hide()
                         editing = false
                         onSubmit(state.query)
-                        runCatching { firstFilterFocus.requestFocus() }
+                        firstFilterFocus.tryRequestFocus()
                     }),
                     modifier = Modifier
                         .weight(1f)
@@ -177,7 +182,7 @@ internal fun MusicSearchScreen(
                             Text(
                                 text = stringResource(R.string.music_p2_search_songs_albums_artists_and),
                                 color = MusicPalette.textMuted,
-                                fontSize = 16.sp
+                                fontSize = MusicType.Title
                             )
                         }
                         inner()
@@ -188,15 +193,14 @@ internal fun MusicSearchScreen(
 
         Row(
             // Up from the filter buttons goes back to the search bar.
-            Modifier.padding(start = 26.dp, end = 26.dp, top = 12.dp).focusProperties { up = boxFocus },
+            Modifier.padding(start = 26.dp, end = 26.dp, top = 12.dp).focusProperties { up = boxFocus }.mobileScrollX(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             SearchFilter.entries.forEachIndexed { index, filter ->
-                MusicPill(
-                    label = filter.label,
+                MusicSubTab(
+                    label = stringResource(filter.nameRes),
                     selected = state.filter == filter,
-                    compact = true,
                     onClick = { onFilterChange(filter) },
                     modifier = if (index == 0) Modifier.focusRequester(firstFilterFocus) else Modifier
                 )
@@ -210,12 +214,12 @@ internal fun MusicSearchScreen(
                 modifier = Modifier.padding(top = 10.dp)
             ) {
                 itemsIndexed(state.suggestions) { _, suggestion ->
-                    SuggestionPill(suggestion) {
+                    MusicButton(suggestion, lift = false, onClick = {
                         keyboard?.hide()
                         editing = false
                         onQueryChange(suggestion)
                         onSubmit(suggestion)
-                    }
+                    })
                 }
             }
         }
@@ -287,14 +291,15 @@ internal fun MusicSearchScreen(
                             text = stringResource(R.string.music_p2_results),
                             color = MusicPalette.text,
                             fontFamily = MusicDisplay,
-                            fontSize = 21.sp,
-                            fontWeight = FontWeight.Bold
+                            fontSize = MusicType.Large,
+                            fontWeight = FontWeight.Bold,
+                            modifier = Modifier.spokenHeading()
                         )
                         Spacer(Modifier.weight(1f))
                         Text(
                             text = state.rows.size.toString(),
                             color = MusicPalette.textMuted,
-                            fontSize = 11.5.sp
+                            fontSize = MusicType.Small
                         )
                     }
                     LazyColumn(
@@ -500,6 +505,7 @@ private fun SearchTopResult(
             is SearchResult.Browse -> onBrowseClick(row.item)
         }
     }
+    var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu, or an album/playlist's.
     val holdKeys = rememberShelfItemHold(title, subtitle, artwork, song?.videoId, browse?.takeIf { it.type != BrowseType.ARTIST }?.browseId, song?.isVideo == true, action)
     Row(
@@ -507,16 +513,16 @@ private fun SearchTopResult(
             .fillMaxWidth()
             .padding(horizontal = 26.dp, vertical = 6.dp)
             .then(holdKeys)
-            .clip(RoundedCornerShape(16.dp))
-            .background(MusicPalette.surface)
-            .clickable(onClick = action)
+            .onFocusChanged { focused = it.isFocused }
+            .musicHighlight(focused, RoundedCornerShape(16.dp), MusicPalette.surfaceRaised)
+            .clickable(role = Role.Button, onClick = action)
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         MusicArtwork(
             url = artwork,
-            modifier = Modifier.size(150.dp),
+            modifier = Modifier.size(mobileDp(150.dp, 96.dp)),
             cornerRadius = 14.dp,
             iconSize = 48.dp,
             artworkPx = 600
@@ -524,9 +530,9 @@ private fun SearchTopResult(
         Column(Modifier.weight(1f)) {
             Text(
                 text = stringResource(R.string.music_search_top_result),
-                color = MusicPalette.accentTeal,
-                fontSize = 10.sp,
-                letterSpacing = 1.8.sp,
+                color = MusicPalette.accent,
+                fontSize = MusicType.Tiny,
+                letterSpacing = MusicType.LabelSpacing,
                 fontWeight = FontWeight.Bold
             )
             Spacer(Modifier.height(6.dp))
@@ -534,8 +540,8 @@ private fun SearchTopResult(
                 text = title,
                 color = MusicPalette.text,
                 fontFamily = MusicDisplay,
-                fontSize = 30.sp,
-                lineHeight = 32.sp,
+                fontSize = mobileSp(MusicType.Big, MusicType.Headline),
+                lineHeight = MusicType.HeadingLine,
                 fontWeight = FontWeight.Bold,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
@@ -545,15 +551,14 @@ private fun SearchTopResult(
                 Text(
                     text = subtitle,
                     color = MusicPalette.textSecondary,
-                    fontSize = 13.sp,
+                    fontSize = MusicType.Body,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis
                 )
             }
             Spacer(Modifier.height(12.dp))
-            MusicPill(
+            MusicButton(
                 label = if (song != null) stringResource(R.string.music_play) else stringResource(R.string.music_p2_open),
-                selected = false,
                 onClick = action
             )
         }
@@ -575,15 +580,14 @@ private fun SearchGroupHeader(
             text = title,
             color = MusicPalette.text,
             fontFamily = MusicDisplay,
-            fontSize = 19.sp,
-            fontWeight = FontWeight.Bold
+            fontSize = MusicType.Large,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.spokenHeading()
         )
         Spacer(Modifier.weight(1f))
-        MusicPill(
+        MusicButton(
             label = stringResource(R.string.music_search_show_all),
-            selected = false,
-            onClick = onShowAll,
-            compact = true
+            onClick = onShowAll
         )
     }
 }
@@ -606,32 +610,12 @@ private fun TrackResult(
     )
 }
 
-@Composable
-private fun SuggestionPill(
-    text: String,
-    onClick: () -> Unit
-) {
-    var focused by remember { mutableStateOf(false) }
-    Box(
-        Modifier
-            .clip(RoundedCornerShape(50))
-            .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
-            .border(
-                2.dp,
-                if (focused) Mui.accent else MusicPalette.border,
-                RoundedCornerShape(50)
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
-            .padding(horizontal = 16.dp, vertical = 7.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(
-            text = text,
-            color = MusicPalette.text,
-            fontSize = 13.sp,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
+private val SearchFilter.nameRes: Int
+    get() = when (this) {
+        SearchFilter.ALL -> R.string.music_lib_all
+        SearchFilter.SONGS -> R.string.music_search_songs
+        SearchFilter.VIDEOS -> R.string.music_search_videos
+        SearchFilter.ALBUMS -> R.string.music_navidrome_albums
+        SearchFilter.ARTISTS -> R.string.music_search_artists
+        SearchFilter.PLAYLISTS -> R.string.music_navidrome_playlists
     }
-}

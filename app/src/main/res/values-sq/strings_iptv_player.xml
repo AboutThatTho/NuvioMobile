@@ -34,4 +34,12 @@
     <string name="iptv_player_a11y_bell">Bjer zilen</string>
     <string name="iptv_player_a11y_bell_on">Zilja ndezur</string>
     <string name="iptv_player_a11y_back">Kthehu</string>
+    <string name="iptv_player_notice_torrent_only">"Ky titull ofrohet vetëm si torrent peer-to-peer, të cilin kanalet nga listat ende nuk e luajnë dot"</string>
+    <string name="iptv_player_a11y_back_30">"Prapa 30 sekonda"</string>
+    <string name="iptv_player_a11y_forward_30">"Përpara 30 sekonda"</string>
+    <string name="iptv_player_a11y_pin">"Fikso"</string>
+    <string name="iptv_player_a11y_settings">"Cilësimet e luajtësit"</string>
+    <string name="iptv_player_audio">"Audio"</string>
+    <string name="iptv_player_live">"DIREKT"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

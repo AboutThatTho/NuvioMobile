@@ -41,6 +41,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -159,8 +160,11 @@ internal fun WeekView(
                 }
             }
         }
-        Spacer(Modifier.height(8.dp))
-        DetailBar(focusedEntry, focusedEntry?.let(status), use24h, now, Modifier.padding(bottom = 10.dp))
+        // A finger highlights nothing, and a sideways phone needs the height for the days.
+        if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
+            Spacer(Modifier.height(8.dp))
+            DetailBar(focusedEntry, focusedEntry?.let(status), use24h, now, Modifier.padding(bottom = 10.dp))
+        }
     }
 }
 
@@ -242,7 +246,7 @@ private fun MiniCard(
                 .background(NuvioTheme.colors.BackgroundCard)
                 .focusRing(focused, shape)
                 .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() }
-                .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
+                .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick, onLongClick = onLongClick)
         ) {
             if (game) {
                 GameArt(e, use24h, big = false, modifier = Modifier.fillMaxSize())

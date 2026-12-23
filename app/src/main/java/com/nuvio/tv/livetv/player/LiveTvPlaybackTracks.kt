@@ -4,6 +4,7 @@ import androidx.media3.common.C
 import androidx.media3.common.MimeTypes
 import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
+import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.ChannelPlacement
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -132,7 +133,7 @@ fun LiveTvPlaybackController.moreCaptionTracks(): List<LiveTrackOption> {
 /** For an empty Subtitles menu: why. */
 fun LiveTvPlaybackController.captionsNote(): String? = when {
     subtitleTracks().isNotEmpty() || moreCaptionTracks().isNotEmpty() -> null
-    else -> "No captions on this channel"
+    else -> text(R.string.iptv_pl_no_captions)
 }
 /** Stream Info: which captions the channel carries. */
 fun LiveTvPlaybackController.captionsInfo(): String {

@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">রেকর্ডিং</string>
     <string name="iptv_rec_notif_channel_desc">Live TV রেকর্ড হওয়ার সময় দেখা যায়</string>
     <string name="iptv_rec_notif_recording">Live TV রেকর্ড হচ্ছে</string>
+    <string name="iptv_rec_hevc_conversion_failed">রূপান্তর ব্যর্থ হয়েছে</string>
 </resources>

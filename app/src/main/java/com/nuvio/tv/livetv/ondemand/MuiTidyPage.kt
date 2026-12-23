@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.CollectionFolder
@@ -104,14 +105,14 @@ internal fun MuiTidyHeader(
     searchFocus: FocusRequester,
     onSettings: () -> Unit,
 ) {
-    Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+    Row(Modifier.muiTopBarRow().mobileRowScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
         playlist?.invoke()
         if (showKinds) {
-            // The picked kind shows its name; the other is a round icon until highlighted.
-            MuiTopRound(Icons.Filled.Movie, stringResource(R.string.iptv_od_movies), selected = moviesSelected, showName = moviesSelected, onClick = onMovies)
-            MuiTopRound(Icons.Filled.VideoLibrary, stringResource(R.string.iptv_od_series), selected = !moviesSelected, showName = !moviesSelected, onClick = onSeries)
+            // Tabs always show their names.
+            MuiTopRound(Icons.Filled.Movie, stringResource(R.string.iptv_od_movies), selected = moviesSelected, showName = true, onClick = onMovies)
+            MuiTopRound(Icons.Filled.VideoLibrary, stringResource(R.string.iptv_od_series), selected = !moviesSelected, showName = true, onClick = onSeries)
         }
-        MuiTopRound(Icons.Filled.Download, stringResource(R.string.iptv_od_downloads), requester = downloadsFocus, onClick = onDownloads)
+        MuiTopRound(Icons.Filled.Download, stringResource(R.string.iptv_od_downloads), showName = true, requester = downloadsFocus, onClick = onDownloads)
         Spacer(Modifier.weight(1f))
         MuiTidySwitch(tidyOn, onTidy)
         MuiTopRound(Icons.Default.Search, stringResource(R.string.nav_search), requester = searchFocus, onClick = onSearch)
@@ -278,7 +279,7 @@ private fun MuiPosterCard(
 ) {
     Column(Modifier.width(132.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         MuiFocusBox(
-            shape = RoundedCornerShape(12.dp), requester = requester, glow = true,
+            shape = RoundedCornerShape(12.dp), requester = requester, card = true,
             onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick,
         ) { _ ->
             Box(Modifier.width(132.dp).height(198.dp).clip(RoundedCornerShape(12.dp)).background(Mui.Card)) {

@@ -40,6 +40,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -336,7 +337,7 @@ internal fun LeagueNetworksPage(
             }
         }
         LiveText(
-            sportsText(if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) R.string.sportsui_networks_hint_touch else if (videoOn) R.string.sportsui_networks_hint_window else R.string.sportsui_networks_hint),
+            sportsText(if (com.nuvio.tv.mobile.MobileMode.phoneDevice) R.string.sportsui_networks_hint_touch else if (videoOn) R.string.sportsui_networks_hint_window else R.string.sportsui_networks_hint),
             color = NuvioTheme.colors.TextTertiary, size = SportsType.Tiny,
             modifier = Modifier.align(Alignment.BottomStart).padding(start = 60.dp, bottom = 8.dp)
         )
@@ -368,6 +369,7 @@ private fun NetworkCard(
             .sportsFrame(focused, playing, accent)
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,

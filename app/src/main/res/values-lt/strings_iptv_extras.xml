@@ -123,7 +123,6 @@
     <string name="iptv_calendar_out_at_home">Galima žiūrėti namuose</string>
     <string name="iptv_calendar_episodes_count">%1$d serijos</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d serijos (visas sezonas)</string>
-    <string name="iptv_calendar_vs">vs</string>
     <string name="iptv_calendar_live_badge">● TIESIOGIAI</string>
     <string name="iptv_calendar_this_week">Šią savaitę</string>
     <string name="iptv_calendar_next_week">Kitą savaitę</string>
@@ -419,9 +418,7 @@
     <string name="iptv_calendar_now">dabar</string>
     <string name="iptv_calendar_today_at">šiandien %1$s</string>
     <string name="iptv_calendar_tomorrow_at">rytoj %1$s</string>
-    <string name="iptv_calendar_badge_rec">● ĮRAŠ.</string>
     <string name="iptv_calendar_badge_series_dot">● SERIALAS</string>
-    <string name="iptv_calendar_badge_reminder">⏰ PRIMINIMAS</string>
     <string name="iptv_calendar_picker_record_title">ĮRAŠYTI · PASIRINKITE KANALĄ</string>
     <string name="iptv_calendar_picker_watch_title">ŽIŪRĖTI · PASIRINKITE KANALĄ</string>
     <string name="iptv_calendar_not_found_in_guide">nerasta jūsų programoje</string>
@@ -449,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s vėl naudoja jūsų programoje rastus kanalus</string>
     <string name="iptv_calendar_saved_channels_note">Kanalai, kuriuos nurodėte kalendoriui naudoti tinklui arba vienai laidai. OK pamiršta vieną: kalendorius vėl pats parinks kanalą.</string>
     <string name="iptv_calendar_label_network">%1$s (tinklas)</string>
-    <string name="iptv_calendar_ok_forget">OK: pamiršti</string>
     <string name="iptv_sports_remind_when_starts">Kai prasideda</string>
     <string name="iptv_sports_remind_minutes_before">%1$d min. anksčiau</string>
     <string name="iptv_sports_channel_check_off_hint">Praleisti automatinius patikrinimus.</string>
@@ -615,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Visi langai</string>
     <string name="iptv_multiview_full_screen">Visas ekranas</string>
     <string name="iptv_multiview_exit">Išeiti</string>
-    <string name="iptv_multiview_paused">Pristabdyta</string>
-    <string name="iptv_multiview_sound_pane">Garsas: L%1$d</string>
     <string name="iptv_multiview_playback_paused">Atkūrimas pristabdytas. Pasirinkite langą, kad bandytumėte garsą dar kartą.</string>
     <string name="iptv_multiview_hint_back_all_panes">Atgal: visi langai</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Laikykite OK: visas ekranas</string>
@@ -814,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$s turnyrinė lentelė</string>
     <string name="iptv_sports_league_table">%1$s lentelė</string>
     <string name="iptv_multiview_other_streams">Kiti srautai</string>
-    <string name="iptv_multiview_hint_search">OK: leisti L%1$d · Atgal: uždaryti paiešką</string>
     <string name="iptv_multiview_hint_choose">OK: pasirinkti · Atgal: rungtynės</string>
-    <string name="iptv_multiview_hint_stream">OK: leisti šį srautą L%1$d · Atgal: rungtynės</string>
     <string name="iptv_multiview_hint_games">OK: leisti L%1$d · Laikykite OK: daugiau parinkčių · Atgal: uždaryti</string>
-    <string name="iptv_multiview_hint_channels">OK: atidaryti arba leisti L%1$d · Kairė: sulankstyti · Atgal: uždaryti</string>
     <string name="iptv_multiview_view_sports_hub">Žiūrėti Sporto centre</string>
     <string name="iptv_multiview_view_sports_hub_hint">Atidaromas rungtynių puslapis; Atgal grįžta čia</string>
     <string name="iptv_multiview_no_streams_available">Šioms rungtynėms srautų nėra.</string>
@@ -826,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Tiesioginių rungtynių nėra</string>
     <string name="iptv_multiview_no_live_games_hint">Jūsų sporto rungtynės atsiras čia, kai bus tiesiogiai arba tuoj prasidės.</string>
     <string name="iptv_multiview_no_channels">Pasiekiamų kanalų nėra. Pridėkite grojaraštį Live TV nustatymuose.</string>
-    <string name="iptv_multiview_pane_short">L%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 ekranas</string>
     <string name="iptv_multiview_layout_two_screens">2 ekranai</string>
     <string name="iptv_multiview_layout_three_screens">3 ekranai</string>
@@ -990,10 +980,6 @@
     <string name="iptv_player_err_http_other">Teikėjas atsakė HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">Teikėjas šiuo metu tinkamai nesiunčia šio kanalo</string>
     <string name="iptv_player_err_no_connection">Šiuo metu nepavyko pasiekti teikėjo</string>
-    <string name="iptv_player_err_no_stream">Teikėjas šiuo metu neturi šio kanalo srauto</string>
-    <string name="iptv_player_err_protected">Šis kanalas apsaugotas ir jo nepavyko atrakinti</string>
-    <string name="iptv_player_err_cant_play">Šis televizorius nepaleido šio kanalo vaizdo ar garso</string>
-    <string name="iptv_player_err_not_playing">Šis kanalas šiuo metu neveikia</string>
     <string name="iptv_player_captions_none_found">Šiame sraute nieko nerasta</string>
     <string name="iptv_player_captions_checking">Tikrinama…</string>
     <string name="iptv_player_captions_none">Nėra</string>
@@ -1001,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Garsas</string>
     <string name="iptv_player_track_number">Takelis %1$d</string>
     <string name="iptv_multiview_press_ok">Paspauskite OK</string>
-    <string name="iptv_multiview_stream_unavailable">Srautas nepasiekiamas</string>
     <string name="iptv_multiview_add_channel">Pridėti kanalą</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK – pakeisti arba bandyti šį langą dar kartą</string>
     <string name="iptv_crash_title_freeze_recovered">Filmo paleidimo užstrigimas atstatytas</string>
@@ -1041,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Live TV parinktys (įrašyti, priminti, kanalas…)</string>
     <string name="iptv_calendar_series_premiere">Serialo premjera</string>
     <string name="iptv_calendar_season_premieres">%1$s sezono premjera</string>
-    <string name="iptv_calendar_next_episode_finale">Kita serija (finalas)</string>
-    <string name="iptv_calendar_next_episode">Kita serija</string>
     <string name="iptv_rec_channel_description">Rodoma, kol Live TV įrašinėja</string>
     <string name="iptv_rec_notification_recording">Įrašoma Live TV</string>
     <string name="iptv_rec_show_already_on">Ta laida jau buvo rodoma</string>
@@ -1141,7 +1124,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Reklamos žymų nepavyko nukopijuoti į tinklo aplanką</string>
     <string name="iptv_rec_markers_copy_from_failed">Reklamos žymų nepavyko nukopijuoti iš tinklo aplanko</string>
     <string name="iptv_calendar_today_failed">Nepavyko gauti šiandienos laidų. Patikrinkite ryšį.</string>
-    <string name="iptv_calendar_channel_gone">kanalas, kurio jūsų grojaraštyje daugiau nėra</string>
     <string name="iptv_calendar_using_channel_for">Naudojamas %1$s: %2$s (nustatėte jūs)</string>
     <string name="iptv_calendar_always_using_channel_for">Visada naudojamas %1$s: %2$s</string>
     <string name="iptv_calendar_channel_no_longer">Šio kanalo jūsų grojaraštyje daugiau nėra</string>
@@ -1159,16 +1141,10 @@
     <string name="iptv_calendar_movie_aired">Šis filmas jau buvo rodytas</string>
     <string name="iptv_calendar_on_calendar">%1$s yra jūsų kalendoriuje (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s pašalintas iš jūsų kalendoriaus</string>
-    <string name="iptv_calendar_score_final">Galutinis rezultatas</string>
     <string name="iptv_calendar_score_final_with">Galutinis · %1$s</string>
-    <string name="iptv_calendar_score_live">Tiesiogiai</string>
     <string name="iptv_calendar_score_live_with">Tiesiogiai · %1$s</string>
-    <string name="iptv_calendar_day_of">%1$d diena iš %2$d</string>
     <string name="iptv_calendar_at_home_date">Namuose %1$s</string>
     <string name="iptv_calendar_not_out_yet">Žiūrėti namuose dar negalima</string>
-    <string name="iptv_calendar_status_ended">Baigtas</string>
-    <string name="iptv_calendar_status_waiting">Laukiama žinių apie kitą sezoną</string>
-    <string name="iptv_calendar_status_running">Naujų serijų dar nepaskelbta</string>
     <string name="iptv_calendar_status_in_development">Kuriama</string>
     <string name="iptv_multiview_stream_lost">Ryšys su šiuo srautu nutrūko. Bandykite dar kartą arba pasirinkite kitą kanalą.</string>
     <string name="iptv_multiview_provider_refused">Teikėjas atmetė šį srautą. Patikrinkite paskyrą arba bandykite kitą kanalą.</string>
@@ -1459,9 +1435,6 @@
     <string name="iptv_sports_age_min">%1$d min.</string>
     <string name="iptv_sports_age_hours">%1$d val.</string>
     <string name="iptv_sports_age_days">%1$d d.</string>
-    <string name="iptv_multiview_queue_full">Multiview jau turi %1$d kanalus. Atidarykite Multiview, kad juos pakeistumėte.</string>
-    <string name="iptv_multiview_queue_already">Jau Multiview (%1$d iš %2$d).</string>
-    <string name="iptv_multiview_queue_added">Pridėta į Multiview (%1$d iš %2$d). Atidarykite Multiview iš programos viršutinės eilutės.</string>
     <string name="iptv_multiview_couldnt_start">Šis televizorius nepaleido šio srauto. Bandykite kitą kanalą.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanalas</string>

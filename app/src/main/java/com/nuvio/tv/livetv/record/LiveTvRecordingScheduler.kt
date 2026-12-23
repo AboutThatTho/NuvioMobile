@@ -18,6 +18,7 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.guideDescriptionText
 import com.nuvio.stalker.StalkerContentKind
 import com.nuvio.stalker.StalkerStreamRef
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.EntryPoint
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
@@ -402,16 +403,14 @@ class LiveTvRecordingScheduler @Inject constructor(
             mutex.withLock { _repeats.value = _repeats.value + rule; save() }
             expandRepeats()
         }
-        val time = com.nuvio.tv.livetv.ui.formatClock(startMs, com.nuvio.tv.livetv.ui.LiveClock.use24h)
-        return when (RepeatRule.daysKind(days)) {
-            RepeatRule.DaysKind.LIST -> context.getString(
-                R.string.iptv_rec_manual_recording_on_days, title, RepeatRule.daysLabel(context, days), time
-            )
-            else -> context.getString(
-                R.string.iptv_rec_manual_recording, title,
-                RepeatRule.daysLabel(context, days).lowercase(), time
-            )
+        val daysText = when (RepeatRule.daysKind(days)) {
+            RepeatRule.DaysKind.EVERY_DAY -> text(R.string.iptv_recorder_every_day)
+            RepeatRule.DaysKind.WEEKDAYS -> text(R.string.iptv_recorder_weekdays)
+            RepeatRule.DaysKind.WEEKENDS -> text(R.string.iptv_recorder_weekends)
+            RepeatRule.DaysKind.LIST -> text(R.string.iptv_recorder_on_days, RepeatRule.daysLabel(context, days))
         }
+        val time = com.nuvio.tv.livetv.ui.formatClock(startMs, com.nuvio.tv.livetv.ui.LiveClock.use24h)
+        return text(R.string.iptv_recorder_repeat_set, title, daysText, time)
     }
 
     /** Stops a repeating recording (and cancels the airings it set that haven't started). */
@@ -491,7 +490,7 @@ class LiveTvRecordingScheduler @Inject constructor(
                 program.providerSourceIdentity == channel.stalkerRef.sourceIdentity))
         val title = cleanTitle(program.title)
         val (padPre, padPost) = paddingFor(seriesId)
-        if (program.stopMs <= now && !useCatchup) return null to context.getString(R.string.iptv_rec_show_already_on)
+        if (program.stopMs <= now && !useCatchup) return null to text(R.string.iptv_recorder_already_been_on)
         val s = RecordingSchedule(
             id = "s" + System.nanoTime(),
             channel = ChannelSnapshot.of(channel),
@@ -517,18 +516,18 @@ class LiveTvRecordingScheduler @Inject constructor(
                         recorder.start(channel, channel.url, title, full.episode, full.description,
                             program.startMs, program.stopMs, program.stopMs + padPost,
                             onFinished = { seriesId?.let { keepOnlyNewest(it) } }, seriesId = seriesId)
-                    }.onFailure { LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, it.message ?: text(R.string.iptv_recorder_storage_unavailable))) }
+                    }.onFailure { LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, plainError(context, it, text(R.string.iptv_recorder_storage_unavailable)))) }
                 }
             }
-            return null to context.getString(R.string.iptv_rec_starting_recording_now, title)
+            return null to text(R.string.iptv_recorder_starting_now, title)
         }
         val clash = clashWith(s)
         val whenText = timeLabel(program.startMs)
         return s to when {
-            clash != null -> context.getString(R.string.iptv_rec_set_overlap, title, whenText, clash.title)
-            useCatchup && program.stopMs <= now -> context.getString(R.string.iptv_rec_saving_from_catchup, title)
-            useCatchup -> context.getString(R.string.iptv_rec_set_catchup, title, whenText)
-            else -> context.getString(R.string.iptv_rec_set_to_record, title, whenText)
+            clash != null -> text(R.string.iptv_recorder_set_overlaps, title, whenText, clash.title)
+            useCatchup && program.stopMs <= now -> text(R.string.iptv_recorder_saving_catchup, title)
+            useCatchup -> text(R.string.iptv_recorder_set_catchup, title, whenText)
+            else -> text(R.string.iptv_recorder_set, title, whenText)
         }
     }
 
@@ -590,7 +589,7 @@ class LiveTvRecordingScheduler @Inject constructor(
      */
     fun addSeries(channel: LiveChannel, program: EpgProgram, newOnly: Boolean = false): String {
         val title = cleanTitle(program.title)
-        seriesFor(channel.key, title)?.let { return context.getString(R.string.iptv_rec_already_set, title) }
+        seriesFor(channel.key, title)?.let { return text(R.string.iptv_recorder_already_set, title) }
         val rule = SeriesRule("r" + System.nanoTime(), ChannelSnapshot.of(channel), title, newOnly = newOnly)
         val now = System.currentTimeMillis()
         val takePicked = program.stopMs > now && (!newOnly || isNew(program))
@@ -614,8 +613,8 @@ class LiveTvRecordingScheduler @Inject constructor(
             }
             expandSeries()
         }
-        return if (newOnly) context.getString(R.string.iptv_rec_recording_new_episodes_on, title, channel.name)
-        else context.getString(R.string.iptv_rec_recording_every_on, title, channel.name)
+        return if (newOnly) text(R.string.iptv_recorder_series_new, title, channel.name)
+        else text(R.string.iptv_recorder_series_every, title, channel.name)
     }
 
     /** Records upcoming guide airings with a title containing [keyword] on this channel. */
@@ -942,7 +941,7 @@ class LiveTvRecordingScheduler @Inject constructor(
         _schedules.value.forEach { s ->
             if (!s.useCatchup && s.stopMs < now) {
                 // Missed while the box was off.
-                scope.launch { drop(s, context.getString(R.string.iptv_rec_missed_off, s.title)) }
+                scope.launch { drop(s, text(R.string.iptv_recorder_missed_off, s.title)) }
             } else arm(s)
         }
     }
@@ -998,7 +997,7 @@ class LiveTvRecordingScheduler @Inject constructor(
             if (_schedules.value.none { it == pending }) return@launch
             val now = System.currentTimeMillis()
             if (!s.useCatchup) {
-                if (now >= s.stopMs) { drop(s, context.getString(R.string.iptv_rec_missed, s.title)); return@launch }
+                if (now >= s.stopMs) { drop(s, text(R.string.iptv_recorder_missed, s.title)); return@launch }
                 // Too early (the alarm came early): set it again.
                 if (now < s.startMs - s.pre - 60_000L || (matchKeyword && now < s.nextTryMs)) {
                     arm(s); recorder.stopServiceIfIdle(); return@launch
@@ -1031,12 +1030,12 @@ class LiveTvRecordingScheduler @Inject constructor(
             val catchup = channel.catchup ?: s.channel.catchup
             val stalkerArchive = channel.stalkerRef?.let { ref ->
                 if (s.providerSourceIdentity != ref.sourceIdentity) {
-                    if (!tryBackup(s)) drop(s, context.getString(R.string.iptv_rec_couldnt_save_portal_changed, s.title))
+                    if (!tryBackup(s)) drop(s, text(R.string.iptv_recorder_lost_portal, s.title))
                     return@launch
                 }
                 val programId = s.providerProgramId?.takeIf { it.isNotBlank() }
                     ?: run {
-                        if (!tryBackup(s)) drop(s, context.getString(R.string.iptv_rec_couldnt_save_archive_id, s.title))
+                        if (!tryBackup(s)) drop(s, text(R.string.iptv_recorder_lost_archive, s.title))
                         return@launch
                     }
                 ref.copy(kind = StalkerContentKind.ARCHIVE, command = "", programId = programId)
@@ -1066,7 +1065,7 @@ class LiveTvRecordingScheduler @Inject constructor(
             }
             if (url == null) {
                 // No catch-up link after all: nothing to download.
-                if (!tryBackup(s)) drop(s, context.getString(R.string.iptv_rec_couldnt_save_no_catchup, s.title))
+                if (!tryBackup(s)) drop(s, text(R.string.iptv_recorder_lost_catchup, s.title))
                 return@launch
             }
             // One catch-up download per provider at a time, oldest show first: most accounts allow

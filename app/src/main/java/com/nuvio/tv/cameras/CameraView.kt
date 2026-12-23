@@ -42,7 +42,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
+import com.nuvio.tv.mobile.mobileSwipeAcross
 import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.tv.material3.MaterialTheme
@@ -147,8 +148,14 @@ internal fun CameraFullScreen(player: CameraPlayer) {
         controls = false
     }
 
+    fun step(by: Int) {
+        if (cameras.size < 2) return
+        val at = cameras.indexOfFirst { it.link == camera.link }.coerceAtLeast(0)
+        CameraView.open(cameras[(at + by).mod(cameras.size)])
+    }
+    com.nuvio.tv.mobile.MobileFullscreenLandscape()
     Dialog(
-        onDismissRequest = { if (controls) controls = false else CameraView.close() },
+        onDismissRequest = { if (controls && com.nuvio.tv.mobile.keyHintsShown) controls = false else CameraView.close() },
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnClickOutside = false)
     ) {
         LaunchedEffect(controls) { (if (controls) firstButton else picture).requestFocusAfterFrames() }
@@ -161,7 +168,7 @@ internal fun CameraFullScreen(player: CameraPlayer) {
                     if (key.keyCode == KeyEvent.KEYCODE_HOME && !down) CameraView.close()
                     if (down) pressed++
                     if (controls) return@onPreviewKeyEvent false
-                    val step = when (key.keyCode) {
+                    val by = when (key.keyCode) {
                         KeyEvent.KEYCODE_DPAD_LEFT -> -1
                         KeyEvent.KEYCODE_DPAD_RIGHT -> 1
                         // On release: the press itself must not reach a button that has just come up.
@@ -172,14 +179,11 @@ internal fun CameraFullScreen(player: CameraPlayer) {
                         }
                         else -> return@onPreviewKeyEvent false
                     }
-                    if (down && key.repeatCount == 0 && cameras.size > 1) {
-                        val at = cameras.indexOfFirst { it.link == camera.link }.coerceAtLeast(0)
-                        CameraView.open(cameras[(at + step).mod(cameras.size)])
-                    }
+                    if (down && key.repeatCount == 0) step(by)
                     true
                 }
         ) {
-            Box(Modifier.fillMaxSize().focusRequester(picture).clickable(remember { MutableInteractionSource() }, indication = null) { controls = true }) { CameraPicture(player) }
+            Box(Modifier.fillMaxSize().focusRequester(picture).clickable(remember { MutableInteractionSource() }, indication = null) { controls = if (com.nuvio.tv.mobile.keyHintsShown) true else !controls }.mobileSwipeAcross(::step)) { CameraPicture(player) }
             AnimatedVisibility(controls, Modifier.align(Alignment.BottomCenter), enter = fadeIn(), exit = fadeOut()) {
                 Column(
                     Modifier
@@ -189,10 +193,10 @@ internal fun CameraFullScreen(player: CameraPlayer) {
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {
                     Text(camera.name, style = MaterialTheme.typography.headlineSmall, color = NuvioTheme.colors.TextPrimary)
-                    if (cameras.size > 1) {
+                    if (cameras.size > 1 && com.nuvio.tv.mobile.keyHintsShown) {
                         Text(stringResource(R.string.camera_switch_hint), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
                     }
-                    Row(Modifier.fillMaxWidth(0.6f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+                    Row(Modifier.fillMaxWidth(if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) 1f else 0.6f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                         NuvioMenuRow(
                             stringResource(R.string.camera_picture_in_picture),
                             onClick = { CameraView.toWindow() },
@@ -203,6 +207,11 @@ internal fun CameraFullScreen(player: CameraPlayer) {
                             onClick = { sound = !sound },
                             modifier = Modifier.weight(1f)
                         )
+                        // A phone has no remote to change camera or leave with.
+                        if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
+                            if (cameras.size > 1) NuvioMenuRow(stringResource(R.string.now_playing_next), onClick = { pressed++; step(1) }, modifier = Modifier.weight(1f))
+                            NuvioMenuRow(stringResource(R.string.pip_close), onClick = { CameraView.close() }, modifier = Modifier.weight(1f))
+                        }
                     }
                 }
             }

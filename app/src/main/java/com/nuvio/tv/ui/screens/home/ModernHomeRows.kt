@@ -83,6 +83,7 @@ import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.util.recompositionHighlighter
 import com.nuvio.tv.ui.util.StableRef
 import com.nuvio.tv.ui.util.contentTextDirection
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
@@ -240,7 +241,8 @@ internal fun ModernRowSection(
             NuvioFastText(
                 text = rowTitle,
                 style = rowTitleStyleWithDir,
-                color = textColor
+                color = textColor,
+                modifier = Modifier.spokenHeading()
             )
             com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // ">" opens the list as a grid on a phone
             // "Live TV ▲" hint when this is the top row.
@@ -260,6 +262,7 @@ internal fun ModernRowSection(
 
         val firstItemKey = row.items.list.firstOrNull()?.key
         LauncherKeepRowAtStart(rowListState, firstItemKey, isActiveRow) // A row that was at its start stays there when items are added in front
+        if (row.key == MODERN_CONTINUE_WATCHING_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY) com.nuvio.tv.mobile.MobileRowShowsNewFirst(row.key, rowListState, firstItemKey)
 
         // When placeholder items are replaced by real data and this row
         // is the active row, re-request focus on the first real item.

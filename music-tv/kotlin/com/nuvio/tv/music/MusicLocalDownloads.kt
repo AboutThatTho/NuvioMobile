@@ -8,14 +8,10 @@
 package com.nuvio.tv.music
 
 import android.widget.Toast
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -40,9 +36,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -50,13 +44,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.mui.Mui
-import com.nuvio.tv.livetv.mui.MuiActionRound
+import androidx.compose.ui.semantics.Role
+import com.nuvio.tv.mobile.mobileHold
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.mui.MuiConfirmDialog
 import com.nuvio.tv.livetv.ondemand.PlaylistDownloadFolderPicker
 import com.nuvio.tv.livetv.ondemand.activeDownloadProfile
@@ -112,20 +106,20 @@ internal fun LocalDownloadedSection(onPlay: (List<Song>, Int) -> Unit, modifier:
         ?: groups.first()
     val totalBytes = items.filter { it.status == MusicDownloadStatus.COMPLETE }.sumOf { it.totalBytes }
 
-    Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-        Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+    val lines: @Composable (Modifier) -> Unit = { width ->
+        Column(width, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                Icon(Icons.Default.Download, contentDescription = null, tint = Mui.accent, modifier = Modifier.size(18.dp))
+                Icon(Icons.Default.Download, contentDescription = null, tint = MusicPalette.accent, modifier = Modifier.size(18.dp))
                 Text(
                     stringResource(R.string.music_dl_downloaded), color = MusicPalette.text,
-                    fontFamily = MusicDisplay, fontSize = 21.sp, fontWeight = FontWeight.Bold,
+                    fontFamily = MusicDisplay, fontSize = MusicType.Large, fontWeight = FontWeight.Bold,
                 )
                 Text(
                     listOfNotNull(
                         pluralStringResource(R.plurals.music_dl_songs, items.size, items.size),
                         totalBytes.takeIf { it > 0 }?.let { RecordingStorage.sizeLabel(context, it) },
                     ).joinToString(" · "),
-                    color = MusicPalette.textMuted, fontSize = 12.sp,
+                    color = MusicPalette.textMuted, fontSize = MusicType.Small,
                 )
             }
             groups.forEach { g ->
@@ -153,6 +147,12 @@ internal fun LocalDownloadedSection(onPlay: (List<Song>, Int) -> Unit, modifier:
                 }
             }
         }
+    }
+    if (rememberIsMobileView()) Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        lines(Modifier.fillMaxWidth())
+        DownloadedCard(shown, onPlay, Modifier.fillMaxWidth())
+    } else Row(modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(22.dp)) {
+        lines(Modifier.weight(1f))
         DownloadedCard(shown, onPlay, Modifier.width(330.dp))
     }
 }
@@ -187,6 +187,7 @@ private fun DownloadedSongLine(item: MusicDownloadItem, indent: Boolean, onFocus
         onFocus = onFocus,
         onClick = onClick,
         onKey = { e -> hold.onKey(e, scope) { menu = true } },
+        onHold = { menu = true },
     )
     if (menu) MusicSongMenu(item.song, onPlay = onClick, onClose = { menu = false })
 }
@@ -202,6 +203,7 @@ private fun DownloadedLine(
     indent: Boolean = false,
     icon: androidx.compose.ui.graphics.vector.ImageVector? = null,
     onKey: ((androidx.compose.ui.input.key.KeyEvent) -> Boolean)? = null,
+    onHold: (() -> Unit)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     val shape = RoundedCornerShape(10.dp)
@@ -209,20 +211,19 @@ private fun DownloadedLine(
         Modifier.fillMaxWidth().padding(start = if (indent) 36.dp else 0.dp).height(58.dp)
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() }
             .then(if (onKey != null) Modifier.onPreviewKeyEvent { onKey(it) } else Modifier)
-            .clickable(onClick = onClick)
-            .clip(shape)
-            .background(if (focused) MusicPalette.surfaceFocused else Color.Transparent)
-            .border(2.dp, if (focused) Mui.accent else Color.Transparent, shape)
+            .then(if (onHold != null) Modifier.mobileHold(onHold) else Modifier)
+            .clickable(role = Role.Button) { onFocus(); onClick() }
+            .musicHighlight(focused, shape)
             .padding(horizontal = 14.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         MusicArtwork(url = cover, modifier = Modifier.size(40.dp), cornerRadius = 7.dp, iconSize = 18.dp)
         Column(Modifier.weight(1f)) {
-            Text(title, color = MusicPalette.text, fontSize = 14.sp, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (sub.isNotBlank()) Text(sub, color = MusicPalette.textSecondary, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(title, color = MusicPalette.text, fontSize = MusicType.Body, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (sub.isNotBlank()) Text(sub, color = MusicPalette.textSecondary, fontSize = MusicType.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        if (end.isNotBlank()) Text(end, color = MusicPalette.textMuted, fontSize = 12.sp)
+        if (end.isNotBlank()) Text(end, color = MusicPalette.textMuted, fontSize = MusicType.Small)
         if (icon != null) Icon(icon, contentDescription = null, tint = MusicPalette.textSecondary, modifier = Modifier.size(20.dp))
     }
 }
@@ -245,32 +246,32 @@ private fun DownloadedCard(shown: Downloaded, onPlay: (List<Song>, Int) -> Unit,
     val where = songs.firstNotNullOfOrNull { it.file?.folderLabel?.takeIf { l -> l.isNotBlank() } }
         ?: stringResource(R.string.music_dl_on_this_tv)
     Column(
-        modifier.clip(RoundedCornerShape(18.dp)).background(MusicPalette.surface).padding(20.dp),
+        modifier.musicPanel(18.dp).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        MusicArtwork(url = first.song.thumbnailUrl, modifier = Modifier.fillMaxWidth().aspectRatio(1f), cornerRadius = 12.dp, artworkPx = 1200)
-        Text(title, color = MusicPalette.text, fontSize = 19.sp, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        MusicArtwork(url = first.song.thumbnailUrl, modifier = if (rememberIsMobileView()) Modifier.size(150.dp) else Modifier.fillMaxWidth().aspectRatio(1f), cornerRadius = 12.dp, artworkPx = 1200)
+        Text(title, color = MusicPalette.text, fontSize = MusicType.Large, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(
             listOfNotNull(first.song.artist.takeIf { it.isNotBlank() }, first.song.albumName?.takeIf { shown !is DownloadedAlbum && it.isNotBlank() }).joinToString(" · "),
-            color = MusicPalette.textSecondary, fontSize = 14.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+            color = MusicPalette.textSecondary, fontSize = MusicType.Body, maxLines = 1, overflow = TextOverflow.Ellipsis,
         )
         Text(
             listOfNotNull(
                 if (shown is DownloadedAlbum) pluralStringResource(R.plurals.music_dl_songs, songs.size, songs.size) else first.song.durationText,
                 sizeOf(context, songs).takeIf { it.isNotBlank() },
             ).joinToString(" · "),
-            color = MusicPalette.textMuted, fontSize = 13.sp,
+            color = MusicPalette.textMuted, fontSize = MusicType.Body,
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (complete.isNotEmpty()) MuiActionRound(Icons.Default.PlayArrow, stringResource(R.string.iptv_od_play), onClick = {
+            if (complete.isNotEmpty()) MusicRoundButton(Icons.Default.PlayArrow, stringResource(R.string.iptv_od_play), named = true, onClick = {
                 onPlay(complete.map { it.song }, 0)
             })
-            if (movable.isNotEmpty() && profile != null) MuiActionRound(
-                Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.iptv_od_move_to), onClick = { moving = true },
+            if (movable.isNotEmpty() && profile != null) MusicRoundButton(
+                Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.iptv_od_move_to), named = true, onClick = { moving = true },
             )
-            MuiActionRound(Icons.Default.Delete, stringResource(R.string.iptv_od_remove_download), onClick = { confirmRemove = true })
+            MusicRoundButton(Icons.Default.Delete, stringResource(R.string.iptv_od_remove_download), named = true, onClick = { confirmRemove = true })
         }
-        Text(where, color = MusicPalette.textMuted, fontSize = 12.sp)
+        Text(where, color = MusicPalette.textMuted, fontSize = MusicType.Small)
     }
     if (moving && profile != null) PlaylistDownloadFolderPicker(
         profile = profile,

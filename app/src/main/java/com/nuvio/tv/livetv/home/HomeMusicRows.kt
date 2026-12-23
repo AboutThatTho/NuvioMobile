@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.music.MusicCuratedMix
@@ -132,13 +133,13 @@ private fun songCards(source: String, songs: List<Song>): List<SavedCard> {
 }
 
 /** A card per Daily Mix; OK plays the mix from its first song. */
-private fun mixCards(mixes: List<MusicCuratedMix>): List<SavedCard> =
+private fun mixCards(context: Context, mixes: List<MusicCuratedMix>): List<SavedCard> =
     mixes.filter { it.tracks.isNotEmpty() }.take(ROW_LIMIT).map { mix ->
         val key = "mix/${mix.id}"
         queues[key] = mix.tracks to 0
         squareCard(
             SavedHomeIds.musicQueue(key),
-            mix.name,
+            com.nuvio.tv.core.util.KnownText.of(context, mix.name),
             mix.tracks.firstNotNullOfOrNull { art(it) },
             mix.artists.take(3).joinToString(", ").ifBlank { null }
         )
@@ -152,7 +153,7 @@ private class MusicRowReader(private val context: Context, private val music: Mu
         return when (source) {
             MusicHomeFeed.PLAYLISTS -> playlistCards()
             MusicHomeFeed.YT_MIXES -> ytMixCards()
-            MusicHomeFeed.DAILY_MIXES -> mixCards(MusicCurator.loadCached(context)?.dailyMixes.orEmpty())
+            MusicHomeFeed.DAILY_MIXES -> mixCards(context, MusicCurator.loadCached(context)?.dailyMixes.orEmpty())
             else -> songCards(source, songsFor(source))
         }
     }
@@ -226,7 +227,11 @@ internal fun playMusicCard(context: Context, scope: CoroutineScope, id: String) 
             }
             loaded?.getOrNull().orEmpty() to 0
         }
-        if (songs.isEmpty()) return@launch
+        if (songs.isEmpty()) {
+            // Nothing came back (no connection, or an emptied playlist): say so rather than do nothing.
+            com.nuvio.tv.livetv.record.LiveTvNotice.show(app.withAppLocale().getString(R.string.music_err_track_play))
+            return@launch
+        }
         InAppMusic.playQueue(app, songs, start)
     }
 }

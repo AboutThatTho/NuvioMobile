@@ -10,6 +10,7 @@ import android.util.Log
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -410,7 +411,7 @@ class LiveTvDriveSync @Inject constructor(
             lastSyncMs = store.getLong(KEY_LAST_SYNC, 0L),
             message = when {
                 result.exceptionOrNull() is DrivePermissionMissing -> text(R.string.iptv_status_google_drive_not_granted)
-                result.isFailure -> text(R.string.iptv_status_backup_failed, result.exceptionOrNull()?.message ?: text(R.string.iptv_status_network_error))
+                result.isFailure -> text(R.string.iptv_status_backup_failed, plainError(context, result.exceptionOrNull(), text(R.string.iptv_status_network_error)))
                 emptyRefused -> text(R.string.iptv_status_backup_empty)
                 force -> text(R.string.iptv_status_drive_backed_up)
                 else -> _state.value.message
@@ -465,7 +466,7 @@ class LiveTvDriveSync @Inject constructor(
             lastSyncMs = store.getLong(KEY_LAST_SYNC, 0L),
             message = when {
                 result.exceptionOrNull() is DrivePermissionMissing -> text(R.string.iptv_status_google_drive_not_granted)
-                result.isFailure -> text(R.string.iptv_status_restore_failed, result.exceptionOrNull()?.message ?: text(R.string.iptv_status_network_error))
+                result.isFailure -> text(R.string.iptv_status_restore_failed, plainError(context, result.exceptionOrNull(), text(R.string.iptv_status_network_error)))
                 result.getOrNull() == null && force && !onlyIfExists -> text(R.string.iptv_status_drive_no_backup)
                 applied && force -> text(R.string.iptv_status_drive_restored)
                 applied -> text(R.string.iptv_status_updated_other_tv)

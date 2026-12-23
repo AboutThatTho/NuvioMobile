@@ -37,7 +37,9 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.model.PlaylistSource
+import com.nuvio.tv.livetv.ui.plainProblem
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import java.text.DateFormat
 import java.util.Date
 import androidx.compose.material.icons.filled.Download
@@ -189,8 +191,7 @@ internal const val DEVELOPER_WORD = "#nuviodev"
 internal fun sourceStatus(context: Context, enabled: Boolean, updated: Long, error: String?, count: String): String {
     if (!enabled) return context.getString(R.string.iptv_settings_disabled)
     val parts = mutableListOf<String>()
-    // A stored Stalker error is English; show it in the user's language when it is a known sentence.
-    if (error != null) parts += context.getString(R.string.iptv_settings_error_1_s, com.nuvio.tv.livetv.stalker.StalkerGateway.errorTextForMessage(error)?.resolve(context) ?: error)
+    if (error != null) parts += context.getString(R.string.iptv_settings_error_1_s, plainProblem(context, error) ?: context.getString(R.string.error_unknown))
     if (updated > 0) {
         parts += count
         parts += context.getString(R.string.iptv_settings_updated_at, DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT, context.settingsLocale).format(Date(updated)))
@@ -263,7 +264,7 @@ internal fun SubHeading(text: String) {
         text = text,
         style = MaterialTheme.typography.labelMedium,
         color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
+        modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
     )
 }
 
@@ -292,9 +293,14 @@ internal fun SearchOrderList(order: List<String>, onChange: (List<String>) -> Un
         val isMoving = moving == kind
         SettingsActionRow(
             title = "${i + 1}   ${searchSectionLabel(context, kind)}",
-            subtitle = if (isMoving) context.getString(R.string.iptv_settings_up_down_to_move_it_ok_to_put) else null,
+            subtitle = if (isMoving) context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_up_down_to_move_it_ok_to_put, R.string.mobile_move_hint_touch)) else null,
             value = if (isMoving) context.getString(R.string.iptv_settings_moving) else null,
-            onClick = { moving = if (isMoving) null else kind },
+            onClick = {
+                val from = order.indexOf(moving)
+                // A finger can reach another row while one is being moved: it goes there.
+                if (from >= 0 && from != i) onChange(order.toMutableList().apply { add(i, removeAt(from)) })
+                moving = if (moving != null) null else kind
+            },
             modifier = Modifier
                 .focusRequester(requesters.getValue(kind))
                 .onPreviewKeyEvent { e ->

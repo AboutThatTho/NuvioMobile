@@ -40,6 +40,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -48,6 +49,7 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * Pieces of the game page: the row of the day's other games across the top, the tabs, and what
@@ -183,7 +185,7 @@ private fun StripCard(ev: SportsEvent, open: Boolean, hideScores: Boolean, use24
                 shape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 9.dp, vertical = 5.dp),
         verticalArrangement = Arrangement.SpaceBetween
     ) {
@@ -301,7 +303,7 @@ internal fun GameChannelsDialog(
                 androidx.compose.foundation.layout.Column(Modifier.fillMaxWidth()) {
                 if (headed) headingAt[i]?.let { sec ->
                     Row(Modifier.fillMaxWidth().padding(start = 2.dp, top = if (i == 0) 0.dp else 6.dp, bottom = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        LiveText(sec.title.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.weight(1f, fill = false))
+                        LiveText(sec.title.uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Bold, maxLines = 1, modifier = Modifier.spokenHeading().weight(1f, fill = false))
                         if (sec.addon) {
                             Spacer(Modifier.width(6.dp))
                             LiveText(
@@ -333,8 +335,8 @@ internal fun GameChannelsDialog(
                     }
                     Spacer(Modifier.width(8.dp))
                     SportsAction("▶  " + sportsText(R.string.sportsui_watch), modifier = if (i == 0) Modifier.focusRequester(first) else Modifier) { onWatch(m) }
-                    Spacer(Modifier.width(6.dp))
-                    SportsAction("▦  " + sportsText(R.string.sportsui_multiview)) { onMultiview(m) }
+                    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) Spacer(Modifier.width(6.dp)) // No multiview on a phone
+                    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) SportsAction("▦  " + sportsText(R.string.sportsui_multiview)) { onMultiview(m) }
                 }
                 }
             }

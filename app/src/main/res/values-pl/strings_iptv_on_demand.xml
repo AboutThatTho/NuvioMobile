@@ -199,10 +199,14 @@
     <string name="iptv_od_not_connected">Niepodłączony · podłącz %1$s</string>
     <string name="iptv_on_demand_choose_version">Wybierz wersję</string>
     <string name="iptv_on_demand_choose_version_hint">Twój dostawca ma ten tytuł więcej niż raz.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"Seriale"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Nie udało się otworzyć folderu pobierania.</string>
+    <string name="iptv_od_download_badge">"POB"</string>
+    <string name="iptv_od_adding_genres">"Dodawanie gatunków… zostało %1$s"</string>
+    <string name="iptv_od_find_in">Znajdź w On Demand</string>
+    <string name="iptv_od_find_none">Nic nie znaleziono. Spróbuj krótszej nazwy lub tej, której używa Twój dostawca.</string>
     <string name="iptv_ondemand_adding_genres">Dodawanie gatunków… zostało %1$,d</string>
     <string name="iptv_ondemand_other_category">Inne</string>
     <string name="iptv_ondemand_http_error">HTTP %1$d</string>
@@ -214,4 +218,7 @@
     <string name="iptv_od_header">\"On Demand\"</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">Nie udało się otworzyć folderu pobierania.</string>
+    <string name="iptv_od_err_link">Źródło zwróciło HTTP %1$d. Wybierz źródło ponownie, aby uzyskać nowy link.</string>
+    <string name="iptv_od_err_transfer">Połączenie zostało przerwane. Ponów pobieranie lub wybierz inne źródło.</string>
+    <string name="iptv_od_err_write">Nie udało się zapisać pobrania. Sprawdź wolne miejsce i podłącz ponownie dysk lub folder sieciowy.</string>
 </resources>

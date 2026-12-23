@@ -199,10 +199,14 @@
     <string name="iptv_od_not_connected">कनेक्ट नहीं है · %1$s लगाएँ</string>
     <string name="iptv_on_demand_choose_version">कोई संस्करण चुनें</string>
     <string name="iptv_on_demand_choose_version_hint">आपके प्रोवाइडर के पास यह शीर्षक एक से ज़्यादा बार है।</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">सीरीज़</string>
     <string name="iptv_on_demand_kind_movie">फ़िल्म</string>
     <string name="iptv_od_dl_folder_failed">डाउनलोड फ़ोल्डर खुल नहीं सका।</string>
+    <string name="iptv_od_download_badge">"डाउन."</string>
+    <string name="iptv_od_adding_genres">"शैलियाँ जोड़ी जा रही हैं… %1$s बाकी"</string>
+    <string name="iptv_od_find_in">On Demand में खोजें</string>
+    <string name="iptv_od_find_none">कुछ नहीं मिला। छोटा नाम या आपके प्रोवाइडर वाला नाम आज़माएँ।</string>
     <string name="iptv_ondemand_adding_genres">शैलियाँ जोड़ी जा रही हैं… %1$,d बाकी</string>
     <string name="iptv_ondemand_other_category">अन्य</string>
     <string name="iptv_ondemand_http_error">HTTP %1$d</string>
@@ -214,4 +218,7 @@
     <string name="iptv_od_header">On Demand</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">डाउनलोड फ़ोल्डर खुल नहीं सका।</string>
+    <string name="iptv_od_err_link">स्रोत ने HTTP %1$d लौटाया। नया लिंक पाने के लिए स्रोत फिर चुनें।</string>
+    <string name="iptv_od_err_transfer">कनेक्शन टूट गया। डाउनलोड फिर आज़माएँ या दूसरा स्रोत चुनें।</string>
+    <string name="iptv_od_err_write">डाउनलोड सहेजा नहीं जा सका। खाली जगह जाँचें और ड्राइव या नेटवर्क फ़ोल्डर फिर से जोड़ें।</string>
 </resources>

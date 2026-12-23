@@ -68,4 +68,6 @@
     <plurals name="tv_setup_applied">
         <item quantity="other">"Đã đổi %d"</item>
     </plurals>
+    <string name="best_match_title">"Khớp nhất"</string>
+    <string name="best_match_sub">"Tìm nguồn ngay khi mở trang của một tựa và chọn nguồn tốt nhất cho TV này, để sẵn sàng khi bạn nhấn Phát. Nguồn được chọn hiện dưới tên và là Phát bản tốt nhất ở đầu danh sách nguồn. Hãy tắt nếu có tiện ích tự thêm hoặc tải nội dung khi được tìm kiếm."</string>
 </resources>

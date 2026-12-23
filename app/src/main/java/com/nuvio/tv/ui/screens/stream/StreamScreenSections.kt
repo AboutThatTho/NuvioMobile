@@ -19,6 +19,7 @@ import androidx.compose.animation.slideInHorizontally
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -71,6 +72,8 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch as coroutineLaunch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileSourcesPadding
+import com.nuvio.tv.ui.util.spokenHeading
 import dev.chrisbanes.haze.HazeInputScale
 import dev.chrisbanes.haze.HazeState
 import dev.chrisbanes.haze.hazeEffect
@@ -103,8 +106,8 @@ internal fun LeftContentSection(
         listOfNotNull(genres, year).joinToString(" • ")
     }
     Box(
-        modifier = modifier.padding(start = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xl),
-        contentAlignment = Alignment.CenterStart
+        modifier = modifier.padding(start = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 0.dp), end = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xl, 0.dp)),
+        contentAlignment = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.Center else Alignment.CenterStart
     ) {
         Column(
             verticalArrangement = Arrangement.Center,
@@ -118,7 +121,7 @@ internal fun LeftContentSection(
                     onError = { logoLoadFailed = true },
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(120.dp),
+                        .height(com.nuvio.tv.mobile.mobileDp(120.dp, 72.dp)),
                     contentScale = ContentScale.Fit,
                     alignment = Alignment.Center
                 )
@@ -129,7 +132,8 @@ internal fun LeftContentSection(
                     color = NuvioTheme.colors.TextPrimary,
                     maxLines = 3,
                     overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.spokenHeading()
                 )
             }
 
@@ -157,13 +161,7 @@ internal fun LeftContentSection(
                 }
                 if (runtime != null) {
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.xs))
-                    val runtimeText = if (runtime >= 60) {
-                        val hours = runtime / 60
-                        val mins = runtime % 60
-                        if (mins > 0) "${hours}h ${mins}m" else "${hours}h"
-                    } else {
-                        "${runtime}m"
-                    }
+                    val runtimeText = com.nuvio.tv.core.util.formatRuntimeMinutes(runtime).orEmpty()
                     Text(
                         text = runtimeText,
                         style = MaterialTheme.typography.bodyMedium,
@@ -215,6 +213,8 @@ internal fun RightStreamSection(
     onRetry: () -> Unit,
     onExpandStreams: () -> Unit = {},
     hazeState: HazeState?,
+    /** "Find in On Demand", at the top beside where you left off (VodFindCopy.kt). */
+    findCopy: @Composable () -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val isRtl = isRtlLayout()
@@ -308,7 +308,7 @@ internal fun RightStreamSection(
 
     Column(
         modifier = modifier
-            .padding(top = NuvioTheme.spacing.xxxl, end = NuvioTheme.spacing.xxxl, bottom = NuvioTheme.spacing.xxxl)
+            .then(Modifier.mobileSourcesPadding(NuvioTheme.spacing.xxxl))
     ) {
         androidx.compose.animation.AnimatedVisibility(
             visible = enter,
@@ -347,6 +347,10 @@ internal fun RightStreamSection(
                 val headerText = if (downloadMode) {
                     stringResource(R.string.catalog_download_choose_source)
                 } else resumeText
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+                ) {
                 headerText?.let { text ->
                     Box(
                         modifier = Modifier
@@ -364,6 +368,8 @@ internal fun RightStreamSection(
                             color = NuvioTheme.colors.TextPrimary
                         )
                     }
+                }
+                    findCopy()
                 }
 
                 // Addon filter chips. Down goes to the Play best box when it's there: on its own, the search from a

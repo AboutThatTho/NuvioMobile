@@ -10,4 +10,9 @@
     <string name="iptv_mx_watching">Nézem</string>
     <string name="iptv_mx_channels">Csatornák</string>
     <string name="iptv_mx_a11y_playing">Lejátszás folyamatban</string>
+    <string name="iptv_mx_tag_upcoming">"HAMAROSAN"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"Még %d csatorna egyezik"</item>
+        <item quantity="other">"Még %d csatorna egyezik"</item>
+    </plurals>
 </resources>

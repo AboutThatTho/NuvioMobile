@@ -418,9 +418,7 @@
     <string name="iptv_calendar_now">現在</string>
     <string name="iptv_calendar_today_at">今天 %1$s</string>
     <string name="iptv_calendar_tomorrow_at">明天 %1$s</string>
-    <string name="iptv_calendar_badge_rec">● 錄製中</string>
     <string name="iptv_calendar_badge_series_dot">● 劇集</string>
-    <string name="iptv_calendar_badge_reminder">⏰ 提醒</string>
     <string name="iptv_calendar_picker_record_title">錄製 · 選擇頻道</string>
     <string name="iptv_calendar_picker_watch_title">觀看 · 選擇頻道</string>
     <string name="iptv_calendar_not_found_in_guide">在你的節目單中未找到</string>
@@ -448,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s 重新使用節目單中找到的頻道</string>
     <string name="iptv_calendar_saved_channels_note">你讓日曆使用的頻道，針對某個頻道或某個節目。按 OK 忘記一個：日曆會重新自行選擇頻道。</string>
     <string name="iptv_calendar_label_network">%1$s（頻道）</string>
-    <string name="iptv_calendar_ok_forget">OK：忘記</string>
     <string name="iptv_sports_remind_when_starts">開始時</string>
     <string name="iptv_sports_remind_minutes_before">提前 %1$d 分鐘</string>
     <string name="iptv_sports_channel_check_off_hint">不自動檢查。</string>
@@ -614,8 +611,6 @@
     <string name="iptv_multiview_all_panes">全部視窗</string>
     <string name="iptv_multiview_full_screen">全螢幕</string>
     <string name="iptv_multiview_exit">退出</string>
-    <string name="iptv_multiview_paused">已暫停</string>
-    <string name="iptv_multiview_sound_pane">聲音：視窗 %1$d</string>
     <string name="iptv_multiview_playback_paused">播放已暫停。選擇一個視窗以重試聲音。</string>
     <string name="iptv_multiview_hint_back_all_panes">返回：全部視窗</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">按住 OK：全屏</string>
@@ -813,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$s 排名</string>
     <string name="iptv_sports_league_table">%1$s 積分榜</string>
     <string name="iptv_multiview_other_streams">其他訊號源</string>
-    <string name="iptv_multiview_hint_search">OK：在視窗 %1$d 中播放 · 返回：關閉搜尋</string>
     <string name="iptv_multiview_hint_choose">OK：選擇 · 返回：比賽</string>
-    <string name="iptv_multiview_hint_stream">OK：在視窗 %1$d 中播放此訊號源 · 返回：比賽</string>
     <string name="iptv_multiview_hint_games">OK：在視窗 %1$d 中播放 · 按住 OK：更多選項 · 返回：關閉</string>
-    <string name="iptv_multiview_hint_channels">OK：在視窗 %1$d 中開啟或播放 · 左鍵：收起 · 返回：關閉</string>
     <string name="iptv_multiview_view_sports_hub">在體育中心檢視</string>
     <string name="iptv_multiview_view_sports_hub_hint">開啟比賽頁面；按返回回到這裡</string>
     <string name="iptv_multiview_no_streams_available">本場比賽沒有可用的訊號源。</string>
@@ -825,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">沒有可用的直播比賽</string>
     <string name="iptv_multiview_no_live_games_hint">你的體育比賽在直播或即將開始時會顯示在這裡。</string>
     <string name="iptv_multiview_no_channels">沒有可用的頻道。請在 Live TV 設定中新增播放清單。</string>
-    <string name="iptv_multiview_pane_short">視窗 %1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 個畫面</string>
     <string name="iptv_multiview_layout_two_screens">2 個畫面</string>
     <string name="iptv_multiview_layout_three_screens">3 個畫面</string>
@@ -989,10 +980,6 @@
     <string name="iptv_player_err_http_other">提供方返回 HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">供應商目前未正確傳送此頻道</string>
     <string name="iptv_player_err_no_connection">目前無法連線到供應商</string>
-    <string name="iptv_player_err_no_stream">提供方目前沒有該頻道的訊號源</string>
-    <string name="iptv_player_err_protected">此頻道受保護，無法解鎖</string>
-    <string name="iptv_player_err_cant_play">本電視無法播放該頻道的畫面或聲音</string>
-    <string name="iptv_player_err_not_playing">此頻道目前沒有播出</string>
     <string name="iptv_player_captions_none_found">此訊號源中未找到</string>
     <string name="iptv_player_captions_checking">正在檢查…</string>
     <string name="iptv_player_captions_none">無</string>
@@ -1000,7 +987,6 @@
     <string name="iptv_player_audio_fallback">音訊</string>
     <string name="iptv_player_track_number">軌道 %1$d</string>
     <string name="iptv_multiview_press_ok">按 OK</string>
-    <string name="iptv_multiview_stream_unavailable">訊號源不可用</string>
     <string name="iptv_multiview_add_channel">新增頻道</string>
     <string name="iptv_multiview_ok_replace_or_retry">按 OK 替換或重試此視窗</string>
     <string name="iptv_crash_title_freeze_recovered">電影啟動卡死已恢復</string>
@@ -1040,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Live TV 選項（錄製、提醒、頻道…）</string>
     <string name="iptv_calendar_series_premiere">劇集首播</string>
     <string name="iptv_calendar_season_premieres">第 %1$s 季首播</string>
-    <string name="iptv_calendar_next_episode_finale">下一集（大結局）</string>
-    <string name="iptv_calendar_next_episode">下一集</string>
     <string name="iptv_rec_channel_description">在 Live TV 錄製時顯示</string>
     <string name="iptv_rec_notification_recording">正在錄製 Live TV</string>
     <string name="iptv_rec_show_already_on">該節目已經播出過</string>
@@ -1137,7 +1121,6 @@
     <string name="iptv_rec_markers_copy_to_failed">無法將廣告標記複製到網路資料夾</string>
     <string name="iptv_rec_markers_copy_from_failed">無法從網路資料夾複製廣告標記</string>
     <string name="iptv_calendar_today_failed">無法獲取今天的節目。請檢查網路連線。</string>
-    <string name="iptv_calendar_channel_gone">一個已不在你播放清單中的頻道</string>
     <string name="iptv_calendar_using_channel_for">正在為 %2$s 使用 %1$s（你設定的）</string>
     <string name="iptv_calendar_always_using_channel_for">始終為 %2$s 使用 %1$s</string>
     <string name="iptv_calendar_channel_no_longer">該頻道已不在你的播放清單中</string>
@@ -1155,16 +1138,10 @@
     <string name="iptv_calendar_movie_aired">這部電影已經播出過</string>
     <string name="iptv_calendar_on_calendar">%1$s 已在你的日曆上（%2$s）</string>
     <string name="iptv_calendar_off_calendar">%1$s 已從你的日曆中移除</string>
-    <string name="iptv_calendar_score_final">完場</string>
     <string name="iptv_calendar_score_final_with">完場 · %1$s</string>
-    <string name="iptv_calendar_score_live">直播</string>
     <string name="iptv_calendar_score_live_with">直播 · %1$s</string>
-    <string name="iptv_calendar_day_of">第 %1$d 天，共 %2$d 天</string>
     <string name="iptv_calendar_at_home_date">居家觀看 %1$s</string>
     <string name="iptv_calendar_not_out_yet">暫未上線居家觀看</string>
-    <string name="iptv_calendar_status_ended">已完結</string>
-    <string name="iptv_calendar_status_waiting">等待下一季的訊息</string>
-    <string name="iptv_calendar_status_running">暫無新劇集訊息</string>
     <string name="iptv_calendar_status_in_development">製作中</string>
     <string name="iptv_multiview_stream_lost">與此訊號源的連線已斷開。請重試或選擇其他頻道。</string>
     <string name="iptv_multiview_provider_refused">提供方拒絕了此訊號源。請檢查賬號或嘗試其他頻道。</string>
@@ -1455,9 +1432,6 @@
     <string name="iptv_sports_age_min">%1$d 分鐘</string>
     <string name="iptv_sports_age_hours">%1$d 小時</string>
     <string name="iptv_sports_age_days">%1$d 天</string>
-    <string name="iptv_multiview_queue_full">多畫面中已有 %1$d 個頻道。請開啟多畫面進行更改。</string>
-    <string name="iptv_multiview_queue_already">已在多畫面中（%1$d / %2$d）。</string>
-    <string name="iptv_multiview_queue_added">已新增到多畫面（%1$d / %2$d）。請從節目單頂行開啟多畫面。</string>
     <string name="iptv_multiview_couldnt_start">本電視無法開始播放此訊號源。請嘗試其他頻道。</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">頻道</string>

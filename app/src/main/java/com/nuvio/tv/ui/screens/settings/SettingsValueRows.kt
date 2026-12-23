@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.mobileScrub
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -41,10 +42,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.progressBarRangeInfo
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.setProgress
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
@@ -55,6 +53,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenSlider
 import kotlin.math.roundToInt
 
 @Composable
@@ -87,6 +86,7 @@ internal fun SliderSettingsItem(
             val newValue = target.roundToInt().coerceIn(minValue, maxValue)
             if (newValue != value) onValueChange(newValue)
         },
+        touchStep = step,
         onDecrease = {
             val newValue = (value - step).coerceAtLeast(minValue)
             if (newValue != value) onValueChange(newValue)
@@ -154,6 +154,8 @@ private fun SliderSettingsItemLayout(
     sliderValue: Float,
     sliderRange: ClosedFloatingPointRange<Float>,
     onSliderProgressChange: (Float) -> Unit,
+    /** A finger moves the slider by this much at a time, like + and -. */
+    touchStep: Int = 1,
     onDecrease: () -> Unit,
     onIncrease: () -> Unit,
     onFocused: () -> Unit,
@@ -191,13 +193,7 @@ private fun SliderSettingsItemLayout(
                     else -> false
                 }
             }
-            .semantics {
-                progressBarRangeInfo = ProgressBarRangeInfo(sliderValue, sliderRange)
-                setProgress { target ->
-                    onSliderProgressChange(target)
-                    true
-                }
-            },
+            .spokenSlider(sliderValue, sliderRange, touchStep.toFloat(), valueText, enabled, onSliderProgressChange),
         colors = settingsRowColors(),
         border = settingsRowBorder(contentAlpha = if (enabled) 1f else 0.3f, shape = shape),
         shape = CardDefaults.shape(shape = shape),
@@ -237,7 +233,8 @@ private fun SliderSettingsItemLayout(
                 Text(
                     text = valueText.keepLtr(),
                     style = MaterialTheme.typography.bodyLarge,
-                    color = NuvioTheme.colors.Primary.copy(alpha = contentAlpha)
+                    color = NuvioTheme.colors.Primary.copy(alpha = contentAlpha),
+                    modifier = Modifier.clearAndSetSemantics {} // Spoken as the slider's value
                 )
             }
 
@@ -266,6 +263,10 @@ private fun SliderSettingsItemLayout(
                 Box(
                     modifier = Modifier
                         .weight(1f)
+                        .mobileScrub(thin = true) { x -> // Phone: tap or slide along the bar
+                            val steps = (if (isRtl) 1f - x else x) * (sliderRange.endInclusive - sliderRange.start) / touchStep.coerceAtLeast(1)
+                            if (enabled) onSliderProgressChange(sliderRange.start + steps.roundToInt() * touchStep.coerceAtLeast(1))
+                        }
                         .height(NuvioTheme.spacing.sm)
                         .clip(RoundedCornerShape(NuvioTheme.radii.xs))
                         .background(NuvioTheme.colors.BackgroundElevated)

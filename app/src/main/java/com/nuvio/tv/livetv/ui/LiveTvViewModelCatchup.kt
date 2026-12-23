@@ -140,7 +140,7 @@ internal fun LiveTvViewModel.warnZoneUnknown(sourceId: String?, url: String) {
     viewModelScope.launch {
         val name = prefs.currentPlaylists().firstOrNull { it.id == sourceId }?.name ?: return@launch
         com.nuvio.tv.livetv.record.LiveTvNotice.show(
-            string(R.string.iptv_guide_recording_connection, name)
+            repository.text(R.string.iptv_gt_no_time_zone, name)
         )
     }
 }

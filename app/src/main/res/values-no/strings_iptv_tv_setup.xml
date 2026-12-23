@@ -70,4 +70,6 @@
         <item quantity="one">%d endret</item>
         <item quantity="other">%d endret</item>
     </plurals>
+    <string name="best_match_title">"Beste treff"</string>
+    <string name="best_match_sub">"Søker etter kilder så snart en tittels side åpnes, og velger den beste for denne TV-en, slik at den er klar når du trykker på Spill av. Valget vises under tittelen og som Spill beste øverst i kildelisten. Slå dette av hvis et tillegg legger til eller henter innhold når det søkes i."</string>
 </resources>

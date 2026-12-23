@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileTapWithin
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.sports.GuideLine
@@ -57,10 +58,11 @@ internal fun MuiBackupFlyout(
     showEdit: Boolean,
     editFocused: Boolean,
     state: LazyListState,
+    onEdit: () -> Unit = {},
     list: LazyListScope.() -> Unit,
 ) {
     MuiTheme {
-        MuiScale(designWidthDp = 1280f) {
+        MuiScale {
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
                 Column(
                     Modifier.align(Alignment.BottomEnd)
@@ -69,7 +71,7 @@ internal fun MuiBackupFlyout(
                         .width(380.dp)
                         .heightIn(max = maxHeight * 0.66f)
                         .skinPanel(RoundedCornerShape(18.dp), fill = Mui.Panel.copy(alpha = 0.96f), border = null, kind = SkinPanelKind.OVER_VIDEO)
-                        .then(keys)
+                        .then(keys).mobileTapWithin()
                         .padding(horizontal = 10.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
@@ -78,7 +80,7 @@ internal fun MuiBackupFlyout(
                             MuiText(stringResource(R.string.iptv_player_backups) + " · $count", size = 16, strong = true)
                             if (channelName.isNotBlank()) MuiText(channelName, size = 12, color = Mui.Dim)
                         }
-                        if (showEdit) MuiBackupEditPill(editFocused)
+                        if (showEdit) com.nuvio.tv.mobile.MobilePressable(onEdit.takeUnless { com.nuvio.tv.mobile.keyHintsShown }) { MuiBackupEditPill(editFocused) }
                     }
                     if (gameTitle.isNotBlank()) MuiText(
                         stringResource(R.string.livetv_backups_also_showing, gameTitle), size = 12, color = Mui.accent, strong = true,
@@ -95,7 +97,7 @@ internal fun MuiBackupFlyout(
 private fun Modifier.muiCursor(on: Boolean, shape: androidx.compose.ui.graphics.Shape, idle: Color): Modifier =
     this.clip(shape)
         .background(if (on) Mui.Focus else idle)
-        .then(if (on) Modifier.border(2.5.dp, Mui.accent, shape) else Modifier)
+        .then(if (on) Modifier.border(2.dp, Mui.Ring, shape) else Modifier)
 
 /** Edit order: a round icon that shows its name only while highlighted, like the other round buttons. */
 @Composable
@@ -106,7 +108,7 @@ private fun MuiBackupEditPill(focused: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         androidx.compose.material3.Icon(
-            androidx.compose.material.icons.Icons.Filled.SwapVert, null, tint = Mui.Text,
+            androidx.compose.material.icons.Icons.Filled.SwapVert, stringResource(R.string.mbk_edit_order).takeUnless { focused }, tint = Mui.Text,
             modifier = Modifier.padding(end = if (focused) 6.dp else 0.dp).height(18.dp).width(18.dp),
         )
         if (focused) MuiText(stringResource(R.string.mbk_edit_order), size = 13, strong = true)
@@ -147,11 +149,12 @@ internal fun MuiBackupRow(
     guide: GuideLine?,
     check: SportsProbeResult?,
     sameChannel: Boolean,
+    modifier: Modifier = Modifier,
 ) {
     val shape = RoundedCornerShape(10.dp)
     val quality = backupQuality(ch.name)
     Column(
-        Modifier.fillMaxWidth().padding(vertical = 1.dp)
+        modifier.fillMaxWidth().padding(vertical = 1.dp)
             .muiCursor(focused, shape, Color.Transparent)
             .padding(horizontal = 10.dp, vertical = 6.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp),

@@ -22,14 +22,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import androidx.navigation.compose.currentBackStackEntryAsState
 import com.nuvio.tv.R
@@ -48,6 +46,7 @@ import kotlinx.coroutines.flow.map
 import dagger.hilt.InstallIn
 import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
+import androidx.compose.ui.graphics.Color
 
 @EntryPoint
 @InstallIn(SingletonComponent::class)
@@ -150,8 +149,8 @@ fun LiveTvLoadingHost(navController: NavController) {
         LiveTvFullscreen.active.collect { hold.value = it }
     }
     val message = when {
-        live.loading && !live.quiet && !live.silent -> live.message ?: stringResource(com.nuvio.tv.R.string.iptv_loading_updating_live_tv)
-        vod.loading && !vod.silent -> vod.message ?: stringResource(com.nuvio.tv.R.string.iptv_settings_importing_movies_and_series)
+        live.loading && !live.quiet && !live.silent -> live.message ?: stringResource(R.string.iptv_gt_updating)
+        vod.loading && !vod.silent -> vod.message ?: stringResource(R.string.iptv_settings_importing_movies_and_series)
         else -> null
     }
     // How long it's been working, so a long first load reads as busy rather than stuck.
@@ -225,10 +224,10 @@ fun LiveTvLoadingHost(navController: NavController) {
                 notice?.text.orEmpty(),
                 modifier = Modifier
                     .padding(bottom = 64.dp, start = 48.dp, end = 48.dp)
-                    .skinPanel(RoundedCornerShape(14.dp), fill = Color.Black.copy(alpha = 0.85f), kind = SkinPanelKind.OVER_VIDEO)
+                    .skinPanel(RoundedCornerShape(14.dp), fill = LiveLook.Shade.copy(alpha = 0.85f), kind = SkinPanelKind.OVER_VIDEO)
                     .padding(horizontal = 18.dp, vertical = 10.dp),
-                color = Color.White,
-                size = 15.sp,
+                color = LiveLook.OnImage,
+                size = LiveType.Title,
                 maxLines = 3
             )
         }
@@ -236,7 +235,7 @@ fun LiveTvLoadingHost(navController: NavController) {
             Row(
                 modifier = Modifier
                     .padding(end = 28.dp, bottom = 22.dp)
-                    .background(if (ModernLook.on) Color(0xFF1B2230) else Color.Black.copy(alpha = 0.78f), RoundedCornerShape(50))
+                    .background(if (ModernLook.on) Color(0xFF1B2230) else LiveLook.Shade.copy(alpha = 0.78f), RoundedCornerShape(50))
                     .border(if (ModernLook.on) 0.dp else 1.dp, NuvioTheme.colors.Border, RoundedCornerShape(50))
                     .padding(horizontal = 14.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
@@ -247,7 +246,7 @@ fun LiveTvLoadingHost(navController: NavController) {
                     strokeWidth = 2.dp
                 )
                 Spacer(Modifier.width(10.dp))
-                LiveText(message.orEmpty() + elapsed, color = Color.White, size = 12.sp)
+                LiveText(message.orEmpty() + elapsed, color = LiveLook.OnImage, size = LiveType.Small)
             }
         }
     }

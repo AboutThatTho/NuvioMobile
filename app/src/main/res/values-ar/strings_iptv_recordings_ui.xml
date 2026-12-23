@@ -20,7 +20,7 @@
     <string name="iptv_recui_keep_last">الاحتفاظ بآخر %1$d</string>
     <string name="iptv_recui_keep_all">الاحتفاظ بالكل</string>
     <string name="iptv_recui_stopping">الإيقاف</string>
-    <string name="iptv_recui_of_count">\" (%1$d من %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d من %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s من %2$s</string>
     <string name="iptv_recui_stops_when_done">يتوقف عند انتهاء هذا التسجيل</string>
     <string name="iptv_recui_stopping_dots">جارٍ الإيقاف…</string>
@@ -56,7 +56,7 @@
     <string name="iptv_recui_information">معلومات</string>
     <string name="iptv_recui_delete">حذف</string>
     <string name="iptv_recui_fix_match_scope">يُستخدم لكل تسجيل لهذا العرض، الآن ولاحقًا</string>
-    <string name="iptv_recui_move_busy_network">\" عند النقل إلى مجلد الشبكة أو منه، يتوقف عند انتهاء التسجيل الجاري نقله الآن.\"</string>
+    <string name="iptv_recui_move_busy_network">" عند النقل إلى مجلد الشبكة أو منه، يتوقف عند انتهاء التسجيل الجاري نقله الآن."</string>
     <string name="iptv_recui_stop_moving">إيقاف النقل</string>
     <string name="iptv_recui_keep_going">الاستمرار</string>
     <string name="iptv_recui_move_one">نقل \"%1$s\"</string>
@@ -111,4 +111,19 @@
     <string name="iptv_recui_mark_all_watched">تعليم الكل كم مشاهَد</string>
     <string name="iptv_recui_move_all">نقل الكل إلى…</string>
     <string name="iptv_recui_delete_all_episodes">حذف كل الحلقات</string>
+    <string name="iptv_recui_n_new">"%1$d جديد"</string>
+    <string name="iptv_recui_keep_last_value">"آخر %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. التسجيلات المنقولة تبقى منقولة، والبقية تبقى مكانها."</string>
+    <string name="iptv_recui_add_recording">"+ تسجيل جديد"</string>
+    <string name="iptv_recui_nothing_yet_why">"لم يسجّل \"%1$s\" شيئًا بعد: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"لم يسجّل \"%1$s\" شيئًا بعد. انتظر بضع ثوانٍ."</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="zero">"%d حلقة"</item>
+        <item quantity="one">"حلقة واحدة"</item>
+        <item quantity="two">"حلقتان"</item>
+        <item quantity="few">"%d حلقات"</item>
+        <item quantity="many">"%d حلقة"</item>
+        <item quantity="other">"%d حلقة"</item>
+    </plurals>
 </resources>

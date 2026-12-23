@@ -54,6 +54,7 @@ import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -69,6 +70,8 @@ import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * The Tables page: your leagues across the top (the ones you follow and your teams' leagues),
@@ -294,7 +297,8 @@ private fun LeagueButton(league: League, selected: Boolean, modifier: Modifier =
             .background(if (selected) accent else SportsLook.Card)
             .border(if (focused) skinControlRing(1.5.dp, filled = selected) else androidx.compose.foundation.BorderStroke(1.5.dp, if (selected) accent else SportsLook.Border), shape)
             .onFocusChanged { focused = it.isFocused; if (it.isFocused && !selected) onClick() }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .spokenChosen(selected)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(start = 5.dp, end = 13.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -405,7 +409,8 @@ private fun TableView(
         LiveText(season, color = SportsLook.Faint, size = SportsType.Tiny, modifier = Modifier.padding(start = 6.dp, top = 6.dp))
         // Column headings.
         // The last five as squares (every team sport); US tables' streak column gives way to them.
-        val showForm = table.kind != StandingsKind.RACING && groups.any { g -> g.rows.any { it.form != null } }
+        // Not on an upright phone: the squares left room for only two letters of a name.
+        val showForm = !com.nuvio.tv.mobile.rememberIsMobileView() && table.kind != StandingsKind.RACING && groups.any { g -> g.rows.any { it.form != null } }
         val columns = if (showForm) table.columns.filter { it.key != "streak" } else table.columns
         Row(Modifier.fillMaxWidth().padding(start = 4.dp, end = 8.dp, top = 4.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
             Spacer(Modifier.width(POS_W))
@@ -425,7 +430,7 @@ private fun TableView(
             groups.forEachIndexed { gi, g ->
                 if (groups.size > 1 || table.hasDivisions) {
                     item(key = "h|$gi") {
-                        LiveText(Standings.shortGroupName(g.name).uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.padding(start = 6.dp, top = 8.dp, bottom = 2.dp))
+                        LiveText(Standings.shortGroupName(g.name).uppercase(), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.spokenHeading().padding(start = 6.dp, top = 8.dp, bottom = 2.dp))
                     }
                 }
                 g.rows.forEachIndexed { i, r ->
@@ -510,7 +515,7 @@ internal fun StandingsLine(
             .then(
                 if (selectable) Modifier
                     .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() }
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+                    .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
                 else Modifier
             ),
         verticalAlignment = Alignment.CenterVertically
@@ -574,7 +579,7 @@ private fun FormDot(ch: Char) {
 private fun PlayoffLine(label: String) {
     Row(Modifier.fillMaxWidth().padding(vertical = 2.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.weight(1f).height(1.dp).background(NuvioTheme.colors.Secondary.copy(alpha = 0.6f)))
-        LiveText(label.uppercase(), color = NuvioTheme.colors.Secondary, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.padding(horizontal = 8.dp))
+        LiveText(label.uppercase(), color = NuvioTheme.colors.Secondary, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.spokenHeading().padding(horizontal = 8.dp))
         Box(Modifier.weight(1f).height(1.dp).background(NuvioTheme.colors.Secondary.copy(alpha = 0.6f)))
     }
 }
@@ -593,7 +598,8 @@ private fun TeamSummary(table: Standings, row: StandingsRow, mine: Boolean, view
     Column(Modifier.fillMaxWidth().sportsFrame(false, accent = NuvioTheme.colors.Secondary).padding(horizontal = 14.dp, vertical = 11.dp)) {
         LiveText(
             (row.name + if (mine) " ★" else "").uppercase() + " · " + (table.placeText(row.id, context)?.uppercase() ?: Standings.ordinal(row.pos, ordinalFormat).uppercase()),
-            color = SportsLook.Dim, size = 9.sp, weight = FontWeight.Black
+            color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black,
+            modifier = Modifier.spokenHeading()
         )
         Spacer(Modifier.height(4.dp))
         LiveText(summaryLine(table, row), size = SportsType.Body, maxLines = 2)
@@ -877,7 +883,7 @@ private fun StatBox(@StringRes label: Int, value: String, modifier: Modifier) {
 
 @Composable
 private fun CardHeading(text: String) {
-    LiveText(text, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.padding(top = 8.dp, bottom = 3.dp))
+    LiveText(text, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.spokenHeading().padding(top = 8.dp, bottom = 3.dp))
 }
 
 /** One of the team's games on its card: W/D/L, the opponent, the date, the score (or the time). */
@@ -940,7 +946,7 @@ private fun PlayerList(roster: Roster, first: FocusRequester, onPick: (Player) -
                         .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else Color.Transparent)
                         .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), RoundedCornerShape(8.dp))
                         .onFocusChanged { focused = it.isFocused }
-                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onPick(p) }
+                        .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null) { onPick(p) }
                         .padding(horizontal = 8.dp, vertical = 5.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -991,7 +997,7 @@ private fun AllGames(team: TeamInfo, games: List<SportsEvent>, hide: Boolean, no
                     .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else Color.Transparent)
                     .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), RoundedCornerShape(8.dp))
                     .onFocusChanged { focused = it.isFocused }
-                    .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { onOpen(ev) }
+                    .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null) { onOpen(ev) }
                     .padding(horizontal = 8.dp)
             ) {
                 if (focused) {
@@ -1047,5 +1053,5 @@ internal fun Modifier.teamSelectable(onClick: () -> Unit): Modifier {
                 )
             }
         }
-        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+        .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
 }

@@ -74,4 +74,6 @@
         <item quantity="many">"%d změněno"</item>
         <item quantity="other">"%d změněno"</item>
     </plurals>
+    <string name="best_match_title">"Nejlepší shoda"</string>
+    <string name="best_match_sub">"Hledá zdroje hned po otevření stránky titulu a vybere nejlepší pro tuto TV, takže je připravený, když stisknete Přehrát. Výběr se ukáže pod názvem a jako Přehrát nejlepší nahoře v seznamu zdrojů. Vypněte to, pokud některý doplněk při hledání přidává nebo stahuje obsah."</string>
 </resources>

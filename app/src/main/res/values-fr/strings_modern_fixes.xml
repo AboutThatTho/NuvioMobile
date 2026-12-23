@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">replay %1$d jours</string>
     <string name="mui_past_loading">Chargement des émissions passées…</string>
     <string name="mui_past_hint">OK : lire depuis le début · Maintenir OK : enregistrer ou rechercher · ▲ / ▼ entre les jours</string>
+    <string name="mui_disp_artwork">Visuel du panneau d\'infos</string>
+    <string name="mui_disp_artwork_note">Désactivez pour un aperçu plus grand</string>
 </resources>

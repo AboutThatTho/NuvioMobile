@@ -81,6 +81,7 @@ import com.nuvio.tv.ui.components.LocalCardDepthStyle
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import com.nuvio.tv.ui.util.SmoothDownscaleTransformation
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
+import com.nuvio.tv.ui.util.spokenMore
 
 private val SEASON_TAB_POSTER_HEIGHT = 150.dp
 private val SEASON_TAB_POSTER_CORNER_RADIUS = 6.dp
@@ -323,6 +324,7 @@ private fun SeasonTab(
             },
             modifier = Modifier
                 .mobileTap(onClick = { onClick(season) }, onLongPress = { onLongPress(season) }) // A finger tap in the mobile view
+                .spokenMore { onLongPress(season) }
                 .focusRequester(focusRequester)
                 .focusProperties {
                     canFocus = isFocusEnabled

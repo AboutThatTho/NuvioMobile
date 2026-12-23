@@ -19,7 +19,7 @@
     <string name="iptv_recui_keep_last">Behold de sidste %1$d</string>
     <string name="iptv_recui_keep_all">Behold alle</string>
     <string name="iptv_recui_stopping">Stopper</string>
-    <string name="iptv_recui_of_count">\" (%1$d af %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d af %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s af %2$s</string>
     <string name="iptv_recui_stops_when_done">Stopper, når denne optagelse er færdig</string>
     <string name="iptv_recui_stopping_dots">Stopper…</string>
@@ -33,10 +33,10 @@
     <string name="iptv_recui_episodes_to_keep">Afsnit der skal beholdes</string>
     <string name="iptv_recui_record_new_only">Optag: Kun nye afsnit</string>
     <string name="iptv_recui_record_all">Optag: Alle afsnit</string>
-    <string name="iptv_recui_keep_all_value">\"Alle\"</string>
-    <string name="iptv_recui_start_early">\"Start optagelse tidligt\"</string>
+    <string name="iptv_recui_keep_all_value">"Alle"</string>
+    <string name="iptv_recui_start_early">"Start optagelse tidligt"</string>
     <string name="iptv_recui_default_value">Standard (%1$s)</string>
-    <string name="iptv_recui_keep_after">\"Fortsæt optagelse efter\"</string>
+    <string name="iptv_recui_keep_after">"Fortsæt optagelse efter"</string>
     <string name="iptv_recui_repeat_detail">%1$s · %2$s kl. %3$s. Hvis du stopper den, annulleres også de visninger, den har sat, som ikke er startet; det, der er optaget, beholdes.</string>
     <string name="iptv_recui_stop_repeating">Stop gentagelse</string>
     <string name="iptv_recui_pad_pre_detail">%1$s: starter så lang tid før hvert afsnit. Afsnit, der allerede er sat, ændres også. Standard følger Indstillinger › Live TV › Optagelser.</string>
@@ -47,7 +47,7 @@
     <string name="iptv_recui_resume">Genoptag</string>
     <string name="iptv_recui_play">Afspil</string>
     <string name="iptv_recui_play_from_beginning">Afspil fra starten</string>
-    <string name="iptv_recui_stop_recording">\"Stop optagelse\"</string>
+    <string name="iptv_recui_stop_recording">"Stop optagelse"</string>
     <string name="iptv_recui_mark_unwatched">Markér som uset</string>
     <string name="iptv_recui_mark_watched">Markér som set</string>
     <string name="iptv_recui_move_to">Flyt til…</string>
@@ -55,7 +55,7 @@
     <string name="iptv_recui_information">Oplysninger</string>
     <string name="iptv_recui_delete">Slet</string>
     <string name="iptv_recui_fix_match_scope">Bruges til alle optagelser af dette program, nu og senere</string>
-    <string name="iptv_recui_move_busy_network">\" Til eller fra netværksmappen stopper den, når den optagelse, der flyttes nu, er færdig.\"</string>
+    <string name="iptv_recui_move_busy_network">" Til eller fra netværksmappen stopper den, når den optagelse, der flyttes nu, er færdig."</string>
     <string name="iptv_recui_stop_moving">Stop flytning</string>
     <string name="iptv_recui_keep_going">Fortsæt</string>
     <string name="iptv_recui_move_one">Flyt \"%1$s\"</string>
@@ -93,7 +93,7 @@
     <string name="iptv_recui_live_other_tv">Live, som det blev sendt, på et andet tv</string>
     <string name="iptv_recui_live_aired">Live, som det blev sendt</string>
     <string name="iptv_recui_kept_forever">For altid (slettes aldrig på grund af alder)</string>
-    <string name="iptv_recui_this_device">\"Denne enhed\"</string>
+    <string name="iptv_recui_this_device">"Denne enhed"</string>
     <string name="iptv_recui_drive_unplugged">Et drev, der ikke er tilsluttet</string>
     <string name="iptv_recui_today">I dag</string>
     <string name="iptv_recui_tomorrow">I morgen</string>
@@ -107,4 +107,19 @@
     <string name="iptv_recui_mark_all_watched">Markér alle som set</string>
     <string name="iptv_recui_move_all">Flyt alle til…</string>
     <string name="iptv_recui_delete_all_episodes">Slet alle afsnit</string>
+    <string name="iptv_recui_n_new">"%1$d nye"</string>
+    <string name="iptv_recui_keep_last_value">"Seneste %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. Optagelser, der allerede er flyttet, forbliver flyttet; resten bliver, hvor de er."</string>
+    <string name="iptv_recui_add_recording">"+ Ny optagelse"</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" har ikke optaget noget endnu: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" har ikke optaget noget endnu. Giv det et par sekunder."</string>
+    <string name="iptv_recui_yesterday">"I går"</string>
+    <string name="iptv_recui_info_aired">"Sendt"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%d afsnit"</item>
+        <item quantity="other">"%d afsnit"</item>
+    </plurals>
+    <string name="iptv_recui_minutes">"%1$d min"</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_stop">"Stop"</string>
 </resources>

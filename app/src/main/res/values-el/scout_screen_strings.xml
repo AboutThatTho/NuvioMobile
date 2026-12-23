@@ -186,4 +186,9 @@
     <string name="scout_country_setting">Εμφάνιση της χώρας μου στο «Ανακάλυψη»</string>
     <string name="scout_country_setting_sub">Ένα Top 10 για streaming, τι παίζεται στους κινηματογράφους και τι γυρίζεται στη χώρα του Android TV σας</string>
     <string name="licenses_attributions_justwatch_body">Δεδομένα διαθεσιμότητας streaming από το JustWatch.</string>
+    <string name="scout_country_change">Αλλαγή χώρας</string>
+    <string name="scout_country_choose">Επιλέξτε χώρα</string>
+    <string name="scout_country_this_tv">Αυτή η τηλεόραση</string>
+    <string name="scout_country_empty">Δεν υπάρχει κάτι για %1$s αυτή τη στιγμή</string>
+    <string name="scout_country_empty_sub">Δοκιμάστε αργότερα ή αλλάξτε χώρα.</string>
 </resources>

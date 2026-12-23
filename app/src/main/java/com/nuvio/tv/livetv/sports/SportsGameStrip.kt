@@ -52,7 +52,9 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -579,9 +581,9 @@ private fun StripButton(control: StripControl, onClick: () -> Unit, modifier: Mo
         modifier = modifier.onFocusChanged { focused = it.isFocused }
             .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp,
                 background = if (control.selected) NuvioTheme.colors.Secondary else SportsLook.Card)
-            .semantics { if (!control.enabled) disabled() }
+            .semantics { if (!control.enabled) disabled(); if (control.selected) this.selected = true }
             .focusProperties { canFocus = true }
-            .clickable { if (control.enabled) onClick() }
+            .clickable(role = Role.Button) { if (control.enabled) onClick() }
             .padding(horizontal = 11.dp, vertical = 5.dp),
         color = when {
             control.selected -> NuvioTheme.colors.OnSecondary
@@ -609,7 +611,7 @@ private fun StripStreamCard(
             .onFocusChanged { focused = it.isFocused }
             .sportsFrame(focused, accent = accent, radius = 10.dp, chosen = playing)
             .focusProperties { canFocus = true }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(8.dp),
         verticalArrangement = Arrangement.spacedBy(3.dp),
     ) {
@@ -722,7 +724,7 @@ internal fun StripGameCard(
             // Unmatched games remain focusable so their status can be read; OK cannot tune them.
             .semantics(mergeDescendants = true) { if (!available) disabled() }
             .focusProperties { canFocus = cursorOn == null }
-            .combinedClickable(onClick = onClick, onLongClick = onLongClick),
+            .combinedClickable(role = Role.Button, onClick = onClick, onLongClick = onLongClick),
     ) {
         Row(
             Modifier.fillMaxWidth().height(24.dp)

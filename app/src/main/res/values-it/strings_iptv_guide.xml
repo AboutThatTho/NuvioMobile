@@ -129,6 +129,9 @@
     <string name="iptv_guide_notice_recent_cleared">Visti di recente cancellati</string>
     <string name="iptv_guide_notice_no_channels_in">Nessun canale in %1$s</string>
     <string name="iptv_guide_shows_matching">Programmi che corrispondono a \"%1$s\"</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Dove cerca Cambia logo. Disattiva quelli che non vuoi nell\'elenco."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Guida TV non disponibile</string>
     <string name="iptv_guide_add_to_group_title">Aggiungi \"%1$s\" a…</string>
     <string name="iptv_guide_added_to_favorites">Aggiunti %1$d ai Preferiti</string>
     <string name="iptv_guide_all_guides">Tutte le guide</string>
@@ -323,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Giù per leggere di più</string>
     <string name="iptv_guide_read_back_up">▲  Su per tornare indietro</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Su / Giù per leggere</string>
-    <string name="iptv_guide_no_program_guide">Nessuna guida ai programmi disponibile</string>
     <string name="iptv_guide_recording_still_starting">La registrazione si sta ancora avviando — riprova tra qualche secondo</string>
 </resources>

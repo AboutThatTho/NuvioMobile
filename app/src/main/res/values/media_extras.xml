@@ -11,6 +11,4 @@
     <string name="media_sponsorblock_credit">Segment data from SponsorBlock by Ajay Ramachandran and community contributors (CC BY-NC-SA 4.0).</string>
     <string name="media_dearrow_credit">Alternative titles and thumbnails from DeArrow by Ajay Ramachandran and community contributors (CC BY-NC-SA 4.0).</string>
     <string name="media_music_font_credit">Music uses Schibsted Grotesk by the Schibsted-Grotesk Project Authors under the SIL Open Font License 1.1.</string>
-    <string name="media_personal_library">Files</string>
-    <string name="media_music_loading">Opening Music…</string>
 </resources>

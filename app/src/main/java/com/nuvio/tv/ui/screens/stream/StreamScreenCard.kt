@@ -56,6 +56,7 @@ import com.nuvio.tv.ui.components.StreamBadgeChips
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -266,7 +267,7 @@ internal fun PlayerChoiceDialog(
         focusRequester.requestFocus()
     }
 
-    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+    com.nuvio.tv.mobile.MobileTouchDialog(onDismissRequest = onDismiss) {
         Box(
             modifier = Modifier
                 .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl), fill = NuvioTheme.colors.BackgroundCard, border = null)
@@ -281,7 +282,8 @@ internal fun PlayerChoiceDialog(
                     text = stringResource(R.string.stream_player_picker_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = NuvioTheme.colors.TextPrimary,
-                    textAlign = TextAlign.Center
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.spokenHeading()
                 )
 
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))

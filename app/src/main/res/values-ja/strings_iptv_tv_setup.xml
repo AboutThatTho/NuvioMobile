@@ -68,4 +68,6 @@
     <plurals name="tv_setup_applied">
         <item quantity="other">"%d 件変更"</item>
     </plurals>
+    <string name="best_match_title">"最適な一致"</string>
+    <string name="best_match_sub">"作品のページを開くとすぐにソースを探し、このテレビに最適なものを選んで、再生を押すころには準備を済ませます。選んだものは作品名の下と、ソース一覧の先頭の「最適なものを再生」に表示されます。検索されると追加や取得をするアドオンがある場合はオフにしてください。"</string>
 </resources>

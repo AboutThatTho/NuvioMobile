@@ -128,7 +128,7 @@ fun PosterOptionsHost(
                 }
                 controller.dismiss()
             },
-            bellLabel = bell?.let { if (it.on) "Turn Off the Bell" else "Ring the Bell for New Episodes" },
+            bellLabel = bell?.let { if (it.on) stringResource(R.string.iptv_calendar_menu_bell_off) else stringResource(R.string.poster_menu_ring_bell) },
             onBell = {
                 bell?.toggle?.invoke()
                 controller.dismiss()

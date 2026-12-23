@@ -418,9 +418,7 @@
     <string name="iptv_calendar_now">এখন</string>
     <string name="iptv_calendar_today_at">আজ %1$s</string>
     <string name="iptv_calendar_tomorrow_at">আগামীকাল %1$s</string>
-    <string name="iptv_calendar_badge_rec">● REC</string>
     <string name="iptv_calendar_badge_series_dot">● সিরিজ</string>
-    <string name="iptv_calendar_badge_reminder">⏰ রিমাইন্ডার</string>
     <string name="iptv_calendar_picker_record_title">রেকর্ড · চ্যানেল বেছে নিন</string>
     <string name="iptv_calendar_picker_watch_title">দেখুন · চ্যানেল বেছে নিন</string>
     <string name="iptv_calendar_not_found_in_guide">আপনার গাইডে পাওয়া যায়নি</string>
@@ -448,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s আবার আপনার গাইডে পাওয়া চ্যানেল ব্যবহার করে</string>
     <string name="iptv_calendar_saved_channels_note">আপনি ক্যালেন্ডারকে যেসব চ্যানেল ব্যবহার করতে বলেছেন, একটি নেটওয়ার্কের বা একটি শোয়ের জন্য। OK একটি ভুলিয়ে দেয়: ক্যালেন্ডার নিজেই আবার চ্যানেল বেছে নেবে।</string>
     <string name="iptv_calendar_label_network">%1$s (নেটওয়ার্ক)</string>
-    <string name="iptv_calendar_ok_forget">OK: ভুলে যান</string>
     <string name="iptv_sports_remind_when_starts">যখন শুরু হয়</string>
     <string name="iptv_sports_remind_minutes_before">%1$d মিনিট আগে</string>
     <string name="iptv_sports_channel_check_off_hint">স্বয়ংক্রিয় যাচাই নেই।</string>
@@ -614,8 +611,6 @@
     <string name="iptv_multiview_all_panes">সব প্যানেল</string>
     <string name="iptv_multiview_full_screen">পূর্ণ পর্দা</string>
     <string name="iptv_multiview_exit">প্রস্থান</string>
-    <string name="iptv_multiview_paused">বিরতি দেওয়া</string>
-    <string name="iptv_multiview_sound_pane">সাউন্ড: P%1$d</string>
     <string name="iptv_multiview_playback_paused">প্লেব্যাক বিরতিতে আছে। সাউন্ড আবার চেষ্টা করতে একটি প্যানেল বেছে নিন।</string>
     <string name="iptv_multiview_hint_back_all_panes">Back: সব প্যানেল</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">OK চেপে ধরে রাখুন: ফুল স্ক্রিন</string>
@@ -813,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$s স্ট্যান্ডিং</string>
     <string name="iptv_sports_league_table">%1$s টেবিল</string>
     <string name="iptv_multiview_other_streams">অন্য স্ট্রিম</string>
-    <string name="iptv_multiview_hint_search">OK: P%1$d-এ চালান · Back: সার্চ বন্ধ করুন</string>
     <string name="iptv_multiview_hint_choose">OK: বেছে নিন · Back: খেলা</string>
-    <string name="iptv_multiview_hint_stream">OK: এই স্ট্রিমটি P%1$d-এ চালান · Back: খেলা</string>
     <string name="iptv_multiview_hint_games">OK: P%1$d-এ চালান · OK চেপে ধরে রাখুন: আরও অপশন · Back: বন্ধ করুন</string>
-    <string name="iptv_multiview_hint_channels">OK: P%1$d-এ খুলুন বা চালান · বামে: ভাঁজ করুন · Back: বন্ধ করুন</string>
     <string name="iptv_multiview_view_sports_hub">স্পোর্টস হাবে দেখুন</string>
     <string name="iptv_multiview_view_sports_hub_hint">খেলার পাতা খুলুন; Back এখানে ফেরে</string>
     <string name="iptv_multiview_no_streams_available">এই খেলার কোনো স্ট্রিম নেই।</string>
@@ -825,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">কোনো লাইভ খেলা নেই</string>
     <string name="iptv_multiview_no_live_games_hint">আপনার স্পোর্টস খেলা লাইভ হলে বা শুরু হতে চললে এখানে দেখা যাবে।</string>
     <string name="iptv_multiview_no_channels">কোনো চ্যানেল নেই। Live TV সেটিংসে একটি প্লেলিস্ট যোগ করুন।</string>
-    <string name="iptv_multiview_pane_short">P%1$d</string>
     <string name="iptv_multiview_layout_one_screen">১টি স্ক্রিন</string>
     <string name="iptv_multiview_layout_two_screens">২টি স্ক্রিন</string>
     <string name="iptv_multiview_layout_three_screens">৩টি স্ক্রিন</string>
@@ -989,10 +980,6 @@
     <string name="iptv_player_err_http_other">প্রোভাইডার HTTP %1$d উত্তর দিয়েছে</string>
     <string name="iptv_player_err_bad_stream">প্রদানকারী এখন এই চ্যানেলটি ঠিকভাবে পাঠাচ্ছে না</string>
     <string name="iptv_player_err_no_connection">এখন প্রদানকারীর সাথে যোগাযোগ করা যাচ্ছে না</string>
-    <string name="iptv_player_err_no_stream">প্রোভাইডারের কাছে এখন এই চ্যানেলের স্ট্রিম নেই</string>
-    <string name="iptv_player_err_protected">এই চ্যানেলটি সুরক্ষিত এবং আনলক করা যায়নি</string>
-    <string name="iptv_player_err_cant_play">এই টিভি এই চ্যানেলের ছবি বা সাউন্ড চালাতে পারেনি</string>
-    <string name="iptv_player_err_not_playing">এই চ্যানেলটি এখন সম্প্রচার করছে না</string>
     <string name="iptv_player_captions_none_found">এই স্ট্রিমে কিছু পাওয়া যায়নি</string>
     <string name="iptv_player_captions_checking">যাচাই হচ্ছে…</string>
     <string name="iptv_player_captions_none">কোনোটিই নয়</string>
@@ -1000,7 +987,6 @@
     <string name="iptv_player_audio_fallback">অডিও</string>
     <string name="iptv_player_track_number">ট্র্যাক %1$d</string>
     <string name="iptv_multiview_press_ok">OK চাপুন</string>
-    <string name="iptv_multiview_stream_unavailable">স্ট্রিম নেই</string>
     <string name="iptv_multiview_add_channel">একটি চ্যানেল যোগ করুন</string>
     <string name="iptv_multiview_ok_replace_or_retry">এই প্যানেল বদলাতে বা আবার চেষ্টা করতে OK</string>
     <string name="iptv_crash_title_freeze_recovered">মুভি শুরুতে আটকে যাওয়া থেকে ফেরা হয়েছে</string>
@@ -1040,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Live TV অপশন (রেকর্ড, রিমাইন্ড, চ্যানেল…)</string>
     <string name="iptv_calendar_series_premiere">সিরিজের প্রিমিয়ার</string>
     <string name="iptv_calendar_season_premieres">সিজন %1$s-এর প্রিমিয়ার</string>
-    <string name="iptv_calendar_next_episode_finale">পরের পর্ব (ফিনালে)</string>
-    <string name="iptv_calendar_next_episode">পরের পর্ব</string>
     <string name="iptv_rec_channel_description">Live TV রেকর্ড হওয়ার সময় দেখা যায়</string>
     <string name="iptv_rec_notification_recording">Live TV রেকর্ড হচ্ছে</string>
     <string name="iptv_rec_show_already_on">সেই শো ইতিমধ্যে চলেছে</string>
@@ -1138,7 +1122,6 @@
     <string name="iptv_rec_markers_copy_to_failed">বিজ্ঞাপনের চিহ্ন নেটওয়ার্ক ফোল্ডারে কপি করা যায়নি</string>
     <string name="iptv_rec_markers_copy_from_failed">বিজ্ঞাপনের চিহ্ন নেটওয়ার্ক ফোল্ডার থেকে কপি করা যায়নি</string>
     <string name="iptv_calendar_today_failed">আজকের শো আনা যায়নি। আপনার সংযোগ দেখুন।</string>
-    <string name="iptv_calendar_channel_gone">আপনার প্লেলিস্টে আর নেই এমন একটি চ্যানেল</string>
     <string name="iptv_calendar_using_channel_for">%2$s-এর জন্য %1$s ব্যবহার করা হচ্ছে (আপনি সেট করেছেন)</string>
     <string name="iptv_calendar_always_using_channel_for">%2$s-এর জন্য সবসময় %1$s ব্যবহার করা হচ্ছে</string>
     <string name="iptv_calendar_channel_no_longer">সেই চ্যানেল আর আপনার প্লেলিস্টে নেই</string>
@@ -1156,16 +1139,10 @@
     <string name="iptv_calendar_movie_aired">এই মুভিটি ইতিমধ্যে সম্প্রচার হয়েছে</string>
     <string name="iptv_calendar_on_calendar">%1$s আপনার ক্যালেন্ডারে আছে (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s আপনার ক্যালেন্ডার থেকে সরানো হয়েছে</string>
-    <string name="iptv_calendar_score_final">চূড়ান্ত</string>
     <string name="iptv_calendar_score_final_with">চূড়ান্ত · %1$s</string>
-    <string name="iptv_calendar_score_live">লাইভ</string>
     <string name="iptv_calendar_score_live_with">লাইভ · %1$s</string>
-    <string name="iptv_calendar_day_of">%2$d দিনের মধ্যে %1$dতম দিন</string>
     <string name="iptv_calendar_at_home_date">বাড়িতে %1$s</string>
     <string name="iptv_calendar_not_out_yet">বাড়িতে দেখার জন্য এখনও আসেনি</string>
-    <string name="iptv_calendar_status_ended">শেষ</string>
-    <string name="iptv_calendar_status_waiting">আরেকটি সিজনের খবরের অপেক্ষায়</string>
-    <string name="iptv_calendar_status_running">এখনও কোনো নতুন পর্বের ঘোষণা হয়নি</string>
     <string name="iptv_calendar_status_in_development">তৈরির কাজ চলছে</string>
     <string name="iptv_multiview_stream_lost">এই স্ট্রিমের সংযোগ হারিয়ে গেছে। আবার চেষ্টা করুন বা অন্য চ্যানেল বেছে নিন।</string>
     <string name="iptv_multiview_provider_refused">প্রোভাইডার এই স্ট্রিম দিতে অস্বীকার করেছে। অ্যাকাউন্ট দেখুন বা অন্য চ্যানেল চেষ্টা করুন।</string>
@@ -1456,9 +1433,6 @@
     <string name="iptv_sports_age_min">%1$d মি</string>
     <string name="iptv_sports_age_hours">%1$d ঘণ্টা</string>
     <string name="iptv_sports_age_days">%1$d দিন</string>
-    <string name="iptv_multiview_queue_full">মাল্টিভিউতে ইতিমধ্যে %1$dটি চ্যানেল আছে। বদলাতে মাল্টিভিউ খুলুন।</string>
-    <string name="iptv_multiview_queue_already">ইতিমধ্যে মাল্টিভিউতে আছে (%2$d-এর মধ্যে %1$d)।</string>
-    <string name="iptv_multiview_queue_added">মাল্টিভিউতে যোগ করা হয়েছে (%2$d-এর মধ্যে %1$d)। গাইডের উপরের সারি থেকে মাল্টিভিউ খুলুন।</string>
     <string name="iptv_multiview_couldnt_start">এই টিভি এই স্ট্রিম শুরু করতে পারেনি। অন্য চ্যানেল চেষ্টা করুন।</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">চ্যানেল</string>

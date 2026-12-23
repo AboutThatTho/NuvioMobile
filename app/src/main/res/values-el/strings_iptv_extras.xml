@@ -121,10 +121,8 @@
     <string name="iptv_calendar_on_now">Τώρα</string>
     <string name="iptv_calendar_watched_badge">✓ ΕΙΔΩΜΕΝΟ</string>
     <string name="iptv_calendar_out_at_home">Διαθέσιμο για προβολή στο σπίτι</string>
-    <string name="iptv_calendar_streaming">streaming</string>
     <string name="iptv_calendar_episodes_count">%1$d επεισόδια</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d επεισόδια (ολόκληρη η σεζόν)</string>
-    <string name="iptv_calendar_vs">vs</string>
     <string name="iptv_calendar_live_badge">● ΖΩΝΤΑΝΑ</string>
     <string name="iptv_calendar_this_week">Αυτή την εβδομάδα</string>
     <string name="iptv_calendar_next_week">Επόμενη εβδομάδα</string>
@@ -420,9 +418,7 @@
     <string name="iptv_calendar_now">τώρα</string>
     <string name="iptv_calendar_today_at">σήμερα %1$s</string>
     <string name="iptv_calendar_tomorrow_at">αύριο %1$s</string>
-    <string name="iptv_calendar_badge_rec">● REC</string>
     <string name="iptv_calendar_badge_series_dot">● ΣΕΙΡΑ</string>
-    <string name="iptv_calendar_badge_reminder">⏰ ΥΠΕΝΘΥΜΙΣΗ</string>
     <string name="iptv_calendar_picker_record_title">ΕΓΓΡΑΦΗ · ΕΠΙΛΕΞΤΕ ΚΑΝΑΛΙ</string>
     <string name="iptv_calendar_picker_watch_title">ΠΑΡΑΚΟΛΟΥΘΗΣΗ · ΕΠΙΛΕΞΤΕ ΚΑΝΑΛΙ</string>
     <string name="iptv_calendar_not_found_in_guide">δεν βρέθηκε στον οδηγό σας</string>
@@ -450,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">Το %1$s χρησιμοποιεί ξανά τα κανάλια που βρέθηκαν στον οδηγό σας</string>
     <string name="iptv_calendar_saved_channels_note">Κανάλια που είπατε στο Ημερολόγιο να χρησιμοποιεί, για ένα δίκτυο ή για μία σειρά. Το OK ξεχνά ένα: το Ημερολόγιο διαλέγει ξανά μόνο του το κανάλι.</string>
     <string name="iptv_calendar_label_network">%1$s (δίκτυο)</string>
-    <string name="iptv_calendar_ok_forget">OK: ξέχασέ το</string>
     <string name="iptv_sports_remind_when_starts">Όταν ξεκινά</string>
     <string name="iptv_sports_remind_minutes_before">%1$d λεπτά πριν</string>
     <string name="iptv_sports_channel_check_off_hint">Χωρίς αυτόματο έλεγχο.</string>
@@ -616,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Όλα τα παράθυρα</string>
     <string name="iptv_multiview_full_screen">Πλήρης οθόνη</string>
     <string name="iptv_multiview_exit">Έξοδος</string>
-    <string name="iptv_multiview_paused">Σε παύση</string>
-    <string name="iptv_multiview_sound_pane">Ήχος: Π%1$d</string>
     <string name="iptv_multiview_playback_paused">Η αναπαραγωγή είναι σε παύση. Επιλέξτε ένα παράθυρο για να δοκιμάσετε ξανά τον ήχο.</string>
     <string name="iptv_multiview_hint_back_all_panes">Back: όλα τα παράθυρα</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Κρατήστε πατημένο το OK: πλήρης οθόνη</string>
@@ -815,11 +808,8 @@
     <string name="iptv_sports_league_standings">Βαθμολογία %1$s</string>
     <string name="iptv_sports_league_table">Πίνακας %1$s</string>
     <string name="iptv_multiview_other_streams">Άλλες ροές</string>
-    <string name="iptv_multiview_hint_search">OK: αναπαραγωγή στο Π%1$d · Back: κλείσιμο αναζήτησης</string>
     <string name="iptv_multiview_hint_choose">OK: επιλογή · Back: αγώνες</string>
-    <string name="iptv_multiview_hint_stream">OK: αναπαραγωγή αυτής της ροής στο Π%1$d · Back: αγώνες</string>
     <string name="iptv_multiview_hint_games">OK: αναπαραγωγή στο Π%1$d · Κρατήστε πατημένο το OK: περισσότερες επιλογές · Back: κλείσιμο</string>
-    <string name="iptv_multiview_hint_channels">OK: άνοιγμα ή αναπαραγωγή στο Π%1$d · Αριστερά: δίπλωμα · Back: κλείσιμο</string>
     <string name="iptv_multiview_view_sports_hub">Προβολή στο Sports hub</string>
     <string name="iptv_multiview_view_sports_hub_hint">Ανοίγει τη σελίδα του αγώνα· το Back επιστρέφει εδώ</string>
     <string name="iptv_multiview_no_streams_available">Δεν υπάρχουν διαθέσιμες ροές για αυτόν τον αγώνα.</string>
@@ -827,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Δεν υπάρχουν διαθέσιμοι ζωντανοί αγώνες</string>
     <string name="iptv_multiview_no_live_games_hint">Οι αγώνες των Αθλημάτων σας εμφανίζονται εδώ όταν είναι ζωντανοί ή πρόκειται να ξεκινήσουν.</string>
     <string name="iptv_multiview_no_channels">Δεν υπάρχουν διαθέσιμα κανάλια. Προσθέστε μια λίστα αναπαραγωγής στις ρυθμίσεις Live TV.</string>
-    <string name="iptv_multiview_pane_short">Π%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 οθόνη</string>
     <string name="iptv_multiview_layout_two_screens">2 οθόνες</string>
     <string name="iptv_multiview_layout_three_screens">3 οθόνες</string>
@@ -991,10 +980,6 @@
     <string name="iptv_player_err_http_other">Ο πάροχος απάντησε HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">Ο πάροχος δεν στέλνει σωστά αυτό το κανάλι αυτή τη στιγμή</string>
     <string name="iptv_player_err_no_connection">Δεν είναι δυνατή η σύνδεση με τον πάροχο αυτή τη στιγμή</string>
-    <string name="iptv_player_err_no_stream">Ο πάροχος δεν έχει αυτή τη στιγμή τη ροή αυτού του καναλιού</string>
-    <string name="iptv_player_err_protected">Αυτό το κανάλι είναι προστατευμένο και δεν ήταν δυνατό να ξεκλειδωθεί</string>
-    <string name="iptv_player_err_cant_play">Αυτή η τηλεόραση δεν μπόρεσε να παίξει την εικόνα ή τον ήχο αυτού του καναλιού</string>
-    <string name="iptv_player_err_not_playing">Αυτό το κανάλι δεν μεταδίδει αυτή τη στιγμή</string>
     <string name="iptv_player_captions_none_found">Δεν βρέθηκε τίποτα σε αυτή τη ροή</string>
     <string name="iptv_player_captions_checking">Έλεγχος…</string>
     <string name="iptv_player_captions_none">Κανένα</string>
@@ -1002,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Ήχος</string>
     <string name="iptv_player_track_number">Κομμάτι %1$d</string>
     <string name="iptv_multiview_press_ok">Πατήστε OK</string>
-    <string name="iptv_multiview_stream_unavailable">Η ροή δεν είναι διαθέσιμη</string>
     <string name="iptv_multiview_add_channel">Προσθήκη καναλιού</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK για αντικατάσταση ή επανάληψη αυτού του παραθύρου</string>
     <string name="iptv_crash_title_freeze_recovered">Ανακτήθηκε πάγωμα εκκίνησης ταινίας</string>
@@ -1042,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Επιλογές Live TV (εγγραφή, υπενθύμιση, κανάλι…)</string>
     <string name="iptv_calendar_series_premiere">Πρεμιέρα σειράς</string>
     <string name="iptv_calendar_season_premieres">Πρεμιέρα σεζόν %1$s</string>
-    <string name="iptv_calendar_next_episode_finale">Επόμενο επεισόδιο (φινάλε)</string>
-    <string name="iptv_calendar_next_episode">Επόμενο επεισόδιο</string>
     <string name="iptv_rec_channel_description">Εμφανίζεται ενώ το Live TV εγγράφει</string>
     <string name="iptv_rec_notification_recording">Εγγραφή Live TV</string>
     <string name="iptv_rec_show_already_on">Αυτή η εκπομπή έχει ήδη προβληθεί</string>
@@ -1140,7 +1122,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Δεν ήταν δυνατή η αντιγραφή των δεικτών διαφημίσεων στον φάκελο δικτύου</string>
     <string name="iptv_rec_markers_copy_from_failed">Δεν ήταν δυνατή η αντιγραφή των δεικτών διαφημίσεων από τον φάκελο δικτύου</string>
     <string name="iptv_calendar_today_failed">Δεν ήταν δυνατή η λήψη των σημερινών εκπομπών. Ελέγξτε τη σύνδεσή σας.</string>
-    <string name="iptv_calendar_channel_gone">ένα κανάλι που δεν είναι πλέον στη λίστα αναπαραγωγής σας</string>
     <string name="iptv_calendar_using_channel_for">Χρήση του %1$s για το %2$s (το ορίσατε εσείς)</string>
     <string name="iptv_calendar_always_using_channel_for">Χρησιμοποιείται πάντα: %1$s για %2$s</string>
     <string name="iptv_calendar_channel_no_longer">Αυτό το κανάλι δεν είναι πλέον στη λίστα αναπαραγωγής σας</string>
@@ -1158,16 +1139,10 @@
     <string name="iptv_calendar_movie_aired">Αυτή η ταινία έχει ήδη προβληθεί</string>
     <string name="iptv_calendar_on_calendar">Το %1$s είναι στο Ημερολόγιό σας (%2$s)</string>
     <string name="iptv_calendar_off_calendar">Το %1$s αφαιρέθηκε από το Ημερολόγιό σας</string>
-    <string name="iptv_calendar_score_final">Τελικό αποτέλεσμα</string>
     <string name="iptv_calendar_score_final_with">Τελικό · %1$s</string>
-    <string name="iptv_calendar_score_live">Ζωντανά</string>
     <string name="iptv_calendar_score_live_with">Ζωντανά · %1$s</string>
-    <string name="iptv_calendar_day_of">Ημέρα %1$d από %2$d</string>
     <string name="iptv_calendar_at_home_date">Στο σπίτι %1$s</string>
     <string name="iptv_calendar_not_out_yet">Δεν έχει βγει ακόμα για παρακολούθηση στο σπίτι</string>
-    <string name="iptv_calendar_status_ended">Τελείωσε</string>
-    <string name="iptv_calendar_status_waiting">Αναμονή για νέα για άλλη σεζόν</string>
-    <string name="iptv_calendar_status_running">Δεν έχουν ανακοινωθεί ακόμα νέα επεισόδια</string>
     <string name="iptv_calendar_status_in_development">Σε ανάπτυξη</string>
     <string name="iptv_multiview_stream_lost">Χάθηκε η σύνδεση με αυτή τη ροή. Δοκιμάστε ξανά ή διαλέξτε άλλο κανάλι.</string>
     <string name="iptv_multiview_provider_refused">Ο πάροχος απέρριψε αυτή τη ροή. Ελέγξτε τον λογαριασμό ή δοκιμάστε άλλο κανάλι.</string>
@@ -1458,9 +1433,6 @@
     <string name="iptv_sports_age_min">%1$d λ</string>
     <string name="iptv_sports_age_hours">%1$d ώ</string>
     <string name="iptv_sports_age_days">%1$d ημέρες</string>
-    <string name="iptv_multiview_queue_full">Το Multiview έχει ήδη %1$d κανάλια. Ανοίξτε το Multiview για να τα αλλάξετε.</string>
-    <string name="iptv_multiview_queue_already">Ήδη στο Multiview (%1$d από %2$d).</string>
-    <string name="iptv_multiview_queue_added">Προστέθηκε στο Multiview (%1$d από %2$d). Ανοίξτε το Multiview από την επάνω σειρά του οδηγού.</string>
     <string name="iptv_multiview_couldnt_start">Αυτή η τηλεόραση δεν μπόρεσε να ξεκινήσει αυτή τη ροή. Δοκιμάστε άλλο κανάλι.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Κανάλι</string>

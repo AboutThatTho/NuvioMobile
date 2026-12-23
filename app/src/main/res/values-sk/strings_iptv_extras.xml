@@ -121,10 +121,8 @@
     <string name="iptv_calendar_on_now">Práve teraz</string>
     <string name="iptv_calendar_watched_badge">✓ POZRETÉ</string>
     <string name="iptv_calendar_out_at_home">Vyšlo na domáce sledovanie</string>
-    <string name="iptv_calendar_minutes">%1$d min</string>
     <string name="iptv_calendar_episodes_count">%1$d epizód</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d epizód (celá séria)</string>
-    <string name="iptv_calendar_vs">vs</string>
     <string name="iptv_calendar_live_badge">● NAŽIVO</string>
     <string name="iptv_calendar_this_week">Tento týždeň</string>
     <string name="iptv_calendar_next_week">Nasledujúci týždeň</string>
@@ -420,9 +418,7 @@
     <string name="iptv_calendar_now">teraz</string>
     <string name="iptv_calendar_today_at">dnes %1$s</string>
     <string name="iptv_calendar_tomorrow_at">zajtra %1$s</string>
-    <string name="iptv_calendar_badge_rec">● NAHRÁVA SA</string>
     <string name="iptv_calendar_badge_series_dot">● SERIÁL</string>
-    <string name="iptv_calendar_badge_reminder">⏰ PRIPOMIENKA</string>
     <string name="iptv_calendar_picker_record_title">NAHRÁVAŤ · VYBRAŤ KANÁL</string>
     <string name="iptv_calendar_picker_watch_title">SLEDOVAŤ · VYBRAŤ KANÁL</string>
     <string name="iptv_calendar_not_found_in_guide">nenašlo sa vo vašom sprievodcovi</string>
@@ -450,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s znova používa kanály nájdené vo vašom sprievodcovi</string>
     <string name="iptv_calendar_saved_channels_note">Kanály, ktoré ste povedali kalendáru používať, pre sieť alebo pre jeden program. OK na jeden zabudne: kalendár si znova vyberie kanál sám.</string>
     <string name="iptv_calendar_label_network">%1$s (sieť)</string>
-    <string name="iptv_calendar_ok_forget">OK: zabudnúť</string>
     <string name="iptv_sports_remind_when_starts">Keď začne</string>
     <string name="iptv_sports_remind_minutes_before">%1$d minút pred začiatkom</string>
     <string name="iptv_sports_channel_check_off_hint">Bez automatickej kontroly.</string>
@@ -616,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Všetky okná</string>
     <string name="iptv_multiview_full_screen">Celá obrazovka</string>
     <string name="iptv_multiview_exit">Ukončiť</string>
-    <string name="iptv_multiview_paused">Pozastavené</string>
-    <string name="iptv_multiview_sound_pane">Zvuk: O%1$d</string>
     <string name="iptv_multiview_playback_paused">Prehrávanie pozastavené. Vyberte okno a skúste znova zvuk.</string>
     <string name="iptv_multiview_hint_back_all_panes">Späť: všetky okná</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Podržte OK: celá obrazovka</string>
@@ -815,11 +808,8 @@
     <string name="iptv_sports_league_standings">Poradie %1$s</string>
     <string name="iptv_sports_league_table">Tabuľka %1$s</string>
     <string name="iptv_multiview_other_streams">Ostatné streamy</string>
-    <string name="iptv_multiview_hint_search">OK: prehrať v O%1$d · Späť: zatvoriť vyhľadávanie</string>
     <string name="iptv_multiview_hint_choose">OK: vybrať · Späť: zápasy</string>
-    <string name="iptv_multiview_hint_stream">OK: prehrať tento stream v O%1$d · Späť: zápasy</string>
     <string name="iptv_multiview_hint_games">OK: prehrať v O%1$d · Podržte OK: ďalšie možnosti · Späť: zatvoriť</string>
-    <string name="iptv_multiview_hint_channels">OK: otvoriť alebo prehrať v O%1$d · Vľavo: zbaliť · Späť: zatvoriť</string>
     <string name="iptv_multiview_view_sports_hub">Zobraziť v Športovom centre</string>
     <string name="iptv_multiview_view_sports_hub_hint">Otvoriť stránku zápasu; Späť vás vráti sem</string>
     <string name="iptv_multiview_no_streams_available">Pre tento zápas nie sú k dispozícii žiadne streamy.</string>
@@ -827,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Nie sú k dispozícii žiadne živé zápasy</string>
     <string name="iptv_multiview_no_live_games_hint">Vaše športové zápasy sa tu objavia, keď sú živé alebo sa čoskoro začnú.</string>
     <string name="iptv_multiview_no_channels">Nie sú k dispozícii žiadne kanály. Pridajte zoznam skladieb v nastaveniach Live TV.</string>
-    <string name="iptv_multiview_pane_short">O%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 obrazovka</string>
     <string name="iptv_multiview_layout_two_screens">2 obrazovky</string>
     <string name="iptv_multiview_layout_three_screens">3 obrazovky</string>
@@ -991,10 +980,6 @@
     <string name="iptv_player_err_http_other">Poskytovateľ odpovedal HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">Poskytovateľ teraz tento kanál neposiela správne</string>
     <string name="iptv_player_err_no_connection">Poskytovateľ je teraz nedostupný</string>
-    <string name="iptv_player_err_no_stream">Poskytovateľ práve teraz nemá stream tohto kanála</string>
-    <string name="iptv_player_err_protected">Tento kanál je chránený a nepodarilo sa ho odomknúť</string>
-    <string name="iptv_player_err_cant_play">Tento televízor nedokázal prehrať obraz ani zvuk tohto kanála</string>
-    <string name="iptv_player_err_not_playing">Tento kanál sa teraz nevysiela</string>
     <string name="iptv_player_captions_none_found">V tomto streame sa nič nenašlo</string>
     <string name="iptv_player_captions_checking">Kontrola…</string>
     <string name="iptv_player_captions_none">Žiadne</string>
@@ -1002,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Audio</string>
     <string name="iptv_player_track_number">Stopa %1$d</string>
     <string name="iptv_multiview_press_ok">Stlačte OK</string>
-    <string name="iptv_multiview_stream_unavailable">Stream nie je k dispozícii</string>
     <string name="iptv_multiview_add_channel">Pridať kanál</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK pre nahradenie alebo opakovanie tohto okna</string>
     <string name="iptv_crash_title_freeze_recovered">Zamrznutie pri spustení filmu bolo obnovené</string>
@@ -1042,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Možnosti Live TV (nahrať, pripomenúť, kanál…)</string>
     <string name="iptv_calendar_series_premiere">Premiéra seriálu</string>
     <string name="iptv_calendar_season_premieres">Sezóna %1$s má premiéru</string>
-    <string name="iptv_calendar_next_episode_finale">Nasledujúca epizóda (finále)</string>
-    <string name="iptv_calendar_next_episode">Nasledujúca epizóda</string>
     <string name="iptv_rec_channel_description">Zobrazuje sa, kým Live TV nahráva</string>
     <string name="iptv_rec_notification_recording">Nahrávanie Live TV</string>
     <string name="iptv_rec_show_already_on">Tento program už bol vysielaný</string>
@@ -1142,7 +1124,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Značky reklám sa nepodarilo skopírovať do sieťového priečinka</string>
     <string name="iptv_rec_markers_copy_from_failed">Značky reklám sa nepodarilo skopírovať zo sieťového priečinka</string>
     <string name="iptv_calendar_today_failed">Nepodarilo sa získať dnešné programy. Skontrolujte pripojenie.</string>
-    <string name="iptv_calendar_channel_gone">kanál, ktorý už nie je vo vašom zozname skladieb</string>
     <string name="iptv_calendar_using_channel_for">Používam %1$s pre %2$s (nastavili ste to vy)</string>
     <string name="iptv_calendar_always_using_channel_for">Pre %2$s sa vždy používa %1$s</string>
     <string name="iptv_calendar_channel_no_longer">Tento kanál už nie je vo vašom zozname skladieb</string>
@@ -1160,16 +1141,10 @@
     <string name="iptv_calendar_movie_aired">Tento film už bol odvysielaný</string>
     <string name="iptv_calendar_on_calendar">%1$s je vo vašom kalendári (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s odstránené z vášho kalendára</string>
-    <string name="iptv_calendar_score_final">Konečný výsledok</string>
     <string name="iptv_calendar_score_final_with">Konečný · %1$s</string>
-    <string name="iptv_calendar_score_live">Naživo</string>
     <string name="iptv_calendar_score_live_with">Naživo · %1$s</string>
-    <string name="iptv_calendar_day_of">Deň %1$d z %2$d</string>
     <string name="iptv_calendar_at_home_date">Doma %1$s</string>
     <string name="iptv_calendar_not_out_yet">Zatiaľ nie je na domáce sledovanie</string>
-    <string name="iptv_calendar_status_ended">Ukončené</string>
-    <string name="iptv_calendar_status_waiting">Čakám na správy o ďalšej sezóne</string>
-    <string name="iptv_calendar_status_running">Zatiaľ neboli oznámené žiadne nové epizódy</string>
     <string name="iptv_calendar_status_in_development">Vo vývoji</string>
     <string name="iptv_multiview_stream_lost">Pripojenie k tomuto streamu sa stratilo. Skúste to znova alebo vyberte iný kanál.</string>
     <string name="iptv_multiview_provider_refused">Poskytovateľ tento stream odmietol. Skontrolujte účet alebo skúste iný kanál.</string>
@@ -1460,9 +1435,6 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d h</string>
     <string name="iptv_sports_age_days">%1$d dní</string>
-    <string name="iptv_multiview_queue_full">Multiview už má %1$d kanálov. Otvorte Multiview a zmeňte ich.</string>
-    <string name="iptv_multiview_queue_already">Už v Multiview (%1$d z %2$d).</string>
-    <string name="iptv_multiview_queue_added">Pridané do Multiview (%1$d z %2$d). Otvorte Multiview z horného riadku sprievodcu.</string>
     <string name="iptv_multiview_couldnt_start">Tento televízor nemohol spustiť tento stream. Skúste iný kanál.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanál</string>

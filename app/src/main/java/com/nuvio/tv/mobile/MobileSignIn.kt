@@ -24,11 +24,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * Phone sign-in for the device-code pages (OneTube, YouTube Music): the code in boxes and a tappable link instead of a QR code
@@ -54,7 +56,7 @@ fun MobileSignIn(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Text(title, color = textColor, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+        Text(title, color = textColor, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center, modifier = Modifier.spokenHeading())
         Text(hint, color = mutedColor, fontSize = 15.sp, textAlign = TextAlign.Center)
         if (!link.isNullOrBlank()) {
             Text(
@@ -63,7 +65,7 @@ fun MobileSignIn(
                 fontSize = 18.sp,
                 fontWeight = FontWeight.SemiBold,
                 textDecoration = TextDecoration.Underline,
-                modifier = Modifier.clickable {
+                modifier = Modifier.clickable(role = Role.Button) {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
                 }.padding(8.dp)
             )
@@ -82,7 +84,7 @@ fun MobileSignIn(
         }
         Text(waiting, color = mutedColor, fontSize = 14.sp, textAlign = TextAlign.Center)
         Box(
-            Modifier.clip(RoundedCornerShape(24.dp)).background(Color.White.copy(alpha = 0.12f)).clickable(onClick = onCancel).padding(horizontal = 28.dp, vertical = 12.dp)
+            Modifier.clip(RoundedCornerShape(24.dp)).background(Color.White.copy(alpha = 0.12f)).clickable(role = Role.Button, onClick = onCancel).padding(horizontal = 28.dp, vertical = 12.dp)
         ) { Text(cancelLabel, color = textColor, fontSize = 16.sp) }
     }
 }

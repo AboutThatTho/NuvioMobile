@@ -68,6 +68,7 @@ import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.delay
 
@@ -336,7 +337,7 @@ internal fun TrackingDeviceAuthContent(
             if (phoneLink) {
                 Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
                     SettingsDialogActionButton(
-                        text = "Open ${displayUrl?.takeIf { it.isNotBlank() } ?: providerName}",
+                        text = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.button_mapper_open_page, displayUrl?.takeIf { it.isNotBlank() } ?: providerName),
                         onClick = {
                             runCatching {
                                 linkContext.startActivity(
@@ -615,7 +616,8 @@ private fun SimklSyncInfoContent(
         text = stringResource(R.string.simkl_sync_info_title),
         style = MaterialTheme.typography.titleLarge,
         color = Color.White,
-        fontWeight = FontWeight.SemiBold
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.spokenHeading()
     )
     Text(
         text = stringResource(

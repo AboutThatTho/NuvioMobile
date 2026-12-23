@@ -119,4 +119,8 @@
         <item quantity="one">%d episode</item>
         <item quantity="other">%d episodes</item>
     </plurals>
+    <string name="iptv_recui_n_new">"%1$d new"</string>
+    <string name="iptv_recui_add_recording">"+ New Recording"</string>
+    <string name="iptv_recui_nothing_yet_why">"\"%1$s\" hasn\'t recorded anything yet: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"\"%1$s\" hasn\'t recorded anything yet. Give it a few seconds."</string>
 </resources>

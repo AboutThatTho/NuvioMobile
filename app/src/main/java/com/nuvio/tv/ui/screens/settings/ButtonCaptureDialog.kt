@@ -73,6 +73,7 @@ import com.nuvio.tv.core.launcher.RemoteButtonDescriptor
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenChosen
 
 /**
  * Dialog for adding a new remote button mapping by capturing a physical key press (or selecting
@@ -989,7 +990,7 @@ private fun InstalledAppOptionRow(
     }
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }).fillMaxWidth(),
+        modifier = modifier.mobileTap(onClick = { onClick() }).fillMaxWidth().spokenChosen(selected),
         colors = CardDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = NuvioTheme.colors.FocusBackground
@@ -1025,7 +1026,7 @@ private fun InstalledAppOptionRow(
                 if (icon != null) {
                     Image(
                         bitmap = icon,
-                        contentDescription = app.label,
+                        contentDescription = null,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.size(36.dp)
                     )
@@ -1129,7 +1130,7 @@ internal fun DialogOptionCard(
 ) {
     Card(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }).fillMaxWidth(),
+        modifier = modifier.mobileTap(onClick = { onClick() }).fillMaxWidth().spokenChosen(selected),
         colors = CardDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             focusedContainerColor = NuvioTheme.colors.FocusBackground

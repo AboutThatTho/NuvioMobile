@@ -46,13 +46,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.livetv.data.CatchupUrlBuilder
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.descriptionText
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.collectAsState
@@ -132,6 +132,7 @@ internal fun ChannelContextMenu(
     val canCatchup = program != null && program.stopMs <= now && CatchupUrlBuilder.isAvailable(ch, program, now)
     // The Calendar's bell: follow this show, or put this movie's airing on the Calendar.
     val bell = if (generated) null else com.nuvio.tv.livetv.calendar.rememberLiveBell(program ?: streamProgram, ch)
+    val recordSeriesText = stringResource(R.string.iptv_gx_rec_series)
     com.nuvio.tv.ui.components.NuvioMenuDialog(title = "${ch.number}  $channelName", subtitle = ch.group.takeIf { it.isNotBlank() }, onDismiss = onDismiss) {
         MenuHeader(stringResource(R.string.iptv_gx_h_watch), first = true)
         MenuItem(stringResource(R.string.iptv_menu_watch_full_screen), Modifier.focusRequester(first), onClick = onWatch)
@@ -142,7 +143,7 @@ internal fun ChannelContextMenu(
                 onClick = onChooseStream
             )
         }
-        MenuItem(stringResource(R.string.iptv_menu_add_to_multiview), onClick = { com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(menuContext, ch.key); onDismiss() })
+        if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) MenuItem(stringResource(R.string.iptv_menu_add_to_multiview), onClick = { com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(menuContext, ch.key); onDismiss() })
         // On now, with catch-up or a recording running: start it over (right under Watch).
         if (!generated && canRestart && (program == null || (now >= program.startMs && now < program.stopMs))) {
             MenuItem(restartLabel ?: androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_watch_from_beginning), onClick = onRestart)
@@ -292,10 +293,10 @@ internal fun ProgramInfoDialog(
     val infoBell = if (schedule == null) com.nuvio.tv.livetv.calendar.rememberLiveBell(p, target.channel) else null
     val scroll = androidx.compose.foundation.rememberScrollState()
     val scope = rememberCoroutineScope()
-    val stepPx = with(androidx.compose.ui.platform.LocalDensity.current) { (16.sp * 1.3f).toPx() } * 3
+    val stepPx = with(androidx.compose.ui.platform.LocalDensity.current) { (LiveType.Title * 1.3f).toPx() } * 3
     LiveDialog(onDismiss = onDismiss, width = 640.dp) {
       Column(Modifier.dpadScrollsText(scroll, scope, stepPx)) {
-        LiveText(p?.infoTitleForGuide(englishEvent, androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_no_information)) ?: channelName, size = 24.sp, weight = FontWeight.Bold, maxLines = 2)
+        LiveText(guideTitle(p?.infoTitleForGuide(englishEvent) ?: channelName), size = LiveType.Headline, weight = FontWeight.Bold, maxLines = 2, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(6.dp))
         if (block != null) {
             val meta = listOfNotNull(
@@ -303,11 +304,11 @@ internal fun ProgramInfoDialog(
                 rememberGuideDayLabels().dayClock(block.startMs, now, use24h) + " – " + formatClock(block.stopMs, use24h),
                 p?.episode?.takeIf { showEpisode }, p?.category, schedule?.let { channelNameScheduleLabel(it) }
             ).joinToString("  ·  ")
-            LiveText(meta, color = NuvioTheme.colors.TextSecondary, size = 14.sp, maxLines = 2)
+            LiveText(meta, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 2)
         }
         Spacer(Modifier.height(12.dp))
         // The whole description, read with Up/Down (Left/Right still move between the buttons).
-        ReadableDescription(p?.descriptionText?.takeIf { it.isNotBlank() } ?: stringResource(R.string.iptv_gx_no_description), scroll, size = 16.sp, maxLines = 12)
+        ReadableDescription(p?.descriptionText?.takeIf { it.isNotBlank() } ?: stringResource(R.string.iptv_gx_no_description), scroll, size = LiveType.Title, maxLines = 12)
         Spacer(Modifier.height(18.dp))
         // Scrolls sideways if the buttons don't all fit.
         Row(
@@ -378,7 +379,7 @@ internal fun SearchDialog(initial: String, onDismiss: () -> Unit, onSearch: (Str
     var text by remember { mutableStateOf(initial) }
     val fieldFocus = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss) {
-        LiveText(stringResource(R.string.iptv_guide_search), size = 20.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_guide_search), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         LiveTextField(value = text, onValueChange = { text = it }, hint = stringResource(R.string.iptv_guide_channel_number_or_show), focusRequester = fieldFocus, onDone = { onSearch(text) })
         Spacer(Modifier.height(16.dp))
@@ -412,7 +413,7 @@ internal fun GuideShowResults(
     }
     val firstFocus = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 680.dp) {
-        LiveText(stringResource(R.string.iptv_guide_shows_matching, query), size = 20.sp, weight = FontWeight.Bold, maxLines = 2)
+        LiveText(stringResource(R.string.iptv_guide_shows_matching, query), size = LiveType.Large, weight = FontWeight.Bold, maxLines = 2, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(10.dp))
         val list = results
         when {
@@ -442,17 +443,17 @@ internal fun GuideShowResults(
                             LiveText(shownTitle, color = focusedTextColor(f), weight = FontWeight.SemiBold)
                             LiveText(
                                 ch.name + " \u00B7 " + dayLabels.dayClock(p.startMs, now, use24h) + " \u2013 " + formatClock(p.stopMs, use24h),
-                                color = focusedSecondaryTextColor(f), size = 13.sp
+                                color = focusedSecondaryTextColor(f), size = LiveType.Body
                             )
                         }
-                        if (tag != null) LiveText(tag, color = focusedSecondaryTextColor(f), size = 12.sp, weight = FontWeight.Bold)
+                        if (tag != null) LiveText(tag, color = focusedSecondaryTextColor(f), size = LiveType.Small, weight = FontWeight.Bold)
                     }
                 }
             }
         }
         if (list != null && list.size >= 150) {
             Spacer(Modifier.height(6.dp))
-            LiveText(stringResource(R.string.iptv_guide_showing_the_first_150_type_more_of_the), color = NuvioTheme.colors.TextTertiary, size = 12.sp)
+            LiveText(stringResource(R.string.iptv_guide_showing_the_first_150_type_more_of_the), color = NuvioTheme.colors.TextTertiary, size = LiveType.Small)
         }
     }
     LaunchedEffect(results) { if (!results.isNullOrEmpty()) { delay(80); runCatching { firstFocus.requestFocus() } } }
@@ -471,7 +472,7 @@ internal fun TextInputDialog(
     var text by remember { mutableStateOf(initial) }
     val fieldFocus = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss) {
-        LiveText(title, size = 20.sp, weight = FontWeight.Bold)
+        LiveText(title, size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         LiveTextField(value = text, onValueChange = { text = it }, hint = hint, focusRequester = fieldFocus, numeric = numeric, onDone = { onConfirm(text) })
         Spacer(Modifier.height(16.dp))
@@ -507,7 +508,7 @@ internal fun LiveTextField(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
-            textStyle = TextStyle(color = NuvioTheme.colors.TextPrimary, fontSize = 16.sp),
+            textStyle = TextStyle(color = NuvioTheme.colors.TextPrimary, fontSize = LiveType.Title),
             cursorBrush = SolidColor(NuvioTheme.colors.FocusRing),
             visualTransformation = if (password) androidx.compose.ui.text.input.PasswordVisualTransformation()
             else androidx.compose.ui.text.input.VisualTransformation.None,

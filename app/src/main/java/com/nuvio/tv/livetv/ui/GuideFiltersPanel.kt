@@ -31,6 +31,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.GuideChannelFilters
 import com.nuvio.tv.livetv.model.GuideChannelLanguages
 import com.nuvio.tv.livetv.model.GuideListings
+import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 
 private enum class FilterPage { FILTERS, LANGUAGE, LISTINGS }
@@ -58,7 +59,7 @@ internal fun GuideFiltersPanel(
             FilterPage.LANGUAGE -> R.string.livetv_guide_filter_language
             FilterPage.LISTINGS -> R.string.livetv_guide_filter_listings
         }
-        LiveText(stringResource(title), size = 20.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(title), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         when (page) {
             FilterPage.FILTERS -> {
                 filterRow(Modifier.focusRequester(selectedFocus), stringResource(R.string.livetv_guide_filter_language), languageName) {
@@ -72,14 +73,14 @@ internal fun GuideFiltersPanel(
                 filterRow(label = stringResource(R.string.livetv_guide_filter_listings), value = listingsName) {
                     page = FilterPage.LISTINGS
                 }
-                guideListingFilterStatus(filters, coverage)?.let { LiveText(it, size = 12.sp) }
+                guideListingFilterStatus(filters, coverage)?.let { LiveText(it, size = LiveType.Small) }
                 if (filters.active) filterRow(label = stringResource(R.string.livetv_guide_filter_clear)) {
                     state.update { GuideChannelFilters() }
                     runCatching { selectedFocus.requestFocus() }
                 }
             }
             FilterPage.LANGUAGE -> {
-                LiveText(stringResource(R.string.livetv_guide_filter_language_help), size = 12.sp)
+                LiveText(stringResource(R.string.livetv_guide_filter_language_help), size = LiveType.Small)
                 val names = (languages + filters.language).filter { it.isNotEmpty() && it != GuideChannelLanguages.UNKNOWN }
                     .map { it to guideLanguageLabel(it) }.sortedBy { it.second }
                 val choices = listOf("" to guideLanguageLabel(""), GuideChannelLanguages.UNKNOWN to guideLanguageLabel(GuideChannelLanguages.UNKNOWN)) + names
@@ -96,7 +97,7 @@ internal fun GuideFiltersPanel(
                 }
             }
             FilterPage.LISTINGS -> {
-                LiveText(stringResource(R.string.livetv_guide_filter_listings_help), size = 12.sp)
+                LiveText(stringResource(R.string.livetv_guide_filter_listings_help), size = LiveType.Small)
                 GuideListings.entries.forEach { choice ->
                     val selected = choice == filters.listings
                     filterRow(if (selected) Modifier.focusRequester(selectedFocus) else Modifier, guideListingsLabel(choice), if (selected) "✓" else "") {
@@ -113,7 +114,7 @@ internal fun GuideFiltersPanel(
 private fun filterRow(modifier: Modifier = Modifier, label: String, value: String = "", onClick: () -> Unit) {
     LiveFocusRow(modifier.fillMaxWidth(), onClick = onClick) { focused ->
         LiveText(label, color = focusedTextColor(focused), modifier = Modifier.weight(1f))
-        if (value.isNotEmpty()) LiveText(value, color = focusedTextColor(focused), size = 13.sp)
+        if (value.isNotEmpty()) LiveText(value, color = focusedTextColor(focused), size = LiveType.Body)
     }
 }
 

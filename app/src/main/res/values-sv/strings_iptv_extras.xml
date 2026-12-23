@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">På nu</string>
     <string name="iptv_calendar_watched_badge">✓ SEDD</string>
     <string name="iptv_calendar_out_at_home">Ute för att titta hemma</string>
-    <string name="iptv_calendar_streaming">streaming</string>
-    <string name="iptv_calendar_minutes">%1$d min</string>
     <string name="iptv_calendar_episodes_count">%1$d avsnitt</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d avsnitt (hel säsong)</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
@@ -420,9 +418,7 @@
     <string name="iptv_calendar_now">nu</string>
     <string name="iptv_calendar_today_at">idag %1$s</string>
     <string name="iptv_calendar_tomorrow_at">imorgon %1$s</string>
-    <string name="iptv_calendar_badge_rec">● INSP</string>
     <string name="iptv_calendar_badge_series_dot">● SERIER</string>
-    <string name="iptv_calendar_badge_reminder">⏰ PÅMINNELSE</string>
     <string name="iptv_calendar_picker_record_title">SPELA IN · VÄLJ KANALEN</string>
     <string name="iptv_calendar_picker_watch_title">TITTA · VÄLJ KANALEN</string>
     <string name="iptv_calendar_not_found_in_guide">hittades inte i din guide</string>
@@ -450,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s använder kanalerna i din guide igen</string>
     <string name="iptv_calendar_saved_channels_note">Kanaler du sagt åt Kalendern att använda, för ett nätverk eller för ett program. OK glömmer en: Kalendern väljer kanal själv igen.</string>
     <string name="iptv_calendar_label_network">%1$s (nätverk)</string>
-    <string name="iptv_calendar_ok_forget">OK: glöm</string>
     <string name="iptv_sports_remind_when_starts">När den börjar</string>
     <string name="iptv_sports_remind_minutes_before">%1$d minuter innan</string>
     <string name="iptv_sports_channel_check_off_hint">Hoppa över automatiska kontroller.</string>
@@ -616,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Alla rutor</string>
     <string name="iptv_multiview_full_screen">Fullskärm</string>
     <string name="iptv_multiview_exit">Avsluta</string>
-    <string name="iptv_multiview_paused">Pausad</string>
-    <string name="iptv_multiview_sound_pane">Ljud: R%1$d</string>
     <string name="iptv_multiview_playback_paused">Uppspelningen pausad. Välj en ruta för att försöka med ljudet igen.</string>
     <string name="iptv_multiview_hint_back_all_panes">Tillbaka: alla rutor</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Håll in OK: fullskärm</string>
@@ -815,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$s tabell</string>
     <string name="iptv_sports_league_table">%1$s tabell</string>
     <string name="iptv_multiview_other_streams">Andra strömmar</string>
-    <string name="iptv_multiview_hint_search">OK: spela i R%1$d · Tillbaka: stäng sökning</string>
     <string name="iptv_multiview_hint_choose">OK: välj · Tillbaka: matcher</string>
-    <string name="iptv_multiview_hint_stream">OK: spela den här strömmen i R%1$d · Tillbaka: matcher</string>
     <string name="iptv_multiview_hint_games">OK: spela i R%1$d · Håll in OK: fler alternativ · Tillbaka: stäng</string>
-    <string name="iptv_multiview_hint_channels">OK: öppna eller spela i R%1$d · Vänster: fäll ihop · Tillbaka: stäng</string>
     <string name="iptv_multiview_view_sports_hub">Visa i Sporthubben</string>
     <string name="iptv_multiview_view_sports_hub_hint">Öppna matchens sida; Tillbaka återvänder hit</string>
     <string name="iptv_multiview_no_streams_available">Inga strömmar tillgängliga för den här matchen.</string>
@@ -827,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Inga livematcher tillgängliga</string>
     <string name="iptv_multiview_no_live_games_hint">Dina sportmatcher visas här när de är live eller snart börjar.</string>
     <string name="iptv_multiview_no_channels">Inga tillgängliga kanaler. Lägg till en spellista i Live TV-inställningarna.</string>
-    <string name="iptv_multiview_pane_short">R%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 skärm</string>
     <string name="iptv_multiview_layout_two_screens">2 skärmar</string>
     <string name="iptv_multiview_layout_three_screens">3 skärmar</string>
@@ -991,10 +980,6 @@
     <string name="iptv_player_err_http_other">Leverantören svarade HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">Leverantören skickar inte den här kanalen korrekt just nu</string>
     <string name="iptv_player_err_no_connection">Kan inte nå leverantören just nu</string>
-    <string name="iptv_player_err_no_stream">Leverantören har inte den här kanalens ström just nu</string>
-    <string name="iptv_player_err_protected">Den här kanalen är skyddad och kunde inte låsas upp</string>
-    <string name="iptv_player_err_cant_play">Den här TV:n kunde inte spela den här kanalens bild eller ljud</string>
-    <string name="iptv_player_err_not_playing">Den här kanalen spelas inte just nu</string>
     <string name="iptv_player_captions_none_found">Inget hittades i den här strömmen</string>
     <string name="iptv_player_captions_checking">Kontrollerar…</string>
     <string name="iptv_player_captions_none">Ingen</string>
@@ -1002,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Ljud</string>
     <string name="iptv_player_track_number">Spår %1$d</string>
     <string name="iptv_multiview_press_ok">Tryck på OK</string>
-    <string name="iptv_multiview_stream_unavailable">Strömmen är inte tillgänglig</string>
     <string name="iptv_multiview_add_channel">Lägg till en kanal</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK för att ersätta eller försöka igen med den här rutan</string>
     <string name="iptv_crash_title_freeze_recovered">Filmstartfrysning återställd</string>
@@ -1042,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Live TV-alternativ (spela in, påminn, kanal…)</string>
     <string name="iptv_calendar_series_premiere">Seriepremiär</string>
     <string name="iptv_calendar_season_premieres">Säsong %1$s har premiär</string>
-    <string name="iptv_calendar_next_episode_finale">Nästa avsnitt (final)</string>
-    <string name="iptv_calendar_next_episode">Nästa avsnitt</string>
     <string name="iptv_rec_channel_description">Visas medan Live TV spelar in</string>
     <string name="iptv_rec_notification_recording">Spelar in Live TV</string>
     <string name="iptv_rec_show_already_on">Det programmet har redan sänts</string>
@@ -1140,7 +1122,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Reklammarkörerna kunde inte kopieras till nätverksmappen</string>
     <string name="iptv_rec_markers_copy_from_failed">Reklammarkörerna kunde inte kopieras från nätverksmappen</string>
     <string name="iptv_calendar_today_failed">Kunde inte hämta dagens program. Kontrollera din anslutning.</string>
-    <string name="iptv_calendar_channel_gone">en kanal som inte längre finns i din spellista</string>
     <string name="iptv_calendar_using_channel_for">Använder %1$s för %2$s (du ställde in det)</string>
     <string name="iptv_calendar_always_using_channel_for">Använder alltid %1$s för %2$s</string>
     <string name="iptv_calendar_channel_no_longer">Den kanalen finns inte längre i din spellista</string>
@@ -1158,16 +1139,10 @@
     <string name="iptv_calendar_movie_aired">Den här filmen har redan sänts</string>
     <string name="iptv_calendar_on_calendar">%1$s finns i din Kalender (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s borttagen från din Kalender</string>
-    <string name="iptv_calendar_score_final">Slut</string>
     <string name="iptv_calendar_score_final_with">Slut · %1$s</string>
-    <string name="iptv_calendar_score_live">Live</string>
     <string name="iptv_calendar_score_live_with">Live · %1$s</string>
-    <string name="iptv_calendar_day_of">Dag %1$d av %2$d</string>
     <string name="iptv_calendar_at_home_date">Hemma %1$s</string>
     <string name="iptv_calendar_not_out_yet">Inte ute att titta på hemma än</string>
-    <string name="iptv_calendar_status_ended">Avslutad</string>
-    <string name="iptv_calendar_status_waiting">Väntar på nyheter om en ny säsong</string>
-    <string name="iptv_calendar_status_running">Inga nya avsnitt meddelade än</string>
     <string name="iptv_calendar_status_in_development">Under utveckling</string>
     <string name="iptv_multiview_stream_lost">Tappade anslutningen till den här strömmen. Försök igen eller välj en annan kanal.</string>
     <string name="iptv_multiview_provider_refused">Leverantören avvisade den här strömmen. Kontrollera kontot eller prova en annan kanal.</string>
@@ -1458,9 +1433,6 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d tim</string>
     <string name="iptv_sports_age_days">%1$d dagar</string>
-    <string name="iptv_multiview_queue_full">Multiview har redan %1$d kanaler. Öppna Multiview för att ändra dem.</string>
-    <string name="iptv_multiview_queue_already">Redan i Multiview (%1$d av %2$d).</string>
-    <string name="iptv_multiview_queue_added">Tillagd i Multiview (%1$d av %2$d). Öppna Multiview från guidens översta rad.</string>
     <string name="iptv_multiview_couldnt_start">Den här TV:n kunde inte starta den här strömmen. Prova en annan kanal.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanal</string>

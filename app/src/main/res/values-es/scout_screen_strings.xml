@@ -186,4 +186,9 @@
     <string name="scout_country_setting">Mostrar mi país en «Descubrir»</string>
     <string name="scout_country_setting_sub">Un Top 10 en streaming, lo que está en cines y lo que se hace en el país configurado en tu Android TV</string>
     <string name="licenses_attributions_justwatch_body">Datos de disponibilidad en streaming de JustWatch.</string>
+    <string name="scout_country_change">Cambiar de país</string>
+    <string name="scout_country_choose">Elige un país</string>
+    <string name="scout_country_this_tv">Esta TV</string>
+    <string name="scout_country_empty">No hay nada que mostrar para %1$s ahora mismo</string>
+    <string name="scout_country_empty_sub">Vuelve a intentarlo más tarde o cambia de país.</string>
 </resources>

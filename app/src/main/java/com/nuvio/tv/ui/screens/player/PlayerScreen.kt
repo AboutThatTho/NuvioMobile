@@ -32,9 +32,10 @@ import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.foundation.layout.fillMaxHeight
+import com.nuvio.tv.mobile.MobilePlayerButtons
+import com.nuvio.tv.youtube.NuTubeUprightPanelRoom
+import com.nuvio.tv.youtube.nuTubeFullScreenDrag
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.aspectRatio
@@ -176,6 +177,8 @@ fun PlayerScreen(
     /** Previous and next videos of this session (null while a live stream is on). */
     onYouTubePrevious: (() -> Unit)? = null,
     onYouTubeNext: (() -> Unit)? = null,
+    /** Phone: the page under an upright nuTube video (NuTubeUprightPage.kt). */
+    youtubeUprightPage: @Composable () -> Unit = {},
     /** Sees every key first; returns true to keep the player from acting on it. */
     previewKeyHook: ((androidx.compose.ui.input.key.KeyEvent) -> Boolean)? = null,
     onPlayRecommendation: (PostPlayRecommendation, manualSelection: Boolean) -> Unit = { _, _ -> },
@@ -412,6 +415,8 @@ fun PlayerScreen(
             viewModel.onEvent(PlayerEvent.OnDismissSkipIntro)
         } else if (uiState.postPlayMode is PostPlayMode.StillWatching) {
             viewModel.onEvent(PlayerEvent.OnDismissStillWatchingPrompt)
+        } else if (com.nuvio.tv.youtube.NuTubeUpright.leaveFullScreen()) { // Fork: a phone's nuTube full screen goes back to upright
+            viewModel.hideControls()
         } else if (uiState.showControls) {
             viewModel.hideControls()
         } else {
@@ -554,31 +559,13 @@ fun PlayerScreen(
     com.nuvio.tv.mobile.MobileFullscreenLandscape(active = !uprightSetting)
     val uprightNow = uprightSetting &&
         androidx.compose.ui.platform.LocalConfiguration.current.orientation == android.content.res.Configuration.ORIENTATION_PORTRAIT
-    com.nuvio.tv.mobile.MobileFullscreenFollowRotation(active = uprightSetting, fullScreen = !uprightNow)
+    remember { if (!com.nuvio.tv.mobile.MobileMode.hold) com.nuvio.tv.youtube.NuTubeUpright.sideways = null } // Kept from one video to the next
+    com.nuvio.tv.mobile.MobileFullscreenFollowRotation(active = uprightSetting, fullScreen = !uprightNow, sideways = com.nuvio.tv.youtube.NuTubeUpright.sideways)
+    val playerPanelOpen = uiState.showYouTubePanel || uiState.showAudioOverlay || uiState.showSubtitleOverlay || uiState.showSubtitleStylePanel ||
+        uiState.showSubtitleDelayOverlay || uiState.showSubtitleTimingDialog || uiState.showChaptersPanel || uiState.showStreamInfoOverlay ||
+        uiState.showEpisodesPanel || uiState.showSourcesPanel || uiState.showSpeedDialog || uiState.showZoomDialog || uiState.showDiscTitlesDialog
     val pipPlaying = phoneDevice && uiState.isPlaying
-    DisposableEffect(pipPlaying) {
-        com.nuvio.tv.mobile.MobileMode.pipReady = pipPlaying
-        if (activity != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-            runCatching {
-                activity.setPictureInPictureParams(
-                    android.app.PictureInPictureParams.Builder().setAspectRatio(android.util.Rational(16, 9)).setAutoEnterEnabled(pipPlaying).build()
-                )
-            }
-        }
-        onDispose {
-            com.nuvio.tv.mobile.MobileMode.pipReady = false
-            if (activity != null && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
-                runCatching { activity.setPictureInPictureParams(android.app.PictureInPictureParams.Builder().setAutoEnterEnabled(false).build()) }
-            }
-        }
-    }
-    var inPip by remember { mutableStateOf(false) }
-    DisposableEffect(activity) {
-        val host = activity as? androidx.activity.ComponentActivity
-        val listener = androidx.core.util.Consumer<androidx.core.app.PictureInPictureModeChangedInfo> { inPip = it.isInPictureInPictureMode }
-        host?.addOnPictureInPictureModeChangedListener(listener)
-        onDispose { host?.removeOnPictureInPictureModeChangedListener(listener) }
-    }
+    val inPip = com.nuvio.tv.mobile.rememberMobilePictureInPicture(activity, pipPlaying)
     LaunchedEffect(inPip) { if (inPip && uiState.showControls) viewModel.onEvent(PlayerEvent.OnToggleControls) }
     LaunchedEffect(uiState.frameRateMatchingMode) {
         if (activity != null &&
@@ -668,18 +655,20 @@ fun PlayerScreen(
     // the video surface and its subtitles are never inside this layer.
     val playerControlsDim = Modifier.playerControlsBrightness(uiState.playerControlsBrightness)
 
-    // Fork: a phone can play nuTube upright (NuTubeUpright.kt): the video at the top, its title under it.
+    // Fork: a phone can play nuTube upright (NuTubeUpright.kt): the video at the top, its page under it.
     com.nuvio.tv.youtube.NuTubeUprightFrame(
+        enabled = uprightSetting,
         upright = uprightNow,
-        details = { com.nuvio.tv.youtube.NuTubeUprightDetails(uiState.title, youtubeChannelName, youtubeSubscribers) },
+        details = youtubeUprightPage,
     ) {
     Box(
         modifier = Modifier
-            .then(if (uprightNow) Modifier.fillMaxWidth().aspectRatio(16f / 9f) else Modifier.fillMaxSize()) // Fork: nuTube upright on a phone
+            .then(if (uprightNow && !playerPanelOpen) Modifier.fillMaxWidth().aspectRatio(16f / 9f) else Modifier.fillMaxSize()) // Fork: nuTube upright on a phone; an open panel gets the room under the video
             .then(if (transparentLetterbox) Modifier else Modifier.background(Color.Black))
             .focusRequester(containerFocusRequester)
             .focusable(enabled = uiState.error == null)
             .mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) }) // Tap shows or hides the controls, double-tap skips 10s on a phone
+            .nuTubeFullScreenDrag(enabled = uprightSetting && !playerPanelOpen, upright = uprightNow) // Fork: drag up for full screen, down to leave it
             .onPreviewKeyEvent { keyEvent ->
                 if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true // OneTube
                 // Pause and More/Back update the controller before Compose can
@@ -1151,7 +1140,8 @@ fun PlayerScreen(
             .align(Alignment.TopEnd)
             .padding(end = postPlayRecommendationPlayerPadding, top = postPlayRecommendationPlayerPadding)
             .fillMaxWidth(postPlayRecommendationPlayerWidth)
-            .aspectRatio(16f / 9f)
+            // A phone is wider than 16:9: a 16:9 box as wide as its screen lost the picture's top and bottom.
+            .then(if (phoneDevice && !uprightNow && postPlayRecommendationPlayerWidth >= 0.999f) Modifier.fillMaxHeight() else Modifier.aspectRatio(16f / 9f))
             .clip(playerSurfaceShape)
             .border(
                 BorderStroke(1.dp, Color.White.copy(alpha = postPlayRecommendationPlayerBorderAlpha)),
@@ -1394,26 +1384,11 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
 
-        if (com.nuvio.tv.mobile.rememberIsPhoneDevice() && uiState.showControls && !inPip) { // A back button to leave the player on a phone
-            androidx.compose.foundation.layout.Box(
-                Modifier
-                    .align(Alignment.TopStart)
-                    .zIndex(2.8f)
-                    .statusBarsPadding()
-                    .padding(start = 8.dp, top = 4.dp)
-                    .size(48.dp)
-                    .clip(androidx.compose.foundation.shape.CircleShape)
-                    .background(androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.45f))
-                    .clickable { exitPlayer() },
-                contentAlignment = Alignment.Center
-            ) {
-                androidx.compose.material3.Icon(
-                    androidx.compose.material.icons.Icons.AutoMirrored.Filled.ArrowBack,
-                    contentDescription = "Back",
-                    tint = androidx.compose.ui.graphics.Color.White
-                )
-            }
-        }
+        if (phoneDevice && uiState.showControls && !inPip) MobilePlayerButtons( // Back, and nuTube's full screen, on a phone
+            onBack = { if (playerPanelOpen) handleBackPress() else if (!com.nuvio.tv.youtube.NuTubeUpright.leaveFullScreen()) exitPlayer() },
+            upright = uprightNow,
+            onFullScreen = if (!uprightSetting || playerPanelOpen) null else ({ com.nuvio.tv.youtube.NuTubeUpright.toggleFullScreen(uprightNow) })
+        )
 
         if (uiState.playerStatsHudEnabled && uiState.playerStatsHudButtonAvailable && uiState.error == null) {
             PlayerDebugStatsOverlay(
@@ -2165,7 +2140,9 @@ fun PlayerScreen(
             }
         }
 
-        extraOverlay() // OneTube: up next, SponsorBlock, chat and the video's page
+        // OneTube: up next, SponsorBlock, chat and the video's page
+        if (uprightSetting) NuTubeUprightPanelRoom(underVideo = uprightNow && uiState.showYouTubePanel, content = extraOverlay)
+        else extraOverlay()
 
         // Audio track dialog
         AudioSelectionOverlay(

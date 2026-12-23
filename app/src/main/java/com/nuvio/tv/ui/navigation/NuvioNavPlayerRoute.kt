@@ -426,7 +426,7 @@ internal fun NavGraphBuilder.playerDestination(
                     },
                     onNone = {
                         android.widget.Toast.makeText(
-                            playerContext, "No previous video", android.widget.Toast.LENGTH_SHORT
+                            playerContext, playerContext.getString(com.nuvio.tv.R.string.player_no_previous_video), android.widget.Toast.LENGTH_SHORT
                         ).show()
                     }
                 )
@@ -441,7 +441,7 @@ internal fun NavGraphBuilder.playerDestination(
                     },
                     onNone = {
                         android.widget.Toast.makeText(
-                            playerContext, "No next video", android.widget.Toast.LENGTH_SHORT
+                            playerContext, playerContext.getString(com.nuvio.tv.R.string.player_no_next_video), android.widget.Toast.LENGTH_SHORT
                         ).show()
                     }
                 )
@@ -489,6 +489,37 @@ internal fun NavGraphBuilder.playerDestination(
             },
             onYouTubeHideChannel = if (upNextVideoId != null) ({ ytPlayerVm.toggleHideChannel() }) else null,
             youtubeChannelHidden = ytState.channelHidden,
+            youtubeUprightPage = {
+                if (upNextVideoId != null && youtubeVm != null) {
+                    val playerUi by upNextPlayerVm.uiState.collectAsState()
+                    val openChannel: (String, String) -> Unit = { id, name ->
+                        youtubeVm.openChannel(id, name)
+                        navController.popBackStack()
+                    }
+                    com.nuvio.tv.youtube.NuTubeUprightPage(
+                        state = ytState,
+                        fallbackTitle = playerUi.title,
+                        actions = com.nuvio.tv.youtube.NuTubeUprightActions(
+                            onLoadRelated = ytPlayerVm::loadRelated,
+                            onChannel = { ytState.info?.let { info -> info.channelId?.let { openChannel(it, info.author) } } },
+                            onSubscribe = ytPlayerVm::toggleSubscribe,
+                            onLike = ytPlayerVm::toggleLike,
+                            onDislike = ytPlayerVm::toggleDislike,
+                            onComments = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments) },
+                            onSave = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists) },
+                            onSeekTo = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(it)) },
+                            onPlay = { item ->
+                                youtubeVm.start(item, ytState.related) { picked ->
+                                    navController.navigate(youtubeStartRoute(picked)) {
+                                        popUpTo(backStackEntry.destination.id) { inclusive = true }
+                                    }
+                                }
+                            },
+                            onOpenChannel = openChannel,
+                        ),
+                    )
+                }
+            },
             extraOverlay = {
                 if (upNextVideoId != null && youtubeVm != null) {
                     val timeline by upNextPlayerVm.playbackTimeline.collectAsState()

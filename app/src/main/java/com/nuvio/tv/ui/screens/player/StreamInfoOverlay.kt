@@ -55,6 +55,7 @@ import coil3.request.crossfade
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.keepLtr
 import com.nuvio.tv.ui.util.languageCodeToName
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun StreamInfoOverlay(
@@ -135,7 +136,7 @@ private fun StreamInfoContent(data: StreamInfoData) {
                 }
                 AsyncImage(
                     model = addonLogoRequest,
-                    contentDescription = data.addonName,
+                    contentDescription = null,
                     modifier = Modifier
                         .size(36.dp)
                         .clip(RoundedCornerShape(NuvioTheme.radii.sm)),
@@ -151,7 +152,8 @@ private fun StreamInfoContent(data: StreamInfoData) {
                         color = Color.White,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.spokenHeading()
                     )
                 }
                 if (data.streamName != null && data.streamName != data.addonName) {

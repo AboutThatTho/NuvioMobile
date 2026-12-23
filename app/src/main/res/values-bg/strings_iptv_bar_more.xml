@@ -32,4 +32,6 @@
     <string name="iptv_bar_mv_full_screen">Цял екран</string>
     <string name="iptv_bar_mv_exit">Изход</string>
     <string name="iptv_bar_tied">равни</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
 </resources>

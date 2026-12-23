@@ -66,6 +66,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
@@ -93,6 +94,7 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 import com.nuvio.tv.core.util.firstGraphemeOrNull
+import com.nuvio.tv.ui.util.spokenHeading
 
 private val SUPPORT_URL: String
     get() = BuildConfig.SUPPORT_URL
@@ -595,7 +597,8 @@ private fun TabErrorState(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
                 color = NuvioTheme.colors.TextPrimary,
-                textAlign = TextAlign.Center
+                textAlign = TextAlign.Center,
+                modifier = Modifier.spokenHeading()
             )
             Text(
                 text = message,
@@ -887,7 +890,8 @@ private fun NameAvatar(
         modifier = modifier
             .clip(CircleShape)
             .background(NuvioTheme.colors.Inset)
-            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, CircleShape),
+            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, CircleShape)
+            .clearAndSetSemantics {}, // The name is beside it
         contentAlignment = Alignment.Center
     ) {
         Text(
@@ -917,7 +921,8 @@ private fun PersonAvatar(
         modifier = modifier
             .clip(CircleShape)
             .background(NuvioTheme.colors.Inset)
-            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, CircleShape),
+            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border, CircleShape)
+            .clearAndSetSemantics {}, // The name is beside it
         contentAlignment = Alignment.Center
     ) {
         if (avatarUrl.isNullOrBlank() || painter.state.collectAsState().value is AsyncImagePainter.State.Error) {
@@ -930,7 +935,7 @@ private fun PersonAvatar(
         } else {
             Image(
                 painter = painter,
-                contentDescription = label,
+                contentDescription = null,
                 modifier = Modifier.fillMaxSize(),
                 contentScale = ContentScale.Crop
             )

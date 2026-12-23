@@ -1,5 +1,6 @@
 package com.nuvio.tv.launcher
 
+import com.nuvio.tv.livetv.ui.LiveLook
 import android.content.Context
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -26,8 +27,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
@@ -85,7 +86,7 @@ object LauncherMenuNames {
 fun MenuNameButton(id: String, pages: PinnedPages) {
     var editing by remember { mutableStateOf(false) }
     var focused by remember { mutableStateOf(false) }
-    val colors = liveCellColors(focused, Color.White.copy(alpha = 0.08f))
+    val colors = liveCellColors(focused, LiveLook.Tint.copy(alpha = 0.08f))
     val shape = RoundedCornerShape(12.dp)
     Box(
         Modifier
@@ -94,7 +95,7 @@ fun MenuNameButton(id: String, pages: PinnedPages) {
             .background(colors.background)
             .border(if (focused) 2.dp else 0.dp, colors.border, shape)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) { editing = true },
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null) { editing = true },
         contentAlignment = Alignment.Center
     ) {
         Icon(Icons.Default.Edit, contentDescription = stringResource(R.string.launcher_mx_menu_rename_a11y), tint = focusedTextColor(focused), modifier = Modifier.size(20.dp))

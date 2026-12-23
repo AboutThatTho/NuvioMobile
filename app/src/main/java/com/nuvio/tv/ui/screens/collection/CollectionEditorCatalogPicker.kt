@@ -45,6 +45,7 @@ import com.nuvio.tv.domain.model.catalogTypesMatch
 import com.nuvio.tv.domain.model.CollectionSource
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -86,7 +87,8 @@ fun CatalogPickerContent(
             Text(
                 text = stringResource(R.string.collections_editor_select_catalogs),
                 style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             NuvioButton(
                 onClick = onBack,

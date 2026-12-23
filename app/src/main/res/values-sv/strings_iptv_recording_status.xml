@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">Inspelningar</string>
     <string name="iptv_rec_notif_channel_desc">Visas medan Live TV spelar in</string>
     <string name="iptv_rec_notif_recording">Spelar in Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">konverteringen misslyckades</string>
 </resources>

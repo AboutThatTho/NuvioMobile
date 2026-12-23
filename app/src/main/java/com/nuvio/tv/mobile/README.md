@@ -1,14 +1,29 @@
 # Mobile version (`mobile` branch)
 
 **Mobile means portrait.** It is the same app held upright: the TV screens stay as they are, and in portrait a few
-screens change at the edges by asking `MobileMode.isMobileView` (or `rememberIsMobileView()` in Compose). In landscape,
-and on a TV, every hook below does nothing. All mobile code lives in this package, `com.nuvio.tv.mobile`.
+screens change at the edges by asking `MobileMode.isMobileView` (or `rememberIsMobileView()` in Compose). In landscape
+a phone gets the TV layout, with touch: ask `rememberIsPhoneDevice()` (or `MobileMode.phoneDevice` outside Compose) for
+anything a finger does. On a TV every hook below does nothing. All mobile code lives in this package, `com.nuvio.tv.mobile`.
 
 | File here | What it holds |
 |---|---|
 | `MobileMode.kt` | `MobileMode.isMobileView / isPortrait`, `rememberIsMobileView()` |
-| `MobileScaffold.kt` | The bottom bar that replaces the side menu: up to five pages, or four plus a More button that lists every page (Settings is always in the list, even if hidden from the menu). Apps page left out; Search below the status bar |
-| `MobileTuning.kt` | `mobileTap` (finger tap and long press), `mobileScrollX`, `mobileHomeRowPadding`, `mobileHomeRowsFraction` |
+| `MobileScaffold.kt` | The bottom bar that replaces the side menu: Home, Search, Library, Live TV and one more (nuTube, or the first of Sports, Music and Calendar on the menu), then More for the rest, and the profile. Apps page left out; Search below the status bar |
+| `MobileTuning.kt` | `mobileTap` (finger tap and long press), `mobileScrub` (sliders), `mobileReorderDrag` (moving a picked-up row), `mobileScrollX`, `mobileRowScroll`, `mobileHomeRowPadding`, `mobileHomeRowsFraction` |
+| `MobileSemanticTap.kt` | Tap and press-and-hold for every TV button, either way up (`mobileSemanticTap`, `MobileTouch`) |
+| `MobileTouchDialog.kt` | `MobileTouchDialog` (import it `as Dialog`: a dialog is its own window and needs its own touch), `mobileDialogMargin`, `mobileDialogScroll` |
+| `MobileFullscreen.kt` | Players sideways, and the cover that hides the app while the phone turns back (`MobileOrientationHold`, `MobileRotationCover`) |
+| `MobileHold.kt` | `mobileHold`: press and hold on a card whose menu only answered the remote's OK key |
+| `MobileRowStart.kt` | `MobileRowShowsNewFirst`: Continue Watching goes to its start when a new card is first |
+| `MobileBarRoom.kt` | The room pages keep for the bottom bar (`LocalMobileBarRoom`) |
+| `MobileDetailLoading.kt` | The title page's shading while it loads |
+| `MobileSharedPages.kt` | The app's pages as one piece that moves between the upright and sideways layouts, so turning the phone keeps what was open (`AppPages`, `LocalPhonePages`) |
+| `MobilePlayer.kt` | The player's picture-in-picture and its Back and full-screen buttons |
+| `MobileRedesign.kt` | Which of the redesigned pages (`livetv/mui/`) a phone gets (`redesignedPage`: sideways only; upright keeps our phone pages, but for Sports, which is the redesigned one both ways: `SportsPageHolder`, `livetv/mui/MuiSportsPhone.kt`) and their size (`mobileMuiFactor`); `MobileSportsTurn` keeps the open game while the phone turns |
+| `MobilePlayBar.kt`, `MobileOverlayList.kt` | Touch for Live TV's play bar and for its channel list over the video, whose highlight is drawn by hand (`PlayBarTouch`, `overlayTap`, `mobileTapBeside`) |
+| `MobilePip.kt` | The picture-in-picture window's size and moving it with a finger |
+| `MobileCameras.kt` | Cameras from the phone's Settings, and a swipe to the next camera |
+| `MobileDiscover.kt` | Margins, scrolling and the two-line top row of the Discover pages |
 
 New phone code goes here. A file outside this package gets one line that calls in.
 
@@ -90,3 +105,38 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ModernSidebarBlurPanel.kt` | Phone: finger tap on the side menu's items (landscape) |
 | `livetv/ui/LiveTvPlayerScreen.kt` | Phone: back button (sends a Back key) and tap the picture to show or hide the bar |
 | `core/launcher/LauncherSetup.kt` | the automatic and after-update launcher-role offers return null on a phone (smallest width under 600dp) |
+| `MainActivity.kt` | `MobileRotationCover` over the whole app; it also hides the status bar while the app is sideways |
+| Every file that opens a dialog | `import com.nuvio.tv.mobile.MobileTouchDialog as Dialog` in place of Compose's `Dialog` |
+| `ui/components/NuvioDialog.kt`, `livetv/ui/LiveTvComponents.kt`, `livetv/sports/SportsDesign.kt` | `mobileDialogMargin`, `mobileDialogScroll` |
+| `youtube/NuTubeUpright.kt`, `ui/screens/player/PlayerScreen.kt` | Phone: nuTube plays upright unless switched off; full-screen button; comments and playlists open under the video |
+| `ui/screens/player/PlayerControlsOverlay.kt` | Phone: button rows wider than the screen scroll sideways |
+| `livetv/ui/LiveTvGuideScreen.kt`, `LiveTvGuidePhone.kt` | Phone, either way up: tap, hold and scroll the guide; swipe sideways to move through the day (`guidePhoneSwipe`) |
+| `livetv/ui/LiveTvGuideGrid.kt`, `LiveTvGuideDialogs.kt`, `LiveTvPlayerScreen.kt`, `livetv/sports/SportsGameParts.kt` | Phone: no Multiview |
+| `livetv/ui/LiveTvPlayerScreen.kt` | Phone: a `BackHandler`, since Android 16 sends no Back key |
+| `livetv/sports/SportsGamePanel.kt`, `ui/screens/detail/RatingStars.kt`, `ui/screens/detail/SharedTrailerOverlay.kt`, `ui/components/SevenBandEqualizerFaders.kt`, `ui/components/TvReorderList.kt`, `ui/screens/settings/YouTubeTabOrderEditor.kt` | Phone: touch for controls that only took remote keys |
+| `ui/screens/settings/SettingsValueRows.kt`, `ThemeColorPicker.kt` | Phone: sliders follow a finger (`mobileScrub`) |
+| `livetv/ui/LiveTvGearPanel.kt`, `livetv/record/ManualRecordingDialog.kt`, `music/MusicSettingsScreen.kt` | Phone: the arrows beside a value can be tapped (`mobileStepTap`) |
+| `livetv/ui/LiveTvPlayerPanel.kt` | Phone: tap or drag the timeline to seek (`mobileSeek`) |
+| `youtube/YouTubePlayerPanel.kt` | Phone: comments, replies and playlists take taps and press-and-hold, and load more as they scroll |
+| `livetv/ui/LiveTvGuidePhoneList.kt`, `LiveTvGuideScreen.kt` | Upright: a list of what's on now (`GuidePhoneRow`) or the timeline, groups as buttons along the top (`GuidePhoneTop`); sideways: the guide with the small info panel. Taps and holds go through `guidePhoneTouch` |
+| `livetv/calendar/CalendarPhone.kt`, `CalendarPhoneGrids.kt` | Upright: the agenda, Week and Month as day headings with full-width rows; no big picture |
+| `livetv/record/RecordingsPhone.kt` | Upright: free space and New Recording on their own line |
+| `livetv/sports/SportsMyTeams.kt`, `SportsHub.kt` | Upright: the big card or the player, never both, and no table beside them; team names under their logos |
+| `music/MusicPhoneLayout.kt` | Now Playing upright; the mini player on its own line |
+| `ui/screens/home/ModernHomeCarouselCard.kt`, `ui/components/ContinueWatchingSection.kt`, `ui/screens/detail/EpisodesCard.kt`, `youtube/YouTubeScreenCards.kt` | `mobileHold` for the card's options |
+| `ui/screens/stream/StreamScreen.kt`, `StreamScreenSections.kt` | `MobileSourcesLayout`: upright, the title above the source list; `mobileSourcesPadding` for the room around it |
+| `livetv/calendar/CalendarScreen.kt`, `CalendarWeek.kt`, `CalendarMonth.kt` | Sideways: no big picture, heading or highlight bar; Month shows one picture beside the day number |
+| `MainSidebarLegacy.kt`, `MainSidebarModern.kt`, `MainActivity.kt` | Show `AppPages` instead of `NuvioNavHost`. Anything these pass that differs between upright and sideways must reach the pages as state (`rememberUpdatedState` in `NuvioNavHost.kt`), or the NavHost builds every page again. Between there and a page (`mobilePage`), draw one way for both: an `if` upright and an `else` sideways makes the page again from nothing |
+| `youtube/NuTubeFullScreenDrag.kt`, `ui/screens/player/PlayerScreen.kt` | nuTube: drag up on the video for full screen, down to leave it |
+| `livetv/ui/GuideGearPanel.kt` | Upright: solid back, taller list, a tap outside closes it |
+| `ui/screens/search/SearchInputField.kt`, `SearchDiscoverSection.kt` | Upright: narrower side room in the search box; long filter values leave room for the arrow |
+| `livetv/sports/SportsTables.kt`, `SportsDesign.kt` | Upright: the streak instead of the last five squares; the two teams under each other |
+| `ui/screens/settings/SettingsScreen.kt` | A page that asks for one section opens it, not the section list (`mobileDetailOpen`) |
+| `livetv/mui/MuiKit.kt`, `ui/navigation/NuvioNavHost.kt`, `livetv/calendar/CalendarScreen.kt`, `livetv/record/RecordingsScreen.kt` | `redesignedPage()`: the redesigned page sideways, our phone page upright |
+| `livetv/mui/MuiGuide.kt`, `MuiLiveTv.kt` | Sideways: the day heading opens the groups; full screen by touch |
+| `livetv/ui/ModernPlayBar.kt`, `LiveTvPlayerScreen.kt`, `LiveTvBackupFlyout.kt`, `livetv/mui/MuiBackups.kt`, `MuiGamePanel.kt` | Phone: buttons, seek line, Quick Channels, backups and game tabs by touch |
+| `livetv/ui/LiveTvOverlayMode.kt` | Phone: `MobileOverlayTouch` and `overlayTap` on each row |
+| `launcher/PipWindowHost.kt`, `cameras/CameraView.kt`, `youtube/ShortsPlayer.kt` | Phone: picture-in-picture, cameras and Shorts by touch |
+| `ui/components/AppMoveMode.kt` | Phone: a picked-up tile goes where you tap (`placeAt`) |
+| `ui/screens/scout/*` | Phone: Discover upright and by touch |
+| Any hint about remote keys | Hidden, or said for touch (`keyHintsShown`, `touchHint`) |

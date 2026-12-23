@@ -31,13 +31,17 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.semantics.ProgressBarRangeInfo
-import androidx.compose.ui.semantics.progressBarRangeInfo
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.audio.SevenBandEqualizerSettings
+import com.nuvio.tv.mobile.mobileScrub
+import com.nuvio.tv.ui.util.spokenSlider
+import kotlin.math.roundToInt
+import com.nuvio.tv.R
 
 /** TV-remote-friendly graphic EQ faders; Up/Down changes a band in 1 dB steps. */
 @Composable
@@ -74,6 +78,8 @@ internal fun SevenBandEqualizerFaders(
                 8_000 -> "≥8k"
                 else -> if (frequency >= 1_000) "${frequency / 1_000}k" else frequency.toString()
             }
+            val gainText = if (gain > 0) "+${gain} dB" else "$gain dB"
+            val spokenBand = stringResource(R.string.a11y_frequency_hz, frequency)
             Column(
                 modifier = Modifier
                     .weight(1f)
@@ -97,9 +103,8 @@ internal fun SevenBandEqualizerFaders(
                             else -> false
                         }
                     }
-                    .semantics {
-                        progressBarRangeInfo = ProgressBarRangeInfo(gain.toFloat(), -12f..12f)
-                    }
+                    .semantics(mergeDescendants = true) { contentDescription = spokenBand }
+                    .spokenSlider(gain.toFloat(), -12f..12f, 1f, gainText) { onBandChange(index, it.roundToInt()) }
                     .padding(horizontal = 2.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
@@ -109,6 +114,7 @@ internal fun SevenBandEqualizerFaders(
                         .fillMaxWidth()
                         .height(trackHeight)
                         .padding(vertical = 8.dp)
+                        .mobileScrub(vertical = true) { y -> onBandChange(index, (y * 24f).roundToInt() - 12) } // Phone: slide a band
                 ) {
                     val thumbHeight = 20.dp
                     val progress = (gain + 12) / 24f
@@ -140,7 +146,7 @@ internal fun SevenBandEqualizerFaders(
                     )
                 }
                 Text(
-                    text = if (gain > 0) "+${gain} dB" else "$gain dB",
+                    text = gainText,
                     color = if (focused) text else muted
                 )
             }

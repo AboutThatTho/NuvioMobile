@@ -15,7 +15,7 @@
     <string name="iptv_player_backups">Резервные копии</string>
     <string name="iptv_player_watching">Смотрю</string>
     <string name="iptv_player_stops_playback_after">Останавливает воспроизведение через</string>
-    <string name="iptv_player_tv_guide">\"Телегид\"</string>
+    <string name="iptv_player_tv_guide">"Телегид"</string>
     <string name="iptv_player_no_channels_here_yet">Каналов здесь пока нет</string>
     <string name="iptv_player_watching_caps">СМОТРИТЕ</string>
     <string name="iptv_player_clear">Очистить</string>
@@ -35,4 +35,11 @@
     <string name="iptv_player_a11y_bell">Включить колокольчик</string>
     <string name="iptv_player_a11y_bell_on">Колокольчик включён</string>
     <string name="iptv_player_a11y_back">"Назад"</string>
+    <string name="iptv_player_notice_torrent_only">"Это есть только в виде P2P-торрента, а каналы из списков пока не умеют их воспроизводить"</string>
+    <string name="iptv_player_a11y_back_30">"Назад на 30 секунд"</string>
+    <string name="iptv_player_a11y_forward_30">"Вперёд на 30 секунд"</string>
+    <string name="iptv_player_a11y_pin">"Закрепить"</string>
+    <string name="iptv_player_a11y_settings">"Настройки плеера"</string>
+    <string name="iptv_player_rec">"● REC"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

@@ -116,8 +116,6 @@ to change a line, change the KDoc.
 - `LauncherSetupState.kt`
   - `LauncherSetupState`
   - `rememberLauncherSetupState()`: Shared by Apps and Settings so canceled/suppressed role dialogs never become silent dead ends.
-- `LauncherSidebarProfile.kt`
-  - `LauncherPillProfileAvatar()`: The floating pill shows this profile (its picture, or colour and initial) in place of the page's icon.
 - `LayoutPreviewAnimation.kt`
   - `ClassicLayoutPreview()`: Preview of the classic horizontal row layout: 3 rows, the middle one scrolling when animated.
   - `GridLayoutPreview()`: Preview of the grid layout: a 5-column grid scrolling upward when animated.
@@ -161,9 +159,10 @@ to change a line, change the KDoc.
   - `NuvioTabSurface()`: [NuvioTab] with its inside left to the caller: an icon-only filter, a logo, a count.
   - `NuvioTabLook()`: A [NuvioTab] that is only drawn, for a strip whose focus is moved by its page (the Sports game panel): the same colours, shape, size and lift as the TV butto...
   - `NUVIO_TAB_LIFT_ROOM`: Room a strip of tabs leaves at its ends so a focused tab (10% bigger) isn't cut off by a scrolling row: put it in the row's content padding, not outside the...
-  - `NUVIO_TAB_ROUND`: An icon-only tab ([NuvioTabSurface] at this size, no padding): round, the TV button's own height.
+  - `NUVIO_TAB_ROUND`: How tall a page's main tabs and round buttons are, on every page (the redesigned ones' `MuiTopBarHeight` comes from it): the TV button's own height.
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's.
-  - `NuvioSubTab()`: A second-row tab, under a strip of [NuvioTab]s (Calendar's All / Shows / Movies…, Sports' days): the name, with an accent line under the one you're on; the r...
+  - `NuvioSubTab()`: A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's Songs / Videos): [NuvioTab]'s look and fo...
+  - `NUVIO_SUB_TAB_HEIGHT`: How tall a second-row tab is, on every page.
   - `NuvioTabDefaults`
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
@@ -286,6 +285,17 @@ to change a line, change the KDoc.
 
 ## ui/util
 
+- `AccessibilitySemantics.kt`
+  - `spokenHeading()`: Marks a page or section title as a heading, so TalkBack can jump from one to the next.
+  - `spokenButton()`: A drawn button that only answers a finger (`mobileTap`): what TalkBack calls it, in place of what is drawn in it.
+  - `quietTap()`: A dialog's dim background, or the panel on it, taking a finger's tap.
+  - `spokenChosen()`: The chosen one of a list, for a row or card that shows it only with a colour or a tick.
+  - `spokenActions()`: Offers what otherwise takes a press and hold, a drag or a key as named actions in TalkBack's menu.
+  - `spokenMore()`: What a press and hold does, as TalkBack's "More actions".
+  - `spokenMoving()`: A row picked up to be moved: said as moving, with Move Up and Move Down in TalkBack's menu ([onMove] gets -1 or 1).
+  - `spokenSlider()`: A slider or fader for TalkBack: its value in words, and moving it one [step] at a time.
+  - `spokenSliderTarget()`: Where a slider goes when TalkBack asks for [target]: at least one whole [step] away, or a small nudge would round back.
+  - `rememberSpokenPosition()`: A playing position for a seek bar to speak: it holds still while the video plays, so TalkBack doesn't read the time out every second, and moves at once on a...
 - `AirDateUtils.kt`
   - `parseEpisodeReleaseDate()`
   - `formatEpisodeAirDateLabel()`
@@ -458,7 +468,6 @@ to change a line, change the KDoc.
   - `DMSansFamily`
   - `InterFamily`
   - `OpenSansFamily`
-  - `MuiStrongFamily`: The ONE place that draws a real bold.
   - `getFontFamily()`
   - `NuvioTextStyleTokens`
   - `buildNuvioTypography()`
@@ -530,9 +539,16 @@ to change a line, change the KDoc.
 - `JobSchedulerExt.kt`
   - `hasPendingJob()`
   - `scheduleSafely()`
+- `KnownText.kt`
+  - `KnownText`: English messages that are written where there is no Context, or are saved and matched by their words (a recording's problem), shown in the app's language.
+  - `knownText()`: [message] in the app's language (see [KnownText]).
 - `LanguagePacks.kt`
   - `LanguagePacks`: The app's translations.
   - `localizedContext()`: A context set to [configuration], with its language's translations.
+- `PlainMessage.kt`
+  - `plainMessage()`: A request's [message] in words a person can use; never blank, exception text or a bare status.
+  - `plainStateMessage()`: [message] for the shared error page: what it can explain stays, exception text goes (blank: it says something went wrong).
+  - `explainedReason()`: [text] when the error page explains it; exception text without its details ("Failed to connect to /10.0.0.2:443").
 - `ReleaseInfoUtils.kt`
   - `isUnreleased()`
   - `filterReleasedItems()`

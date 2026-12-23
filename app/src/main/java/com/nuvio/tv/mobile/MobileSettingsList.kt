@@ -22,6 +22,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -35,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /** One row of the mobile Settings list. [startsGroup] puts a gap above it, so the rows read as grouped cards. */
 class MobileSettingsEntry(
@@ -56,7 +58,7 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
         contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 24.dp, bottom = 24.dp),
     ) {
         item {
-            Text("Settings", color = NuvioTheme.colors.TextPrimary, fontSize = 38.sp, fontWeight = FontWeight.Bold)
+            Text(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.nav_settings), color = NuvioTheme.colors.TextPrimary, fontSize = 38.sp, fontWeight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         }
         itemsIndexed(entries) { index, entry ->
             val first = index == 0 || entry.startsGroup
@@ -86,28 +88,40 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
                 Text(entry.title, color = NuvioTheme.colors.TextPrimary, fontSize = 18.sp, modifier = Modifier.padding(start = 16.dp))
             }
         }
+        item {
+            var open by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
+            Spacer(Modifier.height(16.dp))
+            MobileSettingsSingleRow(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.cameras_title), Icons.Default.Videocam) { open = true }
+            if (open) MobileCamerasDialog { open = false }
+        }
         MobileMode.switchProfile?.let { switch ->
             item {
                 Spacer(Modifier.height(16.dp))
-                Row(
-                    Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(20.dp))
-                        .background(NuvioTheme.colors.BackgroundCard)
-                        .clickable(role = Role.Button, onClick = switch)
-                        .padding(horizontal = 16.dp, vertical = 14.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Box(
-                        Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(NuvioTheme.colors.Secondary.copy(alpha = 0.16f)),
-                        contentAlignment = Alignment.Center,
-                    ) {
-                        Icon(Icons.Default.Person, contentDescription = null, tint = NuvioTheme.colors.Secondary, modifier = Modifier.size(24.dp))
-                    }
-                    Text("Switch profile", color = NuvioTheme.colors.TextPrimary, fontSize = 18.sp, modifier = Modifier.padding(start = 16.dp))
-                }
+                MobileSettingsSingleRow(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mobile_switch_profile), Icons.Default.Person, switch)
             }
         }
+    }
+}
+
+/** A row on a card of its own, under the sections. */
+@Composable
+private fun MobileSettingsSingleRow(title: String, icon: ImageVector, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(20.dp))
+            .background(NuvioTheme.colors.BackgroundCard)
+            .clickable(role = Role.Button, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier.size(44.dp).clip(RoundedCornerShape(12.dp)).background(NuvioTheme.colors.Secondary.copy(alpha = 0.16f)),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(icon, contentDescription = null, tint = NuvioTheme.colors.Secondary, modifier = Modifier.size(24.dp))
+        }
+        Text(title, color = NuvioTheme.colors.TextPrimary, fontSize = 18.sp, modifier = Modifier.padding(start = 16.dp))
     }
 }
 
@@ -168,8 +182,8 @@ fun MobileSettingsHeader(title: String, onBack: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.size(48.dp).clip(RoundedCornerShape(24.dp)).clickable(role = Role.Button, onClick = onBack), contentAlignment = Alignment.Center) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = NuvioTheme.colors.TextPrimary)
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = NuvioTheme.colors.TextPrimary)
         }
-        Text(title, color = NuvioTheme.colors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.padding(start = 8.dp))
+        Text(title, color = NuvioTheme.colors.TextPrimary, fontSize = 24.sp, fontWeight = FontWeight.Bold, modifier = Modifier.spokenHeading().padding(start = 8.dp))
     }
 }

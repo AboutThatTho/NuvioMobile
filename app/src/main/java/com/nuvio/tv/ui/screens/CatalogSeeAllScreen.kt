@@ -66,6 +66,7 @@ import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.legacyKey
 import com.nuvio.tv.domain.model.stableItemKeys
 import com.nuvio.tv.domain.model.stableKey
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlin.math.roundToInt
 
@@ -217,7 +218,8 @@ fun CatalogSeeAllScreen(
             Text(
                 text = catalogRow?.catalogName ?: stringResource(R.string.catalog_see_all_title_fallback),
                 style = MaterialTheme.typography.headlineLarge,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
         }
 
@@ -235,7 +237,19 @@ fun CatalogSeeAllScreen(
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
         val hasItems = catalogRow?.items?.isNotEmpty() == true
-        val isCatalogLoading = if (catalogRow == null) serverFailed?.value != true else catalogRow.isLoading
+        // A row that never arrives (its request failed) is given up on, with Retry, rather than loading forever.
+        var waitRound by remember(catalogKey) { mutableStateOf(0) }
+        val gaveUp by androidx.compose.runtime.produceState(false, catalogKey, catalogRow == null, waitRound) {
+            value = false
+            if (catalogRow != null || serverCatalog != null) return@produceState
+            repeat(10) {
+                kotlinx.coroutines.delay(2_000)
+                if (!isSearchMode) viewModel.requestLazyCatalogLoad(catalogKey)
+            }
+            value = true
+        }
+        val couldNotLoad = catalogRow == null && (gaveUp || serverFailed?.value == true)
+        val isCatalogLoading = if (catalogRow == null) !couldNotLoad else catalogRow.isLoading
 
         if (hasItems) {
             val seeAllItemKeys = remember(catalogRow?.items) {
@@ -363,6 +377,15 @@ fun CatalogSeeAllScreen(
             ) {
                 LoadingIndicator()
             }
+        } else if (couldNotLoad) {
+            com.nuvio.tv.ui.components.ErrorState(message = "", focusRetry = true, onRetry = {
+                when {
+                    serverCatalog != null -> serverCatalog.load()
+                    searchViewModel != null -> searchViewModel.onEvent(SearchEvent.Retry)
+                    else -> viewModel.onEvent(HomeEvent.OnRetry)
+                }
+                waitRound++
+            })
         } else {
             EmptyScreenState(
                 title = stringResource(R.string.catalog_see_all_empty_title),

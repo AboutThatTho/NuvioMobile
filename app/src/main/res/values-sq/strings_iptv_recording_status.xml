@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">Regjistrimet</string>
     <string name="iptv_rec_notif_channel_desc">Shfaqet ndërsa Live TV po regjistron</string>
     <string name="iptv_rec_notif_recording">Po regjistron Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">konvertimi dështoi</string>
 </resources>

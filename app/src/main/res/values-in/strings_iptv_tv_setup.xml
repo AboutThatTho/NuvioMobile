@@ -68,4 +68,6 @@
     <plurals name="tv_setup_applied">
         <item quantity="other">"%d diubah"</item>
     </plurals>
+    <string name="best_match_title">"Paling Cocok"</string>
+    <string name="best_match_sub">"Mencari sumber begitu halaman judul terbuka dan memilih yang terbaik untuk TV ini, sehingga siap saat Anda menekan Putar. Pilihannya tampil di bawah judul dan sebagai Putar Terbaik di atas daftar sumber. Matikan jika ada addon yang menambah atau mengambil konten saat dicari."</string>
 </resources>

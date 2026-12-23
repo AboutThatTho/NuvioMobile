@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Hozzáadás a kedvenc csoportokhoz\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Eltávolítás a kedvenc csoportokból\"</string>
+    <string name="iptv_guide_add_favorite_group">"Hozzáadás a kedvenc csoportokhoz"</string>
+    <string name="iptv_guide_remove_favorite_group">"Eltávolítás a kedvenc csoportokból"</string>
     <string name="iptv_guide_sort_a_z">"Rendezés név szerint (A–Z)"</string>
     <string name="iptv_guide_no_description">Nincs elérhető leírás.</string>
     <string name="iptv_guide_no_playlists_yet">Még nincsenek lejátszási listák</string>
@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">Új csoport</string>
     <string name="iptv_guide_group_name">Csoport neve</string>
     <string name="iptv_guide_rename_group">Csoport átnevezése</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Nincs információ</string>
     <string name="iptv_guide_search">Keresés</string>
     <string name="iptv_guide_assign_epg">EPG hozzárendelése</string>
@@ -76,7 +76,7 @@
     <string name="iptv_guide_unassigned_channels">Hozzá nem rendelt csatornák</string>
     <string name="iptv_guide_unassigned_no_guide">Nincs hozzárendelve: nincs műsorújság (az Automatikus visszaállítja)</string>
     <string name="iptv_guide_assign_search">Keresés</string>
-    <string name="iptv_guide_assign_all_channels">\"Összes csatorna\"</string>
+    <string name="iptv_guide_assign_all_channels">"Összes csatorna"</string>
     <string name="iptv_guide_assign_unassigned">Nincs hozzárendelve</string>
     <string name="iptv_guide_assign_full_scan">Teljes vizsgálat</string>
     <string name="iptv_channel_edit_rename_channel">Csatorna átnevezése</string>
@@ -130,6 +130,8 @@
     <string name="iptv_guide_notice_recent_cleared">Nemrég nézett törölve</string>
     <string name="iptv_guide_notice_no_channels_in">Nincsenek csatornák itt: %1$s</string>
     <string name="iptv_guide_shows_matching">„%1$s” egyező műsorok</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Hol keressen a Logó módosítása. Kapcsold ki, amit nem szeretnél a listában."</string>
+    <string name="iptv_guide_no_program_guide">Nincs elérhető műsorújság</string>
     <string name="iptv_guide_add_to_group_title">„%1$s” hozzáadása ide…</string>
     <string name="iptv_guide_added_to_favorites">%1$d hozzáadva a Kedvencekhez</string>
     <string name="iptv_guide_all_guides">Minden műsorújság</string>
@@ -324,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Le: további olvasás</string>
     <string name="iptv_guide_read_back_up">▲  Fel: vissza</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Fel / Le: olvasás</string>
-    <string name="iptv_guide_no_program_guide">Nincs elérhető műsorújság</string>
     <string name="iptv_guide_recording_still_starting">A felvétel még indul — próbáld újra néhány másodperc múlva</string>
 </resources>

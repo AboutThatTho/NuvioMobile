@@ -189,4 +189,9 @@
     <string name="scout_country_setting">Prikaži moju zemlju u „Otkrijte”</string>
     <string name="scout_country_setting_sub">Top 10 za striming, šta je u bioskopima i šta nastaje u zemlji podešenoj na vašem Android TV-u</string>
     <string name="licenses_attributions_justwatch_body">Podaci o dostupnosti strimovanja: JustWatch.</string>
+    <string name="scout_country_change">Promeni zemlju</string>
+    <string name="scout_country_choose">Odaberi zemlju</string>
+    <string name="scout_country_this_tv">Ovaj TV</string>
+    <string name="scout_country_empty">Trenutačno nema ničega za %1$s</string>
+    <string name="scout_country_empty_sub">Pokušaj kasnije ili promeni zemlju.</string>
 </resources>

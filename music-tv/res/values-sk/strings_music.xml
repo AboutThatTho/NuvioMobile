@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="music_sidebar_webdav">WebDAV</string>
+    <string name="music_sidebar_settings">Nastavenia</string>
+    <string name="music_settings_applied">Použité v hudobnom prehrávači.</string>
+</resources>

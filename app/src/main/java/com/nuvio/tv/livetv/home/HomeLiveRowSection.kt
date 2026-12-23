@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.home
 
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -43,12 +45,12 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
@@ -64,8 +66,10 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.minutesLeftLabel
+import com.nuvio.tv.livetv.ui.spokenPlaying
 import com.nuvio.tv.ui.screens.home.centredUnderHero
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * How a home layout draws its rows, so a Live TV or Sports row lines up with the rows around it:
@@ -175,9 +179,9 @@ private fun RowTitle(title: String, style: HomeLiveRowStyle) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (style.titleStyle != null) {
-            androidx.tv.material3.Text(text = title, style = style.titleStyle, color = NuvioTheme.colors.TextPrimary)
+            androidx.tv.material3.Text(text = title, style = style.titleStyle, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
         } else {
-            LiveText(title, size = 18.sp, weight = FontWeight.SemiBold)
+            LiveText(title, size = LiveType.Title, weight = FontWeight.SemiBold, modifier = Modifier.spokenHeading())
         }
     }
 }
@@ -268,7 +272,7 @@ private fun Modifier.homeCardFrame(focused: Boolean, corner: Dp, background: Col
         .background(background)
         .then(
             if (focused) Modifier.border(2.dp, NuvioTheme.focusRing.brush(), shape)
-            else Modifier.border(1.dp, Color.White.copy(alpha = 0.16f), shape)
+            else Modifier.border(1.dp, LiveLook.Tint.copy(alpha = 0.16f), shape)
         )
 }
 
@@ -313,7 +317,9 @@ private fun ChannelCard(
             .height(height)
             .onFocusChanged { focused = it.isFocused }
             .homeCardFrame(focused, corner, bg)
+            .spokenPlaying(playing)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -323,7 +329,7 @@ private fun ChannelCard(
         if (drawn != null) {
             AsyncImage(
                 model = drawn,
-                contentDescription = p?.title ?: entry.channel.name,
+                contentDescription = listOfNotNull(entry.channel.name, p?.title, line).joinToString(", "),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
@@ -340,7 +346,7 @@ private fun ChannelCard(
                 modifier = Modifier
                     .fillMaxWidth()
                     .weight(if (landscape) 0.58f else 0.5f)
-                    .background(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.10f), Color.White.copy(alpha = 0.02f)))),
+                    .background(Brush.radialGradient(listOf(LiveLook.Tint.copy(alpha = 0.10f), LiveLook.Tint.copy(alpha = 0.02f)))),
                 contentAlignment = Alignment.Center
             ) {
                 RowLogo(
@@ -352,7 +358,7 @@ private fun ChannelCard(
                     LiveText(
                         entry.channel.number.toString(),
                         modifier = Modifier.align(Alignment.TopStart).padding(start = 8.dp, top = 6.dp),
-                        color = NuvioTheme.colors.TextSecondary, size = 11.sp, weight = FontWeight.SemiBold
+                        color = NuvioTheme.colors.TextSecondary, size = LiveType.Small, weight = FontWeight.SemiBold
                     )
                 }
                 if (playing) {
@@ -372,7 +378,7 @@ private fun ChannelCard(
             ) {
                 LiveText(
                     p?.title ?: entry.channel.name,
-                    color = NuvioTheme.colors.TextPrimary, size = 13.sp, weight = FontWeight.SemiBold,
+                    color = NuvioTheme.colors.TextPrimary, size = LiveType.Body, weight = FontWeight.SemiBold,
                     maxLines = if (landscape) 1 else 2, marquee = focused && landscape
                 )
                 val sub = when {
@@ -382,13 +388,13 @@ private fun ChannelCard(
                     p != null -> minutesLeftLabel(androidx.compose.ui.platform.LocalContext.current, p.stopMs, now)
                     else -> entry.channel.name
                 }
-                LiveText(sub, color = NuvioTheme.colors.TextSecondary, size = 11.sp, marquee = focused)
+                LiveText(sub, color = NuvioTheme.colors.TextSecondary, size = LiveType.Small, marquee = focused)
             }
         }
         if (p != null) {
             Box(
                 Modifier.align(Alignment.BottomStart).fillMaxWidth().height(3.dp)
-                    .background(Color.White.copy(alpha = 0.14f))
+                    .background(LiveLook.Tint.copy(alpha = 0.14f))
             ) {
                 Box(Modifier.fillMaxWidth(p.progress(now)).height(3.dp).background(NuvioTheme.colors.Secondary))
             }
@@ -412,7 +418,7 @@ private fun RowLogo(url: String?, name: String, modifier: Modifier) {
             )
         } else {
             LiveText(
-                name, color = NuvioTheme.colors.TextPrimary, size = 15.sp, weight = FontWeight.Bold,
+                name, color = NuvioTheme.colors.TextPrimary, size = LiveType.Title, weight = FontWeight.Bold,
                 maxLines = 2, align = TextAlign.Center
             )
         }
@@ -574,7 +580,9 @@ private fun DrawnGameCard(
             .height(height)
             .onFocusChanged { focused = it.isFocused }
             .homeCardFrame(focused, corner, bg)
+            .spokenPlaying(playing)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -592,14 +600,14 @@ private fun DrawnGameCard(
             }
             AsyncImage(
                 model = request,
-                contentDescription = ev.title,
+                contentDescription = listOfNotNull(ev.title, status, channel?.name).joinToString(", "),
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
         } else {
             // A moment before the first picture is ready: the game's name.
             LiveText(
-                ev.title, color = NuvioTheme.colors.TextPrimary, size = 13.sp, weight = FontWeight.SemiBold,
+                ev.title, color = NuvioTheme.colors.TextPrimary, size = LiveType.Body, weight = FontWeight.SemiBold,
                 maxLines = 3, align = TextAlign.Center,
                 modifier = Modifier.align(Alignment.Center).padding(12.dp)
             )

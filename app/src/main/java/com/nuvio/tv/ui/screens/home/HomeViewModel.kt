@@ -291,6 +291,8 @@ class HomeViewModel @Inject constructor(
     internal var activeCatalogLoadSignature: String? = null
     internal var catalogLoadGeneration: Long = 0L
     internal var catalogsLoadInProgress: Boolean = false
+    /** Why no catalog could be loaded, while Home has nothing from any of them. */
+    val catalogsFailure = MutableStateFlow<String?>(null)
     internal data class TruncatedRowCacheEntry(
         val sourceRow: CatalogRow,
         val truncatedRow: CatalogRow

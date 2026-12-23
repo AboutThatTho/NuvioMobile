@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # APK size guard (see "APK size" in LAUNCHER_RULES.md). Usage: scripts/check-apk-size.sh <apk>...
 # Fails if something we deliberately leave out is back in an APK, if translations are back in resources.arsc
-# (app/language-packs.gradle), or if the all-in-one APK grows past MAX_MB; warns when it passes WARN_MB.
+# (app/language-packs.gradle), if the Dolby Vision converter is missing, or if the all-in-one APK grows past MAX_MB;
+# warns when it passes WARN_MB.
 set -euo pipefail
 WARN_MB=${WARN_MB:-140}
 MAX_MB=${MAX_MB:-150}
 MAX_ARSC_MB=${MAX_ARSC_MB:-6}
+MIN_DOVI_BYTES=${MIN_DOVI_BYTES:-200000}
 status=0
 for apk in "$@"; do
   libs=$(unzip -Z1 "$apk" | grep '^lib/' || true)
@@ -19,6 +21,15 @@ for apk in "$@"; do
     echo "$bad"
     status=1
   fi
+  # The Dolby Vision Profile 7 to 8.1 converter. Releases up to 1.2.6-beta.1 went out without it because the build
+  # skips it when the DOVI_* settings are missing. A build that isn't linked to the real libdovi is only a small stub.
+  for abi in $(sed -n 's|^lib/\([^/]*\)/.*|\1|p' <<<"$libs" | sort -u); do
+    size=$(unzip -l "$apk" "lib/$abi/libdovi_bridge.so" 2>/dev/null | awk '$NF ~ /libdovi_bridge\.so$/ {print $1}' || true)
+    if [ "${size:-0}" -lt "$MIN_DOVI_BYTES" ]; then
+      echo "::error::$(basename "$apk") has no working Dolby Vision converter for $abi (libdovi_bridge.so: ${size:-missing}). Check the DOVI_* settings in the workflow."
+      status=1
+    fi
+  done
   if unzip -Z1 "$apk" 'org/bouncycastle/pqc/crypto/picnic/*' >/dev/null 2>&1; then
     echo "::error::$(basename "$apk") contains BouncyCastle's Picnic tables (app/launcher.gradle excludes them)."
     status=1

@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">"录像"</string>
     <string name="iptv_rec_notif_channel_desc">在 Live TV 录制时显示</string>
     <string name="iptv_rec_notif_recording">正在录制 Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">转换失败</string>
 </resources>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_calendar_ok_show_it_on_the_calendar_again">OK: ক্যালেন্ডারে আবার দেখান</string>
-    <string name="iptv_calendar_calendar">\"ক্যালেন্ডার\"</string>
+    <string name="iptv_calendar_calendar">"ক্যালেন্ডার"</string>
     <string name="iptv_calendar_vs">বনাম</string>
     <string name="iptv_calendar_final">ফাইনাল</string>
     <string name="iptv_calendar_live">● লাইভ</string>
@@ -126,12 +126,12 @@
     <string name="iptv_calendar_ui_looking_up_progress">আপনার শো খোঁজা হচ্ছে… %2$d-এর মধ্যে %1$d</string>
     <string name="iptv_calendar_ui_following_empty">আপনি যেসব শো দেখছেন বা লাইব্রেরিতে রেখেছেন (আর আপনার Trakt, Simkl বা MDBList তালিকা) সেগুলো আপনার জন্য ফলো করা হয়। একটি যোগ করতে শোর পাতায়, Live TV-তে বা সার্চে (OK চেপে ধরে) বেল বাজান।</string>
     <string name="iptv_calendar_ui_nothing_on_day">এই দিনে কিছু নেই</string>
-    <string name="iptv_calendar_ui_day_count">\"%1$s · %2$s\"</string>
+    <string name="iptv_calendar_ui_day_count">"%1$s · %2$s"</string>
     <string name="iptv_calendar_ui_week_back">‹ সপ্তাহ</string>
     <string name="iptv_calendar_ui_week_forward">সপ্তাহ ›</string>
     <string name="iptv_calendar_ui_following">ফলো করা</string>
     <string name="iptv_calendar_ui_hidden_shows">লুকানো শো</string>
-    <string name="iptv_calendar_ui_calendar">\"ক্যালেন্ডার\"</string>
+    <string name="iptv_calendar_ui_calendar">"ক্যালেন্ডার"</string>
     <string name="iptv_calendar_ui_left_off_your_calendar">আপনার ক্যালেন্ডার থেকে বাদ দেওয়া</string>
     <string name="iptv_calendar_ui_looking_up_your_shows">আপনার শো খোঁজা হচ্ছে…</string>
     <string name="iptv_calendar_ui_times_in_your_time_zone">সময় আপনার টাইম জোন অনুযায়ী</string>
@@ -177,4 +177,40 @@
     <string name="iptv_calendar_ui_at_home">বাড়িতে</string>
     <string name="iptv_calendar_ui_all_day">সারাদিন</string>
     <string name="iptv_calendar_ui_week">সপ্তাহ</string>
+    <string name="iptv_calendar_channel_gone">আপনার প্লেলিস্টে আর নেই এমন একটি চ্যানেল</string>
+    <string name="iptv_calendar_next_episode_finale">পরের পর্ব (ফিনালে)</string>
+    <string name="iptv_calendar_next_episode">পরের পর্ব</string>
+    <string name="iptv_calendar_ok_forget">OK: ভুলে যান</string>
+    <string name="iptv_calendar_tag_new">"নতুন"</string>
+    <string name="iptv_calendar_why_watching">"দেখছেন"</string>
+    <string name="iptv_calendar_score_final">চূড়ান্ত</string>
+    <string name="iptv_calendar_score_live">লাইভ</string>
+    <string name="iptv_calendar_day_of">%2$d দিনের মধ্যে %1$dতম দিন</string>
+    <string name="iptv_calendar_status_ended">শেষ</string>
+    <string name="iptv_calendar_status_waiting">আরেকটি সিজনের খবরের অপেক্ষায়</string>
+    <string name="iptv_calendar_status_running">এখনও কোনো নতুন পর্বের ঘোষণা হয়নি</string>
+    <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
+    <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"গাইডে আপনার এমন কোনো চ্যানেল পাওয়া যায়নি যা এটি দেখাচ্ছে। নিচে চ্যানেলটি খুঁজুন: এখন থেকে এই শোয়ের জন্য সেটিই ব্যবহার হবে।"</string>
+    <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"যে চ্যানেল পাওয়া যায়নি তার জন্য: এখন থেকে এই শোয়ের জন্য সেটিই ব্যবহার হবে"</string>
+    <string name="iptv_calendar_type_part_of_the_channel_s_name">"চ্যানেলের নামের কিছু অংশ লিখুন"</string>
+    <string name="iptv_calendar_use_the_guide_s_channels_again">"আবার গাইডের চ্যানেল ব্যবহার করুন"</string>
+    <string name="iptv_calendar_badge_reminder">"রিমাইন্ডার"</string>
+    <string name="iptv_calendar_saved_network">"%1$s (নেটওয়ার্ক)"</string>
+    <string name="iptv_calendar_tag_series_premiere">"সিরিজ প্রিমিয়ার"</string>
+    <string name="iptv_calendar_tag_season_premiere">"সিজন প্রিমিয়ার"</string>
+    <string name="iptv_calendar_tag_season_finale">"সিজন ফিনালে"</string>
+    <string name="iptv_calendar_tag_series_finale">"সিরিজ ফিনালে"</string>
+    <string name="iptv_calendar_tag_on_tv">"টিভিতে"</string>
+    <string name="iptv_calendar_why_library">"লাইব্রেরি"</string>
+    <string name="iptv_calendar_why_lists">"আপনার তালিকা"</string>
+    <string name="iptv_calendar_home_out_now">"এখন পাওয়া যাচ্ছে"</string>
+    <string name="iptv_calendar_nothing_airing">"কিছু সম্প্রচার নেই"</string>
+    <string name="iptv_calendar_badge_rec">"REC"</string>
+    <string name="iptv_calendar_day_yesterday">"গতকাল"</string>
+    <string name="iptv_calendar_ui_agenda">"সূচি"</string>
+    <string name="iptv_calendar_ui_month">"মাস"</string>
+    <plurals name="iptv_calendar_ui_on_your_calendar">
+        <item quantity="one">"আপনার ক্যালেন্ডারে %dটি"</item>
+        <item quantity="other">"আপনার ক্যালেন্ডারে %dটি"</item>
+    </plurals>
 </resources>

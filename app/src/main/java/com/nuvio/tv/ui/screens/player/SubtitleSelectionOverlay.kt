@@ -38,6 +38,7 @@ import com.nuvio.tv.domain.model.Subtitle
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncPreferences
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncStatusIndicator
+import com.nuvio.tv.ui.util.spokenHeading
 
 internal const val SubtitleOffLanguageKey = "__off__"
 internal const val SubtitleUnknownLanguageKey = "__unknown__"
@@ -450,7 +451,7 @@ internal fun SubtitleSelectionOverlay(
                 text = stringResource(R.string.subtitle_dialog_title),
                 style = MaterialTheme.typography.headlineMedium,
                 color = Color.White,
-                modifier = Modifier.padding(bottom = NuvioTheme.spacing.md)
+                modifier = Modifier.spokenHeading().padding(bottom = NuvioTheme.spacing.md)
             )
             header?.invoke()
 

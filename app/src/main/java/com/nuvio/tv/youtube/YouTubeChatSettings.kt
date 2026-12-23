@@ -108,9 +108,9 @@ fun YouTubeChatSettingsPanel(
         title = stringResource(R.string.onetube_live_chat),
         subtitle = stringResource(R.string.onetube_changes_now),
         containerBrush = androidx.compose.ui.graphics.SolidColor(
-            androidx.compose.ui.graphics.Color.Black.copy(alpha = 0.70f)
+            OneTubeColors.Shade.copy(alpha = 0.70f)
         ),
-        containerBorderColor = androidx.compose.ui.graphics.Color.White.copy(alpha = 0.16f)
+        containerBorderColor = OneTubeColors.OnImage.copy(alpha = 0.16f)
     ) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             CycleRow(stringResource(R.string.onetube_position), chatPositionLabel(appearance.position)) {

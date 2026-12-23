@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -34,7 +35,6 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.LiveChannel
@@ -45,7 +45,10 @@ import com.nuvio.tv.livetv.ui.LiveTextField
 import com.nuvio.tv.livetv.ui.MenuItem
 import com.nuvio.tv.livetv.ui.TextInputDialog
 import com.nuvio.tv.livetv.ui.focusedTextColor
+import com.nuvio.tv.livetv.ui.spokenStep
+import com.nuvio.tv.mobile.mobileStepTap
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -164,8 +167,8 @@ internal fun ManualRecordingDialog(
     }
 
     LiveDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText(stringResource(R.string.iptv_manual_rec_schedule_a_recording), size = 20.sp, weight = FontWeight.Bold)
-        if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_manual_rec_change_the_highlighted_setting), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+        LiveText(stringResource(R.string.iptv_manual_rec_schedule_a_recording), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
+        if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_manual_rec_change_the_highlighted_setting), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             ValueRow(
@@ -204,11 +207,11 @@ internal fun ManualRecordingDialog(
         LiveText(
             stringResource(R.string.iptv_mr_ends_at, timeFmt.format(Date(startMs() + lengthMin * 60_000L))) +
                 if (repeat != 0) " " + stringResource(R.string.iptv_mr_repeat_note) else "",
-            color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 3
+            color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 3
         )
         problem?.let {
             Spacer(Modifier.height(4.dp))
-            LiveText(it, color = NuvioTheme.colors.Error, size = 13.sp, maxLines = 2)
+            LiveText(it, color = NuvioTheme.colors.Error, size = LiveType.Body, maxLines = 2)
         }
         Spacer(Modifier.height(12.dp))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -319,12 +322,12 @@ private fun KeywordRecordingDialog(
     }
 
     LiveDialog(onDismiss = { if (!saving) onDismiss() }) {
-        LiveText(stringResource(R.string.iptv_keyword_recording_dialog_title), size = 20.sp, weight = FontWeight.Bold)
-        LiveText(channelName, size = 15.sp, color = NuvioTheme.colors.TextSecondary)
+        LiveText(stringResource(R.string.iptv_keyword_recording_dialog_title), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
+        LiveText(channelName, size = LiveType.Title, color = NuvioTheme.colors.TextSecondary)
         Spacer(Modifier.height(8.dp))
         LiveText(
             stringResource(R.string.iptv_keyword_recording_dialog_description),
-            size = 13.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 3
+            size = LiveType.Body, color = NuvioTheme.colors.TextSecondary, maxLines = 3
         )
         Spacer(Modifier.height(12.dp))
         // Down leaves the text editor instead of moving the cursor.
@@ -344,7 +347,7 @@ private fun KeywordRecordingDialog(
         }
         problem?.let {
             Spacer(Modifier.height(8.dp))
-            LiveText(stringResource(it), color = NuvioTheme.colors.Error, size = 14.sp, maxLines = 3)
+            LiveText(stringResource(it), color = NuvioTheme.colors.Error, size = LiveType.Body, maxLines = 3)
         }
         Spacer(Modifier.height(16.dp))
         Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -391,8 +394,8 @@ private fun RepeatDaysPicker(selected: Set<Int>, onToggle: (Int) -> Unit, onDone
     val first = remember { FocusRequester() }
     val names = remember { java.text.DateFormatSymbols.getInstance().weekdays }
     LiveDialog(onDismiss = onDone, width = 420.dp) {
-        LiveText(stringResource(R.string.iptv_manual_rec_repeat_on), size = 20.sp, weight = FontWeight.Bold)
-        LiveText(stringResource(R.string.iptv_manual_rec_ok_ticks_a_day), color = NuvioTheme.colors.TextSecondary, size = 13.sp)
+        LiveText(stringResource(R.string.iptv_manual_rec_repeat_on), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
+        if (com.nuvio.tv.mobile.keyHintsShown) LiveText(stringResource(R.string.iptv_manual_rec_ok_ticks_a_day), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             // Monday first, Sunday last.
@@ -443,6 +446,7 @@ private fun ValueRow(
     LiveFocusRow(
         modifier = modifier
             .fillMaxWidth()
+            .spokenStep(onChange)
             .onPreviewKeyEvent { e ->
                 if (onChange == null || e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
                 when (e.key) {
@@ -453,10 +457,13 @@ private fun ValueRow(
             },
         onClick = onClick
     ) { f ->
-        LiveText(label, color = focusedTextColor(f).copy(alpha = 0.75f), size = 15.sp, modifier = Modifier.width(120.dp))
+        val arrows = onChange != null && (f || com.nuvio.tv.mobile.rememberIsPhoneDevice())
+        LiveText(label, color = focusedTextColor(f).copy(alpha = 0.75f), size = LiveType.Title, modifier = Modifier.width(120.dp))
         LiveText(
-            (if (onChange != null && f) "◀  " else "") + value + (if (onChange != null && f) "  ▶" else ""),
-            color = focusedTextColor(f), size = 16.sp, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f)
+            (if (arrows) "◀  " else "") + value + (if (arrows) "  ▶" else ""),
+            color = focusedTextColor(f), size = LiveType.Title, weight = FontWeight.SemiBold,
+            modifier = Modifier.weight(1f, fill = onChange == null || !com.nuvio.tv.mobile.rememberIsPhoneDevice())
+                .then(if (onChange != null) Modifier.mobileStepTap(onChange) else Modifier)
         )
     }
 }
@@ -473,10 +480,10 @@ internal fun ManualRecordingChannelPicker(
 ) {
     val first = remember { FocusRequester() }
     LiveDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText(stringResource(R.string.iptv_manual_rec_new_recording), size = 20.sp, weight = FontWeight.Bold)
+        LiveText(stringResource(R.string.iptv_manual_rec_new_recording), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         LiveText(
             stringResource(R.string.iptv_manual_rec_your_favorites_and_recent_channels_for_any_other),
-            color = NuvioTheme.colors.TextSecondary, size = 13.sp, maxLines = 3
+            color = NuvioTheme.colors.TextSecondary, size = LiveType.Body, maxLines = 3
         )
         Spacer(Modifier.height(12.dp))
         if (channels.isEmpty()) {

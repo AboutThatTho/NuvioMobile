@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Adaugă la grupurile favorite\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Elimină din grupurile favorite\"</string>
+    <string name="iptv_guide_add_favorite_group">"Adaugă la grupurile favorite"</string>
+    <string name="iptv_guide_remove_favorite_group">"Elimină din grupurile favorite"</string>
     <string name="iptv_guide_sort_a_z">"Sortează după nume (A–Z)"</string>
     <string name="iptv_guide_no_description">Nicio descriere disponibilă.</string>
     <string name="iptv_guide_no_playlists_yet">Încă nu există playlisturi</string>
@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Grup nou</string>
     <string name="iptv_guide_group_name">Numele grupului</string>
     <string name="iptv_guide_rename_group">Redenumește grupul</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Nicio informație</string>
     <string name="iptv_guide_search">Căutare</string>
     <string name="iptv_guide_assign_epg">Atribuie EPG</string>
@@ -75,7 +75,7 @@
     <string name="iptv_guide_unassigned_channels">Canale neatribuite</string>
     <string name="iptv_guide_unassigned_no_guide">Neatribuit: niciun ghid (Automat îl pune înapoi)</string>
     <string name="iptv_guide_assign_search">Căutare</string>
-    <string name="iptv_guide_assign_all_channels">\"Toate canalele\"</string>
+    <string name="iptv_guide_assign_all_channels">"Toate canalele"</string>
     <string name="iptv_guide_assign_unassigned">Neatribuit</string>
     <string name="iptv_guide_assign_full_scan">Scanare completă</string>
     <string name="iptv_channel_edit_rename_channel">Redenumește canalul</string>
@@ -129,6 +129,9 @@
     <string name="iptv_guide_notice_recent_cleared">Vizionatele recent au fost șterse</string>
     <string name="iptv_guide_notice_no_channels_in">Niciun canal în %1$s</string>
     <string name="iptv_guide_shows_matching">Potriviri pentru „%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Unde caută Schimbă sigla. Oprește-le pe cele pe care nu le vrei în listă."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Ghid de programe indisponibil</string>
     <string name="iptv_guide_add_to_group_title">Adaugă „%1$s” în…</string>
     <string name="iptv_guide_added_to_favorites">S-au adăugat %1$d la Favorite</string>
     <string name="iptv_guide_all_guides">Toate ghidurile</string>
@@ -323,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Jos pentru a citi mai mult</string>
     <string name="iptv_guide_read_back_up">▲  Sus pentru a reveni</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Sus / Jos pentru a citi</string>
-    <string name="iptv_guide_no_program_guide">Niciun ghid de programe disponibil</string>
     <string name="iptv_guide_recording_still_starting">Înregistrarea încă pornește — încearcă din nou în câteva secunde</string>
 </resources>

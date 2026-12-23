@@ -2,6 +2,7 @@ package com.nuvio.tv.youtube
 
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.background
+import com.nuvio.tv.mobile.mobileHold
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -53,6 +54,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.zIndex
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -155,6 +157,7 @@ internal fun ItemCard(
     Column(
         modifier
             .zIndex(if (focused) 1f else 0f)
+            .mobileHold(onLongClick)
             .focusRequester(focusRequester)
             .focusProperties {
                 if (upFocusRequester != null) up = upFocusRequester
@@ -200,7 +203,7 @@ internal fun ItemCard(
                 }
                 true
             }
-            .clickable(interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) { opened = true; onClick() }
+            .clickable(role = Role.Button, interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() }, indication = null) { opened = true; onClick() }
             .padding(CARD_PADDING)
     ) {
         // Shorts keep the regular 16:9 card shape: the vertical thumbnail is letterboxed
@@ -213,7 +216,7 @@ internal fun ItemCard(
             (if (isChannel) Modifier.fillMaxHeight().aspectRatio(1f) else Modifier.fillMaxSize())
                 .graphicsLayer { scaleX = scale; scaleY = scale }
                 .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
-                .clip(shape).background(Color.Black)
+                .clip(shape).background(OneTubeColors.Shade)
         ) {
             AsyncImage(
                 model = item.thumbnail,
@@ -236,7 +239,7 @@ internal fun ItemCard(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(1.5.dp))
                         .height(3.dp)
-                        .background(Color.Black.copy(alpha = 0.3f))
+                        .background(OneTubeColors.Shade.copy(alpha = 0.3f))
                 ) {
                     Box(
                         Modifier.fillMaxWidth(watched / 100f).clip(RoundedCornerShape(1.5.dp)).height(3.dp)
@@ -245,7 +248,7 @@ internal fun ItemCard(
                 }
             }
             val badge = when {
-                item.isLive -> "LIVE"
+                item.isLive -> stringResource(R.string.onetube_live_badge)
                 isChannel -> null
                 item.kind == YtKind.PLAYLIST -> stringResource(R.string.onetube_playlist_tag)
                 else -> item.badge
@@ -253,12 +256,12 @@ internal fun ItemCard(
             if (!badge.isNullOrBlank()) {
                 Text(
                     badge,
-                    color = Color.White,
+                    color = OneTubeColors.OnImage,
                     style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(6.dp)
-                        .background(if (item.isLive) YtRed else Color(0xCC000000), RoundedCornerShape(4.dp))
+                        .background(if (item.isLive) YtRed else OneTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(4.dp))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }

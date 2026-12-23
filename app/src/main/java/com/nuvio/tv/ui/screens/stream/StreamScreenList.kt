@@ -4,6 +4,7 @@ package com.nuvio.tv.ui.screens.stream
 
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.snapshotFlow
+import com.nuvio.tv.core.util.plainMessage
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.foundation.border
@@ -56,6 +57,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.navigation.sourceSelectionRestoreTarget
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -84,7 +86,7 @@ internal fun ErrorState(
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
         Text(
-            text = message,
+            text = plainMessage(androidx.compose.ui.platform.LocalContext.current, message),
             style = MaterialTheme.typography.bodyLarge,
             color = NuvioTheme.extendedColors.textSecondary,
             textAlign = TextAlign.Center
@@ -400,7 +402,7 @@ private fun StreamProviderHeader(sourceName: String?) {
     sourceName?.let { sourceName ->
         Text(
             text = sourceName,
-            modifier = Modifier.padding(start = NuvioTheme.spacing.lg),
+            modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg),
             style = MaterialTheme.typography.labelSmall.copy(
                 textDirection = sourceName.contentTextDirection()
             ),

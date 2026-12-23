@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.channelsForPicker
 import com.nuvio.tv.livetv.sports.nowAndNext
 import com.nuvio.tv.livetv.sports.pickLeagueNetwork
@@ -108,9 +109,9 @@ internal fun MuiLeagueNetworks(
 
     // Found networks first; a network that isn't in your playlists keeps its row (OK picks one).
     val ordered = remember(tiles) { tiles.sortedBy { it.lead == null } }
-    Row(Modifier.fillMaxSize().padding(end = 40.dp, bottom = 24.dp)) {
+    val list: @Composable (Modifier) -> Unit = { room ->
         LazyColumn(
-            Modifier.width(if (videoOn) 560.dp else 760.dp).fillMaxHeight(),
+            room,
             verticalArrangement = Arrangement.spacedBy(8.dp),
             contentPadding = PaddingValues(top = 4.dp, bottom = 40.dp, start = 4.dp, end = 4.dp),
         ) {
@@ -121,6 +122,20 @@ internal fun MuiLeagueNetworks(
                     onClick = { play(t) })
             }
         }
+    }
+    // Upright on a phone: the window over the list while a network plays.
+    if (rememberIsMobileView()) {
+        Column(Modifier.fillMaxSize().padding(end = UPRIGHT_EDGE)) {
+            if (videoOn && playingTile != null) {
+                MuiSportsVideo(vm, Modifier.fillMaxWidth().aspectRatio(16f / 9f))
+                Spacer(Modifier.height(12.dp))
+            }
+            list(Modifier.fillMaxWidth().weight(1f))
+        }
+        return
+    }
+    Row(Modifier.fillMaxSize().padding(end = 40.dp, bottom = 24.dp)) {
+        list(Modifier.width(if (videoOn) 560.dp else 760.dp).fillMaxHeight())
         Spacer(Modifier.width(28.dp))
         val shown = playingTile ?: ordered.firstOrNull { it.network.id == focusedId }
         Column(Modifier.weight(1f).fillMaxHeight().padding(top = 4.dp)) {
@@ -138,8 +153,8 @@ internal fun MuiLeagueNetworks(
                     MuiText(listOfNotNull(times, next).joinToString(" · "), size = 15, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
                 }
                 Spacer(Modifier.height(14.dp))
-                Hint(if (videoOn && playingTile !== t) stringResource(R.string.msp_ok_play_here) else stringResource(R.string.msp_ok_full_screen))
-                Hint(stringResource(R.string.msp_hold_ok_networks))
+                if (com.nuvio.tv.mobile.keyHintsShown) Hint(if (videoOn && playingTile !== t) stringResource(R.string.msp_ok_play_here) else stringResource(R.string.msp_ok_full_screen))
+                Hint(stringResource(com.nuvio.tv.mobile.touchHint(R.string.msp_hold_ok_networks, R.string.sportsui_networks_hint_touch)))
             }
         }
     }
@@ -178,7 +193,7 @@ private fun NetworkRow(
 ) {
     val lead = t.lead
     val line = when {
-        lead == null -> stringResource(R.string.msp_not_in_playlists)
+        lead == null -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.msp_not_in_playlists, R.string.sportsui_not_found_yet))
         p?.first != null -> listOfNotNull(stringResource(R.string.msp_now, p.first!!.title), p.second?.let { stringResource(R.string.iptv_sports_next_game, it.title) }).joinToString(" · ")
         p?.second != null -> stringResource(R.string.msp_next_at, p.second!!.title, formatClock(p.second!!.startMs, use24h))
         else -> stringResource(R.string.msp_no_guide)

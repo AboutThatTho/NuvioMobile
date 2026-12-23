@@ -40,6 +40,7 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -167,7 +168,7 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
                 }
             }
             .focusable()
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null) {
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null) {
                 onChange(steps[(steps.indexOf(minutes) + 1) % steps.size])
             }
             .padding(horizontal = 14.dp, vertical = 10.dp),

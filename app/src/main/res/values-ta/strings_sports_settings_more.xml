@@ -34,9 +34,9 @@
     <string name="sportsui_sx_check_preview">முன்னோட்டத்துடன் தானாக</string>
     <string name="sportsui_sx_check_preview_short">முன்னோட்டத்துடன்</string>
     <string name="sportsui_sx_check_preview_desc">அந்த IPTV உள்நுழைவில் கூடுதல் இணைப்பு இருந்தால், நேரலை வீடியோ இயங்கும்போது சரிபார்க்கவும்.</string>
-    <string name="sportsui_sx_turn_on">\"இயக்கவும்\"</string>
+    <string name="sportsui_sx_turn_on">"இயக்கவும்"</string>
     <string name="sportsui_sx_follow_nothing">இன்னும் எதுவும் இல்லை. என் விளையாட்டு பக்கத்தில் பார்க்க அணிகளையும் லீக்குகளையும் பின்தொடரவும்.</string>
-    <string name="sportsui_sx_and_more">\" மற்றும் %1$d மேலும்\"</string>
+    <string name="sportsui_sx_and_more">" மற்றும் %1$d மேலும்"</string>
     <string name="sportsui_sx_region_sub">ஒவ்வொரு விளையாட்டும் இந்தப் பகுதியின் (அல்லது மொழியின்) சேனல்களை மட்டும் பட்டியலிடும், மற்றவை ஒரு கிளிக் தூரத்தில். ஒவ்வொரு விளையாட்டின் பக்கத்திலும் உள்ளது</string>
     <string name="sportsui_sx_groups_sub">இந்தக் குழுக்களில் உள்ள சேனல்கள் ஒவ்வொரு விளையாட்டின் பட்டியலின் மேலே செல்லும் (உங்கள் UK விளையாட்டுச் சேனல்கள் போல). எதுவும் இல்லாவிட்டால், உங்கள் பகுதியின் சேனல்கள் முதலில் வரும்</string>
     <string name="sportsui_sx_none">எதுவுமில்லை</string>
@@ -47,4 +47,9 @@
     <string name="sportsui_sx_from_guide">உங்கள் வழிகாட்டியிலிருந்து</string>
     <string name="sportsui_sx_channel_gone">சேனல் இனி உங்கள் பிளேலிஸ்ட்களில் இல்லை</string>
     <string name="sportsui_sx_forget_all">எல்லா சேனல் சரிசெய்தல்களையும் மறந்துவிடவும்</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"பார்க்கும்போது ஸ்கோர் பாப்-அப்"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d நிமிடம் முன்"</item>
+        <item quantity="other">"%d நிமிடங்கள் முன்"</item>
+    </plurals>
 </resources>

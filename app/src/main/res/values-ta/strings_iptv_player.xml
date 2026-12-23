@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell">மணியை அடிக்கவும்</string>
     <string name="iptv_player_a11y_bell_on">மணி இயக்கத்தில் உள்ளது</string>
     <string name="iptv_player_a11y_back">பின்</string>
+    <string name="iptv_player_notice_torrent_only">"இது பியர்-டு-பியர் டோரண்ட்டாக மட்டுமே கிடைக்கும், பட்டியல் சேனல்களால் அதை இன்னும் இயக்க முடியாது"</string>
+    <string name="iptv_player_a11y_back_30">"30 வினாடி பின்"</string>
+    <string name="iptv_player_a11y_forward_30">"30 வினாடி முன்"</string>
+    <string name="iptv_player_a11y_pin">"பின் செய்"</string>
+    <string name="iptv_player_a11y_settings">"பிளேயர் அமைப்புகள்"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

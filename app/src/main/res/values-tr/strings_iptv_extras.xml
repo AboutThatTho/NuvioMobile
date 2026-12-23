@@ -123,7 +123,6 @@
     <string name="iptv_calendar_out_at_home">Evde izlemeye açıldı</string>
     <string name="iptv_calendar_episodes_count">%1$d bölüm</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d bölüm (tüm sezon)</string>
-    <string name="iptv_calendar_vs">vs</string>
     <string name="iptv_calendar_live_badge">● CANLI</string>
     <string name="iptv_calendar_this_week">Bu hafta</string>
     <string name="iptv_calendar_next_week">Gelecek hafta</string>
@@ -419,9 +418,7 @@
     <string name="iptv_calendar_now">şimdi</string>
     <string name="iptv_calendar_today_at">bugün %1$s</string>
     <string name="iptv_calendar_tomorrow_at">yarın %1$s</string>
-    <string name="iptv_calendar_badge_rec">● KAYIT</string>
     <string name="iptv_calendar_badge_series_dot">● DİZİ</string>
-    <string name="iptv_calendar_badge_reminder">⏰ HATIRLATMA</string>
     <string name="iptv_calendar_picker_record_title">KAYDET · KANALI SEÇ</string>
     <string name="iptv_calendar_picker_watch_title">İZLE · KANALI SEÇ</string>
     <string name="iptv_calendar_not_found_in_guide">rehberinde bulunamadı</string>
@@ -449,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s rehberinde bulunan kanalları yeniden kullanır</string>
     <string name="iptv_calendar_saved_channels_note">Takvime kullanmasını söylediğin kanallar, bir kanal veya bir program için. OK birini unutturur: Takvim kanalı yeniden kendisi seçer.</string>
     <string name="iptv_calendar_label_network">%1$s (kanal)</string>
-    <string name="iptv_calendar_ok_forget">OK: unut</string>
     <string name="iptv_sports_remind_when_starts">Başladığında</string>
     <string name="iptv_sports_remind_minutes_before">%1$d dakika önce</string>
     <string name="iptv_sports_channel_check_off_hint">Otomatik kontrol yok.</string>
@@ -615,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Tüm bölmeler</string>
     <string name="iptv_multiview_full_screen">Tam ekran</string>
     <string name="iptv_multiview_exit">Çık</string>
-    <string name="iptv_multiview_paused">Duraklatıldı</string>
-    <string name="iptv_multiview_sound_pane">Ses: B%1$d</string>
     <string name="iptv_multiview_playback_paused">Oynatma duraklatıldı. Sesi yeniden denemek için bir bölme seç.</string>
     <string name="iptv_multiview_hint_back_all_panes">Geri: tüm bölmeler</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">OK\'e basılı tut: tam ekran</string>
@@ -814,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$s puan durumu</string>
     <string name="iptv_sports_league_table">%1$s tablosu</string>
     <string name="iptv_multiview_other_streams">Diğer akışlar</string>
-    <string name="iptv_multiview_hint_search">OK: B%1$d içinde oynat · Geri: aramayı kapat</string>
     <string name="iptv_multiview_hint_choose">OK: seç · Geri: maçlar</string>
-    <string name="iptv_multiview_hint_stream">OK: bu yayını B%1$d içinde oynat · Geri: maçlar</string>
     <string name="iptv_multiview_hint_games">OK: B%1$d içinde oynat · OK\'e basılı tut: daha fazla seçenek · Geri: kapat</string>
-    <string name="iptv_multiview_hint_channels">OK: aç veya B%1$d içinde oynat · Sol: katla · Geri: kapat</string>
     <string name="iptv_multiview_view_sports_hub">Spor Merkezi\'nde görüntüle</string>
     <string name="iptv_multiview_view_sports_hub_hint">Maçın sayfasını aç; Geri buraya döner</string>
     <string name="iptv_multiview_no_streams_available">Bu maç için yayın yok.</string>
@@ -826,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Canlı maç yok</string>
     <string name="iptv_multiview_no_live_games_hint">Spor maçların canlıyken veya başlamak üzereyken burada görünür.</string>
     <string name="iptv_multiview_no_channels">Kullanılabilir kanal yok. Live TV ayarlarından bir çalma listesi ekle.</string>
-    <string name="iptv_multiview_pane_short">B%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 ekran</string>
     <string name="iptv_multiview_layout_two_screens">2 ekran</string>
     <string name="iptv_multiview_layout_three_screens">3 ekran</string>
@@ -990,10 +980,6 @@
     <string name="iptv_player_err_http_other">Sağlayıcı HTTP %1$d yanıtı verdi</string>
     <string name="iptv_player_err_bad_stream">Sağlayıcı bu kanalı şu anda düzgün göndermiyor</string>
     <string name="iptv_player_err_no_connection">Sağlayıcıya şu anda ulaşılamıyor</string>
-    <string name="iptv_player_err_no_stream">Sağlayıcı şu anda bu kanalın yayınına sahip değil</string>
-    <string name="iptv_player_err_protected">Bu kanal korumalı ve kilidi açılamadı</string>
-    <string name="iptv_player_err_cant_play">Bu TV bu kanalın görüntüsünü veya sesini oynatamadı</string>
-    <string name="iptv_player_err_not_playing">Bu kanal şu anda yayında değil</string>
     <string name="iptv_player_captions_none_found">Bu yayında bulunamadı</string>
     <string name="iptv_player_captions_checking">Kontrol ediliyor…</string>
     <string name="iptv_player_captions_none">Hiçbiri</string>
@@ -1001,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Ses</string>
     <string name="iptv_player_track_number">Parça %1$d</string>
     <string name="iptv_multiview_press_ok">OK\'e bas</string>
-    <string name="iptv_multiview_stream_unavailable">Yayın yok</string>
     <string name="iptv_multiview_add_channel">Kanal ekle</string>
     <string name="iptv_multiview_ok_replace_or_retry">Bu bölmeyi değiştirmek veya yeniden denemek için OK</string>
     <string name="iptv_crash_title_freeze_recovered">Film başlangıç donması kurtarıldı</string>
@@ -1041,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Live TV seçenekleri (kaydet, hatırlat, kanal…)</string>
     <string name="iptv_calendar_series_premiere">Dizi prömiyeri</string>
     <string name="iptv_calendar_season_premieres">Sezon %1$s prömiyeri</string>
-    <string name="iptv_calendar_next_episode_finale">Sonraki bölüm (final)</string>
-    <string name="iptv_calendar_next_episode">Sonraki bölüm</string>
     <string name="iptv_rec_channel_description">Live TV kaydederken gösterilir</string>
     <string name="iptv_rec_notification_recording">Live TV kaydediliyor</string>
     <string name="iptv_rec_show_already_on">Bu program zaten yayınlandı</string>
@@ -1139,7 +1122,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Reklam işaretleri ağ klasörüne kopyalanamadı</string>
     <string name="iptv_rec_markers_copy_from_failed">Reklam işaretleri ağ klasöründen kopyalanamadı</string>
     <string name="iptv_calendar_today_failed">Bugünkü programlar alınamadı. Bağlantını kontrol et.</string>
-    <string name="iptv_calendar_channel_gone">çalma listende artık olmayan bir kanal</string>
     <string name="iptv_calendar_using_channel_for">%2$s için %1$s kullanılıyor (sen ayarladın)</string>
     <string name="iptv_calendar_always_using_channel_for">%2$s için her zaman %1$s kullanılıyor</string>
     <string name="iptv_calendar_channel_no_longer">Bu kanal artık çalma listende yok</string>
@@ -1157,16 +1139,10 @@
     <string name="iptv_calendar_movie_aired">Bu film zaten yayınlandı</string>
     <string name="iptv_calendar_on_calendar">%1$s Takviminde (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s Takviminden çıkarıldı</string>
-    <string name="iptv_calendar_score_final">Sonuç</string>
     <string name="iptv_calendar_score_final_with">Final · %1$s</string>
-    <string name="iptv_calendar_score_live">Canlı</string>
     <string name="iptv_calendar_score_live_with">Canlı · %1$s</string>
-    <string name="iptv_calendar_day_of">%2$d günden %1$d. gün</string>
     <string name="iptv_calendar_at_home_date">Evde %1$s</string>
     <string name="iptv_calendar_not_out_yet">Evde izlemeye henüz açılmadı</string>
-    <string name="iptv_calendar_status_ended">Sona Erdi</string>
-    <string name="iptv_calendar_status_waiting">Başka bir sezon haberi bekleniyor</string>
-    <string name="iptv_calendar_status_running">Henüz yeni bölüm duyurulmadı</string>
     <string name="iptv_calendar_status_in_development">Geliştirme aşamasında</string>
     <string name="iptv_multiview_stream_lost">Bu yayınla bağlantı koptu. Yeniden dene veya başka bir kanal seç.</string>
     <string name="iptv_multiview_provider_refused">Sağlayıcı bu yayını reddetti. Hesabı kontrol et veya başka bir kanal dene.</string>
@@ -1457,9 +1433,6 @@
     <string name="iptv_sports_age_min">%1$d dk</string>
     <string name="iptv_sports_age_hours">%1$d sa</string>
     <string name="iptv_sports_age_days">%1$d gün</string>
-    <string name="iptv_multiview_queue_full">Çoklu Görünüm\'de zaten %1$d kanal var. Değiştirmek için Çoklu Görünüm\'ü aç.</string>
-    <string name="iptv_multiview_queue_already">Zaten Çoklu Görünüm\'de (%1$d / %2$d).</string>
-    <string name="iptv_multiview_queue_added">Çoklu Görünüm\'e eklendi (%1$d / %2$d). Çoklu Görünüm\'ü rehberin üst satırından aç.</string>
     <string name="iptv_multiview_couldnt_start">Bu TV bu yayını başlatamadı. Başka bir kanal dene.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanal</string>

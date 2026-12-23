@@ -22,6 +22,8 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.VectorPainter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
@@ -34,7 +36,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -81,12 +83,16 @@ internal fun GuideRowStrip(
     val replay = rememberVectorPainter(Icons.Default.History)
     val secondary = NuvioTheme.colors.Secondary
     val onSecondary = NuvioTheme.colors.OnSecondary
-    val styles = remember(base, titleSize, smallSize) {
+    val liveWord = stringResource(R.string.iptv_gx_tag_live)
+    val newWord = stringResource(R.string.iptv_gx_tag_new)
+    val styles = remember(base, titleSize, smallSize, liveWord, newWord) {
         StripStyles(
             title = base.copy(fontSize = titleSize, fontWeight = FontWeight.Normal),
             italic = base.copy(fontSize = titleSize, fontStyle = FontStyle.Italic),
             small = base.copy(fontSize = smallSize),
-            tag = base.copy(fontSize = 10.sp, fontWeight = FontWeight.ExtraBold)
+            tag = base.copy(fontSize = LiveType.Tiny, fontWeight = FontWeight.ExtraBold),
+            liveWord = liveWord,
+            newWord = newWord
         )
     }
     Spacer(Modifier.fillMaxSize().drawWithCache {
@@ -131,7 +137,11 @@ internal fun GuideRowStrip(
     })
 }
 
-private class StripStyles(val title: TextStyle, val italic: TextStyle, val small: TextStyle, val tag: TextStyle)
+/** The text styles of a row, and the words on its tags. */
+private class StripStyles(
+    val title: TextStyle, val italic: TextStyle, val small: TextStyle, val tag: TextStyle,
+    val liveWord: String, val newWord: String
+)
 
 private class StripTile(
     val item: StripItem,
@@ -190,10 +200,10 @@ private fun Density.prepareContent(
 
     // What comes before and after the title, only where there's room (the same rules as ProgramBlock).
     val showDot = item.recording && widthDp > 40.dp
-    val live = if (item.liveTag && widthDp > 90.dp) measure("LIVE", styles.tag.copy(color = Color.White), innerW) else null
+    val live = if (item.liveTag && widthDp > 90.dp) measure(styles.liveWord, styles.tag.copy(color = LiveLook.OnImage), innerW) else null
     val wide = widthDp > 150.dp
     val episode = if (wide) item.episode?.let { e -> measure(e, styles.small.copy(color = item.text.copy(alpha = 0.6f)), innerW) } else null
-    val new = if (wide && item.newTag) measure("NEW", styles.tag.copy(color = onSecondary), innerW) else null
+    val new = if (wide && item.newTag) measure(styles.newWord, styles.tag.copy(color = onSecondary), innerW) else null
     val showBell = item.reminder && widthDp > 60.dp
     val showReplay = item.catchup && widthDp > 60.dp
     val tagPadX = 6.dp.toPx()

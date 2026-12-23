@@ -33,10 +33,10 @@
     <string name="iptv_recui_episodes_to_keep">Epizódy na ponechanie</string>
     <string name="iptv_recui_record_new_only">Nahrávať: iba nové epizódy</string>
     <string name="iptv_recui_record_all">Nahrávať: všetky epizódy</string>
-    <string name="iptv_recui_keep_all_value">\"Všetko\"</string>
-    <string name="iptv_recui_start_early">\"Začať nahrávať skôr\"</string>
+    <string name="iptv_recui_keep_all_value">"Všetko"</string>
+    <string name="iptv_recui_start_early">"Začať nahrávať skôr"</string>
     <string name="iptv_recui_default_value">Predvolené (%1$s)</string>
-    <string name="iptv_recui_keep_after">\"Pokračovať v nahrávaní po skončení\"</string>
+    <string name="iptv_recui_keep_after">"Pokračovať v nahrávaní po skončení"</string>
     <string name="iptv_recui_repeat_detail">%1$s · %2$s o %3$s. Zastavením sa zrušia aj vysielania, ktoré nastavilo a ešte nezačali; to, čo je nahrané, zostane.</string>
     <string name="iptv_recui_stop_repeating">Zastaviť opakovanie</string>
     <string name="iptv_recui_pad_pre_detail">%1$s: začne sa nahrávať takto dlho pred každou epizódou. Zmenia sa aj už nastavené epizódy. Predvolené nastavenie je v Nastavenia › Live TV › Nahrávky.</string>
@@ -47,7 +47,7 @@
     <string name="iptv_recui_resume">Pokračovať</string>
     <string name="iptv_recui_play">Prehrať</string>
     <string name="iptv_recui_play_from_beginning">Prehrať od začiatku</string>
-    <string name="iptv_recui_stop_recording">\"Zastaviť nahrávanie\"</string>
+    <string name="iptv_recui_stop_recording">"Zastaviť nahrávanie"</string>
     <string name="iptv_recui_mark_unwatched">Označiť ako nepozreté</string>
     <string name="iptv_recui_mark_watched">Označiť ako pozreté</string>
     <string name="iptv_recui_move_to">Presunúť do…</string>
@@ -79,7 +79,7 @@
     <string name="iptv_recui_couldnt_record">Nepodarilo sa nahrať</string>
     <string name="iptv_recui_min_left">Zostáva %1$d min</string>
     <string name="iptv_recui_info_channel">Kanál</string>
-    <string name="iptv_recui_info_playlist">\"Playlist\"</string>
+    <string name="iptv_recui_info_playlist">"Playlist"</string>
     <string name="iptv_recui_info_episode">Epizóda</string>
     <string name="iptv_recui_info_aired">Vysielané</string>
     <string name="iptv_recui_info_length">Dĺžka</string>
@@ -95,7 +95,7 @@
     <string name="iptv_recui_live_other_tv">Naživo, ako sa vysielalo, na inom televízore</string>
     <string name="iptv_recui_live_aired">Naživo, ako sa vysielalo</string>
     <string name="iptv_recui_kept_forever">Navždy (podľa veku sa nikdy nevymaže)</string>
-    <string name="iptv_recui_this_device">\"Toto zariadenie\"</string>
+    <string name="iptv_recui_this_device">"Toto zariadenie"</string>
     <string name="iptv_recui_drive_unplugged">Disk, ktorý nie je pripojený</string>
     <string name="iptv_recui_today">Dnes</string>
     <string name="iptv_recui_tomorrow">Zajtra</string>
@@ -109,4 +109,19 @@
     <string name="iptv_recui_mark_all_watched">Označiť všetko ako pozreté</string>
     <string name="iptv_recui_move_all">Presunúť všetko do…</string>
     <string name="iptv_recui_delete_all_episodes">Odstrániť všetky epizódy</string>
+    <string name="iptv_recui_n_new">"%1$d nových"</string>
+    <string name="iptv_recui_keep_last_value">"Posledných %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"„%1$s“%2$s · %3$s. Už presunuté nahrávky ostanú presunuté; ostatné ostanú na mieste."</string>
+    <string name="iptv_recui_add_recording">"+ Nové nahrávanie"</string>
+    <string name="iptv_recui_nothing_yet_why">"„%1$s“ zatiaľ nič nenahralo: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"„%1$s“ zatiaľ nič nenahralo. Počkajte pár sekúnd."</string>
+    <string name="iptv_recui_minutes">"%1$d min"</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_duration_h">"%1$d h %2$d min"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%d epizóda"</item>
+        <item quantity="few">"%d epizódy"</item>
+        <item quantity="many">"%d epizódy"</item>
+        <item quantity="other">"%d epizód"</item>
+    </plurals>
 </resources>

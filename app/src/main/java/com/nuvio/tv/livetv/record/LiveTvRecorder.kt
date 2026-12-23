@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.record
 import android.content.Context
 import androidx.annotation.StringRes
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.KnownText
 import com.nuvio.tv.core.util.withAppLocale
 import android.util.Log
 import com.nuvio.tv.livetv.data.BackgroundWork
@@ -15,6 +16,7 @@ import com.nuvio.stalker.StalkerStreamRef
 import com.nuvio.tv.livetv.stalker.StalkerGateway
 import com.nuvio.tv.livetv.player.LiveWatching
 import com.nuvio.tv.livetv.player.TsSegmenter
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -219,9 +221,9 @@ class LiveTvRecorder @Inject constructor(
         val storage = currentStorage()
         if (storage.id != settings.recordingStorage) {
             LiveTvNotice.show(
-                if (settings.recordingStorage == NetworkFolderStore.STORAGE_ID) context.getString(R.string.iptv_rec_saved_this_device_network, title)
-                else if (DriveFolders.isFolderId(settings.recordingStorage) && !DriveFolders.hasAccess(context)) context.getString(R.string.iptv_rec_saved_this_device_no_access, title)
-                else context.getString(R.string.iptv_rec_saved_this_device_no_drive, title)
+                if (settings.recordingStorage == NetworkFolderStore.STORAGE_ID) text(R.string.iptv_recorder_here_no_network, title)
+                else if (DriveFolders.isFolderId(settings.recordingStorage) && !DriveFolders.hasAccess(context)) text(R.string.iptv_recorder_here_no_access, title)
+                else text(R.string.iptv_recorder_here_no_drive, title)
             )
         }
         // Several channels can start in the same millisecond. Keep numeric IDs and also avoid
@@ -292,7 +294,7 @@ class LiveTvRecorder @Inject constructor(
         // end as a failed recording, not an error thrown into the scheduler (that closes the app).
         val prepared = preparedStorage ?: try { prepareStorage(title) } catch (e: Exception) {
             val problem = e.message ?: "The recording folder could not be created"
-            LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, problem))
+            LiveTvNotice.show(text(R.string.iptv_recorder_could_not_start, title, plainError(context, e, text(R.string.iptv_problem_folder_create))))
             val failedAt = System.currentTimeMillis()
             val failed = LiveTvRecording(
                 id = "rec$failedAt", channelKey = com.nuvio.tv.livetv.model.ChannelPlacement.baseKeyOf(channel.key), channelName = channel.name, channelLogo = channel.logo,
@@ -447,7 +449,7 @@ class LiveTvRecorder @Inject constructor(
                 // A copy that was under way finishes first.
                 delay(2_000)
                 if (!recordingFiles.deleteRemote(r.id, remoteFiles)) LiveTvNotice.show(
-                    context.getString(R.string.iptv_rec_deleted_here_network, r.title, r.id)
+                    text(R.string.iptv_recorder_deleted_here_only, r.title, r.id)
                 )
             }
         } }
@@ -484,7 +486,7 @@ class LiveTvRecorder @Inject constructor(
                 } }
                 null
             } catch (e: kotlinx.coroutines.CancellationException) { throw e }
-            catch (e: Exception) { e.message ?: context.getString(R.string.iptv_rec_name_save_failed) }
+            catch (e: Exception) { plainError(context, e, text(R.string.iptv_problem_name_save)) }
         }
     }
 
@@ -523,8 +525,8 @@ class LiveTvRecorder @Inject constructor(
         if (old.isEmpty()) return
         old.forEach { delete(it.id) }
         LiveTvNotice.show(
-            if (old.size == 1) context.getString(R.string.iptv_rec_deleted_old_one, old.first().title, days)
-            else context.getString(R.string.iptv_rec_deleted_old_many, old.size, days)
+            if (old.size == 1) text(R.string.iptv_recorder_deleted_old_one, old.first().title, days)
+            else text(R.string.iptv_recorder_deleted_old_many, old.size, days)
         )
     }
 
@@ -742,10 +744,10 @@ class LiveTvRecorder @Inject constructor(
                 val folder = NetworkFolderStore.folder(context)
                 val space = runCatching { folder?.space() }
                 val problem = when {
-                    folder == null -> context.getString(R.string.iptv_rec_move_no_network_folder)
-                    space.isFailure -> context.getString(R.string.iptv_rec_move_network_unreachable, SmbFolder.describe(context, space.exceptionOrNull()!!, folder.config))
+                    folder == null -> text(R.string.iptv_recorder_no_network_folder)
+                    space.isFailure -> text(R.string.iptv_recorder_move_unreachable, SmbFolder.describe(context, space.exceptionOrNull()!!, folder.config))
                     else -> space.getOrNull()?.let { (free, _) ->
-                        if (total + MOVE_MARGIN > free) context.getString(R.string.iptv_rec_move_network_not_enough_room, RecordingStorage.sizeLabel(total), RecordingStorage.sizeLabel(free)) else null
+                        if (total + MOVE_MARGIN > free) text(R.string.iptv_recorder_move_no_room, RecordingStorage.sizeLabel(total), RecordingStorage.sizeLabel(free)) else null
                     }
                 }
                 space.getOrNull()?.let { NetworkFolderStore.rememberSpace(context, it) }
@@ -765,10 +767,10 @@ class LiveTvRecorder @Inject constructor(
                         }
                     }.getOrElse {
                         if (it is MoveStopped) { stopped = true; return@getOrElse false }
-                        failure = it.message ?: context.getString(R.string.iptv_rec_move_something_wrong); false
+                        failure = plainError(context, it, text(R.string.iptv_recorder_something_wrong)); false
                     }
                     if (stopped) break
-                    if (!ok) { if (failure == null) failure = context.getString(R.string.iptv_rec_move_couldnt_move, rec.title); break }
+                    if (!ok) { if (failure == null) failure = text(R.string.iptv_recorder_move_failed_one, rec.title); break }
                     moved++
                     done += dirSize(File(_recordings.value.firstOrNull { it.id == rec.id }?.dir ?: rec.dir))
                 }
@@ -779,12 +781,12 @@ class LiveTvRecorder @Inject constructor(
             }
             LiveTvNotice.show(
                 when {
-                    stopped && moved == 0 -> context.getString(R.string.iptv_od_move_stopped_none)
-                    stopped -> context.getString(R.string.iptv_od_move_stopped, moved, list.size, target.label)
-                    failure != null && moved == 0 -> context.getString(R.string.iptv_rec_move_failed_none, failure)
-                    failure != null -> context.getString(R.string.iptv_rec_move_failed_some, moved, list.size, target.label, failure)
-                    moved == 1 -> context.getString(R.string.iptv_rec_move_done_one, list.first().title, target.label)
-                    else -> context.getString(R.string.iptv_rec_move_done_many, moved, target.label)
+                    stopped && moved == 0 -> text(R.string.iptv_recorder_move_stopped_none)
+                    stopped -> text(R.string.iptv_recorder_move_stopped, moved, list.size, target.label)
+                    failure != null && moved == 0 -> text(R.string.iptv_recorder_move_failed, failure.orEmpty())
+                    failure != null -> text(R.string.iptv_recorder_move_partly, moved, list.size, target.label, failure.orEmpty())
+                    moved == 1 -> text(R.string.iptv_recorder_moved_one, list.first().title, target.label)
+                    else -> text(R.string.iptv_recorder_moved_many, moved, target.label)
                 }
             )
         }

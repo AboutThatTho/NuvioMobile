@@ -117,6 +117,17 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         return existing == null
     }
 
+    /** Adds songs liked elsewhere (Spotify) to Liked Songs; returns how many were new. */
+    @Synchronized
+    fun addLikedSongs(songs: List<Song>): Int {
+        val current = _liked.value
+        val next = mergeLikedSongs(current, songs)
+        if (next.size == current.size) return 0
+        _liked.value = next
+        persist(KEY_LIKED, next)
+        return next.size - current.size
+    }
+
     /** Moves [song] to the front of Recently Played, keeping one entry per video. */
     fun recordPlayed(song: Song) {
         if (song.videoId.isBlank()) return
@@ -186,20 +197,6 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         persist(KEY_PLAYLISTS, _playlists.value)
     }
 
-    private fun Song.toStored(): StoredSong = StoredSong(
-        videoId = videoId,
-        title = title,
-        artist = artist,
-        thumbnailUrl = thumbnailUrl,
-        durationText = durationText,
-        artistId = artistId,
-        albumId = albumId,
-        albumName = albumName,
-        isVideo = isVideo,
-        localUri = localUri,
-        localPath = localPath
-    )
-
     private inline fun <reified T> persist(key: String, value: T) {
         prefs?.edit()?.putString(key, json.encodeToString(value))?.apply()
     }
@@ -208,4 +205,33 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         if (raw.isNullOrBlank()) return fallback
         return runCatching { json.decodeFromString<T>(raw) }.getOrDefault(fallback)
     }
+}
+
+private fun Song.toStored(): StoredSong = StoredSong(
+    videoId = videoId,
+    title = title,
+    artist = artist,
+    thumbnailUrl = thumbnailUrl,
+    durationText = durationText,
+    artistId = artistId,
+    albumId = albumId,
+    albumName = albumName,
+    isVideo = isVideo,
+    localUri = localUri,
+    localPath = localPath
+)
+
+/**
+ * [current] with those of [songs] it doesn't have. The same title and artist under another YouTube id counts as had:
+ * two devices can match one Spotify track to different uploads.
+ */
+internal fun mergeLikedSongs(current: List<StoredSong>, songs: List<Song>): List<StoredSong> {
+    val ids = current.mapTo(HashSet()) { it.videoId }
+    fun keyOf(title: String, artist: String): String? =
+        if (title.isBlank() || artist.isBlank()) null else MusicMatchKeys.song(title, artist)
+    val keys = current.mapNotNullTo(HashSet()) { keyOf(it.title, it.artist) }
+    val new = songs.filter { song ->
+        song.videoId.isNotBlank() && ids.add(song.videoId) && keyOf(song.title, song.artist)?.let(keys::add) != false
+    }
+    return if (new.isEmpty()) current else current + new.map { it.toStored() }
 }

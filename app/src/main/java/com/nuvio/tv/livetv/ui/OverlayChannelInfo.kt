@@ -10,7 +10,6 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.TextUnit
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -22,7 +21,7 @@ internal fun ExpandingDescription(
     text: String,
     modifier: Modifier = Modifier,
     color: Color = NuvioTheme.colors.TextSecondary,
-    size: TextUnit = 14.sp,
+    size: TextUnit = LiveType.Body,
     minLines: Int = 2,
     maxLines: Int = 14
 ) {

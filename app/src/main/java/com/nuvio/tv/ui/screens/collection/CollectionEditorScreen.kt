@@ -70,6 +70,7 @@ import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 
@@ -216,6 +217,7 @@ fun CollectionEditorScreen(
                     text = if (uiState.isNew) stringResource(R.string.collections_new) else stringResource(R.string.collections_editor_edit_collection),
                     style = MaterialTheme.typography.headlineMedium.copy(textDirection = TextDirection.Content),
                     color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading(),
                 )
                 Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 

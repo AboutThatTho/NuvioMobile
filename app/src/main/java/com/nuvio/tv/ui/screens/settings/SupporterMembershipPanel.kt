@@ -55,6 +55,7 @@ import com.nuvio.tv.ui.components.badgeStyle
 import com.nuvio.tv.ui.components.rememberMemberBadgeGradientBrush
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -231,7 +232,8 @@ private fun MembershipLoadErrorContent() {
         text = stringResource(R.string.supporter_membership_title),
         style = MaterialTheme.typography.headlineSmall,
         color = MembershipPrimaryText,
-        fontWeight = FontWeight.SemiBold
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.spokenHeading()
     )
     Spacer(modifier = Modifier.height(14.dp))
     Text(
@@ -247,7 +249,8 @@ private fun NonMemberContent() {
         text = stringResource(R.string.supporter_membership_title),
         style = MaterialTheme.typography.headlineSmall,
         color = MembershipPrimaryText,
-        fontWeight = FontWeight.SemiBold
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.spokenHeading()
     )
     Spacer(modifier = Modifier.height(14.dp))
     Text(
@@ -263,7 +266,8 @@ private fun ConnectedMembershipContent() {
         text = stringResource(R.string.supporter_membership_connected_title),
         style = MaterialTheme.typography.headlineSmall,
         color = MembershipPrimaryText,
-        fontWeight = FontWeight.SemiBold
+        fontWeight = FontWeight.SemiBold,
+        modifier = Modifier.spokenHeading()
     )
     Spacer(modifier = Modifier.height(14.dp))
     Text(
@@ -455,7 +459,8 @@ private fun MembershipPanelBack(
             style = MaterialTheme.typography.headlineSmall,
             color = MembershipPrimaryText,
             fontWeight = FontWeight.SemiBold,
-            textAlign = TextAlign.Center
+            textAlign = TextAlign.Center,
+            modifier = Modifier.spokenHeading()
         )
         Spacer(modifier = Modifier.height(10.dp))
         Text(

@@ -1,23 +1,17 @@
 package com.nuvio.tv.livetv.ui
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
-import com.nuvio.tv.ui.theme.LocalAppColors
-import com.nuvio.tv.ui.theme.LocalNuvioColors
 import com.nuvio.tv.ui.theme.NuvioColorScheme
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
- * Modern Interface (Settings → Live TV → Look): a flat charcoal look for the TV guide and the
- * Sports hub. Neutral grays only; the selected theme still supplies the accent (the focus ring,
- * the highlight), so this never replaces a color the user picked.
- *
- * [on] is always true now: the Modern Interface is the only look.
+ * The colours of the TV guide and the Sports hub, for code outside composition: Nuvio's theme, kept up to date by
+ * [syncModernLook]. [ModernLook.on] is always true: this is the only look.
  */
 internal object ModernLook {
     /** The Modern Interface is the app's only look now (the classic look is being retired). */
@@ -33,52 +27,29 @@ internal object ModernLook {
         available = true
     }
 
-    val Background = Color(0xFF000000)   // screen: pure OLED black
-    val Panel = Color(0xFF111216)        // raised background, panels, modals
-    val Surface = Color(0xFF111216)      // menus
-    val Card = Color(0xFF181A20)         // cards, pills, idle rows
-    val CardRaised = Color(0xFF2A2D35)   // selected row / surface variant (the grey)
-    val Divider = Color(0xFF26282F)      // borders and dividers
-    val LiveRed = Color(0xFFFF5A5F)      // the LIVE tag
-    val TextPrimary = Color(0xFFFFFFFF)
-    val TextSecondary = Color(0xFFB3B3B3)
-    val TextTertiary = Color(0xFF808080)
-    val TextDisabled = Color(0xFF4D4D4D)
+    internal var colors by mutableStateOf<NuvioColorScheme?>(null)
+    private fun of(pick: (NuvioColorScheme) -> Color): Color = colors?.let(pick) ?: Color.Black
 
-    // The player-overlay panels keep some see-through so the picture still shows behind them.
-    val PanelDark = Color(0xE6111216)
-    val PanelMid = Color(0x99111216)
+    val Background: Color get() = of { it.Background }
+    val Card: Color get() = of { it.BackgroundCard }
+    /** The selected row. */
+    val CardRaised: Color get() = of { it.FocusBackground }
+    val Divider: Color get() = of { it.Border }
+    /** The LIVE tag. */
+    val LiveRed: Color get() = of { it.Error }
+    val TextPrimary: Color get() = of { it.TextPrimary }
+    val TextSecondary: Color get() = of { it.TextSecondary }
+    val TextTertiary: Color get() = of { it.TextTertiary }
+    val TextDisabled: Color get() = of { it.TextTertiary.copy(alpha = 0.6f) }
+
+    // Panels over the player: see-through, so the picture still shows behind them.
+    val PanelDark: Color get() = of { it.BackgroundElevated.copy(alpha = 0.9f) }
+    val PanelMid: Color get() = of { it.BackgroundElevated.copy(alpha = 0.6f) }
 }
 
-/**
- * Everything inside sees the Modern Interface's neutral grays through NuvioTheme.colors (the guide's
- * rows, pills, info panel and menus all read it), while the theme's accent (Secondary, FocusRing,
- * FocusBackground) is left exactly as the user picked it. Only wraps the Live TV guide and the
- * Sports hub, never the rest of the app. Works on pure-black (AMOLED) screens too: the background stays black, the surfaces get the modern greys.
- */
+/** Hands the theme's colours to [ModernLook]. */
 @Composable
-internal fun ModernGuideTheme(content: @Composable () -> Unit) {
-    if (!ModernLook.on) {
-        content()
-        return
-    }
-    val palette = NuvioTheme.palette
-    val skin = NuvioTheme.skin
-    val modern = remember(palette, skin) {
-        NuvioColorScheme(
-            palette.copy(
-                background = ModernLook.Background,
-                backgroundElevated = ModernLook.Panel,
-                backgroundCard = ModernLook.Card,
-                surface = ModernLook.Surface,
-                surfaceVariant = ModernLook.CardRaised,
-                panel = ModernLook.Panel,
-                field = Color(0xFF1B1D23),
-                menu = ModernLook.Surface,
-                modal = ModernLook.Panel
-            ),
-            skin = skin
-        )
-    }
-    CompositionLocalProvider(LocalNuvioColors provides modern, LocalAppColors provides (LocalAppColors.current ?: NuvioTheme.colors)) { content() }
+internal fun syncModernLook() {
+    val colors = NuvioTheme.colors
+    remember(colors) { ModernLook.colors = colors }
 }

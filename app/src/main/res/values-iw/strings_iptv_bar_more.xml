@@ -33,4 +33,5 @@
     <string name="iptv_bar_catchup">צפייה בדיעבד</string>
     <string name="iptv_bar_mv_exit">לא, תודה</string>
     <string name="iptv_bar_tied">תיקו</string>
+    <string name="iptv_bar_mv_live_tv">"שידור חי"</string>
 </resources>

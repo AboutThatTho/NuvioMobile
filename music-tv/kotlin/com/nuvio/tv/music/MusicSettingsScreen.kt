@@ -20,6 +20,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.MuiActionRow
+import com.nuvio.tv.ui.screens.settings.LocalAllSettings
+import com.nuvio.tv.ui.screens.settings.SettingsCategory
 import com.nuvio.tv.livetv.mui.MuiChoiceRow
 import com.nuvio.tv.livetv.mui.MuiSettingsGroup
 import com.nuvio.tv.livetv.mui.MuiSidePanel
@@ -49,6 +51,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> 
             choice = { title, detail, options, selected, onSelect, requester ->
                 MuiChoiceRow(title, detail, options, selected, onSelect, requester = requester)
             },
+            action = { title, detail, value, modifier, onClick -> MuiActionRow(title, detail, onClick, modifier, value) },
             group = { title, content -> MuiSettingsGroup(title = title, content = content) },
         )
         // Where downloaded songs are saved and their quality: Settings › Downloads, with every other download.
@@ -60,6 +63,8 @@ internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> 
                 onClick = onOpenIntegrations,
             )
         }
+        val allSettings = LocalAllSettings.current
+        MuiActionRow(title = stringResource(R.string.quick_settings_all_settings), subtitle = null, onClick = { onClose(); allSettings(SettingsCategory.MUSIC) })
     }
 }
 
@@ -94,6 +99,7 @@ internal fun MusicSettingsBody(
     runtime: MusicRuntime?,
     first: FocusRequester?,
     choice: @Composable (String, String?, List<String>, Int, (Int) -> Unit, FocusRequester?) -> Unit,
+    action: @Composable (String, String?, String?, Modifier, () -> Unit) -> Unit,
     group: @Composable (String, @Composable ColumnScope.() -> Unit) -> Unit,
 ) {
     val context = LocalContext.current
@@ -115,10 +121,10 @@ internal fun MusicSettingsBody(
     val equalizerAvailable = runtime?.musicEqualizer?.available?.collectAsState()?.value == true
 
     Column {
-        group("Playback") {
+        group(stringResource(R.string.music_mx_h_playback)) {
             choice(
-                stringResource(R.string.music_settings_audio_quality), audioQuality.detail,
-                MusicAudioQuality.entries.map { it.label }, MusicAudioQuality.entries.indexOf(audioQuality),
+                stringResource(R.string.music_settings_audio_quality), stringResource(audioQuality.detailRes),
+                MusicAudioQuality.entries.map { stringResource(it.labelRes) }, MusicAudioQuality.entries.indexOf(audioQuality),
                 {
                     val value = MusicAudioQuality.entries[it]
                     player()?.setAudioQuality(value) ?: settings.setAudioQuality(value)
@@ -126,12 +132,12 @@ internal fun MusicSettingsBody(
             )
             choice(
                 stringResource(R.string.music_settings_autoplay), stringResource(R.string.music_settings_detail_radio),
-                listOf("Off", "On"), if (autoplay) 1 else 0,
+                listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (autoplay) 1 else 0,
                 { player()?.setAutoplay(it == 1) ?: settings.setAutoplay(it == 1) }, null
             )
             choice(
                 stringResource(R.string.music_settings_track_transition), stringResource(R.string.music_settings_detail_gapless),
-                listOf("Gapless", "Fade 2s", "Fade 4s"),
+                listOf(stringResource(R.string.music_mx_gapless), stringResource(R.string.music_mx_fade, 2), stringResource(R.string.music_mx_fade, 4)),
                 when (fadeSeconds) {
                     2 -> 1
                     4 -> 2
@@ -144,13 +150,13 @@ internal fun MusicSettingsBody(
             )
             choice(
                 stringResource(R.string.music_settings_skip_silence), stringResource(R.string.music_settings_detail_skip_silence),
-                listOf("Off", "On"), if (skipSilence) 1 else 0,
+                listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (skipSilence) 1 else 0,
                 { player()?.setSkipSilence(it == 1) ?: settings.setSkipSilence(it == 1) }, null
             )
         }
 
         val speeds = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
-        group("Sound") {
+        group(stringResource(R.string.music_mx_h_sound)) {
             choice(
                 stringResource(R.string.music_settings_playback_speed), stringResource(R.string.music_settings_detail_lyrics_speed),
                 speeds.map(::speedLabel), speeds.indexOf(playbackSpeed).coerceAtLeast(0),
@@ -159,7 +165,7 @@ internal fun MusicSettingsBody(
             choice(
                 stringResource(R.string.music_settings_equalizer),
                 if (equalizerAvailable) stringResource(R.string.music_settings_applied) else stringResource(R.string.music_settings_unsupported),
-                MusicEqualizerPreset.entries.map { it.label }, MusicEqualizerPreset.entries.indexOf(equalizerPreset),
+                MusicEqualizerPreset.entries.map { if (it == MusicEqualizerPreset.OFF) stringResource(R.string.music_mx_off) else it.label }, MusicEqualizerPreset.entries.indexOf(equalizerPreset),
                 {
                     val value = MusicEqualizerPreset.entries[it]
                     player()?.setEqualizerPreset(value) ?: settings.setEqualizerPreset(value)
@@ -169,11 +175,13 @@ internal fun MusicSettingsBody(
 
         // Download quality moved to Settings › Downloads.
 
+        MusicHomeRowSettings(profile, choice, action, group)
+
         // The sleep timer belongs to a live player and is never saved.
         val playback = runtime?.musicPlayer?.state?.collectAsState()?.value ?: return@Column
         val timerOptions = listOf<Int?>(null, 15, 30, 45, 60, 90)
         val remaining = playback.sleepTimerRemainingMs
-        group("Timer") {
+        group(stringResource(R.string.music_mx_h_timer)) {
             choice(
                 stringResource(R.string.music_settings_sleep_timer),
                 if (playback.sleepTimerMinutes != null && remaining != null) {
@@ -181,7 +189,7 @@ internal fun MusicSettingsBody(
                 } else {
                     stringResource(R.string.music_settings_pauses_after)
                 },
-                timerOptions.map { if (it == null) "Off" else "${it}m" },
+                timerOptions.map { if (it == null) stringResource(R.string.music_mx_off) else stringResource(R.string.music_mx_timer_minutes, it) },
                 timerOptions.indexOf(playback.sleepTimerMinutes).coerceAtLeast(0),
                 { player()?.setSleepTimer(timerOptions[it]) }, null
             )

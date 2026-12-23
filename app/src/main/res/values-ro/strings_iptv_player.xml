@@ -33,4 +33,13 @@
     <string name="iptv_player_a11y_bell">Activează clopoțelul</string>
     <string name="iptv_player_a11y_bell_on">Clopoțel activat</string>
     <string name="iptv_player_a11y_back">Înapoi</string>
+    <string name="iptv_player_notice_torrent_only">"Titlul este disponibil doar ca torrent peer-to-peer, pe care canalele din liste nu îl pot reda încă"</string>
+    <string name="iptv_player_a11y_back_30">"Înapoi 30 de secunde"</string>
+    <string name="iptv_player_a11y_forward_30">"Înainte 30 de secunde"</string>
+    <string name="iptv_player_a11y_pin">"Fixează"</string>
+    <string name="iptv_player_a11y_settings">"Setările playerului"</string>
+    <string name="iptv_player_rec">"● REC"</string>
+    <string name="iptv_player_audio">"Audio"</string>
+    <string name="iptv_player_live">"LIVE"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

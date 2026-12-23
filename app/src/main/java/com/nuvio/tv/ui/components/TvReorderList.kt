@@ -58,8 +58,11 @@ import androidx.compose.ui.zIndex
 import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
+import com.nuvio.tv.mobile.mobileReorderDrag
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenMoving
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -423,6 +426,9 @@ fun <T> TvReorderList(
         return true
     }
 
+    // The rows' content is kept between moves, so it reaches this one's newest version.
+    val spokenMove by rememberUpdatedState<(Int) -> Unit> { performMove(it) }
+
     fun confirmFromUi(fromOkKey: Boolean) {
         val activeKey = movingKey ?: return
         stopRepeat()
@@ -591,7 +597,9 @@ fun <T> TvReorderList(
                             placeable.place(0, 0)
                         }
                     }
-                    .verticalScroll(scrollState)
+                    // Phone: with a row picked up, a finger moves the row, not the list
+                    .mobileReorderDrag(movingKey != null, step = { defaultRowHeightPx() + rowSpacingPx }) { performMove(it) }
+                    .verticalScroll(scrollState, enabled = movingKey == null || !rememberIsPhoneDevice())
                     .onPreviewKeyEvent { event ->
                         val native = event.nativeKeyEvent
                         if (movingKey == null && native.action == KeyEvent.ACTION_DOWN) {
@@ -730,7 +738,8 @@ fun <T> TvReorderList(
                                                 val dragOffsetPx = dragOffsets[itemKey] ?: 0f
                                                 IntOffset(x = 0, y = dragOffsetPx.roundToInt())
                                             }
-                                            .zIndex(if (isMoving) 1f else 0f),
+                                            .zIndex(if (isMoving) 1f else 0f)
+                                            .spokenMoving(isMoving) { spokenMove(it) },
                                     ) {
                                         // A retained slot can recompose before removed rows are purged.
                                         if (itemKey in liveItemKeys) {

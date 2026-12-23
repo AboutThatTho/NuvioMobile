@@ -31,4 +31,7 @@
     <string name="iptv_bar_catchup">Replay</string>
     <string name="iptv_bar_mv_exit">Quitter</string>
     <string name="iptv_bar_tied">à égalité</string>
+    <string name="iptv_bar_mv_live_tv">"TV EN DIRECT"</string>
+    <string name="iptv_bar_description">"Description"</string>
+    <string name="iptv_bar_mv_sports">"SPORTS"</string>
 </resources>

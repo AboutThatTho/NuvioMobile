@@ -48,6 +48,7 @@ import com.nuvio.tv.domain.model.CalendarViewMode
 import com.nuvio.tv.ui.screens.home.NextUpInfo
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun CalendarScreen(
@@ -127,7 +128,8 @@ private fun CalendarHeader(
             style = MaterialTheme.typography.headlineMedium,
             color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent,
             fontWeight = FontWeight.SemiBold,
-            letterSpacing = 0.5.sp
+            letterSpacing = 0.5.sp,
+            modifier = Modifier.spokenHeading()
         )
         if (showUpdating) {
             Text(

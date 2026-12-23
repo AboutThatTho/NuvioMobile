@@ -65,7 +65,7 @@ internal fun CamerasPanel(firstFocus: FocusRequester, onDismiss: () -> Unit) {
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
         Text(stringResource(R.string.cameras_title), style = MaterialTheme.typography.headlineSmall, color = NuvioTheme.colors.TextPrimary)
-        Note(if (cameras.isEmpty()) R.string.cameras_empty else R.string.cameras_hold_hint)
+        Note(if (cameras.isEmpty()) R.string.cameras_empty else com.nuvio.tv.mobile.touchHint(R.string.cameras_hold_hint, R.string.iptv_calendar_hold_more_touch))
         cameras.forEachIndexed { index, camera ->
             NuvioMenuRow(
                 camera.name,
@@ -77,7 +77,7 @@ internal fun CamerasPanel(firstFocus: FocusRequester, onDismiss: () -> Unit) {
         NuvioMenuHeading(stringResource(R.string.cameras_add))
         AddRow(R.string.cameras_find, R.string.cameras_find_sub, if (cameras.isEmpty()) Modifier.focusRequester(firstFocus) else Modifier) { adding = AddCamera.FIND }
         AddRow(R.string.cameras_home_assistant, R.string.cameras_home_assistant_sub) { adding = AddCamera.HOME_ASSISTANT }
-        AddRow(R.string.cameras_phone, R.string.cameras_phone_sub) { adding = AddCamera.PHONE }
+        if (com.nuvio.tv.mobile.keyHintsShown) AddRow(R.string.cameras_phone, R.string.cameras_phone_sub) { adding = AddCamera.PHONE }
         AddRow(R.string.cameras_link, R.string.cameras_link_sub) { adding = AddCamera.LINK }
     }
 

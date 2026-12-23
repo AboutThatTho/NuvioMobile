@@ -96,6 +96,7 @@ import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.launch as coroutineLaunch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
 
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -146,7 +147,8 @@ internal fun EpisodesSidePanel(
                     Text(
                         text = if (uiState.showEpisodeStreams) stringResource(R.string.episodes_panel_streams_title) else stringResource(R.string.episodes_panel_title),
                         style = MaterialTheme.typography.headlineSmall,
-                        color = NuvioTheme.colors.TextPrimary
+                        color = NuvioTheme.colors.TextPrimary,
+                        modifier = Modifier.spokenHeading()
                     )
 
                     DialogButton(
@@ -905,7 +907,7 @@ private fun EpisodeItem(
             ) {
                 AsyncImage(
                     model = thumbnailRequest,
-                    contentDescription = episodeTitle,
+                    contentDescription = null,
                     modifier = Modifier.fillMaxSize(),
                     contentScale = ContentScale.Crop
                 )
@@ -956,7 +958,7 @@ private fun EpisodeItem(
                     ) {
                         Icon(
                             imageVector = Icons.Default.Check,
-                            contentDescription = null,
+                            contentDescription = stringResource(R.string.episodes_cd_watched),
                             tint = NuvioTheme.colors.Primary,
                             modifier = Modifier.size(14.dp)
                         )

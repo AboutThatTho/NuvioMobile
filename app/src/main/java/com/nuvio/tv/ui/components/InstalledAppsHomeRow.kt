@@ -29,6 +29,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * The Apps row on Home (Classic and Grid layouts; the Modern layout draws its own tiles): the installed apps,
@@ -117,7 +118,7 @@ fun InstalledAppsHomeRow(
             text = stringResource(R.string.apps_title),
             style = titleStyle ?: MaterialTheme.typography.headlineMedium,
             color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.padding(start = startPadding, bottom = 10.dp)
+            modifier = Modifier.spokenHeading().padding(start = startPadding, bottom = 10.dp)
         )
         // The row eases into its end instead of stopping hard (rememberRowEndEase).
         androidx.compose.runtime.CompositionLocalProvider(
@@ -138,7 +139,7 @@ fun InstalledAppsHomeRow(
                     InstalledAppCard(
                         app = app,
                         loadImage = viewModel::image,
-                        onClick = { viewModel.launch(app) },
+                        onClick = { if (!move.placeAt(app.packageName, apps.map { it.packageName })) viewModel.launch(app) },
                         onLongClick = { actionsFor = app },
                         modifier = Modifier.focusRequester(requesters.getOrPut(app.packageName) { androidx.compose.ui.focus.FocusRequester() })
                             .reportAppsRowFocus(app) { viewModel.image(it) },
@@ -159,7 +160,7 @@ fun InstalledAppsHomeRow(
             onOpen = { viewModel.launch(app) },
             onMove = {
                 move.pickUp(app.packageName)
-                Toast.makeText(context, R.string.app_move_hint, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), Toast.LENGTH_SHORT).show()
             },
             onAppInfo = { viewModel.openAppInfo(app) },
             onRename = { viewModel.rename(app, it) },

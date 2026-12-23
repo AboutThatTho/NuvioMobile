@@ -128,6 +128,8 @@ internal fun PlayerRuntimeController.saveWatchProgressInternal(
     val parentContentType = contentType?.takeIf { it.isNotEmpty() } ?: return
 
     if (position < 1000) return
+    // Which copy it plays from, for resuming your provider's directly.
+    com.nuvio.tv.livetv.ondemand.OnDemandResume.played(context, parentContentId, parentContentType, currentStreamUrl, currentAddonName)
 
     val fallbackPercent = if (duration <= 0L) 5f else null
 

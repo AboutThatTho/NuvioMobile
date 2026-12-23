@@ -17,6 +17,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -175,9 +176,10 @@ fun BoxScope.SponsorSkipCard() {
             .align(Alignment.BottomStart)
             .padding(start = 32.dp, bottom = 110.dp)
             .skinPanel(RoundedCornerShape(10.dp), border = null, kind = SkinPanelKind.OVER_VIDEO)
+            .mobileTap(onClick = { SponsorBlockUi.accept() })
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {
         Text(if (prompt.highlight) stringResource(R.string.nutube_sb_jump_prompt) else stringResource(R.string.onetube_skip_prompt, prompt.label), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, style = androidx.tv.material3.MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
-        Text(stringResource(R.string.onetube_press_ok), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, style = androidx.tv.material3.MaterialTheme.typography.labelMedium)
+        if (com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.onetube_press_ok), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, style = androidx.tv.material3.MaterialTheme.typography.labelMedium)
     }
 }

@@ -88,7 +88,7 @@ internal fun ScoutHeroBlock(
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.layoutId(HERO_REASON).fillMaxWidth(.44f)
+            modifier = Modifier.layoutId(HERO_REASON).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.44f))
         )
         pick.overview?.takeIf { it.isNotBlank() }?.let { overview ->
             Text(
@@ -97,7 +97,7 @@ internal fun ScoutHeroBlock(
                 color = NuvioTheme.colors.TextSecondary,
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.layoutId(HERO_OVERVIEW).fillMaxWidth(.44f)
+                modifier = Modifier.layoutId(HERO_OVERVIEW).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.44f))
             )
         }
         ScoutHeroActions {
@@ -140,7 +140,7 @@ internal fun ScoutHeroKind(label: String, modifier: Modifier = Modifier) {
         color = NuvioTheme.colors.Secondary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        modifier = modifier.fillMaxWidth(.5f)
+        modifier = modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))
     )
 }
 
@@ -177,7 +177,7 @@ internal fun ScoutHeroFit(spacing: Dp, content: @Composable () -> Unit) {
 @Composable
 internal fun ScoutHeroLogo(logo: String?, name: String, height: Dp) {
     var failed by remember(logo) { mutableStateOf(false) }
-    Box(Modifier.fillMaxWidth(.5f).height(height), contentAlignment = Alignment.CenterStart) {
+    Box(Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f)).height(height), contentAlignment = Alignment.CenterStart) {
         if (!logo.isNullOrBlank() && !failed) {
             AsyncImage(
                 model = logo,

@@ -34,6 +34,7 @@ import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.PosterCardStyle
+import com.nuvio.tv.ui.util.spokenHeading
 
 /** A phone's "see all" for a row inside a collection folder: the row's own items as a grid (the folder's rows are not Home's, so Home's list can't show them). */
 @Composable
@@ -53,10 +54,10 @@ fun MobileFolderSeeAll(
     val style = PosterCardStyle(width = 112.dp, height = 168.dp, cornerRadius = 8.dp, focusedBorderWidth = 0.dp, focusedScale = 1f)
     Column(Modifier.fillMaxSize().background(Color(0xFF0D0E11)).statusBarsPadding()) {
         Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(44.dp).clip(CircleShape).clickable(onClick = onBack), contentAlignment = Alignment.Center) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+            Box(Modifier.size(44.dp).clip(CircleShape).clickable(role = androidx.compose.ui.semantics.Role.Button, onClick = onBack), contentAlignment = Alignment.Center) {
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_back), tint = Color.White)
             }
-            Text(row.catalogName, color = Color.White, fontSize = 22.sp, modifier = Modifier.padding(start = 8.dp))
+            Text(row.catalogName, color = Color.White, fontSize = 22.sp, modifier = Modifier.spokenHeading().padding(start = 8.dp))
         }
         LazyVerticalGrid(
             state = state,

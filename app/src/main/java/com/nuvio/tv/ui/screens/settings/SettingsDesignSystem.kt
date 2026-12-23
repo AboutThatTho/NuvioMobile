@@ -104,6 +104,7 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioRadii
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
+import com.nuvio.tv.ui.util.spokenHeading
 
 internal val SettingsContainerRadius = NuvioComponents.tokens.settings.containerRadius
 internal val SettingsPillRadius = NuvioRadii.tokens.full
@@ -161,7 +162,12 @@ internal fun settingsHeaderInset(): Dp = when (NuvioTheme.settingsUiStyle) {
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
 internal fun settingsRowShape(): RoundedCornerShape = when (NuvioTheme.settingsUiStyle) {
-    SettingsUiStyle.CLASSIC -> if (NuvioTheme.skin.softRows) SettingsHorizonGroupShape else RoundedCornerShape(SettingsPillRadius)
+    // On a phone the rows are several lines tall, and a pill's ends cut into the text.
+    SettingsUiStyle.CLASSIC -> when {
+        NuvioTheme.skin.softRows -> SettingsHorizonGroupShape
+        com.nuvio.tv.mobile.MobileMode.phoneDevice -> RoundedCornerShape(SettingsSecondaryCardRadius)
+        else -> RoundedCornerShape(SettingsPillRadius)
+    }
     SettingsUiStyle.ZEN -> SettingsZenRowShape
     SettingsUiStyle.HORIZON -> SettingsHorizonRowShape
 }
@@ -312,7 +318,8 @@ internal fun SettingsBrandPanel(
             style = MaterialTheme.typography.headlineMedium,
             color = titleColor,
             maxLines = 2,
-            overflow = TextOverflow.Ellipsis
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.spokenHeading()
         )
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
@@ -636,7 +643,8 @@ internal fun SettingsDetailHeader(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
             }
             Text(
@@ -656,7 +664,8 @@ internal fun SettingsDetailHeader(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.SemiBold),
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
             }
             Text(
@@ -674,7 +683,8 @@ internal fun SettingsDetailHeader(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.headlineMedium,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
             }
             Text(
@@ -706,14 +716,14 @@ internal fun SettingsGroupCard(
                     style = MaterialTheme.typography.labelMedium,
                     letterSpacing = 1.2.sp,
                     color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.padding(start = NuvioTheme.spacing.lg)
+                    modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg)
                 )
             }
             if (!subtitle.isNullOrBlank()) {
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextTertiary.copy(alpha = 0.8f),
+                    color = NuvioTheme.colors.TextTertiary,
                     modifier = Modifier.padding(start = NuvioTheme.spacing.lg)
                 )
             }
@@ -745,7 +755,8 @@ internal fun SettingsGroupCard(
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
             }
             if (!subtitle.isNullOrBlank()) {
@@ -759,6 +770,9 @@ internal fun SettingsGroupCard(
         }
     }
 }
+
+/** Room for the longest descriptions, which run longer still in other languages; three lines cut some off. */
+private const val SETTINGS_SUBTITLE_LINES = 8
 
 @Composable
 internal fun SettingsToggleRow(
@@ -774,6 +788,7 @@ internal fun SettingsToggleRow(
     expandSubtitleOnFocus: Boolean = false
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
+    var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
 
     Card(
@@ -798,8 +813,8 @@ internal fun SettingsToggleRow(
                 }
             },
         colors = settingsRowColors(),
-        border = settingsRowBorder(contentAlpha),
-        shape = CardDefaults.shape(settingsRowShape()),
+        border = settingsRowBorder(contentAlpha, if (tall || expandSubtitleOnFocus) settingsTallRowShape() else settingsRowShape()),
+        shape = CardDefaults.shape(if (tall || expandSubtitleOnFocus) settingsTallRowShape() else settingsRowShape()),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
         Row(
@@ -838,8 +853,9 @@ internal fun SettingsToggleRow(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
-                        maxLines = if (expandSubtitleOnFocus && isFocused) 8 else 3,
-                        overflow = TextOverflow.Ellipsis
+                        maxLines = SETTINGS_SUBTITLE_LINES,
+                        overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { tall = it.lineCount > 2 }
                     )
                 }
             }
@@ -870,6 +886,7 @@ internal fun SettingsActionRow(
     valueColor: Color = NuvioTheme.colors.TextSecondary
 ) {
     val contentAlpha = if (enabled) 1f else 0.4f
+    var tall by remember(subtitle) { mutableStateOf(false) } // Several lines: a pill's round ends would cut into them
     var isFocused by remember { mutableStateOf(false) }
 
     Card(
@@ -892,8 +909,8 @@ internal fun SettingsActionRow(
                 }
             },
         colors = settingsRowColors(),
-        border = settingsRowBorder(contentAlpha),
-        shape = CardDefaults.shape(settingsRowShape()),
+        border = settingsRowBorder(contentAlpha, if (tall) settingsTallRowShape() else settingsRowShape()),
+        shape = CardDefaults.shape(if (tall) settingsTallRowShape() else settingsRowShape()),
         scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
     ) {
         Row(
@@ -943,8 +960,9 @@ internal fun SettingsActionRow(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
-                        maxLines = 3,
-                        overflow = TextOverflow.Ellipsis
+                        maxLines = SETTINGS_SUBTITLE_LINES,
+                        overflow = TextOverflow.Ellipsis,
+                        onTextLayout = { tall = it.lineCount > 2 }
                     )
                 }
             }
@@ -957,7 +975,7 @@ internal fun SettingsActionRow(
                     color = valueColor.copy(alpha = contentAlpha),
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.widthIn(max = 260.dp)
+                    modifier = Modifier.widthIn(max = com.nuvio.tv.mobile.mobileDp(260.dp, 130.dp))
                 )
             }
 
@@ -1349,6 +1367,14 @@ internal fun SettingsTogglePill(
             .height(NuvioTheme.spacing.xl)
             .clip(RoundedCornerShape(SettingsPillRadius))
             .background(trackColor)
+            .then(
+                // Off, the track is nearly the colour of a highlighted row: an outline keeps it visible.
+                if (zen && !checked) {
+                    Modifier.border(NuvioTheme.spacing.hairline, NuvioTheme.colors.TextTertiary.copy(alpha = alpha), RoundedCornerShape(SettingsPillRadius))
+                } else {
+                    Modifier
+                }
+            )
             .padding(NuvioTheme.spacing.xxs),
         contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
     ) {

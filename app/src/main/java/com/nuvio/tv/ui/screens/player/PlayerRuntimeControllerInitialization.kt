@@ -235,7 +235,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             startupTrace?.mark(MovieStartupStep.ERROR)
             _uiState.update {
                 it.copy(error = if (isStalker) "VPN protection could not be verified for this Stalker stream."
-                    else failure.message ?: "VPN connection could not be verified.", showLoadingOverlay = false)
+                    else com.nuvio.tv.core.util.plainMessage(context, failure.message, "VPN connection could not be verified."), showLoadingOverlay = false)
             }
             return@launch
         }

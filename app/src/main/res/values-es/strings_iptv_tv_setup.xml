@@ -72,4 +72,6 @@
         <item quantity="many">"%d cambiados"</item>
         <item quantity="other">"%d cambiados"</item>
     </plurals>
+    <string name="best_match_title">"Mejor opción"</string>
+    <string name="best_match_sub">"Busca fuentes en cuanto se abre la página de un título y elige la mejor para esta TV, para que esté lista al pulsar Reproducir. La elección aparece bajo el título y como Reproducir la mejor al principio de la lista de fuentes. Desactívalo si un complemento añade o descarga contenido al buscarlo."</string>
 </resources>

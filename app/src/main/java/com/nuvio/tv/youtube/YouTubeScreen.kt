@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.Image
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -84,12 +85,14 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.stopHeldLeft
 import kotlin.math.abs
 import kotlinx.coroutines.delay
@@ -520,8 +523,8 @@ fun YouTubeScreen(
                                     viewModel.suggest(it)
                                 },
                                 singleLine = true,
-                                textStyle = androidx.tv.material3.MaterialTheme.typography.bodyLarge.copy(color = Color.White),
-                                cursorBrush = SolidColor(Color.White),
+                                textStyle = androidx.tv.material3.MaterialTheme.typography.bodyLarge.copy(color = NuvioTheme.colors.TextPrimary),
+                                cursorBrush = SolidColor(NuvioTheme.colors.TextPrimary),
                                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
                                 keyboardActions = KeyboardActions(onSearch = {
                                     // Close the keyboard and move on to the results.
@@ -578,7 +581,7 @@ fun YouTubeScreen(
                                         }
                                     },
                                 decorationBox = { inner ->
-                                    if (query.isEmpty()) Text(stringResource(R.string.onetube_search), color = Color.Gray, style = androidx.tv.material3.MaterialTheme.typography.bodyLarge)
+                                    if (query.isEmpty()) Text(stringResource(R.string.onetube_search), color = NuvioTheme.colors.TextTertiary, style = androidx.tv.material3.MaterialTheme.typography.bodyLarge)
                                     inner()
                                 }
                             )
@@ -589,12 +592,12 @@ fun YouTubeScreen(
                                         .size(24.dp)
                                         .clip(CircleShape)
                                         .background(
-                                            if (clearFocused) Color.White.copy(alpha = 0.16f)
+                                            if (clearFocused) NuvioTheme.colors.TextPrimary.copy(alpha = 0.16f)
                                             else Color.Transparent
                                         )
                                         .focusRequester(clearFocus)
                                         .onFocusChanged { clearFocused = it.isFocused }
-                                        .clickable {
+                                        .clickable(role = Role.Button) {
                                             query = ""
                                             viewModel.suggest("")
                                             if (searchEditing) {
@@ -608,7 +611,7 @@ fun YouTubeScreen(
                                     Icon(
                                         Icons.Default.Close,
                                         contentDescription = stringResource(R.string.onetube_clear_search),
-                                        tint = if (clearFocused) Color.White else Color.Gray,
+                                        tint = if (clearFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary,
                                         modifier = Modifier.size(16.dp)
                                     )
                                 }
@@ -636,11 +639,11 @@ fun YouTubeScreen(
                     } else if (subTitle != null) {
                         Text(
                             subTitle,
-                            color = Color.White,
+                            color = NuvioTheme.colors.TextPrimary,
                             style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.weight(1f).padding(start = CHIP_FOCUS_GAP)
+                            modifier = Modifier.spokenHeading().weight(1f).padding(start = CHIP_FOCUS_GAP)
                         )
                     } else {
                         // With every tab switched on the strip can be wider than the TV: its edges fade where
@@ -673,6 +676,7 @@ fun YouTubeScreen(
                                         onLongClick = { tabMenu = tab },
                                         modifier = Modifier.youTubeTabCarried(tab, tabs, tabMove) { tabs = it }
                                     ) {
+                                        if (tabMove.placeAt(tab.name, tabs.map { it.name })) return@TabChip
                                         query = ""
                                         collapseSearch()
                                         viewModel.selectTab(tab)
@@ -743,7 +747,8 @@ fun YouTubeScreen(
                         selected = search.filter == filter,
                         focusRequester = if (search.filter == filter) searchFilterFocus else null,
                         upFocusRequester = searchIconFocus,
-                        downFocusRequester = downToResults
+                        downFocusRequester = downToResults,
+                        second = true
                     ) { viewModel.setSearchFilter(filter) }
                 }
             }

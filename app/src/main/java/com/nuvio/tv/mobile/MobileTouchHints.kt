@@ -9,7 +9,7 @@ import androidx.annotation.StringRes
 
 /** [touch] (the same hint worded for taps: "Tap", "Press and hold") on a phone, else [tv]. */
 @StringRes
-fun touchHint(@StringRes tv: Int, @StringRes touch: Int): Int = if (MobileMode.scaffoldShown) touch else tv
+fun touchHint(@StringRes tv: Int, @StringRes touch: Int): Int = if (MobileMode.phoneDevice || MobileMode.scaffoldShown) touch else tv
 
 /** False on a phone: a hint that only explains remote keys (◀ ▶, Back) is left out there. */
-val keyHintsShown: Boolean get() = !MobileMode.scaffoldShown
+val keyHintsShown: Boolean get() = !MobileMode.phoneDevice && !MobileMode.scaffoldShown

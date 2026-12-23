@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.toggleReminder
 import com.nuvio.tv.livetv.sports.closeGame
 import com.nuvio.tv.livetv.sports.openGame
@@ -161,7 +162,7 @@ internal fun MuiUfcPage(
             // The hero at the top of the page: the event's wide picture behind, its poster, name, date and Watch.
             // The focus box wraps the clipped box (not the other way round): the ring is drawn outside the hero, and
             // a clip on the outside would cut it off, so a focused hero showed no ring at all.
-            MuiFocusBox(Modifier.fillMaxWidth().padding(end = 48.dp).height(236.dp), shape = RoundedCornerShape(24.dp), scale = 1f, glow = true, onClick = { onOpen(next) }) { _ ->
+            MuiFocusBox(Modifier.fillMaxWidth().padding(end = if (rememberIsMobileView()) UPRIGHT_EDGE else 48.dp).height(236.dp), shape = RoundedCornerShape(24.dp), scale = 1f, card = true, onClick = { onOpen(next) }) { _ ->
                 Box(
                     Modifier.fillMaxSize().clip(RoundedCornerShape(24.dp))
                         .background(Brush.horizontalGradient(listOf(deepen(base), Mui.Card))),
@@ -177,11 +178,11 @@ internal fun MuiUfcPage(
                         Column(Modifier.weight(1f)) {
                             val whenText = dayFmt.format(Date(next.startMs)).uppercase() + (if (hasRealTime(next)) " " + formatClock(next.startMs, use24h) else "")
                             MuiText(stringResource(R.string.live_next_event, whenText), size = 15, weight = FontWeight.Bold, color = Color(0xFFE6E8EC))
-                            MuiText(next.title, size = 36, strong = true, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
+                            MuiText(next.title, size = if (rememberIsMobileView()) 24 else 36, strong = true, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
                             val sub = listOfNotNull(next.subtitle, next.note).filter { it.isNotBlank() }.joinToString(" · ")
                             if (sub.isNotEmpty()) MuiText(sub, size = 17, color = Color(0xFFE6E8EC), maxLines = 1, modifier = Modifier.padding(top = 4.dp))
                             Spacer(Modifier.height(14.dp))
-                            MuiPill(stringResource(R.string.iptv_rec_watch), false, vector = Icons.Filled.PlayArrow, off = Color.White, offFg = Color.Black, focusBg = Mui.accent, onClick = {
+                            MuiPill(stringResource(R.string.iptv_rec_watch), false, vector = Icons.Filled.PlayArrow, onClick = {
                                 if (watchable != null) onWatch(next, watchable) else onOpen(next)
                             })
                         }
@@ -197,8 +198,8 @@ internal fun MuiUfcPage(
                     items(trailers, key = { it.id }) { ev ->
                         val art = arts[ev.id]
                         val image = art?.thumb ?: art?.fanart ?: art?.banner ?: art?.poster
-                        Column(Modifier.width(218.dp)) {
-                            MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = RoundedCornerShape(16.dp), scale = 1f, glow = true, onClick = {
+                        Column(Modifier.width(CARD_W)) {
+                            MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = RoundedCornerShape(16.dp), scale = 1f, card = true, onClick = {
                                 scope.launch {
                                     val own = art?.video?.takeIf { it.isNotBlank() }
                                     val clip = if (own != null) {
@@ -235,7 +236,7 @@ internal fun MuiUfcPage(
                     val featured = next != null && ev.id == next.id && (sameDay(ev.startMs, now) || ev.startMs - now < 7 * 24 * 3_600_000L)
                     val over = ev.state == GameState.POST
                     Column(Modifier.width(if (featured) 132.dp else 112.dp)) {
-                        MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(2f / 3f), shape = RoundedCornerShape(14.dp), scale = 1f, glow = true, onClick = { onOpen(ev) }) { _ ->
+                        MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(2f / 3f), shape = RoundedCornerShape(14.dp), scale = 1f, card = true, onClick = { onOpen(ev) }) { _ ->
                             Box(Modifier.fillMaxSize()) {
                                 UfcPoster(arts[ev.id], ev, Modifier.fillMaxSize().alpha(if (over) 0.78f else 1f))
                                 if (featured) Box(Modifier.fillMaxSize().border(3.dp, Mui.accent, RoundedCornerShape(14.dp)))
@@ -324,8 +325,9 @@ internal fun MuiUfcEventPage(
     val about = ev.about?.takeIf { it.isNotBlank() }
         ?: listOfNotNull(ev.subtitle, ev.note).filter { it.isNotBlank() }.joinToString(" · ").ifEmpty { league?.name ?: "UFC" }
 
-    Row(Modifier.fillMaxSize().padding(end = 48.dp), horizontalArrangement = Arrangement.spacedBy(28.dp)) {
-        Box(Modifier.width(210.dp).aspectRatio(2f / 3f).clip(RoundedCornerShape(18.dp))) {
+    val upright = rememberIsMobileView()
+    Row(Modifier.fillMaxSize().padding(end = if (upright) UPRIGHT_EDGE else 48.dp), horizontalArrangement = Arrangement.spacedBy(if (upright) 14.dp else 28.dp)) {
+        Box(Modifier.width(if (upright) 110.dp else 210.dp).aspectRatio(2f / 3f).clip(RoundedCornerShape(18.dp))) {
             UfcPoster(art, ev, Modifier.fillMaxSize())
         }
         LazyColumn(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp), contentPadding = PaddingValues(bottom = 60.dp)) {
@@ -344,7 +346,7 @@ internal fun MuiUfcEventPage(
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     val best = channels.firstOrNull()
                     if (ev.state != GameState.POST) {
-                        MuiPill(stringResource(R.string.iptv_rec_watch), false, requester = first, vector = Icons.Filled.Tv, off = Color.White, offFg = Color.Black, focusBg = Mui.accent, onClick = {
+                        MuiPill(stringResource(R.string.iptv_rec_watch), false, requester = first, vector = Icons.Filled.Tv, onClick = {
                             if (best != null) onWatch(best) else LiveTvNotice.show(noneShow)
                         })
                     }

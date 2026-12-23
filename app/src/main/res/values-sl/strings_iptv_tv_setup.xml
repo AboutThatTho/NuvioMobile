@@ -74,4 +74,6 @@
         <item quantity="few">%d spremenjene</item>
         <item quantity="other">%d spremenjenih</item>
     </plurals>
+    <string name="best_match_title">"Najboljše ujemanje"</string>
+    <string name="best_match_sub">"Vire išče takoj, ko se odpre stran naslova, in izbere najboljšega za ta televizor, da je pripravljen, ko pritisnete Predvajaj. Izbira je prikazana pod naslovom in kot Predvajaj najboljše na vrhu seznama virov. Izklopite, če kateri dodatek ob iskanju dodaja ali prenaša vsebino."</string>
 </resources>

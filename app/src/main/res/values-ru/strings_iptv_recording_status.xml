@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">"Записи"</string>
     <string name="iptv_rec_notif_channel_desc">Показывается, пока идёт запись Live TV</string>
     <string name="iptv_rec_notif_recording">Запись Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">преобразование не удалось</string>
 </resources>

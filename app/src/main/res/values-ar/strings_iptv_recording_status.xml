@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">"التسجيلات"</string>
     <string name="iptv_rec_notif_channel_desc">يظهر أثناء تسجيل Live TV</string>
     <string name="iptv_rec_notif_recording">تسجيل Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">فشل التحويل</string>
 </resources>

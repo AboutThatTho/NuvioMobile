@@ -66,7 +66,7 @@
     <string name="sharing_cat_channels">Live TV 與頻道</string>
     <string name="sharing_cat_guide">節目指南與回看</string>
     <string name="sharing_cat_sports">運動</string>
-    <string name="sharing_cat_on_demand">\"On Demand\"</string>
+    <string name="sharing_cat_on_demand">"On Demand"</string>
     <string name="sharing_cat_home">主頁、選單與日曆</string>
     <string name="sharing_cat_playback">播放</string>
     <string name="sharing_cat_appearance">外觀與無障礙</string>
@@ -89,7 +89,7 @@
     <string name="sharing_sec_home_discovery">主頁與發現</string>
     <string name="sharing_sec_home_menu_calendar">主頁、選單與日曆</string>
     <string name="sharing_sec_image_memory_rendering">影象記憶體與渲染</string>
-    <string name="sharing_sec_live_tv">\"Live TV\"</string>
+    <string name="sharing_sec_live_tv">"Live TV"</string>
     <string name="sharing_sec_live_tv_playback">Live TV 播放</string>
     <string name="sharing_sec_memory">記憶體</string>
     <string name="sharing_sec_multiview">多畫面</string>
@@ -277,7 +277,7 @@
     <string name="sharing_f_profile_layout_settings_always_show_landscape_clearlogo">始終在橫版卡片上顯示標題標誌</string>
     <string name="sharing_f_profile_layout_settings_blur_continue_watching_next_up">模糊繼續觀看中的下一集</string>
     <string name="sharing_f_profile_layout_settings_blur_unwatched_episodes">@string/layout_blur_unwatched</string>
-    <string name="sharing_f_profile_layout_settings_catalog_addon_name_enabled">在目錄上顯示副檔名稱</string>
+    <string name="sharing_f_profile_layout_settings_catalog_addon_name_enabled">在目錄上顯示擴充套件名稱</string>
     <string name="sharing_f_profile_layout_settings_catalog_type_suffix_enabled">在目錄名稱後顯示型別</string>
     <string name="sharing_f_profile_layout_settings_classic_focus_gradient_enabled">經典高亮漸變</string>
     <string name="sharing_f_profile_layout_settings_compose_highlighter_enabled">@string/advanced_compose_highlighter</string>
@@ -350,7 +350,7 @@
     <string name="sharing_f_live_home_row_limit">Live TV 行長度</string>
     <string name="sharing_f_live_home_row_opens_guide">Live TV 行開啟節目指南</string>
     <string name="sharing_f_live_home_row_playlist_names">Live TV 行上的播放清單名稱</string>
-    <string name="sharing_f_live_home_row_show_next">\"顯示下一個節目\"</string>
+    <string name="sharing_f_live_home_row_show_next">"顯示下一個節目"</string>
     <string name="sharing_f_live_home_row_sort">Live TV 行順序</string>
     <string name="sharing_f_live_home_row_source">Live TV 行來源</string>
     <string name="sharing_f_live_home_row_title">@string/iptv_settings_home_row_title</string>
@@ -442,7 +442,7 @@
     <string name="sharing_f_profile_player_settings_audio_amplification_db">音量增強（dB）</string>
     <string name="sharing_f_profile_player_settings_audio_output_channels">音訊輸出聲道</string>
     <string name="sharing_f_profile_player_settings_back_buffer_duration_ms">倒回緩衝（毫秒）</string>
-    <string name="sharing_f_profile_player_settings_buffer_budget_managed">\"讓應用程式決定緩衝區大小\"</string>
+    <string name="sharing_f_profile_player_settings_buffer_budget_managed">"讓應用程式決定緩衝區大小"</string>
     <string name="sharing_f_profile_player_settings_buffer_engine_enabled">緩衝引擎</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_ms">播放前緩衝（毫秒）</string>
     <string name="sharing_f_profile_player_settings_buffer_for_playback_after_rebuffer_ms">卡頓後緩衝（毫秒）</string>
@@ -477,7 +477,7 @@
     <string name="sharing_f_profile_player_settings_stream_low_quality_groups">低畫質流分組</string>
     <string name="sharing_f_profile_player_settings_stream_quality_rules">流畫質規則</string>
     <string name="sharing_f_profile_player_settings_stream_reuse_last_link_cache_hours">複用上次連結的時長（小時）</string>
-    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">\"移除 HDR10+ 資料\"</string>
+    <string name="sharing_f_profile_player_settings_strip_hdr10plus_sei">"移除 HDR10+ 資料"</string>
     <string name="sharing_f_profile_player_settings_target_buffer_size_mb">目標緩衝記憶體</string>
     <string name="sharing_f_global_device_player_tunneled_surface_fill">隧道表面填充</string>
     <string name="sharing_f_profile_player_settings_tunneling_enabled">隧道模式</string>
@@ -654,7 +654,6 @@
     <string name="sharing_f_live_sports_leaguenetworkchannels">聯賽電視臺頻道</string>
     <string name="sharing_f_live_sports_networkchannels">電視臺頻道選擇</string>
     <string name="sharing_f_live_sports_onlyonmychannels">僅我的頻道上的比賽</string>
-    <string name="sharing_f_live_sports_includehiddengroups">包含隱藏的群組</string>
     <string name="sharing_f_live_sports_pinnedscores">置頂比分</string>
     <string name="sharing_f_live_sports_preferredgroups">首選頻道分組</string>
     <string name="sharing_f_live_sports_leaguechannels">首選聯賽頻道</string>
@@ -676,6 +675,23 @@
     <plurals name="sharing_settings_count">
         <item quantity="other">%d 項設定</item>
     </plurals>
+    <string name="sharing_page_subtitle">這台電視上的個人檔案、與其他裝置的同步以及備份，都在同一處。</string>
+    <string name="sharing_section_profiles">個人檔案</string>
+    <string name="sharing_section_profiles_summary">管理個人檔案並在它們之間複製設定</string>
+    <string name="sharing_manage_profiles_summary">新增、編輯、刪除和鎖定個人檔案。</string>
+    <string name="sharing_section_backups">備份</string>
+    <string name="sharing_section_choices">每項設定的選擇</string>
+    <string name="sharing_section_choices_summary">哪些設定在個人檔案間共用，哪些會同步</string>
+    <string name="sharing_more">更多</string>
+    <string name="sharing_copy_choose_label">要複製的設定</string>
+    <string name="sharing_google_drive">Google 雲端硬碟</string>
+    <string name="sharing_drive_disconnect">停止使用 Google 雲端硬碟</string>
+    <string name="live_sync_shortcut_title">同步和備份</string>
+    <string name="live_sync_shortcut_on">同步已開啟</string>
+    <string name="live_sync_shortcut_off">同步已關閉</string>
+    <string name="live_sync_shortcut_opens">開啟 設定 › 個人資料與同步</string>
+    <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER 跟隨圖示顏色"</string>
+    <string name="sharing_f_live_sports_includehiddengroups">包含隱藏的群組</string>
     <string name="sharing_err_dest_removed">目標資料已被刪除。請重新選擇目標。</string>
     <string name="sharing_err_profile_changed_review">資料已更改。請重新檢查副本。</string>
     <string name="sharing_err_dest_profile_removed">目標資料已被刪除。</string>
@@ -694,21 +710,6 @@
     <string name="sharing_sec_video_hdr">影片和 HDR</string>
     <string name="sharing_sec_sources_autoplay">來源、自動播放和下一集</string>
     <string name="sharing_sec_subtitle_look">字幕外觀</string>
-    <string name="live_sync_shortcut_off">同步已關閉</string>
-    <string name="live_sync_shortcut_on">同步已開啟</string>
-    <string name="live_sync_shortcut_opens">開啟 設定 › 帳戶 &amp; 個人資料</string>
-    <string name="live_sync_shortcut_title">同步和備份</string>
-    <string name="sharing_copy_choose_label">要複製的設定</string>
-    <string name="sharing_drive_disconnect">停止使用 Google 雲端硬碟</string>
-    <string name="sharing_google_drive">Google 雲端硬碟</string>
-    <string name="sharing_manage_profiles_summary">新增、編輯、刪除和鎖定個人檔案。</string>
-    <string name="sharing_more">更多</string>
-    <string name="sharing_page_subtitle">這台電視上的個人檔案、與其他裝置的同步以及備份，都在同一處。</string>
-    <string name="sharing_section_backups">備份</string>
-    <string name="sharing_section_choices">每項設定的選擇</string>
-    <string name="sharing_section_choices_summary">哪些設定在個人檔案間共用，哪些會同步</string>
-    <string name="sharing_section_profiles">個人檔案</string>
-    <string name="sharing_section_profiles_summary">管理個人檔案並在它們之間複製設定</string>
     <string name="sharing_f_live_search_start_guide">從節目指南搜尋的分頁</string>
     <string name="sharing_f_live_search_start_ondemand">從隨選搜尋的分頁</string>
     <string name="sharing_f_live_search_everything_catalog">「全部」包含電影和影集</string>

@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">Nahrávky</string>
     <string name="iptv_rec_notif_channel_desc">Zobrazuje sa, kým Live TV nahráva</string>
     <string name="iptv_rec_notif_recording">Nahrávanie Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">konverzia zlyhala</string>
 </resources>

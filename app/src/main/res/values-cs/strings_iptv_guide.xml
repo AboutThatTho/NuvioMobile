@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Nová skupina</string>
     <string name="iptv_guide_group_name">Název skupiny</string>
     <string name="iptv_guide_rename_group">Přejmenovat skupinu</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Žádné informace</string>
     <string name="iptv_guide_search">Hledat</string>
     <string name="iptv_guide_assign_epg">Přiřadit EPG</string>
@@ -129,6 +129,9 @@
     <string name="iptv_guide_notice_recent_cleared">Naposledy sledované vymazáno</string>
     <string name="iptv_guide_notice_no_channels_in">Žádné kanály v %1$s</string>
     <string name="iptv_guide_shows_matching">Zobrazuje shody pro „%1$s“</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Kde hledá Změnit logo. Vypněte zdroje, které v seznamu nechcete."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Programový průvodce není k dispozici</string>
     <string name="iptv_guide_add_to_group_title">Přidat „%1$s“ do…</string>
     <string name="iptv_guide_added_to_favorites">Přidáno %1$d do oblíbených</string>
     <string name="iptv_guide_all_guides">Všechny průvodce</string>
@@ -323,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Dolů pro čtení dalšího</string>
     <string name="iptv_guide_read_back_up">▲  Nahoru pro návrat</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Nahoru / Dolů pro čtení</string>
-    <string name="iptv_guide_no_program_guide">Žádný průvodce pořadů není k dispozici</string>
     <string name="iptv_guide_recording_still_starting">Nahrávání se teprve spouští — zkus to znovu za pár sekund</string>
 </resources>

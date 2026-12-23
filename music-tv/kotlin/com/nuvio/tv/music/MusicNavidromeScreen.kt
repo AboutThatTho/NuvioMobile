@@ -6,13 +6,10 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.livetv.mui.Mui
 
-import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,25 +25,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.filled.Album
 import androidx.compose.material.icons.filled.Cloud
 import androidx.compose.material.icons.filled.CloudDone
-import androidx.compose.material.icons.filled.Logout
-import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PlaylistPlay
 import androidx.compose.material.icons.filled.QrCode2
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Save
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Sync
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -59,32 +47,32 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import com.nuvio.tv.mobile.mobileDp
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.core.util.withAppLocale
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.MultiFormatWriter
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -112,7 +100,9 @@ internal fun MusicNavidromeScreen(
     var playlists by remember { mutableStateOf<List<NavidromePlaylist>>(emptyList()) }
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
+    var playlistsError by remember { mutableStateOf<String?>(null) }
     var reload by remember { mutableIntStateOf(0) }
+    var detailReload by remember { mutableIntStateOf(0) }
     var albumDetail by remember { mutableStateOf<NavidromeAlbumDetail?>(null) }
     var playlistDetail by remember { mutableStateOf<NavidromePlaylistDetail?>(null) }
     var detailLoading by remember { mutableStateOf(false) }
@@ -127,7 +117,7 @@ internal fun MusicNavidromeScreen(
             MusicNavidromeSetup.start(context)
         }
         withFrameNanos { }
-        runCatching { closeFocus.requestFocus() }
+        closeFocus.tryRequestFocus()
     }
 
     LaunchedEffect(config.configured) {
@@ -144,35 +134,42 @@ internal fun MusicNavidromeScreen(
         if (!config.configured) return@LaunchedEffect
         loading = true
         error = null
+        playlistsError = null
         val albumsResult = withContext(Dispatchers.IO) { MusicNavidrome.albums() }
         val playlistsResult = withContext(Dispatchers.IO) { MusicNavidrome.playlists() }
         albumsResult.onSuccess { albums = it }
         playlistsResult.onSuccess { playlists = it }
-        error = albumsResult.exceptionOrNull()?.message
-            ?: playlistsResult.exceptionOrNull()?.message
+        val connectFailed = context.withAppLocale().getString(R.string.music_navidrome_connect_failed)
+        error = albumsResult.exceptionOrNull()?.let { plainError(context, it, connectFailed) }
+        playlistsError = playlistsResult.exceptionOrNull()?.let { plainError(context, it, connectFailed) }
         loading = false
     }
 
-    LaunchedEffect(albumDetail?.album?.id) {
+    LaunchedEffect(albumDetail != null || playlistDetail != null) {
+        // The row pressed is gone from the screen: hold the remote on Back while its songs load.
+        if (albumDetail != null || playlistDetail != null) closeFocus.tryRequestFocus()
+    }
+
+    LaunchedEffect(albumDetail?.album?.id, detailReload) {
         val album = albumDetail?.album ?: return@LaunchedEffect
         if (albumDetail?.songs?.isNotEmpty() == true) return@LaunchedEffect
         detailLoading = true
         detailError = null
         withContext(Dispatchers.IO) { MusicNavidrome.album(album.id) }.fold(
             onSuccess = { albumDetail = it },
-            onFailure = { detailError = it.message ?: context.withAppLocale().getString(R.string.music_navidrome_album_failed) }
+            onFailure = { detailError = plainError(context, it, context.withAppLocale().getString(R.string.music_navidrome_album_failed)) }
         )
         detailLoading = false
     }
 
-    LaunchedEffect(playlistDetail?.playlist?.id) {
+    LaunchedEffect(playlistDetail?.playlist?.id, detailReload) {
         val playlist = playlistDetail?.playlist ?: return@LaunchedEffect
         if (playlistDetail?.songs?.isNotEmpty() == true) return@LaunchedEffect
         detailLoading = true
         detailError = null
         withContext(Dispatchers.IO) { MusicNavidrome.playlist(playlist.id) }.fold(
             onSuccess = { playlistDetail = it },
-            onFailure = { detailError = it.message ?: context.withAppLocale().getString(R.string.music_navidrome_playlist_failed) }
+            onFailure = { detailError = plainError(context, it, context.withAppLocale().getString(R.string.music_navidrome_playlist_failed)) }
         )
         detailLoading = false
     }
@@ -186,57 +183,31 @@ internal fun MusicNavidromeScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(MusicPalette.background)) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 40.dp, vertical = 20.dp)) {
-            Row(
-                Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(14.dp)
-            ) {
-                NavidromeCloseButton(
-                    modifier = Modifier.focusRequester(closeFocus),
-                    onClick = {
-                        if (albumDetail != null) albumDetail = null
-                        else if (playlistDetail != null) playlistDetail = null
-                        else if (showServerSetup && config.configured) showServerSetup = false
-                        else onClose()
-                    }
-                )
-                Column(Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.music_integrations_navidrome),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
-                        fontSize = 34.sp,
-                        lineHeight = 37.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = when {
-                            !config.configured -> stringResource(R.string.music_navidrome_link_subsonic)
-                            config.configured -> config.url
-                            else -> stringResource(R.string.music_navidrome_link_server)
-                        },
-                        color = MusicPalette.textMuted,
-                        fontSize = 13.sp,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                if (config.configured && albumDetail == null && playlistDetail == null) {
-                    NavidromePill(
+    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
+        Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
+            MusicPageHeader(
+                title = stringResource(R.string.music_integrations_navidrome),
+                subtitle = if (config.configured) config.url else stringResource(R.string.music_navidrome_link_subsonic),
+                onBack = {
+                    if (albumDetail != null) albumDetail = null
+                    else if (playlistDetail != null) playlistDetail = null
+                    else if (showServerSetup && config.configured) showServerSetup = false
+                    else onClose()
+                },
+                backFocus = closeFocus,
+                actions = if (!config.configured || albumDetail != null || playlistDetail != null) null else ({
+                    MusicButton(
                         icon = Icons.Default.Refresh,
                         label = stringResource(R.string.music_refresh),
                         onClick = { reload++ }
                     )
-                    NavidromePill(
+                    MusicButton(
                         icon = Icons.Default.Settings,
                         label = stringResource(R.string.music_server),
                         onClick = { showServerSetup = true }
                     )
-                }
-            }
+                })
+            )
 
             Spacer(Modifier.height(14.dp))
 
@@ -265,7 +236,7 @@ internal fun MusicNavidromeScreen(
                                     showServerSetup = false
                                     done()
                                 },
-                                onFailure = { failed(it.message ?: context.getString(R.string.music_navidrome_connect_failed)) }
+                                onFailure = { failed(plainError(context, it, context.getString(R.string.music_navidrome_connect_failed))) }
                             )
                         }
                     }
@@ -277,7 +248,7 @@ internal fun MusicNavidromeScreen(
                     error = detailError,
                     playback = playback,
                     modifier = Modifier.weight(1f).fillMaxWidth(),
-                    onBack = { albumDetail = null },
+                    onRetry = { detailReload++ },
                     onPlay = onPlay
                 )
 
@@ -288,7 +259,7 @@ internal fun MusicNavidromeScreen(
                     playback = playback,
                     savedMessage = savedMessage,
                     modifier = Modifier.weight(1f).fillMaxWidth(),
-                    onBack = { playlistDetail = null },
+                    onRetry = { detailReload++ },
                     onPlay = onPlay,
                     onSave = {
                         val detail = playlistDetail
@@ -305,7 +276,7 @@ internal fun MusicNavidromeScreen(
                     albums = albums,
                     playlists = playlists,
                     loading = loading,
-                    error = error,
+                    error = if (section == NavidromeSection.ALBUMS) error else playlistsError,
                     modifier = Modifier.weight(1f).fillMaxWidth(),
                     onRetry = { reload++ },
                     onAlbum = { albumDetail = NavidromeAlbumDetail(it, emptyList()) },
@@ -328,21 +299,12 @@ private fun NavidromeSetupContent(
     onCancel: (() -> Unit)?,
     onConnect: (String, String, String, () -> Unit, (String) -> Unit) -> Unit
 ) {
-    Row(
-        modifier,
-        horizontalArrangement = Arrangement.spacedBy(20.dp)
-    ) {
-        NavidromePhoneCard(
-            setup = setup,
-            modifier = Modifier.weight(1f),
-            onStartSetup = onStartSetup
-        )
-        NavidromeManualCard(
-            config = config,
-            modifier = Modifier.weight(1f),
-            onCancel = onCancel,
-            onConnect = onConnect
-        )
+    // Typing is the easy way on a phone; the code is for whoever holds another one.
+    val phone = rememberIsPhoneDevice()
+    val code: @Composable (Modifier) -> Unit = { NavidromePhoneCard(setup, it, onStartSetup) }
+    val form: @Composable (Modifier) -> Unit = { NavidromeManualCard(config, it, onCancel, onConnect) }
+    Box(if (phone) modifier.verticalScroll(rememberScrollState()) else modifier) {
+        MusicPair(gap = 20.dp, first = if (phone) form else code, second = if (phone) code else form)
     }
 }
 
@@ -352,13 +314,11 @@ private fun NavidromePhoneCard(
     modifier: Modifier = Modifier,
     onStartSetup: () -> Unit
 ) {
-    val bitmap = rememberNavidromeQr(setup.url)
+    val bitmap = rememberMusicQr(setup.url)
     Column(
         modifier
             .fillMaxSize()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MusicPalette.surface)
-            .border(1.dp, MusicPalette.border, RoundedCornerShape(20.dp))
+            .musicPanel()
             .padding(20.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -373,16 +333,17 @@ private fun NavidromePhoneCard(
             Text(
                 text = stringResource(R.string.music_link_with_phone),
                 color = MusicPalette.text,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
+                fontSize = MusicType.Large,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.spokenHeading()
             )
         }
         Spacer(Modifier.height(6.dp))
         Text(
             text = stringResource(R.string.music_navidrome_scan_help),
             color = MusicPalette.textSecondary,
-            fontSize = 12.sp,
-            lineHeight = 17.sp,
+            fontSize = MusicType.Small,
+            lineHeight = MusicType.SmallLine,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )
         Spacer(Modifier.height(14.dp))
@@ -390,13 +351,13 @@ private fun NavidromePhoneCard(
             Modifier
                 .size(230.dp)
                 .clip(RoundedCornerShape(16.dp))
-                .background(Color.White)
+                .background(MusicLook.QrPaper)
                 .padding(12.dp),
             contentAlignment = Alignment.Center
         ) {
             if (bitmap != null) {
                 Image(
-                    bitmap = bitmap.asImageBitmap(),
+                    bitmap = bitmap,
                     contentDescription = stringResource(R.string.music_navidrome_qr),
                     contentScale = ContentScale.Fit,
                     modifier = Modifier.fillMaxSize()
@@ -412,31 +373,30 @@ private fun NavidromePhoneCard(
         }
         Spacer(Modifier.height(10.dp))
         Text(
-            text = setup.url ?: setup.error ?: stringResource(R.string.music_phone_starting),
+            text = setup.url ?: setup.error?.let { knownText(it) } ?: stringResource(R.string.music_phone_starting),
             color = if (setup.error != null) MusicPalette.error else MusicPalette.textMuted,
-            fontSize = 9.sp,
+            fontSize = MusicType.Tiny,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             textAlign = androidx.compose.ui.text.style.TextAlign.Center
         )
         setup.message?.let {
             Spacer(Modifier.height(6.dp))
-            Text(text = it, color = MusicPalette.accentTeal, fontSize = 11.sp)
+            Text(text = it, color = MusicPalette.accent, fontSize = MusicType.Small)
         }
         Spacer(Modifier.weight(1f))
         if (setup.error != null || setup.url == null || setup.connected) {
-            NavidromePill(
+            MusicButton(
                 icon = Icons.Default.CloudDone,
                 label = if (setup.connected) stringResource(R.string.tracking_status_connected)
                 else stringResource(R.string.music_show_new_qr),
-                primary = true,
                 onClick = onStartSetup
             )
         } else {
             Text(
                 text = stringResource(R.string.music_waiting_for_phone),
                 color = MusicPalette.textMuted,
-                fontSize = 11.sp
+                fontSize = MusicType.Small
             )
         }
     }
@@ -458,38 +418,37 @@ private fun NavidromeManualCard(
     Column(
         modifier
             .fillMaxSize()
-            .clip(RoundedCornerShape(20.dp))
-            .background(MusicPalette.surface)
-            .border(1.dp, MusicPalette.border, RoundedCornerShape(20.dp))
+            .musicPanel()
             .padding(20.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             Icon(
                 Icons.Default.Cloud,
                 contentDescription = null,
-                tint = MusicPalette.accentTeal,
+                tint = MusicPalette.accent,
                 modifier = Modifier.size(24.dp)
             )
             Spacer(Modifier.width(9.dp))
             Text(
                 text = stringResource(R.string.music_or_type_here),
                 color = MusicPalette.text,
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
+                fontSize = MusicType.Large,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.spokenHeading()
             )
         }
         Spacer(Modifier.height(6.dp))
         Text(
             text = stringResource(R.string.music_navidrome_remote_help),
             color = MusicPalette.textSecondary,
-            fontSize = 12.sp,
-            lineHeight = 17.sp
+            fontSize = MusicType.Small,
+            lineHeight = MusicType.SmallLine
         )
         Spacer(Modifier.height(14.dp))
         NavidromeField(
             label = stringResource(R.string.music_server_url),
             value = url,
-            placeholder = "https://music.example.com",
+            placeholder = stringResource(R.string.music_example_navidrome),
             onValueChange = { url = it }
         )
         Spacer(Modifier.height(10.dp))
@@ -509,14 +468,14 @@ private fun NavidromeManualCard(
         )
         error?.let {
             Spacer(Modifier.height(8.dp))
-            Text(text = it, color = MusicPalette.error, fontSize = 11.sp)
+            Text(text = knownText(it), color = MusicPalette.error, fontSize = MusicType.Small)
         }
+        Spacer(Modifier.height(NuvioTheme.spacing.md))
         Spacer(Modifier.weight(1f))
-        Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-            NavidromePill(
+        MusicActions {
+            MusicButton(
                 icon = Icons.Default.CloudDone,
                 label = if (busy) stringResource(R.string.music_connecting) else stringResource(R.string.music_webdav_connect_button),
-                primary = true,
                 enabled = !busy,
                 onClick = {
                     busy = true
@@ -530,7 +489,7 @@ private fun NavidromeManualCard(
                 }
             )
             if (onCancel != null) {
-                NavidromePill(
+                MusicButton(
                     icon = Icons.AutoMirrored.Filled.ArrowBack,
                     label = stringResource(R.string.action_cancel),
                     onClick = onCancel
@@ -559,18 +518,14 @@ private fun MusicLibraryContent(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(9.dp)
     ) {
-        NavidromeSectionPill(
-            icon = Icons.Default.Album,
-            label = stringResource(R.string.music_navidrome_albums),
+        MusicSubTab(
+            label = "${stringResource(R.string.music_navidrome_albums)} ${albums.size}",
             selected = section == NavidromeSection.ALBUMS,
-            count = albums.size,
             onClick = { onSection(NavidromeSection.ALBUMS) }
         )
-        NavidromeSectionPill(
-            icon = Icons.Default.PlaylistPlay,
-            label = stringResource(R.string.music_navidrome_playlists),
+        MusicSubTab(
+            label = "${stringResource(R.string.music_navidrome_playlists)} ${playlists.size}",
             selected = section == NavidromeSection.PLAYLISTS,
-            count = playlists.size,
             onClick = { onSection(NavidromeSection.PLAYLISTS) }
         )
     }
@@ -601,7 +556,7 @@ private fun MusicLibraryContent(
                         MusicNavidrome.config.value,
                         album.coverArt
                     ),
-                    trailing = "${album.songCount} tracks",
+                    trailing = pluralStringResource(R.plurals.music_track_count, album.songCount, album.songCount),
                     onClick = { onAlbum(album) }
                 )
             }
@@ -619,7 +574,7 @@ private fun MusicLibraryContent(
                         MusicNavidrome.config.value,
                         playlist.coverArt
                     ),
-                    trailing = "${playlist.songCount} tracks",
+                    trailing = pluralStringResource(R.plurals.music_track_count, playlist.songCount, playlist.songCount),
                     onClick = { onPlaylist(playlist) }
                 )
             }
@@ -635,13 +590,11 @@ private fun AlbumDetailContent(
     error: String?,
     playback: MusicPlayerStore.State,
     modifier: Modifier = Modifier,
-    onBack: () -> Unit,
+    onRetry: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit
 ) {
     Column(modifier) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        NavidromeBackButton(onBack)
-        Spacer(Modifier.width(14.dp))
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         MusicArtwork(
             url = detail.album.coverArt?.let { MusicNavidrome.coverUrl(MusicNavidrome.config.value, it) },
             modifier = Modifier.size(84.dp),
@@ -654,28 +607,28 @@ private fun AlbumDetailContent(
             Text(
                 text = detail.album.name,
                 color = MusicPalette.text,
-                fontSize = 24.sp,
+                fontSize = MusicType.Headline,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading()
             )
             Text(
                 text = detail.album.artist,
                 color = MusicPalette.textSecondary,
-                fontSize = 12.sp,
+                fontSize = MusicType.Small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = "${detail.songs.size} tracks",
+                text = pluralStringResource(R.plurals.music_track_count, detail.songs.size, detail.songs.size),
                 color = MusicPalette.textMuted,
-                fontSize = 10.sp
+                fontSize = MusicType.Tiny
             )
         }
-        NavidromePill(
+        MusicButton(
             icon = Icons.Default.PlayArrow,
             label = stringResource(R.string.music_play_album),
-            primary = true,
             onClick = { if (detail.songs.isNotEmpty()) onPlay(detail.songs, 0) }
         )
     }
@@ -686,6 +639,7 @@ private fun AlbumDetailContent(
         error = error,
         playback = playback,
         modifier = Modifier.weight(1f),
+        onRetry = onRetry,
         onPlay = onPlay
     )
     }
@@ -699,14 +653,25 @@ private fun PlaylistDetailContent(
     playback: MusicPlayerStore.State,
     savedMessage: String?,
     modifier: Modifier = Modifier,
-    onBack: () -> Unit,
+    onRetry: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit,
     onSave: () -> Unit
 ) {
+    val upright = rememberIsMobileView()
+    val buttons: @Composable () -> Unit = {
+        MusicButton(
+            icon = Icons.Default.PlayArrow,
+            label = stringResource(R.string.music_play),
+            onClick = { if (detail.songs.isNotEmpty()) onPlay(detail.songs, 0) }
+        )
+        MusicButton(
+            icon = Icons.Default.Save,
+            label = stringResource(R.string.music_save_to_library),
+            onClick = onSave
+        )
+    }
     Column(modifier) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        NavidromeBackButton(onBack)
-        Spacer(Modifier.width(14.dp))
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         MusicArtwork(
             url = detail.playlist.coverArt?.let {
                 MusicNavidrome.coverUrl(MusicNavidrome.config.value, it)
@@ -721,39 +686,33 @@ private fun PlaylistDetailContent(
             Text(
                 text = detail.playlist.name,
                 color = MusicPalette.text,
-                fontSize = 24.sp,
+                fontSize = MusicType.Headline,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
-                overflow = TextOverflow.Ellipsis
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading()
             )
             Text(
                 text = detail.playlist.owner ?: stringResource(R.string.music_navidrome_playlist),
                 color = MusicPalette.textSecondary,
-                fontSize = 12.sp,
+                fontSize = MusicType.Small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
             Text(
-                text = "${detail.songs.size} tracks",
+                text = pluralStringResource(R.plurals.music_track_count, detail.songs.size, detail.songs.size),
                 color = MusicPalette.textMuted,
-                fontSize = 10.sp
+                fontSize = MusicType.Tiny
             )
             savedMessage?.let {
-                Text(text = it, color = MusicPalette.accentTeal, fontSize = 10.sp)
+                Text(text = it, color = MusicPalette.accent, fontSize = MusicType.Tiny)
             }
         }
-        NavidromePill(
-            icon = Icons.Default.PlayArrow,
-            label = stringResource(R.string.music_play),
-            primary = true,
-            onClick = { if (detail.songs.isNotEmpty()) onPlay(detail.songs, 0) }
-        )
-        Spacer(Modifier.width(8.dp))
-        NavidromePill(
-            icon = Icons.Default.Save,
-            label = stringResource(R.string.music_save_to_library),
-            onClick = onSave
-        )
+        if (!upright) buttons()
+    }
+    if (upright) {
+        Spacer(Modifier.height(10.dp))
+        MusicActions(buttons)
     }
     Spacer(Modifier.height(10.dp))
     NavidromeSongList(
@@ -762,32 +721,34 @@ private fun PlaylistDetailContent(
         error = error,
         playback = playback,
         modifier = Modifier.weight(1f),
+        onRetry = onRetry,
         onPlay = onPlay
     )
     }
 }
 
 @Composable
-private fun NavidromeSongList(
+internal fun NavidromeSongList(
     songs: List<Song>,
     loading: Boolean,
     error: String?,
     playback: MusicPlayerStore.State,
     modifier: Modifier = Modifier,
+    onRetry: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit
 ) {
     when {
         loading -> MusicLoading(modifier)
         error != null -> MusicErrorState(
             message = error,
-            onRetry = {},
+            onRetry = onRetry,
             modifier = modifier
         )
         songs.isEmpty() -> Box(modifier, contentAlignment = Alignment.Center) {
             Text(
                 text = stringResource(R.string.music_collection_empty),
                 color = MusicPalette.textSecondary,
-                fontSize = 13.sp
+                fontSize = MusicType.Body
             )
         }
         else -> LazyColumn(
@@ -810,7 +771,7 @@ private fun NavidromeSongList(
 }
 
 @Composable
-private fun NavidromeBrowseRow(
+internal fun NavidromeBrowseRow(
     title: String,
     subtitle: String,
     coverArt: String?,
@@ -822,15 +783,9 @@ private fun NavidromeBrowseRow(
         Modifier
             .fillMaxWidth()
             .height(66.dp)
-            .clip(RoundedCornerShape(11.dp))
-            .background(if (focused) MusicPalette.surfaceFocused else MusicPalette.surface)
-            .border(
-                2.dp,
-                if (focused) Mui.accent else Color.Transparent,
-                RoundedCornerShape(11.dp)
-            )
+            .musicHighlight(focused, RoundedCornerShape(11.dp), MusicPalette.surface)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -846,7 +801,7 @@ private fun NavidromeBrowseRow(
             Text(
                 text = title,
                 color = MusicPalette.text,
-                fontSize = 14.sp,
+                fontSize = MusicType.Body,
                 fontWeight = FontWeight.SemiBold,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
@@ -854,121 +809,15 @@ private fun NavidromeBrowseRow(
             Text(
                 text = subtitle,
                 color = MusicPalette.textSecondary,
-                fontSize = 11.sp,
+                fontSize = MusicType.Small,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
         }
-        Text(text = trailing, color = MusicPalette.textMuted, fontSize = 10.sp)
+        Text(text = trailing, color = MusicPalette.textMuted, fontSize = MusicType.Tiny)
     }
 }
 
-@Composable
-private fun NavidromeSectionPill(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    label: String,
-    selected: Boolean,
-    count: Int,
-    onClick: () -> Unit
-) {
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        Modifier
-            .clip(RoundedCornerShape(50))
-            .background(
-                when {
-                    focused -> MusicPalette.surfaceFocused
-                    selected -> MusicPalette.accentSoft
-                    else -> MusicPalette.surfaceRaised
-                }
-            )
-            .border(
-                2.dp,
-                if (focused) Mui.accent else Color.Transparent,
-                RoundedCornerShape(50)
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick)
-            .padding(horizontal = 15.dp, vertical = 8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp)
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = if (focused) Mui.Text else MusicPalette.accent,
-            modifier = Modifier.size(16.dp)
-        )
-        Text(
-            text = label,
-            color = if (focused) Mui.Text else MusicPalette.text,
-            fontSize = 12.sp,
-            fontWeight = FontWeight.SemiBold
-        )
-        Text(
-            text = count.toString(),
-            color = if (focused) MusicPalette.textMuted else MusicPalette.textMuted,
-            fontSize = 10.sp
-        )
-    }
-}
-
-@Composable
-private fun NavidromePill(
-    icon: androidx.compose.ui.graphics.vector.ImageVector,
-    label: String,
-    modifier: Modifier = Modifier,
-    primary: Boolean = false,
-    enabled: Boolean = true,
-    onClick: () -> Unit
-) {
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        modifier
-            .clip(RoundedCornerShape(50))
-            .background(
-                when {
-                    !enabled -> MusicPalette.surfaceRaised
-                    focused -> MusicPalette.surfaceFocused
-                    primary -> MusicPalette.accent
-                    else -> MusicPalette.surfaceRaised
-                }
-            )
-            .border(
-                2.dp,
-                if (focused) Mui.accent else MusicPalette.border,
-                RoundedCornerShape(50)
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(enabled = enabled, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 9.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(7.dp)
-    ) {
-        Icon(
-            icon,
-            contentDescription = null,
-            tint = when {
-                !enabled -> MusicPalette.textMuted
-                focused -> Mui.Text
-                primary -> Mui.onAccent
-                else -> MusicPalette.text
-            },
-            modifier = Modifier.size(16.dp)
-        )
-        Text(
-            text = label,
-            color = when {
-                !enabled -> MusicPalette.textMuted
-                focused -> Mui.Text
-                primary -> Mui.onAccent
-                else -> MusicPalette.text
-            },
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold
-        )
-    }
-}
 
 @Composable
 private fun NavidromeField(
@@ -984,73 +833,14 @@ private fun NavidromeField(
         placeholder = placeholder,
         onValueChange = onValueChange,
         password = password,
-        fontSize = 13.sp
+        fontSize = MusicType.Body
     )
 }
 
-@Composable
-private fun NavidromeBackButton(onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    Box(
-        Modifier
-            .size(38.dp)
-            .clip(CircleShape)
-            .background(if (focused) Mui.Focus else MusicPalette.surfaceRaised)
-            .border(2.dp, if (focused) Mui.accent else MusicPalette.border, CircleShape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = stringResource(R.string.music_back),
-            tint = if (focused) Mui.Text else MusicPalette.text,
-            modifier = Modifier.size(19.dp)
-        )
-    }
-}
 
 @Composable
-private fun NavidromeCloseButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    Box(
-        modifier
-            .size(40.dp)
-            .clip(CircleShape)
-            .background(if (focused) Mui.Focus else MusicPalette.surfaceRaised)
-            .border(2.dp, if (focused) Mui.accent else MusicPalette.border, CircleShape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(onClick = onClick),
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(
-            Icons.AutoMirrored.Filled.ArrowBack,
-            contentDescription = stringResource(R.string.action_close),
-            tint = if (focused) Mui.Text else MusicPalette.text,
-            modifier = Modifier.size(20.dp)
-        )
-    }
-}
-
-@Composable
-private fun NavidromeEmpty(text: String) {
+internal fun NavidromeEmpty(text: String) {
     Box(Modifier.fillMaxWidth().height(220.dp), contentAlignment = Alignment.Center) {
-        Text(text = text, color = MusicPalette.textSecondary, fontSize = 13.sp)
-    }
-}
-
-@Composable
-private fun rememberNavidromeQr(content: String?): Bitmap? = remember(content) {
-    content?.let { value ->
-        runCatching {
-            val matrix = MultiFormatWriter().encode(value, BarcodeFormat.QR_CODE, 640, 640)
-            val width = matrix.width
-            val height = matrix.height
-            val pixels = IntArray(width * height) { index ->
-                if (matrix.get(index % width, index / width)) 0xFF000000.toInt()
-                else 0xFFFFFFFF.toInt()
-            }
-            Bitmap.createBitmap(pixels, width, height, Bitmap.Config.ARGB_8888)
-        }.getOrNull()
+        Text(text = text, color = MusicPalette.textSecondary, fontSize = MusicType.Body)
     }
 }

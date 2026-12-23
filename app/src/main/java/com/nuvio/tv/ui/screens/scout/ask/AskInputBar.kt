@@ -34,6 +34,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 private val ASK_CHOICES_HEIGHT = 48.dp
@@ -142,7 +143,12 @@ internal fun AskInputBar(
     }
 
     val entry = focusIn?.let { Modifier.focusRequester(it) } ?: Modifier
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     Column(modifier) {
+        if (upright) {
+            trailing()
+            Spacer(Modifier.height(NuvioTheme.spacing.sm))
+        }
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.Bottom,
@@ -200,13 +206,14 @@ internal fun AskInputBar(
                     }
                 }
             }
-            trailing()
+            if (!upright) trailing()
         }
         Spacer(Modifier.height(NuvioTheme.spacing.xs))
         Box(Modifier.fillMaxWidth().heightIn(min = ASK_CHOICES_HEIGHT), contentAlignment = Alignment.CenterStart) {
             val words = slots.heard
             when {
                 words != null -> Row(
+                    modifier = Modifier.mobileRowScroll(),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {
@@ -260,7 +267,7 @@ internal fun AskInputBar(
                         style = MaterialTheme.typography.labelLarge,
                         color = if (voice.ready) NuvioTheme.colors.FocusRing else NuvioTheme.colors.TextSecondary
                     )
-                    Text(
+                    if (com.nuvio.tv.mobile.keyHintsShown) Text(
                         stringResource(R.string.scout_question_voice_hint),
                         style = MaterialTheme.typography.labelLarge,
                         color = NuvioTheme.colors.TextSecondary,

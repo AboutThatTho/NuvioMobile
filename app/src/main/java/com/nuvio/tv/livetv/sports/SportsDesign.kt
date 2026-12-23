@@ -70,8 +70,11 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
+import com.nuvio.tv.mobile.mobileDialogMargin
+import com.nuvio.tv.mobile.mobileDialogScroll
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
 import coil3.compose.AsyncImage
@@ -90,8 +93,10 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.ReadOnlyComposable
+import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioColors
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * The Sports look, shared by every Sports page and pop-up so they all match: dark cards with a
@@ -562,6 +567,7 @@ internal fun GameCard(
             .sportsFrame(focused, premium, SportsLook.Gold)
             .onFocusChanged { focused = it.isFocused; GameFocus.changed(focusOwner, ev, it.isFocused) }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -714,13 +720,15 @@ internal fun UpcomingRow(
     val league = SportsCatalog.league(ev.leagueId)
     val sport = league?.sport ?: Sport.OTHER
     val sides = ev.ordered(sport)
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView() // The teams under each other, so their names fit
     Row(
         modifier
             .fillMaxWidth()
-            .height(50.dp)
+            .height(if (upright) 62.dp else 50.dp)
             .sportsFrame(focused, false, accent, radius = 12.dp, clipContent = false)
             .onFocusChanged { focused = it.isFocused; GameFocus.changed(focusOwner, ev, it.isFocused) }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -738,7 +746,11 @@ internal fun UpcomingRow(
         }
         EventMark(ev, league, 20.dp)
         Box(Modifier.padding(horizontal = 10.dp).width(1.dp).height(26.dp).background(SportsLook.Divider))
-        if (sides.size == 2) {
+        if (sides.size == 2 && upright) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                sides.forEach { UpcomingTeam(it, follows.followsTeam(ev.leagueId, it.team.id), Modifier.fillMaxWidth(), oneLine = true) }
+            }
+        } else if (sides.size == 2) {
             UpcomingTeam(sides[0], follows.followsTeam(ev.leagueId, sides[0].team.id), Modifier.weight(1f))
             LiveText(if (sport.homeFirst) "v" else "@", color = SportsLook.Dim, size = SportsType.Small, modifier = Modifier.padding(horizontal = 6.dp))
             UpcomingTeam(sides[1], follows.followsTeam(ev.leagueId, sides[1].team.id), Modifier.weight(1f))
@@ -762,11 +774,14 @@ internal fun UpcomingRow(
 }
 
 @Composable
-private fun UpcomingTeam(side: Side, followed: Boolean, modifier: Modifier) {
+private fun UpcomingTeam(side: Side, followed: Boolean, modifier: Modifier, oneLine: Boolean = false) {
     Row(modifier, verticalAlignment = Alignment.CenterVertically) {
-        TeamLogo(side.team, 26.dp)
+        TeamLogo(side.team, if (oneLine) 20.dp else 26.dp)
         Spacer(Modifier.width(7.dp))
-        Column {
+        if (oneLine) {
+            LiveText(side.rankedName() + if (followed) " ★" else "", color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold, modifier = Modifier.weight(1f, fill = false))
+            side.record?.let { LiveText(it, color = SportsLook.Dim, size = SportsType.Tiny, modifier = Modifier.padding(horizontal = 6.dp)) }
+        } else Column {
             LiveText(side.rankedName() + if (followed) " ★" else "", color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold)
             side.record?.let { LiveText(it, color = SportsLook.Dim, size = SportsType.Tiny) }
         }
@@ -870,7 +885,7 @@ internal fun SectionHeader(
             Box(Modifier.size(8.dp).clip(CircleShape).background(SportsLook.Live))
             Spacer(Modifier.width(7.dp))
         }
-        LiveText(title, color = if (live) NuvioColors.TextPrimary else SportsLook.Soft, size = SportsType.Small, weight = FontWeight.Black)
+        LiveText(title, color = if (live) NuvioColors.TextPrimary else SportsLook.Soft, size = SportsType.Small, weight = FontWeight.Black, modifier = Modifier.spokenHeading())
         Spacer(Modifier.weight(1f))
         count?.let { LiveText(sportsText(R.string.sportsui_games_count, it), color = SportsLook.Dim, size = SportsType.Small, weight = FontWeight.Bold) }
     }
@@ -905,7 +920,7 @@ internal fun SportsAction(
                     shape
                 )
                 .onFocusChanged { focused = it.isFocused }
-                .clickable(enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+                .clickable(role = Role.Button, enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
                 .padding(horizontal = 14.dp, vertical = 7.dp),
             color = NuvioColors.TextPrimary.copy(alpha = if (enabled) 1f else 0.45f),
             size = SportsType.Small, weight = FontWeight.ExtraBold
@@ -923,7 +938,7 @@ internal fun SportsAction(
                     shape
                 )
                 .onFocusChanged { focused = it.isFocused }
-                .clickable(enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+                .clickable(role = Role.Button, enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
                 .padding(horizontal = 14.dp, vertical = 7.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
@@ -944,7 +959,7 @@ internal fun SportsAction(
                 shape
             )
             .onFocusChanged { focused = it.isFocused }
-            .clickable(enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .padding(horizontal = 14.dp, vertical = 7.dp),
         color = (if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary).copy(alpha = if (enabled) 1f else 0.45f),
         size = SportsType.Small, weight = FontWeight.ExtraBold
@@ -998,13 +1013,17 @@ internal fun SportsDialog(
         Column(
             Modifier
                 .swallowPressFromBefore()
+                .mobileDialogMargin()
                 .widthIn(min = 320.dp, max = width)
                 .heightIn(max = 620.dp)
                 // Nuvio's dialog frame (docs/THEME.md); the game's team colours stay in [header].
                 .skinPanel(RoundedCornerShape(NuvioTheme.radii.xl))
+                .mobileDialogScroll()
         ) {
             header?.invoke()
-            Column(Modifier.padding(NuvioTheme.spacing.xl)) { content() }
+            // The highlighted button grows by a share of its width: a wide pop-up needs more room at its sides.
+            val sides = if (rememberIsPhoneDevice()) NuvioTheme.spacing.xl else maxOf(NuvioTheme.spacing.xl, width * 0.05f + NuvioTheme.spacing.sm)
+            Column(Modifier.padding(horizontal = sides, vertical = NuvioTheme.spacing.xl)) { content() }
         }
     }
 }
@@ -1087,7 +1106,7 @@ internal fun SportsChannelRow(
             .height(56.dp)
             .sportsFrame(focused, false, accent, radius = 12.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
     ) {
         Row(
             Modifier.fillMaxSize().padding(horizontal = 12.dp).graphicsLayer { alpha = if (down && !focused) 0.6f else 1f },

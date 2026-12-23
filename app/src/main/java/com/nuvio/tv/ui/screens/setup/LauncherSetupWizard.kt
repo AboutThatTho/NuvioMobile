@@ -62,6 +62,7 @@ import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
 import com.nuvio.tv.livetv.sync.rememberCloudSync
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 
@@ -275,7 +276,8 @@ private fun WelcomeScreen(onStart: () -> Unit, onSkip: () -> Unit) {
             Text(
                 stringResource(R.string.setup_flow_title),
                 style = MaterialTheme.typography.displaySmall,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(20.dp))
             Text(
@@ -288,7 +290,8 @@ private fun WelcomeScreen(onStart: () -> Unit, onSkip: () -> Unit) {
             Text(
                 stringResource(R.string.setup_flow_welcome_heading),
                 style = MaterialTheme.typography.headlineMedium,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(12.dp))
             Text(
@@ -422,7 +425,8 @@ private fun SetupFlowScreen(onBack: () -> Unit, onDone: () -> Unit) {
             Text(
                 stringResource(R.string.setup_flow_title),
                 style = MaterialTheme.typography.displaySmall,
-                color = NuvioTheme.colors.TextPrimary
+                color = NuvioTheme.colors.TextPrimary,
+                modifier = Modifier.spokenHeading()
             )
             Spacer(Modifier.height(24.dp))
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -526,7 +530,7 @@ private fun StepHeader(number: Int, title: String, body: String) {
         color = NuvioTheme.colors.TextSecondary
     )
     Spacer(Modifier.height(8.dp))
-    Text(title, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
+    Text(title, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
     Spacer(Modifier.height(12.dp))
     Text(body, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
     Spacer(Modifier.height(24.dp))

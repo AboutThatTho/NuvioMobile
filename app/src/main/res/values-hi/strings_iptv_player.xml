@@ -35,4 +35,11 @@
     <string name="iptv_player_a11y_bell">घंटी बजाएँ</string>
     <string name="iptv_player_a11y_bell_on">घंटी चालू है</string>
     <string name="iptv_player_a11y_back">वापस</string>
+    <string name="iptv_player_notice_torrent_only">"यह टाइटल सिर्फ़ पीयर-टू-पीयर टोरेंट के रूप में उपलब्ध है, जिसे लिस्ट चैनल अभी नहीं चला सकते"</string>
+    <string name="iptv_player_a11y_back_30">"30 सेकंड पीछे"</string>
+    <string name="iptv_player_a11y_forward_30">"30 सेकंड आगे"</string>
+    <string name="iptv_player_a11y_pin">"पिन करें"</string>
+    <string name="iptv_player_a11y_settings">"प्लेयर सेटिंग्स"</string>
+    <string name="iptv_player_live">"लाइव"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

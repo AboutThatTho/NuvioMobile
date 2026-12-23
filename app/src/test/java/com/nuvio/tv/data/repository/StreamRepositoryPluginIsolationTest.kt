@@ -143,9 +143,9 @@ class StreamRepositoryPluginIsolationTest {
         every { entry.liveTvPreferences() } returns preferences
         every { entry.onDemandRepository() } returns provider
         every { entry.tmdbService() } returns harness.tmdbService
-        coEvery { harness.tmdbService.imdbToTmdb("tt1341338", "movie") } returns 123
+        coEvery { harness.tmdbService.ensureTmdbId("tt1341338", "movie") } returns "123"
         coEvery { provider.contentReady() } returns true
-        coEvery { provider.sourcesFor(any(), any(), any(), any(), any(), any()) } returns listOf(
+        coEvery { provider.sourcesFor(any(), any(), any(), any(), any(), any(), any()) } returns listOf(
             com.nuvio.tv.livetv.ondemand.OnDemandRepository.OnDemandSource(
                 "IPTV copy", "https://provider.example/movie.mp4", emptyMap(), title = "Example"))
         io.mockk.mockkStatic(dagger.hilt.android.EntryPointAccessors::class)

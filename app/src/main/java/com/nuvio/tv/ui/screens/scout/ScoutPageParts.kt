@@ -87,6 +87,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import com.nuvio.tv.ui.screens.home.MODERN_LANDSCAPE_LOGO_GRADIENT
+import com.nuvio.tv.livetv.mui.MUI_BUTTON_LIFT
+import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 
@@ -125,7 +127,7 @@ internal fun BoxScope.ScoutBackdrop(picture: String?, wide: Boolean = false) {
     )
 }
 
-/** A word in the row across the top of the page, set straight onto the picture. The one that is on has a line under it. */
+/** One of the page's sections, in the row across its top: Nuvio's tab, with the picture showing through the others. */
 @Composable
 internal fun ScoutWord(
     label: String,
@@ -135,41 +137,15 @@ internal fun ScoutWord(
     onFocused: () -> Unit = {},
     icon: ImageVector? = null
 ) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(NuvioTheme.radii.full)
-    val line = if (on && !focused) NuvioTheme.colors.Secondary else Color.Transparent
-    Card(
+    NuvioTab(
+        text = label,
+        selected = on,
         onClick = onClick,
-        modifier = modifier
-            .onFocusChanged {
-                focused = it.isFocused
-                if (it.isFocused) onFocused()
-            }
-            .semantics { selected = on },
-        shape = CardDefaults.shape(shape),
-        scale = CardDefaults.scale(focusedScale = 1f),
-        colors = scoutCardColors(Color.Transparent, if (on) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary),
-        border = scoutCardBorder(shape)
-    ) {
-        Row(
-            // The line is drawn, not laid out, so the words sit in the middle of the pill.
-            modifier = Modifier
-                .drawBehind {
-                    val size = Size(LINE_WIDTH.toPx(), LINE_HEIGHT.toPx())
-                    drawRoundRect(line, Offset((this.size.width - size.width) / 2, this.size.height - size.height), size, CornerRadius(size.height))
-                }
-                .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
-        ) {
-            icon?.let { Icon(it, null, Modifier.size(NuvioTheme.spacing.lg)) }
-            Text(text = label, style = scoutCentredStyle(MaterialTheme.typography.titleSmall), maxLines = 1)
-        }
-    }
+        modifier = modifier.onFocusChanged { if (it.isFocused) onFocused() },
+        restColor = Color.Transparent,
+        leading = icon?.let { { Icon(it, null, Modifier.size(NuvioTheme.spacing.lg)) } }
+    )
 }
-
-private val LINE_WIDTH = 16.dp
-private val LINE_HEIGHT = 2.dp
 
 /** Text without the font's own uneven room above and below, so it sits in the middle of a pill. */
 @Composable
@@ -223,11 +199,11 @@ internal fun ScoutCircle(
                     selected = on
                 },
             shape = CardDefaults.shape(CircleShape),
-            scale = CardDefaults.scale(focusedScale = 1f),
+            scale = CardDefaults.scale(focusedScale = MUI_BUTTON_LIFT),
             colors = scoutCardColors(NuvioTheme.colors.TextPrimary.copy(alpha = .08f), NuvioTheme.colors.TextPrimary),
             border = CardDefaults.border(
                 border = if (on) Border(BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Secondary), shape = CircleShape) else Border.None,
-                focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = CircleShape)
+                focusedBorder = Border.None
             )
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { icon() }
@@ -281,7 +257,10 @@ internal fun ScoutTabs(
                 ScoutTab(item, focus(item.key), {
                     onFocused(item)
                     if (whole) scope.launch { list.showWhole(index) }
-                }, { onClick(item) })
+                }, {
+                    if (!com.nuvio.tv.mobile.keyHintsShown) onFocused(item) // A finger has no highlight to rest on a tab
+                    onClick(item)
+                })
             }
         }
     }
@@ -330,29 +309,13 @@ internal suspend fun LazyListState.showWhole(index: Int) {
 
 @Composable
 private fun ScoutTab(item: ScoutTabItem, modifier: Modifier, onFocused: () -> Unit, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(NuvioTheme.radii.full)
-    Card(
+    NuvioTab(
+        text = item.label,
+        selected = item.selected,
         onClick = onClick,
-        modifier = modifier
-            .onFocusChanged { if (it.isFocused) onFocused() }
-            .semantics { selected = item.selected },
-        shape = CardDefaults.shape(shape),
-        scale = CardDefaults.scale(focusedScale = 1f),
-        colors = scoutCardColors(
-            if (item.selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-            if (item.selected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary
-        ),
-        border = scoutCardBorder(shape)
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
-        ) {
-            item.icon?.let { Icon(it, null, Modifier.size(NuvioTheme.spacing.lg)) }
-            Text(text = item.label, style = scoutCentredStyle(MaterialTheme.typography.labelLarge), maxLines = 1)
-        }
-    }
+        modifier = modifier.onFocusChanged { if (it.isFocused) onFocused() },
+        leading = item.icon?.let { { Icon(it, null, Modifier.size(NuvioTheme.spacing.lg)) } }
+    )
 }
 
 /** A poster in the strip along the bottom. The page above says what it is, so the tile is only the picture. */

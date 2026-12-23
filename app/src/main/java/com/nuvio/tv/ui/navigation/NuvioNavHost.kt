@@ -12,6 +12,10 @@ import com.nuvio.tv.LocalRootContentInset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import com.nuvio.tv.core.player.LocalBackgroundTrailerController
+import com.nuvio.tv.ui.screens.settings.LocalAllSettings
+import com.nuvio.tv.ui.screens.settings.SettingsCategory
+import com.nuvio.tv.ui.screens.settings.SettingsPanelPage
+import com.nuvio.tv.ui.screens.settings.settingsPanel
 import com.nuvio.tv.ui.screens.home.HOME_HERO_TRAILER_OWNER
 import com.nuvio.tv.ui.components.BackgroundTrailerLayer
 import androidx.compose.foundation.layout.padding
@@ -38,7 +42,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
+import com.nuvio.tv.mobile.mobilePage as composable // A phone's pages leave room for the bottom bar
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.nuvio.tv.core.build.AppFeaturePolicy
@@ -121,7 +125,10 @@ fun NuvioNavHost(
         // composed under, so use the session store when MainActivity provides one.
         val navViewModelStoreOwner = LocalNavViewModelStoreOwner.current
             ?: checkNotNull(LocalViewModelStoreOwner.current)
-        CompositionLocalProvider(LocalViewModelStoreOwner provides navViewModelStoreOwner) {
+        CompositionLocalProvider(
+            LocalViewModelStoreOwner provides navViewModelStoreOwner,
+            LocalAllSettings provides { com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, it) }, // The pages' settings panels
+        ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 LocalBackgroundTrailerController.current?.let { controller ->
                     BackgroundTrailerLayer(controller = controller)
@@ -150,13 +157,13 @@ fun NuvioNavHost(
 // keeps a constant width while navigating between root and non-root routes.
 private fun NavGraphBuilder.rootComposable(
     route: String,
-    withInset: Boolean = true,
+    withInset: () -> Boolean = { true },
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
-        val inset = if (withInset) LocalRootContentInset.current else 0.dp
+        val inset = if (withInset()) LocalRootContentInset.current else 0.dp
         Box(modifier = Modifier.padding(start = inset)) {
-            if (withInset) com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
+            if (withInset()) com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
             content(backStackEntry)
         }
     }
@@ -197,12 +204,16 @@ private fun NavGraphBuilder.forkPageComposable(
 private fun PlaybackNavHost(
     navController: NavHostController,
     startDestination: String,
-    hideBuiltInHeaders: Boolean,
-    discoverIsRoot: Boolean
+    hideBuiltInHeadersNow: Boolean,
+    discoverIsRootNow: Boolean
 ) {
+    // Read by the pages as they draw. Taken as plain values, a change made the NavHost build every page again, which
+    // threw away what was open (turning a phone changes the first).
+    val hideBuiltInHeaders by androidx.compose.runtime.rememberUpdatedState(hideBuiltInHeadersNow)
+    val discoverIsRoot by androidx.compose.runtime.rememberUpdatedState(discoverIsRootNow)
+    val playbackAvailability by androidx.compose.runtime.rememberUpdatedState(LocalPlaybackAvailability.current)
     // Live TV fork: every new-look page lines its top bar up with the floating navigation pill the same way.
     androidx.compose.runtime.SideEffect { com.nuvio.tv.livetv.mui.MuiChrome.reserveNavPill = hideBuiltInHeaders }
-    val playbackAvailability = LocalPlaybackAvailability.current
     val context = LocalContext.current
     val scoutNav: com.nuvio.tv.ui.screens.scout.ScoutNavViewModel = androidx.hilt.navigation.compose.hiltViewModel()
     val scoutMixNav: com.nuvio.tv.ui.screens.scout.ScoutMixNavViewModel = androidx.hilt.navigation.compose.hiltViewModel()
@@ -446,6 +457,9 @@ private fun PlaybackNavHost(
                 return true
             }
 
+            // "Play Straight from My Provider": a title last played from On Demand resumes that copy.
+            val resumeOnDemand = com.nuvio.tv.livetv.ondemand.rememberOnDemandResume(navController)
+
             // Get Live TV ready in the background, so the guide is there when opened.
             androidx.compose.runtime.LaunchedEffect(Unit) {
                 runCatching { com.nuvio.tv.livetv.startup.LiveTvPreload.start(context) }
@@ -587,23 +601,25 @@ private fun PlaybackNavHost(
                     if (playYouTubeContinueWatching(item, startFromBeginning = false)) {
                         return@onContinueWatchingClick
                     }
-                    if (!playbackAvailability.canStream(item)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
-                        return@onContinueWatchingClick
+                    resumeOnDemand(item, false) {
+                        if (!playbackAvailability.canStream(item)) {
+                            Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        } else {
+                            navController.navigate(createContinueWatchingRoute(item))
+                        }
                     }
-                    navController.navigate(createContinueWatchingRoute(item))
                 },
                 onContinueWatchingStartFromBeginning = onContinueWatchingStartFromBeginning@{ item ->
                     if (playYouTubeContinueWatching(item, startFromBeginning = true)) {
                         return@onContinueWatchingStartFromBeginning
                     }
-                    if (!playbackAvailability.canStream(item)) {
-                        Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
-                        return@onContinueWatchingStartFromBeginning
+                    resumeOnDemand(item, true) {
+                        if (!playbackAvailability.canStream(item)) {
+                            Toast.makeText(context, R.string.playback_unavailable_message, Toast.LENGTH_SHORT).show()
+                        } else {
+                            navController.navigate(createContinueWatchingRoute(item, startFromBeginning = true))
+                        }
                     }
-                    navController.navigate(
-                        createContinueWatchingRoute(item, startFromBeginning = true)
-                    )
                 },
                 onContinueWatchingPlayManually = onContinueWatchingPlayManually@{ item ->
                     if (!playbackAvailability.canStream(item)) {
@@ -722,25 +738,19 @@ private fun PlaybackNavHost(
             )
         }
 
-        rootComposable(Screen.Discover.route, withInset = discoverIsRoot) { ScoutMenuPage(navController) }
+        rootComposable(Screen.Discover.route, withInset = { discoverIsRoot }) { ScoutMenuPage(navController) }
 
         composable(Screen.PlaylistDownloads.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
                 onLeave = { navController.popBackStack() },
-                onOpenSettings = {
-                    com.nuvio.tv.ui.screens.settings.SettingsOpenAt.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.DOWNLOADS
-                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
-                }
+                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.DOWNLOADS)
             ) { play -> playDownload(navController, play) }
         }
 
         // The same page from the side menu: a menu page (Back opens the menu).
         forkPageComposable(Screen.DownloadsPage.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
-                onOpenSettings = {
-                    com.nuvio.tv.ui.screens.settings.SettingsOpenAt.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.DOWNLOADS
-                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
-                }
+                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.DOWNLOADS)
             ) { play -> playDownload(navController, play) }
         }
 
@@ -794,13 +804,14 @@ private fun PlaybackNavHost(
             com.nuvio.tv.livetv.lists.ListChannelSourcePage.Navigator(navController) // A list channel's Sources: the full source page
             val currentEntry by navController.currentBackStackEntryAsState()
             // Modern Interface on: the from-scratch Live TV screens (livetv/mui). "Classic" keeps the original.
-            val modernLive = com.nuvio.tv.livetv.ui.ModernLook.on
+            val modernLive = com.nuvio.tv.mobile.redesignedPage()
             if (modernLive) {
                 com.nuvio.tv.livetv.mui.MuiLiveTvScreen(
                     leftLiveTv = {
                         navController.currentDestination?.route !in setOf(
                             Screen.LiveTvPlayer.route, Screen.Recordings.route, Screen.Stream.route,
-                            Screen.LiveTvMultiview.route, Screen.SportsMultiview.route, Screen.Search.route
+                            Screen.LiveTvMultiview.route, Screen.SportsMultiview.route, Screen.Search.route,
+                        Screen.LiveTv.route.takeIf { com.nuvio.tv.mobile.MobileMode.phoneDevice }, // Turned: the other layout takes over
                         )
                     },
                     onOpenSettings = {
@@ -847,7 +858,8 @@ private fun PlaybackNavHost(
                 leftLiveTv = {
                     navController.currentDestination?.route !in setOf(
                         Screen.LiveTvPlayer.route, Screen.Settings.route, Screen.Recordings.route, Screen.Stream.route,
-                        Screen.LiveTvMultiview.route, Screen.SportsMultiview.route, Screen.Search.route
+                        Screen.LiveTvMultiview.route, Screen.SportsMultiview.route, Screen.Search.route,
+                        Screen.LiveTv.route.takeIf { com.nuvio.tv.mobile.MobileMode.phoneDevice }, // Turned: the other layout takes over
                     )
                 },
                 onOpenFullscreen = {
@@ -916,9 +928,7 @@ private fun PlaybackNavHost(
         composable(Screen.YouTube.route) {
             // Browse and search, played in Nuvio's own player.
             com.nuvio.tv.youtube.YouTubeScreen(
-                onOpenSettings = {
-                    com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, com.nuvio.tv.ui.screens.settings.SettingsCategory.YOUTUBE)
-                },
+                onOpenSettings = settingsPanel(SettingsPanelPage.NUTUBE, SettingsCategory.YOUTUBE),
                 onPlay = { item -> navController.navigate(youtubeStartRoute(item)) },
                 onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) }
             )
@@ -1016,7 +1026,7 @@ private fun PlaybackNavHost(
             }
             // The Sports page (scores, schedules, which of your channels show each game).
             // Modern Interface (Settings → Live TV → Look) restyles the grays here; off = no change.
-            if (sportsShown && com.nuvio.tv.livetv.ui.ModernLook.on) {
+            if (sportsShown && com.nuvio.tv.livetv.ui.ModernLook.on) com.nuvio.tv.mobile.SportsPageHolder {
                 com.nuvio.tv.livetv.mui.MuiSportsScreen(
                     onOpenLive = { com.nuvio.tv.livetv.sports.openLiveTvFullscreen(navController) },
                     onPlayRecording = { recordingId ->
@@ -1025,10 +1035,7 @@ private fun PlaybackNavHost(
                         navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
                     },
                     onOpenAddons = { navController.navigate(Screen.AddonManager.route) { launchSingleTop = true } },
-                    onOpenSettings = {
-                        com.nuvio.tv.ui.screens.settings.SettingsOpenAt.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.SPORTS
-                        navController.navigate(Screen.Settings.route) { launchSingleTop = true }
-                    },
+                    onOpenSettings = settingsPanel(SettingsPanelPage.SPORTS, SettingsCategory.SPORTS),
                     onOpenMultiview = { channelKey ->
                         com.nuvio.tv.livetv.sports.SportsWatchLaunch.request(2, channelKey)
                         navController.navigate(Screen.SportsMultiview.route) { launchSingleTop = true }
@@ -1047,7 +1054,7 @@ private fun PlaybackNavHost(
                     reserveNavPill = hideBuiltInHeaders,
                 )
             } else
-            if (sportsShown) com.nuvio.tv.livetv.ui.ModernGuideTheme { com.nuvio.tv.livetv.sports.SportsScreen(
+            if (sportsShown) com.nuvio.tv.livetv.sports.SportsScreen(
                 onOpenLive = { com.nuvio.tv.livetv.sports.openLiveTvFullscreen(navController) },
                 onOpenMultiview = { channelKey ->
                     com.nuvio.tv.livetv.sports.SportsWatchLaunch.request(2, channelKey)
@@ -1072,7 +1079,7 @@ private fun PlaybackNavHost(
                         }
                     }
                 }
-            ) }
+            )
         }
 
         forkPageComposable(Screen.OnDemand.route) {

@@ -16,7 +16,7 @@
     <string name="iptv_player_backups">备份</string>
     <string name="iptv_player_watching">观看中</string>
     <string name="iptv_player_stops_playback_after">之后停止播放</string>
-    <string name="iptv_player_tv_guide">\"节目指南\"</string>
+    <string name="iptv_player_tv_guide">"节目指南"</string>
     <string name="iptv_player_no_channels_here_yet">这里还没有频道</string>
     <string name="iptv_player_watching_caps">正在观看</string>
     <string name="iptv_player_clear">清除</string>
@@ -37,4 +37,9 @@
     <string name="iptv_player_a11y_bell_on">提醒已开</string>
     <string name="iptv_player_a11y_now">%1$s，%2$s</string>
     <string name="iptv_player_a11y_back">"返回"</string>
+    <string name="iptv_player_notice_torrent_only">"此影片仅有点对点种子，列表频道目前无法播放"</string>
+    <string name="iptv_player_a11y_back_30">"后退 30 秒"</string>
+    <string name="iptv_player_a11y_forward_30">"前进 30 秒"</string>
+    <string name="iptv_player_a11y_pin">"固定"</string>
+    <string name="iptv_player_a11y_settings">"播放器设置"</string>
 </resources>

@@ -70,4 +70,6 @@
         <item quantity="one">"%d değişti"</item>
         <item quantity="other">"%d değişti"</item>
     </plurals>
+    <string name="best_match_title">"En İyi Eşleşme"</string>
+    <string name="best_match_sub">"Bir yapımın sayfası açılır açılmaz kaynak arar ve bu TV için en iyisini seçer; Oynat\'a bastığında hazır olur. Seçim başlığın altında ve kaynak listesinin üstünde En İyiyi Oynat olarak görünür. Bir eklenti aranınca içerik ekliyor veya indiriyorsa bunu kapat."</string>
 </resources>

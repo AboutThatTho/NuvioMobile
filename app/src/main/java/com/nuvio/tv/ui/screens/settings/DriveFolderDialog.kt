@@ -85,7 +85,7 @@ internal fun DriveFolderDialog(
         }
     } else buildList<Pair<String, () -> Unit>> {
         val d = drive!!
-        val saveHere = if (forDownloads) context.getString(R.string.iptv_drive_folder_save_downloads_here) else context.getString(R.string.iptv_drive_folder_save_here)
+        val saveHere = if (forDownloads) context.getString(R.string.iptv_drive_folder_save_downloads) else context.getString(R.string.iptv_drive_folder_save_here)
         add(saveHere to {
             if (!busy) {
                 busy = true
@@ -118,7 +118,7 @@ internal fun DriveFolderDialog(
         ?: context.getString(R.string.iptv_drive_folder_title)
     val subtitle = problem ?: when {
         drive == null && drives.isEmpty() -> context.getString(R.string.iptv_drive_folder_no_drives)
-        drive == null && forDownloads -> context.getString(R.string.iptv_drive_folder_pick_drive_downloads)
+        drive == null && forDownloads -> context.getString(R.string.iptv_drive_folder_pick_for_downloads)
         drive == null -> context.getString(R.string.iptv_drive_folder_pick_drive)
         else -> {
             val path = here?.let { DriveFolders.pathOn(drive!!, it) }.orEmpty()

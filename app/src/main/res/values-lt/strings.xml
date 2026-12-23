@@ -3,12 +3,10 @@
     <string name="type_movie">Filmas</string>
     <string name="type_series">Serialas</string>
     <string name="type_unknown">Nežinoma</string>
-
     <!-- HomeScreen -->
     <string name="home_no_addons">Nėra įdiegtų priedų. Pridėkite vieną, kad pradėtumėte.</string>
     <string name="home_no_catalog_addons">Nėra įdiegtų katalogo priedų. Įdiekite katalogo priedą, kad matytumėte turinį.</string>
     <string name="error_generic">Įvyko klaida</string>
-
     <!-- ErrorState -->
     <string name="action_retry">Bandyti dar kartą</string>
     <string name="error_state_generic_issue">Kažkas nutiko ne taip.</string>
@@ -39,7 +37,6 @@
     <string name="error_meta_tried_none">Išbandyti meta priedai: %1$s. Nė vienas iš jų nepateikė metaduomenų ID=%2$s (tipas=%3$s).</string>
     <string name="error_meta_tried_generic">Išbandyti meta priedai: %1$s. Nepavyko įkelti metaduomenų ID=%2$s (tipas=%3$s).</string>
     <string name="error_meta_tried_issues">Išbandyti meta priedai: %1$s. Nepavyko įkelti metaduomenų ID=%2$s (tipas=%3$s). Problemos: %4$s.</string>
-
     <!-- ContinueWatchingSection -->
     <string name="continue_watching">Tęsti žiūrėjimą</string>
     <string name="cw_upcoming">Būsimi</string>
@@ -60,11 +57,9 @@
     <string name="cw_action_go_to_details">Eiti į informaciją</string>
     <string name="cw_action_start_from_beginning">Pradėti iš pradžių</string>
     <string name="cw_action_remove">Pašalinti</string>
-
     <!-- CatalogRowSection -->
     <string name="catalog_from_addon">iš %1$s</string>
     <string name="action_see_all">Žiūrėti viską</string>
-
     <!-- HeroSection -->
     <string name="hero_creator">Kūrėjas: %1$s</string>
     <string name="hero_director">Režisierius: %1$s</string>
@@ -76,7 +71,6 @@
     <string name="hero_mark_unwatched">Pažymėti kaip nežiūrėtą</string>
     <string name="hero_play_trailer">Leisti anonsą</string>
     <string name="hero_press_back_trailer">Paspauskite „Atgal“, kad išeitumėte iš anonso</string>
-
     <!-- EpisodesSection -->
     <string name="episodes_season">%1$d sezonas</string>
     <string name="episodes_specials">Specialios serijos</string>
@@ -90,7 +84,6 @@
     <string name="episodes_mark_previous_watched">Pažymėti ankstesnes šio sezono serijas kaip žiūrėtas</string>
     <string name="episodes_play">Leisti</string>
     <string name="play_manually">Leisti rankiniu būdu</string>
-
     <!-- MetaDetailsViewModel -->
     <string name="detail_added_to_library">Pridėta į biblioteką</string>
     <string name="detail_removed_from_library">Pašalinta iš bibliotekos</string>
@@ -105,7 +98,6 @@
     <string name="detail_marked_episodes_watched">Serijų pažymėta kaip žiūrėta: %1$d</string>
     <string name="detail_marked_episodes_unwatched">Serijų pažymėta kaip nežiūrėta: %1$d</string>
     <string name="detail_marked_previous_watched">Ankstesnių serijų pažymėta kaip žiūrėta: %1$d</string>
-
     <!-- MetaDetailsScreen -->
     <string name="detail_btn_play">Leisti</string>
     <string name="detail_btn_resume">Tęsti</string>
@@ -143,24 +135,20 @@
     <string name="detail_lists_subtitle">Pasirinkite, į kuriuos sąrašus įtraukti šį pavadinimą.</string>
     <string name="action_save">Išsaugoti</string>
     <string name="action_saving">Išsaugoma…</string>
-
     <!-- AppLanguage -->
     <string name="appearance_language">Programos kalba</string>
     <string name="appearance_language_subtitle">Nepaisyti sistemos kalbos</string>
     <string name="appearance_language_system">Sistemos numatytoji</string>
     <string name="appearance_language_dialog_title">Pasirinkite kalbą</string>
     <string name="appearance_language_restart_hint">Iš naujo paleiskite programą, kad pritaikytumėte kalbos pakeitimą.</string>
-
     <!-- Font -->
     <string name="appearance_font">Programos šriftas</string>
     <string name="appearance_font_subtitle">Pasirinkite pageidaujamą šriftą</string>
     <string name="appearance_font_dialog_title">Pasirinkite šriftą</string>
-
     <!-- ThemeSettingsScreen -->
     <string name="appearance_title">Išvaizda</string>
     <string name="appearance_subtitle">Pasirinkite spalvų temą, šriftą ir kalbą</string>
     <string name="cd_selected">Pasirinkta</string>
-
     <!-- AboutScreen -->
     <string name="about_title">Apie</string>
     <string name="about_subtitle">Programos informacija, atnaujinimai ir teisinės nuorodos</string>
@@ -171,7 +159,6 @@
     <string name="about_privacy_policy">Privatumo politika</string>
     <string name="about_privacy_policy_subtitle">Peržiūrėti mūsų privatumo politiką</string>
     <string name="about_supporters_contributors_subtitle">Paremkite projektą ir peržiūrėkite bendruomenės narius</string>
-
     <!-- SettingsScreen categories -->
     <string name="settings_account">Paskyra</string>
     <string name="settings_profiles">Profiliai</string>
@@ -188,7 +175,6 @@
     <string name="settings_tmdb_subtitle">Metaduomenų praturtinimo valdikliai</string>
     <string name="settings_mdblist_subtitle">Išoriniai įvertinimų teikėjai</string>
     <string name="settings_animeskip_subtitle">„Anime Skip“ intro/outro praleidimo laiko žymos</string>
-
     <!-- PlaybackSettingsScreen -->
     <string name="playback_title">Atkūrimo nustatymai</string>
     <string name="playback_subtitle">Konfigūruoti vaizdo atkūrimo ir subtitrų parinktis</string>
@@ -197,7 +183,6 @@
     <string name="action_cancel">Atšaukti</string>
     <string name="action_none">Nėra</string>
     <string name="action_close">Uždaryti</string>
-
     <!-- SupportersContributorsScreen -->
     <string name="supporters_contributors_back_button">Grįžti į informaciją</string>
     <string name="supporters_tab">Rėmėjai</string>
@@ -213,7 +198,6 @@
     <string name="contributors_show_kofi_qr">Rodyti „Ko-fi“ QR</string>
     <string name="contributors_hide_kofi_qr">Slėpti „Ko-fi“ QR</string>
     <string name="contributors_profile_unavailable">„GitHub“ profilio nuoroda nepasiekiama.</string>
-
     <!-- PlaybackSettingsSections -->
     <string name="playback_loading_overlay">Įkėlimo perdanga</string>
     <string name="playback_loading_overlay_sub">Rodyti įkėlimo ekraną, kol pasirodys pirmas vaizdo kadras.</string>
@@ -239,7 +223,6 @@
     <string name="playback_resolution_matching_sub">Leisti keisti ekrano režimą pagal vaizdo įrašo skiriamąją gebą.</string>
     <string name="playback_player_external_desc">Visada atidaryti srautus išorinėje programoje</string>
     <string name="playback_player_ask_desc">Kiekvieną kartą pasirinkti grotuvą</string>
-
     <!-- PlaybackAudioSettings -->
     <string name="audio_autoplay_trailers">Automatiškai leisti anonsus</string>
     <string name="audio_autoplay_trailers_sub">Automatiškai leisti anonsus informacijos ir peržiūros pabaigos ekranuose</string>
@@ -262,7 +245,6 @@
     <string name="audio_decoder_prefer_device_desc">Naudoti aparatūros dekoderius, kai jie prieinami, kitu atveju — FFmpeg. Rekomenduojama daugumai įrenginių.</string>
     <string name="audio_decoder_prefer_app_desc">Naudoti FFmpeg dekoderius, kai jie prieinami. Geresnis formatų palaikymas, bet didesnis CPU naudojimas.</string>
     <string name="audio_decoder_controls">Valdo, ar vaizdui ir garsui naudojami aparatūros ar programinės įrangos (FFmpeg) dekoderiai</string>
-
     <!-- PlaybackSubtitleSettings -->
     <string name="sub_not_set">Nenustatyta</string>
     <string name="sub_forced_lang">Priverstiniai</string>
@@ -284,7 +266,6 @@
     <string name="sub_advanced_section">Išplėstinis subtitrų atvaizdavimas</string>
     <string name="sub_libass">Naudoti „libass“ ASS/SSA subtitrams</string>
     <string name="sub_libass_sub">Išplėstinis ASS/SSA atvaizdavimas (stiliai, pozicionavimas, animacijos)</string>
-
     <!-- PlaybackAutoPlaySettings -->
     <string name="autoplay_reuse_last_link">Naudoti paskutinę nuorodą</string>
     <string name="autoplay_reuse_last_link_sub">Automatiškai paleisti paskutinę veikusią nuorodą tam pačiam filmui ar serijai, kai talpykla vis dar galioja</string>
@@ -329,7 +310,6 @@
     <string name="autoplay_regex_matches">Tikrinama pagal srauto pavadinimą/antraštę/aprašymą/priedą/URL. Pavyzdys: 4K|2160p|Remux</string>
     <string name="autoplay_regex_presets">Išankstiniai nustatymai</string>
     <string name="autoplay_invalid_regex">Neteisingas „Regex“ šablonas</string>
-
     <!-- LayoutSettingsScreen -->
     <string name="layout_title">Išdėstymo nustatymai</string>
     <string name="layout_subtitle">Reguliuoti pradinio ekrano išdėstymą, turinio matomumą ir plakatų elgesį</string>
@@ -409,8 +389,6 @@
     <string name="layout_card_radius">Kampo spindulys</string>
     <string name="layout_reset_default">Atkurti numatytuosius</string>
     <string name="layout_custom">Pasirinktinis</string>
-
-
     <!-- MDBListSettingsScreen -->
     <string name="mdblist_title">MDBList įvertinimai</string>
     <string name="mdblist_enable_title">Įjungti MDBList įvertinimus</string>
@@ -420,7 +398,6 @@
     <string name="mdblist_dialog_placeholder">Įveskite MDBList API raktą</string>
     <string name="mdblist_not_set">Nenustatyta</string>
     <string name="mdblist_invalid_api_key">Neteisingas MDBList API raktas</string>
-
     <!-- Anime-Skip -->
     <string name="animeskip_title">Anime praleidimas (Anime Skip)</string>
     <string name="animeskip_subtitle">Sukonfigūruokite savo „Anime Skip“ kliento ID įžangų ir pabaigų praleidimui</string>
@@ -433,7 +410,6 @@
     <string name="animeskip_dialog_placeholder">Įveskite kliento ID</string>
     <string name="animeskip_invalid_client_id">Neteisingas kliento ID</string>
     <string name="action_clear">Išvalyti</string>
-
     <!-- TmdbSettingsScreen -->
     <string name="tmdb_title">TMDB praturtinimas (Enrichment)</string>
     <string name="tmdb_subtitle">Pasirinkite, kurie metaduomenų laukai turėtų būti paimti iš TMDB</string>
@@ -459,9 +435,7 @@
     <string name="tmdb_more_like_this_subtitle">TMDB rekomendacijų fonai informacijos ir peržiūros pabaigos ekranuose</string>
     <string name="tmdb_collections_title">Kolekcijos</string>
     <string name="tmdb_collections_subtitle">TMDB filmų kolekcijos išleidimo tvarka</string>
-
     <string name="tmdb_language_dialog_title">TMDB kalba</string>
-
     <!-- TraktScreen -->
     <string name="trakt_description">Sinchronizuokite savo žiūrėjimo sąrašą, žiūrėjimo pažangą, tęsimo istoriją, peržiūrų registravimą (scrobbles) ir asmeninius sąrašus su „Trakt“.</string>
     <string name="trakt_connected_as">Prisijungta kaip %1$s</string>
@@ -491,7 +465,6 @@
     <string name="trakt_cw_window_subtitle">Pasirinkite, kiek „Trakt“ veiklos turėtų būti rodoma „Tęsti žiūrėjimą“ lange.</string>
     <string name="trakt_all_history">Visa istorija</string>
     <string name="trakt_days_format">%1$d d.</string>
-
     <!-- DebugSettingsScreen -->
     <string name="debug_title">Derinimas (Debug)</string>
     <string name="debug_subtitle">Kūrėjo įrankiai ir funkcijų vėliavėlės (tik derinimo versijoms)</string>
@@ -513,8 +486,6 @@
     <string name="debug_error_dialog_title">Atkūrimo klaida</string>
     <string name="debug_error_dialog_subtitle">Atkūrimo metu įvyko klaida.\n\nKlaida: Bandomoji simuliuojama klaida — tai nėra tikras gedimas. Šaltinis grąžino HTTP 503 (Paslauga nepasiekiama).</string>
     <string name="debug_dismiss">Atmesti</string>
-
-    <!-- ProfileSettingsContent -->
     <string name="profile_manage_button">Valdyti profilius</string>
     <string name="profile_manage_title">Valdyti profilius</string>
     <string name="profile_manage_subtitle">Pasirinkite profilį redaguoti ar perjungti arba sukurkite naują</string>
@@ -536,8 +507,6 @@
     <string name="profile_add_new">Pridėti profilį</string>
     <string name="profile_cancel">Atšaukti</string>
     <string name="profile_save">Išsaugoti</string>
-
-
     <!-- AddonManagerScreen -->
     <string name="addon_title">Priedai</string>
     <string name="addon_readonly_notice">Naudojami pagrindinio profilio priedai, jų keisti negalima</string>
@@ -563,7 +532,6 @@
     <string name="addon_confirm_no_changes">Matomų pakeitimų neaptikta</string>
     <string name="addon_confirm_reject">Atmesti</string>
     <string name="addon_confirm_confirm">Patvirtinti</string>
-
     <!-- CatalogOrderScreen -->
     <string name="catalog_order_title">Keisti pradinio ekrano katalogų tvarką</string>
     <string name="catalog_order_subtitle">Valdo katalogų eiliškumą pradiniame ekrane (Klasikinis + Modernus + Tinklelis).</string>
@@ -571,8 +539,6 @@
     <string name="catalog_order_disabled_on_home">Išjungta pradiniame ekrane</string>
     <string name="catalog_order_enable">Įjungti</string>
     <string name="catalog_order_disable">Išjungti</string>
-
-
     <!-- StreamScreen -->
     <string name="stream_retry">Bandyti dar kartą</string>
     <string name="stream_no_streams">Srautų nerasta</string>
@@ -581,10 +547,8 @@
     <string name="stream_player_picker_title">Kuris grotuvas turėtų būti naudojamas?</string>
     <string name="stream_player_internal">Vidinis</string>
     <string name="stream_player_external">Išorinis</string>
-
     <!-- PlayerScreen -->
     <string name="player_no_external_player">Išorinis grotuvas nerastas</string>
-
     <!-- ParentalGuideOverlay -->
     <string name="parental_nudity">Nuogumas</string>
     <string name="parental_violence">Smurtas</string>
@@ -603,13 +567,11 @@
     <string name="player_more_speed">Atkūrimo greitis</string>
     <string name="player_more_aspect_ratio">Vaizdo santykis</string>
     <string name="player_more_open_external">Atidaryti išoriniame grotuve</string>
-
     <!-- StreamSourcesSidePanel -->
     <string name="sources_title">Šaltiniai</string>
     <string name="sources_close">Uždaryti</string>
     <string name="sources_playing">Atkuriama</string>
     <string name="sources_no_streams">Srautų nerasta</string>
-
     <!-- EpisodesSidePanel -->
     <string name="episodes_panel_close">Uždaryti</string>
     <string name="episodes_panel_back">Atgal</string>
@@ -623,10 +585,8 @@
     <string name="player_aspect_fit_width">Taikyti pagal plotį</string>
     <string name="player_aspect_fit_height">Taikyti pagal aukštį</string>
     <string name="player_aspect_crop">Apkarpyti</string>
-
     <!-- AudioDialog -->
     <string name="audio_dialog_title">Garsas</string>
-
     <!-- SubtitleDialog / SubtitleStyleSidePanel -->
     <string name="subtitle_dialog_title">Subtitrai</string>
     <string name="subtitle_loading_addon">Įkeliami subtitrai iš priedų…</string>
@@ -648,13 +608,11 @@
     <string name="subtitle_style_defaults">Numatytieji</string>
     <string name="subtitle_style_on">Įjungta</string>
     <string name="subtitle_style_off">Išjungta</string>
-
     <!-- PauseOverlay -->
     <string name="pause_you_are_watching">Jūs žiūrite</string>
     <string name="pause_cast_label">Aktoriai</string>
     <string name="pause_back_to_details">Grįžti į informaciją</string>
     <string name="pause_as_character">Vaidmuo: %1$s</string>
-
     <!-- PostPlayOverlay -->
     <string name="next_episode_label">Kita serija</string>
     <string name="next_episode_finding_source">Ieškoma šaltinio…</string>
@@ -668,8 +626,6 @@
     <string name="skip_generic">Praleisti</string>
     <string name="display_mode_refresh">Atnaujinimas (Refresh)</string>
     <string name="display_mode_resolution">Skiriamoji geba</string>
-
-
     <!-- SearchScreen -->
     <string name="search_placeholder">Ieškoti filmų ir serialų</string>
     <string name="search_start_title">Pradėti paiešką</string>
@@ -679,7 +635,6 @@
     <string name="search_voice_mic_permission">Balsinei paieškai reikalingas leidimas naudoti mikrofoną.</string>
     <string name="search_voice_failed">Balsinis atpažinimas nepavyko. Bandykite dar kartą.</string>
     <string name="search_voice_unavailable">Balsinė paieška šiame įrenginyje neprieinama.</string>
-
     <!-- LibraryScreen -->
     <string name="library_title">Biblioteka</string>
     <string name="library_filter_list">Sąrašas</string>
@@ -704,7 +659,6 @@
     <string name="library_delete_subtitle">Tai pašalins sąrašą ir visus jo elementus iš „Trakt“.</string>
     <string name="library_source_local">VIETINĖ</string>
     <string name="library_type_all">Visi</string>
-
     <!-- AccountSettingsContent -->
     <string name="account_loading">Įkeliama…</string>
     <string name="account_sync_description">Sinchronizuokite biblioteką, žiūrėjimo pažangą, priedus ir įskiepius tarp įrenginių.</string>
@@ -715,12 +669,10 @@
     <string name="account_total_label">Iš viso</string>
     <string name="account_loading_sync">Įkeliami sinchronizavimo duomenys…</string>
     <string name="account_sign_out">Atsijungti</string>
-
     <!-- AuthSignInScreen -->
     <string name="auth_signin_title">Prisijungti</string>
     <string name="auth_signin_tv_disabled">El. pašto ir slaptažodžio įvedimas televizoriuje išjungtas. Prisijunkite naudodami QR kodą.</string>
     <string name="auth_signin_qr_btn">Prisijungti per QR</string>
-
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Užbaigiama…</string>
     <string name="auth_qr_expires">Kodas baigsis po %1$s</string>
@@ -734,7 +686,6 @@
     <string name="auth_qr_please_wait">Prašome palaukti…</string>
     <string name="auth_qr_continue">Tęsti</string>
     <string name="auth_qr_back">Atgal</string>
-
     <!-- SyncCodeGenerateScreen -->
     <string name="sync_generate_title">Generuoti kodą</string>
     <string name="sync_generate_subtitle">Sukurkite PIN kodą sinchronizavimo kodui apsaugoti. Pasidalykite kodu su kitais savo įrenginiais.</string>
@@ -743,7 +694,6 @@
     <string name="sync_generate_done">Atlikta</string>
     <string name="sync_generate_pin_label">Pasirinkite PIN kodą (4–8 simboliai)</string>
     <string name="sync_generate_pin_placeholder">Įveskite PIN</string>
-
     <!-- SyncCodeClaimScreen -->
     <string name="sync_claim_title">Prijungti įrenginį</string>
     <string name="sync_claim_subtitle">Įveskite sinchronizavimo ir PIN kodus iš kito įrenginio, kad susietumėte šį įrenginį.</string>
@@ -753,7 +703,6 @@
     <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
     <string name="sync_claim_pin_label">PIN</string>
     <string name="sync_claim_pin_placeholder">Įveskite PIN kodą</string>
-
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Naudojami pagrindinio profilio įskiepiai; jų pakeisti negalima</string>
     <string name="plugin_repositories_section">Repozitorijos (%1$d)</string>
@@ -776,7 +725,6 @@
     <string name="plugin_updated_format">Atnaujinta: %1$s</string>
     <string name="plugin_test_btn">Testuoti</string>
     <string name="plugin_test_results">Testo rezultatai (srautų: %1$d)</string>
-
     <!-- ProfileSelectionScreen -->
     <string name="profile_selection_title">Kas žiūri?</string>
     <string name="profile_selection_subtitle">Pasirinkite savo profilį</string>
@@ -788,22 +736,18 @@
     <string name="profile_delete_confirm_subtitle">Šis profilis ir visi jo duomenys, įskaitant biblioteką, žiūrėjimo istoriją ir priedų nustatymus, bus negrįžtamai ištrinti. Šio veiksmo atšaukti negalima.</string>
     <string name="profile_delete_btn">Ištrinti</string>
     <string name="profile_saving">Išsaugoma…</string>
-
     <!-- CastDetailScreen -->
     <string name="cast_detail_error">Nepavyko įkelti informacijos</string>
     <string name="cast_detail_retry">Bandyti dar kartą</string>
     <string name="cast_detail_filmography">Filmografija</string>
-
     <!-- CatalogSeeAllScreen -->
     <string name="catalog_see_all_from">iš %1$s</string>
     <string name="catalog_see_all_empty_title">Elementų nėra</string>
     <string name="catalog_see_all_empty_subtitle">Išbandykite kitą katalogą arba patikrinkite vėliau</string>
-
     <!-- LayoutSelectionScreen -->
     <string name="layout_selection_welcome">Sveiki atvykę į Nuvio</string>
     <string name="layout_selection_subtitle">Pasirinkite, kaip norite matyti pradinį ekraną</string>
     <string name="layout_selection_continue">Tęsti</string>
-
     <!-- UpdatePromptDialog -->
     <string name="update_title">Programos atnaujinimas</string>
     <string name="update_download">Atsisiųsti</string>
@@ -817,30 +761,23 @@
     <string name="account_linked_devices">Susieti įrenginiai (%1$d)</string>
     <string name="account_no_linked_devices">Susietų įrenginių nėra</string>
     <string name="account_unlink">Atsieti</string>
-
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Įkeliami įvertinimai…</string>
     <string name="ratings_unavailable">Įvertinimai neprieinami</string>
     <string name="ratings_load_error">Nepavyko įkelti įvertinimų</string>
     <string name="ratings_season_summary">Sezonas %1$d - epizodų: %2$d</string>
-
-    <!-- SearchDiscoverSection -->
-
     <!-- AddonManagerScreen -->
     <string name="addon_confirm_total_addons">Iš viso priedų: %1$d</string>
     <string name="addon_confirm_total_catalogs">Iš viso katalogų: %1$d</string>
     <string name="addon_catalogs_types">Katalogai: %1$d - Tipai: %2$s</string>
-
     <!-- PluginScreen -->
     <string name="plugin_and_more">ir dar %1$d</string>
     <string name="plugin_providers_count">Teikėjų: %1$d</string>
     <string name="plugin_no_repos">Repozitorijų dar nepridėta.\nPridėkite repozitoriją, kad pradėtumėte.</string>
-
     <!-- ProfileSettingsContent -->
 
     <!-- PlaybackAudioSettings -->
     <string name="audio_passthrough_info">Tiesioginis garso perdavimas (TrueHD, DTS, AC-3 ir kt.) veikia automatiškai. Prijungus suderinamą AV imtuvą arba garso juostą per HDMI, neprarastos kokybės garsas perduodamas nedekoduotas.</string>
-
     <!-- SidebarNavigation / MainActivity -->
     <string name="nav_home">Pagrindinis</string>
     <string name="nav_discover">Atrasti</string>
@@ -848,7 +785,6 @@
     <string name="nav_library">Biblioteka</string>
     <string name="nav_settings">Nustatymai</string>
     <string name="settings_rounded_ui">Suapvalinta sąsaja</string>
-
     <string name="update_close">Uždaryti</string>
     <string name="update_open_settings">Atidaryti nustatymus</string>
     <string name="update_install">Įdiegti</string>
@@ -1690,7 +1626,6 @@
     <string name="debrid_stream_sort_smallest">Pirmiausia mažiausi</string>
     <string name="debrid_stream_sort_best_audio">Pirmiausia geriausias garsas</string>
     <string name="debrid_stream_sort_language">Pirmiausia kalba</string>
-
     <string name="debrid_stream_per_resolution_limit_title">Riba pagal raišką</string>
     <string name="debrid_stream_per_resolution_limit_subtitle">Apriboti pasikartojančius 2160p, 1080p ir 720p rezultatus po rūšiavimo.</string>
     <string name="debrid_stream_per_quality_limit_title">Riba pagal kokybę</string>
@@ -1791,7 +1726,6 @@
     <string name="trakt_more_like_this_source_tmdb">TMDB</string>
     <string name="trakt_more_like_this_source_simkl">Simkl</string>
     <string name="audio_downmix_lfe_level_off">Išjungta</string>
-
     <string name="debug_section_progress">Eigos indikatorius</string>
     <string name="debug_progress_indicator_title">Įkėlimo indikatorius</string>
     <string name="debug_progress_indicator_subtitle">Peržiūrėti bendrą įkėlimo animaciją įprastais sąsajos dydžiais</string>
@@ -1895,7 +1829,6 @@
     <string name="debrid_resolution_failed">Nepavyko paruošti šio Debrid srauto.</string>
     <string name="youtube_resolving_stream">Įkeliamas YouTube vaizdo įrašas</string>
     <string name="youtube_resolution_failed">Nepavyko įkelti šio YouTube vaizdo įrašo.</string>
-
     <string name="p2p_consent_title">P2P srautai</string>
     <string name="p2p_consent_body">Šis srautas naudoja lygiaverčių įrenginių (P2P) technologiją. Įjungdami P2P, patvirtinate ir sutinkate, kad:\n\n\u2022 Jūsų IP adresą matys kiti tinklo dalyviai\n\u2022 Už turinį, kurį pasiekiate, atsakote tik jūs\n\u2022 Patvirtinate, kad turite teisę žiūrėti šį turinį pagal jums taikomus įstatymus\n\u2022 Nuvio nesaugo, neplatina ir nekontroliuoja P2P turinio\n\u2022 Nuvio neatsako už teisines pasekmes, kylančias naudojant P2P srautus\n\nŠią funkciją naudojate savo rizika. P2P bet kada galite išjungti nustatymuose.</string>
     <string name="p2p_consent_enable">Įjungti P2P</string>
@@ -2021,7 +1954,6 @@
         <item quantity="many">Vis dar įkeliama po %1$d sekundės</item>
         <item quantity="other">Vis dar įkeliama po %1$d sekundžių</item>
     </plurals>
-
     <string name="player_next_episode_prompt_title">Tęsti žiūrėjimą?</string>
     <string name="player_next_episode_prompt_message">Ar norite paleisti kitą seriją?</string>
     <string name="player_next_episode_prompt_yes">Taip</string>
@@ -2146,7 +2078,6 @@
     <string name="cloud_library_type_files">Failai</string>
     <string name="cloud_library_error_provider_unavailable">%1$s debesies biblioteka nepasiekiama.</string>
     <string name="cloud_library_error_disabled">Debesies biblioteka išjungta.</string>
-
     <!-- Account, sync, plugins, discovery and collections -->
     <string name="account_signin_email_title">Prisijungti</string>
     <string name="account_signin_email_subtitle">Įveskite savo serveryje esančios paskyros el. paštą ir slaptažodį</string>
@@ -2942,7 +2873,6 @@
     <string name="playback_net_connection_count_sub">Lygiagrečių TCP jungčių skaičius. Didesnės reikšmės didina atminties naudojimą ir pralaidumą, tačiau nauda vis mažėja.</string>
     <string name="playback_net_chunk_size">Dalies dydis</string>
     <string name="playback_net_chunk_size_sub">Kiekvienos per jungtį atsisiunčiamos dalies dydis. Didesnės dalys mažina papildomas sąnaudas, bet naudoja daugiau atminties.</string>
-
     <!-- Playback diagnostics card -->
     <string name="diag_last_playback_title">Paskutinio atkūrimo diagnostika</string>
     <string name="diag_no_data">Atkūrimo duomenų dar nėra. Paleiskite srautą ir grįžkite čia, kad pamatytumėte šio atkūrimo DV sprendimo informaciją.</string>
@@ -2990,7 +2920,6 @@
     <string name="diag_value_never_rendered">Niekada neparodytas</string>
     <!-- Player errors -->
     <string name="player_error_play_stream_failed">Nepavyko paleisti pasirinkto srauto</string>
-
     <!-- Size and speed units -->
     <string name="unit_size_b">%1$d B</string>
     <string name="unit_size_kb">%1$s KB</string>
@@ -2999,13 +2928,11 @@
     <string name="unit_speed_b_s">%1$d B/s</string>
     <string name="unit_speed_kb_s">%1$s KB/s</string>
     <string name="unit_speed_mb_s">%1$s MB/s</string>
-
     <!-- Misc fallbacks -->
     <string name="playback_estimated_memory_usage">Numatomas atminties naudojimas: %1$d / %2$d MB</string>
     <string name="profile_default_name">Profilis %1$d</string>
     <string name="detail_tmdb_fallback_title">TMDB %1$d</string>
     <string name="collections_editor_tmdb_collection_fallback">TMDB kolekcija %1$d</string>
-
     <!-- Stream Throughput Speed & Chunk Diagnostic Test -->
     <string name="stream_test_section_header">Srauto pralaidumo diagnostika</string>
     <string name="stream_test_card_title">Tikrinti paskutinio srauto greitį</string>
@@ -3025,14 +2952,12 @@
     <string name="stream_test_error_prefix">Klaida: %1$s</string>
     <string name="stream_test_video_bitrate">Vidutinė vaizdo sparta bitais: %1$s</string>
     <string name="stream_test_error_connection">Nepavyko prisijungti. Paskutinio srauto nuoroda gali būti nebegaliojanti arba nepasiekiama. Paleiskite vaizdo įrašą iš naujo ir bandykite dar kartą.</string>
-
     <string name="random_episode_title">Atsitiktinės serijos</string>
-    <string name="shuffle_stop">Sustabdyti atsitiktinį parinkimą</string>
+    <string name="shuffle_stop">Išjungti maišymą</string>
     <string name="shuffle_enabled_all">Atsitiktinis parinkimas įjungtas · Visos serijos</string>
     <string name="shuffle_enabled_unwatched">Atsitiktinis parinkimas įjungtas · Nežiūrėtos serijos</string>
     <string name="shuffle_disabled">Atsitiktinis parinkimas išjungtas</string>
     <string name="shuffle_badge">Atsitiktinis serijų parinkimas įjungtas</string>
-
     <!-- Subtitle AutoSync -->
     <string name="autosync_setting_title">Automatiškai sinchronizuoti subtitrus</string>
     <string name="autosync_setting_description">Suderinti pasirinkto priedo subtitrų laiką su vaizdo įraše įterptais subtitrais.</string>
@@ -3047,4 +2972,321 @@
     <string name="stream_resume_from_percent">Tęsti nuo %1$d%%</string>
     <string name="settings_home_screen_rows">Pradžios ekrano eilutės</string>
     <string name="settings_home_screen_rows_subtitle">Pasirinkite eilučių tvarką pradžios ekrane</string>
+    <string name="cw_premiere">"Premjera"</string>
+    <string name="cw_premiere_date">"Premjera %1$s"</string>
+    <string name="cw_premiere_today">"Premjera šiandien"</string>
+    <string name="cw_premiere_tomorrow">"Premjera rytoj"</string>
+    <plurals name="cw_premiere_in_days">
+        <item quantity="one">"Premjera už %d dienos"</item>
+        <item quantity="few">"Premjera už %d dienų"</item>
+        <item quantity="many">"Premjera už %d dienos"</item>
+        <item quantity="other">"Premjera už %d dienų"</item>
+    </plurals>
+    <string name="episodes_cd_rewatched">"Peržiūrėta iš naujo"</string>
+    <string name="episodes_mark_rewatched">"Žymėti kaip peržiūrėtą iš naujo"</string>
+    <string name="episodes_mark_not_rewatched">"Žymėti kaip neperžiūrėtą iš naujo"</string>
+    <string name="cd_in_library">"Bibliotekoje"</string>
+    <string name="library_added_to_status">"Pridėta į %1$s"</string>
+    <string name="detail_episode_marked_rewatched">"Serija pažymėta kaip peržiūrėta iš naujo"</string>
+    <string name="detail_episode_marked_not_rewatched">"Serija pažymėta kaip neperžiūrėta iš naujo"</string>
+    <string name="detail_rewatch_too_soon">"Simkl neįrašė šios pakartotinės peržiūros: serija žiūrėta mažiau nei prieš 48 valandas."</string>
+    <string name="detail_rewatch_not_recorded">"Simkl neįrašė šios pakartotinės peržiūros."</string>
+    <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" seka piktogramos spalvą"</string>
+    <string name="appearance_app_icon_launcher_colour_on">"Įjungta: paleidimo animacijoje žodis LAUNCHER perima piktogramos spalvas"</string>
+    <string name="appearance_app_icon_launcher_colour_off">"Išjungta: paleidimo animacijoje žodis LAUNCHER yra baltas"</string>
+    <string name="about_update_optimize_install_title">"Optimizuoti naujinius diegiant"</string>
+    <string name="about_update_optimize_install_subtitle">"Greitesnis pirmas paleidimas po naujinimo, bet diegiant programa maždaug minutei užsidaro. Išjunkite, kad būtų rodomas „Android“ diegimo ekranas"</string>
+    <string name="settings_content_discovery_addons_list_subtitle">"Diekite, šalinkite ir rikiuokite priedus"</string>
+    <string name="settings_content_discovery_section_sources">"Šaltiniai"</string>
+    <string name="settings_tracking_completion_title">"Peržiūrėjimo riba"</string>
+    <string name="settings_tracking_completion_subtitle">"Kiek procentų reikia atkurti, kad pavadinimas būtų pažymėtas kaip žiūrėtas. Jei yra, pirmenybė teikiama baigiamųjų titrų žymoms."</string>
+    <string name="settings_tracking_completion_value">"%1$s%%"</string>
+    <string name="settings_tracking_rewatch_title">"Sekti pakartotines peržiūras"</string>
+    <string name="settings_tracking_rewatch_subtitle">"Pakartotinius prieš daugiau nei 2 dienas baigtų pavadinimų žiūrėjimus registruoti kaip atskiras Simkl peržiūrų sesijas ir rodyti aktyvias eigas skiltyje „Tęsti žiūrėjimą“."</string>
+    <string name="settings_tracking_rewatch_dialog_title">"Sekti pakartotines peržiūras"</string>
+    <string name="settings_tracking_rewatch_dialog_subtitle">"Pakartotinių peržiūrų sesijoms reikia Simkl PRO arba VIP, ir jos kuriamos tik jau baigtiems pavadinimams."</string>
+    <string name="settings_tracking_rewatch_off">"Išjungta"</string>
+    <string name="settings_tracking_rewatch_off_subtitle">"Neregistruoti pakartotinių žiūrėjimų Simkl ir nerodyti aktyvių pakartotinių peržiūrų skiltyje „Tęsti žiūrėjimą“."</string>
+    <string name="settings_tracking_rewatch_semi">"Pusiau automatinis"</string>
+    <string name="settings_tracking_rewatch_semi_subtitle">"Prieš pradedant naują pakartotinės peržiūros sesiją paklausti vieną kartą. Jai prasidėjus, likusios serijos registruojamos automatiškai."</string>
+    <string name="settings_tracking_rewatch_automatic">"Automatinis"</string>
+    <string name="settings_tracking_rewatch_automatic_subtitle">"Automatiškai pradėti pakartotinės peržiūros sesiją ir registruoti žiūrėjimus, kai iš naujo atkuriate baigtą pavadinimą."</string>
+    <string name="settings_tracking_rewatch_pro_title">"Pakartotinėms peržiūroms sekti reikia Simkl PRO arba VIP."</string>
+    <string name="settings_tracking_rewatch_pro_description">"Simkl įrašo pakartotines peržiūras tik Pro arba VIP paskyroms. Jūsų Simkl paskyroje jau esančios sesijos lieka, net jei planas pasikeičia."</string>
+    <string name="settings_tracking_rewatch_pro_upgrade">"Atnaujinti planą"</string>
+    <string name="settings_tracking_rewatch_pro_not_now">"Ne dabar"</string>
+    <string name="rewatch_prompt_title">"Šį pavadinimą jau baigėte žiūrėti."</string>
+    <string name="rewatch_prompt_subtitle">"Pradėti pakartotinės peržiūros sesiją Simkl?"</string>
+    <string name="rewatch_prompt_confirm">"Taip"</string>
+    <string name="rewatch_prompt_dismiss">"Ne"</string>
+    <string name="advanced_hardware_bitmaps">"Aparatinis vaizdų dekodavimas"</string>
+    <string name="advanced_hardware_bitmaps_subtitle">"Laikyti dekoduotus vaizdus tik grafikos atmintyje. Naudoja mažiau RAM, bet silpnesniuose GPU įkeliant naujus vaizdus gali strigti."</string>
+    <string name="settings_usenet_subtitle">"Teikėjai, indeksuotojai, atkūrimas ir diagnostika"</string>
+    <string name="playback_auto_switch_internal_player_blocked_by_fallback">"Kad galėtumėte tai naudoti, išjunkite perėjimą prie kito tinkamo šaltinio."</string>
+    <string name="autoplay_fallback_next_source">"Nepavykus pereiti prie kito tinkamo šaltinio"</string>
+    <string name="autoplay_fallback_next_source_sub">"Jei automatiškai parinktas šaltinis neveikia arba laiku nepasileidžia, tyliai išbandyti kitus tinkamus šaltinius."</string>
+    <string name="autoplay_fallback_max_sources">"Bandomi šaltiniai nepavykus"</string>
+    <string name="autoplay_fallback_max_sources_sub">"Kiek dar tinkamų šaltinių išbandyti prieš parodant klaidą."</string>
+    <string name="autoplay_fallback_startup_timeout">"Laikas šaltiniui pasileisti"</string>
+    <string name="autoplay_fallback_startup_timeout_sub">"Kiek laukti, kol šaltinis pasileis, prieš bandant kitą."</string>
+    <string name="autoplay_fallback_startup_timeout_value">"%1$d s"</string>
+    <string name="autoplay_fallback_next_source_blocked_by_engine_switch">"Kad galėtumėte tai naudoti, išjunkite automatinį variklio perjungimą įvykus paleidimo klaidai."</string>
+    <string name="player_error_source_startup_timeout">"Šaltinis nepasileido per %1$d sek."</string>
+    <string name="playback_chapter_title_title">"Rodyti skyriaus pavadinimą"</string>
+    <string name="playback_chapter_title_sub">"Virš eigos juostos rodyti dabartinio skyriaus pavadinimą."</string>
+    <string name="audio_autoplay_trailers_sub_direct_only">"Automatiškai leisti anonsus informacijos ir po atkūrimo rodomuose ekranuose. Reikia meta priedo, teikiančio tiesioginius anonsų srautus; „YouTube“ anonsai šioje versijoje nepalaikomi."</string>
+    <string name="audio_zero_dovi_l5_title">"Nepaisyti Dolby Vision juostų metaduomenų (L5)"</string>
+    <string name="audio_zero_dovi_l5_sub">"Atkūrimo metu nunulina Dolby Vision L5 aktyvios srities poslinkius. Pataiso tamsesnes ar permatomas juosteles ties juodų juostų kraštais failuose su sugadintais L5 metaduomenimis."</string>
+    <string name="sub_show_only_preferred_languages_needs_language">"Pirmiausia pasirinkite pageidaujamą arba antrinę subtitrų kalbą"</string>
+    <string name="sub_outline_width">"Kontūro storis"</string>
+    <string name="sub_appearance">"Subtitrų išvaizda"</string>
+    <string name="sub_appearance_desc">"Šriftas, spalvos, fonas ir šešėlis"</string>
+    <string name="sub_appearance_hint">"Taikoma tekstiniams subtitrams. Stilizuoti ASS ir vaizdiniai subtitrai išlaiko pradinę išvaizdą."</string>
+    <string name="sub_preview">"Peržiūra"</string>
+    <string name="sub_preview_text">"Kiekviena istorija prasideda nuo mažo smalsumo."</string>
+    <string name="sub_font">"Šriftas"</string>
+    <string name="sub_font_default">"Numatytasis"</string>
+    <string name="sub_font_serif">"Su užraitais"</string>
+    <string name="sub_font_mono">"Lygiaplotis"</string>
+    <string name="sub_font_import">"Importuoti iš telefono"</string>
+    <string name="sub_font_import_desc">"Pridėkite .ttf arba .otf šriftą iki 10 MB. Importuoti šriftai lieka šiame televizoriuje."</string>
+    <string name="sub_font_import_qr">"Nuskaitykite telefonu, kad pridėtumėte .ttf arba .otf šriftą"</string>
+    <string name="sub_font_missing">"Šiame įrenginyje šriftas nepasiekiamas. Naudojamas numatytasis."</string>
+    <string name="sub_font_remove">"Pašalinti %1$s"</string>
+    <string name="sub_background">"Fonas"</string>
+    <string name="sub_bg_opacity">"Fono nepermatomumas"</string>
+    <string name="sub_bg_roundness">"Kampų suapvalinimas"</string>
+    <string name="sub_shadow">"Metamas šešėlis"</string>
+    <string name="sub_shadow_desc">"Atskiria tekstą nuo šviesių scenų"</string>
+    <string name="sub_shadow_opacity">"Šešėlio nepermatomumas"</string>
+    <string name="sub_shadow_size">"Šešėlio dydis"</string>
+    <string name="sub_reset_appearance">"Atkurti išvaizdą"</string>
+    <string name="layout_hide_calendar">"Slėpti kalendorių"</string>
+    <string name="layout_hide_calendar_sub">"Pašalinti kalendorių iš šoninės juostos."</string>
+    <string name="layout_modern_poster_labels_sub">"Pradžios eilutėse po plakatais rodyti pavadinimą ir metus."</string>
+    <string name="layout_use_episode_thumbnails_calendar">"Serijų miniatiūros kalendoriuje"</string>
+    <string name="layout_use_episode_thumbnails_calendar_sub">"Plakatų kortelės nerodo serijų miniatiūrų, todėl tai taikoma tik serijų kalendoriui. Išjungus naudojamas fono vaizdas."</string>
+    <string name="layout_season_posters">"Sezonų plakatai"</string>
+    <string name="layout_season_posters_sub">"Kai įmanoma, rodyti sezonus kaip plakatus, o ne teksto skirtukus."</string>
+    <string name="layout_blur_calendar">"Lieti neperžiūrėtas kalendoriuje"</string>
+    <string name="layout_blur_calendar_sub">"Plakatų kortelės nerodo serijų miniatiūrų, todėl tai taikoma tik serijų kalendoriui."</string>
+    <string name="layout_show_premieres_in_cw">"Rodyti premjeras „Tęsti žiūrėjimą“"</string>
+    <string name="layout_show_premieres_in_cw_sub">"Skiltyje „Tęsti žiūrėjimą“ rodyti pirmą naujų serialų iš bibliotekos seriją."</string>
+    <string name="layout_cw_click_action">"Paspaudus"</string>
+    <string name="layout_cw_click_action_sub">"Kas atidaroma pasirinkus elementą skiltyje „Tęsti žiūrėjimą“"</string>
+    <string name="layout_cw_click_stream">"Atidaryti srautą"</string>
+    <string name="layout_cw_click_stream_desc">"Pasirinkti šaltinį arba tęsti atkūrimą"</string>
+    <string name="layout_cw_click_details">"Atidaryti informaciją"</string>
+    <string name="layout_cw_click_details_desc">"Atidaryti pavadinimo informacijos puslapį"</string>
+    <string name="layout_cw_click_details_upcoming">"Informacija tik būsimoms"</string>
+    <string name="layout_cw_click_details_upcoming_desc">"Dar neparodytoms serijoms atidaryti informaciją, kitoms – srautą"</string>
+    <string name="layout_trailer_subtitles">"Anonsų subtitrai"</string>
+    <string name="layout_trailer_subtitles_sub">"Jei yra, anonsuose rodyti subtitrus pageidaujama kalba."</string>
+    <string name="layout_autoplay_trailer_sub_direct_only">"Jei yra, leisti fokusuoto turinio anonso peržiūrą. Reikia meta priedo, teikiančio tiesioginius anonsų srautus; „YouTube“ anonsai šioje versijoje nepalaikomi."</string>
+    <string name="layout_autoplay_trailer_expanded_sub_direct_only">"Jei yra, leisti anonsą išplėstame fono vaizde. Reikia meta priedo, teikiančio tiesioginius anonsų srautus; „YouTube“ anonsai šioje versijoje nepalaikomi."</string>
+    <string name="layout_trailer_continue_in_details">"Tęsti anonsą informacijoje"</string>
+    <string name="layout_trailer_continue_in_details_sub">"Toliau leisti anonsą atidarius informacijos puslapį."</string>
+    <string name="layout_trailer_hero_media_no_expand">"Pagrindinė medija (neišplėsti)"</string>
+    <string name="layout_show_library_badge">"Rodyti ženklelį \"Bibliotekoje\""</string>
+    <string name="layout_show_library_badge_sub">"Bibliotekoje esančių pavadinimų plakatus žymėti žymos ženkleliu."</string>
+    <string name="web_subtitle_font_title">"Subtitrų šriftai"</string>
+    <string name="web_subtitle_font_subtitle">"Pasirinkite .ttf arba .otf failą, kad jį naudotumėte subtitrams televizoriuje."</string>
+    <string name="web_subtitle_font_choose">"Pasirinkti šrifto failą"</string>
+    <string name="web_subtitle_font_uploading">"Įkeliama…"</string>
+    <string name="web_subtitle_font_added">"Pridėta į televizorių"</string>
+    <string name="web_subtitle_font_error">"Nepavyko importuoti šrifto. Pasirinkite tinkamą .ttf arba .otf failą iki 10 MB."</string>
+    <string name="web_subtitle_font_connection_error">"Ryšio klaida"</string>
+    <string name="mdblist_subtitle">"Konfigūruoti išorinius įvertinimus, rodomus informacijos viršuje"</string>
+    <string name="mdblist_rating_order_subtitle">"Moderniame viršelyje rodomi pirmi 3 įjungti ir pasiekiami įvertinimai. Tvarką keiskite rikiavimo mygtuku."</string>
+    <string name="debrid_format_server_results">"Naudoti medijos serveriams"</string>
+    <string name="debrid_format_server_results_description">"Medijos serverių rezultatus rodyti pagal šiuos šablonus, o ne įprastą informaciją."</string>
+    <string name="tmdb_season_posters_title">"Sezonų plakatai"</string>
+    <string name="tmdb_season_posters_subtitle">"TMDB sezonų plakatai sezonų skirtukuose informacijos puslapyje"</string>
+    <string name="addon_tracking_consent_title">"Sekimo priedas"</string>
+    <string name="addon_tracking_consent_body">"%1$s yra sekimo priedas. Nuvio siųs jam jūsų veiklą: ką paleidžiate, pristabdote ir sustabdote kartu su atkūrimo vieta, ką pridedate į biblioteką ar pašalinate iš jos ir ką pažymite kaip žiūrėtą ar nežiūrėtą. Šie duomenys palieka Nuvio, juos tvarko priedo kūrėjas ir paslauga, prie kurios priedas jungiasi."</string>
+    <string name="addon_tracking_consent_checkbox">"Sutinku su šiuo priedu dalytis žiūrėjimo veikla ir biblioteka"</string>
+    <string name="addon_tracking_consent_checked">"Pažymėta"</string>
+    <string name="addon_tracking_consent_unchecked">"Nepažymėta"</string>
+    <string name="addon_tracking_consent_cancel">"Atšaukti"</string>
+    <string name="addon_tracking_consent_install">"Įdiegti"</string>
+    <string name="catalog_order_pinned">"Prisegta"</string>
+    <string name="catalog_order_pinned_to_top">"Prisegta viršuje"</string>
+    <string name="catalog_order_pin_to_move_toast">"Norėdami perkelti, atsekite kolekciją nuo viršaus"</string>
+    <string name="settings_p2p_cache_memory_only">"Tik atmintyje"</string>
+    <string name="settings_p2p_cache_memory_only_description">"Torrent duomenys lieka RAM ir niekada neįrašomi į saugyklą. Persukus atgal atsisiunčiami iš naujo."</string>
+    <string name="player_play_without_audio">"Vis tiek leisti be garso"</string>
+    <string name="player_audio_unavailable_hint">"Šio srauto garso takelio iššifruoti negalima, nes trūksta DRM rakto. Vaizdo įrašą vis tiek galite žiūrėti be garso."</string>
+    <string name="stream_info_dolby_vision">"Dolby Vision"</string>
+    <string name="subtitle_no_subtitles_found">"Subtitrų nerasta"</string>
+    <string name="subtitle_style_customize_ass">"Tinkinti ASS/SSA stilių"</string>
+    <string name="search_placeholder_live">"Ieškoti kanalų ir laidų"</string>
+    <string name="search_placeholder_on_demand">"Ieškoti „On Demand“"</string>
+    <string name="search_placeholder_live_on_demand">"Ieškoti kanalų, laidų ir „On Demand“"</string>
+    <string name="search_start_subtitle_live">"Įveskite kanalo pavadinimą, numerį ar laidą"</string>
+    <string name="search_start_subtitle_on_demand">"Įveskite filmo ar serialo pavadinimą"</string>
+    <string name="search_no_results_live">"Kanalų ar laidų nerasta"</string>
+    <string name="search_no_results_on_demand">"„On Demand“ nieko nerasta"</string>
+    <string name="search_no_results_live_on_demand">"Nerasta kanalų, laidų ar „On Demand“ turinio"</string>
+    <string name="calendar_title">"Kalendorius"</string>
+    <string name="calendar_today">"Šiandien"</string>
+    <string name="calendar_tomorrow">"Rytoj"</string>
+    <string name="calendar_yesterday">"Vakar"</string>
+    <string name="calendar_updating">"Atnaujinama…"</string>
+    <string name="calendar_empty_title">"Artėjančių serijų nėra"</string>
+    <string name="calendar_empty_subtitle">"Čia rodomos naujos bibliotekoje esančių serialų ir jūsų žiūrimų laidų serijos"</string>
+    <string name="calendar_view_month">"Mėnuo"</string>
+    <string name="calendar_view_agenda">"Darbotvarkė"</string>
+    <string name="calendar_previous_month">"Ankstesnis mėnuo"</string>
+    <string name="calendar_next_month">"Kitas mėnuo"</string>
+    <string name="calendar_day_empty">"Nieko nerodoma"</string>
+    <string name="calendar_aired">"Parodyta"</string>
+    <string name="calendar_upcoming">"Netrukus"</string>
+    <string name="calendar_premiere">"Premjera"</string>
+    <string name="calendar_next_airing">"Kita: %1$s"</string>
+    <plurals name="calendar_episode_count">
+        <item quantity="one">"%d serija"</item>
+        <item quantity="few">"%d serijos"</item>
+        <item quantity="many">"%d serijos"</item>
+        <item quantity="other">"%d serijų"</item>
+    </plurals>
+    <string name="library_empty_title">"Nėra ką rodyti"</string>
+    <string name="library_empty_local_hint">"Pakeiskite filtrus arba išsaugokite mėgstamus, kad juos čia matytumėte"</string>
+    <string name="library_empty_trakt_hint">"Pakeiskite filtrus arba informacijoje spauskite +, kad pridėtumėte į žiūrėjimo sąrašą ar kitus sąrašus"</string>
+    <string name="library_empty_simkl_hint">"Pakeiskite filtrus arba informacijoje spauskite +, kad pridėtumėte prie Simkl būsenos"</string>
+    <string name="cast_detail_filter_all">"Visi"</string>
+    <string name="nav_calendar">"Kalendorius"</string>
+    <string name="nav_addons">"Priedai"</string>
+    <string name="nav_movies">"Filmai"</string>
+    <string name="nav_series">"Serialai"</string>
+    <string name="update_ready_closes">"Atsisiųsta. Diegiant naujinį programa užsidaro, tai gali užtrukti minutę. Paskui atidarykite ją iš naujo."</string>
+    <string name="update_ready_closes_and_reopens">"Atsisiųsta. Diegiant naujinį programa užsidaro ir vėl atsidaro pati, tai gali užtrukti minutę."</string>
+    <string name="update_optimized_install_title">"Naujinant programa užsidaro"</string>
+    <string name="update_optimized_install_message">"Įjungus optimizuotą diegimą, programa užsidaro, kol „Android“ įdiegia ir optimizuoja naujinį, ir iki pabaigos jos atidaryti negalima. Tai gali užtrukti apie minutę. Tai normalu: palaukite ir vėl atidarykite programą."</string>
+    <string name="update_optimized_install_message_reopens">"Įjungus optimizuotą diegimą, programa užsidaro, kol „Android“ įdiegia ir optimizuoja naujinį, ir iki pabaigos jos atidaryti negalima. Tai gali užtrukti apie minutę. Tai normalu: baigus programa atsidarys pati."</string>
+    <string name="update_use_system_installer">"Naudoti „Android“ diegyklę be optimizavimo"</string>
+    <string name="update_ignore">"Nepaisyti"</string>
+    <string name="plugin_repo_delete_confirm_title">"Ištrinti saugyklą?"</string>
+    <string name="plugin_repo_delete_confirm_message">"Ar tikrai norite ją ištrinti?"</string>
+    <string name="plugin_repo_delete_no">"Ne"</string>
+    <string name="plugin_repo_delete_yes">"Taip"</string>
+    <string name="cd_reorder">"Keisti tvarką"</string>
+    <string name="collections_pinned">"Prisegta"</string>
+    <string name="collections_editor_unsaved_title">"Išsaugoti pakeitimus?"</string>
+    <string name="collections_editor_unsaved_subtitle">"Yra neišsaugotų šios kolekcijos pakeitimų."</string>
+    <string name="collections_editor_unsaved_incomplete_title">"Neišsaugoti pakeitimai"</string>
+    <string name="collections_editor_unsaved_missing_title_and_folder">"Kad išsaugotumėte kolekciją, įveskite pavadinimą ir pridėkite bent vieną aplanką."</string>
+    <string name="collections_editor_unsaved_missing_title">"Kad išsaugotumėte pakeitimus, įveskite kolekcijos pavadinimą."</string>
+    <string name="collections_editor_unsaved_missing_folder">"Kad išsaugotumėte kolekciją, pridėkite bent vieną aplanką."</string>
+    <string name="collections_editor_folder_unsaved_title">"Išsaugoti aplanko pakeitimus?"</string>
+    <string name="collections_editor_folder_unsaved_subtitle">"Yra neišsaugotų šio aplanko pakeitimų."</string>
+    <string name="collections_editor_folder_unsaved_incomplete_title">"Neišsaugoti aplanko pakeitimai"</string>
+    <string name="collections_editor_folder_unsaved_missing_source">"Kad išsaugotumėte aplanką, pridėkite bent vieną šaltinį."</string>
+    <string name="web_debrid_preset_detailed">"Išsamus šablonas"</string>
+    <string name="player_finding_next_stream">"Ieškoma kito srauto…"</string>
+    <string name="player_trying_next_stream">"Bandomas kitas srautas (%1$d bandymas)…"</string>
+    <string name="player_stream_fallback_exhausted">"Veikiančių srautų nebėra. Pasirinkite kitą šaltinį arba bandykite dar kartą."</string>
+    <string name="usenet_builtin_addon_title">"Įtaisytasis Usenet"</string>
+    <string name="usenet_builtin_addon_desc">"Rezultatai iš jūsų NNTP teikėjų ir Newznab indeksuotojų. Perkelkite, kad pasirinktumėte, kur jie rodomi."</string>
+    <string name="usenet_fallback">"Automatinis atsarginis Usenet"</string>
+    <string name="usenet_fallback_description">"Jei Usenet srautas neveikia, bandyti kitus Usenet šaltinius iki nustatytos bandymų ribos. Torrent ir kiti srautai niekada neperjungiami automatiškai."</string>
+    <string name="autosync_status_title">"Autom. sinchronizavimo būsena"</string>
+    <string name="autosync_status_synced">"Sinchronizuota"</string>
+    <string name="autosync_status_partial">"Iš dalies sinchronizuota"</string>
+    <string name="autosync_status_not_needed">"Nereikia"</string>
+    <string name="autosync_status_in_progress">"Vykdoma"</string>
+    <string name="autosync_status_no_fit">"Gali netikti"</string>
+    <string name="autosync_status_no_reference">"Įterptų subtitrų nėra"</string>
+    <string name="autosync_status_failed">"Nepavyko"</string>
+    <string name="autosync_status_disabled">"Išjungta"</string>
+    <string name="subtitle_sync_panel_title">"Subtitrų sinchronizavimas"</string>
+    <string name="subtitle_sync_force_audio">"Sinchronizuoti su garsu"</string>
+    <string name="subtitle_sync_force_audio_desc">"Nepaisyti įterptų subtitrų ir derinti šiuos subtitrus prie dialogų"</string>
+    <string name="subtitle_sync_use_embedded">"Sinchronizuoti su įterptais"</string>
+    <string name="subtitle_sync_use_embedded_desc">"Grįžti prie laiko, suderinto su vaizdo įrašo subtitrais"</string>
+    <string name="subtitle_sync_disable">"Išjungti autom. sinchronizavimą"</string>
+    <string name="subtitle_sync_disable_desc">"Rodyti šiuos subtitrus pradiniu laiku"</string>
+    <string name="subtitle_sync_enable">"Įjungti autom. sinchronizavimą"</string>
+    <string name="subtitle_sync_enable_desc">"Sinchronizuoti šiuos subtitrus dar kartą"</string>
+    <string name="subtitle_sync_stat_source">"Sinchronizuota su"</string>
+    <string name="subtitle_sync_source_embedded">"Įterpti subtitrai"</string>
+    <string name="subtitle_sync_source_audio">"Garsas"</string>
+    <string name="subtitle_sync_stat_offset">"Dabartinis poslinkis"</string>
+    <string name="subtitle_sync_stat_offset_kept">"Išmatuotas poslinkis (netaikytas)"</string>
+    <string name="subtitle_sync_stat_speed">"Greičio korekcija"</string>
+    <string name="subtitle_sync_stat_segments">"Dalys su skirtingu poslinkiu"</string>
+    <string name="subtitle_sync_stat_coverage">"Sutapusios eilutės"</string>
+    <string name="subtitle_sync_stat_user_delay">"Jūsų delsa"</string>
+    <string name="player_subtitles_turned_on">"Subtitrai įjungti"</string>
+    <string name="player_subtitles_turned_off">"Subtitrai išjungti"</string>
+    <string name="player_disc_titles">"Disko pavadinimai"</string>
+    <string name="player_disc_title_feature">"Pagrindinis · %1$d min."</string>
+    <string name="player_disc_title_extra">"Priedas · %1$d min."</string>
+    <string name="player_disc_title_subtitles">"Subtitrai %1$s"</string>
+    <string name="player_disc_title_failed">"Šio pavadinimo atkurti nepavyko"</string>
+    <plurals name="player_disc_title_clips">
+        <item quantity="one">"%d klipas"</item>
+        <item quantity="few">"%d klipai"</item>
+        <item quantity="many">"%d klipo"</item>
+        <item quantity="other">"%d klipų"</item>
+    </plurals>
+    <string name="music_downloads_channel_name">"Muzikos atsisiuntimai"</string>
+    <string name="music_party_channel_name">"Muzikos vakarėlis"</string>
+    <string name="music_settings_detail_hide_explicit">"Praleisti dainas su necenzūrinės leksikos žyma grojaraščiuose, maišant, radijuje ir eilėje. Šaltinio nepažymėtos dainos vis tiek grojamos."</string>
+    <string name="music_settings_hide_explicit">"Slėpti necenzūrines dainas"</string>
+    <string name="player_zoom_both">"Mastelis"</string>
+    <string name="player_zoom_height">"Aukštis"</string>
+    <string name="player_zoom_position_horizontal">"Horizontali padėtis"</string>
+    <string name="player_zoom_position_vertical">"Vertikali padėtis"</string>
+    <string name="player_zoom_remember">"Įsiminti mastelį kiekvienai laidai"</string>
+    <string name="player_zoom_remember_sub">"Kita serija atsidarys su jūsų nustatytu masteliu. Filmai taip pat įsimenami."</string>
+    <string name="player_zoom_reset">"Atkurti mastelį"</string>
+    <string name="player_zoom_title">"Rankinis mastelis"</string>
+    <string name="player_zoom_unavailable_tunneling">"Rankinis mastelis negalimas, kai įjungtas tuneliavimas"</string>
+    <string name="player_zoom_width">"Plotis"</string>
+    <string name="vod_downloads_title">"Atsisiuntimai"</string>
+    <string name="youtube_continue_unavailable">"Šiuo metu nepavyko atidaryti šio „YouTube“ vaizdo įrašo."</string>
+    <string name="youtube_settings_continue_watching_on_home">"Tęsti žiūrėjimą pradžioje"</string>
+    <string name="youtube_settings_continue_watching_on_home_desc">"Nuvio pradžios ekrane atskiroje eilutėje rodyti „YouTube“ puslapyje pradėtus vaizdo įrašus."</string>
+    <string name="ambient_mode_music_subtitle">"Leisti ekrano užsklandai įsijungti, kai fone groja muzika"</string>
+    <string name="ambient_mode_music_title">"Ekrano užsklanda grojant muziką"</string>
+    <string name="youtube_continue_watching">"Tęsti žiūrėjimą – nuTube"</string>
+    <string name="youtube_continue_watching_video">"„YouTube“ vaizdo įrašas"</string>
+    <string name="sub_libass_mode">"Libass atvaizdavimo režimas"</string>
+    <string name="debrid_dialog_title">"TorBox API raktas"</string>
+    <string name="debrid_stream_min_quality_title">"Minimali kokybė"</string>
+    <string name="player_mark_link_not_working">"Žymėti kaip neveikiančią"</string>
+    <string name="player_mark_dead_title">"Žymėti nuorodą kaip neveikiančią?"</string>
+    <string name="player_mark_dead_message">"Ši nuoroda bus pažymėta kaip neveikianti šiame televizoriuje. Ji bus pašalinta iš šaltinių sąrašo, o geriausios kokybės automatinis paleidimas ją praleis. Šiame televizoriuje to anuliuoti negalima."</string>
+    <string name="player_mark_dead_confirm">"Pažymėti"</string>
+    <string name="dead_link_title">"Ši nuoroda neveikia"</string>
+    <string name="dead_link_body">"Šis vaizdo įrašas daug trumpesnis, nei turėtų būti, todėl panašu į laikiną užpildą. Daugiau jis nebus parinktas."</string>
+    <string name="dead_link_play_next_best">"Leisti kitą geriausią"</string>
+    <string name="dead_link_keep_watching">"Žiūrėti toliau"</string>
+    <string name="stream_play_best">Geriausias šaltinis  ·  %1$s</string>
+    <string name="stream_picked_for_tv">Parinkta šiam televizoriui: rodo %1$s</string>
+    <string name="stream_picked_speed">%1$s · internetas apie %2$s Mb/s</string>
+    <string name="stream_picked_up_to_1080p">iki 1080p</string>
+    <string name="stream_picked_and">%1$s ir %2$s</string>
+    <string name="detail_finding_best_source">Ieškoma geriausio šaltinio…</string>
+    <string name="detail_ring_bell_long">Įjungti varpelį: nauji epizodai pradžios ekrane ir kalendoriuje</string>
+    <string name="poster_menu_ring_bell">Pranešti apie naujus epizodus</string>
+    <string name="hero_view_details">Žiūrėti išsamiau</string>
+    <string name="cw_dialog_not_today">Ne šiandien</string>
+    <string name="cw_dialog_not_today_desc">Rytoj vėl bus pradžios ekrane.</string>
+    <string name="search_still_searching">Vis dar ieškoma…</string>
+    <string name="search_looking_on_demand">Peržiūrimi jūsų „On Demand“ filmai ir serialai</string>
+    <string name="auth_qr_or">arba</string>
+    <string name="auth_qr_sign_in_link">Prisijungti su nuoroda</string>
+    <string name="player_no_previous_video">Nėra ankstesnio vaizdo įrašo</string>
+    <string name="player_no_next_video">Nėra kito vaizdo įrašo</string>
+    <string name="setup_adb_connect_intro">Naudokite susiejimo adresą ir kodą iš „Kūrėjo parinktys“ → „Belaidis derinimas“ → „Susieti įrenginį naudojant susiejimo kodą“, tada prisijunkite adresu iš pagrindinio „Belaidžio derinimo“ ekrano (jo prievadas kitas). Toliau vietoj PORT įrašykite tą ryšio prievadą.</string>
+    <string name="setup_adb_wireless">Belaidis derinimas („Android 11“ ir naujesnė)</string>
+    <string name="setup_adb_network">Derinimas tinklu (senesni televizoriai, daug „Fire TV“)</string>
+    <string name="live_tv_list_channels_desc">Kanalai iš pradžios ekrano eilučių, kolekcijų aplankų ir bibliotekos sąrašų: rodo vieną kūrinį po kito, kaip tiesioginė televizija</string>
+    <string name="discover_loading">Įkeliama…</string>
+    <string name="home_poster_dialog_subtitle">Veiksmai su pavadinimu</string>
+    <string name="trakt_unaired_hidden">Paslėpta</string>
+    <string name="profile_pin_unlock_action">Atrakinti</string>
+    <string name="subtitle_on">Įjungta</string>
+    <string name="livetv_guide_filter_unknown_help">Kanalų filtruose įjunkite „Įtraukti nežinomas kalbas“, kad matytumėte srautus be kalbos žymės.</string>
 </resources>

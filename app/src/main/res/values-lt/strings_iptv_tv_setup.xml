@@ -74,4 +74,6 @@
         <item quantity="many">%d pakeista</item>
         <item quantity="other">%d pakeista</item>
     </plurals>
+    <string name="best_match_title">"Geriausias atitikmuo"</string>
+    <string name="best_match_sub">"Ieško šaltinių vos atidarius kūrinio puslapį ir parenka geriausią šiam TV, kad būtų paruoštas, kai paspausite Leisti. Pasirinkimas rodomas po pavadinimu ir kaip „Leisti geriausią“ šaltinių sąrašo viršuje. Išjunkite, jei koks nors priedas ieškant prideda ar siunčia turinį."</string>
 </resources>

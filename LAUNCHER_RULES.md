@@ -4,7 +4,7 @@
 
 Until 1.2.5 the launcher was a thin layer over Nuvio One: our code lived in our own files, Nuvio One's files
 only got small recorded hooks, and every Nuvio One release was merged in. Since the 1.2.5 clean-up
-(`docs/CLEANUP_PLAN.md`) that is over. In 1.3.0 the base moved from Nuvio One to NuvioPlusIPTV
+(finished Dec 22, 2026; its plan is in the git history as `docs/CLEANUP_PLAN.md`) that is over. In 1.3.0 the base moved from Nuvio One to NuvioPlusIPTV
 (`homelessbrian/NuvioPlusIPTV`), the app Nuvio One itself was built on: its files were taken as they are in the
 release in `UPSTREAM_BASE` (`1.2.0-beta.4.3`, brought up to `1.2.0-beta.5.1` on Dec 9 `1.2.0-beta.6.2` on Dec 10, and `1.2.0` on Dec 22), with our launcher, phone layout, Live TV lists, setup screens and
 fixes kept, plus Nuvio One's OneTube. Since the 1.2.0 port, Music is NuvioPlusIPTV's (`music-tv/`), and Live TV, Sports, On
@@ -64,3 +64,44 @@ These are left out of every APK on purpose. The trims are in `app/launcher.gradl
 Images are lossless WebP, not PNG, wherever that is smaller.
 
 Add new size trims to `launcher.gradle` and to the guard's pattern.
+
+## 4. Files allowed over 1,500 lines
+
+Every other file stays under 1,500 lines, and these don't grow past their size in `scripts/file_size_baseline.txt`:
+
+| What | Why |
+|---|---|
+| `com/k2fsa/sherpa/onnx/*` | Vendored sherpa-onnx API; must match the downloaded library version |
+| `core/player/dvmkv/MatroskaExtractor.java` | Modified copy of the player library's MKV extractor; kept close to the original to follow its updates |
+| `com/music/bitchord/data/innertube/InnertubeParser.kt`, `Innertube.kt` | Bundled YouTube Music library code |
+| `ui/screens/player/iec/IecPassthroughAudioSink.kt` | Ported from Nuvio Arc's lossless audio; kept close to the original to follow its fixes |
+| `core/server/AddonWebPage.kt`, `livetv/ui/LiveTvGuideScreen.kt`, `ui/navigation/NuvioNavHost.kt`, `ui/screens/settings/LiveTvSettingsContent.kt`, `ui/screens/player/PlayerScreen.kt`, `ui/screens/detail/MetaDetailsScreen.kt`, `ui/screens/player/PlayerRuntimeControllerInitialization.kt`, `livetv/ui/LiveTvPlayerScreen.kt` | Left as they are (owner, Dec 15). Each is mostly one very large function, so getting it under the limit means restructuring code rather than moving it, which needs device testing for each. (`MetaDetailsScreen` stands for `MetaDetailsContent.kt` too.) |
+| `MainActivity.kt` (1,786) | Same kind (owner, Dec 15): an upstream file whose `onCreate` holds one 1,160-line composable lambda using its local values; what could move unchanged is about 230 lines, short of the 287 needed, so it stays as it is. |
+
+## 5. Good to know
+
+- The `full` flavor gets OkHttp 5 (through NiceHttp), `playstore` OkHttp 4, where `Response.body` is nullable. Code both
+  compile must work with both (`checkNotNull(response.body)`).
+- `LiveTvRepository.channels` and `programs` add the list channels on the IO scope, so their `value` lags a moment
+  behind `_channels`.
+- Trakt sign-in uses PKCE: `TRAKT_CLIENT_ID` is enough. Don't require `TRAKT_CLIENT_SECRET` again.
+- Back on Home never exits the app (`launcherMode = { launcher.suppressAppExit() }` in `MainActivity`'s scaffolds).
+- Working files mix CRLF and LF, each consistent (commits store LF). A script that edits one keeps its newlines.
+- Tests that sometimes fail in a full run and pass alone: `StalkerMimeProbeTest`, `RecordingOptimizationPreferencesTest`,
+  `LiveTvMenuProfilePreferencesTest` (a Windows file lock), `LocalhostZeroCopyDataSourceTest.testHttpError404`.
+- A full test run takes about 4 minutes instead of 11 with `maxParallelForks = 2` from an init script. Use the same `-P`
+  flags for tests and builds: different ones recompile the whole app.
+
+## 6. Still open
+
+Nothing here is urgent.
+
+- On Demand code that came with the base and isn't connected to anything: Tidy View's genres (`startGenreFill`,
+  `toggleGenres`), a second downloads page (`PlaylistDownloadsScreen`), `posterFixFor`, and trailers on its Home cards.
+- Theme check: upstream's own screens still have written-out sizes and colours. They stay as upstream draws them.
+- Never measured: dropped frames on a real box, Home and the guide (`scripts/perf_baseline.sh`).
+- Not seen on screen: a TV without internet, TalkBack on a TV, long translations on small buttons. The translations
+  haven't been checked by native speakers.
+- English on purpose or rare: provider (Stalker), VPN and phone setup errors.
+- The guide ends 50 px from the right edge, which a TV that crops its picture could cut.
+- The test builds' signing key and its password are public in the repo. Releases use repository secrets.

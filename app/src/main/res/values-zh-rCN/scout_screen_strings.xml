@@ -183,4 +183,9 @@
     <string name="scout_country_setting">在 “发现” 中显示我的国家</string>
     <string name="scout_country_setting_sub">流媒体 Top 10、院线热映，以及你的 Android TV 所设国家出品的作品</string>
     <string name="licenses_attributions_justwatch_body">流媒体播放渠道数据来自 JustWatch。</string>
+    <string name="scout_country_change">更改国家/地区</string>
+    <string name="scout_country_choose">选择国家/地区</string>
+    <string name="scout_country_this_tv">此电视</string>
+    <string name="scout_country_empty">%1$s 目前没有可显示的内容</string>
+    <string name="scout_country_empty_sub">请稍后重试或更改国家/地区。</string>
 </resources>

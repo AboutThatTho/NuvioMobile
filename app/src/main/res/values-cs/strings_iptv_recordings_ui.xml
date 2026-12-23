@@ -19,7 +19,7 @@
     <string name="iptv_recui_keep_last">Ponechat posledních %1$d</string>
     <string name="iptv_recui_keep_all">Zachovat vše</string>
     <string name="iptv_recui_stopping">Zastavování</string>
-    <string name="iptv_recui_of_count">\" (%1$d z %2$d)\"</string>
+    <string name="iptv_recui_of_count">" (%1$d z %2$d)"</string>
     <string name="iptv_recui_size_of">%1$s z %2$s</string>
     <string name="iptv_recui_stops_when_done">Zastaví se, až bude tato nahrávka hotová</string>
     <string name="iptv_recui_stopping_dots">Zastavování…</string>
@@ -55,7 +55,7 @@
     <string name="iptv_recui_information">Informace</string>
     <string name="iptv_recui_delete">Odstranit</string>
     <string name="iptv_recui_fix_match_scope">Použije se pro každé nahrávání tohoto pořadu, nyní i později</string>
-    <string name="iptv_recui_move_busy_network">\" Do síťové složky nebo z ní se přesun zastaví, jakmile skončí nahrávka, která se právě přesouvá.\"</string>
+    <string name="iptv_recui_move_busy_network">" Do síťové složky nebo z ní se přesun zastaví, jakmile skončí nahrávka, která se právě přesouvá."</string>
     <string name="iptv_recui_stop_moving">Zastavit přesun</string>
     <string name="iptv_recui_keep_going">Pokračovat</string>
     <string name="iptv_recui_move_one">Přesunout „%1$s“</string>
@@ -106,4 +106,22 @@
     <string name="iptv_recui_mark_all_watched">Označit vše jako zhlédnuté</string>
     <string name="iptv_recui_move_all">Přesunout vše do…</string>
     <string name="iptv_recui_delete_all_episodes">Smazat všechny epizody</string>
+    <string name="iptv_recui_n_new">"%1$d nových"</string>
+    <string name="iptv_recui_keep_last_value">"Posledních %1$d"</string>
+    <string name="iptv_recui_move_busy_detail">"„%1$s“%2$s · %3$s. Už přesunuté nahrávky zůstanou přesunuté; ostatní zůstanou na místě."</string>
+    <string name="iptv_recui_add_recording">"+ Nová nahrávka"</string>
+    <string name="iptv_recui_nothing_yet_why">"„%1$s“ zatím nic nenahrálo: %2$s"</string>
+    <string name="iptv_recui_nothing_yet">"„%1$s“ zatím nic nenahrálo. Počkejte pár sekund."</string>
+    <string name="iptv_recui_minutes">"%1$d min"</string>
+    <string name="iptv_recui_setting_value">"%1$s: %2$s"</string>
+    <string name="iptv_recui_info_playlist">"Playlist"</string>
+    <string name="iptv_recui_info_aired">"Odvysíláno"</string>
+    <string name="iptv_recui_yesterday">"Včera"</string>
+    <string name="iptv_recui_duration_h">"%1$d h %2$d min"</string>
+    <plurals name="iptv_recui_episodes">
+        <item quantity="one">"%d epizoda"</item>
+        <item quantity="few">"%d epizody"</item>
+        <item quantity="many">"%d epizody"</item>
+        <item quantity="other">"%d epizod"</item>
+    </plurals>
 </resources>

@@ -72,4 +72,6 @@
         <item quantity="many">%d alteradas</item>
         <item quantity="other">%d alteradas</item>
     </plurals>
+    <string name="best_match_title">"Melhor resultado"</string>
+    <string name="best_match_sub">"Procura fontes assim que a página de um título abre e escolhe a melhor para esta TV, para estar pronta quando premir Reproduzir. A escolha aparece sob o título e como Reproduzir a melhor no topo da lista de fontes. Desligue se um addon adicionar ou transferir conteúdo quando é pesquisado."</string>
 </resources>

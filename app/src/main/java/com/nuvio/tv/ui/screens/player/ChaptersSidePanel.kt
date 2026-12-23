@@ -45,6 +45,7 @@ import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 /**
@@ -95,7 +96,8 @@ internal fun ChaptersSidePanel(
                 Text(
                     text = stringResource(R.string.player_chapters_title, chapters.size),
                     style = MaterialTheme.typography.headlineSmall,
-                    color = NuvioTheme.colors.TextPrimary
+                    color = NuvioTheme.colors.TextPrimary,
+                    modifier = Modifier.spokenHeading()
                 )
                 DialogButton(
                     text = stringResource(R.string.episodes_panel_close),

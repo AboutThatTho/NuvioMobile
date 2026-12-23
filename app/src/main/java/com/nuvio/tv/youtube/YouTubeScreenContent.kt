@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -62,8 +63,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.stopHeldLeft
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.delay
@@ -174,7 +177,7 @@ internal fun Content(
             // Take the remote back to the content once it loads, rather than leaving it on the
             // header after the button disappears.
             needsInitialFocus = true
-            viewModel.selectTab(state.tab)
+            viewModel.retryPage()
         }
 
         state.isEmpty && !state.signedIn && state.tab == YtTab.HOME && state.subTitle == null -> Message(
@@ -192,7 +195,7 @@ internal fun Content(
             upFocusRequester = tabsFocus
         ) {
             needsInitialFocus = true
-            viewModel.selectTab(state.tab)
+            viewModel.retryPage()
         }
 
         state.rows.isNotEmpty() -> {
@@ -488,7 +491,8 @@ private fun ChannelsSplit(
                             }
                             true
                         }
-                        .clickable { viewModel.openSubscribedChannel(channel) }
+                        .spokenChosen(isCurrent)
+                        .clickable(role = Role.Button) { viewModel.openSubscribedChannel(channel) }
                         .background(if (isCurrent) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
                         .padding(8.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -549,8 +553,14 @@ private fun ChannelsSplit(
             }
             if (!preview.loading && preview.items.isEmpty()) {
                 Text(
-                    stringResource(R.string.onetube_choose_channel),
-                    color = Color.Gray,
+                    stringResource(
+                        when {
+                            preview.failed -> R.string.onetube_load_failed
+                            preview.title.isNotEmpty() -> R.string.onetube_nothing_here
+                            else -> R.string.onetube_choose_channel
+                        }
+                    ),
+                    color = NuvioTheme.colors.TextTertiary,
                     style = androidx.tv.material3.MaterialTheme.typography.bodyLarge,
                     modifier = Modifier.align(Alignment.Center)
                 )

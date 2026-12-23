@@ -5,7 +5,6 @@ package com.nuvio.tv.livetv.mui
 import com.nuvio.tv.livetv.ui.posterFor
 import com.nuvio.tv.livetv.ui.toggleReminder
 import com.nuvio.tv.livetv.ui.toggleSeries
-import com.nuvio.tv.livetv.ui.guideIsPartial
 import com.nuvio.tv.livetv.ui.isSeries
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.isSeries
 import com.nuvio.tv.livetv.ui.canFixMatch
@@ -24,6 +23,8 @@ import com.nuvio.tv.livetv.ui.watchFromStart
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.spokenTap
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.livetv.model.ChannelGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -73,7 +74,6 @@ import androidx.compose.material.icons.filled.Notifications
 import androidx.compose.material.icons.filled.FiberNew
 import androidx.compose.material.icons.filled.Subscriptions
 import androidx.compose.material.icons.filled.Replay
-import androidx.compose.material.icons.filled.RadioButtonUnchecked
 import androidx.compose.material.icons.filled.Tv
 import java.time.Instant
 import java.time.LocalDate
@@ -135,6 +135,11 @@ import kotlinx.coroutines.delay
 private const val HALF_HOUR = 30 * 60_000L
 private val PPM = 5.5.dp        // width of one minute (design: 165 px per half hour)
 private val NAME_W = 313.dp
+
+/** Room for a channel name in that column: about this much a letter, and never less or more than these. */
+private const val NAME_LETTER = 10f
+private const val NAME_LEAST = 64f
+private const val NAME_MOST = 190f
 private val ROW_H = 64.dp
 private const val GUIDE_STEP_ROWS = 3
 
@@ -215,6 +220,17 @@ internal fun MuiGuide(
     val density = LocalDensity.current
     val wDp = with(density) { wPx.toDp() }
     val detailed = settings.showChannelNames && settings.detailedGuideRows
+    // The channel box is as wide as what is in it: most of the names, and the marks this list has.
+    val catchupMarks = remember(channels) { channels.any { it.catchup != null } }
+    val nameRoom = remember(channels) {
+        val lengths = channels.map { it.name.length }.sorted()
+        ((lengths.getOrNull(lengths.size * 9 / 10) ?: 0) * NAME_LETTER).coerceIn(NAME_LEAST, NAME_MOST).dp
+    }
+    val fitted = nameRoom + 52.dp + // its padding and the star
+        (if (settings.showChannelLogos) 79.dp else 0.dp) +
+        (if (settings.showChannelNumbers && settings.twoLineChannelNames && !detailed) 46.dp else 0.dp) +
+        (if (catchupMarks) 22.dp else 0.dp) +
+        (if (settings.showQualityBadges) QUALITY_SLOT + 6.dp else 0.dp)
     val nameW = when {
         wDp <= 0.dp -> NAME_W
         // Numbers and logos only: room for them plus the favourite star, catch-up mark and quality badge,
@@ -224,8 +240,8 @@ internal fun MuiGuide(
             (if (settings.showChannelLogos) LOGO_ONLY_H * LOGO_ONLY_WIDE else 0.dp) +
             44.dp + // star + catch-up mark
             (if (settings.showQualityBadges) QUALITY_SLOT + 6.dp else 0.dp)).coerceAtLeast(90.dp)
-        detailed -> (wDp * 0.34f).coerceIn(230.dp, 420.dp)
-        else -> (wDp * 0.26f).coerceIn(190.dp, 330.dp)
+        detailed -> minOf(fitted, (wDp * 0.34f).coerceIn(230.dp, 420.dp))
+        else -> minOf(fitted, (wDp * 0.26f).coerceIn(190.dp, 330.dp))
     }
     val ppm = if (wDp > 0.dp) ((wDp - nameW) / 195f).coerceIn(3.4.dp, 6.5.dp) else PPM
     // The current day opens around now. Other days open at local midnight, including DST changes.
@@ -841,7 +857,10 @@ internal fun MuiGuide(
                 }
             }
             // The day keeps clear of the last RULER_SPILL of the column, where the first time can reach into.
-            GuideDayHeading(dayLabels, edgeDayStart, now, Modifier.width(nameW).fillMaxHeight().padding(start = 14.dp, end = RULER_SPILL, bottom = 6.dp))
+            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) Box(Modifier.width(nameW).fillMaxHeight().padding(start = 8.dp, bottom = 4.dp), contentAlignment = Alignment.BottomStart) {
+                // The groups open by a finger too (a remote's Left opens them).
+                com.nuvio.tv.livetv.ui.GuidePhoneGroupsButton(dayLabels.label(edgeDayStart, now), 1.2f, onClick = { if (groupsOpen) closeGroups() else openGroups() })
+            } else GuideDayHeading(dayLabels, edgeDayStart, now, Modifier.width(nameW).fillMaxHeight().padding(start = 14.dp, end = RULER_SPILL, bottom = 6.dp))
             // The times move with the shows (same scroll), but the first one on screen is drawn whole: centred on its
             // mark, it reaches into the empty space at the right of the channel column instead of being cut at the
             // edge. Times whose mark has gone past the edge are hidden, so nothing piles up over the channel column.
@@ -1013,6 +1032,7 @@ internal fun MuiGuide(
                         // Maybe a tap: go round once the key comes back up (see endTap).
                         val other = if (up) channels.lastIndex else 0
                         endTap = other.takeIf { it != from }
+                        if (up && other == from) onUpToTabs()  // one channel has no other end
                     } else if (up) {
                         endTap = null
                         // Holding Up: stop on the first channel; held on there a moment more, up to the tabs.
@@ -1088,13 +1108,17 @@ internal fun MuiGuide(
                                     }
                                 },
                                 onClick = { okChannel(ch) }, onLong = { onChannelMenu(ch) },
-                            ) { focused -> GuideNameCell(ch, settings, rowSel, nameW, focused, favorite = ch.key in favoriteKeys, playing = ch.key == playingKey, quality = guideQuality(ch, qualityMap, settings.showQualityBadges)) }
+                            ) { focused -> GuideNameCell(ch, settings, rowSel, nameW, focused, favorite = ch.key in favoriteKeys, playing = ch.key == playingKey, quality = guideQuality(ch, qualityMap, settings.showQualityBadges), catchupMarks = catchupMarks) }
                         } else {
                             // Only the channel label observes row highlighting, not its programme list.
                             val label: @Composable () -> Unit = {
-                                GuideNameCell(ch, settings, rowSel, nameW, favorite = ch.key in favoriteKeys, playing = ch.key == playingKey, quality = guideQuality(ch, qualityMap, settings.showQualityBadges))
+                                GuideNameCell(ch, settings, rowSel, nameW, favorite = ch.key in favoriteKeys, playing = ch.key == playingKey, quality = guideQuality(ch, qualityMap, settings.showQualityBadges), catchupMarks = catchupMarks)
                             }
-                            label()
+                            // Phone: a tap on the channel plays it and a long press opens its options.
+                            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) Box(
+                                Modifier.mobileTap(onClick = { okChannel(ch) }, onLongPress = { onChannelMenu(ch) })
+                                    .spokenTap(androidx.compose.ui.semantics.Role.Button, onHold = { onChannelMenu(ch) }) { okChannel(ch) }
+                            ) { label() } else label()
                         }
                         GuideEdgeScroll(slotPx = ppmPx * 30f) {
                         Box(Modifier.weight(1f).fillMaxHeight().horizontalScroll(hScroll)) {
@@ -1336,7 +1360,7 @@ internal fun GuideProgramDescription(vm: LiveTvViewModel, channel: LiveChannel, 
  * long names on two lines, or detailed rows (the matchup above the feed name and number).
  */
 @Composable
-private fun GuideNameCell(ch: LiveChannel, s: com.nuvio.tv.livetv.model.LiveTvSettings, rowSel: Boolean, nameW: androidx.compose.ui.unit.Dp, focused: Boolean = false, favorite: Boolean = false, playing: Boolean = false, quality: String? = null) {
+private fun GuideNameCell(ch: LiveChannel, s: com.nuvio.tv.livetv.model.LiveTvSettings, rowSel: Boolean, nameW: androidx.compose.ui.unit.Dp, focused: Boolean = false, favorite: Boolean = false, playing: Boolean = false, quality: String? = null, catchupMarks: Boolean = true) {
     val nameColor = if (rowSel) Mui.Text else Mui.Text.copy(alpha = 0.86f)
     val accent = Mui.accent
     Row(
@@ -1392,7 +1416,7 @@ private fun GuideNameCell(ch: LiveChannel, s: com.nuvio.tv.livetv.model.LiveTvSe
             if (favorite) androidx.compose.material3.Icon(Icons.Filled.Star, null, tint = Mui.Star, modifier = Modifier.fillMaxSize())
         }
         // Catch-up on this channel: the same mark as the classic guide and the Channels tab.
-        Box(Modifier.padding(start = 6.dp).size(16.dp)) {
+        if (catchupMarks) Box(Modifier.padding(start = 6.dp).size(16.dp)) {
             if (ch.catchup != null) androidx.compose.material3.Icon(
                 Icons.Filled.History,
                 stringResource(R.string.iptv_guide_catch_up),
@@ -1491,43 +1515,6 @@ internal fun adjacentGuideShow(
 /** A tap at live opens groups. Once in catch-up, taps and repeats both step one show. */
 internal fun canStepLeft(show: EpgProgram?, now: Long, catchup: Boolean, held: Boolean): Boolean =
     (show != null && show.startMs > now) || (catchup && (held || (show != null && show.stopMs <= now)))
-
-// Modern Guide title pacing contributed by ghbarker (2026) for Nuvio + IPTV.
-/** A single press or reversal updates the panel in the same frame as the cursor. */
-internal class GuideTitlePace {
-    private companion object {
-        const val RAPID_TAP_MS = 170L
-    }
-
-    private var direction = -1
-    private var lastDown = 0L
-    private var holding = false
-    var waitMs by androidx.compose.runtime.mutableLongStateOf(0L)
-        private set
-
-    fun press(code: Int, at: Long, repeat: Boolean) {
-        // A real hold ends on key-up. Allow for slow remotes, but
-        // also settle if focus stops at the edge or the remote loses key-up.
-        waitMs = when {
-            repeat -> 375L
-            code == direction && !holding && at - lastDown in 0L..RAPID_TAP_MS -> RAPID_TAP_MS
-            else -> 0L
-        }
-        direction = code
-        lastDown = at
-        holding = repeat
-    }
-
-    fun release(code: Int) {
-        if (holding && code == direction) reset()
-    }
-
-    fun reset() {
-        direction = -1
-        holding = false
-        waitMs = 0L
-    }
-}
 
 /** Holding Left from the show on now: the time between steps (about four a second, the classic guide's pace). */
 private const val HELD_LEFT_FROM_LIVE_STEP_MS = 250L
@@ -1875,7 +1862,7 @@ private fun GuideInfoPanel(
             // ---- what's on
             Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(if (small) 3.dp else 5.dp)) {
                 if (ch == null) {
-                    if (showSelectionHint) {
+                    if (showSelectionHint && com.nuvio.tv.mobile.keyHintsShown) {
                         MuiText(stringResource(R.string.mui_move_over_a_show_to_see_it_here), size = 17, color = Mui.Dim)
                     }
                     return@Column
@@ -2202,11 +2189,12 @@ private fun GuidePlaylistHeading(
 @Composable
 private fun GuideDayHeading(labels: com.nuvio.tv.livetv.ui.GuideDayLabels, dayStartMs: Long, now: Long, modifier: Modifier) {
     val measurer = androidx.compose.ui.text.rememberTextMeasurer()
+    val family = androidx.compose.material3.LocalTextStyle.current.fontFamily
     androidx.compose.foundation.layout.BoxWithConstraints(modifier, contentAlignment = Alignment.BottomStart) {
         val roomPx = constraints.maxWidth
         val roomHPx = constraints.maxHeight
         fun style(size: Int) = androidx.compose.ui.text.TextStyle(
-            fontSize = size.sp, fontWeight = FontWeight.Bold, fontFamily = com.nuvio.tv.ui.theme.MuiStrongFamily,
+            fontSize = size.sp, fontWeight = FontWeight.Bold, fontFamily = family,
         )
         fun fits(text: String, size: Int): Boolean {
             val r = measurer.measure(text, style(size), softWrap = false)

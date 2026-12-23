@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">பதிவுகள்</string>
     <string name="iptv_rec_notif_channel_desc">Live TV பதிவாகும்போது காட்டப்படும்</string>
     <string name="iptv_rec_notif_recording">Live TV-யைப் பதிவு செய்கிறது</string>
+    <string name="iptv_rec_hevc_conversion_failed">மாற்றம் தோல்வியடைந்தது</string>
 </resources>

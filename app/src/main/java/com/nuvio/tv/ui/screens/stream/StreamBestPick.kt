@@ -16,6 +16,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -26,6 +27,7 @@ import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.Text
+import com.nuvio.tv.R
 import com.nuvio.tv.core.player.PlaybackDeviceSupport
 import com.nuvio.tv.core.player.StreamAutoPlaySelector
 import com.nuvio.tv.core.player.StreamThroughputStore
@@ -92,8 +94,8 @@ internal fun StreamBestPickCard(
             Icon(Icons.Default.PlayArrow, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(24.dp))
             Spacer(Modifier.width(12.dp))
             Column {
-                Text("Play Best  ·  ${describeSource(stream, current.streamQualityRules)}", fontSize = 15.sp, color = LocalContentColor.current)
-                Text(whyText(), fontSize = 12.sp, color = LocalContentColor.current.copy(alpha = 0.7f))
+                Text(stringResource(R.string.stream_play_best, describeSource(stream, current.streamQualityRules)), fontSize = 15.sp, color = LocalContentColor.current)
+                if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) Text(whyText(), fontSize = 12.sp, color = LocalContentColor.current.copy(alpha = 0.7f))
             }
         }
     }
@@ -112,14 +114,16 @@ private fun bestPick(streams: List<Stream>, settings: PlayerSettings): Stream? =
 )
 
 /** "Picked for this TV: plays 4K and Dolby Vision · internet about 180 Mbps". */
+@Composable
 private fun whyText(): String {
-    val picture = buildList {
-        add(if (PlaybackDeviceSupport.decodes4k) "4K" else "up to 1080p")
-        when {
-            PlaybackDeviceSupport.dolbyVisionScreen -> add("Dolby Vision")
-            PlaybackDeviceSupport.hdrScreen -> add("HDR")
-        }
-    }.joinToString(" and ")
-    val speed = StreamThroughputStore.baselineMbps()?.let { " · internet about ${it.toInt()} Mbps" }.orEmpty()
-    return "Picked for this TV: plays $picture$speed"
+    val first = if (PlaybackDeviceSupport.decodes4k) "4K" else stringResource(R.string.stream_picked_up_to_1080p)
+    val screen = when {
+        PlaybackDeviceSupport.dolbyVisionScreen -> "Dolby Vision"
+        PlaybackDeviceSupport.hdrScreen -> "HDR"
+        else -> null
+    }
+    val picture = screen?.let { stringResource(R.string.stream_picked_and, first, it) } ?: first
+    val why = stringResource(R.string.stream_picked_for_tv, picture)
+    val speed = StreamThroughputStore.baselineMbps() ?: return why
+    return stringResource(R.string.stream_picked_speed, why, speed.toInt().toString())
 }

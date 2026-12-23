@@ -35,7 +35,7 @@ internal suspend fun CalendarRepository.build(fetch: Boolean, force: Boolean = f
     } catch (cancelled: CancellationException) {
         throw cancelled
     } catch (error: Exception) {
-        _state.value = _state.value.copy(loading = false, progress = null, problem = error.message)
+        _state.value = _state.value.copy(loading = false, progress = null, problem = error.message ?: error.javaClass.simpleName)
     }
 }
 internal suspend fun CalendarRepository.buildCheckpoint(force: Boolean) {
@@ -190,7 +190,13 @@ internal suspend fun CalendarRepository.buildLocked(fetch: Boolean, force: Boole
         loading = false,
         progress = null,
         updatedAt = if (fetch) System.currentTimeMillis() else _state.value.updatedAt.takeIf { it > 0 } ?: System.currentTimeMillis(),
-        showCount = shows.size + movies.size
+        showCount = shows.size + movies.size,
+        // Nothing found because TVmaze couldn't be reached: the page says that (with Retry), not "nothing coming up".
+        problem = when {
+            sorted.isNotEmpty() -> null
+            fetch -> if (shows.isNotEmpty() && sources.unreachable) "unreachable" else null
+            else -> _state.value.problem
+        }
     )
     if (fetch) LiveTvLoadReport.add("Calendar: ${shows.size} shows and ${movies.size} movies, $looked looked up again, ${sorted.size} dates")
     publishHome()

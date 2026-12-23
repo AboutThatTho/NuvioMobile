@@ -6,6 +6,7 @@ import com.nuvio.tv.domain.model.LibraryEntryInput
 import com.nuvio.tv.domain.model.ListMembershipChanges
 import com.nuvio.tv.core.tracking.TrackingMembershipRemovalConfirmation
 import com.nuvio.tv.core.tracking.toggleTrackingMembershipSelection
+import com.nuvio.tv.livetv.ui.plainError
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.nuvio.tv.R
@@ -43,7 +44,7 @@ internal fun MetaDetailsViewModel.toggleLibrary() {
             pendingDefaultLibraryToggle = null
             _uiState.update { it.copy(defaultLibraryTogglePending = false) }
             showMessage(
-                message = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_library_failed),
+                message = plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_update_library_failed)),
                 isError = true
             )
         }
@@ -67,11 +68,11 @@ internal fun MetaDetailsViewModel.openListPicker() {
             _uiState.update {
                 it.copy(
                     pickerPending = false,
-                    pickerError = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_load_lists_failed),
+                    pickerError = plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_load_lists_failed)),
                     showListPicker = false
                 )
             }
-            showMessage(error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_load_lists_failed), isError = true)
+            showMessage(plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_load_lists_failed)), isError = true)
         }
     }
 }
@@ -118,10 +119,10 @@ internal fun MetaDetailsViewModel.savePickerMembership() {
             _uiState.update {
                 it.copy(
                     pickerPending = false,
-                    pickerError = error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed)
+                    pickerError = plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed))
                 )
             }
-            showMessage(error.message ?: context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed), isError = true)
+            showMessage(plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed)), isError = true)
         }
     }
 }
@@ -171,8 +172,7 @@ internal fun MetaDetailsViewModel.confirmPickerRemoval() {
                 it.copy(
                     pickerPending = false,
                     removalConfirmations = emptyList(),
-                    pickerError = error.message
-                        ?: context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed)
+                    pickerError = plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_update_lists_failed))
                 )
             }
         }
@@ -219,8 +219,7 @@ internal fun MetaDetailsViewModel.confirmDefaultLibraryRemoval(
                 )
             }
             showMessage(
-                message = error.message
-                    ?: context.getString(com.nuvio.tv.R.string.detail_error_update_library_failed),
+                message = plainError(context, error, context.getString(com.nuvio.tv.R.string.detail_error_update_library_failed)),
                 isError = true
             )
         }

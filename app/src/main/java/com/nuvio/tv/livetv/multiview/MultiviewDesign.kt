@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.multiview
 
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.core.animateFloatAsState
@@ -31,7 +33,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -45,11 +46,11 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
@@ -70,6 +71,7 @@ import com.nuvio.tv.livetv.ui.glass
 import com.nuvio.tv.livetv.ui.glassColor
 import com.nuvio.tv.livetv.ui.resolveBackdrop
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.ui.unit.sp
 
 /*
  * The look both Multiview screens share (opened from Live TV and from Sports): the Sports cards'
@@ -79,8 +81,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 private val PaneShape = RoundedCornerShape(12.dp)
 internal val MultiviewPanelShape = RoundedCornerShape(22.dp)
-private val LabelChip = Color(0xB80D0D0F)
-internal val MultiviewNeutralTag = Color.White.copy(alpha = 0.14f)
+private val LabelChip = com.nuvio.tv.ui.theme.NuvioPrimitives.neutral950.copy(alpha = 0.72f)
+internal val MultiviewNeutralTag = LiveLook.Tint.copy(alpha = 0.14f)
 
 /** The same soft glow in the theme colour as the top of the Guide and Sports. */
 @Composable
@@ -147,7 +149,7 @@ internal fun multiviewShowTimes(show: EpgProgram, use24h: Boolean): String =
 /** A thin bar of how far through the show is, in the theme's accent (like the guide's). */
 @Composable
 internal fun MultiviewProgress(fraction: Float, modifier: Modifier = Modifier) {
-    Box(modifier.fillMaxWidth().height(2.dp).background(Color.White.copy(alpha = 0.10f))) {
+    Box(modifier.fillMaxWidth().height(2.dp).background(LiveLook.Tint.copy(alpha = 0.10f))) {
         Box(Modifier.fillMaxWidth(fraction.coerceIn(0f, 1f)).height(2.dp).background(NuvioTheme.colors.Secondary))
     }
 }
@@ -182,14 +184,14 @@ internal fun MultiviewPane(
     val empty = pane.channelKey == null && pane.error == null
     val keepLabel = multiviewPaneKeepsLabel(pane.isBuffering, pane.error != null)
     // Same fade as the top bar. Read in the draw phase, so fading does not rebuild the pane.
-    val overlay = animateFloatAsState(if (overlaysShown || keepLabel) 1f else 0f, tween(450), label = "multiviewPaneOverlay")
+    val overlay = animateFloatAsState(if (overlaysShown || keepLabel) 1f else 0f, tween(450), label = "multiviewPaneOverlay") // theme-check: ok (an animation label, never shown)
     val overlayVisible by remember { derivedStateOf { overlay.value > 0f } }
     val overlayGone by remember { derivedStateOf { overlay.value < 1f } }
     Box(
         modifier.onFocusChanged { focused = it.isFocused }
             .graphicsLayer { val s = if (focused && !fullScreen) 1f + 0.02f * overlay.value else 1f; scaleX = s; scaleY = s }
             .clip(if (fullScreen) RectangleShape else PaneShape)
-            .background(if (empty) Color.White.copy(alpha = 0.025f) else Color.Black)
+            .background(if (empty) LiveLook.Tint.copy(alpha = 0.025f) else LiveLook.Shade)
             .drawWithContent {
                 drawContent()
                 if (fullScreen) return@drawWithContent
@@ -201,12 +203,12 @@ internal fun MultiviewPane(
                 when {
                     focused -> if (shown > 0f) drawRoundRect(brush = ring, topLeft = topLeft, size = box, cornerRadius = corner, alpha = shown, style = Stroke(w))
                     // An empty pane is only its outline, so that stays.
-                    empty -> drawRoundRect(Color.White.copy(alpha = 0.10f), topLeft = topLeft, size = box, cornerRadius = corner, style = Stroke(w))
+                    empty -> drawRoundRect(LiveLook.Tint.copy(alpha = 0.10f), topLeft = topLeft, size = box, cornerRadius = corner, style = Stroke(w))
                     else -> if (shown > 0f) drawRoundRect(SportsLook.Border, topLeft = topLeft, size = box, cornerRadius = corner, alpha = shown, style = Stroke(w))
                 }
             }
             // The default focus indication darkens the video.
-            .clickable(interactionSource = null, indication = null, onClick = onClick)
+            .clickable(role = Role.Button, interactionSource = null, indication = null, onClick = onClick)
     ) {
         if (pane.player != null) {
             // Panes are drawn like the rest of the screen, which shows a picture on every box (some
@@ -243,9 +245,9 @@ internal fun MultiviewPane(
             }
         }
         if (empty) {
-            LiveText("P${pane.id + 1}", Modifier.align(Alignment.TopStart).padding(10.dp).clip(RoundedCornerShape(5.dp))
-                .background(Color.White.copy(alpha = 0.08f)).padding(horizontal = 6.dp, vertical = 2.dp),
-                color = NuvioTheme.colors.TextSecondary, size = 9.sp, weight = FontWeight.ExtraBold)
+            LiveText(stringResource(R.string.iptv_multiview_pane_short, pane.id + 1), Modifier.align(Alignment.TopStart).padding(10.dp).clip(RoundedCornerShape(5.dp))
+                .background(LiveLook.Tint.copy(alpha = 0.08f)).padding(horizontal = 6.dp, vertical = 2.dp),
+                color = NuvioTheme.colors.TextSecondary, size = LiveType.Tiny, weight = FontWeight.ExtraBold)
         }
         if (empty || pane.isBuffering || pane.error != null) {
             Column(
@@ -254,21 +256,21 @@ internal fun MultiviewPane(
                 verticalArrangement = Arrangement.spacedBy(5.dp),
             ) {
                 if (empty) {
-                    Box(Modifier.size(38.dp).clip(RoundedCornerShape(19.dp)).background(Color.White.copy(alpha = 0.06f)),
+                    Box(Modifier.size(38.dp).clip(RoundedCornerShape(19.dp)).background(LiveLook.Tint.copy(alpha = 0.06f)),
                         contentAlignment = Alignment.Center) {
                         Icon(Icons.Default.Add, contentDescription = null, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(20.dp))
                     }
                 }
                 LiveText(when {
                     pane.error != null -> stringResource(R.string.iptv_multiview_stream_unavailable)
-                    pane.isBuffering -> stringResource(R.string.iptv_backup_order_loading)
-                    else -> stringResource(R.string.iptv_multiview_add_channel)
-                }, size = 14.sp, weight = FontWeight.Bold)
-                if (empty) LiveText(emptyHint, color = NuvioTheme.colors.TextSecondary, size = 11.sp)
+                    pane.isBuffering -> stringResource(R.string.iptv_multiview_loading)
+                    else -> stringResource(R.string.iptv_multiview_add_a_channel)
+                }, size = LiveType.Body, weight = FontWeight.Bold)
+                if (empty) LiveText(emptyHint, color = NuvioTheme.colors.TextSecondary, size = LiveType.Small)
                 pane.error?.let { reason ->
-                    LiveText(reason, color = NuvioTheme.colors.TextSecondary, size = 11.sp, maxLines = 3)
-                    LiveText(errorHint ?: stringResource(R.string.iptv_multiview_ok_replace_or_retry), color = NuvioTheme.colors.TextPrimary,
-                        size = 11.sp, weight = FontWeight.SemiBold, maxLines = 2)
+                    LiveText(reason, color = NuvioTheme.colors.TextSecondary, size = LiveType.Small, maxLines = 3)
+                    LiveText(errorHint ?: stringResource(R.string.iptv_multiview_replace_or_retry), color = NuvioTheme.colors.TextPrimary,
+                        size = LiveType.Small, weight = FontWeight.SemiBold, maxLines = 2)
                 }
             }
         }
@@ -286,17 +288,17 @@ internal fun MultiviewPane(
                 stringResource(R.string.iptv_multiview_reconnecting),
                 Modifier.align(Alignment.BottomEnd).padding(9.dp).clip(RoundedCornerShape(6.dp))
                     .background(LabelChip).padding(horizontal = 7.dp, vertical = 2.dp),
-                color = NuvioTheme.colors.TextSecondary, size = 9.sp, weight = FontWeight.SemiBold
+                color = NuvioTheme.colors.TextSecondary, size = LiveType.Tiny, weight = FontWeight.SemiBold
             )
         }
         if (audible && pane.channelKey != null && overlayGone && !fullScreen) {
             // What is left when everything else has faded: which pane the sound is coming from.
             Box(
                 Modifier.align(Alignment.TopEnd).padding(9.dp).graphicsLayer { alpha = 1f - overlay.value }
-                    .size(18.dp).clip(RoundedCornerShape(9.dp)).background(Color.Black.copy(alpha = 0.30f)),
+                    .size(18.dp).clip(RoundedCornerShape(9.dp)).background(LiveLook.Shade.copy(alpha = 0.30f)),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Default.VolumeUp, contentDescription = null, tint = Color.White.copy(alpha = 0.55f), modifier = Modifier.size(11.dp))
+                Icon(Icons.Default.VolumeUp, contentDescription = null, tint = LiveLook.Tint.copy(alpha = 0.55f), modifier = Modifier.size(11.dp))
             }
         }
         if (audible && pane.channelKey != null && overlayVisible) {
@@ -307,7 +309,7 @@ internal fun MultiviewPane(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(Icons.Default.VolumeUp, contentDescription = null, tint = NuvioTheme.colors.OnSecondary, modifier = Modifier.size(11.dp))
-                LiveText(stringResource(R.string.iptv_multiview_sound), color = NuvioTheme.colors.OnSecondary, size = 9.sp, weight = FontWeight.Black)
+                LiveText(stringResource(R.string.iptv_multiview_sound), color = NuvioTheme.colors.OnSecondary, size = LiveType.Tiny, weight = FontWeight.Black)
             }
         }
         if (overlayVisible && pane.channelKey != null) {
@@ -317,15 +319,15 @@ internal fun MultiviewPane(
                 horizontalArrangement = Arrangement.spacedBy(7.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                SportsBadge("P${pane.id + 1}", MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
+                SportsBadge(stringResource(R.string.iptv_multiview_pane_short, pane.id + 1), MultiviewNeutralTag, NuvioTheme.colors.TextPrimary)
                 if (logo != null) ChannelLogo(logo, 16.dp)
                 Column(Modifier.width(androidx.compose.foundation.layout.IntrinsicSize.Max)) {
-                    LiveText(pane.channelName ?: "Channel", size = 11.sp, weight = FontWeight.ExtraBold)
+                    LiveText(pane.channelName ?: stringResource(R.string.iptv_multiview_channel), size = LiveType.Small, weight = FontWeight.ExtraBold)
                     show?.let {
-                        LiveText(it.title + " · " + multiviewShowTimes(it, use24h), size = 9.sp, color = NuvioTheme.colors.TextSecondary)
+                        LiveText(it.title + " · " + multiviewShowTimes(it, use24h), size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
                         if (now > 0L) MultiviewProgress(it.progress(now), Modifier.padding(top = 3.dp))
                     }
-                    if (focused && hint != null) LiveText(hint, size = 9.sp, color = NuvioTheme.colors.TextSecondary)
+                    if (focused && hint != null) LiveText(hint, size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
                 }
             }
         }
@@ -336,7 +338,7 @@ private const val RECONNECT_MARK_AFTER_MS = 4_000L
 
 /** The layout as a small picture (the same pane positions the screen uses), for the picker and the bar. */
 @Composable
-internal fun MultiviewLayoutIcon(layout: MultiviewLayout, modifier: Modifier = Modifier, color: Color = Color.White.copy(alpha = 0.8f)) {
+internal fun MultiviewLayoutIcon(layout: MultiviewLayout, modifier: Modifier = Modifier, color: Color = LiveLook.Tint.copy(alpha = 0.8f)) {
     val bounds = remember(layout) { multiviewPaneBounds(layout) }
     Canvas(modifier) {
         val gap = 1.5.dp.toPx()
@@ -364,13 +366,13 @@ internal fun MultiviewLayoutButton(label: String, layout: MultiviewLayout, modif
     Row(
         modifier.onFocusChanged { focused = it.isFocused }
             .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp)
-            .clickable(onClick = onClick)
+            .clickable(role = Role.Button, onClick = onClick)
             .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         MultiviewLayoutIcon(layout, Modifier.width(26.dp).height(16.dp))
-        LiveText(label, size = 12.sp, weight = FontWeight.Bold)
+        LiveText(label, size = LiveType.Small, weight = FontWeight.Bold)
         Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(14.dp))
     }
 }

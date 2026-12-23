@@ -86,6 +86,7 @@ import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -430,7 +431,8 @@ fun AddonManagerScreen(
             Text(
                 text = stringResource(R.string.addon_title),
                 style = MaterialTheme.typography.headlineMedium,
-                color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent
+                color = if (showBuiltInHeader) NuvioTheme.colors.TextPrimary else Color.Transparent,
+                modifier = Modifier.spokenHeading()
             )
 
             if (viewModel.isReadOnly) {
@@ -621,6 +623,7 @@ fun AddonManagerScreen(
                             text = stringResource(R.string.addon_installed_section),
                             style = MaterialTheme.typography.titleLarge.copy(textDirection = TextDirection.Content),
                             color = NuvioTheme.colors.TextPrimary,
+                            modifier = Modifier.spokenHeading(),
                         )
                         Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
                         if (uiState.isLoading && uiState.installedAddons.isEmpty()) {

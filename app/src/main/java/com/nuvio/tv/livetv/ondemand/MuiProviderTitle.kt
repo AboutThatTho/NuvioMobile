@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -39,10 +40,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiFocusBox
 import com.nuvio.tv.livetv.mui.MuiItem
@@ -90,7 +92,8 @@ internal fun MuiProviderTitle(
 
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         MuiTheme {
-            MuiScale(1280f) {
+            MuiScale {
+                val side = com.nuvio.tv.mobile.mobileDp(56.dp, 20.dp)
                 Box(Modifier.fillMaxSize().background(Mui.Bg)) {
                     val picture = info?.backdrop?.takeIf { it.isNotBlank() } ?: poster?.takeIf { it.isNotBlank() } ?: info?.cover?.takeIf { it.isNotBlank() }
                     if (picture != null) AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
@@ -104,7 +107,7 @@ internal fun MuiProviderTitle(
                             Brush.verticalGradient(listOf(Mui.Bg.copy(alpha = 0f), Mui.Bg.copy(alpha = 0.85f)), startY = 300f)
                         )
                     )
-                    Column(Modifier.padding(start = 56.dp, top = 48.dp).width(600.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
+                    Column(Modifier.padding(start = side, end = side, top = 48.dp).widthIn(max = 600.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
                         MuiText(OnDemandDatabase.displayTitle(item.name), size = 40, strong = true, maxLines = 2)
                         val meta = listOfNotNull(
                             item.year?.toString() ?: info?.releaseDate?.take(4),
@@ -117,7 +120,7 @@ internal fun MuiProviderTitle(
                             info?.plot ?: if (info == null) stringResource(R.string.iptv_od_loading_details) else "",
                             size = 15, color = Mui.Dim, maxLines = 4,
                         )
-                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp)) {
+                        Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.padding(top = 6.dp).mobileRowScroll()) {
                             if (isMovie) {
                                 MuiPill(
                                     text = stringResource(R.string.iptv_od_play), selected = true, requester = first,
@@ -156,13 +159,13 @@ internal fun MuiProviderTitle(
                             verticalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             if (seasons.isNotEmpty()) {
-                                LazyRow(contentPadding = PaddingValues(horizontal = 56.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                LazyRow(contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     items(seasons) { s ->
-                                        MuiPill(text = stringResource(R.string.iptv_od_season, s), selected = s == current, height = 36.dp, onClick = { season = s })
+                                        com.nuvio.tv.livetv.mui.MuiSubTab(text = stringResource(R.string.iptv_od_season, s), selected = s == current, onClick = { season = s })
                                     }
                                 }
                                 val list = episodes.filter { it.season == current }
-                                LazyRow(Modifier.keepFocusIn(right = true), contentPadding = PaddingValues(horizontal = 56.dp), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                                LazyRow(Modifier.keepFocusIn(right = true), contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                                     items(list, key = { it.id }) { ep ->
                                         MuiFocusBox(
                                             Modifier.width(262.dp).then(if (ep == list.firstOrNull()) Modifier.focusRequester(first) else Modifier),
@@ -186,9 +189,9 @@ internal fun MuiProviderTitle(
                                         }
                                     }
                                 }
-                                if (canDownload) MuiText(stringResource(R.string.mui_od_hold_download), size = 12, color = Mui.Dim, modifier = Modifier.padding(horizontal = 56.dp))
+                                if (canDownload) MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.mui_od_hold_download, R.string.iptv_calendar_hold_more_touch)), size = 12, color = Mui.Dim, modifier = Modifier.padding(horizontal = side))
                             } else if (info != null) {
-                                MuiText(stringResource(R.string.iptv_od_no_episodes), size = 15, color = Mui.Dim, modifier = Modifier.padding(horizontal = 56.dp))
+                                MuiText(stringResource(R.string.iptv_od_no_episodes), size = 15, color = Mui.Dim, modifier = Modifier.padding(horizontal = side))
                             }
                         }
                     }

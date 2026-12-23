@@ -145,6 +145,12 @@ jobs:
           set_prop IMDB_TAPFRAME_API_BASE_URL "$IMDB_TAPFRAME_API_BASE_URL"
           set_prop DEBUG_REPORT_DISCORD_WEBHOOK "$DEBUG_REPORT_DISCORD_WEBHOOK"
           set_prop INTRODB_API_URL "${INTRODB_API_URL:-https://api.introdb.app/}"
+          # Not secrets: these build the Dolby Vision Profile 7 to 8.1 converter (libdovi_bridge.so) into the app.
+          # Without them the build leaves it out silently; scripts/check-apk-size.sh checks it is there.
+          set_prop DOVI_NATIVE_ENABLED "true"
+          set_prop DOVI_EXTRACTOR_HOOK_READY "true"
+          set_prop DOVI_ENABLE_REAL_LINK "true"
+          set_prop DOVI_LIBDOVI_PREBUILT_ROOT "DV7/libdovi"
           # Names only, never values.
           echo "Keys set:"; sed -E 's/[[:space:]]*=.*//' local.properties | grep -v '^[[:space:]]*$' | sort -u
 

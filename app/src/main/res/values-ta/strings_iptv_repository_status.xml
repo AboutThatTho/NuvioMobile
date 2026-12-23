@@ -42,7 +42,7 @@
         <item quantity="one">\\\"%1$s\\\" %2$d நாளில் காலாவதியாகிறது</item>
         <item quantity="other">\\\"%1$s\\\" %2$d நாட்களில் காலாவதியாகிறது</item>
     </plurals>
-    <string name="iptv_repository_status_storage_full_short">\"இந்த சாதனத்தில் போதுமான சேமிப்பு இடம் இல்லை. முந்தைய வழிகாட்டி வைத்திருக்கப்படுகிறது.\"</string>
+    <string name="iptv_repository_status_storage_full_short">"இந்த சாதனத்தில் போதுமான சேமிப்பு இடம் இல்லை. முந்தைய வழிகாட்டி வைத்திருக்கப்படுகிறது."</string>
     <string name="iptv_repository_default_guide_name">%1$s வழிகாட்டி</string>
     <string name="iptv_repository_default_addon_name">ஆட்-ஆன் சேனல்கள்</string>
     <string name="iptv_repository_default_stalker_name">Stalker போர்ட்டல்</string>

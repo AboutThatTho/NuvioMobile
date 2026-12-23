@@ -384,7 +384,10 @@ fun HomeScreen(
                         modifier = Modifier.fillMaxSize(),
                         contentAlignment = Alignment.Center
                     ) {
-                        Text(
+                        // Every catalog failed (no connection, say): that and Retry, not "no catalogs".
+                        val failure by viewModel.catalogsFailure.collectAsStateWithLifecycle()
+                        failure?.let { ErrorState(message = it, onRetry = { viewModel.onEvent(HomeEvent.OnRetry) }) }
+                        if (failure == null) Text(
                             text = stringResource(R.string.web_no_catalogs),
                             style = MaterialTheme.typography.bodyLarge,
                             color = NuvioTheme.colors.TextSecondary

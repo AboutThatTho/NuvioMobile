@@ -31,7 +31,7 @@ KINDS = ("text", "sizes", "colours")
 
 # A string handed to something that shows it. Group 1 is the literal's body.
 TEXT = re.compile(
-    r'(?:\b\w*Text\(\s*|\bOneLine\(\s*|\bToast\.makeText\([^,]+,\s*'
+    r'(?:\b(?!(?:get|read|write|append|child)Text\()\w*Text\(\s*|\bOneLine\(\s*|\bToast\.makeText\([^,]+,\s*'
     r'|\b(?:text|label|title|subtitle|description|contentDescription|hint|placeholder|message|confirmText|dismissText)\s*=\s*)'
     r'"((?:[^"\\]|\\.)*)"'
 )
@@ -43,6 +43,7 @@ COLOUR = re.compile(
     r"|\bColor\(\s*(?:red|0\.\d+f?|\d+)\s*[,=]"
     r"|\bColor\.(?:White|Black|Red|Green|Blue|Yellow|Gray|Grey|LightGray|DarkGray|Cyan|Magenta)\b"
 )
+ANIMATION_NAME = re.compile(r"[a-z]+(?:[A-Z]\w*|(?:-[a-z]+)+)$")
 LINE_OK = "theme-check: ok"
 FILE_OFF = "theme-check: off"
 
@@ -101,6 +102,9 @@ def counts(text):
         if line.lstrip().startswith(("import ", "package ")):
             continue
         for m in TEXT.finditer(line):
+            # An animation's name ("sidebarItemScale", "page-scroll") or a web page's script is never shown as it is.
+            if ANIMATION_NAME.match(m.group(1)) or m.group(1).startswith("' + "):
+                continue
             if WORD.search(TEMPLATE.sub("", m.group(1))):
                 n["text"] += 1
         n["sizes"] += len(SIZE.findall(line))

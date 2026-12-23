@@ -46,7 +46,7 @@ val LocalNuvioExtendedColors = staticCompositionLocalOf {
         backgroundElevated = Color(0xFF1A1A1A),
         backgroundCard = Color(0xFF242424),
         textSecondary = Color(0xFFB3B3B3),
-        textTertiary = Color(0xFF808080),
+        textTertiary = Color(0xFF8C8C8C),
         focusRing = ThemeColors.Ocean.focusRing,
         focusBackground = ThemeColors.Ocean.focusBackground,
         rating = Color(0xFFFFD700)
@@ -114,6 +114,7 @@ fun NuvioTheme(
         LocalNuvioFocusRingStyle provides focusRingStyle
     ) {
         ProvideSkinColors(launcherColors, typography) {
+            com.nuvio.tv.livetv.ui.syncModernLook()
             androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } // Finger taps reach TV buttons
         }
     }

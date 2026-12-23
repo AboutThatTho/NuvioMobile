@@ -16,7 +16,7 @@
     <string name="iptv_player_backups">Yedekler</string>
     <string name="iptv_player_watching">İzleniyor</string>
     <string name="iptv_player_stops_playback_after">Şu süre sonra oynatmayı durdurur</string>
-    <string name="iptv_player_tv_guide">\"TV rehberi\"</string>
+    <string name="iptv_player_tv_guide">"TV rehberi"</string>
     <string name="iptv_player_no_channels_here_yet">Burada henüz kanal yok</string>
     <string name="iptv_player_watching_caps">İZLENİYOR</string>
     <string name="iptv_player_clear">Temizle</string>
@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell">Zili aç</string>
     <string name="iptv_player_a11y_bell_on">Zil açık</string>
     <string name="iptv_player_a11y_back">"Geri"</string>
+    <string name="iptv_player_notice_torrent_only">"Bu yapım yalnızca eşler arası torrent olarak var; liste kanalları bunu henüz oynatamıyor"</string>
+    <string name="iptv_player_a11y_back_30">"30 saniye geri"</string>
+    <string name="iptv_player_a11y_forward_30">"30 saniye ileri"</string>
+    <string name="iptv_player_a11y_pin">"Sabitle"</string>
+    <string name="iptv_player_a11y_settings">"Oynatıcı ayarları"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

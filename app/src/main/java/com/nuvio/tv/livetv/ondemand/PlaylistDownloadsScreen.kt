@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import android.widget.Toast
@@ -55,9 +56,9 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.record.PillButton
@@ -234,12 +235,12 @@ internal fun PlaylistDownloadsScreen(
                 onMoveAll = { moveOrStop(entries.filter { it.status == VodDownloadStatus.COMPLETE }.map { it.id }) },
                 onSettings = { onOpenSettings?.invoke() ?: run { pickFolder = true } },
             ) else Row(verticalAlignment = Alignment.CenterVertically) {
-                LiveText(stringResource(R.string.iptv_od_downloads), size = 30.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                LiveText(stringResource(R.string.iptv_od_downloads), size = LiveType.Big, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 folder?.let { f ->
                     LiveText(
                         free?.let { stringResource(R.string.iptv_od_saving_to_free, f.label, RecordingStorage.sizeLabel(context, it)) }
                             ?: stringResource(R.string.iptv_od_saving_to, f.label),
-                        size = 15.sp, color = colors.TextSecondary
+                        size = LiveType.Title, color = colors.TextSecondary
                     )
                     Spacer(Modifier.width(18.dp))
                 }
@@ -257,11 +258,11 @@ internal fun PlaylistDownloadsScreen(
             if (entries.isEmpty() && !hasMusic) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        LiveText(stringResource(R.string.iptv_od_no_downloads), size = 20.sp, weight = FontWeight.SemiBold)
+                        LiveText(stringResource(R.string.iptv_od_no_downloads), size = LiveType.Large, weight = FontWeight.SemiBold)
                         Spacer(Modifier.height(8.dp))
                         LiveText(
                             stringResource(if (folder == null) R.string.iptv_od_no_downloads_folder else R.string.iptv_od_no_downloads_hint),
-                            size = 14.sp, color = colors.TextSecondary, maxLines = 3
+                            size = LiveType.Body, color = colors.TextSecondary, maxLines = 3
                         )
                     }
                 }
@@ -277,7 +278,7 @@ internal fun PlaylistDownloadsScreen(
                         else DownloadingNowCard(entry, onCancel = { selectedId = entry.id; confirmRemoval = true }, onMenu = { showOptions(entry) })
                     }
                     val more = now.size - 2 + waiting
-                    if (more > 0) LiveText(stringResource(R.string.iptv_od_more_waiting, more), size = 13.sp, color = colors.TextSecondary)
+                    if (more > 0) LiveText(stringResource(R.string.iptv_od_more_waiting, more), size = LiveType.Body, color = colors.TextSecondary)
                 }
                 Spacer(Modifier.height(16.dp))
             }
@@ -420,7 +421,7 @@ internal fun PlaylistDownloadsScreen(
 
         shows.firstOrNull { it.key == confirmShow }?.let { s ->
             val removeFailed = stringResource(R.string.iptv_od_remove_failed)
-            com.nuvio.tv.livetv.ui.ModernGuideTheme { NuvioDialog(onDismiss = { confirmShow = null }, title = stringResource(R.string.iptv_od_remove_all_of, s.name),
+            NuvioDialog(onDismiss = { confirmShow = null }, title = stringResource(R.string.iptv_od_remove_all_of, s.name),
                 subtitle = stringResource(R.string.iptv_od_episodes_with_files, s.episodes.size)) {
                 SettingsActionRow(stringResource(R.string.iptv_od_keep), subtitle = null, onClick = { confirmShow = null })
                 SettingsActionRow(stringResource(R.string.iptv_od_remove_all), subtitle = null, onClick = {
@@ -432,7 +433,7 @@ internal fun PlaylistDownloadsScreen(
                         if (!ok) notify(removeFailed)
                     }
                 })
-            } }
+            }
         }
 
         entries.firstOrNull { it.id == selectedId }?.let { entry ->
@@ -441,7 +442,7 @@ internal fun PlaylistDownloadsScreen(
             val active = entry.status == VodDownloadStatus.QUEUED || entry.status == VodDownloadStatus.DOWNLOADING
             val reconnect = stringResource(R.string.iptv_od_reconnect, entry.folderLabel)
             if (confirmRemoval) {
-                com.nuvio.tv.livetv.ui.ModernGuideTheme { NuvioDialog(onDismiss = dismiss,
+                NuvioDialog(onDismiss = dismiss,
                     title = stringResource(if (active) R.string.iptv_od_cancel_q else R.string.iptv_od_remove_q),
                     subtitle = entry.title) {
                     SettingsActionRow(stringResource(R.string.iptv_od_keep), subtitle = null, onClick = dismiss)
@@ -451,7 +452,7 @@ internal fun PlaylistDownloadsScreen(
                             else notify(reconnect)
                         }
                     })
-                } }
+                }
             } else {
                 com.nuvio.tv.ui.components.NuvioMenuDialog(title = entry.title, onDismiss = dismiss, details = {
                     androidx.tv.material3.Text(
@@ -500,7 +501,7 @@ internal fun PlaylistDownloadsScreen(
                 PlaylistDownloadFolderPicker(profile, onChosen = {}, onDismiss = { moveChoose = false }, onPicked = start)
             } else {
                 val from = picked.map { it.folderLabel }.distinct().joinToString(", ")
-                com.nuvio.tv.livetv.ui.ModernGuideTheme { NuvioDialog(
+                NuvioDialog(
                     onDismiss = { moveIds = null },
                     title = stringResource(R.string.iptv_od_move_title),
                     subtitle = if (places?.isEmpty() == true) stringResource(R.string.iptv_od_move_none_here)
@@ -513,18 +514,18 @@ internal fun PlaylistDownloadsScreen(
                     }
                     SettingsActionRow(stringResource(R.string.iptv_od_move_choose_folder),
                         subtitle = stringResource(R.string.iptv_od_move_choose_hint), onClick = { moveChoose = true })
-                } }
+                }
             }
         }
         if (confirmStopMove) {
             if (moving == null) confirmStopMove = false
-            else com.nuvio.tv.livetv.ui.ModernGuideTheme { NuvioDialog(onDismiss = { confirmStopMove = false }, title = stringResource(R.string.iptv_od_moving_q),
+            else NuvioDialog(onDismiss = { confirmStopMove = false }, title = stringResource(R.string.iptv_od_moving_q),
                 subtitle = moving?.title) {
                 SettingsActionRow(stringResource(R.string.iptv_od_moving_stop), subtitle = null, onClick = {
                     confirmStopMove = false; downloads.stopMove()
                 })
                 SettingsActionRow(stringResource(R.string.iptv_od_moving_keep), subtitle = null, onClick = { confirmStopMove = false })
-            } }
+            }
         }
         // ---- A move going on: what's moving and how far along (like moving recordings).
         moving?.let { m ->
@@ -539,15 +540,15 @@ internal fun PlaylistDownloadsScreen(
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {
-                    LiveText(stringResource(if (m.stopping) R.string.iptv_od_moving_stopping else R.string.iptv_od_moving_title), size = 14.sp, weight = FontWeight.Bold)
-                    LiveText(m.title, size = 13.sp, color = colors.TextSecondary, maxLines = 1)
-                    LiveText(stringResource(R.string.iptv_od_moving_to, m.to, (m.done + 1).coerceAtMost(m.count), m.count), size = 12.sp, color = colors.TextTertiary)
+                    LiveText(stringResource(if (m.stopping) R.string.iptv_od_moving_stopping else R.string.iptv_od_moving_title), size = LiveType.Body, weight = FontWeight.Bold)
+                    LiveText(m.title, size = LiveType.Body, color = colors.TextSecondary, maxLines = 1)
+                    LiveText(stringResource(R.string.iptv_od_moving_to, m.to, (m.done + 1).coerceAtMost(m.count), m.count), size = LiveType.Small, color = colors.TextTertiary)
                     val fraction = if (m.total > 0) (m.bytes.toFloat() / m.total).coerceIn(0f, 1f) else 0f
                     ProgressLine(fraction, colors.Secondary, Modifier.fillMaxWidth())
                     LiveText(
                         if (m.stopping) stringResource(R.string.iptv_od_moving_stopping) + "…"
                         else RecordingStorage.sizeLabel(context, m.bytes) + " / " + RecordingStorage.sizeLabel(context, m.total) + " · " + stringResource(R.string.iptv_od_moving_hint),
-                        size = 12.sp, color = colors.TextTertiary
+                        size = LiveType.Small, color = colors.TextTertiary
                     )
                 }
             }
@@ -635,7 +636,7 @@ internal fun VodDownload.fraction(): Float = if (total > 0) (bytes.toFloat() / t
 
 @Composable
 private fun EmptyNote(text: String) {
-    LiveText(text, size = 14.sp, color = NuvioTheme.colors.TextTertiary, modifier = Modifier.padding(top = 4.dp))
+    LiveText(text, size = LiveType.Body, color = NuvioTheme.colors.TextTertiary, modifier = Modifier.padding(top = 4.dp))
 }
 
 /** The download going now: what it is, how far along, and Cancel (like Recording now). */
@@ -662,11 +663,11 @@ private fun DownloadingNowCard(entry: VodDownload, onCancel: () -> Unit, onMenu:
     ) {
         Box(
             Modifier.clip(RoundedCornerShape(5.dp)).background(colors.Secondary).padding(horizontal = 8.dp, vertical = 3.dp)
-        ) { LiveText("DL", size = 12.sp, weight = FontWeight.Bold, color = colors.Background) }
+        ) { LiveText(stringResource(R.string.iptv_od_download_badge), size = LiveType.Small, weight = FontWeight.Bold, color = colors.Background) }
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            LiveText(label, size = 16.sp, weight = FontWeight.Bold, marquee = focused)
-            LiveText(stringResource(if (sh.series) R.string.iptv_od_episode else R.string.iptv_od_movie) + " · " + progress, size = 13.sp, color = colors.TextSecondary)
+            LiveText(label, size = LiveType.Title, weight = FontWeight.Bold, marquee = focused)
+            LiveText(stringResource(if (sh.series) R.string.iptv_od_episode else R.string.iptv_od_movie) + " · " + progress, size = LiveType.Body, color = colors.TextSecondary)
         }
         Spacer(Modifier.width(14.dp))
         ProgressLine(entry.fraction(), colors.Secondary, Modifier.width(160.dp))
@@ -699,6 +700,7 @@ private fun DownloadPosterCard(
             }
             .okTapOrHold(onTap = onClick, onHold = onMenu)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -720,8 +722,8 @@ private fun DownloadPosterCard(
                     .border(2.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
             )
         }
-        LiveText(title, size = 14.sp, weight = FontWeight.SemiBold, marquee = focused)
-        LiveText(detail, size = 12.sp, color = colors.TextSecondary)
+        LiveText(title, size = LiveType.Body, weight = FontWeight.SemiBold, marquee = focused)
+        LiveText(detail, size = LiveType.Small, color = colors.TextSecondary)
     }
 }
 
@@ -758,6 +760,7 @@ private fun DownloadRow(
             }
             .okTapOrHold(onTap = onClick, onHold = onMenu)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -770,15 +773,15 @@ private fun DownloadRow(
         Spacer(Modifier.width(16.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                LiveText(name, size = 17.sp, weight = FontWeight.SemiBold, marquee = focused, modifier = Modifier.weight(1f, fill = false))
+                LiveText(name, size = LiveType.Title, weight = FontWeight.SemiBold, marquee = focused, modifier = Modifier.weight(1f, fill = false))
                 if (number != null) {
                     Spacer(Modifier.width(10.dp))
-                    LiveText(number, size = 13.sp, weight = FontWeight.Medium, color = colors.TextSecondary, maxLines = 1)
+                    LiveText(number, size = LiveType.Body, weight = FontWeight.Medium, color = colors.TextSecondary, maxLines = 1)
                 }
             }
             LiveText(
                 if (offline) stringResource(R.string.iptv_od_not_connected, entry.folderLabel) else entry.downloadStatusLabel(),
-                size = 13.sp,
+                size = LiveType.Body,
                 color = when {
                     failed || offline -> colors.Error
                     busy -> colors.Secondary
@@ -789,8 +792,8 @@ private fun DownloadRow(
         }
         Spacer(Modifier.width(12.dp))
         when (entry.status) {
-            VodDownloadStatus.FAILED -> LiveText(stringResource(R.string.iptv_od_ok_retry), size = 13.sp, color = colors.TextTertiary)
-            VodDownloadStatus.QUEUED -> LiveText(stringResource(R.string.iptv_od_waiting), size = 13.sp, color = colors.TextTertiary)
+            VodDownloadStatus.FAILED -> LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_od_ok_retry, R.string.iptv_od_retry_download)), size = LiveType.Body, color = colors.TextTertiary)
+            VodDownloadStatus.QUEUED -> LiveText(stringResource(R.string.iptv_od_waiting), size = LiveType.Body, color = colors.TextTertiary)
             else -> Unit
         }
     }
@@ -827,16 +830,16 @@ private fun DownloadShowPage(
         horizontalArrangement = Arrangement.spacedBy(40.dp)
     ) {
         Column(Modifier.width(280.dp).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            LiveText(stringResource(R.string.iptv_od_breadcrumb, show.name), size = 14.sp, color = colors.TextSecondary)
+            LiveText(stringResource(R.string.iptv_od_breadcrumb, show.name), size = LiveType.Body, color = colors.TextSecondary)
             PosterThumb(show.poster, null, show.name, Modifier.weight(1f, fill = false).widthIn(max = 220.dp).aspectRatio(2f / 3f))
-            LiveText(show.name, size = 28.sp, weight = FontWeight.Bold, maxLines = 2)
+            LiveText(show.name, size = LiveType.Big, weight = FontWeight.Bold, maxLines = 2)
             LiveText(
                 listOfNotNull(
                     show.countLabel(),
                     show.savedBytes().takeIf { it > 0 }?.let { stringResource(R.string.iptv_od_saved_bytes, RecordingStorage.sizeLabel(context, it)) },
                     playlistName?.takeIf { it.isNotBlank() }
                 ).joinToString(" · "),
-                size = 14.sp, color = colors.TextSecondary, maxLines = 2
+                size = LiveType.Body, color = colors.TextSecondary, maxLines = 2
             )
             if (firstSaved != null) {
                 PillButton(
@@ -868,7 +871,7 @@ private fun DownloadShowPage(
                 item(key = "season:$season") {
                     LiveText(
                         if (season != null) stringResource(R.string.iptv_od_season_caps, season) else stringResource(R.string.iptv_od_episodes_caps),
-                        size = 13.sp, weight = FontWeight.SemiBold, color = colors.TextSecondary,
+                        size = LiveType.Body, weight = FontWeight.SemiBold, color = colors.TextSecondary,
                         modifier = Modifier.padding(top = 4.dp, bottom = 2.dp)
                     )
                 }
@@ -900,9 +903,9 @@ private fun EpisodeStill(picture: String?, title: String) {
         contentAlignment = Alignment.Center
     ) {
         if (picture != null) {
-            AsyncImage(model = picture, contentDescription = title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+            AsyncImage(model = picture, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
         } else {
-            LiveText(title, size = 11.sp, color = NuvioTheme.colors.TextSecondary, maxLines = 2,
+            LiveText(title, size = LiveType.Small, color = NuvioTheme.colors.TextSecondary, maxLines = 2,
                 align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(6.dp))
         }
     }
@@ -911,5 +914,5 @@ private fun EpisodeStill(picture: String?, title: String) {
 /** The Modern Interface draws this page at the design's size (like the guide and Sports); the classic look is left alone. */
 @Composable
 private fun ModernWrap(on: Boolean, content: @Composable () -> Unit) {
-    if (on) com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale(1280f) { content() } } else content()
+    if (on) com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale { content() } } else content()
 }

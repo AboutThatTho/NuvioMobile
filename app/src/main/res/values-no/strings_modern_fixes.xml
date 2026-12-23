@@ -90,4 +90,6 @@
     <string name="mui_past_catchup_days">catch-up %1$d dager</string>
     <string name="mui_past_loading">Laster tidligere programmer…</string>
     <string name="mui_past_hint">OK: spill fra start · Hold OK: ta opp eller finn · ▲ / ▼ gjennom dagene</string>
+    <string name="mui_disp_artwork">Bilde i infopanelet</string>
+    <string name="mui_disp_artwork_note">Slå av for en større forhåndsvisning</string>
 </resources>

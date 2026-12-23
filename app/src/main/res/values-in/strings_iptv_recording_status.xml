@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">"Rekaman"</string>
     <string name="iptv_rec_notif_channel_desc">Ditampilkan saat Live TV merekam</string>
     <string name="iptv_rec_notif_recording">Merekam Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">konversi gagal</string>
 </resources>

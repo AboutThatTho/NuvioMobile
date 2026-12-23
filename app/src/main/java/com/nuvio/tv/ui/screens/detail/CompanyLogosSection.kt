@@ -63,6 +63,7 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.nuvio.tv.domain.model.MetaCompany
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -161,7 +162,7 @@ fun CompanyLogosSection(
             text = title,
             style = MaterialTheme.typography.titleLarge,
             color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp))
+            modifier = Modifier.spokenHeading().padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp))
         )
 
         LazyRow(

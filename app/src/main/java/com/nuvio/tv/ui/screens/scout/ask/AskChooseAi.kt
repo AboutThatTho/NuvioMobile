@@ -44,6 +44,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.scout.ask.AskProvider
 import com.nuvio.tv.ui.screens.scout.scoutReadingStyle
+import com.nuvio.tv.mobile.mobileOpenLink
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 internal fun AskProvider.initial(): String? = when (this) {
@@ -97,15 +98,8 @@ internal fun ChooseAiContent(state: AskUiState, viewModel: AskViewModel) {
         drift = false,
         scrim = Brush.horizontalGradient(0f to background.copy(alpha = .97f), .6f to background.copy(alpha = .9f), 1f to background.copy(alpha = .76f))
     )
-    Row(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(pagePadding())
-            .verticalScroll(rememberScrollState())
-            .padding(ASK_FOCUS_ROOM),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
-    ) {
-        Column(Modifier.weight(1.25f)) {
+    val providers: @Composable (Modifier) -> Unit = { part ->
+        Column(part) {
             Eyebrow(stringResource(R.string.scout_question_search_line))
             Spacer(Modifier.height(NuvioTheme.spacing.xs))
             Text(stringResource(R.string.scout_ai_title), style = MaterialTheme.typography.displaySmall, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary)
@@ -134,10 +128,12 @@ internal fun ChooseAiContent(state: AskUiState, viewModel: AskViewModel) {
                 }
             }
         }
+    }
+    val keyPanel: @Composable (Modifier) -> Unit = { part ->
         val shape = RoundedCornerShape(NuvioTheme.radii.xl)
         val oneKeyInUse = hasKey && state.selected == AskProvider.OPENROUTER
         Column(
-            modifier = Modifier.weight(1f).askGlass(shape).padding(NuvioTheme.spacing.xl),
+            modifier = part.askGlass(shape).padding(NuvioTheme.spacing.xl),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
             if (oneKeyInUse) {
@@ -148,7 +144,7 @@ internal fun ChooseAiContent(state: AskUiState, viewModel: AskViewModel) {
                 Image(
                     bitmap = it.asImageBitmap(),
                     contentDescription = stringResource(R.string.cd_qr_code),
-                    modifier = Modifier.size(150.dp).clip(RoundedCornerShape(NuvioTheme.radii.sm))
+                    modifier = Modifier.size(150.dp).clip(RoundedCornerShape(NuvioTheme.radii.sm)).mobileOpenLink(state.phoneUrl.orEmpty()) // Tapped on a phone, which can't scan itself
                 )
             }
             Text(
@@ -185,6 +181,18 @@ internal fun ChooseAiContent(state: AskUiState, viewModel: AskViewModel) {
             }
         }
     }
+    val page = Modifier
+        .fillMaxSize()
+        .padding(pagePadding())
+        .verticalScroll(rememberScrollState())
+        .padding(ASK_FOCUS_ROOM)
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) Column(page, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
+        providers(Modifier.fillMaxWidth())
+        keyPanel(Modifier.fillMaxWidth())
+    } else Row(page, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
+        providers(Modifier.weight(1.25f))
+        keyPanel(Modifier.weight(1f))
+    }
 }
 
 /** An OpenRouter key in use: what it runs, and that Nuvio chooses the AI for each job. */
@@ -216,7 +224,7 @@ private fun OneKeyPanel(state: AskUiState, viewModel: AskViewModel, testModifier
             Image(
                 bitmap = it.asImageBitmap(),
                 contentDescription = stringResource(R.string.cd_qr_code),
-                modifier = Modifier.size(96.dp).clip(RoundedCornerShape(NuvioTheme.radii.sm))
+                modifier = Modifier.size(96.dp).clip(RoundedCornerShape(NuvioTheme.radii.sm)).mobileOpenLink(state.phoneUrl.orEmpty()) // Tapped on a phone, which can't scan itself
             )
             Text(stringResource(R.string.scout_ai_openrouter_replace), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
         }

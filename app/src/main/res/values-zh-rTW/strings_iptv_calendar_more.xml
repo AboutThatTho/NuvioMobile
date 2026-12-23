@@ -5,4 +5,5 @@
     <string name="iptv_cx_ok_live">OK  Live TV 選項</string>
     <string name="iptv_cx_ok_show">OK  節目頁面</string>
     <string name="iptv_cx_bell_on">提醒已開</string>
+    <string name="iptv_cx_on_demand_playlist">"On Demand - %1$s"</string>
 </resources>

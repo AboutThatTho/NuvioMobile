@@ -12,13 +12,14 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 
 ## Reuse before writing
 - Before writing a helper or component, grep `docs/HELPERS.md` (every shared helper, one line each). Use what's there; extend it with a parameter rather than copying it.
-- UI follows `docs/THEME.md`: Nuvio's stock theme (the redesigned Live TV, Sports, On Demand, Recordings, Downloads and Calendar pages keep their own look, never their pop-ups), Nuvio's menus (`NuvioMenuDialog` + `NuvioMenuRow`) for every menu of actions, `NuvioDialog` for other dialogs. No hard-coded UI text, text sizes or colours: `python scripts/check_hardcoded.py` checks it (CI runs it); never raise its baseline to let new ones in.
+- UI follows `docs/THEME.md`: Nuvio's stock theme (the redesigned Live TV, Sports, On Demand, Recordings, Downloads, Calendar and Discover pages keep their layouts, drawn with Nuvio's colours, buttons and pop-ups), Nuvio's menus (`NuvioMenuDialog` + `NuvioMenuRow`) for every menu of actions, `NuvioDialog` for other dialogs. No hard-coded UI text, text sizes or colours: `python scripts/check_hardcoded.py` checks it (CI runs it); never raise its baseline to let new ones in.
 - A new shared helper gets a one-line KDoc (that's what HELPERS.md shows).
 - Delete code your change made unused. Don't leave old and new side by side.
 
 ## Hard rules
+- Code from another branch or app (a merge, a port) is restyled to our theme, menus and card sizes before it lands: `docs/THEME.md` sections 8 and 9.
 - This is a hard fork (`LAUNCHER_RULES.md` section 0). We don't merge upstream releases, so all code here is ours to change, upstream bugs included: fix them here. To take a fix from NuvioPlusIPTV (or Nuvio One for OneTube/Music), copy it over by hand and name its tag in the commit message.
-- A clean-up is in progress: `docs/CLEANUP_PLAN.md`. Work from it, and tick each item there in the same commit that finishes it.
+- Files allowed over 1,500 lines, gotchas and open notes: `LAUNCHER_RULES.md` sections 4 to 6.
 - Changes must work from a plain APK install (no ADB) and need nothing hosted in this repo.
 - APK size trims live in `app/launcher.gradle`, and CI fails if they regress (`LAUNCHER_RULES.md` section 3).
 - Panels, menus and highlights follow the user's theme (Classic or Glass): draw them with the shared pieces in `docs/THEMES.md`, then run `scripts/gen_theme_surfaces.py` (CI checks it).

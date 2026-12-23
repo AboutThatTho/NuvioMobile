@@ -312,7 +312,7 @@ class LiveTvSettingsViewModel @Inject constructor(
     fun testPoster(title: String) = viewModelScope.launch {
         posterTest.value = context.withAppLocale().getString(R.string.iptv_settings_support_poster_searching)
         posterTest.value = runCatching { posterResolver.diagnose(title) }.getOrElse {
-            context.withAppLocale().getString(R.string.iptv_settings_support_poster_test_failed, it.message ?: it.javaClass.simpleName)
+            context.withAppLocale().getString(R.string.iptv_settings_support_poster_test_failed, plainError(context, it, context.withAppLocale().getString(R.string.iptv_repository_status_generic_error)))
         }
     }
     fun removeReminder(channelKey: String, startMs: Long) = viewModelScope.launch { prefs.removeReminder(channelKey, startMs) }

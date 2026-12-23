@@ -192,4 +192,9 @@
     <string name="scout_country_setting">הצגת המדינה שלי ב-״גילוי״</string>
     <string name="scout_country_setting_sub">10 המובילים בסטרימינג, מה בבתי הקולנוע ומה נוצר במדינה שמוגדרת ב-Android TV שלך</string>
     <string name="licenses_attributions_justwatch_body">נתוני זמינות סטרימינג מ-JustWatch.</string>
+    <string name="scout_country_change">החלפת מדינה</string>
+    <string name="scout_country_choose">בחירת מדינה</string>
+    <string name="scout_country_this_tv">הטלוויזיה הזו</string>
+    <string name="scout_country_empty">אין כרגע מה להציג עבור %1$s</string>
+    <string name="scout_country_empty_sub">נסו שוב מאוחר יותר או החליפו מדינה.</string>
 </resources>

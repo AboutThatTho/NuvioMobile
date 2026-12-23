@@ -17,6 +17,7 @@ import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.SearchFilter
 import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.livetv.ui.plainError
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
@@ -251,8 +252,7 @@ class MusicViewModel @Inject constructor(
             raw.contains("403") || lower.contains("automated queries") ||
                 raw.contains("<html", ignoreCase = true) || lower.contains("unusual traffic") ->
                 text(R.string.music_error_limiting)
-            raw.isBlank() -> fallback
-            else -> raw
+            else -> plainError(context, error, fallback)
         }
     }
 
@@ -297,6 +297,10 @@ class MusicViewModel @Inject constructor(
         MusicPlayer.init(context)
         MusicCurator.loadCached(context)?.let { cached ->
             _state.update { it.copy(home = it.home.copy(curation = cached)) }
+        }
+        // Nothing to show yet: say it's loading from the start, not "still learning" for a moment first.
+        if (_state.value.home.curation.isEmpty) {
+            _state.update { it.copy(home = it.home.copy(curationLoading = true)) }
         }
         curationJob?.cancel()
         curationJob = viewModelScope.launch {

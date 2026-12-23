@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Adicionar aos grupos favoritos\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Remover dos grupos favoritos\"</string>
+    <string name="iptv_guide_add_favorite_group">"Adicionar aos grupos favoritos"</string>
+    <string name="iptv_guide_remove_favorite_group">"Remover dos grupos favoritos"</string>
     <string name="iptv_guide_sort_a_z">"Ordenar por nome (A–Z)"</string>
     <string name="iptv_guide_no_description">Sem descrição disponível.</string>
     <string name="iptv_guide_no_playlists_yet">Ainda não há listas de reprodução</string>
@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Novo grupo</string>
     <string name="iptv_guide_group_name">Nome do grupo</string>
     <string name="iptv_guide_rename_group">Renomear grupo</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Sem informação</string>
     <string name="iptv_guide_search">Pesquisa</string>
     <string name="iptv_guide_assign_epg">Atribuir EPG</string>
@@ -75,7 +75,7 @@
     <string name="iptv_guide_unassigned_channels">Canais sem atribuição</string>
     <string name="iptv_guide_unassigned_no_guide">Sem atribuição: sem guia (Automático repõe)</string>
     <string name="iptv_guide_assign_search">Pesquisa</string>
-    <string name="iptv_guide_assign_all_channels">\"Todos os canais\"</string>
+    <string name="iptv_guide_assign_all_channels">"Todos os canais"</string>
     <string name="iptv_guide_assign_unassigned">Sem atribuição</string>
     <string name="iptv_guide_assign_full_scan">Análise completa</string>
     <string name="iptv_channel_edit_rename_channel">Mudar o nome do canal</string>
@@ -129,6 +129,9 @@
     <string name="iptv_guide_notice_recent_cleared">Vistos recentemente limpos</string>
     <string name="iptv_guide_notice_no_channels_in">Sem canais em %1$s</string>
     <string name="iptv_guide_shows_matching">Programas que correspondem a “%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Onde Mudar o logótipo procura. Desligue os que não quer na lista."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Guia de programação não disponível</string>
     <string name="iptv_guide_add_to_group_title">Adicionar \"%1$s\" a…</string>
     <string name="iptv_guide_added_to_favorites">Adicionado %1$d aos Favoritos</string>
     <string name="iptv_guide_all_guides">Todos os guias</string>
@@ -323,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Para baixo para ler mais</string>
     <string name="iptv_guide_read_back_up">▲  Para cima para voltar</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Cima / Baixo para ler</string>
-    <string name="iptv_guide_no_program_guide">Sem guia de programação disponível</string>
     <string name="iptv_guide_recording_still_starting">Essa gravação ainda está a começar — tenta novamente daqui a alguns segundos</string>
 </resources>

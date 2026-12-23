@@ -106,6 +106,8 @@ import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.ui.util.rememberLongPressKeyTracker
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.spokenMore
 import java.util.Locale
 
 private const val MAX_VISIBLE_HERO_GENRES = 6
@@ -269,7 +271,7 @@ fun HeroContentSection(
                         style = MaterialTheme.typography.displayMedium,
                         color = NuvioTheme.colors.TextPrimary,
                         textAlign = if (mobileHero) androidx.compose.ui.text.style.TextAlign.Center else null,
-                        modifier = Modifier.padding(bottom = NuvioTheme.spacing.sm)
+                        modifier = Modifier.spokenHeading().padding(bottom = NuvioTheme.spacing.sm)
                     )
                 }
             }
@@ -339,7 +341,7 @@ fun HeroContentSection(
                         onDownloadMovie?.let {
                             ActionIconButton(
                                 icon = Icons.Default.GetApp,
-                                contentDescription = "Download movie",
+                                contentDescription = stringResource(R.string.home_action_download_movie),
                                 onClick = it,
                                 onFocused = onHeroActionFocused
                             )
@@ -363,7 +365,7 @@ fun HeroContentSection(
                             ActionIconButton(
                                 icon = if (bell.on) Icons.Default.NotificationsActive
                                 else Icons.Default.NotificationsNone,
-                                contentDescription = if (bell.on) "Turn off the bell" else "Ring the bell: new episodes on Home and in your Calendar",
+                                contentDescription = if (bell.on) stringResource(R.string.iptv_calendar_menu_bell_off) else stringResource(R.string.detail_ring_bell_long),
                                 onClick = bell.toggle,
                                 selected = bell.on,
                                 selectedContainerColor = Color.White,
@@ -522,6 +524,7 @@ internal fun PlayButton(
         },
         modifier = modifier
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
+            .spokenMore(onLongPress)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 if (it.isFocused) {
@@ -692,6 +695,7 @@ private fun ActionIconButton(
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .size(NuvioTheme.spacing.xxxl)
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongPress) // A finger tap in the mobile view
+            .spokenMore(onLongPress)
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             }

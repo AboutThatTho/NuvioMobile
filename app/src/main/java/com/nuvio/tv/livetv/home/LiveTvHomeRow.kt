@@ -36,14 +36,17 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.hideFromAccessibility
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Text
@@ -57,6 +60,9 @@ import com.nuvio.tv.livetv.ui.minutesLeftLabel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.launch
+import com.nuvio.tv.livetv.ui.spokenPlaying
+import com.nuvio.tv.livetv.ui.LiveType
+import com.nuvio.tv.livetv.ui.LiveLook
 
 /** What the home screen row can do (provided by the navigation, so the home screen needn't know). */
 data class LiveTvHomeActions(
@@ -260,11 +266,13 @@ private fun HomeCard(
             // takes over when a card is highlighted.
             .border(
                 if (focused) 2.dp else 1.dp,
-                if (focused) colors.border else Color.White.copy(alpha = 0.22f),
+                if (focused) colors.border else LiveLook.Tint.copy(alpha = 0.22f),
                 shape
             )
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
+            .spokenPlaying(playing)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick
@@ -283,18 +291,22 @@ private fun HomeCard(
                     modifier = Modifier.size(if (compact) 34.dp else 42.dp).clip(RoundedCornerShape(6.dp))
                 )
             } else {
-                ChannelLogo(entry.channel.logo, backup = entry.channel.logoBackup, size = if (compact) 34.dp else 42.dp)
+                ChannelLogo(
+                    entry.channel.logo, backup = entry.channel.logoBackup, size = if (compact) 34.dp else 42.dp,
+                    // The text beside it is the show when there is one, so the logo says the channel
+                    modifier = if (p == null) Modifier else Modifier.semantics { contentDescription = entry.channel.name }
+                )
             }
         }
         Spacer(Modifier.width(8.dp))
         Column(modifier = Modifier.weight(1f)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 if (playing) {
-                    LiveText("● ", color = NuvioTheme.colors.Error, size = 10.sp)
+                    LiveText("● ", modifier = Modifier.clearAndSetSemantics { }, color = NuvioTheme.colors.Error, size = LiveType.Tiny)
                 }
                 LiveText(
                     p?.title ?: entry.channel.name,
-                    color = colors.text, size = 13.sp, weight = FontWeight.SemiBold, marquee = focused
+                    color = colors.text, size = LiveType.Body, weight = FontWeight.SemiBold, marquee = focused
                 )
             }
             if (!compact) {
@@ -302,7 +314,7 @@ private fun HomeCard(
                     Spacer(Modifier.height(4.dp))
                     Box(
                         modifier = Modifier.fillMaxWidth().height(3.dp).clip(RoundedCornerShape(2.dp))
-                            .background(Color.White.copy(alpha = 0.18f))
+                            .background(LiveLook.Tint.copy(alpha = 0.18f))
                     ) {
                         Box(
                             modifier = Modifier.fillMaxWidth(p.progress(now)).height(3.dp)
@@ -317,7 +329,7 @@ private fun HomeCard(
                     listOfNotNull("${entry.channel.number}  ${entry.channel.name}", p?.let { minutesLeftLabel(androidx.compose.ui.platform.LocalContext.current, it.stopMs, now) })
                         .joinToString(" · ")
                 }
-                LiveText(sub, color = if (focused) colors.text else NuvioTheme.colors.TextSecondary, size = 10.sp, marquee = focused)
+                LiveText(sub, color = if (focused) colors.text else NuvioTheme.colors.TextSecondary, size = LiveType.Tiny, marquee = focused)
             }
         }
     }

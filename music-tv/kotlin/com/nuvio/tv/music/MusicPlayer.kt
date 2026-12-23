@@ -12,6 +12,7 @@ import android.media.AudioManager
 import android.net.Uri
 import android.os.SystemClock
 import android.view.KeyEvent
+import androidx.annotation.StringRes
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -38,6 +39,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.mediaextras.livePlayback
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import com.nuvio.tv.youtube.HttpStreamRecovery
 import com.nuvio.tv.youtube.OneTubeBackground
@@ -581,7 +583,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 },
                 onFailure = { error ->
                     _state.update {
-                        it.copy(error = error.message ?: appContext?.withAppLocale()?.getString(R.string.music_player_radio_failed) ?: "Couldn't start the radio.")
+                        it.copy(error = plainFailure(error, R.string.music_player_radio_failed, "Couldn't start the radio."))
                     }
                 }
             )
@@ -602,6 +604,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             song.videoId.startsWith("local:") ||
             song.videoId.startsWith("webdav:") ||
             song.videoId.startsWith("navidrome:") ||
+            song.videoId.startsWith(MusicEmbyStore.PREFIX) ||
             MusicAddonRegistry.isAddonTrack(song.videoId)
         ) {
             return
@@ -715,7 +718,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             }
             persistQueue()
             // Local files skip YouTube lookup entirely.
-            val localUri = song.localUri
+            val localUri = library.musicEmby.streamUrl(song) ?: song.localUri
             if (!localUri.isNullOrBlank()) {
                 currentHeaders = MusicWebDav.headersFor(localUri)
                 appContext?.let { MusicPlaybackService.start(it) }
@@ -747,7 +750,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                     if (!OneTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
-                    it.copy(isBuffering = false, playbackSource = "Download")
+                    it.copy(isBuffering = false, playbackSource = text(R.string.music_source_download, "Download"))
                 }
                 prefetchNext()
                 return@launch
@@ -776,7 +779,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                         it.copy(
                             isBuffering = false,
                             isPlaying = false,
-                            error = error.message ?: "This track couldn't be played."
+                            error = plainFailure(error, R.string.music_err_track_play, "This track couldn't be played.")
                         )
                     }
                 }
@@ -790,6 +793,13 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
      * The addon search runs beside the YouTube lookup and only gets a short window: if it has not
      * found a confident match by then, YouTube starts as usual. Setting is off by default.
      */
+    /** [id] in the app's language; [fallback] before [init] has run. */
+    private fun text(@StringRes id: Int, fallback: String): String =
+        appContext?.withAppLocale()?.getString(id) ?: fallback
+
+    private fun plainFailure(error: Throwable, @StringRes id: Int, fallback: String): String =
+        appContext?.let { plainError(it, error, text(id, fallback)) } ?: fallback
+
     /** The real source of the current stream, for the Now Playing tagline. */
     private fun sourceLabel(song: Song, stream: ResolvedMusicStream? = null): String {
         stream?.sourceName?.takeIf { it.isNotBlank() }?.let { return it }
@@ -797,8 +807,9 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         return when {
             id.startsWith("webdav:") -> "WebDAV"
             id.startsWith("navidrome:") -> "Navidrome"
-            id.startsWith("local:") || song.localUri != null -> "This device"
-            MusicAddonRegistry.isAddonTrack(id) -> MusicAddonRegistry.sourceName(id) ?: "Addon"
+            id.startsWith(MusicEmbyStore.PREFIX) -> if (MusicEmby.config.value.isJellyfin) "Jellyfin" else "Emby"
+            id.startsWith("local:") || song.localUri != null -> text(R.string.music_p2_this_device, "This device")
+            MusicAddonRegistry.isAddonTrack(id) -> MusicAddonRegistry.sourceName(id) ?: text(R.string.music_source_addon, "Addon")
             else -> "YouTube"
         }
     }
@@ -987,8 +998,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 it.copy(
                     isPlaying = false,
                     isBuffering = false,
-                    error = appContext?.withAppLocale()?.getString(R.string.music_player_playback_failed, error.errorCodeName)
-                        ?: "Playback failed: ${error.errorCodeName}"
+                    error = plainFailure(error, R.string.music_err_track_play, "This track couldn't be played.")
                 )
             }
         }

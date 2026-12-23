@@ -123,7 +123,6 @@
     <string name="iptv_calendar_out_at_home">Вышло для домашнего просмотра</string>
     <string name="iptv_calendar_episodes_count">%1$d серий</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d серий (весь сезон)</string>
-    <string name="iptv_calendar_vs">vs</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Эта неделя</string>
     <string name="iptv_calendar_next_week">Следующая неделя</string>
@@ -419,9 +418,7 @@
     <string name="iptv_calendar_now">сейчас</string>
     <string name="iptv_calendar_today_at">сегодня %1$s</string>
     <string name="iptv_calendar_tomorrow_at">завтра %1$s</string>
-    <string name="iptv_calendar_badge_rec">● REC</string>
     <string name="iptv_calendar_badge_series_dot">● СЕРИАЛ</string>
-    <string name="iptv_calendar_badge_reminder">⏰ НАПОМИНАНИЕ</string>
     <string name="iptv_calendar_picker_record_title">ЗАПИСЬ · ВЫБЕРИТЕ КАНАЛ</string>
     <string name="iptv_calendar_picker_watch_title">ПРОСМОТР · ВЫБЕРИТЕ КАНАЛ</string>
     <string name="iptv_calendar_not_found_in_guide">не найдено в вашем гиде</string>
@@ -449,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s снова использует каналы из вашего гида</string>
     <string name="iptv_calendar_saved_channels_note">Каналы, которые вы указали календарю использовать, для сети или для одного шоу. OK забывает один: календарь снова сам выбирает канал.</string>
     <string name="iptv_calendar_label_network">%1$s (сеть)</string>
-    <string name="iptv_calendar_ok_forget">OK: забыть</string>
     <string name="iptv_sports_remind_when_starts">Когда начинается</string>
     <string name="iptv_sports_remind_minutes_before">За %1$d минут</string>
     <string name="iptv_sports_channel_check_off_hint">Без автоматической проверки.</string>
@@ -615,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Все панели</string>
     <string name="iptv_multiview_full_screen">Во весь экран</string>
     <string name="iptv_multiview_exit">Выйти</string>
-    <string name="iptv_multiview_paused">На паузе</string>
-    <string name="iptv_multiview_sound_pane">Звук: панель %1$d</string>
     <string name="iptv_multiview_playback_paused">Воспроизведение на паузе. Выберите панель, чтобы вернуть звук.</string>
     <string name="iptv_multiview_hint_back_all_panes">Назад: все панели</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Удерживайте OK: на весь экран</string>
@@ -814,11 +808,8 @@
     <string name="iptv_sports_league_standings">Таблица %1$s</string>
     <string name="iptv_sports_league_table">Таблица %1$s</string>
     <string name="iptv_multiview_other_streams">Другие потоки</string>
-    <string name="iptv_multiview_hint_search">OK: смотреть на панели %1$d · Назад: закрыть поиск</string>
     <string name="iptv_multiview_hint_choose">OK: выбрать · Назад: игры</string>
-    <string name="iptv_multiview_hint_stream">OK: смотреть этот поток на панели %1$d · Назад: игры</string>
     <string name="iptv_multiview_hint_games">OK: смотреть на панели %1$d · Удерживайте OK: ещё параметры · Назад: закрыть</string>
-    <string name="iptv_multiview_hint_channels">OK: открыть или смотреть на панели %1$d · Влево: свернуть · Назад: закрыть</string>
     <string name="iptv_multiview_view_sports_hub">Посмотреть в «Спорт-хабе»</string>
     <string name="iptv_multiview_view_sports_hub_hint">Открывает страницу игры; «Назад» вернёт сюда</string>
     <string name="iptv_multiview_no_streams_available">Нет доступных потоков для этой игры.</string>
@@ -826,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Нет доступных живых игр</string>
     <string name="iptv_multiview_no_live_games_hint">Ваши игры из «Спорта» появляются здесь, когда они идут или скоро начнутся.</string>
     <string name="iptv_multiview_no_channels">Нет доступных каналов. Добавьте плейлист в настройках Live TV.</string>
-    <string name="iptv_multiview_pane_short">П%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 экран</string>
     <string name="iptv_multiview_layout_two_screens">2 экрана</string>
     <string name="iptv_multiview_layout_three_screens">3 экрана</string>
@@ -990,10 +980,6 @@
     <string name="iptv_player_err_http_other">Провайдер ответил HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">Провайдер сейчас неправильно передаёт этот канал</string>
     <string name="iptv_player_err_no_connection">Провайдер сейчас недоступен</string>
-    <string name="iptv_player_err_no_stream">У провайдера сейчас нет потока этого канала</string>
-    <string name="iptv_player_err_protected">Этот канал защищён, и его не удалось разблокировать</string>
-    <string name="iptv_player_err_cant_play">Этот ТВ не смог воспроизвести изображение или звук этого канала</string>
-    <string name="iptv_player_err_not_playing">Этот канал сейчас не вещает</string>
     <string name="iptv_player_captions_none_found">В этом потоке ничего не найдено</string>
     <string name="iptv_player_captions_checking">Проверка…</string>
     <string name="iptv_player_captions_none">Нет</string>
@@ -1001,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Аудио</string>
     <string name="iptv_player_track_number">Дорожка %1$d</string>
     <string name="iptv_multiview_press_ok">Нажмите OK</string>
-    <string name="iptv_multiview_stream_unavailable">Поток недоступен</string>
     <string name="iptv_multiview_add_channel">Добавить канал</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK — заменить или повторить эту панель</string>
     <string name="iptv_crash_title_freeze_recovered">Зависание при запуске фильма устранено</string>
@@ -1041,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Параметры Live TV (запись, напоминание, канал…)</string>
     <string name="iptv_calendar_series_premiere">Премьера сериала</string>
     <string name="iptv_calendar_season_premieres">Премьера сезона %1$s</string>
-    <string name="iptv_calendar_next_episode_finale">Следующая серия (финал)</string>
-    <string name="iptv_calendar_next_episode">Следующая серия</string>
     <string name="iptv_rec_channel_description">Показывается, пока идёт запись Live TV</string>
     <string name="iptv_rec_notification_recording">Запись Live TV</string>
     <string name="iptv_rec_show_already_on">Это шоу уже было в эфире</string>
@@ -1141,7 +1124,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Не удалось скопировать маркеры рекламы в сетевую папку</string>
     <string name="iptv_rec_markers_copy_from_failed">Не удалось скопировать маркеры рекламы из сетевой папки</string>
     <string name="iptv_calendar_today_failed">Не удалось получить сегодняшние шоу. Проверьте подключение.</string>
-    <string name="iptv_calendar_channel_gone">канал, которого больше нет в вашем плейлисте</string>
     <string name="iptv_calendar_using_channel_for">Используется %1$s для %2$s (вы задали)</string>
     <string name="iptv_calendar_always_using_channel_for">Всегда используется %1$s для %2$s</string>
     <string name="iptv_calendar_channel_no_longer">Этого канала больше нет в вашем плейлисте</string>
@@ -1159,16 +1141,10 @@
     <string name="iptv_calendar_movie_aired">Этот фильм уже был в эфире</string>
     <string name="iptv_calendar_on_calendar">%1$s — в вашем календаре (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s убрано из вашего календаря</string>
-    <string name="iptv_calendar_score_final">Финал</string>
     <string name="iptv_calendar_score_final_with">Финал · %1$s</string>
-    <string name="iptv_calendar_score_live">Прямой эфир</string>
     <string name="iptv_calendar_score_live_with">Прямой эфир · %1$s</string>
-    <string name="iptv_calendar_day_of">День %1$d из %2$d</string>
     <string name="iptv_calendar_at_home_date">Дома %1$s</string>
     <string name="iptv_calendar_not_out_yet">Для домашнего просмотра пока не вышло</string>
-    <string name="iptv_calendar_status_ended">Завершен</string>
-    <string name="iptv_calendar_status_waiting">Ожидание новостей о следующем сезоне</string>
-    <string name="iptv_calendar_status_running">О новых сериях пока не объявлено</string>
     <string name="iptv_calendar_status_in_development">В разработке</string>
     <string name="iptv_multiview_stream_lost">Подключение к этому потоку потеряно. Повторите или выберите другой канал.</string>
     <string name="iptv_multiview_provider_refused">Провайдер отклонил этот поток. Проверьте учётную запись или попробуйте другой канал.</string>
@@ -1459,9 +1435,6 @@
     <string name="iptv_sports_age_min">%1$d мин</string>
     <string name="iptv_sports_age_hours">%1$d ч</string>
     <string name="iptv_sports_age_days">%1$d дней</string>
-    <string name="iptv_multiview_queue_full">В мультивью уже %1$d каналов. Откройте мультивью, чтобы изменить их.</string>
-    <string name="iptv_multiview_queue_already">Уже в мультивью (%1$d из %2$d).</string>
-    <string name="iptv_multiview_queue_added">Добавлено в мультивью (%1$d из %2$d). Откройте мультивью из верхней строки гида.</string>
     <string name="iptv_multiview_couldnt_start">Этот ТВ не смог запустить этот поток. Попробуйте другой канал.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Канал</string>

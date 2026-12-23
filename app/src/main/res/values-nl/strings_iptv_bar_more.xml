@@ -29,4 +29,9 @@
     <string name="iptv_bar_mv_full_screen">Volledig scherm</string>
     <string name="iptv_bar_mv_exit">Afsluiten</string>
     <string name="iptv_bar_tied">gelijk</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE-TV"</string>
+    <string name="iptv_bar_poster">"Poster"</string>
+    <string name="iptv_bar_tag_live">"● LIVE"</string>
+    <string name="iptv_bar_mv_streams">"Streams"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
 </resources>

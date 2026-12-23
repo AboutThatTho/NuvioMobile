@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.home
 
+import com.nuvio.tv.livetv.ui.LiveLook
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -56,6 +57,7 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 /** The edit dialog's "Choose several…" entry (opens the tick-box list; never saved). */
@@ -69,7 +71,7 @@ private fun Heading(text: String) {
         text = text.uppercase(),
         style = MaterialTheme.typography.labelMedium,
         color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.padding(start = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xxs)
+        modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xxs)
     )
 }
 
@@ -252,7 +254,7 @@ private val PortraitCardIcon: ImageVector by lazy { cardOutlineIcon("PortraitCar
 private fun cardOutlineIcon(name: String, left: Float, top: Float, right: Float, bottom: Float): ImageVector {
     val r = 2f
     return ImageVector.Builder(name = name, defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
-        .path(fill = null, stroke = SolidColor(Color.Black), strokeLineWidth = 2.2f) {
+        .path(fill = null, stroke = SolidColor(LiveLook.Shade), strokeLineWidth = 2.2f) {
             moveTo(left + r, top)
             lineTo(right - r, top)
             arcTo(r, r, 0f, false, true, right, top + r)

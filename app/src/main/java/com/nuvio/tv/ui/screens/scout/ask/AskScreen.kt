@@ -108,9 +108,12 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.scout.ScoutChip
+import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 internal val ASK_FOCUS_ROOM = 16.dp
+/** A question's card on an upright phone, where the row scrolls. */
+private val MOBILE_CARD = 220.dp
 
 @Composable
 fun AskScreen(
@@ -145,8 +148,8 @@ fun AskScreen(
 
 @Composable
 internal fun pagePadding(): PaddingValues = PaddingValues(
-    horizontal = (NuvioTheme.spacing.xxxl - ASK_FOCUS_ROOM).coerceAtLeast(0.dp),
-    vertical = (NuvioTheme.spacing.screen.overscanVertical - ASK_FOCUS_ROOM).coerceAtLeast(0.dp)
+    horizontal = (com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 20.dp) - ASK_FOCUS_ROOM).coerceAtLeast(0.dp),
+    vertical = (com.nuvio.tv.mobile.discoverEdgeTall() - ASK_FOCUS_ROOM).coerceAtLeast(0.dp)
 )
 
 @Composable
@@ -383,7 +386,7 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
                 Spacer(Modifier.height(NuvioTheme.spacing.xs))
                 Text(
                     stringResource(R.string.scout_mood_question),
-                    style = MaterialTheme.typography.displayMedium,
+                    style = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.displayMedium,
                     color = NuvioTheme.colors.TextPrimary
                 )
                 Spacer(Modifier.height(NuvioTheme.spacing.md))
@@ -402,7 +405,7 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
                         Icon(Icons.Filled.ArrowDropDown, stringResource(R.string.scout_question_change_ai), Modifier.size(22.dp))
                     }
                 }
-                PhoneCard(state)
+                if (com.nuvio.tv.mobile.keyHintsShown) PhoneCard(state) // A phone types here itself
             }
             },
             idleLine = { voiceProblem ->
@@ -416,13 +419,14 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
         )
         Spacer(Modifier.height(NuvioTheme.spacing.lg))
         SectionHeading(stringResource(R.string.scout_question_try_these))
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+        val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+        Row(Modifier.fillMaxWidth().mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
             state.starters.forEachIndexed { index, starter ->
                 StarterCard(
                     starter = starter,
                     onClick = { viewModel.ask(starter.text) },
                     onFocused = { backdropAt = index },
-                    modifier = Modifier.weight(1f).at(AskSpot.Starter(index))
+                    modifier = (if (upright) Modifier.width(MOBILE_CARD) else Modifier.weight(1f)).at(AskSpot.Starter(index))
                 )
             }
         }
@@ -434,7 +438,7 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
             }
             Spacer(Modifier.height(NuvioTheme.spacing.sm))
             BoxWithConstraints(Modifier.fillMaxWidth()) {
-                val width = (maxWidth - NuvioTheme.spacing.md * (ASK_STARTERS - 1)) / ASK_STARTERS
+                val width = if (upright) MOBILE_CARD else (maxWidth - NuvioTheme.spacing.md * (ASK_STARTERS - 1)) / ASK_STARTERS
                 Row(
                     modifier = Modifier.horizontalScroll(rememberScrollState()).padding(vertical = ASK_FOCUS_ROOM / 2),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -659,12 +663,12 @@ private fun ThinkingContent(state: AskUiState) {
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 4,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth(.72f)
+            modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.72f))
         )
         Spacer(Modifier.height(NuvioTheme.spacing.xl))
         MovingLine()
         Spacer(Modifier.height(NuvioTheme.spacing.sm))
-        Text(stringResource(R.string.scout_question_cancel_hint), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+        if (com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.scout_question_cancel_hint), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
     }
 }
 
@@ -715,8 +719,8 @@ private fun ResultsContent(state: AskUiState, viewModel: AskViewModel, onOpenTit
 
     AskBackdrop(focusedItem?.meta?.background, heavyScrim = true)
     Column(Modifier.fillMaxSize().padding(pagePadding()).padding(horizontal = ASK_FOCUS_ROOM).padding(top = ASK_FOCUS_ROOM)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            Eyebrow(state.question, Modifier.weight(1f))
+        Row(Modifier.mobileScrollX(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            Eyebrow(state.question, if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.width(120.dp) else Modifier.weight(1f))
             AskButton(
                 stringResource(R.string.scout_question_ask_again),
                 viewModel::backToAsk,
@@ -774,11 +778,11 @@ private fun ResultsContent(state: AskUiState, viewModel: AskViewModel, onOpenTit
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.fillMaxWidth(.62f).heightIn(min = 52.dp)
+            modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.62f)).heightIn(min = 52.dp)
         )
         Spacer(Modifier.height(NuvioTheme.spacing.sm))
         val intoGrid = if (items.isNotEmpty()) first else FocusRequester.Cancel
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        Row(Modifier.fillMaxWidth().mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             listOf(
                 R.string.scout_picks_refine_violent, R.string.scout_picks_refine_older,
                 R.string.scout_picks_refine_newer, R.string.scout_picks_refine_lighter
@@ -812,7 +816,7 @@ private fun ResultsContent(state: AskUiState, viewModel: AskViewModel, onOpenTit
             }
         }
         LazyVerticalGrid(
-            columns = GridCells.Adaptive(150.dp),
+            columns = GridCells.Adaptive(com.nuvio.tv.mobile.mobileDp(150.dp, 100.dp)),
             state = gridState,
             modifier = Modifier.weight(1f).fillMaxWidth(),
             contentPadding = PaddingValues(vertical = NuvioTheme.spacing.md, horizontal = NuvioTheme.spacing.xs),

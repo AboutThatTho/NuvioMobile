@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_calendar_ok_show_it_on_the_calendar_again">OK: znova jo prikaži v koledarju</string>
-    <string name="iptv_calendar_calendar">\"Koledar\"</string>
+    <string name="iptv_calendar_calendar">"Koledar"</string>
     <string name="iptv_calendar_vs">proti</string>
     <string name="iptv_calendar_final">KONEC</string>
     <string name="iptv_calendar_live">● V ŽIVO</string>
@@ -124,12 +124,12 @@
     <string name="iptv_calendar_ui_looking_up_progress">Iskanje vaših oddaj … %1$d od %2$d</string>
     <string name="iptv_calendar_ui_following_empty">Oddaje, ki jih gledate ali imate v knjižnici (in na seznamih Trakt, Simkl ali MDBList), se spremljajo samodejno. Vklopite zvonček na strani oddaje, v Live TV ali v Iskanju (držite OK), da dodate oddajo.</string>
     <string name="iptv_calendar_ui_nothing_on_day">Ta dan ni ničesar</string>
-    <string name="iptv_calendar_ui_day_count">\"%1$s · %2$s\"</string>
+    <string name="iptv_calendar_ui_day_count">"%1$s · %2$s"</string>
     <string name="iptv_calendar_ui_week_back">‹ Teden</string>
     <string name="iptv_calendar_ui_week_forward">Teden ›</string>
     <string name="iptv_calendar_ui_following">Spremljanje</string>
     <string name="iptv_calendar_ui_hidden_shows">Skrite oddaje</string>
-    <string name="iptv_calendar_ui_calendar">\"Koledar\"</string>
+    <string name="iptv_calendar_ui_calendar">"Koledar"</string>
     <string name="iptv_calendar_ui_left_off_your_calendar">Izpuščeno iz koledarja</string>
     <string name="iptv_calendar_ui_looking_up_your_shows">Iskanje vaših oddaj …</string>
     <string name="iptv_calendar_ui_times_in_your_time_zone">Časi so v vašem časovnem pasu</string>
@@ -175,4 +175,44 @@
     <string name="iptv_calendar_ui_at_home">Doma</string>
     <string name="iptv_calendar_ui_all_day">Ves dan</string>
     <string name="iptv_calendar_ui_week">Teden</string>
+    <string name="iptv_calendar_channel_gone">kanal, ki ni več v vašem seznamu predvajanja</string>
+    <string name="iptv_calendar_next_episode_finale">Naslednja epizoda (finale)</string>
+    <string name="iptv_calendar_next_episode">Naslednja epizoda</string>
+    <string name="iptv_calendar_ok_forget">OK: pozabi</string>
+    <string name="iptv_calendar_tag_new">"Novo"</string>
+    <string name="iptv_calendar_why_watching">"GLEDANJE"</string>
+    <string name="iptv_calendar_score_final">Konec</string>
+    <string name="iptv_calendar_score_live">V živo</string>
+    <string name="iptv_calendar_day_of">Dan %1$d od %2$d</string>
+    <string name="iptv_calendar_status_ended">Zaključeno</string>
+    <string name="iptv_calendar_status_waiting">Čakanje na novice o novi sezoni</string>
+    <string name="iptv_calendar_status_running">Novih epizod še ni napovedanih</string>
+    <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
+    <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"V sporedu ni najden noben vaš kanal, ki to predvaja. Poiščite kanal spodaj: odslej se bo uporabljal za to oddajo."</string>
+    <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Za kanal, ki ni bil najden: odslej se bo uporabljal za to oddajo"</string>
+    <string name="iptv_calendar_type_part_of_the_channel_s_name">"Vpišite del imena kanala"</string>
+    <string name="iptv_calendar_use_the_guide_s_channels_again">"Znova uporabi kanale iz sporeda"</string>
+    <string name="iptv_calendar_badge_reminder">"OPOMNIK"</string>
+    <string name="iptv_calendar_saved_network">"%1$s (televizijska mreža)"</string>
+    <string name="iptv_calendar_tag_series_premiere">"Premiera serije"</string>
+    <string name="iptv_calendar_tag_season_premiere">"Premiera sezone"</string>
+    <string name="iptv_calendar_tag_season_finale">"Finale sezone"</string>
+    <string name="iptv_calendar_tag_series_finale">"Finale serije"</string>
+    <string name="iptv_calendar_tag_on_tv">"Na TV"</string>
+    <string name="iptv_calendar_why_library">"KNJIŽNICA"</string>
+    <string name="iptv_calendar_why_lists">"VAŠI SEZNAMI"</string>
+    <string name="iptv_calendar_home_out_now">"Že na voljo"</string>
+    <string name="iptv_calendar_nothing_airing">"Ni predvajanj"</string>
+    <string name="iptv_calendar_badge_rec">"REC"</string>
+    <string name="iptv_calendar_day_yesterday">"Včeraj"</string>
+    <string name="iptv_calendar_tv">"TV"</string>
+    <string name="iptv_calendar_minutes">"%1$d min"</string>
+    <string name="iptv_calendar_ui_agenda">"Spored"</string>
+    <string name="iptv_calendar_ui_month">"Mesec"</string>
+    <plurals name="iptv_calendar_ui_on_your_calendar">
+        <item quantity="one">"%d na vašem koledarju"</item>
+        <item quantity="two">"%d na vašem koledarju"</item>
+        <item quantity="few">"%d na vašem koledarju"</item>
+        <item quantity="other">"%d na vašem koledarju"</item>
+    </plurals>
 </resources>

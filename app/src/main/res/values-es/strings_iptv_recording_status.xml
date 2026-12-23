@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">"Grabaciones"</string>
     <string name="iptv_rec_notif_channel_desc">Se muestra mientras Live TV está grabando</string>
     <string name="iptv_rec_notif_recording">Grabando Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">la conversión falló</string>
 </resources>

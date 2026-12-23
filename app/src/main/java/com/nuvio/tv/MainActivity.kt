@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.mobile.hiddenWhileTurning
 import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
 import com.nuvio.tv.ui.screens.ambient.AmbientModeHost
@@ -1290,6 +1291,7 @@ open class MainActivity : ComponentActivity() {
                     val strNavSettings = stringResource(R.string.nav_settings)
                     val strNavDownloads = stringResource(R.string.iptv_od_downloads)
                     val strNavApps = stringResource(R.string.apps_title)
+                    val strNavLive = com.nuvio.tv.launcher.liveMenuNames()
                     // Home first and Settings at the bottom; the pages between in the
                     // order set in Settings → Menu Bar, with a thin line above Live TV's own pages.
                     val drawerItems = remember(
@@ -1301,7 +1303,7 @@ open class MainActivity : ComponentActivity() {
                         strNavCalendar,
                         strNavSettings,
                         strNavDownloads,
-                        strNavApps,
+                        strNavApps, strNavLive,
                         discoverLocation,
                         liveTvInSidebar,
                         onDemandInSidebar,
@@ -1327,10 +1329,10 @@ open class MainActivity : ComponentActivity() {
                             pages.APPS -> if (id !in hiddenPages) DrawerItem(route = Screen.Apps.route, label = strNavApps, icon = Icons.Default.Apps) else null
                             pages.CALENDAR -> if (calendarInSidebar && id !in hiddenPages) DrawerItem(route = Screen.Calendar.route, label = strNavCalendar, icon = Icons.Default.CalendarMonth) else null
                             // Live TV's dot: something is recording (Recordings opens from the guide).
-                            pages.LIVE_TV -> if (liveTvInSidebar) DrawerItem(route = Screen.LiveTv.route, label = "Live TV", icon = Icons.Default.LiveTv, badge = recordingNow && !recordingsInSidebar) else null
-                            pages.RECORDINGS -> if (recordingsInSidebar) DrawerItem(route = Screen.Recordings.route, label = "Recordings", icon = Icons.Default.RadioButtonChecked, badge = recordingNow) else null
-                            pages.SPORTS -> if (sportsInSidebar) DrawerItem(route = Screen.Sports.route, label = "Sports", icon = Icons.Default.EmojiEvents) else null
-                            pages.ON_DEMAND -> if (onDemandInSidebar) DrawerItem(route = Screen.OnDemand.route, label = "On Demand", icon = Icons.Default.VideoLibrary) else null
+                            pages.LIVE_TV -> if (liveTvInSidebar) DrawerItem(route = Screen.LiveTv.route, label = strNavLive.liveTv, icon = Icons.Default.LiveTv, badge = recordingNow && !recordingsInSidebar) else null
+                            pages.RECORDINGS -> if (recordingsInSidebar) DrawerItem(route = Screen.Recordings.route, label = strNavLive.recordings, icon = Icons.Default.RadioButtonChecked, badge = recordingNow) else null
+                            pages.SPORTS -> if (sportsInSidebar) DrawerItem(route = Screen.Sports.route, label = strNavLive.sports, icon = Icons.Default.EmojiEvents) else null
+                            pages.ON_DEMAND -> if (onDemandInSidebar) DrawerItem(route = Screen.OnDemand.route, label = strNavLive.onDemand, icon = Icons.Default.VideoLibrary) else null
                             pages.DOWNLOADS -> if (downloadsInSidebar) DrawerItem(route = Screen.DownloadsPage.route, label = strNavDownloads, icon = Icons.Default.Download) else null
                             // OneTube and Music are ordinary menu pages, so Menu Bar can switch them off and move them.
                             pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = true, nowPlaying = launcherMenu.playingPage == id) else null
@@ -1439,21 +1441,17 @@ open class MainActivity : ComponentActivity() {
                             screensaverShowing = screensaverShowing,
                             onIdle = handleSwitchProfile
                         )
-                        Box(modifier = Modifier.fillMaxSize()) {
+                        Box(modifier = Modifier.fillMaxSize().hiddenWhileTurning()) {
                             CompositionLocalProvider(
                                 LocalMediaAccess provides rememberMediaAccess(activeProfileId, actualRoute, navController),
-                                LocalNavViewModelStoreOwner provides navViewModelStoreOwner,
+                                LocalNavViewModelStoreOwner provides navViewModelStoreOwner, com.nuvio.tv.mobile.LocalPhonePages provides com.nuvio.tv.mobile.rememberPhonePages(),
                                 com.nuvio.tv.livetv.ui.LocalSideMenuFit provides liveTvSettingsNow.sideMenuFit,
                                 // Home's settings button and its panel show the profile and switch it.
                                 com.nuvio.tv.ui.screens.home.LocalHomeProfile provides activeProfile?.takeIf { profiles.size > 1 && it.name.isNotEmpty() }?.let {
                                     com.nuvio.tv.ui.screens.home.HomeProfile(it.name, it.avatarColorHex, activeProfileAvatarImageUrl, handleSwitchProfile)
                                 }
                             ) {
-                                val floatingPillShowsProfile by remember(activeProfileId) {
-                                    layoutPreferenceDataStore.floatingPillShowsProfile
-                                }.collectAsState(initial = false)
-                                if (com.nuvio.tv.mobile.rememberIsMobileView()) {
-                                    // Phone: the pages go in a bottom bar (mobile/MobileScaffold.kt).
+                                if (com.nuvio.tv.mobile.rememberUprightLayout()) { // Phone: the pages go in a bottom bar (mobile/MobileScaffold.kt)
                                     com.nuvio.tv.mobile.MobileScaffold(
                                         navController = navController,
                                         startDestination = startDestination,
@@ -1467,7 +1465,6 @@ open class MainActivity : ComponentActivity() {
                                     )
                                 } else if (modernSidebarEnabled) {
                                     ModernSidebarScaffold(
-                                        floatingPillShowsProfile = floatingPillShowsProfile,
                                         longPressBackHeld = longPressBackHeld,
                                         navController = navController,
                                         startDestination = startDestination,
@@ -1478,7 +1475,7 @@ open class MainActivity : ComponentActivity() {
                                         selectedDrawerItem = selectedDrawerItem,
                                         sidebarCollapsed = sidebarCollapsed,
                                         modernSidebarBlurEnabled = modernSidebarBlurEnabled,
-                                        hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill && !(floatingPillShowsProfile && profiles.size > 1), // The profile pill is on Home only: other pages show their title.
+                                        hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
                                         activeProfileName = activeProfile?.name ?: "",
                                         activeProfileColorHex = activeProfile?.avatarColorHex ?: "#1E88E5",
                                         activeProfileAvatarImageUrl = activeProfileAvatarImageUrl,
@@ -1517,6 +1514,7 @@ open class MainActivity : ComponentActivity() {
                                 }
                             }
 
+                            com.nuvio.tv.mobile.MobileRotationCover(currentRoute) // Phone: hides the app while it turns back after a full-screen video
                             val autoNextOverlay by externalPlaybackTracker.autoNextOverlay.collectAsState()
                             autoNextOverlay?.let { ov ->
                                 com.nuvio.tv.ui.screens.player.LoadingOverlay(

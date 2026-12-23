@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">"Kayıtlar"</string>
     <string name="iptv_rec_notif_channel_desc">Live TV kaydederken gösterilir</string>
     <string name="iptv_rec_notif_recording">Live TV kaydediliyor</string>
+    <string name="iptv_rec_hevc_conversion_failed">dönüştürme başarısız oldu</string>
 </resources>

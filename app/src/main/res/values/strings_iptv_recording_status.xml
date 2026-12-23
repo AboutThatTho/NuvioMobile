@@ -16,4 +16,5 @@
     <string name="iptv_rec_notif_channel">Recordings</string>
     <string name="iptv_rec_notif_channel_desc">Shown while Live TV is recording</string>
     <string name="iptv_rec_notif_recording">Recording Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">conversion failed</string>
 </resources>

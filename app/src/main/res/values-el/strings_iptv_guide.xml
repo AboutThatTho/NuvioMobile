@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Προσθήκη σε αγαπημένες ομάδες\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Αφαίρεση από ομάδες αγαπημένων\"</string>
+    <string name="iptv_guide_add_favorite_group">"Προσθήκη σε αγαπημένες ομάδες"</string>
+    <string name="iptv_guide_remove_favorite_group">"Αφαίρεση από ομάδες αγαπημένων"</string>
     <string name="iptv_guide_sort_a_z">"Ταξινόμηση κατά όνομα (A–Z)"</string>
     <string name="iptv_guide_no_description">Δεν υπάρχει διαθέσιμη περιγραφή.</string>
     <string name="iptv_guide_no_playlists_yet">Δεν υπάρχουν λίστες ακόμη</string>
@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Νέα ομάδα</string>
     <string name="iptv_guide_group_name">Όνομα ομάδας</string>
     <string name="iptv_guide_rename_group">Μετονομασία ομάδας</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Χωρίς πληροφορίες</string>
     <string name="iptv_guide_search">Αναζήτηση</string>
     <string name="iptv_guide_assign_epg">Ανάθεση EPG</string>
@@ -75,7 +75,7 @@
     <string name="iptv_guide_unassigned_channels">Μη ανατεθειμένα κανάλια</string>
     <string name="iptv_guide_unassigned_no_guide">Μη ανατεθειμένο: δεν υπάρχει οδηγός (το Αυτόματο το επαναφέρει)</string>
     <string name="iptv_guide_assign_search">Αναζήτηση</string>
-    <string name="iptv_guide_assign_all_channels">\"Όλα τα κανάλια\"</string>
+    <string name="iptv_guide_assign_all_channels">"Όλα τα κανάλια"</string>
     <string name="iptv_guide_assign_unassigned">Μη ανατεθειμένο</string>
     <string name="iptv_guide_assign_full_scan">Πλήρης σάρωση</string>
     <string name="iptv_channel_edit_rename_channel">Μετονομασία καναλιού</string>
@@ -129,6 +129,9 @@
     <string name="iptv_guide_notice_recent_cleared">Τα πρόσφατα προβληθέντα διαγράφηκαν</string>
     <string name="iptv_guide_notice_no_channels_in">Δεν υπάρχουν κανάλια: %1$s</string>
     <string name="iptv_guide_shows_matching">Εκπομπές που ταιριάζουν με το “%1$s”</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Πού ψάχνει η Αλλαγή λογοτύπου. Απενεργοποιήστε όσα δεν θέλετε στη λίστα."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Δεν υπάρχει διαθέσιμος οδηγός προγράμματος</string>
     <string name="iptv_guide_add_to_group_title">Προσθήκη του \"%1$s\" σε…</string>
     <string name="iptv_guide_added_to_favorites">Προστέθηκαν %1$d στα Αγαπημένα</string>
     <string name="iptv_guide_all_guides">Όλοι οι οδηγοί</string>
@@ -323,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Κάτω για να διαβάσετε περισσότερα</string>
     <string name="iptv_guide_read_back_up">▲  Πάνω για επιστροφή</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Πάνω / Κάτω για ανάγνωση</string>
-    <string name="iptv_guide_no_program_guide">Δεν υπάρχει διαθέσιμος οδηγός προγράμματος</string>
     <string name="iptv_guide_recording_still_starting">Η εγγραφή ξεκινά ακόμα — δοκίμασε ξανά σε λίγα δευτερόλεπτα</string>
 </resources>

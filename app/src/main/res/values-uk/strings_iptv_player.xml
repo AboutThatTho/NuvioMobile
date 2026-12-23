@@ -16,7 +16,7 @@
     <string name="iptv_player_backups">Резервні копії</string>
     <string name="iptv_player_watching">Дивлюся</string>
     <string name="iptv_player_stops_playback_after">Зупиняє відтворення через</string>
-    <string name="iptv_player_tv_guide">\"Телегід\"</string>
+    <string name="iptv_player_tv_guide">"Телегід"</string>
     <string name="iptv_player_no_channels_here_yet">Тут поки немає каналів</string>
     <string name="iptv_player_watching_caps">ДИВИТЕСЯ</string>
     <string name="iptv_player_clear">Очистити</string>
@@ -36,4 +36,10 @@
     <string name="iptv_player_a11y_bell">Увімкнути дзвоник</string>
     <string name="iptv_player_a11y_bell_on">Дзвоник увімкнено</string>
     <string name="iptv_player_a11y_back">"Назад"</string>
+    <string name="iptv_player_notice_torrent_only">"Це доступно лише як торент peer-to-peer, який канали зі списків ще не можуть відтворити"</string>
+    <string name="iptv_player_a11y_back_30">"Назад на 30 секунд"</string>
+    <string name="iptv_player_a11y_forward_30">"Вперед на 30 секунд"</string>
+    <string name="iptv_player_a11y_pin">"Закріпити"</string>
+    <string name="iptv_player_a11y_settings">"Налаштування плеєра"</string>
+    <string name="iptv_player_a11y_now">"%1$s, %2$s"</string>
 </resources>

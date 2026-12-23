@@ -289,7 +289,7 @@ internal fun HomeQuickSettingsPanel(
             visible.forEachIndexed { index, tile ->
                 key(tile.id) {
                     QuickSettingsTile(
-                        tile,
+                        tile.copy(onClick = { if (!move.placeAt(tile.id.name, visible.map { it.id.name })) tile.onClick() }),
                         moving = move.carrying == tile.id.name,
                         onLongClick = { menuFor = tile.id },
                         modifier = Modifier.weight(1f).then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
@@ -306,7 +306,7 @@ internal fun HomeQuickSettingsPanel(
                 canChange = visible.size > 1,
                 onMove = {
                     move.pickUp(id.name)
-                    android.widget.Toast.makeText(context, R.string.app_move_hint, android.widget.Toast.LENGTH_SHORT).show()
+                    android.widget.Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
                 },
                 onHide = { HomeQuickTiles.setHidden(context, id, true); hides++ },
                 onDismiss = { menuFor = null },
@@ -355,7 +355,7 @@ private fun settingsPageByName(context: Context, names: List<String>): Intent? =
         ?.let { Intent().setClassName(it.packageName, it.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
 }.getOrNull()
 
-private class QuickTile(val id: HomeQuickTile, val icon: ImageVector, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
+private data class QuickTile(val id: HomeQuickTile, val icon: ImageVector, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
 
 /** Google TV's Quick Settings layout, in Nuvio's button colours (NuvioButtonColors): white with dark text when focused. */
 @Composable
@@ -389,7 +389,16 @@ private fun QuickSettingsTile(tile: QuickTile, moving: Boolean, onLongClick: () 
                 Icon(tile.icon, contentDescription = null, tint = LocalContentColor.current, modifier = Modifier.size(20.dp))
                 Column(Modifier.weight(1f)) {
                     // One line: the padding is set so the longest label ("Launcher Settings") fits the 440dp panel's tiles.
-                    Text(stringResource(tile.id.labelRes), style = MaterialTheme.typography.titleSmall, color = LocalContentColor.current, maxLines = 1, softWrap = false)
+                    // With bigger system text it no longer fits: it takes a second line, or ends in dots above a value.
+                    val bigText = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1f
+                    Text(
+                        stringResource(tile.id.labelRes),
+                        style = MaterialTheme.typography.titleSmall,
+                        color = LocalContentColor.current,
+                        maxLines = if (bigText && tile.value == null) 2 else 1,
+                        softWrap = bigText,
+                        overflow = if (bigText) androidx.compose.ui.text.style.TextOverflow.Ellipsis else androidx.compose.ui.text.style.TextOverflow.Clip
+                    )
                     tile.value?.let {
                         Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1)
                     }

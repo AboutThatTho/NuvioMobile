@@ -75,6 +75,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.ModalNavigationDrawer
 import androidx.tv.material3.rememberDrawerState
 import com.nuvio.tv.ui.components.BrandWordmark
+import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.theme.NuvioComponents
@@ -282,7 +283,7 @@ internal fun LegacySidebarScaffold(
                             val closeKey = if (isRtl) Key.DirectionLeft else Key.DirectionRight
                             if (keyEvent.key == closeKey && keyEvent.type == KeyEventType.KeyDown) {
                                 drawerState.setValue(DrawerValue.Closed)
-                                pendingContentFocusTransfer = false
+                                pendingContentFocusTransfer = true // Launcher: as Back does
                                 true
                             } else {
                                 false
@@ -326,7 +327,7 @@ internal fun LegacySidebarScaffold(
                                             .width(itemWidth)
                                             .padding(horizontal = 12.dp, vertical = 5.dp)
                                             .height(1.dp)
-                                            .background(Color.White.copy(alpha = 0.14f))
+                                            .background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.14f))
                                     )
                                 }
                                 LegacySidebarButton(
@@ -505,13 +506,14 @@ internal fun LegacySidebarScaffold(
                     drawerState.setValue(DrawerValue.Open)
                 }
             ) {
-                NuvioNavHost(
+                com.nuvio.tv.mobile.AppPages( // NuvioNavHost, kept when a phone turns
                     navController = navController,
                     startDestination = startDestination,
                     hideBuiltInHeaders = hideBuiltInHeaders,
                     discoverIsRoot = Screen.Discover.route in rootRoutes
                 )
             }
+            com.nuvio.tv.mobile.MobileMenuBackdrop(drawerState.currentValue == DrawerValue.Open) { drawerState.setValue(DrawerValue.Closed) }
         }
     }
 }
@@ -649,7 +651,7 @@ private fun LegacySidebarButton(
                     .align(Alignment.CenterStart)
                     .offset(x = 13.dp + NuvioComponents.tokens.sidebar.iconSize - 6.dp, y = (-9).dp)
                     .size(9.dp)
-                    .background(Color(0xFFE53935), CircleShape)
+                    .background(NuvioTheme.colors.Error, CircleShape)
             )
         }
         // Playing in the background (the dot fades in and out).

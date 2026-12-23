@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">Εγγραφές</string>
     <string name="iptv_rec_notif_channel_desc">Εμφανίζεται ενώ το Live TV εγγράφει</string>
     <string name="iptv_rec_notif_recording">Εγγραφή Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">η μετατροπή απέτυχε</string>
 </resources>

@@ -216,6 +216,7 @@ internal suspend fun SportsRepository.updateOnce(now: Long, only: String? = null
         val gate = Semaphore(if (smallMemory) 1 else 4)
         val failed = ArrayList<String>()
         val reasons = LinkedHashSet<String>()
+        val plainReasons = LinkedHashSet<String>()
         coroutineScopeFetch(due) { l ->
             gate.withPermit {
                 // The same league is never asked twice at once (the shared round and a league page's own request).
@@ -318,7 +319,7 @@ internal suspend fun SportsRepository.updateOnce(now: Long, only: String? = null
                 }.onFailure { e ->
                     if (e is ScoreRefreshDeferred) return@onFailure
                     lastScoreFailureAt[l.id] = System.currentTimeMillis()
-                    synchronized(failed) { failed += l.name; reasons += describe(e) }
+                    synchronized(failed) { failed += l.name; reasons += describe(e); plainReason(e)?.let { plainReasons += it } }
                     leagueData.update { m ->
                         val old = m[l.id]
                         m + (l.id to LeagueData(old?.events.orEmpty(), old?.fetchedAt ?: (System.currentTimeMillis() - 4 * MINUTE), e.message))
@@ -330,12 +331,13 @@ internal suspend fun SportsRepository.updateOnce(now: Long, only: String? = null
         // A league page's own request: its games are in; the round's report and live-score cards wait for the next round.
         if (only != null) return
         val why = reasons.sorted().take(2).joinToString(", ")
+        val plainWhy = plainReasons.sorted().take(2).joinToString(", ")
         val completedAt = System.currentTimeMillis()
         if (same.get() > 0 || read.get() > 0) {
             _updatedAt.value = completedAt
             _problem.value = null
         } else if (failed.isNotEmpty() && completedAt - _updatedAt.value >= 6 * MINUTE) {
-            _problem.value = context.getString(R.string.iptv_sports_scores_unreachable, why)
+            _problem.value = sportsText(R.string.sportsui_scores_unreachable, plainWhy).replace(EMPTY_BRACKETS, "")
         }
         if (failed.isNotEmpty()) {
             val line = "Sports: couldn't get scores for ${failed.take(6).joinToString(", ")}${if (failed.size > 6) " and ${failed.size - 6} more" else ""} ($why)"

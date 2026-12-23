@@ -3,6 +3,7 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.animation.core.VectorConverter
+import com.nuvio.tv.mobile.mobileHold
 import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.ui.draw.drawBehind
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -98,6 +99,8 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.animation.core.spring
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import com.nuvio.tv.ui.components.LightweightBoxCard
 import com.nuvio.tv.livetv.data.BackgroundWork
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
@@ -430,7 +433,7 @@ internal fun ModernCarouselCard(
                     onClick()
                 }
             },
-            modifier = cardBaseModifier,
+            modifier = cardBaseModifier.mobileHold(onLongPress),
             shape = cardShape,
             containerColor = backgroundCardColor,
             focusedBorder = if (isMobileView) transparentFocusBorder else focusedBorder,
@@ -489,7 +492,7 @@ internal fun ModernCarouselCard(
                 com.nuvio.tv.ui.components.TextFolderCardFace(title = item.title, tint = payload.textCardTint, locked = payload.textCardLocked)
             } else if (isCollectionFolder && !payload?.coverEmoji.isNullOrBlank()) {
                 Box(
-                    modifier = mediaLayerModifier,
+                    modifier = mediaLayerModifier.clearAndSetSemantics { contentDescription = item.title },
                     contentAlignment = Alignment.Center
                 ) {
                     Text(
@@ -498,7 +501,7 @@ internal fun ModernCarouselCard(
                     )
                 }
             } else {
-                MonochromePosterPlaceholder(modifier = mediaLayerModifier)
+                MonochromePosterPlaceholder(modifier = mediaLayerModifier, contentDescription = item.title)
             }
 
             // GIF overlay: renders on top of image or emoji, visible only once loaded
@@ -620,7 +623,7 @@ internal fun ModernCarouselCard(
                     color = NuvioTheme.colors.TextPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(
+                    modifier = Modifier.clearAndSetSemantics {}.padding( // The card above says it
                         top = NuvioTheme.spacing.sm,
                         start = labelHorizontalPadding,
                         end = labelHorizontalPadding

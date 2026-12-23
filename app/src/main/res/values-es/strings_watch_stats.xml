@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="watch_stats_title">Estadísticas de visualización</string>
+    <string name="watch_stats_title">Estadísticas</string>
     <string name="watch_stats_entry_detail">Totales vistos y actividad de visionado por perfil</string>
     <string name="watch_stats_track">Registrar la actividad</string>
     <string name="watch_stats_track_detail">Guarda recuentos de reproducciones y tiempo de visionado en este televisor para todos los perfiles. Desactivado por defecto.</string>

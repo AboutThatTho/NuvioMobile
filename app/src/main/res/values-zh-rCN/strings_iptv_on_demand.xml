@@ -199,10 +199,14 @@
     <string name="iptv_od_not_connected">未连接 · 请插入 %1$s</string>
     <string name="iptv_on_demand_choose_version">选择版本</string>
     <string name="iptv_on_demand_choose_version_hint">你的提供方有多个同名内容。</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"剧集"</string>
     <string name="iptv_on_demand_kind_movie">电影</string>
     <string name="iptv_od_dl_folder_failed">无法打开下载文件夹。</string>
+    <string name="iptv_od_download_badge">"下载"</string>
+    <string name="iptv_od_adding_genres">"正在添加类型…还剩 %1$s"</string>
+    <string name="iptv_od_find_in">在 On Demand 中查找</string>
+    <string name="iptv_od_find_none">未找到任何内容。请尝试更短的名称，或您的服务商使用的名称。</string>
     <string name="iptv_ondemand_adding_genres">正在添加类型…还剩 %1$,d 个</string>
     <string name="iptv_ondemand_other_category">其他</string>
     <string name="iptv_ondemand_http_error">HTTP %1$d</string>
@@ -214,4 +218,7 @@
     <string name="iptv_od_header">\"On Demand\"</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">无法打开下载文件夹。</string>
+    <string name="iptv_od_err_link">来源返回了 HTTP %1$d。请重新选择来源以获取新链接。</string>
+    <string name="iptv_od_err_transfer">连接中断。请重试下载或选择其他来源。</string>
+    <string name="iptv_od_err_write">无法保存下载内容。请检查剩余空间，并重新连接驱动器或网络文件夹。</string>
 </resources>

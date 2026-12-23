@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.core.util.KnownText
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.material.icons.filled.Stop
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.foundation.background
@@ -31,6 +33,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.plainProblem
 import kotlinx.coroutines.flow.first
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -45,7 +48,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.flow.map
@@ -55,6 +57,7 @@ import com.nuvio.tv.livetv.ui.guideBackdrop
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.mui.muiScreenBackground
 import com.nuvio.tv.livetv.mui.muiPageFrame
+import com.nuvio.tv.ui.util.spokenHeading
 
 /**
  * Recordings: what's recording now in a thin strip across the top, then three tabs: Recorded
@@ -138,7 +141,7 @@ fun RecordingsScreen(
     val look by viewModel.look.collectAsStateWithLifecycle()
     val storage by viewModel.storage.collectAsStateWithLifecycle()
     // The Modern Interface (Settings > Live TV > Look): the approved Recordings board.
-    val modern = com.nuvio.tv.livetv.ui.ModernLook.on
+    val modern = com.nuvio.tv.mobile.redesignedPage()
 
     val now = recordings.filter { it.isRecording }
     val done = recordings.filter { !it.isRecording }
@@ -175,8 +178,8 @@ fun RecordingsScreen(
     val playNow: (LiveTvRecording) -> Unit = { rec ->
         // Nothing saved yet (it's still connecting): say so instead of an error.
         if (rec.durationSec <= 0) LiveTvNotice.show(
-            rec.problem?.let { recContext.getString(R.string.iptv_rec_nothing_yet_problem, rec.title, it) }
-                ?: recContext.getString(R.string.iptv_rec_nothing_yet_wait, rec.title)
+            plainProblem(recContext, rec.problem)?.let { recContext.getString(R.string.iptv_recui_nothing_yet_why, rec.title, it) }
+                ?: recContext.getString(R.string.iptv_recui_nothing_yet, rec.title)
         )
         else onPlay(viewModel.playUrl(rec), rec.title, posters[rec.id], rec.id, false)
     }
@@ -243,8 +246,9 @@ fun RecordingsScreen(
                         true
                     }
                 }
-                .then(if (modern) Modifier.muiPageFrame() else Modifier.padding(start = 56.dp, end = 48.dp, top = 32.dp))
+                .then(if (modern) Modifier.muiPageFrame() else Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 16.dp), end = com.nuvio.tv.mobile.mobileDp(48.dp, 16.dp), top = com.nuvio.tv.mobile.mobileDp(32.dp, 14.dp)))
         ) {
+            val onPhone = com.nuvio.tv.mobile.rememberIsMobileView()
             if (modern) com.nuvio.tv.livetv.record.MuiRecordingsHeader(
                 tab = tab,
                 doneCount = done.size,
@@ -256,21 +260,21 @@ fun RecordingsScreen(
                 onTab = { pickedTab = it },
                 onSettings = onOpenSettings,
                 onNew = { pickingChannel = true },
-            ) else Row(verticalAlignment = Alignment.Bottom) {
+            ) else Row(verticalAlignment = if (onPhone) Alignment.CenterVertically else Alignment.Bottom, modifier = Modifier.padding(start = com.nuvio.tv.mobile.mobileDp(0.dp, 48.dp))) { // Beside the phone's back arrow
                 // Recordings settings; Up or Left from the page reaches it, the page keeps the first highlight.
                 RecordingsGearButton(onClick = onOpenSettings)
                 Spacer(Modifier.width(14.dp))
-                LiveText(stringResource(R.string.iptv_recordings_recordings), size = 30.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                LiveText(stringResource(R.string.iptv_recordings_recordings), size = LiveType.Big, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
                 val free = storage.freeBytes
-                if (free != Long.MAX_VALUE) LiveText(
-                    "${sizeLabel(free)} free",
-                    size = 15.sp,
+                if (free != Long.MAX_VALUE && !onPhone) LiveText(
+                    stringResource(R.string.iptv_recui_free, sizeLabel(free)),
+                    size = LiveType.Title,
                     color = colors.TextSecondary
                 )
-                Spacer(Modifier.width(18.dp))
+                if (!onPhone) Spacer(Modifier.width(18.dp))
                 // Schedule by time or set a keyword rule for a channel.
-                PillButton(
-                    "+ New Recording",
+                if (!onPhone) PillButton(
+                    stringResource(R.string.iptv_recui_add_recording),
                     primary = false,
                     modifier = Modifier.focusRequester(newButton),
                     onFocus = {},
@@ -278,15 +282,16 @@ fun RecordingsScreen(
                     onMenu = { pickingChannel = true }
                 )
             }
+            if (onPhone && !modern) RecordingsPhoneBar(storage.freeBytes) { pickingChannel = true }
             Spacer(Modifier.height(if (modern) 18.dp else 20.dp))
             if (recordings.isEmpty() && schedules.isEmpty() && seriesRules.isEmpty() && repeatRules.isEmpty()) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                     Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                        LiveText(stringResource(R.string.iptv_recordings_no_recordings_yet), size = 20.sp, weight = FontWeight.SemiBold)
+                        LiveText(stringResource(R.string.iptv_recordings_no_recordings_yet), size = LiveType.Large, weight = FontWeight.SemiBold, modifier = Modifier.spokenHeading())
                         Spacer(Modifier.height(8.dp))
                         LiveText(
                             stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_recordings_in_the_live_tv_guide_hold_ok_on, R.string.iptv_recordings_guide_hold_touch)),
-                            size = 14.sp, color = colors.TextSecondary, maxLines = 3
+                            size = LiveType.Body, color = colors.TextSecondary, maxLines = if (onPhone) 8 else 3, align = androidx.compose.ui.text.style.TextAlign.Center
                         )
                     }
                 }
@@ -315,7 +320,7 @@ fun RecordingsScreen(
                         )
                     }
                     if (now.size > 2) {
-                        LiveText(androidx.compose.ui.res.pluralStringResource(R.plurals.iptv_recordings_more_now, now.size - 2, now.size - 2), size = 13.sp, color = colors.TextSecondary)
+                        LiveText(androidx.compose.ui.res.pluralStringResource(R.plurals.iptv_recordings_more_now, now.size - 2, now.size - 2), size = LiveType.Body, color = colors.TextSecondary)
                     }
                 }
                 Spacer(Modifier.height(16.dp))
@@ -373,7 +378,7 @@ fun RecordingsScreen(
                             },
                         )
                         else LazyVerticalGrid(
-                            columns = GridCells.Fixed(POSTER_COLUMNS),
+                            columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else POSTER_COLUMNS),
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
                             verticalArrangement = Arrangement.spacedBy(18.dp),
                             contentPadding = PaddingValues(top = 4.dp, bottom = 40.dp)
@@ -444,7 +449,7 @@ fun RecordingsScreen(
                         )
                     }
                     else -> {
-                        if (!hasSeries) EmptyNote(androidx.compose.ui.res.stringResource(R.string.iptv_rec_empty_series))
+                        if (!hasSeries) EmptyNote(androidx.compose.ui.res.stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_rec_empty_series, R.string.iptv_recui_empty_series_touch)))
                         else if (modern) MuiSeriesTab(
                             entries = seriesRules.map { MuiRuleEntry.Series(it) } + repeatRules.map { MuiRuleEntry.Repeat(it) },
                             titlePosters = titlePosters,
@@ -494,7 +499,7 @@ fun RecordingsScreen(
                             onSchedule = { scheduleMenu = it },
                         )
                         else LazyVerticalGrid(
-                            columns = GridCells.Fixed(POSTER_COLUMNS),
+                            columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else POSTER_COLUMNS),
                             horizontalArrangement = Arrangement.spacedBy(16.dp),
                             verticalArrangement = Arrangement.spacedBy(18.dp),
                             contentPadding = PaddingValues(top = 4.dp, bottom = 40.dp)
@@ -566,11 +571,11 @@ fun RecordingsScreen(
                     .border(1.dp, com.nuvio.tv.livetv.ui.GuideGlassEdge, RoundedCornerShape(liveCorner())).padding(16.dp),
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                LiveText(androidx.compose.ui.platform.LocalContext.current.getString(R.string.iptv_recording_optimization_heading), size = 14.sp, weight = FontWeight.Bold)
-                LiveText(state.title, size = 13.sp, color = colors.TextSecondary)
-                LiveText(state.message + (state.progress?.let { " · $it%" } ?: ""), size = 12.sp, color = colors.TextTertiary)
+                LiveText(androidx.compose.ui.platform.LocalContext.current.getString(R.string.iptv_recording_optimization_heading), size = LiveType.Body, weight = FontWeight.Bold)
+                LiveText(state.title, size = LiveType.Body, color = colors.TextSecondary)
+                LiveText(state.message + (state.progress?.let { " · $it%" } ?: ""), size = LiveType.Small, color = colors.TextTertiary)
                 state.progress?.let { ProgressLine(it / 100f, colors.Secondary, Modifier.fillMaxWidth()) }
-                if (state.cancellable) LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_recordings_to_cancel_hold_ok_on_this_recording, R.string.iptv_recordings_cancel_hold_touch)), size = 12.sp, color = colors.TextTertiary)
+                if (state.cancellable) LiveText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_recordings_to_cancel_hold_ok_on_this_recording, R.string.iptv_recordings_cancel_hold_touch)), size = LiveType.Small, color = colors.TextTertiary)
             }
         }
         // A move between drives: what's moving and how far along.
@@ -588,15 +593,15 @@ fun RecordingsScreen(
             ) {
                 LiveText(
                     stringResource(if (m.stopping) R.string.iptv_recui_stopping else R.string.iptv_recordings_moving_recordings) + if (m.count > 1) stringResource(R.string.iptv_recui_of_count, m.index, m.count) else "",
-                    size = 14.sp, weight = FontWeight.Bold
+                    size = LiveType.Body, weight = FontWeight.Bold
                 )
-                LiveText(m.title, size = 13.sp, color = colors.TextSecondary)
+                LiveText(m.title, size = LiveType.Body, color = colors.TextSecondary)
                 ProgressLine(if (m.totalBytes > 0) m.doneBytes.toFloat() / m.totalBytes else 0f, colors.Secondary, Modifier.fillMaxWidth())
-                LiveText(stringResource(R.string.iptv_recui_size_of, sizeLabel(m.doneBytes), sizeLabel(m.totalBytes)), size = 12.sp, color = colors.TextTertiary)
+                LiveText(stringResource(R.string.iptv_recui_size_of, sizeLabel(m.doneBytes), sizeLabel(m.totalBytes)), size = LiveType.Small, color = colors.TextTertiary)
                 LiveText(
                     stringResource(if (m.stopping) (if (m.network) R.string.iptv_recui_stops_when_done else R.string.iptv_recui_stopping_dots)
                     else R.string.iptv_recui_to_stop),
-                    size = 12.sp, color = colors.TextTertiary
+                    size = LiveType.Small, color = colors.TextTertiary
                 )
             }
             }
@@ -803,7 +808,7 @@ fun RecordingsScreen(
                 add(recContext.getString(R.string.iptv_recui_fix_match) to { menuFor = null; fixMatchFor = rec.title to (if (rec.episode.isNullOrBlank()) null else true) })
             add(recContext.getString(R.string.iptv_recui_delete) to { menuFor = null; confirmDelete = rec })
         }
-        RecordingActionDialog(title = rec.title, detail = rec.problem, actions = actions, onDismiss = { menuFor = null })
+        RecordingActionDialog(title = rec.title, detail = plainProblem(recContext, rec.problem), actions = actions, onDismiss = { menuFor = null })
     }
     fixMatchFor?.let { (title, series) ->
         val fix = viewModel.fixFor(title)

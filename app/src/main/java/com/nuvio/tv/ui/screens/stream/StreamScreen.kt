@@ -8,8 +8,6 @@ import android.os.Build
 import androidx.activity.compose.BackHandler
 import android.widget.Toast
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -405,9 +403,7 @@ fun StreamScreen(
             )
         } else {
             // Content overlay
-            Row(
-                modifier = Modifier.fillMaxSize()
-            ) {
+            com.nuvio.tv.mobile.MobileSourcesLayout(title = { side ->
                 // Left side - Title/Logo (centered vertically)
                 LeftContentSection(
                     title = uiState.title,
@@ -419,10 +415,9 @@ fun StreamScreen(
                     runtime = uiState.runtime,
                     genres = uiState.genres,
                     year = uiState.year,
-                    modifier = Modifier
-                        .weight(0.4f)
-                        .fillMaxHeight()
+                    modifier = side
                 )
+            }, sources = { side ->
 
                 // Right side - Streams container
                 RightStreamSection(
@@ -498,11 +493,20 @@ fun StreamScreen(
                     onRetry = { viewModel.onEvent(StreamScreenEvent.OnRetry) },
                     onExpandStreams = { viewModel.expandFilteredStreamsIfNeeded() },
                     hazeState = streamHazeState,
-                    modifier = Modifier
-                        .weight(0.6f)
-                        .fillMaxHeight()
+                    findCopy = {
+                        if (!uiState.isLoading && sharedStream == null) com.nuvio.tv.livetv.ondemand.FindInOnDemandButton(
+                            title = com.nuvio.tv.livetv.ondemand.FindCopyTitle(
+                                uiState.videoId, uiState.contentType, viewModel.contentName ?: uiState.title, uiState.season, uiState.episode
+                            ),
+                            hasCopy = uiState.addonStreams.any { it.addonName == com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME },
+                            onDemandShown = uiState.selectedAddonFilter == com.nuvio.tv.livetv.ondemand.OnDemandStreams.GROUP_NAME,
+                            onChanged = { viewModel.onEvent(StreamScreenEvent.OnRefresh) }
+                        )
+                    },
+                    modifier = side
                 )
-            }
+            })
+            com.nuvio.tv.mobile.MobileBackArrow(onBackPress)
         }
 
         if (!downloadMode) {

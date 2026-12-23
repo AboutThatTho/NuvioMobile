@@ -102,6 +102,7 @@ import com.nuvio.tv.ui.components.collectionFolderCardImageUrl
 import com.nuvio.tv.ui.components.nuvioCardDepth
 import com.nuvio.tv.ui.components.rememberArtworkBackedCardGlow
 import com.nuvio.tv.ui.components.rememberCollectionFolderCover
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.runtime.collectAsState
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
@@ -1095,7 +1096,8 @@ private fun SectionDivider(
             style = MaterialTheme.typography.headlineMedium.copy(
                 textDirection = catalogName.contentTextDirection()
             ),
-            color = NuvioTheme.colors.TextPrimary
+            color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.spokenHeading()
         )
     }
 }
@@ -1127,7 +1129,8 @@ private fun StickyCategoryHeader(
             style = MaterialTheme.typography.titleLarge.copy(
                 textDirection = sectionName.contentTextDirection()
             ),
-            color = NuvioTheme.colors.TextPrimary
+            color = NuvioTheme.colors.TextPrimary,
+            modifier = Modifier.spokenHeading()
         )
     }
 }
@@ -1288,7 +1291,7 @@ private fun GridCollectionFolderCard(
             if (coverRequest != null) {
                 AsyncImage(
                     model = coverRequest,
-                    contentDescription = folder.title,
+                    contentDescription = folder.title.takeIf { folder.hideTitle },
                     modifier = Modifier.fillMaxSize().clip(cardShape),
                     contentScale = ContentScale.FillBounds,
                     onSuccess = { loadedCover.value = it.result.image }

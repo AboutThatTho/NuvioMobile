@@ -30,4 +30,8 @@
     <string name="iptv_bar_mv_full_screen">Fullskärm</string>
     <string name="iptv_bar_mv_exit">Avsluta</string>
     <string name="iptv_bar_tied">lika</string>
+    <string name="iptv_bar_mv_live_tv">"DIREKTSÄND TV"</string>
+    <string name="iptv_bar_tag_live">"● DIREKT"</string>
+    <string name="iptv_bar_tag_catchup">"REPRIS"</string>
+    <string name="iptv_bar_catchup">"Catch-up"</string>
 </resources>

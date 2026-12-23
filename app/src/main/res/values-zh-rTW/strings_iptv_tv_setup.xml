@@ -68,4 +68,6 @@
     <plurals name="tv_setup_applied">
         <item quantity="other">"已更改 %d 項"</item>
     </plurals>
+    <string name="best_match_title">"最佳配對"</string>
+    <string name="best_match_sub">"影片頁面一開啟就搜尋來源，並為此電視挑選最佳來源，按下播放時就已準備好。所選來源顯示在標題下方，並以「播放最佳」顯示在來源清單頂端。如果某個擴充套件在被搜尋時會新增或抓取內容，請關閉此項。"</string>
 </resources>

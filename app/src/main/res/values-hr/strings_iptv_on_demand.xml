@@ -199,10 +199,14 @@
     <string name="iptv_od_not_connected">Nije povezano · priključi %1$s</string>
     <string name="iptv_on_demand_choose_version">Odaberite verziju</string>
     <string name="iptv_on_demand_choose_version_hint">Tvoj pružatelj ima ovaj naslov više puta.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">Serija</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Mapa za preuzimanje nije se mogla otvoriti.</string>
+    <string name="iptv_od_download_badge">"PREUZ"</string>
+    <string name="iptv_od_adding_genres">"Dodajem žanrove… preostalo %1$s"</string>
+    <string name="iptv_od_find_in">Pronađi u On Demand</string>
+    <string name="iptv_od_find_none">Ništa nije pronađeno. Pokušaj s kraćim nazivom ili onim koji koristi tvoj pružatelj usluge.</string>
     <string name="iptv_ondemand_adding_genres">Dodavanje žanrova… još %1$,d</string>
     <string name="iptv_ondemand_other_category">Ostalo</string>
     <string name="iptv_ondemand_http_error">HTTP %1$d</string>
@@ -214,4 +218,7 @@
     <string name="iptv_od_header">On Demand</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">Mapa za preuzimanje nije se mogla otvoriti.</string>
+    <string name="iptv_od_err_link">Izvor je vratio HTTP %1$d. Ponovno odaberi izvor za novu poveznicu.</string>
+    <string name="iptv_od_err_transfer">Veza je prekinuta. Ponovi preuzimanje ili odaberi drugi izvor.</string>
+    <string name="iptv_od_err_write">Preuzimanje nije spremljeno. Provjeri slobodni prostor i ponovno spoji disk ili mrežnu mapu.</string>
 </resources>

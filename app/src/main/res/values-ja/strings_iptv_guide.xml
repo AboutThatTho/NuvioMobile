@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">新しいグループ</string>
     <string name="iptv_guide_group_name">グループ名</string>
     <string name="iptv_guide_rename_group">グループ名を変更</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">情報がありません</string>
     <string name="iptv_guide_search">検索</string>
     <string name="iptv_guide_assign_epg">EPGを割り当て</string>
@@ -129,6 +129,9 @@
     <string name="iptv_guide_notice_recent_cleared">最近視聴したものをクリアしました</string>
     <string name="iptv_guide_notice_no_channels_in">%1$s にチャンネルがありません</string>
     <string name="iptv_guide_shows_matching">「%1$s」に一致する番組</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"「ロゴを変更」で探す場所です。リストに不要なものはオフにしてください。"</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">番組表がありません</string>
     <string name="iptv_guide_add_to_group_title">「%1$s」を追加…</string>
     <string name="iptv_guide_added_to_favorites">%1$d 件をお気に入りに追加しました</string>
     <string name="iptv_guide_all_guides">すべての番組表</string>
@@ -323,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  下へ進んで続きを読む</string>
     <string name="iptv_guide_read_back_up">▲  上へ戻る</string>
     <string name="iptv_guide_read_up_down">▲ ▼  上／下で読む</string>
-    <string name="iptv_guide_no_program_guide">番組表がありません</string>
     <string name="iptv_guide_recording_still_starting">その録画はまだ開始中です。数秒後にもう一度お試しください</string>
 </resources>

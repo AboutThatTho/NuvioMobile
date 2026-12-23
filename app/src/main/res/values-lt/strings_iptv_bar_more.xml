@@ -33,4 +33,5 @@
     <string name="iptv_bar_catchup">Pakartojimas</string>
     <string name="iptv_bar_mv_exit">Išeiti</string>
     <string name="iptv_bar_tied">lygiosios</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
 </resources>

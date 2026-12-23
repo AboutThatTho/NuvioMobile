@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_calendar_ok_show_it_on_the_calendar_again">OK: vėl rodyti kalendoriuje</string>
-    <string name="iptv_calendar_calendar">\"Kalendorius\"</string>
+    <string name="iptv_calendar_calendar">"Kalendorius"</string>
     <string name="iptv_calendar_final">BAIGTA</string>
     <string name="iptv_calendar_live">● TIESIOGIAI</string>
     <string name="iptv_calendar_today">ŠIANDIEN</string>
@@ -125,12 +125,12 @@
     <string name="iptv_calendar_ui_looking_up_progress">Ieškoma jūsų laidų… %1$d iš %2$d</string>
     <string name="iptv_calendar_ui_following_empty">Laidos, kurias žiūrite arba laikote savo bibliotekoje (ir Trakt, Simkl ar MDBList sąrašuose), stebimos automatiškai. Norėdami pridėti laidą, paspauskite varpelį jos puslapyje, Live TV arba paieškoje (laikykite OK).</string>
     <string name="iptv_calendar_ui_nothing_on_day">Šią dieną nieko nėra</string>
-    <string name="iptv_calendar_ui_day_count">\"%1$s · %2$s\"</string>
+    <string name="iptv_calendar_ui_day_count">"%1$s · %2$s"</string>
     <string name="iptv_calendar_ui_week_back">‹ Savaitė</string>
     <string name="iptv_calendar_ui_week_forward">Savaitė ›</string>
     <string name="iptv_calendar_ui_following">Stebima</string>
     <string name="iptv_calendar_ui_hidden_shows">Paslėptos laidos</string>
-    <string name="iptv_calendar_ui_calendar">\"Kalendorius\"</string>
+    <string name="iptv_calendar_ui_calendar">"Kalendorius"</string>
     <string name="iptv_calendar_ui_left_off_your_calendar">Nepateko į jūsų kalendorių</string>
     <string name="iptv_calendar_ui_looking_up_your_shows">Ieškoma jūsų laidų…</string>
     <string name="iptv_calendar_ui_times_in_your_time_zone">Laikas jūsų laiko juostoje</string>
@@ -176,4 +176,43 @@
     <string name="iptv_calendar_ui_at_home">Namuose</string>
     <string name="iptv_calendar_ui_all_day">Visą dieną</string>
     <string name="iptv_calendar_ui_week">Savaitė</string>
+    <string name="iptv_calendar_channel_gone">kanalas, kurio jūsų grojaraštyje daugiau nėra</string>
+    <string name="iptv_calendar_next_episode_finale">Kita serija (finalas)</string>
+    <string name="iptv_calendar_next_episode">Kita serija</string>
+    <string name="iptv_calendar_ok_forget">OK: pamiršti</string>
+    <string name="iptv_calendar_why_watching">"ŽIŪRIMA"</string>
+    <string name="iptv_calendar_score_final">Galutinis rezultatas</string>
+    <string name="iptv_calendar_score_live">Tiesiogiai</string>
+    <string name="iptv_calendar_day_of">%1$d diena iš %2$d</string>
+    <string name="iptv_calendar_status_ended">Baigtas</string>
+    <string name="iptv_calendar_status_waiting">Laukiama žinių apie kitą sezoną</string>
+    <string name="iptv_calendar_status_running">Naujų serijų dar nepaskelbta</string>
+    <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
+    <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"Gide nerasta jūsų kanalo, kuris tai rodo. Žemiau suraskite kanalą: nuo šiol jis bus naudojamas šiam serialui."</string>
+    <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Kanalui, kuris nerastas: nuo šiol jis bus naudojamas šiam serialui"</string>
+    <string name="iptv_calendar_type_part_of_the_channel_s_name">"Įveskite dalį kanalo pavadinimo"</string>
+    <string name="iptv_calendar_use_the_guide_s_channels_again">"Vėl naudoti gido kanalus"</string>
+    <string name="iptv_calendar_badge_reminder">"PRIMINIMAS"</string>
+    <string name="iptv_calendar_saved_network">"%1$s (televizijos tinklas)"</string>
+    <string name="iptv_calendar_tag_series_premiere">"Serialo premjera"</string>
+    <string name="iptv_calendar_tag_season_premiere">"Sezono premjera"</string>
+    <string name="iptv_calendar_tag_season_finale">"Sezono finalas"</string>
+    <string name="iptv_calendar_tag_series_finale">"Serialo finalas"</string>
+    <string name="iptv_calendar_tag_on_tv">"Per TV"</string>
+    <string name="iptv_calendar_why_library">"BIBLIOTEKA"</string>
+    <string name="iptv_calendar_why_lists">"JŪSŲ SĄRAŠAI"</string>
+    <string name="iptv_calendar_home_out_now">"Jau išleista"</string>
+    <string name="iptv_calendar_vs">"prieš"</string>
+    <string name="iptv_calendar_nothing_airing">"Nieko nerodoma"</string>
+    <string name="iptv_calendar_badge_rec">"REC"</string>
+    <string name="iptv_calendar_day_yesterday">"Vakar"</string>
+    <string name="iptv_calendar_ui_agenda">"Darbotvarkė"</string>
+    <string name="iptv_calendar_ui_month">"Mėnuo"</string>
+    <plurals name="iptv_calendar_ui_on_your_calendar">
+        <item quantity="one">"%d jūsų kalendoriuje"</item>
+        <item quantity="few">"%d jūsų kalendoriuje"</item>
+        <item quantity="many">"%d jūsų kalendoriuje"</item>
+        <item quantity="other">"%d jūsų kalendoriuje"</item>
+    </plurals>
+    <string name="iptv_calendar_tag_new">"Nauja"</string>
 </resources>

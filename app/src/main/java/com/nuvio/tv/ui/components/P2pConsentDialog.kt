@@ -50,6 +50,7 @@ import com.nuvio.tv.ui.util.contentLayoutDirection
 import com.nuvio.tv.ui.util.contentTextDirection
 import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 fun P2pConsentDialog(
@@ -64,7 +65,7 @@ fun P2pConsentDialog(
         focusRequester.requestFocus()
     }
 
-    androidx.compose.ui.window.Dialog(
+    com.nuvio.tv.mobile.MobileTouchDialog(
         onDismissRequest = onDismiss,
         properties = androidx.compose.ui.window.DialogProperties(usePlatformDefaultWidth = false)
     ) {
@@ -84,7 +85,8 @@ fun P2pConsentDialog(
                         text = stringResource(R.string.p2p_consent_title),
                         style = MaterialTheme.typography.headlineSmall,
                         color = NuvioTheme.colors.TextPrimary,
-                        textAlign = TextAlign.Center
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.spokenHeading()
                     )
 
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))

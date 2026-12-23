@@ -15,4 +15,5 @@
     <string name="iptv_rec_notif_channel">Įrašai</string>
     <string name="iptv_rec_notif_channel_desc">Rodoma, kol Live TV įrašinėja</string>
     <string name="iptv_rec_notif_recording">Įrašoma Live TV</string>
+    <string name="iptv_rec_hevc_conversion_failed">konvertavimas nepavyko</string>
 </resources>

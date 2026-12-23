@@ -32,4 +32,6 @@
     <string name="iptv_bar_catchup">キャッチアップ</string>
     <string name="iptv_bar_mv_exit">終了</string>
     <string name="iptv_bar_tied">同点</string>
+    <string name="iptv_bar_mv_live_tv">"ライブTV"</string>
+    <string name="iptv_bar_tag_live">"● ライブ"</string>
 </resources>

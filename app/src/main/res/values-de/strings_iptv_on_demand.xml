@@ -199,10 +199,14 @@
     <string name="iptv_od_not_connected">Nicht verbunden · %1$s anschließen</string>
     <string name="iptv_on_demand_choose_version">Version wählen</string>
     <string name="iptv_on_demand_choose_version_hint">Dein Anbieter hat diesen Titel mehr als einmal.</string>
-    <string name="iptv_on_demand_search_row">\"On Demand\"</string>
+    <string name="iptv_on_demand_search_row">"On Demand"</string>
     <string name="iptv_on_demand_kind_series">"Serien"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Der Download-Ordner konnte nicht geöffnet werden.</string>
+    <string name="iptv_od_download_badge">"DL"</string>
+    <string name="iptv_od_adding_genres">"Genres werden hinzugefügt… noch %1$s"</string>
+    <string name="iptv_od_find_in">In On Demand suchen</string>
+    <string name="iptv_od_find_none">Nichts gefunden. Versuche einen kürzeren Namen oder den, den dein Anbieter verwendet.</string>
     <string name="iptv_ondemand_adding_genres">Genres werden hinzugefügt… noch %1$,d</string>
     <string name="iptv_ondemand_other_category">Sonstige</string>
     <string name="iptv_ondemand_http_error">HTTP %1$d</string>
@@ -214,4 +218,7 @@
     <string name="iptv_od_header">\"On Demand\"</string>
     <string name="iptv_od_header_playlist">On Demand - %1$s</string>
     <string name="iptv_od_dl_cant_open_folder">Der Download-Ordner konnte nicht geöffnet werden.</string>
+    <string name="iptv_od_err_link">Die Quelle meldete HTTP %1$d. Wähle die Quelle erneut, um einen neuen Link zu erhalten.</string>
+    <string name="iptv_od_err_transfer">Die Verbindung wurde unterbrochen. Lade erneut oder wähle eine andere Quelle.</string>
+    <string name="iptv_od_err_write">Der Download konnte nicht gespeichert werden. Prüfe den freien Speicher und verbinde Laufwerk oder Netzwerkordner neu.</string>
 </resources>

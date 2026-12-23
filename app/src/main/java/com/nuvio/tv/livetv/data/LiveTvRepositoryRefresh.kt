@@ -7,6 +7,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.LiveTvLoadReport as LIVE_REPORT
 import com.nuvio.tv.livetv.record.LiveTvNotice
+import com.nuvio.tv.livetv.ui.plainError
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.async
@@ -386,7 +387,7 @@ internal fun LiveTvRepository.playlistNoticeError(e: Throwable): String = when (
     is java.net.UnknownHostException -> statusText(R.string.iptv_repository_status_unknown_host_address,
         e.message?.substringAfter("\"")?.substringBefore("\"") ?: statusText(R.string.iptv_repository_status_address))
     is java.net.SocketTimeoutException -> statusText(R.string.iptv_repository_status_provider_timeout)
-    else -> e.message ?: e.javaClass.simpleName
+    else -> plainError(context, e, statusText(R.string.iptv_repository_status_generic_error))
 }
 /** What went wrong with a download, in plain words (for the pill). */
 internal fun LiveTvRepository.plainDownloadError(e: Throwable): String = when {
@@ -396,7 +397,7 @@ internal fun LiveTvRepository.plainDownloadError(e: Throwable): String = when {
 internal fun LiveTvRepository.plainNetworkError(e: Throwable): String = when (e) {
     is java.net.UnknownHostException -> statusText(R.string.iptv_repository_status_unknown_host_short)
     is java.net.SocketTimeoutException -> statusText(R.string.iptv_repository_status_timeout_short)
-    else -> e.message?.takeIf { it.isNotBlank() } ?: statusText(R.string.iptv_repository_status_generic_error)
+    else -> plainError(context, e, statusText(R.string.iptv_repository_status_generic_error))
 }
 /** The device ran out of storage (the database or a file couldn't be written). */
 internal fun LiveTvRepository.isStorageFull(e: Throwable): Boolean {

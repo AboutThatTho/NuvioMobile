@@ -44,6 +44,10 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.LocalContentFocusRequester
@@ -326,6 +330,13 @@ internal fun HeroLandingHost(
                         }
                     }
                     .focusable()
+                    .semantics(mergeDescendants = true) {
+                        role = Role.Button
+                        onClick {
+                            slides.getOrNull(slideIndex)?.let { onOpen(it.itemId, it.apiType) }
+                            true
+                        }
+                    }
             ) {
                 androidx.compose.runtime.DisposableEffect(Unit) {
                     HeroLanding.attached = true

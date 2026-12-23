@@ -1,7 +1,7 @@
 # Index: start here to find code
 
 `tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from NuvioPlusIPTV (`UPSTREAM_BASE`), OneTube from Nuvio One (hard fork: all of it is ours now).
-Every launcher file with its declarations: `docs/MAP.md` (generated). Clean-up in progress: `docs/CLEANUP_PLAN.md`.
+Every launcher file with its declarations: `docs/MAP.md` (generated). Gotchas and open notes: `LAUNCHER_RULES.md`.
 Read these before grepping; grep only inside the package they point to.
 
 ## Common tasks
@@ -60,7 +60,8 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `livetv/ui/LiveTvPlayerScreen` | `LiveTvPlayerScreenDialogs`, `LiveTvPlayerFrameRate` |
 | `livetv/player/LiveTvPlaybackController` | `LiveTvPlayback`: Engine, Listener (the player listener), Pane (from Multiview), Quality, Recording, Recovery, Shift, Stall, Tracks, Tune |
 | `livetv/ondemand/OnDemandViewModel` | Browse, HomeActions, HomeCache, HomePaging, HomeRows, Match, Tidy |
-| `livetv/ondemand/OnDemandDatabase` | Learning, Posters, Import, Genres, Episodes, Queries |
+| `livetv/ondemand/OnDemandDatabase` | Learning, Posters, Import, Genres, Episodes, Queries, Links (title keys, remembered copies) |
+| `livetv/ondemand/OnDemandRepository` | Lookup (a title's provider copies); title matching `VodTitleKeys.kt`, Continue Watching `OnDemandResume.kt` |
 | `livetv/sports/SportsRepository` | Events, Fetch, Games, Lifecycle, Matching, Scores, Settings, Updates |
 | `livetv/sports/SportsMatcher` | Guide, Store, Table, Terms |
 | `livetv/sports/SportsFeeds` | Football, Wrestling, Espn, Races, Summary; other feeds `SportsOtherFeeds` |
@@ -134,7 +135,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `domain/` | Models and repository interfaces |
 | `livetv/` | IPTV: `data` (playlists, EPG), `player`, `ui` (guide), `home` (Home live rows), `multiview`, `record`, `sports`, `calendar`, `ondemand` (VOD), `stalker`, `sync`; smaller: `model`, `thumbs` (channel previews), `crash` (crash reports), `lists`, `branding` (logos), `parental`, `profile`, `reminders`, `startup`, `guide` |
 | `mobile/` | Phone layout: scaffold, bottom bar, hero, settings list, touch hints (`MobileMode`) |
-| `music-tv/` (its own source folder) | Music: NuvioPlusIPTV's, as it came; `mediaextras/` links it to the app (session, Downloads page, own files, WebDAV, Navidrome) |
+| `music-tv/` (its own source folder) | Music: NuvioPlusIPTV's pages drawn as Nuvio's, plus our Emby, Spotify and Gemini (`docs/MUSIC.md`); `mediaextras/` links it to the app (session, Downloads page, own files, WebDAV, Navidrome) |
 | `youtube/` | OneTube: screen, player, captions, chat; colours `OneTubeColors` |
 | `updater/` + `src/full/.../updater/` | In-app updater; `ui/LauncherUpdateBanner.kt` **(L)** |
 | `ui/navigation/` | `NuvioNavHost`, `Screen` routes |

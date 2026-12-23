@@ -42,7 +42,7 @@
         <item quantity="one">\\\"%1$s\\\" %2$d দিনের মধ্যে মেয়াদ শেষ হবে</item>
         <item quantity="other">\\\"%1$s\\\" %2$d দিনের মধ্যে মেয়াদ শেষ হবে</item>
     </plurals>
-    <string name="iptv_repository_status_storage_full_short">\"এই ডিভাইসে যথেষ্ট স্টোরেজ জায়গা নেই। আগের গাইডটি রাখা হয়েছে।\"</string>
+    <string name="iptv_repository_status_storage_full_short">"এই ডিভাইসে যথেষ্ট স্টোরেজ জায়গা নেই। আগের গাইডটি রাখা হয়েছে।"</string>
     <string name="iptv_repository_default_guide_name">%1$s গাইড</string>
     <string name="iptv_repository_default_addon_name">অ্যাড-অন চ্যানেল</string>
     <string name="iptv_repository_default_stalker_name">Stalker পোর্টাল</string>

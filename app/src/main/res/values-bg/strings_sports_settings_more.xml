@@ -34,7 +34,7 @@
     <string name="sportsui_sx_check_preview">Автоматично с преглед</string>
     <string name="sportsui_sx_check_preview_short">С преглед</string>
     <string name="sportsui_sx_check_preview_desc">Проверявай, докато се възпроизвежда видео на живо, ако този IPTV вход има свободна връзка.</string>
-    <string name="sportsui_sx_turn_on">\"Включване\"</string>
+    <string name="sportsui_sx_turn_on">"Включване"</string>
     <string name="sportsui_sx_follow_nothing">Още нищо. Следвайте отбори и лиги, за да ги виждате в Моят спорт.</string>
     <string name="sportsui_sx_and_more"> и още %1$d</string>
     <string name="sportsui_sx_region_sub">Всеки мач изброява само каналите от този регион (или език), а останалите са на едно натискане. Също и на страницата на всеки мач</string>
@@ -47,4 +47,9 @@
     <string name="sportsui_sx_from_guide">От вашата програма</string>
     <string name="sportsui_sx_channel_gone">Каналът вече не е в плейлистите ви</string>
     <string name="sportsui_sx_forget_all">Забрави всички поправки на канали</string>
+    <string name="sportsui_sx_t_score_pop_ups_while_watching">"Изскачащи резултати, докато гледате"</string>
+    <plurals name="sportsui_sx_minutes_before">
+        <item quantity="one">"%d минута преди"</item>
+        <item quantity="other">"%d минути преди"</item>
+    </plurals>
 </resources>

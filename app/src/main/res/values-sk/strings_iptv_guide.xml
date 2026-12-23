@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="iptv_guide_add_favorite_group">\"Pridať do obľúbených skupín\"</string>
-    <string name="iptv_guide_remove_favorite_group">\"Odstrániť z obľúbených skupín\"</string>
+    <string name="iptv_guide_add_favorite_group">"Pridať do obľúbených skupín"</string>
+    <string name="iptv_guide_remove_favorite_group">"Odstrániť z obľúbených skupín"</string>
     <string name="iptv_guide_sort_a_z">"Zoradiť podľa názvu (A–Z)"</string>
     <string name="iptv_guide_no_description">Nie je k dispozícii žiadny popis.</string>
     <string name="iptv_guide_no_playlists_yet">Zatiaľ žiadne playlisty</string>
@@ -36,7 +36,7 @@
     <string name="iptv_guide_new_group">Nová skupina</string>
     <string name="iptv_guide_group_name">Názov skupiny</string>
     <string name="iptv_guide_rename_group">Premenovať skupinu</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">Žiadne informácie</string>
     <string name="iptv_guide_search">Hľadať</string>
     <string name="iptv_guide_assign_epg">Priradiť EPG</string>
@@ -75,7 +75,7 @@
     <string name="iptv_guide_unassigned_channels">Nepriradené kanály</string>
     <string name="iptv_guide_unassigned_no_guide">Nepriradené: žiadny sprievodca (Automaticky ho vráti späť)</string>
     <string name="iptv_guide_assign_search">Hľadať</string>
-    <string name="iptv_guide_assign_all_channels">\"Všetky kanály\"</string>
+    <string name="iptv_guide_assign_all_channels">"Všetky kanály"</string>
     <string name="iptv_guide_assign_unassigned">Nepriradené</string>
     <string name="iptv_guide_assign_full_scan">Úplné skenovanie</string>
     <string name="iptv_channel_edit_rename_channel">Premenovať kanál</string>
@@ -129,6 +129,9 @@
     <string name="iptv_guide_notice_recent_cleared">Nedávno sledované vymazané</string>
     <string name="iptv_guide_notice_no_channels_in">V %1$s nie sú žiadne kanály</string>
     <string name="iptv_guide_shows_matching">Programy zodpovedajúce „%1$s“</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"Kde hľadá Zmeniť logo. Vypnite tie, ktoré v zozname nechcete."</string>
+    <string name="iptv_guide_pin">"PIN"</string>
+    <string name="iptv_guide_no_program_guide">Programový sprievodca nie je k dispozícii</string>
     <string name="iptv_guide_add_to_group_title">Pridať „%1$s“ do…</string>
     <string name="iptv_guide_added_to_favorites">Pridané %1$d do Obľúbených</string>
     <string name="iptv_guide_all_guides">Všetky sprievodce</string>
@@ -323,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  Dole pre viac</string>
     <string name="iptv_guide_read_back_up">▲  Hore pre návrat</string>
     <string name="iptv_guide_read_up_down">▲ ▼  Hore / Dole pre čítanie</string>
-    <string name="iptv_guide_no_program_guide">Nie je k dispozícii žiadny programový sprievodca</string>
     <string name="iptv_guide_recording_still_starting">Nahrávanie sa ešte spúšťa — skús to znova o pár sekúnd</string>
 </resources>

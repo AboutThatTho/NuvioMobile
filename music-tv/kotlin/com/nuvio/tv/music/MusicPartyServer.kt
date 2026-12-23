@@ -20,6 +20,7 @@ import com.music.bitchord.data.model.durationMillis
 import com.nuvio.tv.R
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.ui.plainError
 import fi.iki.elonen.NanoHTTPD
 import java.util.Collections
 import java.util.concurrent.CountDownLatch
@@ -104,7 +105,7 @@ class MusicPartyManagerStore internal constructor(private val library: MusicRunt
         }.onFailure {
             Log.w(TAG, "Could not start party server: ${it.message}")
             runCatching { candidate.stop() }
-            _state.value = MusicPartyState(error = it.message ?: "Couldn't start the party.")
+            _state.value = MusicPartyState(error = plainError(app, it, "Couldn't start the party."))
         }
     }
 

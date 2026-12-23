@@ -31,6 +31,7 @@ import androidx.media3.exoplayer.offline.DefaultDownloadIndex
 import androidx.media3.exoplayer.scheduler.Requirements
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
+import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import coil3.SingletonImageLoader
 import coil3.request.ImageRequest
@@ -279,7 +280,7 @@ class MusicDownloadsStore internal constructor(private val library: MusicRuntime
                 throw cancelled
             } catch (error: Exception) {
                 _state.update {
-                    it.copy(error = error.message ?: "Couldn't download this track.")
+                    it.copy(error = plainFailure(error, "Couldn't download this track."))
                 }
             } finally {
                 preparingJobs.remove(id)
@@ -514,6 +515,9 @@ class MusicDownloadsStore internal constructor(private val library: MusicRuntime
             }
         }
     }
+
+    private fun plainFailure(error: Throwable, fallback: String): String =
+        appContext?.let { plainError(it, error, fallback) } ?: fallback
 
     private suspend fun awaitPrepared(helper: DownloadHelper) {
         suspendCancellableCoroutine { continuation ->

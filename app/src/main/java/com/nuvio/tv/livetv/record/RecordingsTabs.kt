@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.background
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.border
@@ -39,12 +41,14 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
+import com.nuvio.tv.livetv.ui.plainProblem
+import com.nuvio.tv.livetv.ui.spokenName
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.util.Locale
 import com.nuvio.tv.livetv.mui.muiScreenBackground
@@ -87,7 +91,7 @@ internal fun PosterThumb(
         if (poster != null) {
             AsyncImage(
                 model = poster,
-                contentDescription = title,
+                contentDescription = null, // The title is beside it
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
@@ -97,7 +101,7 @@ internal fun PosterThumb(
                     androidx.compose.ui.graphics.Brush.verticalGradient(
                         0f to Color.Transparent,
                         0.7f to Color.Transparent,
-                        1f to Color.Black.copy(alpha = 0.6f)
+                        1f to LiveLook.Shade.copy(alpha = 0.6f)
                     )
                 )
             )
@@ -118,7 +122,7 @@ internal fun PosterThumb(
                 }
                 LiveText(
                     title,
-                    size = 14.sp,
+                    size = LiveType.Body,
                     weight = FontWeight.SemiBold,
                     color = NuvioTheme.colors.TextSecondary,
                     maxLines = 3,
@@ -152,6 +156,7 @@ internal fun SeriesPosterCard(
                 if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onClick(); true } else false
             }
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -166,9 +171,9 @@ internal fun SeriesPosterCard(
                 .aspectRatio(2f / 3f)
                 .border(2.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
         )
-        LiveText(title, size = 14.sp, weight = FontWeight.SemiBold, marquee = focused)
-        LiveText(line, size = 12.sp, color = colors.TextSecondary)
-        LiveText(channel, size = 12.sp, color = colors.TextTertiary)
+        LiveText(title, size = LiveType.Body, weight = FontWeight.SemiBold, marquee = focused)
+        LiveText(line, size = LiveType.Small, color = colors.TextSecondary)
+        LiveText(channel, size = LiveType.Small, color = colors.TextTertiary)
     }
 }
 
@@ -198,6 +203,7 @@ internal fun RecordedCard(
             }
             .okTapOrHold(onTap = onClick, onHold = onMenu)
             .combinedClickable(
+                role = Role.Button,
                 interactionSource = remember { MutableInteractionSource() },
                 indication = null,
                 onClick = onClick,
@@ -224,26 +230,26 @@ internal fun RecordedCard(
                 Box(
                     Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(50))
                         .background(colors.Secondary).padding(horizontal = 8.dp, vertical = 2.dp)
-                ) { LiveText("✓", size = 13.sp, weight = FontWeight.Bold, color = colors.Background) }
+                ) { LiveText("✓", modifier = Modifier.spokenName(stringResource(R.string.episodes_cd_watched)), size = LiveType.Body, weight = FontWeight.Bold, color = colors.Background) }
             }
         }
         LiveText(
             rec.title + (rec.episode?.let { " · $it" } ?: ""),
-            size = 14.sp,
+            size = LiveType.Body,
             weight = FontWeight.SemiBold,
             color = if (focused) colors.TextPrimary else colors.TextPrimary.copy(alpha = 0.9f),
             marquee = focused
         )
         LiveText(
-            if (failed) rec.problem ?: stringResource(R.string.iptv_recui_couldnt_record)
+            if (failed) plainProblem(androidx.compose.ui.platform.LocalContext.current, rec.problem) ?: stringResource(R.string.iptv_recui_couldnt_record)
             else listOfNotNull(
                 shortDayLabel(androidx.compose.ui.platform.LocalContext.current, rec.programStartMs.takeIf { it > 0 } ?: rec.startedAtMs),
                 // Started but not finished: how much is left, instead of the full length.
                 resumeFraction?.takeIf { rec.durationSec > 0 && !watched }
                     ?.let { f -> stringResource(R.string.iptv_recui_min_left, (((1f - f) * rec.durationSec) / 60f).toInt().coerceAtLeast(1)) }
                     ?: durationLabel(androidx.compose.ui.platform.LocalContext.current, rec.durationSec).takeIf { rec.durationSec > 0 }
-            ).joinToString(" · ") + (rec.problem?.let { " · $it" } ?: ""),
-            size = 12.sp,
+            ).joinToString(" · ") + (plainProblem(androidx.compose.ui.platform.LocalContext.current, rec.problem)?.let { " · $it" } ?: ""),
+            size = LiveType.Small,
             color = if (failed) colors.Error else colors.TextSecondary
         )
         CommercialStatusLine(rec)

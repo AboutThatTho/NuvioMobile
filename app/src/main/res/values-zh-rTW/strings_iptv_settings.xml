@@ -836,6 +836,18 @@
     <string name="iptv_side_menu_notice_pick_other_start">請先在“開啟應用程式時顯示”中選擇其他頁面</string>
     <string name="iptv_side_menu_notice_order_reset">選單順序已恢復</string>
     <string name="iptv_side_menu_notice_shows_again">正在重新查詢你的節目</string>
+    <string name="iptv_settings_groups_on_hold_left">"按住左鍵開啟分組"</string>
+    <string name="iptv_settings_groups_on_hold_left_hint">"在指南中按左鍵會直接進入側邊選單。"</string>
+    <string name="iptv_gear_screen_size_back">"‹  螢幕大小"</string>
+    <string name="iptv_gear_play_bar_layout_back">"‹  播放列版面配置"</string>
+    <string name="iptv_gear_add_a_playlist_group_back">"‹  新增播放清單分組"</string>
+    <string name="iptv_gear_quick_channels_back">"‹  快速頻道"</string>
+    <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"應用程式包含的內容、它們在側邊選單中的順序，以及開啟時的頁面。關閉的頁面在所有位置都會關閉。"</string>
+    <string name="iptv_side_menu_ok_turns_a_page_on_or_off_the">"按 OK 開啟或關閉頁面。方向箭頭可在選單中上移或下移。「設定」在選單中時一律位於底部。你釘選的應用程式（在應用程式上按住 OK → 釘選到側邊選單）也會顯示在這裡。"</string>
+    <string name="iptv_side_menu_off_settings_leaves_the_side_menu_the_gear">"關閉：「設定」會從側邊選單移除。首頁頂端的齒輪仍可開啟它。"</string>
+    <string name="iptv_side_menu_the_thin_line_between_nuvio_s_pages_and">"Nuvio 頁面與 Live TV 頁面之間的細線。關閉：頁面之間更緊湊。"</string>
+    <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"你的影集新集數和電影的推出時間（已開啟鈴鐺的影集、你的媒體庫以及正在觀看的內容）"</string>
+    <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"在 Live TV 指南中的集數上按 OK，可開啟其 Live TV 選項（觀看、錄製、提醒）或影集頁面"</string>
     <string name="iptv_settings_picture_sound_pausing_and_recording">"畫面、聲音、暫停和錄製"</string>
     <string name="iptv_settings_how_many_channels_the_row_shows">"行中顯示多少個頻道"</string>
     <string name="iptv_settings_all">"全部"</string>
@@ -1021,4 +1033,17 @@
     <string name="iptv_multiview_make_primary">設為主畫面</string>
     <string name="iptv_settings_detailed_guide_rows">詳細列</string>
     <string name="iptv_settings_detailed_guide_rows_desc">在來源名稱與頻道號碼上方顯示對戰。選取長標題即可捲動顯示。</string>
+    <string name="iptv_settings_modern_motion_smooth">流暢</string>
+    <string name="iptv_settings_modern_motion_light">輕量</string>
+    <string name="iptv_settings_modern_motion_off">關</string>
+    <string name="iptv_settings_modern_full_bar">全螢幕資訊列</string>
+    <string name="iptv_settings_modern_full_bar_summary">淡入淡出：在畫面上漸顯漸隱。面板：圓角面板。全寬：橫跨整個螢幕的列。</string>
+    <string name="iptv_settings_modern_bar_fade">淡入淡出</string>
+    <string name="iptv_settings_modern_bar_panel">面板</string>
+    <string name="iptv_settings_modern_bar_full">全寬</string>
+    <string name="iptv_settings_modern_flags">分類顯示國旗</string>
+    <string name="iptv_settings_modern_flags_summary">在每個含有國家名稱的頻道分類前顯示旗幟。</string>
+    <string name="iptv_settings_sports_only">僅限體育中心</string>
+    <string name="iptv_settings_sports_only_value">僅限體育中心：%1$s</string>
+    <string name="iptv_settings_sports_only_help">在電視直播中隱藏這些頻道。體育中心仍可找到並播放它們。</string>
 </resources>

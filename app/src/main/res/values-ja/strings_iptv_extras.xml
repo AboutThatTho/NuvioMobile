@@ -418,9 +418,7 @@
     <string name="iptv_calendar_now">今</string>
     <string name="iptv_calendar_today_at">今日 %1$s</string>
     <string name="iptv_calendar_tomorrow_at">明日 %1$s</string>
-    <string name="iptv_calendar_badge_rec">● 録画中</string>
     <string name="iptv_calendar_badge_series_dot">● シリーズ</string>
-    <string name="iptv_calendar_badge_reminder">⏰ リマインダー</string>
     <string name="iptv_calendar_picker_record_title">録画・チャンネルを選択</string>
     <string name="iptv_calendar_picker_watch_title">視聴・チャンネルを選択</string>
     <string name="iptv_calendar_not_found_in_guide">番組表に見つかりません</string>
@@ -448,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$sは再び番組表のチャンネルを使います</string>
     <string name="iptv_calendar_saved_channels_note">ネットワーク用または番組用にカレンダーへ指定したチャンネルです。OKで1件忘れます。カレンダーが再び自動でチャンネルを選びます。</string>
     <string name="iptv_calendar_label_network">%1$s（ネットワーク）</string>
-    <string name="iptv_calendar_ok_forget">OK：忘れる</string>
     <string name="iptv_sports_remind_when_starts">開始時</string>
     <string name="iptv_sports_remind_minutes_before">%1$d分前</string>
     <string name="iptv_sports_channel_check_off_hint">自動チェックしません。</string>
@@ -614,8 +611,6 @@
     <string name="iptv_multiview_all_panes">すべてのペイン</string>
     <string name="iptv_multiview_full_screen">全画面</string>
     <string name="iptv_multiview_exit">終了</string>
-    <string name="iptv_multiview_paused">一時停止中</string>
-    <string name="iptv_multiview_sound_pane">音声：P%1$d</string>
     <string name="iptv_multiview_playback_paused">再生が一時停止しました。ペインを選んで音声を再試行してください。</string>
     <string name="iptv_multiview_hint_back_all_panes">戻る：すべてのペイン</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">OK長押し：フルスクリーン</string>
@@ -813,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$sの順位</string>
     <string name="iptv_sports_league_table">%1$sの順位表</string>
     <string name="iptv_multiview_other_streams">その他のストリーム</string>
-    <string name="iptv_multiview_hint_search">OK：P%1$dで再生・戻る：検索を閉じる</string>
     <string name="iptv_multiview_hint_choose">OK：選択・戻る：試合</string>
-    <string name="iptv_multiview_hint_stream">OK：このストリームをP%1$dで再生・戻る：試合</string>
     <string name="iptv_multiview_hint_games">OK：P%1$dで再生・OK長押し：その他のオプション・戻る：閉じる</string>
-    <string name="iptv_multiview_hint_channels">OK：開くかP%1$dで再生・左：折りたたむ・戻る：閉じる</string>
     <string name="iptv_multiview_view_sports_hub">スポーツハブで見る</string>
     <string name="iptv_multiview_view_sports_hub_hint">試合のページを開きます。戻るとここに戻ります</string>
     <string name="iptv_multiview_no_streams_available">この試合の利用可能なストリームがありません。</string>
@@ -825,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">ライブの試合がありません</string>
     <string name="iptv_multiview_no_live_games_hint">スポーツの試合は、ライブ中または開始間際にここに表示されます。</string>
     <string name="iptv_multiview_no_channels">利用可能なチャンネルがありません。Live TVの設定でプレイリストを追加してください。</string>
-    <string name="iptv_multiview_pane_short">P%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1画面</string>
     <string name="iptv_multiview_layout_two_screens">2画面</string>
     <string name="iptv_multiview_layout_three_screens">3画面</string>
@@ -989,10 +980,6 @@
     <string name="iptv_player_err_http_other">プロバイダーがHTTP %1$dで応答しました</string>
     <string name="iptv_player_err_bad_stream">プロバイダーが現在このチャンネルを正しく送信していません</string>
     <string name="iptv_player_err_no_connection">現在プロバイダーに接続できません</string>
-    <string name="iptv_player_err_no_stream">プロバイダーは今このチャンネルのストリームを持っていません</string>
-    <string name="iptv_player_err_protected">このチャンネルは保護されていて解除できませんでした</string>
-    <string name="iptv_player_err_cant_play">このテレビではこのチャンネルの映像または音声を再生できませんでした</string>
-    <string name="iptv_player_err_not_playing">このチャンネルは現在放送していません</string>
     <string name="iptv_player_captions_none_found">このストリームには見つかりませんでした</string>
     <string name="iptv_player_captions_checking">確認中…</string>
     <string name="iptv_player_captions_none">なし</string>
@@ -1000,7 +987,6 @@
     <string name="iptv_player_audio_fallback">音声</string>
     <string name="iptv_player_track_number">トラック %1$d</string>
     <string name="iptv_multiview_press_ok">OKを押してください</string>
-    <string name="iptv_multiview_stream_unavailable">ストリームを利用できません</string>
     <string name="iptv_multiview_add_channel">チャンネルを追加</string>
     <string name="iptv_multiview_ok_replace_or_retry">OKでこのペインを置き換えるか再試行</string>
     <string name="iptv_crash_title_freeze_recovered">映画の起動フリーズから回復しました</string>
@@ -1040,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Live TVのオプション（録画、リマインド、チャンネル…）</string>
     <string name="iptv_calendar_series_premiere">シリーズ初回</string>
     <string name="iptv_calendar_season_premieres">シーズン%1$sが開始</string>
-    <string name="iptv_calendar_next_episode_finale">次のエピソード（最終回）</string>
-    <string name="iptv_calendar_next_episode">次のエピソード</string>
     <string name="iptv_rec_channel_description">Live TVの録画中に表示されます</string>
     <string name="iptv_rec_notification_recording">Live TVを録画中</string>
     <string name="iptv_rec_show_already_on">その番組はすでに放送済みです</string>
@@ -1137,7 +1121,6 @@
     <string name="iptv_rec_markers_copy_to_failed">コマーシャルマーカーをネットワークフォルダーへコピーできませんでした</string>
     <string name="iptv_rec_markers_copy_from_failed">コマーシャルマーカーをネットワークフォルダーからコピーできませんでした</string>
     <string name="iptv_calendar_today_failed">今日の番組を取得できませんでした。接続を確認してください。</string>
-    <string name="iptv_calendar_channel_gone">プレイリストにもうないチャンネル</string>
     <string name="iptv_calendar_using_channel_for">%2$sのために%1$sを使用しています（あなたが設定しました）</string>
     <string name="iptv_calendar_always_using_channel_for">%2$sには常に%1$sを使用中</string>
     <string name="iptv_calendar_channel_no_longer">そのチャンネルはもうプレイリストにありません</string>
@@ -1155,16 +1138,10 @@
     <string name="iptv_calendar_movie_aired">この映画はすでに放送されました</string>
     <string name="iptv_calendar_on_calendar">%1$sはカレンダーにあります（%2$s）</string>
     <string name="iptv_calendar_off_calendar">%1$sをカレンダーから外しました</string>
-    <string name="iptv_calendar_score_final">終了</string>
     <string name="iptv_calendar_score_final_with">最終・%1$s</string>
-    <string name="iptv_calendar_score_live">ライブ</string>
     <string name="iptv_calendar_score_live_with">ライブ・%1$s</string>
-    <string name="iptv_calendar_day_of">%2$d日間のうち%1$d日目</string>
     <string name="iptv_calendar_at_home_date">自宅で視聴 %1$s</string>
     <string name="iptv_calendar_not_out_yet">まだ自宅で視聴できません</string>
-    <string name="iptv_calendar_status_ended">終了</string>
-    <string name="iptv_calendar_status_waiting">新シーズンのニュースを待っています</string>
-    <string name="iptv_calendar_status_running">新しいエピソードはまだ発表されていません</string>
     <string name="iptv_calendar_status_in_development">開発中</string>
     <string name="iptv_multiview_stream_lost">このストリームへの接続が切れました。再試行するか、別のチャンネルを選んでください。</string>
     <string name="iptv_multiview_provider_refused">プロバイダーがこのストリームを拒否しました。アカウントを確認するか、別のチャンネルを試してください。</string>
@@ -1455,9 +1432,6 @@
     <string name="iptv_sports_age_min">%1$d分</string>
     <string name="iptv_sports_age_hours">%1$d時間</string>
     <string name="iptv_sports_age_days">%1$d日</string>
-    <string name="iptv_multiview_queue_full">マルチビューにはすでに%1$dチャンネルがあります。マルチビューを開いて変更してください。</string>
-    <string name="iptv_multiview_queue_already">すでにマルチビューにあります（%1$d／%2$d）。</string>
-    <string name="iptv_multiview_queue_added">マルチビューに追加しました（%1$d／%2$d）。番組表の一番上の行からマルチビューを開いてください。</string>
     <string name="iptv_multiview_couldnt_start">このテレビではこのストリームを開始できませんでした。別のチャンネルを試してください。</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">チャンネル</string>

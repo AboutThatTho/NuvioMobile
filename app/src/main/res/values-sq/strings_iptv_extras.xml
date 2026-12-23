@@ -121,10 +121,8 @@
     <string name="iptv_calendar_on_now">Tani në transmetim</string>
     <string name="iptv_calendar_watched_badge">✓ E PARË</string>
     <string name="iptv_calendar_out_at_home">Për t\'u parë në shtëpi</string>
-    <string name="iptv_calendar_minutes">%1$d min</string>
     <string name="iptv_calendar_episodes_count">%1$d episode</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d episode (i gjithë sezoni)</string>
-    <string name="iptv_calendar_vs">vs</string>
     <string name="iptv_calendar_live_badge">● DIREKT</string>
     <string name="iptv_calendar_this_week">Këtë javë</string>
     <string name="iptv_calendar_next_week">Javën tjetër</string>
@@ -420,9 +418,7 @@
     <string name="iptv_calendar_now">tani</string>
     <string name="iptv_calendar_today_at">sot %1$s</string>
     <string name="iptv_calendar_tomorrow_at">nesër %1$s</string>
-    <string name="iptv_calendar_badge_rec">● REGJ</string>
     <string name="iptv_calendar_badge_series_dot">● SERIAL</string>
-    <string name="iptv_calendar_badge_reminder">⏰ KUJTESË</string>
     <string name="iptv_calendar_picker_record_title">REGJISTRO · ZGJIDH KANALIN</string>
     <string name="iptv_calendar_picker_watch_title">SHIKO · ZGJIDH KANALIN</string>
     <string name="iptv_calendar_not_found_in_guide">nuk u gjet në udhëzuesin tuaj</string>
@@ -450,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s përdor sërish kanalet e gjetura në udhëzuesin tuaj</string>
     <string name="iptv_calendar_saved_channels_note">Kanalet që i thatë Kalendarit të përdorë, për një rrjet ose për një emision. OK harron njërin: Kalendari e zgjedh sërish vetë kanalin.</string>
     <string name="iptv_calendar_label_network">%1$s (rrjet)</string>
-    <string name="iptv_calendar_ok_forget">OK: harro</string>
     <string name="iptv_sports_remind_when_starts">Kur të fillojë</string>
     <string name="iptv_sports_remind_minutes_before">%1$d minuta para</string>
     <string name="iptv_sports_channel_check_off_hint">Kalo kontrollet automatike.</string>
@@ -616,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Të gjitha panelet</string>
     <string name="iptv_multiview_full_screen">Ekran i plotë</string>
     <string name="iptv_multiview_exit">Dil</string>
-    <string name="iptv_multiview_paused">Në pauzë</string>
-    <string name="iptv_multiview_sound_pane">Zëri: P%1$d</string>
     <string name="iptv_multiview_playback_paused">Luajtja u ndal. Zgjidhni një panel për të provuar sërish zërin.</string>
     <string name="iptv_multiview_hint_back_all_panes">Prapa: të gjitha panelet</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Mbani shtypur OK: ekran i plotë</string>
@@ -815,11 +808,8 @@
     <string name="iptv_sports_league_standings">Klasifikimi %1$s</string>
     <string name="iptv_sports_league_table">Tabela %1$s</string>
     <string name="iptv_multiview_other_streams">Transmetime të tjera</string>
-    <string name="iptv_multiview_hint_search">OK: luaj te P%1$d · Prapa: mbyll kërkimin</string>
     <string name="iptv_multiview_hint_choose">OK: zgjidh · Prapa: ndeshjet</string>
-    <string name="iptv_multiview_hint_stream">OK: luaj këtë transmetim te P%1$d · Prapa: ndeshjet</string>
     <string name="iptv_multiview_hint_games">OK: luaj te P%1$d · Mbani shtypur OK: më shumë opsione · Prapa: mbyll</string>
-    <string name="iptv_multiview_hint_channels">OK: hap ose luaj te P%1$d · Majtas: palos · Prapa: mbyll</string>
     <string name="iptv_multiview_view_sports_hub">Shiko në qendrën e Sporteve</string>
     <string name="iptv_multiview_view_sports_hub_hint">Hap faqen e ndeshjes; Prapa kthehet këtu</string>
     <string name="iptv_multiview_no_streams_available">Nuk ka transmetime të disponueshme për këtë ndeshje.</string>
@@ -827,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Nuk ka ndeshje direkte të disponueshme</string>
     <string name="iptv_multiview_no_live_games_hint">Ndeshjet tuaja të Sporteve shfaqen këtu kur janë direkte ose gati për të filluar.</string>
     <string name="iptv_multiview_no_channels">Nuk ka kanale të disponueshme. Shtoni një listë luajtjeje te cilësimet e Live TV.</string>
-    <string name="iptv_multiview_pane_short">P%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 ekran</string>
     <string name="iptv_multiview_layout_two_screens">2 ekrane</string>
     <string name="iptv_multiview_layout_three_screens">3 ekrane</string>
@@ -991,10 +980,6 @@
     <string name="iptv_player_err_http_other">Ofruesi u përgjigj HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">Ofruesi nuk po e dërgon këtë kanal siç duhet tani</string>
     <string name="iptv_player_err_no_connection">Ofruesi nuk arrihet tani</string>
-    <string name="iptv_player_err_no_stream">Ofruesi nuk e ka transmetimin e këtij kanali tani</string>
-    <string name="iptv_player_err_protected">Ky kanal është i mbrojtur dhe nuk u zhbllokua dot</string>
-    <string name="iptv_player_err_cant_play">Ky TV nuk e luajti dot pamjen ose zërin e këtij kanali</string>
-    <string name="iptv_player_err_not_playing">Ky kanal nuk po luhet tani</string>
     <string name="iptv_player_captions_none_found">Asgjë nuk u gjet në këtë transmetim</string>
     <string name="iptv_player_captions_checking">Po kontrollohet…</string>
     <string name="iptv_player_captions_none">Asnjë</string>
@@ -1002,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Audio</string>
     <string name="iptv_player_track_number">Pista %1$d</string>
     <string name="iptv_multiview_press_ok">Shtypni OK</string>
-    <string name="iptv_multiview_stream_unavailable">Transmetimi nuk është i disponueshëm</string>
     <string name="iptv_multiview_add_channel">Shto një kanal</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK për të zëvendësuar ose provuar sërish këtë panel</string>
     <string name="iptv_crash_title_freeze_recovered">Ngrirja e nisjes së filmit u rikuperua</string>
@@ -1042,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Opsionet e Live TV (regjistro, kujto, kanali…)</string>
     <string name="iptv_calendar_series_premiere">Premiera e serialit</string>
     <string name="iptv_calendar_season_premieres">Sezoni %1$s premierë</string>
-    <string name="iptv_calendar_next_episode_finale">Episodi tjetër (finalja)</string>
-    <string name="iptv_calendar_next_episode">Episodi tjetër</string>
     <string name="iptv_rec_channel_description">Shfaqet ndërsa Live TV po regjistron</string>
     <string name="iptv_rec_notification_recording">Po regjistron Live TV</string>
     <string name="iptv_rec_show_already_on">Ai emision ka qenë tashmë</string>
@@ -1140,7 +1122,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Shënuesit e reklamave nuk u kopjuan dot në dosjen e rrjetit</string>
     <string name="iptv_rec_markers_copy_from_failed">Shënuesit e reklamave nuk u kopjuan dot nga dosja e rrjetit</string>
     <string name="iptv_calendar_today_failed">Emisionet e sotme nuk u morën dot. Kontrolloni lidhjen.</string>
-    <string name="iptv_calendar_channel_gone">një kanal që nuk është më në listën tuaj të luajtjes</string>
     <string name="iptv_calendar_using_channel_for">Po përdoret %1$s për %2$s (e caktuat ju)</string>
     <string name="iptv_calendar_always_using_channel_for">Po përdoret gjithmonë %1$s për %2$s</string>
     <string name="iptv_calendar_channel_no_longer">Ai kanal nuk është më në listën tuaj të luajtjes</string>
@@ -1158,16 +1139,10 @@
     <string name="iptv_calendar_movie_aired">Ky film është transmetuar tashmë</string>
     <string name="iptv_calendar_on_calendar">%1$s është në Kalendarin tuaj (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s u hoq nga Kalendari juaj</string>
-    <string name="iptv_calendar_score_final">Përfundimtare</string>
     <string name="iptv_calendar_score_final_with">Përfundimtare · %1$s</string>
-    <string name="iptv_calendar_score_live">Direkt</string>
     <string name="iptv_calendar_score_live_with">Direkt · %1$s</string>
-    <string name="iptv_calendar_day_of">Dita %1$d nga %2$d</string>
     <string name="iptv_calendar_at_home_date">Në shtëpi %1$s</string>
     <string name="iptv_calendar_not_out_yet">Ende nuk ka dalë për t\'u parë në shtëpi</string>
-    <string name="iptv_calendar_status_ended">Përfunduar</string>
-    <string name="iptv_calendar_status_waiting">Në pritje të lajmeve për një sezon tjetër</string>
-    <string name="iptv_calendar_status_running">Ende nuk janë njoftuar episode të reja</string>
     <string name="iptv_calendar_status_in_development">Në zhvillim</string>
     <string name="iptv_multiview_stream_lost">Lidhja me këtë transmetim u humb. Provoni sërish ose zgjidhni një kanal tjetër.</string>
     <string name="iptv_multiview_provider_refused">Ofruesi e refuzoi këtë transmetim. Kontrolloni llogarinë ose provoni një kanal tjetër.</string>
@@ -1458,9 +1433,6 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d o</string>
     <string name="iptv_sports_age_days">%1$d ditë</string>
-    <string name="iptv_multiview_queue_full">Multiview ka tashmë %1$d kanale. Hapni Multiview për t\'i ndryshuar.</string>
-    <string name="iptv_multiview_queue_already">Është tashmë në Multiview (%1$d nga %2$d).</string>
-    <string name="iptv_multiview_queue_added">U shtua te Multiview (%1$d nga %2$d). Hapni Multiview nga rreshti i sipërm i udhëzuesit.</string>
     <string name="iptv_multiview_couldnt_start">Ky TV nuk e nisi dot këtë transmetim. Provoni një kanal tjetër.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanali</string>

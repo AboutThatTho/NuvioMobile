@@ -452,7 +452,7 @@ internal fun LiveTvSettingsContent(
                     SettingsActionRow(context.getString(R.string.iptv_settings_hidden_channels), context.getString(R.string.iptv_settings_channels_you_hid_select_one_to_show_it), "${user.hiddenChannels.size}", leadingIcon = Icons.Default.VisibilityOff, onClick = { dialog = LiveDialog.HiddenChannels })
                     SettingsActionRow(context.getString(R.string.iptv_settings_hidden_groups), context.getString(R.string.iptv_settings_groups_you_hid_select_one_to_show_it), "${user.hiddenGroups.size}", leadingIcon = Icons.Default.VisibilityOff, onClick = { dialog = LiveDialog.HiddenGroups })
                     SettingsActionRow(context.getString(R.string.iptv_settings_my_groups), context.getString(R.string.iptv_settings_groups_you_created_select_one_to_delete_it), "${user.customGroups.size}", onClick = { dialog = LiveDialog.CustomGroups })
-                    SettingsActionRow("List Channels", "Channels made from your Home rows, collection folders and library lists: they play one title after another, like live TV", "${com.nuvio.tv.livetv.lists.ListChannels.channels.value.size}", onClick = { dialog = LiveDialog.ListChannels })
+                    SettingsActionRow(stringResource(R.string.live_tv_list_channels_title), stringResource(R.string.live_tv_list_channels_desc), "${com.nuvio.tv.livetv.lists.ListChannels.channels.value.size}", onClick = { dialog = LiveDialog.ListChannels })
                     SubHeading(context.getString(R.string.iptv_settings_clear_reset))
                     SettingsActionRow(context.getString(R.string.iptv_settings_clear_favorites), context.getString(R.string.iptv_settings_removes_every_channel_from_favorites), "${user.favorites.size}", onClick = {
                         confirm(context.getString(R.string.iptv_settings_clear_favorites_2), context.getString(R.string.iptv_settings_every_channel_is_taken_out_of_favorites), context.getString(R.string.action_clear)) { viewModel.clearFavorites() }
@@ -2458,20 +2458,8 @@ internal fun LiveTvSettingsContent(
             onOptionSelected = { v -> viewModel.setEpgShift(d.source.id, v); close() },
             onDismiss = close
         )
-        LiveDialog.RecordPre -> SettingsSingleChoiceDialog(
-            title = context.getString(R.string.iptv_settings_start_recording_early_2),
-            options = listOf(0, 1, 2, 5, 10, 15).map { SettingsPickerOption(it, padLabel(context, it)) },
-            selectedValue = s.recordPreMinutes,
-            onOptionSelected = { v -> update { it.copy(recordPreMinutes = v) }; close() },
-            onDismiss = close
-        )
-        LiveDialog.RecordPost -> SettingsSingleChoiceDialog(
-            title = context.getString(R.string.iptv_settings_keep_recording_after_2),
-            options = listOf(0, 2, 5, 10, 15, 30).map { SettingsPickerOption(it, padLabel(context, it)) },
-            selectedValue = s.recordPostMinutes,
-            onOptionSelected = { v -> update { it.copy(recordPostMinutes = v) }; close() },
-            onDismiss = close
-        )
+        LiveDialog.RecordPre -> RecordEarlyPicker(s, ::update, close)
+        LiveDialog.RecordPost -> RecordLatePicker(s, ::update, close)
         LiveDialog.FrameRate -> SettingsSingleChoiceDialog(
             title = context.getString(R.string.iptv_settings_match_frame_rate),
             options = frameRateModes(context).map { (v, t, d) -> SettingsPickerOption(v, t, description = d) },

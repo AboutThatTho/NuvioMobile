@@ -66,7 +66,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
@@ -92,6 +92,7 @@ import com.nuvio.tv.ui.util.toAbsoluteAlignment
 import kotlinx.coroutines.launch
 import java.util.Locale
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.util.spokenHeading
 
 private data class EpisodeOverlayAction(
     val label: String,
@@ -512,7 +513,7 @@ internal fun EpisodeOptionsOverlay(
 
                     Text(
                         text = title,
-                        modifier = Modifier.align(title.contentTextDirection().toAbsoluteAlignment()),
+                        modifier = Modifier.spokenHeading().align(title.contentTextDirection().toAbsoluteAlignment()),
                         style = (if (isNoneStyle) MaterialTheme.typography.displayLarge else titleStyle)
                             .copy(textDirection = title.contentTextDirection()),
                         color = Color.White,

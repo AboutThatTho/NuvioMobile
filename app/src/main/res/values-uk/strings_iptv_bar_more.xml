@@ -32,4 +32,6 @@
     <string name="iptv_bar_catchup">Архів</string>
     <string name="iptv_bar_mv_exit">Вийти</string>
     <string name="iptv_bar_tied">нічия</string>
+    <string name="iptv_bar_mv_live_tv">"LIVE TV"</string>
+    <string name="iptv_bar_tag_catchup">"АРХІВ"</string>
 </resources>

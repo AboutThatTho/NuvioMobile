@@ -12,7 +12,7 @@
     <string name="servers_username">Nome utente</string>
     <string name="servers_password">Password</string>
     <string name="servers_connect">Connetti</string>
-    <string name="servers_connecting">Connessione in corso…</string>
+    <string name="servers_connecting">Connessione…</string>
     <string name="servers_libraries">LIBRERIE</string>
     <string name="servers_libraries_description">Le librerie selezionate appaiono nelle righe della Home, nella ricerca e nei risultati dei flussi.</string>
     <string name="servers_no_libraries">Questo utente non ha accesso a librerie di film o serie.</string>

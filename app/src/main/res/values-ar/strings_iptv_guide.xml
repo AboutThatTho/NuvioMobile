@@ -37,7 +37,7 @@
     <string name="iptv_guide_new_group">مجموعة جديدة</string>
     <string name="iptv_guide_group_name">اسم المجموعة</string>
     <string name="iptv_guide_rename_group">إعادة تسمية المجموعة</string>
-    <string name="iptv_guide_live_tv">\"Live TV\"</string>
+    <string name="iptv_guide_live_tv">"Live TV"</string>
     <string name="iptv_guide_no_information">لا توجد معلومات</string>
     <string name="iptv_guide_search">بحث</string>
     <string name="iptv_guide_assign_epg">تعيين EPG</string>
@@ -130,6 +130,8 @@
     <string name="iptv_guide_notice_recent_cleared">تم مسح ما شُاهد مؤخرًا</string>
     <string name="iptv_guide_notice_no_channels_in">لا توجد قنوات في %1$s</string>
     <string name="iptv_guide_shows_matching">عروض تطابق «%1$s»</string>
+    <string name="iptv_guide_where_change_logo_looks_turn_off_the_ones">"الأماكن التي يبحث فيها تغيير الشعار. أوقف ما لا تريده في القائمة."</string>
+    <string name="iptv_guide_no_program_guide">لا يتوفر دليل برامج</string>
     <string name="iptv_guide_add_to_group_title">إضافة \"%1$s\" إلى…</string>
     <string name="iptv_guide_added_to_favorites">تمت إضافة %1$d إلى المفضلة</string>
     <string name="iptv_guide_all_guides">كل الأدلة</string>
@@ -324,6 +326,5 @@
     <string name="iptv_guide_read_more_down">▼  أسفل لقراءة المزيد</string>
     <string name="iptv_guide_read_back_up">▲  أعلى للعودة</string>
     <string name="iptv_guide_read_up_down">▲ ▼  أعلى / أسفل للقراءة</string>
-    <string name="iptv_guide_no_program_guide">لا يوجد دليل برامج متاح</string>
     <string name="iptv_guide_recording_still_starting">لا يزال هذا التسجيل يبدأ — حاول مرة أخرى بعد بضع ثوانٍ</string>
 </resources>

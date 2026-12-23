@@ -51,7 +51,8 @@ data class YtVideoInfo(
     /** Each chapter's picture, by its start in ms. */
     val chapterThumbnails: Map<Long, String> = emptyMap(),
     /** A live broadcast. */
-    val isLive: Boolean = false
+    val isLive: Boolean = false,
+    val description: String? = null
 )
 
 data class YtPlaylistRow(val id: String, val title: String, val contains: Boolean)
@@ -209,7 +210,8 @@ class YouTubePlayerViewModel @Inject constructor(
             liveChatKey = m.liveChatKey?.takeIf { it.isNotBlank() },
             chapters = m.chapters.orEmpty().mapNotNull { c -> c.title?.takeIf { it.isNotBlank() }?.let { it to c.startTimeMs } },
             chapterThumbnails = m.chapters.orEmpty().mapNotNull { c -> c.cardImageUrl?.takeIf { it.isNotBlank() }?.let { c.startTimeMs to it } }.toMap(),
-            isLive = m.isLive
+            isLive = m.isLive,
+            description = m.description?.trim()?.takeIf { it.isNotEmpty() }
         )
     }
 

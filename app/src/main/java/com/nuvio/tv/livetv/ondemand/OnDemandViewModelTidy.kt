@@ -95,7 +95,7 @@ fun OnDemandViewModel.tidyFolderTitle(uid: String): String? = homeGroups.firstOr
 fun OnDemandViewModel.savedSort(uid: String): String? = homeSorts[uid]
 /** Folders that were read and have nothing in them (their See all says so instead of loading). */
 internal fun OnDemandViewModel.emptyFolders(): Set<String> = homeGroups.asSequence().map { it.first }
-    .filter { TidyIds.isFolder(it) && it.uid !in homeRefreshNeeded && homeItems[it.uid].isNullOrEmpty() }
+    .filter { TidyIds.isFolder(it) && (it.uid !in homeRefreshNeeded || (homeReadFailures[it.uid] ?: 0) >= 2) && homeItems[it.uid].isNullOrEmpty() }
     .map { it.uid }.toSet()
 /** Tidy View on or off (saved for this profile); the page is rebuilt. */
 fun OnDemandViewModel.setTidy(on: Boolean) {

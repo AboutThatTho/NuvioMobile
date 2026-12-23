@@ -31,4 +31,7 @@
     <string name="iptv_bar_mv_full_screen">Tela cheia</string>
     <string name="iptv_bar_mv_exit">Sair</string>
     <string name="iptv_bar_tied">empatados</string>
+    <string name="iptv_bar_mv_live_tv">"TV AO VIVO"</string>
+    <string name="iptv_bar_tag_catchup">"REPOSIÇÃO"</string>
+    <string name="iptv_bar_catchup">"Reposição"</string>
 </resources>

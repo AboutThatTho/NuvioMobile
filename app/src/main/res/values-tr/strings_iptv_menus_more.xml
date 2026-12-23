@@ -10,4 +10,9 @@
     <string name="iptv_mx_watching">İzleniyor</string>
     <string name="iptv_mx_channels">"Kanallar"</string>
     <string name="iptv_mx_a11y_playing">Oynatılıyor</string>
+    <string name="iptv_mx_tag_upcoming">"YAKINDA"</string>
+    <plurals name="iptv_mx_more_match">
+        <item quantity="one">"%d kanal daha eşleşiyor"</item>
+        <item quantity="other">"%d kanal daha eşleşiyor"</item>
+    </plurals>
 </resources>

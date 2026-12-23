@@ -74,6 +74,7 @@ import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 
@@ -324,6 +325,7 @@ fun FolderEditorContent(
                         text = stringResource(R.string.collections_editor_edit_folder),
                         style = MaterialTheme.typography.headlineMedium.copy(textDirection = TextDirection.Content),
                         color = NuvioTheme.colors.TextPrimary,
+                        modifier = Modifier.spokenHeading(),
                     )
                     val cancelButtonFocusRequester = remember(folder.id) { FocusRequester() }
                     val saveButtonFocusRequester = remember(folder.id) { FocusRequester() }

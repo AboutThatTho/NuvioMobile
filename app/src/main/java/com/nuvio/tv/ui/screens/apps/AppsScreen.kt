@@ -155,7 +155,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                     InstalledAppCard(
                         app = app,
                         loadImage = viewModel::image,
-                        onClick = { viewModel.launch(app) },
+                        onClick = { if (!move.placeAt(app.packageName, apps.map { it.packageName })) viewModel.launch(app) },
                         onLongClick = { actionsFor = app },
                         moving = move.carrying == app.packageName,
                         modifier = Modifier.focusRequester(requesterFor(app.packageName)),
@@ -178,7 +178,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             onOpen = { viewModel.launch(app) },
             onMove = {
                 move.pickUp(app.packageName)
-                Toast.makeText(context, R.string.app_move_hint, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), Toast.LENGTH_SHORT).show()
             },
             onAppInfo = { viewModel.openAppInfo(app) },
             onRename = { viewModel.rename(app, it) },

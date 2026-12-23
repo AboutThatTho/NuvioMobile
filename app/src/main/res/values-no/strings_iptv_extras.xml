@@ -121,7 +121,6 @@
     <string name="iptv_calendar_on_now">På nå</string>
     <string name="iptv_calendar_watched_badge">✓ SETT</string>
     <string name="iptv_calendar_out_at_home">Ute for å se hjemme</string>
-    <string name="iptv_calendar_minutes">%1$d min</string>
     <string name="iptv_calendar_episodes_count">%1$d episoder</string>
     <string name="iptv_calendar_episodes_whole_season">%1$d episoder (hele sesongen)</string>
     <string name="iptv_calendar_live_badge">● DIREKTE</string>
@@ -419,9 +418,7 @@
     <string name="iptv_calendar_now">nå</string>
     <string name="iptv_calendar_today_at">i dag %1$s</string>
     <string name="iptv_calendar_tomorrow_at">i morgen %1$s</string>
-    <string name="iptv_calendar_badge_rec">● OPPTAK</string>
     <string name="iptv_calendar_badge_series_dot">● SERIE</string>
-    <string name="iptv_calendar_badge_reminder">⏰ PÅMINNELSE</string>
     <string name="iptv_calendar_picker_record_title">TA OPP · VELG KANALEN</string>
     <string name="iptv_calendar_picker_watch_title">SE · VELG KANALEN</string>
     <string name="iptv_calendar_not_found_in_guide">ikke funnet i guiden din</string>
@@ -449,7 +446,6 @@
     <string name="iptv_calendar_uses_guide_channels_again">%1$s bruker kanalene som finnes i guiden din igjen</string>
     <string name="iptv_calendar_saved_channels_note">Kanaler du ba kalenderen om å bruke, for et nettverk eller for ett program. OK glemmer en: kalenderen velger kanalen selv igjen.</string>
     <string name="iptv_calendar_label_network">%1$s (nettverk)</string>
-    <string name="iptv_calendar_ok_forget">OK: glem</string>
     <string name="iptv_sports_remind_when_starts">Når det starter</string>
     <string name="iptv_sports_remind_minutes_before">%1$d minutter før</string>
     <string name="iptv_sports_channel_check_off_hint">Ingen automatisk sjekk.</string>
@@ -615,8 +611,6 @@
     <string name="iptv_multiview_all_panes">Alle ruter</string>
     <string name="iptv_multiview_full_screen">Fullskjerm</string>
     <string name="iptv_multiview_exit">Avslutt</string>
-    <string name="iptv_multiview_paused">Pauset</string>
-    <string name="iptv_multiview_sound_pane">Lyd: R%1$d</string>
     <string name="iptv_multiview_playback_paused">Avspilling pauset. Velg en rute for å prøve lyden igjen.</string>
     <string name="iptv_multiview_hint_back_all_panes">Tilbake: alle ruter</string>
     <string name="iptv_multiview_hint_hold_ok_full_screen">Hold inne OK: fullskjerm</string>
@@ -814,11 +808,8 @@
     <string name="iptv_sports_league_standings">%1$s-tabell</string>
     <string name="iptv_sports_league_table">%1$s-tabell</string>
     <string name="iptv_multiview_other_streams">Andre strømmer</string>
-    <string name="iptv_multiview_hint_search">OK: spill i R%1$d · Tilbake: lukk søk</string>
     <string name="iptv_multiview_hint_choose">OK: velg · Tilbake: kamper</string>
-    <string name="iptv_multiview_hint_stream">OK: spill denne strømmen i R%1$d · Tilbake: kamper</string>
     <string name="iptv_multiview_hint_games">OK: spill i R%1$d · Hold inne OK: flere alternativer · Tilbake: lukk</string>
-    <string name="iptv_multiview_hint_channels">OK: åpne eller spill i R%1$d · Venstre: brett sammen · Tilbake: lukk</string>
     <string name="iptv_multiview_view_sports_hub">Vis i Sports-huben</string>
     <string name="iptv_multiview_view_sports_hub_hint">Åpner kampens side; Tilbake går hit igjen</string>
     <string name="iptv_multiview_no_streams_available">Ingen strømmer tilgjengelig for denne kampen.</string>
@@ -826,7 +817,6 @@
     <string name="iptv_multiview_no_live_games">Ingen direktesendte kamper tilgjengelig</string>
     <string name="iptv_multiview_no_live_games_hint">Sports-kampene dine vises her når de er direkte eller snart starter.</string>
     <string name="iptv_multiview_no_channels">Ingen tilgjengelige kanaler. Legg til en spilleliste i Live TV-innstillingene.</string>
-    <string name="iptv_multiview_pane_short">R%1$d</string>
     <string name="iptv_multiview_layout_one_screen">1 skjerm</string>
     <string name="iptv_multiview_layout_two_screens">2 skjermer</string>
     <string name="iptv_multiview_layout_three_screens">3 skjermer</string>
@@ -990,10 +980,6 @@
     <string name="iptv_player_err_http_other">Leverandøren svarte HTTP %1$d</string>
     <string name="iptv_player_err_bad_stream">Leverandøren sender ikke denne kanalen riktig akkurat nå</string>
     <string name="iptv_player_err_no_connection">Får ikke kontakt med leverandøren akkurat nå</string>
-    <string name="iptv_player_err_no_stream">Leverandøren har ikke denne kanalens strøm akkurat nå</string>
-    <string name="iptv_player_err_protected">Denne kanalen er beskyttet og kunne ikke låses opp</string>
-    <string name="iptv_player_err_cant_play">Denne TV-en kunne ikke spille denne kanalens bilde eller lyd</string>
-    <string name="iptv_player_err_not_playing">Denne kanalen sender ikke akkurat nå</string>
     <string name="iptv_player_captions_none_found">Ingen funnet i denne strømmen</string>
     <string name="iptv_player_captions_checking">Sjekker…</string>
     <string name="iptv_player_captions_none">Ingen</string>
@@ -1001,7 +987,6 @@
     <string name="iptv_player_audio_fallback">Lyd</string>
     <string name="iptv_player_track_number">Spor %1$d</string>
     <string name="iptv_multiview_press_ok">Trykk OK</string>
-    <string name="iptv_multiview_stream_unavailable">Strømmen er utilgjengelig</string>
     <string name="iptv_multiview_add_channel">Legg til en kanal</string>
     <string name="iptv_multiview_ok_replace_or_retry">OK for å erstatte eller prøve denne ruten igjen</string>
     <string name="iptv_crash_title_freeze_recovered">Frys ved filmoppstart gjenopprettet</string>
@@ -1041,8 +1026,6 @@
     <string name="iptv_calendar_live_tv_options_menu">Live TV-alternativer (ta opp, minn på, kanal …)</string>
     <string name="iptv_calendar_series_premiere">Seriepremiere</string>
     <string name="iptv_calendar_season_premieres">Sesong %1$s har premiere</string>
-    <string name="iptv_calendar_next_episode_finale">Neste episode (finale)</string>
-    <string name="iptv_calendar_next_episode">Neste episode</string>
     <string name="iptv_rec_channel_description">Vises mens Live TV tar opp</string>
     <string name="iptv_rec_notification_recording">Tar opp Live TV</string>
     <string name="iptv_rec_show_already_on">Det programmet har allerede vært på</string>
@@ -1139,7 +1122,6 @@
     <string name="iptv_rec_markers_copy_to_failed">Reklameskiltene kunne ikke kopieres til nettverksmappen</string>
     <string name="iptv_rec_markers_copy_from_failed">Reklameskiltene kunne ikke kopieres fra nettverksmappen</string>
     <string name="iptv_calendar_today_failed">Kunne ikke hente dagens programmer. Sjekk tilkoblingen.</string>
-    <string name="iptv_calendar_channel_gone">en kanal som ikke lenger er i spillelisten din</string>
     <string name="iptv_calendar_using_channel_for">Bruker %1$s for %2$s (du valgte det)</string>
     <string name="iptv_calendar_always_using_channel_for">Bruker alltid %1$s for %2$s</string>
     <string name="iptv_calendar_channel_no_longer">Den kanalen er ikke lenger i spillelisten din</string>
@@ -1157,16 +1139,10 @@
     <string name="iptv_calendar_movie_aired">Denne filmen har allerede vært sendt</string>
     <string name="iptv_calendar_on_calendar">%1$s er på kalenderen din (%2$s)</string>
     <string name="iptv_calendar_off_calendar">%1$s tatt av kalenderen din</string>
-    <string name="iptv_calendar_score_final">Ferdig</string>
     <string name="iptv_calendar_score_final_with">Ferdig · %1$s</string>
-    <string name="iptv_calendar_score_live">Direkte</string>
     <string name="iptv_calendar_score_live_with">Direkte · %1$s</string>
-    <string name="iptv_calendar_day_of">Dag %1$d av %2$d</string>
     <string name="iptv_calendar_at_home_date">Hjemme %1$s</string>
     <string name="iptv_calendar_not_out_yet">Ikke ute for å se hjemme ennå</string>
-    <string name="iptv_calendar_status_ended">Avsluttet</string>
-    <string name="iptv_calendar_status_waiting">Venter på nyheter om en ny sesong</string>
-    <string name="iptv_calendar_status_running">Ingen nye episoder kunngjort ennå</string>
     <string name="iptv_calendar_status_in_development">Under utvikling</string>
     <string name="iptv_multiview_stream_lost">Mistet tilkoblingen til denne strømmen. Prøv igjen eller velg en annen kanal.</string>
     <string name="iptv_multiview_provider_refused">Leverandøren avviste denne strømmen. Sjekk kontoen eller prøv en annen kanal.</string>
@@ -1457,9 +1433,6 @@
     <string name="iptv_sports_age_min">%1$d min</string>
     <string name="iptv_sports_age_hours">%1$d t</string>
     <string name="iptv_sports_age_days">%1$d dager</string>
-    <string name="iptv_multiview_queue_full">Multivisning har allerede %1$d kanaler. Åpne Multivisning for å endre dem.</string>
-    <string name="iptv_multiview_queue_already">Allerede i Multivisning (%1$d av %2$d).</string>
-    <string name="iptv_multiview_queue_added">Lagt til i Multivisning (%1$d av %2$d). Åpne Multivisning fra guidens øverste rad.</string>
     <string name="iptv_multiview_couldnt_start">Denne TV-en kunne ikke starte denne strømmen. Prøv en annen kanal.</string>
     <string name="iptv_od_streams_group">📡 On Demand</string>
     <string name="iptv_channel_fallback">Kanal</string>

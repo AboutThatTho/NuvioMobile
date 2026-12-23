@@ -23,7 +23,6 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
@@ -59,15 +58,15 @@ internal fun MusicDiscoverScreen(
                         text = stringResource(R.string.music_discover_title),
                         color = MusicPalette.text,
                         fontFamily = MusicDisplay,
-                        fontSize = 30.sp,
-                        lineHeight = 33.sp,
+                        fontSize = MusicType.Big,
+                        lineHeight = MusicType.HeadingLine,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(Modifier.height(4.dp))
                     Text(
                         text = stringResource(R.string.music_discover_subtitle),
                         color = MusicPalette.textSecondary,
-                        fontSize = 10.5.sp
+                        fontSize = MusicType.Tiny
                     )
                 }
             }

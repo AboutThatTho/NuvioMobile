@@ -40,6 +40,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -50,6 +51,7 @@ import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * The bottom of a game's page: form, earlier meetings, match info and the table before it
@@ -173,7 +175,7 @@ internal fun RowScope.ExtrasBox(panel: ExtrasPanel, weight: Float = 1f) {
                     if (click == null) Modifier
                     else Modifier
                         .onFocusChanged { focused = it.isFocused }
-                        .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = click)
+                        .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = click)
                 )
                 .padding(horizontal = 12.dp, vertical = 10.dp)
         ) { panel.content() }
@@ -191,7 +193,7 @@ internal fun ExtrasRow(panels: List<ExtrasPanel>, modifier: Modifier) {
 
 @Composable
 private fun PanelTitle(text: String) {
-    LiveText(text, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black)
+    LiveText(text, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.spokenHeading())
     Spacer(Modifier.height(5.dp))
 }
 
@@ -281,7 +283,7 @@ private fun ChanceBar(ev: SportsEvent, x: GameExtras, awayColor: Color, homeColo
 private fun TablePanel(x: GameExtras, opens: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         LiveText((x.tableTitle ?: sportsText(R.string.sportsui_table_caps)).uppercase(Locale.ROOT), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.weight(1f))
-        if (opens) LiveText(sportsText(R.string.sportsui_ok_full_table), color = NuvioTheme.colors.Secondary, size = SportsType.Tiny, weight = FontWeight.Black)
+        if (opens) LiveText(sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_ok_full_table, R.string.msp_full_table)), color = NuvioTheme.colors.Secondary, size = SportsType.Tiny, weight = FontWeight.Black)
     }
     Spacer(Modifier.height(5.dp))
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
