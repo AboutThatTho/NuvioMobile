@@ -382,7 +382,7 @@
     <string name="appearance_launcher_artwork">Grafika pokretača</string>
     <string name="appearance_launcher_artwork_subtitle">Izaberite kako se Nuvio prikazuje na početnom ekranu vašeg TV-a</string>
     <string name="ambient_mode_title">Ambijentalni režim</string>
-    <string name="ambient_mode_subtitle">Prikazuj slike iz svojih kataloga dok TV miruje</string>
+    <string name="ambient_mode_subtitle">Prikazuj slike iz tvojih kataloga ili tvoje fotografije dok TV miruje</string>
     <string name="ambient_mode_enabled_subtitle">Ispuni ekran pozadinskim slikama nakon perioda bez korišćenja daljinskog</string>
     <string name="ambient_mode_timeout">Pokreni nakon</string>
     <string name="ambient_mode_timeout_subtitle">Koliko čekati pre nego što se ambijentalni režim pokrene</string>
@@ -3441,4 +3441,5 @@
     <string name="profile_pin_unlock_action">Otključaj</string>
     <string name="subtitle_on">Uključeno</string>
     <string name="livetv_guide_filter_unknown_help">Uključi „Uključi nepoznate jezike” u filtrima kanala za prikaz prenosa bez oznake jezika.</string>
+    <string name="settings_integrations_subtitle">Tvoji nalozi za praćenje i usluge sa kojima Nuvio radi</string>
 </resources>

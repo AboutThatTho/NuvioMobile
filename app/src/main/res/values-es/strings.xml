@@ -372,7 +372,7 @@
     <string name="appearance_launcher_artwork">Aspecto en la pantalla de inicio</string>
     <string name="appearance_launcher_artwork_subtitle">Elige cómo aparece Nuvio en la pantalla de inicio de tu TV</string>
     <string name="ambient_mode_title">Modo ambiente</string>
-    <string name="ambient_mode_subtitle">Muestra imágenes de tus catálogos mientras el televisor está inactivo</string>
+    <string name="ambient_mode_subtitle">Muestra imágenes de tus catálogos o tus propias fotos mientras el televisor está inactivo</string>
     <string name="ambient_mode_enabled_subtitle">Llena la pantalla con fondos tras un período sin usar el mando a distancia</string>
     <string name="ambient_mode_timeout">Iniciar después de</string>
     <string name="ambient_mode_timeout_subtitle">Cuánto tiempo esperar antes de que se inicie el modo ambiente</string>
@@ -3322,4 +3322,5 @@
     <string name="profile_pin_unlock_action">Desbloquear</string>
     <string name="subtitle_on">Activado</string>
     <string name="livetv_guide_filter_unknown_help">Activa «Incluir idiomas desconocidos» en los filtros de canales para ver las señales sin idioma indicado.</string>
+    <string name="settings_integrations_subtitle">Tus cuentas de seguimiento y los servicios con los que funciona Nuvio</string>
 </resources>

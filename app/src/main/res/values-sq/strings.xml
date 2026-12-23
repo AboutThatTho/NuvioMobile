@@ -2653,7 +2653,7 @@
     <string name="appearance_launcher_artwork">"Figura e nisësit"</string>
     <string name="appearance_launcher_artwork_subtitle">"Zgjidh si shfaqet Nuvio në ekranin kryesor të televizorit"</string>
     <string name="ambient_mode_title">"Mënyra Ambient"</string>
-    <string name="ambient_mode_subtitle">"Shfaq figura nga katalogët kur televizori rri pa punë"</string>
+    <string name="ambient_mode_subtitle">Shfaq figura nga katalogët ose fotot e tua kur televizori rri pa punë</string>
     <string name="ambient_mode_enabled_subtitle">"Mbush ekranin me sfonde pas njëfarë kohe pa prekur telekomandën"</string>
     <string name="ambient_mode_timeout">"Nis pas"</string>
     <string name="ambient_mode_timeout_subtitle">"Sa të pritet para se të nisë mënyra Ambient"</string>
@@ -3303,4 +3303,5 @@
     <string name="profile_pin_unlock_action">Shkyç</string>
     <string name="subtitle_on">Aktiv</string>
     <string name="livetv_guide_filter_unknown_help">Aktivizo “Përfshi gjuhët e panjohura” te filtrat e kanaleve për të parë transmetimet pa etiketë gjuhe.</string>
+    <string name="settings_integrations_subtitle">Llogaritë e tua të ndjekjes dhe shërbimet me të cilat punon Nuvio</string>
 </resources>

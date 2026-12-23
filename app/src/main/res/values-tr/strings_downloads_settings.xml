@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">İndirilenler</string>
     <string name="dls_subtitle">Her indirmenin nereye ve hangi kalitede kaydedildiği</string>
-    <string name="dls_where">Kaydedildiği yer</string>
+    <string name="dls_where">İndirmelerin kaydedildiği yer</string>
     <string name="dls_movies">Filmler ve diziler</string>
     <string name="dls_movies_hint">İsteğe bağlı, eklentiler ve debrid</string>
     <string name="dls_videos">NuTube videoları</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Pobrane</string>
     <string name="dls_subtitle">Gdzie zapisywane jest każde pobieranie i w jakiej jakości</string>
-    <string name="dls_where">Miejsce zapisu</string>
+    <string name="dls_where">Gdzie zapisywać pobrane</string>
     <string name="dls_movies">Filmy i seriale</string>
     <string name="dls_movies_hint">Na żądanie, dodatki i debrid</string>
     <string name="dls_videos">Filmy NuTube</string>

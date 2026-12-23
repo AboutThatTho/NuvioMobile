@@ -14,7 +14,7 @@
     <string name="button_mapper_page_apps">"Pagina App"</string>
     <string name="button_mapper_open_page_subtitle">"Apri la pagina %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Apri le impostazioni rapide"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Apri le impostazioni rapide in cima alla Home"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Apre le impostazioni rapide sopra qualsiasi cosa sia sullo schermo</string>
     <string name="button_mapper_open_google_home">"Apri Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Apri il pannello Google Home delle impostazioni rapide (solo Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Vai a ciò che è in riproduzione"</string>

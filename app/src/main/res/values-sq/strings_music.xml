@@ -320,7 +320,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, importim listash dhe serveri yt."</string>
     <string name="music_settings_detail_radio">"Nis një miks radio kur mbaron radha."</string>
     <string name="music_settings_detail_skip_silence">"Kapërcen pjesët e gjata të heshtura brenda këngës."</string>
-    <string name="music_settings_pauses_in">"Ndalon pas %1$s."</string>
     <string name="music_account_scan_or_go">"Skano kodin me telefon, ose hap %1$s dhe fut:"</string>
     <string name="music_settings_unsupported">"Nuk mbështetet në këtë pajisje; zgjedhja mbahet mend."</string>
     <string name="music_account_waiting_approve">"Po pritet miratimi yt."</string>
@@ -334,7 +333,6 @@
     <string name="music_settings_detail_keep_playing">"Muzika vazhdon ndërsa shfleton filma, Live TV dhe bibliotekat. Ndalon kur nis një video."</string>
     <string name="music_settings_downloads_mobile">"Shkarkimet mund të përdorin të dhënat celulare."</string>
     <string name="music_settings_detail_lyrics_speed">"Teksti dhe ecuria ndjekin shpejtësinë."</string>
-    <string name="music_settings_pauses_after">"E ndalon luajtjen pas kohës së zgjedhur."</string>
     <string name="music_webdav_subtitle">"Transmeto muzikë nga serveri yt."</string>
     <string name="music_server">"Serveri"</string>
     <string name="music_waiting_for_phone">"Po pritet telefoni yt."</string>

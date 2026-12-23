@@ -321,7 +321,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, uvoz popisa i vlastiti poslužitelj."</string>
     <string name="music_settings_detail_radio">"Pokreće radijski miks kad red čekanja završi."</string>
     <string name="music_settings_detail_skip_silence">"Preskače duge tihe dijelove unutar pjesme."</string>
-    <string name="music_settings_pauses_in">"Pauzira se za %1$s."</string>
     <string name="music_account_scan_or_go">"Skeniraj kod mobitelom ili otvori %1$s i upiši:"</string>
     <string name="music_settings_unsupported">"Nije podržano na ovom uređaju; odabir se pamti."</string>
     <string name="music_account_waiting_approve">"Čeka se tvoje odobrenje."</string>
@@ -335,7 +334,6 @@
     <string name="music_settings_detail_keep_playing">"Glazba svira dok pregledavaš filmove, Live TV i biblioteke. Pauzira se kad krene videozapis."</string>
     <string name="music_settings_downloads_mobile">"Preuzimanja mogu koristiti mobilne podatke."</string>
     <string name="music_settings_detail_lyrics_speed">"Tekst i napredak prate brzinu."</string>
-    <string name="music_settings_pauses_after">"Pauzira reprodukciju nakon odabranog vremena."</string>
     <string name="music_webdav_subtitle">"Streamaj glazbu s vlastitog poslužitelja."</string>
     <string name="music_waiting_for_phone">"Čeka se tvoj mobitel."</string>
     <string name="music_play_folder">"Pusti mapu"</string>

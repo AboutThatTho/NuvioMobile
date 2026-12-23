@@ -14,7 +14,7 @@
     <string name="button_mapper_page_apps">"Halaman Aplikasi"</string>
     <string name="button_mapper_open_page_subtitle">"Buka halaman %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Buka Setelan Cepat"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Buka Setelan Cepat di bagian atas Beranda"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Buka Setelan Cepat di atas apa pun yang ada di layar</string>
     <string name="button_mapper_open_google_home">"Buka Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Buka panel Google Home di Setelan Cepat (hanya Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Lompat ke Sedang Diputar"</string>

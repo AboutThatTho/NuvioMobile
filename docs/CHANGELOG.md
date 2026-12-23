@@ -49,7 +49,7 @@ Everything since 1.2.6-beta.1.
 - New rows for Home: any playlist, Your Music (what you pinned in Music), and your favorite, recent, popular and collected radio stations.
 - Music and radio tiles are the same size as app tiles, with sharper covers and the artist's picture faded in on the right, away from the text.
 - Hold OK on a song, album or station on Home for its options, without opening Music.
-- Hold OK on an app to pin it to the gear panel.
+- Hold OK on an app to pin it to Quick Settings.
 - Reorder Home Catalogs now also has the Live TV row, row names and Collections, so everything about Home rows is on one page.
 - Music and radio rows no longer say "Movie" behind their name.
 - Titles above the rows are no longer drawn twice on top of each other, and no title shows over the Apps row.
@@ -138,13 +138,13 @@ Everything since 1.2.6-beta.1.
 - Cameras: find them on your network, through Home Assistant or by link, and watch full screen or in picture-in-picture.
 - Hold OK on a tile to move or hide it.
 - Send a VPN file to the TV from your phone.
-- Gear Panel: Hold the Home button to open the gear panel anywhere, also during a movie or over apps like Netflix. Change it or turn it off in the Button Mapper.
-- Gear Panel: When you open the panel outside Home, it shows what's playing. Now Playing has a new look, the same on Home.
-- Gear Panel: Pick the buttons Now Playing has (previous, play, next, favorite) in Settings > Launcher > Now Playing. Previous is off to start with.
-- Gear Panel: The last 6 apps you used are at the top of the panel's Apps drawer.
-- Gear Panel: A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
-- Gear Panel: Watch Party is in the gear panel now instead of in Settings: join with a code, see and invite members, change host settings, leave or end it.
-- Gear Panel: Pin apps and radio stations to a new row of icons in the gear panel. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
+- Hold the Home button to open Quick Settings anywhere, also during a movie or over apps like Netflix. Change it or turn it off in the Button Mapper.
+- When you open the panel outside Home, it shows what's playing. Now Playing has a new look, the same on Home.
+- Pick the buttons Now Playing has (previous, play, next, favorite) in Settings > Launcher > Now Playing. Previous is off to start with.
+- The last 6 apps you used are at the top of the panel's Apps drawer.
+- A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
+- Watch Party is in Quick Settings now instead of in Settings: join with a code, see and invite members, change host settings, leave or end it.
+- Pin apps and radio stations to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
 
 ### Profiles and settings
 

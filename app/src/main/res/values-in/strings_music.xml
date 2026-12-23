@@ -317,7 +317,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, impor playlist, dan server Anda sendiri."</string>
     <string name="music_settings_detail_radio">"Memulai campuran radio saat antrean habis."</string>
     <string name="music_settings_detail_skip_silence">"Melewati bagian hening yang panjang dalam lagu."</string>
-    <string name="music_settings_pauses_in">"Dijeda dalam %1$s."</string>
     <string name="music_account_scan_or_go">"Pindai kode dengan ponsel, atau buka %1$s lalu masukkan:"</string>
     <string name="music_settings_unsupported">"Tidak didukung di perangkat ini; pilihan tetap diingat."</string>
     <string name="music_account_waiting_approve">"Menunggu persetujuan Anda."</string>
@@ -331,7 +330,6 @@
     <string name="music_settings_detail_keep_playing">"Musik terus diputar saat Anda menjelajahi film, Live TV, dan pustaka. Dijeda saat video dimulai."</string>
     <string name="music_settings_downloads_mobile">"Unduhan boleh memakai data seluler."</string>
     <string name="music_settings_detail_lyrics_speed">"Lirik dan progres mengikuti kecepatan."</string>
-    <string name="music_settings_pauses_after">"Menjeda pemutaran setelah waktu yang dipilih."</string>
     <string name="music_webdav_subtitle">"Putar musik dari server Anda sendiri."</string>
     <string name="music_server">"Server"</string>
     <string name="music_waiting_for_phone">"Menunggu ponsel Anda."</string>

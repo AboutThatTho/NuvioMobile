@@ -3093,7 +3093,7 @@
     <string name="autosync_label_synced">Automaticky synchronizované</string>
 
     <string name="ambient_mode_title">Ambientný režim</string>
-    <string name="ambient_mode_subtitle">Zobrazovať obrázky z vašich katalógov, kým je TV neaktívny</string>
+    <string name="ambient_mode_subtitle">Zobrazovať obrázky z vašich katalógov alebo vlastné fotky, kým je TV nečinný</string>
     <string name="ambient_mode_enabled_subtitle">Fill the screen with backdrops after a period with no remote input</string>
     <string name="ambient_mode_timeout">Spustiť po</string>
     <string name="ambient_mode_timeout_subtitle">Ako dlho čakať na spustenie ambientného režimu</string>
@@ -3485,4 +3485,5 @@
     <string name="profile_pin_unlock_action">Odomknúť</string>
     <string name="subtitle_on">Zapnuté</string>
     <string name="livetv_guide_filter_unknown_help">Zapnite vo filtroch kanálov Zahrnúť neznáme jazyky, aby sa zobrazili streamy bez označenia jazyka.</string>
+    <string name="settings_integrations_subtitle">Vaše účty na sledovanie a služby, s ktorými Nuvio pracuje</string>
 </resources>

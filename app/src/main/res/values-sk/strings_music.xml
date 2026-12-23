@@ -323,7 +323,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, import playlistov a vlastný server."</string>
     <string name="music_settings_detail_radio">"Po skončení poradia spustí rádiový mix."</string>
     <string name="music_settings_detail_skip_silence">"Preskakuje dlhé tiché pasáže v skladbe."</string>
-    <string name="music_settings_pauses_in">"Pozastaví sa o %1$s."</string>
     <string name="music_account_scan_or_go">"Naskenujte kód telefónom alebo otvorte %1$s a zadajte:"</string>
     <string name="music_settings_unsupported">"Toto zariadenie to nepodporuje; voľba sa zapamätá."</string>
     <string name="music_account_waiting_approve">"Čaká sa na vaše schválenie."</string>
@@ -337,7 +336,6 @@
     <string name="music_settings_detail_keep_playing">"Hudba hrá ďalej, kým prehľadávate filmy, Live TV a knižnice. Pozastaví sa po spustení videa."</string>
     <string name="music_settings_downloads_mobile">"Sťahovanie môže využívať mobilné dáta."</string>
     <string name="music_settings_detail_lyrics_speed">"Text a priebeh sa prispôsobia rýchlosti."</string>
-    <string name="music_settings_pauses_after">"Po zvolenom čase pozastaví prehrávanie."</string>
     <string name="music_webdav_subtitle">"Streamujte hudbu z vlastného servera."</string>
     <string name="music_waiting_for_phone">"Čaká sa na telefón."</string>
     <string name="music_play_folder">"Prehrať priečinok"</string>

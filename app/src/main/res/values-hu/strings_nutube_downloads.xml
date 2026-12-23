@@ -7,9 +7,9 @@
     <string name="nutube_dl_in_progress">Letöltés…</string>
     <string name="nutube_dl_finding">Minőségek keresése…</string>
     <string name="nutube_dl_save_to">Mentés ide</string>
-    <string name="nutube_dl_save_videos_to">YouTube-videók mentése ide</string>
+    <string name="nutube_dl_save_videos_to">nuTube-videók mentési helye</string>
     <string name="nutube_dl_save_videos_hint">Ide kerülnek a NuTube letöltései. Ha nem választasz külön mappát, a többi letöltéssel együtt mentődnek.</string>
-    <string name="nutube_dl_same_as_downloads">Ugyanúgy, mint a többi letöltés</string>
+    <string name="nutube_dl_same_as_downloads">Ugyanaz, mint a filmeké és sorozatoké</string>
     <string name="nutube_dl_own_folder">Külön mappa</string>
     <string name="nutube_dl_videos">Videók</string>
     <string name="nutube_dl_none_saved">Még nincs letöltött videó. Használd a Letöltést a NuTube lejátszóban.</string>

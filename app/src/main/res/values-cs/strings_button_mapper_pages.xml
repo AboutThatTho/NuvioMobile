@@ -13,7 +13,7 @@
     <string name="button_mapper_page_apps">"Stránka aplikací"</string>
     <string name="button_mapper_open_page_subtitle">"Otevřít stránku %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Otevřít rychlé nastavení"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Otevřít rychlé nastavení nahoře na domovské stránce"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Otevřít rychlé nastavení přes to, co je právě na obrazovce</string>
     <string name="button_mapper_open_google_home">"Otevřít Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Otevřít panel Google Home v rychlém nastavení (jen Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Přejít na právě přehrávané"</string>

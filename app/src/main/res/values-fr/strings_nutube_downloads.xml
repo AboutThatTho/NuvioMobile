@@ -8,9 +8,9 @@
     <string name="nutube_dl_in_progress">Téléchargement…</string>
     <string name="nutube_dl_finding">Recherche des qualités…</string>
     <string name="nutube_dl_save_to">Enregistrer dans</string>
-    <string name="nutube_dl_save_videos_to">Enregistrer les vidéos YouTube dans</string>
+    <string name="nutube_dl_save_videos_to">Enregistrer les vidéos nuTube dans</string>
     <string name="nutube_dl_save_videos_hint">Où vont les téléchargements NuTube. Sans dossier dédié, ils rejoignent vos autres téléchargements.</string>
-    <string name="nutube_dl_same_as_downloads">Comme les autres téléchargements</string>
+    <string name="nutube_dl_same_as_downloads">Comme Films et séries TV</string>
     <string name="nutube_dl_own_folder">Un dossier dédié</string>
     <string name="nutube_dl_downloads">Téléchargements</string>
     <string name="nutube_dl_not_chosen">Pas encore choisi</string>

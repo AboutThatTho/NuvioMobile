@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Téléchargements</string>
     <string name="dls_subtitle">Où chaque téléchargement est enregistré et sa qualité</string>
-    <string name="dls_where">Emplacement</string>
+    <string name="dls_where">Emplacement des téléchargements</string>
     <string name="dls_movies">Films et séries</string>
     <string name="dls_movies_hint">À la demande, extensions et debrid</string>
     <string name="dls_videos">Vidéos NuTube</string>

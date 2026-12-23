@@ -2053,7 +2053,7 @@
     <string name="appearance_launcher_artwork">"Grafika zaganjalnika"</string>
     <string name="appearance_launcher_artwork_subtitle">"Izberite, kako je Nuvio prikazan na začetnem zaslonu televizorja"</string>
     <string name="ambient_mode_title">"Ambientni način"</string>
-    <string name="ambient_mode_subtitle">"Med mirovanjem televizorja prikazuje grafike iz vaših katalogov"</string>
+    <string name="ambient_mode_subtitle">Med mirovanjem televizorja prikazuje grafike iz vaših katalogov ali vaše fotografije</string>
     <string name="ambient_mode_enabled_subtitle">"Po obdobju brez vnosa z daljinca zapolni zaslon z ozadji"</string>
     <string name="ambient_mode_timeout">"Začni po"</string>
     <string name="ambient_mode_timeout_subtitle">"Koliko časa počakati pred zagonom ambientnega načina"</string>
@@ -3377,4 +3377,5 @@
     <string name="profile_pin_unlock_action">Odkleni</string>
     <string name="subtitle_on">Vklopljeno</string>
     <string name="livetv_guide_filter_unknown_help">V filtrih kanalov vklopite »Vključi neznane jezike«, da se prikažejo prenosi brez oznake jezika.</string>
+    <string name="settings_integrations_subtitle">Vaši računi za sledenje in storitve, s katerimi deluje Nuvio</string>
 </resources>

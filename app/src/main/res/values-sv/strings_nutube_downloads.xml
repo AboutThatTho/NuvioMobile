@@ -7,9 +7,9 @@
     <string name="nutube_dl_in_progress">Laddar ned…</string>
     <string name="nutube_dl_finding">Hämtar kvaliteter…</string>
     <string name="nutube_dl_save_to">Spara i</string>
-    <string name="nutube_dl_save_videos_to">Spara YouTube-videor i</string>
+    <string name="nutube_dl_save_videos_to">Spara nuTube-videor i</string>
     <string name="nutube_dl_save_videos_hint">Hit går nedladdningar från NuTube. Väljer du ingen egen mapp hamnar de med dina andra nedladdningar.</string>
-    <string name="nutube_dl_same_as_downloads">Samma som andra nedladdningar</string>
+    <string name="nutube_dl_same_as_downloads">Samma som Filmer och serier</string>
     <string name="nutube_dl_own_folder">En egen mapp</string>
     <string name="nutube_dl_videos">Videor</string>
     <string name="nutube_dl_none_saved">Inga videor nedladdade än. Använd Ladda ned i NuTube-spelaren.</string>

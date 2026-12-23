@@ -14,7 +14,7 @@
     <string name="button_mapper_page_apps">"Faqja e aplikacioneve"</string>
     <string name="button_mapper_open_page_subtitle">"Hap faqen %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Hap cilësimet e shpejta"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Hap cilësimet e shpejta në krye të Faqes kryesore"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Hap cilësimet e shpejta mbi çfarëdo që është në ekran</string>
     <string name="button_mapper_open_google_home">"Hap Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Hap panelin Google Home te cilësimet e shpejta (vetëm Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Shko te Po luhet tani"</string>

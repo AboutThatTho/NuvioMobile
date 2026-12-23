@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">ダウンロード</string>
     <string name="dls_subtitle">各ダウンロードの保存先と画質・音質</string>
-    <string name="dls_where">保存先</string>
+    <string name="dls_where">ダウンロードの保存先</string>
     <string name="dls_movies">映画・テレビ</string>
     <string name="dls_movies_hint">オンデマンド、アドオン、デブリッド</string>
     <string name="dls_videos">NuTube 動画</string>

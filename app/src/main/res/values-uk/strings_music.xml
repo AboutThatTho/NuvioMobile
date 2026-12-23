@@ -322,7 +322,6 @@
     <string name="music_integrations_subtitle">"Скроблінг, імпорт плейлистів і власний сервер."</string>
     <string name="music_settings_detail_radio">"Коли черга скінчиться, запускає радіомікс."</string>
     <string name="music_settings_detail_skip_silence">"Пропускає довгу тишу всередині треку."</string>
-    <string name="music_settings_pauses_in">"Пауза через %1$s."</string>
     <string name="music_account_scan_or_go">"Скануйте код телефоном або перейдіть на %1$s і введіть:"</string>
     <string name="music_settings_unsupported">"Не підтримується на цьому пристрої; вибір запам’ятається."</string>
     <string name="music_account_waiting_approve">"Очікуємо вашого схвалення."</string>
@@ -336,7 +335,6 @@
     <string name="music_settings_detail_keep_playing">"Музика грає, поки ви переглядаєте фільми, Live TV і бібліотеки. Коли запускається відео, вона стає на паузу."</string>
     <string name="music_settings_downloads_mobile">"Завантаження можуть використовувати мобільні дані."</string>
     <string name="music_settings_detail_lyrics_speed">"Текст і прогрес відповідають швидкості."</string>
-    <string name="music_settings_pauses_after">"Ставить відтворення на паузу після вибраного часу."</string>
     <string name="music_webdav_subtitle">"Слухайте музику з власного сервера."</string>
     <string name="music_waiting_for_phone">"Очікуємо ваш телефон."</string>
     <string name="music_play_folder">"Відтворити папку"</string>

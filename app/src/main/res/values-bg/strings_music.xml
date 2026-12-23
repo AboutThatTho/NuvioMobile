@@ -316,7 +316,6 @@
     <string name="music_integrations_subtitle">"Скробълване, импортиране на плейлисти и ваш собствен сървър."</string>
     <string name="music_settings_detail_radio">"Пуска радио микс, когато опашката свърши."</string>
     <string name="music_settings_detail_skip_silence">"Прескача дългите тихи пасажи в песента."</string>
-    <string name="music_settings_pauses_in">"Пауза след %1$s."</string>
     <string name="music_account_scan_or_go">"Сканирайте кода с телефона или отворете %1$s и въведете:"</string>
     <string name="music_settings_unsupported">"Не се поддържа на това устройство; изборът се запомня."</string>
     <string name="music_account_waiting_approve">"Чака се одобрението ви."</string>
@@ -330,7 +329,6 @@
     <string name="music_settings_detail_keep_playing">"Музиката продължава, докато разглеждате филми, Live TV и библиотеките си. Спира на пауза, когато тръгне видео."</string>
     <string name="music_settings_downloads_mobile">"Изтеглянията могат да ползват мобилни данни."</string>
     <string name="music_settings_detail_lyrics_speed">"Текстът и напредъкът следват скоростта."</string>
-    <string name="music_settings_pauses_after">"Спира на пауза след избраното време."</string>
     <string name="music_webdav_subtitle">"Слушайте музика от собствен сървър."</string>
     <string name="music_server">"Сървър"</string>
     <string name="music_waiting_for_phone">"Чака се телефонът ви."</string>

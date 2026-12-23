@@ -322,7 +322,6 @@
     <string name="music_integrations_subtitle">"Scrobble, nhập danh sách phát và máy chủ riêng."</string>
     <string name="music_settings_detail_radio">"Bắt đầu radio tổng hợp khi hết hàng chờ."</string>
     <string name="music_settings_detail_skip_silence">"Bỏ qua các đoạn im lặng dài trong bài."</string>
-    <string name="music_settings_pauses_in">"Tạm dừng sau %1$s."</string>
     <string name="music_account_scan_or_go">"Quét mã bằng điện thoại, hoặc truy cập %1$s rồi nhập:"</string>
     <string name="music_settings_unsupported">"Thiết bị này không hỗ trợ; lựa chọn vẫn được ghi nhớ."</string>
     <string name="music_account_waiting_approve">"Đang chờ bạn phê duyệt."</string>
@@ -336,7 +335,6 @@
     <string name="music_settings_detail_keep_playing">"Nhạc tiếp tục phát khi bạn duyệt phim, Live TV và thư viện. Nhạc tạm dừng khi video bắt đầu."</string>
     <string name="music_settings_downloads_mobile">"Có thể tải xuống bằng dữ liệu di động."</string>
     <string name="music_settings_detail_lyrics_speed">"Lời bài hát và thanh tiến trình theo đúng tốc độ."</string>
-    <string name="music_settings_pauses_after">"Tạm dừng phát sau thời gian đã chọn."</string>
     <string name="music_webdav_subtitle">"Phát nhạc từ máy chủ riêng của bạn."</string>
     <string name="music_waiting_for_phone">"Đang chờ điện thoại của bạn."</string>
     <string name="music_play_folder">"Phát thư mục"</string>

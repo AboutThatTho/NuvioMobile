@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Λήψεις</string>
     <string name="dls_subtitle">Πού αποθηκεύεται κάθε λήψη και σε ποια ποιότητα</string>
-    <string name="dls_where">Πού αποθηκεύονται</string>
+    <string name="dls_where">Πού αποθηκεύονται οι λήψεις</string>
     <string name="dls_movies">Ταινίες και σειρές</string>
     <string name="dls_movies_hint">On Demand, πρόσθετα και debrid</string>
     <string name="dls_videos">Βίντεο NuTube</string>

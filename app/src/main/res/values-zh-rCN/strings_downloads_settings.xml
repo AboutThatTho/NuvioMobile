@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">下载</string>
     <string name="dls_subtitle">每项下载的保存位置和画质/音质</string>
-    <string name="dls_where">保存位置</string>
+    <string name="dls_where">下载内容的保存位置</string>
     <string name="dls_movies">电影和剧集</string>
     <string name="dls_movies_hint">点播、插件和 debrid</string>
     <string name="dls_videos">NuTube 视频</string>

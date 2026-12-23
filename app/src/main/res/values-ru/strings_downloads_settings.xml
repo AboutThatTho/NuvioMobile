@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Загрузки</string>
     <string name="dls_subtitle">Куда сохраняется каждая загрузка и в каком качестве</string>
-    <string name="dls_where">Куда сохраняются</string>
+    <string name="dls_where">Куда сохраняются загрузки</string>
     <string name="dls_movies">Фильмы и сериалы</string>
     <string name="dls_movies_hint">По запросу, дополнения и debrid</string>
     <string name="dls_videos">Видео NuTube</string>

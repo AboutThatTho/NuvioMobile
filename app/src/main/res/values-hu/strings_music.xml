@@ -323,7 +323,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, listaimportálás és saját szerver."</string>
     <string name="music_settings_detail_radio">"Rádiós mixet indít, amikor a sor véget ér."</string>
     <string name="music_settings_detail_skip_silence">"Átugorja a hosszú néma részeket egy számon belül."</string>
-    <string name="music_settings_pauses_in">"Szünet %1$s múlva."</string>
     <string name="music_account_scan_or_go">"Olvasd be a kódot telefonnal, vagy nyisd meg a(z) %1$s címet, és írd be:"</string>
     <string name="music_settings_unsupported">"Ezen az eszközön nem támogatott; a választásodat megjegyzi."</string>
     <string name="music_account_waiting_approve">"A jóváhagyásodra vár."</string>
@@ -337,7 +336,6 @@
     <string name="music_settings_detail_keep_playing">"A zene tovább szól, miközben filmeket, Live TV-t és a könyvtáraidat böngészed. Videó indulásakor szünetel."</string>
     <string name="music_settings_downloads_mobile">"A letöltés használhat mobiladatot."</string>
     <string name="music_settings_detail_lyrics_speed">"A dalszöveg és a folyamatjelző követi a sebességet."</string>
-    <string name="music_settings_pauses_after">"A kiválasztott idő után szünetelteti a lejátszást."</string>
     <string name="music_webdav_subtitle">"Zene lejátszása saját szerverről."</string>
     <string name="music_waiting_for_phone">"A telefonodra vár."</string>
     <string name="music_play_folder">"Mappa lejátszása"</string>

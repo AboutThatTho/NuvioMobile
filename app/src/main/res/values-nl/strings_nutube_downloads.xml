@@ -8,9 +8,9 @@
     <string name="nutube_dl_in_progress">Bezig met downloaden…</string>
     <string name="nutube_dl_finding">Kwaliteiten zoeken…</string>
     <string name="nutube_dl_save_to">Opslaan in</string>
-    <string name="nutube_dl_save_videos_to">YouTube-video\'s opslaan in</string>
+    <string name="nutube_dl_save_videos_to">nuTube-video\'s opslaan in</string>
     <string name="nutube_dl_save_videos_hint">Waar NuTube-downloads heen gaan. Zonder eigen map gaan ze bij je andere downloads.</string>
-    <string name="nutube_dl_same_as_downloads">Zelfde als andere downloads</string>
+    <string name="nutube_dl_same_as_downloads">Zelfde als Films en series</string>
     <string name="nutube_dl_own_folder">Een eigen map</string>
     <string name="nutube_dl_downloads">Downloads</string>
     <string name="nutube_dl_not_chosen">Nog niet gekozen</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Unduhan</string>
     <string name="dls_subtitle">Tempat setiap unduhan disimpan dan kualitasnya</string>
-    <string name="dls_where">Tempat penyimpanan</string>
+    <string name="dls_where">Tempat Unduhan Disimpan</string>
     <string name="dls_movies">Film &amp; TV</string>
     <string name="dls_movies_hint">On Demand, add-on, dan debrid</string>
     <string name="dls_videos">Video NuTube</string>

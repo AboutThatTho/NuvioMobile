@@ -323,7 +323,6 @@
     <string name="music_integrations_subtitle">"Beleženje, uvoz seznamov in vaš strežnik."</string>
     <string name="music_settings_detail_radio">"Ko se čakalna vrsta konča, začne radijski miks."</string>
     <string name="music_settings_detail_skip_silence">"Preskoči dolge tihe dele skladbe."</string>
-    <string name="music_settings_pauses_in">"Ustavi se čez %1$s."</string>
     <string name="music_account_scan_or_go">"Skenirajte kodo s telefonom ali pojdite na %1$s in vnesite:"</string>
     <string name="music_settings_unsupported">"V tej napravi ni podprto; izbira se ohrani."</string>
     <string name="music_account_waiting_approve">"Čakanje na vašo odobritev."</string>
@@ -337,7 +336,6 @@
     <string name="music_settings_detail_keep_playing">"Glasba se predvaja, medtem ko brskate po filmih, Live TV in knjižnicah. Ustavi se, ko se začne video."</string>
     <string name="music_settings_downloads_mobile">"Prenosi lahko uporabljajo mobilne podatke."</string>
     <string name="music_settings_detail_lyrics_speed">"Besedilo in napredek sledita hitrosti."</string>
-    <string name="music_settings_pauses_after">"Po izbranem času ustavi predvajanje."</string>
     <string name="music_webdav_subtitle">"Pretakajte glasbo s svojega strežnika."</string>
     <string name="music_server">"Strežnik"</string>
     <string name="music_waiting_for_phone">"Čakanje na telefon."</string>

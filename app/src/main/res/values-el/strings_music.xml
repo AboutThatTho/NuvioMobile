@@ -323,7 +323,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, εισαγωγή λιστών και δικός σας διακομιστής."</string>
     <string name="music_settings_detail_radio">"Ξεκινά μείξη ραδιοφώνου όταν τελειώσει η ουρά."</string>
     <string name="music_settings_detail_skip_silence">"Παραλείπει μεγάλα σιωπηλά τμήματα μέσα σε ένα κομμάτι."</string>
-    <string name="music_settings_pauses_in">"Παύση σε %1$s."</string>
     <string name="music_account_scan_or_go">"Σαρώστε τον κωδικό με το τηλέφωνο ή μεταβείτε στο %1$s και εισαγάγετε:"</string>
     <string name="music_settings_unsupported">"Δεν υποστηρίζεται σε αυτή τη συσκευή· η επιλογή απομνημονεύεται."</string>
     <string name="music_account_waiting_approve">"Αναμονή για την έγκρισή σας."</string>
@@ -337,7 +336,6 @@
     <string name="music_settings_detail_keep_playing">"Η μουσική συνεχίζει ενώ περιηγείστε σε ταινίες, Live TV και βιβλιοθήκες. Κάνει παύση όταν ξεκινά βίντεο."</string>
     <string name="music_settings_downloads_mobile">"Οι λήψεις μπορούν να χρησιμοποιούν δεδομένα κινητής."</string>
     <string name="music_settings_detail_lyrics_speed">"Στίχοι και πρόοδος ακολουθούν την ταχύτητα."</string>
-    <string name="music_settings_pauses_after">"Παύση της αναπαραγωγής μετά τον χρόνο που επιλέξατε."</string>
     <string name="music_webdav_subtitle">"Αναπαραγωγή μουσικής από τον δικό σας διακομιστή."</string>
     <string name="music_waiting_for_phone">"Αναμονή για το τηλέφωνό σας."</string>
     <string name="music_play_folder">"Αναπαραγωγή φακέλου"</string>

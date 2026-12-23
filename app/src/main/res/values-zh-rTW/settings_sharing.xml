@@ -713,4 +713,5 @@
     <string name="sharing_f_live_search_start_guide">從節目指南搜尋的分頁</string>
     <string name="sharing_f_live_search_start_ondemand">從隨選搜尋的分頁</string>
     <string name="sharing_f_live_search_everything_catalog">「全部」包含電影和影集</string>
+    <string name="sharing_f_live_side_menu_nutube_line">nuTube 上方的分隔線</string>
 </resources>

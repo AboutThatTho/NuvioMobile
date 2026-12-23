@@ -368,7 +368,7 @@
     <string name="appearance_launcher_artwork">Visuel du lanceur</string>
     <string name="appearance_launcher_artwork_subtitle">Choisissez l’apparence de Nuvio sur l’écran d’accueil de votre TV.</string>
     <string name="ambient_mode_title">Mode ambiance</string>
-    <string name="ambient_mode_subtitle">Afficher les visuels de vos catalogues lorsque la TV est inactive.</string>
+    <string name="ambient_mode_subtitle">Affiche les visuels de vos catalogues ou vos propres photos lorsque la TV est inactive</string>
     <string name="ambient_mode_enabled_subtitle">Remplir l’écran d’arrière-plans après une période sans action sur la télécommande.</string>
     <string name="ambient_mode_timeout">Démarrer après</string>
     <string name="ambient_mode_timeout_subtitle">Délai d’attente avant le démarrage du mode ambiance</string>
@@ -3313,4 +3313,5 @@
     <string name="profile_pin_unlock_action">Déverrouiller</string>
     <string name="subtitle_on">Activé</string>
     <string name="livetv_guide_filter_unknown_help">Activez « Inclure les langues inconnues » dans les filtres de chaînes pour afficher les flux sans langue indiquée.</string>
+    <string name="settings_integrations_subtitle">Vos comptes de suivi et les services avec lesquels Nuvio fonctionne</string>
 </resources>

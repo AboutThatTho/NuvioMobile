@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Preuzimanja</string>
     <string name="dls_subtitle">Gde se čuva svako preuzimanje i u kom kvalitetu</string>
-    <string name="dls_where">Gde se čuvaju</string>
+    <string name="dls_where">Gde se čuvaju preuzimanja</string>
     <string name="dls_movies">Filmovi i serije</string>
     <string name="dls_movies_hint">Na zahtev, dodaci i debrid</string>
     <string name="dls_videos">NuTube video snimci</string>

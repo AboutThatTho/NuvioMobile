@@ -13,7 +13,7 @@
     <string name="button_mapper_page_apps">"Apps-siden"</string>
     <string name="button_mapper_open_page_subtitle">"Åbn siden %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Åbn Hurtige indstillinger"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Åbn Hurtige indstillinger øverst på Hjem"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Åbn Hurtige indstillinger oven på det, der er på skærmen</string>
     <string name="button_mapper_open_google_home">"Åbn Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Åbn Google Home-panelet i Hurtige indstillinger (kun Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Gå til det, der afspilles"</string>
