@@ -17,6 +17,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileRowStart.kt` | `MobileRowShowsNewFirst`: Continue Watching goes to its start when a new card is first |
 | `MobileBarRoom.kt` | The room pages keep for the bottom bar (`LocalMobileBarRoom`) and the clock |
 | `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it) |
+| `MobileTopLine.kt` | The top of every page upright: tabs that slide, the page's buttons fixed at the end, no page name |
 | `MobileStatusBarRoom.kt` | `behindStatusBar()` and `pageBackground()`: a page's picture and colours reach up behind the clock |
 | `MobileDetailLoading.kt` | The title page's shading while it loads |
 | `MobileSharedPages.kt` | The app's pages as one piece that moves between the upright and sideways layouts, so turning the phone keeps what was open (`AppPages`, `LocalPhonePages`) |

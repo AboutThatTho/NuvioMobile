@@ -18,6 +18,9 @@ find the nearest upstream screen and match it.
 - A page's background goes up behind a phone's status bar: paint it with `Modifier.pageBackground(NuvioTheme.colors.Page)`
   (not `.background`), and put `.behindStatusBar()` after the size of a picture or glow drawn behind a page
   (`mobile/MobileStatusBarRoom.kt`). Neither changes anything on a TV.
+- Upright on a phone the top of a page is one line, `MobileTopLine`: tabs at the start, the page's buttons at the end, no
+  page name (owner, Dec 23). Every page has the bottom bar, and a page inside a page says so with `MobileInnerPage()`,
+  which gives it the Back button.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 
 ## 2. Menus are Nuvio's menus

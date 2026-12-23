@@ -460,7 +460,7 @@ internal fun MuiSportsScreen(
           // through a soft dark veil (see MuiMatchDrawer) so the drawer reads as the thing in front.
           Box(Modifier.fillMaxSize()) {
           Column(Modifier.fillMaxSize()) {
-            // The top bar's parts, for its two shapes: one row, or on an upright phone the buttons over the tabs.
+            // The top bar's parts, for its two shapes: one row, or on an upright phone the tabs beside the buttons.
             val mainTabs: @Composable () -> Unit = {
                 MuiTopRound(Icons.Filled.Star, stringResource(R.string.mui_my_sports), selected = view == "home" && chip == CHIP_MINE, showName = true,
                     onLong = { manageOpen = true },

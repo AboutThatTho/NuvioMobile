@@ -92,7 +92,6 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.discover.ask.AskInputBar
 import com.nuvio.tv.ui.screens.discover.ask.failureText
 import com.nuvio.tv.ui.screens.settings.DiscoverThumbsPage
-import com.nuvio.tv.mobile.MobileTwoLines
 import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -586,8 +585,8 @@ internal fun DiscoverTopRow(
 ) {
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     // The words begin where the row of moods below them does.
-    MobileTwoLines(Modifier.fillMaxWidth().discoverRowExit(down = down), NuvioTheme.spacing.sm, Alignment.Top, fill = true, start = {
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = FOCUS_ROOM)) {
+    val words: @Composable (Modifier) -> Unit = { slide ->
+        Row(slide.padding(start = FOCUS_ROOM)) {
             DiscoverWatch.entries.forEach { watch ->
                 DiscoverWord(
                     label = stringResource(watch.labelRes),
@@ -601,8 +600,9 @@ internal fun DiscoverTopRow(
             }
             if (regional) DiscoverWord(stringResource(R.string.discover_regional), onCountry, focus(WORD_COUNTRY), on = countryOn)
         }
-    }, end = {
-        Row(Modifier.padding(start = if (upright) FOCUS_ROOM else NuvioTheme.spacing.md, end = FOCUS_ROOM), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    }
+    val icons: @Composable () -> Unit = {
+        Row(Modifier.padding(start = if (upright) 0.dp else NuvioTheme.spacing.md, end = FOCUS_ROOM), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             if (onAsk != null) {
                 DiscoverCircle(stringResource(R.string.discover_or_just_ask), onAsk, focus("ask"), TOP_CIRCLE, on = asking, quiet = true) { DiscoverCircleIcon(Icons.Default.Mic) }
             }
@@ -632,7 +632,13 @@ internal fun DiscoverTopRow(
                 else ProfileAvatarCircle(active.name, active.avatarColorHex, size = TOP_CIRCLE - NuvioTheme.spacing.sm, avatarImageUrl = pictures[active.id])
             }
         }
-    })
+    }
+    val exits = Modifier.discoverRowExit(down = down)
+    if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { words(Modifier) }
+    else Row(exits.fillMaxWidth()) {
+        Box(Modifier.weight(1f)) { words(Modifier.horizontalScroll(rememberScrollState())) }
+        icons()
+    }
 }
 
 /** What the page says in place of a title. */

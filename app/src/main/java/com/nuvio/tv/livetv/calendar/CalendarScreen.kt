@@ -550,11 +550,11 @@ fun CalendarScreen(
             // The tabs first, at the top as on Sports, nuTube and Library; the big picture under them.
             Spacer(Modifier.height(com.nuvio.tv.mobile.mobileDp(24.dp, 12.dp)))
             // ---------------------------------------------------------------- where you are: tabs, view, refresh
-            Row(
-                Modifier.then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.horizontalScroll(rememberScrollState()) else Modifier).padding(start = com.nuvio.tv.mobile.mobileDp(56.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(32.dp, 12.dp), bottom = com.nuvio.tv.ui.theme.NuvioTheme.spacing.md), // The phone's tab row scrolls sideways; the gap leaves a focused tab room to lift
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
-            ) {
+            val hasFilters = tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING
+            // Down from the buttons on the right: the end of the filter row under them (not
+            // straight into the cards, past the filters).
+            val downToFilters = if (hasFilters) Modifier.focusProperties { down = filterEnd } else Modifier
+            val names: @Composable () -> Unit = {
                 fun tabMod(on: Boolean) = if (on) Modifier.focusRequester(tabFocus) else Modifier
                 if (grid) {
                     val mine = tab == CalTab.UPCOMING || tab == CalTab.RECENT
@@ -566,11 +566,8 @@ fun CalendarScreen(
                 TabPill(stringResource(R.string.iptv_calendar_ui_airing_today), tab == CalTab.AIRING, tabMod(tab == CalTab.AIRING)) { tab = CalTab.AIRING; heroKey = null }
                 TabPill(stringResource(R.string.iptv_calendar_ui_following), tab == CalTab.FOLLOWING, tabMod(tab == CalTab.FOLLOWING)) { tab = CalTab.FOLLOWING }
                 if (hidden.isNotEmpty() || tab == CalTab.HIDDEN) TabPill(stringResource(R.string.iptv_calendar_ui_hidden), tab == CalTab.HIDDEN, tabMod(tab == CalTab.HIDDEN)) { tab = CalTab.HIDDEN }
-                if (!com.nuvio.tv.mobile.rememberIsMobileView()) Spacer(Modifier.weight(1f)) else Spacer(Modifier.width(12.dp)) // Fork
-                val hasFilters = tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING
-                // Down from the buttons on the right: the end of the filter row under them (not
-                // straight into the cards, past the filters).
-                val downToFilters = if (hasFilters) Modifier.focusProperties { down = filterEnd } else Modifier
+            }
+            val views: @Composable () -> Unit = {
                 if (tab == CalTab.UPCOMING || tab == CalTab.RECENT) {
                     Segmented(
                         listOf("LIST" to stringResource(R.string.iptv_calendar_ui_agenda), "WEEK" to stringResource(R.string.iptv_calendar_ui_week), "MONTH" to stringResource(R.string.iptv_calendar_ui_month)), view,
@@ -582,11 +579,20 @@ fun CalendarScreen(
                     }
                     Spacer(Modifier.width(6.dp))
                 }
+            }
+            val refresh: @Composable () -> Unit = {
                 // The last button on the row: Right stays here.
                 IconPill(Modifier.focusRequester(refreshFocus).then(downToFilters).focusProperties { right = FocusRequester.Cancel }) {
                     if (tab == CalTab.AIRING) viewModel.loadAiring(force = true) else viewModel.refresh()
                 }
             }
+            // The gap under it leaves a focused tab room to lift.
+            if (com.nuvio.tv.mobile.rememberIsMobileView()) com.nuvio.tv.mobile.MobileTopLine(Modifier.padding(start = 12.dp, end = 12.dp, bottom = com.nuvio.tv.ui.theme.NuvioTheme.spacing.md), buttons = refresh) { names(); views() }
+            else Row(
+                Modifier.padding(start = 56.dp, end = 32.dp, bottom = com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md)
+            ) { names(); Spacer(Modifier.weight(1f)); views(); refresh() }
             // ---------------------------------------------------------------- what you see: filters (quieter)
             if (tab == CalTab.UPCOMING || tab == CalTab.RECENT || tab == CalTab.AIRING) {
                 Row(

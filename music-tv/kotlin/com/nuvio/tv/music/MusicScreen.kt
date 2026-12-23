@@ -88,6 +88,7 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.LocalSidebarExpanded
+import com.nuvio.tv.mobile.MobileTopLine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -898,16 +899,9 @@ private fun MusicTopNavigation(
     }
     MusicNuvioSize {
         if (upright) Column(Modifier.padding(horizontal = NuvioTheme.spacing.sm)) {
-            tabs(Modifier.fillMaxWidth())
-            Row(
-                Modifier.fillMaxWidth().padding(start = NUVIO_TAB_LIFT_ROOM, end = NUVIO_TAB_LIFT_ROOM, bottom = NuvioTheme.spacing.sm),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-            ) {
-                chip()
-                Spacer(Modifier.weight(1f))
-                buttons()
-            }
+            MobileTopLine(Modifier.padding(end = NUVIO_TAB_LIFT_ROOM), slides = false, buttons = buttons) { tabs(Modifier.fillMaxWidth()) }
+            // What is playing, under the line and only while something is.
+            Box(Modifier.padding(horizontal = NUVIO_TAB_LIFT_ROOM)) { chip() }
         } else Row(
             // Level with the navigation pill when there is one, like the other pages' top bars.
             Modifier.muiTopBarInset(MuiChrome.reserveNavPill, NuvioTheme.spacing.sm, TopBarHeight)
