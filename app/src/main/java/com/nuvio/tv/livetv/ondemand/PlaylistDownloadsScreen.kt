@@ -65,7 +65,6 @@ import com.nuvio.tv.livetv.record.PillButton
 import com.nuvio.tv.livetv.record.PosterThumb
 import com.nuvio.tv.livetv.record.ProgressLine
 import com.nuvio.tv.livetv.record.RecordingStorage
-import com.nuvio.tv.livetv.record.RecordingsTab
 import com.nuvio.tv.livetv.record.cardColors
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
@@ -282,19 +281,6 @@ internal fun PlaylistDownloadsScreen(
                 }
                 Spacer(Modifier.height(16.dp))
             }
-
-            // ---- Movies · Series · Queue. Coming in from above or below lands on the tab you're on.
-            if (!modern) Row(
-                modifier = Modifier.focusProperties { enter = { tabReqs[tab] } }.focusGroup(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                RecordingsTab(stringResource(R.string.iptv_od_movies), movies.size, tab == TAB_MOVIES, Modifier.focusRequester(tabReqs[TAB_MOVIES])) { pickedTab = TAB_MOVIES }
-                RecordingsTab(stringResource(R.string.iptv_od_series), shows.size, tab == TAB_SERIES, Modifier.focusRequester(tabReqs[TAB_SERIES])) { pickedTab = TAB_SERIES }
-                RecordingsTab(stringResource(R.string.iptv_od_queue), queue.size, tab == TAB_QUEUE, Modifier.focusRequester(tabReqs[TAB_QUEUE])) { pickedTab = TAB_QUEUE }
-            }
-            // The Modern look has no tab row here (the tabs are in the top bar), so no gap for one.
-            if (!modern) Spacer(Modifier.height(18.dp))
 
             Box(Modifier.fillMaxWidth().weight(1f)) {
                 if (modern && modernTab == MUI_DL_MUSIC) com.nuvio.tv.music.MuiDownloadsMusic(

@@ -2,7 +2,6 @@ package com.nuvio.tv.mobile
 
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.rememberScrollState
@@ -22,20 +21,17 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 internal fun MobileTopLine(
     modifier: Modifier = Modifier,
     gap: Dp = NuvioTheme.spacing.sm,
-    /** False for tabs that slide by themselves. */
-    slides: Boolean = true,
     buttons: @Composable () -> Unit,
     tabs: @Composable () -> Unit,
 ) {
     val scroll = rememberScrollState()
     Row(modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap)) {
-        if (slides) Row(
+        Row(
             Modifier.weight(1f)
                 .muiEdgeFade(start = if (scroll.canScrollBackward) FADE else 0.dp, end = if (scroll.canScrollForward) FADE else 0.dp)
                 .horizontalScroll(scroll),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap),
         ) { tabs() }
-        else Box(Modifier.weight(1f)) { tabs() }
         buttons()
     }
 }

@@ -869,7 +869,7 @@ private fun MusicTopNavigation(
         val entry = Modifier.focusProperties {
             enter = { if (it == FocusDirection.Up && MusicTopTabs.any { tab -> tab.first == selectedTab }) initialFocus else FocusRequester.Default }
         }.focusGroup()
-        NuvioTabRow(width.then(entry).horizontalScroll(rememberScrollState()).padding(NUVIO_TAB_LIFT_ROOM)) {
+        NuvioTabRow(width.then(entry).then(if (upright) Modifier else Modifier.horizontalScroll(rememberScrollState())).padding(NUVIO_TAB_LIFT_ROOM)) {
             MusicTopTabs.forEachIndexed { index, (tab, label) ->
                 NuvioTab(
                     stringResource(label),
@@ -899,7 +899,7 @@ private fun MusicTopNavigation(
     }
     MusicNuvioSize {
         if (upright) Column(Modifier.padding(horizontal = NuvioTheme.spacing.sm)) {
-            MobileTopLine(Modifier.padding(end = NUVIO_TAB_LIFT_ROOM), slides = false, buttons = buttons) { tabs(Modifier.fillMaxWidth()) }
+            MobileTopLine(Modifier.padding(end = NUVIO_TAB_LIFT_ROOM), buttons = buttons) { tabs(Modifier) }
             // What is playing, under the line and only while something is.
             Box(Modifier.padding(horizontal = NUVIO_TAB_LIFT_ROOM)) { chip() }
         } else Row(
