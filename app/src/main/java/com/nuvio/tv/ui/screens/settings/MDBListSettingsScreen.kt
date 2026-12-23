@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
@@ -542,7 +543,7 @@ private fun RatingOrderRow(
                             disabledContainerColor = if (flat) {
                                 NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.25f)
                             } else {
-                                NuvioTheme.colors.BackgroundCard.copy(alpha = 0.4f)
+                                NuvioTheme.colors.BackgroundCard.faded(0.4f)
                             },
                             disabledContentColor = NuvioTheme.colors.TextTertiary.copy(alpha = 0.4f)
                         )

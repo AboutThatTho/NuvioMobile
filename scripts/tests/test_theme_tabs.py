@@ -1,6 +1,6 @@
 import unittest
 
-from scripts.gen_theme_surfaces import own_tabs
+from scripts.gen_theme_surfaces import own_tabs, strengthened
 
 BY_HAND = """
 @Composable
@@ -33,6 +33,9 @@ class OwnTabs(unittest.TestCase):
 
     def test_the_shared_pieces_themselves_are_left_alone(self):
         self.assertEqual([], own_tabs("ui/components/NuvioTabs.kt", BY_HAND))
+
+    def test_a_card_colour_made_stronger_is_found(self):
+        self.assertEqual([2], strengthened("a\nMui.Raised.copy(alpha = 0.6f)\nMui.Raised.faded(0.6f)"))
 
 
 if __name__ == "__main__":

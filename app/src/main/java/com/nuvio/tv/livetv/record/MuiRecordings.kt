@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -460,7 +461,7 @@ internal fun MuiRecordedTab(
                 val resumeMs = states[single.id]?.second
                 Row(
                     Modifier.padding(horizontal = 26.dp).padding(top = 14.dp).fillMaxWidth()
-                        .skinCard(RoundedCornerShape(14.dp), Mui.Raised.copy(alpha = 0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
+                        .skinCard(RoundedCornerShape(14.dp), Mui.Raised.faded(0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -889,7 +890,7 @@ internal fun MuiSeriesTab(
 private fun MuiRuleTile(label: String, value: String, modifier: Modifier, onClick: () -> Unit) {
     MuiFocusBox(modifier, shape = com.nuvio.tv.ui.components.pageCardShape(12.dp), scale = 1f, onClick = onClick) { focused ->
         Column(
-            Modifier.fillMaxWidth().skinCard(com.nuvio.tv.ui.components.pageCardShape(12.dp), if (focused) Mui.Raised else Mui.Raised.copy(alpha = 0.55f))
+            Modifier.fillMaxWidth().skinCard(com.nuvio.tv.ui.components.pageCardShape(12.dp), if (focused) Mui.Raised else Mui.Raised.faded(0.55f))
                 .padding(horizontal = 12.dp, vertical = 9.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {

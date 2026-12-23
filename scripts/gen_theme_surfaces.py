@@ -58,6 +58,14 @@ SMALL = re.compile(r"RoundedCornerShape\([1-8]\.dp\)")
 PLAIN_CARDS = {"livetv/mui/MuiGuide.kt"}
 
 
+# A card or edge colour can be see-through already (Glass: white at 9%), so copy(alpha = ...) makes it nearly white.
+STRENGTHENED = re.compile(r"\b(?:Mui\.(?:Card|Raised|Sheer)|colors\.(?:BackgroundCard|SurfaceVariant|Border))\.copy\(alpha\b")
+
+
+def strengthened(text):
+    return [text.count("\n", 0, m.start()) + 1 for m in STRENGTHENED.finditer(text)]
+
+
 # A tab is Nuvio's own (ui/components/NuvioTabs.kt; `MuiTab`, `MuiTopRound`, `MuiSubTab` on the redesigned pages), so every
 # page's tabs are one size and colour. These draw theirs by hand, and why. Nothing else may.
 TABS_ON_PURPOSE = {
@@ -123,11 +131,13 @@ def build():
     bare = []
     cards = []
     tabs = {}
+    strong = []
     for path, rel in sources():
         if rel in ("ui/components/SkinSurfaces.kt", "ui/theme/NuvioSkin.kt"):
             continue
         text = path.read_text(encoding="utf-8")
         cards += [f"{rel}:{line}" for line in plain_cards(rel, text)]
+        strong += [f"{rel}:{line}" for line in strengthened(text)]
         if at := own_tabs(rel, text):
             tabs[rel] = at
         themed = False
@@ -138,7 +148,7 @@ def build():
                 themed = themed or name in ("Panels", "Dialogs and menus")
         if WINDOW.search(text) and not themed:
             bare.append(rel)
-    return used, bare, cards, tabs
+    return used, bare, cards, tabs, strong
 
 
 def render(used):
@@ -168,7 +178,7 @@ def render(used):
 
 
 def main():
-    used, bare, cards, tabs = build()
+    used, bare, cards, tabs, strong = build()
     problems = [f"{rel}: opens a window (Dialog/Popup) without a themed piece. Draw its body with skinPanel or "
                 "NuvioDialog, or name it in ON_PURPOSE." for rel in bare if rel not in ON_PURPOSE]
     problems += [f"{rel}: in ON_PURPOSE but no longer needs to be; remove it." for rel in ON_PURPOSE if rel not in bare]
@@ -176,6 +186,8 @@ def main():
     problems += [f"{rel}:{line}: a tab drawn by hand. Use NuvioTab (MuiTab on the redesigned pages), so every page's tabs "
                  "look the same, or name the file in TABS_ON_PURPOSE." for rel, at in tabs.items() if rel not in TABS_ON_PURPOSE for line in at]
     problems += [f"{rel}: in TABS_ON_PURPOSE but no longer needs to be; remove it." for rel in TABS_ON_PURPOSE if rel not in tabs]
+    problems += [f"{at}: copy(alpha) on a card or edge colour turns nearly white in Glass. Use faded(), or solidCardColor / "
+                 "Mui.CardSolid over a picture (ui/theme/SeeThrough.kt)." for at in strong]
     text = render(used)
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:

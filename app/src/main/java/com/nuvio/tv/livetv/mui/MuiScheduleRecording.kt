@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -75,7 +76,7 @@ private fun StepRow(label: String, value: String, requester: FocusRequester? = n
         onClick = { onStep(1) },
     ) { _ ->
         Row(
-            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Raised.copy(alpha = 0.6f)).padding(horizontal = 18.dp, vertical = 12.dp),
+            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Raised.faded(0.6f)).padding(horizontal = 18.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MuiText(label, size = 17, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.width(150.dp))

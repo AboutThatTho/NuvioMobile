@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.livetv.ui.posterFor
 import com.nuvio.tv.livetv.ui.toggleReminder
 import com.nuvio.tv.livetv.ui.toggleSeries
@@ -1666,7 +1667,7 @@ private fun GuideGap(x: androidx.compose.ui.unit.Dp, w: androidx.compose.ui.unit
     if (w <= 8.dp) return
     Box(
         Modifier.offset(x = x).width(w).fillMaxHeight().padding(vertical = 4.dp, horizontal = 3.dp)
-            .clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(Mui.Sheer.copy(alpha = 0.5f)).padding(horizontal = 16.dp),
+            .clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(Mui.Sheer.faded(0.5f)).padding(horizontal = 16.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
         if (w > 90.dp) MuiText(text, size = 15, color = Mui.Dim.copy(alpha = 0.7f), maxLines = 1)

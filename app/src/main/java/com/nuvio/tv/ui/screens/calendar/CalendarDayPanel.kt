@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.calendar
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.util.tryRequestFocus
 import android.text.format.DateFormat
@@ -115,7 +116,7 @@ internal fun CalendarDayPanel(
 
     Column(
         modifier = modifier
-            .skinCard(RoundedCornerShape(NuvioTheme.radii.xl), NuvioTheme.colors.BackgroundCard.copy(alpha = 0.6f))
+            .skinCard(RoundedCornerShape(NuvioTheme.radii.xl), NuvioTheme.colors.BackgroundCard.faded(0.6f))
             .padding(NuvioTheme.spacing.md)
             .onPreviewKeyEvent { event ->
                 val native = event.nativeKeyEvent

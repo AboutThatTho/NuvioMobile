@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.mobile.pageBackground
 import androidx.compose.ui.graphics.SolidColor
 import com.nuvio.tv.ui.components.skinPanel
@@ -855,7 +856,7 @@ private fun PlayRow(
     MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), scale = 1f, requester = requester, fill = Mui.Focus, onClick = onClick) { focused ->
         Box(Modifier.fillMaxWidth()) {
             Row(
-                Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), if (focused) Color.Transparent else Mui.Raised.copy(alpha = 0.55f))
+                Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), if (focused) Color.Transparent else Mui.Raised.faded(0.55f))
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {

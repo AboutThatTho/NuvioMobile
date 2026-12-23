@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import androidx.compose.ui.graphics.compositeOver
 import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.drawFocusGlow
@@ -202,6 +203,8 @@ internal object Mui {
      * grey boxes on a coloured page).
      */
     val Card: Color get() = skinned?.card ?: tinted(nuvio.card, Color(0xFF16161A), 0.13f)
+    /** [Card] as it looks on the page, solid: for a fade over a picture. */
+    val CardSolid: Color get() = Card.compositeOver(Bg)
     val Panel: Color get() = Card
     val Raised: Color get() = skinned?.raised ?: tinted(nuvio.raised, Color(0xFF1E1E23), 0.13f)
 

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.calendar
 
+import com.nuvio.tv.ui.theme.faded
 import android.text.format.DateFormat
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateFloatAsState
@@ -403,7 +404,7 @@ private fun RowScope.MonthCell(
         focused -> NuvioTheme.colors.FocusBackground
         !cell.inMonth -> Color.Transparent
         cell.day != null -> NuvioTheme.colors.BackgroundCard
-        else -> NuvioTheme.colors.BackgroundCard.copy(alpha = 0.45f)
+        else -> NuvioTheme.colors.BackgroundCard.faded(0.45f)
     }
     LightweightCard(
         onClick = { onClick(cell) },

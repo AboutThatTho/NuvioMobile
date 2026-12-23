@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
@@ -744,7 +745,7 @@ internal fun SettingsGroupCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .skinCard(settingsGroupShape(), NuvioTheme.colors.BackgroundCard.copy(alpha = 0.55f))
+                    .skinCard(settingsGroupShape(), NuvioTheme.colors.BackgroundCard.faded(0.55f))
                     .padding(NuvioTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
             ) {
@@ -1367,7 +1368,7 @@ internal fun SettingsTogglePill(
     val trackColor = when {
         zen && checked -> NuvioTheme.colors.Secondary.copy(alpha = 0.9f * alpha)
         checked -> NuvioTheme.colors.Secondary.copy(alpha = 0.35f * alpha)
-        else -> NuvioTheme.colors.Border.copy(alpha = alpha)
+        else -> NuvioTheme.colors.Border.faded(alpha)
     }
     val knobColor = if (zen && checked) {
         NuvioTheme.colors.OnSecondary.copy(alpha = alpha)

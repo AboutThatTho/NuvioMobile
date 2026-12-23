@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.theme.solidCardColor
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -488,7 +489,7 @@ private fun ModernSeekLine(
                 ) {
                     Column(
                         Modifier.width(cardW)
-                            .background(colors.BackgroundCard.copy(alpha = 0.96f), RoundedCornerShape(12.dp))
+                            .background(solidCardColor.copy(alpha = 0.96f), RoundedCornerShape(12.dp))
                             .border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(12.dp))
                             .padding(6.dp),
                         verticalArrangement = Arrangement.spacedBy(5.dp)

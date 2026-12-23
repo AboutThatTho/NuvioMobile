@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.mui.muiScreenBackground
 import com.nuvio.tv.livetv.mui.MuiRowScroll
@@ -522,7 +523,7 @@ private fun MuiCalBanner(
         Box(
             Modifier.fillMaxSize().background(
                 androidx.compose.ui.graphics.Brush.horizontalGradient(
-                    0f to Mui.Card, 0.36f to Mui.Card.copy(alpha = 0.9f), 0.62f to Mui.Card.copy(alpha = 0.35f), 1f to Mui.Card.copy(alpha = 0.05f)
+                    0f to Mui.CardSolid, 0.36f to Mui.CardSolid.copy(alpha = 0.9f), 0.62f to Mui.CardSolid.copy(alpha = 0.35f), 1f to Mui.CardSolid.copy(alpha = 0.05f)
                 )
             )
         )
@@ -907,7 +908,7 @@ internal fun MuiMonth(
                                                 focused -> Mui.Focus
                                                 isToday -> Mui.accent.copy(alpha = 0.10f)
                                                 inMonth -> Mui.Card
-                                                else -> Mui.Card.copy(alpha = 0.5f)
+                                                else -> Mui.Card.faded(0.5f)
                                             }
                                         )
                                         .then(if (isToday) Modifier.border(1.dp, Mui.accent, shape) else Modifier)

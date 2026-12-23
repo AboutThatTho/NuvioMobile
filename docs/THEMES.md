@@ -97,3 +97,9 @@ The colour recipe, the filled highlight and the heading font (Roboto Flex, OFL 1
 [m3-home](https://github.com/saranshma/m3-home) (MIT). The colours follow the accent picked in Settings, not the artwork on
 screen as they can there: changing every colour in the app with each picture would redraw every screen. A white or grey
 accent gives m3-home's own violet. Material has nothing see-through and nothing blurred.
+
+## See-through colours
+
+Glass's cards and edges are white at about a tenth of its strength. `copy(alpha = 0.6f)` on one makes it nearly white:
+use `faded(0.6f)`, and over a picture or video `solidCardColor` (`Mui.CardSolid` on the redesigned pages), from
+`ui/theme/SeeThrough.kt`. The theme check names any place that doesn't.

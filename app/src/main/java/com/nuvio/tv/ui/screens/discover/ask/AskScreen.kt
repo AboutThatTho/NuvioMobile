@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover.ask
 
+import com.nuvio.tv.ui.theme.solidCardColor
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.components.pageBackground
 import android.view.KeyEvent
@@ -156,7 +157,7 @@ internal fun pagePadding(): PaddingValues = PaddingValues(
 
 @Composable
 internal fun Modifier.askGlass(shape: Shape): Modifier =
-    background(NuvioTheme.colors.BackgroundCard.copy(alpha = .88f), shape)
+    background(solidCardColor.copy(alpha = .88f), shape)
 
 @Composable
 internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {

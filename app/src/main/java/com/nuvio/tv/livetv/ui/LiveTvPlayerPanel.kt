@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.theme.faded
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.SolidColor
 import com.nuvio.tv.R
@@ -396,7 +397,7 @@ internal fun LiveTvPlayerPanel(
                     val posterHeight = maxOf(76.dp, middleHeight)
                     Box(
                         Modifier.width(posterHeight * (52f / 76f)).height(posterHeight).clip(shape)
-                            .background(colors.BackgroundCard.copy(alpha = 0.85f))
+                            .background(colors.BackgroundCard.faded(0.85f))
                             .border(1.dp, LiveLook.Tint.copy(alpha = 0.12f), shape),
                         contentAlignment = Alignment.Center
                     ) {

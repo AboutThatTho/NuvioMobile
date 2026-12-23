@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.isRtlLayout
@@ -776,7 +777,7 @@ private fun EditorSectionDivider() {
             .padding(top = ProfileSelectionSpacing.EditorPreviewTopOffset)
             .width(NuvioTheme.spacing.hairline)
             .height(ProfileSelectionSpacing.EditorDividerHeight)
-            .background(NuvioTheme.colors.Border.copy(alpha = 0.9f))
+            .background(NuvioTheme.colors.Border.faded(0.9f))
     )
 }
 
