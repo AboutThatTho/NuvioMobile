@@ -121,6 +121,12 @@ fun NuvioMenuHeading(text: String) {
     )
 }
 
+/** The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides. */
+internal fun menuRowLift(width: Dp): Float = if (width <= 0.dp) 1f else 1f + MENU_ROW_ROOM * 2 / width
+
+/** How far a highlighted row may reach over each of its ends. */
+private val MENU_ROW_ROOM = 14.dp
+
 /**
  * One action: a Nuvio button. [value] shows at its end; [description] is one short line under the label;
  * [leading] is a channel's logo or a flag in front of it (never an icon).
@@ -138,14 +144,17 @@ fun NuvioMenuRow(
     /** How much it grows with the highlight: less for a row that fills a panel, which would cut off its sides. */
     focusedScale: Float = 1.1f
 ) {
+    var width by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
     Button(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
         // TV buttons take no touch: a finger on the phone goes through mobileTap.
         modifier = modifier.fillMaxWidth()
+            .onSizeChanged { width = with(density) { it.width.toDp() } }
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
-        scale = ButtonDefaults.scale(focusedScale = focusedScale),
+        scale = ButtonDefaults.scale(focusedScale = minOf(focusedScale, menuRowLift(width))),
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             contentColor = NuvioTheme.colors.TextPrimary,

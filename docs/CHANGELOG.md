@@ -11,6 +11,7 @@ Everything since 1.2.6-beta.1.
 - A redesign of Live TV, Sports, Calendar, Music, On Demand, Downloads and Recordings, all in Nuvio's fonts, colors and buttons.
 - Two new themes beside Classic: Glass, and Material, which is made of shades of your accent color.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
+- Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
 - Card width and corner radius can be set for each page (Settings > Layout > Poster Card).
 - Pages that can't load say why and offer Retry, instead of looking empty or loading forever.
 - Screen reader support across the app.
