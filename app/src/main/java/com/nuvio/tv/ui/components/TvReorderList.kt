@@ -110,6 +110,7 @@ fun <T> TvReorderList(
     val scope = rememberCoroutineScope()
     val rowSpacingPx = with(density) { rowSpacing.toPx() }
     val contentTopPaddingPx = with(density) { contentPadding.calculateTopPadding().toPx() }
+    val contentBottomPaddingPx = with(density) { contentPadding.calculateBottomPadding().toPx() }
 
     val rowHeightPx = remember { FloatArray(1) }
     val liveHeaderHeightPx = remember { FloatArray(1) }
@@ -172,7 +173,7 @@ fun <T> TvReorderList(
             ): Float = 0f
         }
     }
-    val headerAwareBringIntoView = remember(inheritedBringIntoViewSpec, scrollState) {
+    val headerAwareBringIntoView = remember(inheritedBringIntoViewSpec, scrollState, contentBottomPaddingPx) {
         @Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
         object : BringIntoViewSpec {
             override val scrollAnimationSpec = inheritedBringIntoViewSpec.scrollAnimationSpec
@@ -192,7 +193,9 @@ fun <T> TvReorderList(
                 val listOrigin = listOriginPx()
                 val itemTopInContent = scrollState.value + offset
                 val firstRowBottom = listOrigin + if (rowHeightPx[0] > 0f) rowHeightPx[0] else 1f
-                if (measuredHeaderHeight > 0f && itemTopInContent < firstRowBottom) {
+                // Back to the very top for what is in full view there; a tall header leaves the first row below the edge.
+                val bottomInContent = if (itemTopInContent < listOrigin) itemTopInContent + size else firstRowBottom
+                if (measuredHeaderHeight > 0f && itemTopInContent < firstRowBottom && bottomInContent <= containerSize - contentBottomPaddingPx) {
                     return -scrollState.value.toFloat()
                 }
                 return inheritedBringIntoViewSpec.calculateScrollDistance(offset, size, containerSize)

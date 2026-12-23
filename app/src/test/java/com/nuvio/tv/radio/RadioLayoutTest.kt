@@ -24,8 +24,12 @@ import com.nuvio.tv.music.MusicTab
 import com.nuvio.tv.music.MusicTextTheme
 import com.nuvio.tv.music.MusicTopNavigation
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
+import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
+import io.mockk.coEvery
+import io.mockk.mockkObject
+import io.mockk.unmockkObject
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -61,6 +65,7 @@ class RadioLayoutTest {
     }
 
     private fun check(content: @Composable () -> Unit) {
+        asTelevision()
         compose.setContent { NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote, content = content) } } }
         settle()
         compose.assertNothingCutOff { settle() }
@@ -96,6 +101,24 @@ class RadioLayoutTest {
         LazyColumn(verticalArrangement = Arrangement.spacedBy(22.dp), contentPadding = PaddingValues(top = 22.dp)) {
             item { RadioShelf("Popular in United Kingdom", stations, emptyMap(), {}) }
             radioStationList("a", { "All Stations in United Kingdom, A to Z" }, stations, {})
+        }
+    }
+
+    @Test
+    fun `the whole page`() {
+        val country = stations.mapIndexed { i, one -> one.copy(id = "c$i", tags = listOf("Contemporary Christian Music", "classical", "news", "pop", "rock", "jazz", "talk", "dance", "oldies", "country")) }
+        mockkObject(RadioBrowserApi)
+        try {
+            coEvery { RadioBrowserApi.popular(any()) } returns stations
+            coEvery { RadioBrowserApi.allInCountry(any()) } returns country
+            coEvery { RadioBrowserApi.topCountries(any()) } returns listOf(RadioCategory("GB", "The United Kingdom Of Great Britain And Northern Ireland", 5))
+            RadioLibrary.setCountry("GB")
+            RadioLibrary.toggleFavorite(station)
+            stations.forEach(RadioLibrary::recordPlayed)
+            check { RadioTab() }
+        } finally {
+            RadioLibrary.toggleFavorite(station)
+            unmockkObject(RadioBrowserApi)
         }
     }
 

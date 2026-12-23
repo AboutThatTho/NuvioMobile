@@ -208,6 +208,7 @@ to change a line, change the KDoc.
   - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
   - `rowEdgeFade()`: A row's cards fade out where they run past its edges instead of being cut off, on each side that has more.
   - `listTopFade()`: The same fade for a grid.
+  - `listEdgeFade()`: A short list that may just miss fitting (the side menu's pages): fades out at both ends while there is more there.
   - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.
   - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
   - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.

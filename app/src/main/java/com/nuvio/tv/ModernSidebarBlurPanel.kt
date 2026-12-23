@@ -59,6 +59,7 @@ import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioRadii
 import com.nuvio.tv.ui.theme.NuvioStrokes
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
@@ -217,10 +218,12 @@ internal fun ModernSidebarBlurPanel(
         ) {
             val room = maxHeight - 8.dp
             ModernSidebarOpenScroll { // Fork: opens at the highlighted page, no glide down to it
+            val pagesScroll = rememberScrollState()
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .listEdgeFade(pagesScroll)
+                    .verticalScroll(pagesScroll)
                     // Room for the highlighted item, which grows a little.
                     .padding(vertical = 4.dp)
             ) {

@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.testing
 
+import android.app.Application
+import android.content.pm.PackageManager
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.findRootCoordinates
@@ -10,8 +12,14 @@ import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasRequestFocusAction
 import androidx.compose.ui.test.junit4.ComposeContentTestRule
+import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertTrue
+import org.robolectric.Shadows.shadowOf
 import kotlin.math.abs
+
+/** Makes the test's device a television, as Compose scrolls the highlighted item differently there. Call it before drawing the page. */
+fun asTelevision() = shadowOf(ApplicationProvider.getApplicationContext<Application>().packageManager)
+    .setSystemFeature(PackageManager.FEATURE_LEANBACK, true)
 
 private const val SLACK = 1.5f // Rounding, in pixels
 
