@@ -12,6 +12,10 @@ import com.nuvio.tv.LocalRootContentInset
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import com.nuvio.tv.core.player.LocalBackgroundTrailerController
+import com.nuvio.tv.ui.screens.settings.LocalAllSettings
+import com.nuvio.tv.ui.screens.settings.SettingsCategory
+import com.nuvio.tv.ui.screens.settings.SettingsPanelPage
+import com.nuvio.tv.ui.screens.settings.settingsPanel
 import com.nuvio.tv.ui.screens.home.HOME_HERO_TRAILER_OWNER
 import com.nuvio.tv.ui.components.BackgroundTrailerLayer
 import androidx.compose.foundation.layout.padding
@@ -121,7 +125,10 @@ fun NuvioNavHost(
         // composed under, so use the session store when MainActivity provides one.
         val navViewModelStoreOwner = LocalNavViewModelStoreOwner.current
             ?: checkNotNull(LocalViewModelStoreOwner.current)
-        CompositionLocalProvider(LocalViewModelStoreOwner provides navViewModelStoreOwner) {
+        CompositionLocalProvider(
+            LocalViewModelStoreOwner provides navViewModelStoreOwner,
+            LocalAllSettings provides { com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, it) }, // The pages' settings panels
+        ) {
             Box(modifier = Modifier.fillMaxSize()) {
                 LocalBackgroundTrailerController.current?.let { controller ->
                     BackgroundTrailerLayer(controller = controller)
@@ -736,20 +743,14 @@ private fun PlaybackNavHost(
         composable(Screen.PlaylistDownloads.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
                 onLeave = { navController.popBackStack() },
-                onOpenSettings = {
-                    com.nuvio.tv.ui.screens.settings.SettingsOpenAt.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.DOWNLOADS
-                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
-                }
+                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.DOWNLOADS)
             ) { play -> playDownload(navController, play) }
         }
 
         // The same page from the side menu: a menu page (Back opens the menu).
         forkPageComposable(Screen.DownloadsPage.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
-                onOpenSettings = {
-                    com.nuvio.tv.ui.screens.settings.SettingsOpenAt.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.DOWNLOADS
-                    navController.navigate(Screen.Settings.route) { launchSingleTop = true }
-                }
+                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.DOWNLOADS)
             ) { play -> playDownload(navController, play) }
         }
 
@@ -927,9 +928,7 @@ private fun PlaybackNavHost(
         composable(Screen.YouTube.route) {
             // Browse and search, played in Nuvio's own player.
             com.nuvio.tv.youtube.YouTubeScreen(
-                onOpenSettings = {
-                    com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, com.nuvio.tv.ui.screens.settings.SettingsCategory.YOUTUBE)
-                },
+                onOpenSettings = settingsPanel(SettingsPanelPage.NUTUBE, SettingsCategory.YOUTUBE),
                 onPlay = { item -> navController.navigate(youtubeStartRoute(item)) },
                 onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) }
             )
@@ -1036,10 +1035,7 @@ private fun PlaybackNavHost(
                         navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
                     },
                     onOpenAddons = { navController.navigate(Screen.AddonManager.route) { launchSingleTop = true } },
-                    onOpenSettings = {
-                        com.nuvio.tv.ui.screens.settings.SettingsOpenAt.pending.value = com.nuvio.tv.ui.screens.settings.SettingsCategory.SPORTS
-                        navController.navigate(Screen.Settings.route) { launchSingleTop = true }
-                    },
+                    onOpenSettings = settingsPanel(SettingsPanelPage.SPORTS, SettingsCategory.SPORTS),
                     onOpenMultiview = { channelKey ->
                         com.nuvio.tv.livetv.sports.SportsWatchLaunch.request(2, channelKey)
                         navController.navigate(Screen.SportsMultiview.route) { launchSingleTop = true }

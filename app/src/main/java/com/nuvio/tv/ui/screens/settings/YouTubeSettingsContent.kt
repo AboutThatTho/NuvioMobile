@@ -146,29 +146,7 @@ internal fun YouTubeSettingsContent(
                         modifier = first
                     )
                     if (showAccounts) {
-                        NuvioMenuDialog(
-                            title = stringResource(R.string.onetube_settings_account),
-                            onDismiss = { showAccounts = false },
-                            suppressFirstKeyUp = false
-                        ) {
-                            state.accounts.forEach { a ->
-                                NuvioMenuRow(
-                                    label = a.name,
-                                    description = a.detail,
-                                    value = if (a.selected) stringResource(R.string.onetube_settings_in_use) else null,
-                                    onClick = { showAccounts = false; viewModel.selectAccount(a.id) }
-                                )
-                            }
-                            NuvioMenuRow(
-                                label = stringResource(R.string.onetube_add_account),
-                                onClick = { showAccounts = false; viewModel.startSignIn() }
-                            )
-                            NuvioMenuRow(
-                                label = stringResource(R.string.onetube_settings_sign_out),
-                                description = stringResource(R.string.onetube_settings_removes_the_account_from_this_device),
-                                onClick = { showAccounts = false; viewModel.signOut() }
-                            )
-                        }
+                        NuTubeAccountMenu(state, viewModel, onAdd = viewModel::startSignIn) { showAccounts = false }
                     }
                 }
                 else -> {
@@ -631,3 +609,24 @@ private fun contentRegionLabel(region: String): String =
     else runCatching {
         Locale.Builder().setRegion(region).build().getDisplayCountry(Locale.getDefault())
     }.getOrNull()?.takeIf { it.isNotBlank() } ?: region
+
+/** Your nuTube accounts: pick one, add one, or sign out. */
+@Composable
+internal fun NuTubeAccountMenu(state: com.nuvio.tv.youtube.YouTubeAccountState, viewModel: YouTubeAccountViewModel, onAdd: () -> Unit, onDismiss: () -> Unit) {
+    NuvioMenuDialog(title = stringResource(R.string.onetube_settings_account), onDismiss = onDismiss, suppressFirstKeyUp = false) {
+        state.accounts.forEach { a ->
+            NuvioMenuRow(
+                label = a.name,
+                description = a.detail,
+                value = if (a.selected) stringResource(R.string.onetube_settings_in_use) else null,
+                onClick = { onDismiss(); viewModel.selectAccount(a.id) }
+            )
+        }
+        NuvioMenuRow(label = stringResource(R.string.onetube_add_account), onClick = { onDismiss(); onAdd() })
+        NuvioMenuRow(
+            label = stringResource(R.string.onetube_settings_sign_out),
+            description = stringResource(R.string.onetube_settings_removes_the_account_from_this_device),
+            onClick = { onDismiss(); viewModel.signOut() }
+        )
+    }
+}

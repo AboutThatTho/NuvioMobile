@@ -2458,20 +2458,8 @@ internal fun LiveTvSettingsContent(
             onOptionSelected = { v -> viewModel.setEpgShift(d.source.id, v); close() },
             onDismiss = close
         )
-        LiveDialog.RecordPre -> SettingsSingleChoiceDialog(
-            title = context.getString(R.string.iptv_settings_start_recording_early_2),
-            options = listOf(0, 1, 2, 5, 10, 15).map { SettingsPickerOption(it, padLabel(context, it)) },
-            selectedValue = s.recordPreMinutes,
-            onOptionSelected = { v -> update { it.copy(recordPreMinutes = v) }; close() },
-            onDismiss = close
-        )
-        LiveDialog.RecordPost -> SettingsSingleChoiceDialog(
-            title = context.getString(R.string.iptv_settings_keep_recording_after_2),
-            options = listOf(0, 2, 5, 10, 15, 30).map { SettingsPickerOption(it, padLabel(context, it)) },
-            selectedValue = s.recordPostMinutes,
-            onOptionSelected = { v -> update { it.copy(recordPostMinutes = v) }; close() },
-            onDismiss = close
-        )
+        LiveDialog.RecordPre -> RecordEarlyPicker(s, ::update, close)
+        LiveDialog.RecordPost -> RecordLatePicker(s, ::update, close)
         LiveDialog.FrameRate -> SettingsSingleChoiceDialog(
             title = context.getString(R.string.iptv_settings_match_frame_rate),
             options = frameRateModes(context).map { (v, t, d) -> SettingsPickerOption(v, t, description = d) },

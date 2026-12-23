@@ -20,6 +20,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.MuiActionRow
+import com.nuvio.tv.ui.screens.settings.LocalAllSettings
+import com.nuvio.tv.ui.screens.settings.SettingsCategory
 import com.nuvio.tv.livetv.mui.MuiChoiceRow
 import com.nuvio.tv.livetv.mui.MuiSettingsGroup
 import com.nuvio.tv.livetv.mui.MuiSidePanel
@@ -61,6 +63,8 @@ internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> 
                 onClick = onOpenIntegrations,
             )
         }
+        val allSettings = LocalAllSettings.current
+        MuiActionRow(title = stringResource(R.string.quick_settings_all_settings), subtitle = null, onClick = { onClose(); allSettings(SettingsCategory.MUSIC) })
     }
 }
 

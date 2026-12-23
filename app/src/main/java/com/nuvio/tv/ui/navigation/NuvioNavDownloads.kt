@@ -27,7 +27,9 @@ internal fun RecordingsRoute(navController: NavHostController, route: String) {
             com.nuvio.tv.livetv.record.RecordingLaunch.open(recordingId, fromStart, route, poster)
             navController.navigate(Screen.LiveTvPlayer.route) { launchSingleTop = true }
         },
-        onOpenSettings = { navController.navigate(Screen.RecordingSettings.route) { launchSingleTop = true } },
+        onOpenSettings = com.nuvio.tv.ui.screens.settings.pageSettingsButton(com.nuvio.tv.ui.screens.settings.SettingsPanelPage.RECORDINGS) {
+            navController.navigate(Screen.RecordingSettings.route) { launchSingleTop = true }
+        },
         onLeave = if (route == Screen.RecordingsOpened.route) ({ navController.popBackStack() }) else null
     )
 }

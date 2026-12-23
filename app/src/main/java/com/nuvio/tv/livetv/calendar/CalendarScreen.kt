@@ -508,6 +508,7 @@ fun CalendarScreen(
                 }
                 if (gear) {
                     val closeGear = { gear = false }
+                    val allSettings = com.nuvio.tv.ui.screens.settings.LocalAllSettings.current
                     com.nuvio.tv.livetv.mui.MuiMenu(
                         title = stringResource(R.string.mui_cal_settings),
                         items = listOf(
@@ -516,6 +517,7 @@ fun CalendarScreen(
                             com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_calendar_show_page), selected = settings.calendarOkAction == "PAGE") { viewModel.setOkAction("PAGE") },
                             com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_calendar_unwatched_only), selected = settings.calendarHideWatched) { viewModel.setHideWatched(!settings.calendarHideWatched); heroKey = null },
                             com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.iptv_calendar_news_talk_shows), selected = !settings.calendarSkipNewsTalk) { viewModel.setSkipNewsTalk(!settings.calendarSkipNewsTalk) },
+                            com.nuvio.tv.livetv.mui.MuiItem(stringResource(R.string.quick_settings_all_settings)) { gear = false; allSettings(com.nuvio.tv.ui.screens.settings.SettingsCategory.CALENDAR) },
                         ),
                         onClose = closeGear,
                     )

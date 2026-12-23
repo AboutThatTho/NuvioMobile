@@ -75,6 +75,7 @@ private sealed interface PanelSpot {
     data object DeselectAll : PanelSpot
     data object Reset : PanelSpot
     data object Done : PanelSpot
+    data object AllSettings : PanelSpot
 }
 
 /**
@@ -122,8 +123,12 @@ internal fun ManageVodGroupsPanel(
     var sorting by remember { mutableStateOf<Int?>(null) }
     // Back with unsaved changes: ask before throwing them away.
     var confirmLeave by remember { mutableStateOf(false) }
-    fun leave() { if (edited.toList() != groups || tidySet() != tidyBefore) confirmLeave = true else onDismiss() }
-    fun finish() = onDone(edited.toList(), tidySet())
+    // All Settings leaves the same way (asking about unsaved changes), then opens Settings.
+    var toSettings by remember { mutableStateOf(false) }
+    val allSettings = com.nuvio.tv.ui.screens.settings.LocalAllSettings.current
+    fun closed() { if (toSettings) allSettings(com.nuvio.tv.ui.screens.settings.SettingsCategory.ON_DEMAND) }
+    fun leave() { if (edited.toList() != groups || tidySet() != tidyBefore) confirmLeave = true else { onDismiss(); closed() } }
+    fun finish() { onDone(edited.toList(), tidySet()); closed() }
     val listState = rememberLazyListState()
     val keys = remember { FocusRequester() }
 
@@ -171,6 +176,7 @@ internal fun ManageVodGroupsPanel(
             PanelSpot.DeselectAll -> edited.indices.forEach { i -> edited[i] = edited[i].copy(visible = false) }
             PanelSpot.Reset -> onReset()
             PanelSpot.Done -> finish()
+            PanelSpot.AllSettings -> { toSettings = true; leave() }
         }
     }
 
@@ -205,6 +211,7 @@ internal fun ManageVodGroupsPanel(
                         PanelSpot.DeselectAll -> listOf(stringResource(R.string.iptv_od_deselect_all))
                         PanelSpot.Reset -> listOf(stringResource(R.string.iptv_od_reset_default))
                         PanelSpot.Done -> listOf(stringResource(R.string.iptv_od_done))
+                        PanelSpot.AllSettings -> listOf(stringResource(R.string.quick_settings_all_settings))
                     })
                     .focusable()
                     .onPreviewKeyEvent { e ->
@@ -224,6 +231,7 @@ internal fun ManageVodGroupsPanel(
                                     is PanelSpot.Hidden -> if (s.index < hidden.lastIndex) s.copy(index = s.index + 1) else firstGroupSpot()
                                     PanelSpot.SelectAll -> PanelSpot.Reset
                                     PanelSpot.DeselectAll -> PanelSpot.Done
+                                    PanelSpot.Reset, PanelSpot.Done -> PanelSpot.AllSettings
                                     else -> s
                                 }; true
                             }
@@ -234,6 +242,7 @@ internal fun ManageVodGroupsPanel(
                                     is PanelSpot.Hidden -> if (s.index > 0) s.copy(index = s.index - 1) else PanelSpot.Part(parts.lastIndex)
                                     PanelSpot.Reset -> PanelSpot.SelectAll
                                     PanelSpot.Done -> PanelSpot.DeselectAll
+                                    PanelSpot.AllSettings -> PanelSpot.Done
                                     else -> if (last >= 0) PanelSpot.Line(last, GroupControl.TOGGLE) else lastTidySpot() ?: s
                                 }; true
                             }
@@ -360,6 +369,8 @@ internal fun ManageVodGroupsPanel(
                     PanelButton(stringResource(R.string.iptv_od_reset_default), primary = false, focused = spot == PanelSpot.Reset, onClick = { press(PanelSpot.Reset) }, modifier = Modifier.weight(1f))
                     PanelButton(stringResource(R.string.iptv_od_done), primary = true, focused = spot == PanelSpot.Done, onClick = { press(PanelSpot.Done) }, modifier = Modifier.weight(1f))
                 }
+                Spacer(Modifier.height(8.dp))
+                PanelButton(stringResource(R.string.quick_settings_all_settings), primary = false, focused = spot == PanelSpot.AllSettings, onClick = { press(PanelSpot.AllSettings) }, modifier = Modifier.fillMaxWidth())
             }
         }
     }
@@ -371,7 +382,7 @@ internal fun ManageVodGroupsPanel(
             runCatching { saveFocus.requestFocus() }
         }
         com.nuvio.tv.ui.components.NuvioDialog(
-            onDismiss = { confirmLeave = false; runCatching { keys.requestFocus() } },
+            onDismiss = { confirmLeave = false; toSettings = false; runCatching { keys.requestFocus() } },
             title = stringResource(R.string.iptv_od_save_changes),
             subtitle = stringResource(R.string.iptv_od_save_changes_hint),
             width = 520.dp
@@ -379,7 +390,7 @@ internal fun ManageVodGroupsPanel(
             com.nuvio.tv.ui.screens.settings.SettingsDialogActionRow {
                 com.nuvio.tv.ui.screens.settings.SettingsDialogActionButton(
                     text = stringResource(R.string.iptv_od_dont_save),
-                    onClick = { confirmLeave = false; onDismiss() }
+                    onClick = { confirmLeave = false; onDismiss(); closed() }
                 )
                 Box(Modifier.focusRequester(saveFocus)) {
                     com.nuvio.tv.ui.screens.settings.SettingsDialogActionButton(

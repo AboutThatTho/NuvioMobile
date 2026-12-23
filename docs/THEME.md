@@ -53,6 +53,9 @@ Menu rules:
   row focused. The parent stays drawn in place; it doesn't reload or jump to the top.
 - An action that leaves the menu calls `onDismiss()` first, then does its work.
 - Pass `onHome` so the Home key closes the menu.
+- A page's settings button always opens a small panel over the page: the few choices people change most, then
+  **All Settings** (`AllSettingsRow`), which opens Settings at that page's section. New pages use `settingsPanel`
+  (`ui/screens/settings/PageSettingsPanels.kt`); never send the button straight to Settings.
 - More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
 - Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).
   Don't copy it into a new row. `NuvioMenuRow` takes phone taps itself (`mobileTap`).

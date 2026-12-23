@@ -287,5 +287,8 @@ internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) 
         SwitchTile(stringResource(R.string.iptv_settings_preview_channels_behind_search), null, s.searchPreview) {
             model.update { it.copy(searchPreview = !it.searchPreview) }
         }
+        Spacer(Modifier.height(8.dp))
+        val allSettings = com.nuvio.tv.ui.screens.settings.LocalAllSettings.current
+        MuiValueRow(stringResource(R.string.quick_settings_all_settings), null) { onClose(); allSettings(null) }
     }
 }
