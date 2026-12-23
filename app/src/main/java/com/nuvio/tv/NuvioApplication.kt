@@ -145,7 +145,6 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         }
         // Before super.onCreate(): Hilt creates injected services there, and the budget is read once.
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "Application.onCreate start")
-        com.nuvio.tv.data.local.DiscoverOldNames.move(this)
         com.nuvio.tv.core.launcher.DebugStrictMode.install()
         val sharingPrefs=getSharedPreferences("settings_sharing",MODE_PRIVATE)
         com.nuvio.tv.settings.sharing.SharingPolicy.install(sharingPrefs.getString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,null)) {
