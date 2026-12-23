@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.navigation
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -10,6 +11,7 @@ import androidx.navigation.NavType
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
+import com.nuvio.tv.LocalSidebarExpanded
 import com.nuvio.tv.core.scout.ScoutCatalogProvider
 import com.nuvio.tv.core.scout.ScoutMixCatalogProvider
 import com.nuvio.tv.domain.model.ScoutFeature
@@ -27,7 +29,7 @@ import com.nuvio.tv.ui.screens.scout.ScoutWordsScreen
 import com.nuvio.tv.ui.screens.scout.ask.AskAccessViewModel
 import com.nuvio.tv.ui.screens.scout.ask.AskScreen
 
-/** Scout's own pages. Its menu page ([ScoutMenuPage]) is a root page, so it's added by [NuvioNavHost]. */
+/** Scout's own pages. Those with the side menu ([ScoutMenuPage], [ScoutMixesPage]) are root pages, added by [NuvioNavHost]. */
 internal fun NavGraphBuilder.scoutPages(navController: NavHostController) {
     composable(Screen.ScoutAsk.route) { AskPage(navController) }
 
@@ -90,8 +92,6 @@ internal fun NavGraphBuilder.scoutPages(navController: NavHostController) {
 
     composable(Screen.ScoutWords.route) { ScoutWordsScreen() }
 
-    composable(Screen.ScoutMixes.route) { ScoutPage(navController, startOnMixes = true) }
-
     composable(Screen.ScoutTaste.route) { ScoutPage(navController, startOnTaste = true) }
 
     composable(Screen.ScoutPicker.route) {
@@ -104,11 +104,25 @@ internal fun NavGraphBuilder.scoutPages(navController: NavHostController) {
     }
 }
 
-/** Scout in the side menu; offers the quick start the first time. */
+/** Scout itself; offers the quick start the first time. [inMenu]: it has its own entry in the side menu. */
 @Composable
-internal fun ScoutMenuPage(navController: NavHostController) {
+internal fun ScoutMenuPage(navController: NavHostController, inMenu: Boolean) {
+    if (!inMenu) BackToOpener(navController)
     ScoutQuickStartGate(onOffer = { navController.navigate(Screen.ScoutQuickStart.route) })
     ScoutPage(navController)
+}
+
+/** Scout opened on its Channels, from their row on Home. */
+@Composable
+internal fun ScoutMixesPage(navController: NavHostController) {
+    BackToOpener(navController)
+    ScoutPage(navController, startOnMixes = true)
+}
+
+/** Back returns to the page this one was opened from, where a menu page's Back opens the side menu. */
+@Composable
+private fun BackToOpener(navController: NavHostController) {
+    BackHandler(enabled = !LocalSidebarExpanded.current) { navController.popBackStack() }
 }
 
 @Composable

@@ -9,7 +9,7 @@ import java.util.Locale
 enum class ScoutSide { MOVIE, SERIES }
 
 enum class ScoutWatch(val code: String, @StringRes val labelRes: Int, @StringRes val titleRes: Int) {
-    ANYTHING("a", R.string.scout_watch_anything, R.string.scout_watch_anything),
+    ANYTHING("a", R.string.library_type_all, R.string.library_type_all),
     MOVIE("m", R.string.scout_title_movies, R.string.scout_title_movies),
     SERIES("s", R.string.scout_watch_series, R.string.scout_title_series),
     ANIME("n", R.string.scout_watch_anime, R.string.scout_watch_anime),

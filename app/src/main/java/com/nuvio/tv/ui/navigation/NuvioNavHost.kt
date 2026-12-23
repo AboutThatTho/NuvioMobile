@@ -118,7 +118,7 @@ fun NuvioNavHost(
     navController: NavHostController,
     startDestination: String = Screen.Home.route,
     hideBuiltInHeaders: Boolean = false,
-    discoverIsRoot: Boolean = false
+    discoverInMenu: Boolean
 ) {
     PlaybackAvailabilityProvider {
         // The NavController keeps its back stack ViewModels in the store of the owner it is
@@ -134,7 +134,7 @@ fun NuvioNavHost(
                     BackgroundTrailerLayer(controller = controller)
                 }
                 com.nuvio.tv.livetv.home.HomePreviewHost(navController) {
-                PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverIsRoot)
+                PlaybackNavHost(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
                 }
                 ScoutAskOverlay(navController)
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
@@ -157,13 +157,11 @@ fun NuvioNavHost(
 // keeps a constant width while navigating between root and non-root routes.
 private fun NavGraphBuilder.rootComposable(
     route: String,
-    withInset: () -> Boolean = { true },
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
-        val inset = if (withInset()) LocalRootContentInset.current else 0.dp
-        Box(modifier = Modifier.padding(start = inset)) {
-            if (withInset()) com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
+        Box(modifier = Modifier.padding(start = LocalRootContentInset.current)) {
+            com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
             content(backStackEntry)
         }
     }
@@ -205,12 +203,12 @@ private fun PlaybackNavHost(
     navController: NavHostController,
     startDestination: String,
     hideBuiltInHeadersNow: Boolean,
-    discoverIsRootNow: Boolean
+    discoverInMenuNow: Boolean
 ) {
     // Read by the pages as they draw. Taken as plain values, a change made the NavHost build every page again, which
     // threw away what was open (turning a phone changes the first).
     val hideBuiltInHeaders by androidx.compose.runtime.rememberUpdatedState(hideBuiltInHeadersNow)
-    val discoverIsRoot by androidx.compose.runtime.rememberUpdatedState(discoverIsRootNow)
+    val discoverInMenu by androidx.compose.runtime.rememberUpdatedState(discoverInMenuNow)
     val playbackAvailability by androidx.compose.runtime.rememberUpdatedState(LocalPlaybackAvailability.current)
     // Live TV fork: every new-look page lines its top bar up with the floating navigation pill the same way.
     androidx.compose.runtime.SideEffect { com.nuvio.tv.livetv.mui.MuiChrome.reserveNavPill = hideBuiltInHeaders }
@@ -738,7 +736,9 @@ private fun PlaybackNavHost(
             )
         }
 
-        rootComposable(Screen.Discover.route, withInset = { discoverIsRoot }) { ScoutMenuPage(navController) }
+        rootComposable(Screen.Discover.route) { ScoutMenuPage(navController, inMenu = discoverInMenu) }
+
+        rootComposable(Screen.ScoutMixes.route) { ScoutMixesPage(navController) }
 
         composable(Screen.PlaylistDownloads.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(

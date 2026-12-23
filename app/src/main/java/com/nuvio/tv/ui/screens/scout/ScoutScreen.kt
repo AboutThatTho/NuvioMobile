@@ -124,7 +124,7 @@ private const val CHOOSING_WHO = "who"
 private const val CHOOSING_COUNTRY = "country"
 private const val FOCUS_TRIES = 8
 private const val WORD_MIXES = "word_mixes"
-private const val WORD_COUNTRY = "word_country"
+private const val WORD_KIND = "word_kind"
 private val COMPACT_PAGE = 680.dp
 private const val ROW_TILES = 4
 private const val TASTE_ACROSS = 10
@@ -303,9 +303,9 @@ fun ScoutScreen(
                 onWatch = {
                     mixesOpen = false
                     countryOpen = false
-                    // From Your Taste a word goes to its picks; pressed there again it doesn't switch itself off.
+                    // From Your Taste a kind goes to its picks. Pressing the kind already on would switch it off.
                     if (onTaste) viewModel.focusTab(ScoutTab.ForYou)
-                    if (!onTaste || state.answers.watch != it) viewModel.pressWatch(it)
+                    if (state.answers.watch != it) viewModel.pressWatch(it)
                 },
                 onAsk = onAsk?.let {
                     {
@@ -555,7 +555,7 @@ private fun scoutTabItems(state: ScoutScreenState): List<ScoutTabItem> {
     }
 }
 
-/** The top of the page: what to watch as words, and everything else as round icons at the end. */
+/** The top of the page: the kind of title and Channels as words, and everything else as round icons at the end. */
 @Composable
 internal fun ScoutTopRow(
     answers: ScoutAnswers,
@@ -585,18 +585,18 @@ internal fun ScoutTopRow(
     // The words begin where the row of moods below them does.
     MobileTwoLines(Modifier.fillMaxWidth().scoutRowExit(down = down), NuvioTheme.spacing.sm, Alignment.Top, fill = true, start = {
         Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = FOCUS_ROOM)) {
-            ScoutWatch.entries.forEach { watch ->
-                ScoutWord(
-                    label = stringResource(watch.labelRes),
-                    onClick = { onWatch(watch) },
-                    modifier = focus("watch_${watch.code}"),
-                    on = !mixesOn && !countryOn && !onTaste && answers.watch == watch
-                )
-                if (watch == ScoutWatch.SERIES && com.nuvio.tv.domain.model.ScoutMixes.available) {
-                    ScoutWord(stringResource(R.string.scout_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
-                }
+            ScoutKindPicker(
+                watch = answers.watch,
+                regional = regional,
+                countryOn = countryOn,
+                on = !mixesOn && !onTaste,
+                button = focus(WORD_KIND),
+                onWatch = onWatch,
+                onCountry = onCountry
+            )
+            if (com.nuvio.tv.domain.model.ScoutMixes.available) {
+                ScoutWord(stringResource(R.string.scout_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
             }
-            if (regional) ScoutWord(stringResource(R.string.scout_regional), onCountry, focus(WORD_COUNTRY), on = countryOn)
         }
     }, end = {
         Row(Modifier.padding(start = if (upright) FOCUS_ROOM else NuvioTheme.spacing.md, end = FOCUS_ROOM), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {

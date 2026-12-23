@@ -49,7 +49,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LocaleCache.kt`: LocaleCache
 - `MainSidebarLegacy.kt`: LegacySidebarScaffold(), classicSidebarRoom()
 - `MainSidebarModern.kt`: ModernSidebarScaffold()
-- `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), isBlockedContentKey(), DrawerItemIcon()
+- `MainSidebarParts.kt`: SidebarFocusRecoveryEffect(), navigateToDrawerRoute(), DISCOVER_PAGES, isBlockedContentKey(), DrawerItemIcon()
 - `ModernSidebarOpenScroll.kt`: ModernSidebarOpenScroll()
 - `NuTubeLabel.kt`: NUTUBE_LABEL, sidebarLabelText(), sidebarLabelInline()
 - `StartupSplashOverlay.kt`: StartupSplashOverlay()
@@ -597,7 +597,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioNavDownloads.kt`: playDownload(), RecordingsRoute()
 - `NuvioNavPlayerRoute.kt`: playerDestination()
 - `NuvioNavStreamRoute.kt`: streamDestination()
-- `ScoutNavGraph.kt`: scoutPages(), ScoutMenuPage(), ScoutAskOverlay(), openHomeFolder(), backToMix(), endToMix()
+- `ScoutNavGraph.kt`: scoutPages(), ScoutMenuPage(), ScoutMixesPage(), ScoutAskOverlay(), openHomeFolder(), backToMix(), endToMix()
 
 ## tv/ui/scout
 
@@ -828,6 +828,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ScoutCountryPage.kt`: ScoutCountryState, ScoutCountryViewModel, scoutCountryName(), scoutCountryRowName(), scoutCountryWhy(), ScoutCountryTabs(), scoutCountryTabKey(), ScoutCountryTiles(), ScoutCountryFirstFocus()
 - `ScoutDropDown.kt`: ScoutDropDownTallest, ScoutDropDown()
 - `ScoutHero.kt`: LOGO_TALL, LOGO_SMALL, ScoutHeroBlock(), ScoutHeroActions(), ScoutCircleIcon(), ScoutHeroKind(), SCOUT_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +3
+- `ScoutKindPicker.kt`: ScoutKindPicker()
 - `ScoutMixNavViewModel.kt`: ScoutMixNavViewModel
 - `ScoutMixOwnScreen.kt`: ScoutMixOwnState, ScoutMixOwnViewModel, scoutFamilyRecipe(), ScoutMixOwnScreen()
 - `ScoutMixScreen.kt`: ScoutMixScreen()

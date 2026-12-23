@@ -5,6 +5,7 @@ import com.nuvio.tv.domain.model.ScoutTitle
 import com.nuvio.tv.domain.model.ScoutRatingEntry
 import com.nuvio.tv.domain.model.ScoutRating
 import com.nuvio.tv.core.scout.ScoutTime
+import com.nuvio.tv.core.scout.ScoutWatch
 import com.nuvio.tv.core.scout.ScoutTasteSummary
 import com.nuvio.tv.core.scout.ScoutTastePerson
 import com.nuvio.tv.core.scout.ScoutTasteBar
@@ -112,6 +113,7 @@ class ScoutPagesTest {
         every { model.focusKey = any() } answers { lastFocus = firstArg() }
         every { model.focusPick(any()) } answers { state.update { it.copy(hero = ScoutShownPick(firstArg())) } }
         every { model.focusTab(any()) } answers { state.update { it.copy(tab = firstArg()) } }
+        every { model.pressWatch(any()) } answers { state.update { it.copy(answers = it.answers.pressWatch(firstArg())) } }
     }
     private val country = MutableStateFlow(
         ScoutCountryState(
@@ -180,6 +182,14 @@ class ScoutPagesTest {
     private fun press(keys: List<Key>) = keys.forEach { key -> compose.onAllNodes(isRoot()).onLast().performKeyInput { pressKey(key) }; settle(3) }
     private fun press(key: Key) = press(listOf(key))
     private fun named(name: String) = compose.onNodeWithContentDescription(name)
+
+    /** From the row of moods: up to the kind's button, and open it. */
+    private fun openKinds() {
+        press(Key.DirectionUp)
+        compose.onNodeWithText("All").assertIsFocused()
+        press(Key.DirectionCenter)
+        settle()
+    }
 
     /** The window's own Back: a key sent to the page alone doesn't reach it. */
     private lateinit var back: androidx.activity.OnBackPressedDispatcher
@@ -254,8 +264,8 @@ class ScoutPagesTest {
     @Test
     fun `a word sits in the middle of its pill`() {
         show()
-        val pill = compose.onNodeWithText("Documentary").getUnclippedBoundsInRoot()
-        val text = compose.onAllNodesWithText("Documentary", useUnmergedTree = true)[0].getUnclippedBoundsInRoot()
+        val pill = compose.onNodeWithText("Channels").getUnclippedBoundsInRoot()
+        val text = compose.onAllNodesWithText("Channels", useUnmergedTree = true)[0].getUnclippedBoundsInRoot()
         assertTrue("$text in $pill", text.height < pill.height)
         assertEquals((text.top - pill.top).value, (pill.bottom - text.bottom).value, 0.6f)
         assertEquals((text.left - pill.left).value, (pill.right - text.right).value, 0.6f)
@@ -280,7 +290,7 @@ class ScoutPagesTest {
     @Test
     fun `the country can be changed, also when it has nothing to show`() {
         show()
-        press(Key.DirectionUp)
+        openKinds()
         compose.onNodeWithText("Regional").performSemanticsAction(SemanticsActions.RequestFocus)
         press(Key.DirectionCenter)
         settle(10)
@@ -298,11 +308,49 @@ class ScoutPagesTest {
     }
 
     @Test
-    fun `Channels keeps the focus on its word and stands next to Series`() {
+    fun `the kinds slide out of one button, which takes the name of the one chosen`() {
         show()
-        press(Key.DirectionUp)
-        compose.onNodeWithText("Series").performSemanticsAction(SemanticsActions.RequestFocus)
-        press(listOf(Key.DirectionRight, Key.DirectionCenter))
+        compose.onNodeWithText("Movies").assertDoesNotExist()
+        openKinds()
+        compose.onNodeWithText("Movies").assertIsFocused()
+        listOf("Series", "Anime", "Documentary", "Regional").forEach { press(Key.DirectionRight); compose.onNodeWithText(it).assertIsFocused() }
+        press(List(3) { Key.DirectionLeft } + Key.DirectionCenter)
+        settle()
+        verify(exactly = 1) { picksModel.pressWatch(ScoutWatch.SERIES) }
+        compose.onNodeWithText("Series").assertIsFocused()
+        compose.onNodeWithText("All").assertDoesNotExist()
+        compose.onNodeWithText("Movies").assertDoesNotExist()
+        press(Key.DirectionCenter)
+        settle()
+        compose.onNodeWithText("All").assertIsFocused()
+        compose.runOnIdle { back.onBackPressed() }
+        settle()
+        compose.onNodeWithText("Series").assertIsFocused()
+        compose.onNodeWithText("All").assertDoesNotExist()
+        press(listOf(Key.DirectionCenter, Key.DirectionDown))
+        settle()
+        compose.onNodeWithText("For you").assertIsFocused()
+        compose.onNodeWithText("All").assertDoesNotExist()
+    }
+
+    @Test
+    fun `from Channels the kind's button goes back to its page as it was`() {
+        state.update { it.copy(answers = ScoutAnswers(watch = ScoutWatch.ANIME)) }
+        show()
+        press(listOf(Key.DirectionUp, Key.DirectionRight, Key.DirectionCenter))
+        settle(10)
+        compose.onNodeWithText("Classic TV").assertExists()
+        press(listOf(Key.DirectionLeft, Key.DirectionCenter))
+        settle(10)
+        compose.onNodeWithText("Classic TV").assertDoesNotExist()
+        compose.onNodeWithText("Anime").assertIsFocused()
+        verify(exactly = 0) { picksModel.pressWatch(any()) }
+    }
+
+    @Test
+    fun `Channels keeps the focus on its word and stands next to the kind`() {
+        show()
+        press(listOf(Key.DirectionUp, Key.DirectionRight, Key.DirectionCenter))
         settle(10)
         compose.onNodeWithText("Channels").assertIsFocused()
         compose.onNodeWithText("Classic TV").assertExists()
