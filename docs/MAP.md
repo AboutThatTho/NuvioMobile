@@ -1132,8 +1132,8 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeCapabilityPolicyTest.kt`: HomeCapabilityPolicyTest
 - `HomeFallbackPolicyTest.kt`: HomeFallbackPolicyTest
 - `HomeForegroundDeliveryTest.kt`: HomeForegroundDeliveryTest
-- `HomeKeeperTest.kt`: HomeKeeperTest
 - `HomeHoldOverOtherAppTest.kt`: HomeHoldOverOtherAppTest
+- `HomeKeeperTest.kt`: HomeKeeperTest
 - `HomeKeyGestureTest.kt`: HomeKeyGestureTest
 - `LauncherCapabilitiesTest.kt`: LauncherCapabilitiesTest
 - `LauncherHomeRequestTest.kt`: LauncherHomeRequestTest
