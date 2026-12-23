@@ -406,6 +406,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideTitlePace.kt`: GuideTitlePace
 - `MuiCardSize.kt`: rememberMuiWideCardSize()
 - `MuiGamePageInfo.kt`: infoTab(), playersTab(), chanceTab()
+- `MuiGlass.kt`: MuiStage, GuideStageArt(), GuideBackdropArt(), teamLight(), guidePanel(), guideGroupsGap
 - `MuiNuvioMenus.kt`: LocalInNuvioDialog, MuiItem, MuiMenu(), MuiDialogFrame(), MuiSidePanel(), NuvioDialogButton(), MuiNameDialog(), MuiTextPrompt(), MuiConfirmDialog(), MuiSwitchRow(), +1
 - `MuiSportsPhone.kt`: UPRIGHT_EDGE, MuiSportsUprightBar()
 - `MuiSportsTables.kt`: MuiTables()
@@ -934,6 +935,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/theme
 
+- `MaterialTones.kt`: hue(), isGrey(), MaterialTones
 - `NuvioButtonColors.kt`: NuvioButtonColors
 - `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, NuvioSkin, NuvioSkins
 
@@ -2514,7 +2516,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiGamePage.kt`: MuiGamePage(), GamePageColumn(), SectionHead(), ReadBlock(), playingKeyForPage(), gamePageFocus(), GameChannelHeader()
 - `MuiGamePanel.kt`: MuiGamePanelCard()
 - `MuiGearPanel.kt`: MuiGearTile(), MuiGearButton(), MuiGearGrid()
-- `MuiGlass.kt`: MuiStage, GuideStageArt(), GuideBackdropArt(), teamLight(), guidePanel(), guideGroupsGap
 - `MuiGuide.kt`: MuiGuide(), MuiGuideShowMenu(), GuideProgramDescription(), guideRenderWindow(), archiveRenderWindow(), guideHistoryStart(), guideRowShows(), adjacentGuideShow(), canStepLeft(), GuideLeftRepeats, +5
 - `MuiGuideDisplay.kt`: MuiDisplayTab, MuiGuideDisplayPanel()
 - `MuiHighlights.kt`: HighlightsRow()
@@ -3557,7 +3558,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CustomThemePalette.kt`: toColorPalette()
 - `FocusRingStyle.kt`: NuvioFocusRingStyle, accentBrush(), createThemeBrush(), createFocusRingStyle()
 - `LayoutMediaTokens.kt`: NuvioLayoutTokens, NuvioMediaTokens, NuvioLayout, NuvioMedia
-- `MaterialTones.kt`: hue(), isGrey(), MaterialTones
 - `MotionFocusTokens.kt`: NuvioMotionDurations, NuvioMotionEasings, NuvioMotionTokens, NuvioFocusTokens, NuvioMotion, NuvioFocus
 - `PrimitiveTokens.kt`: NuvioPrimitives
 - `ShapeTokens.kt`: NuvioRadiusTokens, NuvioShapeTokens, NuvioRadii, NuvioShapes
