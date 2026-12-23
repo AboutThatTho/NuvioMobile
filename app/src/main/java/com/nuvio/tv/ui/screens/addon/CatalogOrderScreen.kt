@@ -34,6 +34,10 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material.icons.filled.FolderOpen
+import androidx.compose.material.icons.filled.LiveTv
+import androidx.compose.material.icons.filled.Title
+import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -69,6 +73,7 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
@@ -77,7 +82,8 @@ import kotlinx.coroutines.delay
 @Composable
 fun CatalogOrderScreen(
     viewModel: CatalogOrderViewModel = hiltViewModel(),
-    onBackPress: () -> Unit
+    onBackPress: () -> Unit,
+    onNavigateToCollections: (() -> Unit)? = null
 ) {
     val uiState by viewModel.uiState.collectAsState()
     // Adding and changing Live TV / Sports rows.
@@ -86,7 +92,6 @@ fun CatalogOrderScreen(
     var editingRowId by remember { mutableStateOf<String?>(null) }
     val liveRows by rowsSetup.rows.collectAsState()
     val emptyRowIds by rowsSetup.emptyRowIds.collectAsState()
-    val playlistNames by rowsSetup.playlistNames.collectAsState()
     if (addingRow) {
         com.nuvio.tv.livetv.home.AddHomeRowDialog(viewModel = rowsSetup, onDismiss = { addingRow = false })
     }
@@ -95,16 +100,38 @@ fun CatalogOrderScreen(
         if (row == null) editingRowId = null
         else com.nuvio.tv.livetv.home.HomeRowOptionsDialog(row = row, viewModel = rowsSetup, onDismiss = { editingRowId = null })
     }
-    // Add a row, and naming rows with their playlist, under the header.
+    val liveRowShown by rowsSetup.liveRowShown.collectAsState()
+    var editingLiveRow by remember { mutableStateOf(false) }
+    var editingNames by remember { mutableStateOf(false) }
+    if (editingLiveRow) com.nuvio.tv.ui.screens.settings.LiveTvHomeRowDialog(rowsSetup, onDismiss = { editingLiveRow = false })
+    if (editingNames) com.nuvio.tv.ui.screens.settings.RowNamesDialog(rowsSetup, onDismiss = { editingNames = false })
+    // Add a row, the Live TV row above the others, what rows' names say and Collections, under the header.
     val liveRowHeaderExtras: @Composable () -> Unit = {
         AddLiveRowCard(onClick = { addingRow = true })
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
-        com.nuvio.tv.ui.screens.settings.SettingsToggleRow(
-            title = stringResource(R.string.home_rows_playlist_names),
-            subtitle = stringResource(R.string.home_rows_playlist_names_hint),
-            checked = playlistNames,
-            onToggle = { rowsSetup.setPlaylistNames(!playlistNames) }
+        SettingsActionRow(
+            title = stringResource(R.string.settings_home_live_row),
+            subtitle = stringResource(R.string.iptv_settings_for_this_profile_tucked_above_your_top_row),
+            value = stringResource(if (liveRowShown) R.string.launcher_settings_on else R.string.launcher_settings_off),
+            leadingIcon = Icons.Default.LiveTv,
+            onClick = { editingLiveRow = true }
         )
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+        SettingsActionRow(
+            title = stringResource(R.string.settings_home_row_names),
+            subtitle = stringResource(R.string.settings_home_row_names_desc),
+            leadingIcon = Icons.Default.Title,
+            onClick = { editingNames = true }
+        )
+        onNavigateToCollections?.let { open ->
+            Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
+            SettingsActionRow(
+                title = stringResource(R.string.collections_card_title),
+                subtitle = stringResource(R.string.collections_card_subtitle),
+                leadingIcon = Icons.Default.FolderOpen,
+                onClick = open
+            )
+        }
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
     }
     val pinToMoveNotice = stringResource(R.string.catalog_order_pin_to_move_toast)
@@ -185,7 +212,7 @@ fun CatalogOrderScreen(
                     onMoveBy = viewModel::moveDuringDrag,
                     onConfirmMove = { viewModel.confirmMove() },
                     onCancelMove = { viewModel.cancelMove() },
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().settingsArrowRoom(reorderScrollState),
                     scrollState = reorderScrollState,
                     contentPadding = PaddingValues(
                         start = NuvioTheme.spacing.xxxl,

@@ -484,11 +484,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">アドオンのインストール、削除、並べ替え</string>
     <string name="settings_content_discovery_section_sources">ソース</string>
     <string name="settings_content_discovery_plugins_subtitle">リポジトリとストリームプロバイダーを管理</string>
-    <string name="settings_integration">連携 &amp; トラッキング</string>
     <string name="settings_playback">再生</string>
     <string name="settings_tracking_title">トラッキング</string>
     <string name="settings_tracking_description">トラッキングプロバイダーを接続し、ライブラリと視聴を続けるに使用するプロバイダーを選択します。</string>
-    <string name="tracking_accounts_title">アカウント</string>
     <string name="tracking_accounts_subtitle">トラッキングサービスを接続・管理</string>
     <string name="tracking_sources_title">ソース</string>
     <string name="tracking_sources_subtitle">Nuvioがライブラリと視聴進行状況を読み取る場所を選択。再生スクロブルはすべての接続サービスに送信されます。</string>

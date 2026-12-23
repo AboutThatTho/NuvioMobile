@@ -59,6 +59,7 @@ import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioRadii
 import com.nuvio.tv.ui.theme.NuvioStrokes
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.components.skinPanel
@@ -204,6 +205,10 @@ internal fun ModernSidebarBlurPanel(
                 }
             }
         }
+        if (com.nuvio.tv.launcher.rememberMenuLogoShown().value) Box(
+            Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm),
+            contentAlignment = Alignment.Center
+        ) { com.nuvio.tv.launcher.MenuLogo(alpha = sidebarLabelAlpha) }
         // Shrinks a little to fit when the pages don't (Settings → Sidebar).
         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
         androidx.compose.foundation.layout.BoxWithConstraints(
@@ -213,10 +218,12 @@ internal fun ModernSidebarBlurPanel(
         ) {
             val room = maxHeight - 8.dp
             ModernSidebarOpenScroll { // Fork: opens at the highlighted page, no glide down to it
+            val pagesScroll = rememberScrollState()
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .verticalScroll(rememberScrollState())
+                    .listEdgeFade(pagesScroll)
+                    .verticalScroll(pagesScroll)
                     // Room for the highlighted item, which grows a little.
                     .padding(vertical = 4.dp)
             ) {

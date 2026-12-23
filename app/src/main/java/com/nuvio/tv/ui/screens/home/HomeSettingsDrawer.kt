@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -41,6 +42,9 @@ import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.party.ActiveParty
+import com.nuvio.tv.ui.screens.party.PartyDrawerContent
+import com.nuvio.tv.ui.screens.party.PartyViewModel
 import com.nuvio.tv.cameras.CamerasPanel
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
@@ -54,11 +58,12 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.quietTap
 import com.nuvio.tv.ui.util.spokenHeading
 
-private enum class DrawerMode { MENU, APPS, CAMERAS }
+private enum class DrawerMode { MENU, APPS, CAMERAS, PARTY }
 
 /**
  * The gear at the top right of Home: a side panel with Apps (the installed apps, opened right in the
- * panel), the launcher's settings and Android's own settings. Home closes it.
+ * panel), Watch Party, the launcher's settings and Android's own settings. Home closes it. Holding the Home button opens
+ * it over any other page or app (LauncherGearPanel, GearPanelActivity).
  */
 @Composable
 fun HomeSettingsDrawer(
@@ -68,9 +73,15 @@ fun HomeSettingsDrawer(
     onOpenLibrary: () -> Unit = {},
     /** Open straight on the apps list (a remote button mapped to "Open Apps"). */
     startInApps: Boolean = false,
-    appsViewModel: InstalledAppsViewModel = hiltViewModel()
+    /** Watch with the party, from Watch Party in the panel. */
+    onOpenWatchParty: (ActiveParty) -> Unit = {},
+    /** Opened on Home, whose top bar already has the Now Playing card. */
+    onHome: Boolean = false,
+    appsViewModel: InstalledAppsViewModel = hiltViewModel(),
+    partyViewModel: PartyViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
+    val partyAvailable by partyViewModel.party.available.collectAsStateWithLifecycle()
     val allApps by appsViewModel.apps.collectAsStateWithLifecycle()
     // Apps hidden from this panel are listed in Settings > Hidden apps, where they're brought back.
     val apps = remember(allApps) { allApps.filterNot { it.hiddenInGear } }
@@ -132,10 +143,14 @@ fun HomeSettingsDrawer(
                         onOpenCameras = { cameFrom = HomeQuickTile.CAMERAS; mode = DrawerMode.CAMERAS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,
+                        onOpenWatchParty = { cameFrom = HomeQuickTile.WATCH_PARTY; mode = DrawerMode.PARTY },
+                        showNowPlaying = !onHome,
+                        partyAvailable = partyAvailable,
                         onDismiss = onDismiss,
                         cameFrom = cameFrom
                     )
                     DrawerMode.CAMERAS -> CamerasPanel(firstFocus = first, onDismiss = onDismiss)
+                    DrawerMode.PARTY -> PartyDrawerContent(onWatch = { onDismiss(); onOpenWatchParty(it) })
                     DrawerMode.APPS -> Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Text(
                             stringResource(R.string.apps_title),
@@ -146,6 +161,7 @@ fun HomeSettingsDrawer(
                         if (apps.isEmpty()) {
                             Text(stringResource(R.string.apps_empty), color = NuvioTheme.colors.TextSecondary)
                         } else {
+                            val recent = rememberRecentApps()
                             LazyVerticalGrid(
                                 columns = GridCells.Fixed(2),
                                 contentPadding = PaddingValues(vertical = 8.dp),
@@ -159,13 +175,25 @@ fun HomeSettingsDrawer(
                                         if (step != 0) appsViewModel.moveAmongAll(carried, step)
                                     }
                             ) {
+                                if (recent.isNotEmpty()) item(key = "recent", span = { GridItemSpan(maxLineSpan) }) {
+                                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                                        DrawerAppsHeading(R.string.gear_panel_recent_apps)
+                                        RecentAppsLine(
+                                            recent,
+                                            firstModifier = Modifier.focusRequester(first),
+                                            onOpen = { pkg -> apps.firstOrNull { it.packageName == pkg }?.let { if (appsViewModel.launch(it)) onDismiss() } },
+                                            onLongClick = { pkg -> actionsFor = apps.firstOrNull { it.packageName == pkg } }
+                                        )
+                                        DrawerAppsHeading(R.string.gear_panel_all_apps, Modifier.padding(top = 8.dp))
+                                    }
+                                }
                                 items(apps, key = { it.packageName }) { app ->
                                     InstalledAppCard(
                                         app = app,
                                         loadImage = appsViewModel::image,
                                         onClick = { if (!move.placeAt(app.packageName, apps.map { it.packageName }) && appsViewModel.launch(app)) onDismiss() },
                                         onLongClick = { actionsFor = app },
-                                        modifier = if (app == apps.first()) Modifier.focusRequester(first) else Modifier,
+                                        modifier = if (recent.isEmpty() && app == apps.first()) Modifier.focusRequester(first) else Modifier,
                                         moving = move.carrying == app.packageName,
                                         width = 158.dp,
                                         menu = true
@@ -200,3 +228,11 @@ fun HomeSettingsDrawer(
         }
     }
 }
+
+@Composable
+private fun DrawerAppsHeading(textRes: Int, modifier: Modifier = Modifier) = Text(
+    stringResource(textRes),
+    style = MaterialTheme.typography.titleSmall,
+    color = NuvioTheme.colors.TextSecondary,
+    modifier = modifier.spokenHeading()
+)

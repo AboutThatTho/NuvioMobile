@@ -106,9 +106,16 @@ import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.livetv.mui.MuiItem
 import com.nuvio.tv.livetv.mui.MuiMenu
 import com.nuvio.tv.mobile.mobileHold
+import com.nuvio.tv.radio.RadioLiveBar
+import com.nuvio.tv.radio.RadioNowPlayingBackdrop
+import com.nuvio.tv.radio.RadioNowPlayingInfo
+import com.nuvio.tv.radio.RadioSongLike
+import com.nuvio.tv.radio.RadioStation
+import com.nuvio.tv.radio.rememberRadioLiked
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.ui.spokenSeekBar
 import com.nuvio.tv.ui.util.spokenHeading
@@ -138,7 +145,10 @@ internal fun MusicNowPlayingScreen(
     val lyricsViewModel = androidx.lifecycle.viewmodel.compose.viewModel<MusicLyricsViewModel> { MusicLyricsViewModel() }
     val lyricsState by lyricsViewModel.state.collectAsState()
     val song = state.song
-    val isLiked = song?.videoId?.let { id -> liked.any { it.videoId == id } } == true
+    // A radio station: live, so nothing to seek, shuffle or read along to, and Like is for the song on air.
+    val station = song?.takeIf { RadioStation.isRadio(it) }
+    val context = LocalContext.current
+    val isLiked = if (station != null) rememberRadioLiked(station, liked) else song?.videoId?.let { id -> liked.any { it.videoId == id } } == true
     val downloadEntry = song?.videoId?.let { downloads.entry(it) }
     val downloadStarting = song?.videoId?.let { downloads.starting.containsKey(it) } == true
     val downloadActive = downloadStarting ||
@@ -160,7 +170,7 @@ internal fun MusicNowPlayingScreen(
     val playFocus = remember { FocusRequester() }
     val artistFocus = remember { FocusRequester() }
     val likeFocus = remember { FocusRequester() }
-    val canOpenArtist = song?.artist?.isNotBlank() == true
+    val canOpenArtist = station == null && song?.artist?.isNotBlank() == true
     var artistFocused by remember { mutableStateOf(false) }
     // Account/home rows don't always carry the album; the watch queue entry does.
     var albumInfo by remember(song?.videoId) { mutableStateOf<Pair<String?, String?>?>(null) }
@@ -186,6 +196,7 @@ internal fun MusicNowPlayingScreen(
     val windowInfo = LocalWindowInfo.current
     val colors = musicAuroraColors()
     var nowTab by remember { mutableStateOf(NowPlayingTab.LYRICS) }
+    val tabs = if (station != null) listOf(NowPlayingTab.INFO) else NowPlayingTab.entries
 
     DisposableEffect(Unit) {
         MusicPlayer.setFastProgress(true)
@@ -194,9 +205,9 @@ internal fun MusicNowPlayingScreen(
 
     LaunchedEffect(song?.videoId) {
         panels.lyricsExpanded = false
-        nowTab = NowPlayingTab.LYRICS
-        lyricsViewModel.load(song)
-        MusicPlayer.prepareVideoForCurrentTrack()
+        nowTab = tabs.first()
+        lyricsViewModel.load(song.takeIf { station == null })
+        if (station == null) MusicPlayer.prepareVideoForCurrentTrack()
     }
 
     LaunchedEffect(windowInfo) {
@@ -210,10 +221,10 @@ internal fun MusicNowPlayingScreen(
     }
 
     Box(modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
-        MusicAuroraBackground(
+        if (station != null) RadioNowPlayingBackdrop(station) else MusicAuroraBackground(
             modifier = Modifier.fillMaxSize()
         )
-        Box(
+        if (station == null) Box(
             Modifier
                 .fillMaxSize()
                 .background(
@@ -278,7 +289,7 @@ internal fun MusicNowPlayingScreen(
                     )
                     Spacer(Modifier.width(8.dp))
                 }
-                MusicRoundButton(
+                if (station == null) MusicRoundButton(
                     icon = if (panels.lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
                     label = if (panels.lyricsExpanded) stringResource(R.string.music_p2_exit_canvas) else stringResource(R.string.music_p2_canvas_lyrics),
                     active = panels.lyricsExpanded,
@@ -330,6 +341,7 @@ internal fun MusicNowPlayingScreen(
                                 )
                                 MusicArtwork(
                                     url = song?.thumbnailUrl,
+                                    name = song?.title,
                                     modifier = Modifier.size(art),
                                     cornerRadius = 20.dp,
                                     iconSize = 72.dp,
@@ -343,6 +355,7 @@ internal fun MusicNowPlayingScreen(
                             val source = song?.let {
                                 state.playbackSource?.takeIf { name -> name.isNotBlank() }
                                     ?: when {
+                                        station != null -> stringResource(R.string.radio_nav_label)
                                         it.videoId.startsWith("webdav:") -> stringResource(R.string.music_integrations_webdav)
                                         it.videoId.startsWith("navidrome:") -> stringResource(R.string.music_integrations_navidrome)
                                         it.videoId.startsWith(MusicEmbyStore.PREFIX) -> stringResource(R.string.music_emby_name)
@@ -405,7 +418,7 @@ internal fun MusicNowPlayingScreen(
                                         modifier = Modifier.weight(1f, fill = false)
                                     )
                                     Spacer(Modifier.width(4.dp))
-                                    Icon(
+                                    if (canOpenArtist) Icon(
                                         Icons.Default.KeyboardArrowRight,
                                         contentDescription = stringResource(R.string.music_p2_open_artist),
                                         tint = if (artistFocused) MusicPalette.accent
@@ -498,19 +511,7 @@ internal fun MusicNowPlayingScreen(
                                     label = if (isLiked) stringResource(R.string.music_p2_liked) else stringResource(R.string.music_p2_like),
                                     modifier = Modifier.focusRequester(likeFocus),
                                     active = isLiked,
-                                    onClick = {
-                                        song?.let {
-                                            val likedNow = MusicLibrary.toggleLike(it)
-                                            when {
-                                                it.videoId.startsWith("navidrome:") ->
-                                                    scope.launch(Dispatchers.IO) {
-                                                        MusicNavidrome.setStarred(it, likedNow)
-                                                    }
-                                                it.localUri.isNullOrBlank() ->
-                                                    MusicAccountRepository.syncLike(it, likedNow)
-                                            }
-                                        }
-                                    }
+                                    onClick = { if (station != null) RadioSongLike.likeOnAir(context, station) else song?.let(MusicLikes::toggle) }
                                 )
                                 MusicButton(
                                     compact = true,
@@ -519,6 +520,7 @@ internal fun MusicNowPlayingScreen(
                                     label = stringResource(R.string.music_screen_playlist),
                                     onClick = { if (song != null) panels.showPlaylistPicker = true }
                                 )
+                                song?.let { MusicNowPlayingPins(it) }
                                 if (song?.localUri == null) {
                                     MusicButton(
                                         compact = true,
@@ -528,7 +530,7 @@ internal fun MusicNowPlayingScreen(
                                         onClick = { song?.let { MusicPlayer.startRadio(it) } }
                                     )
                                 }
-                                MusicButton(
+                                if (station == null) MusicButton(
                                     compact = true,
                                     lift = false,
                                     icon = Icons.Default.Shuffle,
@@ -536,7 +538,7 @@ internal fun MusicNowPlayingScreen(
                                     active = state.shuffle,
                                     onClick = { MusicPlayer.setShuffle(!state.shuffle) }
                                 )
-                                MusicButton(
+                                if (station == null) MusicButton(
                                     compact = true,
                                     lift = false,
                                     icon = if (state.repeatMode == RepeatMode.ONE) {
@@ -571,7 +573,7 @@ internal fun MusicNowPlayingScreen(
 
                             Spacer(Modifier.height(8.dp))
                             val duration = state.durationMs.coerceAtLeast(1L)
-                            NowSeekBar(
+                            if (station != null) RadioLiveBar() else NowSeekBar(
                                 progress = (state.positionMs.toFloat() / duration).coerceIn(0f, 1f),
                                 onSeekFraction = { fraction ->
                                     MusicPlayer.seekTo((fraction * duration).toLong())
@@ -579,7 +581,7 @@ internal fun MusicNowPlayingScreen(
                                 modifier = Modifier.fillMaxWidth().spokenSeekBar(state.positionMs, state.durationMs) { MusicPlayer.seekTo(it) }
                             )
                             Spacer(Modifier.height(4.dp))
-                            Row(
+                            if (station == null) Row(
                                 Modifier.fillMaxWidth(),
                                 horizontalArrangement = Arrangement.SpaceBetween
                             ) {
@@ -616,7 +618,7 @@ internal fun MusicNowPlayingScreen(
                             // Room for the name under the highlighted button (Pause), clear of the tabs.
                             Spacer(Modifier.height(28.dp))
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                NowPlayingTab.entries.forEach { tab ->
+                                tabs.forEach { tab ->
                                     MusicSubTab(
                                         label = stringResource(tab.labelRes),
                                         selected = nowTab == tab,
@@ -642,7 +644,7 @@ internal fun MusicNowPlayingScreen(
                                         state = state,
                                         playFocus = playFocus
                                     )
-                                    NowPlayingTab.INFO -> NowInfoPanel(
+                                    NowPlayingTab.INFO -> if (station != null) RadioNowPlayingInfo(station) else NowInfoPanel(
                                         song = song,
                                         state = state,
                                         isLiked = isLiked
@@ -665,7 +667,7 @@ internal fun MusicNowPlayingScreen(
 
         if (panels.showPlaylistPicker) {
             val addTo: (String) -> Unit = { id ->
-                song?.let { MusicLibrary.addToPlaylist(id, it) }
+                if (station != null) RadioSongLike.saveOnAir(context, station, id) else song?.let { MusicLibrary.addToPlaylist(id, it) }
                 panels.showPlaylistPicker = false
             }
             MuiMenu(
@@ -1068,6 +1070,7 @@ private fun UpNextRow(
         )
         MusicArtwork(
             url = song.thumbnailUrl,
+            name = song.title,
             modifier = Modifier.size(40.dp),
             cornerRadius = 6.dp,
             iconSize = 16.dp

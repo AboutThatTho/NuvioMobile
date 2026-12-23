@@ -25,7 +25,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.domain.model.ExperienceMode
 import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.OndemandVideo
 
 @Composable
@@ -233,13 +232,6 @@ internal fun SettingsDetailPane(
             page = LiveTvPage.ON_DEMAND,
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.ON_DEMAND]
-            } else {
-                null
-            }
-        )
-        SettingsCategory.DOWNLOADS -> DownloadsSettingsContent(
-            initialFocusRequester = if (allowDetailAutofocus) {
-                contentFocusRequesters[SettingsCategory.DOWNLOADS]
             } else {
                 null
             }

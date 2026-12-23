@@ -394,6 +394,8 @@ fun ModernHomeContent(
             if (verticalRowListState.isScrollInProgress) return@LaunchedEffect
             val selection = focusedCatalogSelection.value ?: return@LaunchedEffect
             if (selection.payload !is ModernPayload.Catalog) return@LaunchedEffect
+            // Fork: a song or station has no film picture to open out into.
+            if (com.nuvio.tv.livetv.home.SavedHomeIds.isMusic(selection.payload.itemId)) return@LaunchedEffect
             val expansionDelayMs = (uiState.focusedPosterBackdropExpandDelaySeconds.coerceAtLeast(0) * 1000L).coerceAtLeast(150L)
             delay(expansionDelayMs)
             if (!lifecycleOwner.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@LaunchedEffect
@@ -879,7 +881,9 @@ fun ModernHomeContent(
                     val enrichingId = enrichingItemId.value
                     val enrichmentActive = enrichingId != null && enrichingId == activeItemId
 
-                    val enrichedItem = activeItemId?.let { enrichedPreviews.value[it] }
+                    // Fork: a song or station changes by itself (its artist's picture, the song on air), so its own card is the current one.
+                    val musicCard = activeItemId != null && com.nuvio.tv.livetv.home.SavedHomeIds.isMusic(activeItemId)
+                    val enrichedItem = activeItemId?.takeUnless { musicCard }?.let { enrichedPreviews.value[it] }
                     val enrichedHero = if (enrichedItem != null) {
                         HeroPreview(
                             title = enrichedItem.name,
@@ -924,7 +928,7 @@ fun ModernHomeContent(
                     val heroEnrichmentEnabled = uiState.heroEnrichmentEnabled
                     val enrichmentFailed = activeItemId != null && activeItemId in failedEnrichmentIds.value
                     val effectiveEnrichmentActive = activeCarouselItem == null || enrichmentActive ||
-                        (enrichedHero == null && activeItemId != null && heroEnrichmentEnabled && !enrichmentFailed)
+                        (enrichedHero == null && activeItemId != null && heroEnrichmentEnabled && !enrichmentFailed && !musicCard)
                     
                     val activeRowKeyVal = activeRowKey.value
                     val activeRow = activeRowKeyVal?.let { rowByKey[it] }
@@ -1221,7 +1225,7 @@ fun ModernHomeContent(
                 val liveHero = liveHeroShownState.value
                 if (liveHero != null) {
                     com.nuvio.tv.livetv.home.LiveHeroTitle(liveHero, heroMetadataModifier)
-                } else {
+                } else if (!appsRowShowing) { // The Apps row shows no title
                     HeroTitleBlock(
                         previewProvider = {
                             val state = heroSceneStateLambda()
@@ -1237,26 +1241,6 @@ fun ModernHomeContent(
                     )
                 }
             }
-            if (!appsRowShowing) HeroTitleBlock( // The Apps row shows no title
-                previewProvider = {
-                    val state = heroSceneStateLambda()
-                    if (isRapidHorizontalNav.value || state.enrichmentActive || liveHeroShownState.value != null) null
-                    else state.preview
-                },
-                enrichmentActive = {
-                    // A Live TV or Sports card's block is showing: drop the movie text kept underneath.
-                    if (liveHeroShownState.value != null) true
-                    else if (isRapidHorizontalNav.value) false
-                    else heroSceneStateLambda().enrichmentActive
-                },
-                portraitMode = !useLandscapePosters,
-                showImdbRatings = uiState.homeImdbRatingsVisibility.showRatings,
-                mdbListShowOnHero = uiState.mdbListShowOnHero,
-                mdbListRatingOrder = uiState.mdbListRatingOrder,
-                descriptionAutoScrollEnabled = uiState.heroDescriptionAutoScrollEnabled,
-                modifier = heroMetadataModifier
-            )
-
             } // End of the hero Box
 
             val latestOnFocusedRowKeyChanged by rememberUpdatedState(onFocusedRowKeyChanged)

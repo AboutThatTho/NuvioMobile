@@ -41,40 +41,30 @@ import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-/** The themes to pick from, for the launcher or for Settings. */
+/** The themes to pick from, for the launcher or for Settings, side by side in a settings card. [title] finds it in Search Settings. */
 @Composable
-internal fun SkinPickerGroup(
-    title: String,
-    subtitle: String,
-    selected: AppSkin,
-    onSelect: (AppSkin) -> Unit
-) {
+internal fun SkinPickerRow(title: String, selected: AppSkin, onSelect: (AppSkin) -> Unit) {
     val focusRequesters = remember { AppSkin.entries.associateWith { FocusRequester() } }
-    SettingsGroupCard(
-        modifier = Modifier.fillMaxWidth(),
-        title = title,
-        subtitle = subtitle
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(IntrinsicSize.Min)
+            .padding(NuvioTheme.spacing.xs)
+            .settingsSearchTarget(title, enabled = true)
+            .settingsOptionRow(focusRequesters.getValue(selected)),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(IntrinsicSize.Min)
-                .padding(NuvioTheme.spacing.xs)
-                .settingsOptionRow(focusRequesters.getValue(selected)),
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-            AppSkin.entries.forEach { skin ->
-                SettingsOptionCard(
-                    title = skin.localizedName(),
-                    description = skin.localizedDescription(),
-                    isSelected = skin == selected,
-                    onClick = { onSelect(skin) },
-                    modifier = Modifier
-                        .weight(1f)
-                        .fillMaxHeight()
-                        .focusRequester(focusRequesters.getValue(skin))
-                )
-            }
+        AppSkin.entries.forEach { skin ->
+            SettingsOptionCard(
+                title = skin.localizedName(),
+                description = skin.localizedDescription(),
+                isSelected = skin == selected,
+                onClick = { onSelect(skin) },
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .focusRequester(focusRequesters.getValue(skin))
+            )
         }
     }
 }

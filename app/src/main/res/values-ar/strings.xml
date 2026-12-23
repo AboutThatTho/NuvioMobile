@@ -437,7 +437,6 @@
     <string name="settings_account">الحساب</string>
     <string name="settings_profiles">الملفات الشخصية</string>
     <string name="settings_layout">التخطيط</string>
-    <string name="settings_integration">الخدمات المرتبطة &amp; التتبع</string>
     <string name="settings_playback">التشغيل</string>
     <string name="settings_advanced">متقدم</string>
     <string name="settings_advanced_subtitle">الأداء، التنقل، ذاكرة التخزين المؤقت، والتشخيصات</string>
@@ -3311,7 +3310,6 @@
     <string name="theme_color_jade">يشمي</string>
     <string name="theme_color_rose_gold">ذهبي وردي</string>
     <string name="tracking_accounts_subtitle">ربط وإدارة خدمات التتبع</string>
-    <string name="tracking_accounts_title">الحسابات</string>
     <string name="tracking_connecting_provider">جارٍ بدء الاتصال بـ %1$s…</string>
     <string name="tracking_finish_connection">إتمام الموافقة على الاتصال</string>
     <string name="tracking_library_source_dialog_subtitle">اختر الخدمة التي يقرأ منها Nuvio مكتبتك. التشغيل يُسجل في كل خدمة متصلة.</string>

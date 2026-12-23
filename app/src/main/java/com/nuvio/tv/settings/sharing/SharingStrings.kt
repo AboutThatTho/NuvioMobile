@@ -348,6 +348,7 @@ internal object SharingStrings {
         "media:music/download_quality" to R.string.sharing_music_download_quality,
         "media:music/wifi_only_downloads" to R.string.sharing_music_wifi_only_downloads,
         "live/side_menu_line" to R.string.sharing_f_live_side_menu_line,
+        "live/side_menu_nutube_line" to R.string.sharing_f_live_side_menu_nutube_line,
         "live/side_menu_order" to R.string.sharing_f_live_side_menu_order,
         "global:torrent/cache_size" to R.string.sharing_f_global_torrent_cache_size,
         "global:torrent/enable_upload" to R.string.sharing_f_global_torrent_enable_upload,

@@ -484,11 +484,9 @@
     <string name="settings_content_discovery">תוכן &amp; תוספים</string>
     <string name="settings_content_discovery_subtitle">תוספים, פלאגינים, קטלוגים ומקורות גילוי</string>
     <string name="settings_content_discovery_plugins_subtitle">ניהול מאגרים וספקי מקורות</string>
-    <string name="settings_integration">אינטגרציות &amp; מעקב</string>
     <string name="settings_playback">הפעלה</string>
     <string name="settings_tracking_title">מעקב</string>
     <string name="settings_tracking_description">יש לחבר ספקי מעקב ולבחור איזה מהם מפעיל את הספרייה והמשך הצפייה שלך.</string>
-    <string name="tracking_accounts_title">חשבונות</string>
     <string name="tracking_accounts_subtitle">חיבור וניהול שירותי מעקב</string>
     <string name="tracking_sources_title">מקורות</string>
     <string name="tracking_sources_subtitle">יש לבחור מאיפה Nuvio קוראת את הספרייה והתקדמות הצפייה שלך. הצפייה תסונכרן לכל שירות מחובר.</string>

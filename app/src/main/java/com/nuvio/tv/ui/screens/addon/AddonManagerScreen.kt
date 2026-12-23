@@ -75,6 +75,7 @@ import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.components.TrackingAddonConsentDialog
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -423,7 +424,7 @@ fun AddonManagerScreen(
             onCancelMove = viewModel::cancelAddonMove,
             modifier = Modifier
                 .fillMaxSize()
-                .focusRestorer(deleteRestoreFallback ?: surfaceFocusRequester),
+                .focusRestorer(deleteRestoreFallback ?: surfaceFocusRequester).settingsArrowRoom(addonOrderScrollState),
             scrollState = addonOrderScrollState,
             contentPadding = PaddingValues(horizontal = 36.dp, vertical = 28.dp),
             header = {

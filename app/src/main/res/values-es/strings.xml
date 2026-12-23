@@ -474,11 +474,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Instala, elimina y ordena tus complementos</string>
     <string name="settings_content_discovery_section_sources">Fuentes</string>
     <string name="settings_content_discovery_plugins_subtitle">Administra repositorios y proveedores de transmisión</string>
-    <string name="settings_integration">Integraciones &amp; Seguimiento</string>
     <string name="settings_playback">Reproducción</string>
     <string name="settings_tracking_title">Seguimiento</string>
     <string name="settings_tracking_description">Conecta proveedores de seguimiento y elige cuál impulsa tu Biblioteca y Continuar viendo.</string>
-    <string name="tracking_accounts_title">Cuentas</string>
     <string name="tracking_accounts_subtitle">Conecta y administra servicios de seguimiento</string>
     <string name="tracking_sources_title">Fuentes</string>
     <string name="tracking_sources_subtitle">Elige de dónde lee Nuvio tu biblioteca y tu progreso de visualización. La reproducción hace scrobbling en todos los servicios conectados.</string>

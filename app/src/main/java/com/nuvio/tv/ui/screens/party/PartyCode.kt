@@ -177,6 +177,7 @@ internal fun CodeKeypad(
     firstKeyFocusRequester: FocusRequester,
     submitFocusRequester: FocusRequester,
     modifier: Modifier = Modifier,
+    keyHeight: Dp = 44.dp,
 ) {
     Column(
         modifier = modifier.onPreviewKeyEvent { event ->
@@ -209,6 +210,7 @@ internal fun CodeKeypad(
                             enabled = enabled,
                             modifier = Modifier
                                 .weight(1f)
+                                .height(keyHeight)
                                 .then(
                                     if (rowIndex == 0 && columnIndex == 0) Modifier.focusRequester(firstKeyFocusRequester)
                                     else Modifier
@@ -228,7 +230,7 @@ internal fun CodeKeypad(
             KeypadButton(
                 onClick = onDelete,
                 enabled = enabled,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).height(keyHeight),
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.Backspace,
@@ -242,6 +244,7 @@ internal fun CodeKeypad(
                 primary = true,
                 modifier = Modifier
                     .weight(3f)
+                    .height(keyHeight)
                     .focusRequester(submitFocusRequester),
             ) {
                 Text(
@@ -265,9 +268,7 @@ private fun KeypadButton(
     Button(
         onClick = onClick,
         enabled = enabled,
-        modifier = modifier
-            .height(44.dp)
-            .focusProperties { canFocus = enabled },
+        modifier = modifier.focusProperties { canFocus = enabled },
         colors = ButtonDefaults.colors(
             containerColor = if (primary) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
             contentColor = NuvioTheme.colors.TextPrimary,

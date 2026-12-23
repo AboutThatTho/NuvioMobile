@@ -175,26 +175,13 @@ fun ThemeSettingsContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .settingsArrowRoom(themeScrollState)
                 .verticalScroll(themeScrollState),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
             SettingsDetailHeader(
                 title = stringResource(R.string.appearance_title),
                 subtitle = stringResource(R.string.appearance_subtitle)
-            )
-
-            SkinPickerGroup(
-                title = stringResource(R.string.appearance_launcher_theme),
-                subtitle = stringResource(R.string.appearance_launcher_theme_subtitle),
-                selected = uiState.launcherSkin,
-                onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectLauncherSkin(it)) }
-            )
-
-            SkinPickerGroup(
-                title = stringResource(R.string.appearance_settings_theme),
-                subtitle = stringResource(R.string.appearance_settings_theme_subtitle),
-                selected = uiState.settingsSkin,
-                onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsSkin(it)) }
             )
 
             SettingsGroupCard(
@@ -207,7 +194,8 @@ fun ThemeSettingsContent(
                         state = themeRowState,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .settingsOptionRow(firstThemeFocusRequester),
+                            .settingsOptionRow(firstThemeFocusRequester)
+                            .settingsRowArrowRoom(themeRowState),
                         contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -272,21 +260,35 @@ fun ThemeSettingsContent(
                 }
             }
 
-            if (!com.nuvio.tv.mobile.rememberIsMobileView()) // A phone has one settings look
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
-                title = stringResource(R.string.appearance_settings_style),
-                subtitle = stringResource(R.string.appearance_settings_style_subtitle)
+                title = stringResource(R.string.appearance_launcher_theme),
+                subtitle = stringResource(R.string.appearance_launcher_theme_subtitle)
             ) {
-                val firstAvailableStyle = uiState.availableSettingsUiStyles.firstOrNull()
-                    ?: SettingsUiStyle.entries.first()
-                if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Stacked in the mobile view
-                    Column(
+                SkinPickerRow(
+                    title = stringResource(R.string.appearance_launcher_theme),
+                    selected = uiState.launcherSkin,
+                    onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectLauncherSkin(it)) }
+                )
+            }
+
+            val phone = com.nuvio.tv.mobile.rememberIsMobileView() // A phone has one settings style, so only the theme
+            SettingsGroupCard(
+                modifier = Modifier.fillMaxWidth(),
+                title = stringResource(if (phone) R.string.appearance_settings_theme else R.string.appearance_settings_style),
+                subtitle = stringResource(if (phone) R.string.appearance_settings_theme_subtitle else R.string.appearance_settings_style_subtitle)
+            ) {
+                if (!phone) {
+                    val firstAvailableStyle = uiState.availableSettingsUiStyles.firstOrNull()
+                        ?: SettingsUiStyle.entries.first()
+                    Row(
                         modifier = Modifier
                             .fillMaxWidth()
+                            .height(IntrinsicSize.Min)
                             .padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs)
+                            .settingsSearchTarget(stringResource(R.string.appearance_settings_style), enabled = true)
                             .settingsOptionRow(styleFocusRequesters.getValue(firstAvailableStyle)),
-                        verticalArrangement = Arrangement.spacedBy(10.dp)
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
                         uiState.availableSettingsUiStyles.forEach { style ->
                             SettingsOptionCard(
@@ -295,33 +297,22 @@ fun ThemeSettingsContent(
                                 isSelected = style == uiState.settingsUiStyle,
                                 onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsUiStyle(style)) },
                                 modifier = Modifier
-                                    .fillMaxWidth()
+                                    .weight(1f)
+                                    .fillMaxHeight()
                                     .focusRequester(styleFocusRequesters.getValue(style))
                             )
                         }
                     }
-                } else
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .height(IntrinsicSize.Min)
-                        .padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs)
-                        .settingsOptionRow(styleFocusRequesters.getValue(firstAvailableStyle)),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
-                ) {
-                    uiState.availableSettingsUiStyles.forEach { style ->
-                        SettingsOptionCard(
-                            title = style.localizedName(),
-                            description = style.localizedDescription(),
-                            isSelected = style == uiState.settingsUiStyle,
-                            onClick = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsUiStyle(style)) },
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .focusRequester(styleFocusRequesters.getValue(style))
-                        )
-                    }
+                    SettingsSectionLabel(
+                        text = stringResource(R.string.appearance_settings_theme),
+                        description = stringResource(R.string.appearance_settings_theme_subtitle)
+                    )
                 }
+                SkinPickerRow(
+                    title = stringResource(R.string.appearance_settings_theme),
+                    selected = uiState.settingsSkin,
+                    onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsSkin(it)) }
+                )
             }
 
             SettingsGroupCard(

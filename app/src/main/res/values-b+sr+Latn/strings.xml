@@ -485,11 +485,9 @@
     <string name="settings_content_discovery">Sadržaj &amp; Dodaci</string>
     <string name="settings_content_discovery_subtitle">Dodaci, priključci, katalozi i izvori otkrivanja</string>
     <string name="settings_content_discovery_plugins_subtitle">Upravljanje spremištima i provajderima strimova</string>
-    <string name="settings_integration">Integracije &amp; Praćenje</string>
     <string name="settings_playback">Reprodukcija</string>
     <string name="settings_tracking_title">Praćenje</string>
     <string name="settings_tracking_description">Povežite provajdere praćenja i izaberite koji pokreće vašu biblioteku i Nastavak gledanja.</string>
-    <string name="tracking_accounts_title">Nalozi</string>
     <string name="tracking_accounts_subtitle">Povežite i upravljajte uslugama praćenja</string>
     <string name="tracking_sources_title">Izvori</string>
     <string name="tracking_sources_subtitle">Izaberite odakle Nuvio čita vašu biblioteku i napredak gledanja. Reprodukcija se skrobluje na svaku povezanu uslugu.</string>

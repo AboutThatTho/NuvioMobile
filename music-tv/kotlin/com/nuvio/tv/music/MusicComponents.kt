@@ -125,7 +125,6 @@ internal fun MusicCardRow(
     content: androidx.compose.foundation.lazy.LazyListScope.(first: Modifier) -> Unit,
 ) {
     val first = remember { FocusRequester() }
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val rowState = androidx.compose.foundation.lazy.rememberLazyListState()
     var focused by remember { mutableStateOf(false) }
     // Set once you press a key in the row. Until then a highlight the page put here by itself while loading
@@ -141,7 +140,8 @@ internal fun MusicCardRow(
             modifier = Modifier
                 .rowEdgeFade(rowState, 27.dp)
                 .onFocusChanged {
-                    if (focused && !it.hasFocus && !used) scope.launch { rowState.scrollToItem(0) }
+                    // On the next layout: scrolling at once crashes when the row has just left the page.
+                    if (focused && !it.hasFocus && !used) rowState.requestScrollToItem(0)
                     focused = it.hasFocus
                 }
                 .onPreviewKeyEvent { used = true; false }
@@ -279,7 +279,9 @@ internal fun MusicArtwork(
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 10.dp,
     iconSize: Dp = 30.dp,
-    artworkPx: Int = 480
+    artworkPx: Int = 480,
+    /** What the picture is of: without one, or if it doesn't load, a music note in this name's colour stands in. */
+    name: String? = null
 ) {
     val shape = RoundedCornerShape(cornerRadius)
     val (first, second) = musicAuroraColors()
@@ -301,7 +303,10 @@ internal fun MusicArtwork(
             .border(1.dp, MusicLook.OnImage.copy(alpha = 0.07f), shape),
         contentAlignment = Alignment.Center
     ) {
-        if (imageUrl.isNullOrBlank()) {
+        val note = name?.let { androidx.compose.ui.res.painterResource(MusicNoteTile.drawable(it)) }
+        if (imageUrl.isNullOrBlank() && note != null) {
+            androidx.compose.foundation.Image(note, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        } else if (imageUrl.isNullOrBlank()) {
             Icon(
                 Icons.Default.MusicNote,
                 contentDescription = null,
@@ -312,6 +317,7 @@ internal fun MusicArtwork(
             AsyncImage(
                 model = imageUrl,
                 contentDescription = null,
+                error = note,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
@@ -323,11 +329,13 @@ internal fun MusicArtwork(
 internal fun MusicCard(
     item: ShelfItem,
     modifier: Modifier = Modifier,
+    /** Hold OK, for a card with a menu of its own (a radio station); null: the song, album or playlist's. */
+    onHold: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu, or an album/playlist's (Open, Download all).
-    val holdKeys = rememberShelfItemHold(item.title, item.subtitle, item.thumbnailUrl, item.videoId, item.browseId, item.isVideo, onClick)
+    val holdKeys = if (onHold != null) rememberHoldKeys(onHold) else rememberShelfItemHold(item.title, item.subtitle, item.thumbnailUrl, item.videoId, item.browseId, item.isVideo, onClick)
     val cardScale by animateFloatAsState(
         targetValue = if (focused) 1.035f else 1f,
         animationSpec = tween(140),
@@ -362,6 +370,7 @@ internal fun MusicCard(
         ) {
             MusicArtwork(
                 url = item.thumbnailUrl,
+                name = item.title,
                 modifier = Modifier.fillMaxSize(),
                 cornerRadius = com.nuvio.tv.ui.components.pageCorner(12.dp)
             )
@@ -423,7 +432,8 @@ internal fun MusicCard(
 internal fun MusicShelfRow(
     shelf: HomeShelf,
     onItemClick: (ShelfItem, Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onItemHold: ((ShelfItem, Int) -> Unit)? = null
 ) {
     Column(modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 26.dp)) {
@@ -456,7 +466,12 @@ internal fun MusicShelfRow(
                     "${item.videoId ?: item.browseId ?: item.title}#$index"
                 }
             ) { index, item ->
-                MusicCard(item = item, modifier = if (index == 0) first else Modifier, onClick = { onItemClick(item, index) })
+                MusicCard(
+                    item = item,
+                    modifier = if (index == 0) first else Modifier,
+                    onHold = onItemHold?.let { hold -> { hold(item, index) } },
+                    onClick = { onItemClick(item, index) }
+                )
             }
         }
     }
@@ -512,6 +527,7 @@ internal fun MusicTrackRow(
         if (showArtwork) {
             MusicArtwork(
                 url = song.thumbnailUrl,
+                name = song.title,
                 modifier = Modifier.size(44.dp),
                 cornerRadius = 7.dp,
                 iconSize = 18.dp
@@ -597,9 +613,11 @@ internal fun MusicBrowseRow(
     modifier: Modifier = Modifier,
     /** An album or playlist's page: hold OK opens its menu (Open, Download all). */
     browseId: String? = null,
+    /** Hold OK, for a row with a menu of its own (a radio station). */
+    onHold: (() -> Unit)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val holdKeys = rememberShelfItemHold(title, subtitle, thumbnailUrl, null, browseId?.takeIf { type != BrowseType.ARTIST }, false, onClick)
+    val holdKeys = if (onHold != null) rememberHoldKeys(onHold) else rememberShelfItemHold(title, subtitle, thumbnailUrl, null, browseId, false, onClick)
     Row(
         modifier
             .fillMaxWidth()
@@ -614,6 +632,7 @@ internal fun MusicBrowseRow(
     ) {
         MusicArtwork(
             url = thumbnailUrl,
+            name = title,
             modifier = Modifier
                 .size(48.dp)
                 .clip(if (type == BrowseType.ARTIST) CircleShape else RoundedCornerShape(8.dp)),

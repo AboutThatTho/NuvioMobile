@@ -207,7 +207,7 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     }
 }
 
-private fun Song.toStored(): StoredSong = StoredSong(
+internal fun Song.toStored(): StoredSong = StoredSong(
     videoId = videoId,
     title = title,
     artist = artist,

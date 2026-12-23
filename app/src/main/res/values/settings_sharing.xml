@@ -382,6 +382,7 @@
     <string name="sharing_f_live_side_menu_fit">Fit side menu to screen</string>
     <string name="sharing_f_live_side_menu_hidden">Hidden menu items</string>
     <string name="sharing_f_live_side_menu_line">Line in side menu</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Line above nuTube</string>
     <string name="sharing_f_live_side_menu_order">Menu order</string>
     <string name="sharing_f_global_torrent_cache_size">@string/settings_p2p_cache_size_title</string>
     <string name="sharing_f_global_torrent_enable_upload">Allow uploading</string>

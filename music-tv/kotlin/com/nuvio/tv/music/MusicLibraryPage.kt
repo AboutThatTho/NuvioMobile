@@ -108,6 +108,8 @@ private class LibItem(
     /** Album or playlist songs for hold OK's Play / Download; null = no menu. */
     val browse: (suspend () -> List<Song>)? = null,
     val song: Song? = null,
+    /** What Pin to Your Music pins from its menu. */
+    val pin: MusicHomePin? = null,
 )
 
 private enum class SongListKind { LIKED, HISTORY }
@@ -193,12 +195,13 @@ internal fun MusicLibraryScreen(
         playlists.forEach { p ->
             val songs = p.songs.map { it.toSong() }
             list += LibItem("pl:" + p.id, LibKind.PLAYLIST, p.name, "$playlistLabel · ${songs.size}", songs.firstOrNull()?.thumbnailUrl,
-                youtube = false, recency = rec(songs), plays = played(songs), open = { onOpenPlaylist(p) }, browse = { songs })
+                youtube = false, recency = rec(songs), plays = played(songs), open = { onOpenPlaylist(p) }, browse = { songs }, pin = MusicHomePin.of(p))
         }
         accountPlaylists.forEach { p ->
             list += LibItem("yt:" + p.id, LibKind.PLAYLIST, p.title, listOfNotNull(playlistLabel, p.count?.toString()).joinToString(" · "), p.thumbnailUrl,
                 youtube = true, recency = Int.MAX_VALUE - 1, plays = 0, open = { onOpenAccountPlaylist(p) },
-                browse = { musicBrowseSongs("account:playlist:" + p.id) })
+                browse = { musicBrowseSongs("account:playlist:" + p.id) },
+                pin = MusicHomePin.of("account:playlist:" + p.id, p.title, playlistLabel, p.thumbnailUrl))
         }
         yours.filter { !it.albumId.isNullOrBlank() }.groupBy { it.albumId!! }.filter { it.value.size >= 2 }.forEach { (id, songs) ->
             val first = songs.first()
@@ -312,6 +315,7 @@ internal fun MusicLibraryScreen(
             onPlay = { songs -> onPlay(songs, 0) },
             loadSongs = load,
             onClose = { menuFor = null },
+            pin = item.pin,
         )
     }
     songMenu?.let { song ->
@@ -356,6 +360,7 @@ private fun LibCard(item: LibItem, cover: Dp, onLong: (() -> Unit)?, onClick: ()
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             MusicArtwork(
                 url = item.art,
+                name = item.title,
                 modifier = Modifier.size(cover).border(
                     if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
                     RoundedCornerShape(corner)
@@ -380,7 +385,7 @@ private fun LibRow(item: LibItem, onLong: (() -> Unit)?, onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            MusicArtwork(url = item.art, modifier = Modifier.size(48.dp), cornerRadius = if (round) 24.dp else 8.dp, iconSize = 20.dp)
+            MusicArtwork(url = item.art, modifier = Modifier.size(48.dp), cornerRadius = if (round) 24.dp else 8.dp, iconSize = 20.dp, name = item.title)
             Column(Modifier.weight(1f)) {
                 MuiText(item.title, size = 15, strong = true)
                 MuiText(item.sub, size = 13, color = MusicPalette.textSecondary)

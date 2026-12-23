@@ -458,11 +458,9 @@
     <string name="settings_content_discovery">Contenido &amp; Addons</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, catálogos y fuentes de descubrimiento</string>
     <string name="settings_content_discovery_plugins_subtitle">Administrar repositorios y proveedores de streaming</string>
-    <string name="settings_integration">Integraciones &amp; Seguimiento</string>
     <string name="settings_playback">Reproducción</string>
     <string name="settings_tracking_title">Seguimiento</string>
     <string name="settings_tracking_description">Conecta servicios de seguimiento y elige cuál usará Nuvio para tu Biblioteca y Continuar viendo.</string>
-    <string name="tracking_accounts_title">Cuentas</string>
     <string name="tracking_accounts_subtitle">Conecta y administra los servicios de seguimiento</string>
     <string name="tracking_sources_title">Fuentes</string>
     <string name="tracking_sources_subtitle">Elige de dónde obtiene Nuvio tu biblioteca y el progreso de visualización. El scrobbling de reproducción se envía a todos los servicios conectados.</string>
@@ -3286,7 +3284,6 @@
     <string name="iptv_recording_optimization_heading">"Optimización de grabaciones"</string>
     <string name="main_settings_search_title">"Buscar ajustes"</string>
     <string name="main_settings_search_hint">"Escribe un nombre de ajuste o palabra clave"</string>
-    <string name="main_settings_search_submit">"Buscar"</string>
     <string name="main_settings_search_empty">"No se encontraron configuraciones."</string>
     <string name="music_downloads_channel_name">"Descargas de música"</string>
     <string name="music_party_channel_name">"Fiesta musical"</string>

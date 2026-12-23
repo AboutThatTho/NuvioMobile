@@ -260,7 +260,6 @@
     <string name="music_integrations_subtitle">"Last.fm ومصادر الموسيقى وخادمك الخاص."</string>
     <string name="music_settings_detail_radio">"يبدأ مزيجًا إذاعيًا عند انتهاء قائمة الانتظار."</string>
     <string name="music_settings_detail_skip_silence">"يتخطى فترات الصمت الطويلة داخل المقطع."</string>
-    <string name="music_settings_pauses_in">"يتوقف بعد %1$s."</string>
     <string name="music_account_scan_or_go">"امسح الرمز بهاتفك، أو انتقل إلى %1$s وأدخل:"</string>
     <string name="music_settings_applied">"تم التطبيق على مشغل الموسيقى."</string>
     <string name="music_settings_unsupported">"غير مدعوم على هذا الجهاز؛ يتم تذكر الاختيار."</string>
@@ -275,7 +274,6 @@
     <string name="music_settings_detail_keep_playing">"تستمر الموسيقى أثناء تصفح الأفلام وLive TV ومكتباتك. تتوقف عند بدء فيديو."</string>
     <string name="music_settings_downloads_mobile">"يمكن للتنزيلات استخدام بيانات الجوال."</string>
     <string name="music_settings_detail_lyrics_speed">"تتبع الكلمات والتقدم سرعة التشغيل."</string>
-    <string name="music_settings_pauses_after">"يوقف التشغيل بعد الوقت المختار."</string>
     <string name="music_webdav_subtitle">"بث الموسيقى من خادمك الخاص."</string>
     <string name="music_server">"الخادم"</string>
     <string name="music_waiting_for_phone">"بانتظار هاتفك."</string>

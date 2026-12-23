@@ -94,8 +94,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         update { it.copy(sideMenuOrder = list.joinToString(",")) }
     }
     fun setHidden(id: String, off: Boolean) = update {
-        val now = SideMenuPages.hidden(it.sideMenuHidden)
-        it.copy(sideMenuHidden = (if (off) now + id else now - id).joinToString(","))
+        it.copy(sideMenuHidden = SideMenuPages.withHidden(it.sideMenuHidden, id, off))
     }
 
     // What each page's row says and does.
@@ -175,6 +174,9 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
             musicLabel,
             "YouTube Music browsing, playback, lyrics, downloads, library and party",
             id !in hidden
+        ) { setHidden(id, id !in hidden) }
+        SideMenuPages.RADIO -> PageRow(
+            stringResource(R.string.radio_nav_label), stringResource(R.string.side_menu_radio_sub), id !in hidden
         ) { setHidden(id, id !in hidden) }
         else -> PageRow(id, "", true) {}
     }
@@ -267,6 +269,20 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                         subtitle = stringResource(R.string.iptv_settings_line_above_live_tv_subtitle),
                         checked = s.sideMenuLine,
                         onToggle = { update { it.copy(sideMenuLine = !it.sideMenuLine) } }
+                    )
+                    SettingsToggleRow(
+                        title = stringResource(R.string.side_menu_line_above_nutube),
+                        subtitle = stringResource(R.string.side_menu_line_above_nutube_desc),
+                        checked = s.sideMenuNuTubeLine,
+                        onToggle = { update { it.copy(sideMenuNuTubeLine = !it.sideMenuNuTubeLine) } }
+                    )
+                    val menuContext = androidx.compose.ui.platform.LocalContext.current
+                    val logoShown by com.nuvio.tv.launcher.rememberMenuLogoShown()
+                    SettingsToggleRow(
+                        title = stringResource(R.string.side_menu_logo),
+                        subtitle = stringResource(R.string.side_menu_logo_desc),
+                        checked = logoShown,
+                        onToggle = { com.nuvio.tv.launcher.LauncherMenuLogo.setShown(menuContext, !logoShown) }
                     )
                     SettingsToggleRow(
                         title = stringResource(R.string.iptv_side_menu_shrink_the_menu_to_fit),

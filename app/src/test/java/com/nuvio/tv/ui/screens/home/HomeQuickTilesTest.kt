@@ -60,7 +60,7 @@ class HomeQuickTilesTest {
 
     private fun show() {
         compose.setContent {
-            NuvioTheme { Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(first, {}, {}, {}, {}, {}, move = move) } }
+            NuvioTheme { Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(first, {}, {}, {}, {}, {}, {}, move = move) } }
         }
         compose.runOnIdle { first.requestFocus() }
         tile("Apps").assertIsFocused()
@@ -107,7 +107,7 @@ class HomeQuickTilesTest {
         }
         compose.setContent {
             CompositionLocalProvider(LocalContext provides tv) {
-                NuvioTheme { Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(first, {}, {}, {}, {}, {}, move = move) } }
+                NuvioTheme { Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(first, {}, {}, {}, {}, {}, {}, move = move) } }
             }
         }
         tile("TV Inputs").assertExists()

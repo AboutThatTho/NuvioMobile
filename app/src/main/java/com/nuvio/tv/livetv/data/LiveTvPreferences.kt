@@ -200,6 +200,7 @@ class LiveTvPreferences @Inject internal constructor(
         val sideMenuHidden = stringPreferencesKey("side_menu_hidden")
         val calendarInMenu = booleanPreferencesKey("calendar_in_menu")
         val sideMenuLine = booleanPreferencesKey("side_menu_line")
+        val sideMenuNuTubeLine = booleanPreferencesKey("side_menu_nutube_line")
         val sideMenuFit = booleanPreferencesKey("side_menu_fit")
         val calendarUpcomingRow = booleanPreferencesKey("calendar_upcoming_row")
         val calendarNewEpisodeCards = booleanPreferencesKey("calendar_new_episode_cards")
@@ -399,7 +400,7 @@ class LiveTvPreferences @Inject internal constructor(
      */
     internal val menuBoolKeys: List<Preferences.Key<Boolean>> = listOf(
         Keys.showInSidebar, Keys.onDemandEnabled, Keys.onDemandInSidebar, Keys.recordingsInSidebar,
-        Keys.calendarInMenu, Keys.sideMenuLine, Keys.sideMenuFit
+        Keys.calendarInMenu, Keys.sideMenuLine, Keys.sideMenuNuTubeLine, Keys.sideMenuFit
     )
     internal val menuStringKeys: List<Preferences.Key<String>> = listOf(
         Keys.sideMenuOrder, Keys.openOn, Keys.sideMenuHidden

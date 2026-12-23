@@ -179,7 +179,7 @@ to change a line, change the KDoc.
   - `NUVIO_TAB_LIFT_ROOM`: Room a strip of tabs leaves at its ends so a focused tab (10% bigger) isn't cut off by a scrolling row: put it in the row's content padding, not outside the...
   - `NUVIO_TAB_ROUND`: How tall a page's main tabs and round buttons are, on every page (the redesigned ones' `MuiTopBarHeight` comes from it): the TV button's own height.
   - `nuvioLift()`: How much a focused button [width] wide grows: 10%, less for a long one ([NUVIO_LIFT_MOST]).
-  - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's.
+  - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's; [compact] sets them closer, for compact tabs.
   - `NuvioSubTab()`: A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's Songs / Videos): [NuvioTab]'s look and fo...
   - `NUVIO_SUB_TAB_HEIGHT`: How tall a second-row tab is, on every page.
   - `skinTabFill()`: Fill of the tab you are on.
@@ -234,6 +234,8 @@ to change a line, change the KDoc.
   - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
   - `rowEdgeFade()`: A row's cards fade out where they run past its edges instead of being cut off, on each side that has more.
   - `listTopFade()`: The same fade for a grid.
+  - `listEdgeFade()`: A short list that may just miss fitting (the side menu's pages): fades out at both ends while there is more there.
+  - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.
   - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
   - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.
 - `SevenBandEqualizerFaders.kt`

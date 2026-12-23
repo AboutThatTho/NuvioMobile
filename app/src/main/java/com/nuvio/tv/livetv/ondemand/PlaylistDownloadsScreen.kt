@@ -89,7 +89,7 @@ private const val POSTER_COLUMNS = 6
 internal fun PlaylistDownloadsScreen(
     /** Leaves the page: Back from a show's folder that a Home row card opened goes back to Home. */
     onLeave: (() -> Unit)? = null,
-    /** The ⚙: Settings › Downloads (every download choice). Null: it opens the folder picker. */
+    /** The ⚙: Settings › Playback › Downloads (every download choice). Null: it opens the folder picker. */
     onOpenSettings: (() -> Unit)? = null,
     onPlay: (VodDownloadPlay) -> Unit
 ) {

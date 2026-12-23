@@ -11,7 +11,6 @@
     <string name="nutube_dl_save_videos_to">Guardar vídeos do YouTube em</string>
     <string name="nutube_dl_save_videos_hint">Para onde vão as transferências do NuTube. Sem uma pasta própria, ficam com as outras transferências.</string>
     <string name="nutube_dl_same_as_downloads">Igual às outras transferências</string>
-    <string name="nutube_dl_same_as_downloads_in">Igual às outras transferências (%1$s)</string>
     <string name="nutube_dl_own_folder">Uma pasta própria</string>
     <string name="nutube_dl_downloads">Transferências</string>
     <string name="nutube_dl_not_chosen">Ainda não escolhida</string>

@@ -1,11 +1,5 @@
 package com.nuvio.tv.ui.screens.settings
 
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -19,65 +13,38 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
-import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.mediaextras.LocalMediaAccess
 import com.nuvio.tv.music.MusicAudioQuality
-import com.nuvio.tv.ui.theme.NuvioTheme
-import dagger.hilt.android.EntryPointAccessors
 
-/*
- * Settings › Downloads (board T2): every download choice in one place. Where movies, NuTube videos and songs are
- * saved, NuTube's video quality and Music's song quality, and Google Drive for songs. The ⚙ on the Downloads page
- * opens this page. The same choices used to sit in Live TV › Recordings, Music's ⚙, Settings › Music and NuTube's
- * settings.
+/**
+ * Settings › Playback › Downloads: every download choice in one place. Where movies, nuTube videos and songs are
+ * saved, nuTube's video quality and Music's song quality, and Google Drive for songs. The ⚙ on the Downloads page
+ * opens this section.
  */
 @Composable
-fun DownloadsSettingsContent(initialFocusRequester: FocusRequester? = null) {
-    val context = LocalContext.current
-    val app = context.applicationContext
+internal fun DownloadsSettingsSection() {
     val profile = com.nuvio.tv.livetv.ondemand.activeDownloadProfile()
     val access = LocalMediaAccess.current
-    val first = initialFocusRequester ?: remember { FocusRequester() }
-
     val row: DownloadRow = { title, hint, value, modifier, onClick ->
         SettingsActionRow(title = title, subtitle = hint, value = value, modifier = modifier, onClick = onClick)
     }
-
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        SettingsDetailHeader(title = stringResource(R.string.dls_title), subtitle = stringResource(R.string.dls_subtitle))
-        LazyColumn(
-            state = rememberSettingsSearchListState(),
-            modifier = Modifier.fillMaxWidth().weight(1f),
-            contentPadding = PaddingValues(bottom = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-        ) {
-            item(key = "where") {
-                SettingsGroupCard(title = stringResource(R.string.dls_where)) {
-                    if (profile != null) DownloadPlaces(profile, first, row)
-                }
-            }
-            item(key = "quality") {
-                SettingsGroupCard(title = stringResource(R.string.dls_quality)) {
-                    DownloadQualities(first.takeIf { profile == null }, row)
-                }
-            }
-            if (access != null) item(key = "backup") {
-                SettingsGroupCard(title = stringResource(R.string.dls_backup)) {
-                    SettingsActionRow(
-                        title = stringResource(R.string.dls_drive),
-                        subtitle = stringResource(R.string.dls_drive_hint),
-                        onClick = {
-                            com.nuvio.tv.music.MusicLaunch.openLocal()
-                            access.openMusic()
-                        },
-                    )
-                }
-            }
-        }
+    if (profile != null) {
+        SettingsSectionLabel(stringResource(R.string.dls_where))
+        DownloadPlaces(profile, remember { FocusRequester() }, row)
+    }
+    SettingsSectionLabel(stringResource(R.string.dls_quality))
+    DownloadQualities(null, row)
+    if (access != null) {
+        SettingsSectionLabel(stringResource(R.string.dls_backup))
+        SettingsActionRow(
+            title = stringResource(R.string.dls_drive),
+            subtitle = stringResource(R.string.dls_drive_hint),
+            onClick = {
+                com.nuvio.tv.music.MusicLaunch.openLocal()
+                access.openMusic()
+            },
+        )
     }
 }
 

@@ -1,5 +1,6 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.activity.compose.BackHandler
@@ -81,7 +82,6 @@ import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.navigation.PAGE_START_MARGIN
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioStrokes
-import androidx.compose.foundation.layout.PaddingValues
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
@@ -142,7 +142,7 @@ internal fun LegacySidebarScaffold(
     val pill = NuvioTheme.skin.sideMenuPill
     // Against the edge, the closed menu is only as wide as its entries and an even margin, so the icons stand in its middle.
     val itemInset = if (pill) SIDE_PILL_INSET else SIDE_BAR_INSET
-    val openDrawerWidth = if (pill) sidebarTokens.legacyExpandedWidth else sidebarTokens.itemWidth + itemInset * 2
+    val openDrawerWidth = if (pill) sidebarTokens.legacyExpandedWidth + SIDE_PILL_MARGIN else sidebarTokens.itemWidth + itemInset * 2
     val openDrawerItemWidth = if (pill) openDrawerWidth - SIDE_PILL_MARGIN - itemInset * 2 else sidebarTokens.itemWidth
 
     val focusManager = LocalFocusManager.current
@@ -273,7 +273,7 @@ internal fun LegacySidebarScaffold(
                                     )
                                 )
                         )
-                        .padding(if (pill) SIDE_PILL_PADDING else PaddingValues(vertical = NuvioTheme.spacing.card.outer))
+                        .padding(vertical = if (pill) NuvioTheme.spacing.none else NuvioTheme.spacing.card.outer)
                         .selectableGroup()
                         .onFocusChanged { drawerHasFocus = it.hasFocus }
                         .onPreviewKeyEvent { keyEvent ->
@@ -362,6 +362,12 @@ internal fun LegacySidebarScaffold(
                             .fillMaxSize()
                             .padding(vertical = 8.dp)
                     ) {
+                        // Its room is kept while the menu is closed, so the icons don't jump when it opens.
+                        val menuLogoShown by com.nuvio.tv.launcher.rememberMenuLogoShown()
+                        if (menuLogoShown) Box(
+                            Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm).height(com.nuvio.tv.launcher.MENU_LOGO_HEIGHT),
+                            contentAlignment = Alignment.Center
+                        ) { if (isExpanded) com.nuvio.tv.launcher.MenuLogo() }
                         // Shrinks a little to fit when the pages don't (Settings → Sidebar).
                         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
                         androidx.compose.foundation.layout.BoxWithConstraints(
@@ -372,10 +378,12 @@ internal fun LegacySidebarScaffold(
                             val room = maxHeight - 8.dp
                             // Shrinks towards the icons' middle, so they stay in the middle of the menu.
                             val iconsAt = (itemInset + NuvioTheme.sizes.avatars.md / 2) / maxWidth.coerceAtLeast(1.dp)
+                            val pagesScroll = androidx.compose.foundation.rememberScrollState()
                             Column(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                                    .listEdgeFade(pagesScroll)
+                                    .verticalScroll(pagesScroll)
                                     // Room for the highlighted item, which grows a little.
                                     .padding(vertical = 4.dp)
                             ) {
@@ -504,9 +512,8 @@ internal fun LegacySidebarScaffold(
     }
 }
 
-/** The gap around the long pill, and its padding: the entries keep the height they have in the plain menu. */
-private val SIDE_PILL_MARGIN = 4.dp
-private val SIDE_PILL_PADDING = PaddingValues(vertical = 2.dp)
+/** The gap around the long pill, so it floats clear of the screen's edges. */
+private val SIDE_PILL_MARGIN = 16.dp
 
 /** The same for the menu standing against the edge. */
 private val SIDE_BAR_INSET = 6.dp
@@ -521,7 +528,7 @@ private fun classicSidebarWidth(): androidx.compose.ui.unit.Dp =
 private val SIDE_BAR_GAP = 10.dp
 
 /** The same beside the floating pill, whose edge shows, so the page needs more room to not look crammed against it. */
-private val SIDE_PILL_GAP = 20.dp
+private val SIDE_PILL_GAP = 24.dp
 
 /** Where a page starts beside the menu when it keeps [PAGE_START_MARGIN] itself, so its content comes out that gap from it. */
 @Composable

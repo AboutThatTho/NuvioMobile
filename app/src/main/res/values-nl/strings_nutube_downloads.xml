@@ -11,7 +11,6 @@
     <string name="nutube_dl_save_videos_to">YouTube-video\'s opslaan in</string>
     <string name="nutube_dl_save_videos_hint">Waar NuTube-downloads heen gaan. Zonder eigen map gaan ze bij je andere downloads.</string>
     <string name="nutube_dl_same_as_downloads">Zelfde als andere downloads</string>
-    <string name="nutube_dl_same_as_downloads_in">Zelfde als andere downloads (%1$s)</string>
     <string name="nutube_dl_own_folder">Een eigen map</string>
     <string name="nutube_dl_downloads">Downloads</string>
     <string name="nutube_dl_not_chosen">Nog niet gekozen</string>

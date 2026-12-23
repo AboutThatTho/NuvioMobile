@@ -16,6 +16,10 @@ internal enum class HomeQuickTile(@StringRes val labelRes: Int) {
     NUVIO_SETTINGS(R.string.home_drawer_nuvio_settings),
     LIBRARY(R.string.quick_settings_library),
     CAMERAS(R.string.cameras_title),
+    /** Pauses everything that plays after a while ([com.nuvio.tv.core.media.SleepTimer]). */
+    SLEEP_TIMER(R.string.music_settings_sleep_timer),
+    /** Only while Watch Party is available. */
+    WATCH_PARTY(R.string.party_title),
     SCREENSAVER(R.string.quick_settings_screensaver),
     NETWORK(R.string.quick_settings_network),
     BLUETOOTH(R.string.quick_settings_bluetooth),

@@ -1,7 +1,8 @@
 package com.nuvio.tv.livetv.mui
 
 import com.nuvio.tv.livetv.player.audioTracks
-import com.nuvio.tv.livetv.ui.setSleepTimer
+import com.nuvio.tv.core.media.SleepTimer
+import com.nuvio.tv.core.media.rememberSleepTimerMinutesLeft
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.semantics.selected
@@ -90,14 +91,14 @@ internal fun MuiPlayerSheet(
             val recording = remember(channel.key, pb.isPlaying) { vm.recorder.activeFor(channel.key) != null }
             val subsOn = remember(channel.key, pb.isPlaying) { runCatching { vm.playback.captionsOn() }.getOrDefault(false) }
             val audioTracks = remember(channel.key, pb.isPlaying) { runCatching { vm.playback.audioTracks() }.getOrDefault(emptyList()) }
-            val sleepAt by vm.sleepAtMs.collectAsState()
+            val sleepLeft = rememberSleepTimerMinutesLeft()
             val noLangs = stringResource(R.string.mui7_no_other_langs)
             val previous = remember(channel.key) { vm.previousChannel()?.takeIf { it.key != channel.key } }
             val audioHint = runCatching { vm.playback.audioLabel() }.getOrNull()
             val first = remember { androidx.compose.ui.focus.FocusRequester() }
             androidx.compose.runtime.LaunchedEffect(Unit) { kotlinx.coroutines.delay(60); runCatching { first.requestFocus() } }
             MuiSidePanel(title = stringResource(R.string.mui7_gear_title), subtitle = channel.name, onClose = close, width = 900.dp) {
-                val sleepHint = sleepAt?.let { m -> "${((m - System.currentTimeMillis()) / 60_000L + 1).coerceAtLeast(1)} min" }
+                val sleepHint = sleepLeft?.let { "$it min" }
                 val syncMs = ChannelAudioSync.ms(channel.key)
                 MuiGearGrid(buildList<@Composable (androidx.compose.ui.Modifier) -> Unit> {
                     if (isVideo) {
@@ -163,9 +164,9 @@ internal fun MuiPlayerSheet(
         PlayerSheet.SLEEP -> MuiMenu(
             title = stringResource(R.string.mui7_sleep), subtitle = channel.name, onClose = back,
             items = buildList {
-                add(MuiItem(stringResource(R.string.mui7_sleep_off), icon = Icons.Filled.Bedtime) { vm.setSleepTimer(null); LiveTvNotice.show(context.getString(R.string.iptv_player_sleep_timer_off)); close() })
-                listOf(15, 30, 45, 60, 90, 120).forEach { m ->
-                    add(MuiItem(String.format(stringResource(R.string.mui7_sleep_min), m), icon = Icons.Filled.Timer) { vm.setSleepTimer(m); LiveTvNotice.show(context.getString(R.string.live_sleep_timer_minutes, m)); close() })
+                add(MuiItem(stringResource(R.string.mui7_sleep_off), icon = Icons.Filled.Bedtime) { SleepTimer.set(context, null); LiveTvNotice.show(context.getString(R.string.iptv_player_sleep_timer_off)); close() })
+                SleepTimer.OPTIONS.forEach { m ->
+                    add(MuiItem(String.format(stringResource(R.string.mui7_sleep_min), m), icon = Icons.Filled.Timer) { SleepTimer.set(context, m); LiveTvNotice.show(context.getString(R.string.live_sleep_timer_minutes, m)); close() })
                 }
             },
         )

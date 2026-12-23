@@ -831,14 +831,6 @@ class LiveTvPlaybackController @Inject constructor(
     @Volatile var archiveWallMapped = false
         internal set
 
-    internal val _sleepAtMs = MutableStateFlow<Long?>(null)
-    /** When the sleep timer stops Live TV (null = off). Runs wherever you are in the app. */
-    val sleepAtMs: StateFlow<Long?> = _sleepAtMs.asStateFlow()
-    internal val _sleepFired = MutableStateFlow(0)
-    /** Goes up each time the sleep timer stops playback (full screen closes itself). */
-    val sleepFired: StateFlow<Int> = _sleepFired.asStateFlow()
-    internal var sleepJob: Job? = null
-
     fun stop() {
         retireDirectResponse()
         pendingProviderTune?.cancel()
@@ -1378,6 +1370,7 @@ class LiveTvPlaybackController @Inject constructor(
     }
 
     init {
+        scope.launch { com.nuvio.tv.core.media.SleepTimer.fired.collect { stop() } }
         // This controller is application-scoped. Reopen active playback after a scope change
         // so a DefaultHttpDataSource opened before protection was enabled cannot keep reading.
         com.nuvio.vpn.android.VpnPlaybackProtection.observeSettings {

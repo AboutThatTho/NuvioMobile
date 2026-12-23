@@ -24,7 +24,8 @@ class SettingsStructureTest {
                 PlaybackSection.SUBTITLES,
                 PlaybackSection.VIDEO,
                 PlaybackSection.BUFFER_NETWORK,
-                PlaybackSection.P2P
+                PlaybackSection.P2P,
+                PlaybackSection.DOWNLOADS
             ),
             visiblePlaybackSections(PlayerSettings(internalPlayerEngine = InternalPlayerEngine.EXOPLAYER))
         )

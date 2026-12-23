@@ -233,7 +233,10 @@ internal val CIRCLE = 44.dp
 
 internal data class DiscoverTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null)
 
-/** The row of tabs, drawn as the details page draws its Seasons. [under] is for a [DiscoverDropDown] below one of them. */
+/**
+ * The row of tabs, drawn as the details page draws its Seasons. [under] is for a [DiscoverDropDown] below one of them.
+ * [room]: what is left above and below for the focused tab to grow into.
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun DiscoverTabs(
@@ -245,6 +248,7 @@ internal fun DiscoverTabs(
     entry: (DiscoverTabItem) -> FocusRequester? = { null },
     whole: Boolean = false,
     down: FocusRequester? = null,
+    room: Dp = NuvioTheme.spacing.sm,
     under: @Composable (DiscoverTabItem) -> Unit = {}
 ) {
     val list = rememberLazyListState()
@@ -254,7 +258,7 @@ internal fun DiscoverTabs(
         LazyRow(
             state = list,
             modifier = Modifier.fillMaxWidth().tabStripEdgeFade(list).discoverRowBounds(down = down).focusRestorer(landing),
-            contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = NuvioTheme.spacing.sm),
+            contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = room),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             itemsIndexed(items, key = { _, item -> item.key }) { index, item ->

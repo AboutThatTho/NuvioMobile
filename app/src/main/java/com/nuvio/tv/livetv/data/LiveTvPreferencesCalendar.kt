@@ -144,6 +144,7 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     putMenuString(Keys.sideMenuHidden, s.sideMenuHidden, seenMenu.sideMenuHidden)
     putMenuBool(Keys.calendarInMenu, s.calendarInMenu, seenMenu.calendarInMenu)
     putMenuBool(Keys.sideMenuLine, s.sideMenuLine, seenMenu.sideMenuLine)
+    putMenuBool(Keys.sideMenuNuTubeLine, s.sideMenuNuTubeLine, seenMenu.sideMenuNuTubeLine)
     putMenuBool(Keys.sideMenuFit, s.sideMenuFit, seenMenu.sideMenuFit)
     p[Keys.calendarUpcomingRow] = s.calendarUpcomingRow
     p[Keys.calendarNewEpisodeCards] = s.calendarNewEpisodeCards
