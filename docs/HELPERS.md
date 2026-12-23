@@ -443,6 +443,8 @@ to change a line, change the KDoc.
   - `NuvioSkins`
 - `PrimitiveTokens.kt`
   - `NuvioPrimitives`
+- `SeeThrough.kt`
+  - `faded()`: This colour at [part] of the strength it has.
 - `ShapeTokens.kt`
   - `NuvioRadiusTokens`
   - `NuvioShapeTokens`
