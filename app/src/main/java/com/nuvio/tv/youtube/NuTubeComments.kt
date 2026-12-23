@@ -157,7 +157,7 @@ internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifi
 /** "16 replies". YouTube sends the number alone, or already worded. */
 @Composable
 private fun repliesLabel(count: String): String =
-    if (count.any { it.isLetter() } && ' ' in count.trim()) count
+    if (count.any { it.isLetter() } && count.trim().any { it.isWhitespace() }) count // worded: the space is a non-breaking one
     else pluralStringResource(R.plurals.nutube_comment_replies, count.trim().toIntOrNull() ?: 2, count.trim())
 
 /** The line straight down from [from] to [to]. */
