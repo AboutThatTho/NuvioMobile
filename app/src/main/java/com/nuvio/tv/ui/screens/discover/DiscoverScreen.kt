@@ -57,7 +57,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -94,7 +93,6 @@ import com.nuvio.tv.ui.screens.discover.ask.AskInputBar
 import com.nuvio.tv.ui.screens.discover.ask.failureText
 import com.nuvio.tv.ui.screens.settings.DiscoverThumbsPage
 import com.nuvio.tv.mobile.MobileTwoLines
-import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -128,12 +126,9 @@ private const val WORD_MIXES = "word_mixes"
 private const val WORD_KIND = "word_kind"
 private val COMPACT_PAGE = 680.dp
 private const val ROW_TILES = 4
-private const val TASTE_ACROSS = 10
 /** The strip of tiles along the bottom, as a part of the page's height. */
 private const val STRIP_SHARE = .21f
 private val MOBILE_STRIP = 112.dp
-private val MOBILE_TASTE_TILE = 150.dp
-private val MOBILE_TASTE_SLOT = 92.dp
 private val TOP_CIRCLE = 36.dp
 private val HERO_PLACE = BiasAlignment(-1f, 0f)
 
@@ -145,11 +140,6 @@ private val FOCUS_ROOM = DiscoverFocusRoom
 @Composable
 @ReadOnlyComposable
 internal fun discoverReadingStyle() = MaterialTheme.typography.bodySmall.let { it.copy(lineHeight = it.fontSize * 1.5f) }
-
-/** The page's boxes. */
-@Composable
-internal fun Modifier.discoverPanel(shape: Shape): Modifier =
-    background(NuvioTheme.colors.BackgroundCard, shape)
 
 @Composable
 fun DiscoverScreen(
@@ -176,7 +166,8 @@ fun DiscoverScreen(
     val requesters = remember { HashMap<String, FocusRequester>() }
     var choosing by rememberSaveable { mutableStateOf<String?>(null) }
     var showThumbs by rememberSaveable { mutableStateOf(false) }
-    var chosenGenre by rememberSaveable { mutableStateOf<String?>(null) }
+    var statsOpen by rememberSaveable { mutableStateOf(false) }
+    var statsPlace by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmFresh by rememberSaveable { mutableStateOf(false) }
     var mixesOpen by rememberSaveable { mutableStateOf(startOnMixes) }
     var mixesOpened by remember { mutableStateOf(false) }
@@ -211,9 +202,10 @@ fun DiscoverScreen(
             viewModel.focusTab(DiscoverTab.Taste)
         }
     }
-    BackHandler(enabled = !showThumbs && !startOnTaste && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null && !state.asking) { viewModel.leaveTaste() }
-    LaunchedEffect(state.surprise, state.moreLike != null, state.asking, state.pinFor, showThumbs, state.tab == DiscoverTab.Taste, mixesOpen, countryOpen) {
-        if (state.pinFor != null || showThumbs || state.asking || mixesOpen || countryOpen) return@LaunchedEffect
+    BackHandler(enabled = !showThumbs && !statsOpen && !startOnTaste && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null && !state.asking) { viewModel.leaveTaste() }
+    BackHandler(enabled = statsOpen && !showThumbs) { statsOpen = false }
+    LaunchedEffect(state.surprise, state.moreLike != null, state.asking, state.pinFor, showThumbs, statsOpen, state.tab == DiscoverTab.Taste, mixesOpen, countryOpen) {
+        if (state.pinFor != null || showThumbs || statsOpen || state.asking || mixesOpen || countryOpen) return@LaunchedEffect
         val first = if (state.surprise) DISCOVER_FOCUS_THREE_MORE else DISCOVER_FOCUS_FOR_YOU
         repeat(FOCUS_TRIES) {
             val target = requesters[viewModel.focusPending ?: viewModel.focusKey] ?: requesters[first]
@@ -247,13 +239,35 @@ fun DiscoverScreen(
         return
     }
 
+    if (statsOpen && taste != null && tasteModel != null) {
+        val stats by tasteModel.stats.collectAsStateWithLifecycle()
+        val span by tasteModel.statsSpan.collectAsStateWithLifecycle()
+        Box(Modifier.fillMaxSize().pageBackground()) {
+            DiscoverBackdrop(taste.summary.backdrops.firstOrNull(), wide = true)
+            Box(Modifier.padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = NuvioTheme.spacing.lg)) {
+                DiscoverStatsPage(
+                    state = taste,
+                    stats = stats,
+                    span = span,
+                    place = statsPlace,
+                    onPlace = { statsPlace = it },
+                    onSpan = tasteModel::showSpan,
+                    onSeeMore = { onOpenSlice("genre_$it") },
+                    onLeaveOut = tasteModel::toggleLeaveOut,
+                    onThumbs = { showThumbs = true },
+                    onBack = { statsOpen = false }
+                )
+            }
+        }
+        return
+    }
+
     fun rate(pick: DiscoverPick, chosen: DiscoverRating?) =
         ratings.setRating(DiscoverTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie", pick.name, pick.poster), chosen)
     fun openPick(pick: DiscoverPick) = onOpenTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie")
     val onTaste = !mixesOpen && !countryOpen && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null
     if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().pageBackground()) page@{
         val compact = maxHeight < COMPACT_PAGE
-        val tallest = maxHeight * .31f
         // Mixes covers the whole page, so the picks backdrop under it is not drawn while it is open.
         if (!mixesOpen && !countryOpen) DiscoverBackdrop(
             picture = if (onTaste) taste?.summary?.backdrops?.firstOrNull() else state.hero?.pick?.backdrop,
@@ -278,8 +292,6 @@ fun DiscoverScreen(
         val stripHeight = (this@page.maxHeight * STRIP_SHARE).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
         // Just under a quarter of the row each, so rounding never pushes the fourth tile past the end.
         val mixTileHeight = if (phone) stripHeight else discoverTileHeight(maxWidth, ROW_TILES) - .5.dp
-        val tasteTileHeight = if (phone) MOBILE_TASTE_TILE else discoverTileHeight(maxWidth, ROW_TILES).coerceAtMost(tallest)
-        val tasteSlot = if (phone) MOBILE_TASTE_SLOT else (maxWidth - FOCUS_ROOM * 2 - NuvioTheme.spacing.lg * (TASTE_ACROSS - 1)) / TASTE_ACROSS
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
         val heroBox = Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM, vertical = NuvioTheme.spacing.sm)
         // The same list instance while the tabs read the same, so the tab row can skip a rebuild.
@@ -396,28 +408,22 @@ fun DiscoverScreen(
                 )
                 key(countryState.country) { DiscoverCountryFirstFocus(countryState, viewModel.focusKey, entry) }
             } else if (onTaste) {
-                val hero: @Composable () -> Unit = { if (taste != null && tasteModel != null) DiscoverTasteHero(taste, ::focus, chosenGenre, onGenre = { chosenGenre = it }, onOpenSlice = onOpenSlice, onLeaveOut = tasteModel::leaveOut) }
-                val bottom: @Composable () -> Unit = {
-                    if (taste != null && tasteModel != null) DiscoverTasteBottom(
-                        state = taste,
-                        viewModel = tasteModel,
-                        height = tasteTileHeight,
-                        slot = tasteSlot,
-                        focus = ::focus,
-                        onOpenTitle = onOpenTitle,
-                        onOpenPerson = onOpenPerson,
-                        onThumbs = { showThumbs = true },
-                        onStartFresh = { confirmFresh = true }
-                    )
-                }
-                if (phone) Column(Modifier.weight(1f).mobilePageScroll()) {
-                    Box(Modifier.padding(horizontal = FOCUS_ROOM)) { hero() }
-                    Spacer(Modifier.height(NuvioTheme.spacing.xl))
-                    bottom()
-                } else {
-                    Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = FOCUS_ROOM), contentAlignment = Alignment.TopStart) { hero() }
-                    bottom()
-                }
+                if (taste != null && tasteModel != null) DiscoverTastePage(
+                    state = taste,
+                    viewModel = tasteModel,
+                    focus = ::focus,
+                    entry = entry,
+                    onOpenTitle = onOpenTitle,
+                    onOpenPerson = onOpenPerson,
+                    onThumbs = { showThumbs = true },
+                    onStartFresh = { confirmFresh = true },
+                    onStats = {
+                        statsPlace = null
+                        viewModel.focusKey = TASTE_STATS_KEY
+                        statsOpen = true
+                    },
+                    modifier = Modifier.weight(1f)
+                )
             } else {
                 if (state.asking) Box(Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM)) {
                     AskInputBar(onAsk = viewModel::ask, focusIn = entry(ASK_INPUT), down = entry(DISCOVER_FOCUS_FOR_YOU))

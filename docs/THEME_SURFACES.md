@@ -303,7 +303,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 165 in 40 files.
+`NuvioMenuRow`. 163 in 39 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -339,7 +339,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/discover/`
   - `DiscoverAddToMix.kt` ×5
   - `DiscoverMixScreen.kt` ×5
-  - `DiscoverTasteScreen.kt` ×2
 - `ui/screens/home/`
   - `HomeMixMenu.kt` ×5
   - `HomePosterOptionsDialog.kt` ×6
@@ -367,7 +366,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 17 in 12 files.
+`NuvioTab`, `NuvioTabSurface`. 22 in 14 files.
 
 - `livetv/calendar/`
   - `CalendarParts.kt` ×3
@@ -382,6 +381,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/discover/`
   - `DiscoverKindPicker.kt`
   - `DiscoverPageParts.kt` ×2
+  - `DiscoverStatsPage.kt` ×2
+  - `DiscoverTasteScreen.kt` ×3
 - `ui/screens/player/`
   - `SubtitleSlots.kt` ×2
 - `ui/screens/settings/`
@@ -393,7 +394,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 224 in 97 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 223 in 96 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -451,7 +452,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `DiscoverPageParts.kt`
   - `DiscoverPickerScreen.kt`
   - `DiscoverScreen.kt`
-  - `DiscoverTasteScreen.kt`
 - `ui/screens/discover/ask/`
   - `AskScreen.kt` ×4
   - `AskSearchLine.kt`
@@ -515,7 +515,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 111 in 63 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 116 in 65 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -579,6 +579,8 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `EpisodesSeasonTabs.kt`
 - `ui/screens/discover/`
   - `DiscoverMixOwnScreen.kt`
+  - `DiscoverStatsPage.kt` ×3
+  - `DiscoverTasteScreen.kt` ×2
 - `ui/screens/party/`
   - `PartyUi.kt`
 - `ui/screens/player/`
