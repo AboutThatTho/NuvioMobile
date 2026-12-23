@@ -94,7 +94,7 @@ fun Modifier.skinPanel(
         .border(borderWidth, panel.rim, shape)
 }
 
-/** True for what opens from Quick Settings: its pop-ups are drawn like the panel itself, dark and slightly see-through. */
+/** True for what opens from Quick Settings: its pop-ups are dark and slightly see-through. */
 val LocalDarkPanels = staticCompositionLocalOf { false }
 
 /** The Classic fill of a panel or dialog: black and slightly see-through under [LocalDarkPanels], so its solid buttons stand out. */

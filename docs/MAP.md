@@ -1007,6 +1007,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LauncherUpdateBannerHost.kt`: LauncherUpdateBannerHost()
 
+## app/src/test/java/com/nuvio/tv
+
+- `StartupSplashOverlayTest.kt`: StartupSplashOverlayTest
+
 ## app/src/test/java/com/nuvio/tv/cameras
 
 - `CameraPhoneServerTest.kt`: CameraPhoneServerTest

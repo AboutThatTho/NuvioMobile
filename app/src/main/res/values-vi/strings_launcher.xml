@@ -219,10 +219,6 @@
     <string name="launcher_settings_clock_format_desc">"Trên Trang chủ, trong bảng bánh răng và trên trình bảo vệ màn hình. Tự động theo cài đặt Ngày &amp; Giờ của TV."</string>
     <string name="launcher_settings_clock_12">"12 giờ"</string>
     <string name="launcher_settings_clock_24">"24 giờ"</string>
-    <string name="launcher_settings_show_ambient_clock">"Hiện đồng hồ ở chế độ môi trường xung quanh"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Ngày giờ ở góc trên bên phải trình bảo vệ màn hình."</string>
-    <string name="launcher_settings_show_ambient_weather">"Hiện thời tiết ở chế độ môi trường xung quanh"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Nhiệt độ bên dưới giờ trên trình bảo vệ màn hình."</string>
     <string name="launcher_settings_weather_units">"Đơn vị thời tiết"</string>
     <string name="launcher_settings_weather_units_desc">"Tự động dùng đơn vị của quốc gia được xem thời tiết."</string>
     <string name="launcher_settings_weather_location">"Vị trí thời tiết"</string>

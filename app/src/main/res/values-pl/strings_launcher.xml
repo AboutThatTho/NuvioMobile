@@ -221,10 +221,6 @@
     <string name="launcher_settings_clock_format_desc">"Na ekranie głównym, w panelu koła zębatego i na wygaszaczu. Automatycznie oznacza zgodnie z ustawieniem Data i godzina telewizora."</string>
     <string name="launcher_settings_clock_12">"12-godzinny"</string>
     <string name="launcher_settings_clock_24">"24-godzinny"</string>
-    <string name="launcher_settings_show_ambient_clock">"Pokazuj zegar w trybie otoczenia"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Godzina i data w prawym górnym rogu wygaszacza."</string>
-    <string name="launcher_settings_show_ambient_weather">"Pokazuj pogodę w trybie otoczenia"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatura pod godziną na wygaszaczu."</string>
     <string name="launcher_settings_weather_units">"Jednostki pogody"</string>
     <string name="launcher_settings_weather_units_desc">"Automatycznie używa jednostek kraju, którego dotyczy pogoda."</string>
     <string name="launcher_settings_weather_location">"Lokalizacja pogody"</string>

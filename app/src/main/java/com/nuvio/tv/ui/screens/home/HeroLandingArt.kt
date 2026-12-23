@@ -99,6 +99,8 @@ internal fun HeroLandingArt(
     moving: Boolean,
     context: Context,
     onAccent: (Color?) -> Unit,
+    /** The first picture is up, or couldn't be loaded. */
+    onPictureShown: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val background = NuvioTheme.colors.Background
@@ -122,13 +124,14 @@ internal fun HeroLandingArt(
         if (pictures.lastOrNull()?.slideId == slide.id) return@LaunchedEffect
         if (pictures.isNotEmpty()) delay(SETTLE_MS)
         // Until the new picture is ready the old one stays. One that can't be loaded leaves it there.
-        val image = loadHeroBitmap(context, slide, light) ?: return@LaunchedEffect
+        val image = loadHeroBitmap(context, slide, light) ?: return@LaunchedEffect onPictureShown()
         val color = loadHeroColor(context, upgradeTmdbImageUrl(slide.backdropUrl))
         val glow = if (light || color == null) null else withContext(Dispatchers.Default) { bakeHeroGlow(heroGlowColor(color)) }
         // One fade at a time: never more than two pictures are drawn, or held.
         snapshotFlow { pictures.size }.first { it <= 1 }
         pictures += HeroPicture(slide.id, image, glow, nextAmbientMotion(pictures.lastOrNull()?.motion), fadeIn = !letGo)
         letGo = false
+        onPictureShown()
         onAccent(color?.let { Color(heroAccent(it)) })
     }
 

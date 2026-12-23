@@ -208,10 +208,6 @@
     <string name="launcher_settings_clock_format_desc">"No Início, no painel da engrenagem e no protetor de tela. Automático segue a configuração de data e hora da TV."</string>
     <string name="launcher_settings_clock_12">"12 horas"</string>
     <string name="launcher_settings_clock_24">"24 horas"</string>
-    <string name="launcher_settings_show_ambient_clock">"Mostrar relógio no modo ambiente"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"A hora e a data no canto superior direito do protetor de tela."</string>
-    <string name="launcher_settings_show_ambient_weather">"Mostrar clima no modo ambiente"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"A temperatura abaixo da hora no protetor de tela."</string>
     <string name="launcher_settings_weather_units">"Unidades do clima"</string>
     <string name="launcher_settings_weather_units_desc">"Automático usa o país do local do clima."</string>
     <string name="launcher_settings_weather_location">"Local do clima"</string>

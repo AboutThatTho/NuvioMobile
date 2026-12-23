@@ -119,7 +119,7 @@ fun HomeSettingsDrawer(
                     // Narrow enough that the tiles hug their labels ("Launcher settings" on one line or two).
                     .width(440.dp)
                     .padding(24.dp)
-                    .skinPanel(RoundedCornerShape(NuvioTheme.skin.drawerCorner), fill = panelFill())
+                    .skinPanel(RoundedCornerShape(NuvioTheme.skin.drawerCorner), fill = if (mode == DrawerMode.CAMERAS) panelFill() else NuvioTheme.colors.BackgroundElevated)
                     .quietTap(),
                 // Drawn by skinPanel: Nuvio's dialog surface (docs/THEME.md), or the theme's glass.
                 shape = androidx.compose.ui.graphics.RectangleShape,

@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"Στην Αρχική, στον πίνακα γραναζιού και στην προφύλαξη οθόνης. Το Αυτόματο ακολουθεί τη ρύθμιση ημερομηνίας και ώρας της τηλεόρασης."</string>
     <string name="launcher_settings_clock_12">"12 ωρών"</string>
     <string name="launcher_settings_clock_24">"24 ωρών"</string>
-    <string name="launcher_settings_show_ambient_clock">"Εμφάνιση ρολογιού στη λειτουργία περιβάλλοντος"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Η ώρα και η ημερομηνία πάνω δεξιά στην προφύλαξη οθόνης."</string>
-    <string name="launcher_settings_show_ambient_weather">"Εμφάνιση καιρού στη λειτουργία περιβάλλοντος"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Η θερμοκρασία κάτω από την ώρα στην προφύλαξη οθόνης."</string>
     <string name="launcher_settings_weather_units">"Μονάδες καιρού"</string>
     <string name="launcher_settings_weather_units_desc">"Το Αυτόματο χρησιμοποιεί τη χώρα στην οποία αφορά ο καιρός."</string>
     <string name="launcher_settings_weather_location">"Τοποθεσία καιρού"</string>

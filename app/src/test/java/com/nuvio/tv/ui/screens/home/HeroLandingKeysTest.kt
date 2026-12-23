@@ -1,5 +1,10 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.test.isFocused
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -57,6 +62,7 @@ class HeroLandingKeysTest {
         val slides = List(3) { AmbientSlide("$it", "Title $it", "", null, emptyList(), itemId = "$it", apiType = "movie") }
         val viewModel = mockk<HeroLandingViewModel>(relaxed = true)
         every { viewModel.enabled } returns MutableStateFlow(true)
+        every { viewModel.settled } returns MutableStateFlow(true)
         every { viewModel.slides } returns MutableStateFlow(slides)
         every { viewModel.landing } returns true
         every { viewModel.slideIndex } returns 0
@@ -99,6 +105,7 @@ class HeroLandingKeysTest {
         val slides = List(2) { AmbientSlide("$it", "Title $it", "", null, emptyList(), itemId = "$it", apiType = "movie", item = item.copy(id = "$it")) }
         val viewModel = mockk<HeroLandingViewModel>(relaxed = true)
         every { viewModel.enabled } returns MutableStateFlow(true)
+        every { viewModel.settled } returns MutableStateFlow(true)
         every { viewModel.slides } returns MutableStateFlow(slides)
         every { viewModel.landing } returns true
         every { viewModel.slideIndex } returns 0
@@ -163,6 +170,7 @@ class HeroLandingKeysTest {
         val peek = HeroPeek().apply { heroOverDrawer = true }
         val viewModel = mockk<HeroLandingViewModel>(relaxed = true)
         every { viewModel.enabled } returns MutableStateFlow(true)
+        every { viewModel.settled } returns MutableStateFlow(true)
         every { viewModel.slides } returns MutableStateFlow(slides)
         every { viewModel.landing } returns true
         every { viewModel.slideIndex } returns 0
@@ -200,5 +208,85 @@ class HeroLandingKeysTest {
             LiveTvHomeDrawer.heightPx = 0
             LiveTvHomeDrawer.focusRow = null
         }
+    }
+
+    @Test
+    fun `the rows never have the highlight on the way to Play, at the start or on Home`() {
+        val slides = MutableStateFlow(emptyList<AmbientSlide>())
+        val settled = MutableStateFlow(false)
+        val viewModel = mockk<HeroLandingViewModel>(relaxed = true)
+        every { viewModel.enabled } returns MutableStateFlow(true)
+        every { viewModel.settled } returns settled
+        every { viewModel.slides } returns slides
+        every { viewModel.landing } returns true
+        var handled = 0
+        every { viewModel.topHandled } answers { handled }
+        every { viewModel.topHandled = any() } answers { handled = firstArg() }
+        every { viewModel.slideIndex } returns 0
+        every { viewModel.peek } returns HeroPeek()
+        val card = FocusRequester()
+        val seen = mutableListOf<Boolean>()
+        var trigger by mutableStateOf(0)
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            NuvioTheme {
+                CompositionLocalProvider(LocalContentFocusRequester provides card) {
+                    HeroLandingHost(onOpen = { _, _ -> }, scrollToTopTrigger = trigger, viewModel = viewModel) {
+                        // As Home does at the start and when Home is pressed: its first card asks for the highlight.
+                        LaunchedEffect(trigger) { card.requestFocus() }
+                        Box(Modifier.size(50.dp).focusRequester(card).onFocusChanged { seen += it.isFocused }.focusable())
+                    }
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(500)
+        assertEquals("waiting for the hero", false, true in seen)
+        compose.runOnIdle {
+            slides.value = List(3) { AmbientSlide("$it", "Title $it", "", null, emptyList(), itemId = "$it", apiType = "movie", catalogName = "New") }
+            settled.value = true
+        }
+        compose.mainClock.advanceTimeBy(500)
+        compose.onNode(isFocused()).assertExists()
+        assertEquals(false, true in seen)
+        compose.runOnIdle { trigger = 1 }
+        compose.mainClock.advanceTimeBy(500)
+        assertEquals("Home on the hero", false, true in seen)
+        press(Key.DirectionDown)
+        compose.mainClock.advanceTimeBy(1000)
+        assertEquals("Down reaches the card", true, seen.last())
+        seen.clear()
+        compose.runOnIdle { trigger = 2 }
+        compose.mainClock.advanceTimeBy(1000)
+        assertEquals("Home in the rows: once off the card, and not back", listOf(false), seen)
+    }
+
+    @Test
+    fun `without a hero the rows get the highlight they were kept from`() {
+        val settled = MutableStateFlow(false)
+        val viewModel = mockk<HeroLandingViewModel>(relaxed = true)
+        every { viewModel.enabled } returns MutableStateFlow(true)
+        every { viewModel.settled } returns settled
+        every { viewModel.slides } returns MutableStateFlow(emptyList())
+        every { viewModel.landing } returns true
+        every { viewModel.slideIndex } returns 0
+        every { viewModel.peek } returns HeroPeek()
+        val card = FocusRequester()
+        var focused = false
+        compose.mainClock.autoAdvance = false
+        compose.setContent {
+            NuvioTheme {
+                CompositionLocalProvider(LocalContentFocusRequester provides card) {
+                    HeroLandingHost(onOpen = { _, _ -> }, scrollToTopTrigger = 0, viewModel = viewModel) {
+                        LaunchedEffect(Unit) { card.requestFocus() }
+                        Box(Modifier.size(50.dp).focusRequester(card).onFocusChanged { focused = it.isFocused }.focusable())
+                    }
+                }
+            }
+        }
+        compose.mainClock.advanceTimeBy(300)
+        assertEquals(false, focused)
+        compose.runOnIdle { settled.value = true }
+        compose.mainClock.advanceTimeBy(300)
+        assertEquals(true, focused)
     }
 }

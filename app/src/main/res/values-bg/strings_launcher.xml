@@ -216,10 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"В Начало, в панела със зъбното колело и на скрийнсейвъра. „Автоматично“ следва настройката за дата и час на телевизора."</string>
     <string name="launcher_settings_clock_12">"12-часов"</string>
     <string name="launcher_settings_clock_24">"24-часов"</string>
-    <string name="launcher_settings_show_ambient_clock">"Часовник в атмосферен режим"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Часът и датата горе вдясно на скрийнсейвъра."</string>
-    <string name="launcher_settings_show_ambient_weather">"Време в атмосферен режим"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Температурата под часа на скрийнсейвъра."</string>
     <string name="launcher_settings_weather_units">"Мерни единици за времето"</string>
     <string name="launcher_settings_weather_units_desc">"„Автоматично“ използва държавата, за която е прогнозата."</string>
     <string name="launcher_settings_weather_location">"Местоположение за времето"</string>

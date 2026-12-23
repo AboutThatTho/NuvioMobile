@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.graphics.Shape
 import android.content.Context
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
@@ -263,7 +264,8 @@ fun HomeTopBarHeader(
         }
 
         val hidden = rememberHiddenClockSpots()
-        val shown = rememberHomeTopBarOrder().filter { it.hiddenBy !in hidden }
+        val profileAsSettings = LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS !in hidden
+        val shown = rememberHomeTopBarOrder().filter { it.hiddenBy !in hidden && (it != HomeTopBarItem.PROFILE || !profileAsSettings) }
         // What ends the row: the clock, the weather, or the clock with the weather after it (ClockWithWeather below).
         val ending = when {
             shown.takeLast(2) == listOf(HomeTopBarItem.CLOCK, HomeTopBarItem.WEATHER) -> shown.takeLast(2)
@@ -374,26 +376,17 @@ fun HomeTopBarHeader(
                                 }
                             }
                         }
-                        HomeTopBarItem.SETTINGS -> { // Settings Button: the profile's picture, or a gear with only one profile. Opens the gear panel.
-                            val profile = LocalHomeProfile.current
+                        // The profile, apart from the settings button: goes to the profile picker.
+                        HomeTopBarItem.PROFILE -> LocalHomeProfile.current?.let { profile ->
+                            BarRoundButton(profile.name, CircleShape, profile.onSwitch) {
+                                ProfileAvatarCircle(profile.name, profile.colorHex, size = 36.dp, avatarImageUrl = profile.avatarImageUrl, imageCrossfade = false)
+                            }
+                        }
+                        HomeTopBarItem.SETTINGS -> { // Settings Button: the profile's picture, or a gear with only one profile or the two apart. Opens the gear panel.
+                            val profile = LocalHomeProfile.current.takeIf { profileAsSettings }
                             val settingsLabel = stringResource(R.string.top_bar_settings)
                             val settingsShape = if (profile != null) CircleShape else RoundedCornerShape(10.dp)
-                            Surface(
-                                onClick = onSettingsClick,
-                                modifier = Modifier.size(36.dp).semantics { contentDescription = settingsLabel },
-                                shape = ClickableSurfaceDefaults.shape(settingsShape),
-                                colors = ClickableSurfaceDefaults.colors(
-                                    containerColor = NuvioTheme.skin.overlayButton,
-                                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                        pressedContainerColor = NuvioTheme.colors.FocusBackground
-                                ),
-                                // Grows a little too: a ring alone was easy to miss around a colourful picture.
-                                scale = ClickableSurfaceDefaults.scale(focusedScale = 1.12f),
-                                border = ClickableSurfaceDefaults.border(
-                                    border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)), shape = settingsShape),
-                                    focusedBorder = Border(skinControlRing(3.dp, filled = true), shape = settingsShape)
-                                )
-                            ) {
+                            BarRoundButton(settingsLabel, settingsShape, onSettingsClick) {
                                 Box(
                                     modifier = Modifier.fillMaxSize(),
                                     contentAlignment = Alignment.Center
@@ -447,6 +440,27 @@ fun HomeTopBarHeader(
         // Ambient Mode shows the weather this bar fetches, so it keeps fetching for it when Home's own is off.
         if (HomeTopBarItem.WEATHER in shown || LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden) HomeWeatherRefresher()
     }
+}
+
+/** The settings button and the profile's own. */
+@Composable
+private fun BarRoundButton(label: String, shape: Shape, onClick: () -> Unit, content: @Composable () -> Unit) {
+    Surface(
+        onClick = onClick,
+        modifier = Modifier.size(36.dp).semantics { contentDescription = label },
+        shape = ClickableSurfaceDefaults.shape(shape),
+        colors = ClickableSurfaceDefaults.colors(
+            containerColor = NuvioTheme.skin.overlayButton,
+            focusedContainerColor = NuvioTheme.colors.FocusBackground,
+            pressedContainerColor = NuvioTheme.colors.FocusBackground
+        ),
+        // Grows a little too: a ring alone was easy to miss around a colourful picture.
+        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.12f),
+        border = ClickableSurfaceDefaults.border(
+            border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)), shape = shape),
+            focusedBorder = Border(skinControlRing(3.dp, filled = true), shape = shape)
+        )
+    ) { content() }
 }
 
 internal val BAR_GAP = 14.dp

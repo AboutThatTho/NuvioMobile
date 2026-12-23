@@ -222,10 +222,6 @@
     <string name="launcher_settings_clock_format_desc">"Ana sayfada, dişli panelinde ve ekran koruyucuda. Otomatik, TV\'nin Tarih ve Saat ayarını izler."</string>
     <string name="launcher_settings_clock_12">"12 Saat"</string>
     <string name="launcher_settings_clock_24">"24 Saat"</string>
-    <string name="launcher_settings_show_ambient_clock">"Ortam Modunda Saati Göster"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Ekran koruyucunun sağ üstündeki saat ve tarih."</string>
-    <string name="launcher_settings_show_ambient_weather">"Ortam Modunda Hava Durumunu Göster"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Ekran koruyucuda saatin altındaki sıcaklık."</string>
     <string name="launcher_settings_weather_units">"Hava Durumu Birimleri"</string>
     <string name="launcher_settings_weather_units_desc">"Otomatik, hava durumunun ait olduğu ülkenin birimlerini kullanır."</string>
     <string name="launcher_settings_weather_location">"Hava Durumu Konumu"</string>

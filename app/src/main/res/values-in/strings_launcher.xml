@@ -216,10 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"Di Beranda, di panel roda gigi, dan di screensaver. Otomatis mengikuti pengaturan Tanggal &amp; Waktu TV."</string>
     <string name="launcher_settings_clock_12">"12 Jam"</string>
     <string name="launcher_settings_clock_24">"24 Jam"</string>
-    <string name="launcher_settings_show_ambient_clock">"Tampilkan Jam di Mode Ambient"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Waktu dan tanggal di kanan atas screensaver."</string>
-    <string name="launcher_settings_show_ambient_weather">"Tampilkan Cuaca di Mode Ambient"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Suhu di bawah waktu pada screensaver."</string>
     <string name="launcher_settings_weather_units">"Satuan Cuaca"</string>
     <string name="launcher_settings_weather_units_desc">"Otomatis memakai satuan negara lokasi cuacanya."</string>
     <string name="launcher_settings_weather_location">"Lokasi Cuaca"</string>

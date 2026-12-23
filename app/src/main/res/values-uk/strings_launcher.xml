@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"На Головній, у панелі шестерні та на заставці. «Автоматично» — за налаштуваннями дати й часу телевізора."</string>
     <string name="launcher_settings_clock_12">"12-годинний"</string>
     <string name="launcher_settings_clock_24">"24-годинний"</string>
-    <string name="launcher_settings_show_ambient_clock">"Показувати годинник у режимі Ambient"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Час і дата вгорі праворуч на заставці."</string>
-    <string name="launcher_settings_show_ambient_weather">"Показувати погоду в режимі Ambient"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Температура під часом на заставці."</string>
     <string name="launcher_settings_weather_units">"Одиниці погоди"</string>
     <string name="launcher_settings_weather_units_desc">"«Автоматично» — за країною, для якої показано погоду."</string>
     <string name="launcher_settings_weather_location">"Місце для погоди"</string>

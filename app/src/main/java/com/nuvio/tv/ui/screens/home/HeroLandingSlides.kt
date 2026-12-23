@@ -100,6 +100,7 @@ internal fun HeroLandingSlides(
     buttons: HeroButtons,
     shownButtons: List<HeroButton>,
     actions: HeroTitleActions?,
+    onPictureShown: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -131,7 +132,7 @@ internal fun HeroLandingSlides(
         label = "heroLandingAccent" // theme-check: ok: animation debug label, not shown
     )
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-        HeroLandingArt(slide = slide, visible = running, light = light, moving = !performance, context = context, onAccent = { pictureColor = it })
+        HeroLandingArt(slide = slide, visible = running, light = light, moving = !performance, context = context, onAccent = { pictureColor = it }, onPictureShown = onPictureShown)
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)

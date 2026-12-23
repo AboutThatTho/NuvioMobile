@@ -219,10 +219,6 @@
     <string name="launcher_settings_clock_format_desc">"Nella Home, nel pannello ingranaggio e nel salvaschermo. Automatico segue l\'impostazione Data e ora della TV."</string>
     <string name="launcher_settings_clock_12">"12 ore"</string>
     <string name="launcher_settings_clock_24">"24 ore"</string>
-    <string name="launcher_settings_show_ambient_clock">"Mostra l\'orologio in modalità ambiente"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Ora e data in alto a destra nel salvaschermo."</string>
-    <string name="launcher_settings_show_ambient_weather">"Mostra il meteo in modalità ambiente"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"La temperatura sotto l\'ora nel salvaschermo."</string>
     <string name="launcher_settings_weather_units">"Unità del meteo"</string>
     <string name="launcher_settings_weather_units_desc">"Automatico usa quelle del paese a cui si riferisce il meteo."</string>
     <string name="launcher_settings_weather_location">"Località del meteo"</string>

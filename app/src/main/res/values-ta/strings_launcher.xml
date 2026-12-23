@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"முகப்பிலும், கியர் பேனலிலும், ஸ்கிரீன்சேவரிலும். \"தானியங்கி\" டிவியின் தேதி மற்றும் நேர அமைப்பைப் பின்பற்றும்."</string>
     <string name="launcher_settings_clock_12">"12 மணிநேரம்"</string>
     <string name="launcher_settings_clock_24">"24 மணிநேரம்"</string>
-    <string name="launcher_settings_show_ambient_clock">"ஆம்பியண்ட் பயன்முறையில் கடிகாரம்"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"ஸ்கிரீன்சேவரின் மேல் வலதில் நேரமும் தேதியும்."</string>
-    <string name="launcher_settings_show_ambient_weather">"ஆம்பியண்ட் பயன்முறையில் வானிலை"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"ஸ்கிரீன்சேவரில் நேரத்தின் கீழே வெப்பநிலை."</string>
     <string name="launcher_settings_weather_units">"வானிலை அலகுகள்"</string>
     <string name="launcher_settings_weather_units_desc">"\"தானியங்கி\" வானிலை காட்டப்படும் நாட்டின் அலகுகளைப் பயன்படுத்தும்."</string>
     <string name="launcher_settings_weather_location">"வானிலை இருப்பிடம்"</string>

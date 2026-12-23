@@ -7,6 +7,11 @@
  */
 package com.nuvio.tv.youtube
 
+import kotlin.math.roundToInt
+import com.nuvio.tv.LocalSidebarExpanded
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.foundation.layout.wrapContentWidth
+import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
@@ -98,7 +103,7 @@ private fun YtItem.channelKey(): String = channelId ?: source.reloadPageKey ?: t
 
 /** Asks for the highlight over the next few frames, until what it's for has been placed. */
 private suspend fun FocusRequester.requestSoon(): Boolean {
-    repeat(10) {
+    repeat(30) {
         withFrameNanos { }
         if (tryRequestFocus()) return true
     }
@@ -181,10 +186,13 @@ internal fun NuTubeSubscriptions(
         }
     }
     val loaded = shown.isNotEmpty() || (if (picked == null) entries.size > 1 else preview.title == picked.title && !preview.loading)
-    val toFirstVideo = needsInitialFocus && !returning && refocusKey == null && loaded
+    // Opened, from the side menu or by picking the tab: onto the first video as soon as there is one.
+    var opening by remember { mutableStateOf(refocusKey == null && !returning) }
+    val toFirstVideo = opening && !returning && refocusKey == null && loaded && !LocalSidebarExpanded.current
     LaunchedEffect(toFirstVideo) {
         if (toFirstVideo) {
             focusFirstVideo()
+            opening = false
             onInitialFocus()
         }
     }
@@ -198,6 +206,9 @@ internal fun NuTubeSubscriptions(
     }
     BackHandler(enabled = inVideos) { scope.launch { focusPicked() } }
 
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+    // The videos keep the width they have beside the closed list, so nothing changes size as it opens.
+    val videosWidth = maxWidth - LIST_WIDTH_SMALL - NuvioTheme.spacing.md
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         LazyColumn(
             state = listState,
@@ -240,15 +251,17 @@ internal fun NuTubeSubscriptions(
                 }
             }
         }
-        Box(Modifier.weight(1f).fillMaxHeight().onFocusChanged { inVideos = it.hasFocus }.stopHeldLeft(pane = true)) {
-            SubsVideos(state, subs, picked, preview, viewModel, onPlay, videosState, firstRowState, videosFocus, returnKey.takeIf { returning }, upFocus, onRowFocused, onInitialFocus)
+        Box(Modifier.weight(1f).fillMaxHeight().clipToBounds().wrapContentWidth(Alignment.Start, unbounded = true).width(videosWidth).onFocusChanged { inVideos = it.hasFocus }.stopHeldLeft(pane = true)) {
+            SubsVideos(videosWidth, state, subs, picked, preview, viewModel, onPlay, videosState, firstRowState, videosFocus, returnKey.takeIf { returning }, upFocus, onRowFocused, onInitialFocus)
         }
+    }
     }
 }
 
 /** What's picked in the list: everything, or one channel's videos. */
 @Composable
 private fun SubsVideos(
+    width: Dp,
     state: YtUiState,
     subs: YtSubsPage,
     channel: YtItem?,
@@ -274,12 +287,16 @@ private fun SubsVideos(
             (info.visibleItemsInfo.lastOrNull()?.index ?: 0) >= info.totalItemsCount - 8
         }.collect { nearEnd -> if (nearEnd && canLoadMore) { if (channel == null) viewModel.loadMore() else viewModel.previewMore() } }
     }
-    val cardWidth = rememberNuTubeCardWidth(LIST_WIDTH_SMALL)
+    val usualWidth = rememberNuTubeCardWidth(LIST_WIDTH_SMALL)
+    // As many as nearly fit, sized to fill the line. A row's cards are nuTube's usual ones, running off under its fade.
+    val across = width - FOCUS_ROOM * 2
+    val columns = ((across + CARD_GAP) / (usualWidth + CARD_GAP)).roundToInt().coerceAtLeast(1)
+    val cardWidth = (across - CARD_GAP * (columns - 1)) / columns
+    val rowCardWidth = rememberNuTubeCardWidth(LIST_WIDTH_SMALL, inRow = true)
     val shortsTitle = stringResource(R.string.onetube_tab_shorts)
     val latestTitle = stringResource(if (channel == null) R.string.nutube_subs_latest else R.string.nutube_subs_latest_videos)
     val relevantTitle = subs.relevantTitle ?: stringResource(R.string.nutube_subs_most_relevant)
-    BoxWithConstraints(Modifier.fillMaxSize()) {
-        val columns = nuTubeGridColumns(maxWidth - FOCUS_ROOM * 2, cardWidth)
+    Box(Modifier.fillMaxSize()) {
         // Your channels' newest videos come after their Shorts; on a channel its Shorts follow the first line.
         val before = if (channel == null) 0 else minOf(columns, videos.size)
         val whole: LazyGridItemSpanScope.() -> GridItemSpan = { GridItemSpan(maxLineSpan) }
@@ -292,7 +309,7 @@ private fun SubsVideos(
         }
         LazyVerticalGrid(
             state = gridState,
-            columns = nuTubeGridCells(columns, cardWidth),
+            columns = GridCells.Fixed(columns),
             modifier = Modifier.fillMaxSize(),
             contentPadding = PaddingValues(start = FOCUS_ROOM, end = FOCUS_ROOM, top = FOCUS_ROOM, bottom = NuvioTheme.spacing.xl),
             horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
@@ -303,7 +320,7 @@ private fun SubsVideos(
                     val v = videos[index]
                     item(key = "v:" + index + v.uniqueKey()) {
                         ItemCard(
-                            v, viewModel, Modifier.width(cardWidth),
+                            v, viewModel, Modifier.fillMaxWidth(),
                             requestInitialFocus = v.uniqueKey() == returnKey,
                             upFocusRequester = if (relevant.isEmpty() && (shorts.isEmpty() || channel != null) && index < columns) upFocus else null,
                             externalFocusRequester = if (index == 0 && relevant.isEmpty() && (shorts.isEmpty() || channel != null)) firstCard else null,
@@ -320,7 +337,7 @@ private fun SubsVideos(
             }
             fun row(key: String, title: String, of: List<YtItem>, tall: Boolean, first: Boolean) {
                 item(key = key, span = whole) {
-                    SubsRow(title, of, viewModel, onPlay, if (first) firstRowState else rememberLazyListState(), if (tall) cardWidth * SHORT_CARD_SHARE else cardWidth, tall, firstCard.takeIf { first }, returnKey, upFocus.takeIf { first }, { onRowFocused(if (first) 0 else 1) }, onInitialFocus)
+                    SubsRow(title, of, viewModel, onPlay, if (first) firstRowState else rememberLazyListState(), if (tall) rowCardWidth * SHORT_CARD_SHARE else rowCardWidth, tall, firstCard.takeIf { first }, returnKey, upFocus.takeIf { first }, { onRowFocused(if (first) 0 else 1) }, onInitialFocus)
                 }
             }
             if (relevant.isNotEmpty()) row("relevant", relevantTitle, relevant, tall = false, first = true)
@@ -416,7 +433,7 @@ private fun SubsLine(entry: SubsEntry, picked: Boolean, small: Boolean, modifier
         modifier
             .fillMaxWidth()
             .clip(shape)
-            .background(if (picked) colors.FocusBackground else Color.Transparent)
+            .background(if (!picked) Color.Transparent else if (small) colors.BackgroundElevated else colors.FocusBackground) // closed, it must not look highlighted
             .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
             .onFocusChanged {
                 focused = it.isFocused

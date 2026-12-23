@@ -336,4 +336,30 @@ class NuTubeRemoteKeysTest {
         settle()
         assertEquals("back on the channel", "Channel 1", focused())
     }
+
+    @Test
+    fun `picking the subscriptions tab goes to its first video, and its rows and grid fill the page`() {
+        show(YtUiState(rows = listOf(row("A"))))
+        press(Key.DirectionDown)
+        press(Key.DirectionUp)
+        press(Key.DirectionRight)
+        assertEquals("Subscriptions", focused())
+        val channels = List(5) { channel("Channel $it") }
+        viewModel._state.value = YtUiState(tab = YtTab.SUBSCRIPTIONS, loading = true, signedIn = true)
+        settle(300)
+        viewModel._state.value = YtUiState(tab = YtTab.SUBSCRIPTIONS, loading = false, signedIn = true, grid = row("New").items, subs = YtSubsPage(relevant = row("Relevant").items, channels = channels))
+        settle(1500)
+        assertEquals("Relevant 0", focused())
+        assertFalse(listOpen())
+        fun right(name: String) = compose.onAllNodesWithText(name).fetchSemanticsNodes().maxOf { it.boundsInRoot.right }
+        val edge = screen().right
+        assertTrue("a card runs off under the row's fade", compose.onAllNodesWithText("Relevant 3").fetchSemanticsNodes().isNotEmpty())
+        press(Key.DirectionDown)
+        assertEquals("New 0", focused())
+        val first = focusedBounds()
+        press(Key.DirectionRight, times = 3)
+        assertEquals("New 3", focused())
+        assertEquals("one line", first.top, focusedBounds().top, 1f)
+        assertTrue("${focusedBounds()} $edge ${right("New 3")}", edge - focusedBounds().right <= 60f)
+    }
 }

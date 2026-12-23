@@ -217,10 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"Na Početnoj, u ploči zupčanika i na čuvaru zaslona. Automatski prati postavku datuma i vremena TV-a."</string>
     <string name="launcher_settings_clock_12">"12-satni"</string>
     <string name="launcher_settings_clock_24">"24-satni"</string>
-    <string name="launcher_settings_show_ambient_clock">"Prikaži sat u ambijentalnom načinu"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Vrijeme i datum u gornjem desnom kutu čuvara zaslona."</string>
-    <string name="launcher_settings_show_ambient_weather">"Prikaži prognozu u ambijentalnom načinu"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatura ispod vremena na čuvaru zaslona."</string>
     <string name="launcher_settings_weather_units">"Jedinice za prognozu"</string>
     <string name="launcher_settings_weather_units_desc">"Automatski koristi zemlju na koju se prognoza odnosi."</string>
     <string name="launcher_settings_weather_location">"Lokacija za prognozu"</string>

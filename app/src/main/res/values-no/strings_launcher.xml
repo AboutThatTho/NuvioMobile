@@ -212,10 +212,6 @@
     <string name="launcher_settings_clock_format_desc">"På Hjem, i tannhjulpanelet og på skjermspareren. Automatisk følger TV-ens innstilling for dato og klokkeslett."</string>
     <string name="launcher_settings_clock_12">"12-timers"</string>
     <string name="launcher_settings_clock_24">"24-timers"</string>
-    <string name="launcher_settings_show_ambient_clock">"Vis klokke i Ambientmodus"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Klokkeslett og dato øverst til høyre på skjermspareren."</string>
-    <string name="launcher_settings_show_ambient_weather">"Vis vær i Ambientmodus"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperaturen under klokkeslettet på skjermspareren."</string>
     <string name="launcher_settings_weather_units">"Værenheter"</string>
     <string name="launcher_settings_weather_units_desc">"Automatisk bruker landet været gjelder for."</string>
     <string name="launcher_settings_weather_location">"Værsted"</string>
