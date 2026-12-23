@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Tapnite zavihek, da ga primete, nato tapnite mesto, kamor sodi."</string>
     <string name="mobile_more">"Več"</string>
     <string name="mobile_switch_profile">"Preklopi profil"</string>
+    <string name="mobile_move_hint_touch">Tapnite mesto, kamor naj gre.</string>
+    <string name="mobile_order_hint_touch">Tapnite element, da ga poberete, nato mesto, kamor naj gre.</string>
+    <string name="pip_size_sub_touch">Kako veliko je malo okno za nuTube in TV v živo. Tapnite ga za gumbe: premor, celozaslonsko, premik in zapiranje.</string>
 </resources>

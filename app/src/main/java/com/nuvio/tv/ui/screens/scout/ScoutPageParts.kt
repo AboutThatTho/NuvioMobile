@@ -257,7 +257,10 @@ internal fun ScoutTabs(
                 ScoutTab(item, focus(item.key), {
                     onFocused(item)
                     if (whole) scope.launch { list.showWhole(index) }
-                }, { onClick(item) })
+                }, {
+                    if (!com.nuvio.tv.mobile.keyHintsShown) onFocused(item) // A finger has no highlight to rest on a tab
+                    onClick(item)
+                })
             }
         }
     }

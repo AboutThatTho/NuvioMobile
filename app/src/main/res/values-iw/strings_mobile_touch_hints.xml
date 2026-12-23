@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"הקישו על כרטיסייה כדי להרים אותה, ואז על המקום הרצוי."</string>
     <string name="mobile_more">"עוד"</string>
     <string name="mobile_switch_profile">"החלפת פרופיל"</string>
+    <string name="mobile_move_hint_touch">הקישו על המקום שאליו זה אמור לעבור.</string>
+    <string name="mobile_order_hint_touch">הקישו על פריט כדי להרים אותו, ואז על המקום שאליו הוא אמור לעבור.</string>
+    <string name="pip_size_sub_touch">גודל החלון הקטן, עבור nuTube ושידור חי. הקישו עליו כדי לראות את הלחצנים: השהיה, מסך מלא, הזזה וסגירה.</string>
 </resources>

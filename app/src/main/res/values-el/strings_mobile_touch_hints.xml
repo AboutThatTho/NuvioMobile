@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Πατήστε μια καρτέλα για να την πιάσετε και μετά τη θέση όπου θα πάει."</string>
     <string name="mobile_more">"Περισσότερα"</string>
     <string name="mobile_switch_profile">"Αλλαγή προφίλ"</string>
+    <string name="mobile_move_hint_touch">Πατήστε τη θέση όπου θα πάει.</string>
+    <string name="mobile_order_hint_touch">Πατήστε ένα για να το πιάσετε και μετά τη θέση όπου θα πάει.</string>
+    <string name="pip_size_sub_touch">Πόσο μεγάλο είναι το μικρό παράθυρο, για nuTube και Ζωντανή TV. Πατήστε το για τα κουμπιά του: παύση, πλήρης οθόνη, μετακίνηση και κλείσιμο.</string>
 </resources>

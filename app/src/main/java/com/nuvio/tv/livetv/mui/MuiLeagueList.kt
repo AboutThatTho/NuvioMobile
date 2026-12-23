@@ -192,7 +192,7 @@ internal fun MuiLeagueList(
                 Row(Modifier.fillMaxWidth().padding(top = if (si == 0) 2.dp else 22.dp, bottom = 2.dp, end = 48.dp), verticalAlignment = Alignment.CenterVertically) {
                     MuiText(title, size = 28, strong = true, modifier = Modifier.weight(1f, fill = false))
                     Spacer(Modifier.weight(1f))
-                    if (si == 0) MuiText(stringResource(R.string.mui_league_hold_ok), size = 16, color = Mui.Dim)
+                    if (si == 0) MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.mui_league_hold_ok, R.string.iptv_calendar_hold_more_touch)), size = 16, color = Mui.Dim)
                 }
             }
             val men = all.filter { !it.women }

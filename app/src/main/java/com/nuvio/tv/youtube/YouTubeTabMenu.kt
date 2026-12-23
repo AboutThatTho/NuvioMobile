@@ -37,7 +37,7 @@ internal fun YouTubeTabMenu(
             onClick = {
                 onDismiss()
                 move.pickUp(tab.name)
-                Toast.makeText(context, R.string.onetube_tab_move_hint, Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.onetube_tab_move_hint, R.string.mobile_move_hint_touch), Toast.LENGTH_SHORT).show()
             }
         )
         NuvioMenuRow(

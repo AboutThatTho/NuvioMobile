@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Nhấn vào một thẻ để nhấc lên, rồi nhấn vào vị trí muốn đặt."</string>
     <string name="mobile_more">"Thêm"</string>
     <string name="mobile_switch_profile">"Đổi hồ sơ"</string>
+    <string name="mobile_move_hint_touch">Chạm vào vị trí muốn đặt.</string>
+    <string name="mobile_order_hint_touch">Chạm vào một mục để nhấc lên, rồi chạm vào vị trí muốn đặt.</string>
+    <string name="pip_size_sub_touch">Kích thước cửa sổ nhỏ cho nuTube và TV trực tiếp. Chạm vào để hiện các nút: tạm dừng, toàn màn hình, di chuyển và đóng.</string>
 </resources>

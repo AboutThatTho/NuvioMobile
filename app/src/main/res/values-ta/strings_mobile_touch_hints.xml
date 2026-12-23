@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"ஒரு தாவலை எடுக்கத் தட்டவும், பிறகு அது போகும் இடத்தைத் தட்டவும்."</string>
     <string name="mobile_more">"மேலும்"</string>
     <string name="mobile_switch_profile">"சுயவிவரம் மாற்று"</string>
+    <string name="mobile_move_hint_touch">அது செல்ல வேண்டிய இடத்தைத் தட்டவும்.</string>
+    <string name="mobile_order_hint_touch">எடுக்க ஒன்றைத் தட்டவும், பிறகு அது செல்ல வேண்டிய இடத்தைத் தட்டவும்.</string>
+    <string name="pip_size_sub_touch">nuTube மற்றும் நேரலை டிவிக்கான சிறிய சாளரத்தின் அளவு. அதன் பொத்தான்களுக்குத் தட்டவும்: இடைநிறுத்து, முழுத்திரை, நகர்த்து, மூடு.</string>
 </resources>

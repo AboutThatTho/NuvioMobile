@@ -1,6 +1,5 @@
 package com.nuvio.tv.livetv.ui
 
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.foundation.background
 import com.nuvio.tv.R
@@ -27,15 +26,11 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.FiberManualRecord
-import androidx.compose.material.icons.filled.FilterNone
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import com.nuvio.tv.livetv.model.effectiveGuideSize
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -62,9 +57,13 @@ import com.nuvio.tv.livetv.data.CatchupUrlBuilder
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.model.LiveChannel
-import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.mobile.OverlayTouch
+import com.nuvio.tv.mobile.OverlayTouch.Part
+import com.nuvio.tv.mobile.mobileTapBeside
+import com.nuvio.tv.mobile.mobileTapWithin
+import com.nuvio.tv.mobile.overlayTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Job
@@ -229,7 +228,7 @@ private fun OverlayModeContent(
     var actionIndex by remember { mutableIntStateOf(0) }
     var scheduleFromActions by remember { mutableStateOf(false) }
     // Closes itself after a while without a key press.
-    if (autoClose && stationPicker == null) LaunchedEffect(activity) {
+    if (autoClose && stationPicker == null && !com.nuvio.tv.mobile.MobileMode.phoneDevice) LaunchedEffect(activity) {
         delay(15_000)
         if (futurePrompt == null && recordMenu == null && infoMenu == null) onClose()
     }
@@ -317,9 +316,9 @@ private fun OverlayModeContent(
         if (first >= 0) rowIndex = first
     }
 
-    fun activateShow() {
+    fun activateShow(show: EpgProgram? = focusedShow?.program) {
         val ch = scheduleChannel ?: return
-        val p = focusedShow?.program ?: return
+        val p = show ?: return
         when {
             now >= p.startMs && now < p.stopMs -> { viewModel.preview(ch); onClose() }
             p.stopMs <= now && CatchupUrlBuilder.isAvailable(ch, p, now) -> {
@@ -422,8 +421,32 @@ private fun OverlayModeContent(
         if (onNow != null && !com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(onNow.title)) add(labelFind to { onFindInNuvio(onNow, c) })
     }
     if (actionIndex > actions.lastIndex) actionIndex = actions.lastIndex.coerceAtLeast(0)
+    // Phone: the same choices by a tap or a long press on a row.
+    val touch = OverlayTouch(
+        onTap = { part, i ->
+            when (part) {
+                Part.GROUP -> groupRows.getOrNull(i)?.let { row ->
+                    if (row.group < 0) viewModel.togglePlaylistCollapsed(row.source.orEmpty())
+                    else { selectGroupAt(row.group); applyPendingGroup(); headingAt = null; level = OverlayLevel.CHANNELS }
+                }
+                Part.CHANNEL -> channels.getOrNull(i)?.let { applyPendingGroup(); level = OverlayLevel.CHANNELS; chIndex = i; pickChannel(it) }
+                Part.SHOW -> { rowIndex = i; level = OverlayLevel.SCHEDULE; activateShow((schedule.getOrNull(i) as? ScheduleRow.Show)?.program) }
+                Part.DATE -> { jumpToDate(i); level = OverlayLevel.SCHEDULE }
+                Part.BUTTON -> actions.getOrNull(i)?.second?.invoke()
+                Part.OPEN_GROUPS -> { groupIndex = groups.indexOfFirst { it.id == ui.selectedGroupId }.coerceAtLeast(0); headingAt = null; level = OverlayLevel.GROUPS }
+                Part.OPEN_SCHEDULE -> actionChannel?.let { scheduleFromActions = false; openSchedule(it) }
+            }
+        },
+        onHold = { part, i ->
+            if (part == Part.CHANNEL) channels.getOrNull(i)?.let { c ->
+                chIndex = i
+                val p = programs[c.key]?.firstOrNull { now >= it.startMs && now < it.stopMs }
+                if (p != null) recordMenu = c to p else if (ui.alternatives(c.key).size > 1) stationPicker = c
+            } else (schedule.getOrNull(i) as? ScheduleRow.Show)?.let { s -> rowIndex = i; scheduleChannel?.let { recordMenu = it to s.program } }
+        },
+    )
 
-    Box(
+    com.nuvio.tv.mobile.MobileOverlayTouch(touch, inside = level != OverlayLevel.CHANNELS, onChannels = { level = OverlayLevel.CHANNELS }) { Box(
         modifier = Modifier
             .fillMaxSize()
             .focusRequester(focus)
@@ -502,6 +525,7 @@ private fun OverlayModeContent(
                 }
                 true
             }
+            .mobileTapBeside(onClose) // Beside the lists: back to the video
             .onSizeChanged { overlayWidthPx = it.width }
             .spokenCursor(when (level) {
                 OverlayLevel.GROUPS -> listOf(headingAt?.let { playlistNames[it] } ?: groups.getOrNull(groupIndex)?.title)
@@ -646,7 +670,7 @@ private fun OverlayModeContent(
                 }
             }
         }
-    }
+    } }
 
     stationPicker?.let { station ->
         GroupedGuideChannelPicker(
@@ -1001,7 +1025,7 @@ private fun GroupsPanel(
     keepVisible(state, itemIndex, instant = true)
     Column(modifier = Modifier.overlayPanel(250.dp, PanelDark).padding(top = 20.dp)) {
         LazyColumn(state = state, modifier = Modifier.fillMaxSize(), contentPadding = androidx.compose.foundation.layout.PaddingValues(vertical = 12.dp)) {
-            itemsIndexed(rows, key = { _, row -> if (row.group >= 0) groups[row.group].id else "header:${row.source}" }) { _, row ->
+            itemsIndexed(rows, key = { _, row -> if (row.group >= 0) groups[row.group].id else "header:${row.source}" }) { at, row ->
                 val shape = RoundedCornerShape(8.dp)
                 if (row.group < 0) {
                     val src = row.source.orEmpty()
@@ -1016,7 +1040,7 @@ private fun GroupsPanel(
                             .height(orow(34f))
                             .clip(shape)
                             .background(colors.background)
-                            .border(2.dp, colors.border, shape)
+                            .border(2.dp, colors.border, shape).overlayTap(Part.GROUP, at)
                             .padding(horizontal = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1045,7 +1069,7 @@ private fun GroupsPanel(
                         .padding(horizontal = 12.dp, vertical = 2.dp)
                         .clip(shape)
                         .background(colors.background)
-                        .border(2.dp, colors.border, shape)
+                        .border(2.dp, colors.border, shape).overlayTap(Part.GROUP, at)
                         .padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -1172,7 +1196,7 @@ private fun SchedulePanel(
                                 .padding(horizontal = 8.dp, vertical = 2.dp)
                                 .clip(shape)
                                 .background(colors.background)
-                                .border(2.dp, colors.border, shape)
+                                .border(2.dp, colors.border, shape).overlayTap(Part.SHOW, i)
                                 .padding(horizontal = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
@@ -1223,7 +1247,7 @@ private fun DatesPanel(days: List<Long>, index: Int, focused: Boolean, today: Lo
                         .padding(horizontal = 8.dp, vertical = 3.dp)
                         .clip(shape)
                         .background(colors.background)
-                        .border(2.dp, colors.border, shape),
+                        .border(2.dp, colors.border, shape).overlayTap(Part.DATE, i),
                     contentAlignment = Alignment.Center
                 ) {
                     LiveText(
@@ -1245,7 +1269,7 @@ private fun DatesPanel(days: List<Long>, index: Int, focused: Boolean, today: Lo
  */
 @Composable
 private fun Modifier.overlayPanel(width: androidx.compose.ui.unit.Dp, classic: Color): Modifier =
-    if (ModernLook.on) this.padding(start = 20.dp, top = 20.dp, bottom = 20.dp).width(width).fillMaxHeight()
+    if (ModernLook.on) this.padding(start = 20.dp, top = 20.dp, bottom = 20.dp).width(width).fillMaxHeight().mobileTapWithin()
         .skinPanel(RoundedCornerShape(18.dp), fill = com.nuvio.tv.livetv.mui.Mui.Panel.copy(alpha = 0.92f), border = null, kind = SkinPanelKind.OVER_VIDEO)
     else this.width(width).fillMaxHeight().background(classic)
 
@@ -1280,7 +1304,7 @@ private fun ModernChannelsPanel(
         restingIndex = index
     }
     Column(Modifier.overlayPanel(360.dp, PanelDark).padding(12.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 8.dp)) {
+        Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 4.dp, end = 4.dp, bottom = 8.dp).overlayTap(Part.OPEN_GROUPS)) {
             val chip = Modifier.clip(RoundedCornerShape(50)).background(mui.Card).padding(horizontal = 12.dp, vertical = 6.dp)
             if (playlistTitle != null) {
                 LiveText(playlistTitle, size = osp(13f), weight = FontWeight.SemiBold, modifier = chip.widthIn(max = 130.dp))
@@ -1303,7 +1327,7 @@ private fun ModernChannelsPanel(
                 val shape = RoundedCornerShape(12.dp)
                 Row(
                     modifier = Modifier.fillMaxWidth().height(orow(64f)).padding(vertical = 2.dp)
-                        .clip(shape).background(colors.background).border(2.dp, colors.border, shape)
+                        .clip(shape).background(colors.background).border(2.dp, colors.border, shape).overlayTap(Part.CHANNEL, i)
                         .padding(horizontal = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -1349,144 +1373,10 @@ private fun ModernChannelsPanel(
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {
-            LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mov_hint_channels), color = mui.Dim, size = osp(11f), modifier = Modifier.weight(1f))
+            if (com.nuvio.tv.mobile.keyHintsShown) LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mov_hint_channels), color = mui.Dim, size = osp(11f), modifier = Modifier.weight(1f))
             Spacer(Modifier.width(8.dp))
-            LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mov_hint_hold), color = mui.Dim, size = osp(11f))
+            if (com.nuvio.tv.mobile.keyHintsShown) LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mov_hint_hold), color = mui.Dim, size = osp(11f))
         }
-    }
-}
-
-/**
- * Modern Interface: the details card beside the channels. The show's poster (or the channel's logo),
- * "CHANNEL · ON NOW", the title, episode · times · time left, the description, the buttons
- * ([buttons], [focusedButton] where the remote is, -1 none) and the next two shows ([upcoming]).
- * A 24/7 channel with no listing shows what it plays instead.
- */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
-@Composable
-private fun ModernDetailsCard(
-    viewModel: LiveTvViewModel,
-    channel: LiveChannel,
-    listed: EpgProgram?,
-    now: Long,
-    use24h: Boolean,
-    dayLabels: GuideDayLabels,
-    showEpisodes: Boolean,
-    showPosters: Boolean,
-    buttons: List<String>,
-    focusedButton: Int,
-    upcoming: List<EpgProgram>,
-    modifier: Modifier = Modifier,
-) {
-    val mui = com.nuvio.tv.livetv.mui.Mui
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val p = rememberShowDetails(channel.key, listed)
-    val about = rememberChannelAbout(channel, listed)
-    val poster by androidx.compose.runtime.produceState<String?>(null, channel.key, listed?.startMs, showPosters, viewModel.matchFixes.collectAsState().value) {
-        value = null
-        if (!showPosters) return@produceState
-        if (com.nuvio.tv.livetv.data.LiveTvPosterResolver.isChannelFiller(channel, listed)) {
-            delay(250); value = viewModel.channelPoster(channel, listed); return@produceState
-        }
-        if (listed == null || com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(listed.title)) return@produceState
-        value = listed.icon?.takeIf { it.isNotBlank() }
-        delay(250) // no lookup for every channel while moving quickly
-        runCatching { viewModel.posterFor(listed.title, listed, channel) }.getOrNull()?.let { value = it }
-    }
-    val live = p != null && now >= p.startMs && now < p.stopMs
-    val title = when {
-        p != null && !com.nuvio.tv.livetv.data.LiveTvRepository.isPlaceholderTitle(p.title) -> titleMarks(p.title).title
-        about != null -> about.name
-        else -> channel.name
-    }
-    val when_ = when {
-        p == null -> null
-        live -> androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mpb_on_now)
-        else -> dayLabels.label(p.startMs, now, fullWeekday = true)
-    }
-    val meta = if (p != null) listOfNotNull(
-        p.episode?.takeIf { showEpisodes && it.isNotBlank() },
-        formatRange(p.startMs, p.stopMs, use24h),
-        if (live) minutesLeftLabel(context, p.stopMs, now) else null
-    ).joinToString(" · ") else about?.let { aboutLine(it) }.orEmpty()
-    val description = p?.description?.takeIf { it.isNotBlank() } ?: about?.description?.takeIf { it.isNotBlank() }
-    Column(
-        modifier.padding(start = 20.dp, top = 20.dp, end = 20.dp).widthIn(max = 330.dp)
-            .clip(RoundedCornerShape(18.dp)).background(mui.Panel.copy(alpha = 0.92f)).padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Box(
-                Modifier.width(odp(70f)).height(odp(105f)).clip(RoundedCornerShape(10.dp)).background(mui.Raised),
-                contentAlignment = Alignment.Center
-            ) {
-                val shown = poster
-                if (shown != null) coil3.compose.AsyncImage(
-                    model = shown, contentDescription = null, contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                    modifier = Modifier.fillMaxSize()
-                ) else ChannelLogo(channel.logo, backup = channel.logoBackup, size = odp(44f))
-            }
-            Column(verticalArrangement = Arrangement.spacedBy(5.dp)) {
-                LiveText(
-                    listOfNotNull(channel.name, when_).joinToString(" · ").uppercase(),
-                    color = mui.Dim, size = osp(11f), weight = FontWeight.Bold
-                )
-                LiveText(title, size = osp(18f), weight = FontWeight.Bold, maxLines = 2)
-                if (meta.isNotBlank()) LiveText(meta, color = mui.Text.copy(alpha = 0.75f), size = osp(13f), maxLines = 2)
-                if (live && p != null) com.nuvio.tv.livetv.mui.MuiProgress(p.progress(now), height = 3.dp, color = mui.Text.copy(alpha = 0.8f))
-            }
-        }
-        if (description != null) ScrollingDescription(description, color = mui.Text.copy(alpha = 0.65f), size = osp(13f), maxLines = 4)
-        // The buttons always stay on one line (so Down always means the full schedule): with room, every button shows its
-        // name; without, only the highlighted one keeps it and the others shrink to their icon.
-        if (buttons.isNotEmpty()) {
-            val labelWatch = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mui_watch_now)
-            val labelRecord = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mpb_record)
-            val labelStart = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mui_from_the_start)
-            val labelBackups = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mpb_backups)
-            FitButtonsRow { compact ->
-                buttons.forEachIndexed { i, label ->
-                    val on = i == focusedButton
-                    val iconOnly = compact && !on
-                    val shape = RoundedCornerShape(50)
-                    val icon = when (label) {
-                        labelWatch -> androidx.compose.material.icons.Icons.Filled.PlayArrow
-                        labelRecord -> androidx.compose.material.icons.Icons.Filled.FiberManualRecord
-                        labelStart -> androidx.compose.material.icons.Icons.Filled.History
-                        labelBackups -> androidx.compose.material.icons.Icons.Filled.FilterNone
-                        else -> androidx.compose.material.icons.Icons.Filled.Search
-                    }
-                    Row(
-                        Modifier.clip(shape)
-                            .background(if (on) NuvioTheme.colors.FocusBackground else mui.Card)
-                            .border(2.dp, if (on) NuvioTheme.colors.FocusRing else Color.Transparent, shape)
-                            .padding(horizontal = if (iconOnly) 11.dp else 14.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(7.dp),
-                    ) {
-                        Icon(
-                            icon, contentDescription = if (iconOnly) label else null, modifier = Modifier.size(16.dp),
-                            tint = if (label == labelRecord) Color(0xFFFF5A5F) else if (on) NuvioTheme.colors.TextPrimary else mui.Text,
-                        )
-                        if (!iconOnly) LiveText(
-                            label, size = osp(13f), weight = FontWeight.SemiBold,
-                            color = if (on) NuvioTheme.colors.TextPrimary else mui.Text,
-                        )
-                    }
-                }
-            }
-        }
-        if (upcoming.isNotEmpty()) {
-            Box(Modifier.fillMaxWidth().height(1.dp).background(mui.Line))
-            upcoming.forEach { u ->
-                Row {
-                    LiveText(formatClock(u.startMs, use24h), color = mui.Dim, size = osp(13f), modifier = Modifier.widthIn(min = odp(if (use24h) 44f else 64f)))
-                    Spacer(Modifier.width(10.dp))
-                    LiveText(titleMarks(u.title).title, size = osp(13f), modifier = Modifier.weight(1f))
-                }
-            }
-        }
-        if (focusedButton >= 0) LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mov_hint_details), color = mui.Dim, size = osp(11f))
     }
 }
 

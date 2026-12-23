@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Prek një skedë për ta marrë, pastaj prek vendin ku duhet të shkojë."</string>
     <string name="mobile_more">"Më shumë"</string>
     <string name="mobile_switch_profile">"Ndërro profilin"</string>
+    <string name="mobile_move_hint_touch">Prek vendin ku duhet të shkojë.</string>
+    <string name="mobile_order_hint_touch">Prek një për ta marrë, pastaj vendin ku duhet të shkojë.</string>
+    <string name="pip_size_sub_touch">Sa e madhe është dritarja e vogël, për nuTube dhe TV të drejtpërdrejtë. Preke për butonat: pauzë, ekran i plotë, zhvendos dhe mbyll.</string>
 </resources>

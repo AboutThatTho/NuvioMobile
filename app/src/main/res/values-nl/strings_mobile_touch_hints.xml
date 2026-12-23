@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Tik op een tabblad om het op te pakken en tik daarna op de plek waar het moet komen."</string>
     <string name="mobile_more">"Meer"</string>
     <string name="mobile_switch_profile">"Profiel wisselen"</string>
+    <string name="mobile_move_hint_touch">Tik op de plek waar het heen moet.</string>
+    <string name="mobile_order_hint_touch">Tik er een aan om die op te pakken en tik dan op de plek waar die heen moet.</string>
+    <string name="pip_size_sub_touch">Hoe groot het kleine venster is, voor nuTube en Live TV. Tik erop voor de knoppen: pauze, volledig scherm, verplaatsen en sluiten.</string>
 </resources>

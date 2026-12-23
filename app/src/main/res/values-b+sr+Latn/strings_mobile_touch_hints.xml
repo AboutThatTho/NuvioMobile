@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Dodirnite karticu da je uzmete, pa dodirnite mesto gde ide."</string>
     <string name="mobile_more">"Više"</string>
     <string name="mobile_switch_profile">"Promeni profil"</string>
+    <string name="mobile_move_hint_touch">Dodirnite mesto na koje treba da ide.</string>
+    <string name="mobile_order_hint_touch">Dodirnite stavku da je uzmete, pa mesto na koje treba da ide.</string>
+    <string name="pip_size_sub_touch">Koliko je velik mali prozor, za nuTube i TV uživo. Dodirnite ga za dugmad: pauza, ceo ekran, pomeranje i zatvaranje.</string>
 </resources>

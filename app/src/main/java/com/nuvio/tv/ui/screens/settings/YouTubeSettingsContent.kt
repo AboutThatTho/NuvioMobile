@@ -383,7 +383,7 @@ internal fun YouTubeSettingsContent(
                 // A Nuvio dialog over the page, not rows in the middle of the scrolling settings.
                 OrderEditor(
                     title = stringResource(R.string.onetube_settings_change_the_order),
-                    subtitle = stringResource(R.string.launcher_mx_tab_order_hint),
+                    subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.launcher_mx_tab_order_hint, R.string.nutube_tab_order_hint_touch)),
                     order = tabOrder,
                     label = { stringResource(it.titleRes) },
                     isHidden = { it.name in hiddenTabs },

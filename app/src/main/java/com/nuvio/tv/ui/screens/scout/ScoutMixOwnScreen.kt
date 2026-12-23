@@ -60,6 +60,8 @@ import com.nuvio.tv.core.scout.ScoutMixRecipe
 import com.nuvio.tv.core.scout.ScoutReadyMixBuilder
 import com.nuvio.tv.core.scout.ScoutWidened
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.mobile.MobileTwoLines
+import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
@@ -233,9 +235,10 @@ fun ScoutMixOwnScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .mobilePageScroll()
                 .padding(
-                    start = NuvioTheme.spacing.screen.overscanHorizontal - ScoutFocusRoom,
-                    end = NuvioTheme.spacing.screen.overscanHorizontal - ScoutFocusRoom,
+                    start = com.nuvio.tv.mobile.discoverEdge() - ScoutFocusRoom,
+                    end = com.nuvio.tv.mobile.discoverEdge() - ScoutFocusRoom,
                     top = NuvioTheme.spacing.lg
                 ),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
@@ -245,7 +248,7 @@ fun ScoutMixOwnScreen(
                 Text(stringResource(R.string.scout_premix_own_sub), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 2)
             }
             ownLines(recipe).forEach { line ->
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                MobileTwoLines(Modifier, 0.dp, start = {
                     Text(
                         text = stringResource(line.label),
                         style = MaterialTheme.typography.titleMedium,
@@ -255,6 +258,7 @@ fun ScoutMixOwnScreen(
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.padding(start = ScoutFocusRoom).width(LABEL_WIDTH)
                     )
+                }, end = {
                     val items = line.options.map { (code, label) -> ScoutTabItem(LINE_PREFIX + line.key + "_" + code, stringResource(label), code == line.chosen) }
                     ScoutTabs(
                         items = items,
@@ -265,7 +269,7 @@ fun ScoutMixOwnScreen(
                         onClick = { },
                         whole = true
                     )
-                }
+                })
             }
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = ScoutFocusRoom),
@@ -300,7 +304,7 @@ fun ScoutMixOwnScreen(
                 state = strip,
                 contentPadding = PaddingValues(horizontal = ScoutFocusRoom),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                userScrollEnabled = false
+                userScrollEnabled = !com.nuvio.tv.mobile.keyHintsShown
             ) {
                 items(picks, key = { it.key }) { pick ->
                     AsyncImage(

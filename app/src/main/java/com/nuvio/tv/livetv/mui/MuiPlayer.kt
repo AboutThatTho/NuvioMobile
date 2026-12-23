@@ -362,7 +362,7 @@ internal fun MuiPlayer(
         if (pb.error != null && !pb.isBuffering) {
             Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
                 MuiText(stringResource(R.string.mui_this_channel_isn_t_playing), size = 22, weight = FontWeight.Bold)
-                MuiText(stringResource(R.string.mui_press_up_or_down_for_another_channel), size = 15, color = Mui.Dim)
+                if (com.nuvio.tv.mobile.keyHintsShown) MuiText(stringResource(R.string.mui_press_up_or_down_for_another_channel), size = 15, color = Mui.Dim)
             }
         }
 

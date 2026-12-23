@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Klepnutím kartu uchopíte, dalším klepnutím ji umístíte."</string>
     <string name="mobile_more">"Více"</string>
     <string name="mobile_switch_profile">"Přepnout profil"</string>
+    <string name="mobile_move_hint_touch">Klepněte na místo, kam má přijít.</string>
+    <string name="mobile_order_hint_touch">Klepnutím položku vezměte a pak klepněte na místo, kam má přijít.</string>
+    <string name="pip_size_sub_touch">Jak velké je malé okno pro nuTube a živou TV. Klepnutím zobrazíte jeho tlačítka: pozastavit, celá obrazovka, přesunout a zavřít.</string>
 </resources>

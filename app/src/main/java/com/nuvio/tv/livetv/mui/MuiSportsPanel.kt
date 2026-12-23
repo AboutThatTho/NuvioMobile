@@ -140,7 +140,7 @@ private fun ColumnScope.PanelHighlight(
         PanelScoreBand(ev, now, use24h, hideScores)
         val mine = remember(matches, ev.id) { matches[ev.id].orEmpty().sortedByDescending { it.score } }
         if (mine.isNotEmpty() && ev.state != GameState.POST) {
-            MuiText(stringResource(R.string.msp_on_n_channels_hold, mine.size), size = 14, color = Color(0xFFCFD5DF))
+            MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.msp_on_n_channels_hold, R.string.sportsui_on_n_channels_hold_touch), mine.size), size = 14, color = Color(0xFFCFD5DF))
         } else if (ev.broadcasts.isNotEmpty()) MuiText(ev.broadcasts.joinToString(" · "), size = 14, color = Color(0xFFCFD5DF))
         val league = SportsCatalog.league(ev.leagueId)
         val st = rememberSpotlightTable(vm, league, hideScores)

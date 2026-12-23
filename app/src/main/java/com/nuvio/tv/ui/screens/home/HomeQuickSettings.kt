@@ -289,7 +289,7 @@ internal fun HomeQuickSettingsPanel(
             visible.forEachIndexed { index, tile ->
                 key(tile.id) {
                     QuickSettingsTile(
-                        tile,
+                        tile.copy(onClick = { if (!move.placeAt(tile.id.name, visible.map { it.id.name })) tile.onClick() }),
                         moving = move.carrying == tile.id.name,
                         onLongClick = { menuFor = tile.id },
                         modifier = Modifier.weight(1f).then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
@@ -306,7 +306,7 @@ internal fun HomeQuickSettingsPanel(
                 canChange = visible.size > 1,
                 onMove = {
                     move.pickUp(id.name)
-                    android.widget.Toast.makeText(context, R.string.app_move_hint, android.widget.Toast.LENGTH_SHORT).show()
+                    android.widget.Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
                 },
                 onHide = { HomeQuickTiles.setHidden(context, id, true); hides++ },
                 onDismiss = { menuFor = null },
@@ -355,7 +355,7 @@ private fun settingsPageByName(context: Context, names: List<String>): Intent? =
         ?.let { Intent().setClassName(it.packageName, it.name).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK) }
 }.getOrNull()
 
-private class QuickTile(val id: HomeQuickTile, val icon: ImageVector, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
+private data class QuickTile(val id: HomeQuickTile, val icon: ImageVector, val value: String?, val art: Boolean = false, val onClick: () -> Unit)
 
 /** Google TV's Quick Settings layout, in Nuvio's button colours (NuvioButtonColors): white with dark text when focused. */
 @Composable

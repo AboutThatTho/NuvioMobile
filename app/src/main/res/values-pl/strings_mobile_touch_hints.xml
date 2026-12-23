@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Dotknij karty, aby ją podnieść, a potem dotknij miejsca, w które ma trafić."</string>
     <string name="mobile_more">"Więcej"</string>
     <string name="mobile_switch_profile">"Zmień profil"</string>
+    <string name="mobile_move_hint_touch">Dotknij miejsca, w które ma trafić.</string>
+    <string name="mobile_order_hint_touch">Dotknij elementu, aby go podnieść, a potem miejsca, w które ma trafić.</string>
+    <string name="pip_size_sub_touch">Jak duże jest małe okno dla nuTube i telewizji na żywo. Dotknij go, aby zobaczyć przyciski: pauza, pełny ekran, przenieś i zamknij.</string>
 </resources>

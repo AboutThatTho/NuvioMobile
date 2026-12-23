@@ -48,6 +48,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileStepTap
 
 private val REPEAT_NAMES = listOf(
     R.string.iptv_manual_recording_repeat_never,
@@ -79,9 +80,11 @@ private fun StepRow(label: String, value: String, requester: FocusRequester? = n
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MuiText(label, size = 17, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.width(150.dp))
-            Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim)
-            MuiText(value, size = 19, weight = FontWeight.Bold, modifier = Modifier.weight(1f), align = TextAlign.Center)
-            Icon(Icons.Filled.ChevronRight, null, tint = Mui.Dim)
+            Row(Modifier.weight(1f).mobileStepTap(onStep), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim)
+                MuiText(value, size = 19, weight = FontWeight.Bold, modifier = Modifier.weight(1f), align = TextAlign.Center)
+                Icon(Icons.Filled.ChevronRight, null, tint = Mui.Dim)
+            }
         }
     }
 }
@@ -196,7 +199,7 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
 
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { muiTakeFocus(first) }
-    MuiDialogFrame(title = stringResource(R.string.iptv_manual_recording_title), subtitle = stringResource(R.string.iptv_manual_recording_hint), onClose = onClose, width = 620.dp) {
+    MuiDialogFrame(title = stringResource(R.string.iptv_manual_recording_title), subtitle = if (com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.iptv_manual_recording_hint) else channel.name, onClose = onClose, width = 620.dp) {
         Column3(Modifier) {
             StepRow(stringResource(R.string.iptv_manual_recording_channel), channel.name, requester = first) { }
             val custom = REPEAT_NAMES[repeat] == R.string.iptv_manual_recording_repeat_custom

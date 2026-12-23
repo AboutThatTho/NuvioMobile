@@ -71,7 +71,6 @@ import androidx.compose.material.icons.filled.NightsStay
 import androidx.compose.material.icons.filled.PlayCircle
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.ui.platform.LocalContext
-import com.nuvio.tv.livetv.ui.ModernLook
 
 /** Band and badge colour for a team the feed gives no colour. */
 internal val NoTeamColor = CalendarLook.NoTeam
@@ -363,7 +362,7 @@ fun CalendarScreen(
     )
 
     Box(Modifier.fillMaxSize().guideBackdrop(settings.guideBackdrop).onFocusChanged { screenFocused = it.hasFocus }) {
-        if (ModernLook.on) {
+        if (com.nuvio.tv.mobile.redesignedPage()) {
             var gear by remember { mutableStateOf(false) }
             var dayDrawer by remember { mutableStateOf<Pair<LocalDate, List<CalendarEntry>>?>(null) }
             val statusOf: (CalendarEntry) -> CalendarLiveStatus = { viewModel.status(it) }
@@ -497,7 +496,7 @@ fun CalendarScreen(
                                     listOf(MuiCalSection(null, hidden.distinctBy { it.id }.map { h ->
                                         MuiCalRow(
                                             key = "hidden|" + h.id, time = null, poster = null, title = h.name.ifBlank { h.id },
-                                            subtitle = stringResource(R.string.iptv_calendar_show_again_hint), tag = null,
+                                            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.iptv_calendar_show_again_hint, R.string.iptv_calendar_show_again_touch)), tag = null,
                                             onOpen = { viewModel.unhide(h); focusAfterRemoving(null) }, onLong = {},
                                         )
                                     })),

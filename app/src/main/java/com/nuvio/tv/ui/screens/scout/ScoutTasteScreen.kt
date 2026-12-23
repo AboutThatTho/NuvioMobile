@@ -71,6 +71,8 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.scout.ScoutRateChip
 import com.nuvio.tv.ui.scout.ScoutRatingIcon
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
+import com.nuvio.tv.mobile.mobileRowScroll
+import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
 import java.util.Locale
 
@@ -125,7 +127,7 @@ internal fun ScoutTasteHero(state: ScoutTasteState, focus: (String) -> Modifier,
         if (summary.isEmpty) return@Column
         ScoutTasteHead(state)
         Row(
-            modifier = Modifier.offset(x = -NuvioTheme.spacing.xs).padding(top = CHARTS_DROP),
+            modifier = Modifier.mobileRowScroll().offset(x = -NuvioTheme.spacing.xs).padding(top = CHARTS_DROP),
             horizontalArrangement = Arrangement.spacedBy(CHART_GAP)
         ) {
             val genres = summary.genres.mapNotNull { bar -> genreName(bar.key)?.let { bar to it } }.take(TASTE_LINES)
@@ -201,7 +203,7 @@ internal fun ScoutTasteBottom(
     }
     val showOnRest: (String) -> Unit = { wanted -> if (row != wanted) viewModel.showRow(wanted) }
     Column(Modifier.padding(top = NuvioTheme.spacing.xs), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = ScoutFocusRoom), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().mobileScrollX().padding(horizontal = ScoutFocusRoom), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.padding(vertical = NuvioTheme.spacing.xs)) {
                 Text(stringResource(R.string.scout_taste_shaping_short), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.Secondary, maxLines = 1)
                 Spacer(Modifier.padding(top = NuvioTheme.spacing.xxs).height(NuvioTheme.spacing.xxs))
@@ -373,7 +375,7 @@ private fun ScoutTasteHead(state: ScoutTasteState) {
         else -> null
     }
     Column(
-        modifier = Modifier.fillMaxWidth(.8f),
+        modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.8f)),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
         if (headline.isNotBlank()) {
@@ -382,7 +384,7 @@ private fun ScoutTasteHead(state: ScoutTasteState) {
         if (lately != null) {
             Text(lately, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
+        Row(Modifier.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
             ScoutStat(state.watchedCount, stringResource(R.string.scout_taste_stat_watched))
             ScoutStat(state.loved, stringResource(R.string.scout_taste_stat_loved))
             ScoutStat(state.liked, stringResource(R.string.scout_taste_stat_liked))
@@ -487,6 +489,19 @@ private fun ScoutLearn(
 ) {
     val shape = RoundedCornerShape(NuvioTheme.radii.md)
     val gap = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) {
+        Column(Modifier.fillMaxWidth().clip(shape).scoutPanel(shape).padding(NuvioTheme.spacing.md), verticalArrangement = gap) {
+            Text(stringResource(R.string.scout_taste_seen, pick.name), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold, color = NuvioTheme.colors.TextPrimary)
+            Text(stringResource(R.string.scout_taste_learn_sub), style = scoutReadingStyle(), color = NuvioTheme.colors.TextSecondary)
+            androidx.compose.foundation.layout.FlowRow(horizontalArrangement = gap, verticalArrangement = gap) {
+                listOf(ScoutRating.NOT_FOR_ME, ScoutRating.LIKE, ScoutRating.LOVE).forEach { rating ->
+                    ScoutRateChip(rating = rating, selected = false, onClick = { onRate(rating) }, modifier = Modifier, focusRequester = null)
+                }
+                ScoutChip(stringResource(R.string.scout_taste_not_seen), onClick = onSkip)
+            }
+        }
+        return
+    }
     Row(
         modifier = Modifier.fillMaxWidth().height(height).clip(shape).scoutPanel(shape),
         verticalAlignment = Alignment.CenterVertically

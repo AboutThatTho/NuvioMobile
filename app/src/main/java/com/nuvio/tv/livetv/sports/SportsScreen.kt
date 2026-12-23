@@ -271,6 +271,7 @@ fun SportsScreen(
         }
         true
     }
+    com.nuvio.tv.mobile.MobileSportsTurn.Opened(openId, fromRoute?.let { SportsLaunch.Origin(it, fromLabel.orEmpty()) })
     var fixFor by remember { mutableStateOf<SportsEvent?>(null) }
     var overtimeFor by remember { mutableStateOf<SportsEvent?>(null) }
     // A game opened from the row of games across the top of a game page (the highlight stays there).

@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Touchez un onglet pour le prendre, puis touchez l’endroit où le placer."</string>
     <string name="mobile_more">"Plus"</string>
     <string name="mobile_switch_profile">"Changer de profil"</string>
+    <string name="mobile_move_hint_touch">Touchez l’endroit où le placer.</string>
+    <string name="mobile_order_hint_touch">Touchez un élément pour le prendre, puis l’endroit où le placer.</string>
+    <string name="pip_size_sub_touch">La taille de la petite fenêtre, pour nuTube et la TV en direct. Touchez-la pour afficher ses boutons : pause, plein écran, déplacer et fermer.</string>
 </resources>

@@ -144,6 +144,7 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.ui.KeepScreenAwake
 import com.nuvio.tv.livetv.ui.LivePlayerSurface
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.livetv.ui.LiveTvFullscreen
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import com.nuvio.tv.livetv.ui.PauseLiveTvInBackground
@@ -198,7 +199,7 @@ internal fun MuiLiveTvScreen(
     }
     val ui by vm.uiState.collectAsStateWithLifecycle()
     val pb by vm.playbackState.collectAsStateWithLifecycle()
-    val settings by vm.settings.collectAsStateWithLifecycle()
+    val settings = vm.settings.collectAsStateWithLifecycle().value.let { if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) it.copy(smallHeader = true) else it } // A sideways phone is short
     val user by vm.userState.collectAsStateWithLifecycle()
     val programs by vm.programs.collectAsStateWithLifecycle()
     val now by vm.now.collectAsStateWithLifecycle()
@@ -212,6 +213,7 @@ internal fun MuiLiveTvScreen(
     }
 
     var full by remember { mutableStateOf(false) }
+    com.nuvio.tv.mobile.MobileFullscreenLandscape(full)
     // A recording or replay opened straight into full screen gets a video surface of its own, made at
     // full size, and starts only once that's on screen, as in the classic player. Reusing the
     // hidden/mini picture's surface (resized to full screen just as a local recording's decoder opens
@@ -537,7 +539,7 @@ internal fun MuiLiveTvScreen(
     var lastKeyAt by remember { androidx.compose.runtime.mutableLongStateOf(System.currentTimeMillis()) }
     val windowFocused = androidx.compose.ui.platform.LocalWindowInfo.current.isWindowFocused
     LaunchedEffect(full, overlayOpen, pb.channelKey, windowFocused) {
-        if (full || overlayOpen || !windowFocused || pb.channelKey == null) return@LaunchedEffect
+        if (full || overlayOpen || !windowFocused || pb.channelKey == null || com.nuvio.tv.mobile.MobileMode.phoneDevice) return@LaunchedEffect // Touch never counts as a key
         snapshotFlow { lastKeyAt }.collectLatest { last ->
             val wait = GUIDE_IDLE_FULL_SCREEN_MS - (System.currentTimeMillis() - last)
             delay(wait.coerceAtLeast(5_000L))
@@ -675,6 +677,7 @@ internal fun MuiLiveTvScreen(
                 settings.showPreview && r != null -> Modifier
                     .absoluteOffset { IntOffset((r.left - rootPos.x).roundToInt(), (r.top - rootPos.y).roundToInt()) }
                     .size(with(sd) { r.width.toDp() }, with(sd) { r.height.toDp() })
+                    .mobileTap(onClick = ::enterFullscreen) // Phone: the video itself opens full screen
                     .clip(RoundedCornerShape(14.dp))
                 else -> Modifier.size(1.dp)
             }
@@ -863,7 +866,7 @@ internal fun MuiLiveTvScreen(
                     toolsOpen = false
                     restoreFocus(toolsFocus)
                 },
-                items = listOf(
+                items = listOfNotNull(
                     MuiItem(stringResource(R.string.mui_search), hint = stringResource(R.string.mui_search_hint), icon = Icons.Filled.Search) {
                         toolsOpen = false
                         com.nuvio.tv.livetv.ui.LiveTvSearchBridge.origin.value = com.nuvio.tv.livetv.ui.LiveTvSearchBridge.GUIDE
@@ -872,7 +875,7 @@ internal fun MuiLiveTvScreen(
                     MuiItem(stringResource(R.string.mui_disp_title), hint = stringResource(R.string.mui_disp_hint), icon = Icons.Filled.Tune) { toolsOpen = false; displayOpen = true },
                     MuiItem(stringResource(R.string.mui_live_tv_settings)) { toolsOpen = false; onOpenSettings() },
                     MuiItem(stringResource(R.string.mui_recordings)) { toolsOpen = false; onOpenRecordings() },
-                    MuiItem(stringResource(R.string.mui_multiview)) { toolsOpen = false; onOpenMultiview() },
+                    MuiItem(stringResource(R.string.mui_multiview)) { toolsOpen = false; onOpenMultiview() }.takeIf { !com.nuvio.tv.mobile.MobileMode.phoneDevice },
                     MuiItem(stringResource(R.string.mui_refresh_playlists_and_guide)) { toolsOpen = false; vm.refresh() },
                 ),
             )
@@ -1608,7 +1611,7 @@ private fun PreviewInfo(
         if (playing == null) {
             Column(Modifier.padding(horizontal = 6.dp)) {
                 MuiText(stringResource(R.string.mui_pick_a_channel_to_watch), size = 17, weight = FontWeight.Bold)
-                MuiText(stringResource(R.string.mui_ok_plays_it_here_ok_again_opens_it_ful), size = 14, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(top = 6.dp))
+                if (com.nuvio.tv.mobile.keyHintsShown) MuiText(stringResource(R.string.mui_ok_plays_it_here_ok_again_opens_it_ful), size = 14, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(top = 6.dp))
             }
             return@Column
         }
@@ -1661,7 +1664,7 @@ private fun PreviewInfo(
         }
         Spacer(Modifier.weight(1f))
         Row(Modifier.padding(start = 6.dp, end = 4.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            MuiText(stringResource(R.string.mui_hold_ok_for_channel_options), size = 14, color = Mui.Dim, maxLines = 2, modifier = Modifier.weight(1f))
+            MuiText(stringResource(com.nuvio.tv.mobile.touchHint(R.string.mui_hold_ok_for_channel_options, R.string.iptv_calendar_hold_more_touch)), size = 14, color = Mui.Dim, maxLines = 2, modifier = Modifier.weight(1f))
             // Past shows (board 42): channels with catch-up list what can still be replayed.
             val pastDays = playing.catchup?.days?.coerceIn(1, 14)
             if (pastDays != null) {

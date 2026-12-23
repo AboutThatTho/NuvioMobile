@@ -283,7 +283,7 @@ private fun ChanceBar(ev: SportsEvent, x: GameExtras, awayColor: Color, homeColo
 private fun TablePanel(x: GameExtras, opens: Boolean) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         LiveText((x.tableTitle ?: sportsText(R.string.sportsui_table_caps)).uppercase(Locale.ROOT), color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.weight(1f))
-        if (opens) LiveText(sportsText(R.string.sportsui_ok_full_table), color = NuvioTheme.colors.Secondary, size = SportsType.Tiny, weight = FontWeight.Black)
+        if (opens) LiveText(sportsText(com.nuvio.tv.mobile.touchHint(R.string.sportsui_ok_full_table, R.string.msp_full_table)), color = NuvioTheme.colors.Secondary, size = SportsType.Tiny, weight = FontWeight.Black)
     }
     Spacer(Modifier.height(5.dp))
     Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp)) {

@@ -23,6 +23,8 @@ import com.nuvio.tv.livetv.ui.watchFromStart
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.ui.spokenTap
+import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.livetv.model.ChannelGroup
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -839,7 +841,10 @@ internal fun MuiGuide(
                 }
             }
             // The day keeps clear of the last RULER_SPILL of the column, where the first time can reach into.
-            GuideDayHeading(dayLabels, edgeDayStart, now, Modifier.width(nameW).fillMaxHeight().padding(start = 14.dp, end = RULER_SPILL, bottom = 6.dp))
+            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) Box(Modifier.width(nameW).fillMaxHeight().padding(start = 8.dp, bottom = 4.dp), contentAlignment = Alignment.BottomStart) {
+                // The groups open by a finger too (a remote's Left opens them).
+                com.nuvio.tv.livetv.ui.GuidePhoneGroupsButton(dayLabels.label(edgeDayStart, now), 1.2f, onClick = { if (groupsOpen) closeGroups() else openGroups() })
+            } else GuideDayHeading(dayLabels, edgeDayStart, now, Modifier.width(nameW).fillMaxHeight().padding(start = 14.dp, end = RULER_SPILL, bottom = 6.dp))
             // The times move with the shows (same scroll), but the first one on screen is drawn whole: centred on its
             // mark, it reaches into the empty space at the right of the channel column instead of being cut at the
             // edge. Times whose mark has gone past the edge are hidden, so nothing piles up over the channel column.
@@ -1093,7 +1098,11 @@ internal fun MuiGuide(
                             val label: @Composable () -> Unit = {
                                 GuideNameCell(ch, settings, rowSel, nameW, favorite = ch.key in favoriteKeys, playing = ch.key == playingKey, quality = guideQuality(ch, qualityMap, settings.showQualityBadges))
                             }
-                            label()
+                            // Phone: a tap on the channel plays it and a long press opens its options.
+                            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) Box(
+                                Modifier.mobileTap(onClick = { okChannel(ch) }, onLongPress = { onChannelMenu(ch) })
+                                    .spokenTap(androidx.compose.ui.semantics.Role.Button, onHold = { onChannelMenu(ch) }) { okChannel(ch) }
+                            ) { label() } else label()
                         }
                         GuideEdgeScroll(slotPx = ppmPx * 30f) {
                         Box(Modifier.weight(1f).fillMaxHeight().horizontalScroll(hScroll)) {
@@ -1874,7 +1883,7 @@ private fun GuideInfoPanel(
             // ---- what's on
             Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(if (small) 3.dp else 5.dp)) {
                 if (ch == null) {
-                    if (showSelectionHint) {
+                    if (showSelectionHint && com.nuvio.tv.mobile.keyHintsShown) {
                         MuiText(stringResource(R.string.mui_move_over_a_show_to_see_it_here), size = 17, color = Mui.Dim)
                     }
                     return@Column

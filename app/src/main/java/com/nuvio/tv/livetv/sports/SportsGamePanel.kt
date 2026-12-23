@@ -57,6 +57,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.glass
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.mobileTapBeside
+import com.nuvio.tv.mobile.mobileTapWithin
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -221,11 +223,11 @@ internal fun LiveGamePanel(
     if (com.nuvio.tv.livetv.ui.ModernLook.on) {
         com.nuvio.tv.livetv.mui.MuiTheme {
             com.nuvio.tv.livetv.mui.MuiScale(designWidthDp = 1280f) {
-                Box(Modifier.fillMaxSize()) {
+                Box(Modifier.fillMaxSize().mobileTapBeside(onClose)) {
                     MuiGamePanelCard(
                         game = game, sport = sport, hideScores = settings.hideScores,
-                        tabLabels = tabs.map { it.label }, tabIndex = tabIndex, zone = zone, keys = keys,
-                        channelName = channelName,
+                        tabLabels = tabs.map { it.label }, tabIndex = tabIndex, zone = zone, keys = Modifier.mobileTapWithin().then(keys),
+                        channelName = channelName, onTab = { zone = 0; moveTab(it - tabIndex) }, onFullPage = onOpenGamePage,
                         body = {
                             val rows = shown?.rows
                             LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(4.dp)) {

@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 84 in 57 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 85 in 58 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -43,6 +43,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvPlayerPanel.kt`
   - `LiveTvPlayerScreen.kt` ×3
 - `mobile/`
+  - `MobileCameras.kt`
   - `MobileScaffold.kt` ×2
 - `ui/components/`
   - `NuvioDialog.kt`
@@ -298,10 +299,10 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 152 in 37 files.
+`NuvioMenuRow`. 154 in 37 files.
 
 - `cameras/`
-  - `CameraView.kt` ×2
+  - `CameraView.kt` ×4
   - `CamerasPanel.kt` ×16
 - `launcher/`
   - `SidebarPageMenu.kt` ×2
@@ -579,7 +580,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 25 in 17 files.
+Other values of the theme (`NuvioTheme.skin`). 26 in 18 files.
 
 - `./`
   - `MainActivity.kt`
@@ -592,6 +593,8 @@ Other values of the theme (`NuvioTheme.skin`). 25 in 17 files.
   - `LiveTvGuideEpgPanel.kt`
   - `LiveTvGuideLogoPanel.kt`
   - `LiveTvPlayerPanel.kt`
+- `mobile/`
+  - `MobileCameras.kt`
 - `ui/components/`
   - `NuvioMenu.kt`
 - `ui/screens/home/`

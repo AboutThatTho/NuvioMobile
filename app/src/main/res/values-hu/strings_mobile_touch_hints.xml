@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Koppints egy lapfülre a felvételéhez, majd arra a helyre, ahová kerüljön."</string>
     <string name="mobile_more">"Továbbiak"</string>
     <string name="mobile_switch_profile">"Profilváltás"</string>
+    <string name="mobile_move_hint_touch">Koppints arra a helyre, ahová kerüljön.</string>
+    <string name="mobile_order_hint_touch">Koppints egy elemre a felvételéhez, majd arra a helyre, ahová kerüljön.</string>
+    <string name="pip_size_sub_touch">Mekkora a kis ablak a nuTube-hoz és az élő TV-hez. Koppints rá a gombjaiért: szünet, teljes képernyő, áthelyezés és bezárás.</string>
 </resources>

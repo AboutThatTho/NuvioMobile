@@ -82,6 +82,9 @@ import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.home.MODERN_LANDSCAPE_LOGO_GRADIENT
 import com.nuvio.tv.ui.components.LightweightCard
+import com.nuvio.tv.mobile.mobilePageScroll
+import com.nuvio.tv.mobile.mobileRowScroll
+import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.formatHeroRuntime
 import com.nuvio.tv.ui.util.localizedGenreLabel
@@ -91,6 +94,7 @@ private const val TAB_COMING = "tab_coming"
 private const val TAB_SHOW = "tab_show_"
 private val COMPACT_PAGE = 680.dp
 private val TILE_LOWEST = 150.dp
+private val MOBILE_TILE_LOWEST = 104.dp
 private val TILE_TALLEST = 216.dp
 private const val ADD_TILE_KEY = "add"
 private const val ADJUST = "adjust"
@@ -156,34 +160,39 @@ fun ScoutMixScreen(
 
     BoxWithConstraints(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
         val compact = maxHeight < COMPACT_PAGE
-        val tileHeight = (maxHeight * .3f).coerceIn(TILE_LOWEST, TILE_TALLEST)
+        val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+        val tileHeight = if (phone) (maxHeight * .3f).coerceIn(MOBILE_TILE_LOWEST, TILE_LOWEST) else (maxHeight * .3f).coerceIn(TILE_LOWEST, TILE_TALLEST)
         ScoutBackdrop(art)
         Column(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
-                    start = NuvioTheme.spacing.screen.overscanHorizontal - ScoutFocusRoom,
-                    end = NuvioTheme.spacing.screen.overscanHorizontal - ScoutFocusRoom,
+                    start = com.nuvio.tv.mobile.discoverEdge() - ScoutFocusRoom,
+                    end = com.nuvio.tv.mobile.discoverEdge() - ScoutFocusRoom,
                     top = NuvioTheme.spacing.md
                 )
         ) {
-            Row(Modifier.fillMaxWidth().padding(start = ScoutFocusRoom), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Default.Shuffle, null, tint = NuvioTheme.colors.Secondary, modifier = Modifier.size(NuvioTheme.spacing.lg))
-                Spacer(Modifier.width(NuvioTheme.spacing.xs))
-                Text(current?.name.orEmpty(), style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
-                if (current != null && !ranOut) {
+            val switches: @Composable () -> Unit = {
+                if (current != null) {
                     ScoutWord(stringResource(R.string.scout_mixes_unwatched_only), { viewModel.setUnwatchedOnly(!current.unwatchedOnly) }, focus("unwatched"), on = current.unwatchedOnly)
                     ScoutWord(stringResource(R.string.scout_mixes_keep_playing), { viewModel.setKeepPlaying(!current.keepPlaying) }, focus("keep"), on = current.keepPlaying)
                     ScoutWord(stringResource(R.string.scout_mixes_pick_sources), { viewModel.setPickSources(!pickSources) }, focus("pick"), on = pickSources)
                 }
             }
+            Row(Modifier.fillMaxWidth().padding(start = ScoutFocusRoom), verticalAlignment = Alignment.CenterVertically) {
+                Icon(Icons.Default.Shuffle, null, tint = NuvioTheme.colors.Secondary, modifier = Modifier.size(NuvioTheme.spacing.lg))
+                Spacer(Modifier.width(NuvioTheme.spacing.xs))
+                Text(current?.name.orEmpty(), style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
+                if (current != null && !ranOut && !com.nuvio.tv.mobile.rememberIsMobileView()) switches()
+            }
+            if (current != null && !ranOut && com.nuvio.tv.mobile.rememberIsMobileView()) Row(Modifier.mobileScrollX().padding(horizontal = NuvioTheme.spacing.sm)) { switches() }
             Column(
-                modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = ScoutFocusRoom),
+                modifier = Modifier.weight(1f).fillMaxWidth().mobilePageScroll().padding(horizontal = ScoutFocusRoom),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
                 if (episode != null) ScoutHeroLogo(current?.shows?.firstOrNull { it.sameShow(episode.show) }?.logo ?: episode.meta.logo, episode.meta.name, if (compact) LOGO_SMALL else LOGO_TALL)
                 else MixMessageFor(state.loading, pick)
-                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), modifier = Modifier.focusGroup()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), modifier = Modifier.focusGroup().mobileRowScroll()) {
                     if (episode != null || (state.loading && !ranOut)) {
                         MixButton(
                             label = stringResource(if (counting) R.string.scout_mixes_play_now else R.string.scout_mixes_play),
@@ -298,7 +307,7 @@ fun ScoutMixScreen(
                     onClick = { item ->
                         when {
                             item.key == ADD_TILE_KEY -> open(ADD_TILE_KEY, onFindShow)
-                            item.key.startsWith(TAB_SHOW) -> current.shows.firstOrNull { it.id == item.key.removePrefix(TAB_SHOW) }?.let { show -> open(item.key) { onOpenShow(show) } }
+                            item.key.startsWith(TAB_SHOW) -> if (com.nuvio.tv.mobile.keyHintsShown || item.selected) current.shows.firstOrNull { it.id == item.key.removePrefix(TAB_SHOW) }?.let { show -> open(item.key) { onOpenShow(show) } }
                         }
                     }
                 )
@@ -390,15 +399,15 @@ private fun MixEpisodeText(episode: ScoutMixPick.Episode, loading: Boolean, coun
         color = NuvioTheme.colors.TextPrimary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.fillMaxWidth(.62f)
+        modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.62f))
     )
     Text(
         text = episode.video.overview?.takeIf(String::isNotBlank) ?: episode.meta.description.orEmpty(),
         style = MaterialTheme.typography.bodyMedium,
         color = NuvioTheme.colors.TextPrimary,
-        maxLines = if (compact) 1 else 2,
+        maxLines = if (com.nuvio.tv.mobile.rememberIsMobileView()) 4 else if (compact) 1 else 2,
         overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.fillMaxWidth(.5f)
+        modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))
     )
     val runtime = formatHeroRuntime(episode.video.runtime?.let { "$it min" } ?: episode.meta.runtime)
     val year = episode.video.released?.take(4)?.takeIf(String::isNotBlank) ?: episode.meta.releaseInfo
@@ -411,7 +420,7 @@ private fun MixEpisodeText(episode: ScoutMixPick.Episode, loading: Boolean, coun
 @Composable
 private fun MixMessage(title: String, detail: String?) {
     Column(
-        modifier = Modifier.fillMaxWidth(.6f),
+        modifier = Modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.6f)),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
     ) {
         Text(

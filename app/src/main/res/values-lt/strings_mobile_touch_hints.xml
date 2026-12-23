@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Palieskite skirtuką, kad jį paimtumėte, tada palieskite vietą, kur jį perkelti."</string>
     <string name="mobile_more">"Daugiau"</string>
     <string name="mobile_switch_profile">"Keisti profilį"</string>
+    <string name="mobile_move_hint_touch">Bakstelėkite vietą, į kurią perkelti.</string>
+    <string name="mobile_order_hint_touch">Bakstelėkite elementą, kad jį paimtumėte, tada vietą, į kurią perkelti.</string>
+    <string name="pip_size_sub_touch">Kokio dydžio yra mažas langas, skirtas „nuTube“ ir tiesioginei TV. Bakstelėkite jį, kad matytumėte mygtukus: pristabdyti, visas ekranas, perkelti ir uždaryti.</string>
 </resources>

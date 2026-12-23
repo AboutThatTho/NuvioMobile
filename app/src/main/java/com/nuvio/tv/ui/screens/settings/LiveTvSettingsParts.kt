@@ -293,9 +293,14 @@ internal fun SearchOrderList(order: List<String>, onChange: (List<String>) -> Un
         val isMoving = moving == kind
         SettingsActionRow(
             title = "${i + 1}   ${searchSectionLabel(context, kind)}",
-            subtitle = if (isMoving) context.getString(R.string.iptv_settings_up_down_to_move_it_ok_to_put) else null,
+            subtitle = if (isMoving) context.getString(com.nuvio.tv.mobile.touchHint(R.string.iptv_settings_up_down_to_move_it_ok_to_put, R.string.mobile_move_hint_touch)) else null,
             value = if (isMoving) context.getString(R.string.iptv_settings_moving) else null,
-            onClick = { moving = if (isMoving) null else kind },
+            onClick = {
+                val from = order.indexOf(moving)
+                // A finger can reach another row while one is being moved: it goes there.
+                if (from >= 0 && from != i) onChange(order.toMutableList().apply { add(i, removeAt(from)) })
+                moving = if (moving != null) null else kind
+            },
             modifier = Modifier
                 .focusRequester(requesters.getValue(kind))
                 .onPreviewKeyEvent { e ->

@@ -244,7 +244,7 @@ internal fun MuiScale(designWidthDp: Float = 1200f, force: Boolean = false, cont
         // Fit both ways: a 16:10 monitor, a 4:3 or an ultrawide screen keeps the design's
         // proportions (nothing is cut at the bottom) and the spare width just shows more content.
         val designHeightDp = designWidthDp * 9f / 16f
-        val k = (minOf(wDp / designWidthDp, hDp / designHeightDp) * level).coerceIn(0.5f, 2.4f)
+        val k = ((com.nuvio.tv.mobile.mobileMuiFactor(wDp, designWidthDp) ?: minOf(wDp / designWidthDp, hDp / designHeightDp)) * level).coerceIn(0.5f, 2.4f)
         CompositionLocalProvider(
             LocalDensity provides Density(d.density * k, d.fontScale),
             LocalMuiK provides k,

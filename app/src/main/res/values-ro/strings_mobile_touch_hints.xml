@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Apasă pe o filă ca s-o ridici, apoi pe locul unde vrei s-o muți."</string>
     <string name="mobile_more">"Mai mult"</string>
     <string name="mobile_switch_profile">"Schimbă profilul"</string>
+    <string name="mobile_move_hint_touch">Atingeți locul în care trebuie să ajungă.</string>
+    <string name="mobile_order_hint_touch">Atingeți unul ca să-l luați, apoi locul în care trebuie să ajungă.</string>
+    <string name="pip_size_sub_touch">Cât de mare este fereastra mică, pentru nuTube și TV în direct. Atingeți-o pentru butoane: pauză, ecran complet, mutare și închidere.</string>
 </resources>

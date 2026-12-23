@@ -676,6 +676,7 @@ fun YouTubeScreen(
                                         onLongClick = { tabMenu = tab },
                                         modifier = Modifier.youTubeTabCarried(tab, tabs, tabMove) { tabs = it }
                                     ) {
+                                        if (tabMove.placeAt(tab.name, tabs.map { it.name })) return@TabChip
                                         query = ""
                                         collapseSearch()
                                         viewModel.selectTab(tab)

@@ -50,6 +50,8 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.home.MODERN_LANDSCAPE_LOGO_GRADIENT
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.core.scout.ScoutSliceGroup
+import com.nuvio.tv.mobile.mobilePageScroll
+import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 private const val TILE_IMAGE_WIDTH = 500
@@ -74,13 +76,19 @@ fun ScoutPickerScreen(
         modifier = Modifier
             .fillMaxSize()
             .background(NuvioTheme.colors.Background)
-            .padding(horizontal = NuvioTheme.spacing.screen.overscanHorizontal, vertical = NuvioTheme.spacing.screen.overscanVertical),
+            .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
         ScoutPageTitle(stringResource(R.string.scout_picker_title), inset = 0.dp)
+        val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+        if (upright) Row(Modifier.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+            ScoutSliceGroup.entries.filter { it.inPicker }.forEach { group ->
+                ScoutGroupItem(stringResource(group.titleRes), group == state.group, onFocused = { viewModel.select(group) }, across = false)
+            }
+        }
         Row(modifier = Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
-            Column(
-                modifier = Modifier.width(190.dp).fillMaxHeight(),
+            if (!upright) Column(
+                modifier = Modifier.width(190.dp).fillMaxHeight().mobilePageScroll(),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
             ) {
                 ScoutSliceGroup.entries.filter { it.inPicker }.forEachIndexed { index, group ->
@@ -93,9 +101,9 @@ fun ScoutPickerScreen(
                 }
             }
             LazyVerticalGrid(
-                columns = GridCells.Adaptive(190.dp),
+                columns = GridCells.Adaptive(com.nuvio.tv.mobile.mobileDp(190.dp, 150.dp)),
                 modifier = Modifier.weight(1f).fillMaxHeight(),
-                contentPadding = PaddingValues(NuvioTheme.spacing.lg),
+                contentPadding = PaddingValues(com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.lg, NuvioTheme.spacing.xs)),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
@@ -115,13 +123,13 @@ fun ScoutPickerScreen(
 }
 
 @Composable
-private fun ScoutGroupItem(label: String, selected: Boolean, onFocused: () -> Unit, modifier: Modifier = Modifier) {
+private fun ScoutGroupItem(label: String, selected: Boolean, onFocused: () -> Unit, modifier: Modifier = Modifier, across: Boolean = true) {
     val shape = RoundedCornerShape(NuvioTheme.radii.full)
     val secondary = NuvioTheme.colors.Secondary
     Card(
         onClick = onFocused,
         modifier = modifier
-            .fillMaxWidth()
+            .then(if (across) Modifier.fillMaxWidth() else Modifier)
             .onFocusChanged { if (it.isFocused) onFocused() },
         shape = CardDefaults.shape(shape),
         scale = CardDefaults.scale(focusedScale = 1f),

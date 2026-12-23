@@ -53,6 +53,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
 import com.nuvio.tv.domain.model.CollectionFolder
@@ -104,7 +105,7 @@ internal fun MuiTidyHeader(
     searchFocus: FocusRequester,
     onSettings: () -> Unit,
 ) {
-    Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+    Row(Modifier.muiTopBarRow().mobileRowScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
         playlist?.invoke()
         if (showKinds) {
             // The picked kind shows its name; the other is a round icon until highlighted.

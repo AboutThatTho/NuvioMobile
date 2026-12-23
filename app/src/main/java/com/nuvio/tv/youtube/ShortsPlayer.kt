@@ -64,10 +64,14 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.mobile.mobileSwipeVertical
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.livetv.ui.spokenTap
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
-import androidx.compose.ui.window.Dialog
+import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.lifecycle.Lifecycle
@@ -373,6 +377,13 @@ internal fun ShortsPlayer(
         }
     }
 
+    fun onOk(at: ShortsSpot) {
+        if (failure == null) return press(at)
+        failure = null
+        player.prepare()
+        player.play()
+    }
+
     /** The remote while no panel is open (see CONTROLS.md, "NuTube Shorts"). */
     fun onRemote(k: KeyEvent): Boolean {
         val down = k.action == KeyEvent.ACTION_DOWN
@@ -386,11 +397,7 @@ internal fun ShortsPlayer(
             KeyEvent.KEYCODE_INFO, KeyEvent.KEYCODE_MENU -> { if (fresh) sheet = ShortsSheet.MORE; return true }
             KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
                 if (!fresh) return true
-                if (failure != null) {
-                    failure = null
-                    player.prepare()
-                    player.play()
-                } else press(spot)
+                onOk(spot)
                 return true
             }
             KeyEvent.KEYCODE_DPAD_UP -> {
@@ -450,12 +457,14 @@ internal fun ShortsPlayer(
         LaunchedEffect(sheet) { if (sheet == ShortsSheet.NONE) muiTakeFocus(rootFocus, 30L) }
         // The background is the app theme's own (the same one the Modern pages draw), not a picture from the Short.
         BoxWithConstraints(Modifier.fillMaxSize().muiScreenBackground()) {
-            val frameHeight = maxHeight * 0.92f
+            // An upright phone: the Short across the whole width, its title and buttons over the bottom of it.
+            val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+            val frameHeight = if (upright) minOf(maxHeight, maxWidth / ratio) else maxHeight * 0.92f
             val frameWidth = frameHeight * ratio
-            val frameCentre = maxWidth * 0.46f
+            val frameCentre = if (upright) maxWidth / 2 else maxWidth * 0.46f
             val frameStart = frameCentre - frameWidth / 2
-            val infoStart = frameStart + frameWidth + 36.dp
-            val infoWidth = (maxWidth - infoStart - 48.dp).coerceAtLeast(180.dp)
+            val infoStart = if (upright) 16.dp else frameStart + frameWidth + 36.dp
+            val infoWidth = (maxWidth - infoStart - if (upright) 16.dp else 48.dp).coerceAtLeast(180.dp)
 
             Box(
                 Modifier
@@ -465,6 +474,8 @@ internal fun ShortsPlayer(
                     .clip(RoundedCornerShape(12.dp))
                     .background(Color.Black)
                     .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(12.dp))
+                    .mobileSwipeVertical(onUp = { advance(previous = false) }, onDown = { advance(previous = true) })
+                    .mobileTap(onClick = { onOk(ShortsSpot.VIDEO) })
             ) {
                 AndroidView(
                     modifier = Modifier.fillMaxSize(),
@@ -508,7 +519,7 @@ internal fun ShortsPlayer(
             Column(
                 Modifier
                     .align(Alignment.BottomStart)
-                    .padding(start = infoStart, bottom = maxHeight * 0.1f)
+                    .padding(start = infoStart, bottom = maxHeight * if (upright) 0.05f else 0.1f)
                     .width(infoWidth)
                     .graphicsLayer {
                         // The details slide in the way the Short came: from below for Down, from above for Up.
@@ -537,35 +548,35 @@ internal fun ShortsPlayer(
                 ShortsButton(
                     icon = if (subscribed) null else Icons.Default.Add,
                     label = stringResource(if (subscribed) R.string.onetube_subscribed else R.string.onetube_subscribe),
-                    focused = spot == ShortsSpot.SUBSCRIBE
+                    onPress = { press(ShortsSpot.SUBSCRIBE) }, focused = spot == ShortsSpot.SUBSCRIBE
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
                     val liked = about?.liked == true
                     ShortsButton(
                         icon = if (liked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                         label = about?.likeCount?.takeIf { it.isNotBlank() } ?: stringResource(R.string.nutube_like),
-                        focused = spot == ShortsSpot.LIKE,
+                        onPress = { press(ShortsSpot.LIKE) }, focused = spot == ShortsSpot.LIKE,
                         on = liked,
                         iconOnly = about?.likeCount.isNullOrBlank()
                     )
                     ShortsButton(
                         icon = Icons.AutoMirrored.Filled.Comment,
                         label = stringResource(R.string.onetube_comments),
-                        focused = spot == ShortsSpot.COMMENTS,
+                        onPress = { press(ShortsSpot.COMMENTS) }, focused = spot == ShortsSpot.COMMENTS,
                         iconOnly = true
                     )
                     val saved = rememberVideoDownloaded(video.videoId)
                     ShortsButton(
                         icon = if (saved) Icons.Default.DownloadDone else Icons.Default.Download,
                         label = stringResource(if (saved) R.string.nutube_downloaded else R.string.nutube_download),
-                        focused = spot == ShortsSpot.DOWNLOAD,
+                        onPress = { press(ShortsSpot.DOWNLOAD) }, focused = spot == ShortsSpot.DOWNLOAD,
                         on = saved,
                         iconOnly = true
                     )
                     ShortsButton(
                         icon = Icons.Default.MoreVert,
                         label = stringResource(R.string.nutube_video_actions),
-                        focused = spot == ShortsSpot.MORE,
+                        onPress = { press(ShortsSpot.MORE) }, focused = spot == ShortsSpot.MORE,
                         iconOnly = true
                     )
                 }
@@ -582,6 +593,7 @@ internal fun ShortsPlayer(
                     .focusable()
             )
 
+            com.nuvio.tv.mobile.MobileBackArrow(onClose, Modifier.align(Alignment.TopStart).padding(8.dp))
             when (sheet) {
                 ShortsSheet.NONE -> Unit
                 ShortsSheet.DOWNLOAD -> NuTubeDownloadSheet(
@@ -611,13 +623,15 @@ internal fun ShortsPlayer(
 
 /** A Shorts button: a round pill with an icon, and a label unless [iconOnly]. */
 @Composable
-private fun ShortsButton(icon: ImageVector?, label: String, focused: Boolean, on: Boolean = false, iconOnly: Boolean = false) {
+private fun ShortsButton(icon: ImageVector?, label: String, onPress: () -> Unit, focused: Boolean, on: Boolean = false, iconOnly: Boolean = false) {
     val colors = NuvioTheme.colors
     val shape = RoundedCornerShape(22.dp)
     val bg = if (focused) colors.FocusBackground else Color.White.copy(alpha = 0.12f)
     val tint = if (on) Mui.Live else colors.TextPrimary
     Row(
         Modifier.height(44.dp)
+            .mobileTap(onClick = onPress)
+            .spokenTap(Role.Button, onTap = onPress)
             .background(bg, shape)
             .border(if (focused) 2.dp else 0.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
             .padding(horizontal = if (iconOnly) 11.dp else 16.dp),

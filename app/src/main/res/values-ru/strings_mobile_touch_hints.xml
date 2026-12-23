@@ -25,4 +25,7 @@
     <string name="nutube_tab_order_hint_touch">"Нажмите вкладку, чтобы взять её, затем нажмите место назначения."</string>
     <string name="mobile_more">"Ещё"</string>
     <string name="mobile_switch_profile">"Сменить профиль"</string>
+    <string name="mobile_move_hint_touch">Нажмите на место, куда его переместить.</string>
+    <string name="mobile_order_hint_touch">Нажмите на элемент, чтобы взять его, затем на место, куда его переместить.</string>
+    <string name="pip_size_sub_touch">Размер маленького окна для nuTube и прямого эфира. Нажмите на него, чтобы увидеть кнопки: пауза, полный экран, переместить и закрыть.</string>
 </resources>

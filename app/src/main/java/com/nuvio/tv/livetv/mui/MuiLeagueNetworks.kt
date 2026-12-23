@@ -138,8 +138,8 @@ internal fun MuiLeagueNetworks(
                     MuiText(listOfNotNull(times, next).joinToString(" · "), size = 15, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
                 }
                 Spacer(Modifier.height(14.dp))
-                Hint(if (videoOn && playingTile !== t) stringResource(R.string.msp_ok_play_here) else stringResource(R.string.msp_ok_full_screen))
-                Hint(stringResource(R.string.msp_hold_ok_networks))
+                if (com.nuvio.tv.mobile.keyHintsShown) Hint(if (videoOn && playingTile !== t) stringResource(R.string.msp_ok_play_here) else stringResource(R.string.msp_ok_full_screen))
+                Hint(stringResource(com.nuvio.tv.mobile.touchHint(R.string.msp_hold_ok_networks, R.string.sportsui_networks_hint_touch)))
             }
         }
     }
@@ -178,7 +178,7 @@ private fun NetworkRow(
 ) {
     val lead = t.lead
     val line = when {
-        lead == null -> stringResource(R.string.msp_not_in_playlists)
+        lead == null -> stringResource(com.nuvio.tv.mobile.touchHint(R.string.msp_not_in_playlists, R.string.sportsui_not_found_yet))
         p?.first != null -> listOfNotNull(stringResource(R.string.msp_now, p.first!!.title), p.second?.let { stringResource(R.string.iptv_sports_next_game, it.title) }).joinToString(" · ")
         p?.second != null -> stringResource(R.string.msp_next_at, p.second!!.title, formatClock(p.second!!.startMs, use24h))
         else -> stringResource(R.string.msp_no_guide)
