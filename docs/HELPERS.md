@@ -202,6 +202,12 @@ to change a line, change the KDoc.
   - `RewatchMarker()`: The circular arrow badge that sits next to the watched marker on an episode the running rewatch has covered.
 - `RewatchPromptOverlay.kt`
   - `RewatchPromptOverlay()`: The rewatch question, drawn above whatever is on screen.
+- `ScrollEdgeFade.kt`
+  - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
+  - `rowEdgeFade()`: A row's cards fade out where they run past its edges instead of being cut off, on each side that has more.
+  - `listTopFade()`: The same fade for a grid.
+  - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
+  - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.
 - `SevenBandEqualizerFaders.kt`
   - `SevenBandEqualizerFaders()`: TV-remote-friendly graphic EQ faders; Up/Down changes a band in 1 dB steps.
 - `Shimmer.kt`
