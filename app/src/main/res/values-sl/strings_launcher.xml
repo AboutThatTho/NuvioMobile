@@ -105,7 +105,6 @@
     <string name="wizard_status_notifications">"Obvestila"</string>
     <string name="profile_tv_inputs_label">"TV-vhodi"</string>
     <string name="profile_tv_inputs_unavailable">"TV-vhodi v tej napravi niso na voljo"</string>
-    <string name="self_setup_no_camera">"Ne morete skenirati? To vpišite v brskalnik telefona ali računalnika v istem omrežju Wi-Fi:"</string>
     <string name="self_setup_waiting">"Čakanje na vaš telefon"</string>
     <string name="self_setup_step_connect">"Povezovanje s televizorjem…"</string>
     <string name="self_setup_step_tunnel">"Na televizorju pritisnite dol in nato OK, da dovolite zahtevo za povezavo."</string>
@@ -127,9 +126,6 @@
     <string name="setup_flow_welcome_body">"Z nekaj hitrimi koraki gumb Domov odpre Nuvio in prikaže obvestila televizorja. Vsak traja le trenutek, vse pa lahko uredite tudi pozneje v Nastavitve → Zaganjalnik."</string>
     <string name="setup_compile_title">"Vse pripravljamo za vas…"</string>
     <string name="setup_compile_body">"To bo trajalo le kakšno minuto."</string>
-    <string name="preflight_button">"Pregled pred vzletom"</string>
-    <string name="preflight_title">"Pregled pred vzletom"</string>
-    <string name="preflight_button_hint">"Prvič? Pred začetkom je treba vklopiti nekaj Androidovih nastavitev za razvijalce."</string>
     <string name="preflight_item_dev">"Možnosti za razvijalce"</string>
     <string name="preflight_place_fire">"Nastavitve → Moj Fire TV"</string>
     <string name="preflight_place_google">"Nastavitve → Sistem"</string>
@@ -148,9 +144,6 @@
     <string name="preflight_ready_title">"Pripravljeno za vzlet"</string>
     <string name="preflight_ready_body">"Skenirajte kodo s telefonom, ta pa bo uredil vse drugo."</string>
     <string name="preflight_ready_body_fire">"Skenirajte kodo s telefonom. Ko televizor prikaže zahtevo za povezavo in nato dovoljenje za odpravljanje napak, vsakič pritisnite dol in nato OK."</string>
-    <string name="setup_phone_first_heading">"Nastavi s telefonom"</string>
-    <string name="setup_phone_first_body">"Skenirajte kodo. Telefon vas najprej prijavi v Nuvio, nato vas vodi skozi preostalo, medtem ko televizor opravi delo."</string>
-    <string name="setup_phone_first_tv_instead">"Raje nastavi na tem televizorju"</string>
     <string name="setup_flow_welcome_heading">"Pa nastavimo"</string>
     <string name="setup_home_body">"Android vas bo prosil, da izberete aplikacijo za začetni zaslon. Izberite Nuvio TV Launcher, nato Nastavi kot privzeto."</string>
     <string name="setup_home_title">"Naj bo Nuvio vaša aplikacija za začetni zaslon"</string>
@@ -422,8 +415,6 @@
     <string name="preflight_is_off">%1$s še ni vklopljeno</string>
     <string name="preflight_item_pairing">Seznanjanje telefona</string>
     <string name="preflight_pairing_body">Pojdite v %1$s → Možnosti za razvijalce → Brezžično odpravljanje napak in izberite Seznani napravo s kodo za seznanjanje. Kodo pustite na zaslonu in jo vnesite v telefon.</string>
-    <string name="self_setup_help_failed">Odprite kontrolni seznam in preverite, ali je vse še vklopljeno, nato v telefonu pritisnite Poskusi znova. Na strani je še več rešitev.</string>
-    <string name="self_setup_help_phone">Strani ne morete odpreti v telefonu? Povežite ga z istim Wi-Fi kot ta televizor (ne z omrežjem za goste) ter izklopite mobilne podatke in VPN.</string>
     <string name="setup_sync_title">Sinhronizacija nastavitev</string>
     <string name="setup_sync_body">Vaš račun Nuvio prenese nastavitve zaganjalnika, TV v živo, Glasbe in nuTube na ta televizor ter ohranja vse televizorje, kjer se prijavite, enake.</string>
     <string name="setup_sync_working">Prenašanje nastavitev na ta televizor…</string>
@@ -552,4 +543,14 @@
     <string name="launcher_settings_ambient_info_clock">"Prikaži samo uro"</string>
     <string name="launcher_settings_ambient_info_weather">"Prikaži samo vreme"</string>
     <string name="launcher_settings_ambient_info_none">"Skrij oboje"</string>
+<string name="setup_scan_heading">Optično preberite za začetek</string>
+<string name="setup_scan_body">Prijavili vas bomo v Nuvio in Nuvio Launcher nastavili za začetni zaslon naprave.</string>
+<string name="setup_failed_retry">V telefonu pritisnite Poskusi znova ali izberite ? za pomoč.</string>
+<string name="setup_phone_late">Telefon se ne poveže? Izberite ? za pomoč.</string>
+<string name="setup_help_title">Potrebujete pomoč?</string>
+<string name="setup_help_open">Ne morete prebrati kode? V istem omrežju Wi-Fi odprite</string>
+<string name="setup_help_stuck">Ko se nastavitev zatakne</string>
+<string name="setup_no_phone">Nastavi brez telefona</string>
+<string name="setup_help_remote">Uporabite samo daljinec</string>
+<string name="setup_check_tv">Preveri nastavitve televizorja</string>
 </resources>

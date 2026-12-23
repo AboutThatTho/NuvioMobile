@@ -104,7 +104,6 @@
     <string name="wizard_status_notifications">"Известия"</string>
     <string name="profile_tv_inputs_label">"ТВ входове"</string>
     <string name="profile_tv_inputs_unavailable">"ТВ входовете не са достъпни на това устройство"</string>
-    <string name="self_setup_no_camera">"Не можете да сканирате? Въведете това в браузър на телефон или компютър в същата Wi-Fi мрежа:"</string>
     <string name="self_setup_waiting">"Изчаква се телефонът ви"</string>
     <string name="self_setup_step_connect">"Свързване с телевизора…"</string>
     <string name="self_setup_step_tunnel">"На телевизора натиснете Надолу, после OK, за да разрешите заявката за свързване."</string>
@@ -126,9 +125,6 @@
     <string name="setup_flow_welcome_body">"С няколко бързи стъпки бутонът „Начало“ ще отваря Nuvio и ще виждате известията на телевизора. Всяка отнема миг, а можете да ги направите и по-късно от Настройки → Стартер."</string>
     <string name="setup_compile_title">"Подготвяме всичко за вас…"</string>
     <string name="setup_compile_body">"Това ще отнеме само минута."</string>
-    <string name="preflight_button">"Проверка преди старта"</string>
-    <string name="preflight_title">"Проверка преди старта"</string>
-    <string name="preflight_button_hint">"За първи път? Преди да започнете, трябва да се включат няколко настройки за програмисти на Android."</string>
     <string name="preflight_item_dev">"Опции за програмисти"</string>
     <string name="preflight_place_fire">"Настройки → Моят Fire TV"</string>
     <string name="preflight_place_google">"Настройки → Система"</string>
@@ -147,9 +143,6 @@
     <string name="preflight_ready_title">"Готово за старт"</string>
     <string name="preflight_ready_body">"Сканирайте кода с телефона си и той ще свърши останалото."</string>
     <string name="preflight_ready_body_fire">"Сканирайте кода с телефона си. Когато телевизорът покаже заявка за свързване, а после разрешение за отстраняване на грешки, всеки път натиснете Надолу, после OK."</string>
-    <string name="setup_phone_first_heading">"Настройване с телефона"</string>
-    <string name="setup_phone_first_body">"Сканирайте кода. Телефонът първо ви вписва в Nuvio, после ви води през останалото, докато телевизорът върши работата."</string>
-    <string name="setup_phone_first_tv_instead">"Настройване на този телевизор"</string>
     <string name="setup_flow_welcome_heading">"Да го настроим"</string>
     <string name="setup_home_body">"Android ще ви помоли да изберете приложение за начален екран. Изберете Nuvio TV Launcher, после „Задаване по подразбиране“."</string>
     <string name="setup_home_title">"Направете Nuvio приложение за начален екран"</string>
@@ -416,8 +409,6 @@
     <string name="preflight_is_off">%1$s още не е включено</string>
     <string name="preflight_item_pairing">Сдвояване на телефона</string>
     <string name="preflight_pairing_body">Отидете в %1$s → Опции за програмисти → Безжично отстраняване на грешки и изберете „Сдвояване на устройство с код“. Оставете кода на екрана и го въведете в телефона.</string>
-    <string name="self_setup_help_failed">Отворете списъка с проверки, за да видите дали всичко още е включено, после натиснете „Опитайте отново“ на телефона. Страницата му предлага още решения.</string>
-    <string name="self_setup_help_phone">Страницата не се отваря на телефона? Свържете го към същата Wi-Fi мрежа като този телевизор (не гост мрежа) и изключете мобилните данни и VPN.</string>
     <string name="setup_sync_title">Синхронизиране на настройките</string>
     <string name="setup_sync_body">Вашият профил в Nuvio пренася настройките на launcher, ТВ на живо, Музика и nuTube на този телевизор и поддържа еднакви всички телевизори, в които влезете.</string>
     <string name="setup_sync_working">Настройките ви се пренасят на този телевизор…</string>
@@ -546,4 +537,14 @@
     <string name="launcher_settings_ambient_info_clock">"Само часовник"</string>
     <string name="launcher_settings_ambient_info_weather">"Само времето"</string>
     <string name="launcher_settings_ambient_info_none">"Скриване и на двете"</string>
+<string name="setup_scan_heading">Сканирайте, за да започнете</string>
+<string name="setup_scan_body">Ще ви впишем в Nuvio и ще направим Nuvio Launcher начален екран на устройството ви.</string>
+<string name="setup_failed_retry">Натиснете „Опитай отново“ на телефона си или изберете ? за помощ.</string>
+<string name="setup_phone_late">Телефонът не се свързва? Изберете ? за помощ.</string>
+<string name="setup_help_title">Нужна ви е помощ?</string>
+<string name="setup_help_open">Не можете да сканирате? В същата Wi-Fi мрежа отворете</string>
+<string name="setup_help_stuck">Когато настройката заседне</string>
+<string name="setup_no_phone">Настройка без телефон</string>
+<string name="setup_help_remote">Използвайте само дистанционното</string>
+<string name="setup_check_tv">Проверка на настройките на телевизора</string>
 </resources>

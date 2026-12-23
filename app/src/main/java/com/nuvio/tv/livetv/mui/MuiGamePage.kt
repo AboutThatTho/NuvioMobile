@@ -4,7 +4,9 @@ package com.nuvio.tv.livetv.mui
 
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.mobile.pageBackground
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.graphics.SolidColor
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.pageBackground
@@ -455,7 +457,8 @@ internal fun MuiGamePage(
                 val pins by SportsLive.pins.collectAsStateWithLifecycle()
                 val alertsOn = follows.alertGames.any { it.eventId == ev.id }
                 Column {
-                    LazyRow(Modifier.muiGlowRoom().muiRememberFocus(), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = muiGlowPadding(top = 4.dp, bottom = 4.dp)) {
+                    val actionRow = rememberLazyListState()
+                    LazyRow(Modifier.muiGlowRoom().rowEdgeFade(actionRow).muiRememberFocus(), state = actionRow, horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = muiGlowPadding(top = 4.dp, bottom = 4.dp)) {
                         if (ev.state == GameState.PRE && ev.hasTime) {
                             item {
                                 GameAction(if (reminded) stringResource(R.string.mui7_reminder_on) else stringResource(R.string.mui7_reminder_set), reminded, off = Mui.Raised,
@@ -526,9 +529,10 @@ internal fun MuiGamePage(
                 Column {
                     // Coming into the tab row from above or below lands on the tab you are on (not on whichever tab
                     // sits under the button you came from, which would open it); Left / Right still switch tabs.
+                    val tabRow = rememberLazyListState()
                     LazyRow(
-                        Modifier.muiGlowRoom().focusProperties { enter = { firstTab } }.focusGroup(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = muiGlowPadding(top = 4.dp, bottom = 4.dp),
+                        Modifier.muiGlowRoom().rowEdgeFade(tabRow).focusProperties { enter = { firstTab } }.focusGroup(),
+                        state = tabRow, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = muiGlowPadding(top = 4.dp, bottom = 4.dp),
                     ) {
                         tabs.forEachIndexed { _, (key, label) ->
                             item(key = key) {

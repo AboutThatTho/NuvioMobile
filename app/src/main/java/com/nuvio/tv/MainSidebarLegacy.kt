@@ -78,7 +78,7 @@ import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.theme.NuvioComponents
-import com.nuvio.tv.ui.theme.NuvioLayout
+import com.nuvio.tv.ui.navigation.PAGE_START_MARGIN
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioStrokes
 import androidx.compose.foundation.layout.PaddingValues
@@ -517,10 +517,16 @@ private fun classicSidebarWidth(): androidx.compose.ui.unit.Dp =
     if (NuvioTheme.skin.sideMenuPill) NuvioTheme.sizes.avatars.md + SIDE_PILL_MARGIN + SIDE_PILL_INSET * 2
     else NuvioTheme.sizes.avatars.md + SIDE_BAR_INSET * 2
 
-/** Where pages start beside the menu: as far from it whatever its width. */
+/** Between the menu and what a page starts with, whatever the page: room for a highlighted card to grow in. */
+private val SIDE_BAR_GAP = 10.dp
+
+/** The same beside the floating pill, whose edge shows, so the page needs more room to not look crammed against it. */
+private val SIDE_PILL_GAP = 20.dp
+
+/** Where a page starts beside the menu when it keeps [PAGE_START_MARGIN] itself, so its content comes out that gap from it. */
 @Composable
-private fun classicSidebarOffset(): androidx.compose.ui.unit.Dp =
-    NuvioLayout.tokens.sidebarContentOffset - (NuvioComponents.tokens.sidebar.legacyCollapsedWidth - classicSidebarWidth())
+internal fun classicSidebarOffset(): androidx.compose.ui.unit.Dp =
+    classicSidebarWidth() + (if (NuvioTheme.skin.sideMenuPill) SIDE_PILL_GAP else SIDE_BAR_GAP) - PAGE_START_MARGIN
 
 /** From the pill's edge to its entries, the same on both sides whether it is open or not. */
 private val SIDE_PILL_INSET = 4.dp

@@ -14,14 +14,20 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonColors
@@ -51,7 +57,7 @@ fun NuvioTab(
     trailing: (@Composable () -> Unit)? = null,
     /** An unselected tab's fill in place of the card colour (tabs sharing one bubble: clear). */
     restColor: Color? = null,
-    /** False keeps a focused tab its own size (it still lights up): 10% of a long name covers the tab beside it. */
+    /** False keeps a focused tab its own size (it still lights up). */
     lift: Boolean = true
 ) {
     NuvioTabSurface(selected, onClick, modifier, onLongClick = onLongClick, enabled = enabled, restColor = restColor, lift = lift) {
@@ -84,11 +90,14 @@ fun NuvioTabSurface(
     lift: Boolean = true,
     content: @Composable RowScope.() -> Unit
 ) {
+    var width by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
     Button(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
         modifier = modifier
+            .onSizeChanged { width = with(density) { it.width.toDp() } }
             .mobileTap(onClick = onClick, onLongPress = onLongClick) // A finger tap in the mobile view
             .semantics {
                 role = Role.Tab
@@ -97,7 +106,7 @@ fun NuvioTabSurface(
         colors = if (restColor != null) NuvioTabDefaults.colors(selected, restColor) else NuvioTabDefaults.colors(selected),
         border = ButtonDefaults.border(border = skinTabBorder(selected, androidx.compose.foundation.shape.CircleShape)),
         contentPadding = contentPadding ?: ButtonDefaults.ContentPadding,
-        scale = if (lift) ButtonDefaults.scale() else ButtonDefaults.scale(focusedScale = 1f),
+        scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width) else 1f),
         content = content
     )
 }
@@ -109,7 +118,7 @@ fun NuvioTabSurface(
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 fun NuvioTabLook(text: String, selected: Boolean, focused: Boolean, modifier: Modifier = Modifier) {
-    val scale by androidx.compose.animation.core.animateFloatAsState(if (focused) FOCUSED_SCALE else 1f, label = "tabScale") // theme-check: ok: animation label, not shown
+    val lift by androidx.compose.animation.core.animateFloatAsState(if (focused) 1f else 0f, label = "tabScale") // theme-check: ok: animation label, not shown
     Text(
         text,
         maxLines = 1,
@@ -117,7 +126,11 @@ fun NuvioTabLook(text: String, selected: Boolean, focused: Boolean, modifier: Mo
         style = androidx.tv.material3.MaterialTheme.typography.labelLarge,
         color = if (focused) NuvioButtonColors.focusedContent else if (selected) skinTabInk() else NuvioTheme.colors.TextPrimary,
         modifier = modifier
-            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .graphicsLayer {
+                val lifted = 1f + (nuvioLift(size.width.toDp()) - 1f) * lift
+                scaleX = lifted
+                scaleY = lifted
+            }
             .background(
                 when {
                     focused -> NuvioButtonColors.focusedContainer
@@ -145,6 +158,13 @@ val NUVIO_TAB_ROUND = 40.dp
 
 /** The TV button's lift when focused (ButtonDefaults.scale). */
 private const val FOCUSED_SCALE = 1.1f
+
+/** The most a focused button grows past each side, so a long name never reaches the button beside it (they stand 8 dp apart or more). */
+private val NUVIO_LIFT_MOST = 5.dp
+
+/** How much a focused button [width] wide grows: 10%, less for a long one ([NUVIO_LIFT_MOST]). Buttons side by side use this, never a plain 1.1. */
+fun nuvioLift(width: Dp): Float =
+    if (width > 0.dp) minOf(FOCUSED_SCALE, 1f + NUVIO_LIFT_MOST * 2 / width) else FOCUSED_SCALE
 
 /** A strip of [NuvioTab]s, spaced like Library's. */
 @Composable

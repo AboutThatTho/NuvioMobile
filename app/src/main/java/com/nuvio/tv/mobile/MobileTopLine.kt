@@ -29,7 +29,7 @@ internal fun MobileTopLine(
         Row(
             Modifier.weight(1f)
                 .muiEdgeFade(start = if (scroll.canScrollBackward) FADE else 0.dp, end = if (scroll.canScrollForward) FADE else 0.dp)
-                .horizontalScroll(scroll),
+                .horizontalScroll(scroll), // clip-check: ok: phone only, a tapped button keeps its size
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(gap),
         ) { tabs() }
         buttons()

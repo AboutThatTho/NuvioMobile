@@ -309,7 +309,6 @@
 2 0 36 app/src/main/java/com/nuvio/tv/ui/screens/settings/TrackingProviderDialogs.kt
 1 0 7 app/src/main/java/com/nuvio/tv/ui/screens/settings/YouTubeSettingsContent.kt
 0 0 3 app/src/main/java/com/nuvio/tv/ui/screens/setup/LauncherSetupWizard.kt
-0 4 8 app/src/main/java/com/nuvio/tv/ui/screens/setup/PhoneSetupWelcome.kt
 1 2 0 app/src/main/java/com/nuvio/tv/ui/screens/stream/StreamBestPick.kt
 1 0 0 app/src/main/java/com/nuvio/tv/ui/screens/stream/StreamScreenBackdrop.kt
 0 0 1 app/src/main/java/com/nuvio/tv/ui/screens/stream/StreamScreenSections.kt

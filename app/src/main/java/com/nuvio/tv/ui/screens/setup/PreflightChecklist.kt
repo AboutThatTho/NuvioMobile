@@ -78,7 +78,7 @@ private const val READY_MS = 2_200L
 private const val READY_FADE_MS = 180
 
 /**
- * Pre-flight checklist over the setup's first screen: looks at Developer options and this TV's debugging switch by
+ * "Check TV Settings" over the setup's first screen, when debugging being off stops the phone or from the "?": looks at Developer options and this TV's debugging switch by
  * itself, one after the other. One that is on gets a check; one that is off says how to switch it on, with a button to
  * the right Settings screen, and is looked at again every second, so coming back from Settings carries on without a
  * press. While the phone waits for a pairing code, that shows as a third line. With everything on it says so and closes.
@@ -93,6 +93,7 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
             delay(1_000)
         }
     }
+    val phoneSeen by session.phoneSeen.collectAsStateWithLifecycle()
     val setup by session.state.collectAsStateWithLifecycle()
     // Latched, so the line stays (and gets its check) once the code has been typed.
     var askedForCode by remember { mutableStateOf(false) }
@@ -150,7 +151,7 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
     LaunchedEffect(at == READY, rowOff, at) { if (at < READY) focus.requestFocusAfterFrames() }
 
     val finished by animateFloatAsState(if (at == READY) 1f else 0f, tween(READY_FADE_MS), label = "preflightReady") // theme-check: ok: animation label
-    NuvioDialog(onDismiss = onClose, title = stringResource(R.string.preflight_title), width = 560.dp) {
+    NuvioDialog(onDismiss = onClose, title = stringResource(R.string.setup_check_tv), width = 560.dp, containerBrush = PROMO_PANEL, containerBorderColor = PROMO_EDGE) {
         // The checklist keeps its place while "ready" fades in over it, so the window never changes size.
         Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
             Column(
@@ -199,7 +200,8 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
                         stringResource(
                             when {
                                 askedForCode -> R.string.preflight_ready_body_paired
-                                family == TvFamily.FIRE_TV -> R.string.preflight_ready_body_fire
+                                family == TvFamily.FIRE_TV -> if (phoneSeen) R.string.preflight_debug_fire_note else R.string.preflight_ready_body_fire
+                                phoneSeen -> R.string.preflight_ready_body_paired
                                 else -> R.string.preflight_ready_body
                             }
                         ),
@@ -260,7 +262,7 @@ internal fun AllSetCheck(size: Dp) {
     }
 }
 
-private val ALL_SET_COLORS = listOf(Color(0xFF7A3FF0), Color(0xFF3FD1E8)) // theme-check: ok: the phone page's own colours
+internal val ALL_SET_COLORS = listOf(Color(0xFF7A3FF0), Color(0xFF3FD1E8)) // theme-check: ok: the phone page's own colours
 
 /** The page with the "press OK 7 times" item. Fire TV: My Fire TV (About is one row in). */
 private fun openAbout(context: Context, family: TvFamily) {

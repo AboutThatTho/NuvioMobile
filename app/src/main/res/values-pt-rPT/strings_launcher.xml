@@ -104,7 +104,6 @@
     <string name="wizard_status_notifications">"Notificações"</string>
     <string name="profile_tv_inputs_label">"Entradas da TV"</string>
     <string name="profile_tv_inputs_unavailable">"Entradas da TV indisponíveis neste dispositivo"</string>
-    <string name="self_setup_no_camera">"Não consegue ler o código? Escreva isto num navegador de qualquer telemóvel ou computador no mesmo Wi-Fi:"</string>
     <string name="self_setup_waiting">"À espera do seu telemóvel"</string>
     <string name="self_setup_step_connect">"A ligar à TV…"</string>
     <string name="self_setup_step_tunnel">"Na TV, prima Baixo e depois OK para permitir o pedido de ligação."</string>
@@ -126,9 +125,6 @@
     <string name="setup_flow_welcome_body">"Alguns passos rápidos fazem o botão Início abrir o Nuvio e mostrar as notificações da TV. Cada um demora um instante e pode fazê-los mais tarde em Definições → Launcher."</string>
     <string name="setup_compile_title">"A preparar tudo para si…"</string>
     <string name="setup_compile_body">"Isto deve demorar só um minuto."</string>
-    <string name="preflight_button">"Lista antes de começar"</string>
-    <string name="preflight_title">"Lista antes de começar"</string>
-    <string name="preflight_button_hint">"É a primeira vez? Há algumas definições de programador do Android para ligar antes de começar."</string>
     <string name="preflight_item_dev">"Opções de programador"</string>
     <string name="preflight_place_fire">"Definições → O meu Fire TV"</string>
     <string name="preflight_place_google">"Definições → Sistema"</string>
@@ -147,9 +143,6 @@
     <string name="preflight_ready_title">"Pronto para o lançamento"</string>
     <string name="preflight_ready_body">"Leia o código com o telemóvel e ele faz o resto."</string>
     <string name="preflight_ready_body_fire">"Leia o código com o telemóvel. Quando a TV mostrar um pedido de ligação e depois Permitir depuração, prima Baixo e depois OK em cada um."</string>
-    <string name="setup_phone_first_heading">"Configurar com o telemóvel"</string>
-    <string name="setup_phone_first_body">"Leia o código. O telemóvel inicia primeiro a sua sessão no Nuvio e depois orienta-o no resto, enquanto a TV faz o trabalho."</string>
-    <string name="setup_phone_first_tv_instead">"Configurar antes nesta TV"</string>
     <string name="setup_flow_welcome_heading">"Vamos configurar"</string>
     <string name="setup_home_body">"O Android vai pedir-lhe que escolha uma app de Início. Escolha Nuvio TV Launcher e depois Definir como predefinida."</string>
     <string name="setup_home_title">"Faça do Nuvio a sua app de Início"</string>
@@ -419,8 +412,6 @@
     <string name="preflight_is_off">%1$s ainda não está ativado</string>
     <string name="preflight_item_pairing">Emparelhamento do telemóvel</string>
     <string name="preflight_pairing_body">Vá a %1$s → Opções de programador → Depuração sem fios e escolha Emparelhar dispositivo com código de emparelhamento. Deixe o código no ecrã e escreva-o no telemóvel.</string>
-    <string name="self_setup_help_failed">Abra a lista de verificação para ver se está tudo ativado e prima Tentar novamente no telemóvel. A página apresenta mais soluções.</string>
-    <string name="self_setup_help_phone">Não consegue abrir a página no telemóvel? Ligue-o à mesma rede Wi-Fi desta TV, não a uma rede de convidados, e desligue os dados móveis e a VPN.</string>
     <string name="setup_sync_title">Sincronização da configuração</string>
     <string name="setup_sync_body">A sua conta Nuvio traz a configuração do launcher, da TV em direto, da Música e do nuTube para esta TV e mantém iguais todas as TVs onde iniciar sessão.</string>
     <string name="setup_sync_working">A trazer a configuração para esta TV…</string>
@@ -549,4 +540,14 @@
     <string name="launcher_settings_ambient_info_clock">"Mostrar só o relógio"</string>
     <string name="launcher_settings_ambient_info_weather">"Mostrar só a meteorologia"</string>
     <string name="launcher_settings_ambient_info_none">"Ocultar ambos"</string>
+<string name="setup_scan_heading">Digitalize para começar</string>
+<string name="setup_scan_body">Vamos iniciar a sua sessão no Nuvio e tornar o Nuvio Launcher o ecrã principal do dispositivo.</string>
+<string name="setup_failed_retry">Prima Tentar novamente no telemóvel ou escolha ? para obter ajuda.</string>
+<string name="setup_phone_late">O telemóvel não liga? Escolha ? para obter ajuda.</string>
+<string name="setup_help_title">Precisa de ajuda?</string>
+<string name="setup_help_open">Não consegue digitalizar? Na mesma rede Wi-Fi, abra</string>
+<string name="setup_help_stuck">Quando a configuração bloqueia</string>
+<string name="setup_no_phone">Configurar sem telemóvel</string>
+<string name="setup_help_remote">Use apenas o comando</string>
+<string name="setup_check_tv">Verificar definições da TV</string>
 </resources>

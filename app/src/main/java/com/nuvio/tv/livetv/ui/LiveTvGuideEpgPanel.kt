@@ -332,6 +332,7 @@ internal fun EpgSidePanel(
             Spacer(Modifier.height(8.dp))
             val chips = listOf<Pair<String?, String>>(null to stringResource(R.string.iptv_gx_all_guides)) +
                 sources.map { it.sourceId to "${it.name} (${it.channels.size})" }
+            // clip-check: ok: its buttons keep their size when highlighted
             androidx.compose.foundation.lazy.LazyRow(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)

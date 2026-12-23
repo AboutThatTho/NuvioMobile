@@ -81,6 +81,9 @@ import com.nuvio.tv.ui.screens.home.ModernHomeContent
 import com.nuvio.tv.ui.screens.home.ModernHomePresentationInput
 import com.nuvio.tv.ui.screens.home.ModernHomePresentationState
 import com.nuvio.tv.ui.screens.home.buildModernHomePresentation
+import com.nuvio.tv.ui.navigation.HOME_MARGIN
+import com.nuvio.tv.ui.navigation.PageBesideMenu
+import com.nuvio.tv.ui.navigation.insetForMargin
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenChosen
 import kotlinx.coroutines.Dispatchers
@@ -480,7 +483,8 @@ fun OnDemandHomeScreen(
             }
     ) {
         when {
-            modernTidy -> com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale {
+            // The redesigned page has a narrower margin of its own than Home's layouts, which the page is moved aside for.
+            modernTidy -> PageBesideMenu(com.nuvio.tv.LocalForkPageInset.current.let { it - insetForMargin(it, HOME_MARGIN) }) { com.nuvio.tv.livetv.mui.MuiTheme { com.nuvio.tv.livetv.mui.MuiScale {
                 Column(
                     Modifier.fillMaxSize().muiScreenBackground().muiPageFrame(),
                     verticalArrangement = Arrangement.spacedBy(18.dp)
@@ -527,7 +531,7 @@ fun OnDemandHomeScreen(
                         onFolderLong = folderLongPress,
                     )
                 }
-            } }
+            } } }
             (state.loading || (!tidyOn && shownKind in state.pendingKinds) || (tidyOn && state.pendingKinds.isNotEmpty())) && rows.isEmpty() && collections.isEmpty() && seeAllUid == null ->
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { LoadingIndicator() }
             // A folder's page while its rows are read (or, read and empty, saying so).

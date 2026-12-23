@@ -27,12 +27,16 @@ to change a line, change the KDoc.
   - `BackgroundTrailerRequestEffect()`
 - `BrandGradientBackground.kt`
   - `brandGradientBackground()`: The purple-to-black diagonal gradient the sign-in screen uses behind the Nuvio logo, so the launcher setup looks like the rest of first-run instead of a plai...
+  - `promoGlowBackground()`: The launcher's promo art behind the setup's first screen: near-black violet, lit purple top left and teal bottom right.
 - `BrandWordmark.kt`
   - `BrandWordmark()`
 - `CardDepthEffect.kt`
   - `LocalCardDepthStyle`
   - `nuvioCardDepth()`
   - `cardDepthVisual()`
+- `CardFit.kt`
+  - `fittedCardWidth()`: [card] itself, or a touch narrower when that lets one more fit in a grid line [available] wide with [gap] between the cards, instead of leaving nearly a whol...
+  - `fittedTo()`: These cards at the size that fills a grid line best ([fittedCardWidth]).
 - `CatalogRowSection.kt`
   - `CatalogRowSection()`
 - `CollectionCardGlow.kt`
@@ -168,6 +172,7 @@ to change a line, change the KDoc.
   - `NuvioTabLook()`: A [NuvioTab] that is only drawn, for a strip whose focus is moved by its page (the Sports game panel): the same colours, shape, size and lift as the TV butto...
   - `NUVIO_TAB_LIFT_ROOM`: Room a strip of tabs leaves at its ends so a focused tab (10% bigger) isn't cut off by a scrolling row: put it in the row's content padding, not outside the...
   - `NUVIO_TAB_ROUND`: How tall a page's main tabs and round buttons are, on every page (the redesigned ones' `MuiTopBarHeight` comes from it): the TV button's own height.
+  - `nuvioLift()`: How much a focused button [width] wide grows: 10%, less for a long one ([NUVIO_LIFT_MOST]).
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's.
   - `NuvioSubTab()`: A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's Songs / Videos): [NuvioTab]'s look and fo...
   - `NUVIO_SUB_TAB_HEIGHT`: How tall a second-row tab is, on every page.
@@ -219,6 +224,12 @@ to change a line, change the KDoc.
   - `RewatchMarker()`: The circular arrow badge that sits next to the watched marker on an episode the running rewatch has covered.
 - `RewatchPromptOverlay.kt`
   - `RewatchPromptOverlay()`: The rewatch question, drawn above whatever is on screen.
+- `ScrollEdgeFade.kt`
+  - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
+  - `rowEdgeFade()`: A row's cards fade out where they run past its edges instead of being cut off, on each side that has more.
+  - `listTopFade()`: The same fade for a grid.
+  - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
+  - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.
 - `SevenBandEqualizerFaders.kt`
   - `SevenBandEqualizerFaders()`: TV-remote-friendly graphic EQ faders; Up/Down changes a band in 1 dB steps.
 - `Shimmer.kt`

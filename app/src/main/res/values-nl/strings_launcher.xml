@@ -110,7 +110,6 @@
     <string name="wizard_status_notifications">"Meldingen"</string>
     <string name="profile_tv_inputs_label">"Tv-ingangen"</string>
     <string name="profile_tv_inputs_unavailable">"Tv-ingangen niet beschikbaar op dit apparaat"</string>
-    <string name="self_setup_no_camera">"Lukt scannen niet? Typ dit in een browser op een telefoon of computer op dezelfde wifi:"</string>
     <string name="self_setup_waiting">"Wachten op je telefoon"</string>
     <string name="self_setup_step_connect">"Verbinden met de tv…"</string>
     <string name="self_setup_step_tunnel">"Druk op de tv op Omlaag en dan op OK om het verbindingsverzoek toe te staan."</string>
@@ -132,9 +131,6 @@
     <string name="setup_flow_welcome_body">"Met een paar snelle stappen opent de Home-knop Nuvio en zie je de meldingen van je tv. Elke stap duurt maar even en kan ook later via Instellingen → Launcher."</string>
     <string name="setup_compile_title">"Alles wordt voor je klaargezet…"</string>
     <string name="setup_compile_body">"Dit duurt ongeveer een minuut."</string>
-    <string name="preflight_button">"Checklist vooraf"</string>
-    <string name="preflight_title">"Checklist vooraf"</string>
-    <string name="preflight_button_hint">"Nieuw hiermee? Een paar ontwikkelaarsinstellingen van Android moeten aan voordat je begint."</string>
     <string name="preflight_item_dev">"Ontwikkelaarsopties"</string>
     <string name="preflight_place_fire">"Instellingen → Mijn Fire TV"</string>
     <string name="preflight_place_google">"Instellingen → Systeem"</string>
@@ -153,9 +149,6 @@
     <string name="preflight_ready_title">"Klaar voor de start"</string>
     <string name="preflight_ready_body">"Scan de code met je telefoon, die doet de rest."</string>
     <string name="preflight_ready_body_fire">"Scan de code met je telefoon. Als de tv een verbindingsverzoek en daarna Foutopsporing toestaan toont, druk dan telkens op Omlaag en dan op OK."</string>
-    <string name="setup_phone_first_heading">"Instellen met je telefoon"</string>
-    <string name="setup_phone_first_body">"Scan de code. Je telefoon meldt je eerst aan bij Nuvio en leidt je dan door de rest, terwijl de tv het werk doet."</string>
-    <string name="setup_phone_first_tv_instead">"Liever op deze tv instellen"</string>
     <string name="setup_flow_welcome_heading">"Aan de slag"</string>
     <string name="setup_home_body">"Android vraagt je een Home-app te kiezen. Kies Nuvio TV Launcher en dan Als standaard instellen."</string>
     <string name="setup_home_title">"Maak van Nuvio je Home-app"</string>
@@ -416,8 +409,6 @@
     <string name="preflight_is_off">%1$s is nog niet ingeschakeld</string>
     <string name="preflight_item_pairing">Telefoon koppelen</string>
     <string name="preflight_pairing_body">Ga naar %1$s → Ontwikkelaarsopties → Draadloos debuggen en kies Apparaat koppelen met koppelingscode. Laat de code op het scherm staan en typ hem op je telefoon.</string>
-    <string name="self_setup_help_failed">Open de controlelijst om te zien of alles nog aan staat en tik dan op je telefoon op Opnieuw proberen. De pagina geeft meer oplossingen.</string>
-    <string name="self_setup_help_phone">Kun je de pagina niet openen op je telefoon? Verbind hem met hetzelfde wifi-netwerk als deze tv, geen gastnetwerk, en zet mobiele data en VPN uit.</string>
     <string name="setup_sync_title">Configuratie synchroniseren</string>
     <string name="setup_sync_body">Je Nuvio-account brengt je configuratie van launcher, Live TV, Muziek en nuTube naar deze tv en houdt alle tv\'s waarop je inlogt gelijk.</string>
     <string name="setup_sync_working">Je configuratie naar deze tv halen…</string>
@@ -546,4 +537,14 @@
     <string name="launcher_settings_ambient_info_clock">"Alleen klok tonen"</string>
     <string name="launcher_settings_ambient_info_weather">"Alleen weer tonen"</string>
     <string name="launcher_settings_ambient_info_none">"Beide verbergen"</string>
+<string name="setup_scan_heading">Scan om te beginnen</string>
+<string name="setup_scan_body">We melden je aan bij Nuvio en maken van Nuvio Launcher het startscherm van je apparaat.</string>
+<string name="setup_failed_retry">Druk op Opnieuw proberen op je telefoon, of kies ? voor hulp.</string>
+<string name="setup_phone_late">Maakt de telefoon geen verbinding? Kies ? voor hulp.</string>
+<string name="setup_help_title">Hulp nodig?</string>
+<string name="setup_help_open">Lukt scannen niet? Open op hetzelfde wifi-netwerk</string>
+<string name="setup_help_stuck">Als de installatie vastloopt</string>
+<string name="setup_no_phone">Instellen zonder telefoon</string>
+<string name="setup_help_remote">Gebruik gewoon de afstandsbediening</string>
+<string name="setup_check_tv">Tv-instellingen controleren</string>
 </resources>

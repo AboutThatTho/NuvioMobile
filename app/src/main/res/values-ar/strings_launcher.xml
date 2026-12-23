@@ -111,7 +111,6 @@
     <string name="wizard_status_notifications">"الإشعارات"</string>
     <string name="profile_tv_inputs_label">"مداخل التلفزيون"</string>
     <string name="profile_tv_inputs_unavailable">"مداخل التلفزيون غير متاحة على هذا الجهاز"</string>
-    <string name="self_setup_no_camera">"لا يمكنك المسح؟ اكتب هذا في متصفح أي هاتف أو كمبيوتر على شبكة Wi-Fi نفسها:"</string>
     <string name="self_setup_waiting">"في انتظار هاتفك"</string>
     <string name="self_setup_step_connect">"جارٍ الاتصال بالتلفزيون…"</string>
     <string name="self_setup_step_tunnel">"على التلفزيون، اضغط أسفل ثم OK للسماح بطلب الاتصال."</string>
@@ -133,9 +132,6 @@
     <string name="setup_flow_welcome_body">"بضع خطوات سريعة تجعل زر Home يفتح Nuvio وتعرض إشعارات تلفزيونك. كل خطوة تستغرق لحظات، ويمكنك إجراء أي منها لاحقًا من الإعدادات ← اللانشر."</string>
     <string name="setup_compile_title">"جارٍ تجهيز كل شيء لك…"</string>
     <string name="setup_compile_body">"لن يستغرق هذا سوى دقيقة."</string>
-    <string name="preflight_button">"قائمة التحقق قبل البدء"</string>
-    <string name="preflight_title">"قائمة التحقق قبل البدء"</string>
-    <string name="preflight_button_hint">"أول مرة؟ يجب تشغيل بعض إعدادات المطوّرين في Android قبل أن تبدأ."</string>
     <string name="preflight_item_dev">"خيارات المطوّرين"</string>
     <string name="preflight_place_fire">"الإعدادات ← My Fire TV"</string>
     <string name="preflight_place_google">"الإعدادات ← النظام"</string>
@@ -154,9 +150,6 @@
     <string name="preflight_ready_title">"جاهز للانطلاق"</string>
     <string name="preflight_ready_body">"امسح الرمز بهاتفك وسيتولى الباقي."</string>
     <string name="preflight_ready_body_fire">"امسح الرمز بهاتفك. عندما يعرض التلفزيون طلب اتصال ثم السماح بتصحيح الأخطاء، اضغط أسفل ثم OK في كل منهما."</string>
-    <string name="setup_phone_first_heading">"الإعداد بهاتفك"</string>
-    <string name="setup_phone_first_body">"امسح الرمز. يسجّل هاتفك دخولك إلى Nuvio أولًا، ثم يرشدك في الباقي بينما يقوم التلفزيون بالعمل."</string>
-    <string name="setup_phone_first_tv_instead">"الإعداد على هذا التلفزيون بدلًا من ذلك"</string>
     <string name="setup_flow_welcome_heading">"لنبدأ الإعداد"</string>
     <string name="setup_home_body">"سيطلب منك Android اختيار تطبيق الشاشة الرئيسية. اختر Nuvio TV Launcher ثم التعيين كافتراضي."</string>
     <string name="setup_home_title">"اجعل Nuvio تطبيق الشاشة الرئيسية"</string>
@@ -428,8 +421,6 @@
     <string name="preflight_is_off">%1$s غير مفعّل بعد</string>
     <string name="preflight_item_pairing">إقران الهاتف</string>
     <string name="preflight_pairing_body">انتقل إلى %1$s ← خيارات المطوّرين ← تصحيح الأخطاء اللاسلكي واختر «إقران الجهاز باستخدام رمز الإقران». اترك الرمز على الشاشة واكتبه في هاتفك.</string>
-    <string name="self_setup_help_failed">افتح قائمة الفحص الأولي لترى إن كان كل شيء ما زال مفعّلًا، ثم اضغط «إعادة المحاولة» على هاتفك. تعرض صفحته المزيد من الحلول.</string>
-    <string name="self_setup_help_phone">لا تفتح الصفحة على هاتفك؟ صِله بشبكة Wi-Fi نفسها التي يستخدمها هذا التلفزيون، لا شبكة ضيوف، وأوقف بيانات الجوال وأي VPN.</string>
     <string name="setup_sync_title">مزامنة الإعداد</string>
     <string name="setup_sync_body">يجلب حساب Nuvio إعداد المشغّل والبث المباشر والموسيقى وnuTube إلى هذا التلفزيون، ويبقي كل تلفزيون تسجل الدخول فيه متطابقًا.</string>
     <string name="setup_sync_working">جارٍ جلب إعدادك إلى هذا التلفزيون…</string>
@@ -558,4 +549,14 @@
     <string name="launcher_settings_ambient_info_clock">"عرض الساعة فقط"</string>
     <string name="launcher_settings_ambient_info_weather">"عرض الطقس فقط"</string>
     <string name="launcher_settings_ambient_info_none">"إخفاء كليهما"</string>
+<string name="setup_scan_heading">امسح الرمز للبدء</string>
+<string name="setup_scan_body">سنسجّل دخولك إلى Nuvio ونجعل Nuvio Launcher الشاشة الرئيسية لجهازك.</string>
+<string name="setup_failed_retry">اضغط على «إعادة المحاولة» في هاتفك، أو اختر ? للمساعدة.</string>
+<string name="setup_phone_late">الهاتف لا يتصل؟ اختر ? للمساعدة.</string>
+<string name="setup_help_title">هل تحتاج إلى مساعدة؟</string>
+<string name="setup_help_open">لا يمكنك المسح؟ على شبكة Wi-Fi نفسها، افتح</string>
+<string name="setup_help_stuck">عندما يتوقف الإعداد</string>
+<string name="setup_no_phone">الإعداد بدون هاتف</string>
+<string name="setup_help_remote">استخدم جهاز التحكم فقط</string>
+<string name="setup_check_tv">فحص إعدادات التلفزيون</string>
 </resources>

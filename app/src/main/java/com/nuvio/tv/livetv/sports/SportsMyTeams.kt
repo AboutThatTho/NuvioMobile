@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.sports
 
 import androidx.compose.ui.platform.LocalContext
 import android.content.Context
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 
@@ -355,6 +356,7 @@ internal fun MyTeamsRows(
                                     // time: the game on now or next (not whichever is under the row above).
                                     modifier = Modifier
                                         .fillMaxWidth()
+                                        .rowEdgeFade(state, 6.dp)
                                         .focusRestorer {
                                             val visible = state.layoutInfo.visibleItemsInfo.map { it.index }
                                             val back = lastOnRow[0]?.let { id -> row.events.indexOfFirst { it.id == id } }?.takeIf { it >= 0 && it in visible }

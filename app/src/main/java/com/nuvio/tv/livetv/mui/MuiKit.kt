@@ -785,7 +785,12 @@ internal fun MuiFocusBox(
     val zoom = if (scale == 1f) Modifier else {
         val s by animateFloatAsState(if (focused && ModernPrefs.scaleOn) scale else 1f,
             tween(80, easing = androidx.compose.animation.core.LinearOutSlowInEasing), label = "muiFocus")  // theme-check: ok: an animation name, not shown
-        Modifier.graphicsLayer { scaleX = s; scaleY = s }
+        // A button's lift is Nuvio's, less for a long name so it never covers its neighbour.
+        Modifier.graphicsLayer {
+            val lifted = if (scale == MUI_BUTTON_LIFT) minOf(s, com.nuvio.tv.ui.components.nuvioLift(size.width.toDp())) else s
+            scaleX = lifted
+            scaleY = lifted
+        }
     }
     val scope = rememberCoroutineScope()
     val press = remember { PressState() }

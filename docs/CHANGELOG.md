@@ -6,6 +6,12 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.2.6-beta.1.
 
+### First setup
+
+- A cleaner first screen with just the QR code and two buttons under it: "Everything Nuvio. Right at Home."
+- The checklist is gone from the start. If your phone connects and the TV's debugging setting is off, the TV shows you where to turn it on.
+- A ? button opens a help window for when your phone won't scan, setup gets stuck, or you don't have a phone.
+
 ### Look and themes
 
 - A redesign of Live TV, Sports, Calendar, Music, On Demand, Downloads and Recordings, all in Nuvio's fonts, colors and buttons.
@@ -13,6 +19,10 @@ Everything since 1.2.6-beta.1.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
 - Card width and corner radius can be set for each page (Settings > Layout > Poster Card).
+- Less empty space between the side menu and the page on Home, Search, Library, Apps, Discover and On Demand, so more fits on screen.
+- Grids fit one more card per row when it nearly fits, in nuTube, Library, Apps, folders, See All pages and Grid Home.
+- Posters, games and covers fade out at the edges of their rows instead of being cut off, on Home, Sports and Music.
+- Highlighted buttons with long names no longer get cut off or cover the button beside them.
 - Pages that can't load say why and offer Retry, instead of looking empty or loading forever.
 - Screen reader support across the app.
 - The new texts are translated into all 38 languages.
@@ -30,6 +40,9 @@ Everything since 1.2.6-beta.1.
 ### Discover
 
 - A new Discover page with picks based on what you watch: moods, mixes, Your Taste, Family Night, ratings, and Ask with your own AI key. It has its own Home rows.
+- Your Taste opens on what shapes your picks, with a title to rate always in view.
+- Your Stats, one press below Your Taste: your watch time, genres, a calendar of your month, most watched shows, decades and countries, for all time, this month or this week.
+- Leave a genre out of your picks, or let it back in, right from the genre list in Your Stats.
 
 ### Search
 
@@ -44,6 +57,9 @@ Everything since 1.2.6-beta.1.
 - When a channel won't play, the player says why.
 - Add to Custom Channel in every movie's and show's hold-OK menu.
 - Letting go of OK on Sources no longer picks the first source.
+- With channel names hidden, the guide's channel column is much narrower. Stars and catch-up marks only take room when a channel in the list has one, and the quality tag sits under the channel number.
+- Hold Left for Groups works again in the guide: a tap of Left opens the side menu, holding it opens the groups.
+- The guide's red clock no longer covers the time next to it.
 
 ### Sports and Calendar
 
@@ -65,6 +81,8 @@ Everything since 1.2.6-beta.1.
 - Quick settings drop down from your profile picture.
 - Preview on Highlight is one setting: With Sound, No Sound or Off. Your current choice carries over.
 - Pressing Down from the search microphone goes to the first video on the page.
+- The search microphone shimmers while it listens, even when it hears nothing.
+- Liking or disliking a video no longer flashes a yellow message under the comments.
 
 ### Music
 

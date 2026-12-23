@@ -107,7 +107,6 @@
     <string name="wizard_status_notifications">"Thông báo"</string>
     <string name="profile_tv_inputs_label">"Đầu vào TV"</string>
     <string name="profile_tv_inputs_unavailable">"Thiết bị này không có đầu vào TV"</string>
-    <string name="self_setup_no_camera">"Không quét được? Nhập địa chỉ này vào trình duyệt trên điện thoại hoặc máy tính cùng mạng Wi-Fi:"</string>
     <string name="self_setup_waiting">"Đang chờ điện thoại của bạn"</string>
     <string name="self_setup_step_connect">"Đang kết nối với TV…"</string>
     <string name="self_setup_step_tunnel">"Trên TV, nhấn Xuống rồi OK để cho phép yêu cầu kết nối."</string>
@@ -129,9 +128,6 @@
     <string name="setup_flow_welcome_body">"Chỉ vài bước nhanh để nút Home mở Nuvio và hiện thông báo của TV. Mỗi bước chỉ mất một lát, và bạn có thể làm sau trong Cài đặt → Trình khởi chạy."</string>
     <string name="setup_compile_title">"Đang chuẩn bị mọi thứ cho bạn…"</string>
     <string name="setup_compile_body">"Chỉ mất khoảng một phút."</string>
-    <string name="preflight_button">"Kiểm tra trước khi cất cánh"</string>
-    <string name="preflight_title">"Kiểm tra trước khi cất cánh"</string>
-    <string name="preflight_button_hint">"Lần đầu làm việc này? Bạn cần bật vài cài đặt nhà phát triển của Android trước khi bắt đầu."</string>
     <string name="preflight_item_dev">"Tùy chọn nhà phát triển"</string>
     <string name="preflight_place_fire">"Cài đặt → My Fire TV"</string>
     <string name="preflight_place_google">"Cài đặt → Hệ thống"</string>
@@ -150,9 +146,6 @@
     <string name="preflight_ready_title">"Sẵn sàng cất cánh"</string>
     <string name="preflight_ready_body">"Quét mã bằng điện thoại, phần còn lại điện thoại sẽ lo."</string>
     <string name="preflight_ready_body_fire">"Quét mã bằng điện thoại. Khi TV hiện yêu cầu kết nối rồi cho phép gỡ lỗi, nhấn Xuống rồi OK ở mỗi lần."</string>
-    <string name="setup_phone_first_heading">"Thiết lập bằng điện thoại"</string>
-    <string name="setup_phone_first_body">"Quét mã. Điện thoại sẽ đăng nhập Nuvio cho bạn trước, rồi hướng dẫn phần còn lại trong khi TV tự làm."</string>
-    <string name="setup_phone_first_tv_instead">"Thiết lập trên TV này"</string>
     <string name="setup_flow_welcome_heading">"Cùng thiết lập nào"</string>
     <string name="setup_home_body">"Android sẽ yêu cầu bạn chọn ứng dụng màn hình chính. Chọn Nuvio TV Launcher, rồi Đặt làm mặc định."</string>
     <string name="setup_home_title">"Đặt Nuvio làm ứng dụng màn hình chính"</string>
@@ -413,8 +406,6 @@
     <string name="preflight_is_off">%1$s chưa bật</string>
     <string name="preflight_item_pairing">Ghép nối điện thoại</string>
     <string name="preflight_pairing_body">Vào %1$s → Tùy chọn cho nhà phát triển → Gỡ lỗi không dây và chọn Ghép nối thiết bị bằng mã ghép nối. Để mã trên màn hình và nhập trên điện thoại.</string>
-    <string name="self_setup_help_failed">Mở Danh sách kiểm tra để xem mọi thứ còn bật không, rồi nhấn Thử lại trên điện thoại. Trang còn có cách khắc phục khác.</string>
-    <string name="self_setup_help_phone">Điện thoại không mở được trang? Hãy kết nối cùng Wi-Fi với TV này, không dùng mạng khách, và tắt dữ liệu di động cũng như VPN.</string>
     <string name="setup_sync_title">Đồng bộ thiết lập</string>
     <string name="setup_sync_body">Tài khoản Nuvio đưa thiết lập trình khởi chạy, TV trực tiếp, Nhạc và nuTube sang TV này và giữ mọi TV bạn đăng nhập giống nhau.</string>
     <string name="setup_sync_working">Đang đưa thiết lập sang TV này…</string>
@@ -543,4 +534,14 @@
     <string name="launcher_settings_ambient_info_clock">"Chỉ hiện đồng hồ"</string>
     <string name="launcher_settings_ambient_info_weather">"Chỉ hiện thời tiết"</string>
     <string name="launcher_settings_ambient_info_none">"Ẩn cả hai"</string>
+<string name="setup_scan_heading">Quét để bắt đầu</string>
+<string name="setup_scan_body">Chúng tôi sẽ đăng nhập Nuvio cho bạn và đặt Nuvio Launcher làm màn hình chính của thiết bị.</string>
+<string name="setup_failed_retry">Nhấn Thử lại trên điện thoại hoặc chọn ? để được trợ giúp.</string>
+<string name="setup_phone_late">Điện thoại không kết nối? Chọn ? để được trợ giúp.</string>
+<string name="setup_help_title">Cần trợ giúp?</string>
+<string name="setup_help_open">Không quét được? Trên cùng mạng Wi-Fi, hãy mở</string>
+<string name="setup_help_stuck">Khi thiết lập bị kẹt</string>
+<string name="setup_no_phone">Thiết lập không cần điện thoại</string>
+<string name="setup_help_remote">Chỉ cần dùng điều khiển</string>
+<string name="setup_check_tv">Kiểm tra cài đặt TV</string>
 </resources>

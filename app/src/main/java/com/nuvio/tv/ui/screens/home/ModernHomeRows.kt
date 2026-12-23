@@ -3,6 +3,8 @@
 package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.foundation.layout.Row
+import com.nuvio.tv.ui.components.ROW_FADE
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.core.AnimationSpec
@@ -572,12 +574,13 @@ internal fun ModernRowSection(
                     val layoutInfo = rowListState.layoutInfo
                     val itemInfo = layoutInfo.visibleItemsInfo.firstOrNull { it.index == expandedIndex }
                         ?: return@collect
-                    val viewportEnd = layoutInfo.viewportEndOffset
+                    // Clear of the row's fade at that edge.
+                    val viewportEnd = layoutInfo.viewportEndOffset - with(density) { ROW_FADE.roundToPx() }
                     val itemEndExpanded = itemInfo.offset + expandedCardWidthPx
                     if (itemEndExpanded > viewportEnd) {
-                        // Scroll just enough to reveal the trailing edge plus a small margin.
+                        // Scroll just enough to reveal the trailing edge.
                         // Flag prevents isBackdropExpandedLambda from collapsing during this scroll.
-                        val overshoot = itemEndExpanded - viewportEnd + with(density) { 15.dp.roundToPx() }
+                        val overshoot = itemEndExpanded - viewportEnd
                         isExpansionScrollActive = true
                         rowListState.animateScrollBy(overshoot.toFloat())
                         isExpansionScrollActive = false
@@ -600,6 +603,7 @@ internal fun ModernRowSection(
                 modifier = Modifier
                     .recompositionHighlighter()
                     .centredUnderHero(rowListState)
+                    .rowEdgeFade(rowListState, rowStartPadding)
                     .then(appsRow.moveKeysModifier(rowListState))
                     .focusRequester(rowFocusRequester)
                     .focusProperties {

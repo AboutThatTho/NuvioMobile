@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.navigation
 import com.nuvio.tv.ui.theme.SettingsTheme
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.components.WithPageCards
+import com.nuvio.tv.ui.theme.NuvioSpacing
 import com.nuvio.tv.ui.components.PlaybackAvailabilityProvider
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
 import com.nuvio.tv.ui.components.canStream
@@ -156,27 +157,16 @@ fun NuvioNavHost(
     com.nuvio.tv.livetv.sports.SportsPinsHost(navController)
 }
 
-/**
- * A page moved aside by [inset] for the older side menu. Where the theme floats the menu as a pill, the page's paint and
- * artwork still run under it (Modifier.pageBackground, Modifier.underSideMenu).
- */
-@Composable
-private fun PageBesideMenu(inset: Dp, content: @Composable () -> Unit) {
-    androidx.compose.runtime.CompositionLocalProvider(
-        com.nuvio.tv.ui.components.LocalPageUnderMenu provides if (NuvioTheme.skin.sideMenuPill) inset else 0.dp
-    ) {
-        Box(modifier = Modifier.padding(start = inset)) { content() }
-    }
-}
-
 // Root destinations carry the legacy sidebar inset themselves so the NavHost container
 // keeps a constant width while navigating between root and non-root routes.
+// [margin]: how far in the page starts its content by itself (insetForMargin).
 private fun NavGraphBuilder.rootComposable(
     route: String,
+    margin: Dp = HOME_MARGIN,
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
-        PageBesideMenu(LocalRootContentInset.current) {
+        PageBesideMenu(insetForMargin(LocalRootContentInset.current, margin)) {
             com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
             WithPageCards(route) { content(backStackEntry) }
         }
@@ -196,9 +186,11 @@ private fun NavGraphBuilder.settingsComposable(
  * Live TV fork pages that can be menu pages (Live TV, Recordings, On Demand, Sports, Calendar):
  * moved aside for the older side menu only while the menu is showing (not in Live TV full screen,
  * not when the page was opened from somewhere else), as they were before.
+ * [margin]: as for [rootComposable]. The classic pages keep a wider one than the redesigned ones.
  */
 private fun NavGraphBuilder.forkPageComposable(
     route: String,
+    margin: @Composable () -> Dp = { if (com.nuvio.tv.mobile.redesignedPage()) PAGE_START_MARGIN else 56.dp },
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
@@ -207,7 +199,7 @@ private fun NavGraphBuilder.forkPageComposable(
             active || com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
         } else false
         // Full screen must fill its first frame, without waiting for the sidebar inset animation.
-        val inset = if (liveTvFullscreen) 0.dp else com.nuvio.tv.LocalForkPageInset.current
+        val inset = if (liveTvFullscreen) 0.dp else insetForMargin(com.nuvio.tv.LocalForkPageInset.current, margin())
         PageBesideMenu(inset) { WithPageCards(route) { content(backStackEntry) } }
     }
 }
@@ -750,9 +742,9 @@ private fun PlaybackNavHost(
             )
         }
 
-        rootComposable(Screen.Discover.route) { DiscoverMenuPage(navController, inMenu = discoverInMenu) }
+        rootComposable(Screen.Discover.route, margin = NuvioSpacing.tokens.screen.overscanHorizontal) { DiscoverMenuPage(navController, inMenu = discoverInMenu) }
 
-        rootComposable(Screen.DiscoverMixes.route) { DiscoverMixesPage(navController) }
+        rootComposable(Screen.DiscoverMixes.route, margin = NuvioSpacing.tokens.screen.overscanHorizontal) { DiscoverMixesPage(navController) }
 
         composable(Screen.PlaylistDownloads.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
@@ -1095,7 +1087,7 @@ private fun PlaybackNavHost(
             )
         }
 
-        forkPageComposable(Screen.OnDemand.route) {
+        forkPageComposable(Screen.OnDemand.route, margin = { HOME_MARGIN }) {
             // On Demand in Nuvio's own home layout (Classic, Grid or Modern, as set
             // for Home), with every layout option taken from Home itself.
             // Home's settings, read safely: Home may not be in the history (it's removed when the
@@ -1207,7 +1199,7 @@ private fun PlaybackNavHost(
             }
         }
 
-        rootComposable(Screen.Settings.route) {
+        rootComposable(Screen.Settings.route, margin = PAGE_START_MARGIN) {
             // Fork: a profile the primary profile locked needs its PIN first (SettingsLockGate.kt).
             SettingsTheme { com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = {
                 if (!navController.popBackStack()) navController.navigate(Screen.Home.route)

@@ -109,7 +109,6 @@
     <string name="wizard_status_notifications">"התראות"</string>
     <string name="profile_tv_inputs_label">"כניסות הטלוויזיה"</string>
     <string name="profile_tv_inputs_unavailable">"אין כניסות טלוויזיה במכשיר הזה"</string>
-    <string name="self_setup_no_camera">"לא מצליחים לסרוק? הקלידו את זה בדפדפן בטלפון או במחשב באותה רשת Wi-Fi:"</string>
     <string name="self_setup_waiting">"ממתינים לטלפון שלכם"</string>
     <string name="self_setup_step_connect">"מתחברים לטלוויזיה…"</string>
     <string name="self_setup_step_tunnel">"בטלוויזיה, לחצו למטה ואז OK כדי לאשר את בקשת החיבור."</string>
@@ -131,9 +130,6 @@
     <string name="setup_flow_welcome_body">"כמה צעדים מהירים ולחצן Home יפתח את Nuvio ותראו את התראות הטלוויזיה. כל אחד לוקח רגע, ואפשר לעשות הכול גם אחר כך בהגדרות ← מסך הפתיחה."</string>
     <string name="setup_compile_title">"מכינים לכם הכול…"</string>
     <string name="setup_compile_body">"זה אמור לקחת רק דקה."</string>
-    <string name="preflight_button">"בדיקה לפני ההמראה"</string>
-    <string name="preflight_title">"בדיקה לפני ההמראה"</string>
-    <string name="preflight_button_hint">"פעם ראשונה? לפני שמתחילים צריך להפעיל כמה הגדרות מפתחים של Android."</string>
     <string name="preflight_item_dev">"אפשרויות למפתחים"</string>
     <string name="preflight_place_fire">"הגדרות ← My Fire TV"</string>
     <string name="preflight_place_google">"הגדרות ← מערכת"</string>
@@ -152,9 +148,6 @@
     <string name="preflight_ready_title">"מוכנים להמראה"</string>
     <string name="preflight_ready_body">"סרקו את הקוד בטלפון והוא יעשה את השאר."</string>
     <string name="preflight_ready_body_fire">"סרקו את הקוד בטלפון. כשהטלוויזיה תציג בקשת חיבור ואז אישור ניפוי באגים, לחצו בכל אחת למטה ואז OK."</string>
-    <string name="setup_phone_first_heading">"הגדרה עם הטלפון"</string>
-    <string name="setup_phone_first_body">"סרקו את הקוד. הטלפון קודם מחבר אתכם ל-Nuvio, ואז מדריך אתכם בשאר בזמן שהטלוויזיה עובדת."</string>
-    <string name="setup_phone_first_tv_instead">"הגדרה בטלוויזיה הזו במקום"</string>
     <string name="setup_flow_welcome_heading">"בואו נגדיר"</string>
     <string name="setup_home_body">"Android יבקש לבחור אפליקציית מסך בית. בחרו Nuvio TV Launcher ואז הגדרה כברירת מחדל."</string>
     <string name="setup_home_title">"הפכו את Nuvio לאפליקציית מסך הבית"</string>
@@ -422,8 +415,6 @@
     <string name="preflight_is_off">%1$s עדיין לא פועל</string>
     <string name="preflight_item_pairing">צימוד טלפון</string>
     <string name="preflight_pairing_body">עברו אל %1$s → אפשרויות למפתחים → ניפוי באגים אלחוטי ובחרו ״התאמת מכשיר באמצעות קוד התאמה״. השאירו את הקוד על המסך והקלידו אותו בטלפון.</string>
-    <string name="self_setup_help_failed">פתחו את רשימת הבדיקות כדי לוודא שהכול עדיין פועל, ואז לחצו ״ניסיון נוסף״ בטלפון. בעמוד יש פתרונות נוספים.</string>
-    <string name="self_setup_help_phone">העמוד לא נפתח בטלפון? התחברו לאותה רשת Wi-Fi של הטלוויזיה, לא לרשת אורחים, וכבו נתונים ניידים ו-VPN.</string>
     <string name="setup_sync_title">סנכרון ההגדרות</string>
     <string name="setup_sync_body">חשבון Nuvio מביא את הגדרות המשגר, הטלוויזיה החיה, המוזיקה ו-nuTube לטלוויזיה הזו ושומר על כל הטלוויזיות שבהן התחברתם זהות.</string>
     <string name="setup_sync_working">מביא את ההגדרות לטלוויזיה הזו…</string>
@@ -552,4 +543,14 @@
     <string name="launcher_settings_ambient_info_clock">"הצגת השעון בלבד"</string>
     <string name="launcher_settings_ambient_info_weather">"הצגת מזג האוויר בלבד"</string>
     <string name="launcher_settings_ambient_info_none">"הסתרת שניהם"</string>
+<string name="setup_scan_heading">סרקו כדי להתחיל</string>
+<string name="setup_scan_body">נחבר אתכם ל-Nuvio ונהפוך את Nuvio Launcher למסך הבית של המכשיר.</string>
+<string name="setup_failed_retry">לחצו על ניסיון נוסף בטלפון, או בחרו ? לעזרה.</string>
+<string name="setup_phone_late">הטלפון לא מתחבר? בחרו ? לעזרה.</string>
+<string name="setup_help_title">צריכים עזרה?</string>
+<string name="setup_help_open">לא מצליחים לסרוק? באותה רשת Wi-Fi, פתחו</string>
+<string name="setup_help_stuck">כשההגדרה נתקעת</string>
+<string name="setup_no_phone">הגדרה בלי טלפון</string>
+<string name="setup_help_remote">פשוט השתמשו בשלט</string>
+<string name="setup_check_tv">בדיקת הגדרות הטלוויזיה</string>
 </resources>

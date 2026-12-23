@@ -104,7 +104,6 @@
     <string name="wizard_status_notifications">"Notifikasi"</string>
     <string name="profile_tv_inputs_label">"Input TV"</string>
     <string name="profile_tv_inputs_unavailable">"Input TV tidak tersedia di perangkat ini"</string>
-    <string name="self_setup_no_camera">"Tidak bisa memindai? Ketik ini di browser ponsel atau komputer mana pun di Wi-Fi yang sama:"</string>
     <string name="self_setup_waiting">"Menunggu ponsel Anda"</string>
     <string name="self_setup_step_connect">"Menghubungkan ke TV…"</string>
     <string name="self_setup_step_tunnel">"Di TV, tekan Bawah lalu OK untuk mengizinkan permintaan koneksi."</string>
@@ -126,9 +125,6 @@
     <string name="setup_flow_welcome_body">"Beberapa langkah cepat membuat tombol Beranda membuka Nuvio dan menampilkan notifikasi TV Anda. Tiap langkah hanya sebentar, dan bisa dilakukan nanti di Pengaturan → Launcher."</string>
     <string name="setup_compile_title">"Menyiapkan semuanya untuk Anda…"</string>
     <string name="setup_compile_body">"Ini hanya perlu sekitar satu menit."</string>
-    <string name="preflight_button">"Pemeriksaan Sebelum Mulai"</string>
-    <string name="preflight_title">"Pemeriksaan Sebelum Mulai"</string>
-    <string name="preflight_button_hint">"Baru pertama kali? Beberapa pengaturan pengembang Android perlu dinyalakan sebelum mulai."</string>
     <string name="preflight_item_dev">"Opsi Pengembang"</string>
     <string name="preflight_place_fire">"Pengaturan → Fire TV Saya"</string>
     <string name="preflight_place_google">"Pengaturan → Sistem"</string>
@@ -147,9 +143,6 @@
     <string name="preflight_ready_title">"Siap Diluncurkan"</string>
     <string name="preflight_ready_body">"Pindai kode dengan ponsel, sisanya ditangani ponsel."</string>
     <string name="preflight_ready_body_fire">"Pindai kode dengan ponsel. Saat TV menampilkan permintaan koneksi lalu Izinkan proses debug, tekan Bawah, lalu OK pada masing-masing."</string>
-    <string name="setup_phone_first_heading">"Siapkan dengan Ponsel"</string>
-    <string name="setup_phone_first_body">"Pindai kodenya. Ponsel memasukkan Anda ke Nuvio dulu, lalu memandu sisanya sementara TV mengerjakannya."</string>
-    <string name="setup_phone_first_tv_instead">"Siapkan di TV Ini Saja"</string>
     <string name="setup_flow_welcome_heading">"Mari kita siapkan"</string>
     <string name="setup_home_body">"Android akan meminta Anda memilih aplikasi Beranda. Pilih Nuvio TV Launcher, lalu Setel sebagai default."</string>
     <string name="setup_home_title">"Jadikan Nuvio aplikasi Beranda Anda"</string>
@@ -413,8 +406,6 @@
     <string name="preflight_is_off">%1$s belum aktif</string>
     <string name="preflight_item_pairing">Penyandingan Ponsel</string>
     <string name="preflight_pairing_body">Buka %1$s → Opsi developer → Proses debug nirkabel lalu pilih Sambungkan perangkat dengan kode penyambungan. Biarkan kode di layar dan ketik di ponsel.</string>
-    <string name="self_setup_help_failed">Buka Daftar Periksa untuk melihat apakah semuanya masih aktif, lalu tekan Coba Lagi di ponsel. Halamannya memberi saran lain.</string>
-    <string name="self_setup_help_phone">Halaman tidak bisa dibuka di ponsel? Hubungkan ke Wi-Fi yang sama dengan TV ini, bukan jaringan tamu, dan matikan data seluler serta VPN.</string>
     <string name="setup_sync_title">Sinkronisasi Penyiapan</string>
     <string name="setup_sync_body">Akun Nuvio membawa penyiapan launcher, TV Langsung, Musik, dan nuTube ke TV ini, serta menjaga setiap TV tempat Anda masuk tetap sama.</string>
     <string name="setup_sync_working">Membawa Penyiapan Anda ke TV Ini…</string>
@@ -543,4 +534,14 @@
     <string name="launcher_settings_ambient_info_clock">"Tampilkan Jam Saja"</string>
     <string name="launcher_settings_ambient_info_weather">"Tampilkan Cuaca Saja"</string>
     <string name="launcher_settings_ambient_info_none">"Sembunyikan Keduanya"</string>
+<string name="setup_scan_heading">Pindai untuk Memulai</string>
+<string name="setup_scan_body">Kami akan memasukkan Anda ke Nuvio dan menjadikan Nuvio Launcher layar utama perangkat Anda.</string>
+<string name="setup_failed_retry">Tekan Coba Lagi di ponsel, atau pilih ? untuk bantuan.</string>
+<string name="setup_phone_late">Ponsel tidak tersambung? Pilih ? untuk bantuan.</string>
+<string name="setup_help_title">Butuh Bantuan?</string>
+<string name="setup_help_open">Tidak bisa memindai? Di Wi-Fi yang sama, buka</string>
+<string name="setup_help_stuck">Saat penyiapan macet</string>
+<string name="setup_no_phone">Siapkan Tanpa Ponsel</string>
+<string name="setup_help_remote">Cukup gunakan remote</string>
+<string name="setup_check_tv">Periksa Setelan TV</string>
 </resources>

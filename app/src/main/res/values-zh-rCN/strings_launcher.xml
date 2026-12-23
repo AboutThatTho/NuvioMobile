@@ -106,7 +106,6 @@
     <string name="wizard_status_notifications">"通知"</string>
     <string name="profile_tv_inputs_label">"电视输入源"</string>
     <string name="profile_tv_inputs_unavailable">"此设备上没有可用的电视输入源"</string>
-    <string name="self_setup_no_camera">"无法扫描？在同一 Wi-Fi 下的任意手机或电脑浏览器中输入："</string>
     <string name="self_setup_waiting">"正在等待你的手机"</string>
     <string name="self_setup_step_connect">"正在连接电视…"</string>
     <string name="self_setup_step_tunnel">"在电视上按下键，然后按 OK 允许连接请求。"</string>
@@ -128,9 +127,6 @@
     <string name="setup_flow_welcome_body">"只需几个简单步骤，主页键就能打开 Nuvio，并显示电视的通知。每一步只需片刻，之后也可以在设置 → 启动器中完成。"</string>
     <string name="setup_compile_title">"正在为你做准备…"</string>
     <string name="setup_compile_body">"大约只需一分钟。"</string>
-    <string name="preflight_button">"开始前检查清单"</string>
-    <string name="preflight_title">"开始前检查清单"</string>
-    <string name="preflight_button_hint">"第一次使用？开始前需要打开几项 Android 开发者设置。"</string>
     <string name="preflight_item_dev">"开发者选项"</string>
     <string name="preflight_place_fire">"设置 → 我的 Fire TV"</string>
     <string name="preflight_place_google">"设置 → 系统"</string>
@@ -149,9 +145,6 @@
     <string name="preflight_ready_title">"准备就绪"</string>
     <string name="preflight_ready_body">"用手机扫描二维码，剩下的由手机完成。"</string>
     <string name="preflight_ready_body_fire">"用手机扫描二维码。当电视先后显示连接请求和“允许调试”时，每次都按下键，再按 OK。"</string>
-    <string name="setup_phone_first_heading">"用手机设置"</string>
-    <string name="setup_phone_first_body">"扫描二维码。手机会先为你登录 Nuvio，然后引导你完成其余步骤，由电视完成实际工作。"</string>
-    <string name="setup_phone_first_tv_instead">"改为在此电视上设置"</string>
     <string name="setup_flow_welcome_heading">"开始设置"</string>
     <string name="setup_home_body">"Android 会让你选择主屏幕应用。选择 Nuvio TV Launcher，然后设为默认。"</string>
     <string name="setup_home_title">"将 Nuvio 设为主屏幕应用"</string>
@@ -413,8 +406,6 @@
     <string name="preflight_is_off">%1$s尚未启用</string>
     <string name="preflight_item_pairing">手机配对</string>
     <string name="preflight_pairing_body">前往%1$s → 开发者选项 → 无线调试，选择“使用配对码配对设备”。保持配对码显示在屏幕上，并在手机上输入。</string>
-    <string name="self_setup_help_failed">打开预检清单查看各项是否仍已开启，然后在手机上按“重试”。页面中还有更多解决办法。</string>
-    <string name="self_setup_help_phone">手机打不开页面？请让手机连接与此电视相同的 Wi-Fi（不要用访客网络），并关闭移动数据和 VPN。</string>
     <string name="setup_sync_title">设置同步</string>
     <string name="setup_sync_body">你的 Nuvio 账号会将启动器、电视直播、音乐和 nuTube 的设置带到此电视，并让你登录的所有电视保持一致。</string>
     <string name="setup_sync_working">正在将你的设置带到此电视…</string>
@@ -543,4 +534,14 @@
     <string name="launcher_settings_ambient_info_clock">"仅显示时钟"</string>
     <string name="launcher_settings_ambient_info_weather">"仅显示天气"</string>
     <string name="launcher_settings_ambient_info_none">"两者都隐藏"</string>
+<string name="setup_scan_heading">扫码开始使用</string>
+<string name="setup_scan_body">我们会帮你登录 Nuvio，并将 Nuvio Launcher 设为设备的主屏幕。</string>
+<string name="setup_failed_retry">在手机上按“重试”，或选择 ? 获取帮助。</string>
+<string name="setup_phone_late">手机连不上？选择 ? 获取帮助。</string>
+<string name="setup_help_title">需要帮助？</string>
+<string name="setup_help_open">无法扫码？在同一 Wi-Fi 下打开</string>
+<string name="setup_help_stuck">设置卡住时</string>
+<string name="setup_no_phone">不用手机设置</string>
+<string name="setup_help_remote">只用遥控器即可</string>
+<string name="setup_check_tv">检查电视设置</string>
 </resources>

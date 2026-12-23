@@ -27,7 +27,9 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ViewList
@@ -66,6 +68,7 @@ import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.mui.MuiFocusBox
 import com.nuvio.tv.livetv.mui.MuiText
@@ -257,9 +260,11 @@ internal fun MusicLibraryScreen(
             }
         )
 
+        val gridState = rememberLazyGridState()
         LazyVerticalGrid(
+            state = gridState,
             columns = if (grid && chip != LibChip.SONGS) GridCells.Adaptive(cover) else GridCells.Fixed(1),
-            modifier = Modifier.fillMaxWidth().weight(1f).muiGlowRoom(),
+            modifier = Modifier.fillMaxWidth().weight(1f).muiGlowRoom().listTopFade(gridState),
             horizontalArrangement = Arrangement.spacedBy(22.dp),
             verticalArrangement = Arrangement.spacedBy(if (grid) 20.dp else 6.dp),
             contentPadding = muiGlowPadding(bottom = 32.dp),
@@ -494,8 +499,10 @@ private fun SongListPage(
         about(Modifier.width(380.dp).fillMaxHeight())
         Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             filters()
+            val listState = rememberLazyListState()
             LazyColumn(
-                Modifier.fillMaxWidth().weight(1f).muiGlowRoom(),
+                Modifier.fillMaxWidth().weight(1f).muiGlowRoom().listTopFade(listState),
+                state = listState,
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 contentPadding = muiGlowPadding(bottom = 24.dp),
             ) {

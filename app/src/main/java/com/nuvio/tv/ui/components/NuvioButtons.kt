@@ -17,6 +17,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -137,11 +139,14 @@ fun NuvioButtonSurface(
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     content: @Composable RowScope.() -> Unit
 ) {
+    var width by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
     Button(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
         modifier = modifier
+            .onSizeChanged { width = with(density) { it.width.toDp() } }
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier)
             .semantics {
                 role = Role.Button
@@ -149,7 +154,7 @@ fun NuvioButtonSurface(
             },
         colors = nuvioButtonColors(selected, primary),
         border = ButtonDefaults.border(border = if (primary) Border.None else skinTabBorder(selected, CircleShape)),
-        scale = if (lift) ButtonDefaults.scale() else ButtonDefaults.scale(focusedScale = 1f),
+        scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width) else 1f),
         contentPadding = contentPadding,
         content = content
     )

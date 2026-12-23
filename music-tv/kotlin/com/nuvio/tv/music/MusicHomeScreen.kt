@@ -55,6 +55,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.core.util.knownText
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
@@ -171,7 +172,7 @@ private fun MusicHomeFeed(
 
     LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize().onPreviewKeyEvent { feedUsed = true; false },
+        modifier = modifier.fillMaxSize().listTopFade(listState).onPreviewKeyEvent { feedUsed = true; false },
         contentPadding = PaddingValues(top = 22.dp, bottom = 18.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {

@@ -105,7 +105,6 @@
     <string name="wizard_status_notifications">"通知"</string>
     <string name="profile_tv_inputs_label">"テレビ入力"</string>
     <string name="profile_tv_inputs_unavailable">"このデバイスではテレビ入力を利用できません"</string>
-    <string name="self_setup_no_camera">"スキャンできない場合は、同じWi-Fiのスマホかパソコンのブラウザに次を入力してください："</string>
     <string name="self_setup_waiting">"スマホを待っています"</string>
     <string name="self_setup_step_connect">"テレビに接続中…"</string>
     <string name="self_setup_step_tunnel">"テレビで下、OKの順に押して接続を許可してください。"</string>
@@ -127,9 +126,6 @@
     <string name="setup_flow_welcome_body">"簡単な手順で、HomeボタンでNuvioが開き、テレビの通知も表示されます。どれもすぐ終わり、後で設定 → ランチャーからもできます。"</string>
     <string name="setup_compile_title">"準備をしています…"</string>
     <string name="setup_compile_body">"1分ほどで終わります。"</string>
-    <string name="preflight_button">"出発前の確認"</string>
-    <string name="preflight_title">"出発前の確認"</string>
-    <string name="preflight_button_hint">"初めてですか？始める前に、Androidの開発者向け設定をいくつかオンにする必要があります。"</string>
     <string name="preflight_item_dev">"開発者向けオプション"</string>
     <string name="preflight_place_fire">"設定 → My Fire TV"</string>
     <string name="preflight_place_google">"設定 → システム"</string>
@@ -148,9 +144,6 @@
     <string name="preflight_ready_title">"準備完了"</string>
     <string name="preflight_ready_body">"スマホでコードをスキャンすれば、残りはスマホが行います。"</string>
     <string name="preflight_ready_body_fire">"スマホでコードをスキャンしてください。テレビに接続の要求、続いてデバッグの許可が表示されたら、それぞれ下、OKの順に押します。"</string>
-    <string name="setup_phone_first_heading">"スマホで設定"</string>
-    <string name="setup_phone_first_body">"コードをスキャンしてください。まずスマホからNuvioにログインし、その後はテレビが作業する間、スマホが手順を案内します。"</string>
-    <string name="setup_phone_first_tv_instead">"代わりにこのテレビで設定"</string>
     <string name="setup_flow_welcome_heading">"設定を始めましょう"</string>
     <string name="setup_home_body">"Androidがホームアプリの選択を求めます。Nuvio TV Launcherを選び、「デフォルトに設定」を選んでください。"</string>
     <string name="setup_home_title">"Nuvioをホームアプリにする"</string>
@@ -413,8 +406,6 @@
     <string name="preflight_is_off">%1$sはまだ有効ではありません</string>
     <string name="preflight_item_pairing">スマホのペア設定</string>
     <string name="preflight_pairing_body">%1$s → 開発者向けオプション → ワイヤレスデバッグに進み、「ペア設定コードによるデバイスのペア設定」を選んでください。コードを画面に表示したまま、スマホに入力します。</string>
-    <string name="self_setup_help_failed">事前チェックリストを開いてすべてオンのままか確認し、スマホで「再試行」を押してください。ページにはほかの対処法もあります。</string>
-    <string name="self_setup_help_phone">スマホでページが開けませんか？このテレビと同じWi-Fi（ゲストネットワーク以外）に接続し、モバイルデータとVPNをオフにしてください。</string>
     <string name="setup_sync_title">設定の同期</string>
     <string name="setup_sync_body">Nuvioアカウントにより、ランチャー、ライブTV、ミュージック、nuTubeの設定がこのテレビに引き継がれ、ログインするすべてのテレビで同じになります。</string>
     <string name="setup_sync_working">設定をこのテレビに引き継いでいます…</string>
@@ -543,4 +534,14 @@
     <string name="launcher_settings_ambient_info_clock">"時計のみ表示"</string>
     <string name="launcher_settings_ambient_info_weather">"天気のみ表示"</string>
     <string name="launcher_settings_ambient_info_none">"両方を非表示"</string>
+<string name="setup_scan_heading">スキャンして開始</string>
+<string name="setup_scan_body">Nuvio にサインインし、Nuvio Launcher をデバイスのホーム画面に設定します。</string>
+<string name="setup_failed_retry">スマートフォンで「再試行」を押すか、? を選んでヘルプを表示してください。</string>
+<string name="setup_phone_late">スマートフォンがつながりませんか？ ? を選ぶとヘルプが表示されます。</string>
+<string name="setup_help_title">お困りですか？</string>
+<string name="setup_help_open">スキャンできない場合は、同じ Wi-Fi で次を開いてください</string>
+<string name="setup_help_stuck">セットアップが止まったとき</string>
+<string name="setup_no_phone">スマートフォンなしで設定</string>
+<string name="setup_help_remote">リモコンだけで設定できます</string>
+<string name="setup_check_tv">テレビの設定を確認</string>
 </resources>

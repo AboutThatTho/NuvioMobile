@@ -109,7 +109,6 @@
     <string name="wizard_status_notifications">"Powiadomienia"</string>
     <string name="profile_tv_inputs_label">"Wejścia TV"</string>
     <string name="profile_tv_inputs_unavailable">"Wejścia TV są niedostępne na tym urządzeniu"</string>
-    <string name="self_setup_no_camera">"Nie możesz zeskanować? Wpisz to w przeglądarce telefonu lub komputera w tej samej sieci Wi-Fi:"</string>
     <string name="self_setup_waiting">"Czekam na telefon"</string>
     <string name="self_setup_step_connect">"Łączenie z telewizorem…"</string>
     <string name="self_setup_step_tunnel">"Na telewizorze naciśnij Dół, a potem OK, aby zezwolić na połączenie."</string>
@@ -131,9 +130,6 @@
     <string name="setup_flow_welcome_body">"Kilka szybkich kroków i przycisk Home otworzy Nuvio, a powiadomienia telewizora będą widoczne. Każdy trwa chwilę, a wszystko można zrobić później w Ustawienia → Launcher."</string>
     <string name="setup_compile_title">"Przygotowujemy wszystko…"</string>
     <string name="setup_compile_body">"To powinno zająć tylko minutę."</string>
-    <string name="preflight_button">"Lista kontrolna przed startem"</string>
-    <string name="preflight_title">"Lista kontrolna przed startem"</string>
-    <string name="preflight_button_hint">"Pierwszy raz? Przed rozpoczęciem trzeba włączyć kilka ustawień programisty Androida."</string>
     <string name="preflight_item_dev">"Opcje programisty"</string>
     <string name="preflight_place_fire">"Ustawienia → Mój Fire TV"</string>
     <string name="preflight_place_google">"Ustawienia → System"</string>
@@ -152,9 +148,6 @@
     <string name="preflight_ready_title">"Gotowe do startu"</string>
     <string name="preflight_ready_body">"Zeskanuj kod telefonem, a on zrobi resztę."</string>
     <string name="preflight_ready_body_fire">"Zeskanuj kod telefonem. Gdy telewizor zapyta o połączenie, a potem Zezwolić na debugowanie, za każdym razem naciśnij Dół, a potem OK."</string>
-    <string name="setup_phone_first_heading">"Skonfiguruj telefonem"</string>
-    <string name="setup_phone_first_body">"Zeskanuj kod. Telefon najpierw zaloguje cię do Nuvio, a potem poprowadzi dalej, a telewizor zrobi resztę."</string>
-    <string name="setup_phone_first_tv_instead">"Skonfiguruj na tym telewizorze"</string>
     <string name="setup_flow_welcome_heading">"Zaczynamy konfigurację"</string>
     <string name="setup_home_body">"Android poprosi o wybór aplikacji ekranu głównego. Wybierz Nuvio TV Launcher, a potem Ustaw jako domyślną."</string>
     <string name="setup_home_title">"Ustaw Nuvio jako aplikację ekranu głównego"</string>
@@ -422,8 +415,6 @@
     <string name="preflight_is_off">%1$s: jeszcze niewłączone</string>
     <string name="preflight_item_pairing">Parowanie telefonu</string>
     <string name="preflight_pairing_body">Otwórz %1$s → Opcje programisty → Debugowanie bezprzewodowe i wybierz „Sparuj urządzenie za pomocą kodu”. Zostaw kod na ekranie i wpisz go w telefonie.</string>
-    <string name="self_setup_help_failed">Otwórz listę kontrolną, aby sprawdzić, czy wszystko jest nadal włączone, a potem naciśnij w telefonie Spróbuj ponownie. Strona podaje też inne sposoby.</string>
-    <string name="self_setup_help_phone">Strona nie otwiera się w telefonie? Połącz go z tą samą siecią Wi-Fi co telewizor (nie dla gości) i wyłącz dane komórkowe oraz VPN.</string>
     <string name="setup_sync_title">Synchronizacja konfiguracji</string>
     <string name="setup_sync_body">Konto Nuvio przenosi na ten telewizor konfigurację launchera, TV na żywo, Muzyki i nuTube i utrzymuje ją taką samą na wszystkich telewizorach, na których się zalogujesz.</string>
     <string name="setup_sync_working">Przenoszenie konfiguracji na ten telewizor…</string>
@@ -552,4 +543,14 @@
     <string name="launcher_settings_ambient_info_clock">"Pokaż tylko zegar"</string>
     <string name="launcher_settings_ambient_info_weather">"Pokaż tylko pogodę"</string>
     <string name="launcher_settings_ambient_info_none">"Ukryj oba"</string>
+<string name="setup_scan_heading">Zeskanuj, aby zacząć</string>
+<string name="setup_scan_body">Zalogujemy cię do Nuvio i ustawimy Nuvio Launcher jako ekran główny urządzenia.</string>
+<string name="setup_failed_retry">Naciśnij Spróbuj ponownie na telefonie albo wybierz ?, aby uzyskać pomoc.</string>
+<string name="setup_phone_late">Telefon się nie łączy? Wybierz ?, aby uzyskać pomoc.</string>
+<string name="setup_help_title">Potrzebujesz pomocy?</string>
+<string name="setup_help_open">Nie możesz zeskanować? W tej samej sieci Wi-Fi otwórz</string>
+<string name="setup_help_stuck">Gdy konfiguracja się zatrzyma</string>
+<string name="setup_no_phone">Skonfiguruj bez telefonu</string>
+<string name="setup_help_remote">Wystarczy pilot</string>
+<string name="setup_check_tv">Sprawdź ustawienia telewizora</string>
 </resources>

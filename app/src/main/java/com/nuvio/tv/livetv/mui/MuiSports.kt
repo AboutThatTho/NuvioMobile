@@ -3,6 +3,7 @@
 package com.nuvio.tv.livetv.mui
 
 import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.findChannelsNow
@@ -586,7 +587,7 @@ internal fun MuiSportsScreen(
                             onLeague = { l -> chipSaved = CHIP_ALL; sportPick = l.sport.name; leaguePick = l.id },
                             onMoveLeague = { moveLeague = it })
                         else -> Sections(d, matches, now, use24h, settings.hideScores, problem, verticalAnimation,
-                            highlights = { l -> HighlightsRow(l) { clip -> SportsLaunch.openedFromSports(clip.id); vm.playReplay(com.nuvio.tv.livetv.sports.SportsVideos.match(clip.asVideo()), eventId = null) { onOpenLive() } } },
+                            highlights = { l -> HighlightsRow(l, fadeEnd = upright) { clip -> SportsLaunch.openedFromSports(clip.id); vm.playReplay(com.nuvio.tv.livetv.sports.SportsVideos.match(clip.asVideo()), eventId = null) { onOpenLive() } } },
                             reminders = remember(follows) { follows.reminders.mapTo(HashSet()) { it.eventId } },
                             allEvents = events, dayRange = dayRange,
                             onOpen = { event, opener ->
@@ -1085,8 +1086,8 @@ private fun LeagueTile(l: League, modifier: Modifier = Modifier, onClick: () -> 
 }
 
 /** Room to the left of the rows for a card's focus glow: the lists are widened by this much and padded back. */
-private val GLOW_ROOM = 28.dp
-private val ROW_END = PaddingValues(start = GLOW_ROOM, end = 48.dp, top = 8.dp, bottom = 8.dp)
+internal val GLOW_ROOM = 28.dp
+internal val ROW_END = PaddingValues(start = GLOW_ROOM, end = 48.dp, top = 8.dp, bottom = 8.dp)
 
 /**
  * A row of game cards that scrolls like Home's rows (see MuiRowScroll), with room after the last card so every
@@ -1148,7 +1149,7 @@ private fun LastResultPill(ev: SportsEvent, hideScores: Boolean) {
 }
 
 /** Makes the list start [room] further left (it is padded back by the same amount), so a glow is not cut at the margin. */
-private fun Modifier.glowRoom(room: androidx.compose.ui.unit.Dp = GLOW_ROOM): Modifier = layout { measurable, constraints ->
+internal fun Modifier.glowRoom(room: androidx.compose.ui.unit.Dp = GLOW_ROOM): Modifier = layout { measurable, constraints ->
     val r = room.roundToPx()
     val w = if (constraints.hasBoundedWidth) constraints.maxWidth + r else constraints.maxWidth
     val p = measurable.measure(constraints.copy(minWidth = if (constraints.minWidth > 0) w else 0, maxWidth = w))
@@ -1244,7 +1245,8 @@ private fun Sections(
         }
         if (leagueObj == null && circles && d.sportLeagues.isNotEmpty()) item(key = "league-circles") {
             MuiRowScroll {
-            LazyRow(Modifier.landingGroup("league-circles").glowRoom().muiRememberFocus().keepFocusIn(right = true).muiBackRow(), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = ROW_END) {
+            val rowState = rememberLazyListState()
+            LazyRow(Modifier.landingGroup("league-circles").glowRoom().rowEdgeFade(rowState, GLOW_ROOM, end = panel == null).muiRememberFocus().keepFocusIn(right = true).muiBackRow(), state = rowState, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = ROW_END) {
                 items(d.sportLeagues.take(7), key = { it.id }) { l -> LeagueBubble(l, l.name, LEAGUE_D, Modifier.width(136.dp)) { onLeague(l) } }
                 item { LeagueBubble(null, stringResource(R.string.mui_see_all), LEAGUE_D, Modifier.width(136.dp).stopAtSportsRowEnd(true), icon = Icons.Filled.ChevronRight, onClick = onSeeAll) }
             }
@@ -1281,7 +1283,7 @@ private fun Sections(
                         }
                     }
                     GameRowScroll { pad ->
-                    LazyRow(Modifier.glowRoom().trackSportsRow(rowKey).sportsGameRowFocus().muiBackRow(), state = rowState, horizontalArrangement = Arrangement.spacedBy(CARD_GAP), contentPadding = pad) {
+                    LazyRow(Modifier.glowRoom().rowEdgeFade(rowState, GLOW_ROOM, end = panel == null).trackSportsRow(rowKey).sportsGameRowFocus().muiBackRow(), state = rowState, horizontalArrangement = Arrangement.spacedBy(CARD_GAP), contentPadding = pad) {
                         itemsIndexed(list, key = { _, ev -> ev.id }) { i, ev ->
                             val opener = remember { FocusRequester() }
                             RegisterGame(rowKey, rowState, i, opener)
@@ -1308,7 +1310,8 @@ private fun Sections(
                 }
                 Spacer(Modifier.height(10.dp))
                 MuiRowScroll {
-                LazyRow(Modifier.glowRoom().muiRememberFocus().keepFocusIn(right = true).muiBackRow(), horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = ROW_END) {
+                val rowState = rememberLazyListState()
+                LazyRow(Modifier.glowRoom().rowEdgeFade(rowState, GLOW_ROOM, end = panel == null).muiRememberFocus().keepFocusIn(right = true).muiBackRow(), state = rowState, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = ROW_END) {
                     itemsIndexed(d.sportLeagues, key = { _, l -> l.id }) { index, l ->
                         LeagueTile(l, Modifier.stopAtSportsRowEnd(index == d.sportLeagues.lastIndex)) { onLeague(l) }
                     }
@@ -1630,7 +1633,7 @@ internal fun LiveTodayRow(
     val first = remember { FocusRequester() }
     GameRowScroll { pad ->
         LazyRow(
-            Modifier.glowRoom().trackSportsRow("hero").sportsGameRowFocus(first).muiBackRow(),
+            Modifier.glowRoom().rowEdgeFade(state, GLOW_ROOM, end = false).trackSportsRow("hero").sportsGameRowFocus(first).muiBackRow(),
             state = state,
             horizontalArrangement = Arrangement.spacedBy(CARD_GAP),
             contentPadding = pad,
@@ -1811,7 +1814,7 @@ private fun MyRows(
                         true
                     }
                 }
-                LazyRow(Modifier.glowRoom().trackSportsRow(row.key).sportsGameRowFocus(startReq).muiBackRow(backToStart).onFocusChanged { rowFocused = it.hasFocus; if (it.hasFocus) browsed = true }, state = rowState, horizontalArrangement = Arrangement.spacedBy(CARD_GAP), contentPadding = pad) {
+                LazyRow(Modifier.glowRoom().rowEdgeFade(rowState, GLOW_ROOM, end = false).trackSportsRow(row.key).sportsGameRowFocus(startReq).muiBackRow(backToStart).onFocusChanged { rowFocused = it.hasFocus; if (it.hasFocus) browsed = true }, state = rowState, horizontalArrangement = Arrangement.spacedBy(CARD_GAP), contentPadding = pad) {
                     itemsIndexed(row.events, key = { _, e -> e.id }) { i, ev ->
                         val opener = if (i == start) startReq else remember { FocusRequester() }
                         RegisterGame(row.key, rowState, i, opener)
@@ -1832,7 +1835,8 @@ private fun MyRows(
         item(key = "followed") {
             MuiRowScroll {
             val placement = if (hasGames && !upright) Modifier.fillParentMaxHeight().landingGroup("followed") else Modifier
-            LazyRow(placement.glowRoom().muiRememberFocus().keepFocusIn(right = true).muiBackRow(), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = ROW_END) {
+            val rowState = rememberLazyListState()
+            LazyRow(placement.glowRoom().rowEdgeFade(rowState, GLOW_ROOM, end = false).muiRememberFocus().keepFocusIn(right = true).muiBackRow(), state = rowState, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = ROW_END) {
                 items(followed, key = { it.id }) { l -> LeagueBubble(l, l.name, LEAGUE_D, Modifier.width(136.dp), onLong = { onMoveLeague(l) }) { onLeague(l) } }
                 item { LeagueBubble(null, stringResource(R.string.mui_follow_more), LEAGUE_D, Modifier.width(136.dp).stopAtSportsRowEnd(true), icon = Icons.Filled.Add, onClick = onFollow) }
             }

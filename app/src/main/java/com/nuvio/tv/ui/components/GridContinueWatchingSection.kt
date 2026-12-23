@@ -129,6 +129,7 @@ fun GridContinueWatchingSection(
                     else
                         Modifier.fillMaxWidth()
                 )
+                .rowEdgeFade(listState)
                 .focusRequester(rowFocusRequester)
                 .focusRestorer {
                     // Take the remembered card when it is on screen, otherwise the nearest one

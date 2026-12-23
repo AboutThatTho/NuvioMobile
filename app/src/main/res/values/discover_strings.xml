@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="discover_rate">Rate</string>
-    <string name="discover_rate_not_for_me">Not for me</string>
-    <string name="discover_rate_like">I like this</string>
-    <string name="discover_rate_love">Love this</string>
+    <string name="discover_rate_not_for_me">Not For Me</string>
+    <string name="discover_rate_like">I Like This</string>
+    <string name="discover_rate_love">Love This</string>
     <string name="discover_ask_title">How was %1$s?</string>
     <string name="discover_ask_subtitle">This tunes your picks</string>
     <string name="discover_ask_skip">Skip</string>

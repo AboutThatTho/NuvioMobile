@@ -445,6 +445,7 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val width = if (upright) MOBILE_CARD else (maxWidth - NuvioTheme.spacing.md * (ASK_STARTERS - 1)) / ASK_STARTERS
                 Row(
+                    // clip-check: ok: its cards keep their size when highlighted
                     modifier = Modifier.horizontalScroll(rememberScrollState()).padding(vertical = ASK_FOCUS_ROOM / 2),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {

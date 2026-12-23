@@ -101,7 +101,6 @@
     <string name="wizard_status_notifications">"सूचनाएँ"</string>
     <string name="profile_tv_inputs_label">"टीवी इनपुट"</string>
     <string name="profile_tv_inputs_unavailable">"इस डिवाइस पर टीवी इनपुट उपलब्ध नहीं हैं"</string>
-    <string name="self_setup_no_camera">"स्कैन नहीं हो रहा? इसी Wi-Fi पर किसी फ़ोन या कंप्यूटर के ब्राउज़र में यह लिखें:"</string>
     <string name="self_setup_waiting">"आपके फ़ोन का इंतज़ार"</string>
     <string name="self_setup_step_connect">"टीवी से कनेक्ट हो रहा है…"</string>
     <string name="self_setup_step_tunnel">"कनेक्शन अनुरोध की अनुमति देने के लिए टीवी पर नीचे, फिर OK दबाएँ।"</string>
@@ -123,9 +122,6 @@
     <string name="setup_flow_welcome_body">"कुछ आसान चरणों से होम बटन Nuvio खोलेगा और आपके टीवी की सूचनाएँ दिखेंगी। हर चरण में बस पल भर लगता है, और यह सब बाद में सेटिंग्स → लॉन्चर में भी कर सकते हैं।"</string>
     <string name="setup_compile_title">"आपके लिए तैयारी हो रही है…"</string>
     <string name="setup_compile_body">"इसमें सिर्फ़ एक मिनट लगना चाहिए।"</string>
-    <string name="preflight_button">"शुरू करने से पहले की जाँच"</string>
-    <string name="preflight_title">"शुरू करने से पहले की जाँच"</string>
-    <string name="preflight_button_hint">"पहली बार कर रहे हैं? शुरू करने से पहले Android की कुछ डेवलपर सेटिंग्स चालू करनी होंगी।"</string>
     <string name="preflight_item_dev">"डेवलपर विकल्प"</string>
     <string name="preflight_place_fire">"सेटिंग्स → मेरा Fire TV"</string>
     <string name="preflight_place_google">"सेटिंग्स → सिस्टम"</string>
@@ -144,9 +140,6 @@
     <string name="preflight_ready_title">"शुरू करने के लिए तैयार"</string>
     <string name="preflight_ready_body">"अपने फ़ोन से कोड स्कैन करें, बाकी काम वही कर देगा।"</string>
     <string name="preflight_ready_body_fire">"अपने फ़ोन से कोड स्कैन करें। जब टीवी पर कनेक्शन अनुरोध और फिर डीबगिंग की अनुमति आए, तो हर बार नीचे, फिर OK दबाएँ।"</string>
-    <string name="setup_phone_first_heading">"अपने फ़ोन से सेटअप करें"</string>
-    <string name="setup_phone_first_body">"कोड स्कैन करें। फ़ोन पहले आपको Nuvio में साइन इन कराता है, फिर बाकी चरण बताता है, जबकि काम टीवी करता है।"</string>
-    <string name="setup_phone_first_tv_instead">"इसके बजाय इसी टीवी पर सेटअप करें"</string>
     <string name="setup_flow_welcome_heading">"चलिए इसे सेट करें"</string>
     <string name="setup_home_body">"Android आपसे होम ऐप चुनने को कहेगा। Nuvio TV Launcher चुनें, फिर डिफ़ॉल्ट के रूप में सेट करें।"</string>
     <string name="setup_home_title">"Nuvio को अपना होम ऐप बनाएँ"</string>
@@ -416,8 +409,6 @@
     <string name="preflight_is_off">%1$s अभी चालू नहीं है</string>
     <string name="preflight_item_pairing">फ़ोन पेयरिंग</string>
     <string name="preflight_pairing_body">%1$s → डेवलपर विकल्प → वायरलेस डीबगिंग पर जाएँ और \'पेयरिंग कोड से डिवाइस पेयर करें\' चुनें। कोड स्क्रीन पर रहने दें और फ़ोन पर टाइप करें।</string>
-    <string name="self_setup_help_failed">सब कुछ अब भी चालू है या नहीं देखने के लिए चेकलिस्ट खोलें, फिर फ़ोन पर \'फिर कोशिश करें\' दबाएँ। पेज पर और उपाय हैं।</string>
-    <string name="self_setup_help_phone">फ़ोन पर पेज नहीं खुल रहा? इसे इसी टीवी वाले Wi-Fi से जोड़ें, गेस्ट नेटवर्क से नहीं, और मोबाइल डेटा व VPN बंद करें।</string>
     <string name="setup_sync_title">सेटअप सिंक</string>
     <string name="setup_sync_body">आपका Nuvio खाता लॉन्चर, लाइव टीवी, संगीत और nuTube का सेटअप इस टीवी पर लाता है और आपके साइन-इन वाले हर टीवी को एक जैसा रखता है।</string>
     <string name="setup_sync_working">आपका सेटअप इस टीवी पर लाया जा रहा है…</string>
@@ -546,4 +537,14 @@
     <string name="launcher_settings_ambient_info_clock">"सिर्फ़ घड़ी दिखाएँ"</string>
     <string name="launcher_settings_ambient_info_weather">"सिर्फ़ मौसम दिखाएँ"</string>
     <string name="launcher_settings_ambient_info_none">"दोनों छिपाएँ"</string>
+<string name="setup_scan_heading">शुरू करने के लिए स्कैन करें</string>
+<string name="setup_scan_body">हम आपको Nuvio में साइन इन कराएँगे और Nuvio Launcher को आपके डिवाइस की होम स्क्रीन बनाएँगे।</string>
+<string name="setup_failed_retry">अपने फ़ोन पर फिर से कोशिश करें दबाएँ, या मदद के लिए ? चुनें।</string>
+<string name="setup_phone_late">फ़ोन कनेक्ट नहीं हो रहा? मदद के लिए ? चुनें।</string>
+<string name="setup_help_title">मदद चाहिए?</string>
+<string name="setup_help_open">स्कैन नहीं हो रहा? उसी Wi-Fi पर खोलें</string>
+<string name="setup_help_stuck">जब सेटअप अटक जाए</string>
+<string name="setup_no_phone">फ़ोन के बिना सेट अप करें</string>
+<string name="setup_help_remote">बस अपने रिमोट का उपयोग करें</string>
+<string name="setup_check_tv">टीवी सेटिंग जाँचें</string>
 </resources>

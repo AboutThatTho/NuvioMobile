@@ -207,7 +207,7 @@ internal fun NuTubeSubscriptions(
     }
     BackHandler(enabled = inVideos) { scope.launch { focusPicked() } }
 
-    BoxWithConstraints(Modifier.fillMaxSize()) {
+    BoxWithConstraints(Modifier.fillMaxSize().padding(start = CARD_EDGE)) {
     // The videos keep the width they have beside the closed list, so nothing changes size as it opens.
     val videosWidth = maxWidth - LIST_WIDTH_SMALL - NuvioTheme.spacing.md
     Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
