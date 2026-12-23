@@ -617,6 +617,7 @@
     <string name="phone_same_menu">"Mesmo menu do launcher"</string>
     <string name="phone_same_menu_on">"Mudar o menu ou a página inicial aqui ou na TV muda os dois. Desative para este celular ter os próprios."</string>
     <string name="phone_same_menu_off">"Este celular tem menu e página inicial próprios. Ative para voltar aos do launcher."</string>
+    <string name="phone_own_menu_bar">"As cinco primeiras páginas abaixo formam a barra inferior."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Quando o app inicia"</string>
     <string name="iptv_side_menu_pages">"Páginas"</string>
     <string name="iptv_side_menu_how_the_menu_looks">"Como o menu aparece"</string>

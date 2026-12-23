@@ -785,6 +785,7 @@
     <string name="phone_same_menu">"Zelfde menu als de launcher"</string>
     <string name="phone_same_menu_on">"Het menu of de openingspagina hier of op je tv wijzigen verandert beide. Zet uit om deze telefoon een eigen menu te geven."</string>
     <string name="phone_same_menu_off">"Deze telefoon heeft een eigen menu en openingspagina. Zet aan om weer die van de launcher te gebruiken."</string>
+    <string name="phone_own_menu_bar">"De eerste vijf pagina's hieronder vormen de balk onderaan."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Wanneer de app start"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"De app opent direct op deze pagina; Terug opent het menu zoals gewoonlijk. Wordt van kracht als de app de volgende keer start."</string>
     <string name="iptv_side_menu_pages">"Pagina\'s"</string>

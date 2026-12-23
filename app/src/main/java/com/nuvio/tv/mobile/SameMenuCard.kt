@@ -24,7 +24,8 @@ internal fun SameMenuCard(s: LiveTvSettings, sports: Boolean, discover: Discover
     SettingsGroupCard {
         SettingsToggleRow(
             title = stringResource(R.string.phone_same_menu),
-            subtitle = stringResource(if (same) R.string.phone_same_menu_on else R.string.phone_same_menu_off),
+            subtitle = if (same) stringResource(R.string.phone_same_menu_on)
+                else stringResource(R.string.phone_same_menu_off) + " " + stringResource(R.string.phone_own_menu_bar),
             checked = same,
             onToggle = {
                 if (same) PhoneOwnMenu.start(

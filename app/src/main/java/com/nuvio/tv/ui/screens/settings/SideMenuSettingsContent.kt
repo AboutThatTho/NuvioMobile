@@ -71,6 +71,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     val sportsSettings by sports.settings.collectAsStateWithLifecycle()
     val follows by calendar.follows.collectAsStateWithLifecycle()
     val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     val discover by layout.discoverLocation.collectAsStateWithLifecycle(initialValue = DiscoverLocation.IN_SEARCH)
     val onDemandHas by onDemand.hasContent.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
@@ -217,7 +218,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                     )
                 }
             }
-            if (!essentialMode) item(key = "sidebar") {
+            if (!essentialMode && !upright) item(key = "sidebar") {
                 val layoutSettings: LayoutSettingsViewModel = hiltViewModel()
                 val layoutState by layoutSettings.uiState.collectAsStateWithLifecycle()
                 SettingsGroupCard(title = stringResource(R.string.layout_section_sidebar)) {
@@ -259,7 +260,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                     )
                 }
             }
-            item(key = "look") {
+            if (!upright) item(key = "look") { // A phone held upright has the bar at the bottom, not the sidebar
                 SettingsGroupCard(title = stringResource(R.string.iptv_settings_how_the_menu_looks)) {
                     SettingsToggleRow(
                         title = stringResource(R.string.iptv_settings_line_above_live_tv),

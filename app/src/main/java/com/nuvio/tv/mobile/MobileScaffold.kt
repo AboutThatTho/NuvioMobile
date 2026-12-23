@@ -60,6 +60,9 @@ private val mainRoutes = listOf(
     com.nuvio.tv.ui.navigation.Screen.LiveTv.route,
 )
 
+/** How many pages fit in the bar beside More and the profile picture. */
+private const val BAR_PAGES = 5
+
 /** One more button, the first of these that is on the menu. */
 private val extraRoutes = listOf(
     com.nuvio.tv.ui.navigation.Screen.YouTube.route,
@@ -68,11 +71,13 @@ private val extraRoutes = listOf(
     com.nuvio.tv.ui.navigation.Screen.Calendar.route,
 )
 
-private fun barItems(pages: List<DrawerItem>): List<DrawerItem> =
-    (mainRoutes + listOfNotNull(extraRoutes.firstOrNull { r -> pages.any { it.route == r } })).mapNotNull { r -> pages.firstOrNull { it.route == r } }
+/** [ownOrder]: the phone has its own menu ([PhoneOwnMenu]), so the bar is its first pages in the order chosen there. */
+private fun barItems(pages: List<DrawerItem>, ownOrder: Boolean): List<DrawerItem> =
+    if (ownOrder) pages.filter { it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }.take(BAR_PAGES)
+    else (mainRoutes + listOfNotNull(extraRoutes.firstOrNull { r -> pages.any { it.route == r } })).mapNotNull { r -> pages.firstOrNull { it.route == r } }
 
-private fun morePages(pages: List<DrawerItem>): List<DrawerItem> {
-    val bar = barItems(pages)
+private fun morePages(pages: List<DrawerItem>, ownOrder: Boolean): List<DrawerItem> {
+    val bar = barItems(pages, ownOrder)
     return pages.filter { it !in bar && it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }
 }
 
@@ -119,10 +124,12 @@ fun MobileScaffold(
             iconRes = com.nuvio.tv.R.raw.sidebar_settings,
             pinnedBottom = true,
         )
+    val ownMenus by PhoneOwnMenu.state.collectAsState()
+    val ownOrder = com.nuvio.tv.core.profile.ActiveProfile.id in ownMenus
     var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     if (showMore) {
         MobileMoreSheet(
-            pages = morePages(pageItems(items)),
+            pages = morePages(pageItems(items), ownOrder),
             selectedRoute = selectedDrawerRoute,
             onSelect = { showMore = false; onSelect(it) },
             onDismiss = { showMore = false },
@@ -187,8 +194,8 @@ fun MobileScaffold(
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 val pages = pageItems(items)
-                val inBar = barItems(pages)
-                val more = morePages(pages)
+                val inBar = barItems(pages, ownOrder)
+                val more = morePages(pages, ownOrder)
                 inBar.forEach { item ->
                     MobileBarButton(item, selected = selectedDrawerRoute == item.route, onClick = { onSelect(item) })
                 }
