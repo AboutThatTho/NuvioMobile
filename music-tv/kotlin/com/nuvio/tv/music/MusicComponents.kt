@@ -331,9 +331,10 @@ internal fun MusicCard(
         label = "musicCardScale"
     )
     val artShape = RoundedCornerShape(12.dp)
+    val cover = rememberMusicCoverSize()
     Column(
         modifier
-            .width(rememberMusicCoverSize())
+            .width(if (item.isVideo) rememberMusicVideoWidth() else cover)
             // Drawn bigger, not resized: a resized focused card made the taller square cards in a mixed row
             // count as "below" it, so Down jumped along the row instead of to the next row.
             .drawWithContent {
@@ -347,7 +348,7 @@ internal fun MusicCard(
     ) {
         val evenRow = LocalMusicEvenRow.current
         Box(
-            if (evenRow) Modifier.fillMaxWidth().aspectRatio(1f) else Modifier,
+            if (evenRow) Modifier.fillMaxWidth().height(cover) else Modifier,
             contentAlignment = Alignment.BottomCenter,
         ) {
         Box(

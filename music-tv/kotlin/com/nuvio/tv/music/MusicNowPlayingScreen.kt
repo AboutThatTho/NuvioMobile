@@ -610,7 +610,8 @@ internal fun MusicNowPlayingScreen(
                                 MusicPlayerButton(Icons.Default.SkipNext, stringResource(R.string.music_p2_next), onClick = { MusicPlayer.next() })
                             }
 
-                            Spacer(Modifier.height(6.dp))
+                            // Room for the name under the highlighted button (Pause), clear of the tabs.
+                            Spacer(Modifier.height(28.dp))
                             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                                 NowPlayingTab.entries.forEach { tab ->
                                     MusicSubTab(
@@ -620,12 +621,6 @@ internal fun MusicNowPlayingScreen(
                                     )
                                 }
                             }
-                            Box(
-                                Modifier
-                                    .fillMaxWidth()
-                                    .height(1.dp)
-                                    .background(MusicLook.OnImage.copy(alpha = 0.10f))
-                            )
                             Box(
                                 Modifier
                                     .fillMaxWidth()

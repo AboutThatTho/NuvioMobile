@@ -91,13 +91,20 @@ internal fun MusicNuvioSize(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current), content = content)
 }
 
-/** The side of a square cover: as tall as Home's wide cards, so it follows the poster size setting. */
+/** The side of a square cover: as wide as Home's posters, so it follows the poster size setting. */
 @Composable
-internal fun rememberMusicCoverSize(): Dp {
-    val height = rememberHomeWideCardSize().height
-    val nuvio = LocalNuvioDensity.current ?: return height
-    return height * (nuvio.density / LocalDensity.current.density)
+internal fun rememberMusicCoverSize(): Dp = rememberMusicVideoWidth() / HOME_WIDE_TO_POSTER
+
+/** The width of a music video's 16:9 picture: Home's wide card. */
+@Composable
+internal fun rememberMusicVideoWidth(): Dp {
+    val width = rememberHomeWideCardSize().width
+    val nuvio = LocalNuvioDensity.current ?: return width
+    return width * (nuvio.density / LocalDensity.current.density)
 }
+
+/** Home's wide card is this much wider than its poster (HomeCardSize.kt). */
+private const val HOME_WIDE_TO_POSTER = 1.34f
 
 /** A panel that closes gives the highlight back to the button it was opened from ([MuiFocusMemory]). */
 private fun Modifier.musicReturnFocus(): Modifier = composed {
