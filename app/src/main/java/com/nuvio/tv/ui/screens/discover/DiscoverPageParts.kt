@@ -209,6 +209,8 @@ internal fun DiscoverCircle(
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { icon() }
         }
+        // Nothing is highlighted on an upright phone, so a quiet name never shows there: no empty room for it either.
+        if (quiet && com.nuvio.tv.mobile.rememberIsMobileView()) return@Column
         // Takes no more room than the button, so a long name never pushes the buttons apart.
         Text(
             text = label,
