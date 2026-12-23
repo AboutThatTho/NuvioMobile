@@ -58,11 +58,18 @@ internal fun Modifier.hiddenWhileTurning(): Modifier {
     if (!rememberIsPhoneDevice()) return this
     val screen = LocalConfiguration.current
     val madeFor = screen.screenWidthDp * screen.densityDpi / 160f
-    return drawWithContent { if (abs(size.width - madeFor) < madeFor * TURNED) drawContent() }
+    // The page for the new way comes a moment after the turn ([rememberOnLate]); the old one isn't shown in between.
+    var settled by remember { mutableStateOf(screen.orientation) }
+    LaunchedEffect(screen.orientation) {
+        if (settled != screen.orientation) repeat(TURN_FRAMES) { withFrameNanos {} }
+        settled = screen.orientation
+    }
+    return drawWithContent { if (settled == screen.orientation && abs(size.width - madeFor) < madeFor * TURNED) drawContent() }
 }
 
 /** A turn changes the width by far more than this; a cutout or a system bar by less. */
 private const val TURNED = 0.25f
+private const val TURN_FRAMES = 5
 
 /** Smaller than this and the redesign's text and buttons are too small for a phone. */
 private const val SIDEWAYS_MIN = 0.72f
