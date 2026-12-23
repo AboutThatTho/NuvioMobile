@@ -680,11 +680,11 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 44 in 25 files.
+Other values of the theme (`NuvioTheme.skin`). 45 in 25 files.
 
 - `./`
   - `MainActivity.kt`
-  - `MainSidebarLegacy.kt` ×5
+  - `MainSidebarLegacy.kt` ×6
   - `MainSidebarModern.kt`
   - `ModernSidebarBlurPanel.kt` ×2
 - `livetv/mui/`

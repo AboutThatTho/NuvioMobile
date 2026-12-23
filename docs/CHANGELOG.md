@@ -23,6 +23,7 @@ One plain line per change, added in the commit that makes it. This is the source
 - Live TV guide: with channel names hidden, the channel column is much narrower. Stars and catch-up marks only take room when a channel in the list has one, and the quality tag sits under the channel number.
 - Live TV guide: Hold Left for Groups works again. A tap of Left opens the side menu, holding it opens the groups.
 - Live TV guide: the red clock no longer covers the time next to it.
+- Glass and Material themes: more breathing room between the floating side menu and the page.
 - Home: posters scrolling off the side of a row fade out instead of being cut off, in every Home layout, including the apps, Live TV and sports rows.
 - Sports: games, leagues, highlights and tabs fade out at the edges of their rows instead of being cut off.
 - Music: covers fade out at the edges of their rows, and lists fade out under the top bar.
