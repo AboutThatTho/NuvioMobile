@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.multiview
 
+import com.nuvio.tv.livetv.ui.liveCellLook
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.background
@@ -893,7 +894,7 @@ private fun PickerHeadRow(name: String, count: Int, collapsed: Boolean, selected
     val colors = liveCellColors(focused = selected && active, idle = if (selected) LiveLook.Tint.copy(alpha = 0.08f) else Color.Transparent)
     Row(
         Modifier.fillMaxWidth().height(40.dp).padding(horizontal = 8.dp, vertical = 2.dp)
-            .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
+            .liveCellLook(colors, RowShape)
             .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -916,7 +917,7 @@ private fun PickerOptionRow(title: String, subtitle: String, selected: Boolean, 
     val colors = liveCellColors(focused = selected && active, idle = if (selected) LiveLook.Tint.copy(alpha = 0.08f) else Color.Transparent)
     Column(
         Modifier.fillMaxWidth().height(58.dp).padding(horizontal = 8.dp, vertical = 3.dp)
-            .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
+            .liveCellLook(colors, RowShape)
             .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 14.dp),
         verticalArrangement = Arrangement.Center,
     ) {
@@ -950,7 +951,7 @@ private fun PickerStreamRow(
     val colors = liveCellColors(focused = selected && active, idle = if (selected) LiveLook.Tint.copy(alpha = 0.08f) else Color.Transparent)
     Row(
         Modifier.fillMaxWidth().height(58.dp).padding(horizontal = 8.dp, vertical = 3.dp)
-            .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
+            .liveCellLook(colors, RowShape)
             .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1010,7 +1011,7 @@ private fun PickerChannelRow(
     val accent = NuvioTheme.colors.Secondary
     Row(
         Modifier.fillMaxWidth().height(62.dp).padding(start = 8.dp + indent, end = 8.dp, top = 3.dp, bottom = 3.dp)
-            .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
+            .liveCellLook(colors, RowShape)
             .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -1041,7 +1042,7 @@ private fun PickerGroupRow(title: String, count: Int, isOpen: Boolean, selected:
     val colors = liveCellColors(focused = selected && active, idle = if (selected) LiveLook.Tint.copy(alpha = 0.08f) else Color.Transparent)
     Row(
         Modifier.fillMaxWidth().height(44.dp).padding(horizontal = 8.dp, vertical = 2.dp)
-            .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
+            .liveCellLook(colors, RowShape)
             .spokenFold(isOpen)
             .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -1179,7 +1180,7 @@ internal fun MultiviewLayoutPicker(
                                 idle = if (i == index) LiveLook.Tint.copy(alpha = 0.08f) else Color.Transparent)
                             Row(
                                 Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 8.dp, vertical = 3.dp)
-                                    .clip(RowShape).background(colors.background).border(2.dp, colors.border, RowShape)
+                                    .liveCellLook(colors, RowShape)
                                     .clickable(role = Role.Button) {
                                         onPick(choice.layout)
                                         onClose()

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.components.LocalPageUnderMenu
@@ -443,14 +444,19 @@ internal fun guideSurfaceVariant(): Color {
 internal val GuideGlassEdge = LiveLook.Tint.copy(alpha = 0.10f)
 
 /** Background / border / text colors for a focused or unfocused guide cell. */
-internal data class LiveCellColors(val background: Color, val border: Color, val text: Color)
+internal data class LiveCellColors(val background: Color, val border: Color, val text: Color, val focused: Boolean = false)
+
+/** A row in these colours: Nuvio's row, with the ring only while it has the highlight. */
+@Composable
+internal fun Modifier.liveCellLook(colors: LiveCellColors, shape: androidx.compose.ui.graphics.Shape): Modifier =
+    nuvioRowLook(colors.focused, shape, colors.background)
 
 @Composable
 internal fun liveCellColors(focused: Boolean, idle: Color, idleText: Color = NuvioTheme.colors.TextPrimary): LiveCellColors {
     if (!focused) return LiveCellColors(idle, Color.Transparent, idleText)
     // Focus is always the ring (with the theme's soft focus tint behind it); a solid
     // accent fill means "selected" and is never used for focus.
-    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.skin.controlFocusRing ?: NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary)
+    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.skin.controlFocusRing ?: NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary, focused = true)
 }
 
 
@@ -473,9 +479,7 @@ internal fun LiveFocusRow(
     val colors = liveCellColors(focused, if (selected) NuvioTheme.colors.Secondary else Color.Transparent)
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(colors.background)
-            .border(2.dp, colors.border, RoundedCornerShape(8.dp))
+            .liveCellLook(colors, RoundedCornerShape(8.dp))
             .onFocusChanged {
                 focused = it.isFocused
                 if (it.isFocused) onFocused?.invoke()
@@ -666,12 +670,7 @@ internal fun muiSheetColor(level: String): Color =
 /** Nuvio's highlight for a menu line or tile: its focus fill and ring; [idle] is drawn while the remote is elsewhere. */
 @Composable
 internal fun Modifier.muiRowFocus(focused: Boolean, shape: androidx.compose.ui.graphics.Shape, idle: Color = Color.Transparent): Modifier =
-    this.clip(shape)
-        .background(if (focused) NuvioTheme.colors.FocusBackground else idle, shape)
-        .border(
-            if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent),
-            shape
-        )
+    nuvioRowLook(focused, shape, idle)
 
 
 /**

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
@@ -1048,11 +1049,8 @@ internal fun shortChannelName(name: String): String {
 }
 
 @Composable
-private fun SectionTitle(text: String, modifier: Modifier = Modifier, size: Int = 24) {
-    Row(modifier.padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-        MuiText(text, size = size, strong = true, modifier = Modifier.weight(1f, fill = false))
-    }
-}
+private fun SectionTitle(text: String, modifier: Modifier = Modifier, small: Boolean = false) =
+    NuvioSectionHeading(text, modifier.padding(start = 4.dp), small = small)
 
 @Composable
 private fun LeagueHeader(league: League, onTable: ((String) -> Unit)?) {
@@ -1748,7 +1746,7 @@ private fun MyRows(
         if (page != null && page.heroes.isNotEmpty()) {
             item(key = "hero") {
                 Column(rowPlacement()) {
-                    SectionTitle(stringResource(R.string.msp_your_teams_live_today), size = 20)
+                    SectionTitle(stringResource(R.string.msp_your_teams_live_today), small = true)
                     Spacer(Modifier.height(4.dp))
                     val heroState = rememberLazyListState()
                     val details = artwork.rowDetails(listState, "hero", heroState)
@@ -1770,7 +1768,7 @@ private fun MyRows(
                     row.lastResultBefore(start)
                 }
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    SectionTitle(row.title, size = 20)
+                    SectionTitle(row.title, small = true)
                     if (lastResult != null) LastResultPill(lastResult, hideScores)
                 }
                 Spacer(Modifier.height(4.dp))

@@ -1,5 +1,12 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.graphics.Shape
+import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -34,7 +41,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 
 /*
  * The app's small parts, each once (docs/THEME.md, "Shared parts"): the switch, the small heading, the message a page
- * shows when it has nothing, and the look of a text box. The loading spinner is LoadingIndicator.
+ * shows when it has nothing, the look of a text box and of a list's row, and the heading of a page's section. The loading spinner is LoadingIndicator.
  */
 
 /** An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch). */
@@ -125,4 +132,46 @@ fun Modifier.nuvioFieldLook(focused: Boolean): Modifier {
     return clip(shape)
         .background(if (focused) skinFocusFill(rest) else rest)
         .border(if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border), shape)
+}
+
+/**
+ * How a row of a list looks: [rest] behind it, and the theme's highlight and ring while [focused]. One row in a list has
+ * the highlight at a time; a chosen row says so with [rest]. The height and the padding are the caller's.
+ */
+@Composable
+fun Modifier.nuvioRowLook(focused: Boolean, shape: Shape = RoundedCornerShape(NuvioTheme.radii.md), rest: Color = Color.Transparent): Modifier =
+    clip(shape)
+        .background(if (focused) NuvioTheme.colors.FocusBackground else rest)
+        .border(if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+
+/** The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there. */
+val LocalNuvioDensity = compositionLocalOf<Density?> { null }
+
+/**
+ * The heading over a row or a section of a page, with an optional line under it. [small] is for pages with many short
+ * rows (Sports). Panels, dialogs and Settings use [NuvioGroupHeading].
+ */
+@Composable
+fun NuvioSectionHeading(text: String, modifier: Modifier = Modifier, subtitle: String? = null, small: Boolean = false, maxLines: Int = 1) {
+    CompositionLocalProvider(LocalDensity provides (LocalNuvioDensity.current ?: LocalDensity.current)) {
+        Column(modifier) {
+            Text(
+                text = text,
+                style = if (small) MaterialTheme.typography.titleMedium else MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.SemiBold,
+                color = NuvioTheme.colors.TextPrimary,
+                maxLines = maxLines,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading()
+            )
+            if (!subtitle.isNullOrBlank()) Text(
+                text = subtitle,
+                style = MaterialTheme.typography.bodySmall,
+                color = NuvioTheme.colors.TextSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.padding(top = NuvioTheme.spacing.xxs)
+            )
+        }
+    }
 }

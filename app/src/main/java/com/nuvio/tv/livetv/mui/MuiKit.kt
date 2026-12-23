@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.LocalNuvioDensity
 import androidx.compose.ui.graphics.compositeOver
 import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.components.skinCard
@@ -274,6 +275,7 @@ internal fun MuiScale(force: Boolean = false, content: @Composable () -> Unit) {
         CompositionLocalProvider(
             LocalDensity provides Density(d.density * k, d.fontScale),
             LocalMuiK provides k,
+            LocalNuvioDensity provides Density(d.density * level, d.fontScale),
             LocalMuiScaled provides true,
             // The same width on the screen, in the design's own dp.
             LocalPageUnderMenu provides LocalPageUnderMenu.current / k,

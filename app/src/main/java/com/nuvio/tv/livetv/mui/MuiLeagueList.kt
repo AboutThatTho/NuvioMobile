@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import androidx.compose.ui.res.stringResource
@@ -163,7 +164,7 @@ private fun SubHeading(text: String) {
 @Composable
 private fun Heading(text: String, hint: String? = null) {
     Row(Modifier.fillMaxWidth().padding(top = 18.dp, bottom = 6.dp, end = 48.dp), verticalAlignment = Alignment.CenterVertically) {
-        MuiText(text, size = 24, strong = true, modifier = Modifier.weight(1f, fill = false))
+        NuvioSectionHeading(text, Modifier.weight(1f, fill = false))
         if (hint != null) {
             Spacer(Modifier.weight(1f))
             MuiText(hint, size = 16, color = Mui.Dim)

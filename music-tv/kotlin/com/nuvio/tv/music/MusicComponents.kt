@@ -7,6 +7,7 @@
 package com.nuvio.tv.music
 
 
+import com.nuvio.tv.ui.components.NuvioSectionHeading
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.nuvio.tv.ui.components.NuvioMessage
 import com.nuvio.tv.ui.components.nuvioFieldLook
@@ -674,33 +675,8 @@ internal fun MusicBrowseRow(
 
 
 @Composable
-internal fun MusicSectionHeader(
-    title: String,
-    modifier: Modifier = Modifier,
-    subtitle: String? = null
-) {
-    Column(modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
-        Text(
-            text = title,
-            color = MusicPalette.text,
-            fontFamily = MusicDisplay,
-            fontSize = MusicType.Large,
-            lineHeight = MusicType.TitleLine,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.spokenHeading()
-        )
-        if (!subtitle.isNullOrBlank()) {
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = subtitle,
-                color = MusicPalette.textSecondary,
-                fontSize = MusicType.Tiny,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
-}
+internal fun MusicSectionHeader(title: String, modifier: Modifier = Modifier, subtitle: String? = null) =
+    NuvioSectionHeading(title, modifier.fillMaxWidth().padding(horizontal = 26.dp), subtitle)
 
 @Composable
 internal fun MusicLoading(modifier: Modifier = Modifier) = com.nuvio.tv.ui.components.LoadingIndicator(modifier)

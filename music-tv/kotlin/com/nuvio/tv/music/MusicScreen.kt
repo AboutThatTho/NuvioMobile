@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.LocalNuvioDensity
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.radio.RadioTab
 import com.nuvio.tv.ui.util.tryRequestFocus

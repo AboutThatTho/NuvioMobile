@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover.ask
 
+import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.theme.solidCardColor
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.components.pageBackground
@@ -504,14 +505,8 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
 }
 
 @Composable
-internal fun SectionHeading(text: String, bottom: Dp = NuvioTheme.spacing.md) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleLarge,
-        color = NuvioTheme.colors.TextPrimary,
-        modifier = Modifier.padding(bottom = bottom)
-    )
-}
+internal fun SectionHeading(text: String, bottom: Dp = NuvioTheme.spacing.md) =
+    NuvioSectionHeading(text, Modifier.padding(bottom = bottom))
 
 @Composable
 private fun StarterCard(starter: AskStarter, onClick: () -> Unit, onFocused: () -> Unit, modifier: Modifier) {

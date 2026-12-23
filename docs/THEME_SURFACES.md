@@ -409,7 +409,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 208 in 91 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 206 in 90 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt` ×2
@@ -421,11 +421,9 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `SportsPicker.kt` ×2
   - `SportsRecord.kt` ×2
   - `SportsTables.kt` ×2
-- `livetv/ui/`
-  - `LiveTvComponents.kt`
 - `ui/components/`
   - `AppIconChoiceDialog.kt`
-  - `NuvioParts.kt` ×2
+  - `NuvioParts.kt` ×3
   - `P2pConsentDialog.kt` ×3
   - `ProfileEditorTabs.kt`
   - `RefreshFilterChip.kt`
@@ -518,7 +516,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 - `youtube/`
   - `YouTubePlayerPanel.kt`
 - `music/`
-  - `MusicControls.kt` ×3
+  - `MusicControls.kt`
   - `MusicSearchScreen.kt`
   - `MusicSpotifyCard.kt`
 

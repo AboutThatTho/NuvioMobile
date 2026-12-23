@@ -336,9 +336,7 @@ internal fun FlyoutRow(
             .fillMaxWidth()
             .height(orow(74f))
             .padding(horizontal = 8.dp, vertical = 3.dp)
-            .clip(shape)
-            .background(colors.background)
-            .border(2.dp, colors.border, shape)
+            .liveCellLook(colors, shape)
             .padding(horizontal = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

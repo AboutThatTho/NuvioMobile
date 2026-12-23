@@ -405,9 +405,7 @@ private fun PlaylistHeader(
             .fillMaxWidth()
             .padding(top = 6.dp)
             .height(32.dp)
-            .clip(shape)
-            .background(colors.background)
-            .border(2.dp, colors.border, shape)
+            .liveCellLook(colors, shape)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
             .spokenFold(!collapsed)

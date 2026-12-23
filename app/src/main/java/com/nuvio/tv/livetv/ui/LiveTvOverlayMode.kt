@@ -940,9 +940,7 @@ private fun ChannelsPanel(
                         .fillMaxWidth()
                         .height(orow(62f))
                         .padding(horizontal = 8.dp, vertical = 3.dp)
-                        .clip(shape)
-                        .background(colors.background)
-                        .border(2.dp, colors.border, shape)
+                        .liveCellLook(colors, shape)
                         .padding(horizontal = 8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -1039,9 +1037,7 @@ private fun GroupsPanel(
                             .fillMaxWidth()
                             .padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 2.dp)
                             .height(orow(34f))
-                            .clip(shape)
-                            .background(colors.background)
-                            .border(2.dp, colors.border, shape).overlayTap(Part.GROUP, at)
+                            .liveCellLook(colors, shape).overlayTap(Part.GROUP, at)
                             .padding(horizontal = 12.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -1068,9 +1064,7 @@ private fun GroupsPanel(
                         .fillMaxWidth()
                         .height(orow(44f))
                         .padding(horizontal = 12.dp, vertical = 2.dp)
-                        .clip(shape)
-                        .background(colors.background)
-                        .border(2.dp, colors.border, shape).overlayTap(Part.GROUP, at)
+                        .liveCellLook(colors, shape).overlayTap(Part.GROUP, at)
                         .padding(horizontal = 12.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -1245,9 +1239,7 @@ private fun DatesPanel(days: List<Long>, index: Int, focused: Boolean, today: Lo
                         .fillMaxWidth()
                         .height(orow(64f))
                         .padding(horizontal = 8.dp, vertical = 3.dp)
-                        .clip(shape)
-                        .background(colors.background)
-                        .border(2.dp, colors.border, shape).overlayTap(Part.DATE, i),
+                        .liveCellLook(colors, shape).overlayTap(Part.DATE, i),
                     contentAlignment = Alignment.Center
                 ) {
                     LiveText(
@@ -1327,7 +1319,7 @@ private fun ModernChannelsPanel(
                 val shape = RoundedCornerShape(12.dp)
                 Row(
                     modifier = Modifier.fillMaxWidth().height(orow(64f)).padding(vertical = 2.dp)
-                        .clip(shape).background(colors.background).border(2.dp, colors.border, shape).overlayTap(Part.CHANNEL, i)
+                        .liveCellLook(colors, shape).overlayTap(Part.CHANNEL, i)
                         .padding(horizontal = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {

@@ -1,5 +1,7 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.ui.components.LocalNuvioDensity
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.foundation.BorderStroke
@@ -84,9 +86,6 @@ import com.nuvio.tv.ui.util.spokenHeading
  * Music's buttons, chips, highlights and page parts: Nuvio's own, at Nuvio's size (docs/THEME.md). Every Music page
  * uses these; none draws its own.
  */
-
-/** The screen's own density. Music's pages are laid out a little smaller; Nuvio's buttons and card sizes are not. */
-internal val LocalNuvioDensity = compositionLocalOf<Density?> { null }
 
 /** Draws [content] at Nuvio's size inside Music's smaller pages. */
 @Composable
@@ -252,9 +251,7 @@ internal fun MusicSubTab(label: String, selected: Boolean, onClick: () -> Unit, 
 /** A row or tile that lights up under the remote: Nuvio's highlight and ring, on [rest] otherwise. */
 @Composable
 internal fun Modifier.musicHighlight(focused: Boolean, shape: Shape, rest: Color = Color.Transparent): Modifier =
-    clip(shape)
-        .background(if (focused) skinFocusFill(NuvioTheme.colors.FocusBackground) else rest)
-        .border(if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+    nuvioRowLook(focused, shape, rest)
 
 /** A panel that is part of a page. */
 @Composable

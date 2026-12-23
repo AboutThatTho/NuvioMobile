@@ -7,6 +7,7 @@
  */
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.skinCard
 import kotlin.math.roundToInt
 import com.nuvio.tv.LocalSidebarExpanded
@@ -406,14 +407,8 @@ private fun SubsRow(
 }
 
 @Composable
-private fun SubsHeading(text: String) = Text(
-    nuTubeTitleCase(text),
-    style = MaterialTheme.typography.titleMedium,
-    color = NuvioTheme.colors.TextPrimary,
-    maxLines = 1,
-    overflow = TextOverflow.Ellipsis,
-    modifier = Modifier.padding(start = CARD_PADDING)
-)
+private fun SubsHeading(text: String) =
+    NuvioSectionHeading(nuTubeTitleCase(text), Modifier.padding(start = CARD_PADDING), small = true)
 
 /** One line of the channel list; holding OK opens a channel's menu. */
 @Composable
