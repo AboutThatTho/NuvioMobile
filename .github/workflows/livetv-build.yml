@@ -108,11 +108,16 @@ jobs:
 
       # A fixed key committed to the repo so every build can update the previous install.
       # To use your own private key instead, add a secret named LIVETV_KEYSTORE_BASE64
-      # (store password / key password "livetvfork", alias "livetv").
+      # (alias "livetv"). Either key's password is the secret LIVETV_KEY_PASSWORD.
       - name: Signing
         env:
           LIVETV_KEYSTORE_BASE64: ${{ secrets.LIVETV_KEYSTORE_BASE64 }}
+          LIVETV_KEY_PASSWORD: ${{ secrets.LIVETV_KEY_PASSWORD }}
         run: |
+          if [ -z "$LIVETV_KEY_PASSWORD" ]; then
+            echo "The LIVETV_KEY_PASSWORD secret is missing: add it under Settings -> Secrets and variables -> Actions." >&2
+            exit 1
+          fi
           if [ -n "$LIVETV_KEYSTORE_BASE64" ]; then
             printf '%s' "$LIVETV_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/key.jks"
           else
@@ -121,8 +126,8 @@ jobs:
           {
             echo "NUVIO_RELEASE_STORE_FILE=$RUNNER_TEMP/key.jks"
             echo "NUVIO_RELEASE_KEY_ALIAS=livetv"
-            echo "NUVIO_RELEASE_KEY_PASSWORD=livetvfork"
-            echo "NUVIO_RELEASE_STORE_PASSWORD=livetvfork"
+            echo "NUVIO_RELEASE_KEY_PASSWORD=$LIVETV_KEY_PASSWORD"
+            echo "NUVIO_RELEASE_STORE_PASSWORD=$LIVETV_KEY_PASSWORD"
           } >> "$GITHUB_ENV"
 
       - name: Name the test build
