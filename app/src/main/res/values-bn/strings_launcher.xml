@@ -201,8 +201,6 @@
     <string name="wizard_status_override">"হোম বোতাম ওভাররাইড"</string>
     <string name="wizard_turn_on_override">"হোম বোতাম ওভাররাইড চালু করুন"</string>
     <string name="wizard_welcome_points">"• হোম লঞ্চারের হোম পেজ খোলে\n• প্রোফাইল বদলাতে হোম দুবার চাপুন\n• পিছনে চাপলে কখনও লঞ্চার থেকে বেরোয় না"</string>
-    <string name="layout_pill_shows_profile">"ভাসমান লেবেলে প্রোফাইল দেখায়"</string>
-    <string name="layout_pill_shows_profile_sub">"ভাসমান লেবেলে পেজের নামের বদলে আপনার প্রোফাইলের ছবি ও নাম দেখান, শুধু হোমে (অন্য পেজে লেবেল নেই, তাই এটি কখনও শিরোনাম ঢাকে না)। একাধিক প্রোফাইল থাকতে হবে।"</string>
     <string name="appearance_app_tile_shape_banner">"ব্যানার"</string>
     <string name="appearance_app_tile_shape_rounded_square">"গোল কোণের বর্গ"</string>
     <string name="appearance_app_tile_shape_circle">"বৃত্ত"</string>

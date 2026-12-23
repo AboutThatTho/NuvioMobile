@@ -200,8 +200,6 @@
     <string name="wizard_status_override">"Поемане на бутона „Начало“"</string>
     <string name="wizard_turn_on_override">"Включване на поемането на бутона „Начало“"</string>
     <string name="wizard_welcome_points">"• „Начало“ отваря началната страница на стартера\n• Двойно натискане на „Начало“ сменя профила\n• „Назад“ никога не ви изкарва от стартера"</string>
-    <string name="layout_pill_shows_profile">"Плаващият етикет показва профила"</string>
-    <string name="layout_pill_shows_profile_sub">"Показва снимката и името на профила ви в плаващия етикет вместо името на страницата, само в Начало (другите страници нямат етикет, за да не закрива заглавие). Изисква повече от един профил."</string>
     <string name="appearance_app_tile_shape_banner">"Банер"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Заоблен квадрат"</string>
     <string name="appearance_app_tile_shape_circle">"Кръг"</string>

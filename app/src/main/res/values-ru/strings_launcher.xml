@@ -203,8 +203,6 @@
     <string name="wizard_status_override">"Перехват кнопки «Домой»"</string>
     <string name="wizard_turn_on_override">"Включить перехват кнопки «Домой»"</string>
     <string name="wizard_welcome_points">"• «Домой» открывает главную страницу лаунчера\n• Двойное нажатие «Домой» меняет профиль\n• «Назад» никогда не выбрасывает из лаунчера"</string>
-    <string name="layout_pill_shows_profile">"Профиль в плавающей плашке"</string>
-    <string name="layout_pill_shows_profile_sub">"Показывать в плавающей плашке фото и имя профиля вместо названия страницы, только на главной (на других страницах плашки нет, чтобы не закрывать заголовок). Нужно больше одного профиля."</string>
     <string name="appearance_app_tile_shape_banner">"Баннер"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Скруглённый квадрат"</string>
     <string name="appearance_app_tile_shape_circle">"Круг"</string>

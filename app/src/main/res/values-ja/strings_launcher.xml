@@ -201,8 +201,6 @@
     <string name="wizard_status_override">"Homeボタンの引き継ぎ"</string>
     <string name="wizard_turn_on_override">"Homeボタンの引き継ぎをオンにする"</string>
     <string name="wizard_welcome_points">"• Homeでランチャーのホームページを開く\n• Homeを2回押すとプロフィールを切り替え\n• 戻るでランチャーの外に出ることはない"</string>
-    <string name="layout_pill_shows_profile">"フローティング表示にプロフィールを表示"</string>
-    <string name="layout_pill_shows_profile_sub">"フローティング表示に、ページ名の代わりにプロフィールの画像と名前を表示します。ホームのみです(他のページには表示がなく、タイトルを隠しません)。プロフィールが2つ以上必要です。"</string>
     <string name="appearance_app_tile_shape_banner">"バナー"</string>
     <string name="appearance_app_tile_shape_rounded_square">"角丸の四角"</string>
     <string name="appearance_app_tile_shape_circle">"円"</string>

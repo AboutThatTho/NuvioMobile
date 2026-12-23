@@ -205,8 +205,6 @@
     <string name="wizard_status_override">"Przejęcie przycisku Home"</string>
     <string name="wizard_turn_on_override">"Włącz przejęcie przycisku Home"</string>
     <string name="wizard_welcome_points">"• Home otwiera stronę główną launchera\n• Dwa naciśnięcia Home przełączają profil\n• Wstecz nigdy nie wyrzuca z launchera"</string>
-    <string name="layout_pill_shows_profile">"Pływająca pigułka pokazuje profil"</string>
-    <string name="layout_pill_shows_profile_sub">"Pokazuje zdjęcie i nazwę profilu w pływającej pigułce zamiast nazwy strony, tylko na ekranie głównym (na innych stronach pigułki nie ma, więc nie zasłania tytułów). Wymaga więcej niż jednego profilu."</string>
     <string name="appearance_app_tile_shape_banner">"Baner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Zaokrąglony kwadrat"</string>
     <string name="appearance_app_tile_shape_circle">"Koło"</string>

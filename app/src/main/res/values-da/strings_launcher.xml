@@ -199,8 +199,6 @@
     <string name="wizard_status_override">"Overtagelse af Hjem-knappen"</string>
     <string name="wizard_turn_on_override">"Slå overtagelse af Hjem-knappen til"</string>
     <string name="wizard_welcome_points">"• Hjem åbner launcherens startside\n• Tryk to gange på Hjem for at skifte profil\n• Tilbage sender dig aldrig ud af launcheren"</string>
-    <string name="layout_pill_shows_profile">"Svævende etiket viser profil"</string>
-    <string name="layout_pill_shows_profile_sub">"Vis dit profilbillede og navn i den svævende etiket i stedet for sidens navn, kun på Hjem (andre sider har ingen etiket, så den dækker aldrig en titel). Kræver mere end én profil."</string>
     <string name="appearance_app_tile_shape_banner">"Banner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Afrundet firkant"</string>
     <string name="appearance_app_tile_shape_circle">"Cirkel"</string>

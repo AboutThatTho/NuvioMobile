@@ -206,8 +206,6 @@
     <string name="wizard_status_override">"Overname van de Home-knop"</string>
     <string name="wizard_turn_on_override">"Overname van de Home-knop aanzetten"</string>
     <string name="wizard_welcome_points">"• Home opent de startpagina van de launcher\n• Twee keer Home wisselt van profiel\n• Terug haalt je nooit uit de launcher"</string>
-    <string name="layout_pill_shows_profile">"Zwevende pil toont profiel"</string>
-    <string name="layout_pill_shows_profile_sub">"Toont je profielfoto en naam in de zwevende pil in plaats van de paginanaam, alleen op Home (andere pagina\'s tonen geen pil, zodat die nooit een titel bedekt). Hiervoor heb je meer dan één profiel nodig."</string>
     <string name="appearance_app_tile_shape_banner">"Banner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Afgerond vierkant"</string>
     <string name="appearance_app_tile_shape_circle">"Cirkel"</string>

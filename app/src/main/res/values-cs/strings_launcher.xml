@@ -203,8 +203,6 @@
     <string name="wizard_status_override">"Převzetí tlačítka Domů"</string>
     <string name="wizard_turn_on_override">"Zapnout převzetí tlačítka Domů"</string>
     <string name="wizard_welcome_points">"• Domů otevře domovskou stránku launcheru\n• Dvojstiskem Domů přepnete profil\n• Zpět vás nikdy nevyhodí z launcheru"</string>
-    <string name="layout_pill_shows_profile">"Plovoucí štítek ukazuje profil"</string>
-    <string name="layout_pill_shows_profile_sub">"Ukáže obrázek a jméno vašeho profilu v plovoucím štítku místo názvu stránky, jen na domovské stránce (jiné stránky štítek nemají, takže nikdy nezakryje název). Vyžaduje více než jeden profil."</string>
     <string name="appearance_app_tile_shape_banner">"Banner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Zaoblený čtverec"</string>
     <string name="appearance_app_tile_shape_circle">"Kruh"</string>

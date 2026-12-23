@@ -1450,9 +1450,6 @@ open class MainActivity : ComponentActivity() {
                                     com.nuvio.tv.ui.screens.home.HomeProfile(it.name, it.avatarColorHex, activeProfileAvatarImageUrl, handleSwitchProfile)
                                 }
                             ) {
-                                val floatingPillShowsProfile by remember(activeProfileId) {
-                                    layoutPreferenceDataStore.floatingPillShowsProfile
-                                }.collectAsState(initial = false)
                                 if (com.nuvio.tv.mobile.rememberUprightLayout()) { // Phone: the pages go in a bottom bar (mobile/MobileScaffold.kt)
                                     com.nuvio.tv.mobile.MobileScaffold(
                                         navController = navController,
@@ -1467,7 +1464,6 @@ open class MainActivity : ComponentActivity() {
                                     )
                                 } else if (modernSidebarEnabled) {
                                     ModernSidebarScaffold(
-                                        floatingPillShowsProfile = floatingPillShowsProfile,
                                         longPressBackHeld = longPressBackHeld,
                                         navController = navController,
                                         startDestination = startDestination,
@@ -1478,7 +1474,7 @@ open class MainActivity : ComponentActivity() {
                                         selectedDrawerItem = selectedDrawerItem,
                                         sidebarCollapsed = sidebarCollapsed,
                                         modernSidebarBlurEnabled = modernSidebarBlurEnabled,
-                                        hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill && !(floatingPillShowsProfile && profiles.size > 1), // The profile pill is on Home only: other pages show their title.
+                                        hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,
                                         activeProfileName = activeProfile?.name ?: "",
                                         activeProfileColorHex = activeProfile?.avatarColorHex ?: "#1E88E5",
                                         activeProfileAvatarImageUrl = activeProfileAvatarImageUrl,

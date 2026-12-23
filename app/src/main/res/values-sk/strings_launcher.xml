@@ -202,8 +202,6 @@
     <string name="wizard_status_override">"Prevzatie tlačidla Home"</string>
     <string name="wizard_turn_on_override">"Zapnúť prevzatie tlačidla Home"</string>
     <string name="wizard_welcome_points">"• Home otvorí domovskú stránku spúšťača\n• Dvojitým stlačením Home prepnete profil\n• Späť vás nikdy nevyhodí zo spúšťača"</string>
-    <string name="layout_pill_shows_profile">"Plávajúci štítok ukazuje profil"</string>
-    <string name="layout_pill_shows_profile_sub">"Ukáže obrázok a meno profilu v plávajúcom štítku namiesto názvu stránky, len na Domov (ostatné stránky štítok nemajú, takže nikdy nezakryje nadpis). Treba viac ako jeden profil."</string>
     <string name="appearance_app_tile_shape_banner">"Široká dlaždica"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Zaoblený štvorec"</string>
     <string name="appearance_app_tile_shape_circle">"Kruh"</string>

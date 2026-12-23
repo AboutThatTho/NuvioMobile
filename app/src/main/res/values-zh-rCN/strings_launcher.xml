@@ -202,8 +202,6 @@
     <string name="wizard_status_override">"主页键接管"</string>
     <string name="wizard_turn_on_override">"打开主页键接管"</string>
     <string name="wizard_welcome_points">"• 主页键打开启动器的首页\n• 双击主页键切换个人资料\n• 返回键不会让你退出启动器"</string>
-    <string name="layout_pill_shows_profile">"悬浮胶囊显示个人资料"</string>
-    <string name="layout_pill_shows_profile_sub">"在悬浮胶囊中显示你的个人资料图片和名称，而不是页面名称，仅限首页（其他页面不显示胶囊，因此不会遮挡标题）。需要多个个人资料。"</string>
     <string name="appearance_app_tile_shape_banner">"横幅"</string>
     <string name="appearance_app_tile_shape_rounded_square">"圆角方形"</string>
     <string name="appearance_app_tile_shape_circle">"圆形"</string>

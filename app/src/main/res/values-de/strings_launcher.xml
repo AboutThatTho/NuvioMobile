@@ -198,8 +198,6 @@
     <string name="wizard_status_override">"Übernahme der Home-Taste"</string>
     <string name="wizard_turn_on_override">"Übernahme der Home-Taste einschalten"</string>
     <string name="wizard_welcome_points">"• Home öffnet die Startseite des Launchers\n• Zweimal Home wechselt das Profil\n• Zurück wirft dich nie aus dem Launcher"</string>
-    <string name="layout_pill_shows_profile">"Schwebende Pille zeigt das Profil"</string>
-    <string name="layout_pill_shows_profile_sub">"Zeigt Bild und Namen deines Profils in der schwebenden Pille statt des Seitennamens, nur auf der Startseite (andere Seiten zeigen keine Pille, damit sie nie einen Titel verdeckt). Dafür braucht es mehr als ein Profil."</string>
     <string name="appearance_app_tile_shape_banner">"Banner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Abgerundetes Quadrat"</string>
     <string name="appearance_app_tile_shape_circle">"Kreis"</string>

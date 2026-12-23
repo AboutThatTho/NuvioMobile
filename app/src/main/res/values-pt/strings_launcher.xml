@@ -192,8 +192,6 @@
     <string name="wizard_status_override">"Substituição do botão Home"</string>
     <string name="wizard_turn_on_override">"Ativar substituição do botão Home"</string>
     <string name="wizard_welcome_points">"• Home abre a página inicial do launcher\n• Dois toques em Home trocam o perfil\n• Voltar nunca tira você do launcher"</string>
-    <string name="layout_pill_shows_profile">"Pílula flutuante mostra o perfil"</string>
-    <string name="layout_pill_shows_profile_sub">"Mostra sua foto e nome de perfil na pílula flutuante em vez do nome da página, só no Início (outras páginas não têm pílula, para nunca cobrir um título). Precisa de mais de um perfil."</string>
     <string name="appearance_app_tile_shape_banner">"Banner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Quadrado arredondado"</string>
     <string name="appearance_app_tile_shape_circle">"Círculo"</string>

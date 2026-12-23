@@ -202,8 +202,6 @@
     <string name="wizard_status_override">"முகப்பு பொத்தான் மேலாணை"</string>
     <string name="wizard_turn_on_override">"முகப்பு பொத்தான் மேலாணையை இயக்கு"</string>
     <string name="wizard_welcome_points">"• முகப்பு லாஞ்சரின் முகப்புப் பக்கத்தைத் திறக்கும்\n• சுயவிவரத்தை மாற்ற முகப்பை இருமுறை அழுத்தவும்\n• பின்செல் உங்களை லாஞ்சரிலிருந்து ஒருபோதும் வெளியேற்றாது"</string>
-    <string name="layout_pill_shows_profile">"மிதக்கும் குறியில் சுயவிவரம்"</string>
-    <string name="layout_pill_shows_profile_sub">"மிதக்கும் குறியில் பக்கத்தின் பெயருக்குப் பதில் உங்கள் சுயவிவரப் படமும் பெயரும் காட்டப்படும், முகப்பில் மட்டும் (மற்ற பக்கங்களில் குறி இல்லை, எனவே தலைப்பை மறைக்காது). ஒன்றுக்கு மேற்பட்ட சுயவிவரங்கள் தேவை."</string>
     <string name="appearance_app_tile_shape_banner">"பேனர்"</string>
     <string name="appearance_app_tile_shape_rounded_square">"வளைந்த சதுரம்"</string>
     <string name="appearance_app_tile_shape_circle">"வட்டம்"</string>

@@ -202,8 +202,6 @@
     <string name="wizard_status_override">"主畫面鍵接管"</string>
     <string name="wizard_turn_on_override">"開啟主畫面鍵接管"</string>
     <string name="wizard_welcome_points">"• 主畫面鍵開啟啟動器的首頁\n• 按兩下主畫面鍵切換個人檔案\n• 返回鍵不會讓你離開啟動器"</string>
-    <string name="layout_pill_shows_profile">"浮動膠囊顯示個人檔案"</string>
-    <string name="layout_pill_shows_profile_sub">"在浮動膠囊中顯示你的個人檔案圖片和名稱，而不是頁面名稱，僅限首頁（其他頁面不顯示膠囊，因此不會遮住標題）。需要多個個人檔案。"</string>
     <string name="appearance_app_tile_shape_banner">"橫幅"</string>
     <string name="appearance_app_tile_shape_rounded_square">"圓角方形"</string>
     <string name="appearance_app_tile_shape_circle">"圓形"</string>

@@ -204,8 +204,6 @@
     <string name="wizard_status_override">"Control del botón Inicio"</string>
     <string name="wizard_turn_on_override">"Activar el control del botón Inicio"</string>
     <string name="wizard_welcome_points">"• Inicio abre la página de inicio del launcher\n• Pulsa Inicio dos veces para cambiar de perfil\n• Atrás nunca te saca del launcher"</string>
-    <string name="layout_pill_shows_profile">"La píldora flotante muestra el perfil"</string>
-    <string name="layout_pill_shows_profile_sub">"Muestra la imagen y el nombre de tu perfil en la píldora flotante en lugar del nombre de la página, solo en Inicio (las demás páginas no muestran la píldora, así nunca tapa un título). Necesita más de un perfil."</string>
     <string name="appearance_app_tile_shape_banner">"Banner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Cuadrado redondeado"</string>
     <string name="appearance_app_tile_shape_circle">"Círculo"</string>

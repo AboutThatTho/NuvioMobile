@@ -201,8 +201,6 @@
     <string name="wizard_status_override">"Preluarea butonului Home"</string>
     <string name="wizard_turn_on_override">"Activează preluarea butonului Home"</string>
     <string name="wizard_welcome_points">"• Home deschide pagina principală a lansatorului\n• Apasă de două ori Home ca să schimbi profilul\n• Înapoi nu te scoate niciodată din lansator"</string>
-    <string name="layout_pill_shows_profile">"Eticheta plutitoare arată profilul"</string>
-    <string name="layout_pill_shows_profile_sub">"Arată imaginea și numele profilului în eticheta plutitoare în locul numelui paginii, doar în Acasă (celelalte pagini nu au etichetă, ca să nu acopere vreun titlu). Necesită mai mult de un profil."</string>
     <string name="appearance_app_tile_shape_banner">"Imagine lată"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Pătrat rotunjit"</string>
     <string name="appearance_app_tile_shape_circle">"Cerc"</string>

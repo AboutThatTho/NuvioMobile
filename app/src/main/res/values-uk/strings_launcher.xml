@@ -202,8 +202,6 @@
     <string name="wizard_status_override">"Перехоплення кнопки «Додому»"</string>
     <string name="wizard_turn_on_override">"Увімкнути перехоплення кнопки «Додому»"</string>
     <string name="wizard_welcome_points">"• «Додому» відкриває головну сторінку лаунчера\n• Подвійне натискання «Додому» змінює профіль\n• «Назад» ніколи не виводить із лаунчера"</string>
-    <string name="layout_pill_shows_profile">"Плаваюча плашка показує профіль"</string>
-    <string name="layout_pill_shows_profile_sub">"Показувати зображення та ім\'я профілю на плаваючій плашці замість назви сторінки, лише на Головній (на інших сторінках плашки немає, тож вона не закриває назву). Потрібно більше одного профілю."</string>
     <string name="appearance_app_tile_shape_banner">"Банер"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Округлений квадрат"</string>
     <string name="appearance_app_tile_shape_circle">"Коло"</string>

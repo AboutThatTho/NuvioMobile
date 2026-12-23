@@ -199,8 +199,6 @@
     <string name="wizard_status_override">"Pradžios mygtuko perėmimas"</string>
     <string name="wizard_turn_on_override">"Įjungti pradžios mygtuko perėmimą"</string>
     <string name="wizard_welcome_points">"• Pradžios mygtukas atidaro paleidiklio pradžios puslapį\n• Dukart paspauskite pradžios mygtuką, kad pakeistumėte profilį\n• Atgal niekada neišmeta iš paleidiklio"</string>
-    <string name="layout_pill_shows_profile">"Plaukiojanti žyma rodo profilį"</string>
-    <string name="layout_pill_shows_profile_sub">"Plaukiojančioje žymoje vietoj puslapio pavadinimo rodyti profilio paveikslėlį ir vardą, tik Pagrindiniame (kituose puslapiuose žymos nėra, todėl ji niekada neuždengia pavadinimo). Reikia daugiau nei vieno profilio."</string>
     <string name="appearance_app_tile_shape_banner">"Juosta"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Suapvalintas kvadratas"</string>
     <string name="appearance_app_tile_shape_circle">"Apskritimas"</string>

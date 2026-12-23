@@ -72,7 +72,6 @@ import androidx.compose.ui.unit.sp
 import androidx.navigation.NavHostController
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.navigation.Screen
-import com.nuvio.tv.ui.components.LauncherPillProfileAvatar
 import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioRadii
@@ -121,9 +120,7 @@ internal fun ModernSidebarScaffold(
     onExitApp: () -> Unit,
     launcherMode: () -> Boolean = { false },
     onToggleLiveTvGroup: () -> Unit = {},
-    onSidebarExpandedChange: (Boolean) -> Unit = {},
-    /** The floating pill shows the profile (picture and name) instead of the page (Settings → Layout). */
-    floatingPillShowsProfile: Boolean = false
+    onSidebarExpandedChange: (Boolean) -> Unit = {}
 ) {
     // Full screen now happens inside the Live TV screen (one video view that just
     // grows), which is one of the menu's pages, so the menu has to step aside for it.
@@ -599,24 +596,15 @@ internal fun ModernSidebarScaffold(
                 }
             }
 
-            // Profile mode needs more than one profile; otherwise the page pill stays.
-            // Home has the picture on its settings button already.
-            val pillShowsProfile = floatingPillShowsProfile && showProfileSelector && activeProfileName.isNotEmpty() &&
-                currentRoute != Screen.Home.route
             if (
                 !sidebarCollapsed &&
                 sidebarShowCollapsedPill &&
-                selectedDrawerRoute != Screen.Search.route &&
-                // On other pages the profile picture sat on top of the page's title.
-                !pillShowsProfile
+                selectedDrawerRoute != Screen.Search.route
             ) {
                 // On a sideways phone the picture touched the title: closer to the edge there
                 val pillStart = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
                 CollapsedSidebarPill(
-                    profileName = if (pillShowsProfile) activeProfileName else null,
-                    profileColorHex = activeProfileColorHex,
-                    profileAvatarImageUrl = activeProfileAvatarImageUrl,
-                    label = if (pillShowsProfile) activeProfileName else selectedDrawerItem.pillLabel ?: selectedDrawerItem.label,
+                    label = selectedDrawerItem.pillLabel ?: selectedDrawerItem.label,
                     iconRes = selectedDrawerItem.iconRes,
                     // The Guide page shows as "Live TV" in the pill.
                     icon = if (selectedDrawerItem.route == Screen.LiveTv.route) Icons.Default.LiveTv else selectedDrawerItem.icon,
@@ -661,10 +649,6 @@ private fun CollapsedSidebarPill(
     blurEnabled: Boolean,
     hazeState: HazeState? = null,
     modifier: Modifier = Modifier,
-    /** Set: the pill shows this profile (its picture, or colour and initial) in place of the page's icon. */
-    profileName: String? = null,
-    profileColorHex: String = "#1E88E5",
-    profileAvatarImageUrl: String? = null,
     onExpand: () -> Unit
 ) {
     val pillShape = RoundedCornerShape(NuvioRadii.tokens.full)
@@ -746,7 +730,6 @@ private fun CollapsedSidebarPill(
                         .size(NuvioTheme.sizes.sidebar.leadingVisual),
                     contentAlignment = Alignment.Center
                 ) {
-                    if (profileName != null) LauncherPillProfileAvatar(profileName, profileColorHex, profileAvatarImageUrl) else
                     DrawerItemIcon(
                         iconRes = iconRes,
                         icon = icon,

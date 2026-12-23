@@ -207,8 +207,6 @@
     <string name="wizard_status_override">"تجاوز زر Home"</string>
     <string name="wizard_turn_on_override">"تشغيل تجاوز زر Home"</string>
     <string name="wizard_welcome_points">"• يفتح Home الصفحة الرئيسية للانشر\n• ضغطتان على Home لتبديل الملف الشخصي\n• زر الرجوع لا يخرجك من اللانشر أبدًا"</string>
-    <string name="layout_pill_shows_profile">"الشريط العائم يعرض الملف الشخصي"</string>
-    <string name="layout_pill_shows_profile_sub">"يعرض صورة ملفك الشخصي واسمه في الشريط العائم بدلًا من اسم الصفحة، في الرئيسية فقط (لا يظهر الشريط في الصفحات الأخرى كي لا يغطي أي عنوان). يتطلب أكثر من ملف شخصي."</string>
     <string name="appearance_app_tile_shape_banner">"بانر"</string>
     <string name="appearance_app_tile_shape_rounded_square">"مربع بزوايا دائرية"</string>
     <string name="appearance_app_tile_shape_circle">"دائرة"</string>

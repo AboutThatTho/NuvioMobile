@@ -205,8 +205,6 @@
     <string name="wizard_status_override">"עקיפת לחצן Home"</string>
     <string name="wizard_turn_on_override">"הפעלת עקיפת לחצן Home"</string>
     <string name="wizard_welcome_points">"• Home פותח את העמוד הראשי של מסך הפתיחה\n• לחיצה כפולה על Home מחליפה פרופיל\n• חזרה אף פעם לא מוציא אתכם ממסך הפתיחה"</string>
-    <string name="layout_pill_shows_profile">"הבועה הצפה מציגה את הפרופיל"</string>
-    <string name="layout_pill_shows_profile_sub">"הצגת התמונה והשם של הפרופיל בבועה הצפה במקום שם העמוד, רק במסך הבית (בעמודים אחרים אין בועה, כך שהיא לא מסתירה כותרת). צריך יותר מפרופיל אחד."</string>
     <string name="appearance_app_tile_shape_banner">"באנר"</string>
     <string name="appearance_app_tile_shape_rounded_square">"ריבוע מעוגל"</string>
     <string name="appearance_app_tile_shape_circle">"עיגול"</string>

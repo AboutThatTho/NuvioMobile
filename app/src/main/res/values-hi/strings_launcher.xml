@@ -197,8 +197,6 @@
     <string name="wizard_status_override">"होम बटन ओवरराइड"</string>
     <string name="wizard_turn_on_override">"होम बटन ओवरराइड चालू करें"</string>
     <string name="wizard_welcome_points">"• होम लॉन्चर का होम पेज खोलता है\n• प्रोफ़ाइल बदलने के लिए होम दो बार दबाएँ\n• वापस दबाने से आप कभी लॉन्चर से बाहर नहीं जाते"</string>
-    <string name="layout_pill_shows_profile">"फ़्लोटिंग पिल में प्रोफ़ाइल दिखे"</string>
-    <string name="layout_pill_shows_profile_sub">"फ़्लोटिंग पिल में पेज के नाम की जगह आपकी प्रोफ़ाइल की तस्वीर और नाम दिखाएँ, सिर्फ़ होम पर (बाकी पेजों पर पिल नहीं दिखती, इसलिए वह टाइटल को नहीं ढकती)। इसके लिए एक से ज़्यादा प्रोफ़ाइल चाहिए।"</string>
     <string name="appearance_app_tile_shape_banner">"बैनर"</string>
     <string name="appearance_app_tile_shape_rounded_square">"गोल कोनों वाला वर्ग"</string>
     <string name="appearance_app_tile_shape_circle">"गोला"</string>

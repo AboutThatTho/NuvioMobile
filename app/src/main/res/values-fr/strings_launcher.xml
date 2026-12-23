@@ -204,8 +204,6 @@
     <string name="wizard_status_override">"Remplacement du bouton Accueil"</string>
     <string name="wizard_turn_on_override">"Activer le remplacement du bouton Accueil"</string>
     <string name="wizard_welcome_points">"• Accueil ouvre la page d\'accueil du launcher\n• Deux appuis sur Accueil changent de profil\n• Retour ne vous fait jamais quitter le launcher"</string>
-    <string name="layout_pill_shows_profile">"La pastille flottante affiche le profil"</string>
-    <string name="layout_pill_shows_profile_sub">"Affiche l\'image et le nom de votre profil dans la pastille flottante au lieu du nom de la page, sur l\'accueil uniquement (les autres pages n\'ont pas de pastille, elle ne cache donc jamais un titre). Il faut plus d\'un profil."</string>
     <string name="appearance_app_tile_shape_banner">"Bannière"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Carré arrondi"</string>
     <string name="appearance_app_tile_shape_circle">"Cercle"</string>

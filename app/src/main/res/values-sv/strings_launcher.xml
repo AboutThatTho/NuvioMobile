@@ -199,8 +199,6 @@
     <string name="wizard_status_override">"Övertagande av Home-knappen"</string>
     <string name="wizard_turn_on_override">"Slå på övertagande av Home-knappen"</string>
     <string name="wizard_welcome_points">"• Home öppnar startappens startsida\n• Dubbeltryck på Home för att byta profil\n• Bakåt kastar dig aldrig ut ur startappen"</string>
-    <string name="layout_pill_shows_profile">"Flytande etikett visar profil"</string>
-    <string name="layout_pill_shows_profile_sub">"Visa din profilbild och ditt namn i den flytande etiketten i stället för sidans namn, bara på Hem (andra sidor har ingen etikett, så den täcker aldrig en titel). Kräver mer än en profil."</string>
     <string name="appearance_app_tile_shape_banner">"Bred bild"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Rundad fyrkant"</string>
     <string name="appearance_app_tile_shape_circle">"Cirkel"</string>

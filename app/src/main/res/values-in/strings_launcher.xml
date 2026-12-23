@@ -200,8 +200,6 @@
     <string name="wizard_status_override">"Pengambilalihan tombol Beranda"</string>
     <string name="wizard_turn_on_override">"Nyalakan Pengambilalihan Tombol Beranda"</string>
     <string name="wizard_welcome_points">"• Beranda membuka halaman utama launcher\n• Tekan Beranda dua kali untuk mengganti profil\n• Kembali tidak pernah mengeluarkan Anda dari launcher"</string>
-    <string name="layout_pill_shows_profile">"Pil Mengambang Menampilkan Profil"</string>
-    <string name="layout_pill_shows_profile_sub">"Tampilkan gambar dan nama profil Anda di pil mengambang, bukan nama halaman, hanya di Beranda (halaman lain tidak menampilkan pil, jadi tidak pernah menutupi judul). Perlu lebih dari satu profil."</string>
     <string name="appearance_app_tile_shape_banner">"Banner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Persegi membulat"</string>
     <string name="appearance_app_tile_shape_circle">"Lingkaran"</string>

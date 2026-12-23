@@ -203,8 +203,6 @@
     <string name="wizard_status_override">"Controllo del tasto Home"</string>
     <string name="wizard_turn_on_override">"Attiva il controllo del tasto Home"</string>
     <string name="wizard_welcome_points">"• Home apre la pagina iniziale del launcher\n• Premi due volte Home per cambiare profilo\n• Indietro non ti fa mai uscire dal launcher"</string>
-    <string name="layout_pill_shows_profile">"La pillola fluttuante mostra il profilo"</string>
-    <string name="layout_pill_shows_profile_sub">"Mostra immagine e nome del profilo nella pillola fluttuante al posto del nome della pagina, solo nella Home (le altre pagine non mostrano la pillola, così non copre mai un titolo). Serve più di un profilo."</string>
     <string name="appearance_app_tile_shape_banner">"Banner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Quadrato arrotondato"</string>
     <string name="appearance_app_tile_shape_circle">"Cerchio"</string>

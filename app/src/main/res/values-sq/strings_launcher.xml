@@ -200,8 +200,6 @@
     <string name="wizard_status_override">"Marrja e butonit Home"</string>
     <string name="wizard_turn_on_override">"Aktivizo marrjen e butonit Home"</string>
     <string name="wizard_welcome_points">"• Home hap faqen kryesore të launcher-it\n• Shtyp Home dy herë për të ndërruar profilin\n• Kthehu nuk të nxjerr kurrë nga launcher-i"</string>
-    <string name="layout_pill_shows_profile">"Etiketa pezull tregon profilin"</string>
-    <string name="layout_pill_shows_profile_sub">"Shfaq foton dhe emrin e profilit te etiketa pezull në vend të emrit të faqes, vetëm te Faqja kryesore (faqet e tjera nuk e kanë, prandaj nuk mbulon kurrë një titull). Kërkon më shumë se një profil."</string>
     <string name="appearance_app_tile_shape_banner">"Baner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Katror i rrumbullakosur"</string>
     <string name="appearance_app_tile_shape_circle">"Rreth"</string>

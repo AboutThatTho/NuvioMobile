@@ -206,8 +206,6 @@
     <string name="wizard_status_override">"Home tuşunu devralma"</string>
     <string name="wizard_turn_on_override">"Home Tuşunu Devralmayı Aç"</string>
     <string name="wizard_welcome_points">"• Home, launcher\'ın ana sayfasını açar\n• Home\'a iki kez basmak profili değiştirir\n• Geri seni asla launcher\'dan çıkarmaz"</string>
-    <string name="layout_pill_shows_profile">"Yüzen Hap Profili Gösterir"</string>
-    <string name="layout_pill_shows_profile_sub">"Yüzen hapta sayfa adı yerine profil resmini ve adını gösterir, yalnızca Ana sayfada (diğer sayfalarda hap yoktur, böylece başlığı kapatmaz). Birden fazla profil gerekir."</string>
     <string name="appearance_app_tile_shape_banner">"Afiş"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Yuvarlatılmış kare"</string>
     <string name="appearance_app_tile_shape_circle">"Daire"</string>

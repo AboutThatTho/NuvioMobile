@@ -201,8 +201,6 @@
     <string name="wizard_status_override">"Prevzem gumba Domov"</string>
     <string name="wizard_turn_on_override">"Vklopi prevzem gumba Domov"</string>
     <string name="wizard_welcome_points">"• Domov odpre začetno stran zaganjalnika\n• Dvojni pritisk na Domov zamenja profil\n• Nazaj vas nikoli ne vrže iz zaganjalnika"</string>
-    <string name="layout_pill_shows_profile">"Plavajoča oznaka prikazuje profil"</string>
-    <string name="layout_pill_shows_profile_sub">"V plavajoči oznaki pokaže sliko in ime profila namesto imena strani, samo na strani Domov (druge strani je nimajo, zato nikoli ne prekrije naslova). Potreben je več kot en profil."</string>
     <string name="appearance_app_tile_shape_banner">"Pasica"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Zaobljen kvadrat"</string>
     <string name="appearance_app_tile_shape_circle">"Krog"</string>

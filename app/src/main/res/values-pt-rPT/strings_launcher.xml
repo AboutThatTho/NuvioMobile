@@ -200,8 +200,6 @@
     <string name="wizard_status_override">"Substituição do botão Início"</string>
     <string name="wizard_turn_on_override">"Ligar substituição do botão Início"</string>
     <string name="wizard_welcome_points">"• Início abre a página inicial do launcher\n• Dois toques em Início mudam de perfil\n• Voltar nunca o tira do launcher"</string>
-    <string name="layout_pill_shows_profile">"Pílula flutuante mostra o perfil"</string>
-    <string name="layout_pill_shows_profile_sub">"Mostra a imagem e o nome do seu perfil na pílula flutuante em vez do nome da página, só no Início (as outras páginas não têm pílula, por isso nunca tapa um título). Precisa de mais do que um perfil."</string>
     <string name="appearance_app_tile_shape_banner">"Banner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Quadrado arredondado"</string>
     <string name="appearance_app_tile_shape_circle">"Círculo"</string>

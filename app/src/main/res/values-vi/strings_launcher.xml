@@ -203,8 +203,6 @@
     <string name="wizard_status_override">"Ghi đè nút Home"</string>
     <string name="wizard_turn_on_override">"Bật ghi đè nút Home"</string>
     <string name="wizard_welcome_points">"• Home mở trang chủ của trình khởi chạy\n• Nhấn Home hai lần để chuyển hồ sơ\n• Quay lại không bao giờ thoát khỏi trình khởi chạy"</string>
-    <string name="layout_pill_shows_profile">"Thanh nổi hiện hồ sơ"</string>
-    <string name="layout_pill_shows_profile_sub">"Hiện ảnh và tên hồ sơ trên thanh nổi thay cho tên trang, chỉ ở Trang chủ (các trang khác không có thanh nổi nên không che tiêu đề). Cần có nhiều hơn một hồ sơ."</string>
     <string name="appearance_app_tile_shape_banner">"Hình ngang"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Vuông bo góc"</string>
     <string name="appearance_app_tile_shape_circle">"Tròn"</string>

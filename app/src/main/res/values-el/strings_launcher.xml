@@ -202,8 +202,6 @@
     <string name="wizard_status_override">"Παράκαμψη κουμπιού Home"</string>
     <string name="wizard_turn_on_override">"Ενεργοποίηση παράκαμψης κουμπιού Home"</string>
     <string name="wizard_welcome_points">"• Το Home ανοίγει την αρχική σελίδα του εκκινητή\n• Διπλό πάτημα του Home για αλλαγή προφίλ\n• Το Πίσω δεν σας βγάζει ποτέ από τον εκκινητή"</string>
-    <string name="layout_pill_shows_profile">"Το αιωρούμενο πλαίσιο δείχνει το προφίλ"</string>
-    <string name="layout_pill_shows_profile_sub">"Δείχνει την εικόνα και το όνομα του προφίλ σας στο αιωρούμενο πλαίσιο αντί για το όνομα της σελίδας, μόνο στην Αρχική (οι άλλες σελίδες δεν έχουν πλαίσιο, ώστε να μην καλύπτει τίτλους). Χρειάζεται πάνω από ένα προφίλ."</string>
     <string name="appearance_app_tile_shape_banner">"Πλατύ banner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Στρογγυλεμένο τετράγωνο"</string>
     <string name="appearance_app_tile_shape_circle">"Κύκλος"</string>

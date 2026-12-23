@@ -199,8 +199,6 @@
     <string name="wizard_status_override">"Preuzimanje tipke Početna"</string>
     <string name="wizard_turn_on_override">"Uključi preuzimanje tipke Početna"</string>
     <string name="wizard_welcome_points">"• Početna otvara početnu stranicu launchera\n• Dvaput pritisni Početna za promjenu profila\n• Nazad te nikad ne izbacuje iz launchera"</string>
-    <string name="layout_pill_shows_profile">"Plutajuća oznaka prikazuje profil"</string>
-    <string name="layout_pill_shows_profile_sub">"Prikaži sliku i ime profila u plutajućoj oznaci umjesto naziva stranice, samo na Početnoj (druge stranice je nemaju, pa nikad ne prekriva naslov). Potrebno je više od jednog profila."</string>
     <string name="appearance_app_tile_shape_banner">"Baner"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Zaobljeni kvadrat"</string>
     <string name="appearance_app_tile_shape_circle">"Krug"</string>

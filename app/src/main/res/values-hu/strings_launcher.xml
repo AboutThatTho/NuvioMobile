@@ -202,8 +202,6 @@
     <string name="wizard_status_override">"Home gomb felülbírálása"</string>
     <string name="wizard_turn_on_override">"Home gomb felülbírálásának bekapcsolása"</string>
     <string name="wizard_welcome_points">"• A Home az indító kezdőlapját nyitja meg\n• Dupla Home: profilváltás\n• A Vissza sosem léptet ki az indítóból"</string>
-    <string name="layout_pill_shows_profile">"Profil a lebegő sávban"</string>
-    <string name="layout_pill_shows_profile_sub">"A lebegő sávban az oldal neve helyett a profilképed és a neved látszik, csak a Kezdőlapon (máshol nincs sáv, így sosem takar ki címet). Egynél több profil kell hozzá."</string>
     <string name="appearance_app_tile_shape_banner">"Széles csempe"</string>
     <string name="appearance_app_tile_shape_rounded_square">"Lekerekített négyzet"</string>
     <string name="appearance_app_tile_shape_circle">"Kör"</string>
