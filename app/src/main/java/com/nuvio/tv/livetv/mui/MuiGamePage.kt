@@ -89,7 +89,6 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -698,7 +697,7 @@ private fun GameHeader(
                 // Smaller when it has to be: the whole score always shows.
                 if (ev.hasScore && !hideScores) com.nuvio.tv.ui.components.AutoResizeText(
                     "${sides[0].score} – ${sides[1].score}", Mui.Text,
-                    style = androidx.tv.material3.LocalTextStyle.current.copy(fontSize = 46.sp),
+                    style = androidx.tv.material3.MaterialTheme.typography.displayMedium,
                 )
                 else MuiText(stringResource(R.string.iptv_calendar_vs), size = 30, weight = FontWeight.Black)
                 Row(

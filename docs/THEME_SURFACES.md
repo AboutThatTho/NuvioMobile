@@ -360,7 +360,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 15 in 11 files.
+`NuvioTab`, `NuvioTabSurface`. 16 in 11 files.
 
 - `livetv/calendar/`
   - `CalendarParts.kt` ×3
@@ -371,7 +371,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SportsGameParts.kt`
   - `SportsMyTeams.kt`
 - `ui/components/`
-  - `NuvioTabs.kt`
+  - `NuvioTabs.kt` ×2
 - `ui/screens/player/`
   - `SubtitleSlots.kt` ×2
 - `ui/screens/scout/`
@@ -385,7 +385,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 213 in 92 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 212 in 91 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -406,7 +406,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 - `ui/components/`
   - `AppIconChoiceDialog.kt`
   - `NuvioMenu.kt`
-  - `NuvioTabs.kt`
   - `P2pConsentDialog.kt` ×3
   - `ProfileEditorTabs.kt`
   - `RefreshFilterChip.kt`
