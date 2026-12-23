@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">تعمل الفحوصات على صفحات المباريات وعلى المحطات المجمّعة في دليل التلفاز.</string>
     <string name="iptv_sports_settings_subtitle">النتائج والجداول، وأي قنواتك تعرض كل مباراة</string>
     <string name="iptv_sports_turned_off">الرياضة متوقفة</string>
-    <string name="iptv_sports_turned_off_hint">صفحة الرياضة وتذكيرات المباريات والنتائج على شريط المعلومات متوقفة. يتم تشغيلها وإيقافها في الإعدادات ← القائمة والميزات.</string>
+    <string name="iptv_sports_turned_off_hint">صفحة الرياضة وتذكيرات المباريات والنتائج على شريط المعلومات متوقفة. يتم تشغيلها وإيقافها في الإعدادات ← الشريط الجانبي.</string>
     <string name="iptv_sports_your_teams">فرقك</string>
     <string name="iptv_sports_teams_leagues_follow">الفرق والدوريات التي أتابعها</string>
     <string name="iptv_sports_follow_none">لا شيء بعد. تابع فرقًا ودوريات لتراها في «رياضتي».</string>

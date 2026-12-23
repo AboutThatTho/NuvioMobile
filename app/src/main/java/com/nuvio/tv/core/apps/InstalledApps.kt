@@ -132,10 +132,17 @@ class InstalledAppsRepository @Inject constructor(
         kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
             settingsRestored.collect { if (it > 0) reload() }
         }
+        kotlinx.coroutines.CoroutineScope(Dispatchers.IO + kotlinx.coroutines.SupervisorJob()).launch {
+            com.nuvio.tv.mobile.PhoneOwnMenu.state.collect { savedPinned.value = pinnedIn(prefs) }
+        }
     }
 
     /** Settings Sync wrote this profile's arrangement from another TV: read it again. */
     fun reload() = readSaved(prefsFor(com.nuvio.tv.core.profile.ActiveProfile.id))
+
+    /** The pinned apps: a phone's own ones when it keeps its own menu. */
+    private fun pinnedIn(saved: android.content.SharedPreferences) = AppOrder.decode(
+        com.nuvio.tv.mobile.PhoneOwnMenu.of(profileManager.activeProfileId.value)?.pinned ?: saved.getString(KEY_PINNED, null))
 
     private fun readSaved(next: android.content.SharedPreferences) {
         prefs = next
@@ -147,7 +154,7 @@ class InstalledAppsRepository @Inject constructor(
         savedHidden.value = AppHidden.decode(next.getString(KEY_HIDDEN, null))
         savedHiddenPage.value = AppHidden.decode(next.getString(KEY_HIDDEN_PAGE, null))
         savedHiddenGear.value = AppHidden.decode(next.getString(KEY_HIDDEN_GEAR, null))
-        savedPinned.value = AppOrder.decode(next.getString(KEY_PINNED, null))
+        savedPinned.value = pinnedIn(next)
     }
     val order: StateFlow<List<String>> = savedOrder.asStateFlow()
     val selectedIconPack: StateFlow<String?> = savedPack.asStateFlow()
@@ -222,7 +229,8 @@ class InstalledAppsRepository @Inject constructor(
     }
 
     private fun savePinned(list: List<String>) {
-        prefs.edit().putString(KEY_PINNED, AppOrder.encode(list)).apply()
+        val own = com.nuvio.tv.mobile.PhoneOwnMenu.edit(profileManager.activeProfileId.value) { it.copy(pinned = AppOrder.encode(list)) }
+        if (!own) prefs.edit().putString(KEY_PINNED, AppOrder.encode(list)).apply()
         savedPinned.value = list
     }
 

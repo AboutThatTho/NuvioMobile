@@ -188,4 +188,5 @@
     <string name="discover_country_this_tv">Deze tv</string>
     <string name="discover_country_empty">Nu niets te tonen voor %1$s</string>
     <string name="discover_country_empty_sub">Probeer het later opnieuw of wijzig het land.</string>
+    <string name="discover_regional">"Regionaal"</string>
 </resources>

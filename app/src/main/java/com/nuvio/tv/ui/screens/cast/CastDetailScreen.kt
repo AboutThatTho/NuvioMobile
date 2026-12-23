@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.cast
 
+import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -280,6 +281,7 @@ private fun CastDetailContent(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .behindStatusBar()
                 .then(if (isRtlLayout()) Modifier.graphicsLayer { scaleX = -1f } else Modifier)
                 .background(accentGradient)
         )
@@ -779,6 +781,7 @@ private fun CastDetailSkeleton(personName: String) {
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .behindStatusBar()
                 .then(if (isRtlLayout()) Modifier.graphicsLayer { scaleX = -1f } else Modifier)
                 .background(accentGradient)
         )

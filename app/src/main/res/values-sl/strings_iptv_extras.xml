@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Preverjanja tečejo na straneh tekem in na združenih postajah v TV-vodniku.</string>
     <string name="iptv_sports_settings_subtitle">Rezultati in razporedi ter kateri od vaših kanalov prikazujejo posamezno tekmo</string>
     <string name="iptv_sports_turned_off">Šport je izklopljen</string>
-    <string name="iptv_sports_turned_off_hint">Stran Šport, opomniki za tekme in rezultati na vrstici z informacijami so izklopljeni. Vklopi in izklopi se v Nastavitve → Meni in funkcije.</string>
+    <string name="iptv_sports_turned_off_hint">Stran Šport, opomniki za tekme in rezultati na vrstici z informacijami so izklopljeni. Vklopi in izklopi se v Nastavitve → Stranska vrstica.</string>
     <string name="iptv_sports_your_teams">Vaše ekipe</string>
     <string name="iptv_sports_teams_leagues_follow">Ekipe in lige, ki jim sledim</string>
     <string name="iptv_sports_follow_none">Nič še ni. Sledite ekipam in ligam, da jih vidite na Mojem športu.</string>

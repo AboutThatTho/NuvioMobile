@@ -185,4 +185,5 @@
     <string name="discover_country_this_tv">このテレビ</string>
     <string name="discover_country_empty">%1$sで表示できるものは今ありません</string>
     <string name="discover_country_empty_sub">後でもう一度試すか、国を変更してください。</string>
+    <string name="discover_regional">"地域"</string>
 </resources>

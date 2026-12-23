@@ -187,4 +187,5 @@
     <string name="discover_country_why_made_film">%1$s-এ নির্মিত সিনেমা, এই মুহূর্তে সবচেয়ে জনপ্রিয়গুলোর একটি।</string>
     <string name="discover_country_setting">Discover-এ আমার দেশ দেখান</string>
     <string name="discover_country_setting_sub">স্ট্রিম করার শীর্ষ ১০, প্রেক্ষাগৃহে যা চলছে ও আপনার দেশে যা নির্মিত। আপনার Android TV-তে সেট করা দেশ দিয়ে শুরু হয়; পাতার \'দেশ বদলান\' দিয়ে অন্যটি বাছুন।</string>
+    <string name="discover_regional">"আঞ্চলিক"</string>
 </resources>

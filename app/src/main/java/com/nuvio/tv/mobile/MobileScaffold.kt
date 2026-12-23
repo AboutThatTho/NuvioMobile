@@ -60,6 +60,9 @@ private val mainRoutes = listOf(
     com.nuvio.tv.ui.navigation.Screen.LiveTv.route,
 )
 
+/** How many pages fit in the bar beside More and the profile picture. */
+private const val BAR_PAGES = 5
+
 /** One more button, the first of these that is on the menu. */
 private val extraRoutes = listOf(
     com.nuvio.tv.ui.navigation.Screen.YouTube.route,
@@ -68,11 +71,13 @@ private val extraRoutes = listOf(
     com.nuvio.tv.ui.navigation.Screen.Calendar.route,
 )
 
-private fun barItems(pages: List<DrawerItem>): List<DrawerItem> =
-    (mainRoutes + listOfNotNull(extraRoutes.firstOrNull { r -> pages.any { it.route == r } })).mapNotNull { r -> pages.firstOrNull { it.route == r } }
+/** [ownOrder]: the phone has its own menu ([PhoneOwnMenu]), so the bar is its first pages in the order chosen there. */
+private fun barItems(pages: List<DrawerItem>, ownOrder: Boolean): List<DrawerItem> =
+    if (ownOrder) pages.filter { it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }.take(BAR_PAGES)
+    else (mainRoutes + listOfNotNull(extraRoutes.firstOrNull { r -> pages.any { it.route == r } })).mapNotNull { r -> pages.firstOrNull { it.route == r } }
 
-private fun morePages(pages: List<DrawerItem>): List<DrawerItem> {
-    val bar = barItems(pages)
+private fun morePages(pages: List<DrawerItem>, ownOrder: Boolean): List<DrawerItem> {
+    val bar = barItems(pages, ownOrder)
     return pages.filter { it !in bar && it.route != com.nuvio.tv.ui.navigation.Screen.Settings.route }
 }
 
@@ -119,10 +124,12 @@ fun MobileScaffold(
             iconRes = com.nuvio.tv.R.raw.sidebar_settings,
             pinnedBottom = true,
         )
+    val ownMenus by PhoneOwnMenu.state.collectAsState()
+    val ownOrder = com.nuvio.tv.core.profile.ActiveProfile.id in ownMenus
     var showMore by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     if (showMore) {
         MobileMoreSheet(
-            pages = morePages(pageItems(items)),
+            pages = morePages(pageItems(items), ownOrder),
             selectedRoute = selectedDrawerRoute,
             onSelect = { showMore = false; onSelect(it) },
             onDismiss = { showMore = false },
@@ -133,22 +140,13 @@ fun MobileScaffold(
     val navigationRoom = androidx.compose.foundation.layout.WindowInsets.Companion.navigationBars.asPaddingValues().calculateBottomPadding()
     var barHeight by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BAR_HEIGHT + navigationRoom) }
     Box(Modifier.fillMaxSize()) {
-        // Search draws its field at the very top; keep it below the status bar (Home draws behind it on purpose).
         val baseRoute = currentRoute?.substringBefore('?')
         val liveFullNow by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
-        // Every page sits below the status bar but the few drawn behind it on purpose (routesBehindStatusBar).
-        val padTop = !liveFullNow && baseRoute != null && baseRoute.substringBefore('/') !in routesBehindStatusBar
-        // Eased, so switching tabs slides the page under/out of the status bar instead of jumping.
         val topInset = androidx.compose.foundation.layout.WindowInsets.Companion.statusBars.asPaddingValues().calculateTopPadding()
-        val animTop by androidx.compose.animation.core.animateDpAsState(if (padTop) topInset else 0.dp, androidx.compose.animation.core.tween(300), label = "mobileTopInset")
-        // The status bar's room is given here, so pages that add their own (statusBarsPadding) don't add it twice.
-        val insets = Modifier.padding(top = animTop).then(
-            if (padTop) Modifier.consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.Companion.statusBars) else Modifier
-        )
-        Box(Modifier.fillMaxSize().then(insets)) {
-            // Each page keeps clear of the bar itself (mobilePage), so it doesn't change size as the bar goes.
+        Box(Modifier.fillMaxSize()) {
+            // Each page keeps clear of the bar and the clock itself (mobilePage), so it doesn't change size as the bar goes.
             androidx.compose.runtime.CompositionLocalProvider(
-                LocalMobileBarRoom provides MobileBarRoom(rootRoutes, if (liveFullNow) 0.dp else barHeight)
+                LocalMobileBarRoom provides MobileBarRoom(rootRoutes, if (liveFullNow) 0.dp else barHeight, topInset, liveFullNow)
             ) {
                 AppPages(
                     navController = navController,
@@ -165,7 +163,7 @@ fun MobileScaffold(
             )
             if (currentRoute != null && currentRoute.substringBefore('?') in routesNeedingBack) {
                 Box(
-                    Modifier.align(Alignment.TopStart).then(if (padTop) Modifier else Modifier.statusBarsPadding()).padding(8.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                    Modifier.align(Alignment.TopStart).statusBarsPadding().padding(8.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
                         .background(Color.Black.copy(alpha = 0.55f))
                         .clickable(role = Role.Button) { navController.popBackStack() },
                     contentAlignment = Alignment.Center,
@@ -187,8 +185,8 @@ fun MobileScaffold(
                 horizontalArrangement = Arrangement.SpaceEvenly,
             ) {
                 val pages = pageItems(items)
-                val inBar = barItems(pages)
-                val more = morePages(pages)
+                val inBar = barItems(pages, ownOrder)
+                val more = morePages(pages, ownOrder)
                 inBar.forEach { item ->
                     MobileBarButton(item, selected = selectedDrawerRoute == item.route, onClick = { onSelect(item) })
                 }
@@ -320,6 +318,6 @@ internal val routesHoldingLandscape = setOf("player", "live_tv_player", "live_tv
  * Pages drawn behind the status bar on purpose: Home's hero, a title's backdrop, the players, the profile picker.
  * Every other page sits below it; listing the pages that needed it missed Library, Apps, Settings and more.
  */
-private val routesBehindStatusBar = setOf(
+internal val routesBehindStatusBar = setOf(
     "home", "detail", "player", "live_tv_player", "live_tv_multiview", "sports_multiview", "profile_selection",
 )

@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.navigation
 
 import com.nuvio.tv.ui.theme.SettingsTheme
 import com.nuvio.tv.ui.theme.NuvioMotion
+import com.nuvio.tv.ui.components.WithPageCards
 import com.nuvio.tv.ui.components.PlaybackAvailabilityProvider
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
 import com.nuvio.tv.ui.components.canStream
@@ -162,7 +163,7 @@ private fun NavGraphBuilder.rootComposable(
     composable(route) { backStackEntry ->
         Box(modifier = Modifier.padding(start = LocalRootContentInset.current)) {
             com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
-            content(backStackEntry)
+            WithPageCards(route) { content(backStackEntry) }
         }
     }
 }
@@ -193,7 +194,7 @@ private fun NavGraphBuilder.forkPageComposable(
         // Full screen must fill its first frame, without waiting for the sidebar inset animation.
         val inset = if (liveTvFullscreen) 0.dp else com.nuvio.tv.LocalForkPageInset.current
         Box(modifier = Modifier.padding(start = inset)) {
-            content(backStackEntry)
+            WithPageCards(route) { content(backStackEntry) }
         }
     }
 }
@@ -927,17 +928,19 @@ private fun PlaybackNavHost(
 
         composable(Screen.YouTube.route) {
             // Browse and search, played in Nuvio's own player.
-            com.nuvio.tv.youtube.YouTubeScreen(
-                onOpenSettings = settingsPanel(SettingsPanelPage.NUTUBE, SettingsCategory.YOUTUBE),
-                onPlay = { item -> navController.navigate(youtubeStartRoute(item)) },
-                onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) }
-            )
+            WithPageCards(Screen.YouTube.route) {
+                com.nuvio.tv.youtube.YouTubeScreen(
+                    onOpenSettings = settingsPanel(SettingsPanelPage.NUTUBE, SettingsCategory.YOUTUBE),
+                    onPlay = { item -> navController.navigate(youtubeStartRoute(item)) },
+                    onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) }
+                )
+            }
         }
 
         composable(Screen.Music.route) {
             // With the classic menu, Music moves aside for its rail, as the Live TV pages do.
             Box(modifier = Modifier.padding(start = com.nuvio.tv.LocalForkPageInset.current)) {
-                com.nuvio.tv.mediaextras.MusicDestination()
+                WithPageCards(Screen.Music.route) { com.nuvio.tv.mediaextras.MusicDestination() }
             }
         }
 

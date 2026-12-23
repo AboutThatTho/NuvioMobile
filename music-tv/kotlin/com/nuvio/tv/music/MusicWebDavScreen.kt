@@ -6,10 +6,10 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -117,7 +117,7 @@ internal fun MusicWebDavScreen(
 
     BackHandler(onBack = onClose)
 
-    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
+    Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
             MusicPageHeader(
                 title = stringResource(R.string.music_integrations_webdav),

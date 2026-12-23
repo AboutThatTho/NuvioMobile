@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NUVIO_SUB_TAB_HEIGHT
 import androidx.compose.foundation.horizontalScroll
@@ -284,8 +285,8 @@ internal fun MuiTopClock(modifier: Modifier = Modifier) {
  */
 @Composable
 internal fun Modifier.muiScreenBackground(): Modifier {
-    if (!Mui.backdropOn) return Mui.page?.let { this.background(it) } ?: this.background(Mui.Bg)
-    val t = Mui.tint ?: return this.background(Color.Black)
+    if (!Mui.backdropOn) return pageBackground(Mui.page?.let { Modifier.background(it) } ?: Modifier.background(Mui.Bg))
+    val t = Mui.tint ?: return pageBackground(Modifier.background(Color.Black))
     // One modifier per colour, kept across redraws (the gradients are built once per size, not on every change).
     val painter = remember(t) {
         Modifier.drawWithCache {
@@ -306,7 +307,7 @@ internal fun Modifier.muiScreenBackground(): Modifier {
             }
         }
     }
-    return this.then(painter)
+    return pageBackground(painter)
 }
 
 internal fun Modifier.muiCard(radius: Dp = 26.dp): Modifier {

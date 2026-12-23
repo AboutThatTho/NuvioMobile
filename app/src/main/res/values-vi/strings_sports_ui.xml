@@ -564,7 +564,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Chưa có liên kết nào. Trên một trận đấu, giữ OK → Sửa kênh, chọn đúng kênh, rồi chọn một kênh truyền hình hoặc một đội để tiếp tục dùng kênh đó.</string>
     <string name="sportsui_settings_notice_updating">Đang cập nhật Thể thao…</string>
     <string name="sportsui_settings_notice_removed">Đã xóa: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Trang Thể thao, nhắc trận đấu và tỷ số trên thanh thông tin đang tắt. Bật và tắt trong Cài đặt → Menu &amp; Tính năng."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Trang Thể thao, nhắc trận đấu và tỷ số trên thanh thông tin đang tắt. Bật và tắt trong Cài đặt → Thanh bên."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Thứ tự các hàng đội và giải đấu của bạn trong Thể thao của tôi"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Tất cả sự kiện hiện các giải đấu trong khu vực của bạn và mọi thứ bạn theo dõi"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV chậm hơn trận đấu thực tế. Tỷ số, đồng hồ trận, kết quả và thông báo ghi điểm sẽ chờ bấy lâu để không hiện trước khi bạn xem thấy"</string>

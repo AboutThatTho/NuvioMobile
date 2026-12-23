@@ -549,21 +549,25 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHold.kt`: mobileHold()
 - `MobileHomeHero.kt`: MobileHomeHeroActions(), LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsPhoneDevice()
+- `MobileNoHighlight.kt`: noTouchHighlight()
 - `MobileOverlayList.kt`: OverlayTouch, MobileOverlayTouch(), overlayTap(), mobileTapBeside(), mobileTapWithin(), MobileMenuBackdrop()
 - `MobilePip.kt`: mobilePipFraction(), mobilePipDrag()
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
 - `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons()
 - `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), SportsPageHolder(), hiddenWhileTurning(), mobileMuiFactor(), MobileSportsTurn
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
-- `MobileScaffold.kt`: MobileScaffold(), routesHoldingLandscape
-- `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, mobileSemanticTapFork()
+- `MobileScaffold.kt`: MobileScaffold(), routesHoldingLandscape, routesBehindStatusBar
+- `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, findRoot(), mobileSemanticTapFork()
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSharedPages.kt`: LocalPhonePages, AppPagesSetup, rememberPhonePages(), AppPages()
 - `MobileSignIn.kt`: MobileSignIn()
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
+- `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +10
+- `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
+- `SameMenuCard.kt`: SameMenuCard()
 
 ## tv/ui/components
 
@@ -580,6 +584,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LongListJumps.kt`: LongListJumps, rememberLongListJumps()
 - `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), NuvioMenuRow()
 - `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_HEIGHT, NuvioTabDefaults
+- `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale(), +1
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `SkinFrost.kt`: Frost, rememberFrost()
@@ -887,6 +892,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `OrderEditor.kt`
+- `PageCardSettings.kt`: PageCardSettings()
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), RecordEarlyPicker(), RecordLatePicker()
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: PictureBrowserDialog()
@@ -1179,8 +1185,14 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/mobile
 
+- `MobileNoHighlightTest.kt`: MobileNoHighlightTest
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
+- `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
+
+## app/src/test/java/com/nuvio/tv/ui/components
+
+- `PageCardChoicesTest.kt`: PageCardChoicesTest
 
 ## app/src/test/java/com/nuvio/tv/ui/navigation
 
@@ -2523,7 +2535,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiRecordGame.kt`: muiLengthLabel(), MuiRecordGameDialog()
 - `MuiScheduleRecording.kt`: MuiScheduleRecording()
 - `MuiSearch.kt`: MuiSearchTab, muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchTabs(), MuiSearchSettingsPanel()
-- `MuiSettingRows.kt`: MuiSettingsGroup(), MuiSwitchRow(), MuiActionRow(), MuiChoiceRow()
 - `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), MuiTeamLogo(), +22
 - `MuiSportsPanel.kt`: MuiSportsSidePanel(), PanelScoreBand()
 - `MuiTheme.kt`: MuiSyncColors(), MuiTheme(), MuiSound, muiKeySound(), MuiPlayingBars(), MuiMarks, MuiLeagueMark(), officialLeagueColor(), lighter(), deepen(), +12

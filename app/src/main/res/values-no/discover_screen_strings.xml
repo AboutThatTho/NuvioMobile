@@ -188,4 +188,5 @@
     <string name="discover_country_this_tv">Denne TV-en</string>
     <string name="discover_country_empty">Ingenting å vise for %1$s akkurat nå</string>
     <string name="discover_country_empty_sub">Prøv igjen senere, eller bytt land.</string>
+    <string name="discover_regional">"Regionalt"</string>
 </resources>

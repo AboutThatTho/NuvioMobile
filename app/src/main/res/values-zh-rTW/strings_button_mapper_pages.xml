@@ -13,10 +13,10 @@
     <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"應用程式頁面"</string>
     <string name="button_mapper_open_page_subtitle">"開啟「%1$s」頁面"</string>
-    <string name="button_mapper_open_quick_settings">"開啟齒輪選單"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"開啟首頁頂端的齒輪選單"</string>
+    <string name="button_mapper_open_quick_settings">"開啟快速設定"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"開啟首頁頂端的快速設定"</string>
     <string name="button_mapper_open_google_home">"開啟 Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"開啟齒輪選單中的 Google Home 面板（僅限 Google TV）"</string>
+    <string name="button_mapper_open_google_home_subtitle">"開啟快速設定中的 Google Home 面板（僅限 Google TV）"</string>
     <string name="button_mapper_open_now_playing">"跳至正在播放"</string>
     <string name="button_mapper_open_now_playing_subtitle">"開啟正在播放的內容：音樂、nuTube 影片或正在播放的應用程式"</string>
     <string name="button_mapper_background_audio_play_pause">"播放/暫停背景音訊"</string>

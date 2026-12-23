@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Prüfungen laufen auf Spielseiten und bei gruppierten Sendern im TV-Guide.</string>
     <string name="iptv_sports_settings_subtitle">Spielstände und Zeitpläne und welche deiner Sender jedes Spiel zeigen</string>
     <string name="iptv_sports_turned_off">Sports ist ausgeschaltet</string>
-    <string name="iptv_sports_turned_off_hint">Die Sports-Seite, Spielerinnerungen und Spielstände in der Infobar sind aus. Ein- und ausgeschaltet wird das in Einstellungen → Menü &amp; Funktionen.</string>
+    <string name="iptv_sports_turned_off_hint">Die Sports-Seite, Spielerinnerungen und Spielstände in der Infobar sind aus. Ein- und ausgeschaltet wird das in Einstellungen → Seitenleiste.</string>
     <string name="iptv_sports_your_teams">Deine Teams</string>
     <string name="iptv_sports_teams_leagues_follow">Teams und Ligen, denen ich folge</string>
     <string name="iptv_sports_follow_none">Noch nichts. Folge Teams und Ligen, um sie in Mein Sports zu sehen.</string>

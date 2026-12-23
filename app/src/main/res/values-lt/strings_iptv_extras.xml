@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Patikrinimai vykdomi rungtynių puslapiuose ir sugrupuotose stotyse TV programoje.</string>
     <string name="iptv_sports_settings_subtitle">Rezultatai ir tvarkaraščiai bei tai, kurie jūsų kanalai rodo kiekvienas rungtynes</string>
     <string name="iptv_sports_turned_off">Sportas išjungtas</string>
-    <string name="iptv_sports_turned_off_hint">Sporto puslapis, rungtynių priminimai ir rezultatai informacijos juostoje išjungti. Įjungiama ir išjungiama Nustatymai → Meniu ir funkcijos.</string>
+    <string name="iptv_sports_turned_off_hint">Sporto puslapis, rungtynių priminimai ir rezultatai informacijos juostoje išjungti. Įjungiama ir išjungiama Nustatymai → Šoninė juosta.</string>
     <string name="iptv_sports_your_teams">Jūsų komandos</string>
     <string name="iptv_sports_teams_leagues_follow">Komandos ir lygos, kurias stebiu</string>
     <string name="iptv_sports_follow_none">Kol kas nieko. Stebėkite komandas ir lygas, kad matytumėte jas „Mano sportas“.</string>

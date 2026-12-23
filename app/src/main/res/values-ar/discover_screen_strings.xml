@@ -200,4 +200,5 @@
     <string name="discover_country_this_tv">هذا التلفزيون</string>
     <string name="discover_country_empty">لا يوجد ما يُعرض في %1$s الآن</string>
     <string name="discover_country_empty_sub">حاول لاحقًا أو غيّر البلد.</string>
+    <string name="discover_regional">"إقليمي"</string>
 </resources>

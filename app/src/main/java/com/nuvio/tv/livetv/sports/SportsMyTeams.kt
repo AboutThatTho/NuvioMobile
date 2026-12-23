@@ -473,7 +473,7 @@ internal fun RowCard(
         modifier
             .width(size.width)
             .height(size.height)
-            .sportsFrame(focused, premium, SportsLook.Gold, radius = 12.dp)
+            .sportsFrame(focused, premium, SportsLook.Gold, radius = com.nuvio.tv.ui.components.pageCorner(12.dp))
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(
                 role = Role.Button,

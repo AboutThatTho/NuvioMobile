@@ -13,10 +13,10 @@
     <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Сторінка застосунків"</string>
     <string name="button_mapper_open_page_subtitle">"Відкрити сторінку %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Відкрити меню шестерні"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Відкрити меню шестерні вгорі Головної"</string>
+    <string name="button_mapper_open_quick_settings">"Відкрити швидкі налаштування"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"Відкрити швидкі налаштування вгорі Головної"</string>
     <string name="button_mapper_open_google_home">"Відкрити Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Відкрити панель Google Home у меню шестерні (лише Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Відкрити панель Google Home у швидких налаштуваннях (лише Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Перейти до відтворюваного"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Відкрити те, що зараз грає: Музику, відео nuTube або застосунок, що відтворює"</string>
     <string name="button_mapper_background_audio_play_pause">"Відтворити/призупинити фоновий звук"</string>

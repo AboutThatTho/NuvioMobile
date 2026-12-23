@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">As verificações correm nas páginas dos jogos e nas estações agrupadas do guia de TV.</string>
     <string name="iptv_sports_settings_subtitle">Resultados e horários, e quais dos seus canais mostram cada jogo</string>
     <string name="iptv_sports_turned_off">O Desporto está desligado</string>
-    <string name="iptv_sports_turned_off_hint">A página de Desporto, os lembretes de jogos e os resultados na barra de informações estão desligados. Liga-se e desliga-se em Definições → Menu e funcionalidades.</string>
+    <string name="iptv_sports_turned_off_hint">A página de Desporto, os lembretes de jogos e os resultados na barra de informações estão desligados. Liga-se e desliga-se em Definições → Barra lateral.</string>
     <string name="iptv_sports_your_teams">As suas equipas</string>
     <string name="iptv_sports_teams_leagues_follow">Equipas e ligas que sigo</string>
     <string name="iptv_sports_follow_none">Ainda nada. Siga equipas e ligas para as ver em O meu desporto.</string>

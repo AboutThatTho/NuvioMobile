@@ -149,6 +149,7 @@ internal fun SportsGameStrip(
     suspend fun requestKeyboardFocus(requester: FocusRequester?): Boolean {
         if (requester == null) return false
         val generation = ++focusGeneration[0]
+        if (com.nuvio.tv.mobile.MobileMode.phoneDevice) return false // Touch: nothing to highlight
         inputModeManager.requestInputMode(InputMode.Keyboard)
         repeat(4) {
             withFrameNanos { }
@@ -372,8 +373,10 @@ internal fun SportsGameStrip(
                         onClick = {
                             // The header is already attached. Do not queue a focus request that
                             // could outlive the mode change and take focus from its new cards.
-                            inputModeManager.requestInputMode(InputMode.Keyboard)
-                            runCatching { controlFocus[control.id]?.requestFocus(FocusDirection.Enter) }
+                            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) {
+                                inputModeManager.requestInputMode(InputMode.Keyboard)
+                                runCatching { controlFocus[control.id]?.requestFocus(FocusDirection.Enter) }
+                            }
                             control.onClick()
                         },
                         modifier = Modifier.focusRequester(controlFocus.getValue(control.id))

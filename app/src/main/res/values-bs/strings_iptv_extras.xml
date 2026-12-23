@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Provjere se pokreću na stranicama utakmica i na grupiranim stanicama u TV vodiču.</string>
     <string name="iptv_sports_settings_subtitle">Rezultati i rasporedi, i koji vaši kanali prikazuju svaku utakmicu</string>
     <string name="iptv_sports_turned_off">Sport je isključen</string>
-    <string name="iptv_sports_turned_off_hint">Stranica Sport, podsjetnici za utakmice i rezultati na info traci su isključeni. Uključuje se i isključuje u Postavke → Meni i funkcije.</string>
+    <string name="iptv_sports_turned_off_hint">Stranica Sport, podsjetnici za utakmice i rezultati na info traci su isključeni. Uključuje se i isključuje u Postavke → Bočna traka.</string>
     <string name="iptv_sports_your_teams">Vaši timovi</string>
     <string name="iptv_sports_teams_leagues_follow">Timovi i lige koje pratim</string>
     <string name="iptv_sports_follow_none">Još ništa. Pratite timove i lige da ih vidite u Moj sport.</string>

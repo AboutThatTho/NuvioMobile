@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">הבדיקות רצות בדפי משחקים ובתחנות מקובצות במדריך הטלוויזיה.</string>
     <string name="iptv_sports_settings_subtitle">תוצאות ולוחות זמנים, ואילו מהערוצים שלכם מציגים כל משחק</string>
     <string name="iptv_sports_turned_off">הספורט כבוי</string>
-    <string name="iptv_sports_turned_off_hint">דף הספורט, תזכורות המשחקים והתוצאות בסרגל המידע כבויים. ההפעלה והכיבוי בהגדרות ← תפריט ותכונות.</string>
+    <string name="iptv_sports_turned_off_hint">דף הספורט, תזכורות המשחקים והתוצאות בסרגל המידע כבויים. ההפעלה והכיבוי בהגדרות ← סרגל צד.</string>
     <string name="iptv_sports_your_teams">הקבוצות שלכם</string>
     <string name="iptv_sports_teams_leagues_follow">קבוצות וליגות שאני עוקב אחריהן</string>
     <string name="iptv_sports_follow_none">עדיין אין כלום. עקבו אחר קבוצות וליגות כדי לראות אותן בספורט שלי.</string>

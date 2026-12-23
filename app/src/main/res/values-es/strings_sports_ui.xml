@@ -556,7 +556,7 @@
     <string name="sportsui_settings_notice_updating">Actualizando Deportes…</string>
     <string name="sportsui_settings_notice_removed">Eliminado: %1$s</string>
     <string name="sportsui_yesterday">"Ayer"</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"La página de Deportes, los recordatorios de partidos y los marcadores de la barra de información están desactivados. Se activa y desactiva en Ajustes → Menú y funciones."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"La página de Deportes, los recordatorios de partidos y los marcadores de la barra de información están desactivados. Se activa y desactiva en Ajustes → Barra lateral."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"El orden de las filas de tus equipos y ligas en Mis deportes"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Todos los eventos muestra las ligas de tu región, además de lo que sigues"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"La IPTV va con retraso respecto al partido. Los marcadores, relojes, resultados y avisos esperan este tiempo para no mostrarse antes de que lo veas"</string>

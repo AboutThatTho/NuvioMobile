@@ -73,7 +73,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Zatiaľ nestiahnuté"</string>
     <string name="iptv_settings_updating">"Aktualizuje sa…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV je vypnuté"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Sprievodca, jeho riadok v časti Domov a všetko ostatné z Live TV je vypnuté. Zapína a vypína sa v časti Nastavenia → Menu a funkcie."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Sprievodca, jeho riadok v časti Domov a všetko ostatné z Live TV je vypnuté. Zapína a vypína sa v časti Nastavenia → Bočný panel."</string>
     <string name="iptv_settings_turn_on">"Zapnúť"</string>
     <string name="iptv_settings_import_from_google_drive">"Importovať z Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Vaša záloha z Google Drive sa spojí s nastavením tohto televízora a uloží sa. Z vášho Google Drive sa nič nevymaže."</string>
@@ -780,7 +780,11 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Akákoľvek skupina z akéhokoľvek zoznamu skladieb, aj vaša vlastná</string>
     <string name="iptv_gear_info_bar_stays_for">Informačná lišta zostane zobrazená</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Po zmene kanála alebo stlačení OK</string>
-    <string name="iptv_side_menu_menu_features">„Ponuka a funkcie“</string>
+    <string name="iptv_side_menu_menu_features">"Bočný panel"</string>
+    <string name="phone_same_menu">"Rovnaká ponuka ako v launcheri"</string>
+    <string name="phone_same_menu_on">"Zmena ponuky alebo úvodnej stránky tu či na televízore zmení oboje. Vypnite, aby mal tento telefón vlastné."</string>
+    <string name="phone_same_menu_off">"Tento telefón má vlastnú ponuku a úvodnú stránku. Zapnutím sa vrátite k tým z launchera."</string>
+    <string name="phone_own_menu_bar">"Prvých päť stránok nižšie tvorí lištu dole."</string>
     <string name="iptv_side_menu_when_the_app_starts">„Keď sa aplikácia spustí“</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">„Aplikácia sa otvorí rovno na tejto stránke; Späť otvorí ponuku ako obvykle. Prejaví sa pri ďalšom spustení aplikácie.“</string>
     <string name="iptv_side_menu_pages">„Stránky“</string>

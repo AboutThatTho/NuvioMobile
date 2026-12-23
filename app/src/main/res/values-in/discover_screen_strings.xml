@@ -185,4 +185,5 @@
     <string name="discover_country_this_tv">TV Ini</string>
     <string name="discover_country_empty">Tidak ada yang bisa ditampilkan untuk %1$s saat ini</string>
     <string name="discover_country_empty_sub">Coba lagi nanti, atau ubah negara.</string>
+    <string name="discover_regional">"Regional"</string>
 </resources>

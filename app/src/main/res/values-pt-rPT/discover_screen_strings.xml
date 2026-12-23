@@ -188,4 +188,5 @@
     <string name="discover_country_this_tv">Esta TV</string>
     <string name="discover_country_empty">Nada para mostrar em %1$s agora</string>
     <string name="discover_country_empty_sub">Tente mais tarde ou mude de país.</string>
+    <string name="discover_regional">"Regional"</string>
 </resources>

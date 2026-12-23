@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Pemeriksaan berjalan di halaman pertandingan dan di stasiun yang dikelompokkan dalam panduan TV.</string>
     <string name="iptv_sports_settings_subtitle">Skor dan jadwal, serta channel-mu mana yang menayangkan tiap pertandingan</string>
     <string name="iptv_sports_turned_off">Olahraga Dimatikan</string>
-    <string name="iptv_sports_turned_off_hint">Halaman Olahraga, pengingat pertandingan, dan skor di bar info dimatikan. Dinyalakan dan dimatikan di Pengaturan → Menu &amp; Fitur.</string>
+    <string name="iptv_sports_turned_off_hint">Halaman Olahraga, pengingat pertandingan, dan skor di bar info dimatikan. Dinyalakan dan dimatikan di Pengaturan → Bilah Samping.</string>
     <string name="iptv_sports_your_teams">Tim-timmu</string>
     <string name="iptv_sports_teams_leagues_follow">Tim dan Liga yang Kuikuti</string>
     <string name="iptv_sports_follow_none">Belum ada. Ikuti tim dan liga untuk melihatnya di Olahragaku.</string>

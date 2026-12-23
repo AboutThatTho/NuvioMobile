@@ -188,4 +188,5 @@
     <string name="discover_country_this_tv">Dette tv</string>
     <string name="discover_country_empty">Intet at vise for %1$s lige nu</string>
     <string name="discover_country_empty_sub">Prøv igen senere, eller skift land.</string>
+    <string name="discover_regional">"Regionalt"</string>
 </resources>

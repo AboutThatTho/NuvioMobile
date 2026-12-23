@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Tjek kører på kampsider og på grupperede stationer i tv-guiden.</string>
     <string name="iptv_sports_settings_subtitle">Resultater og program, og hvilke af dine kanaler der viser hver kamp</string>
     <string name="iptv_sports_turned_off">Sport er slået fra</string>
-    <string name="iptv_sports_turned_off_hint">Sportsiden, kamppåmindelser og resultater på infobjælken er slået fra. Det slås til og fra i Indstillinger → Menu og funktioner.</string>
+    <string name="iptv_sports_turned_off_hint">Sportsiden, kamppåmindelser og resultater på infobjælken er slået fra. Det slås til og fra i Indstillinger → Sidebjælke.</string>
     <string name="iptv_sports_your_teams">Dine hold</string>
     <string name="iptv_sports_teams_leagues_follow">Hold og ligaer, jeg følger</string>
     <string name="iptv_sports_follow_none">Intet endnu. Følg hold og ligaer for at se dem under Min Sport.</string>

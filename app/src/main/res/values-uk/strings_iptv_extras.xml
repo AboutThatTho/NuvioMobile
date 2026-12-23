@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Перевірки виконуються на сторінках ігор і на згрупованих станціях у гіді ТБ.</string>
     <string name="iptv_sports_settings_subtitle">Рахунки та розклади, а також які з ваших каналів показують кожну гру</string>
     <string name="iptv_sports_turned_off">Спорт вимкнено</string>
-    <string name="iptv_sports_turned_off_hint">Сторінка «Спорт», нагадування про ігри та рахунки на інформаційній панелі вимкнено. Вмикається та вимикається в «Налаштування → Меню та функції».</string>
+    <string name="iptv_sports_turned_off_hint">Сторінка «Спорт», нагадування про ігри та рахунки на інформаційній панелі вимкнено. Вмикається та вимикається в «Налаштування → Бічна панель».</string>
     <string name="iptv_sports_your_teams">Ваші команди</string>
     <string name="iptv_sports_teams_leagues_follow">Команди та ліги, за якими я стежу</string>
     <string name="iptv_sports_follow_none">Поки нічого. Стежте за командами та лігами, щоб бачити їх у «Мій спорт».</string>

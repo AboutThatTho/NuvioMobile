@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Controles worden uitgevoerd op wedstrijdpagina\'s en op gegroepeerde zenders in de tv-gids.</string>
     <string name="iptv_sports_settings_subtitle">Scores en programma\'s, en welke van je zenders elke wedstrijd tonen</string>
     <string name="iptv_sports_turned_off">Sport staat uit</string>
-    <string name="iptv_sports_turned_off_hint">De Sportpagina, wedstrijdherinneringen en scores op de infobalk staan uit. Je schakelt ze aan en uit in Instellingen → Menu &amp; functies.</string>
+    <string name="iptv_sports_turned_off_hint">De Sportpagina, wedstrijdherinneringen en scores op de infobalk staan uit. Je schakelt ze aan en uit in Instellingen → Zijbalk.</string>
     <string name="iptv_sports_your_teams">Je teams</string>
     <string name="iptv_sports_teams_leagues_follow">Teams en competities die ik volg</string>
     <string name="iptv_sports_follow_none">Nog niets. Volg teams en competities om ze te zien op Mijn Sport.</string>

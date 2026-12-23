@@ -327,6 +327,7 @@ internal fun LayoutPosterCardSection(
         options = radiusOptions,
         onSelected = { radius -> onEvent(LayoutSettingsEvent.SetPosterCardCornerRadius(radius)) }
     )
+    PageCardSettings(widthOptions, radiusOptions)
     SettingsToggleRow(
         title = stringResource(R.string.layout_landscape_posters),
         subtitle = stringResource(R.string.layout_landscape_posters_sub),

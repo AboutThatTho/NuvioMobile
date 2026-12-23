@@ -15,6 +15,9 @@ find the nearest upstream screen and match it.
   or, for a single feature's palette, into that feature's named set (`SportsLook`, `LiveLook`, `GuideColors`, `NuTubeColors`).
 - Dialogs, panels, menus and highlights are drawn by the shared pieces, so that they follow the theme the user picked
   (Classic or Glass): `docs/THEMES.md`, checked by `scripts/gen_theme_surfaces.py`.
+- A page's background goes up behind a phone's status bar: paint it with `Modifier.pageBackground(NuvioTheme.colors.Page)`
+  (not `.background`), and put `.behindStatusBar()` after the size of a picture or glow drawn behind a page
+  (`mobile/MobileStatusBarRoom.kt`). Neither changes anything on a TV.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 
 ## 2. Menus are Nuvio's menus
@@ -102,6 +105,9 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - All visible text is in string resources (`docs/INDEX.md`, "Strings"). No hard-coded English in Kotlin.
 - Phone-only changes are gated with `MobileMode.scaffoldShown`; taps use `Modifier.mobileTap`. The TV must not
   change (`mobile/README.md`).
+- **No highlight by touch:** on a phone nothing takes the focus except a text box, or a page as a whole; a keyboard or
+  controller brings the highlight back (`mobile/MobileNoHighlight.kt`, at the root of every window). So a phone feature
+  must never wait for something to be focused, and what is picked needs its own colour.
 
 ## 6. Menus moved
 
@@ -151,6 +157,9 @@ let new hard-coding in. Meant on purpose (a QR code's white, a brand's colour): 
 `// theme-check: ok: <why>`. A file that is a table of colours (team colours) has `theme-check: off` at the top.
 Run it before committing a UI change: `python scripts/check_hardcoded.py`.
 
+Translations do not follow the English by themselves. After adding or rewording a text, and after a merge, run
+`python scripts/check_translations.py`: it names every text a language was left behind on.
+
 ## 8. Cards and tiles: one size across the app
 
 A card of the same kind is the same size on every page, and follows the user's poster size (Settings > Layout,
@@ -164,7 +173,11 @@ A card of the same kind is the same size on every page, and follows the user's p
 - **Music:** square covers are as wide as Home's posters, `rememberMusicCoverSize()`; videos are the wide card,
   `rememberMusicVideoWidth()` (`music-tv/`, `MusicControls.kt`).
 - **App tiles:** the launcher's tile size and shape settings (`core/apps`).
-- Corners, the gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
+- **A page's own size and corners** (Settings > Layout > Poster Card): each page is drawn inside `WithPageCards`
+  (`ui/components/PageCards.kt`), and the sizes above follow it by themselves. A poster page takes its width from
+  `pageCardWidth()`, a grid its columns from `pageColumns()`, and every card its corners from `pageCorner()` or
+  `pageCardShape()`. Home keeps the main setting. A new page gets a line in `CardPage`.
+- The gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
 - On a phone, sizes come from `mobile/` (`mobileDp`), never a second set in the screen.
 
 ## 9. Bringing in someone else's code

@@ -194,4 +194,5 @@
     <string name="discover_country_this_tv">Tato TV</string>
     <string name="discover_country_empty">Pro %1$s teď není co zobrazit</string>
     <string name="discover_country_empty_sub">Zkuste to později nebo změňte zemi.</string>
+    <string name="discover_regional">"Regionální"</string>
 </resources>

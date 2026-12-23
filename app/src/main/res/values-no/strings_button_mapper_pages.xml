@@ -12,10 +12,10 @@
     <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Apper-siden"</string>
     <string name="button_mapper_open_page_subtitle">"Åpne siden %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Åpne tannhjulmenyen"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Åpne tannhjulmenyen øverst på Hjem"</string>
+    <string name="button_mapper_open_quick_settings">"Åpne hurtiginnstillingene"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"Åpne hurtiginnstillingene øverst på Hjem"</string>
     <string name="button_mapper_open_google_home">"Åpne Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Åpne Google Home-panelet i tannhjulmenyen (bare Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Åpne Google Home-panelet i hurtiginnstillingene (bare Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Gå til det som spilles nå"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Åpne det som spilles: Musikk, en nuTube-video eller appen som spiller"</string>
     <string name="button_mapper_background_audio_play_pause">"Spill av/pause bakgrunnslyd"</string>

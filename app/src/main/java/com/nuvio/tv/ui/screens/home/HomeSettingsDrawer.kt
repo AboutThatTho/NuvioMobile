@@ -79,6 +79,7 @@ fun HomeSettingsDrawer(
     val apps = remember(allApps) { allApps.filterNot { it.hiddenInGear } }
     var mode by remember(startInApps) { mutableStateOf(if (startInApps) DrawerMode.APPS else DrawerMode.MENU) }
     var actionsFor by remember { mutableStateOf<InstalledApp?>(null) }
+    var cameFrom by remember { mutableStateOf<HomeQuickTile?>(null) }
     val move = rememberAppMoveState()
     val first = remember { FocusRequester() }
 
@@ -130,11 +131,12 @@ fun HomeSettingsDrawer(
                     DrawerMode.MENU -> HomeQuickSettingsPanel(
                         firstFocus = first,
                         move = move,
-                        onOpenApps = { mode = DrawerMode.APPS },
-                        onOpenCameras = { mode = DrawerMode.CAMERAS },
+                        onOpenApps = { cameFrom = HomeQuickTile.APPS; mode = DrawerMode.APPS },
+                        onOpenCameras = { cameFrom = HomeQuickTile.CAMERAS; mode = DrawerMode.CAMERAS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,
-                        onDismiss = onDismiss
+                        onDismiss = onDismiss,
+                        cameFrom = cameFrom
                     )
                     DrawerMode.CAMERAS -> CamerasPanel(firstFocus = first, onDismiss = onDismiss)
                     DrawerMode.APPS -> Column(Modifier.padding(20.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

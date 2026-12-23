@@ -236,7 +236,7 @@ internal fun muiRow(e: CalendarEntry, st: CalendarLiveStatus, use24h: Boolean, o
 
 @Composable
 private fun MuiCalRowView(row: MuiCalRow, modifier: Modifier) {
-    val shape = RoundedCornerShape(14.dp)
+    val shape = com.nuvio.tv.ui.components.pageCardShape(14.dp)
     MuiFocusBox(modifier.fillMaxWidth(), shape = shape, scale = 1f, onClick = row.onOpen, onLong = row.onLong) { focused ->
         Row(
             Modifier.fillMaxWidth().height(72.dp).clip(shape).background(if (focused) Mui.Focus else Mui.Card).padding(horizontal = 14.dp),
@@ -461,7 +461,7 @@ private fun MuiCalCard(
     onOpen: () -> Unit,
     onLong: () -> Unit,
 ) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = com.nuvio.tv.ui.components.pageCardShape(12.dp)
     MuiFocusBox(
         modifier, shape = shape, scale = 1f, card = true,
         onFocusChange = { if (it) onFocused() }, onClick = onOpen, onLong = onLong,

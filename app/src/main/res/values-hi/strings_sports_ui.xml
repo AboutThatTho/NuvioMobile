@@ -566,7 +566,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">अभी कोई लिंक नहीं है। किसी गेम पर OK दबाकर रखें → चैनल ठीक करें, सही चैनल चुनें, फिर उसे इस्तेमाल करते रहने के लिए नेटवर्क या टीम चुनें।</string>
     <string name="sportsui_settings_notice_updating">स्पोर्ट्स अपडेट हो रहा है…</string>
     <string name="sportsui_settings_notice_removed">हटाया गया: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"स्पोर्ट्स पेज, मैच के रिमाइंडर और जानकारी बार के स्कोर बंद हैं। इन्हें सेटिंग्स → मेनू और सुविधाएँ में चालू या बंद किया जाता है।"</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"स्पोर्ट्स पेज, मैच के रिमाइंडर और जानकारी बार के स्कोर बंद हैं। इन्हें सेटिंग्स → साइडबार में चालू या बंद किया जाता है।"</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"\"मेरे खेल\" में आपकी टीमों और लीग की रो का क्रम"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"\"सभी इवेंट\" में आपके क्षेत्र की लीग और आपका फ़ॉलो किया सब कुछ दिखता है"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV असली मैच से पीछे चलता है। स्कोर, मैच की घड़ी, नतीजे और स्कोर अलर्ट इतनी देर रुकते हैं ताकि आपके देखने से पहले न दिखें"</string>

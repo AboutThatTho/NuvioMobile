@@ -786,6 +786,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">"After changing channel or pressing OK"</string>
     <string name="iptv_side_menu_menu_features">"Sidebar"</string>
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"What's in the app, its order in the side menu, and the page it opens on. A page that's off is off everywhere."</string>
+    <string name="phone_same_menu">"Same Menu as the Launcher"</string>
+    <string name="phone_same_menu_on">"Changing the menu or the opening page here or on your TV changes both. Turn off to give this phone its own."</string>
+    <string name="phone_same_menu_off">"This phone has its own menu and opening page. Turn on to go back to the launcher's."</string>
+    <string name="phone_own_menu_bar">"The first five pages below are the bar at the bottom."</string>
     <string name="iptv_side_menu_when_the_app_starts">"When the App Starts"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"The app opens straight on this page; Back opens the menu as usual. Takes effect the next time the app starts."</string>
     <string name="iptv_side_menu_pages">"Pages"</string>

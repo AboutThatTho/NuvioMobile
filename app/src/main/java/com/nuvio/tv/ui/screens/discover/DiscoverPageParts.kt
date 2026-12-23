@@ -344,7 +344,7 @@ internal fun DiscoverPosterTile(
     rank: Int? = null,
     watched: Boolean = false
 ) {
-    val shape = RoundedCornerShape(NuvioTheme.radii.md)
+    val shape = com.nuvio.tv.ui.components.pageCardShape(NuvioTheme.radii.md)
     val seen = stringResource(R.string.episodes_cd_watched)
     Card(
         onClick = onClick,
@@ -410,7 +410,7 @@ internal fun DiscoverWideTile(
     onFocused: () -> Unit = {},
     badge: String? = null
 ) {
-    val shape = RoundedCornerShape(NuvioTheme.radii.md)
+    val shape = com.nuvio.tv.ui.components.pageCardShape(NuvioTheme.radii.md)
     Card(
         onClick = onClick,
         onLongClick = onLongClick,

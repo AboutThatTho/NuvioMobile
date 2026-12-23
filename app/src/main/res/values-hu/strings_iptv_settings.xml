@@ -73,7 +73,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Még nincs letöltve"</string>
     <string name="iptv_settings_updating">"Frissítés…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"A Live TV ki van kapcsolva"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"A műsorújság, a kezdőlapon lévő sora és a Live TV minden más része ki van kapcsolva. A Beállítások → Menü és funkciók alatt kapcsolható be és ki."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"A műsorújság, a kezdőlapon lévő sora és a Live TV minden más része ki van kapcsolva. A Beállítások → Oldalsáv alatt kapcsolható be és ki."</string>
     <string name="iptv_settings_turn_on">"Bekapcsolás"</string>
     <string name="iptv_settings_import_from_google_drive">"Importálás a Google Drive-ról?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"A Google Drive-mentésed egyesül ennek a TV-nek a beállításaival, és mentésre kerül. Semmi nem törlődik a Google Drive-odról."</string>
@@ -778,7 +778,11 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Bármely csoport bármely lejátszási listából, a sajátjaid is</string>
     <string name="iptv_gear_info_bar_stays_for">Infósáv megjelenítése:</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Csatornaváltás vagy OK megnyomása után</string>
-    <string name="iptv_side_menu_menu_features">"Menü és funkciók"</string>
+    <string name="iptv_side_menu_menu_features">"Oldalsáv"</string>
+    <string name="phone_same_menu">"Ugyanaz a menü, mint a launcherben"</string>
+    <string name="phone_same_menu_on">"Ha itt vagy a tévén módosítod a menüt vagy a nyitóoldalt, mindkettőn változik. Kapcsold ki, hogy ennek a telefonnak sajátja legyen."</string>
+    <string name="phone_same_menu_off">"Ennek a telefonnak saját menüje és nyitóoldala van. Kapcsold be, ha vissza szeretnél térni a launcheréhez."</string>
+    <string name="phone_own_menu_bar">"Az alábbi első öt oldal alkotja az alsó sávot."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Az app indulásakor"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Az app egyenesen erre az oldalra nyílik meg; a Vissza a szokásos módon megnyitja a menüt. A következő appindításkor lép életbe."</string>
     <string name="iptv_side_menu_pages">"Oldalak"</string>

@@ -274,10 +274,11 @@ fun DiscoverScreen(
                 )
         ) {
         val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
-        val stripHeight = (this@page.maxHeight * STRIP_SHARE).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
+        val cardScale = com.nuvio.tv.ui.components.pageCardScale()
+        val stripHeight = (this@page.maxHeight * STRIP_SHARE * cardScale).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
         // Just under a quarter of the row each, so rounding never pushes the fourth tile past the end.
-        val mixTileHeight = if (phone) stripHeight else discoverTileHeight(maxWidth, ROW_TILES) - .5.dp
-        val tasteTileHeight = if (phone) MOBILE_TASTE_TILE else discoverTileHeight(maxWidth, ROW_TILES).coerceAtMost(tallest)
+        val mixTileHeight = if (phone) stripHeight else (discoverTileHeight(maxWidth, ROW_TILES) - .5.dp) * cardScale
+        val tasteTileHeight = if (phone) MOBILE_TASTE_TILE else (discoverTileHeight(maxWidth, ROW_TILES) * cardScale).coerceAtMost(tallest)
         val tasteSlot = if (phone) MOBILE_TASTE_SLOT else (maxWidth - FOCUS_ROOM * 2 - NuvioTheme.spacing.lg * (TASTE_ACROSS - 1)) / TASTE_ACROSS
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
         val heroBox = Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM, vertical = NuvioTheme.spacing.sm)

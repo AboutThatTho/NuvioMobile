@@ -554,7 +554,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Inga länkar än. På en match, håll in OK → Åtgärda kanal, välj rätt kanal och välj sedan ett nätverk eller ett lag att fortsätta använda den för.</string>
     <string name="sportsui_settings_notice_updating">Uppdaterar Sport…</string>
     <string name="sportsui_settings_notice_removed">Borttagen: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Sportsidan, matchpåminnelser och resultat på infobalken är av. Slå på och av i Inställningar → Meny &amp; funktioner."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Sportsidan, matchpåminnelser och resultat på infobalken är av. Slå på och av i Inställningar → Sidofält."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Ordningen på raderna för dina lag och ligor i Min sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Alla evenemang visar din regions ligor och allt du följer"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV ligger efter den riktiga matchen. Resultat, matchklocka och målaviseringar väntar så här länge så att de inte visas innan du ser det"</string>

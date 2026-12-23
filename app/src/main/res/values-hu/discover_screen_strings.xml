@@ -188,4 +188,5 @@
     <string name="discover_country_this_tv">Ez a tévé</string>
     <string name="discover_country_empty">Jelenleg nincs mit mutatni itt: %1$s</string>
     <string name="discover_country_empty_sub">Próbáld újra később, vagy válts országot.</string>
+    <string name="discover_regional">"Regionális"</string>
 </resources>

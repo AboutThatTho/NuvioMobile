@@ -199,7 +199,7 @@ internal fun MuiUfcPage(
                         val art = arts[ev.id]
                         val image = art?.thumb ?: art?.fanart ?: art?.banner ?: art?.poster
                         Column(Modifier.width(CARD_W)) {
-                            MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = RoundedCornerShape(16.dp), scale = 1f, card = true, onClick = {
+                            MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = com.nuvio.tv.ui.components.pageCardShape(16.dp), scale = 1f, card = true, onClick = {
                                 scope.launch {
                                     val own = art?.video?.takeIf { it.isNotBlank() }
                                     val clip = if (own != null) {
@@ -208,7 +208,7 @@ internal fun MuiUfcPage(
                                     if (clip != null) onPlayClip(clip) else LiveTvNotice.show(noVideo)
                                 }
                             }) { _ ->
-                                Box(Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp)).background(Mui.Raised)) {
+                                Box(Modifier.fillMaxSize().clip(com.nuvio.tv.ui.components.pageCardShape(16.dp)).background(Mui.Raised)) {
                                     if (image != null) AsyncImage(model = artRequest(image, 440, 248), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                                     else Box(Modifier.fillMaxSize().angleGradient(listOf(vivid(base), cardMiddle(vivid(base), vivid(companion(base))), vivid(companion(base))), 135f, listOf(0f, 0.5f, 1f)), contentAlignment = Alignment.Center) {
                                         MuiText(shortName(ev.title), size = 20, weight = FontWeight.Black, maxLines = 2, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 40.dp))
@@ -236,10 +236,10 @@ internal fun MuiUfcPage(
                     val featured = next != null && ev.id == next.id && (sameDay(ev.startMs, now) || ev.startMs - now < 7 * 24 * 3_600_000L)
                     val over = ev.state == GameState.POST
                     Column(Modifier.width(if (featured) 132.dp else 112.dp)) {
-                        MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(2f / 3f), shape = RoundedCornerShape(14.dp), scale = 1f, card = true, onClick = { onOpen(ev) }) { _ ->
+                        MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(2f / 3f), shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), scale = 1f, card = true, onClick = { onOpen(ev) }) { _ ->
                             Box(Modifier.fillMaxSize()) {
                                 UfcPoster(arts[ev.id], ev, Modifier.fillMaxSize().alpha(if (over) 0.78f else 1f))
-                                if (featured) Box(Modifier.fillMaxSize().border(3.dp, Mui.accent, RoundedCornerShape(14.dp)))
+                                if (featured) Box(Modifier.fillMaxSize().border(3.dp, Mui.accent, com.nuvio.tv.ui.components.pageCardShape(14.dp)))
                                 val tag = when { featured && sameDay(ev.startMs, now) -> "TODAY"; featured -> "NEXT"; over -> "REPLAY"; else -> null }
                                 if (tag != null) Box(Modifier.align(Alignment.BottomStart).padding(6.dp).clip(RoundedCornerShape(6.dp)).background(if (featured) Mui.accent else Color(0xB3000000)).padding(horizontal = 7.dp, vertical = 2.dp)) {
                                     MuiText(tag, size = 11, weight = FontWeight.Black)
@@ -260,7 +260,7 @@ internal fun MuiUfcPage(
 private fun UfcPoster(art: EventArt?, ev: SportsEvent, modifier: Modifier) {
     val url = art?.poster ?: art?.thumb ?: art?.fanart
     var failed by remember(url) { androidx.compose.runtime.mutableStateOf(false) }
-    Box(modifier.clip(RoundedCornerShape(14.dp)).background(Mui.Raised)) {
+    Box(modifier.clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(Mui.Raised)) {
         if (url != null && !failed) {
             AsyncImage(model = artRequest(url, 320, 480), contentDescription = ev.title, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter, modifier = Modifier.fillMaxSize(), onError = { failed = true })
         } else {

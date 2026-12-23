@@ -567,7 +567,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">还没有关联。在比赛中按住 OK → 修复频道，选择正确的频道，然后选择一个频道或球队以继续使用它。</string>
     <string name="sportsui_settings_notice_updating">正在更新体育…</string>
     <string name="sportsui_settings_notice_removed">已移除：%1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"体育页面、比赛提醒和信息栏上的比分已关闭。可在设置 → 菜单与功能中开启或关闭。"</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"体育页面、比赛提醒和信息栏上的比分已关闭。可在设置 → 侧边栏中开启或关闭。"</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"“我的体育”中你的球队和联赛各行的顺序"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"“所有赛事”显示你所在地区的联赛，以及你关注的内容"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV 比现场比赛有延迟。比分、比赛时钟、赛果和得分提醒会等待这么久，以免在你看到之前就显示"</string>

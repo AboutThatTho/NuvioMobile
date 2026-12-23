@@ -175,13 +175,13 @@ private fun RoundButton(icon: ImageVector, label: String, onClick: () -> Unit) {
 private fun GroupButton(group: ChannelGroup, on: Boolean, onClick: () -> Unit, onHold: () -> Unit) {
     Row(
         Modifier.height(40.dp).clip(RoundedCornerShape(50))
-            .background(if (on) NuvioTheme.colors.TextPrimary else guideSurface())
+            .background(if (on) NuvioTheme.colors.FocusBackground else guideSurface())
             .spokenChosen(on)
             .combinedClickable(role = Role.Tab, onClick = onClick, onLongClick = onHold)
             .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val ink = if (on) NuvioTheme.colors.Background else NuvioTheme.colors.TextPrimary
+        val ink = NuvioTheme.colors.TextPrimary
         if (group.locked) {
             Icon(Icons.Default.Lock, null, tint = ink, modifier = Modifier.size(14.dp))
             Spacer(Modifier.width(6.dp))

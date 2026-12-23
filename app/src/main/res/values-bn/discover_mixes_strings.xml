@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="discover_mixes_title">চ্যানেলগুলি</string>
-    <string name="discover_mixes_add">কাস্টম চ্যানেলে যোগ করুন</string>
-    <string name="discover_mixes_add_title">%1$s কাস্টম চ্যানেলে যোগ করুন</string>
+    <string name="discover_mixes_add">চ্যানেলে যোগ করুন</string>
+    <string name="discover_mixes_add_title">%1$s চ্যানেলে যোগ করুন</string>
     <string name="discover_mixes_already_in">এই চ্যানেলে আগে থেকেই আছে</string>
     <string name="discover_mixes_new">নতুন কাস্টম চ্যানেল</string>
     <string name="discover_mixes_name_title">এই চ্যানেলের নাম দিন</string>

@@ -162,7 +162,7 @@ class NuvioColorScheme(
     val BorderFocused = FocusRing
     val BorderMuted = Border.copy(alpha = Border.alpha * 0.58f)
 
-    /** What a whole page is painted with: `Modifier.background(NuvioTheme.colors.Page)`. */
+    /** What a whole page is painted with: `Modifier.pageBackground(NuvioTheme.colors.Page)`. */
     val Page: Brush = skin.page(Background, Secondary, SecondaryVariant)
 
     val Scrim = NuvioPrimitives.black.copy(alpha = 0.62f)

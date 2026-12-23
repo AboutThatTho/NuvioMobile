@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.toggleReminder
 import com.nuvio.tv.livetv.sports.alertsFromFollows
@@ -394,11 +395,11 @@ internal fun MuiGamePage(
     LaunchedEffect(zipUp) { if (zipUp) { delay(8_000); zipUp = false } }
     val upright = rememberIsMobileView()
     MuiScale {
-    Box(Modifier.fillMaxSize().background(Mui.Veil).muiOwnsRemote(onClose)) {
+    Box(Modifier.fillMaxSize().pageBackground(Modifier.background(Mui.Veil)).muiOwnsRemote(onClose)) {
         GamePageColumn(
             // Upright on a phone it's the whole screen.
-            (if (upright) Modifier.fillMaxSize() else Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(SHEET_W)
-                .clip(RoundedCornerShape(topStart = 26.dp, bottomStart = 26.dp))).background(Mui.Card)
+            (if (upright) Modifier.fillMaxSize().pageBackground(Modifier.background(Mui.Card)) else Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(SHEET_W)
+                .clip(RoundedCornerShape(topStart = 26.dp, bottomStart = 26.dp)).background(Mui.Card))
                 .onFocusChanged { panelFocused = it.hasFocus }
                 .focusRequester(panelReq)
                 .gamePageFocus(childOpen),

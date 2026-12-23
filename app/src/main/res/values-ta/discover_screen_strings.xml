@@ -187,4 +187,5 @@
     <string name="discover_country_why_made_film">%1$s இல் தயாரான படம், தற்போது மிகப் பிரபலமானவற்றில் ஒன்று.</string>
     <string name="discover_country_setting">Discover-இல் என் நாட்டைக் காட்டு</string>
     <string name="discover_country_setting_sub">ஸ்ட்ரீம் செய்ய முதல் 10, திரையரங்குகளில் உள்ளவை, உங்கள் நாட்டில் தயாரானவை. உங்கள் Android TV-இல் அமைத்த நாட்டுடன் தொடங்கும்; பக்கத்தில் \'நாட்டை மாற்று\' வேறொன்றைத் தேர்ந்தெடுக்கும்.</string>
+    <string name="discover_regional">"பிராந்தியம்"</string>
 </resources>

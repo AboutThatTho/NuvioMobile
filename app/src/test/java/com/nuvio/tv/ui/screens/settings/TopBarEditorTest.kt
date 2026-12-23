@@ -37,7 +37,7 @@ import org.robolectric.annotation.GraphicsMode
 /** Arrange Your Info Bar: pieces of Home's top bar are moved and hidden with the remote. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class TopBarEditorTest {
     @get:Rule val compose = createComposeRule()

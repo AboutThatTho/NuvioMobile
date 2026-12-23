@@ -560,7 +560,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Zatím žádné odkazy. Na zápase podržte OK → Opravit kanál, vyberte správný kanál a pak zvolte síť nebo tým, aby se dál používal.</string>
     <string name="sportsui_settings_notice_updating">Aktualizuji Sport…</string>
     <string name="sportsui_settings_notice_removed">Odebráno: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Stránka Sport, připomínky zápasů a výsledky na informační liště jsou vypnuté. Zapíná a vypíná se to v Nastavení → Nabídka a funkce."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Stránka Sport, připomínky zápasů a výsledky na informační liště jsou vypnuté. Zapíná a vypíná se to v Nastavení → Boční panel."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Pořadí řádků vašich týmů a lig v Můj sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Všechny události ukazují ligy vašeho regionu a vše, co sledujete"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV je oproti živému zápasu zpožděná. Skóre, čas zápasu, výsledky a upozornění na góly počkají tuto dobu, aby se neukázaly dřív, než to uvidíte"</string>

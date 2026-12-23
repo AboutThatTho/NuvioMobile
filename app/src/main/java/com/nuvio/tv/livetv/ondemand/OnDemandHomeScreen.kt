@@ -314,6 +314,8 @@ fun OnDemandHomeScreen(
     // Home's settings, with this page's rows (no Continue Watching, no addon hero, no trailers:
     // those belong to Home).
     val ui = base.copy(
+        posterCardWidthDp = com.nuvio.tv.ui.components.pageCardWidth(base.posterCardWidthDp),
+        posterCardCornerRadiusDp = com.nuvio.tv.ui.components.pageCorner(base.posterCardCornerRadiusDp.dp).value.roundToInt(),
         catalogRows = rows,
         homeRows = homeRows,
         gridItems = gridItems,

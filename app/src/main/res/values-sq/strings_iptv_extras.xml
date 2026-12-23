@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Kontrollet kryhen në faqet e ndeshjeve dhe te stacionet e grupuara në udhëzuesin TV.</string>
     <string name="iptv_sports_settings_subtitle">Rezultatet dhe oraret, dhe cilat nga kanalet tuaja tregojnë çdo ndeshje</string>
     <string name="iptv_sports_turned_off">Sportet janë fikur</string>
-    <string name="iptv_sports_turned_off_hint">Faqja e Sporteve, kujtesat e ndeshjeve dhe rezultatet në shiritin e infos janë fikur. Ndizet dhe fiket te Cilësimet → Menuja dhe Veçoritë.</string>
+    <string name="iptv_sports_turned_off_hint">Faqja e Sporteve, kujtesat e ndeshjeve dhe rezultatet në shiritin e infos janë fikur. Ndizet dhe fiket te Cilësimet → Shiriti anësor.</string>
     <string name="iptv_sports_your_teams">Skuadrat tuaja</string>
     <string name="iptv_sports_teams_leagues_follow">Skuadrat dhe ligat që ndjek</string>
     <string name="iptv_sports_follow_none">Asgjë ende. Ndiqni skuadra dhe liga për t\'i parë te Sportet e mia.</string>

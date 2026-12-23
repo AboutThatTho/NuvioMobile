@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.statusBarsPadding
 import com.nuvio.tv.mobile.rememberIsMobileView
@@ -167,11 +168,13 @@ fun LibraryScreen(
         }
     }
     val libraryInset = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, 16.dp) // Narrower side margin on a phone
-    val posterCardStyle = remember(uiState.posterCardWidthDp, uiState.posterCardCornerRadiusDp) {
+    val cardWidthDp = com.nuvio.tv.ui.components.pageCardWidth(uiState.posterCardWidthDp)
+    val cardCorner = com.nuvio.tv.ui.components.pageCorner(uiState.posterCardCornerRadiusDp.dp)
+    val posterCardStyle = remember(cardWidthDp, cardCorner) {
         PosterCardDefaults.Style.copy(
-            width = uiState.posterCardWidthDp.dp,
-            height = (uiState.posterCardWidthDp * 3 / 2).dp,
-            cornerRadius = uiState.posterCardCornerRadiusDp.dp
+            width = cardWidthDp.dp,
+            height = (cardWidthDp * 3 / 2).dp,
+            cornerRadius = cardCorner
         )
     }.let { // No highlight on a phone
         it.copy(focusedBorderWidth = com.nuvio.tv.mobile.mobileDp(it.focusedBorderWidth, 0.dp))
@@ -289,7 +292,7 @@ fun LibraryScreen(
         modifier = Modifier
             .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Clear of the status bar in the mobile view
             .fillMaxSize()
-            .background(NuvioTheme.colors.Page)
+            .pageBackground(NuvioTheme.colors.Page)
             .restoreGridFocus {
                 val key = lastFocusedPosterKey?.takeIf { it in visibleItemIndexByKey } ?: firstVisibleCardKey
                 key?.let { posterFocusRequesters[it] }

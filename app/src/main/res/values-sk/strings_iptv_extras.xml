@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Kontroly prebiehajú na stránkach zápasov a na zoskupených staniciach v TV sprievodcovi.</string>
     <string name="iptv_sports_settings_subtitle">Skóre a rozpisy a ktoré z vašich kanálov vysielajú jednotlivé zápasy</string>
     <string name="iptv_sports_turned_off">Šport je vypnutý</string>
-    <string name="iptv_sports_turned_off_hint">Stránka Šport, pripomienky zápasov a skóre na informačnej lište sú vypnuté. Zapína a vypína sa v Nastavenia → Ponuka a funkcie.</string>
+    <string name="iptv_sports_turned_off_hint">Stránka Šport, pripomienky zápasov a skóre na informačnej lište sú vypnuté. Zapína a vypína sa v Nastavenia → Bočný panel.</string>
     <string name="iptv_sports_your_teams">Vaše tímy</string>
     <string name="iptv_sports_teams_leagues_follow">Tímy a ligy, ktoré sledujem</string>
     <string name="iptv_sports_follow_none">Zatiaľ nič. Sledujte tímy a ligy, aby sa zobrazili v časti Môj šport.</string>

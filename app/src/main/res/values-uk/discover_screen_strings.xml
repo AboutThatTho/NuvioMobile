@@ -194,4 +194,5 @@
     <string name="discover_country_this_tv">Цей телевізор</string>
     <string name="discover_country_empty">Зараз нема що показати: %1$s</string>
     <string name="discover_country_empty_sub">Спробуйте пізніше або змініть країну.</string>
+    <string name="discover_regional">"Регіональне"</string>
 </resources>

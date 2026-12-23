@@ -13,10 +13,10 @@
     <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Página de apps"</string>
     <string name="button_mapper_open_page_subtitle">"Abre la página %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Abrir el menú del engranaje"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Abre el menú del engranaje en la parte superior de Inicio"</string>
+    <string name="button_mapper_open_quick_settings">"Abrir los ajustes rápidos"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"Abre los ajustes rápidos en la parte superior de Inicio"</string>
     <string name="button_mapper_open_google_home">"Abrir Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Abre el panel de Google Home del menú del engranaje (solo Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Abre el panel de Google Home de los ajustes rápidos (solo Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Ir a lo que suena ahora"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Abre lo que se está reproduciendo: Música, un vídeo de nuTube o la app que suena"</string>
     <string name="button_mapper_background_audio_play_pause">"Reproducir/pausar el audio en segundo plano"</string>

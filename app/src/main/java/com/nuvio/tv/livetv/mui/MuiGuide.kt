@@ -1097,7 +1097,7 @@ internal fun MuiGuide(
                                     right = ((overrideOf(ch) ?: programs[ch.key]).orEmpty().firstOrNull { it.isLive(now) && it.stopMs > windowStart }
                                         ?.let { reqFor(cellKey(ch, it)) }) ?: FocusRequester.Default
                                 },
-                                shape = RoundedCornerShape(14.dp), scale = 1f, ring = false,
+                                shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), scale = 1f, ring = false,
                                 requester = reqFor(nameKey(ch)),
                                 onFocusChange = { f ->
                                     if (f) {
@@ -1365,7 +1365,7 @@ private fun GuideNameCell(ch: LiveChannel, s: com.nuvio.tv.livetv.model.LiveTvSe
     val accent = Mui.accent
     Row(
         Modifier.width(nameW).fillMaxHeight().padding(vertical = 4.dp).padding(end = 12.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(com.nuvio.tv.ui.components.pageCardShape(14.dp))
             // The channel of the show you are on is marked, so the eye can follow the row. Browsing by channel name,
             // the name under the highlight gets the same look as a highlighted show (lighter fill, accent bar).
             .background(if (focused) Mui.Focus else if (rowSel) Mui.Card else Color.Transparent)
@@ -1666,7 +1666,7 @@ private fun GuideGap(x: androidx.compose.ui.unit.Dp, w: androidx.compose.ui.unit
     if (w <= 8.dp) return
     Box(
         Modifier.offset(x = x).width(w).fillMaxHeight().padding(vertical = 4.dp, horizontal = 3.dp)
-            .clip(RoundedCornerShape(14.dp)).background(Mui.Sheer.copy(alpha = 0.5f)).padding(horizontal = 16.dp),
+            .clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(Mui.Sheer.copy(alpha = 0.5f)).padding(horizontal = 16.dp),
         contentAlignment = Alignment.CenterStart,
     ) {
         if (w > 90.dp) MuiText(text, size = 15, color = Mui.Dim.copy(alpha = 0.7f), maxLines = 1)
@@ -1699,7 +1699,7 @@ private fun GuideCell(
 ) {
     MuiFocusBox(
         Modifier.offset(x = x).width(w).fillMaxHeight().padding(vertical = 4.dp, horizontal = 3.dp),
-        shape = RoundedCornerShape(14.dp),
+        shape = com.nuvio.tv.ui.components.pageCardShape(14.dp),
         scale = 1f,
         requester = requester,
         onFocusChange = { focused ->
@@ -1715,7 +1715,7 @@ private fun GuideCell(
         val fill = if (focused) Mui.Focus else if (live) accent.copy(alpha = 0.14f) else Mui.Sheer
         // Only the highlight and progress bars touch the edge. A rounded background
         // avoids a clipping layer for every other cell. Text is inset by 16 dp.
-        val shape = RoundedCornerShape(14.dp)
+        val shape = com.nuvio.tv.ui.components.pageCardShape(14.dp)
         val surface = if (focused || (live && progress > 0f)) {
             Modifier.clip(shape).background(fill)
         } else {
@@ -1952,7 +1952,7 @@ private fun GuideInfoPanel(
             // Use the space reserved at the end of the toolbar above. Keep the bottom
             // on the info panel baseline so the timeline never loses a channel row.
             Modifier.width(previewWidth).fillMaxHeight().wrapContentHeight(Alignment.Bottom, unbounded = true)
-                .aspectRatio(16f / 9f).clip(RoundedCornerShape(14.dp)).background(Color.Black)
+                .aspectRatio(16f / 9f).clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(Color.Black)
                 .onGloballyPositioned { onPreviewRect(it.boundsInWindow()) }
         ) {
             if (playing != null && !small) {
@@ -2028,11 +2028,11 @@ private fun GuideGroupColumn(
         Box(Modifier.fillMaxWidth().height(rulerHeight), contentAlignment = Alignment.BottomStart) {
             MuiFocusBox(
                 Modifier.fillMaxWidth().padding(bottom = 6.dp).height(40.dp),
-                shape = RoundedCornerShape(14.dp), scale = 1f, requester = searchReq,
+                shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), scale = 1f, requester = searchReq,
                 onFocusChange = { searchFocused = it }, onClick = onSearch,
             ) { focused ->
                 Row(
-                    Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp)).background(if (focused) Mui.Focus else Mui.Sheer).padding(horizontal = 14.dp),
+                    Modifier.fillMaxSize().clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(if (focused) Mui.Focus else Mui.Sheer).padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     androidx.compose.material3.Icon(Icons.Filled.Search, null, tint = if (focused) Mui.Text else Mui.Dim, modifier = Modifier.size(20.dp))
@@ -2092,7 +2092,7 @@ private fun GuideGroupTile(
 ) {
     MuiFocusBox(
         modifier.fillMaxWidth().height(ROW_H).padding(vertical = 4.dp, horizontal = 2.dp),
-        shape = RoundedCornerShape(14.dp), scale = 1f, requester = requester,
+        shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), scale = 1f, requester = requester,
         onClick = onOk, onLong = onLong,
     ) { focused ->
         // Leaving the row for Search, the toolbar or a different group cancels the delay.
@@ -2105,7 +2105,7 @@ private fun GuideGroupTile(
         val accent = Mui.accent
         val lit = focused || selected
         Row(
-            Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp))
+            Modifier.fillMaxSize().clip(com.nuvio.tv.ui.components.pageCardShape(14.dp))
                 // Like the guide's cells: the highlight is the lighter fill with an accent bar; the group on screen
                 // is tinted with the accent (theme colour = picked).
                 .background(if (focused) Mui.Focus else if (selected) accent.copy(alpha = 0.14f) else Mui.Sheer)
@@ -2163,10 +2163,10 @@ private fun GuidePlaylistHeading(
 ) {
     MuiFocusBox(
         modifier.fillMaxWidth().height(ROW_H).padding(vertical = 4.dp, horizontal = 2.dp),
-        shape = RoundedCornerShape(14.dp), scale = 1f, requester = requester, onClick = onOk, onLong = onLong,
+        shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), scale = 1f, requester = requester, onClick = onOk, onLong = onLong,
     ) { focused ->
         Row(
-            Modifier.fillMaxSize().clip(RoundedCornerShape(14.dp)).background(if (focused) Mui.Focus else Color.Transparent).padding(horizontal = 14.dp),
+            Modifier.fillMaxSize().clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(if (focused) Mui.Focus else Color.Transparent).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             androidx.compose.material3.Icon(

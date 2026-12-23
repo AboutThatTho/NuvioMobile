@@ -183,7 +183,7 @@ import java.util.TimeZone
 internal val CARD_W: Dp @Composable get() = rememberMuiWideCardSize().width
 internal val CARD_H: Dp @Composable get() = rememberMuiWideCardSize().height
 private val CARD_R = 15.dp
-private val gameCardShape = RoundedCornerShape(CARD_R)
+private val gameCardShape: RoundedCornerShape @Composable get() = com.nuvio.tv.ui.components.pageCardShape(CARD_R)
 private val CARD_GAP = 18.dp
 /** League circle: 158 px at 1920 px wide. */
 private val LEAGUE_D = 99.dp

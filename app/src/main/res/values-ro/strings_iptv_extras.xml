@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Verificările rulează pe paginile de meciuri și pe stațiile grupate din ghidul TV.</string>
     <string name="iptv_sports_settings_subtitle">Scoruri și programe și care dintre canalele tale difuzează fiecare meci</string>
     <string name="iptv_sports_turned_off">Sportul este dezactivat</string>
-    <string name="iptv_sports_turned_off_hint">Pagina Sport, mementourile de meciuri și scorurile de pe bara de informații sunt dezactivate. Se activează și se dezactivează în Setări → Meniu și funcții.</string>
+    <string name="iptv_sports_turned_off_hint">Pagina Sport, mementourile de meciuri și scorurile de pe bara de informații sunt dezactivate. Se activează și se dezactivează în Setări → Bară laterală.</string>
     <string name="iptv_sports_your_teams">Echipele mele</string>
     <string name="iptv_sports_teams_leagues_follow">Echipe și ligi pe care le urmăresc</string>
     <string name="iptv_sports_follow_none">Nimic încă. Urmărește echipe și ligi pentru a le vedea în Sportul meu.</string>

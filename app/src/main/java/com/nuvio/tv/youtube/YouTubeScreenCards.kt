@@ -150,7 +150,7 @@ internal fun ItemCard(
     }
     // YouTube's look (owner, Dec 20): only the thumbnail is highlighted, with Nuvio's ring and a lift as on Home's
     // cards; the title and info stay on the page under it. Always padded, so nothing moves on focus.
-    val thumbShape = RoundedCornerShape(NuvioTheme.radii.lg)
+    val thumbShape = com.nuvio.tv.ui.components.pageCardShape(NuvioTheme.radii.lg)
     val scale by androidx.compose.animation.core.animateFloatAsState(
         if (focused) FOCUSED_CARD_SCALE else 1f, androidx.compose.animation.core.tween(150), label = "cardScale" // theme-check: ok (animation label, not shown)
     )

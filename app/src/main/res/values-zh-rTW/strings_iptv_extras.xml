@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">檢查會在比賽頁面和電視節目單中的分組頻道上執行。</string>
     <string name="iptv_sports_settings_subtitle">比分和賽程，以及你的哪些頻道播出每場比賽</string>
     <string name="iptv_sports_turned_off">體育已關閉</string>
-    <string name="iptv_sports_turned_off_hint">體育頁面、比賽提醒和資訊條上的比分都已關閉。請在“設定 → 選單與功能”中開關。</string>
+    <string name="iptv_sports_turned_off_hint">體育頁面、比賽提醒和資訊條上的比分都已關閉。請在“設定 → 側邊欄”中開關。</string>
     <string name="iptv_sports_your_teams">你的球隊</string>
     <string name="iptv_sports_teams_leagues_follow">我關注的球隊與聯賽</string>
     <string name="iptv_sports_follow_none">還沒有內容。關注球隊和聯賽後，它們會顯示在“我的體育”中。</string>

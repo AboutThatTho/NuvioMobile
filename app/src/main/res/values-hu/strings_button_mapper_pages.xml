@@ -13,10 +13,10 @@
     <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Alkalmazások oldal"</string>
     <string name="button_mapper_open_page_subtitle">"%1$s oldal megnyitása"</string>
-    <string name="button_mapper_open_quick_settings">"Fogaskerék menü megnyitása"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"A Kezdőlap tetején lévő fogaskerék menü megnyitása"</string>
+    <string name="button_mapper_open_quick_settings">"Gyorsbeállítások megnyitása"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"A Kezdőlap tetején lévő Gyorsbeállítások megnyitása"</string>
     <string name="button_mapper_open_google_home">"Google Home megnyitása"</string>
-    <string name="button_mapper_open_google_home_subtitle">"A fogaskerék menü Google Home paneljének megnyitása (csak Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"A Gyorsbeállítások Google Home paneljének megnyitása (csak Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Ugrás a most játszotthoz"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Megnyitja, ami éppen szól: a Zenét, egy nuTube-videót vagy a lejátszó alkalmazást"</string>
     <string name="button_mapper_background_audio_play_pause">"Háttérhang lejátszása/szünet"</string>

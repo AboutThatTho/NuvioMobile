@@ -69,7 +69,7 @@ private fun PosterCard(
     onLongClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(10.dp)
+    val shape = com.nuvio.tv.ui.components.pageCardShape(10.dp)
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Box(
             modifier
@@ -121,7 +121,7 @@ internal fun PosterGrid(
     }
     LazyVerticalGrid(
         state = gridState,
-        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else 7), // 3 posters across on a phone
+        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else com.nuvio.tv.ui.components.pageColumns(7)), // 3 posters across on a phone
         contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp), top = 6.dp, bottom = 60.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -167,7 +167,7 @@ internal fun FollowingGrid(
     }
     LazyVerticalGrid(
         state = gridState,
-        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else 7), // 3 posters across on a phone
+        columns = GridCells.Fixed(if (com.nuvio.tv.mobile.rememberIsMobileView()) 3 else com.nuvio.tv.ui.components.pageColumns(7)), // 3 posters across on a phone
         contentPadding = PaddingValues(start = com.nuvio.tv.mobile.mobileDp(64.dp, 12.dp), end = com.nuvio.tv.mobile.mobileDp(40.dp, 12.dp), top = 6.dp, bottom = 60.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)

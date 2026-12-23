@@ -13,10 +13,10 @@
     <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"עמוד האפליקציות"</string>
     <string name="button_mapper_open_page_subtitle">"פתיחת העמוד %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"פתיחת תפריט גלגל השיניים"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"פתיחת תפריט גלגל השיניים בראש מסך הבית"</string>
+    <string name="button_mapper_open_quick_settings">"פתיחת ההגדרות המהירות"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"פתיחת ההגדרות המהירות בראש מסך הבית"</string>
     <string name="button_mapper_open_google_home">"פתיחת Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"פתיחת חלונית Google Home בתפריט גלגל השיניים (Google TV בלבד)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"פתיחת חלונית Google Home בהגדרות המהירות (Google TV בלבד)"</string>
     <string name="button_mapper_open_now_playing">"מעבר למה שמתנגן"</string>
     <string name="button_mapper_open_now_playing_subtitle">"פתיחת מה שמתנגן: מוזיקה, סרטון nuTube או האפליקציה המנגנת"</string>
     <string name="button_mapper_background_audio_play_pause">"הפעלה/השהיה של שמע ברקע"</string>

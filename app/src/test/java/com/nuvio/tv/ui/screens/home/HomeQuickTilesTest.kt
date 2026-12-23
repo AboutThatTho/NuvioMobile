@@ -39,7 +39,7 @@ import org.robolectric.annotation.GraphicsMode
 
 /** The gear panel's tiles: carried with the D-pad and hidden, as the apps are. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class HomeQuickTilesTest {
     @get:Rule val compose = createComposeRule()

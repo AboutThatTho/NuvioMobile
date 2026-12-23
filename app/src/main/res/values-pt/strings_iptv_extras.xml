@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">As verificações rodam nas páginas dos jogos e nas emissoras agrupadas do guia de TV.</string>
     <string name="iptv_sports_settings_subtitle">Placares e agendas, e quais dos seus canais mostram cada jogo</string>
     <string name="iptv_sports_turned_off">Esportes está desligado</string>
-    <string name="iptv_sports_turned_off_hint">A página de Esportes, os lembretes de jogos e os placares na barra de informações estão desligados. Liga e desliga em Configurações → Menu e recursos.</string>
+    <string name="iptv_sports_turned_off_hint">A página de Esportes, os lembretes de jogos e os placares na barra de informações estão desligados. Liga e desliga em Configurações → Barra lateral.</string>
     <string name="iptv_sports_your_teams">Seus times</string>
     <string name="iptv_sports_teams_leagues_follow">Times e ligas que eu sigo</string>
     <string name="iptv_sports_follow_none">Nada ainda. Siga times e ligas para vê-los em Meus Esportes.</string>

@@ -550,7 +550,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Nog geen koppelingen. Houd op een wedstrijd OK ingedrukt → Zender corrigeren, kies de juiste zender en kies daarna een netwerk of een team om hem te blijven gebruiken.</string>
     <string name="sportsui_settings_notice_updating">Sport bijwerken…</string>
     <string name="sportsui_settings_notice_removed">Verwijderd: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"De sportpagina, wedstrijdherinneringen en scores in de infobalk staan uit. Je zet ze aan en uit in Instellingen → Menu &amp; functies."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"De sportpagina, wedstrijdherinneringen en scores in de infobalk staan uit. Je zet ze aan en uit in Instellingen → Zijbalk."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"De volgorde van de rijen van je teams en competities in Mijn Sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Alle evenementen toont de competities van je regio, plus alles wat je volgt"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV loopt achter op de livewedstrijd. Scores, wedstrijdklokken, uitslagen en scoremeldingen wachten zo lang, zodat ze niet verschijnen voordat jij het ziet"</string>

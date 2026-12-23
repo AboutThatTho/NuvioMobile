@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">जाँच गेम पेजों पर और टीवी गाइड में ग्रुप किए गए स्टेशनों पर चलती है।</string>
     <string name="iptv_sports_settings_subtitle">स्कोर और शेड्यूल, और आपके कौन से चैनल हर गेम दिखाते हैं</string>
     <string name="iptv_sports_turned_off">स्पोर्ट्स बंद है</string>
-    <string name="iptv_sports_turned_off_hint">स्पोर्ट्स पेज, गेम रिमाइंडर और जानकारी बार पर स्कोर बंद हैं। यह सेटिंग्स → मेनू और सुविधाएँ में चालू और बंद होता है।</string>
+    <string name="iptv_sports_turned_off_hint">स्पोर्ट्स पेज, गेम रिमाइंडर और जानकारी बार पर स्कोर बंद हैं। यह सेटिंग्स → साइडबार में चालू और बंद होता है।</string>
     <string name="iptv_sports_your_teams">आपकी टीमें</string>
     <string name="iptv_sports_teams_leagues_follow">मैं जिन टीमों और लीग को फ़ॉलो करता हूँ</string>
     <string name="iptv_sports_follow_none">अभी कुछ नहीं है। My Sports पर देखने के लिए टीमें और लीग फ़ॉलो करें।</string>

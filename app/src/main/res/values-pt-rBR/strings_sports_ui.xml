@@ -75,7 +75,7 @@
     <string name="sportsui_origin_calendar">"Calendário"</string>
     <string name="sportsui_probe_not_checked">"Não marcado"</string>
     <string name="sportsui_yesterday">"Ontem"</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A página Esportes, os lembretes de jogos e os placares na barra de informações estão desativados. Isso se ativa e desativa em Configurações → Menu e recursos."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A página Esportes, os lembretes de jogos e os placares na barra de informações estão desativados. Isso se ativa e desativa em Configurações → Barra lateral."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"A ordem das fileiras dos seus times e ligas em Meus Esportes"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Todos os eventos mostra as ligas da sua região e tudo que você segue"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"O IPTV fica atrasado em relação ao jogo real. Placares, tempo de jogo, resultados e avisos de pontos esperam este tempo para não aparecerem antes de você ver"</string>
