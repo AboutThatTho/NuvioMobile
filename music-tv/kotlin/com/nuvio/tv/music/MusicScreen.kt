@@ -833,6 +833,7 @@ private val MusicTopTabs = listOf(
 private val TopBarHeight = NUVIO_TAB_ROUND + NUVIO_TAB_LIFT_ROOM * 2
 
 /** Music's top bar: its tabs, then what is playing, Party, the account, settings and the time. */
+@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 private fun MusicTopNavigation(
     selectedTab: MusicTab,
