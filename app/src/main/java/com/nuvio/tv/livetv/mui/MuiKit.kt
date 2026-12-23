@@ -1306,9 +1306,31 @@ private fun MuiTabText(text: String, color: Color) {
         style = style.copy(fontSize = style.fontSize / fit, lineHeight = style.lineHeight / fit, letterSpacing = style.letterSpacing / fit))
 }
 
+/** A page's main tab, on every redesigned page: Nuvio's `NuvioTab` (Library's Saved / Cloud), the same size on the screen. Only its name. */
+@Composable
+internal fun MuiTab(
+    text: String,
+    selected: Boolean,
+    modifier: Modifier = Modifier,
+    requester: FocusRequester? = null,
+    onFocusChange: (Boolean) -> Unit = {},
+    onLong: (() -> Unit)? = null,
+    onClick: () -> Unit,
+) {
+    MuiFocusBox(
+        modifier, shape = RoundedCornerShape(50), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onFocusChange = onFocusChange,
+        onLong = onLong, onClick = onClick,
+    ) { focused ->
+        Row(
+            Modifier.height(MuiTopBarHeight).muiButton(focused, selected, Mui.Card).padding(horizontal = MuiTabSide),
+            verticalAlignment = Alignment.CenterVertically,
+        ) { MuiTabText(text, muiButtonText(focused, selected)) }
+    }
+}
+
 /**
  * A round top-bar button (Sports board): an icon, and its name beside it while it is highlighted. Used on every new-look top bar.
- * [showName]: always show the name, as every tab does; only Sports' sport icons show it on the picked one alone.
+ * [showName]: show the name without the highlight too (Sports' picked sport). A page's main tabs are [MuiTab].
  * [badge]: a small count on the round icon while the name is hidden (Recordings' Scheduled / Series).
  */
 @Composable

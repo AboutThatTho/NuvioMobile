@@ -34,9 +34,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ViewAgenda
-import androidx.compose.material.icons.filled.ViewWeek
-import androidx.compose.material.icons.filled.CalendarViewMonth
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.NotificationsActive
@@ -75,7 +72,6 @@ import com.nuvio.tv.livetv.mui.muiTabStrip
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
-import com.nuvio.tv.livetv.mui.MuiTopBarHeight
 import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.livetv.ui.formatClock
@@ -89,6 +85,7 @@ import com.nuvio.tv.livetv.mui.MuiTopBarClockGap
 import com.nuvio.tv.livetv.mui.MuiBarClock
 import com.nuvio.tv.livetv.mui.muiPageFrame
 import com.nuvio.tv.livetv.mui.MuiTopBarGap
+import com.nuvio.tv.livetv.mui.MuiTab
 import com.nuvio.tv.livetv.mui.muiTopBarRow
 
 /*
@@ -99,7 +96,7 @@ import com.nuvio.tv.livetv.mui.muiTopBarRow
  */
 
 /** One filter button next to the title (Shows, Movies, On my TV, Games, or Airing today's own). */
-internal class MuiCalFilter(val label: String, val selected: Boolean, val icon: androidx.compose.ui.graphics.vector.ImageVector? = null, val onClick: () -> Unit)
+internal class MuiCalFilter(val label: String, val selected: Boolean, val onClick: () -> Unit)
 
 /** One tab under the title. */
 internal class MuiCalTabItem(val label: String, val selected: Boolean, val requester: FocusRequester?, val onClick: () -> Unit)
@@ -140,23 +137,18 @@ internal fun MuiCalendarChrome(
             if (viewsShown) {
                 // Tabs always show their names.
                 listOf(
-                    Triple("LIST", stringResource(R.string.calendar_view_agenda), Icons.Filled.ViewAgenda),
-                    Triple("WEEK", stringResource(R.string.iptv_calendar_view_week), Icons.Filled.ViewWeek),
-                    Triple("MONTH", stringResource(R.string.calendar_view_month), Icons.Filled.CalendarViewMonth),
-                ).forEach { (v, text, icon) ->
-                    MuiTopRound(
-                        icon, text, selected = view == v, showName = true,
+                    "LIST" to stringResource(R.string.calendar_view_agenda),
+                    "WEEK" to stringResource(R.string.iptv_calendar_view_week),
+                    "MONTH" to stringResource(R.string.calendar_view_month),
+                ).forEach { (v, text) ->
+                    MuiTab(
+                        text, selected = view == v,
                         requester = if (view == v) viewFocus else null,
                         onClick = { onView(v) },
                     )
                 }
             }
-            // The filters show their names too.
-            filters.forEach { f ->
-                val icon = f.icon
-                if (icon != null) MuiTopRound(icon, f.label, selected = f.selected, showName = true, onClick = f.onClick)
-                else MuiPill(f.label, selected = f.selected, height = MuiTopBarHeight, onClick = f.onClick)
-            }
+            filters.forEach { f -> MuiTab(f.label, selected = f.selected, onClick = f.onClick) }
         }
         // A plain round ⚙, like the other round buttons; its name shows while highlighted.
         val gear: @Composable () -> Unit = { MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_cal_settings), onClick = onSettings) }

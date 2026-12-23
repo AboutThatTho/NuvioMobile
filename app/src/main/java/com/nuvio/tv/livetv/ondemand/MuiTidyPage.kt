@@ -26,9 +26,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Lock
@@ -61,7 +58,6 @@ import com.nuvio.tv.domain.model.CollectionFolder
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiFocusBox
-import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
 import com.nuvio.tv.livetv.mui.muiBottomFade
@@ -74,6 +70,7 @@ import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.livetv.mui.MuiTopLine
 import com.nuvio.tv.livetv.mui.MuiTopBarGap
+import com.nuvio.tv.livetv.mui.MuiTab
 import com.nuvio.tv.livetv.mui.muiTopBarRow
 
 /*
@@ -112,10 +109,10 @@ internal fun MuiTidyHeader(
         playlist?.invoke()
         if (showKinds) {
             // Tabs always show their names.
-            MuiTopRound(Icons.Filled.Movie, stringResource(R.string.iptv_od_movies), selected = moviesSelected, showName = true, onClick = onMovies)
-            MuiTopRound(Icons.Filled.VideoLibrary, stringResource(R.string.iptv_od_series), selected = !moviesSelected, showName = true, onClick = onSeries)
+            MuiTab(stringResource(R.string.iptv_od_movies), selected = moviesSelected, onClick = onMovies)
+            MuiTab(stringResource(R.string.iptv_od_series), selected = !moviesSelected, onClick = onSeries)
         }
-        MuiTopRound(Icons.Filled.Download, stringResource(R.string.iptv_od_downloads), showName = true, requester = downloadsFocus, onClick = onDownloads)
+        MuiTab(stringResource(R.string.iptv_od_downloads), selected = false, requester = downloadsFocus, onClick = onDownloads)
         if (upright) MuiTidySwitch(tidyOn, onTidy)
     }, buttons = {
         if (!upright) MuiTidySwitch(tidyOn, onTidy)

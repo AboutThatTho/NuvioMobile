@@ -83,7 +83,6 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.outlined.GridView
-import androidx.compose.material.icons.outlined.SettingsInputAntenna
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.Visibility
@@ -463,14 +462,14 @@ internal fun MuiSportsScreen(
           Column(Modifier.fillMaxSize()) {
             // The top bar's parts, for its two shapes: one row, or on an upright phone the tabs beside the buttons.
             val mainTabs: @Composable () -> Unit = {
-                MuiTopRound(Icons.Filled.Star, stringResource(R.string.mui_my_sports), selected = view == "home" && chip == CHIP_MINE, showName = true,
+                MuiTab(stringResource(R.string.mui_my_sports), selected = view == "home" && chip == CHIP_MINE,
                     onLong = { manageOpen = true },
                     onClick = { chipSaved = CHIP_MINE; view = "home"; sportPick = null; leaguePick = null })
-                if (showAll) MuiTopRound(Icons.Filled.Schedule, stringResource(R.string.mui_all_events), selected = view == "home" && chip == CHIP_ALL && sportPick == null, showName = true,
+                if (showAll) MuiTab(stringResource(R.string.mui_all_events), selected = view == "home" && chip == CHIP_ALL && sportPick == null,
                     onLong = { pillMenu = ALL_PILL },
                     onClick = { chipSaved = CHIP_ALL; view = "home"; sportPick = null; leaguePick = null })
                 // Each league's own channel (board 5): sits with My Sports and All Events, always showing its name.
-                MuiTopRound(Icons.Outlined.SettingsInputAntenna, stringResource(R.string.iptv_sports_league_networks), selected = view == "networks", showName = true,
+                MuiTab(stringResource(R.string.iptv_sports_league_networks), selected = view == "networks",
                     onClick = { view = "networks"; sportPick = null; leaguePick = null })
             }
             val sportTab: @Composable (Sport) -> Unit = { sp ->

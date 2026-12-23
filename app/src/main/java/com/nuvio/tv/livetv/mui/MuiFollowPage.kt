@@ -41,7 +41,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -124,9 +123,9 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
                 .focusGroup(),
         ) {
             val pageTabs: @Composable () -> Unit = {
-                MuiTopRound(Icons.Filled.StarBorder, stringResource(R.string.mfo_pick_your_teams), selected = tab == MuiFollowTab.TEAMS, showName = true,
+                MuiTab(stringResource(R.string.mfo_pick_your_teams), selected = tab == MuiFollowTab.TEAMS,
                     onClick = { tab = MuiFollowTab.TEAMS })
-                MuiTopRound(Icons.Filled.Check, stringResource(R.string.mfo_edit_league_list), selected = tab == MuiFollowTab.LEAGUES, showName = true,
+                MuiTab(stringResource(R.string.mfo_edit_league_list), selected = tab == MuiFollowTab.LEAGUES,
                     onClick = { tab = MuiFollowTab.LEAGUES })
             }
             // ---- the title, the two tabs and Close

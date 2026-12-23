@@ -56,7 +56,6 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.ChildCare
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Info
@@ -1168,9 +1167,9 @@ private fun MuiBrowse(
                 } else false
             }
             // Tabs always show their names.
-            MuiTopRound(Icons.Filled.CalendarMonth, stringResource(R.string.iptv_settings_guide), selected = tab == 1, modifier = downToList, requester = tabReq1, showName = true, onClick = { onTab(1) })
+            MuiTab(stringResource(R.string.iptv_settings_guide), selected = tab == 1, modifier = downToList, requester = tabReq1, onClick = { onTab(1) })
             Spacer(Modifier.width(MuiTopBarGap))
-            MuiTopRound(Icons.Filled.Tv, stringResource(R.string.iptv_settings_channels), selected = tab == 0, modifier = downToList, requester = tabReq0, showName = true, onClick = { onTab(0) })
+            MuiTab(stringResource(R.string.iptv_settings_channels), selected = tab == 0, modifier = downToList, requester = tabReq0, onClick = { onTab(0) })
             if (guide) {
                 Spacer(Modifier.width(MuiTopBarGap))
                 MuiRoundButton(Icons.Filled.Search, stringResource(R.string.nav_search), size = MuiTopBarHeight, onClick = onSearch)

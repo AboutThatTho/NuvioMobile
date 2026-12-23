@@ -33,8 +33,6 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.FilterNone
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
-import androidx.compose.material.icons.filled.FiberManualRecord
-import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Settings
@@ -73,7 +71,6 @@ import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiRememberFocus
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
-import com.nuvio.tv.livetv.mui.MuiTopBarHeight
 import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiProgress
 import com.nuvio.tv.livetv.mui.MuiText
@@ -83,6 +80,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import com.nuvio.tv.livetv.mui.MuiTopBarGap
+import com.nuvio.tv.livetv.mui.MuiTab
 import com.nuvio.tv.livetv.mui.muiTopBarRow
 
 /*
@@ -115,17 +113,16 @@ internal fun MuiRecordingsHeader(
         ) {
             // Tabs always show their names, with the count after it.
             fun label(base: String, count: Int) = if (count > 0) "$base · $count" else base
-            data class RecTab(val text: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val count: Int, val index: Int)
+            data class RecTab(val text: String, val count: Int, val index: Int)
             listOf(
-                RecTab(stringResource(R.string.iptv_rec_tab_recorded), Icons.Filled.FiberManualRecord, 0, TAB_RECORDED),
-                RecTab(stringResource(R.string.iptv_rec_tab_scheduled), Icons.Filled.Schedule, scheduledCount, TAB_SCHEDULED),
-                RecTab(stringResource(R.string.iptv_rec_tab_series), Icons.Filled.VideoLibrary, seriesCount, TAB_SERIES),
+                RecTab(stringResource(R.string.iptv_rec_tab_recorded), 0, TAB_RECORDED),
+                RecTab(stringResource(R.string.iptv_rec_tab_scheduled), scheduledCount, TAB_SCHEDULED),
+                RecTab(stringResource(R.string.iptv_rec_tab_series), seriesCount, TAB_SERIES),
             ).forEach { t ->
-                MuiTopRound(
-                    t.icon, label(t.text, t.count),
+                MuiTab(
+                    label(t.text, t.count),
                     selected = tab == t.index,
                     requester = tabReqs[t.index],
-                    showName = true,
                     onFocusChange = { if (it && tab != t.index) onTab(t.index) },
                     onClick = { onTab(t.index) },
                 )

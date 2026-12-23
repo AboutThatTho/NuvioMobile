@@ -28,11 +28,6 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.SmartDisplay
-import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
@@ -72,7 +67,6 @@ import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiRememberFocus
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
-import com.nuvio.tv.livetv.mui.MuiTopBarHeight
 import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiProgress
 import com.nuvio.tv.livetv.mui.MuiText
@@ -82,6 +76,7 @@ import com.nuvio.tv.livetv.record.MuiTitleRow
 import com.nuvio.tv.livetv.record.RecordingStorage
 import java.util.Locale
 import com.nuvio.tv.livetv.mui.MuiTopBarGap
+import com.nuvio.tv.livetv.mui.MuiTab
 import com.nuvio.tv.livetv.mui.muiTopBarRow
 
 /*
@@ -125,17 +120,16 @@ internal fun MuiDownloadsHeader(
         ) {
             // Tabs always show their names.
             listOf(
-                Triple(stringResource(R.string.mui_dl_all), Icons.Filled.Apps, MUI_DL_ALL),
-                Triple(stringResource(R.string.iptv_od_movies), Icons.Filled.Movie, MUI_DL_MOVIES),
-                Triple(stringResource(R.string.iptv_od_series), Icons.Filled.VideoLibrary, MUI_DL_SERIES),
-            ).let { if (showVideos) it + Triple(stringResource(R.string.nutube_dl_videos), Icons.Filled.SmartDisplay, MUI_DL_VIDEOS) else it }
-            .let { if (showMusic) it + Triple(stringResource(R.string.dl_music_tab), Icons.Filled.MusicNote, MUI_DL_MUSIC) else it }
-            .forEach { (text, icon, index) ->
-                MuiTopRound(
-                    icon, text,
+                stringResource(R.string.mui_dl_all) to MUI_DL_ALL,
+                stringResource(R.string.iptv_od_movies) to MUI_DL_MOVIES,
+                stringResource(R.string.iptv_od_series) to MUI_DL_SERIES,
+            ).let { if (showVideos) it + (stringResource(R.string.nutube_dl_videos) to MUI_DL_VIDEOS) else it }
+            .let { if (showMusic) it + (stringResource(R.string.dl_music_tab) to MUI_DL_MUSIC) else it }
+            .forEach { (text, index) ->
+                MuiTab(
+                    text,
                     selected = tab == index,
                     requester = tabReqs[index],
-                    showName = true,
                     onFocusChange = { if (it && tab != index) onTab(index) },
                     onClick = { onTab(index) },
                 )

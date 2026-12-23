@@ -92,11 +92,12 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
   All / Songs / Videos, nuTube's Pinned line and search filters, a player's Lyrics / Up next) look the same everywhere: the tab's own look, a size smaller.
   `NuvioSubTab`, or `MuiSubTab` on the redesigned pages. No underlines.
 - **One size for every page:** main tabs are `NUVIO_TAB_ROUND` tall and second rows `NUVIO_SUB_TAB_HEIGHT`
-  (`NuvioTabs.kt`); the redesigned pages' `MuiTopRound` and `MuiSubTab` work theirs out from those. Never type a tab's
+  (`NuvioTabs.kt`); the redesigned pages' `MuiTab`, `MuiTopRound` and `MuiSubTab` work theirs out from those. Never type a tab's
   height or text size in a page, or pad the bar's row above and below (it squashes them).
   `scripts/gen_theme_surfaces.py --check` fails on a page that draws a tab by hand; Nuvio's own strips are named there.
-- **Tabs always show their names.** Only Sports' sport icons are round until picked (there are too many to fit). Round
-  buttons that aren't tabs (search, settings, tools) stay icons.
+- **Main tabs are words only, as Library's**: `NuvioTab`, or `MuiTab` on the redesigned pages. No icon beside the name.
+  Only Sports' sports are symbols (there are too many to spell out; the picked one shows its name), and Discover's
+  kind button has an arrow, as it opens a list. Round buttons that aren't tabs (search, settings, tools) stay icons.
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
