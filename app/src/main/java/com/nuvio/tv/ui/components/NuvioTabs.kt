@@ -7,23 +7,9 @@ import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.background
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -168,53 +154,18 @@ fun NuvioTabRow(modifier: Modifier = Modifier, content: @Composable RowScope.() 
 }
 
 /**
- * A second-row tab, under a strip of [NuvioTab]s (Calendar's All / Shows / Movies…, Sports' days): the name, with an
- * accent line under the one you're on; the remote's place is the focus background and ring around it. Lighter than
- * [NuvioTab], so the two rows read as a page's sections and that section's filters.
+ * A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's
+ * Songs / Videos): [NuvioTab]'s look and focus, a size smaller. The redesigned pages' is a `MuiPill` at `MuiSubTabHeight`.
  */
-@OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 fun NuvioSubTab(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    var focused by remember { mutableStateOf(false) }
-    val colors = NuvioTheme.colors
-    val shape = RoundedCornerShape(NuvioTheme.spacing.sm)
-    Box(
-        modifier
-            .mobileTap(onClick = onClick) // A finger tap in the mobile view
-            .semantics {
-                role = Role.Tab
-                this.selected = selected
-            }
-            .clip(shape)
-            .background(if (focused) colors.FocusBackground else Color.Transparent)
-            .border(
-                if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
-                shape
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.xs)
-    ) {
-        Column(Modifier.width(IntrinsicSize.Max), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(
-                text,
-                maxLines = 1,
-                style = androidx.tv.material3.MaterialTheme.typography.titleSmall,
-                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-                color = if (selected || focused) colors.TextPrimary else colors.TextSecondary
-            )
-            Spacer(Modifier.height(SUB_TAB_LINE_GAP))
-            Box(
-                Modifier.fillMaxWidth().height(SUB_TAB_LINE).clip(RoundedCornerShape(SUB_TAB_LINE))
-                    .background(if (selected) colors.Secondary else Color.Transparent)
-            )
-        }
+    NuvioTabSurface(selected, onClick, modifier.height(NUVIO_SUB_TAB_HEIGHT), contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg)) {
+        Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis)
     }
 }
 
-/** The accent line under the selected [NuvioSubTab], and its gap from the name. */
-private val SUB_TAB_LINE = 3.dp
-private val SUB_TAB_LINE_GAP = 3.dp
+/** How tall a [NuvioSubTab] is. */
+private val NUVIO_SUB_TAB_HEIGHT = 32.dp
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 object NuvioTabDefaults {

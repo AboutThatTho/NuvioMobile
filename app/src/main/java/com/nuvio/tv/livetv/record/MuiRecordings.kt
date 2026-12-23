@@ -111,7 +111,7 @@ internal fun MuiRecordingsHeader(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The tab you're on shows its name (and count); the others are round icons with the count as a small badge.
+            // Tabs always show their names, with the count after it.
             fun label(base: String, count: Int) = if (count > 0) "$base · $count" else base
             data class RecTab(val text: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val count: Int, val index: Int)
             listOf(
@@ -123,8 +123,7 @@ internal fun MuiRecordingsHeader(
                     t.icon, label(t.text, t.count),
                     selected = tab == t.index,
                     requester = tabReqs[t.index],
-                    showName = tab == t.index,
-                    badge = if (t.count > 0) (if (t.count > 99) "99+" else t.count.toString()) else null,
+                    showName = true,
                     onFocusChange = { if (it && tab != t.index) onTab(t.index) },
                     onClick = { onTab(t.index) },
                 )

@@ -122,7 +122,7 @@ internal fun MuiDownloadsHeader(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            // The tab you're on shows its name; the others are round icons until highlighted.
+            // Tabs always show their names.
             listOf(
                 Triple(stringResource(R.string.mui_dl_all), Icons.Filled.Apps, MUI_DL_ALL),
                 Triple(stringResource(R.string.iptv_od_movies), Icons.Filled.Movie, MUI_DL_MOVIES),
@@ -134,7 +134,7 @@ internal fun MuiDownloadsHeader(
                     icon, text,
                     selected = tab == index,
                     requester = tabReqs[index],
-                    showName = tab == index,
+                    showName = true,
                     onFocusChange = { if (it && tab != index) onTab(index) },
                     onClick = { onTab(index) },
                 )

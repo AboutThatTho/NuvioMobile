@@ -79,8 +79,11 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - A scrolling strip keeps `NUVIO_TAB_LIFT_ROOM` in its content padding and is at least the tab's lifted height, so a
   focused tab isn't cut off. Space tabs with `NuvioTheme.spacing.md`. A strip of long names (nuTube's search
   suggestions, its Pinned line) passes `lift = false`: 10% of a long name covers the tab beside it.
-- A second row under a strip of tabs (Calendar's All / Shows / Movies, Sports' days) uses `NuvioSubTab`: the name,
-  an accent line under the selected one, `FocusBackground` and the focus ring when focused.
+- **Second rows of tabs** (Calendar's Upcoming / Recently aired and All / Shows / Movies, Sports' days, Music search's
+  All / Songs / Videos, a player's Lyrics / Up next) look the same everywhere: the tab's own look, a size smaller.
+  `NuvioSubTab`, or on the redesigned pages a `MuiPill` at `MuiSubTabHeight`. No underlines.
+- **Tabs always show their names.** Only Sports' sport icons are round until picked (there are too many to fit). Round
+  buttons that aren't tabs (search, settings, tools) stay icons.
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
@@ -152,7 +155,8 @@ A card of the same kind is the same size on every page, and follows the user's p
   size of Home's: poster width x 1.24 x 1.34, 16:9.
 - **Video cards:** `rememberNuTubeCardWidth()` (`youtube/NuTubeCardSize.kt`): Continue Watching's thumbnail size, or
   nuTube's own Card Size setting.
-- **Square covers** (Music): as tall as the wide cards, `rememberMusicCoverSize()` (`music-tv/`, `MusicControls.kt`).
+- **Music:** square covers are as wide as Home's posters, `rememberMusicCoverSize()`; videos are the wide card,
+  `rememberMusicVideoWidth()` (`music-tv/`, `MusicControls.kt`).
 - **App tiles:** the launcher's tile size and shape settings (`core/apps`).
 - Corners, the gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
 - On a phone, sizes come from `mobile/` (`mobileDp`), never a second set in the screen.

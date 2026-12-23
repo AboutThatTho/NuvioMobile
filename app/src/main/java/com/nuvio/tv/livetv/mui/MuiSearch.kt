@@ -197,9 +197,9 @@ internal fun MuiSearchTabs(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         model.tabs.forEachIndexed { i, t ->
-            // The tab you're on shows its name; the others are round icons until highlighted.
+            // Tabs always show their names.
             MuiTopRound(
-                tabIcon(t), tabName(t), selected = model.tab == t, showName = model.tab == t,
+                tabIcon(t), tabName(t), selected = model.tab == t, showName = true,
                 modifier = keep.then(if (i == 0) Modifier.focusRequester(entry) else Modifier),
                 onClick = { model.setTab(t) },
             )

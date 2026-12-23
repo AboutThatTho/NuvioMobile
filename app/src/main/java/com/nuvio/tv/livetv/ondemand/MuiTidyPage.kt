@@ -108,11 +108,11 @@ internal fun MuiTidyHeader(
     Row(Modifier.muiTopBarRow().mobileRowScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
         playlist?.invoke()
         if (showKinds) {
-            // The picked kind shows its name; the other is a round icon until highlighted.
-            MuiTopRound(Icons.Filled.Movie, stringResource(R.string.iptv_od_movies), selected = moviesSelected, showName = moviesSelected, onClick = onMovies)
-            MuiTopRound(Icons.Filled.VideoLibrary, stringResource(R.string.iptv_od_series), selected = !moviesSelected, showName = !moviesSelected, onClick = onSeries)
+            // Tabs always show their names.
+            MuiTopRound(Icons.Filled.Movie, stringResource(R.string.iptv_od_movies), selected = moviesSelected, showName = true, onClick = onMovies)
+            MuiTopRound(Icons.Filled.VideoLibrary, stringResource(R.string.iptv_od_series), selected = !moviesSelected, showName = true, onClick = onSeries)
         }
-        MuiTopRound(Icons.Filled.Download, stringResource(R.string.iptv_od_downloads), requester = downloadsFocus, onClick = onDownloads)
+        MuiTopRound(Icons.Filled.Download, stringResource(R.string.iptv_od_downloads), showName = true, requester = downloadsFocus, onClick = onDownloads)
         Spacer(Modifier.weight(1f))
         MuiTidySwitch(tidyOn, onTidy)
         MuiTopRound(Icons.Default.Search, stringResource(R.string.nav_search), requester = searchFocus, onClick = onSearch)

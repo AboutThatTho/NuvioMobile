@@ -832,6 +832,9 @@ internal fun Modifier.muiButton(focused: Boolean, selected: Boolean, off: Color)
 /** How much a focused button grows: the TV button's lift. */
 internal const val MUI_BUTTON_LIFT = 1.1f
 
+/** Every second row of tabs (Calendar's Upcoming / Recently aired, Sports' days): [MuiPill]s this tall, under the top bar's. */
+internal val MuiSubTabHeight = 32.dp
+
 /** A rounded button or tab, drawn as Nuvio's, with an optional icon. */
 @Composable
 internal fun MuiPill(
@@ -1209,7 +1212,7 @@ internal fun Modifier.muiEdgeFade(start: androidx.compose.ui.unit.Dp, end: andro
 
 /**
  * A round top-bar button (Sports board): an icon, and its name beside it while it is highlighted. Used on every new-look top bar.
- * [showName]: always show the name (top-bar tabs: the picked tab keeps its name, the others stay round).
+ * [showName]: always show the name, as every tab does; only Sports' sport icons show it on the picked one alone.
  * [badge]: a small count on the round icon while the name is hidden (Recordings' Scheduled / Series).
  */
 @Composable

@@ -161,7 +161,7 @@ internal fun MuiProviderTitle(
                             if (seasons.isNotEmpty()) {
                                 LazyRow(contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                     items(seasons) { s ->
-                                        MuiPill(text = stringResource(R.string.iptv_od_season, s), selected = s == current, height = 36.dp, onClick = { season = s })
+                                        MuiPill(text = stringResource(R.string.iptv_od_season, s), selected = s == current, height = com.nuvio.tv.livetv.mui.MuiSubTabHeight, onClick = { season = s })
                                     }
                                 }
                                 val list = episodes.filter { it.season == current }

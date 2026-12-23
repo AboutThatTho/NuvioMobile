@@ -828,7 +828,7 @@ private fun DayPills(repo: SportsRepository, day: Int, modifier: Modifier = Modi
     ) {
         items(days, key = { it }) { off ->
             val label = when (off) { 0 -> stringResource(R.string.mui_today); 1 -> stringResource(R.string.mui_tomorrow); -1 -> stringResource(R.string.mui_yesterday); else -> fmt.format(Date(repo.dayStart(off))) }
-            MuiPill(label, off == day, modifier = Modifier.stopAtSportsRowEnd(off == days.last()), height = 40.dp, requester = if (off == day) pickedReq else null, onClick = { onDay(off) })
+            MuiPill(label, off == day, modifier = Modifier.stopAtSportsRowEnd(off == days.last()), height = MuiSubTabHeight, requester = if (off == day) pickedReq else null, onClick = { onDay(off) })
         }
     }
     }

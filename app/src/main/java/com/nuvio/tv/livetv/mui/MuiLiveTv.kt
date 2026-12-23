@@ -1167,10 +1167,10 @@ private fun MuiBrowse(
                     true
                 } else false
             }
-            // Like the round top buttons: the tab you are on shows its name, the other is just its icon until highlighted.
-            MuiTopRound(Icons.Filled.CalendarMonth, stringResource(R.string.iptv_settings_guide), selected = tab == 1, modifier = downToList, requester = tabReq1, showName = tab == 1, onClick = { onTab(1) })
+            // Tabs always show their names.
+            MuiTopRound(Icons.Filled.CalendarMonth, stringResource(R.string.iptv_settings_guide), selected = tab == 1, modifier = downToList, requester = tabReq1, showName = true, onClick = { onTab(1) })
             Spacer(Modifier.width(10.dp))
-            MuiTopRound(Icons.Filled.Tv, stringResource(R.string.iptv_settings_channels), selected = tab == 0, modifier = downToList, requester = tabReq0, showName = tab == 0, onClick = { onTab(0) })
+            MuiTopRound(Icons.Filled.Tv, stringResource(R.string.iptv_settings_channels), selected = tab == 0, modifier = downToList, requester = tabReq0, showName = true, onClick = { onTab(0) })
             if (guide) {
                 Spacer(Modifier.width(MuiTopBarGap))
                 MuiRoundButton(Icons.Filled.Search, stringResource(R.string.nav_search), size = MuiTopBarHeight, onClick = onSearch)

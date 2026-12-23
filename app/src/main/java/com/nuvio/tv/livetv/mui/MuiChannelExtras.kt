@@ -125,7 +125,7 @@ internal fun MuiArchiveSheet(
         ) {
             items(days.size) { i ->
                 val (k, l) = days[i]
-                MuiPill(dayName(l.first().startMs, long = false), selected = (pickedDay ?: days.first().first) == k, height = 34.dp, off = Mui.Raised,
+                MuiPill(dayName(l.first().startMs, long = false), selected = (pickedDay ?: days.first().first) == k, height = MuiSubTabHeight, off = Mui.Raised,
                     onClick = { pickedDay = k; scope.launch { state.scrollToItem(headingAt[k] ?: 0) } })
             }
         }
