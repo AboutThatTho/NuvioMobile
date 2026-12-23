@@ -1160,6 +1160,11 @@ shared helpers: `docs/HELPERS.md`.
 
 - `ListChannelModelsTest.kt`: ListChannelModelsTest
 
+## app/src/test/java/com/nuvio/tv/livetv/mui
+
+- `MuiSearchTabsLayoutTest.kt`: MuiSearchTabsLayoutTest
+- `MuiSearchTabsTest.kt`: MuiSearchTabsTest
+
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
 - `OnDemandSourceMatchTest.kt`: OnDemandSourceMatchTest
@@ -2524,7 +2529,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiProgramInfoDialog.kt`: MuiProgramInfoDialog()
 - `MuiRecordGame.kt`: muiLengthLabel(), MuiRecordGameDialog()
 - `MuiScheduleRecording.kt`: MuiScheduleRecording()
-- `MuiSearch.kt`: MuiSearchTab, muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchTabs(), MuiSearchSettingsPanel()
+- `MuiSearch.kt`: MuiSearchTab, tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchTabs(), MuiSearchSettingsPanel()
 - `MuiSettingRows.kt`: MuiSettingsGroup(), MuiSwitchRow(), MuiActionRow(), MuiChoiceRow()
 - `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), MuiTeamLogo(), +22
 - `MuiSportsPanel.kt`: MuiSportsSidePanel(), PanelScoreBand()

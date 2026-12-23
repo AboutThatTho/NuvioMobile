@@ -3,7 +3,9 @@
 package com.nuvio.tv.livetv.mui
 
 import com.nuvio.tv.ui.components.skinCard
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -38,11 +40,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
@@ -70,8 +74,8 @@ private fun oldSwitches(origin: String, s: LiveTvSettings): Triple<Boolean, Bool
     else -> Triple(true, true, true)
 }
 
-/** The tabs this search offers: Live TV, On Demand, nuTube and Music only when they are on in the menu settings. */
-private fun tabsFor(s: LiveTvSettings): List<String> {
+/** The tabs this search offers: Live TV, On Demand and nuTube only when they are on in the menu settings. */
+internal fun tabsFor(s: LiveTvSettings): List<String> {
     val apps = SearchScope(live = false, catalog = false, onDemand = false, nuTube = true, music = true).onMenu(s)
     return listOf(MuiSearchTab.EVERYTHING) +
         (if (s.showInSidebar) listOf(MuiSearchTab.LIVE) else emptyList()) +
@@ -189,21 +193,35 @@ internal fun MuiSearchTabs(
         if (downTo != null) down = downTo
     }
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
-    Row(
-        // Upright on a phone the tabs and the gear are wider than the screen: a finger slides them.
-        if (upright) modifier.fillMaxWidth().mobileRowScroll().padding(horizontal = 16.dp) else modifier.fillMaxWidth().padding(horizontal = 52.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    val names = model.tabs.map { tabName(it) }
+    val scroll = rememberScrollState()
+    // Tabs too wide for the row give up their icons, so every name is in full view.
+    var icons by remember(names, LocalConfiguration.current.screenWidthDp) { mutableStateOf(true) }
+    LaunchedEffect(scroll.maxValue) { if (!upright && scroll.maxValue in 1 until Int.MAX_VALUE) icons = false }
+    val tabs: @Composable () -> Unit = {
         model.tabs.forEachIndexed { i, t ->
             // Tabs always show their names.
             MuiTopRound(
-                tabIcon(t), tabName(t), selected = model.tab == t, showName = true,
+                tabIcon(t).takeIf { icons }, names[i], selected = model.tab == t, showName = true,
                 modifier = keep.then(if (i == 0) Modifier.focusRequester(entry) else Modifier),
                 onClick = { model.setTab(t) },
             )
         }
-        if (!upright) Spacer(Modifier.weight(1f))
+    }
+    Row(
+        // Upright on a phone the tabs and the gear are wider than the screen: a finger slides them.
+        if (upright) modifier.fillMaxWidth().mobileRowScroll().padding(horizontal = 16.dp)
+        else modifier.fillMaxWidth().padding(start = 52.dp - NUVIO_TAB_LIFT_ROOM, end = 52.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (upright) tabs()
+        // On a TV the gear keeps its place; names still too long for the row (a very large font) slide.
+        else Row(
+            Modifier.weight(1f).horizontalScroll(scroll).padding(horizontal = NUVIO_TAB_LIFT_ROOM),
+            horizontalArrangement = Arrangement.spacedBy(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) { tabs() }
         MuiFocusBox(keep, shape = CircleShape, scale = 1f, requester = gearFocus, onClick = onGear) { _ ->
             Box(Modifier.size(MuiTopBarHeight).skinCard(CircleShape, Mui.Card), contentAlignment = Alignment.Center) {
                 Icon(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), tint = Mui.Text, modifier = Modifier.size(20.dp))
