@@ -29,7 +29,7 @@ internal suspend fun countMixDown(seconds: Int, running: () -> Boolean, onSecond
     }
 }
 
-/** Whether a Scout Mix is playing this episode, so the mix picks what plays next. */
+/** Whether a Discover Mix is playing this episode, so the mix picks what plays next. */
 internal fun PlayerRuntimeController.isInMix(): Boolean = episodeShufflePlayback.inMix(profileId, contentId, currentVideoId)
 
 internal fun PlayerRuntimeController.recomputeMixNextEpisode(resetVisibility: Boolean) {
@@ -115,6 +115,6 @@ internal fun PlayerRuntimeController.playMixNext(pressed: Boolean = false) {
     nextEpisodeAutoPlayJob?.cancel()
     nextEpisodeAutoPlayJob = null
     _uiState.update {
-        it.copy(postPlayMode = null, postPlayDismissedForCurrentEpisode = true, pendingExitReason = PlayerExitReason.ScoutMixNext)
+        it.copy(postPlayMode = null, postPlayDismissedForCurrentEpisode = true, pendingExitReason = PlayerExitReason.DiscoverMixNext)
     }
 }

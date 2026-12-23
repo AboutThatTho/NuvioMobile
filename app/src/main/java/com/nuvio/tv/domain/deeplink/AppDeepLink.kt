@@ -10,7 +10,7 @@ sealed interface AppDeepLink {
         val manifestUrl: String
     ) : AppDeepLink
 
-    data object ScoutAsk : AppDeepLink
+    data object DiscoverAsk : AppDeepLink
 
     data class Party(
         val code: String

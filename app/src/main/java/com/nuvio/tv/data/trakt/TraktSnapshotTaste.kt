@@ -2,7 +2,7 @@ package com.nuvio.tv.data.trakt
 
 import com.nuvio.tv.domain.model.WatchedItem
 
-/** Finished films and show episodes as Trakt lists them, newest first, for Scout's taste. Dropped shows are left out. */
+/** Finished films and show episodes as Trakt lists them, newest first, for Discover's taste. Dropped shows are left out. */
 internal fun TraktSyncSnapshot.tasteHistory(): List<WatchedItem> {
     val movies = watchedMovies.mapNotNull { movie ->
         val ids = movie.media.ids

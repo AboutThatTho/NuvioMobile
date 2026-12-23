@@ -904,7 +904,7 @@ fun ModernHomeContent(
                             mdbListRatingOrder = enrichedItem.mdbListRatingOrder,
                             frozenBackdropUrl = activeCarouselItem?.heroPreview?.frozenBackdropUrl,
                             frozenLogoUrl = activeCarouselItem?.heroPreview?.frozenLogoUrl,
-                            scoutReason = activeCarouselItem?.heroPreview?.scoutReason
+                            discoverReason = activeCarouselItem?.heroPreview?.discoverReason
                         )
                     } else null
 

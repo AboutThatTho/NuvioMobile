@@ -1,8 +1,8 @@
 package com.nuvio.tv.core.catalog
 
-import com.nuvio.tv.core.scout.ScoutCatalogProvider
-import com.nuvio.tv.core.scout.ScoutMixCatalogProvider
-import com.nuvio.tv.core.scout.ask.AskCatalogProvider
+import com.nuvio.tv.core.discover.DiscoverCatalogProvider
+import com.nuvio.tv.core.discover.DiscoverMixCatalogProvider
+import com.nuvio.tv.core.discover.ask.AskCatalogProvider
 import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.Collection
@@ -107,8 +107,8 @@ class BuiltInCatalogs @Inject constructor(
 
         /** Own rows whose keys were named before the prefix. */
         private val ownKeys = setOf(
-            "collection_" + ScoutCatalogProvider.TILES_COLLECTION_ID,
-            "collection_" + ScoutMixCatalogProvider.COLLECTION_ID
+            "collection_" + DiscoverCatalogProvider.TILES_COLLECTION_ID,
+            "collection_" + DiscoverMixCatalogProvider.COLLECTION_ID
         )
         private const val ASK_KEY_PREFIX = AskCatalogProvider.ADDON_ID + "_"
 

@@ -4,7 +4,7 @@ private val WATCHING_LIST_KEYS = setOf("simkl:status:watching", "wetrakr:status:
 
 /**
  * Titles on the Library source's Plan to watch and Watching lists, under every id each one is known by.
- * Home's two "Also hide" switches and Scout's picks both read this.
+ * Home's two "Also hide" switches and Discover's picks both read this.
  */
 data class ListedTitles(
     val planIds: Set<String> = emptySet(),

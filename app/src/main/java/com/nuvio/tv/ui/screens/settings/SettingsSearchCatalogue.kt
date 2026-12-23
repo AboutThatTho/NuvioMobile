@@ -210,19 +210,19 @@ internal fun settingsSearchCatalogue(
         row(R.string.appearance_font, R.string.appearance_font_subtitle)
         row(R.string.appearance_language, R.string.appearance_language_subtitle)
     }
-    group(SettingsCategory.SCOUT) {
-        row(R.string.scout_your_taste, R.string.scout_your_taste_sub)
-        row(R.string.scout_picks_quick_title, R.string.scout_picks_quick_row_sub)
-        row(R.string.scout_country_setting, R.string.scout_country_setting_sub)
-        row(R.string.scout_row_picked, R.string.scout_row_picked_sub)
-        row(R.string.scout_row_genre, R.string.scout_row_genre_sub)
-        row(R.string.scout_row_because, R.string.scout_row_because_sub)
-        row(R.string.scout_row_gems, R.string.scout_row_gems_sub)
-        row(R.string.scout_row_tiles, R.string.scout_row_tiles_sub)
-        row(R.string.scout_row_mixes, R.string.scout_row_mixes_sub)
-        row(R.string.scout_leave_out, R.string.scout_leave_out_sub)
-        row(R.string.scout_leave_out_languages, R.string.scout_leave_out_languages_sub)
-        row(R.string.scout_ratings_enabled, R.string.scout_ratings_enabled_sub)
+    group(SettingsCategory.DISCOVER) {
+        row(R.string.discover_your_taste, R.string.discover_your_taste_sub)
+        row(R.string.discover_picks_quick_title, R.string.discover_picks_quick_row_sub)
+        row(R.string.discover_country_setting, R.string.discover_country_setting_sub)
+        row(R.string.discover_row_picked, R.string.discover_row_picked_sub)
+        row(R.string.discover_row_genre, R.string.discover_row_genre_sub)
+        row(R.string.discover_row_because, R.string.discover_row_because_sub)
+        row(R.string.discover_row_gems, R.string.discover_row_gems_sub)
+        row(R.string.discover_row_tiles, R.string.discover_row_tiles_sub)
+        row(R.string.discover_row_mixes, R.string.discover_row_mixes_sub)
+        row(R.string.discover_leave_out, R.string.discover_leave_out_sub)
+        row(R.string.discover_leave_out_languages, R.string.discover_leave_out_languages_sub)
+        row(R.string.discover_ratings_enabled, R.string.discover_ratings_enabled_sub)
     }
     group(SettingsCategory.VPN) {
         row(VpnR.string.vpn_wireguard_title, VpnR.string.vpn_wireguard_detail)
