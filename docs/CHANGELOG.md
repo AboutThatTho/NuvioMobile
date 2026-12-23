@@ -42,3 +42,6 @@ One plain line per change, added in the commit that makes it. This is the source
 - Buttons and tabs with long names, like Create Your Own Channel, no longer cover the button beside them when highlighted.
 - Discover: the buttons in the All / Movies / Series row and on a channel's page have space between them.
 - Cast names on the pause screen, a list's privacy choices and the auto-play presets are no longer cut off at the ends of their row.
+- Create Your Own Channel: the choices sit right beside their category instead of across a big gap.
+- Create Your Own Channel: the show posters along the bottom are whole, not cut off at the top and bottom.
+- Create Your Own Channel: pressing Down from the last row goes to Create Channel first, and choices at the edge of the screen fade out instead of being cut.
