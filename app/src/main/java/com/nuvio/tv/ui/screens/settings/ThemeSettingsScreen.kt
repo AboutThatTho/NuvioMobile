@@ -175,6 +175,7 @@ fun ThemeSettingsContent(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .settingsArrowRoom(themeScrollState)
                 .verticalScroll(themeScrollState),
             verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
@@ -193,7 +194,8 @@ fun ThemeSettingsContent(
                         state = themeRowState,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .settingsOptionRow(firstThemeFocusRequester),
+                            .settingsOptionRow(firstThemeFocusRequester)
+                            .settingsRowArrowRoom(themeRowState),
                         contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.xs),
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {

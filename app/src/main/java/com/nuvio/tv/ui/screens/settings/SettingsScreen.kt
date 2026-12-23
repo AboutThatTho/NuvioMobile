@@ -724,6 +724,7 @@ fun SettingsScreen(
                         LazyRow(
                             state = railListState,
                             modifier = Modifier
+                                .settingsRowArrowRoom(railListState)
                                 .focusRequester(railContainerFocusRequester)
                                 // Lets the rail resolve its own focus enter to the item that was on it when
                                 // it last lost focus. Without this the enter is resolved by stepping on from
