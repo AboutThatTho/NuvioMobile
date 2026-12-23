@@ -175,7 +175,9 @@ class ProfileDataStoreFactory @Inject constructor(
         val job = SupervisorJob()
         val scope = CoroutineScope(Dispatchers.IO + job)
         val migrations = if (fileName == "layout_settings" || fileName.startsWith("layout_settings_p")) {
-            listOf(discoverLocationMigration)
+            listOf(discoverLocationMigration, discoverOldRowsMigration)
+        } else if (fileName.startsWith("layout_settings") || fileName.startsWith(AmbientModeDataStore.FEATURE)) {
+            listOf(discoverOldRowsMigration)
         } else {
             emptyList()
         }

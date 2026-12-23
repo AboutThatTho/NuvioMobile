@@ -145,6 +145,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         }
         // Before super.onCreate(): Hilt creates injected services there, and the budget is read once.
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "Application.onCreate start")
+        com.nuvio.tv.data.local.DiscoverOldNames.move(this)
         com.nuvio.tv.core.launcher.DebugStrictMode.install()
         val sharingPrefs=getSharedPreferences("settings_sharing",MODE_PRIVATE)
         com.nuvio.tv.settings.sharing.SharingPolicy.install(sharingPrefs.getString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,null)) {
@@ -276,7 +277,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
                     add(GifDecoder.Factory())
                 }
                 add(SvgDecoder.Factory())
-                add(com.nuvio.tv.core.image.ScoutMixArt.Factory())
+                add(com.nuvio.tv.core.image.DiscoverMixArt.Factory())
                 // Coil's own two decoders, sharing a lock that eases off while the page is moving. Four decodes at
                 // once spike the memory of a small box.
                 val decodes = ScrollAwareDecodeLock(if (PerformanceMode.smallBox || MemoryBudget.isLowRamTier) 2 else 4)

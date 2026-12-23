@@ -13,8 +13,8 @@ import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.home.LocalHomeContinueWatchingDownload
 import com.nuvio.tv.ui.screens.home.canMarkWatched
 import com.nuvio.tv.ui.screens.home.contentType
-import com.nuvio.tv.ui.screens.scout.ScoutAddToMixLine
-import com.nuvio.tv.ui.screens.scout.scoutMixPreview
+import com.nuvio.tv.ui.screens.discover.DiscoverAddToMixLine
+import com.nuvio.tv.ui.screens.discover.discoverMixPreview
 
 /** A Continue Watching card's long-hold menu (both layouts), in the launcher's menu look ([NuvioMenuDialog]). */
 @Composable
@@ -75,6 +75,6 @@ fun ContinueWatchingOptionsDialog(
             stringResource(R.string.cw_action_remove), onClick = onRemove,
             modifier = if (!showDetails && !startVisible) Modifier.focusRequester(first) else Modifier
         )
-        if (showDetails) remember(item) { scoutMixPreview(item) }?.let { ScoutAddToMixLine(it, onDone = onDismiss) }
+        if (showDetails) remember(item) { discoverMixPreview(item) }?.let { DiscoverAddToMixLine(it, onDone = onDismiss) }
     }
 }

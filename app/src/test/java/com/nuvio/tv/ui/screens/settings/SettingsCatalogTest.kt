@@ -25,7 +25,7 @@ class SettingsCatalogTest {
                 SettingsCategory.CONTENT_DISCOVERY,
                 SettingsCategory.PLAYBACK,
                 SettingsCategory.DOWNLOADS,
-                SettingsCategory.SCOUT,
+                SettingsCategory.DISCOVER,
                 SettingsCategory.CALENDAR,
                 SettingsCategory.LIVE_TV,
                 SettingsCategory.SPORTS,

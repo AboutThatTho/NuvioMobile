@@ -15,10 +15,10 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
-import com.nuvio.tv.core.scout.ScoutMixCatalogProvider
-import com.nuvio.tv.core.scout.ScoutOccasion
-import com.nuvio.tv.core.scout.ScoutReadyMixes
-import com.nuvio.tv.data.local.ScoutMixStore
+import com.nuvio.tv.core.discover.DiscoverMixCatalogProvider
+import com.nuvio.tv.core.discover.DiscoverOccasion
+import com.nuvio.tv.core.discover.DiscoverReadyMixes
+import com.nuvio.tv.data.local.DiscoverMixStore
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
@@ -33,17 +33,17 @@ sealed interface HomeMixTarget {
     val folderId: String
 
     data class Saved(override val folderId: String, val name: String) : HomeMixTarget
-    data class Season(override val folderId: String, val occasion: ScoutOccasion) : HomeMixTarget
+    data class Season(override val folderId: String, val occasion: DiscoverOccasion) : HomeMixTarget
 }
 
 @HiltViewModel
-class HomeMixMenuViewModel @Inject constructor(private val store: ScoutMixStore) : ViewModel() {
+class HomeMixMenuViewModel @Inject constructor(private val store: DiscoverMixStore) : ViewModel() {
 
     /** More mixes and anything outside the Mixes row get no menu. */
     suspend fun target(collectionId: String, folderId: String): HomeMixTarget? {
-        if (collectionId != ScoutMixCatalogProvider.COLLECTION_ID || folderId == ScoutMixCatalogProvider.FOLDER_MORE) return null
+        if (collectionId != DiscoverMixCatalogProvider.COLLECTION_ID || folderId == DiscoverMixCatalogProvider.FOLDER_MORE) return null
         store.mix(folderId)?.let { return HomeMixTarget.Saved(folderId, it.name) }
-        return ScoutReadyMixes.byId(folderId)?.occasion?.let { HomeMixTarget.Season(folderId, it) }
+        return DiscoverReadyMixes.byId(folderId)?.occasion?.let { HomeMixTarget.Season(folderId, it) }
     }
 
     fun remove(target: HomeMixTarget.Saved) {
@@ -73,21 +73,21 @@ internal fun HomeMixMenu(
         LaunchedEffect(Unit) { cancelFocus.requestFocusAfterFrames() }
         NuvioDialog(
             onDismiss = { confirming = false },
-            title = stringResource(R.string.scout_mixes_delete_title, name),
-            subtitle = stringResource(R.string.scout_mixes_delete_detail)
+            title = stringResource(R.string.discover_mixes_delete_title, name),
+            subtitle = stringResource(R.string.discover_mixes_delete_detail)
         ) {
-            NuvioMenuRow(label = stringResource(R.string.scout_mixes_cancel), onClick = { confirming = false }, modifier = Modifier.focusRequester(cancelFocus))
-            NuvioMenuRow(label = stringResource(R.string.scout_mixes_delete_confirm), onClick = { onRemove(target) })
+            NuvioMenuRow(label = stringResource(R.string.discover_mixes_cancel), onClick = { confirming = false }, modifier = Modifier.focusRequester(cancelFocus))
+            NuvioMenuRow(label = stringResource(R.string.discover_mixes_delete_confirm), onClick = { onRemove(target) })
         }
         return
     }
     val openFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) { openFocus.requestFocusAfterFrames() }
-    NuvioMenuDialog(onDismiss = onDismiss, title = name, subtitle = stringResource(R.string.scout_mixes_menu_subtitle)) {
-        NuvioMenuRow(label = stringResource(R.string.scout_mixes_menu_open), onClick = onOpen, modifier = Modifier.focusRequester(openFocus))
+    NuvioMenuDialog(onDismiss = onDismiss, title = name, subtitle = stringResource(R.string.discover_mixes_menu_subtitle)) {
+        NuvioMenuRow(label = stringResource(R.string.discover_mixes_menu_open), onClick = onOpen, modifier = Modifier.focusRequester(openFocus))
         when (target) {
-            is HomeMixTarget.Saved -> NuvioMenuRow(label = stringResource(R.string.scout_mixes_menu_remove), onClick = { confirming = true })
-            is HomeMixTarget.Season -> NuvioMenuRow(label = stringResource(R.string.scout_mixes_menu_hide), onClick = { onHide(target) })
+            is HomeMixTarget.Saved -> NuvioMenuRow(label = stringResource(R.string.discover_mixes_menu_remove), onClick = { confirming = true })
+            is HomeMixTarget.Season -> NuvioMenuRow(label = stringResource(R.string.discover_mixes_menu_hide), onClick = { onHide(target) })
         }
     }
 }
@@ -104,7 +104,7 @@ internal fun homeMixMenu(onOpen: (String, String) -> Unit): (String, String) -> 
             onDismiss = { target = null },
             onOpen = {
                 target = null
-                onOpen(ScoutMixCatalogProvider.COLLECTION_ID, held.folderId)
+                onOpen(DiscoverMixCatalogProvider.COLLECTION_ID, held.folderId)
             },
             onRemove = {
                 target = null

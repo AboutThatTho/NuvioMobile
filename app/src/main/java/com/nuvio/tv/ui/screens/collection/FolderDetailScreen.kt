@@ -246,12 +246,12 @@ private fun FolderDetailContent(
         ) {
             when (uiState.viewMode) {
                 FolderViewMode.TABBED_GRID -> TabbedGridContent(
-                    scoutAction = viewModel.scoutSliceSaved?.let { saved ->
+                    discoverAction = viewModel.discoverSliceSaved?.let { saved ->
                         {
                             val isSaved by saved.collectAsStateWithLifecycle(false)
-                            com.nuvio.tv.ui.scout.ScoutPageButton(
-                                label = stringResource(if (isSaved) R.string.scout_saved_row else R.string.scout_save_row),
-                                onClick = viewModel::toggleScoutSlice
+                            com.nuvio.tv.ui.discover.DiscoverPageButton(
+                                label = stringResource(if (isSaved) R.string.discover_saved_row else R.string.discover_save_row),
+                                onClick = viewModel::toggleDiscoverSlice
                             )
                         }
                     },
@@ -378,7 +378,7 @@ private fun TabbedGridContent(
     onLoadMore: () -> Unit = {},
     isItemWatched: (MetaPreview) -> Boolean = { false },
     onItemLongPress: (MetaPreview, String) -> Unit = { _, _ -> },
-    scoutAction: (@Composable () -> Unit)? = null
+    discoverAction: (@Composable () -> Unit)? = null
 ) {
     val tabFocusRequesters = remember(uiState.tabs.size) { uiState.tabs.indices.map { FocusRequester() } }
     var gridHasFocus by remember { mutableStateOf(false) }
@@ -430,7 +430,7 @@ private fun TabbedGridContent(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.spokenHeading().widthIn(max = 300.dp)
         )
-        scoutAction?.invoke()
+        discoverAction?.invoke()
 
         if (uiState.tabs.size > 1) {
             TabRow(
