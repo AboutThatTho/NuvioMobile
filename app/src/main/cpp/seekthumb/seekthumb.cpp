@@ -44,7 +44,7 @@ namespace {
     X(avcodec_find_decoder) X(avcodec_alloc_context3) X(avcodec_parameters_to_context) X(avcodec_open2) \
     X(avcodec_send_packet) X(avcodec_receive_frame) X(avcodec_flush_buffers) X(avcodec_free_context) \
     X(avformat_network_init) X(avformat_alloc_context) X(avformat_open_input) X(avformat_find_stream_info) \
-    X(av_find_best_stream) X(av_seek_frame) X(av_read_frame) X(avformat_close_input) \
+    X(av_find_best_stream) X(av_guess_frame_rate) X(av_seek_frame) X(av_read_frame) X(avformat_close_input) \
     X(sws_getCachedContext) X(sws_scale) X(sws_freeContext)
 
 struct Api {
@@ -346,6 +346,41 @@ Java_com_nuvio_tv_livetv_thumbs_NativeThumbs_nativeFrame(JNIEnv *env, jclass, jl
     jint size[2] = {w, h};
     if (jsize && env->GetArrayLength(jsize) >= 2) env->SetIntArrayRegion(jsize, 0, 2, size);
     return 0;
+}
+
+/**
+ * The frame rate and picture size of the video at [url] (a link, a file path, or "pipe:<fd>"), with FFmpeg's own
+ * probing defaults. out gets frames per second, width, height. Returns 0, or a negative error.
+ */
+JNIEXPORT jint JNICALL
+Java_com_nuvio_tv_livetv_thumbs_NativeThumbs_nativeFrameRate(JNIEnv *env, jclass, jstring jurl, jint timeoutMs,
+                                                            jdoubleArray jout) {
+    if (!ensure()) return -1;
+    std::string url = jstr(env, jurl);
+    auto *r = new Reader();
+    r->fmt = ff.avformat_alloc_context();
+    if (!r->fmt) { delete r; return -1; }
+    r->fmt->interrupt_callback.callback = interrupt_cb;
+    r->fmt->interrupt_callback.opaque = r;
+    r->deadline = now_us() + static_cast<int64_t>(timeoutMs) * 1000;
+    int err = ff.avformat_open_input(&r->fmt, url.c_str(), nullptr, nullptr);
+    if (err < 0) {
+        r->fmt = nullptr;  // freed by avformat_open_input on failure
+        close_reader(r);
+        return err;
+    }
+    err = ff.avformat_find_stream_info(r->fmt, nullptr);
+    if (err >= 0) err = ff.av_find_best_stream(r->fmt, AVMEDIA_TYPE_VIDEO, -1, -1, nullptr, 0);
+    if (err >= 0) {
+        AVStream *st = r->fmt->streams[err];
+        AVRational fps = ff.av_guess_frame_rate(r->fmt, st, nullptr);
+        jdouble out[3] = {fps.den ? static_cast<double>(fps.num) / fps.den : 0.0,
+                          static_cast<double>(st->codecpar->width), static_cast<double>(st->codecpar->height)};
+        env->SetDoubleArrayRegion(jout, 0, 3, out);
+        err = 0;
+    }
+    close_reader(r);
+    return err;
 }
 
 /** Stops whatever the reader is doing (from any thread); the next call fails. */

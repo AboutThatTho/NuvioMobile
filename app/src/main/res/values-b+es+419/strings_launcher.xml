@@ -212,12 +212,6 @@
     <string name="launcher_settings_clock_format_desc">"En Inicio, en el panel del engranaje y en el protector de pantalla. Automático sigue la configuración de fecha y hora de la TV."</string>
     <string name="launcher_settings_clock_12">"12 horas"</string>
     <string name="launcher_settings_clock_24">"24 horas"</string>
-    <string name="launcher_settings_show_home_clock">"Mostrar el reloj en Inicio"</string>
-    <string name="launcher_settings_show_home_clock_desc">"La hora en la esquina superior derecha de Inicio."</string>
-    <string name="launcher_settings_show_home_weather">"Mostrar el clima en Inicio"</string>
-    <string name="launcher_settings_show_home_weather_desc">"La temperatura junto al reloj de Inicio y en el panel del engranaje."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Mostrar el indicador de VPN en Inicio"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"El indicador de VPN en la barra superior de Inicio mientras la VPN está activa. La VPN sigue funcionando aunque se oculte."</string>
     <string name="launcher_settings_show_ambient_clock">"Mostrar el reloj en el modo ambiente"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"La hora y la fecha en la esquina superior derecha del protector de pantalla."</string>
     <string name="launcher_settings_show_ambient_weather">"Mostrar el clima en el modo ambiente"</string>
@@ -391,8 +385,6 @@
     <string name="button_mapper_global_status_inactive_value">"Configurar"</string>
     <string name="layout_hero_landing">"Carrusel destacado completo"</string>
     <string name="layout_hero_landing_sub">"Inicio se abre con un carrusel destacado a pantalla completa y tus filas asomando debajo. Arriba desde tus filas vuelve a él."</string>
-    <string name="launcher_settings_notifications_in_gear">"Notificaciones en el panel del engranaje"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Oculta el botón Notificaciones de Inicio y muestra tus notificaciones en el panel del engranaje."</string>
     <string name="launcher_settings_section_apps_desc">"La fila de apps de Inicio y la página de apps: estilo, tamaño, fondo y paquete de íconos."</string>
     <string name="launcher_settings_section_clock_weather_desc">"El reloj, el clima y los indicadores en la parte superior de Inicio y en el modo ambiente."</string>
     <string name="launcher_settings_section_now_playing_desc">"Qué muestra Inicio mientras se reproduce algo."</string>
@@ -429,7 +421,6 @@
     <string name="setup_sync_body">Tu cuenta de Nuvio trae a esta TV tu configuración del launcher, la TV en vivo, Música y nuTube, y mantiene iguales todas las TV en las que inicies sesión.</string>
     <string name="setup_sync_not_done_body">No se pudo confirmar que tu configuración llegara a esta TV. Verifica la conexión a Internet de la TV y vuelve a intentarlo.</string>
     <string name="launcher_settings_top_bar_order_desc">El orden de los botones, el reloj y el clima arriba a la derecha del inicio.</string>
-    <string name="launcher_settings_top_bar_order_hint">El principio de la lista es la izquierda de la barra. Presiona OK para tomar uno, Arriba y Abajo para moverlo y OK para soltarlo. Atrás cuando termines.</string>
     <string name="home_top_bar_weather">Clima</string>
     <string name="cameras_empty">Mira aquí las cámaras de tu casa, a pantalla completa o en una ventana pequeña sobre lo que estés viendo.</string>
     <string name="cameras_add">Agregar una cámara</string>

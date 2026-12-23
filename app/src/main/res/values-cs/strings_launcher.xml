@@ -219,12 +219,6 @@
     <string name="launcher_settings_clock_format_desc">"Na domovské stránce, v panelu s ozubeným kolem a na spořiči obrazovky. Automaticky se řídí nastavením data a času TV."</string>
     <string name="launcher_settings_clock_12">"12hodinový"</string>
     <string name="launcher_settings_clock_24">"24hodinový"</string>
-    <string name="launcher_settings_show_home_clock">"Zobrazit hodiny na domovské stránce"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Čas vpravo nahoře na domovské stránce."</string>
-    <string name="launcher_settings_show_home_weather">"Zobrazit počasí na domovské stránce"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Teplota vedle hodin na domovské stránce a v panelu s ozubeným kolem."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Zobrazit odznak VPN na domovské stránce"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Odznak VPN v horní liště domovské stránky, když je VPN zapnutá. VPN funguje dál, i když je skrytý."</string>
     <string name="launcher_settings_show_ambient_clock">"Zobrazit hodiny v režimu Ambient"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Čas a datum vpravo nahoře na spořiči obrazovky."</string>
     <string name="launcher_settings_show_ambient_weather">"Zobrazit počasí v režimu Ambient"</string>
@@ -398,8 +392,6 @@
     <string name="button_mapper_global_status_inactive_value">"Nastavit"</string>
     <string name="layout_hero_landing">"Velký karusel přes celou obrazovku"</string>
     <string name="layout_hero_landing_sub">"Domovská stránka se otevře karuselem přes celou obrazovku a vaše řádky vykukují dole. Nahoru z řádků se k němu vrátíte."</string>
-    <string name="launcher_settings_notifications_in_gear">"Oznámení v panelu s ozubeným kolem"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Skryje tlačítko Oznámení na domovské stránce a oznámení vypíše v panelu s ozubeným kolem."</string>
     <string name="launcher_settings_section_apps_desc">"Řádek aplikací na domovské stránce a stránka aplikací: styl dlaždic, velikost, pozadí a balíček ikon."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Hodiny, počasí a odznaky nahoře na domovské stránce a v režimu Ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Co ukazuje domovská stránka, když něco hraje."</string>
@@ -449,7 +441,6 @@
     <string name="preflight_ready_body_paired">Telefon dokončuje nastavení.</string>
     <string name="launcher_settings_top_bar_order">Pořadí tlačítek</string>
     <string name="launcher_settings_top_bar_order_desc">Pořadí tlačítek, hodin a počasí vpravo nahoře na domovské obrazovce.</string>
-    <string name="launcher_settings_top_bar_order_hint">Začátek seznamu je levá strana lišty. OK pro zvednutí, Nahoru a Dolů pro přesun, OK pro položení. Po dokončení Zpět.</string>
     <string name="launcher_settings_hidden_tiles">Skryté dlaždice</string>
     <string name="launcher_settings_hidden_tiles_desc">Dlaždice skryté z nabídky ozubeného kola. Podržením OK na dlaždici ji tam přesunete nebo skryjete.</string>
     <string name="launcher_settings_hidden_tiles_hint">Vyberte, kterou znovu zobrazit</string>

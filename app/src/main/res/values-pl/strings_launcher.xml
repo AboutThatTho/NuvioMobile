@@ -221,12 +221,6 @@
     <string name="launcher_settings_clock_format_desc">"Na ekranie głównym, w panelu koła zębatego i na wygaszaczu. Automatycznie oznacza zgodnie z ustawieniem Data i godzina telewizora."</string>
     <string name="launcher_settings_clock_12">"12-godzinny"</string>
     <string name="launcher_settings_clock_24">"24-godzinny"</string>
-    <string name="launcher_settings_show_home_clock">"Pokazuj zegar na ekranie głównym"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Godzina w prawym górnym rogu ekranu głównego."</string>
-    <string name="launcher_settings_show_home_weather">"Pokazuj pogodę na ekranie głównym"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Temperatura obok zegara na ekranie głównym i w panelu koła zębatego."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Pokazuj znacznik VPN na ekranie głównym"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Znacznik VPN na górnym pasku ekranu głównego, gdy VPN jest włączony. VPN działa także po ukryciu znacznika."</string>
     <string name="launcher_settings_show_ambient_clock">"Pokazuj zegar w trybie otoczenia"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Godzina i data w prawym górnym rogu wygaszacza."</string>
     <string name="launcher_settings_show_ambient_weather">"Pokazuj pogodę w trybie otoczenia"</string>
@@ -400,8 +394,6 @@
     <string name="button_mapper_global_status_inactive_value">"Skonfiguruj"</string>
     <string name="layout_hero_landing">"Pełna karuzela wyróżnionych"</string>
     <string name="layout_hero_landing_sub">"Ekran główny otwiera się pełnoekranową karuzelą, a rzędy wystają pod nią. Góra z rzędów wraca do niej."</string>
-    <string name="launcher_settings_notifications_in_gear">"Powiadomienia w panelu koła zębatego"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Ukrywa przycisk Powiadomienia na ekranie głównym i pokazuje je w panelu koła zębatego."</string>
     <string name="launcher_settings_section_apps_desc">"Rząd aplikacji na ekranie głównym i strona Aplikacje: styl, rozmiar, tło i pakiet ikon."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Zegar, pogoda i znaczniki u góry ekranu głównego i w trybie otoczenia."</string>
     <string name="launcher_settings_section_now_playing_desc">"Co pokazuje ekran główny, gdy coś gra."</string>
@@ -449,7 +441,6 @@
     <string name="preflight_ready_body_paired">Telefon kończy konfigurację.</string>
     <string name="launcher_settings_top_bar_order">Kolejność przycisków</string>
     <string name="launcher_settings_top_bar_order_desc">Kolejność przycisków, zegara i pogody w prawym górnym rogu ekranu głównego.</string>
-    <string name="launcher_settings_top_bar_order_hint">Góra listy to lewa strona paska. OK, aby podnieść, Góra i Dół, aby przesunąć, OK, aby odłożyć. Wstecz po zakończeniu.</string>
     <string name="launcher_settings_hidden_tiles">Ukryte kafelki</string>
     <string name="launcher_settings_hidden_tiles_desc">Kafelki ukryte z menu koła zębatego. Przytrzymaj tam OK na kafelku, aby go przenieść lub ukryć.</string>
     <string name="launcher_settings_hidden_tiles_hint">Wybierz, aby znów pokazać</string>

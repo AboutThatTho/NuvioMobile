@@ -218,12 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"Στην Αρχική, στον πίνακα γραναζιού και στην προφύλαξη οθόνης. Το Αυτόματο ακολουθεί τη ρύθμιση ημερομηνίας και ώρας της τηλεόρασης."</string>
     <string name="launcher_settings_clock_12">"12 ωρών"</string>
     <string name="launcher_settings_clock_24">"24 ωρών"</string>
-    <string name="launcher_settings_show_home_clock">"Εμφάνιση ρολογιού στην Αρχική"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Η ώρα πάνω δεξιά στην Αρχική."</string>
-    <string name="launcher_settings_show_home_weather">"Εμφάνιση καιρού στην Αρχική"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Η θερμοκρασία δίπλα στο ρολόι της Αρχικής και στον πίνακα γραναζιού."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Εμφάνιση σήματος VPN στην Αρχική"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Το σήμα VPN στην επάνω γραμμή της Αρχικής όσο το VPN είναι ενεργό. Το VPN λειτουργεί και όταν είναι κρυμμένο."</string>
     <string name="launcher_settings_show_ambient_clock">"Εμφάνιση ρολογιού στη λειτουργία περιβάλλοντος"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Η ώρα και η ημερομηνία πάνω δεξιά στην προφύλαξη οθόνης."</string>
     <string name="launcher_settings_show_ambient_weather">"Εμφάνιση καιρού στη λειτουργία περιβάλλοντος"</string>
@@ -397,8 +391,6 @@
     <string name="button_mapper_global_status_inactive_value">"Ρύθμιση"</string>
     <string name="layout_hero_landing">"Καρουζέλ πλήρους οθόνης"</string>
     <string name="layout_hero_landing_sub">"Η Αρχική ανοίγει με καρουζέλ πλήρους οθόνης και οι σειρές σας φαίνονται λίγο από κάτω. Το Πάνω από τις σειρές επιστρέφει σε αυτό."</string>
-    <string name="launcher_settings_notifications_in_gear">"Ειδοποιήσεις στον πίνακα γραναζιού"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Κρύβει το κουμπί Ειδοποιήσεις στην Αρχική και τις δείχνει στον πίνακα γραναζιού."</string>
     <string name="launcher_settings_section_apps_desc">"Η σειρά εφαρμογών της Αρχικής και η σελίδα εφαρμογών: στυλ, μέγεθος, φόντο και πακέτο εικονιδίων."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Το ρολόι, ο καιρός και τα σήματα στην κορυφή της Αρχικής και στη λειτουργία περιβάλλοντος."</string>
     <string name="launcher_settings_section_now_playing_desc">"Τι δείχνει η Αρχική όσο παίζει κάτι."</string>
@@ -443,7 +435,6 @@
     <string name="preflight_ready_body_paired">Το τηλέφωνό σας ολοκληρώνει τη ρύθμιση.</string>
     <string name="launcher_settings_top_bar_order">Σειρά κουμπιών</string>
     <string name="launcher_settings_top_bar_order_desc">Η σειρά των κουμπιών, του ρολογιού και του καιρού επάνω δεξιά στην Αρχική.</string>
-    <string name="launcher_settings_top_bar_order_hint">Η κορυφή της λίστας είναι η αριστερή πλευρά της γραμμής. OK για επιλογή, Πάνω και Κάτω για μετακίνηση, OK για τοποθέτηση. Πίσω όταν τελειώσετε.</string>
     <string name="launcher_settings_hidden_tiles">Κρυφά πλακίδια</string>
     <string name="launcher_settings_hidden_tiles_desc">Πλακίδια που κρύψατε από το μενού με το γρανάζι. Κρατήστε πατημένο το OK σε ένα πλακίδιο για μετακίνηση ή απόκρυψη.</string>
     <string name="launcher_settings_hidden_tiles_hint">Επιλέξτε ένα για να εμφανιστεί ξανά</string>

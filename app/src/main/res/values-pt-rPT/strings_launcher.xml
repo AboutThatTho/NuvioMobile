@@ -216,12 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"No Início, no painel da engrenagem e na proteção de ecrã. Automático segue a definição de data e hora da TV."</string>
     <string name="launcher_settings_clock_12">"12 horas"</string>
     <string name="launcher_settings_clock_24">"24 horas"</string>
-    <string name="launcher_settings_show_home_clock">"Mostrar relógio no Início"</string>
-    <string name="launcher_settings_show_home_clock_desc">"A hora no canto superior direito do Início."</string>
-    <string name="launcher_settings_show_home_weather">"Mostrar meteorologia no Início"</string>
-    <string name="launcher_settings_show_home_weather_desc">"A temperatura ao lado do relógio no Início e no painel da engrenagem."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Mostrar distintivo da VPN no Início"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"O distintivo da VPN na barra superior do Início enquanto a VPN está ligada. A VPN continua a funcionar mesmo oculta."</string>
     <string name="launcher_settings_show_ambient_clock">"Mostrar relógio no modo ambiente"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"A hora e a data no canto superior direito da proteção de ecrã."</string>
     <string name="launcher_settings_show_ambient_weather">"Mostrar meteorologia no modo ambiente"</string>
@@ -395,8 +389,6 @@
     <string name="button_mapper_global_status_inactive_value">"Configurar"</string>
     <string name="layout_hero_landing">"Carrossel de destaques em ecrã inteiro"</string>
     <string name="layout_hero_landing_sub">"O Início abre com um carrossel de destaques em ecrã inteiro e as suas filas a espreitar por baixo. Cima, a partir das filas, volta a ele."</string>
-    <string name="launcher_settings_notifications_in_gear">"Notificações no painel da engrenagem"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Oculta o botão Notificações no Início e lista as suas notificações no painel da engrenagem."</string>
     <string name="launcher_settings_section_apps_desc">"A fila de apps do Início e a página de apps: estilo dos mosaicos, tamanho, fundo e pacote de ícones."</string>
     <string name="launcher_settings_section_clock_weather_desc">"O relógio, a meteorologia e os distintivos no topo do Início e no modo ambiente."</string>
     <string name="launcher_settings_section_now_playing_desc">"O que o Início mostra enquanto algo está a tocar."</string>
@@ -446,7 +438,6 @@
     <string name="preflight_ready_body_paired">O seu telemóvel está a concluir a configuração.</string>
     <string name="launcher_settings_top_bar_order">Ordem dos botões</string>
     <string name="launcher_settings_top_bar_order_desc">A ordem dos botões, do relógio e da meteorologia no canto superior direito do ecrã inicial.</string>
-    <string name="launcher_settings_top_bar_order_hint">O topo da lista é a esquerda da barra. OK para pegar num, Cima e Baixo para o mover, OK para o pousar. Voltar quando terminar.</string>
     <string name="launcher_settings_hidden_tiles">Mosaicos ocultos</string>
     <string name="launcher_settings_hidden_tiles_desc">Mosaicos que ocultou no menu da roda dentada. Mantenha OK num mosaico para o mover ou ocultar.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selecione um para o voltar a mostrar</string>

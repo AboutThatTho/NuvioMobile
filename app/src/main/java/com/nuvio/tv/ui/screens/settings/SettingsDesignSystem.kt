@@ -501,7 +501,7 @@ internal fun SettingsRailButton(
                         text = title,
                         focused = isFocused,
                         modifier = Modifier.clearAndSetSemantics {},
-                        style = MaterialTheme.typography.titleMedium.copy(
+                        style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = if (isSelected || isFocused) FontWeight.SemiBold else FontWeight.Medium
                         ),
                         color = contentColor,

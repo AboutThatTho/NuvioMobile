@@ -39,7 +39,7 @@ import kotlinx.coroutines.withContext
 
 /** True while a VPN network is up (this app's tunnel or any other VPN on the device). */
 @Composable
-private fun rememberVpnActive(): Boolean {
+internal fun rememberVpnActive(): Boolean {
     val context = LocalContext.current
     var active by remember { mutableStateOf(false) }
     DisposableEffect(context) {
@@ -68,7 +68,7 @@ private fun rememberVpnActive(): Boolean {
  * Home, so this is what tells you the VPN is set to protect playback. Read from disk, so off the main thread.
  */
 @Composable
-private fun rememberVpnConfigured(): Boolean {
+internal fun rememberVpnConfigured(): Boolean {
     var configured by remember { mutableStateOf(false) }
     DisposableEffect(Unit) {
         val scope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate)
@@ -99,6 +99,12 @@ fun HomeVpnChip() {
     val connected = rememberVpnActive()
     val configured = rememberVpnConfigured()
     if (!connected && !configured) return
+    HomeVpnBadge(connected)
+}
+
+/** The chip itself, also shown in Settings' preview of the bar. */
+@Composable
+internal fun HomeVpnBadge(connected: Boolean) {
     val tint = if (connected) Color(0xFF4ADE80) else Color(0xFF60A5FA)
     val label = if (connected) "VPN" else "VPN · playback"
     Row(

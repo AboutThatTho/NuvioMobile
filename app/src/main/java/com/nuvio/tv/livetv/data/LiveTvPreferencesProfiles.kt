@@ -101,7 +101,7 @@ internal suspend fun LiveTvPreferences.seedProfile(id: Int) {
             personalSetKeys.forEach { k -> if (p[my(k, id)] == null) p[k]?.let { p[my(k, id)] = it } }
             p[seededKey(id)] = true
         }
-        // Menu Bar choices became per-profile later: profiles set up before that still
+        // Sidebar choices became per-profile later: profiles set up before that still
         // start from today's shared menu, so nobody's menu changes on update.
         if (p[menuSeededKey(id)] != true) {
             menuBoolKeys.forEach { k -> if (p[own(k, id)] == null) p[k]?.let { p[own(k, id)] = it } }
@@ -130,7 +130,7 @@ internal fun LiveTvPreferences.writeChoices(p: MutablePreferences, before: Prefe
         val v = mineOrShared(before, k, from)
         if (v.isNotEmpty()) p[own(k, to)] = v else p.remove(own(k, to))
     }
-    // The whole Menu Bar setup goes too: which pages are on, their order, the page
+    // The whole Sidebar setup goes too: which pages are on, their order, the page
     // the app opens on, how the menu looks, and Sports on/off.
     val menuSrc = buildSettings(withMyMenu(before, from))
     p[own(Keys.showInSidebar, to)] = menuSrc.showInSidebar
@@ -218,7 +218,7 @@ internal suspend fun LiveTvPreferences.turnOnPlaylistGroupsOnce() {
     deviceStore.edit { it[Keys.groupPlaylistTurnedOn] = true }
 }
 /**
- * The Menu Bar choices are per Nuvio profile. The first profile keeps the original keys.
+ * The Sidebar choices are per Nuvio profile. The first profile keeps the original keys.
  * A profile that hasn't made its own choice yet sees the first profile's, so nothing changes
  * for people who already set their menu up. Matched profiles share their group's one copy.
  */

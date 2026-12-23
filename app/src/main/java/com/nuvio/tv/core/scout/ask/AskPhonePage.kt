@@ -1,5 +1,6 @@
 package com.nuvio.tv.core.scout.ask
 
+import com.nuvio.tv.core.util.localizedContext
 import android.content.Context
 import android.content.res.Configuration
 import com.nuvio.tv.R
@@ -17,7 +18,7 @@ internal object AskPhonePage {
         val context = if (!tag.isNullOrEmpty()) {
             val config = Configuration(rawContext.resources.configuration)
             config.setLocale(Locale.forLanguageTag(tag))
-            rawContext.createConfigurationContext(config)
+            rawContext.localizedContext(config)
         } else rawContext
         val rtl = context.resources.configuration.layoutDirection == android.view.View.LAYOUT_DIRECTION_RTL
 

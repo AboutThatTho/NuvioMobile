@@ -222,12 +222,6 @@
     <string name="launcher_settings_clock_format_desc">"Ana sayfada, dişli panelinde ve ekran koruyucuda. Otomatik, TV\'nin Tarih ve Saat ayarını izler."</string>
     <string name="launcher_settings_clock_12">"12 Saat"</string>
     <string name="launcher_settings_clock_24">"24 Saat"</string>
-    <string name="launcher_settings_show_home_clock">"Ana Sayfada Saati Göster"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Ana sayfanın sağ üstündeki saat."</string>
-    <string name="launcher_settings_show_home_weather">"Ana Sayfada Hava Durumunu Göster"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Ana sayfada saatin yanındaki ve dişli panelindeki sıcaklık."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Ana Sayfada VPN Rozetini Göster"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"VPN açıkken Ana sayfanın üst çubuğundaki VPN rozeti. Rozet gizliyken de VPN çalışmaya devam eder."</string>
     <string name="launcher_settings_show_ambient_clock">"Ortam Modunda Saati Göster"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Ekran koruyucunun sağ üstündeki saat ve tarih."</string>
     <string name="launcher_settings_show_ambient_weather">"Ortam Modunda Hava Durumunu Göster"</string>
@@ -401,8 +395,6 @@
     <string name="button_mapper_global_status_inactive_value">"Yapılandır"</string>
     <string name="layout_hero_landing">"Tam Ekran Öne Çıkanlar"</string>
     <string name="layout_hero_landing_sub">"Ana sayfa, altından satırların göründüğü tam ekran bir öne çıkanlar şeridiyle açılır. Satırlardan Yukarı ona döner."</string>
-    <string name="launcher_settings_notifications_in_gear">"Bildirimler Dişli Panelinde"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Ana sayfadaki Bildirimler düğmesini gizler ve bildirimlerini dişli panelinde listeler."</string>
     <string name="launcher_settings_section_apps_desc">"Ana sayfadaki uygulama satırı ve Uygulamalar sayfası: kutucuk stili, boyut, arka plan ve simge paketi."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Ana sayfanın üstündeki ve Ortam Modundaki saat, hava durumu ve rozetler."</string>
     <string name="launcher_settings_section_now_playing_desc">"Bir şey çalarken Ana sayfanın gösterdikleri."</string>
@@ -443,7 +435,6 @@
     <string name="preflight_ready_body_paired">Telefonunuz kurulumu bitiriyor.</string>
     <string name="launcher_settings_top_bar_order">Düğme sırası</string>
     <string name="launcher_settings_top_bar_order_desc">Ana Sayfa\'nın sağ üstündeki düğmelerin, saatin ve hava durumunun sırası.</string>
-    <string name="launcher_settings_top_bar_order_hint">Listenin başı çubuğun soludur. Almak için OK, taşımak için Yukarı ve Aşağı, bırakmak için OK. Bitince Geri.</string>
     <string name="launcher_settings_hidden_tiles">Gizli kutucuklar</string>
     <string name="launcher_settings_hidden_tiles_desc">Dişli menüsünden gizlediğiniz kutucuklar. Taşımak veya gizlemek için oradaki bir kutucukta OK\'i basılı tutun.</string>
     <string name="launcher_settings_hidden_tiles_hint">Tekrar göstermek için birini seçin</string>

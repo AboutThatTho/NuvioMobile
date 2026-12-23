@@ -217,12 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"হোমে, গিয়ার প্যানেলে ও স্ক্রিনসেভারে। স্বয়ংক্রিয় টিভির তারিখ ও সময়ের সেটিং অনুসরণ করে।"</string>
     <string name="launcher_settings_clock_12">"12 ঘণ্টা"</string>
     <string name="launcher_settings_clock_24">"24 ঘণ্টা"</string>
-    <string name="launcher_settings_show_home_clock">"হোমে ঘড়ি দেখান"</string>
-    <string name="launcher_settings_show_home_clock_desc">"হোমের উপরে ডানদিকের সময়।"</string>
-    <string name="launcher_settings_show_home_weather">"হোমে আবহাওয়া দেখান"</string>
-    <string name="launcher_settings_show_home_weather_desc">"হোমে ঘড়ির পাশে ও গিয়ার প্যানেলে তাপমাত্রা।"</string>
-    <string name="launcher_settings_show_home_vpn_badge">"হোমে VPN ব্যাজ দেখান"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"VPN চালু থাকলে হোমের উপরের বারে VPN ব্যাজ। লুকানো থাকলেও VPN কাজ করে।"</string>
     <string name="launcher_settings_show_ambient_clock">"অ্যাম্বিয়েন্ট মোডে ঘড়ি দেখান"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"স্ক্রিনসেভারের উপরে ডানদিকে সময় ও তারিখ।"</string>
     <string name="launcher_settings_show_ambient_weather">"অ্যাম্বিয়েন্ট মোডে আবহাওয়া দেখান"</string>
@@ -396,8 +390,6 @@
     <string name="button_mapper_global_status_inactive_value">"কনফিগার করুন"</string>
     <string name="layout_hero_landing">"পূর্ণ হিরো ক্যারোসেল"</string>
     <string name="layout_hero_landing_sub">"হোম পূর্ণ স্ক্রিনের হিরো ক্যারোসেল দিয়ে খোলে, নিচে আপনার সারিগুলো একটু দেখা যায়। সারি থেকে উপরে গেলে এতে ফেরে।"</string>
-    <string name="launcher_settings_notifications_in_gear">"গিয়ার প্যানেলে নোটিফিকেশন"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"হোমের নোটিফিকেশন বোতাম লুকিয়ে নোটিফিকেশনগুলো গিয়ার প্যানেলে দেখায়।"</string>
     <string name="launcher_settings_section_apps_desc">"হোমের অ্যাপ সারি ও অ্যাপ পেজ: টাইলের স্টাইল, আকার, ব্যাকগ্রাউন্ড ও আইকন প্যাক।"</string>
     <string name="launcher_settings_section_clock_weather_desc">"হোমের উপরে ও অ্যাম্বিয়েন্ট মোডে ঘড়ি, আবহাওয়া ও ব্যাজ।"</string>
     <string name="launcher_settings_section_now_playing_desc">"কিছু চলার সময় হোম কী দেখায়।"</string>
@@ -443,7 +435,6 @@
     <string name="preflight_ready_body_paired">আপনার ফোন সেটআপ শেষ করছে।</string>
     <string name="launcher_settings_top_bar_order">বোতামের ক্রম</string>
     <string name="launcher_settings_top_bar_order_desc">হোমের উপরের ডানদিকে বোতাম, ঘড়ি ও আবহাওয়ার ক্রম।</string>
-    <string name="launcher_settings_top_bar_order_hint">তালিকার উপরটি বারের বাঁ দিক। তুলতে OK, সরাতে উপর-নিচ, রাখতে OK। শেষ হলে ব্যাক চাপুন।</string>
     <string name="launcher_settings_hidden_tiles">লুকানো টাইল</string>
     <string name="launcher_settings_hidden_tiles_desc">গিয়ার মেনু থেকে লুকানো টাইল। সেখানে টাইলে OK ধরে রেখে সরান বা লুকান।</string>
     <string name="launcher_settings_hidden_tiles_hint">আবার দেখাতে একটি বেছে নিন</string>

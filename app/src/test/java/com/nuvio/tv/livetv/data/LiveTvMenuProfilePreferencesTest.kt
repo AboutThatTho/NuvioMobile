@@ -25,7 +25,7 @@ import org.junit.Test
 import java.io.File
 import java.nio.file.Files
 
-/** Menu Bar choices are kept per profile: one profile's menu never changes another's. */
+/** Sidebar choices are kept per profile: one profile's menu never changes another's. */
 class LiveTvMenuProfilePreferencesTest {
     private lateinit var tempDir: File
     private lateinit var preferences: LiveTvPreferences

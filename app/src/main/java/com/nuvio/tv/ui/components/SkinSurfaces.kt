@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -92,6 +93,15 @@ fun Modifier.skinPanel(
         }
         .border(borderWidth, panel.rim, shape)
 }
+
+/** True for what opens from Quick Settings: its pop-ups are drawn like the panel itself, dark and slightly see-through. */
+val LocalDarkPanels = staticCompositionLocalOf { false }
+
+/** The Classic fill of a panel or dialog: black and slightly see-through under [LocalDarkPanels], so its solid buttons stand out. */
+@Composable
+fun panelFill(): Color =
+    if (LocalDarkPanels.current) Color.Black.copy(alpha = 0.86f) // theme-check: ok: the owner's choice for Quick Settings, whatever the colours
+    else NuvioTheme.colors.BackgroundElevated
 
 /** The edge of a small control (tab, tile, top bar button): the theme's light rim, or [classic]. */
 @Composable

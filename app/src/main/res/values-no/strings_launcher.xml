@@ -212,12 +212,6 @@
     <string name="launcher_settings_clock_format_desc">"På Hjem, i tannhjulpanelet og på skjermspareren. Automatisk følger TV-ens innstilling for dato og klokkeslett."</string>
     <string name="launcher_settings_clock_12">"12-timers"</string>
     <string name="launcher_settings_clock_24">"24-timers"</string>
-    <string name="launcher_settings_show_home_clock">"Vis klokke på Hjem"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Klokkeslettet øverst til høyre på Hjem."</string>
-    <string name="launcher_settings_show_home_weather">"Vis vær på Hjem"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Temperaturen ved siden av klokken på Hjem og i tannhjulpanelet."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Vis VPN-merke på Hjem"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"VPN-merket i topplinjen på Hjem mens VPN er på. VPN fortsetter å virke når det er skjult."</string>
     <string name="launcher_settings_show_ambient_clock">"Vis klokke i Ambientmodus"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Klokkeslett og dato øverst til høyre på skjermspareren."</string>
     <string name="launcher_settings_show_ambient_weather">"Vis vær i Ambientmodus"</string>
@@ -391,8 +385,6 @@
     <string name="button_mapper_global_status_inactive_value">"Konfigurer"</string>
     <string name="layout_hero_landing">"Stor karusell i fullskjerm"</string>
     <string name="layout_hero_landing_sub">"Hjem åpnes med en karusell i fullskjerm, med radene dine så vidt synlige nedenfor. Opp fra radene går tilbake til den."</string>
-    <string name="launcher_settings_notifications_in_gear">"Varsler i tannhjulpanelet"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Skjuler Varsler-knappen på Hjem og viser varslene i tannhjulpanelet i stedet."</string>
     <string name="launcher_settings_section_apps_desc">"Appraden på Hjem og Apper-siden: flisstil, størrelse, bakgrunn og ikonpakke."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Klokken, været og merkene øverst på Hjem og i Ambientmodus."</string>
     <string name="launcher_settings_section_now_playing_desc">"Hva Hjem viser mens noe spilles."</string>
@@ -443,7 +435,6 @@
     <string name="preflight_ready_body_paired">Telefonen din fullfører oppsettet.</string>
     <string name="launcher_settings_top_bar_order">Rekkefølgen på knappene</string>
     <string name="launcher_settings_top_bar_order_desc">Rekkefølgen på knappene, klokken og været øverst til høyre på startskjermen.</string>
-    <string name="launcher_settings_top_bar_order_hint">Toppen av listen er venstre side av linjen. OK for å plukke opp, Opp og Ned for å flytte, OK for å sette ned. Tilbake når du er ferdig.</string>
     <string name="launcher_settings_hidden_tiles">Skjulte fliser</string>
     <string name="launcher_settings_hidden_tiles_desc">Fliser du har skjult fra tannhjulmenyen. Hold OK på en flis der for å flytte eller skjule den.</string>
     <string name="launcher_settings_hidden_tiles_hint">Velg en for å vise den igjen</string>

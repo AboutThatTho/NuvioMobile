@@ -220,12 +220,6 @@
     <string name="launcher_settings_clock_format_desc">"Sur l\'accueil, dans le panneau de l\'engrenage et sur l\'économiseur d\'écran. Automatique suit le réglage Date et heure de la TV."</string>
     <string name="launcher_settings_clock_12">"12 heures"</string>
     <string name="launcher_settings_clock_24">"24 heures"</string>
-    <string name="launcher_settings_show_home_clock">"Afficher l\'horloge sur l\'accueil"</string>
-    <string name="launcher_settings_show_home_clock_desc">"L\'heure en haut à droite de l\'accueil."</string>
-    <string name="launcher_settings_show_home_weather">"Afficher la météo sur l\'accueil"</string>
-    <string name="launcher_settings_show_home_weather_desc">"La température à côté de l\'horloge de l\'accueil et dans le panneau de l\'engrenage."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Afficher le badge VPN sur l\'accueil"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Le badge VPN dans la barre supérieure de l\'accueil quand le VPN est actif. Le VPN fonctionne même si le badge est masqué."</string>
     <string name="launcher_settings_show_ambient_clock">"Afficher l\'horloge en mode ambiant"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"L\'heure et la date en haut à droite de l\'économiseur d\'écran."</string>
     <string name="launcher_settings_show_ambient_weather">"Afficher la météo en mode ambiant"</string>
@@ -399,8 +393,6 @@
     <string name="button_mapper_global_status_inactive_value">"Configurer"</string>
     <string name="layout_hero_landing">"Grand carrousel à la une"</string>
     <string name="layout_hero_landing_sub">"L\'accueil s\'ouvre sur un carrousel plein écran, vos rangées dépassant en dessous. Haut depuis vos rangées y revient."</string>
-    <string name="launcher_settings_notifications_in_gear">"Notifications dans le panneau de l\'engrenage"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Masque le bouton Notifications de l\'accueil et affiche vos notifications dans le panneau de l\'engrenage."</string>
     <string name="launcher_settings_section_apps_desc">"La rangée d\'applis de l\'accueil et la page Applis : style, taille, arrière-plan et pack d\'icônes."</string>
     <string name="launcher_settings_section_clock_weather_desc">"L\'horloge, la météo et les badges en haut de l\'accueil et en mode ambiant."</string>
     <string name="launcher_settings_section_now_playing_desc">"Ce qu\'affiche l\'accueil pendant une lecture."</string>
@@ -446,7 +438,6 @@
     <string name="preflight_ready_body_paired">Votre téléphone termine la configuration.</string>
     <string name="launcher_settings_top_bar_order">Ordre des boutons</string>
     <string name="launcher_settings_top_bar_order_desc">L\'ordre des boutons, de l\'horloge et de la météo en haut à droite de l\'accueil.</string>
-    <string name="launcher_settings_top_bar_order_hint">Le haut de la liste correspond à la gauche de la barre. OK pour en saisir un, Haut et Bas pour le déplacer, OK pour le poser. Retour quand vous avez fini.</string>
     <string name="launcher_settings_hidden_tiles">Tuiles masquées</string>
     <string name="launcher_settings_hidden_tiles_desc">Les tuiles masquées depuis le menu engrenage. Maintenez OK sur une tuile pour la déplacer ou la masquer.</string>
     <string name="launcher_settings_hidden_tiles_hint">Sélectionnez-en une pour la réafficher</string>

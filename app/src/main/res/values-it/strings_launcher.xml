@@ -219,12 +219,6 @@
     <string name="launcher_settings_clock_format_desc">"Nella Home, nel pannello ingranaggio e nel salvaschermo. Automatico segue l\'impostazione Data e ora della TV."</string>
     <string name="launcher_settings_clock_12">"12 ore"</string>
     <string name="launcher_settings_clock_24">"24 ore"</string>
-    <string name="launcher_settings_show_home_clock">"Mostra l\'orologio nella Home"</string>
-    <string name="launcher_settings_show_home_clock_desc">"L\'ora in alto a destra nella Home."</string>
-    <string name="launcher_settings_show_home_weather">"Mostra il meteo nella Home"</string>
-    <string name="launcher_settings_show_home_weather_desc">"La temperatura accanto all\'orologio nella Home e nel pannello ingranaggio."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Mostra il badge VPN nella Home"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Il badge VPN nella barra superiore della Home mentre la VPN è attiva. La VPN continua a funzionare anche se è nascosto."</string>
     <string name="launcher_settings_show_ambient_clock">"Mostra l\'orologio in modalità ambiente"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Ora e data in alto a destra nel salvaschermo."</string>
     <string name="launcher_settings_show_ambient_weather">"Mostra il meteo in modalità ambiente"</string>
@@ -398,8 +392,6 @@
     <string name="button_mapper_global_status_inactive_value">"Configura"</string>
     <string name="layout_hero_landing">"Carosello in evidenza a schermo intero"</string>
     <string name="layout_hero_landing_sub">"La Home si apre con un carosello a schermo intero e le tue righe che spuntano sotto. Su dalle righe torna lì."</string>
-    <string name="launcher_settings_notifications_in_gear">"Notifiche nel pannello ingranaggio"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Nasconde il pulsante Notifiche della Home e mostra le notifiche nel pannello ingranaggio."</string>
     <string name="launcher_settings_section_apps_desc">"La riga App nella Home e la pagina App: stile, dimensioni, sfondo e pacchetto di icone."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Orologio, meteo e badge in cima alla Home e in modalità ambiente."</string>
     <string name="launcher_settings_section_now_playing_desc">"Cosa mostra la Home mentre qualcosa è in riproduzione."</string>
@@ -446,7 +438,6 @@
     <string name="preflight_ready_body_paired">Il telefono sta completando la configurazione.</string>
     <string name="launcher_settings_top_bar_order">Ordine dei pulsanti</string>
     <string name="launcher_settings_top_bar_order_desc">L\'ordine di pulsanti, orologio e meteo in alto a destra nella Home.</string>
-    <string name="launcher_settings_top_bar_order_hint">La cima dell\'elenco è la sinistra della barra. Premi OK per prenderne uno, Su e Giù per spostarlo, OK per posarlo. Indietro quando hai finito.</string>
     <string name="launcher_settings_hidden_tiles">Riquadri nascosti</string>
     <string name="launcher_settings_hidden_tiles_desc">Riquadri nascosti dal menu ingranaggio. Tieni premuto OK su un riquadro per spostarlo o nasconderlo.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selezionane uno per mostrarlo di nuovo</string>

@@ -115,7 +115,7 @@ fun rememberShowBell(id: String, imdbId: String?, name: String, poster: String?,
     val repo = remember { repoOf(context) } ?: return null
     val follows by repo.follows.collectAsState()
     val settings by repo.settings.collectAsState()
-    // The Calendar switched off (Settings → Menu Bar): no bell.
+    // The Calendar switched off (Settings → Sidebar): no bell.
     if (SideMenuPages.CALENDAR in SideMenuPages.hidden(settings.sideMenuHidden)) return null
     val imdb = imdbId?.takeIf { it.startsWith("tt") } ?: id.takeIf { it.startsWith("tt") }
     val existing = follows.firstOrNull { it.id == id || (imdb != null && (it.imdbId == imdb || it.id == imdb)) }

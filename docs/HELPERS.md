@@ -224,6 +224,8 @@ to change a line, change the KDoc.
 - `SkinSurfaces.kt`
   - `SkinPanelKind`: Where a panel sits, which decides what a see-through one shows.
   - `skinPanel()`: The body of a panel: clipped to [shape], filled and edged as the theme draws panels.
+  - `LocalDarkPanels`: True for what opens from Quick Settings: its pop-ups are drawn like the panel itself, dark and slightly see-through.
+  - `panelFill()`: The Classic fill of a panel or dialog: black and slightly see-through under [LocalDarkPanels], so its solid buttons stand out.
   - `skinControlBorder()`: The edge of a small control (tab, tile, top bar button): the theme's light rim, or [classic].
   - `skinFocusFill()`: Fill of a highlighted button, row or tile whose own look only gains a ring: the theme's highlight, or [classic].
   - `skinControlRing()`: Edge of a highlighted button, row or tile: the theme's light rim, or the accent ring.
@@ -542,6 +544,9 @@ to change a line, change the KDoc.
 - `KnownText.kt`
   - `KnownText`: English messages that are written where there is no Context, or are saved and matched by their words (a recording's problem), shown in the app's language.
   - `knownText()`: [message] in the app's language (see [KnownText]).
+- `LanguagePacks.kt`
+  - `LanguagePacks`: The app's translations.
+  - `localizedContext()`: A context set to [configuration], with its language's translations.
 - `PlainMessage.kt`
   - `plainMessage()`: A request's [message] in words a person can use; never blank, exception text or a bare status.
   - `plainStateMessage()`: [message] for the shared error page: what it can explain stays, exception text goes (blank: it says something went wrong).

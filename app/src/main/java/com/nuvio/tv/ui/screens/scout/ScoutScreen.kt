@@ -303,7 +303,9 @@ fun ScoutScreen(
                 onWatch = {
                     mixesOpen = false
                     countryOpen = false
-                    viewModel.pressWatch(it)
+                    // From Your Taste a word goes to its picks; pressed there again it doesn't switch itself off.
+                    if (onTaste) viewModel.focusTab(ScoutTab.ForYou)
+                    if (!onTaste || state.answers.watch != it) viewModel.pressWatch(it)
                 },
                 onAsk = onAsk?.let {
                     {
@@ -319,7 +321,7 @@ fun ScoutScreen(
                 onOpenTaste = {
                     mixesOpen = false
                     countryOpen = false
-                    if (onTaste) viewModel.leaveTaste() else viewModel.focusTab(ScoutTab.Taste)
+                    viewModel.focusTab(ScoutTab.Taste)
                 },
                 mixesOn = mixesOpen,
                 onMixes = {
@@ -604,7 +606,7 @@ internal fun ScoutTopRow(
                 label = stringResource(watch.labelRes),
                 onClick = { onWatch(watch) },
                 modifier = focus("watch_${watch.code}"),
-                on = !mixesOn && !countryOn && answers.watch == watch
+                on = !mixesOn && !countryOn && !onTaste && answers.watch == watch
             )
         }
         if (com.nuvio.tv.domain.model.ScoutMixes.available) {

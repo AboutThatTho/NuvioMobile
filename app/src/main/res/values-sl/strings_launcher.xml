@@ -217,12 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"Na strani Domov, v plošči zobnika in na ohranjevalniku zaslona. Samodejno sledi nastavitvi datuma in ure televizorja."</string>
     <string name="launcher_settings_clock_12">"12-urni"</string>
     <string name="launcher_settings_clock_24">"24-urni"</string>
-    <string name="launcher_settings_show_home_clock">"Prikaži uro na strani Domov"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Ura zgoraj desno na strani Domov."</string>
-    <string name="launcher_settings_show_home_weather">"Prikaži vreme na strani Domov"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Temperatura ob uri na strani Domov in v plošči zobnika."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Prikaži značko VPN na strani Domov"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Značka VPN v zgornji vrstici strani Domov, ko je VPN vklopljen. VPN deluje tudi, ko je skrita."</string>
     <string name="launcher_settings_show_ambient_clock">"Prikaži uro v ambientnem načinu"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Ura in datum zgoraj desno na ohranjevalniku zaslona."</string>
     <string name="launcher_settings_show_ambient_weather">"Prikaži vreme v ambientnem načinu"</string>
@@ -396,8 +390,6 @@
     <string name="button_mapper_global_status_inactive_value">"Nastavi"</string>
     <string name="layout_hero_landing">"Celozaslonski vrtiljak"</string>
     <string name="layout_hero_landing_sub">"Stran Domov se odpre s celozaslonskim vrtiljakom, vaše vrstice pa pokukajo spodaj. Gor iz vrstic vas vrne nanj."</string>
-    <string name="launcher_settings_notifications_in_gear">"Obvestila v plošči zobnika"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Skrije gumb Obvestila na strani Domov in obvestila prikaže v plošči zobnika."</string>
     <string name="launcher_settings_section_apps_desc">"Vrstica aplikacij na strani Domov in stran Aplikacije: slog ploščic, velikost, ozadje in paket ikon."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Ura, vreme in značke na vrhu strani Domov in v ambientnem načinu."</string>
     <string name="launcher_settings_section_now_playing_desc">"Kaj prikazuje stran Domov, ko se kaj predvaja."</string>
@@ -449,7 +441,6 @@
     <string name="preflight_ready_body_paired">Telefon zaključuje nastavitev.</string>
     <string name="launcher_settings_top_bar_order">Vrstni red gumbov</string>
     <string name="launcher_settings_top_bar_order_desc">Vrstni red gumbov, ure in vremena zgoraj desno na domačem zaslonu.</string>
-    <string name="launcher_settings_top_bar_order_hint">Vrh seznama je leva stran vrstice. OK za dvig, Gor in Dol za premik, OK za odlaganje. Nazaj, ko končate.</string>
     <string name="launcher_settings_hidden_tiles">Skrite ploščice</string>
     <string name="launcher_settings_hidden_tiles_desc">Ploščice, skrite v meniju z zobnikom. Na ploščici pridržite OK, da jo premaknete ali skrijete.</string>
     <string name="launcher_settings_hidden_tiles_hint">Izberite, da jo znova prikažete</string>

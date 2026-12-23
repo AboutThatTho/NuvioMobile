@@ -74,7 +74,7 @@ fun LauncherNavigationEffects(
     navController: NavHostController,
     layoutChosen: Boolean?,
     actualRoute: String?,
-    /** Fork: the profile in use's "Open the App On" page (or Home), for a wake-up (StartPageReturn). */
+    /** Fork: the profile in use's "Open the App On" page (or Home), for when the launcher brings itself up (StartPageReturn). */
     startRoute: () -> String = { Screen.Home.route },
 ) {
     SideEffect { com.nuvio.tv.core.launcher.NavigationSounds.route = actualRoute }
@@ -87,8 +87,10 @@ fun LauncherNavigationEffects(
         // switch they open on that profile's own page, which this used to replace with Home.
         if (homeRequestNonce == host.handledHomeRequestNonce) return@LaunchedEffect
         host.handledHomeRequestNonce = homeRequestNonce
-        // Fork: the Home the TV sends as it wakes opens the start page instead (StartPageReturn).
-        if (com.nuvio.tv.core.launcher.StartPageReturn.takeWake() || com.nuvio.tv.core.launcher.StartPageReturn.partOfWake()) {
+        // Fork: waking from standby carries on where you were, whatever the TV or the launcher sends as it wakes.
+        val ownStart = com.nuvio.tv.core.launcher.StartPageReturn.takeStart()
+        if (com.nuvio.tv.core.launcher.StartPageReturn.partOfWake()) return@LaunchedEffect
+        if (ownStart) {
             val target = startRoute()
             if (target != Screen.Home.route) {
                 com.nuvio.tv.core.launcher.StartPageReturn.open(navController, target)
@@ -111,14 +113,14 @@ fun LauncherNavigationEffects(
             }
         }
     }
-    // Fork: woken with no Home from the TV: open the start page once the screen is on and the launcher shows.
-    val wakePending by com.nuvio.tv.core.launcher.StartPageReturn.pending.collectAsStateWithLifecycle()
+    // Fork: the launcher brought itself up with no Home request: open the start page once the screen is on.
+    val startPending by com.nuvio.tv.core.launcher.StartPageReturn.pending.collectAsStateWithLifecycle()
     val screenOn by com.nuvio.tv.core.launcher.StartPageReturn.screenOn.collectAsStateWithLifecycle()
-    LaunchedEffect(wakePending, screenOn, layoutChosen) {
-        if (!wakePending || !screenOn || layoutChosen != true) return@LaunchedEffect
-        if (!com.nuvio.tv.core.launcher.StartPageReturn.takeWake()) return@LaunchedEffect
+    LaunchedEffect(startPending, screenOn, layoutChosen) {
+        if (!startPending || !screenOn || layoutChosen != true) return@LaunchedEffect
+        if (!com.nuvio.tv.core.launcher.StartPageReturn.takeStart() || com.nuvio.tv.core.launcher.StartPageReturn.partOfWake()) return@LaunchedEffect
         val target = startRoute()
-        // Home as the start page: the usual Home request (top of Home), which sees it's part of the wake.
+        // Home as the start page: the usual Home request (top of Home).
         if (target == Screen.Home.route) host.pendingHomeRequestNonce.value += 1
         else com.nuvio.tv.core.launcher.StartPageReturn.open(navController, target)
     }

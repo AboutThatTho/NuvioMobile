@@ -53,7 +53,7 @@ import com.nuvio.tv.ui.util.spokenActions
 import com.nuvio.tv.youtube.YtTab
 
 /**
- * Puts a short list (nuTube's tabs, Home's top bar) in the order you want, in Nuvio's dialog. The list handles the
+ * Puts a short list (nuTube's tabs) in the order you want, in Nuvio's dialog. The list handles the
  * remote itself: Up and Down choose an item, OK picks it up, Up and Down then move it, OK puts it down, and Back
  * closes the dialog. Items [isHidden] says are switched off are dimmed and marked.
  */

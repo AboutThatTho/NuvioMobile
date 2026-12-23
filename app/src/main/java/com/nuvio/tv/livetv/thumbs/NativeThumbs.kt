@@ -33,6 +33,16 @@ internal object NativeThumbs {
 
     val available: Boolean get() = problem == null
 
+    class VideoFacts(val frameRate: Float, val width: Int, val height: Int)
+
+    /** The frame rate and size FFmpeg reads from [source] (a link, a file path or "pipe:<fd>"); null when it can't. */
+    fun videoFacts(source: String): VideoFacts? {
+        if (!available) return null
+        val out = DoubleArray(3)
+        if (nativeFrameRate(source, OPEN_TIMEOUT_MS, out) != 0) return null
+        return VideoFacts(out[0].toFloat(), out[1].toInt(), out[2].toInt())
+    }
+
     /** One open video. Use from one thread; [abort] may be called from any thread. */
     class Reader private constructor(private var handle: Long, val width: Int, val height: Int, val durationMs: Long) {
         private val buffer: ByteBuffer = ByteBuffer.allocateDirect(MAX_W * MAX_H * 2)
@@ -87,6 +97,7 @@ internal object NativeThumbs {
     @JvmStatic private external fun nativeInit(): String?
     @JvmStatic private external fun nativeOpen(url: String, headers: String, userAgent: String, timeoutMs: Int, info: IntArray): Long
     @JvmStatic private external fun nativeFrame(handle: Long, ms: Long, maxW: Int, maxH: Int, dst: ByteBuffer, timeoutMs: Int, size: IntArray, precise: Boolean): Int
+    @JvmStatic private external fun nativeFrameRate(url: String, timeoutMs: Int, out: DoubleArray): Int
     @JvmStatic private external fun nativeAbort(handle: Long)
     @JvmStatic private external fun nativeClose(handle: Long)
 }

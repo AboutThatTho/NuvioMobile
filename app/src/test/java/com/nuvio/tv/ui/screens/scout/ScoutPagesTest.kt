@@ -183,9 +183,9 @@ class ScoutPagesTest {
         press(Key.DirectionDown)
         named("Play").assertIsFocused()
         press(listOf(Key.DirectionRight, Key.DirectionRight, Key.DirectionRight))
-        named("Add to Custom Channel").assertIsFocused()
+        named("Add to Channel").assertIsFocused()
         press(Key.DirectionRight)
-        named("Add to Custom Channel").assertIsFocused()
+        named("Add to Channel").assertIsFocused()
         press(Key.DirectionDown)
         named("Title 0").assertIsFocused()
         press(listOf(Key.DirectionRight, Key.DirectionRight))
@@ -199,15 +199,15 @@ class ScoutPagesTest {
     }
 
     @Test
-    fun `Add to Custom Channel is there for films and shows, and opens the channels it can go in`() {
+    fun `Add to Channel is there for films and shows, and opens the channels it can go in`() {
         show()
         press(listOf(Key.DirectionDown, Key.DirectionDown, Key.DirectionRight))
         named("Title 1").assertIsFocused()
-        named("Add to Custom Channel").assertExists()
+        named("Add to Channel").assertExists()
         press(listOf(Key.DirectionLeft, Key.DirectionUp))
-        named("Add to Custom Channel").performSemanticsAction(SemanticsActions.OnClick)
+        named("Add to Channel").performSemanticsAction(SemanticsActions.OnClick)
         settle()
-        assertTrue(compose.onAllNodesWithText("Add Title 0 to a Custom Channel").fetchSemanticsNodes().isNotEmpty())
+        assertTrue(compose.onAllNodesWithText("Add Title 0 to a Channel").fetchSemanticsNodes().isNotEmpty())
     }
 
     @Test

@@ -218,12 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"顯示在首頁、齒輪面板和螢幕保護程式上。「自動」跟隨電視的日期和時間設定。"</string>
     <string name="launcher_settings_clock_12">"12 小時制"</string>
     <string name="launcher_settings_clock_24">"24 小時制"</string>
-    <string name="launcher_settings_show_home_clock">"在首頁顯示時鐘"</string>
-    <string name="launcher_settings_show_home_clock_desc">"首頁右上角的時間。"</string>
-    <string name="launcher_settings_show_home_weather">"在首頁顯示天氣"</string>
-    <string name="launcher_settings_show_home_weather_desc">"首頁時鐘旁以及齒輪面板中的溫度。"</string>
-    <string name="launcher_settings_show_home_vpn_badge">"在首頁顯示 VPN 徽章"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"VPN 開啟時首頁頂端列中的 VPN 徽章。隱藏後 VPN 仍會繼續運作。"</string>
     <string name="launcher_settings_show_ambient_clock">"在環境模式下顯示時鐘"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"螢幕保護程式右上角的時間和日期。"</string>
     <string name="launcher_settings_show_ambient_weather">"在環境模式下顯示天氣"</string>
@@ -397,8 +391,6 @@
     <string name="button_mapper_global_status_inactive_value">"設定"</string>
     <string name="layout_hero_landing">"全螢幕主打輪播"</string>
     <string name="layout_hero_landing_sub">"首頁以全螢幕主打輪播開啟，你的各列在下方露出。從各列按上鍵可返回輪播。"</string>
-    <string name="launcher_settings_notifications_in_gear">"齒輪面板中的通知"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"隱藏首頁上的通知按鈕，改為在齒輪面板中列出你的通知。"</string>
     <string name="launcher_settings_section_apps_desc">"首頁的應用程式列和應用程式頁面：圖塊樣式、大小、背景和圖示包。"</string>
     <string name="launcher_settings_section_clock_weather_desc">"首頁頂端和環境模式中的時鐘、天氣和徽章。"</string>
     <string name="launcher_settings_section_now_playing_desc">"播放內容時首頁顯示什麼。"</string>
@@ -440,7 +432,6 @@
     <string name="preflight_ready_body_paired">你的手機正在完成設定。</string>
     <string name="launcher_settings_top_bar_order">按鈕順序</string>
     <string name="launcher_settings_top_bar_order_desc">首頁右上角按鈕、時鐘和天氣的順序。</string>
-    <string name="launcher_settings_top_bar_order_hint">清單頂端對應列的左側。按 OK 拿起，用上下鍵移動，再按 OK 放下。完成後按返回。</string>
     <string name="launcher_settings_hidden_tiles">已隱藏的磚塊</string>
     <string name="launcher_settings_hidden_tiles_desc">你從齒輪選單隱藏的磚塊。在那裡長按 OK 可移動或隱藏磚塊。</string>
     <string name="launcher_settings_hidden_tiles_hint">選取一項即可重新顯示</string>

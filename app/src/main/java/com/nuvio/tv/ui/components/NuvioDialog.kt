@@ -84,7 +84,7 @@ fun NuvioDialog(
                 .heightIn(max = maxDialogHeight)
                 .then(
                     if (containerBrush == null && containerBorderColor == null) {
-                        Modifier.skinPanel(containerShape, borderWidth = containerBorderWidth)
+                        Modifier.skinPanel(containerShape, fill = panelFill(), borderWidth = containerBorderWidth)
                     } else {
                         Modifier
                             .clip(containerShape)

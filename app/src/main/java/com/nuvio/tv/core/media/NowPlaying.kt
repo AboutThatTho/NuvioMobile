@@ -282,6 +282,7 @@ object NowPlaying {
             com.nuvio.tv.youtube.OneTubeBackground.stop()
             com.nuvio.tv.music.InAppMusic.stopAndClear(context)
         }
+        follow(null) // Paused already: nothing about it changes, so the card has to be let go here.
         updateCard()
     }
 

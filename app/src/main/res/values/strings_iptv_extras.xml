@@ -461,7 +461,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Checks run on game pages and on grouped stations in the TV guide.</string>
     <string name="iptv_sports_settings_subtitle">Scores and schedules, and which of your channels show each game</string>
     <string name="iptv_sports_turned_off">Sports Is Turned Off</string>
-    <string name="iptv_sports_turned_off_hint">The Sports page, game reminders and scores on the info bar are off. It\'s switched on and off in Settings → Menu Bar.</string>
+    <string name="iptv_sports_turned_off_hint">The Sports page, game reminders and scores on the info bar are off. It\'s switched on and off in Settings → Sidebar.</string>
     <string name="iptv_sports_your_teams">Your Teams</string>
     <string name="iptv_sports_teams_leagues_follow">Teams and Leagues I Follow</string>
     <string name="iptv_sports_follow_none">Nothing yet. Follow teams and leagues to see them on My Sports.</string>

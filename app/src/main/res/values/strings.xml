@@ -324,7 +324,7 @@
     <string name="appearance_font">App Font</string>
     <string name="appearance_font_subtitle">Choose your preferred font</string>
     <string name="appearance_font_dialog_title">Choose Font</string>
-    <string name="appearance_title">Appearance &amp; Themes</string>
+    <string name="appearance_title">Appearance</string>
     <string name="appearance_subtitle">Choose your color theme, font and language</string>
     <string name="appearance_color_theme">Accent Color</string>
     <string name="appearance_color_theme_subtitle">Pick the accent color used across the app</string>

@@ -2,15 +2,21 @@
 
 package com.nuvio.tv.ui.screens.setup
 
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.foundation.background
+import androidx.compose.material.icons.filled.Check
+import androidx.tv.material3.ButtonDefaults
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.graphics.graphicsLayer
+import com.nuvio.tv.ui.components.LocalDarkPanels
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.animation.core.animateFloatAsState
 import android.content.Context
 import android.content.Intent
 import android.provider.Settings
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.SizeTransform
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -36,18 +42,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.scale
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathMeasure
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.StrokeJoin
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -78,6 +77,7 @@ private const val READY = 3
 
 private const val CHECK_MS = 900L
 private const val READY_MS = 2_200L
+private const val READY_FADE_MS = 180
 
 /**
  * Pre-flight checklist over the setup's first screen: looks at Developer options and this TV's debugging switch by
@@ -151,27 +151,16 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
     // The Settings button takes the focus as it appears; until then it is on Close.
     LaunchedEffect(at == READY, rowOff, at) { if (at < READY) focus.requestFocusAfterFrames() }
 
-    NuvioDialog(onDismiss = onClose, title = stringResource(R.string.preflight_title), width = 560.dp) {
-        AnimatedContent(targetState = at == READY, transitionSpec = { (fadeIn(tween(300)) togetherWith fadeOut(tween(150))).using(SizeTransform(clip = false)) }) { ready ->
-            if (ready) {
-                Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                    DrawnCheck(84.dp)
-                    Text(stringResource(R.string.preflight_ready_title), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
-                    Text(
-                        stringResource(
-                            when {
-                                askedForCode -> R.string.preflight_ready_body_paired
-                                family == TvFamily.FIRE_TV -> R.string.preflight_ready_body_fire
-                                else -> R.string.preflight_ready_body
-                            }
-                        ),
-                        style = MaterialTheme.typography.bodyLarge,
-                        color = NuvioTheme.colors.TextSecondary,
-                        textAlign = TextAlign.Center
-                    )
-                }
-            } else {
-                Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
+    val finished by animateFloatAsState(if (at == READY) 1f else 0f, tween(READY_FADE_MS), label = "preflightReady") // theme-check: ok: animation label
+    CompositionLocalProvider(LocalDarkPanels provides true) {
+        NuvioDialog(onDismiss = onClose, title = stringResource(R.string.preflight_title), width = 560.dp) {
+            // The checklist keeps its place while "ready" fades in over it, so the window never changes size.
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+                Column(
+                    Modifier.fillMaxWidth().graphicsLayer { alpha = 1f - finished; clip = false }
+                        .then(if (at == READY) Modifier.clearAndSetSemantics {} else Modifier),
+                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+                ) {
                     PreflightRow(
                         mark(CHECK_DEV), stringResource(R.string.preflight_item_dev),
                         body = stringResource(R.string.preflight_dev_body, place, buildItem),
@@ -193,9 +182,33 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
                             onOpen = { openDeveloperOptions(context, family) }
                         )
                     }
-                    // Its own width and nothing clipping it: a focused button lifts past its edges.
-                    Button(onClick = onClose, modifier = Modifier.align(Alignment.End).then(if (rowOff) Modifier else Modifier.focusRequester(focus))) {
+                    Button(
+                        onClick = onClose,
+                        modifier = Modifier.align(Alignment.End).then(if (rowOff) Modifier else Modifier.focusRequester(focus)),
+                        scale = ButtonDefaults.scale(focusedScale = 1.04f)
+                    ) {
                         Text(stringResource(R.string.self_setup_close))
+                    }
+                }
+                if (at == READY) Row(
+                    Modifier.fillMaxWidth().graphicsLayer { alpha = finished },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+                ) {
+                    AllSetCheck(64.dp)
+                    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+                        Text(stringResource(R.string.preflight_ready_title), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
+                        Text(
+                            stringResource(
+                                when {
+                                    askedForCode -> R.string.preflight_ready_body_paired
+                                    family == TvFamily.FIRE_TV -> R.string.preflight_ready_body_fire
+                                    else -> R.string.preflight_ready_body
+                                }
+                            ),
+                            style = MaterialTheme.typography.bodyLarge,
+                            color = NuvioTheme.colors.TextSecondary
+                        )
                     }
                 }
             }
@@ -214,7 +227,7 @@ private fun PreflightRow(mark: CheckMark, name: String, body: String, button: St
             when (it) {
                 CheckMark.WAITING -> Spacer(Modifier.size(MARK))
                 CheckMark.CHECKING -> LoadingIndicator(Modifier.size(MARK))
-                CheckMark.ON -> DrawnCheck(MARK)
+                CheckMark.ON -> Icon(Icons.Default.Check, contentDescription = null, tint = NuvioTheme.colors.Success, modifier = Modifier.size(MARK))
                 CheckMark.OFF -> Icon(Icons.Default.Warning, contentDescription = null, tint = NuvioTheme.colors.Warning, modifier = Modifier.size(MARK))
             }
         }
@@ -232,7 +245,7 @@ private fun PreflightRow(mark: CheckMark, name: String, body: String, button: St
             )
             if (mark == CheckMark.OFF) {
                 Text(body, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
-                Button(onClick = onOpen, modifier = Modifier.focusRequester(focus)) { Text(button) }
+                Button(onClick = onOpen, modifier = Modifier.focusRequester(focus), scale = ButtonDefaults.scale(focusedScale = 1.04f)) { Text(button) }
             }
         }
     }
@@ -240,31 +253,18 @@ private fun PreflightRow(mark: CheckMark, name: String, body: String, button: St
 
 private val MARK = 28.dp
 
-/** A check in a circle: the circle pops in, then the check draws itself. */
+/** The phone setup page's "You're all set" mark (LauncherSetupPage.kt): a white check on its violet to blue circle. */
 @Composable
-internal fun DrawnCheck(size: Dp) {
-    val pop = remember { Animatable(0f) }
-    val stroke = remember { Animatable(0f) }
-    LaunchedEffect(Unit) { pop.animateTo(1f, spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium)) }
-    LaunchedEffect(Unit) { stroke.animateTo(1f, tween(durationMillis = 380, delayMillis = 140, easing = FastOutSlowInEasing)) }
-    val circle = NuvioTheme.colors.Success
-    val check = NuvioTheme.colors.Background
+internal fun AllSetCheck(size: Dp) {
     Box(
-        Modifier.size(size).scale(pop.value).drawBehind {
-            drawCircle(circle)
-            val side = this.size.minDimension
-            val whole = Path().apply {
-                moveTo(side * .28f, side * .52f)
-                lineTo(side * .44f, side * .68f)
-                lineTo(side * .73f, side * .36f)
-            }
-            val measure = PathMeasure().apply { setPath(whole, false) }
-            val drawn = Path()
-            measure.getSegment(0f, measure.length * stroke.value, drawn, true)
-            drawPath(drawn, check, style = Stroke(side * .1f, cap = StrokeCap.Round, join = StrokeJoin.Round))
-        }
-    )
+        Modifier.size(size).background(Brush.linearGradient(ALL_SET_COLORS), CircleShape),
+        contentAlignment = Alignment.Center
+    ) {
+        Icon(Icons.Default.Check, contentDescription = null, tint = Color.White, modifier = Modifier.size(size * 0.6f)) // theme-check: ok: the phone page's own colours
+    }
 }
+
+private val ALL_SET_COLORS = listOf(Color(0xFF7A3FF0), Color(0xFF3FD1E8)) // theme-check: ok: the phone page's own colours
 
 /** The page with the "press OK 7 times" item. Fire TV: My Fire TV (About is one row in). */
 private fun openAbout(context: Context, family: TvFamily) {

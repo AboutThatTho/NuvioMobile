@@ -219,12 +219,6 @@
     <string name="launcher_settings_clock_format_desc">"На главной, в панели шестерёнки и на заставке. «Автоматически» следует настройке даты и времени телевизора."</string>
     <string name="launcher_settings_clock_12">"12-часовой"</string>
     <string name="launcher_settings_clock_24">"24-часовой"</string>
-    <string name="launcher_settings_show_home_clock">"Часы на главной"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Время вверху справа на главной."</string>
-    <string name="launcher_settings_show_home_weather">"Погода на главной"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Температура рядом с часами на главной и в панели шестерёнки."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Значок VPN на главной"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Значок VPN на верхней панели главной, пока VPN включён. Если его скрыть, VPN продолжит работать."</string>
     <string name="launcher_settings_show_ambient_clock">"Часы в режиме Ambient"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Время и дата вверху справа на заставке."</string>
     <string name="launcher_settings_show_ambient_weather">"Погода в режиме Ambient"</string>
@@ -398,8 +392,6 @@
     <string name="button_mapper_global_status_inactive_value">"Настроить"</string>
     <string name="layout_hero_landing">"Карусель на весь экран"</string>
     <string name="layout_hero_landing_sub">"Главная открывается каруселью на весь экран, а снизу виднеются ваши ряды. Вверх из рядов возвращает к ней."</string>
-    <string name="launcher_settings_notifications_in_gear">"Уведомления в панели шестерёнки"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Скрывает кнопку уведомлений на главной и показывает их в панели шестерёнки."</string>
     <string name="launcher_settings_section_apps_desc">"Ряд приложений на главной и страница приложений: вид плиток, размер, фон и набор значков."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Часы, погода и значки вверху главной и в режиме Ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Что показывает главная, пока что-то играет."</string>
@@ -449,7 +441,6 @@
     <string name="preflight_ready_body_paired">Телефон завершает настройку.</string>
     <string name="launcher_settings_top_bar_order">Порядок кнопок</string>
     <string name="launcher_settings_top_bar_order_desc">Порядок кнопок, часов и погоды справа вверху на главной.</string>
-    <string name="launcher_settings_top_bar_order_hint">Верх списка — левый край панели. OK — взять, «Вверх» и «Вниз» — переместить, OK — поставить. «Назад», когда закончите.</string>
     <string name="launcher_settings_hidden_tiles">Скрытые плитки</string>
     <string name="launcher_settings_hidden_tiles_desc">Плитки, скрытые через меню настроек. Удерживайте OK на плитке, чтобы переместить или скрыть её.</string>
     <string name="launcher_settings_hidden_tiles_hint">Выберите, чтобы вернуть</string>

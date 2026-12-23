@@ -1,10 +1,21 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.SizeTransform
+import androidx.compose.animation.AnimatedContent
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
@@ -27,7 +38,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.stringResource
@@ -53,6 +63,9 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 
 private val BUTTON_HEIGHT = 32.dp
+
+/** How long Rate takes to open out into its choices, and to close. */
+private const val RATE_MS = 280
 
 /** The hero's buttons, left to right. */
 internal enum class HeroButton { PLAY, LIBRARY, RATE }
@@ -120,12 +133,15 @@ internal class HeroButtons {
 
     fun closeChoices() { choice = null }
 
-    /** Moves the highlight one step along [shown] (or the open choices). False at the end of the buttons. */
+    /**
+     * Moves the highlight one step along [shown] (or the open choices; past the first or last of them they close and it
+     * moves on from Rate). False at the end of the buttons.
+     */
     fun move(forward: Boolean, shown: List<HeroButton>): Boolean {
         val step = if (forward) 1 else -1
         choice?.let {
-            choice = ScoutRating.entries.getOrNull(it.ordinal + step) ?: it
-            return true
+            choice = ScoutRating.entries.getOrNull(it.ordinal + step)
+            if (choice != null) return true
         }
         selected = shown.getOrNull(shown.indexOf(selected) + step) ?: return false
         return true
@@ -158,14 +174,26 @@ internal fun HeroLandingButtons(
                     highlighted,
                     stringResource(if (inLibrary) R.string.hero_remove_from_library else R.string.hero_add_to_library)
                 ) { Icon(if (inLibrary) Icons.Default.Check else Icons.Default.Add, null, Modifier.size(18.dp)) }
-                HeroButton.RATE -> if (buttons.choice == null) {
-                    HeroCircle(highlighted, stringResource(rating?.labelRes() ?: R.string.scout_rate), marked = rating != null) {
+                // The circle opens out into its three choices, and closes back into it.
+                HeroButton.RATE -> AnimatedContent(
+                    targetState = buttons.choice != null,
+                    transitionSpec = {
+                        (fadeIn(tween(RATE_MS)) + slideInHorizontally(tween(RATE_MS)) { -it / 4 })
+                            .togetherWith(fadeOut(tween(RATE_MS / 2)))
+                            .using(SizeTransform(clip = true) { _, _ -> tween(RATE_MS, easing = FastOutSlowInEasing) })
+                    },
+                    contentAlignment = Alignment.CenterStart,
+                    label = "heroRate" // theme-check: ok: animation debug label, not shown
+                ) { open ->
+                    if (open) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                        ScoutRating.entries.forEach { choice ->
+                            HeroPill(focused && buttons.choice == choice, marked = rating == choice) {
+                                ScoutRatingIcon(choice, 14.dp)
+                                HeroPillLabel(stringResource(choice.labelRes()))
+                            }
+                        }
+                    } else HeroCircle(highlighted, stringResource(rating?.labelRes() ?: R.string.scout_rate), marked = rating != null) {
                         ScoutRatingIcon(rating, 15.dp)
-                    }
-                } else ScoutRating.entries.forEach { choice ->
-                    HeroPill(focused && buttons.choice == choice, marked = rating == choice) {
-                        ScoutRatingIcon(choice, 14.dp)
-                        HeroPillLabel(stringResource(choice.labelRes()))
                     }
                 }
             }
@@ -197,12 +225,17 @@ private fun HeroPill(
         NuvioTheme.colors.TextPrimary.copy(alpha = if (highlighted) 1f else 0.16f),
         label = "heroLandingButton" // theme-check: ok: animation debug label, not shown
     )
+    val ring = NuvioTheme.spacing.xxs
     Row(
         modifier = modifier
             .height(BUTTON_HEIGHT)
             .widthIn(min = BUTTON_HEIGHT)
-            .clip(CircleShape)
-            .background(fill)
+            // The fill stops under the middle of the ring: right up to its edge, the white showed through as a jagged line.
+            .drawBehind {
+                val inset = if (highlighted) ring.toPx() / 2f else 0f
+                val body = Size(size.width - inset * 2, size.height - inset * 2)
+                drawRoundRect(fill, Offset(inset, inset), body, CornerRadius(body.height / 2f))
+            }
             .border(if (highlighted) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), CircleShape)
             .padding(padding),
         verticalAlignment = Alignment.CenterVertically,

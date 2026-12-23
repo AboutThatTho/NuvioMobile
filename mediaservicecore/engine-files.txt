@@ -49,6 +49,7 @@ changed youtubeapi com/liskovsoft/youtubeapi/videoinfo/models/VideoInfo.java d94
 removed sharedutils com/liskovsoft/sharedutils/configparser/AssetPropertyParser2.java
 removed sharedutils com/liskovsoft/sharedutils/configparser/ConfigParser.java
 removed sharedutils com/liskovsoft/sharedutils/cronet/CronetEngineWrapper.java
+removed sharedutils com/liskovsoft/sharedutils/cronet/CronetManager.kt
 removed sharedutils com/liskovsoft/sharedutils/dialogs/CombinedChoiceSelectorDialog.java
 removed sharedutils com/liskovsoft/sharedutils/dialogs/GenericSelectorDialog.java
 removed sharedutils com/liskovsoft/sharedutils/dialogs/MultiChoiceSelectorDialog.java

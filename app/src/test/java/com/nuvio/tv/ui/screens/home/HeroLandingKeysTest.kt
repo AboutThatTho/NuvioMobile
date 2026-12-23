@@ -142,6 +142,19 @@ class HeroLandingKeysTest {
         press(Key.DirectionLeft)
         assertEquals(1, menuOpened)
         assertEquals(1, opened.size)
+
+        // Moving off the choices closes them and carries on from Rate: left to Save, right to the next title.
+        repeat(2) { press(Key.DirectionRight) }
+        press(Key.DirectionCenter)
+        repeat(2) { press(Key.DirectionLeft) } // from Like past the first choice
+        press(Key.DirectionCenter)
+        assertEquals(listOf("0", "1"), saved)
+        press(Key.DirectionRight)
+        press(Key.DirectionCenter)
+        val before = index
+        repeat(2) { press(Key.DirectionRight) } // Love, then off the end
+        assertEquals((before + 1) % 2, index)
+        assertEquals("nothing rated by leaving", 1, rated.size)
     }
 
     @Test

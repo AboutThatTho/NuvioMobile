@@ -216,12 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"Te Faqja kryesore, te paneli i ingranazhit dhe te mbrojtësi i ekranit. Automatike ndjek cilësimin e datës dhe orës së televizorit."</string>
     <string name="launcher_settings_clock_12">"12 orë"</string>
     <string name="launcher_settings_clock_24">"24 orë"</string>
-    <string name="launcher_settings_show_home_clock">"Shfaq orën te Faqja kryesore"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Ora lart djathtas te Faqja kryesore."</string>
-    <string name="launcher_settings_show_home_weather">"Shfaq motin te Faqja kryesore"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Temperatura pranë orës te Faqja kryesore dhe te paneli i ingranazhit."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Shfaq distintivin VPN te Faqja kryesore"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"Distintivi VPN në shiritin e sipërm të Faqes kryesore kur VPN-ja është aktive. VPN-ja punon edhe kur është i fshehur."</string>
     <string name="launcher_settings_show_ambient_clock">"Shfaq orën në mënyrën ambient"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Ora dhe data lart djathtas te mbrojtësi i ekranit."</string>
     <string name="launcher_settings_show_ambient_weather">"Shfaq motin në mënyrën ambient"</string>
@@ -395,8 +389,6 @@
     <string name="button_mapper_global_status_inactive_value">"Konfiguro"</string>
     <string name="layout_hero_landing">"Karusel në ekran të plotë"</string>
     <string name="layout_hero_landing_sub">"Faqja kryesore hapet me një karusel në ekran të plotë dhe rreshtat e tu duken poshtë. Lart nga rreshtat të kthen te ai."</string>
-    <string name="launcher_settings_notifications_in_gear">"Njoftimet te paneli i ingranazhit"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Fsheh butonin Njoftimet te Faqja kryesore dhe i rendit njoftimet te paneli i ingranazhit."</string>
     <string name="launcher_settings_section_apps_desc">"Rreshti i aplikacioneve te Faqja kryesore dhe faqja e aplikacioneve: stili, madhësia, sfondi dhe paketa e ikonave."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Ora, moti dhe distintivët në krye të Faqes kryesore dhe në mënyrën ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Çfarë shfaq Faqja kryesore kur diçka po luhet."</string>
@@ -443,7 +435,6 @@
     <string name="preflight_ready_body_paired">Telefoni yt po përfundon konfigurimin.</string>
     <string name="launcher_settings_top_bar_order">Renditja e butonave</string>
     <string name="launcher_settings_top_bar_order_desc">Renditja e butonave, orës dhe motit lart djathtas në faqen kryesore.</string>
-    <string name="launcher_settings_top_bar_order_hint">Kreu i listës është e majta e shiritit. OK për ta marrë, Lart e Poshtë për ta lëvizur, OK për ta lënë. Kthehu kur të mbarosh.</string>
     <string name="launcher_settings_hidden_tiles">Pllakat e fshehura</string>
     <string name="launcher_settings_hidden_tiles_desc">Pllakat që fshehe nga menyja me ingranazh. Mbaj OK te një pllakë atje për ta lëvizur ose fshehur.</string>
     <string name="launcher_settings_hidden_tiles_hint">Zgjidh një për ta shfaqur sërish</string>

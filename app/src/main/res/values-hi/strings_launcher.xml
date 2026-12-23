@@ -213,12 +213,6 @@
     <string name="launcher_settings_clock_format_desc">"होम पर, गियर पैनल में और स्क्रीनसेवर पर। ऑटोमैटिक, टीवी की तारीख और समय की सेटिंग के अनुसार चलता है।"</string>
     <string name="launcher_settings_clock_12">"12 घंटे"</string>
     <string name="launcher_settings_clock_24">"24 घंटे"</string>
-    <string name="launcher_settings_show_home_clock">"होम पर घड़ी दिखाएँ"</string>
-    <string name="launcher_settings_show_home_clock_desc">"होम के ऊपर दाईं ओर का समय।"</string>
-    <string name="launcher_settings_show_home_weather">"होम पर मौसम दिखाएँ"</string>
-    <string name="launcher_settings_show_home_weather_desc">"होम पर घड़ी के पास और गियर पैनल में तापमान।"</string>
-    <string name="launcher_settings_show_home_vpn_badge">"होम पर VPN बैज दिखाएँ"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"VPN चालू रहने पर होम के ऊपरी बार में VPN बैज। छिपाने पर भी VPN काम करता रहता है।"</string>
     <string name="launcher_settings_show_ambient_clock">"एम्बिएंट मोड में घड़ी दिखाएँ"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"स्क्रीनसेवर के ऊपर दाईं ओर समय और तारीख।"</string>
     <string name="launcher_settings_show_ambient_weather">"एम्बिएंट मोड में मौसम दिखाएँ"</string>
@@ -392,8 +386,6 @@
     <string name="button_mapper_global_status_inactive_value">"कॉन्फ़िगर करें"</string>
     <string name="layout_hero_landing">"फ़ुल हीरो कैरोसेल"</string>
     <string name="layout_hero_landing_sub">"होम फ़ुल-स्क्रीन हीरो कैरोसेल पर खुलता है और नीचे आपकी रो झलकती हैं। अपनी रो से ऊपर दबाने पर वहीं लौटते हैं।"</string>
-    <string name="launcher_settings_notifications_in_gear">"गियर पैनल में सूचनाएँ"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"होम पर सूचनाएँ बटन छिपाता है और आपकी सूचनाएँ गियर पैनल में दिखाता है।"</string>
     <string name="launcher_settings_section_apps_desc">"होम की ऐप्स रो और ऐप्स पेज: टाइल स्टाइल, आकार, बैकग्राउंड और आइकन पैक।"</string>
     <string name="launcher_settings_section_clock_weather_desc">"होम के ऊपर और एम्बिएंट मोड में घड़ी, मौसम और बैज।"</string>
     <string name="launcher_settings_section_now_playing_desc">"कुछ चलते समय होम क्या दिखाता है।"</string>
@@ -443,7 +435,6 @@
     <string name="preflight_ready_body_paired">आपका फ़ोन सेटअप पूरा कर रहा है।</string>
     <string name="launcher_settings_top_bar_order">बटन क्रम</string>
     <string name="launcher_settings_top_bar_order_desc">होम के ऊपर दाईं ओर बटन, घड़ी और मौसम का क्रम।</string>
-    <string name="launcher_settings_top_bar_order_hint">सूची का ऊपरी भाग पट्टी की बाईं ओर है। उठाने के लिए OK, खिसकाने के लिए ऊपर-नीचे, रखने के लिए OK। हो जाने पर वापस दबाएँ।</string>
     <string name="launcher_settings_hidden_tiles">छिपी टाइलें</string>
     <string name="launcher_settings_hidden_tiles_desc">गियर मेनू से छिपाई गई टाइलें। वहाँ टाइल पर OK दबाए रखकर उसे खिसकाएँ या छिपाएँ।</string>
     <string name="launcher_settings_hidden_tiles_hint">फिर दिखाने के लिए कोई चुनें</string>

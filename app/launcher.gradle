@@ -132,6 +132,10 @@ if (!file("src/main/java/com/nuvio/tv/core/usenet").exists()) {
     jniLibs.excludes.add("lib/*/libnuvio_usenet.so")
     tasks.matching { it.name.startsWith("buildUsenet") }.configureEach { enabled = false }
 }
+// BouncyCastle's tables for a post-quantum signature (Picnic) that nothing here uses.
+android.packaging.resources.excludes.add("org/bouncycastle/pqc/crypto/picnic/**")
+// Every language but English in compressed files instead of resources.arsc.
+apply(from: "language-packs.gradle")
 // The built-in VLC player's native libraries (VLC carries its own FFmpeg). With them left out the app moves a
 // saved VLC choice to Auto and hides the option (LauncherVlc). -PincludeVlc=true puts VLC back.
 if ((project.findProperty("includeVlc") as String)?.toBoolean() != true) {

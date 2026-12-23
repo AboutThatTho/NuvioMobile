@@ -215,12 +215,6 @@
     <string name="launcher_settings_clock_format_desc">"På Hem, i kugghjulspanelen och på skärmsläckaren. Automatiskt följer TV:ns inställning för datum och tid."</string>
     <string name="launcher_settings_clock_12">"12-timmars"</string>
     <string name="launcher_settings_clock_24">"24-timmars"</string>
-    <string name="launcher_settings_show_home_clock">"Visa klocka på Hem"</string>
-    <string name="launcher_settings_show_home_clock_desc">"Tiden högst upp till höger på Hem."</string>
-    <string name="launcher_settings_show_home_weather">"Visa väder på Hem"</string>
-    <string name="launcher_settings_show_home_weather_desc">"Temperaturen bredvid klockan på Hem och i kugghjulspanelen."</string>
-    <string name="launcher_settings_show_home_vpn_badge">"Visa VPN-märke på Hem"</string>
-    <string name="launcher_settings_show_home_vpn_badge_desc">"VPN-märket i Hems övre fält när VPN är på. VPN fungerar även när det är dolt."</string>
     <string name="launcher_settings_show_ambient_clock">"Visa klocka i omgivningsläge"</string>
     <string name="launcher_settings_show_ambient_clock_desc">"Tid och datum högst upp till höger på skärmsläckaren."</string>
     <string name="launcher_settings_show_ambient_weather">"Visa väder i omgivningsläge"</string>
@@ -394,8 +388,6 @@
     <string name="button_mapper_global_status_inactive_value">"Ställ in"</string>
     <string name="layout_hero_landing">"Karusell i helskärm"</string>
     <string name="layout_hero_landing_sub">"Hem öppnas med en karusell i helskärm och dina rader kikar fram nedanför. Upp från raderna går tillbaka till den."</string>
-    <string name="launcher_settings_notifications_in_gear">"Aviseringar i kugghjulspanelen"</string>
-    <string name="launcher_settings_notifications_in_gear_desc">"Döljer knappen Aviseringar på Hem och listar aviseringarna i kugghjulspanelen i stället."</string>
     <string name="launcher_settings_section_apps_desc">"Appraden på Hem och appsidan: stil, storlek, bakgrund och ikonpaket."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Klockan, vädret och märkena högst upp på Hem och i omgivningsläge."</string>
     <string name="launcher_settings_section_now_playing_desc">"Vad Hem visar när något spelas."</string>
@@ -443,7 +435,6 @@
     <string name="preflight_ready_body_paired">Telefonen slutför inställningen.</string>
     <string name="launcher_settings_top_bar_order">Knapparnas ordning</string>
     <string name="launcher_settings_top_bar_order_desc">Ordningen för knapparna, klockan och vädret uppe till höger på startskärmen.</string>
-    <string name="launcher_settings_top_bar_order_hint">Toppen av listan är fältets vänstra sida. OK för att ta upp, Upp och Ned för att flytta, OK för att lägga ned. Tillbaka när du är klar.</string>
     <string name="launcher_settings_hidden_tiles">Dolda rutor</string>
     <string name="launcher_settings_hidden_tiles_desc">Rutor du har dolt från kugghjulsmenyn. Håll in OK på en ruta där för att flytta eller dölja den.</string>
     <string name="launcher_settings_hidden_tiles_hint">Välj en för att visa den igen</string>

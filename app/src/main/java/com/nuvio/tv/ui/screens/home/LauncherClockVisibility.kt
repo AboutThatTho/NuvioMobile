@@ -24,7 +24,13 @@ internal object LauncherClockVisibility {
         NOTIFICATIONS_BUTTON("hide_notifications_button"),
 
         /** The VPN badge in Home's top bar while the VPN is on. */
-        HOME_VPN_BADGE("hide_home_vpn_badge")
+        HOME_VPN_BADGE("hide_home_vpn_badge"),
+
+        /** The spot for Now Playing and the teams' score in Home's top bar. */
+        HOME_NOW_PLAYING("hide_home_now_playing"),
+
+        /** The TV inputs button in Home's top bar. */
+        HOME_TV_INPUTS("hide_home_tv_inputs")
     }
 
     private const val PREFS = "launcher_clock"

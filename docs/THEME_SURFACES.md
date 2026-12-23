@@ -88,7 +88,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 304 in 176 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 305 in 177 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -267,6 +267,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SubtitleAppearanceEditor.kt`
   - `SubtitleFontPicker.kt`
   - `SupportersContributorsScreen.kt` ×3
+  - `TopBarEditor.kt`
   - `TrackingProviderDialogs.kt` ×4
   - `TrackingSettingsScreen.kt`
   - `UsenetFilterDialogs.kt` ×3
@@ -389,7 +390,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 212 in 91 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 213 in 92 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -490,6 +491,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `PlaybackAutoPlaySettings.kt` ×3
   - `SettingsPickerDialogs.kt` ×4
   - `SupportersContributorsScreen.kt` ×8
+  - `TopBarEditor.kt`
   - `UsenetSourcesCard.kt`
 - `ui/screens/stream/`
   - `StreamBestPick.kt` ×2
@@ -583,7 +585,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 26 in 18 files.
+Other values of the theme (`NuvioTheme.skin`). 27 in 19 files.
 
 - `./`
   - `MainActivity.kt`
@@ -607,6 +609,7 @@ Other values of the theme (`NuvioTheme.skin`). 26 in 18 files.
 - `ui/screens/settings/`
   - `SettingsDesignSystem.kt` ×3
   - `ThemePickerSettings.kt`
+  - `TopBarEditor.kt`
 - `music/`
   - `MusicControls.kt`
   - `MusicSpotifyCard.kt`
