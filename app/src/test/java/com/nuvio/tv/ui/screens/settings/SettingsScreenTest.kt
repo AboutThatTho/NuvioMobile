@@ -1,7 +1,9 @@
 package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
@@ -12,6 +14,7 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
@@ -49,11 +52,28 @@ class SettingsScreenTest {
         compose.waitForIdle()
     }
 
+    private fun back() {
+        compose.runOnUiThread { compose.activity.onBackPressedDispatcher.onBackPressed() }
+        compose.waitForIdle()
+    }
+
     private val box = hasContentDescription("Search Settings")
 
-    @Test fun `search is typed in the rail and the page fills with results`() {
-        open(SettingsCategory.SEARCH)
+    /** Settings with the remote on the rail's search box. */
+    private fun openOnSearch(harness: SettingsScreenHarness = SettingsScreenHarness(), pressesToRail: Int = 4) {
+        open(SettingsCategory.APPEARANCE, harness)
+        press(Key.DirectionUp) // any key: the page Settings was opened at no longer holds focus
+        repeat(pressesToRail) { press(Key.DirectionLeft) } // past the swatches into the rail, which lands on the open section
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+        compose.onNode(box).performSemanticsAction(SemanticsActions.RequestFocus)
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
         compose.onNode(box).assertIsFocused()
+    }
+
+    @Test fun `search is typed in the rail and the page fills with results`() {
+        openOnSearch()
         press(Key.DirectionRight) // nothing there yet
         compose.onNode(box).assertIsFocused()
         press(Key.DirectionCenter)
@@ -65,21 +85,21 @@ class SettingsScreenTest {
         compose.onNode(hasSetTextAction()).performImeAction()
         compose.waitForIdle()
         compose.onNode(isFocused()).assert(hasText("Accent Color"))
-        press(Key.Back)
+        back()
         compose.onNode(box).assertIsFocused()
     }
 
     @Test fun `Back leaves the search box on its button`() {
-        open(SettingsCategory.SEARCH)
+        openOnSearch()
         press(Key.DirectionCenter)
         compose.onNode(hasSetTextAction()).assertIsFocused()
-        press(Key.Back)
+        back()
         compose.onNode(hasSetTextAction()).assertDoesNotExist()
         compose.onNode(box).assertIsFocused()
     }
 
     @Test fun `search works among the tabs of the top bar style`() {
-        open(SettingsCategory.SEARCH, SettingsScreenHarness(SettingsUiStyle.HORIZON))
+        openOnSearch(SettingsScreenHarness(SettingsUiStyle.HORIZON), pressesToRail = 0)
         press(Key.DirectionCenter)
         compose.onNode(hasSetTextAction()).performTextInput("accen")
         compose.waitForIdle()
@@ -95,6 +115,12 @@ class SettingsScreenTest {
     @Test fun `Integrations opens on tracking and comes back to the service that was opened`() {
         open(SettingsCategory.INTEGRATION)
         compose.onNode(isFocused()).assert(hasText("Trakt"))
+        repeat(30) { press(Key.DirectionDown) }
+        compose.onNode(isFocused()).assert(hasText("Playback Webhooks", ignoreCase = true))
+        press(Key.DirectionCenter)
+        compose.onNode(hasText("Trakt")).assertDoesNotExist()
+        back()
+        compose.onNode(isFocused()).assert(hasText("Playback Webhooks", ignoreCase = true))
     }
 
     @Test fun `the Downloads page's All Settings lands on Downloads, opened`() {
