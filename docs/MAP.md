@@ -573,7 +573,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppBackgroundDialog.kt`: AppBackgroundDialog()
 - `AppIconChoiceDialog.kt`: AppIconChoiceDialog()
 - `AppMoveMode.kt`: AppMoveState, rememberAppMoveState(), appMoveKeys(), clampedStep()
-- `BrandGradientBackground.kt`: brandGradientBackground()
+- `BrandGradientBackground.kt`: brandGradientBackground(), promoGlowBackground()
 - `CardFit.kt`: fittedCardWidth(), fittedTo()
 - `ContinueWatchingOptionsDialog.kt`: ContinueWatchingOptionsDialog()
 - `InstalledAppActionsDialog.kt`: InstalledAppActionsDialog(), appMenuButtonColors()
@@ -584,6 +584,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LongListJumps.kt`: LongListJumps, rememberLongListJumps()
 - `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), NuvioMenuRow(), NuvioMenuDropDown()
 - `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_HEIGHT, skinTabFill(), skinTabInk(), +1
+- `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), listTopFade(), distanceToStart(), distanceToEnd()
 - `SevenBandEqualizerFaders.kt`: SevenBandEqualizerFaders()
 - `SidebarAppIcon.kt`: SidebarAppIcon(), SidebarFade, SidebarPlayingDot(), sidebarAppFade()
 - `SkinFrost.kt`: Frost, rememberFrost(), blurredArt()
@@ -915,10 +916,12 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
+- `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage()
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
 - `PreflightChecklist.kt`: PreflightChecklist(), AllSetCheck()
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
 - `SetupFinish.kt`: canOptimizeNow(), SetupFinish()
+- `SetupHelpDialog.kt`: SetupHelpDialog()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
 - `SetupSuggestions.kt`: SetupSuggestions()
 - `SetupSyncPage.kt`: SetupSyncPage()
@@ -1202,6 +1205,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/components
 
 - `CardFitTest.kt`: CardFitTest
+- `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
 
 ## app/src/test/java/com/nuvio/tv/ui/navigation
 
@@ -1254,6 +1258,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
 - `TopBarEditorTest.kt`: TopBarEditorTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/setup
+
+- `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
 
 ## app/src/test/java/com/nuvio/tv/ui/theme
 
@@ -2547,7 +2555,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiScheduleRecording.kt`: MuiScheduleRecording()
 - `MuiSearch.kt`: MuiSearchTab, tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchTabs(), MuiSearchSettingsPanel()
 - `MuiSettingRows.kt`: MuiSettingsGroup(), MuiSwitchRow(), MuiActionRow(), MuiChoiceRow()
-- `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), MuiTeamLogo(), +22
+- `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), MuiTeamLogo(), +25
 - `MuiSportsPanel.kt`: MuiSportsSidePanel(), PanelScoreBand()
 - `MuiTheme.kt`: MuiSyncColors(), MuiTheme(), MuiSound, muiKeySound(), MuiPlayingBars(), MuiMarks, MuiLeagueMark(), officialLeagueColor(), lighter(), deepen(), +12
 - `MuiTitleHero.kt`: MuiTitleHero()

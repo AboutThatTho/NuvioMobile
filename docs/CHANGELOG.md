@@ -6,7 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 - Search: Music now has its own tab and shows up under Everything, even if you've taken Music off the side menu.
 - Search: the settings button no longer gets pushed off the edge when every search tab is showing.
-- Your Taste: a cleaner page that opens on what shapes your picks, with bigger posters and a title to rate always in view.
+- Your Taste: a cleaner, roomier page that opens on what shapes your picks, with a title to rate always in view.
 - Your Stats: a new page one press below Your Taste, with your watch time, genres, a calendar of your month, most watched shows, decades and countries, for all time, this month or this week.
 - Your Stats: leave a genre out of your picks, or let it back in, right from the genre list.
 - nuTube player: Previous and Next only show when you're playing from a playlist.
@@ -24,3 +24,9 @@ One plain line per change, added in the commit that makes it. This is the source
 - Live TV guide: Hold Left for Groups works again. A tap of Left opens the side menu, holding it opens the groups.
 - Live TV guide: the red clock no longer covers the time next to it.
 - Glass and Material themes: more breathing room between the floating side menu and the page.
+- Home: posters scrolling off the side of a row fade out instead of being cut off, in every Home layout, including the apps, Live TV and sports rows.
+- Sports: games, leagues, highlights and tabs fade out at the edges of their rows instead of being cut off.
+- Music: covers fade out at the edges of their rows, and lists fade out under the top bar.
+- First setup screen: a cleaner look with just the QR code and two buttons, in the style of our promo art with "Everything Nuvio. Right at Home."
+- First setup screen: the pre-flight checklist is gone from the start. If your phone connects and the TV's debugging setting is off, the TV now shows you where to turn it on.
+- First setup screen: a ? button has the help for when your phone won't connect, and setting up without a phone.

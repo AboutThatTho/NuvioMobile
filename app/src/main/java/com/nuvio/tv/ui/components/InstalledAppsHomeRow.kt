@@ -129,7 +129,7 @@ fun InstalledAppsHomeRow(
                 state = listState,
                 contentPadding = PaddingValues(horizontal = startPadding, vertical = 6.dp),
                 horizontalArrangement = Arrangement.spacedBy(14.dp),
-                modifier = Modifier.appMoveKeys(move) { delta ->
+                modifier = Modifier.rowEdgeFade(listState, startPadding).appMoveKeys(move) { delta ->
                     val carried = apps.firstOrNull { it.packageName == move.carrying } ?: return@appMoveKeys
                     val step = clampedStep(apps.indexOf(carried), delta, apps.lastIndex)
                     if (step != 0) viewModel.move(carried, step)

@@ -127,9 +127,6 @@
     <string name="setup_flow_welcome_body">"簡単な手順で、HomeボタンでNuvioが開き、テレビの通知も表示されます。どれもすぐ終わり、後で設定 → ランチャーからもできます。"</string>
     <string name="setup_compile_title">"準備をしています…"</string>
     <string name="setup_compile_body">"1分ほどで終わります。"</string>
-    <string name="preflight_button">"出発前の確認"</string>
-    <string name="preflight_title">"出発前の確認"</string>
-    <string name="preflight_button_hint">"初めてですか？始める前に、Androidの開発者向け設定をいくつかオンにする必要があります。"</string>
     <string name="preflight_item_dev">"開発者向けオプション"</string>
     <string name="preflight_place_fire">"設定 → My Fire TV"</string>
     <string name="preflight_place_google">"設定 → システム"</string>
@@ -148,8 +145,6 @@
     <string name="preflight_ready_title">"準備完了"</string>
     <string name="preflight_ready_body">"スマホでコードをスキャンすれば、残りはスマホが行います。"</string>
     <string name="preflight_ready_body_fire">"スマホでコードをスキャンしてください。テレビに接続の要求、続いてデバッグの許可が表示されたら、それぞれ下、OKの順に押します。"</string>
-    <string name="setup_phone_first_heading">"スマホで設定"</string>
-    <string name="setup_phone_first_body">"コードをスキャンしてください。まずスマホからNuvioにログインし、その後はテレビが作業する間、スマホが手順を案内します。"</string>
     <string name="setup_phone_first_tv_instead">"代わりにこのテレビで設定"</string>
     <string name="setup_flow_welcome_heading">"設定を始めましょう"</string>
     <string name="setup_home_body">"Androidがホームアプリの選択を求めます。Nuvio TV Launcherを選び、「デフォルトに設定」を選んでください。"</string>
@@ -413,7 +408,6 @@
     <string name="preflight_is_off">%1$sはまだ有効ではありません</string>
     <string name="preflight_item_pairing">スマホのペア設定</string>
     <string name="preflight_pairing_body">%1$s → 開発者向けオプション → ワイヤレスデバッグに進み、「ペア設定コードによるデバイスのペア設定」を選んでください。コードを画面に表示したまま、スマホに入力します。</string>
-    <string name="self_setup_help_failed">事前チェックリストを開いてすべてオンのままか確認し、スマホで「再試行」を押してください。ページにはほかの対処法もあります。</string>
     <string name="self_setup_help_phone">スマホでページが開けませんか？このテレビと同じWi-Fi（ゲストネットワーク以外）に接続し、モバイルデータとVPNをオフにしてください。</string>
     <string name="setup_sync_title">設定の同期</string>
     <string name="setup_sync_body">Nuvioアカウントにより、ランチャー、ライブTV、ミュージック、nuTubeの設定がこのテレビに引き継がれ、ログインするすべてのテレビで同じになります。</string>

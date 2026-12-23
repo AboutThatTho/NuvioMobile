@@ -125,9 +125,6 @@
     <string name="setup_flow_welcome_body">"Atlikus kelis greitus veiksmus pradžios mygtukas atidarys Nuvio ir matysite TV pranešimus. Kiekvienas trunka akimirką, o viską galite atlikti ir vėliau: Nustatymai → Paleidiklis."</string>
     <string name="setup_compile_title">"Viską jums ruošiame…"</string>
     <string name="setup_compile_body">"Tai užtruks tik minutę."</string>
-    <string name="preflight_button">"Patikra prieš skrydį"</string>
-    <string name="preflight_title">"Patikra prieš skrydį"</string>
-    <string name="preflight_button_hint">"Pirmą kartą? Prieš pradedant reikia įjungti kelis Android kūrėjo nustatymus."</string>
     <string name="preflight_item_dev">"Kūrėjo parinktys"</string>
     <string name="preflight_place_fire">"Nustatymai → Mano Fire TV"</string>
     <string name="preflight_place_google">"Nustatymai → Sistema"</string>
@@ -146,8 +143,6 @@
     <string name="preflight_ready_title">"Pasiruošta startui"</string>
     <string name="preflight_ready_body">"Nuskaitykite kodą telefonu, o visa kita jis atliks pats."</string>
     <string name="preflight_ready_body_fire">"Nuskaitykite kodą telefonu. Kai TV parodys prisijungimo užklausą, o paskui leidimą derinti, kaskart paspauskite žemyn, tada OK."</string>
-    <string name="setup_phone_first_heading">"Nustatyti telefonu"</string>
-    <string name="setup_phone_first_body">"Nuskaitykite kodą. Telefonas pirmiausia prijungs jus prie Nuvio, tada parodys kitus veiksmus, o TV atliks darbą."</string>
     <string name="setup_phone_first_tv_instead">"Nustatyti šiame TV"</string>
     <string name="setup_flow_welcome_heading">"Nustatykime"</string>
     <string name="setup_home_body">"Android paprašys pasirinkti pradžios programą. Pasirinkite Nuvio TV Launcher, tada „Nustatyti kaip numatytąją“."</string>
@@ -422,7 +417,6 @@
     <string name="preflight_is_off">%1$s dar neįjungta</string>
     <string name="preflight_item_pairing">Telefono susiejimas</string>
     <string name="preflight_pairing_body">Eikite į %1$s → Kūrėjo parinktys → Belaidis derinimas ir pasirinkite „Susieti įrenginį naudojant susiejimo kodą“. Palikite kodą ekrane ir įveskite jį telefone.</string>
-    <string name="self_setup_help_failed">Atidarykite patikros sąrašą ir pažiūrėkite, ar viskas dar įjungta, tada telefone paspauskite „Bandyti dar kartą“. Puslapyje rasite daugiau patarimų.</string>
     <string name="self_setup_help_phone">Puslapis telefone neatsidaro? Prijunkite jį prie to paties „Wi-Fi“ kaip šis televizorius (ne svečių tinklo) ir išjunkite mobiliuosius duomenis bei VPN.</string>
     <string name="setup_sync_title">Sąrankos sinchronizavimas</string>
     <string name="setup_sync_body">Jūsų „Nuvio“ paskyra perkelia paleidyklės, tiesioginės TV, Muzikos ir „nuTube“ sąranką į šį televizorių ir palaiko visus prisijungtus televizorius vienodus.</string>

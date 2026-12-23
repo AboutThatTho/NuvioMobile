@@ -127,9 +127,6 @@
     <string name="setup_flow_welcome_body">"Câțiva pași rapizi și butonul Home deschide Nuvio, iar notificările TV-ului apar pe ecran. Fiecare durează puțin și îi poți face și mai târziu din Setări → Lansator."</string>
     <string name="setup_compile_title">"Pregătim totul pentru tine…"</string>
     <string name="setup_compile_body">"Ar trebui să dureze doar un minut."</string>
-    <string name="preflight_button">"Verificări înainte de decolare"</string>
-    <string name="preflight_title">"Verificări înainte de decolare"</string>
-    <string name="preflight_button_hint">"Prima dată? Trebuie activate câteva setări Android pentru dezvoltatori înainte de a începe."</string>
     <string name="preflight_item_dev">"Opțiuni pentru dezvoltatori"</string>
     <string name="preflight_place_fire">"Setări → Fire TV-ul meu"</string>
     <string name="preflight_place_google">"Setări → Sistem"</string>
@@ -148,8 +145,6 @@
     <string name="preflight_ready_title">"Gata de lansare"</string>
     <string name="preflight_ready_body">"Scanează codul cu telefonul și el face restul."</string>
     <string name="preflight_ready_body_fire">"Scanează codul cu telefonul. Când TV-ul arată o cerere de conectare și apoi permiterea depanării, apasă Jos, apoi OK la fiecare."</string>
-    <string name="setup_phone_first_heading">"Configurează cu telefonul"</string>
-    <string name="setup_phone_first_body">"Scanează codul. Telefonul te conectează mai întâi la Nuvio, apoi te ghidează prin rest cât timp TV-ul face treaba."</string>
     <string name="setup_phone_first_tv_instead">"Configurează pe acest TV"</string>
     <string name="setup_flow_welcome_heading">"Hai să configurăm"</string>
     <string name="setup_home_body">"Android îți va cere să alegi o aplicație pentru ecranul principal. Alege Nuvio TV Launcher, apoi Setează ca implicit."</string>
@@ -419,7 +414,6 @@
     <string name="preflight_is_off">%1$s nu este încă activat</string>
     <string name="preflight_item_pairing">Asocierea telefonului</string>
     <string name="preflight_pairing_body">Mergi la %1$s → Opțiuni dezvoltator → Depanare wireless și alege Asociază dispozitivul cu codul de asociere. Lasă codul pe ecran și introdu-l pe telefon.</string>
-    <string name="self_setup_help_failed">Deschide lista de verificare ca să vezi dacă totul e încă activat, apoi apasă Reîncearcă pe telefon. Pagina oferă și alte soluții.</string>
     <string name="self_setup_help_phone">Pagina nu se deschide pe telefon? Conectează-l la același Wi-Fi ca acest TV (nu o rețea pentru oaspeți) și oprește datele mobile și orice VPN.</string>
     <string name="setup_sync_title">Sincronizarea configurării</string>
     <string name="setup_sync_body">Contul tău Nuvio aduce pe acest TV configurarea launcherului, a TV în direct, a Muzicii și a nuTube și păstrează la fel toate TV-urile în care te conectezi.</string>

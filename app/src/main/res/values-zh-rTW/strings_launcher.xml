@@ -128,9 +128,6 @@
     <string name="setup_flow_welcome_body">"只需幾個簡單步驟，主畫面鍵就能開啟 Nuvio，並顯示電視的通知。每一步只需片刻，之後也可以在設定 → 啟動器中完成。"</string>
     <string name="setup_compile_title">"正在為你做準備…"</string>
     <string name="setup_compile_body">"大約只需一分鐘。"</string>
-    <string name="preflight_button">"開始前檢查清單"</string>
-    <string name="preflight_title">"開始前檢查清單"</string>
-    <string name="preflight_button_hint">"第一次使用？開始前需要開啟幾項 Android 開發人員設定。"</string>
     <string name="preflight_item_dev">"開發人員選項"</string>
     <string name="preflight_place_fire">"設定 → 我的 Fire TV"</string>
     <string name="preflight_place_google">"設定 → 系統"</string>
@@ -149,8 +146,6 @@
     <string name="preflight_ready_title">"準備就緒"</string>
     <string name="preflight_ready_body">"用手機掃描代碼，剩下的由手機完成。"</string>
     <string name="preflight_ready_body_fire">"用手機掃描代碼。當電視先後顯示連線要求和「允許偵錯」時，每次都按下鍵，再按 OK。"</string>
-    <string name="setup_phone_first_heading">"用手機設定"</string>
-    <string name="setup_phone_first_body">"掃描代碼。手機會先為你登入 Nuvio，然後引導你完成其餘步驟，由電視完成實際工作。"</string>
     <string name="setup_phone_first_tv_instead">"改為在此電視上設定"</string>
     <string name="setup_flow_welcome_heading">"開始設定"</string>
     <string name="setup_home_body">"Android 會請你選擇主畫面應用程式。選擇 Nuvio TV Launcher，然後設為預設。"</string>
@@ -413,7 +408,6 @@
     <string name="preflight_is_off">%1$s尚未啟用</string>
     <string name="preflight_item_pairing">手機配對</string>
     <string name="preflight_pairing_body">前往%1$s → 開發人員選項 → 無線偵錯，選擇「使用配對碼配對裝置」。讓配對碼留在螢幕上，並在手機上輸入。</string>
-    <string name="self_setup_help_failed">開啟預檢清單查看各項是否仍已開啟，然後在手機上按「重試」。頁面中還有更多解決方法。</string>
     <string name="self_setup_help_phone">手機打不開頁面？請讓手機連上與此電視相同的 Wi-Fi（勿用訪客網路），並關閉行動數據和 VPN。</string>
     <string name="setup_sync_title">設定同步</string>
     <string name="setup_sync_body">你的 Nuvio 帳號會將啟動器、電視直播、音樂和 nuTube 的設定帶到這台電視，並讓你登入的所有電視保持一致。</string>

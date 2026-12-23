@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.activity.compose.BackHandler
@@ -416,7 +417,7 @@ internal fun SportsGameStrip(
                 }
             } else {
                 LazyRow(
-                    Modifier.fillMaxWidth().weight(1f),
+                    Modifier.fillMaxWidth().weight(1f).rowEdgeFade(streamListState),
                     state = streamListState,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(horizontal = 3.dp, vertical = 3.dp),
@@ -469,7 +470,7 @@ internal fun SportsGameStrip(
             }
         } else {
             LazyRow(
-                Modifier.fillMaxWidth().weight(1f),
+                Modifier.fillMaxWidth().weight(1f).rowEdgeFade(listState),
                 state = listState,
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 contentPadding = PaddingValues(horizontal = 3.dp, vertical = 3.dp),

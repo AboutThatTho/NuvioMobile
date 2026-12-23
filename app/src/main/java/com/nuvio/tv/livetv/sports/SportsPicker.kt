@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
 import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioPrimitives
@@ -218,7 +219,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             )
                             Spacer(Modifier.height(4.dp))
                             val resultRow = androidx.compose.foundation.lazy.rememberLazyListState()
-                            LazyRow(state = resultRow, modifier = Modifier.keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(end = 24.dp)) {
+                            LazyRow(state = resultRow, modifier = Modifier.rowEdgeFade(resultRow).keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(end = 24.dp)) {
                                 items(leagueResults.size, key = { "r" + leagueResults[it].id }) { i ->
                                     val l = leagueResults[i]
                                     LeagueCard(
@@ -265,7 +266,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                         return@rightPane
                     }
                     // ---- leagues
-                    LazyRow(state = leagueRowState, modifier = Modifier.keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(end = 24.dp)) {
+                    LazyRow(state = leagueRowState, modifier = Modifier.rowEdgeFade(leagueRowState).keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(end = 24.dp)) {
                         items(leagues.size, key = { leagues[it].id }) { i ->
                             val l = leagues[i]
                             LeagueCard(

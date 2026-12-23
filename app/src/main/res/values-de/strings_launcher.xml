@@ -124,9 +124,6 @@
     <string name="setup_flow_welcome_body">"Nach ein paar schnellen Schritten öffnet die Home-Taste Nuvio und zeigt die Benachrichtigungen deines Fernsehers. Jeder dauert nur einen Moment, und alles geht auch später unter Einstellungen → Launcher."</string>
     <string name="setup_compile_title">"Alles wird für dich eingerichtet…"</string>
     <string name="setup_compile_body">"Das sollte nur eine Minute dauern."</string>
-    <string name="preflight_button">"Checkliste vor dem Start"</string>
-    <string name="preflight_title">"Checkliste vor dem Start"</string>
-    <string name="preflight_button_hint">"Zum ersten Mal hier? Vorher müssen ein paar Android-Entwicklereinstellungen eingeschaltet werden."</string>
     <string name="preflight_item_dev">"Entwickleroptionen"</string>
     <string name="preflight_place_fire">"Einstellungen → Mein Fire TV"</string>
     <string name="preflight_place_google">"Einstellungen → System"</string>
@@ -145,8 +142,6 @@
     <string name="preflight_ready_title">"Startklar"</string>
     <string name="preflight_ready_body">"Scanne den Code mit dem Handy, den Rest erledigt es."</string>
     <string name="preflight_ready_body_fire">"Scanne den Code mit dem Handy. Wenn der Fernseher eine Verbindungsanfrage und dann Debugging zulassen zeigt, drücke jeweils Runter, dann OK."</string>
-    <string name="setup_phone_first_heading">"Mit dem Handy einrichten"</string>
-    <string name="setup_phone_first_body">"Scanne den Code. Dein Handy meldet dich zuerst bei Nuvio an und führt dich dann durch den Rest, während der Fernseher die Arbeit macht."</string>
     <string name="setup_phone_first_tv_instead">"Stattdessen an diesem Fernseher einrichten"</string>
     <string name="setup_flow_welcome_heading">"Los geht\'s mit der Einrichtung"</string>
     <string name="setup_home_body">"Android bittet dich, eine Home-App zu wählen. Wähle Nuvio TV Launcher und dann Als Standard festlegen."</string>
@@ -416,7 +411,6 @@
     <string name="preflight_is_off">%1$s ist noch nicht aktiviert</string>
     <string name="preflight_item_pairing">Handy-Kopplung</string>
     <string name="preflight_pairing_body">Gehe zu %1$s → Entwickleroptionen → Debugging über WLAN und wähle „Gerät mit Kopplungscode koppeln“. Lass den Code auf dem Bildschirm und gib ihn auf deinem Handy ein.</string>
-    <string name="self_setup_help_failed">Öffne die Preflight-Checkliste, um zu sehen, ob noch alles aktiviert ist, und tippe dann auf deinem Handy auf „Erneut versuchen“. Die Seite listet weitere Lösungen auf.</string>
     <string name="self_setup_help_phone">Die Seite lässt sich auf dem Handy nicht öffnen? Verbinde es mit demselben WLAN wie diesen TV (kein Gastnetz) und schalte mobile Daten und VPN aus.</string>
     <string name="setup_sync_title">Setup-Synchronisierung</string>
     <string name="setup_sync_body">Dein Nuvio-Konto bringt dein Setup für Launcher, Live TV, Musik und nuTube auf diesen TV und hält alle angemeldeten TVs gleich.</string>
