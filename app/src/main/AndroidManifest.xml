@@ -110,6 +110,10 @@
         </provider>
 
         <!-- Brings the launcher's home screen rows up to date (a new show, a new score). -->
+        <!-- The alarm that ends the sleep timer. -->
+        <receiver
+            android:name=".core.media.SleepTimerReceiver"
+            android:exported="false" />
         <receiver
             android:name=".livetv.home.LauncherRowsReceiver"
             android:exported="false">

@@ -260,7 +260,6 @@
     <string name="music_integrations_subtitle">"Last.fm, źródła muzyki i własny serwer."</string>
     <string name="music_settings_detail_radio">"Uruchamia miks radiowy po zakończeniu kolejki."</string>
     <string name="music_settings_detail_skip_silence">"Pomija długie fragmenty ciszy w utworze."</string>
-    <string name="music_settings_pauses_in">"Wstrzymanie za %1$s."</string>
     <string name="music_account_scan_or_go">"Zeskanuj kod telefonem lub przejdź do %1$s i wpisz:"</string>
     <string name="music_settings_applied">"Zastosowano do odtwarzacza muzyki."</string>
     <string name="music_settings_unsupported">"Nieobsługiwane na tym urządzeniu; wybór zostanie zapamiętany."</string>
@@ -275,7 +274,6 @@
     <string name="music_settings_detail_keep_playing">"Muzyka gra, gdy przeglądasz filmy, Live TV i swoje biblioteki. Wstrzymuje się po uruchomieniu wideo."</string>
     <string name="music_settings_downloads_mobile">"Pobierania mogą używać danych mobilnych."</string>
     <string name="music_settings_detail_lyrics_speed">"Tekst i postęp podążają za prędkością."</string>
-    <string name="music_settings_pauses_after">"Wstrzymuje odtwarzanie po wybranym czasie."</string>
     <string name="music_webdav_subtitle">"Streamuj muzykę z własnego serwera."</string>
     <string name="music_server">"Serwer"</string>
     <string name="music_waiting_for_phone">"Oczekiwanie na telefon."</string>

@@ -46,6 +46,7 @@ enum class MusicTab(val title: String, @StringRes val titleRes: Int) {
     EXPLORE("Explore", R.string.music_tab_explore),
     LIBRARY("Library", R.string.music_tab_library),
     LOCAL("Local", R.string.music_tab_local),
+    RADIO("Radio", R.string.radio_nav_label),
     SEARCH("Search", R.string.music_tab_search)
 }
 
@@ -282,7 +283,7 @@ class MusicViewModel @Inject constructor(
             }
             MusicTab.SEARCH -> Unit
             MusicTab.LIBRARY -> loadAccountLibrary()
-            MusicTab.LOCAL -> Unit
+            MusicTab.LOCAL, MusicTab.RADIO -> Unit
         }
     }
 

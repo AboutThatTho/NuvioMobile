@@ -13,6 +13,7 @@ import com.music.bitchord.data.LikeState
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.innertube.Innertube
 import com.music.bitchord.data.webdav.WebDavAuth
+import com.nuvio.tv.radio.prepareRadio
 import com.nuvio.tv.youtube.AccountScope
 import com.nuvio.tv.youtube.YouTubeAccountScopes
 import kotlinx.coroutines.SupervisorJob
@@ -68,6 +69,8 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
         MusicImport.run(app, this)
         MusicHomeRows.init(app)
         MusicHomeRows.useProfile(profile)
+        MusicHomePins.init(app)
+        prepareRadio(app)
         for (store in listOf("nuvio_music_queue", "nuvio_music_library", "nuvio_music_addons_secure",
                 "nuvio_music_lastfm_secure", "nuvio_music_webdav", "nuvio_music_navidrome",
                 "nuvio_music_drive", "nuvio_music_emby", "music_spotify_web_secure")) {

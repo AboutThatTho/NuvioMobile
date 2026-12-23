@@ -9,7 +9,6 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveUserState
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
-import com.nuvio.tv.livetv.player.setSleepTimer
 import com.nuvio.tv.livetv.data.addReminder
 import com.nuvio.tv.livetv.data.removeReminder
 import com.nuvio.tv.livetv.data.setChannelQuality
@@ -43,8 +42,7 @@ fun LiveTvViewModel.selectGroup(id: String) {
     session.currentGroupId.value = id
 }
 
-// ------------------------------------------------------------ sleep timer, quality
-fun LiveTvViewModel.setSleepTimer(minutes: Int?) = playback.setSleepTimer(minutes)
+// ------------------------------------------------------------ quality
 /** Remembers the picture quality a channel played at, for the guide's badges. */
 fun LiveTvViewModel.recordQuality(channelKey: String, height: Int) {
     val q = when {

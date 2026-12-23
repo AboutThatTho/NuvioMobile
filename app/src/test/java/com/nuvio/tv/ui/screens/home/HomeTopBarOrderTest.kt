@@ -169,7 +169,7 @@ class HomeTopBarOrderTest {
             NuvioTheme {
                 CompositionLocalProvider(LocalHomeProfile provides profile) {
                     // As wide as the panel is inside HomeSettingsDrawer.
-                    Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(FocusRequester(), {}, {}, {}, {}, { dismissed++ }) }
+                    Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(FocusRequester(), {}, {}, {}, {}, {}, { dismissed++ }) }
                 }
             }
         }
@@ -190,7 +190,7 @@ class HomeTopBarOrderTest {
             compose.setContent {
                 NuvioTheme {
                     CompositionLocalProvider(LocalHomeProfile provides profile) {
-                        Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(FocusRequester(), {}, {}, {}, {}, {}) }
+                        Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(FocusRequester(), {}, {}, {}, {}, {}, {}) }
                     }
                 }
             }

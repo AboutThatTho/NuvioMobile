@@ -38,7 +38,14 @@ private const val CUSTOM_ICON_MAX_PX = 512
  * An app shown in the side menu: its name (the user's own, if they renamed it) and its logo ([MenuIcons]).
  * [glyph]: the logo is one colour, tinted like the menu's own icons; otherwise it is shown grey.
  */
-data class MenuApp(val packageName: String, val label: String, val icon: Bitmap?, val glyph: Boolean)
+data class MenuApp(
+    val packageName: String,
+    val label: String,
+    val icon: Bitmap?,
+    val glyph: Boolean,
+    /** A link to the picture instead of [icon]: a radio station's logo in Quick Settings. */
+    val picture: String? = null
+)
 
 /** One app that can be opened from the launcher. */
 data class InstalledApp(
@@ -420,7 +427,7 @@ class InstalledAppsRepository @Inject constructor(
             ?: return false
         return runCatching {
             context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
-        }.isSuccess
+        }.isSuccess.also { opened -> if (opened) RecentApps.note(context, packageName) }
     }
 
     /**

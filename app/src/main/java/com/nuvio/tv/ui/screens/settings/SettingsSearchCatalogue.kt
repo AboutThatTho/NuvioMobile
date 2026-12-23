@@ -214,6 +214,30 @@ internal fun settingsSearchCatalogue(
         row(R.string.appearance_app_icon_and_banner, R.string.appearance_app_icon_and_banner_subtitle)
         row(R.string.appearance_font, R.string.appearance_font_subtitle)
         row(R.string.appearance_language, R.string.appearance_language_subtitle)
+        row(R.string.ambient_mode_title, R.string.ambient_mode_enabled_subtitle)
+        row(R.string.ambient_mode_music_title, R.string.ambient_mode_music_subtitle)
+        row(R.string.ambient_mode_timeout, R.string.ambient_mode_timeout_subtitle)
+        row(R.string.ambient_mode_source, R.string.ambient_mode_source_subtitle)
+        row(R.string.ambient_mode_album, R.string.ambient_mode_album_subtitle)
+        row(R.string.ambient_mode_catalogs, R.string.ambient_mode_catalogs_subtitle)
+    }
+    group(SettingsCategory.DEFAULT_LAUNCHER) {
+        row(R.string.launcher_settings_home_button)
+        row(R.string.launcher_settings_apps_row_shown, R.string.launcher_settings_apps_row_shown_desc)
+        row(R.string.launcher_settings_tile_style, R.string.launcher_settings_tile_style_desc)
+        row(R.string.launcher_settings_menu_tile_style, R.string.launcher_settings_menu_tile_style_desc)
+        row(R.string.launcher_settings_app_names, R.string.launcher_settings_app_names_desc)
+        row(R.string.launcher_settings_row_size, R.string.launcher_settings_row_size_desc)
+        row(R.string.launcher_settings_row_orientation, R.string.launcher_settings_row_orientation_desc)
+        row(R.string.launcher_settings_app_background)
+        row(R.string.launcher_settings_wallpaper, R.string.launcher_settings_wallpaper_desc)
+        row(R.string.launcher_settings_now_playing_card, R.string.launcher_settings_now_playing_card_desc)
+        row(R.string.launcher_settings_resume_after_video, R.string.launcher_settings_resume_after_video_desc)
+        row(R.string.launcher_settings_now_playing_controls, R.string.launcher_settings_now_playing_controls_desc)
+        row(R.string.launcher_settings_sports_scores, R.string.launcher_settings_sports_scores_desc)
+        row(R.string.launcher_settings_playing_dots, R.string.launcher_settings_playing_dots_desc)
+        row(R.string.launcher_settings_playing_in_menu, R.string.launcher_settings_playing_in_menu_desc)
+        row(R.string.launcher_settings_navigation_sounds, R.string.launcher_settings_navigation_sounds_desc)
     }
     group(SettingsCategory.INTEGRATION, label = string(R.string.settings_tracking_title)) {
         row(R.string.trakt_name, R.string.tracking_accounts_subtitle)
@@ -284,14 +308,23 @@ internal fun settingsSearchCatalogue(
     }
     group(SettingsCategory.MUSIC) {
         row(R.string.media_keep_video_playing, R.string.media_keep_video_playing_hint)
-        row("Audio quality", "Playback quality for streamed music")
-        row("Sleep timer", "Pauses music after a set time")
-        row("Equalizer", "Sound preset for music")
+        row(R.string.music_settings_audio_quality)
+        row(R.string.music_settings_autoplay, R.string.music_settings_detail_radio)
+        row(R.string.music_settings_track_transition, R.string.music_settings_detail_gapless)
+        row(R.string.music_settings_skip_silence, R.string.music_settings_detail_skip_silence)
+        row(R.string.music_settings_playback_speed, R.string.music_settings_detail_lyrics_speed)
+        row(R.string.music_settings_equalizer)
+        row(R.string.radio_settings_country, R.string.radio_settings_country_sub)
+        row(R.string.radio_scrobble_title, R.string.radio_scrobble_sub)
+        row(R.string.music_settings_pin_library, R.string.music_settings_pin_library_detail)
+        row(R.string.music_settings_sleep_timer, R.string.sleep_timer_desc)
         row(R.string.music_integrations_title, R.string.music_integrations_subtitle)
     }
     group(SettingsCategory.SIDE_MENU) {
         row("Open the App On", "The app opens straight on this page; Back opens the menu as usual. Takes effect the next time the app starts.")
         row("Line Above Live TV", "The thin line between Nuvio's pages and the Live TV pages. Off: the pages sit a little closer together.")
+        row(R.string.side_menu_line_above_nutube, R.string.side_menu_line_above_nutube_desc)
+        row(R.string.side_menu_logo, R.string.side_menu_logo_desc)
         row("Shrink the Menu to Fit", "When there are more pages than fit on screen, the menu gets a little smaller so everything shows without scrolling. Off: the menu scrolls.")
     }
     group(SettingsCategory.CALENDAR) {
@@ -407,6 +440,8 @@ internal fun settingsSearchCatalogue(
         }
     }
     if (!essentialMode) layout(LayoutSection.HOME_LAYOUT) {
+            row(R.string.launcher_settings_interface_size, R.string.launcher_settings_interface_size_desc)
+            row(R.string.launcher_settings_text_size, R.string.launcher_settings_text_size_desc)
             row(R.string.layout_fullscreen_hero_backdrop, R.string.layout_fullscreen_hero_backdrop_sub)
             row(R.string.layout_classic_focus_gradient, R.string.layout_classic_focus_gradient_sub)
             row(R.string.layout_show_hero, R.string.layout_show_hero_sub)

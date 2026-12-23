@@ -19,6 +19,7 @@ import com.nuvio.tv.core.launcher.HomeKeeper
 import com.nuvio.tv.core.launcher.LauncherHost
 import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.navigation.openParty
 import com.nuvio.tv.ui.screens.home.HomeViewModel
 
 /**
@@ -44,7 +45,7 @@ fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignI
     var showLauncherSetup by remember {
         mutableStateOf(!LauncherSetupWizardPrefs.isDone(activity))
     }
-    // Settings → Launcher → Home Button opens the whole setup again (LauncherSetupWizardPrefs.openFromStart).
+    // Settings → Home Button opens the whole setup again (LauncherSetupWizardPrefs.openFromStart).
     // Only requests made after this point: an activity restart must not replay an old one.
     val handledRequests = remember { LauncherSetupWizardPrefs.openRequests.value }
     val openRequest by LauncherSetupWizardPrefs.openRequests.collectAsState()
@@ -161,6 +162,7 @@ fun LauncherNavigationEffects(
         }
         com.nuvio.tv.core.launcher.GearPanelRequest.openMenu()
     }
+    LauncherGearPanel(host, navController, layoutChosen, actualRoute, homeRequestNonce)
     val mappedRoute by host.pendingMappedRouteRequest.collectAsStateWithLifecycle()
     val mappedRouteNonce by host.pendingMappedRouteNonce.collectAsStateWithLifecycle()
     LaunchedEffect(mappedRoute, mappedRouteNonce, layoutChosen) {
@@ -176,12 +178,57 @@ fun LauncherNavigationEffects(
             }
         }
     }
+    val pendingParty by host.pendingParty.collectAsStateWithLifecycle()
+    LaunchedEffect(pendingParty, layoutChosen) {
+        val party = pendingParty ?: return@LaunchedEffect
+        if (layoutChosen != true) return@LaunchedEffect
+        host.pendingParty.value = null
+        navController.openParty(party)
+    }
     LaunchedEffect(pendingHomeScrollReset, actualRoute) {
         if (!pendingHomeScrollReset || actualRoute != Screen.Home.route) return@LaunchedEffect
         repeat(2) { withFrameNanos { } }
         requestHomeScrollToTop(navController)
         pendingHomeScrollReset = false
     }
+}
+
+/**
+ * The gear panel over whatever screen is showing (holding Home), which stays as it is underneath. On Home itself
+ * Home's own panel opens. Pressing Home ([homeRequestNonce]) or going to another screen closes it.
+ */
+@Composable
+private fun LauncherGearPanel(
+    host: LauncherHost,
+    navController: NavHostController,
+    layoutChosen: Boolean?,
+    actualRoute: String?,
+    homeRequestNonce: Int,
+) {
+    val requested by host.pendingGearPanel.collectAsStateWithLifecycle()
+    var showing by remember(actualRoute, homeRequestNonce) { mutableStateOf(false) }
+    LaunchedEffect(requested, layoutChosen) {
+        if (!requested || layoutChosen != true) return@LaunchedEffect
+        host.pendingGearPanel.value = false
+        if (navController.currentDestination?.route == Screen.Home.route) {
+            com.nuvio.tv.core.launcher.GearPanelRequest.openMenu()
+        } else {
+            showing = true
+        }
+    }
+    if (!showing) return
+    com.nuvio.tv.ui.screens.home.HomeSettingsDrawer(
+        onDismiss = { showing = false },
+        onOpenNuvioSettings = { com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, null) },
+        onOpenLibrary = {
+            navController.navigate(Screen.Library.route) {
+                popUpTo(navController.graph.startDestinationId) { saveState = true }
+                launchSingleTop = true
+                restoreState = true
+            }
+        },
+        onOpenWatchParty = navController::openParty
+    )
 }
 
 /**

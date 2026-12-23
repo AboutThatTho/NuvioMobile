@@ -11,6 +11,8 @@ import android.content.SharedPreferences
 import android.util.Log
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.BuildConfig
+import com.nuvio.tv.radio.RadioScrobble
+import com.nuvio.tv.radio.RadioStation
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -81,6 +83,7 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
     @Synchronized
     fun init(context: Context) {
         val app = context.applicationContext
+        RadioScrobble.init(app)
         val store = MusicSecurePreferences.open(app, SECURE_PREFS)
         prefs = store
         val username = store.getString(KEY_USERNAME, "").orEmpty()
@@ -181,7 +184,8 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
             MusicPlayer.state.collect { state ->
                 val config = _config.value
                 if (!config.enabled || !config.configured) return@collect
-                val song = state.song ?: return@collect
+                // Radio sends its songs itself (RadioScrobble), when that is on.
+                val song = state.song?.takeUnless(RadioStation::isRadio) ?: return@collect
                 if (song.videoId != lastSongId) {
                     lastSongId = song.videoId
                     lastPositionMs = 0L
@@ -237,6 +241,27 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
         song.albumName?.takeIf { it.isNotBlank() }?.let { params["album"] = it }
         song.trackNumber?.let { params["trackNumber"] = it.toString() }
         post(params)
+    }
+
+    /** A song a radio station says is on air now (RadioScrobble checks it's worth sending). */
+    internal fun radioNowPlaying(artist: String, title: String) {
+        val config = _config.value
+        if (config.enabled && config.configured) updateNowPlaying(config, Song(videoId = "", title = title, artist = artist, thumbnailUrl = null))
+    }
+
+    /** A song a radio station named, heard from [startedAtSec] for [durationMs]. */
+    internal fun radioScrobble(artist: String, title: String, startedAtSec: Long, durationMs: Long) {
+        val config = _config.value
+        if (!config.enabled || !config.configured) return
+        post(linkedMapOf(
+            "method" to "track.scrobble",
+            "api_key" to BuildConfig.LASTFM_API_KEY,
+            "sk" to config.sessionKey,
+            "artist" to artist,
+            "track" to title,
+            "timestamp" to startedAtSec.toString(),
+            "duration" to (durationMs / 1000L).coerceAtLeast(1L).toString()
+        ))
     }
 
     private fun post(params: Map<String, String>) {

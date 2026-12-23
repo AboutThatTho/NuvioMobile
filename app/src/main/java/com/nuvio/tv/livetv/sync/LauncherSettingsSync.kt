@@ -41,10 +41,18 @@ internal object LauncherSettingsSync {
         Store("launcher_home_sports", local = setOf("dismissed")),
         Store("launcher_profile_idle"),
         Store("launcher_menu_names"),
+        Store("launcher_menu_logo"),
+        Store("launcher_home_size"),
         Store("youtube_settings", local = setOf("last_tab")),
         Store("launcher_pip"),
         // Music's playback settings travel with their own switches (settings/sharing/MediaSharing).
         Store("nuvio_music_home_rows"),
+        Store("nuvio_music_home_pins"),
+        // What was played last is this TV's own.
+        Store("nuvio_radio", local = setOf("recents", "country", "picked_countries")),
+        Store("nuvio_radio_collections"),
+        Store("nuvio_radio_scrobble"),
+        Store("launcher_radio_pins"),
         Store("nuvio_music_gemini_settings", local = setOf("last_generated_at", "fingerprint")),
     )
     private val byName = stores.associateBy { it.name }
@@ -184,12 +192,19 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.ui.screens.home.LauncherClockVisibility.reload(context)
         com.nuvio.tv.ui.screens.home.HomeTopBarOrder.reload(context)
         com.nuvio.tv.ui.screens.home.HomeQuickTiles.reload(context)
+        com.nuvio.tv.ui.screens.home.HomeGearPins.reload(context)
         com.nuvio.tv.launcher.LauncherNowPlayingSettings.reload(context)
         com.nuvio.tv.launcher.LauncherMenuNames.reload(context)
+        com.nuvio.tv.launcher.LauncherMenuLogo.reload(context)
+        com.nuvio.tv.ui.screens.home.HomeSize.reload(context)
         com.nuvio.tv.ui.screens.home.HomeSportsScores.reload(context)
         com.nuvio.tv.ui.screens.profile.ProfileIdleStore.reload(context)
         com.nuvio.tv.youtube.YouTubeSettings.reload()
         com.nuvio.tv.music.MusicHomeRows.reload()
+        com.nuvio.tv.music.MusicHomePins.reload()
+        com.nuvio.tv.radio.RadioLibrary.reload()
+        com.nuvio.tv.radio.RadioCollections.reload()
+        com.nuvio.tv.radio.RadioScrobble.reload()
         com.nuvio.tv.music.MusicGeminiSettings.reload()
     }
 }

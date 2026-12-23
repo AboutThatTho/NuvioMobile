@@ -91,7 +91,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 303 in 177 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 310 in 182 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -199,9 +199,10 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/discover/ask/`
   - `AskScreen.kt` ×2
 - `ui/screens/home/`
+  - `GearSleepTimer.kt`
   - `HomeMixMenu.kt` ×2
   - `HomePosterOptionsDialog.kt`
-  - `HomeQuickSettings.kt`
+  - `HomeQuickSettings.kt` ×2
   - `HomeScreen.kt`
   - `HomeTvInputs.kt`
   - `SetupCompileCover.kt`
@@ -236,6 +237,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ExperienceModeConfirmationDialog.kt`
   - `HexColorDialog.kt`
   - `HiddenAppsSettings.kt` ×2
+  - `HomeRowDialogsMore.kt` ×2
   - `IconPackPickerDialog.kt`
   - `LauncherClockWeatherSettings.kt`
   - `LauncherDeviceTools.kt` ×2
@@ -250,6 +252,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MdbListLibraryListsDialog.kt`
   - `MediaServerSettingsScreen.kt`
   - `NetworkFolderDialog.kt`
+  - `NowPlayingControlsDialog.kt`
   - `OrderEditor.kt`
   - `PageSettingsPanels.kt`
   - `PerformanceModeRow.kt`
@@ -297,14 +300,17 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `UpdateDialogs.kt` ×3
 - `music/`
   - `MusicEmbyScreen.kt`
+  - `MusicItemMenu.kt`
   - `MusicNowPlayingScreen.kt`
   - `MusicPhoneLinkPanel.kt`
   - `MusicSettingsScreen.kt`
   - `MusicVideoPlayerScreen.kt`
+- `radio/`
+  - `RadioTab.kt`
 
 ## Menu rows
 
-`NuvioMenuRow`. 163 in 39 files.
+`NuvioMenuRow`. 169 in 41 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -327,7 +333,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/components/`
   - `AppIconChoiceDialog.kt` ×5
   - `ContinueWatchingOptionsDialog.kt` ×7
-  - `InstalledAppActionsDialog.kt` ×12
+  - `InstalledAppActionsDialog.kt` ×13
   - `PlayManualOverrideDialog.kt` ×2
 - `ui/components/posteroptions/`
   - `PosterOptionsDialog.kt` ×7
@@ -341,9 +347,10 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverAddToMix.kt` ×5
   - `DiscoverMixScreen.kt` ×5
 - `ui/screens/home/`
+  - `GearSleepTimer.kt`
   - `HomeMixMenu.kt` ×5
   - `HomePosterOptionsDialog.kt` ×6
-  - `HomeQuickSettings.kt` ×3
+  - `HomeQuickSettings.kt` ×6
   - `HomeTvInputs.kt`
 - `ui/screens/player/`
   - `PlayerNuTubeQuality.kt` ×2
@@ -364,6 +371,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `YouTubeScreen.kt`
   - `YouTubeScreenMenu.kt` ×18
   - `YouTubeTabMenu.kt` ×2
+- `radio/`
+  - `RadioMenus.kt`
 
 ## Tabs
 
@@ -395,7 +404,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 224 in 97 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 225 in 98 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -457,6 +466,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `AskScreen.kt` ×4
   - `AskSearchLine.kt`
 - `ui/screens/home/`
+  - `GearNowPlayingTile.kt`
   - `HeroLandingActions.kt`
   - `HomeNowPlayingCard.kt`
   - `HomeTopBarHeader.kt` ×4

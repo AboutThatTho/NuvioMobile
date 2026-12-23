@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /** The rows Music can show above the YouTube feed. */
 enum class MusicHomeRow(@StringRes val labelRes: Int, val id: String) {
+    PINS(R.string.home_rows_music_pins_title, "pins"),
     QUICK_PICKS(R.string.music_home_quick_picks, "quick"),
     DAILY_MIXES(R.string.music_home_daily_mixes, "mixes"),
     JUMP_BACK(R.string.music_home_jump_back, "jump_back"),
@@ -19,7 +20,8 @@ enum class MusicHomeRow(@StringRes val labelRes: Int, val id: String) {
     GEMINI_TRACKS(R.string.music_gemini_picks_title, "gemini_tracks"),
     GEMINI_ALBUMS(R.string.music_gemini_albums_title, "gemini_albums"),
     PLAYLISTS(R.string.music_home_your_playlists, "playlists"),
-    ACCOUNT_PLAYLISTS(R.string.music_home_from_account, "account_playlists");
+    ACCOUNT_PLAYLISTS(R.string.music_home_from_account, "account_playlists"),
+    RADIO(R.string.radio_music_home_row, "radio");
 
     companion object {
         fun fromId(id: String): MusicHomeRow? = entries.firstOrNull { it.id == id }
@@ -80,9 +82,9 @@ object MusicHomeRows {
         val savedOrder = store.getString(key(ORDER), "").orEmpty()
             .split(',')
             .mapNotNull(MusicHomeRow::fromId)
-        val order = (savedOrder + MusicHomeRow.entries)
+        // Your Music starts at the top, for an order saved before there was one too.
+        val order = (listOf(MusicHomeRow.PINS).filter { it !in savedOrder } + savedOrder + MusicHomeRow.entries)
             .distinct()
-            .toList()
         val hidden = store.getStringSet(key(HIDDEN), emptySet()).orEmpty()
             .mapNotNull(MusicHomeRow::fromId)
             .toSet()

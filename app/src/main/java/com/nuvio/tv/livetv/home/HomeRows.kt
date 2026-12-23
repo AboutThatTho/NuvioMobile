@@ -68,7 +68,7 @@ data class HomeLiveRow(
      * the same place. Home's own row order isn't part of Live TV's sync.
      */
     val after: String = "",
-    /** On Demand: the category's own name when it was added (shown until you rename the row). */
+    /** On Demand or Music: the category's, playlist's or collection's own name when it was added (shown until you rename the row). */
     val label: String = ""
 ) {
     val key: String get() = KEY_PREFIX + id
@@ -124,7 +124,7 @@ data class HomeLiveRow(
         fun downloads() = HomeLiveRow(newId(), KIND_DOWNLOADS, "")
         fun recordings() = HomeLiveRow(newId(), KIND_RECORDINGS, "")
         fun nuTube(source: String) = HomeLiveRow(newId(), KIND_NUTUBE, source, shape = SHAPE_LANDSCAPE)
-        fun music(source: String = MusicHomeFeed.PLAYLISTS) = HomeLiveRow(newId(), KIND_MUSIC, source)
+        fun music(source: String = MusicHomeFeed.PLAYLISTS, name: String = "") = HomeLiveRow(newId(), KIND_MUSIC, source, label = name)
 
         private fun newId(): String =
             java.lang.Long.toString(System.currentTimeMillis(), 36) +
@@ -253,7 +253,7 @@ class HomeLiveRows @Inject constructor(
                     HomeLiveRow.KIND_DOWNLOADS -> ctx.getString(R.string.home_rows_downloads_title)
                     HomeLiveRow.KIND_RECORDINGS -> ctx.getString(R.string.home_rows_recordings_title)
                     HomeLiveRow.KIND_NUTUBE -> ctx.getString(NuTubeHomeRows.titleRes(row.source))
-                    HomeLiveRow.KIND_MUSIC -> ctx.getString(MusicHomeFeed.titleRes(row.source))
+                    HomeLiveRow.KIND_MUSIC -> MusicHomeFeed.title(ctx, row)
                     HomeLiveRow.KIND_VOD -> when (row.source) {
                         HomeLiveRow.VOD_RECENT_MOVIES -> ctx.getString(R.string.home_rows_vod_recent_movies_title)
                         HomeLiveRow.VOD_RECENT_SERIES -> ctx.getString(R.string.home_rows_vod_recent_series_title)

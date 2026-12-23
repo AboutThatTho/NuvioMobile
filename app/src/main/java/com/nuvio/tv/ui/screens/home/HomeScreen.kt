@@ -100,7 +100,8 @@ fun HomeScreen(
     onDownloadCatalogSeries: ((MetaPreview, String) -> Unit)? = null,
     onNavigateToSettings: () -> Unit = {},
     onOpenMusic: () -> Unit = {},
-    onOpenLibrary: () -> Unit = {} // The gear panel's Library button
+    onOpenLibrary: () -> Unit = {}, // The gear panel's Library button
+    onOpenWatchParty: (com.nuvio.tv.core.party.ActiveParty) -> Unit = {} // Watch Party in the gear panel
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
@@ -531,7 +532,7 @@ fun HomeScreen(
         }
 
         // Top-right buttons (Downloads now lives in Library, as in Nuvio One).
-        LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary)
+        LauncherHomeOverlays(scrollToTopTrigger, showHomeLoader, onNavigateToSettings, onOpenMusic, onOpenLibrary, onOpenWatchParty = onOpenWatchParty)
     }
 
     val selectedPoster = posterOptionsTarget

@@ -89,7 +89,7 @@
     
 <string name="button_mapper_global_status_inactive">Works inside Nuvio only</string>
     
-<string name="button_mapper_home_customization_subtitle">When disabled, Home uses factory defaults (Single: Go to Top of Home, Double: Profile Switcher).</string>
+<string name="button_mapper_home_customization_subtitle">When disabled, Home uses factory defaults (Single: Go to Top of Home, Double: Profile Switcher, Long: Open Quick Settings).</string>
     
 <string name="button_mapper_home_customization_toggle">Customize Home Button</string>
     
@@ -97,7 +97,7 @@
     
 <string name="button_mapper_master_toggle">Enable Button Mapper</string>
     
-<string name="button_mapper_reset_confirm_message">This will remove all custom button mappings and restore the factory Home button defaults (Single: Go to Top of Home, Double: Profile Switcher, Long: Not Assigned).</string>
+<string name="button_mapper_reset_confirm_message">This will remove all custom button mappings and restore the factory Home button defaults (Single: Go to Top of Home, Double: Profile Switcher, Long: Open Quick Settings).</string>
     
 <string name="button_mapper_reset_confirm_title">Reset Button Mapper to Defaults?</string>
     
@@ -468,7 +468,7 @@
 <string name="launcher_settings_troubleshooting_desc">Navigation sounds, and tools for when Home stops opening Nuvio.</string>
 <string name="launcher_settings_home_choice_desc">The app Android calls when Home is pressed.</string>
 <string name="launcher_settings_open_home_settings_desc">Android\'s own page for choosing the Home app.</string>
-<string name="launcher_settings_override_desc">Catches Home on TVs that ignore the Home app choice (Shield, Google TV).</string>
+<string name="launcher_settings_override_desc">Catches Home on TVs that ignore the Home app choice (Shield, Google TV). Holding Home for Quick Settings needs it on every TV.</string>
 <string name="launcher_settings_keep_override_desc">Turns the override back on if Android switches it off.</string>
 <string name="launcher_settings_smooth_volume">Smooth Volume Buttons</string>
 <string name="launcher_settings_smooth_volume_desc">Holding volume changes it smoothly while the override is on. Leave off with a soundbar or receiver: it changes the box\'s own volume too.</string>
@@ -510,7 +510,7 @@
     <string name="button_mapper_configured_remote_buttons">"Configured Remote Buttons"</string>
     <string name="button_mapper_home_default_active">"Home (Default Active)"</string>
     <string name="button_mapper_maintenance">"Maintenance"</string>
-    <string name="button_mapper_reset_home_to_single_go_to_top_of">"Reset Home to Single: Go to Top of Home, Double: Profile Switcher, Long: Not Assigned."</string>
+    <string name="button_mapper_reset_home_to_single_go_to_top_of">"Reset Home to Single: Go to Top of Home, Double: Profile Switcher, Long: Open Quick Settings."</string>
     <string name="button_mapper_single_click">"Single Click"</string>
     <string name="button_mapper_clear_single_click_assignment">"Clear Single Click Assignment"</string>
     <string name="button_mapper_set_single_click_to_not_assigned">"Set Single Click to Not Assigned"</string>
@@ -688,4 +688,123 @@
     <!-- Links into Music, Live TV, nuTube and search (docs/LINKS.md) -->
     <string name="link_music_not_found">Couldn\'t find “%1$s” in Music</string>
     <string name="link_music_nothing">There\'s no music to play yet</string>
+    <string name="ambient_mode_source">Pictures From</string>
+    <string name="ambient_mode_source_subtitle">Artwork from your catalogs, or your own photos on this device.</string>
+    <string name="ambient_mode_source_photos">Your Photos</string>
+    <string name="ambient_mode_album">Photo Album</string>
+    <string name="ambient_mode_album_subtitle">Which folder of photos to show, on this device or a USB drive.</string>
+    <string name="ambient_mode_album_all">All Photos</string>
+    <string name="ambient_mode_album_missing">Not Found</string>
+    <string name="side_menu_line_above_nutube">Line Above nuTube</string>
+    <string name="side_menu_line_above_nutube_desc">The thin line above nuTube in the side menu. When off, the pages sit a little closer together.</string>
+    <string name="side_menu_logo">Logo</string>
+    <string name="side_menu_logo_desc">The Nuvio Launcher logo at the top of the side menu, in the color picked for the app icon. When off, the pages fill the menu.</string>
+    <string name="launcher_settings_interface_size">Interface Size</string>
+    <string name="launcher_settings_interface_size_desc">How big everything on Home is. Smaller fits more on screen. Your app tile and poster sizes still count.</string>
+    <string name="launcher_settings_text_size">Text Size</string>
+    <string name="launcher_settings_text_size_desc">Only the text on Home, on top of Interface Size.</string>
+    <string name="launcher_settings_percent">%1$d%%</string>
+    <string name="settings_home_live_row">Live TV Row</string>
+    <string name="settings_home_live_row_show">Show the Live TV Row</string>
+    <string name="settings_home_row_names">Row Names</string>
+    <string name="settings_home_row_names_desc">Whether titles also say the playlist, add-on or type</string>
+    <string name="sleep_timer_desc">Pauses whatever is playing, in other apps too.</string>
+    <string name="sleep_timer_left">%1$d min left</string>
+    <string name="sleep_timer_minutes">%1$d minutes</string>
+    <string name="launcher_settings_now_playing_controls">Now Playing Controls</string>
+    <string name="launcher_settings_now_playing_controls_desc">The buttons beside the song, on Home and in Quick Settings.</string>
+    <string name="now_playing_control_play">Play and Pause</string>
+    <string name="now_playing_control_favorite">Favorite</string>
+    <string name="launcher_settings_resume_after_video">Continue Music After a Video</string>
+    <string name="launcher_settings_resume_after_video_desc">Music or radio that a video interrupted plays again by itself when you leave the video, in Spotify and other apps too. When off, it waits on Now Playing until you press play.</string>
+    <string name="app_action_pin_to_gear_panel">Pin to Quick Settings</string>
+    <string name="app_action_unpin_from_gear_panel">Unpin From Quick Settings</string>
+    <string name="gear_panel_recent_apps">Recent Apps</string>
+    <string name="gear_panel_all_apps">All Apps</string>
+    <string name="now_playing_previous">Previous</string>
+    <plurals name="home_rows_music_songs_count">
+        <item quantity="one">%d song</item>
+        <item quantity="other">%d songs</item>
+    </plurals>
+    <plurals name="radio_collection_station_count">
+        <item quantity="one">%d station</item>
+        <item quantity="other">%d stations</item>
+    </plurals>
+    <string name="home_rows_music_pins_title">Your Music</string>
+    <string name="home_rows_music_shuffle">Shuffle</string>
+    <string name="home_rows_music_shuffle_hint">Show the row in a random order, a new one each time the app starts. Off keeps the row\'s own order.</string>
+    <string name="home_rows_pick_music_loading">Loading your playlists…</string>
+    <string name="home_rows_pick_music_none">No playlists or radio collections yet. Make one in Music, or sign in to YouTube Music there.</string>
+    <string name="home_rows_pick_music_pins_hint">The songs, albums, artists, playlists and radio stations you pinned in Music, as small tiles. OK plays one; hold OK for its options</string>
+    <string name="home_rows_pick_music_playlist">A Playlist or Radio Collection</string>
+    <string name="home_rows_pick_music_playlist_hint">One of your playlists, on this TV or on YouTube Music, or a radio collection. OK plays from that song or station; hold OK for its options</string>
+    <string name="home_rows_pick_radio_collection_hint">Your own collection of stations. OK plays one; hold OK for its options</string>
+    <string name="home_rows_pick_radio_favorites_hint">The stations you saved in Music\'s Radio tab. OK plays one; hold OK for its options</string>
+    <string name="home_rows_pick_radio_popular_hint">The most played stations in the country picked in Music\'s Radio tab. Hold OK on one for its options</string>
+    <string name="home_rows_pick_radio_recent_hint">The stations you played last. Hold OK on one for its options</string>
+    <string name="home_rows_radio_favorites_title">Favorite Radio Stations</string>
+    <string name="home_rows_radio_popular_title">Popular Radio Stations</string>
+    <string name="home_rows_radio_recent_title">Recently Played Radio</string>
+    <string name="music_menu_like">Add to Liked Songs</string>
+    <string name="music_menu_on_air_like">Add the Song on Air to Liked Songs</string>
+    <string name="music_menu_on_air_to_playlist">Add the Song on Air to a Playlist</string>
+    <string name="music_menu_open_in_music">Open in Music</string>
+    <string name="music_menu_open_in_radio">Open in Radio</string>
+    <string name="music_menu_unlike">Remove From Liked Songs</string>
+    <string name="music_menu_unpin">Remove From Your Music</string>
+    <string name="music_pin_added">Pinned %1$s to Your Music.</string>
+    <string name="music_pin_open_failed">Couldn\'t open %1$s.</string>
+    <string name="music_pin_removed">Removed %1$s from Your Music.</string>
+    <string name="music_pin_to_home">Pin to Your Music</string>
+    <string name="radio_collection_add">Add to Collection</string>
+    <string name="radio_collection_default_name">My Stations %1$d</string>
+    <string name="radio_collection_delete">Delete Collection</string>
+    <string name="radio_collection_menu_hint">OK puts %1$s in a collection or takes it out. Hold OK on a collection to rename or delete it.</string>
+    <string name="radio_collection_menu_title">Collections</string>
+    <string name="radio_collection_name_hint">Collection name</string>
+    <string name="radio_collection_new">New Collection</string>
+    <string name="radio_collection_rename">Rename Collection</string>
+    <string name="radio_collection_save">Save</string>
+    <string name="radio_country_button">Country: %1$s</string>
+    <string name="radio_country_pick_title">Choose a Country</string>
+    <string name="radio_empty_message">Pick a country or a genre to start listening, or search for a station in Music\'s Search.</string>
+    <string name="radio_empty_title">No Stations Yet</string>
+    <string name="radio_favorite_station">Add Station to Favorites</string>
+    <string name="radio_genres">Genres</string>
+    <string name="radio_info_country">Country</string>
+    <string name="radio_info_genres">Genres</string>
+    <string name="radio_info_on_air">On Air</string>
+    <string name="radio_info_quality">Stream</string>
+    <string name="radio_info_station">Station</string>
+    <string name="radio_info_website">Website</string>
+    <string name="radio_like_done">Added %1$s to Liked Songs.</string>
+    <string name="radio_like_no_song">This station isn\'t saying which song is playing.</string>
+    <string name="radio_like_not_found">Couldn\'t find \u201c%1$s\u201d on YouTube Music.</string>
+    <string name="radio_like_song_button">Like Song</string>
+    <string name="radio_live">Live</string>
+    <string name="radio_music_home_row">Radio Stations</string>
+    <string name="radio_nav_label">Radio</string>
+    <string name="radio_offline_message">The station directory didn\'t answer. Check your connection and open Radio again.</string>
+    <string name="radio_offline_title">Radio Is Unavailable</string>
+    <string name="radio_on_air">Now playing: %1$s</string>
+    <string name="radio_on_air_label">On Air</string>
+    <string name="radio_playlist_done">Added %1$s to %2$s.</string>
+    <string name="radio_row_a_to_z">All Stations in %1$s, A to Z</string>
+    <string name="radio_row_favorites">Favorite Stations</string>
+    <string name="radio_row_popular_in">Popular in %1$s</string>
+    <string name="radio_row_popular_worldwide">Popular Worldwide</string>
+    <string name="radio_row_recent">Recently Played</string>
+    <string name="radio_unfavorite_station">Remove Station From Favorites</string>
+    <string name="radio_settings_country">Standard Country</string>
+    <string name="radio_settings_country_sub">The country the Radio tab always opens on</string>
+    <string name="radio_settings_country_last">Last One Used</string>
+    <string name="radio_scrobble_title">Send Radio Songs to Last.fm</string>
+    <string name="radio_scrobble_sub">Songs a station says it\'s playing count as played on your Last.fm account</string>
+    <string name="side_menu_radio_sub">Music\'s Radio tab as its own page in the menu</string>
+    <string name="music_pin">Pin</string>
+    <string name="music_pinned">Pinned</string>
+    <string name="radio_collections">Collections</string>
+    <string name="radio_favorite">Favorite</string>
+    <string name="radio_favorited">Favorited</string>
+    <string name="radio_stations">Radio Stations</string>
 </resources>

@@ -64,11 +64,11 @@ import kotlinx.coroutines.withContext
 private const val MAX_PICTURES = 400
 private const val COLUMNS = 4
 
-private fun imagePermission(): String =
+internal fun imagePermission(): String =
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) Manifest.permission.READ_MEDIA_IMAGES
     else Manifest.permission.READ_EXTERNAL_STORAGE
 
-private fun hasImagePermission(context: Context): Boolean =
+internal fun hasImagePermission(context: Context): Boolean =
     Build.VERSION.SDK_INT < Build.VERSION_CODES.M ||
         ContextCompat.checkSelfPermission(context, imagePermission()) == PackageManager.PERMISSION_GRANTED
 
