@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import androidx.annotation.StringRes
 import com.nuvio.tv.R
 import android.content.Context
 import com.nuvio.tv.core.performance.PerformanceMode
@@ -65,14 +66,28 @@ object YouTubeSettings {
     /** Off by default on low-memory TVs: a preview player per highlighted card slows browsing there. */
     fun videoPreviews(context: Context) =
         prefs(context).getBoolean(KEY_VIDEO_PREVIEWS, !(PerformanceMode.smallBox || com.nuvio.tv.ui.screens.settings.MemoryBudget.isLowRamTier))
-    fun setVideoPreviews(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_VIDEO_PREVIEWS, on).apply()
 
     /** The poster width (dp) nuTube's cards are sized from, or 0 to follow Home's Continue Watching row. */
     fun cardSizeDp(context: Context): Int = prefs(context).getInt(KEY_CARD_SIZE, 0)
     fun setCardSizeDp(context: Context, widthDp: Int) = prefs(context).edit().putInt(KEY_CARD_SIZE, widthDp).apply()
     /** Off by default: a highlighted card's preview plays muted until sound is turned on. */
     fun previewSound(context: Context) = prefs(context).getBoolean(KEY_PREVIEW_SOUND, false)
-    fun setPreviewSound(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_PREVIEW_SOUND, on).apply()
+
+    /** Preview on Highlight, one setting over the two stored switches. */
+    enum class PreviewMode(@StringRes val labelRes: Int) {
+        SOUND(R.string.nutube_preview_with_sound), MUTED(R.string.nutube_preview_no_sound), OFF(R.string.launcher_settings_off);
+
+        fun next() = entries[(ordinal + 1) % entries.size]
+    }
+    fun previewMode(context: Context) = when {
+        !videoPreviews(context) -> PreviewMode.OFF
+        previewSound(context) -> PreviewMode.SOUND
+        else -> PreviewMode.MUTED
+    }
+    fun setPreviewMode(context: Context, mode: PreviewMode) = prefs(context).edit()
+        .putBoolean(KEY_VIDEO_PREVIEWS, mode != PreviewMode.OFF)
+        .putBoolean(KEY_PREVIEW_SOUND, mode == PreviewMode.SOUND)
+        .apply()
 
     fun autoSubtitles(context: Context) = prefs(context).getBoolean(KEY_AUTO_SUBTITLES, true)
     fun setAutoSubtitles(context: Context, on: Boolean) = prefs(context).edit().putBoolean(KEY_AUTO_SUBTITLES, on).apply()

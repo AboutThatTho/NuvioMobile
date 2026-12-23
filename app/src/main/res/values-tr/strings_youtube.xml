@@ -200,8 +200,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Bu hesabın bağlantısını yalnızca bu TV\'de keser"</string>
     <string name="nutube_settings_thumbnail_previews">"Vurgulayınca Ön İzleme"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Üzerinde durduğun kartta kısa bir klip oynar"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Ön İzleme Sesi"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Bu açık değilse ön izlemeler sessizdir"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Altyazılar Varsayılan Olarak Açık"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Videoda varsa kendi dilindeki altyazıyı açar"</string>
     <string name="nutube_settings_content_region">"Videolar için Ülke"</string>

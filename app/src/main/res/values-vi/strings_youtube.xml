@@ -72,8 +72,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Chỉ hủy liên kết tài khoản này trên TV này"</string>
     <string name="nutube_settings_thumbnail_previews">"Xem trước khi chọn"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Một đoạn ngắn sẽ phát trên thẻ bạn dừng lại"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Âm thanh xem trước"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Bản xem trước không có tiếng trừ khi bật mục này"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Mặc định bật phụ đề"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Bật phụ đề ngôn ngữ của bạn mỗi khi video có sẵn"</string>
     <string name="nutube_settings_content_region">"Quốc gia cho video"</string>

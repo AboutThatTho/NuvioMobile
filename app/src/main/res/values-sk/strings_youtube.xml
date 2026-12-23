@@ -72,8 +72,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Odpojí tento účet len na tomto televízore"</string>
     <string name="nutube_settings_thumbnail_previews">"Ukážka pri zvýraznení"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Na karte, na ktorej zastanete, sa prehrá krátky klip"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Zvuk ukážky"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Ukážky sú bez zvuku, ak toto nie je zapnuté"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Titulky predvolene zapnuté"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Zapne titulky vo vašom jazyku vždy, keď ich video má"</string>
     <string name="nutube_settings_content_region">"Krajina pre videá"</string>

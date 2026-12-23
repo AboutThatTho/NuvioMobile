@@ -30,6 +30,7 @@ Read these before grepping; grep only inside the package they point to.
 | Cameras (quick settings) | `cameras/`: `CamerasPanel.kt` (the page and its dialogs), `CameraView.kt` (full screen and the window's picture), `CameraPlayer.kt`, `OnvifCameras.kt` (finding them), `HomeAssistantCameras.kt`, `CameraPhoneServer.kt` + `assets/cameras/phone.html` |
 | Links other apps open (`nuvio://…`) | `docs/LINKS.md` lists them; `core/deeplink/AreaLink.kt`, `DeepLinkParser.kt` read them, `launcher/AreaLinks.kt` opens them (`music/MusicLinks.kt`, `youtube/NuTubeLinks.kt`) |
 | Shuffle button on a show's page | `data/local/EpisodeShuffleStore.kt` (in memory: until the TV goes to sleep or the app closes), `ui/screens/detail/DetailEpisodeShuffle.kt`, `ui/screens/home/HomeEpisodeShuffle.kt` |
+| What changed since the last beta (one plain line per change, for the "everything new" page) | `docs/CHANGELOG.md` |
 | Navigation routes | `ui/navigation/Screen.kt`, `NuvioNavHost.kt` |
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
 | Strings | launcher `strings_launcher.xml` (+ `strings_button_mapper_more.xml`); Live TV `strings_iptv_*.xml`; Sports `strings_sports_*.xml`; phone `strings_mobile_touch_hints.xml`, `strings_iptv_phone.xml`; the rest `strings.xml` and its siblings. Composables use `stringResource`, Sports `sportsText`, other code `context.withAppLocale()` |
@@ -96,7 +97,7 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `ui/screens/settings/LiveTvSettingsContent` | `LiveTvSettings`: Dialogs, Parts, Sync |
 | `ui/screens/settings/SettingsScreen` | `SettingsDetailPane`, `SettingsIntegrations` |
 | `ui/screens/settings/DebridSettingsScreen` | `DebridSettings`: Dialogs, Rules, Auth |
-| `youtube/YouTubeScreen` / `YouTubeViewModel` | Screen: Content, Panels, Chips, Menu, Cards. View model: Browse, Rows, Menu, Items, Playback |
+| `youtube/YouTubeScreen` / `YouTubeViewModel` | Screen: Content, Panels, Chips, Menu, Cards, Overlays. View model: Browse, Rows, Menu, Items, Playback |
 | `music/MusicLibraryScreen` | `MusicLibrary`: Rail, Tiles, Playlist |
 | `MainActivity` (side menu) | `MainSidebarLegacy`, `MainSidebarModern`, `MainSidebarParts` |
 

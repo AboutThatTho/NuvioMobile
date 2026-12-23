@@ -95,6 +95,7 @@ import com.nuvio.tv.youtube.openChannel
 import com.nuvio.tv.youtube.playById
 import com.nuvio.tv.youtube.playNext
 import com.nuvio.tv.youtube.playPrevious
+import com.nuvio.tv.youtube.playsFromPlaylist
 import com.nuvio.tv.youtube.prefetchFirstContinueWatching
 
 /** The Player route, split out of NuvioNavHost.kt. */
@@ -416,7 +417,8 @@ internal fun NavGraphBuilder.playerDestination(
                     navController.popBackStack()
                 }
             }) else null,
-            onYouTubePrevious = if (upNextVideoId != null && ytState.info?.isLive != true && youtubeVm != null) ({
+            // Previous and Next are a playlist's: a single video has neither.
+            onYouTubePrevious = if (upNextVideoId != null && youtubeVm?.playsFromPlaylist(upNextVideoId) == true) ({
                 youtubeVm.playPrevious(
                     currentVideoId = upNextVideoId,
                     onReady = { v ->
@@ -431,7 +433,7 @@ internal fun NavGraphBuilder.playerDestination(
                     }
                 )
             }) else null,
-            onYouTubeNext = if (upNextVideoId != null && ytState.info?.isLive != true && youtubeVm != null) ({
+            onYouTubeNext = if (upNextVideoId != null && youtubeVm?.playsFromPlaylist(upNextVideoId) == true) ({
                 youtubeVm.playNext(
                     currentVideoId = upNextVideoId,
                     onReady = { v ->

@@ -200,8 +200,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"يلغي ربط هذا الحساب على هذا التلفزيون فقط"</string>
     <string name="nutube_settings_thumbnail_previews">"معاينة عند التحديد"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"يُشغَّل مقطع قصير على البطاقة التي تتوقف عندها"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"صوت المعاينة"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"المعاينات صامتة ما لم يكن هذا مفعّلًا"</string>
     <string name="nutube_settings_automatically_select_subtitles">"تشغيل الترجمة افتراضيًا"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"يشغّل الترجمة بلغتك كلما توفرت في الفيديو"</string>
     <string name="nutube_settings_content_region">"بلد الفيديوهات"</string>

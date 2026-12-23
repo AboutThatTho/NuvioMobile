@@ -69,8 +69,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Fjerner kun tilknytningen på dette tv"</string>
     <string name="nutube_settings_thumbnail_previews">"Forhåndsvisning ved fremhævning"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Et kort klip afspilles på det kort, du stopper ved"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Lyd i forhåndsvisning"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Forhåndsvisninger er uden lyd, medmindre dette er slået til"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Undertekster til som standard"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Slår dit undertekstsprog til, når en video har det"</string>
     <string name="nutube_settings_content_region">"Land for videoer"</string>

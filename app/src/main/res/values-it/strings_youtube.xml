@@ -196,8 +196,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Scollega questo account solo su questa TV"</string>
     <string name="nutube_settings_thumbnail_previews">"Anteprima all\'evidenziazione"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Sulla scheda su cui ti fermi parte una breve clip"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Audio dell\'anteprima"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Le anteprime sono mute a meno che questo sia attivo"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Sottotitoli attivi per impostazione predefinita"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Attiva i sottotitoli nella tua lingua quando un video li ha"</string>
     <string name="nutube_settings_content_region">"Paese dei video"</string>

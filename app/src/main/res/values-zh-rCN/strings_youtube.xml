@@ -74,8 +74,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"仅在此电视上取消关联此账户"</string>
     <string name="nutube_settings_thumbnail_previews">"高亮时预览"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"停留在卡片上时播放一小段视频"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"预览声音"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"除非开启此项，否则预览为静音"</string>
     <string name="nutube_settings_automatically_select_subtitles">"默认开启字幕"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"只要视频有你的字幕语言就会开启"</string>
     <string name="nutube_settings_content_region">"视频的国家/地区"</string>
