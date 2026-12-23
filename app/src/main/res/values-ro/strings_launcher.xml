@@ -217,10 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"În Acasă, în panoul rotiță și pe economizorul de ecran. Automat urmează setarea de dată și oră a TV-ului."</string>
     <string name="launcher_settings_clock_12">"12 ore"</string>
     <string name="launcher_settings_clock_24">"24 de ore"</string>
-    <string name="launcher_settings_show_ambient_clock">"Afișează ceasul în modul ambiental"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Ora și data din dreapta sus pe economizorul de ecran."</string>
-    <string name="launcher_settings_show_ambient_weather">"Afișează vremea în modul ambiental"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatura de sub oră pe economizorul de ecran."</string>
     <string name="launcher_settings_weather_units">"Unități pentru vreme"</string>
     <string name="launcher_settings_weather_units_desc">"Automat folosește țara pentru care este vremea."</string>
     <string name="launcher_settings_weather_location">"Locația pentru vreme"</string>

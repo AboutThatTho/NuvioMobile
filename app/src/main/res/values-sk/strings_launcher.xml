@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"Na Domov, v paneli ozubeného kolieska a na šetriči obrazovky. Automatické sa riadi nastavením dátumu a času televízora."</string>
     <string name="launcher_settings_clock_12">"12-hodinový"</string>
     <string name="launcher_settings_clock_24">"24-hodinový"</string>
-    <string name="launcher_settings_show_ambient_clock">"Zobraziť hodiny v režime Ambient"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Čas a dátum vpravo hore na šetriči obrazovky."</string>
-    <string name="launcher_settings_show_ambient_weather">"Zobraziť počasie v režime Ambient"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Teplota pod časom na šetriči obrazovky."</string>
     <string name="launcher_settings_weather_units">"Jednotky počasia"</string>
     <string name="launcher_settings_weather_units_desc">"Automatické používa krajinu, pre ktorú je počasie."</string>
     <string name="launcher_settings_weather_location">"Miesto pre počasie"</string>

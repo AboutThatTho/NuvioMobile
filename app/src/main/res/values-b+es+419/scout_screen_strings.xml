@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Mira lo que “Descubrir” ha aprendido y ajústalo</string>
     <string name="scout_q_who">Quién está viendo</string>
     <string name="scout_watch_anything">Cualquier cosa</string>
-    <string name="scout_watch_movie">Película</string>
     <string name="scout_watch_series">Series</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Documental</string>
@@ -72,7 +71,6 @@
     <string name="scout_region_africa">África</string>
     <string name="scout_region_latin_america">Latinoamérica</string>
     <string name="scout_region_australia_nz">Australia y NZ</string>
-    <string name="scout_q_how_long">Duración</string>
     <string name="scout_slice_action">Lleno de acción</string>
     <string name="scout_slice_scary">De miedo</string>
     <string name="scout_slice_romantic">Romántico</string>

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.foundation.focusGroup
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.foundation.lazy.LazyListState
@@ -28,6 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
@@ -169,12 +171,14 @@ internal fun HeroLandingHost(
 ) {
     val enabledSetting by viewModel.enabled.collectAsStateWithLifecycle()
     val allSlides by viewModel.slides.collectAsStateWithLifecycle()
-    val enabled = enabledSetting && !com.nuvio.tv.mobile.rememberIsMobileView()
+    val settled by viewModel.settled.collectAsStateWithLifecycle()
+    val mobile = com.nuvio.tv.mobile.rememberIsMobileView()
+    val enabled = enabledSetting && !mobile
     val slides = if (enabled) allSlides else emptyList()
     val active = slides.isNotEmpty()
 
     val peek = viewModel.peek
-    var landing by remember { mutableStateOf(viewModel.landing) }
+    var landing by remember { mutableStateOf(viewModel.landing || scrollToTopTrigger != viewModel.topHandled) }
     var rowsFocused by remember { mutableStateOf(false) }
     var heroFocused by remember { mutableStateOf(false) }
     // Down on the hero asked for the rows. Any other way into them while the hero shows is handed back.
@@ -205,6 +209,20 @@ internal fun HeroLandingHost(
 
     LaunchedEffect(enabled) { if (enabled) viewModel.refreshIfStale() }
 
+    // While the hero shows, or may be about to, the highlight never touches the rows: whatever asks for one of their
+    // cards (Home's start-up, the Home button, the side menu closing) gets the hero, or waits for it.
+    // Worked out on the spot: Down sets [downIntent] and moves into the rows in one go.
+    val mayShow = !mobile && (active || !settled)
+    fun holdRows() = mayShow && landing && !downIntent
+    val turnedAway = remember { booleanArrayOf(false) }
+    LaunchedEffect(settled, active, landing) {
+        // It turned out there is no hero: the rows take the highlight they were kept from.
+        if (turnedAway[0] && !active && (settled || !landing)) {
+            turnedAway[0] = false
+            rowsRequester.tryRequestFocus()
+        }
+    }
+
     // The hero is showing (or about to) and the highlight is in the rows, or nowhere yet (Home's own start-up
     // put it in the rows, the sidebar gave it back to them): the hero takes it.
     LaunchedEffect(active, rowsFocused, landing, downIntent) {
@@ -214,11 +232,14 @@ internal fun HeroLandingHost(
             if (HeroLanding.focusHero()) return@LaunchedEffect
         }
     }
-    // The Home button: back to the hero.
+    // The Home button: straight to the hero, before the rows go back to their top (ModernHomeContent). Each press once,
+    // so coming back from a title later still lands where Home was left.
     LaunchedEffect(scrollToTopTrigger) {
-        if (scrollToTopTrigger > 0 && active) {
-            landing = true
-            downIntent = false
+        if (scrollToTopTrigger == viewModel.topHandled) return@LaunchedEffect
+        viewModel.topHandled = scrollToTopTrigger
+        landing = true
+        downIntent = false
+        if (active && !HeroLanding.focusHero()) {
             withFrameNanos { }
             HeroLanding.focusHero()
         }
@@ -353,7 +374,8 @@ internal fun HeroLandingHost(
                     focused = heroFocused,
                     buttons = buttons,
                     shownButtons = shownButtons,
-                    actions = actions
+                    actions = actions,
+                    onPictureShown = viewModel::onPictureShown
                 )
                 // Blends the picture's bottom edge into the page as it scrolls up.
                 Box(
@@ -382,6 +404,15 @@ internal fun HeroLandingHost(
                     rowsFocused = it.hasFocus
                     if (it.hasFocus && downIntent) landing = false
                 }
+                .focusProperties {
+                    onEnter = {
+                        if (holdRows()) {
+                            turnedAway[0] = true
+                            if (heroFocused || !active || !HeroLanding.focusHero()) cancelFocusChange()
+                        }
+                    }
+                }
+                .focusGroup()
         ) {
             CompositionLocalProvider(LocalHeroPeek provides peek) { content() }
         }

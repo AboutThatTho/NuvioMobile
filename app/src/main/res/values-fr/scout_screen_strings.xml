@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Voyez ce que « Découvrir » a appris et ajustez-le</string>
     <string name="scout_q_who">Qui regarde</string>
     <string name="scout_watch_anything">Peu importe</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Série</string>
     <string name="scout_watch_anime">Animés</string>
     <string name="scout_watch_documentary">Documentaire</string>
@@ -72,7 +71,6 @@
     <string name="scout_region_africa">Afrique</string>
     <string name="scout_region_latin_america">Amérique latine</string>
     <string name="scout_region_australia_nz">Australie et NZ</string>
-    <string name="scout_q_how_long">Durée</string>
     <string name="scout_slice_action">Plein d\'action</string>
     <string name="scout_slice_scary">Effrayant</string>
     <string name="scout_slice_romantic">Romantique</string>

@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 84 in 57 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 85 in 58 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -73,6 +73,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `VideoZoomDialog.kt`
 - `ui/screens/profile/`
   - `ProfileSelectionEditor.kt` ×2
+- `ui/screens/scout/`
+  - `ScoutDropDown.kt`
 - `ui/screens/settings/`
   - `SettingsDesignSystem.kt` ×2
   - `SupportersContributorsScreen.kt`
@@ -87,7 +89,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 306 in 178 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 302 in 176 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -209,11 +211,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ProfileSettingsCopyDialogs.kt` ×2
 - `ui/screens/scout/`
   - `ScoutAddToMix.kt` ×2
-  - `ScoutCountryPage.kt`
   - `ScoutMixScreen.kt` ×2
-  - `ScoutScreen.kt`
-  - `ScoutScreenDialogs.kt` ×2
-  - `ScoutTasteScreen.kt` ×2
+  - `ScoutScreenDialogs.kt`
+  - `ScoutTasteScreen.kt`
 - `ui/screens/scout/ask/`
   - `AskScreen.kt` ×2
 - `ui/screens/settings/`
@@ -301,7 +301,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 162 in 39 files.
+`NuvioMenuRow`. 164 in 40 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -346,6 +346,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/scout/`
   - `ScoutAddToMix.kt` ×5
   - `ScoutMixScreen.kt` ×5
+  - `ScoutTasteScreen.kt` ×2
 - `ui/screens/settings/`
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`

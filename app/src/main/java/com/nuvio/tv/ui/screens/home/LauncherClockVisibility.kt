@@ -31,7 +31,13 @@ internal object LauncherClockVisibility {
         HOME_NOW_PLAYING("info_bar_hide_now_playing"),
 
         /** The TV inputs button in Home's top bar. Hidden, the gear panel has a tile for them. */
-        HOME_TV_INPUTS("info_bar_hide_tv_inputs", hiddenByStock = true)
+        HOME_TV_INPUTS("info_bar_hide_tv_inputs", hiddenByStock = true),
+
+        /** The profile picture being Home's settings button. Switched off, the bar has a gear and the profile apart. */
+        PROFILE_AS_SETTINGS("info_bar_separate_profile"),
+
+        /** The profile's own button in Home's top bar, while it is apart from the settings button. */
+        HOME_PROFILE("info_bar_hide_profile")
     }
 
     private const val PREFS = "launcher_clock"

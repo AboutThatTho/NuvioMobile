@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">اطلع على ما تعلمه “استكشاف” وعدّله</string>
     <string name="scout_q_who">من يشاهد</string>
     <string name="scout_watch_anything">أي شيء</string>
-    <string name="scout_watch_movie">فيلم</string>
     <string name="scout_watch_series">مسلسل</string>
     <string name="scout_watch_anime">أنمي</string>
     <string name="scout_watch_documentary">وثائقي</string>
@@ -84,7 +83,6 @@
     <string name="scout_region_africa">أفريقيا</string>
     <string name="scout_region_latin_america">أمريكا اللاتينية</string>
     <string name="scout_region_australia_nz">أستراليا ونيوزيلندا</string>
-    <string name="scout_q_how_long">المدة</string>
     <string name="scout_slice_action">مليء بالحركة</string>
     <string name="scout_slice_scary">مخيف</string>
     <string name="scout_slice_romantic">رومانسي</string>

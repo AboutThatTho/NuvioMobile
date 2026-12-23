@@ -22,7 +22,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.nuvio.tv.R
@@ -36,7 +35,6 @@ import com.nuvio.tv.core.scout.scoutCountryChoices
 import com.nuvio.tv.core.scout.scoutCountryNextRows
 import com.nuvio.tv.core.scout.scoutRegionName
 import com.nuvio.tv.data.local.ScoutStore
-import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -54,11 +52,9 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-internal const val COUNTRY_PREFIX = "country_"
 private const val COUNTRY_TILE_PREFIX = "country_tile_"
 private const val COUNTRY_TAB_PREFIX = "country_tab_"
 private const val COUNTRY_FOCUS_CHANGE = "country_change"
-private val DIALOG_LIST_HEIGHT = 320.dp
 private const val COUNTRY_FOCUS_TRIES = 8
 private const val COUNTRY_HERO_SETTLE_MS = 250L
 
@@ -217,7 +213,9 @@ internal fun ScoutCountryTabs(
     focus: (String) -> Modifier,
     entry: (String) -> FocusRequester,
     onTab: (ScoutCountryRow) -> Unit,
-    onChange: () -> Unit
+    changing: Boolean,
+    onChanging: (Boolean) -> Unit,
+    onChoose: (String) -> Unit
 ) {
     val shown = state.shownTab
     ScoutTabs(
@@ -227,8 +225,11 @@ internal fun ScoutCountryTabs(
         entry = { entry(it.key) },
         focus = focus,
         onFocused = { item -> ScoutCountryRow.entries.firstOrNull { COUNTRY_TAB_PREFIX + it.code == item.key }?.let(onTab) },
-        onClick = { if (it.key == COUNTRY_FOCUS_CHANGE) onChange() },
-        down = entry(SCOUT_FOCUS_PLAY)
+        onClick = { if (it.key == COUNTRY_FOCUS_CHANGE) onChanging(true) },
+        down = entry(SCOUT_FOCUS_PLAY),
+        under = {
+            if (changing && it.key == COUNTRY_FOCUS_CHANGE) ScoutCountryDropDown(state.country, state.box, onChoose, onDismiss = { onChanging(false) })
+        }
     )
 }
 
@@ -267,15 +268,15 @@ internal fun ScoutCountryTiles(
 
 /** Which country the page shows. */
 @Composable
-internal fun ScoutCountryDialog(country: String, box: String?, onChoose: (String) -> Unit, onDismiss: () -> Unit) {
+private fun ScoutCountryDropDown(country: String, box: String?, onChoose: (String) -> Unit, onDismiss: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val choices = remember(box, locale) { scoutCountryChoices(box, locale) }
     val start = choices.indexOf(country).coerceAtLeast(0)
     val first = remember { FocusRequester() }
-    NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.scout_country_choose)) {
+    ScoutDropDown(onDismiss) {
         LazyColumn(
             state = rememberLazyListState((start - 1).coerceAtLeast(0)),
-            modifier = Modifier.heightIn(max = DIALOG_LIST_HEIGHT),
+            modifier = Modifier.heightIn(max = ScoutDropDownTallest),
             contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
         ) {
@@ -294,15 +295,15 @@ internal fun ScoutCountryDialog(country: String, box: String?, onChoose: (String
 }
 
 /**
- * Focus lands on the first tile when the page opens, or on Change Country when there is nothing to show; coming back
- * from a title it returns to what was pressed.
+ * Focus stays on the word or tab that opened the page, and coming back from a title it returns to what was pressed.
+ * With neither, it lands on the first tile, or on Change Country when there is nothing to show.
  */
 @Composable
 internal fun ScoutCountryFirstFocus(state: ScoutCountryState, last: String?, entry: (String) -> FocusRequester) {
     val first = state.titles.firstOrNull()?.pick?.key
     if (first == null && state.loading) return
     LaunchedEffect(Unit) {
-        val back = last?.takeIf { it.startsWith(COUNTRY_PREFIX) }
+        val back = last?.takeIf { it != SCOUT_FOCUS_FOR_YOU }
         if (back != null) repeat(COUNTRY_FOCUS_TRIES) {
             if (entry(back).requestFocusAfterFrames()) return@LaunchedEffect
         }

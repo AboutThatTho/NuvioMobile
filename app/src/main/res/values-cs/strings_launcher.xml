@@ -219,10 +219,6 @@
     <string name="launcher_settings_clock_format_desc">"Na domovské stránce, v panelu s ozubeným kolem a na spořiči obrazovky. Automaticky se řídí nastavením data a času TV."</string>
     <string name="launcher_settings_clock_12">"12hodinový"</string>
     <string name="launcher_settings_clock_24">"24hodinový"</string>
-    <string name="launcher_settings_show_ambient_clock">"Zobrazit hodiny v režimu Ambient"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Čas a datum vpravo nahoře na spořiči obrazovky."</string>
-    <string name="launcher_settings_show_ambient_weather">"Zobrazit počasí v režimu Ambient"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Teplota pod časem na spořiči obrazovky."</string>
     <string name="launcher_settings_weather_units">"Jednotky počasí"</string>
     <string name="launcher_settings_weather_units_desc">"Automaticky se řídí zemí, pro kterou počasí je."</string>
     <string name="launcher_settings_weather_location">"Místo pro počasí"</string>

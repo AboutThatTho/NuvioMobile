@@ -336,6 +336,18 @@
     <string name="launcher_settings_top_bar_order_desc">Choose what shows at the top right of Home, and in what order.</string>
     <string name="top_bar_editor_hint">Left and Right choose a piece. OK picks it up to move it, and OK again puts it down. Press Down to hide or show it.</string>
     <string name="top_bar_editor_hint_touch">Tap a piece to choose it, then tap the place it should go.</string>
+    <string name="top_bar_editor_separate">Separate Profile</string>
+    <string name="top_bar_editor_combine">Combine With Profile</string>
+    <string name="top_bar_editor_together_note">Your profile picture opens Quick Settings. Separate them to have a settings gear and a profile button.</string>
+    <string name="top_bar_editor_apart_note">The gear opens Quick Settings. Combine them to have one button with your profile picture.</string>
+    <string name="top_bar_editor_profile_note">Opens the profile picker. When hidden, your profile is still in Quick Settings.</string>
+    <string name="home_top_bar_profile">Profile</string>
+    <string name="launcher_settings_ambient_info">Show Info in Ambient Mode</string>
+    <string name="launcher_settings_ambient_info_desc">The time and date, and the weather, at the top right of the screensaver.</string>
+    <string name="launcher_settings_ambient_info_both">Show Both</string>
+    <string name="launcher_settings_ambient_info_clock">Show Clock Only</string>
+    <string name="launcher_settings_ambient_info_weather">Show Weather Only</string>
+    <string name="launcher_settings_ambient_info_none">Hide Both</string>
     <string name="top_bar_editor_hide">Hide</string>
     <string name="top_bar_editor_show">Show</string>
     <string name="top_bar_editor_always">Always Shown</string>
@@ -357,10 +369,6 @@
     <string name="launcher_settings_clock_auto">Automatic</string>
     <string name="launcher_settings_clock_12">12-Hour</string>
     <string name="launcher_settings_clock_24">24-Hour</string>
-    <string name="launcher_settings_show_ambient_clock">Show Clock in Ambient Mode</string>
-    <string name="launcher_settings_show_ambient_clock_desc">The time and date at the top right of the screensaver.</string>
-    <string name="launcher_settings_show_ambient_weather">Show Weather in Ambient Mode</string>
-    <string name="launcher_settings_show_ambient_weather_desc">The temperature under the time on the screensaver.</string>
     <string name="notifications_dismiss">Dismiss</string>
     <string name="launcher_settings_weather_units">Weather Units</string>
     <string name="launcher_settings_weather_units_desc">Automatic uses the country the weather is for.</string>
@@ -440,7 +448,7 @@
 <string name="launcher_settings_icon_pack_desc">Icons from an icon pack app, for every app. Hold OK on an app to change just its icon.</string>
 <string name="launcher_settings_now_playing_card_desc">What\'s playing, with play/pause and next, in Home\'s top bar beside Notifications.</string>
 <string name="launcher_settings_playing_dots_desc">A small dot in the side menu on whatever is playing: an app, Music or nuTube.</string>
-<string name="launcher_settings_playing_in_menu_desc">If an app is playing audio in the background, it appears in the side menu and disappears when it isn\'t active.</string>
+<string name="launcher_settings_playing_in_menu_desc">If an app is playing audio in the background, it appears in the sidebar and disappears when it isn\'t active.</string>
 <string name="launcher_settings_troubleshooting_desc">Navigation sounds, and tools for when Home stops opening Nuvio.</string>
 <string name="launcher_settings_home_choice_desc">The app Android calls when Home is pressed.</string>
 <string name="launcher_settings_open_home_settings_desc">Android\'s own page for choosing the Home app.</string>
@@ -462,7 +470,7 @@
 <string name="launcher_home_sports_final">Final</string>
 <string name="launcher_home_sports_team_scores">%1$s SCORE!</string>
 <string name="launcher_settings_playing_dots">Show a Dot on the App Playing Audio</string>
-<string name="launcher_settings_playing_in_menu">Playing App in Side Menu</string>
+<string name="launcher_settings_playing_in_menu">Playing App Shows in Sidebar</string>
 <string name="launcher_safe_mode_title">Nuvio Safe Mode</string>
 <string name="launcher_safe_mode_body">Nuvio closed several times right after opening, so it has stopped here instead. Try again, or clear the Live TV guide (it downloads again) and try again. The crash report shows what went wrong.</string>
 <string name="launcher_safe_mode_try_again">Try Again</string>

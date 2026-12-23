@@ -217,10 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"ホーム、歯車パネル、スクリーンセーバーに表示します。「自動」はテレビの日付と時刻の設定に従います。"</string>
     <string name="launcher_settings_clock_12">"12時間制"</string>
     <string name="launcher_settings_clock_24">"24時間制"</string>
-    <string name="launcher_settings_show_ambient_clock">"アンビエントモードに時計を表示"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"スクリーンセーバー右上の時刻と日付。"</string>
-    <string name="launcher_settings_show_ambient_weather">"アンビエントモードに天気を表示"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"スクリーンセーバーの時刻の下に表示する気温。"</string>
     <string name="launcher_settings_weather_units">"天気の単位"</string>
     <string name="launcher_settings_weather_units_desc">"「自動」は天気の対象の国に合わせます。"</string>
     <string name="launcher_settings_weather_location">"天気の場所"</string>

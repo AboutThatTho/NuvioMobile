@@ -1,5 +1,9 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.screens.home.LocalHomeProfile
+import com.nuvio.tv.ui.screens.home.HomeProfile
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.Column
 import android.content.Context
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
@@ -79,5 +83,33 @@ class TopBarEditorTest {
         compose.onNode(hasText("Show") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         assertEquals(true, LauncherClockVisibility.isShown(context, LauncherClockVisibility.Spot.HOME_CLOCK))
+    }
+
+    @Test fun `the profile can be split from the settings button and joined again`() {
+        val profile = HomeProfile("Christopher", "#1E88E5", null) {}
+        compose.setContent { NuvioTheme { CompositionLocalProvider(LocalHomeProfile provides profile) { TopBarEditor {} } } }
+        compose.waitForIdle()
+        strip("Profile & Settings").assertIsFocused()
+        press("Profile & Settings", Key.DirectionDown)
+        compose.onNode(hasText("Separate Profile") and hasClickAction()).assertIsFocused().performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertEquals(false, LauncherClockVisibility.isShown(context, LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS))
+        val order = HomeTopBarOrder.get(context)
+        assertEquals(order.indexOf(SETTINGS) - 1, order.indexOf(HomeTopBarItem.PROFILE))
+        compose.onNode(hasText("Combine With Profile") and hasClickAction()).assertIsFocused().performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        assertEquals(true, LauncherClockVisibility.isShown(context, LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS))
+    }
+
+    @Test fun `Ambient Mode's one setting slides through both, clock, weather and none`() {
+        compose.setContent { NuvioTheme { Column { LauncherClockWeatherSettings() } } }
+        val row = hasText("Show Info in Ambient Mode") and hasClickAction()
+        listOf("Show Both" to 2, "Show Clock Only" to 1, "Show Weather Only" to 1, "Hide Both" to 0, "Show Both" to 2).forEach { (label, shown) ->
+            compose.onNode(row and hasText(label, substring = true)).assertExists()
+            assertEquals(shown, listOf(LauncherClockVisibility.Spot.AMBIENT_CLOCK, LauncherClockVisibility.Spot.AMBIENT_WEATHER).count { LauncherClockVisibility.isShown(context, it) })
+            compose.onNode(row).performSemanticsAction(SemanticsActions.RequestFocus)
+            compose.onNode(row).performKeyInput { pressKey(Key.DirectionRight) }
+            compose.waitForIdle()
+        }
     }
 }

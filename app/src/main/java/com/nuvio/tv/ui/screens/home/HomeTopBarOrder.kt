@@ -11,7 +11,7 @@ import com.nuvio.tv.R
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 
-/** The profile whose picture is Home's settings button; [onSwitch] goes to the profile picker. */
+/** The profile whose picture is Home's settings button, or a button beside it; [onSwitch] goes to the profile picker. */
 data class HomeProfile(
     val name: String,
     val colorHex: String,
@@ -32,6 +32,7 @@ internal enum class HomeTopBarItem(@StringRes val labelRes: Int, val hiddenBy: L
     TV_INPUTS(R.string.profile_tv_inputs_label, LauncherClockVisibility.Spot.HOME_TV_INPUTS),
     WEATHER(R.string.home_top_bar_weather, LauncherClockVisibility.Spot.HOME_WEATHER),
     NOTIFICATIONS(R.string.top_bar_notifications, LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON),
+    PROFILE(R.string.home_top_bar_profile, LauncherClockVisibility.Spot.HOME_PROFILE),
     SETTINGS(R.string.home_top_bar_profile_settings),
     CLOCK(R.string.home_top_bar_clock, LauncherClockVisibility.Spot.HOME_CLOCK);
 

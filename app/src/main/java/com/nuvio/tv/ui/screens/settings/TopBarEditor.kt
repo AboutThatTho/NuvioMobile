@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.screens.home.HomeProfile
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -102,7 +103,16 @@ internal fun TopBarEditor(onDone: () -> Unit) {
     val hasInputs = remember { loadPassthroughInputs(context).isNotEmpty() }
     val vpnOn = rememberVpnActive()
     val hasVpn = rememberVpnConfigured() || vpnOn
-    val pieces = order.filter { (it != HomeTopBarItem.TV_INPUTS || hasInputs) && (it != HomeTopBarItem.VPN || hasVpn) }
+    val hasProfile = LocalHomeProfile.current != null
+    val together = LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS !in hidden
+    val pieces = order.filter {
+        when (it) {
+            HomeTopBarItem.TV_INPUTS -> hasInputs
+            HomeTopBarItem.VPN -> hasVpn
+            HomeTopBarItem.PROFILE -> hasProfile && !together
+            else -> true
+        }
+    }
 
     var chosen by remember { mutableStateOf(HomeTopBarItem.SETTINGS) }
     var grabbed by remember { mutableStateOf(false) }
@@ -128,7 +138,7 @@ internal fun TopBarEditor(onDone: () -> Unit) {
     }
 
     val isHidden = chosen.hiddenBy in hidden
-    val name = stringResource(chosen.labelRes)
+    val name = stringResource(if (chosen == HomeTopBarItem.SETTINGS && !(hasProfile && together)) R.string.top_bar_settings else chosen.labelRes)
     val spokenName = if (isHidden) stringResource(R.string.top_bar_editor_hidden, name) else name
     val place = stringResource(R.string.a11y_list_position, spokenName, at + 1, pieces.size)
     val moving = stringResource(R.string.iptv_gx_a11y_moving)
@@ -183,7 +193,7 @@ internal fun TopBarEditor(onDone: () -> Unit) {
                         modifier = Modifier.animateItem().mobileTap(onClick = { // Phone: tap a piece, then the place it goes
                             if (grabbed && index != at) { moveTo(index); grabbed = false } else { chosen = piece; grabbed = true }
                         })
-                    ) { Piece(piece, vpnOn) }
+                    ) { Piece(piece, vpnOn, together) }
                 }
             }
             Row(
@@ -193,19 +203,31 @@ internal fun TopBarEditor(onDone: () -> Unit) {
             ) {
                 Column(Modifier.weight(1f)) {
                     Text(spokenName, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
-                    chosen.note()?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary) }
+                    chosen.note(hasProfile, together)?.let { Text(stringResource(it), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary) }
                 }
                 val spot = chosen.hiddenBy
-                val toggle = { if (spot != null) LauncherClockVisibility.setShown(context, spot, isHidden) }
+                // The settings button can't be hidden; with a profile to show, its button splits the two or joins them.
+                val splits = chosen == HomeTopBarItem.SETTINGS && hasProfile
+                val toggle = {
+                    if (splits) {
+                        if (together) HomeTopBarOrder.set(context, (order - HomeTopBarItem.PROFILE).flatMap { if (it == HomeTopBarItem.SETTINGS) listOf(HomeTopBarItem.PROFILE, it) else listOf(it) })
+                        LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS, !together)
+                    } else if (spot != null) LauncherClockVisibility.setShown(context, spot, isHidden)
+                }
                 Button(
                     onClick = toggle,
-                    enabled = spot != null,
+                    enabled = spot != null || splits,
                     modifier = Modifier.mobileTap(onClick = toggle),
                     scale = ButtonDefaults.scale(focusedScale = 1.04f)
                 ) {
                     Text(
                         stringResource(
-                            if (spot == null) R.string.top_bar_editor_always else if (isHidden) R.string.top_bar_editor_show else R.string.top_bar_editor_hide
+                            when {
+                                splits -> if (together) R.string.top_bar_editor_separate else R.string.top_bar_editor_combine
+                                spot == null -> R.string.top_bar_editor_always
+                                isHidden -> R.string.top_bar_editor_show
+                                else -> R.string.top_bar_editor_hide
+                            }
                         )
                     )
                 }
@@ -223,7 +245,9 @@ internal fun List<HomeTopBarItem>.movedTo(item: HomeTopBarItem, target: HomeTopB
     return toMutableList().also { it.remove(item); it.add(to, item) }
 }
 
-private fun HomeTopBarItem.note(): Int? = when (this) {
+private fun HomeTopBarItem.note(hasProfile: Boolean, together: Boolean): Int? = when (this) {
+    HomeTopBarItem.PROFILE -> R.string.top_bar_editor_profile_note
+    HomeTopBarItem.SETTINGS -> if (!hasProfile) null else if (together) R.string.top_bar_editor_together_note else R.string.top_bar_editor_apart_note
     HomeTopBarItem.NOTIFICATIONS -> R.string.top_bar_editor_notifications_note
     HomeTopBarItem.TV_INPUTS -> R.string.top_bar_editor_inputs_note
     HomeTopBarItem.WEATHER -> R.string.top_bar_editor_weather_note
@@ -263,7 +287,7 @@ private fun PieceSlot(chosen: Boolean, focused: Boolean, grabbed: Boolean, hidde
 
 /** A piece of the bar as it looks on Home, with nothing in it to press. */
 @Composable
-private fun Piece(piece: HomeTopBarItem, vpnOn: Boolean) {
+private fun Piece(piece: HomeTopBarItem, vpnOn: Boolean, together: Boolean) {
     when (piece) {
         HomeTopBarItem.NOW_PLAYING -> PieceButton {
             Icon(Icons.Default.MusicNote, contentDescription = null, tint = PieceInk, modifier = Modifier.size(16.dp))
@@ -274,17 +298,19 @@ private fun Piece(piece: HomeTopBarItem, vpnOn: Boolean) {
         HomeTopBarItem.VPN -> HomeVpnBadge(vpnOn)
         HomeTopBarItem.TV_INPUTS -> PieceIcon(Icons.Default.Tv)
         HomeTopBarItem.NOTIFICATIONS -> PieceIcon(Icons.Default.Notifications)
-        HomeTopBarItem.SETTINGS -> LocalHomeProfile.current?.let {
-            Box(Modifier.border(NuvioTheme.spacing.hairline, PieceInk.copy(alpha = 0.12f), CircleShape)) {
-                ProfileAvatarCircle(it.name, it.colorHex, size = PIECE_HEIGHT, avatarImageUrl = it.avatarImageUrl, imageCrossfade = false)
-            }
-        } ?: PieceIcon(Icons.Default.Settings)
+        HomeTopBarItem.PROFILE -> LocalHomeProfile.current?.let { PiecePicture(it) }
+        HomeTopBarItem.SETTINGS -> LocalHomeProfile.current?.takeIf { together }?.let { PiecePicture(it) } ?: PieceIcon(Icons.Default.Settings)
         HomeTopBarItem.CLOCK -> HomeTopBarClock()
         HomeTopBarItem.WEATHER -> {
             val now by HomeWeather.now.collectAsState()
             HomeTopBarWeather(now?.icon ?: Icons.Default.Cloud, now?.let { "${it.degrees}°" } ?: "--°")
         }
     }
+}
+
+@Composable
+private fun PiecePicture(profile: HomeProfile) = Box(Modifier.border(NuvioTheme.spacing.hairline, PieceInk.copy(alpha = 0.12f), CircleShape)) {
+    ProfileAvatarCircle(profile.name, profile.colorHex, size = PIECE_HEIGHT, avatarImageUrl = profile.avatarImageUrl, imageCrossfade = false)
 }
 
 @Composable

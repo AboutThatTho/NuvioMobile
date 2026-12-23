@@ -83,6 +83,7 @@ class HeroLandingLayoutTest(private val style: ContinueWatchingCardStyle) {
     fun `the first row is whole under the hero, and after Down`() {
         val viewModel = mockk<HeroLandingViewModel>(relaxed = true)
         every { viewModel.enabled } returns MutableStateFlow(true)
+        every { viewModel.settled } returns MutableStateFlow(true)
         every { viewModel.slides } returns MutableStateFlow(List(3) { AmbientSlide("$it", "Title $it", heroArt, null, listOf("Comedy"), itemId = "$it", apiType = "series", catalogName = "AI For You", year = "2019") })
         every { viewModel.landing } returns true
         every { viewModel.slideIndex } returns 0

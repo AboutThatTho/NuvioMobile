@@ -222,10 +222,6 @@
     <string name="launcher_settings_clock_format_desc">"Op Home, in het tandwielpaneel en op de screensaver. Automatisch volgt de instelling Datum en tijd van de tv."</string>
     <string name="launcher_settings_clock_12">"12 uur"</string>
     <string name="launcher_settings_clock_24">"24 uur"</string>
-    <string name="launcher_settings_show_ambient_clock">"Klok tonen in de sfeermodus"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"De tijd en datum rechtsboven op de screensaver."</string>
-    <string name="launcher_settings_show_ambient_weather">"Weer tonen in de sfeermodus"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"De temperatuur onder de tijd op de screensaver."</string>
     <string name="launcher_settings_weather_units">"Weereenheden"</string>
     <string name="launcher_settings_weather_units_desc">"Automatisch gebruikt die van het land waarvoor het weer geldt."</string>
     <string name="launcher_settings_weather_location">"Weerlocatie"</string>

@@ -223,10 +223,6 @@
     <string name="launcher_settings_clock_format_desc">"في الرئيسية ولوحة الترس وشاشة التوقف. يتبع الخيار التلقائي إعداد التاريخ والوقت في التلفزيون."</string>
     <string name="launcher_settings_clock_12">"12 ساعة"</string>
     <string name="launcher_settings_clock_24">"24 ساعة"</string>
-    <string name="launcher_settings_show_ambient_clock">"عرض الساعة في الوضع المحيطي"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"الوقت والتاريخ أعلى يمين شاشة التوقف."</string>
-    <string name="launcher_settings_show_ambient_weather">"عرض الطقس في الوضع المحيطي"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"درجة الحرارة تحت الوقت في شاشة التوقف."</string>
     <string name="launcher_settings_weather_units">"وحدات الطقس"</string>
     <string name="launcher_settings_weather_units_desc">"يستخدم الخيار التلقائي بلد موقع الطقس."</string>
     <string name="launcher_settings_weather_location">"موقع الطقس"</string>

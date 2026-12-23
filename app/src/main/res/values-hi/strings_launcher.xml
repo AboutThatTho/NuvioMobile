@@ -213,10 +213,6 @@
     <string name="launcher_settings_clock_format_desc">"होम पर, गियर पैनल में और स्क्रीनसेवर पर। ऑटोमैटिक, टीवी की तारीख और समय की सेटिंग के अनुसार चलता है।"</string>
     <string name="launcher_settings_clock_12">"12 घंटे"</string>
     <string name="launcher_settings_clock_24">"24 घंटे"</string>
-    <string name="launcher_settings_show_ambient_clock">"एम्बिएंट मोड में घड़ी दिखाएँ"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"स्क्रीनसेवर के ऊपर दाईं ओर समय और तारीख।"</string>
-    <string name="launcher_settings_show_ambient_weather">"एम्बिएंट मोड में मौसम दिखाएँ"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"स्क्रीनसेवर पर समय के नीचे तापमान।"</string>
     <string name="launcher_settings_weather_units">"मौसम की इकाइयाँ"</string>
     <string name="launcher_settings_weather_units_desc">"ऑटोमैटिक उस देश की इकाइयाँ इस्तेमाल करता है जहाँ का मौसम है।"</string>
     <string name="launcher_settings_weather_location">"मौसम का स्थान"</string>

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import androidx.compose.material.icons.filled.Info
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -62,17 +63,29 @@ internal fun LauncherClockWeatherSettings() {
     )
     if (ordering) TopBarEditor(onDone = { ordering = false })
     HiddenTilesSettingsRow()
-    listOf(
-        Triple(LauncherClockVisibility.Spot.AMBIENT_CLOCK, R.string.launcher_settings_show_ambient_clock, R.string.launcher_settings_show_ambient_clock_desc),
-        Triple(LauncherClockVisibility.Spot.AMBIENT_WEATHER, R.string.launcher_settings_show_ambient_weather, R.string.launcher_settings_show_ambient_weather_desc)
-    ).forEach { (spot, label, description) ->
-        SettingsToggleRow(
-            title = stringResource(label),
-            subtitle = stringResource(description),
-            checked = spot !in hidden,
-            onToggle = { LauncherClockVisibility.setShown(context, spot, spot in hidden) }
-        )
-    }
+    val clockSpot = LauncherClockVisibility.Spot.AMBIENT_CLOCK
+    val weatherSpot = LauncherClockVisibility.Spot.AMBIENT_WEATHER
+    PageChoice(
+        label = stringResource(R.string.launcher_settings_ambient_info),
+        icon = Icons.Default.Info,
+        description = stringResource(R.string.launcher_settings_ambient_info_desc),
+        options = listOf(true to true, true to false, false to true, false to false), // the clock to the weather
+        selected = (clockSpot !in hidden) to (weatherSpot !in hidden),
+        optionLabel = { (clock, weather) ->
+            stringResource(
+                when {
+                    clock && weather -> R.string.launcher_settings_ambient_info_both
+                    clock -> R.string.launcher_settings_ambient_info_clock
+                    weather -> R.string.launcher_settings_ambient_info_weather
+                    else -> R.string.launcher_settings_ambient_info_none
+                }
+            )
+        },
+        onSelect = { (clock, weather) ->
+            LauncherClockVisibility.setShown(context, clockSpot, clock)
+            LauncherClockVisibility.setShown(context, weatherSpot, weather)
+        }
+    )
     PageChoice(
         label = stringResource(R.string.launcher_settings_clock_format),
         icon = Icons.Default.Schedule,

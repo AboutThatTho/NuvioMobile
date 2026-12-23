@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.scout
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.heightIn
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import androidx.compose.foundation.layout.Arrangement
@@ -36,10 +39,10 @@ internal fun scoutWhoLabel(joined: Int, family: Boolean): ScoutWhoLabel = when {
 }
 
 @Composable
-internal fun ScoutLengthDialog(answers: ScoutAnswers, onChoose: (ScoutTime) -> Unit, onDismiss: () -> Unit) {
+internal fun ScoutLengthDropDown(answers: ScoutAnswers, onChoose: (ScoutTime) -> Unit, onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
-    NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.scout_q_how_long)) {
-        Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+    ScoutDropDown(onDismiss) {
+        Column(Modifier.heightIn(max = ScoutDropDownTallest).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
             ScoutTime.choicesFor(answers.watch).forEach { time ->
                 ScoutOptionRow(
                     label = stringResource(time.labelRes),

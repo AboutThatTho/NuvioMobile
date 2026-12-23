@@ -215,10 +215,6 @@
     <string name="launcher_settings_clock_format_desc">"Pagrindiniame, krumpliaračio skydelyje ir ekrano užsklandoje. „Automatiškai“ naudoja TV datos ir laiko nustatymą."</string>
     <string name="launcher_settings_clock_12">"12 val."</string>
     <string name="launcher_settings_clock_24">"24 val."</string>
-    <string name="launcher_settings_show_ambient_clock">"Rodyti laikrodį aplinkos režimu"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Laikas ir data ekrano užsklandos viršuje dešinėje."</string>
-    <string name="launcher_settings_show_ambient_weather">"Rodyti orus aplinkos režimu"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatūra po laiku ekrano užsklandoje."</string>
     <string name="launcher_settings_weather_units">"Orų vienetai"</string>
     <string name="launcher_settings_weather_units_desc">"„Automatiškai“ naudoja šalies, kurios orai rodomi, vienetus."</string>
     <string name="launcher_settings_weather_location">"Orų vieta"</string>

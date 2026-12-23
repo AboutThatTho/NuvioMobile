@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"A Kezdőlapon, a fogaskerék panelen és a képernyővédőn. Az Automatikus a TV dátum- és időbeállítását követi."</string>
     <string name="launcher_settings_clock_12">"12 órás"</string>
     <string name="launcher_settings_clock_24">"24 órás"</string>
-    <string name="launcher_settings_show_ambient_clock">"Óra Ambient módban"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Az idő és a dátum a képernyővédő jobb felső sarkában."</string>
-    <string name="launcher_settings_show_ambient_weather">"Időjárás Ambient módban"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"A hőmérséklet az idő alatt a képernyővédőn."</string>
     <string name="launcher_settings_weather_units">"Időjárás mértékegysége"</string>
     <string name="launcher_settings_weather_units_desc">"Az Automatikus az időjárás helye szerinti országot követi."</string>
     <string name="launcher_settings_weather_location">"Időjárás helye"</string>

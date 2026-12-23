@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Oglejte si, kaj se je „Odkrij“ naučil, in to prilagodite</string>
     <string name="scout_q_who">Kdo gleda</string>
     <string name="scout_watch_anything">Karkoli</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Serija</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Dokumentarni</string>
@@ -78,7 +77,6 @@
     <string name="scout_region_africa">Afrika</string>
     <string name="scout_region_latin_america">Latinska Amerika</string>
     <string name="scout_region_australia_nz">Avstralija in NZ</string>
-    <string name="scout_q_how_long">Kako dolgo</string>
     <string name="scout_slice_action">Polno akcije</string>
     <string name="scout_slice_scary">Strašljivo</string>
     <string name="scout_slice_romantic">Romantično</string>

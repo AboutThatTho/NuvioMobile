@@ -10,7 +10,6 @@
     <string name="scout_your_taste_sub">Shiko çfarë ka mësuar Discover dhe rregulloje</string>
     <string name="scout_q_who">Kush po shikon</string>
     <string name="scout_watch_anything">Çfarëdo</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Serial</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Dokumentar</string>
@@ -77,7 +76,6 @@
     <string name="scout_region_africa">Afrika</string>
     <string name="scout_region_latin_america">Amerika Latine</string>
     <string name="scout_region_australia_nz">Australia dhe Zelanda e Re</string>
-    <string name="scout_q_how_long">Sa gjatë</string>
     <string name="scout_slice_action">Plot aksion</string>
     <string name="scout_slice_scary">Frikësuese</string>
     <string name="scout_slice_romantic">Romantike</string>

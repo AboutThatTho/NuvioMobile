@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"顯示在首頁、齒輪面板和螢幕保護程式上。「自動」跟隨電視的日期和時間設定。"</string>
     <string name="launcher_settings_clock_12">"12 小時制"</string>
     <string name="launcher_settings_clock_24">"24 小時制"</string>
-    <string name="launcher_settings_show_ambient_clock">"在環境模式下顯示時鐘"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"螢幕保護程式右上角的時間和日期。"</string>
-    <string name="launcher_settings_show_ambient_weather">"在環境模式下顯示天氣"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"螢幕保護程式上時間下方的溫度。"</string>
     <string name="launcher_settings_weather_units">"天氣單位"</string>
     <string name="launcher_settings_weather_units_desc">"「自動」使用天氣所屬國家/地區的單位。"</string>
     <string name="launcher_settings_weather_location">"天氣位置"</string>

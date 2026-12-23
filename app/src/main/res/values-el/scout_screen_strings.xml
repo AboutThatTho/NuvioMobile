@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Δείτε τι έμαθε το «Ανακάλυψη» και προσαρμόστε το</string>
     <string name="scout_q_who">Ποιος βλέπει</string>
     <string name="scout_watch_anything">Οτιδήποτε</string>
-    <string name="scout_watch_movie">Ταινία</string>
     <string name="scout_watch_series">Σειρά</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Ντοκιμαντέρ</string>
@@ -72,7 +71,6 @@
     <string name="scout_region_africa">Αφρική</string>
     <string name="scout_region_latin_america">Λατινική Αμερική</string>
     <string name="scout_region_australia_nz">Αυστραλία και ΝΖ</string>
-    <string name="scout_q_how_long">Πόσο διαρκεί</string>
     <string name="scout_slice_action">Γεμάτο δράση</string>
     <string name="scout_slice_scary">Τρομακτικό</string>
     <string name="scout_slice_romantic">Ρομαντικό</string>

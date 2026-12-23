@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Vezi ce a învățat „Descoperă” și ajustează-l</string>
     <string name="scout_q_who">Cine se uită</string>
     <string name="scout_watch_anything">Orice</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Serial</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Documentar</string>
@@ -75,7 +74,6 @@
     <string name="scout_region_africa">Africa</string>
     <string name="scout_region_latin_america">America Latină</string>
     <string name="scout_region_australia_nz">Australia și NZ</string>
-    <string name="scout_q_how_long">Cât durează</string>
     <string name="scout_slice_action">Plin de acțiune</string>
     <string name="scout_slice_scary">Înfricoșător</string>
     <string name="scout_slice_romantic">Romantic</string>

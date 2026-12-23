@@ -214,10 +214,6 @@
     <string name="launcher_settings_clock_format_desc">"Auf der Startseite, im Zahnradfeld und auf dem Bildschirmschoner. Automatisch folgt der Einstellung Datum und Uhrzeit des Fernsehers."</string>
     <string name="launcher_settings_clock_12">"12 Stunden"</string>
     <string name="launcher_settings_clock_24">"24 Stunden"</string>
-    <string name="launcher_settings_show_ambient_clock">"Uhr im Ambiente-Modus anzeigen"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Uhrzeit und Datum oben rechts auf dem Bildschirmschoner."</string>
-    <string name="launcher_settings_show_ambient_weather">"Wetter im Ambiente-Modus anzeigen"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Die Temperatur unter der Uhrzeit auf dem Bildschirmschoner."</string>
     <string name="launcher_settings_weather_units">"Wettereinheiten"</string>
     <string name="launcher_settings_weather_units_desc">"Automatisch verwendet die Einheiten des Landes, für das das Wetter gilt."</string>
     <string name="launcher_settings_weather_location">"Wetterort"</string>

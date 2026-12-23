@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.material.icons.filled.Cloud
+import androidx.compose.material.icons.Icons
 import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -98,7 +100,7 @@ class HomeTopBarOrderTest {
         HomeTopBarOrder.reload(context)
         LauncherClockVisibility.reload(context)
         assertEquals(listOf(NOW_PLAYING, WEATHER, SETTINGS, CLOCK), HomeTopBarOrder.get(context).filter { item ->
-            item != HomeTopBarItem.VPN && (item.hiddenBy?.let { LauncherClockVisibility.isShown(context, it) } ?: true)
+            item != HomeTopBarItem.VPN && item != HomeTopBarItem.PROFILE && (item.hiddenBy?.let { LauncherClockVisibility.isShown(context, it) } ?: true)
         })
     }
 
@@ -145,6 +147,16 @@ class HomeTopBarOrderTest {
         compose.onNode(settings and hasText("C")).assertExists()
     }
 
+    @Test fun `kept apart, the bar has a gear and the profile's own button, which switches`() {
+        LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS, false)
+        showBar(profile)
+        compose.onNode(settings and hasText("C")).assertDoesNotExist()
+        val picture = hasContentDescription("Christopher") and hasClickAction()
+        assertTrue(bounds(picture).right < bounds(settings).left)
+        compose.onNode(picture).performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(1, switched) }
+    }
+
     @Test fun `with one profile it stays the gear`() {
         showBar(null)
         compose.onNode(settings).assertExists()
@@ -168,5 +180,29 @@ class HomeTopBarOrderTest {
         assertEquals(376f, gear.right.value, 1f)
         compose.onNode(button).performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals(1 to 1, dismissed to switched) }
+    }
+
+    @Test fun `the panel's date sits under the clock and weather, about as wide as they are`() {
+        @Suppress("UNCHECKED_CAST")
+        val reading = HomeWeather::class.java.getDeclaredField("_now").apply { isAccessible = true }.get(HomeWeather) as MutableStateFlow<HomeWeather.Now?>
+        reading.value = HomeWeather.Now(4, Icons.Default.Cloud)
+        try {
+            compose.setContent {
+                NuvioTheme {
+                    CompositionLocalProvider(LocalHomeProfile provides profile) {
+                        Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(FocusRequester(), {}, {}, {}, {}, {}) }
+                    }
+                }
+            }
+            compose.waitForIdle()
+            val date = bounds(hasText(java.text.SimpleDateFormat("EEEE, MMMM d", java.util.Locale.getDefault()).format(java.util.Date())))
+            val time = bounds(clock)
+            val weather = bounds(hasText("4°"))
+            assertTrue(time.right < weather.left)
+            assertTrue(date.top >= time.bottom)
+            println("HEADER time $time weather $weather date $date")
+            assertEquals(weather.right.value, date.right.value, 14f)
+            //SHOT
+        } finally { reading.value = null }
     }
 }

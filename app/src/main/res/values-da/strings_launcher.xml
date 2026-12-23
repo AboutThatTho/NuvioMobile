@@ -215,10 +215,6 @@
     <string name="launcher_settings_clock_format_desc">"På Hjem, i tandhjulspanelet og på pauseskærmen. Automatisk følger tv\'ets indstilling for dato og tid."</string>
     <string name="launcher_settings_clock_12">"12 timer"</string>
     <string name="launcher_settings_clock_24">"24 timer"</string>
-    <string name="launcher_settings_show_ambient_clock">"Vis ur i ambienttilstand"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Klokkeslæt og dato øverst til højre på pauseskærmen."</string>
-    <string name="launcher_settings_show_ambient_weather">"Vis vejr i ambienttilstand"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperaturen under klokkeslættet på pauseskærmen."</string>
     <string name="launcher_settings_weather_units">"Vejrenheder"</string>
     <string name="launcher_settings_weather_units_desc">"Automatisk bruger det land, vejret gælder for."</string>
     <string name="launcher_settings_weather_location">"Vejrsted"</string>

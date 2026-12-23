@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.layout.onSizeChanged
 import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
@@ -187,7 +189,7 @@ internal fun HomeQuickSettingsPanel(
     val hiddenInBar = rememberHiddenClockSpots()
     val showWeather = LauncherClockVisibility.Spot.HOME_WEATHER !in hiddenInBar
     val timeText = remember(now) { formatQuickSettingsTime(context, now) }
-    val dateText = remember(now) { SimpleDateFormat("EEE, MMM d", Locale.getDefault()).format(Date(now)) }
+    val dateText = remember(now) { SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(Locale.getDefault(), "EEEEMMMMd"), Locale.getDefault()).format(Date(now)) }
     val audioOutput = remember(now) { activeAudioOutputName(context) }
     val googleHomePanel = remember { googleHomePanelIntent(context) }
     val tvInputs = remember { loadPassthroughInputs(context) }
@@ -198,16 +200,31 @@ internal fun HomeQuickSettingsPanel(
     Column(modifier.verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                // The weather to the right of the date (the same reading as under Home's clock).
-                // A thin divider and the weather in the clock's white keep it a separate item from the date.
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-                    Text(dateText, style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
+                // The weather to the right of the time, split by a thin divider; the date under both, as wide as they are.
+                var topWidth by remember { mutableIntStateOf(0) }
+                Row(
+                    Modifier.onSizeChanged { topWidth = it.width },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Text(timeText, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
                     if (showWeather && HomeWeather.now.collectAsState().value != null) {
-                        Box(Modifier.width(1.dp).height(16.dp).background(NuvioTheme.colors.TextSecondary.copy(alpha = 0.35f)))
+                        Box(Modifier.width(1.dp).height(20.dp).background(NuvioTheme.colors.TextSecondary.copy(alpha = 0.35f)))
+                        HomeWeatherInline()
                     }
-                    if (showWeather) HomeWeatherInline()
                 }
-                Text(timeText, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
+                val dateStyle = MaterialTheme.typography.bodyMedium
+                val measurer = rememberTextMeasurer()
+                val dateWidth = remember(dateText, dateStyle) { measurer.measure(dateText, dateStyle, maxLines = 1).size.width }
+                val fit = if (topWidth == 0) 1f else (topWidth.toFloat() / dateWidth.coerceAtLeast(1)).coerceIn(DATE_SMALLEST, DATE_LARGEST)
+                Text(
+                    dateText,
+                    style = dateStyle.copy(fontSize = dateStyle.fontSize * fit, letterSpacing = dateStyle.letterSpacing * fit),
+                    color = NuvioTheme.colors.TextSecondary,
+                    maxLines = 1,
+                    softWrap = false,
+                    overflow = TextOverflow.Ellipsis
+                )
             }
             // The profile, left of the gear: its picture and name. OK goes to the profile picker.
             LocalHomeProfile.current?.let { profile ->
@@ -227,7 +244,7 @@ internal fun HomeQuickSettingsPanel(
                     style = MaterialTheme.typography.labelSmall,
                     color = NuvioTheme.colors.TextSecondary,
                     maxLines = 1,
-                    // As wide as the gear to the row (the caption hangs out both sides), so it takes no room from the date.
+                    // As wide as the gear to the row (the caption hangs out both sides), so it takes no room from the clock.
                     modifier = Modifier.width(ALL_SETTINGS_SIZE).wrapContentWidth(unbounded = true).alpha(if (gearFocused) 1f else 0f)
                 )
             }
@@ -461,6 +478,10 @@ private fun ScreensaverTileArt(modifier: Modifier) {
     }
 }
 
+/** How far the date shrinks or grows to be as wide as the clock and weather over it. */
+private const val DATE_SMALLEST = .85f
+private const val DATE_LARGEST = 1.4f
+
 private val ALL_SETTINGS_SIZE = 44.dp
 
 @Composable
@@ -484,7 +505,7 @@ private fun QuickSettingsProfileButton(profile: HomeProfile, modifier: Modifier 
             horizontalArrangement = Arrangement.spacedBy(8.dp)
         ) {
             ProfileAvatarCircle(profile.name, profile.colorHex, size = 32.dp, avatarImageUrl = profile.avatarImageUrl, imageCrossfade = false)
-            // A long name is cut short: the date and weather share this line.
+            // A long name is cut short: the clock and weather share this line.
             Text(
                 profile.name,
                 style = MaterialTheme.typography.titleSmall,

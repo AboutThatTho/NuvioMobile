@@ -215,10 +215,6 @@
     <string name="launcher_settings_clock_format_desc">"På Hem, i kugghjulspanelen och på skärmsläckaren. Automatiskt följer TV:ns inställning för datum och tid."</string>
     <string name="launcher_settings_clock_12">"12-timmars"</string>
     <string name="launcher_settings_clock_24">"24-timmars"</string>
-    <string name="launcher_settings_show_ambient_clock">"Visa klocka i omgivningsläge"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Tid och datum högst upp till höger på skärmsläckaren."</string>
-    <string name="launcher_settings_show_ambient_weather">"Visa väder i omgivningsläge"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperaturen under tiden på skärmsläckaren."</string>
     <string name="launcher_settings_weather_units">"Väderenheter"</string>
     <string name="launcher_settings_weather_units_desc">"Automatiskt använder landet som vädret gäller."</string>
     <string name="launcher_settings_weather_location">"Plats för väder"</string>

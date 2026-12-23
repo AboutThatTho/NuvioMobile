@@ -217,10 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"হোমে, গিয়ার প্যানেলে ও স্ক্রিনসেভারে। স্বয়ংক্রিয় টিভির তারিখ ও সময়ের সেটিং অনুসরণ করে।"</string>
     <string name="launcher_settings_clock_12">"12 ঘণ্টা"</string>
     <string name="launcher_settings_clock_24">"24 ঘণ্টা"</string>
-    <string name="launcher_settings_show_ambient_clock">"অ্যাম্বিয়েন্ট মোডে ঘড়ি দেখান"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"স্ক্রিনসেভারের উপরে ডানদিকে সময় ও তারিখ।"</string>
-    <string name="launcher_settings_show_ambient_weather">"অ্যাম্বিয়েন্ট মোডে আবহাওয়া দেখান"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"স্ক্রিনসেভারে সময়ের নিচে তাপমাত্রা।"</string>
     <string name="launcher_settings_weather_units">"আবহাওয়ার একক"</string>
     <string name="launcher_settings_weather_units_desc">"স্বয়ংক্রিয় যে দেশের আবহাওয়া তার একক ব্যবহার করে।"</string>
     <string name="launcher_settings_weather_location">"আবহাওয়ার অবস্থান"</string>

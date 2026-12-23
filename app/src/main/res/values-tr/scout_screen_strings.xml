@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">“Keşfet”\'in öğrendiklerine bakın ve ayarlayın</string>
     <string name="scout_q_who">Kim izliyor</string>
     <string name="scout_watch_anything">Herhangi bir şey</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Dizi</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Belgesel</string>
@@ -72,7 +71,6 @@
     <string name="scout_region_africa">Afrika</string>
     <string name="scout_region_latin_america">Latin Amerika</string>
     <string name="scout_region_australia_nz">Avustralya ve Yeni Zelanda</string>
-    <string name="scout_q_how_long">Ne kadar</string>
     <string name="scout_slice_action">Aksiyon dolu</string>
     <string name="scout_slice_scary">Korkutucu</string>
     <string name="scout_slice_romantic">Romantik</string>

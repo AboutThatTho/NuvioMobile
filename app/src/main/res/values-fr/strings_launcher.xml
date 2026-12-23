@@ -220,10 +220,6 @@
     <string name="launcher_settings_clock_format_desc">"Sur l\'accueil, dans le panneau de l\'engrenage et sur l\'économiseur d\'écran. Automatique suit le réglage Date et heure de la TV."</string>
     <string name="launcher_settings_clock_12">"12 heures"</string>
     <string name="launcher_settings_clock_24">"24 heures"</string>
-    <string name="launcher_settings_show_ambient_clock">"Afficher l\'horloge en mode ambiant"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"L\'heure et la date en haut à droite de l\'économiseur d\'écran."</string>
-    <string name="launcher_settings_show_ambient_weather">"Afficher la météo en mode ambiant"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"La température sous l\'heure sur l\'économiseur d\'écran."</string>
     <string name="launcher_settings_weather_units">"Unités météo"</string>
     <string name="launcher_settings_weather_units_desc">"Automatique utilise celles du pays dont la météo est affichée."</string>
     <string name="launcher_settings_weather_location">"Lieu de la météo"</string>

@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">אפשר לראות מה ״גילוי״ למד ולכוונן אותו</string>
     <string name="scout_q_who">מי צופה</string>
     <string name="scout_watch_anything">כל דבר</string>
-    <string name="scout_watch_movie">סרט</string>
     <string name="scout_watch_series">סדרה</string>
     <string name="scout_watch_anime">אנימה</string>
     <string name="scout_watch_documentary">תיעודי</string>
@@ -78,7 +77,6 @@
     <string name="scout_region_africa">אפריקה</string>
     <string name="scout_region_latin_america">אמריקה הלטינית</string>
     <string name="scout_region_australia_nz">אוסטרליה וניו זילנד</string>
-    <string name="scout_q_how_long">כמה זמן</string>
     <string name="scout_slice_action">מלא אקשן</string>
     <string name="scout_slice_scary">מפחיד</string>
     <string name="scout_slice_romantic">רומנטי</string>

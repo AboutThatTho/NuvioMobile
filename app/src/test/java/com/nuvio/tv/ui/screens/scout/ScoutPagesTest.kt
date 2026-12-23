@@ -1,5 +1,14 @@
 package com.nuvio.tv.ui.screens.scout
 
+import org.junit.Assert.assertFalse
+import com.nuvio.tv.domain.model.ScoutTitle
+import com.nuvio.tv.domain.model.ScoutRatingEntry
+import com.nuvio.tv.domain.model.ScoutRating
+import com.nuvio.tv.core.scout.ScoutTime
+import com.nuvio.tv.core.scout.ScoutTasteSummary
+import com.nuvio.tv.core.scout.ScoutTastePerson
+import com.nuvio.tv.core.scout.ScoutTasteBar
+import androidx.compose.ui.text.TextLayoutResult
 import android.graphics.Bitmap
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.input.key.Key
@@ -11,7 +20,9 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.isFocusable
+import androidx.compose.ui.test.isRoot
+import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
@@ -64,7 +75,7 @@ import java.time.LocalDate
 @OptIn(ExperimentalTestApi::class, DelicateCoilApi::class)
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 class ScoutPagesTest {
     @get:Rule val compose = createComposeRule()
 
@@ -128,33 +139,60 @@ class ScoutPagesTest {
     }
     private val addModel = mockk<ScoutAddToMixViewModel>(relaxed = true).also { every { it.mixes } returns MutableStateFlow(listOf(ScoutMix("m", "Sunday"))) }
 
+    private val tasteState = ScoutTasteState(
+        profile = ScoutProfile(ratings = List(12) { ScoutTitle("tmdb:$it", "series", "Title $it", poster) }.associate { it.id to ScoutRatingEntry(it, ScoutRating.LOVE, 1L) }),
+        summary = ScoutTasteSummary(
+            genres = listOf(ScoutTasteBar("35", .8f), ScoutTasteBar("16", .5f), ScoutTasteBar("18", .4f)),
+            decades = listOf(ScoutTasteBar("1980", .1f), ScoutTasteBar("1990", .3f), ScoutTasteBar("2000", .5f), ScoutTasteBar("2010", .9f), ScoutTasteBar("2020", .7f)),
+            countries = listOf(ScoutTasteBar("US", .9f), ScoutTasteBar("GB", .3f), ScoutTasteBar("CA", .1f)),
+            directors = List(8) { ScoutTastePerson(it, "Director $it") },
+            actors = List(8) { ScoutTastePerson(50 + it, "Actor $it") },
+            latelyGenre = 35, latelyCountry = "GB"
+        ),
+        done = 9, total = 9, titlesUsed = 90, watchedCount = 240,
+        shaping = List(12) { ScoutShapingTitle("tt$it", "series", "Shaping $it", poster, ScoutRating.LOVE) },
+        nudge = pick(300)
+    )
+    private val tasteRow = MutableStateFlow<TasteRowChoice?>(null)
+    private val tasteModel = mockk<ScoutTasteViewModel>(relaxed = true).also { model ->
+        every { model.state } returns MutableStateFlow(tasteState)
+        every { model.rowShown } returns tasteRow
+        every { model.showRow(any()) } answers { tasteRow.value = TasteRowChoice(0, firstArg()) }
+    }
+
     /** hiltViewModel() finds these already made. */
     private val owner = object : ViewModelStoreOwner { override val viewModelStore = ViewModelStore() }.also { owner ->
         val factory = object : ViewModelProvider.Factory {
             @Suppress("UNCHECKED_CAST")
             override fun <T : ViewModel> create(modelClass: Class<T>, extras: CreationExtras): T =
-                listOf(countryModel, readyModel, addModel).first { modelClass.isInstance(it) } as T
+                listOf(countryModel, readyModel, addModel, tasteModel).first { modelClass.isInstance(it) } as T
         }
         val made = ViewModelProvider(owner, factory)
         made[ScoutCountryViewModel::class.java]
         made[ScoutReadyMixesViewModel::class.java]
         made[ScoutAddToMixViewModel::class.java]
+        made[ScoutTasteViewModel::class.java]
     }
 
+    private val ratings = mockk<ScoutRatingViewModel>(relaxed = true)
+
     private fun settle(times: Int = 6) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(30); compose.waitForIdle() }
-    private fun press(keys: List<Key>) = keys.forEach { key -> compose.onRoot().performKeyInput { pressKey(key) }; settle(3) }
+    private fun press(keys: List<Key>) = keys.forEach { key -> compose.onAllNodes(isRoot()).onLast().performKeyInput { pressKey(key) }; settle(3) }
     private fun press(key: Key) = press(listOf(key))
     private fun named(name: String) = compose.onNodeWithContentDescription(name)
+
+    /** The window's own Back: a key sent to the page alone doesn't reach it. */
+    private lateinit var back: androidx.activity.OnBackPressedDispatcher
 
     private fun show(onMixes: Boolean = false) {
         val posters = mockk<PosterOptionsViewModel>(relaxed = true)
         every { posters.controller.state } returns MutableStateFlow(PosterOptionsState())
         coEvery { posters.controller.isInLibrary(any()) } returns false
-        val ratings = mockk<ScoutRatingViewModel>(relaxed = true)
         every { ratings.profile } returns MutableStateFlow(ScoutProfile())
         SingletonImageLoader.setUnsafe(ImageLoader.Builder(ApplicationProvider.getApplicationContext<android.content.Context>()).allowHardware(false).coroutineContext(Dispatchers.Main.immediate).build()) // Robolectric cannot decode two pictures at once
         compose.setContent {
             NuvioTheme {
+                back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
                 CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
                     ScoutScreen(
                         onOpenTitle = { id, _ -> opened = id },
@@ -207,7 +245,10 @@ class ScoutPagesTest {
         press(listOf(Key.DirectionLeft, Key.DirectionUp))
         named("Add to Channel").performSemanticsAction(SemanticsActions.OnClick)
         settle()
-        assertTrue(compose.onAllNodesWithText("Add Title 0 to a Channel").fetchSemanticsNodes().isNotEmpty())
+        press(Key.DirectionDown)
+        compose.onNodeWithText("New Custom Channel").assertExists()
+        press(Key.Back)
+        named("Add to Channel").assertExists()
     }
 
     @Test
@@ -239,8 +280,12 @@ class ScoutPagesTest {
     @Test
     fun `the country can be changed, also when it has nothing to show`() {
         show()
-        named("United States").performSemanticsAction(SemanticsActions.OnClick)
+        press(Key.DirectionUp)
+        compose.onNodeWithText("Regional").performSemanticsAction(SemanticsActions.RequestFocus)
+        press(Key.DirectionCenter)
         settle(10)
+        compose.onNodeWithText("Regional").assertIsFocused()
+        press(listOf(Key.DirectionDown, Key.DirectionDown, Key.DirectionDown))
         compose.onNodeWithContentDescription("Title 100").assertIsFocused()
         press(listOf(Key.DirectionUp, Key.DirectionUp, Key.DirectionRight, Key.DirectionRight))
         compose.onNodeWithText("Change Country").assertIsFocused()
@@ -250,5 +295,78 @@ class ScoutPagesTest {
         verify { countryModel.choose("CA") }
         compose.onNodeWithText("Nothing to show for Canada right now").assertExists()
         compose.onNodeWithText("Change Country").assertIsFocused()
+    }
+
+    @Test
+    fun `Channels keeps the focus on its word and stands next to Series`() {
+        show()
+        press(Key.DirectionUp)
+        compose.onNodeWithText("Series").performSemanticsAction(SemanticsActions.RequestFocus)
+        press(listOf(Key.DirectionRight, Key.DirectionCenter))
+        settle(10)
+        compose.onNodeWithText("Channels").assertIsFocused()
+        compose.onNodeWithText("Classic TV").assertExists()
+        press(Key.DirectionDown)
+        compose.onNodeWithText("Classic TV").assertIsFocused()
+    }
+
+    @Test
+    fun `Rate opens out in place, and closes on a choice, on Back and on leaving it`() {
+        show()
+        press(listOf(Key.DirectionDown, Key.DirectionRight, Key.DirectionRight, Key.DirectionCenter))
+        compose.onNodeWithText("I like this").assertIsFocused()
+        press(listOf(Key.DirectionRight, Key.DirectionCenter))
+        verify { ratings.setRating(match { it.id == "tmdb:0" }, ScoutRating.LOVE) }
+        named("Rate").assertIsFocused()
+        compose.onNodeWithText("I like this").assertDoesNotExist()
+        press(Key.DirectionCenter)
+        compose.onNodeWithText("I like this").assertExists()
+        compose.runOnIdle { back.onBackPressed() }
+        settle()
+        named("Rate").assertIsFocused()
+        press(listOf(Key.DirectionCenter, Key.DirectionRight, Key.DirectionRight))
+        named("Add to Channel").assertIsFocused()
+        compose.onNodeWithText("I like this").assertDoesNotExist()
+    }
+
+    @Test
+    fun `the length opens below its button and Back returns to it`() {
+        show()
+        press(Key.DirectionUp)
+        named("Any length").performSemanticsAction(SemanticsActions.RequestFocus)
+        press(Key.DirectionCenter)
+        compose.onNodeWithText("Any length").assertIsFocused()
+        press(Key.DirectionDown)
+        compose.onNodeWithText("Short").assertIsFocused()
+        press(Key.DirectionCenter)
+        verify { picksModel.pressTime(ScoutTime.SHORT) }
+        named("Any length").assertIsFocused()
+    }
+
+    @Test
+    fun `Your Taste shows every name whole and its charts clear of the row below`() {
+        state.update { it.copy(tab = ScoutTab.Taste) }
+        show()
+        listOf("United States", "United Kingdom", "Animation", "Start fresh").forEach { name ->
+            val layouts = mutableListOf<TextLayoutResult>()
+            compose.onAllNodesWithText(name, useUnmergedTree = true)[0].performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
+            assertFalse(name, layouts.single().isLineEllipsized(0))
+        }
+        val decade = compose.onNodeWithText("2010s").getUnclippedBoundsInRoot()
+        assertTrue(decade.bottom < compose.onNodeWithText("Shaping your picks").getUnclippedBoundsInRoot().top)
+        assertTrue(compose.onNodeWithText("Start fresh").getUnclippedBoundsInRoot().right <= 960.dp)
+    }
+
+    @Test
+    fun `the channels row only ever shows whole tiles`() {
+        ready.value = readyTab(ScoutReadyTab.DECADES)
+        show(onMixes = true)
+        fun check() = compose.onAllNodes(isFocusable()).fetchSemanticsNodes().map { it.boundsInRoot to it.size }
+            .filter { (seen, size) -> seen.top > 400f * 2 && size.width > 300 && seen.width > 0 }
+            .also { assertEquals("$it", 4, it.size) }
+            .forEach { (seen, size) -> assertEquals(size.width.toFloat(), seen.width, 1f) }
+        check()
+        repeat(6) { press(Key.DirectionRight); settle(); check() }
+        repeat(6) { press(Key.DirectionLeft); settle(); check() }
     }
 }

@@ -216,10 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"Te Faqja kryesore, te paneli i ingranazhit dhe te mbrojtësi i ekranit. Automatike ndjek cilësimin e datës dhe orës së televizorit."</string>
     <string name="launcher_settings_clock_12">"12 orë"</string>
     <string name="launcher_settings_clock_24">"24 orë"</string>
-    <string name="launcher_settings_show_ambient_clock">"Shfaq orën në mënyrën ambient"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Ora dhe data lart djathtas te mbrojtësi i ekranit."</string>
-    <string name="launcher_settings_show_ambient_weather">"Shfaq motin në mënyrën ambient"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatura nën orën te mbrojtësi i ekranit."</string>
     <string name="launcher_settings_weather_units">"Njësitë e motit"</string>
     <string name="launcher_settings_weather_units_desc">"Automatike përdor vendin për të cilin është moti."</string>
     <string name="launcher_settings_weather_location">"Vendndodhja e motit"</string>
