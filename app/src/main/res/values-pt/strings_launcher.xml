@@ -96,7 +96,6 @@
     <string name="wizard_status_notifications">"Notificações"</string>
     <string name="profile_tv_inputs_label">"Entradas da TV"</string>
     <string name="profile_tv_inputs_unavailable">"Entradas da TV indisponíveis neste dispositivo"</string>
-    <string name="self_setup_no_camera">"Não consegue escanear? Digite isto em um navegador de qualquer celular ou computador no mesmo Wi-Fi:"</string>
     <string name="self_setup_waiting">"Aguardando seu celular"</string>
     <string name="self_setup_step_connect">"Conectando à TV…"</string>
     <string name="self_setup_step_tunnel">"Na TV, pressione Baixo e depois OK para permitir a solicitação de conexão."</string>
@@ -136,7 +135,6 @@
     <string name="preflight_ready_title">"Pronto para decolar"</string>
     <string name="preflight_ready_body">"Escaneie o código com o celular e ele faz o resto."</string>
     <string name="preflight_ready_body_fire">"Escaneie o código com o celular. Quando a TV mostrar uma solicitação de conexão e depois Permitir depuração, pressione Baixo e OK em cada uma."</string>
-    <string name="setup_phone_first_tv_instead">"Configurar nesta TV"</string>
     <string name="setup_flow_welcome_heading">"Vamos configurar"</string>
     <string name="setup_home_body">"O Android vai pedir que você escolha um app de Início. Escolha Nuvio TV Launcher e depois Definir como padrão."</string>
     <string name="setup_home_title">"Faça do Nuvio seu app de Início"</string>
@@ -414,7 +412,6 @@
     <string name="preflight_is_off">%1$s ainda não está ativado</string>
     <string name="preflight_item_pairing">Pareamento do celular</string>
     <string name="preflight_pairing_body">Vá em %1$s → Opções do desenvolvedor → Depuração por Wi-Fi e escolha Parear dispositivo com código de pareamento. Deixe o código na tela e digite-o no celular.</string>
-    <string name="self_setup_help_phone">A página não abre no celular? Conecte-o ao mesmo Wi-Fi desta TV, não a uma rede de convidados, e desligue os dados móveis e a VPN.</string>
     <string name="setup_sync_title">Sincronização da configuração</string>
     <string name="setup_sync_body">Sua conta Nuvio traz a configuração do launcher, da TV ao vivo, do Música e do nuTube para esta TV e mantém iguais todas as TVs em que você entrar.</string>
     <string name="setup_sync_working">Trazendo sua configuração para esta TV…</string>

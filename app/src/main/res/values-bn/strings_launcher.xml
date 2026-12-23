@@ -105,7 +105,6 @@
     <string name="wizard_status_notifications">"নোটিফিকেশন"</string>
     <string name="profile_tv_inputs_label">"টিভি ইনপুট"</string>
     <string name="profile_tv_inputs_unavailable">"এই ডিভাইসে টিভি ইনপুট নেই"</string>
-    <string name="self_setup_no_camera">"স্ক্যান করতে পারছেন না? একই Wi-Fi-এর যেকোনো ফোন বা কম্পিউটারের ব্রাউজারে এটি লিখুন:"</string>
     <string name="self_setup_waiting">"আপনার ফোনের অপেক্ষা"</string>
     <string name="self_setup_step_connect">"টিভিতে সংযোগ হচ্ছে…"</string>
     <string name="self_setup_step_tunnel">"টিভিতে সংযোগের অনুরোধ মঞ্জুর করতে নিচে, তারপর OK চাপুন।"</string>
@@ -145,7 +144,6 @@
     <string name="preflight_ready_title">"চালু করতে প্রস্তুত"</string>
     <string name="preflight_ready_body">"ফোন দিয়ে কোড স্ক্যান করুন, বাকিটা ফোনই করবে।"</string>
     <string name="preflight_ready_body_fire">"ফোন দিয়ে কোড স্ক্যান করুন। টিভিতে সংযোগের অনুরোধ ও পরে ডিবাগিংয়ের অনুমতি এলে প্রতিবার নিচে, তারপর OK চাপুন।"</string>
-    <string name="setup_phone_first_tv_instead">"এই টিভিতেই সেট আপ করুন"</string>
     <string name="setup_flow_welcome_heading">"চলুন সেট আপ করি"</string>
     <string name="setup_home_body">"Android আপনাকে হোম অ্যাপ বাছতে বলবে। Nuvio TV Launcher বাছুন, তারপর ডিফল্ট হিসেবে সেট করুন।"</string>
     <string name="setup_home_title">"Nuvio-কে আপনার হোম অ্যাপ বানান"</string>
@@ -411,7 +409,6 @@
     <string name="preflight_is_off">%1$s এখনো চালু নয়</string>
     <string name="preflight_item_pairing">ফোন পেয়ারিং</string>
     <string name="preflight_pairing_body">%1$s → ডেভেলপার বিকল্প → ওয়্যারলেস ডিবাগিং-এ যান এবং \'পেয়ারিং কোড দিয়ে ডিভাইস পেয়ার করুন\' বেছে নিন। কোডটি স্ক্রিনে রেখে ফোনে টাইপ করুন।</string>
-    <string name="self_setup_help_phone">ফোনে পাতা খুলছে না? ফোনকে এই টিভির একই Wi-Fi-তে যুক্ত করুন, গেস্ট নেটওয়ার্কে নয়, এবং মোবাইল ডেটা ও VPN বন্ধ করুন।</string>
     <string name="setup_sync_title">সেটআপ সিঙ্ক</string>
     <string name="setup_sync_body">আপনার Nuvio অ্যাকাউন্ট লঞ্চার, লাইভ টিভি, মিউজিক ও nuTube সেটআপ এই টিভিতে আনে এবং আপনার সাইন-ইন করা সব টিভি একই রাখে।</string>
     <string name="setup_sync_working">আপনার সেটআপ এই টিভিতে আনা হচ্ছে…</string>

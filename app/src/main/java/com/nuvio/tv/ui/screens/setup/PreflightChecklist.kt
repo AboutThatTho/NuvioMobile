@@ -154,7 +154,7 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
 
     val finished by animateFloatAsState(if (at == READY) 1f else 0f, tween(READY_FADE_MS), label = "preflightReady") // theme-check: ok: animation label
     CompositionLocalProvider(LocalDarkPanels provides true) {
-        NuvioDialog(onDismiss = onClose, title = stringResource(R.string.setup_check_tv), width = 560.dp) {
+        NuvioDialog(onDismiss = onClose, title = stringResource(R.string.setup_check_tv), width = 560.dp, containerBrush = PROMO_PANEL, containerBorderColor = PROMO_EDGE) {
             // The checklist keeps its place while "ready" fades in over it, so the window never changes size.
             Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
                 Column(
@@ -266,7 +266,7 @@ internal fun AllSetCheck(size: Dp) {
     }
 }
 
-private val ALL_SET_COLORS = listOf(Color(0xFF7A3FF0), Color(0xFF3FD1E8)) // theme-check: ok: the phone page's own colours
+internal val ALL_SET_COLORS = listOf(Color(0xFF7A3FF0), Color(0xFF3FD1E8)) // theme-check: ok: the phone page's own colours
 
 /** The page with the "press OK 7 times" item. Fire TV: My Fire TV (About is one row in). */
 private fun openAbout(context: Context, family: TvFamily) {

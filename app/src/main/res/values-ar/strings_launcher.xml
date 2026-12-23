@@ -111,7 +111,6 @@
     <string name="wizard_status_notifications">"الإشعارات"</string>
     <string name="profile_tv_inputs_label">"مداخل التلفزيون"</string>
     <string name="profile_tv_inputs_unavailable">"مداخل التلفزيون غير متاحة على هذا الجهاز"</string>
-    <string name="self_setup_no_camera">"لا يمكنك المسح؟ اكتب هذا في متصفح أي هاتف أو كمبيوتر على شبكة Wi-Fi نفسها:"</string>
     <string name="self_setup_waiting">"في انتظار هاتفك"</string>
     <string name="self_setup_step_connect">"جارٍ الاتصال بالتلفزيون…"</string>
     <string name="self_setup_step_tunnel">"على التلفزيون، اضغط أسفل ثم OK للسماح بطلب الاتصال."</string>
@@ -151,7 +150,6 @@
     <string name="preflight_ready_title">"جاهز للانطلاق"</string>
     <string name="preflight_ready_body">"امسح الرمز بهاتفك وسيتولى الباقي."</string>
     <string name="preflight_ready_body_fire">"امسح الرمز بهاتفك. عندما يعرض التلفزيون طلب اتصال ثم السماح بتصحيح الأخطاء، اضغط أسفل ثم OK في كل منهما."</string>
-    <string name="setup_phone_first_tv_instead">"الإعداد على هذا التلفزيون بدلًا من ذلك"</string>
     <string name="setup_flow_welcome_heading">"لنبدأ الإعداد"</string>
     <string name="setup_home_body">"سيطلب منك Android اختيار تطبيق الشاشة الرئيسية. اختر Nuvio TV Launcher ثم التعيين كافتراضي."</string>
     <string name="setup_home_title">"اجعل Nuvio تطبيق الشاشة الرئيسية"</string>
@@ -423,7 +421,6 @@
     <string name="preflight_is_off">%1$s غير مفعّل بعد</string>
     <string name="preflight_item_pairing">إقران الهاتف</string>
     <string name="preflight_pairing_body">انتقل إلى %1$s ← خيارات المطوّرين ← تصحيح الأخطاء اللاسلكي واختر «إقران الجهاز باستخدام رمز الإقران». اترك الرمز على الشاشة واكتبه في هاتفك.</string>
-    <string name="self_setup_help_phone">لا تفتح الصفحة على هاتفك؟ صِله بشبكة Wi-Fi نفسها التي يستخدمها هذا التلفزيون، لا شبكة ضيوف، وأوقف بيانات الجوال وأي VPN.</string>
     <string name="setup_sync_title">مزامنة الإعداد</string>
     <string name="setup_sync_body">يجلب حساب Nuvio إعداد المشغّل والبث المباشر والموسيقى وnuTube إلى هذا التلفزيون، ويبقي كل تلفزيون تسجل الدخول فيه متطابقًا.</string>
     <string name="setup_sync_working">جارٍ جلب إعدادك إلى هذا التلفزيون…</string>

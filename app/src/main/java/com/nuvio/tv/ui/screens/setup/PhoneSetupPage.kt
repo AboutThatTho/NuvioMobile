@@ -71,7 +71,7 @@ internal fun PhoneSetupPage(
             Spacer(Modifier.height(28.dp))
             Column(Modifier.semantics(mergeDescendants = true) { heading() }) {
                 Text(stringResource(R.string.setup_slogan_first), style = MaterialTheme.typography.displayLarge, color = NuvioTheme.colors.TextPrimary)
-                Text(stringResource(R.string.setup_slogan_second), style = MaterialTheme.typography.displayLarge.copy(brush = Brush.horizontalGradient(SLOGAN_COLORS)))
+                Text(stringResource(R.string.setup_slogan_second), style = MaterialTheme.typography.displayLarge.copy(brush = Brush.horizontalGradient(PROMO_TEXT)))
             }
             Spacer(Modifier.weight(1f))
             Row(horizontalArrangement = Arrangement.spacedBy(24.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -119,4 +119,4 @@ internal fun PhoneSetupPage(
 private val CARD_SHAPE = RoundedCornerShape(24.dp)
 private val CARD_FILL = Color(0x0FFFFFFF) // theme-check: ok: the promo art's cards
 private val CARD_BORDER = Color(0x1FFFFFFF) // theme-check: ok: the promo art's cards
-private val SLOGAN_COLORS = listOf(Color(0xFFB39DFF), Color(0xFF7FB0FF), Color(0xFF5CD0EE)) // theme-check: ok: the promo art's slogan
+internal val PROMO_TEXT = listOf(Color(0xFFB39DFF), Color(0xFF7FB0FF), Color(0xFF5CD0EE)) // theme-check: ok: the promo art's slogan

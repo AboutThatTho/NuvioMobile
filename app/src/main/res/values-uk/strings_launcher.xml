@@ -106,7 +106,6 @@
     <string name="wizard_status_notifications">"Сповіщення"</string>
     <string name="profile_tv_inputs_label">"Входи телевізора"</string>
     <string name="profile_tv_inputs_unavailable">"Входи телевізора недоступні на цьому пристрої"</string>
-    <string name="self_setup_no_camera">"Не вдається відсканувати? Введіть це в браузері телефона чи комп\'ютера в тій самій мережі Wi-Fi:"</string>
     <string name="self_setup_waiting">"Очікування вашого телефона"</string>
     <string name="self_setup_step_connect">"Підключення до телевізора…"</string>
     <string name="self_setup_step_tunnel">"На телевізорі натисніть Вниз, а потім OK, щоб дозволити запит на підключення."</string>
@@ -146,7 +145,6 @@
     <string name="preflight_ready_title">"Готово до старту"</string>
     <string name="preflight_ready_body">"Відскануйте код телефоном, і він зробить решту."</string>
     <string name="preflight_ready_body_fire">"Відскануйте код телефоном. Коли телевізор покаже запит на підключення, а потім дозвіл на налагодження, щоразу натискайте Вниз, а потім OK."</string>
-    <string name="setup_phone_first_tv_instead">"Налаштувати на цьому телевізорі"</string>
     <string name="setup_flow_welcome_heading">"Налаштуймо"</string>
     <string name="setup_home_body">"Android запропонує вибрати головний застосунок. Виберіть Nuvio TV Launcher, а потім «Зробити стандартним»."</string>
     <string name="setup_home_title">"Зробіть Nuvio головним застосунком"</string>
@@ -417,7 +415,6 @@
     <string name="preflight_is_off">%1$s: ще не увімкнено</string>
     <string name="preflight_item_pairing">Сполучення з телефоном</string>
     <string name="preflight_pairing_body">Відкрийте %1$s → Параметри розробника → Бездротове налагодження та виберіть «Підключити пристрій за кодом сполучення». Залиште код на екрані та введіть його на телефоні.</string>
-    <string name="self_setup_help_phone">Сторінка не відкривається на телефоні? Підключіть його до тієї ж мережі Wi-Fi, що й телевізор (не гостьової), і вимкніть мобільні дані та VPN.</string>
     <string name="setup_sync_title">Синхронізація налаштувань</string>
     <string name="setup_sync_body">Ваш обліковий запис Nuvio переносить на цей телевізор налаштування лаунчера, прямого ТБ, Музики та nuTube і підтримує однаковими всі телевізори з вашим входом.</string>
     <string name="setup_sync_working">Переносимо ваші налаштування на цей телевізор…</string>

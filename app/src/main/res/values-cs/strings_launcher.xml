@@ -107,7 +107,6 @@
     <string name="wizard_status_notifications">"Oznámení"</string>
     <string name="profile_tv_inputs_label">"Vstupy TV"</string>
     <string name="profile_tv_inputs_unavailable">"Vstupy TV nejsou v tomto zařízení dostupné"</string>
-    <string name="self_setup_no_camera">"Nejde skenovat? Napište toto do prohlížeče v telefonu nebo počítači na stejné Wi-Fi:"</string>
     <string name="self_setup_waiting">"Čekání na telefon"</string>
     <string name="self_setup_step_connect">"Připojování k TV…"</string>
     <string name="self_setup_step_tunnel">"Na TV stiskněte Dolů a pak OK, abyste povolili žádost o připojení."</string>
@@ -147,7 +146,6 @@
     <string name="preflight_ready_title">"Připraveno ke startu"</string>
     <string name="preflight_ready_body">"Naskenujte kód telefonem a ten udělá zbytek."</string>
     <string name="preflight_ready_body_fire">"Naskenujte kód telefonem. Když TV zobrazí žádost o připojení a pak Povolit ladění, stiskněte pokaždé Dolů a pak OK."</string>
-    <string name="setup_phone_first_tv_instead">"Nastavit raději na této TV"</string>
     <string name="setup_flow_welcome_heading">"Pojďme to nastavit"</string>
     <string name="setup_home_body">"Android vás požádá o výběr domovské aplikace. Vyberte Nuvio TV Launcher a pak Nastavit jako výchozí."</string>
     <string name="setup_home_title">"Nastavte Nuvio jako domovskou aplikaci"</string>
@@ -417,7 +415,6 @@
     <string name="preflight_is_off">%1$s ještě není zapnuto</string>
     <string name="preflight_item_pairing">Párování telefonu</string>
     <string name="preflight_pairing_body">Přejděte do %1$s → Možnosti pro vývojáře → Bezdrátové ladění a zvolte Spárovat zařízení pomocí párovacího kódu. Nechte kód na obrazovce a zadejte ho do telefonu.</string>
-    <string name="self_setup_help_phone">Stránka se na telefonu neotevře? Připojte ho ke stejné Wi-Fi jako tuto TV (ne k síti pro hosty) a vypněte mobilní data i VPN.</string>
     <string name="setup_sync_title">Synchronizace nastavení</string>
     <string name="setup_sync_body">Váš účet Nuvio přenese nastavení launcheru, živé TV, Hudby a nuTube na tuto TV a udržuje všechny přihlášené TV stejné.</string>
     <string name="setup_sync_working">Přenášíme vaše nastavení na tuto TV…</string>

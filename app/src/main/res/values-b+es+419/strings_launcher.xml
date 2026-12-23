@@ -100,7 +100,6 @@
     <string name="wizard_status_notifications">"Notificaciones"</string>
     <string name="profile_tv_inputs_label">"Entradas de TV"</string>
     <string name="profile_tv_inputs_unavailable">"Este dispositivo no tiene entradas de TV disponibles"</string>
-    <string name="self_setup_no_camera">"¿No puedes escanear? Escribe esto en el navegador de un teléfono o computadora en la misma Wi-Fi:"</string>
     <string name="self_setup_waiting">"Esperando a tu teléfono"</string>
     <string name="self_setup_step_connect">"Conectando con la TV…"</string>
     <string name="self_setup_step_tunnel">"En la TV, presiona Abajo y luego OK para permitir la solicitud de conexión."</string>
@@ -140,7 +139,6 @@
     <string name="preflight_ready_title">"Listo para comenzar"</string>
     <string name="preflight_ready_body">"Escanea el código con el teléfono y él hace el resto."</string>
     <string name="preflight_ready_body_fire">"Escanea el código con el teléfono. Cuando la TV muestre una solicitud de conexión y luego Permitir depuración, presiona Abajo y luego OK en cada una."</string>
-    <string name="setup_phone_first_tv_instead">"Configurar en esta TV"</string>
     <string name="setup_flow_welcome_heading">"Vamos a configurarlo"</string>
     <string name="setup_home_body">"Android te pedirá que elijas una app de inicio. Elige Nuvio TV Launcher y luego Establecer como predeterminada."</string>
     <string name="setup_home_title">"Haz de Nuvio tu app de inicio"</string>

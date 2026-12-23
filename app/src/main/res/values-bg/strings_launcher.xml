@@ -104,7 +104,6 @@
     <string name="wizard_status_notifications">"Известия"</string>
     <string name="profile_tv_inputs_label">"ТВ входове"</string>
     <string name="profile_tv_inputs_unavailable">"ТВ входовете не са достъпни на това устройство"</string>
-    <string name="self_setup_no_camera">"Не можете да сканирате? Въведете това в браузър на телефон или компютър в същата Wi-Fi мрежа:"</string>
     <string name="self_setup_waiting">"Изчаква се телефонът ви"</string>
     <string name="self_setup_step_connect">"Свързване с телевизора…"</string>
     <string name="self_setup_step_tunnel">"На телевизора натиснете Надолу, после OK, за да разрешите заявката за свързване."</string>
@@ -144,7 +143,6 @@
     <string name="preflight_ready_title">"Готово за старт"</string>
     <string name="preflight_ready_body">"Сканирайте кода с телефона си и той ще свърши останалото."</string>
     <string name="preflight_ready_body_fire">"Сканирайте кода с телефона си. Когато телевизорът покаже заявка за свързване, а после разрешение за отстраняване на грешки, всеки път натиснете Надолу, после OK."</string>
-    <string name="setup_phone_first_tv_instead">"Настройване на този телевизор"</string>
     <string name="setup_flow_welcome_heading">"Да го настроим"</string>
     <string name="setup_home_body">"Android ще ви помоли да изберете приложение за начален екран. Изберете Nuvio TV Launcher, после „Задаване по подразбиране“."</string>
     <string name="setup_home_title">"Направете Nuvio приложение за начален екран"</string>
@@ -411,7 +409,6 @@
     <string name="preflight_is_off">%1$s още не е включено</string>
     <string name="preflight_item_pairing">Сдвояване на телефона</string>
     <string name="preflight_pairing_body">Отидете в %1$s → Опции за програмисти → Безжично отстраняване на грешки и изберете „Сдвояване на устройство с код“. Оставете кода на екрана и го въведете в телефона.</string>
-    <string name="self_setup_help_phone">Страницата не се отваря на телефона? Свържете го към същата Wi-Fi мрежа като този телевизор (не гост мрежа) и изключете мобилните данни и VPN.</string>
     <string name="setup_sync_title">Синхронизиране на настройките</string>
     <string name="setup_sync_body">Вашият профил в Nuvio пренася настройките на launcher, ТВ на живо, Музика и nuTube на този телевизор и поддържа еднакви всички телевизори, в които влезете.</string>
     <string name="setup_sync_working">Настройките ви се пренасят на този телевизор…</string>

@@ -106,7 +106,6 @@
     <string name="wizard_status_notifications">"Ειδοποιήσεις"</string>
     <string name="profile_tv_inputs_label">"Είσοδοι TV"</string>
     <string name="profile_tv_inputs_unavailable">"Οι είσοδοι TV δεν είναι διαθέσιμες σε αυτή τη συσκευή"</string>
-    <string name="self_setup_no_camera">"Δεν γίνεται σάρωση; Πληκτρολογήστε αυτό σε πρόγραμμα περιήγησης κινητού ή υπολογιστή στο ίδιο Wi-Fi:"</string>
     <string name="self_setup_waiting">"Αναμονή για το κινητό σας"</string>
     <string name="self_setup_step_connect">"Σύνδεση με την τηλεόραση…"</string>
     <string name="self_setup_step_tunnel">"Στην τηλεόραση, πατήστε Κάτω και μετά OK για να επιτρέψετε τη σύνδεση."</string>
@@ -146,7 +145,6 @@
     <string name="preflight_ready_title">"Έτοιμοι για εκτόξευση"</string>
     <string name="preflight_ready_body">"Σαρώστε τον κωδικό με το κινητό και θα κάνει τα υπόλοιπα."</string>
     <string name="preflight_ready_body_fire">"Σαρώστε τον κωδικό με το κινητό. Όταν η τηλεόραση δείξει αίτημα σύνδεσης και μετά άδεια εντοπισμού σφαλμάτων, πατήστε Κάτω και μετά OK σε καθένα."</string>
-    <string name="setup_phone_first_tv_instead">"Ρύθμιση σε αυτή την τηλεόραση"</string>
     <string name="setup_flow_welcome_heading">"Ας το ρυθμίσουμε"</string>
     <string name="setup_home_body">"Το Android θα σας ζητήσει να επιλέξετε εφαρμογή αρχικής οθόνης. Επιλέξτε Nuvio TV Launcher και μετά Ορισμός ως προεπιλογής."</string>
     <string name="setup_home_title">"Κάντε το Nuvio εφαρμογή αρχικής"</string>
@@ -411,7 +409,6 @@
     <string name="preflight_is_off">%1$s: όχι ενεργό ακόμη</string>
     <string name="preflight_item_pairing">Σύζευξη τηλεφώνου</string>
     <string name="preflight_pairing_body">Μεταβείτε στο %1$s → Επιλογές προγραμματιστή → Ασύρματος εντοπισμός σφαλμάτων και επιλέξτε «Σύζευξη συσκευής με κωδικό σύζευξης». Αφήστε τον κωδικό στην οθόνη και πληκτρολογήστε τον στο τηλέφωνο.</string>
-    <string name="self_setup_help_phone">Δεν ανοίγει η σελίδα στο τηλέφωνο; Συνδέστε το στο ίδιο Wi-Fi με την τηλεόραση (όχι δίκτυο επισκεπτών) και απενεργοποιήστε τα δεδομένα κινητής και το VPN.</string>
     <string name="setup_sync_title">Συγχρονισμός ρυθμίσεων</string>
     <string name="setup_sync_body">Ο λογαριασμός Nuvio φέρνει τις ρυθμίσεις του launcher, της ζωντανής τηλεόρασης, της Μουσικής και του nuTube σε αυτή την τηλεόραση και κρατά ίδιες όλες τις τηλεοράσεις όπου συνδέεστε.</string>
     <string name="setup_sync_working">Μεταφορά των ρυθμίσεών σας σε αυτή την τηλεόραση…</string>

@@ -103,7 +103,6 @@
     <string name="wizard_status_notifications">"Pranešimai"</string>
     <string name="profile_tv_inputs_label">"TV įvestys"</string>
     <string name="profile_tv_inputs_unavailable">"TV įvestys šiame įrenginyje nepasiekiamos"</string>
-    <string name="self_setup_no_camera">"Negalite nuskaityti? Įveskite tai bet kurio telefono ar kompiuterio naršyklėje tame pačiame Wi-Fi tinkle:"</string>
     <string name="self_setup_waiting">"Laukiama jūsų telefono"</string>
     <string name="self_setup_step_connect">"Jungiamasi prie TV…"</string>
     <string name="self_setup_step_tunnel">"Televizoriuje paspauskite žemyn, tada OK, kad leistumėte prisijungimo užklausą."</string>
@@ -143,7 +142,6 @@
     <string name="preflight_ready_title">"Pasiruošta startui"</string>
     <string name="preflight_ready_body">"Nuskaitykite kodą telefonu, o visa kita jis atliks pats."</string>
     <string name="preflight_ready_body_fire">"Nuskaitykite kodą telefonu. Kai TV parodys prisijungimo užklausą, o paskui leidimą derinti, kaskart paspauskite žemyn, tada OK."</string>
-    <string name="setup_phone_first_tv_instead">"Nustatyti šiame TV"</string>
     <string name="setup_flow_welcome_heading">"Nustatykime"</string>
     <string name="setup_home_body">"Android paprašys pasirinkti pradžios programą. Pasirinkite Nuvio TV Launcher, tada „Nustatyti kaip numatytąją“."</string>
     <string name="setup_home_title">"Padarykite Nuvio pradžios programa"</string>
@@ -417,7 +415,6 @@
     <string name="preflight_is_off">%1$s dar neįjungta</string>
     <string name="preflight_item_pairing">Telefono susiejimas</string>
     <string name="preflight_pairing_body">Eikite į %1$s → Kūrėjo parinktys → Belaidis derinimas ir pasirinkite „Susieti įrenginį naudojant susiejimo kodą“. Palikite kodą ekrane ir įveskite jį telefone.</string>
-    <string name="self_setup_help_phone">Puslapis telefone neatsidaro? Prijunkite jį prie to paties „Wi-Fi“ kaip šis televizorius (ne svečių tinklo) ir išjunkite mobiliuosius duomenis bei VPN.</string>
     <string name="setup_sync_title">Sąrankos sinchronizavimas</string>
     <string name="setup_sync_body">Jūsų „Nuvio“ paskyra perkelia paleidyklės, tiesioginės TV, Muzikos ir „nuTube“ sąranką į šį televizorių ir palaiko visus prisijungtus televizorius vienodus.</string>
     <string name="setup_sync_working">Sąranka perkeliama į šį televizorių…</string>

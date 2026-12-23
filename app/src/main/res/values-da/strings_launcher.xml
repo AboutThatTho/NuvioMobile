@@ -103,7 +103,6 @@
     <string name="wizard_status_notifications">"Notifikationer"</string>
     <string name="profile_tv_inputs_label">"Tv-indgange"</string>
     <string name="profile_tv_inputs_unavailable">"Tv-indgange er ikke tilgængelige på denne enhed"</string>
-    <string name="self_setup_no_camera">"Kan du ikke scanne? Skriv dette i en browser på en telefon eller computer på samme Wi-Fi:"</string>
     <string name="self_setup_waiting">"Venter på din telefon"</string>
     <string name="self_setup_step_connect">"Opretter forbindelse til tv\'et…"</string>
     <string name="self_setup_step_tunnel">"Tryk på Ned og derefter OK på tv\'et for at tillade anmodningen om forbindelse."</string>
@@ -143,7 +142,6 @@
     <string name="preflight_ready_title">"Klar til start"</string>
     <string name="preflight_ready_body">"Scan koden med din telefon, så klarer den resten."</string>
     <string name="preflight_ready_body_fire">"Scan koden med din telefon. Når tv\'et viser en anmodning om forbindelse og derefter Tillad fejlfinding, skal du trykke på Ned og så OK hver gang."</string>
-    <string name="setup_phone_first_tv_instead">"Sæt op på dette tv i stedet"</string>
     <string name="setup_flow_welcome_heading">"Lad os sætte det op"</string>
     <string name="setup_home_body">"Android beder dig vælge en startskærmsapp. Vælg Nuvio TV Launcher og derefter Angiv som standard."</string>
     <string name="setup_home_title">"Gør Nuvio til din startskærmsapp"</string>
@@ -411,7 +409,6 @@
     <string name="preflight_is_off">%1$s er ikke slået til endnu</string>
     <string name="preflight_item_pairing">Parring med telefon</string>
     <string name="preflight_pairing_body">Gå til %1$s → Udviklerindstillinger → Trådløs fejlfinding, og vælg Par enhed med parringskode. Lad koden blive på skærmen, og skriv den på din telefon.</string>
-    <string name="self_setup_help_phone">Kan du ikke åbne siden på telefonen? Sæt den på samme wi-fi som dette tv, ikke et gæstenetværk, og slå mobildata og VPN fra.</string>
     <string name="setup_sync_title">Synkronisering af opsætning</string>
     <string name="setup_sync_body">Din Nuvio-konto henter din opsætning af launcher, live-tv, Musik og nuTube til dette tv og holder alle tv, du logger ind på, ens.</string>
     <string name="setup_sync_working">Henter din opsætning til dette tv…</string>

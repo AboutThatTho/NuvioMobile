@@ -106,7 +106,6 @@
     <string name="wizard_status_notifications">"Értesítések"</string>
     <string name="profile_tv_inputs_label">"TV-bemenetek"</string>
     <string name="profile_tv_inputs_unavailable">"Ezen az eszközön nincsenek TV-bemenetek"</string>
-    <string name="self_setup_no_camera">"Nem megy a beolvasás? Írd be ezt egy telefon vagy számítógép böngészőjébe ugyanazon a Wi-Fi-n:"</string>
     <string name="self_setup_waiting">"Várakozás a telefonodra"</string>
     <string name="self_setup_step_connect">"Csatlakozás a TV-hez…"</string>
     <string name="self_setup_step_tunnel">"A TV-n nyomd meg a Le, majd az OK gombot a csatlakozás engedélyezéséhez."</string>
@@ -146,7 +145,6 @@
     <string name="preflight_ready_title">"Indulásra kész"</string>
     <string name="preflight_ready_body">"Olvasd be a kódot a telefonoddal, a többit elintézi."</string>
     <string name="preflight_ready_body_fire">"Olvasd be a kódot a telefonoddal. Amikor a TV csatlakozási kérést, majd hibakeresési engedélyt mutat, mindegyiknél nyomd meg a Le, majd az OK gombot."</string>
-    <string name="setup_phone_first_tv_instead">"Beállítás inkább ezen a TV-n"</string>
     <string name="setup_flow_welcome_heading">"Állítsuk be"</string>
     <string name="setup_home_body">"Az Android megkér, hogy válassz kezdőképernyő-alkalmazást. Válaszd a Nuvio TV Launchert, majd a Beállítás alapértelmezettként lehetőséget."</string>
     <string name="setup_home_title">"Legyen a Nuvio a kezdőalkalmazásod"</string>
@@ -411,7 +409,6 @@
     <string name="preflight_is_off">%1$s még nincs bekapcsolva</string>
     <string name="preflight_item_pairing">Telefon párosítása</string>
     <string name="preflight_pairing_body">Menj ide: %1$s → Fejlesztői beállítások → Vezeték nélküli hibakeresés, és válaszd az Eszköz párosítása párosítási kóddal lehetőséget. Hagyd a kódot a képernyőn, és írd be a telefonodon.</string>
-    <string name="self_setup_help_phone">Nem nyílik meg az oldal a telefonon? Csatlakozz ugyanahhoz a Wi-Fi-hez, mint ez a tévé (nem vendéghálózathoz), és kapcsold ki a mobiladatot és a VPN-t.</string>
     <string name="setup_sync_title">Beállítások szinkronizálása</string>
     <string name="setup_sync_body">A Nuvio-fiókod erre a tévére hozza a launcher, az élő TV, a Zene és a nuTube beállításait, és minden bejelentkezett tévét egyformán tart.</string>
     <string name="setup_sync_working">Beállításaid áthozása erre a tévére…</string>

@@ -101,7 +101,6 @@
     <string name="wizard_status_notifications">"सूचनाएँ"</string>
     <string name="profile_tv_inputs_label">"टीवी इनपुट"</string>
     <string name="profile_tv_inputs_unavailable">"इस डिवाइस पर टीवी इनपुट उपलब्ध नहीं हैं"</string>
-    <string name="self_setup_no_camera">"स्कैन नहीं हो रहा? इसी Wi-Fi पर किसी फ़ोन या कंप्यूटर के ब्राउज़र में यह लिखें:"</string>
     <string name="self_setup_waiting">"आपके फ़ोन का इंतज़ार"</string>
     <string name="self_setup_step_connect">"टीवी से कनेक्ट हो रहा है…"</string>
     <string name="self_setup_step_tunnel">"कनेक्शन अनुरोध की अनुमति देने के लिए टीवी पर नीचे, फिर OK दबाएँ।"</string>
@@ -141,7 +140,6 @@
     <string name="preflight_ready_title">"शुरू करने के लिए तैयार"</string>
     <string name="preflight_ready_body">"अपने फ़ोन से कोड स्कैन करें, बाकी काम वही कर देगा।"</string>
     <string name="preflight_ready_body_fire">"अपने फ़ोन से कोड स्कैन करें। जब टीवी पर कनेक्शन अनुरोध और फिर डीबगिंग की अनुमति आए, तो हर बार नीचे, फिर OK दबाएँ।"</string>
-    <string name="setup_phone_first_tv_instead">"इसके बजाय इसी टीवी पर सेटअप करें"</string>
     <string name="setup_flow_welcome_heading">"चलिए इसे सेट करें"</string>
     <string name="setup_home_body">"Android आपसे होम ऐप चुनने को कहेगा। Nuvio TV Launcher चुनें, फिर डिफ़ॉल्ट के रूप में सेट करें।"</string>
     <string name="setup_home_title">"Nuvio को अपना होम ऐप बनाएँ"</string>
@@ -411,7 +409,6 @@
     <string name="preflight_is_off">%1$s अभी चालू नहीं है</string>
     <string name="preflight_item_pairing">फ़ोन पेयरिंग</string>
     <string name="preflight_pairing_body">%1$s → डेवलपर विकल्प → वायरलेस डीबगिंग पर जाएँ और \'पेयरिंग कोड से डिवाइस पेयर करें\' चुनें। कोड स्क्रीन पर रहने दें और फ़ोन पर टाइप करें।</string>
-    <string name="self_setup_help_phone">फ़ोन पर पेज नहीं खुल रहा? इसे इसी टीवी वाले Wi-Fi से जोड़ें, गेस्ट नेटवर्क से नहीं, और मोबाइल डेटा व VPN बंद करें।</string>
     <string name="setup_sync_title">सेटअप सिंक</string>
     <string name="setup_sync_body">आपका Nuvio खाता लॉन्चर, लाइव टीवी, संगीत और nuTube का सेटअप इस टीवी पर लाता है और आपके साइन-इन वाले हर टीवी को एक जैसा रखता है।</string>
     <string name="setup_sync_working">आपका सेटअप इस टीवी पर लाया जा रहा है…</string>

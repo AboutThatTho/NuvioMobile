@@ -105,7 +105,6 @@
     <string name="wizard_status_notifications">"Notificări"</string>
     <string name="profile_tv_inputs_label">"Intrări TV"</string>
     <string name="profile_tv_inputs_unavailable">"Intrările TV nu sunt disponibile pe acest dispozitiv"</string>
-    <string name="self_setup_no_camera">"Nu poți scana? Scrie asta în browserul oricărui telefon sau calculator de pe același Wi-Fi:"</string>
     <string name="self_setup_waiting">"Se așteaptă telefonul tău"</string>
     <string name="self_setup_step_connect">"Se conectează la TV…"</string>
     <string name="self_setup_step_tunnel">"Pe TV, apasă Jos, apoi OK ca să permiți conexiunea."</string>
@@ -145,7 +144,6 @@
     <string name="preflight_ready_title">"Gata de lansare"</string>
     <string name="preflight_ready_body">"Scanează codul cu telefonul și el face restul."</string>
     <string name="preflight_ready_body_fire">"Scanează codul cu telefonul. Când TV-ul arată o cerere de conectare și apoi permiterea depanării, apasă Jos, apoi OK la fiecare."</string>
-    <string name="setup_phone_first_tv_instead">"Configurează pe acest TV"</string>
     <string name="setup_flow_welcome_heading">"Hai să configurăm"</string>
     <string name="setup_home_body">"Android îți va cere să alegi o aplicație pentru ecranul principal. Alege Nuvio TV Launcher, apoi Setează ca implicit."</string>
     <string name="setup_home_title">"Fă din Nuvio aplicația principală"</string>
@@ -414,7 +412,6 @@
     <string name="preflight_is_off">%1$s nu este încă activat</string>
     <string name="preflight_item_pairing">Asocierea telefonului</string>
     <string name="preflight_pairing_body">Mergi la %1$s → Opțiuni dezvoltator → Depanare wireless și alege Asociază dispozitivul cu codul de asociere. Lasă codul pe ecran și introdu-l pe telefon.</string>
-    <string name="self_setup_help_phone">Pagina nu se deschide pe telefon? Conectează-l la același Wi-Fi ca acest TV (nu o rețea pentru oaspeți) și oprește datele mobile și orice VPN.</string>
     <string name="setup_sync_title">Sincronizarea configurării</string>
     <string name="setup_sync_body">Contul tău Nuvio aduce pe acest TV configurarea launcherului, a TV în direct, a Muzicii și a nuTube și păstrează la fel toate TV-urile în care te conectezi.</string>
     <string name="setup_sync_working">Se aduce configurarea pe acest TV…</string>

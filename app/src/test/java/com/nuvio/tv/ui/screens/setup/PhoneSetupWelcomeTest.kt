@@ -68,8 +68,8 @@ class PhoneSetupWelcomeTest {
         show()
         compose.onNode(help).performKeyInput { pressKey(Key.DirectionCenter) }
         compose.mainClock.advanceTimeBy(500)
-        button("Check TV Settings").assertIsFocused().performKeyInput { pressKey(Key.DirectionDown) }
-        button("Set Up on This TV Instead").assertIsFocused().performKeyInput { pressKey(Key.DirectionCenter) }
+        button("Check TV Settings").assertIsFocused().performKeyInput { pressKey(Key.DirectionRight) }
+        button("Set Up Without a Phone").assertIsFocused().performKeyInput { pressKey(Key.DirectionCenter) }
         assertEquals(listOf("tv"), calls)
     }
 
