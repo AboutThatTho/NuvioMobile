@@ -12,13 +12,13 @@ shared helpers: `docs/HELPERS.md`.
 - `language-packs.gradle`
 - `launcher.gradle`
 
+## app/src/androidTest/java/com/nuvio/tv/ui/screens/discover
+
+- `DiscoverChipFocusPathTest.kt`: DiscoverChipFocusPathTest
+
 ## app/src/androidTest/java/com/nuvio/tv/ui/screens/home
 
 - `LauncherRowStartKeeperTest.kt`: LauncherRowStartKeeperTest
-
-## app/src/androidTest/java/com/nuvio/tv/ui/screens/scout
-
-- `ScoutChipFocusPathTest.kt`: ScoutChipFocusPathTest
 
 ## full/tv/core/launcher
 
@@ -95,9 +95,65 @@ shared helpers: `docs/HELPERS.md`.
 
 - `MusicGeminiModule.kt`: MusicGeminiModule
 
+## tv/core/discover
+
+- `DiscoverAiTags.kt`: DISCOVER_AI_TAGS_MAX_AGE_MS, DISCOVER_AI_TAG_BATCH, DISCOVER_AI_TAG_ID, DiscoverAiTagEntry, DiscoverAiTagWaiting, DiscoverAiTagState, discoverTagRoundDue(), discoverTitlesWithTags(), discoverNeedsTags(), discoverTagsFresh(), +4
+- `DiscoverAnimeRecaps.kt`: DISCOVER_RECAP_KEYWORDS, DISCOVER_RECAP_KEEP, discoverIsAnimeRecap(), DiscoverAnimeRecapList
+- `DiscoverAnswers.kt`: DiscoverSide, DiscoverWatch, DiscoverMood, DiscoverTime, DiscoverTune, discoverFamilyRating(), discoverFromCountry(), DiscoverAnswers, discoverAllGenres(), discoverRelaxed()
+- `DiscoverArtwork.kt`: DiscoverArtwork, withChosenArt()
+- `DiscoverCatalogProvider.kt`: DiscoverCatalogProvider, discoverTasteSlotId(), discoverTasteSlotIndex(), DiscoverCatalogModule
+- `DiscoverCountryShelf.kt`: DiscoverCountryRow, DISCOVER_COUNTRY_FEWEST, DISCOVER_COUNTRY_TOP_SIZE, DISCOVER_COUNTRY_ROW_MOST, DISCOVER_COUNTRY_TOP_YEARS, DISCOVER_COUNTRY_CINEMA_WEEKS, DISCOVER_COUNTRY_KEPT_MS, DISCOVER_COUNTRY_RETRY_MS, DiscoverCountryCandidate, DiscoverCountryTitle, +20
+- `DiscoverEngine.kt`: discoverLimitSignature(), discoverLimitChanged(), discoverPicksShown(), discoverBackground, DiscoverEngine, discoverCertificationAtMost(), discoverKidsTvGenres(), toPick()
+- `DiscoverFolderSupport.kt`: DiscoverListed, DiscoverFolderSupport
+- `DiscoverKeywordNames.kt`: discoverKeywordLanguages(), DiscoverKeywordNames
+- `DiscoverLeaveOut.kt`: DiscoverLeaveOut
+- `DiscoverLeaveOutLanguages.kt`: DiscoverLanguageChoice, DISCOVER_LANGUAGE_INDIAN, DISCOVER_LEAVE_OUT_LANGUAGES, discoverLeaveOutLanguageCodes()
+- `DiscoverLimitFit.kt`: DiscoverLimit, discoverLimit(), discoverFamilyLimit(), discoverRowLimit(), discoverKeepFitting(), fittingLimit()
+- `DiscoverLocalAwards.kt`: DiscoverLocalAward, DISCOVER_LOCAL_AWARDS, discoverRelevantAwards(), discoverAwardKeys(), discoverAwardWinners(), discoverAcclaimOrder(), DiscoverAwardFile
+- `DiscoverMixCatalogProvider.kt`: DiscoverMixCatalogProvider, DiscoverMixHomeWords, discoverMoreMixesShows(), discoverMixCollection(), DiscoverMixCatalogModule
+- `DiscoverMixLibrary.kt`: DiscoverMixLibrary
+- `DiscoverMixRecipe.kt`: DiscoverMixDecade, DiscoverMixKind, DISCOVER_NOT_FAMILY_FEELS, DiscoverMixFeel, DiscoverMixFrom, DiscoverMixBlend, DiscoverMixRecipe, filters(), DISCOVER_CLASSIC_KINDS, DISCOVER_CLASSIC_FEWEST, +2
+- `DiscoverMixSuggestions.kt`: DiscoverMixSuggestions, rankDiscoverMixSuggestions()
+- `DiscoverMoodAi.kt`: DiscoverMoodAiEntry, DiscoverMoodAiState, discoverMoodAiKey(), discoverMoodDue(), discoverMoodVerdictFresh(), discoverMoodRejected(), discoverWithoutRejected(), DiscoverMoodAiStore, DiscoverMoodCheck
+- `DiscoverMoodArt.kt`: discoverMoodArt()
+- `DiscoverNameList.kt`: discoverNameList()
+- `DiscoverPicksAi.kt`: DiscoverAiSorted, DiscoverAiState, DiscoverAiStore, discoverApplySorted(), discoverSortDue(), DiscoverPicksAi, DiscoverAskTasteSource, DiscoverPicksModule
+- `DiscoverPicksBuilder.kt`: discoverPopularLanguage(), discoverPopularRow(), DiscoverRelatedIds, DiscoverImproved, DiscoverPicksBuilder, DiscoverOpenedLog
+- `DiscoverPicksFinder.kt`: DISCOVER_PICKS_SHOWN, DISCOVER_FROM_COUNTRY_MIN_TITLES, DISCOVER_QUICK_EPISODE_LIMIT, discoverLaughLeavesOutAnimation(), DiscoverWhy, DiscoverPickDetail, DiscoverGroupMember, discoverWhy(), discoverFit(), discoverOrderByTaste(), +5
+- `DiscoverPicksLogic.kt`: DISCOVER_PICKS_SEEDS, DISCOVER_STRETCH_EVERY, DISCOVER_ROWS_MAX, DISCOVER_TASTE_ROW_MIN_PICKS, SKIP_KEYWORDS, discoverSignals(), discoverWatchingSeeds(), discoverSignalSeeds(), DiscoverTasteVector, usefulKeywords(), +30
+- `DiscoverProfileFiles.kt`: DiscoverProfileFiles, discoverDeleteProfileFiles(), DiscoverProfileFilesModule
+- `DiscoverReadyMixBuilder.kt`: DISCOVER_READY_SHOWS, DISCOVER_READY_FEWEST, DISCOVER_READY_TOO_FEW, DISCOVER_READY_RULES, DISCOVER_OCCASION_FEWEST, DiscoverWidened, DiscoverMixPreview, DiscoverOccasionEpisode, suitsFamily(), discoverOccasionChoice(), +5
+- `DiscoverReadyMixes.kt`: DiscoverReadyTab, DiscoverOccasion, discoverEaster(), DiscoverReadyMix, DiscoverReadyMixes, discoverReadyFresh(), discoverReadyWeekSeed()
+- `DiscoverRegion.kt`: discoverBoxRegion(), discoverRegion(), discoverRegionName(), discoverCertification(), discoverCountryChoices()
+- `DiscoverSlices.kt`: DiscoverSliceGroup, DiscoverAwardTab, DiscoverAwardChoice, DiscoverAwardTabTitles, DiscoverAwardLists, DiscoverAwardTitles, DISCOVER_PINNED_ART, DISCOVER_AWARD_MIN_TITLES, DISCOVER_LUNAR_NEW_YEAR, discoverLunarNewYear(), +11
+- `DiscoverTaste.kt`: DISCOVER_TASTE_TITLES, DISCOVER_FACTS_VERSION, DISCOVER_TASTE_MIN_TITLES, DISCOVER_FAILED_RETRY_MS, DISCOVER_FACTS_MAX_AGE_MS, DiscoverTastePerson, DiscoverTasteTitle, DiscoverKeyword, DiscoverTasteBar, DiscoverTasteSummary, +11
+
+## tv/core/discover/ask
+
+- `AskConnectors.kt`: ASK_MAX_OUTPUT_TOKENS, AskHttpRequest, AskHttpResponse, AskReply, AskConnectors, putOpenRouterRouting()
+- `AskKeyVault.kt`: AskKeys, AskKeysCodec, AskKeyVault
+- `AskModels.kt`: DiscoverAskFeature, AskFormat, AskProvider, AskConfig, AskFailure, AskTaste, AskTasteSource, AskPick, AskParsed, AskKeyTest, +1
+- `AskModule.kt`: AskModule
+- `AskPhonePage.kt`: AskPhonePage
+- `AskPhoneServer.kt`: AskPhoneKeyStatus, AskPhoneState, newAskPhoneToken(), AskPhoneServer, parseAskPhoneKey(), stateJson()
+- `AskPicksAi.kt`: ASK_SORT_CANDIDATES, ASK_MAX_SUMMARY, ASK_MIN_TAGS, ASK_MAX_TAGS, AskCandidate, askLanguageName(), AskRanked, buildSortPrompt(), buildSummaryPrompt(), buildMoodPrompt(), +5
+- `AskPrompt.kt`: AskPrompt, ASK_MAX_QUESTION, ASK_MAX_LIKED, ASK_MAX_DISLIKED, ASK_MAX_TITLES, askRegionName(), askAnswerLanguage(), buildAskPrompt(), askAnswerSchema
+- `AskRecipe.kt`: ASK_RECIPE_FEWEST, AskRecipeSort, AskRecipeDraft, AskRecipe, buildRecipePrompt(), parseRecipeDraft(), AskRecipeResult, toRecipe(), source()
+- `AskRows.kt`: ASK_MAX_RECENT, ASK_MAX_SAVED_ROWS, AskSavedItem, AskSavedRow, toSaved(), toMeta(), dueForRefresh(), refilled(), livingItems(), recentWith(), +2
+- `AskRunner.kt`: AskRunner, keepAllowed(), fitting()
+- `AskService.kt`: AskTransport, OkHttpAskTransport, AskItem, AskSummaryOutcome, AskOutcome, AskTitleLookup, TmdbAskTitleLookup, AskEngine, askReserveMicroUsd(), plausibleYear(), +2
+- `AskSpend.kt`: AskMeter, AskSpend, askWithinLimit(), askMicroUsdPerToken(), askReplyCostMicroUsd()
+- `AskTitleMatch.kt`: normaliseTitle(), AskSeen, askSeenName(), bestTitleMatch()
+
+## tv/core/discover/sync
+
+- `DiscoverRatingSync.kt`: DiscoverRatingSync
+- `DiscoverRatingSyncLogic.kt`: TrackerTitle, TrackerRating, TrackerRatingWrite, trackerValue(), discoverRatingFromTracker(), sameTrackerValue(), trackerTitle(), discoverContentId(), byKey(), find(), +5
+- `TrackerRatingClients.kt`: TrackerRatingClient, TrackerRateLimitedException, TrackerRejectedException, isoMs(), isoOf(), TraktRatingClient, SimklRatingClient, MdbListRatingClient, idsJson(), ratingsBody(), +2
+
 ## tv/core/image
 
-- `ScoutMixArt.kt`: ScoutMixArt
+- `DiscoverMixArt.kt`: DiscoverMixArt
 - `ScrollAwareDecodeLock.kt`: RemoteScroll, ScrollAwareDecodeLock
 - `SizedArtworkUrl.kt`: sizedHomeArtworkUrl()
 
@@ -170,6 +226,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BorrowedSound.kt`: PreviewAudioAttributes, rememberBorrowedSound()
 - `DeviceMatchScore.kt`: DeviceMatchScore
+- `DiscoverMixSession.kt`: DiscoverMixReturn, DiscoverMixUpNext, DiscoverMixSession
 - `ExternalPlaybackAutoNext.kt`: startNextEpisodePrefetch(), resolveNextEpisodeSnapshot(), isPlaybackCompleted(), maybeTriggerAutoNextEpisode(), maybeTriggerCloudAutoNext(), dismissAutoNextOverlay(), releaseAutoNextOverlay(), updateAutoNextOverlayStatus(), onExternalPlayerCoveredApp(), isAutoNextContinuationAborted(), +7
 - `ExternalPlaybackLaunch.kt`: launchPlayer(), resolveSkipSegmentsJson(), doLaunch()
 - `ExternalPlaybackPersist.kt`: persistMetadata(), persistStartPosition(), loadPersistedCloudSessionToken(), persistAutoNextState(), loadPersistedAutoNextEnabled(), loadPersistedNextEpisodeSnapshot(), loadPersistedMetadata(), clearPersistedMetadata()
@@ -183,7 +240,6 @@ shared helpers: `docs/HELPERS.md`.
 - `FrameRateHttpProbe.kt`: detectFrameRateWithOkHttpProbe(), probeMkvFromHeadAndSparseTracks()
 - `FrameRateLocal.kt`: allowMkvLocalTimestampSampling(), detectFrameRateFromLocalFile(), detectFrameRateWithFfmpegFromLocalFile(), detectFrameRateWithFfmpeg(), detectFrameRateWithExtractor(), shouldUseFfmpegProbe(), isLiveStreamUrl(), isMkvSource(), parseUriScheme(), parseUriHost(), +2
 - `PlaybackLinkCheck.kt`: PlaybackLinkCheck
-- `ScoutMixSession.kt`: ScoutMixReturn, ScoutMixUpNext, ScoutMixSession
 - `StreamThroughputStore.kt`: StreamThroughputStore
 
 ## tv/core/player/dvmkv
@@ -199,62 +255,6 @@ shared helpers: `docs/HELPERS.md`.
 
 - `RatingLimit.kt`: RatingLimit, ratingRank(), usFilmCertification(), RatingLimitEntryPoint, ratingLimitGate(), ratingLimitGateOrNull(), ratingTitleKey()
 - `RatingLimitGate.kt`: TitleRating, RatingLimitGate
-
-## tv/core/scout
-
-- `ScoutAiTags.kt`: SCOUT_AI_TAGS_MAX_AGE_MS, SCOUT_AI_TAG_BATCH, SCOUT_AI_TAG_ID, ScoutAiTagEntry, ScoutAiTagWaiting, ScoutAiTagState, scoutTagRoundDue(), scoutTitlesWithTags(), scoutNeedsTags(), scoutTagsFresh(), +4
-- `ScoutAnimeRecaps.kt`: SCOUT_RECAP_KEYWORDS, SCOUT_RECAP_KEEP, scoutIsAnimeRecap(), ScoutAnimeRecapList
-- `ScoutAnswers.kt`: ScoutSide, ScoutWatch, ScoutMood, ScoutTime, ScoutTune, scoutFamilyRating(), scoutFromCountry(), ScoutAnswers, scoutAllGenres(), scoutRelaxed()
-- `ScoutArtwork.kt`: ScoutArtwork, withChosenArt()
-- `ScoutCatalogProvider.kt`: ScoutCatalogProvider, scoutTasteSlotId(), scoutTasteSlotIndex(), ScoutCatalogModule
-- `ScoutCountryShelf.kt`: ScoutCountryRow, SCOUT_COUNTRY_FEWEST, SCOUT_COUNTRY_TOP_SIZE, SCOUT_COUNTRY_ROW_MOST, SCOUT_COUNTRY_TOP_YEARS, SCOUT_COUNTRY_CINEMA_WEEKS, SCOUT_COUNTRY_KEPT_MS, SCOUT_COUNTRY_RETRY_MS, ScoutCountryCandidate, ScoutCountryTitle, +20
-- `ScoutEngine.kt`: scoutLimitSignature(), scoutLimitChanged(), scoutPicksShown(), scoutBackground, ScoutEngine, scoutCertificationAtMost(), scoutKidsTvGenres(), toPick()
-- `ScoutFolderSupport.kt`: ScoutListed, ScoutFolderSupport
-- `ScoutKeywordNames.kt`: scoutKeywordLanguages(), ScoutKeywordNames
-- `ScoutLeaveOut.kt`: ScoutLeaveOut
-- `ScoutLeaveOutLanguages.kt`: ScoutLanguageChoice, SCOUT_LANGUAGE_INDIAN, SCOUT_LEAVE_OUT_LANGUAGES, scoutLeaveOutLanguageCodes()
-- `ScoutLimitFit.kt`: ScoutLimit, scoutLimit(), scoutFamilyLimit(), scoutRowLimit(), scoutKeepFitting(), fittingLimit()
-- `ScoutLocalAwards.kt`: ScoutLocalAward, SCOUT_LOCAL_AWARDS, scoutRelevantAwards(), scoutAwardKeys(), scoutAwardWinners(), scoutAcclaimOrder(), ScoutAwardFile
-- `ScoutMixCatalogProvider.kt`: ScoutMixCatalogProvider, ScoutMixHomeWords, scoutMoreMixesShows(), scoutMixCollection(), ScoutMixCatalogModule
-- `ScoutMixLibrary.kt`: ScoutMixLibrary
-- `ScoutMixRecipe.kt`: ScoutMixDecade, ScoutMixKind, SCOUT_NOT_FAMILY_FEELS, ScoutMixFeel, ScoutMixFrom, ScoutMixBlend, ScoutMixRecipe, filters(), SCOUT_CLASSIC_KINDS, SCOUT_CLASSIC_FEWEST, +2
-- `ScoutMixSuggestions.kt`: ScoutMixSuggestions, rankScoutMixSuggestions()
-- `ScoutMoodAi.kt`: ScoutMoodAiEntry, ScoutMoodAiState, scoutMoodAiKey(), scoutMoodDue(), scoutMoodVerdictFresh(), scoutMoodRejected(), scoutWithoutRejected(), ScoutMoodAiStore, ScoutMoodCheck
-- `ScoutMoodArt.kt`: scoutMoodArt()
-- `ScoutNameList.kt`: scoutNameList()
-- `ScoutPicksAi.kt`: ScoutAiSorted, ScoutAiState, ScoutAiStore, scoutApplySorted(), scoutSortDue(), ScoutPicksAi, ScoutAskTasteSource, ScoutPicksModule
-- `ScoutPicksBuilder.kt`: scoutPopularLanguage(), scoutPopularRow(), ScoutRelatedIds, ScoutImproved, ScoutPicksBuilder, ScoutOpenedLog
-- `ScoutPicksFinder.kt`: SCOUT_PICKS_SHOWN, SCOUT_FROM_COUNTRY_MIN_TITLES, SCOUT_QUICK_EPISODE_LIMIT, scoutLaughLeavesOutAnimation(), ScoutWhy, ScoutPickDetail, ScoutGroupMember, scoutWhy(), scoutFit(), scoutOrderByTaste(), +5
-- `ScoutPicksLogic.kt`: SCOUT_PICKS_SEEDS, SCOUT_STRETCH_EVERY, SCOUT_ROWS_MAX, SCOUT_TASTE_ROW_MIN_PICKS, SKIP_KEYWORDS, scoutSignals(), scoutWatchingSeeds(), scoutSignalSeeds(), ScoutTasteVector, usefulKeywords(), +30
-- `ScoutProfileFiles.kt`: ScoutProfileFiles, scoutDeleteProfileFiles(), ScoutProfileFilesModule
-- `ScoutReadyMixBuilder.kt`: SCOUT_READY_SHOWS, SCOUT_READY_FEWEST, SCOUT_READY_TOO_FEW, SCOUT_READY_RULES, SCOUT_OCCASION_FEWEST, ScoutWidened, ScoutMixPreview, ScoutOccasionEpisode, suitsFamily(), scoutOccasionChoice(), +5
-- `ScoutReadyMixes.kt`: ScoutReadyTab, ScoutOccasion, scoutEaster(), ScoutReadyMix, ScoutReadyMixes, scoutReadyFresh(), scoutReadyWeekSeed()
-- `ScoutRegion.kt`: scoutBoxRegion(), scoutRegion(), scoutRegionName(), scoutCertification(), scoutCountryChoices()
-- `ScoutSlices.kt`: ScoutSliceGroup, ScoutAwardTab, ScoutAwardChoice, ScoutAwardTabTitles, ScoutAwardLists, ScoutAwardTitles, SCOUT_PINNED_ART, SCOUT_AWARD_MIN_TITLES, SCOUT_LUNAR_NEW_YEAR, scoutLunarNewYear(), +11
-- `ScoutTaste.kt`: SCOUT_TASTE_TITLES, SCOUT_FACTS_VERSION, SCOUT_TASTE_MIN_TITLES, SCOUT_FAILED_RETRY_MS, SCOUT_FACTS_MAX_AGE_MS, ScoutTastePerson, ScoutTasteTitle, ScoutKeyword, ScoutTasteBar, ScoutTasteSummary, +11
-
-## tv/core/scout/ask
-
-- `AskConnectors.kt`: ASK_MAX_OUTPUT_TOKENS, AskHttpRequest, AskHttpResponse, AskReply, AskConnectors, putOpenRouterRouting()
-- `AskKeyVault.kt`: AskKeys, AskKeysCodec, AskKeyVault
-- `AskModels.kt`: ScoutAskFeature, AskFormat, AskProvider, AskConfig, AskFailure, AskTaste, AskTasteSource, AskPick, AskParsed, AskKeyTest, +1
-- `AskModule.kt`: AskModule
-- `AskPhonePage.kt`: AskPhonePage
-- `AskPhoneServer.kt`: AskPhoneKeyStatus, AskPhoneState, newAskPhoneToken(), AskPhoneServer, parseAskPhoneKey(), stateJson()
-- `AskPicksAi.kt`: ASK_SORT_CANDIDATES, ASK_MAX_SUMMARY, ASK_MIN_TAGS, ASK_MAX_TAGS, AskCandidate, askLanguageName(), AskRanked, buildSortPrompt(), buildSummaryPrompt(), buildMoodPrompt(), +5
-- `AskPrompt.kt`: AskPrompt, ASK_MAX_QUESTION, ASK_MAX_LIKED, ASK_MAX_DISLIKED, ASK_MAX_TITLES, askRegionName(), askAnswerLanguage(), buildAskPrompt(), askAnswerSchema
-- `AskRecipe.kt`: ASK_RECIPE_FEWEST, AskRecipeSort, AskRecipeDraft, AskRecipe, buildRecipePrompt(), parseRecipeDraft(), AskRecipeResult, toRecipe(), source()
-- `AskRows.kt`: ASK_MAX_RECENT, ASK_MAX_SAVED_ROWS, AskSavedItem, AskSavedRow, toSaved(), toMeta(), dueForRefresh(), refilled(), livingItems(), recentWith(), +2
-- `AskRunner.kt`: AskRunner, keepAllowed(), fitting()
-- `AskService.kt`: AskTransport, OkHttpAskTransport, AskItem, AskSummaryOutcome, AskOutcome, AskTitleLookup, TmdbAskTitleLookup, AskEngine, askReserveMicroUsd(), plausibleYear(), +2
-- `AskSpend.kt`: AskMeter, AskSpend, askWithinLimit(), askMicroUsdPerToken(), askReplyCostMicroUsd()
-- `AskTitleMatch.kt`: normaliseTitle(), AskSeen, askSeenName(), bestTitleMatch()
-
-## tv/core/scout/sync
-
-- `ScoutRatingSync.kt`: ScoutRatingSync
-- `ScoutRatingSyncLogic.kt`: TrackerTitle, TrackerRating, TrackerRatingWrite, trackerValue(), scoutRatingFromTracker(), sameTrackerValue(), trackerTitle(), scoutContentId(), byKey(), find(), +5
-- `TrackerRatingClients.kt`: TrackerRatingClient, TrackerRateLimitedException, TrackerRejectedException, isoMs(), isoOf(), TraktRatingClient, SimklRatingClient, MdbListRatingClient, idsJson(), ratingsBody(), +2
 
 ## tv/core/tmdb
 
@@ -279,6 +279,9 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/data/local
 
 - `BadStreamLinks.kt`: BadStreamLinks
+- `DiscoverMixStore.kt`: DiscoverMixStore, readDiscoverMixes(), encodeDiscoverMix(), decodeDiscoverMix(), discoverNoSourcesRead(), discoverNoSourcesAdd(), discoverHiddenSeasons(), discoverHideSeason()
+- `DiscoverOldNames.kt`: OLD_DISCOVER_NAME, DiscoverOldNames, discoverOldRowsMigration
+- `DiscoverStore.kt`: DiscoverStore, DiscoverOutItem
 - `PlayerSettingsDataStoreAudio.kt`: setPlayerPreference(), setInternalPlayerEngine(), setDecoderPriority(), setDownmixEnabled(), setAudioOutputChannels(), setMaintainOriginalAudioOnDownmix(), setDownmixLfeLevel(), setTunnelingEnabled(), setForceOpticalPassthrough(), setSkipSilence(), +8
 - `PlayerSettingsDataStoreAutoPlay.kt`: setStreamAutoPlayMode(), setStreamListSort(), setStreamQualityRules(), setStreamLowQualityGroups(), resetStreamQualityRules(), setStreamAutoPlaySource(), setStreamAutoPlaySelectedAddons(), setStreamAutoPlaySelectedPlugins(), setStreamAutoPlayRegex(), setPostPlayRecommendationsEnabled(), +23
 - `PlayerSettingsDataStoreBuffer.kt`: setBufferMinBufferMs(), setBufferMaxBufferMs(), setBufferForPlaybackMs(), setBufferForPlaybackAfterRebufferMs(), setBufferTargetSizeMb(), setBufferBackBufferDurationMs(), setBufferRetainBackBufferFromKeyframe(), resetBufferSettingsToDefaults(), resetNetworkSettingsToDefaults(), setVodCacheEnabled(), +13
@@ -287,8 +290,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerSettingsDataStorePlayback.kt`: setPauseOverlayEnabled(), setOsdClockEnabled(), setSkipIntroEnabled(), setParentalGuideEnabled(), setAutoSkipSegmentTypeEnabled(), setLoadingOverlayEnabled(), setShowPlayerLoadingStatus(), setPlaybackIssueReportsEnabled(), setFrameRateMatchingMode(), setEnableBufferLogs(), +2
 - `PlayerSettingsDataStoreSubtitles.kt`: setSubtitleSecondaryLanguage(), clearShowOnlyPreferredWithoutLanguage(), setSecondSubtitleStyle(), updateSecondSubtitleStyle(), setSecondSubtitleAutoLanguage(), setSubtitleVerticalOffset(), setSubtitleBold(), setSubtitleTextColor(), setSubtitleBackgroundColor(), setSubtitleOutlineEnabled(), +17
 - `PlayerSettingsTypes.kt`: SubtitleLanguage, displayName, SUBTITLE_LANGUAGE_FORCED, SubtitleLanguageOption, AVAILABLE_SUBTITLE_LANGUAGES, AVAILABLE_TMDB_LANGUAGES, isSubtitleLanguageChoice(), SubtitleStyleSettings, BufferSettings, AudioLanguageOption, +19
-- `ScoutMixStore.kt`: ScoutMixStore, readScoutMixes(), encodeScoutMix(), decodeScoutMix(), scoutNoSourcesRead(), scoutNoSourcesAdd(), scoutHiddenSeasons(), scoutHideSeason()
-- `ScoutStore.kt`: ScoutStore, ScoutOutItem
 - `SecondSubtitleStyle.kt`: SecondSubtitlePosition, SecondSubtitleStyle
 
 ## tv/data/mediaserver
@@ -297,7 +298,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/data/remote/api
 
-- `ScoutTmdbModels.kt`: ScoutTitleFacts, ScoutCollectionRef, ScoutKeywordList
+- `DiscoverTmdbModels.kt`: DiscoverTitleFacts, DiscoverCollectionRef, DiscoverKeywordList
 
 ## tv/data/repository
 
@@ -317,10 +318,10 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/domain/model
 
 - `AppSkin.kt`: AppSkin
+- `Discover.kt`: DiscoverFeature, DiscoverRating, DiscoverTitle, DiscoverRatingEntry, limitImported(), DISCOVER_IMPORTED_SEEDS, DISCOVER_IMPORTED_TASTE_TITLES, DISCOVER_IMPORTED_WEIGHT, DiscoverSettings, DiscoverProfile, +6
+- `DiscoverMix.kt`: DiscoverMixes, DiscoverMixShow, DiscoverMix, DiscoverMixEpisodes, movieMixEpisodes(), keptTo(), DiscoverMixPick, pickDiscoverMixEpisode(), DiscoverMixNameWords, suggestDiscoverMixName(), +9
+- `DiscoverPicks.kt`: DISCOVER_POOL_SIZE, DISCOVER_MAX_SEEDS, DISCOVER_MAX_NEGATIVE_SEEDS, DISCOVER_MIN_SEEDS, DISCOVER_REFRESH_MS, DISCOVER_MIN_REBUILD_GAP_MS, DISCOVER_POOL_VERSION, DiscoverPick, DiscoverBecause, DiscoverPool, +11
 - `ListedTitles.kt`: ListedTitles, listedTitles()
-- `Scout.kt`: ScoutFeature, ScoutRating, ScoutTitle, ScoutRatingEntry, limitImported(), SCOUT_IMPORTED_SEEDS, SCOUT_IMPORTED_TASTE_TITLES, SCOUT_IMPORTED_WEIGHT, ScoutSettings, ScoutProfile, +6
-- `ScoutMix.kt`: ScoutMixes, ScoutMixShow, ScoutMix, ScoutMixEpisodes, movieMixEpisodes(), keptTo(), ScoutMixPick, pickScoutMixEpisode(), ScoutMixNameWords, suggestScoutMixName(), +9
-- `ScoutPicks.kt`: SCOUT_POOL_SIZE, SCOUT_MAX_SEEDS, SCOUT_MAX_NEGATIVE_SEEDS, SCOUT_MIN_SEEDS, SCOUT_REFRESH_MS, SCOUT_MIN_REBUILD_GAP_MS, SCOUT_POOL_VERSION, ScoutPick, ScoutBecause, ScoutPool, +11
 
 ## tv/launcher
 
@@ -590,20 +591,20 @@ shared helpers: `docs/HELPERS.md`.
 
 - `PosterTitleIdentity.kt`: PosterTitleIdentity
 
+## tv/ui/discover
+
+- `DiscoverAskHost.kt`: DiscoverAskHost()
+- `DiscoverRateControls.kt`: labelRes(), DiscoverRatingIcon(), DiscoverRateChip(), DiscoverRateRow(), discoverRatingLabelRes(), DiscoverPosterRateLine(), DiscoverPageButton()
+- `DiscoverRatingViewModel.kt`: DiscoverRatingViewModel
+
 ## tv/ui/navigation
 
+- `DiscoverNavGraph.kt`: discoverPages(), DiscoverMenuPage(), DiscoverAskOverlay(), openHomeFolder(), backToMix(), endToMix()
 - `NuTubePlayerTransition.kt`: NuTubePlayerTransition
 - `NuvioNavDetailRoute.kt`: detailDestination()
 - `NuvioNavDownloads.kt`: playDownload(), RecordingsRoute()
 - `NuvioNavPlayerRoute.kt`: playerDestination()
 - `NuvioNavStreamRoute.kt`: streamDestination()
-- `ScoutNavGraph.kt`: scoutPages(), ScoutMenuPage(), ScoutAskOverlay(), openHomeFolder(), backToMix(), endToMix()
-
-## tv/ui/scout
-
-- `ScoutAskHost.kt`: ScoutAskHost()
-- `ScoutRateControls.kt`: labelRes(), ScoutRatingIcon(), ScoutRateChip(), ScoutRateRow(), scoutRatingLabelRes(), ScoutPosterRateLine(), ScoutPageButton()
-- `ScoutRatingViewModel.kt`: ScoutRatingViewModel
 
 ## tv/ui/screens/account
 
@@ -632,6 +633,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/detail
 
 - `DetailEpisodeRowFocus.kt`: resolveSeasonEpisodeFocusId(), episodeRowFocusLanding()
+- `DiscoverRateAction.kt`: DiscoverDetailRating()
 - `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
 - `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
 - `MetaDetailsBackdrop.kt`: PeopleSectionTab, PeopleTabItem, PlaybackHandoffBackdrop(), fadeBelowHero(), BackdropLayer(), PeopleSectionTabs()
@@ -645,9 +647,40 @@ shared helpers: `docs/HELPERS.md`.
 - `MetaDetailsViewModelRelated.kt`: loadMoreLikeThisAsync(), shouldLoadMoreLikeThis(), shouldLoadTraktMoreLikeThis(), shouldLoadSimklMoreLikeThis(), loadCollectionAsync()
 - `MetaDetailsViewModelTrailer.kt`: applyTrailerHandoff(), withHandoffTrailer(), fetchTrailerUrl(), startIdleTimer(), handlePlayButtonFocused(), handleUserInteraction(), handleLifecyclePause(), handleTrailerButtonClick(), handleTrailerEnded(), handleTrailerBackPress(), +5
 - `MetaDetailsViewModelWatched.kt`: toggleMovieWatched(), toggleSeriesWatched(), toggleEpisodeWatched(), markEpisodeRewatched(), unmarkEpisodeRewatched(), markSeasonWatched(), markSeasonUnwatched(), markPreviousEpisodesWatched(), markPreviousSeasonsWatched(), resolveFallbackVideoId(), +6
-- `ScoutRateAction.kt`: ScoutDetailRating()
 - `SearchBeforePlay.kt`: SearchBeforePlay(), SourceLine, SourceLineRow(), SearchBeforePlayViewModel, describeSource()
 - `SeasonOptionsDialog.kt`: SeasonOptionsDialog()
+
+## tv/ui/screens/discover
+
+- `DiscoverAddToMix.kt`: DiscoverAddToMixViewModel, discoverMixPreview(), HideDialogWindowWhile(), DiscoverAddToMixLine(), DiscoverAddToMixDialog(), DiscoverMixNameDialog()
+- `DiscoverCountryPage.kt`: DiscoverCountryState, DiscoverCountryViewModel, discoverCountryName(), discoverCountryRowName(), discoverCountryWhy(), DiscoverCountryTabs(), discoverCountryTabKey(), DiscoverCountryTiles(), DiscoverCountryFirstFocus()
+- `DiscoverDropDown.kt`: DiscoverDropDownTallest, DiscoverDropDown()
+- `DiscoverHero.kt`: LOGO_TALL, LOGO_SMALL, DiscoverHeroBlock(), DiscoverHeroActions(), DiscoverCircleIcon(), DiscoverHeroKind(), DISCOVER_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +3
+- `DiscoverMixNavViewModel.kt`: DiscoverMixNavViewModel
+- `DiscoverMixOwnScreen.kt`: DiscoverMixOwnState, DiscoverMixOwnViewModel, discoverFamilyRecipe(), DiscoverMixOwnScreen()
+- `DiscoverMixScreen.kt`: DiscoverMixScreen()
+- `DiscoverMixViewModel.kt`: comingWithout(), mixQueueTiles(), DiscoverMixUiState, DiscoverMixViewModel
+- `DiscoverNavViewModel.kt`: DiscoverNavViewModel
+- `DiscoverPageParts.kt`: DISCOVER_BACKDROP_WIDTH, DISCOVER_TILE_IMAGE_WIDTH, DiscoverBackdrop(), DiscoverWord(), discoverCentredStyle(), discoverCardColors(), discoverCardBorder(), DiscoverCircle(), CIRCLE, DiscoverTabItem, +6
+- `DiscoverPickerScreen.kt`: DiscoverPickerScreen()
+- `DiscoverPickerViewModel.kt`: DiscoverPickerTile, DiscoverPickerState, DiscoverPickerViewModel
+- `DiscoverPicksScreens.kt`: DISCOVER_QUICK_START_COUNT, DiscoverQuickState, DiscoverQuickStartViewModel, DiscoverQuickStartGate(), DiscoverQuickStartScreen(), DiscoverWordsState, DiscoverWordsViewModel, DiscoverWordsScreen()
+- `DiscoverReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, DiscoverReadyTileState, DiscoverReadyState, DiscoverReadyMixesViewModel, discoverDistinctArt(), discoverDistinctNames(), readyMixName(), DiscoverReadyHero(), discoverReadyTabKey(), +3
+- `DiscoverScreen.kt`: DiscoverFocusRoom, discoverReadingStyle(), discoverPanel(), DiscoverScreen(), DiscoverTopRow(), toPreview(), DiscoverPageTitle(), discoverRowBounds(), discoverRowExit(), DiscoverQuestion(), +1
+- `DiscoverScreenDialogs.kt`: DiscoverWhoLabel, discoverWhoLabel(), DiscoverLengthDropDown(), DiscoverWhoDialog()
+- `DiscoverTasteScreen.kt`: DISCOVER_ROW_TITLES, DISCOVER_ROW_DIRECTORS, DISCOVER_ROW_ACTORS, DiscoverTasteHero(), DiscoverTasteBottom(), DiscoverTasteDialogs()
+- `DiscoverTasteViewModel.kt`: TasteRowChoice, TasteRowSaver, saveTasteRow(), DiscoverShapingTitle, discoverShapingTitles(), DiscoverTasteState, DiscoverTasteViewModel
+- `DiscoverViewModel.kt`: DiscoverShownPick, DiscoverTab, DiscoverScreenState, nextRowTurn(), DISCOVER_FOCUS_FOR_YOU, DISCOVER_FOCUS_THREE_MORE, discoverEpisodeFits(), DiscoverViewModel
+
+## tv/ui/screens/discover/ask
+
+- `AskChooseAi.kt`: initial(), tileColor(), ProviderMark(), ChooseAiContent()
+- `AskFocus.kt`: ASK_STARTERS, AskSpot, AskMove, askFocusNext(), askSpotAfterRemoval()
+- `AskInputBar.kt`: AskInputSlots, AskInput, rememberAskInput(), AskInputBar()
+- `AskScreen.kt`: ASK_FOCUS_ROOM, AskScreen(), pagePadding(), askGlass(), Panel(), AskButton(), AskCard(), AskBackdrop(), PosterWall(), Eyebrow(), +4
+- `AskSearchLine.kt`: askLineWanted(), askLineSentence(), AskAccessViewModel, AskSearchLine()
+- `AskViewModel.kt`: AskStage, AskStarter, AskAsked, AskUiState, displayName(), AskViewModel, ARG_QUESTION, unquoted(), failureText()
+- `AskVoice.kt`: AskVoice, rememberAskVoice(), askMicHears(), askOnDeviceGivesUp(), askWordsTail(), joinAskWords(), askVoiceShouldStop()
 
 ## tv/ui/screens/home
 
@@ -692,10 +725,10 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherRowStartKeeper.kt`: LauncherKeepRowAtStart()
 - `LauncherSettledFocus.kt`: rememberSettledFocus()
 - `ModernAppsRow.kt`: AppMoveHolder, ModernAppsRowState, rememberModernAppsRow(), ModernAppsRowEffects(), ModernAppsRowTile()
+- `ModernDiscoverCards.kt`: DiscoverMixCardWords(), HeroDiscoverLine(), heroDescriptionLines(), HeroLogoRow()
 - `ModernHomeCarouselCard.kt`: ModernCarouselCard()
 - `ModernHomeContentHelpers.kt`: ItemIdentitySnapshot, findRelocatedItemIndex(), ModernHeroSection(), IsolatedReadScope()
 - `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
-- `ModernScoutCards.kt`: ScoutMixCardWords(), HeroScoutLine(), heroDescriptionLines(), HeroLogoRow()
 - `NotificationsDrawer.kt`: NotificationsDrawer()
 - `PhoneHeroRow.kt`: rememberPhoneCatalogsLate(), pickPhoneHeroRow()
 - `SetupCompileCover.kt`: SetupCompileCover()
@@ -718,6 +751,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PassthroughWaterLevelPacer.kt`: PassthroughWaterLevelPacer
 - `PlayerControlsOverlay.kt`: PlayerControlsOverlay()
 - `PlayerDialogs.kt`: LoadingIssueReportAction(), ErrorOverlay(), PlayerOverlayButton(), SpeedSelectionDialog(), DiscTitlesDialog(), DialogButton(), partyNoticeText()
+- `PlayerDiscoverAsk.kt`: rememberDiscoverAskOffer()
 - `PlayerIndicators.kt`: PlayerClockOverlayHost(), SubtitleTimingDialogHost(), AspectRatioIndicator(), StreamSourceIndicator(), PlayerEngineSwitchIndicator(), SubtitleDelayFocusTarget, SubtitleDelayOverlay(), PlayerBufferingIndicator()
 - `PlayerMediaKeys.kt`: handleRemoteMediaKey()
 - `PlayerNuTubeQuality.kt`: NuTubeQuality, NuTubeQualityChoice, NuTubeQualityHost()
@@ -743,7 +777,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerVideoFormat.kt`: onVideoInputFormatForHdr(), isHdrVideoFormat(), hevcSpsColorTransfer(), hasDolbyVisionConvertibleVideoTrack(), startFrameRateProbe()
 - `PlayerRuntimeControllerVideoZoom.kt`: changeVideoZoom(), loadRememberedVideoZoom()
 - `PlayerRuntimeControllerWatchProgress.kt`: startWatchProgressSaving(), stopWatchProgressSaving(), saveWatchProgressIfNeeded(), saveWatchProgress(), getEffectiveDuration(), isShortPlaceholderStream(), currentWatchProgress(), saveWatchProgressInternal(), saveCloudLibraryProgress(), currentPlaybackProgressPercent()
-- `PlayerScoutAsk.kt`: rememberScoutAskOffer()
 - `PlayerSecondSubtitles.kt`: selectSecondAddonSubtitle(), stopSecondAddonSubtitle(), renderSecondCuesAtCurrentPosition(), attachSecondSubtitleView(), showSecondSubtitle(), relayoutSecondSubtitle(), secondLineBottomFraction(), SecondSubtitleEvent, onSecondSubtitleEvent()
 - `PlayerSubtitleLift.kt`: SubtitleLiftEffect(), StyledSubtitleOverlayHost()
 - `PlayerSubtitleRtlStats.kt`: PlayerSubtitleRtlStats
@@ -822,38 +855,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileSelectionGrid.kt`: ProfileSelectionBackground(), ProfileSelectionMainContent(), ProfileGrid(), parseProfileColor()
 - `ProfileSelectionPin.kt`: isProfileSelectKey(), ProfileUnlockDialog(), ProfilePinOverlay()
 
-## tv/ui/screens/scout
-
-- `ScoutAddToMix.kt`: ScoutAddToMixViewModel, scoutMixPreview(), HideDialogWindowWhile(), ScoutAddToMixLine(), ScoutAddToMixDialog(), ScoutMixNameDialog()
-- `ScoutCountryPage.kt`: ScoutCountryState, ScoutCountryViewModel, scoutCountryName(), scoutCountryRowName(), scoutCountryWhy(), ScoutCountryTabs(), scoutCountryTabKey(), ScoutCountryTiles(), ScoutCountryFirstFocus()
-- `ScoutDropDown.kt`: ScoutDropDownTallest, ScoutDropDown()
-- `ScoutHero.kt`: LOGO_TALL, LOGO_SMALL, ScoutHeroBlock(), ScoutHeroActions(), ScoutCircleIcon(), ScoutHeroKind(), SCOUT_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +3
-- `ScoutMixNavViewModel.kt`: ScoutMixNavViewModel
-- `ScoutMixOwnScreen.kt`: ScoutMixOwnState, ScoutMixOwnViewModel, scoutFamilyRecipe(), ScoutMixOwnScreen()
-- `ScoutMixScreen.kt`: ScoutMixScreen()
-- `ScoutMixViewModel.kt`: comingWithout(), mixQueueTiles(), ScoutMixUiState, ScoutMixViewModel
-- `ScoutNavViewModel.kt`: ScoutNavViewModel
-- `ScoutPageParts.kt`: SCOUT_BACKDROP_WIDTH, SCOUT_TILE_IMAGE_WIDTH, ScoutBackdrop(), ScoutWord(), scoutCentredStyle(), scoutCardColors(), scoutCardBorder(), ScoutCircle(), CIRCLE, ScoutTabItem, +6
-- `ScoutPickerScreen.kt`: ScoutPickerScreen()
-- `ScoutPickerViewModel.kt`: ScoutPickerTile, ScoutPickerState, ScoutPickerViewModel
-- `ScoutPicksScreens.kt`: SCOUT_QUICK_START_COUNT, ScoutQuickState, ScoutQuickStartViewModel, ScoutQuickStartGate(), ScoutQuickStartScreen(), ScoutWordsState, ScoutWordsViewModel, ScoutWordsScreen()
-- `ScoutReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, ScoutReadyTileState, ScoutReadyState, ScoutReadyMixesViewModel, scoutDistinctArt(), scoutDistinctNames(), readyMixName(), ScoutReadyHero(), scoutReadyTabKey(), +3
-- `ScoutScreen.kt`: ScoutFocusRoom, scoutReadingStyle(), scoutPanel(), ScoutScreen(), ScoutTopRow(), toPreview(), ScoutPageTitle(), scoutRowBounds(), scoutRowExit(), ScoutQuestion(), +1
-- `ScoutScreenDialogs.kt`: ScoutWhoLabel, scoutWhoLabel(), ScoutLengthDropDown(), ScoutWhoDialog()
-- `ScoutTasteScreen.kt`: SCOUT_ROW_TITLES, SCOUT_ROW_DIRECTORS, SCOUT_ROW_ACTORS, ScoutTasteHero(), ScoutTasteBottom(), ScoutTasteDialogs()
-- `ScoutTasteViewModel.kt`: TasteRowChoice, TasteRowSaver, saveTasteRow(), ScoutShapingTitle, scoutShapingTitles(), ScoutTasteState, ScoutTasteViewModel
-- `ScoutViewModel.kt`: ScoutShownPick, ScoutTab, ScoutScreenState, nextRowTurn(), SCOUT_FOCUS_FOR_YOU, SCOUT_FOCUS_THREE_MORE, scoutEpisodeFits(), ScoutViewModel
-
-## tv/ui/screens/scout/ask
-
-- `AskChooseAi.kt`: initial(), tileColor(), ProviderMark(), ChooseAiContent()
-- `AskFocus.kt`: ASK_STARTERS, AskSpot, AskMove, askFocusNext(), askSpotAfterRemoval()
-- `AskInputBar.kt`: AskInputSlots, AskInput, rememberAskInput(), AskInputBar()
-- `AskScreen.kt`: ASK_FOCUS_ROOM, AskScreen(), pagePadding(), askGlass(), Panel(), AskButton(), AskCard(), AskBackdrop(), PosterWall(), Eyebrow(), +4
-- `AskSearchLine.kt`: askLineWanted(), askLineSentence(), AskAccessViewModel, AskSearchLine()
-- `AskViewModel.kt`: AskStage, AskStarter, AskAsked, AskUiState, displayName(), AskViewModel, ARG_QUESTION, unquoted(), failureText()
-- `AskVoice.kt`: AskVoice, rememberAskVoice(), askMicHears(), askOnDeviceGivesUp(), askWordsTail(), joinAskWords(), askVoiceShouldStop()
-
 ## tv/ui/screens/search
 
 - `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
@@ -873,6 +874,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsDialogs.kt`: prepareCountLabel(), DebridPrepareCountDialog(), DebridResolverProviderDialog(), DebridMaxResultsDialog(), DebridSortModeDialog(), DebridSizeRangeDialog(), DebridMultiChoiceDialog(), DebridTextListDialog()
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), PageRow(), PageChoice()
+- `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverThumbsPage()
 - `HiddenAppsSettings.kt`: HiddenAppsSettingsRow()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
@@ -888,7 +890,6 @@ shared helpers: `docs/HELPERS.md`.
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
-- `ScoutSettingsContent.kt`: ScoutSettingsContent(), ScoutThumbsPage()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingsDetailPane.kt`: SettingsDetailPane()
 - `SettingsIntegrations.kt`: IntegrationSettingsSection, IntegrationSettingsContent()
@@ -1028,6 +1029,47 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AreaLinkTest.kt`: AreaLinkTest
 
+## app/src/test/java/com/nuvio/tv/core/discover
+
+- `DiscoverAiTagsTest.kt`: DiscoverAiTagsTest
+- `DiscoverAnimeRecapsTest.kt`: DiscoverAnimeRecapsTest
+- `DiscoverAnswersTest.kt`: DiscoverAnswersTest
+- `DiscoverArtworkTest.kt`: DiscoverArtworkTest
+- `DiscoverCatalogProviderTest.kt`: DiscoverCatalogProviderTest
+- `DiscoverCountryShelfTest.kt`: DiscoverCountryShelfTest
+- `DiscoverEngineTest.kt`: DiscoverEngineTest
+- `DiscoverFolderSupportTest.kt`: DiscoverFolderSupportTest
+- `DiscoverKeywordNamesTest.kt`: DiscoverKeywordNamesTest
+- `DiscoverLeaveOutLanguagesTest.kt`: DiscoverLeaveOutLanguagesTest
+- `DiscoverLeaveOutTest.kt`: DiscoverLeaveOutTest
+- `DiscoverLimitFitTest.kt`: DiscoverLimitFitTest
+- `DiscoverLocalAwardsTest.kt`: DiscoverLocalAwardsTest
+- `DiscoverMixCatalogTest.kt`: DiscoverMixCatalogTest
+- `DiscoverMixSuggestionsTest.kt`: DiscoverMixSuggestionsTest
+- `DiscoverMoodAiTest.kt`: DiscoverMoodAiTest
+- `DiscoverMoodArtTest.kt`: DiscoverMoodArtTest
+- `DiscoverPicksAndTasteTest.kt`: DiscoverPicksAndTasteTest
+- `DiscoverPicksLogicTest.kt`: DiscoverPicksLogicTest
+- `DiscoverProfileFilesTest.kt`: DiscoverProfileFilesTest
+- `DiscoverReadyMixesTest.kt`: DiscoverReadyMixesTest
+- `DiscoverRegionTest.kt`: DiscoverRegionTest
+- `DiscoverSeasonKeyTest.kt`: DiscoverSeasonKeyTest
+- `DiscoverSlicesTest.kt`: DiscoverSlicesTest
+
+## app/src/test/java/com/nuvio/tv/core/discover/ask
+
+- `AskEngineTest.kt`: AskEngineTest, AskTitleMatchTest, AskStorageTest
+- `AskLimitTest.kt`: AskLimitTest
+- `AskPhoneServerTest.kt`: AskPhoneServerTest
+- `AskPicksAiTest.kt`: AskPicksAiTest
+- `AskRecipeTest.kt`: AskRecipeTest
+- `AskSpendTest.kt`: AskSpendTest
+- `AskSwitchTest.kt`: AskSwitchTest
+
+## app/src/test/java/com/nuvio/tv/core/discover/sync
+
+- `DiscoverRatingSyncLogicTest.kt`: DiscoverRatingSyncLogicTest
+
 ## app/src/test/java/com/nuvio/tv/core/image
 
 - `ScrollAwareDecodeLockTest.kt`: ScrollAwareDecodeLockTest
@@ -1056,48 +1098,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/player
 
-- `ScoutMixSessionTest.kt`: ScoutMixSessionTest
-
-## app/src/test/java/com/nuvio/tv/core/scout
-
-- `ScoutAiTagsTest.kt`: ScoutAiTagsTest
-- `ScoutAnimeRecapsTest.kt`: ScoutAnimeRecapsTest
-- `ScoutAnswersTest.kt`: ScoutAnswersTest
-- `ScoutArtworkTest.kt`: ScoutArtworkTest
-- `ScoutCatalogProviderTest.kt`: ScoutCatalogProviderTest
-- `ScoutCountryShelfTest.kt`: ScoutCountryShelfTest
-- `ScoutEngineTest.kt`: ScoutEngineTest
-- `ScoutFolderSupportTest.kt`: ScoutFolderSupportTest
-- `ScoutKeywordNamesTest.kt`: ScoutKeywordNamesTest
-- `ScoutLeaveOutLanguagesTest.kt`: ScoutLeaveOutLanguagesTest
-- `ScoutLeaveOutTest.kt`: ScoutLeaveOutTest
-- `ScoutLimitFitTest.kt`: ScoutLimitFitTest
-- `ScoutLocalAwardsTest.kt`: ScoutLocalAwardsTest
-- `ScoutMixCatalogTest.kt`: ScoutMixCatalogTest
-- `ScoutMixSuggestionsTest.kt`: ScoutMixSuggestionsTest
-- `ScoutMoodAiTest.kt`: ScoutMoodAiTest
-- `ScoutMoodArtTest.kt`: ScoutMoodArtTest
-- `ScoutPicksAndTasteTest.kt`: ScoutPicksAndTasteTest
-- `ScoutPicksLogicTest.kt`: ScoutPicksLogicTest
-- `ScoutProfileFilesTest.kt`: ScoutProfileFilesTest
-- `ScoutReadyMixesTest.kt`: ScoutReadyMixesTest
-- `ScoutRegionTest.kt`: ScoutRegionTest
-- `ScoutSeasonKeyTest.kt`: ScoutSeasonKeyTest
-- `ScoutSlicesTest.kt`: ScoutSlicesTest
-
-## app/src/test/java/com/nuvio/tv/core/scout/ask
-
-- `AskEngineTest.kt`: AskEngineTest, AskTitleMatchTest, AskStorageTest
-- `AskLimitTest.kt`: AskLimitTest
-- `AskPhoneServerTest.kt`: AskPhoneServerTest
-- `AskPicksAiTest.kt`: AskPicksAiTest
-- `AskRecipeTest.kt`: AskRecipeTest
-- `AskSpendTest.kt`: AskSpendTest
-- `AskSwitchTest.kt`: AskSwitchTest
-
-## app/src/test/java/com/nuvio/tv/core/scout/sync
-
-- `ScoutRatingSyncLogicTest.kt`: ScoutRatingSyncLogicTest
+- `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
 
 ## app/src/test/java/com/nuvio/tv/core/sync
 
@@ -1115,9 +1116,10 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/data/local
 
-- `ScoutMixStoreTest.kt`: ScoutMixStoreTest
-- `ScoutStoreGenreRowsTest.kt`: ScoutStoreGenreRowsTest
-- `ScoutStoreSyncTest.kt`: ScoutStoreSyncTest
+- `DiscoverMixStoreTest.kt`: DiscoverMixStoreTest
+- `DiscoverOldNamesTest.kt`: DiscoverOldNamesTest
+- `DiscoverStoreGenreRowsTest.kt`: DiscoverStoreGenreRowsTest
+- `DiscoverStoreSyncTest.kt`: DiscoverStoreSyncTest
 - `SecondSubtitleStyleTest.kt`: SecondSubtitleStyleTest
 
 ## app/src/test/java/com/nuvio/tv/data/mediaserver
@@ -1126,10 +1128,10 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/domain/model
 
-- `ScoutAskOnCloseTest.kt`: ScoutAskOnCloseTest
-- `ScoutMixTest.kt`: ScoutMixTest
-- `ScoutPicksTest.kt`: ScoutPicksTest
-- `ScoutRatingTest.kt`: ScoutRatingTest
+- `DiscoverAskOnCloseTest.kt`: DiscoverAskOnCloseTest
+- `DiscoverMixTest.kt`: DiscoverMixTest
+- `DiscoverPicksTest.kt`: DiscoverPicksTest
+- `DiscoverRatingTest.kt`: DiscoverRatingTest
 
 ## app/src/test/java/com/nuvio/tv/launcher
 
@@ -1187,13 +1189,28 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
 
+## app/src/test/java/com/nuvio/tv/ui/screens/discover
+
+- `DiscoverKidsLeftoversTest.kt`: DiscoverKidsLeftoversTest
+- `DiscoverKidsMoodsTest.kt`: DiscoverKidsMoodsTest
+- `DiscoverMixViewModelTest.kt`: DiscoverMixViewModelTest
+- `DiscoverPagesTest.kt`: DiscoverPagesTest
+- `DiscoverPickerViewModelTest.kt`: DiscoverPickerViewModelTest
+- `DiscoverReadyTilesTest.kt`: DiscoverReadyTilesTest
+- `DiscoverRowTurnTest.kt`: DiscoverRowTurnTest
+- `TasteRowSaverTest.kt`: TasteRowSaverTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/discover/ask
+
+- `AskFocusTest.kt`: AskFocusTest
+
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
 - `HeroCentredRowTest.kt`: HeroCentredRowTest
+- `HeroDiscoverLineTest.kt`: HeroDiscoverLineTest
 - `HeroLandingKeysTest.kt`: HeroLandingKeysTest
 - `HeroLandingLayoutTest.kt`: HeroLandingLayoutTest
 - `HeroLandingTest.kt`: HeroLandingTest
-- `HeroScoutLineTest.kt`: HeroScoutLineTest
 - `HomeQuickTilesTest.kt`: HomeQuickTilesTest
 - `HomeShortRowsTest.kt`: HomeShortRowsTest
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
@@ -1210,21 +1227,6 @@ shared helpers: `docs/HELPERS.md`.
 - `Iec61937PackerTest.kt`: Iec61937PackerTest
 - `IecTrackReleaseTest.kt`: IecTrackReleaseTest
 - `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
-
-## app/src/test/java/com/nuvio/tv/ui/screens/scout
-
-- `ScoutKidsLeftoversTest.kt`: ScoutKidsLeftoversTest
-- `ScoutKidsMoodsTest.kt`: ScoutKidsMoodsTest
-- `ScoutMixViewModelTest.kt`: ScoutMixViewModelTest
-- `ScoutPagesTest.kt`: ScoutPagesTest
-- `ScoutPickerViewModelTest.kt`: ScoutPickerViewModelTest
-- `ScoutReadyTilesTest.kt`: ScoutReadyTilesTest
-- `ScoutRowTurnTest.kt`: ScoutRowTurnTest
-- `TasteRowSaverTest.kt`: TasteRowSaverTest
-
-## app/src/test/java/com/nuvio/tv/ui/screens/scout/ask
-
-- `AskFocusTest.kt`: AskFocusTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 
