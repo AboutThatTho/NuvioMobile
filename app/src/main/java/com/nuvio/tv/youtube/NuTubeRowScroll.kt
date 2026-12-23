@@ -14,6 +14,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import com.nuvio.tv.ui.components.distanceToEnd
 import com.nuvio.tv.ui.screens.home.rememberRowEndEase
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.abs
@@ -71,12 +72,4 @@ internal fun Modifier.nuTubeRowEndFade(state: LazyListState): Modifier {
             size = Size(width, size.height)
         )
     }
-}
-
-/** How far the row can still scroll, in pixels, once its last card is in sight; without end before that. */
-private fun LazyListState.distanceToEnd(): Float {
-    val info = layoutInfo
-    val last = info.visibleItemsInfo.lastOrNull() ?: return 0f
-    if (last.index < info.totalItemsCount - 1) return Float.POSITIVE_INFINITY
-    return (last.offset + last.size + info.afterContentPadding - info.viewportEndOffset).toFloat()
 }

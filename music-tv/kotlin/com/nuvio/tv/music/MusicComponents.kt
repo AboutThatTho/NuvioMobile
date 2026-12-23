@@ -100,6 +100,7 @@ import com.nuvio.tv.R
 import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.core.util.knownText
@@ -137,6 +138,7 @@ internal fun MusicCardRow(
         LazyRow(
             state = rowState,
             modifier = Modifier
+                .rowEdgeFade(rowState, 27.dp)
                 .onFocusChanged {
                     if (focused && !it.hasFocus && !used) scope.launch { rowState.scrollToItem(0) }
                     focused = it.hasFocus

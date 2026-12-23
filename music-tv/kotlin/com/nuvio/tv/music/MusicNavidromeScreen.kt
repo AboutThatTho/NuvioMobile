@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -55,6 +56,7 @@ import androidx.compose.foundation.verticalScroll
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.core.util.withAppLocale
@@ -530,6 +532,8 @@ private fun MusicLibraryContent(
         )
     }
     Spacer(Modifier.height(12.dp))
+    val albumList = rememberLazyListState()
+    val playlistList = rememberLazyListState()
     when {
         loading -> MusicLoading(Modifier.fillMaxWidth().height(240.dp))
         error != null -> MusicErrorState(
@@ -544,7 +548,8 @@ private fun MusicLibraryContent(
             stringResource(R.string.music_navidrome_no_playlists)
         )
         section == NavidromeSection.ALBUMS -> LazyColumn(
-            Modifier.fillMaxWidth().weight(1f),
+            Modifier.fillMaxWidth().weight(1f).listTopFade(albumList),
+            state = albumList,
             contentPadding = PaddingValues(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -562,7 +567,8 @@ private fun MusicLibraryContent(
             }
         }
         else -> LazyColumn(
-            Modifier.fillMaxWidth().weight(1f),
+            Modifier.fillMaxWidth().weight(1f).listTopFade(playlistList),
+            state = playlistList,
             contentPadding = PaddingValues(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
@@ -737,6 +743,7 @@ internal fun NavidromeSongList(
     onRetry: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit
 ) {
+    val listState = rememberLazyListState()
     when {
         loading -> MusicLoading(modifier)
         error != null -> MusicErrorState(
@@ -752,7 +759,8 @@ internal fun NavidromeSongList(
             )
         }
         else -> LazyColumn(
-            modifier,
+            modifier.listTopFade(listState),
+            state = listState,
             contentPadding = PaddingValues(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {

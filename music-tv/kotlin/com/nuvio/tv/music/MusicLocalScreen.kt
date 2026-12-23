@@ -22,6 +22,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -54,6 +55,7 @@ import com.music.bitchord.data.model.Song
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
@@ -93,8 +95,10 @@ internal fun MusicLocalScreen(
     val chooseFiles = rememberMusicFilePicker { songs -> onPlay(songs, 0) }
     val scanFocus = remember { FocusRequester() }
 
+    val listState = rememberLazyListState()
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        state = listState,
+        modifier = modifier.fillMaxSize().listTopFade(listState),
         contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {

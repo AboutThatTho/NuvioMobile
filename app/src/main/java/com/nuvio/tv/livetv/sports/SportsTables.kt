@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.annotation.StringRes
@@ -199,10 +200,13 @@ internal fun TablesPage(
             // Your leagues. Coming down onto them: the one showing (not whichever is nearest).
             val leagueReqs = remember { HashMap<String, FocusRequester>() }
             fun leagueReq(id: String) = leagueReqs.getOrPut(id) { FocusRequester() }
+            val leagueRow = rememberLazyListState()
             LazyRow(
                 Modifier.fillMaxWidth()
+                    .rowEdgeFade(leagueRow)
                     .focusRestorer { leagueId?.let { leagueReq(it) } ?: FocusRequester.Default }
                     .keepFocusWhileHeld(vertical = false),
+                state = leagueRow,
                 horizontalArrangement = Arrangement.spacedBy(7.dp),
                 contentPadding = PaddingValues(horizontal = 4.dp, vertical = SportsSpace.RowPad)
             ) {
@@ -366,6 +370,7 @@ private fun TableView(
             }
             LazyRow(
                 Modifier.fillMaxWidth().padding(top = SportsSpace.RowGap)
+                    .rowEdgeFade(tabState)
                     .focusRestorer { tabReq(shownName) }
                     .keepFocusWhileHeld(vertical = false),
                 state = tabState,

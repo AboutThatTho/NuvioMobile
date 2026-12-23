@@ -6,6 +6,8 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.listTopFade
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -208,10 +210,12 @@ internal fun MusicSearchScreen(
         }
 
         if (state.suggestions.isNotEmpty() && state.query.isNotBlank()) {
+            val suggestionRow = rememberLazyListState()
             LazyRow(
+                state = suggestionRow,
                 contentPadding = PaddingValues(horizontal = 26.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(top = 10.dp)
+                modifier = Modifier.padding(top = 10.dp).rowEdgeFade(suggestionRow)
             ) {
                 itemsIndexed(state.suggestions) { _, suggestion ->
                     MusicButton(suggestion, lift = false, onClick = {
@@ -225,10 +229,12 @@ internal fun MusicSearchScreen(
         }
 
         if (state.typeahead.isNotEmpty() && state.query.isNotBlank() && !state.submitted) {
+            val typeaheadRow = rememberLazyListState()
             LazyRow(
+                state = typeaheadRow,
                 contentPadding = PaddingValues(horizontal = 26.dp),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.padding(top = 10.dp)
+                modifier = Modifier.padding(top = 10.dp).rowEdgeFade(typeaheadRow)
             ) {
                 itemsIndexed(
                     items = state.typeahead,
@@ -304,7 +310,7 @@ internal fun MusicSearchScreen(
                     }
                     LazyColumn(
                         state = listState,
-                        modifier = Modifier.weight(1f),
+                        modifier = Modifier.weight(1f).listTopFade(listState),
                         contentPadding = PaddingValues(horizontal = 26.dp, vertical = 4.dp),
                         verticalArrangement = Arrangement.spacedBy(4.dp)
                     ) {

@@ -87,6 +87,7 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.LocalSidebarExpanded
+import com.nuvio.tv.youtube.tabStripEdgeFade
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -862,7 +863,8 @@ private fun MusicTopNavigation(
         val entry = Modifier.focusProperties {
             enter = { if (it == FocusDirection.Up && MusicTopTabs.any { tab -> tab.first == selectedTab }) initialFocus else FocusRequester.Default }
         }.focusGroup()
-        NuvioTabRow(width.then(entry).horizontalScroll(rememberScrollState()).padding(NUVIO_TAB_LIFT_ROOM)) {
+        val tabScroll = rememberScrollState()
+        NuvioTabRow(width.then(entry).tabStripEdgeFade(tabScroll).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM)) {
             MusicTopTabs.forEachIndexed { index, (tab, label) ->
                 NuvioTab(
                     stringResource(label),

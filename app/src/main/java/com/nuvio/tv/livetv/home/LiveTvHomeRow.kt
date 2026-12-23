@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.home
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -183,6 +184,7 @@ fun LiveTvHomeRow(
         HomeRowScroll(startPadding) {
             LazyRow(
                 state = listState,
+                modifier = Modifier.rowEdgeFade(listState, startPadding),
                 contentPadding = PaddingValues(start = startPadding, end = maxOf(startPadding, 24.dp)),
                 horizontalArrangement = Arrangement.spacedBy(10.dp)
             ) {
