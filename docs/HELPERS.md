@@ -156,6 +156,7 @@ to change a line, change the KDoc.
   - `NUVIO_ROUND_ICON`: The icon in a round button.
   - `NuvioButtonSurface()`: What both buttons are drawn on.
   - `nuvioButtonColors()`: A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere.
+  - `NuvioButtonLook()`: The button drawn only, for a bar whose page moves the highlight itself (the players' bars): it takes no focus and no press; the caller adds those.
 - `NuvioDialog.kt`
   - `NuvioDialog()`
 - `NuvioMenu.kt`
@@ -164,6 +165,11 @@ to change a line, change the KDoc.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
   - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture ([anchor], its place on the screen in pixel...
+- `NuvioParts.kt`
+  - `NuvioSwitch()`: An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch).
+  - `NuvioGroupHeading()`: The small heading over a group of rows in a panel, a dialog or Settings.
+  - `NuvioMessage()`: What a page or a panel says when it has nothing to show or couldn't load: [title], [text] under it, and one button ([action], [onAction]).
+  - `nuvioFieldLook()`: How a text box looks: its fill, corner and edge, and the theme's highlight while [focused].
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
 - `NuvioTabs.kt`
