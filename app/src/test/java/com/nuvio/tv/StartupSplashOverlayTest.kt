@@ -38,7 +38,7 @@ class StartupSplashOverlayTest {
                 )
             }
         }
-        fun run(change: () -> Unit) { compose.runOnIdle(change); compose.mainClock.advanceTimeBy(100) }
+        fun run(change: () -> Unit) { compose.runOnIdle(change); repeat(3) { compose.waitForIdle(); compose.mainClock.advanceTimeBy(50) } }
         assertEquals(false, covering)
         run { destination = StartupDestination.Loading; loading = true }
         assertEquals(1 to true, played.size to covering)

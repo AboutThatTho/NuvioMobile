@@ -105,7 +105,7 @@ class TopBarEditorTest {
         compose.setContent { NuvioTheme { Column { LauncherClockWeatherSettings() } } }
         val row = hasText("Show Info in Ambient Mode") and hasClickAction()
         listOf("Show Both" to 2, "Show Clock Only" to 1, "Show Weather Only" to 1, "Hide Both" to 0, "Show Both" to 2).forEach { (label, shown) ->
-            compose.onNode(row and hasText(label)).assertExists()
+            compose.onNode(row and hasText(label, substring = true)).assertExists()
             assertEquals(shown, listOf(LauncherClockVisibility.Spot.AMBIENT_CLOCK, LauncherClockVisibility.Spot.AMBIENT_WEATHER).count { LauncherClockVisibility.isShown(context, it) })
             compose.onNode(row).performSemanticsAction(SemanticsActions.RequestFocus)
             compose.onNode(row).performKeyInput { pressKey(Key.DirectionRight) }

@@ -473,7 +473,7 @@ private fun ScreensaverTileArt(modifier: Modifier) {
 
 /** How far the date shrinks or grows to be as wide as the clock and weather over it. */
 private const val DATE_SMALLEST = .85f
-private const val DATE_LARGEST = 1.2f
+private const val DATE_LARGEST = 1.4f
 
 private val ALL_SETTINGS_SIZE = 44.dp
 

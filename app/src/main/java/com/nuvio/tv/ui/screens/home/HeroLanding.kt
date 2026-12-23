@@ -211,7 +211,9 @@ internal fun HeroLandingHost(
 
     // While the hero shows, or may be about to, the highlight never touches the rows: whatever asks for one of their
     // cards (Home's start-up, the Home button, the side menu closing) gets the hero, or waits for it.
-    val holdRows by rememberUpdatedState(!mobile && landing && !downIntent && (active || !settled))
+    // Worked out on the spot: Down sets [downIntent] and moves into the rows in one go.
+    val mayShow = !mobile && (active || !settled)
+    fun holdRows() = mayShow && landing && !downIntent
     val turnedAway = remember { booleanArrayOf(false) }
     LaunchedEffect(settled, active, landing) {
         // It turned out there is no hero: the rows take the highlight they were kept from.
@@ -404,7 +406,7 @@ internal fun HeroLandingHost(
                 }
                 .focusProperties {
                     onEnter = {
-                        if (holdRows) {
+                        if (holdRows()) {
                             turnedAway[0] = true
                             if (!active || !HeroLanding.focusHero()) cancelFocusChange()
                         }
