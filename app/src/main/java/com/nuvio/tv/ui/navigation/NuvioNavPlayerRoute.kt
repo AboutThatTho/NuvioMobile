@@ -271,7 +271,7 @@ internal fun NavGraphBuilder.playerDestination(
                 nullable = true
                 defaultValue = null
             },
-            navArgument("youtubeLive") { // OneTube
+            navArgument("youtubeLive") { // nuTube
                 type = NavType.StringType
                 nullable = true
                 defaultValue = "false"
@@ -333,8 +333,8 @@ internal fun NavGraphBuilder.playerDestination(
         val upNextVideoId = backStackEntry.arguments?.getString("contentId")
             ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
             ?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)
-        // The OneTube page's view model when it's underneath; otherwise (Continue Watching on Home)
-        // the player's own, so the OneTube controls still work. Only for OneTube videos.
+        // The nuTube page's view model when it's underneath; otherwise (Continue Watching on Home)
+        // the player's own, so the nuTube controls still work. Only for nuTube videos.
         val youtubeVm: com.nuvio.tv.youtube.YouTubeViewModel? = when {
             youtubeEntry != null -> androidx.hilt.navigation.compose.hiltViewModel<com.nuvio.tv.youtube.YouTubeViewModel>(youtubeEntry)
             upNextVideoId != null -> androidx.hilt.navigation.compose.hiltViewModel<com.nuvio.tv.youtube.YouTubeViewModel>()
@@ -377,8 +377,8 @@ internal fun NavGraphBuilder.playerDestination(
                 ytPlayerVm.stopChat()
             }
         }
-        // OneTube carries on when you leave a video with Background Audio or Picture-in-Picture.
-        com.nuvio.tv.youtube.OneTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
+        // nuTube carries on when you leave a video with Background Audio or Picture-in-Picture.
+        com.nuvio.tv.youtube.NuTubeBackgroundPlayerHooks(backStackEntry.arguments, upNextVideoId, upNextPlayerVm) { ytState.info }
 
         PlayerScreen(
             previewKeyHook = hook@{ e ->
@@ -412,7 +412,7 @@ internal fun NavGraphBuilder.playerDestination(
             // Background audio or picture-in-picture: the player closes and the video carries on (once it has started).
             onYouTubeCarryOn = if (upNextVideoId != null) ({ mode ->
                 if (upNextPlayerVm.playbackTimeline.value.duration > 0) {
-                    com.nuvio.tv.youtube.OneTubeBackground.carryOnAs(mode)
+                    com.nuvio.tv.youtube.NuTubeBackground.carryOnAs(mode)
                     navController.popBackStack()
                 }
             }) else null,

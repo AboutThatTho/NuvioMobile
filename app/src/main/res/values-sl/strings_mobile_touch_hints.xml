@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Dotik: pozabi (Koledar spet sam izbere kanal)"</string>
     <string name="iptv_gx_empty_search_touch">"Tapnite Skupine nad kanali, nato Iskanje."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Odkar se je aplikacija zagnala."</string>
-    <string name="onetube_hold_like_touch">"Pritisnite in držite komentar, da ga všečkate."</string>
+    <string name="nutube_hold_like_touch">"Pritisnite in držite komentar, da ga všečkate."</string>
     <string name="home_rows_option_hold_page_touch">"Pritisnite in držite za stran tekme"</string>
     <string name="home_rows_option_hold_play_touch">"Pritisnite in držite za takojšnje predvajanje tekme"</string>
     <string name="nutube_tab_order_hint_touch">"Tapnite zavihek, da ga primete, nato tapnite mesto, kamor sodi."</string>

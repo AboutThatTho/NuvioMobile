@@ -6,7 +6,7 @@ import com.nuvio.tv.ui.screens.settings.SettingsCategory
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
- * A page asking Settings to open on one of its own sections (the OneTube page's gear goes to Settings → OneTube).
+ * A page asking Settings to open on one of its own sections (the nuTube page's gear goes to Settings → nuTube).
  * SettingsScreen takes the request when it composes and clears it.
  */
 internal object SettingsCategoryLaunch {
@@ -15,7 +15,7 @@ internal object SettingsCategoryLaunch {
     private const val OPENED_OVER = "settings_opened_over_page"
 
     /**
-     * Opens Settings on top of the page you're on (OneTube's gear, Home's Launcher settings), so Back returns to it.
+     * Opens Settings on top of the page you're on (nuTube's gear, Home's Launcher settings), so Back returns to it.
      * Marked, so leaving for another section takes it off that page again: see [leaveSettingsOpenedOverPage].
      */
     fun openOver(navController: NavHostController, category: SettingsCategory?) {
@@ -26,7 +26,7 @@ internal object SettingsCategoryLaunch {
 
     /**
      * Before the side menu switches section: Settings opened over a page is closed first, so the page keeps its own
-     * place. Otherwise coming back to OneTube (or Home) later reopened Settings, as part of where you'd left it.
+     * place. Otherwise coming back to nuTube (or Home) later reopened Settings, as part of where you'd left it.
      */
     fun leaveSettingsOpenedOverPage(navController: NavHostController) {
         val entry = navController.currentBackStackEntry ?: return

@@ -138,7 +138,7 @@ private const val SETTINGS_DETAIL_ANIM_OUT_DURATION_MS = 180
 // The focus window has two parts: SETTINGS_DETAIL_FOCUS_DELAY_MS before the first request, then
 // this long retrying once per frame (stopping as soon as it lands), before focus falls back to a
 // directional move. At least the enter animation, and long enough for a page's first opening
-// (OneTube, Launcher), which can take longer than that to lay out: the fallback move then landed
+// (nuTube, Launcher), which can take longer than that to lay out: the fallback move then landed
 // on the rail's next section. Timed rather than counted in frames since that assumes a refresh rate.
 // Fork: a slow TV box can take several seconds to lay out a page on its first opening (issue: Launcher
 // Settings landing on Remote & Buttons), so wait longer, stop as soon as the user presses a key, and never
@@ -233,7 +233,7 @@ fun SettingsScreen(
 
     val isRtl = isRtlLayout()
     val isHorizonStyle = NuvioTheme.settingsUiStyle == SettingsUiStyle.HORIZON || com.nuvio.tv.mobile.rememberIsMobileView() // Phone uses the top tab rail
-    // A page that sent the user here for one section (OneTube's gear, Home's Launcher settings) opens on it
+    // A page that sent the user here for one section (nuTube's gear, Home's Launcher settings) opens on it
     // from the first frame, rather than showing the first section and then moving.
     val launchCategory = remember {
         com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.value?.takeIf { wanted -> visibleSections.any { it.category == wanted } }
@@ -479,7 +479,7 @@ fun SettingsScreen(
         SettingsOpenAt.pending.value = null
     }
 
-    // A page that sent the user here for one section (OneTube's gear): open on it.
+    // A page that sent the user here for one section (nuTube's gear): open on it.
     val requestedCategory by com.nuvio.tv.launcher.SettingsCategoryLaunch.pending.collectAsStateWithLifecycle()
     LaunchedEffect(requestedCategory, visibleSections) {
         val wanted = requestedCategory ?: return@LaunchedEffect

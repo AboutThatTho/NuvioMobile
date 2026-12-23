@@ -62,9 +62,9 @@ internal fun YouTubeItemMenuDialog(
     BackHandler(enabled = confirmingDelete) { confirmingDelete = false }
 
     NuvioMenuDialog(
-        title = if (creatingPlaylist) stringResource(R.string.onetube_new_playlist) else menu.item.title,
+        title = if (creatingPlaylist) stringResource(R.string.nutube_new_playlist) else menu.item.title,
         subtitle = when {
-            creatingPlaylist -> stringResource(R.string.onetube_video_added)
+            creatingPlaylist -> stringResource(R.string.nutube_video_added)
             // A channel card's own title is its channel name; videos carry the author.
             isChannel -> menu.item.author?.takeIf { it.isNotBlank() } ?: menu.item.title
             else -> menu.item.author
@@ -79,11 +79,11 @@ internal fun YouTubeItemMenuDialog(
                 NuvioTextField(
                     value = newPlaylistName,
                     onValueChange = { newPlaylistName = it },
-                    placeholder = stringResource(R.string.onetube_playlist_name),
+                    placeholder = stringResource(R.string.nutube_playlist_name),
                     modifier = Modifier.fillMaxWidth()
                 )
                 NuvioMenuRow(
-                    stringResource(R.string.onetube_save_to_new_playlist),
+                    stringResource(R.string.nutube_save_to_new_playlist),
                     onClick = { create() },
                     enabled = newPlaylistName.isNotBlank() && !menu.busy
                 )
@@ -91,11 +91,11 @@ internal fun YouTubeItemMenuDialog(
             }
             confirmingDelete -> {
                 Text(
-                    stringResource(R.string.onetube_delete_video_confirm, menu.item.title),
+                    stringResource(R.string.nutube_delete_video_confirm, menu.item.title),
                     style = MaterialTheme.typography.bodyMedium,
                     color = NuvioTheme.colors.TextPrimary
                 )
-                NuvioMenuRow(stringResource(R.string.onetube_delete_playlist), onClick = onDeletePlaylist, enabled = !menu.busy)
+                NuvioMenuRow(stringResource(R.string.nutube_delete_playlist), onClick = onDeletePlaylist, enabled = !menu.busy)
                 NuvioMenuRow(stringResource(R.string.action_cancel), onClick = { confirmingDelete = false })
             }
             else -> {
@@ -103,26 +103,26 @@ internal fun YouTubeItemMenuDialog(
                 // answers, so rows don't pop in and push the others about.
                 val waiting = "…" // theme-check: ok: a symbol, not text
                 if (isVideo) NuvioMenuRow(
-                    stringResource(R.string.onetube_open_channel),
+                    stringResource(R.string.nutube_open_channel),
                     onClick = onOpenChannel,
                     enabled = hasChannel,
                     value = if (!hasChannel && menu.loadingChannel) waiting else null
                 )
-                if (isChannel) NuvioMenuRow(stringResource(R.string.onetube_open_channel), onClick = onOpenItem)
+                if (isChannel) NuvioMenuRow(stringResource(R.string.nutube_open_channel), onClick = onOpenItem)
                 if (menu.item.kind == YtKind.PLAYLIST) {
-                    NuvioMenuRow(stringResource(R.string.onetube_open_playlist), onClick = onOpenItem)
+                    NuvioMenuRow(stringResource(R.string.nutube_open_playlist), onClick = onOpenItem)
                     NuvioMenuRow(
-                        stringResource(if (menu.pinned) R.string.onetube_unpin else R.string.onetube_pin),
+                        stringResource(if (menu.pinned) R.string.nutube_unpin else R.string.nutube_pin),
                         onClick = onTogglePinned,
                         enabled = !menu.busy
                     )
-                    NuvioMenuRow(stringResource(R.string.onetube_delete_playlist), onClick = { confirmingDelete = true }, enabled = !menu.busy)
+                    NuvioMenuRow(stringResource(R.string.nutube_delete_playlist), onClick = { confirmingDelete = true }, enabled = !menu.busy)
                 }
                 // Signed in, Subscribe is always there (waiting for the answer); signed out, only once it's known.
                 if ((isVideo || isChannel) && (menu.signedIn || (hasChannel && menu.subscribed != null))) {
                     val known = hasChannel && menu.subscribed != null
                     NuvioMenuRow(
-                        stringResource(if (menu.subscribed == true) R.string.onetube_unsubscribe else R.string.onetube_subscribe),
+                        stringResource(if (menu.subscribed == true) R.string.nutube_unsubscribe else R.string.nutube_subscribe),
                         onClick = onToggleSubscribe,
                         enabled = known && !menu.busy,
                         value = if (!known && (menu.loadingChannel || hasChannel)) waiting else null
@@ -131,7 +131,7 @@ internal fun YouTubeItemMenuDialog(
                 if (isVideo && (menu.signedIn || menu.playlists != null)) {
                     val playlists = menu.playlists
                     NuvioMenuRow(
-                        stringResource(if (showPlaylists) R.string.onetube_hide_playlists else R.string.onetube_add_to_playlist),
+                        stringResource(if (showPlaylists) R.string.nutube_hide_playlists else R.string.nutube_add_to_playlist),
                         onClick = { showPlaylists = !showPlaylists },
                         enabled = playlists != null && !menu.loadingPlaylists && !menu.busy,
                         value = if (menu.loadingPlaylists || playlists == null) waiting else null
@@ -146,11 +146,11 @@ internal fun YouTubeItemMenuDialog(
                             )
                         }
                     }
-                    NuvioMenuRow(stringResource(R.string.onetube_new_playlist), onClick = { creatingPlaylist = true }, enabled = !menu.busy)
+                    NuvioMenuRow(stringResource(R.string.nutube_new_playlist), onClick = { creatingPlaylist = true }, enabled = !menu.busy)
                 }
                 if (isVideo || (isChannel && hasChannel)) {
                     NuvioMenuRow(
-                        stringResource(R.string.onetube_block_channel),
+                        stringResource(R.string.nutube_block_channel),
                         onClick = onBlockChannel,
                         enabled = hasChannel && !menu.busy,
                         value = if (!hasChannel && menu.loadingChannel) waiting else null
@@ -158,10 +158,10 @@ internal fun YouTubeItemMenuDialog(
                 }
                 if (isVideo && !menu.item.isLive) NuvioMenuRow(stringResource(R.string.nutube_download), onClick = onDownload)
                 if (isVideo && menu.playlistId != null && menu.signedIn) {
-                    NuvioMenuRow(stringResource(R.string.onetube_remove_from_this_playlist), onClick = onRemoveFromPlaylist, enabled = !menu.busy)
+                    NuvioMenuRow(stringResource(R.string.nutube_remove_from_this_playlist), onClick = onRemoveFromPlaylist, enabled = !menu.busy)
                 }
                 if (isVideo) {
-                    NuvioMenuRow(stringResource(R.string.onetube_not_interested), onClick = onNotInterested, enabled = !menu.busy)
+                    NuvioMenuRow(stringResource(R.string.nutube_not_interested), onClick = onNotInterested, enabled = !menu.busy)
                 }
                 if (rowTitle != null) {
                     NuvioMenuRow(

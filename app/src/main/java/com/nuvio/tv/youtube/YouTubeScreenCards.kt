@@ -216,7 +216,7 @@ internal fun ItemCard(
             (if (isChannel) Modifier.fillMaxHeight().aspectRatio(1f) else Modifier.fillMaxSize())
                 .graphicsLayer { scaleX = scale; scaleY = scale }
                 .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
-                .clip(shape).background(OneTubeColors.Shade)
+                .clip(shape).background(NuTubeColors.Shade)
         ) {
             AsyncImage(
                 model = item.thumbnail,
@@ -239,7 +239,7 @@ internal fun ItemCard(
                         .fillMaxWidth()
                         .clip(RoundedCornerShape(1.5.dp))
                         .height(3.dp)
-                        .background(OneTubeColors.Shade.copy(alpha = 0.3f))
+                        .background(NuTubeColors.Shade.copy(alpha = 0.3f))
                 ) {
                     Box(
                         Modifier.fillMaxWidth(watched / 100f).clip(RoundedCornerShape(1.5.dp)).height(3.dp)
@@ -248,20 +248,20 @@ internal fun ItemCard(
                 }
             }
             val badge = when {
-                item.isLive -> stringResource(R.string.onetube_live_badge)
+                item.isLive -> stringResource(R.string.nutube_live_badge)
                 isChannel -> null
-                item.kind == YtKind.PLAYLIST -> stringResource(R.string.onetube_playlist_tag)
+                item.kind == YtKind.PLAYLIST -> stringResource(R.string.nutube_playlist_tag)
                 else -> item.badge
             }
             if (!badge.isNullOrBlank()) {
                 Text(
                     badge,
-                    color = OneTubeColors.OnImage,
+                    color = NuTubeColors.OnImage,
                     style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(6.dp)
-                        .background(if (item.isLive) YtRed else OneTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(4.dp))
+                        .background(if (item.isLive) YtRed else NuTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(4.dp))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }

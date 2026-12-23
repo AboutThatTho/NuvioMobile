@@ -86,7 +86,7 @@ Music, apps and nuTube keep playing in the background and show up top with Now P
 | **[Live TV](guide/live-tv.md)** | The TV guide, overlay mode, recordings, On Demand, channel management |
 | **[Sports](guide/sports.md)** | Your teams, tables, 200+ leagues, game panels, reminders |
 | **[Calendar](guide/calendar.md)** | Episodes, games and recordings in one place |
-| **[nuTube and Music](guide/onetube-music.md)** | YouTube and music, built in |
+| **[nuTube and Music](guide/nutube-music.md)** | YouTube and music, built in |
 | **[Sync and profiles](guide/sync-profiles.md)** | What follows you from TV to TV, and what each profile keeps |
 | **[Remote controls](CONTROLS.md)** | Every button for the guide, full screen, Sports, Calendar and more |
 | **[FAQ](guide/faq.md)** | Common questions |

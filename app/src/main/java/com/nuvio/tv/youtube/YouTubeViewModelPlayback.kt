@@ -27,7 +27,7 @@ fun YouTubeViewModel.prefetchFirstContinueWatching() {
     lookupById(first.videoId, first.title, first.posterOrStill)
 }
 /**
- * Starts resolving the first video on a loaded feed, so the first click on OneTube doesn't wait for the
+ * Starts resolving the first video on a loaded feed, so the first click on nuTube doesn't wait for the
  * cold start. Same warm-up as Continue Watching, but without the hover delay. Only on the feed itself
  * (not a channel, playlist or search page).
  */
@@ -283,7 +283,7 @@ fun YouTubeViewModel.openShort(item: YtItem, from: List<YtItem>) {
             if (_resolving.value != id) return@launch // another card was picked meanwhile
             result.fold(
                 onSuccess = { showShort(item, it) },
-                onFailure = { _error.value = it.message ?: text(R.string.onetube_play_failed) }
+                onFailure = { _error.value = it.message ?: text(R.string.nutube_play_failed) }
             )
         } finally {
             if (_resolving.value == id) _resolving.value = null
@@ -349,17 +349,17 @@ internal fun YouTubeViewModel.friendlyReason(reason: String?): String {
     val signedIn = runCatching { service.signInService.isSigned }.getOrDefault(false)
     return when {
         "age" in r || "confirm your age" in r || "inappropriate" in r ->
-            if (signedIn) text(R.string.onetube_age_account)
-            else text(R.string.onetube_age_signin)
-        "country" in r || "region" in r || "location" in r -> text(R.string.onetube_country)
-        "private" in r -> text(R.string.onetube_private)
-        "member" in r || "join this channel" in r -> text(R.string.onetube_members)
-        "premiere" in r || "will begin" in r || "live event" in r -> text(R.string.onetube_not_started)
-        "copyright" in r -> text(R.string.onetube_copyright)
+            if (signedIn) text(R.string.nutube_age_account)
+            else text(R.string.nutube_age_signin)
+        "country" in r || "region" in r || "location" in r -> text(R.string.nutube_country)
+        "private" in r -> text(R.string.nutube_private)
+        "member" in r || "join this channel" in r -> text(R.string.nutube_members)
+        "premiere" in r || "will begin" in r || "live event" in r -> text(R.string.nutube_not_started)
+        "copyright" in r -> text(R.string.nutube_copyright)
         "removed" in r || "terminated" in r || "no longer available" in r || "unavailable" in r ->
-            text(R.string.onetube_unavailable)
-        "sign in" in r -> text(R.string.onetube_sign_in_watch)
-        reason.isNullOrBlank() -> text(R.string.onetube_cant_play)
+            text(R.string.nutube_unavailable)
+        "sign in" in r -> text(R.string.nutube_sign_in_watch)
+        reason.isNullOrBlank() -> text(R.string.nutube_cant_play)
         else -> reason
     }
 }
@@ -367,8 +367,8 @@ internal fun YouTubeViewModel.playable(info: MediaItemFormatInfo): Boolean {
     if (info.isUnplayable) return false
     // Live HLS works from these clients; their URLs for finished videos usually give a 403.
     if (!info.isLive && info.clientInfo?.clientName in BROKEN_CLIENTS) return false
-    // YouTube refused this client's links earlier in the session (see OneTubeStreamRefresh).
-    if (!info.isLive && OneTubeStreamRefresh.isRefused(info.clientInfo?.clientName)) return false
+    // YouTube refused this client's links earlier in the session (see NuTubeStreamRefresh).
+    if (!info.isLive && NuTubeStreamRefresh.isRefused(info.clientInfo?.clientName)) return false
     if (info.isLive) {
         // A live answer that only has adaptive DASH can be a dynamic manifest the player
         // can't use. Try the next client: another one usually has HLS or YouTube's own

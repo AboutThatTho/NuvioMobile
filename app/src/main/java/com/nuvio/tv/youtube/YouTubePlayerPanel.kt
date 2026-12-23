@@ -102,7 +102,7 @@ private class PanelEntry(
 )
 
 /**
- * The OneTube sheet over the player: comments, replies and playlists, rising from the bottom of the screen.
+ * The nuTube sheet over the player: comments, replies and playlists, rising from the bottom of the screen.
  * The video's actions live in the player controls. Back goes up a level, then closes the sheet.
  */
 @Composable
@@ -261,10 +261,10 @@ fun BoxScope.YouTubePlayerPanel(
 
             // The heading for this level. The list below it is always there, so it always owns the remote.
             when (mode) {
-                PanelMode.HOME -> Text(stringResource(R.string.onetube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
-                PanelMode.PLAYLISTS -> Text(stringResource(R.string.onetube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
-                PanelMode.COMMENTS -> Text(stringResource(R.string.onetube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
-                PanelMode.REPLIES -> Text(stringResource(R.string.onetube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
+                PanelMode.HOME -> Text(stringResource(R.string.nutube_chapters_recommendations), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
+                PanelMode.PLAYLISTS -> Text(stringResource(R.string.nutube_save_to_playlist), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
+                PanelMode.COMMENTS -> Text(stringResource(R.string.nutube_comments), style = MaterialTheme.typography.headlineSmall, color = TextMain, modifier = Modifier.spokenHeading())
+                PanelMode.REPLIES -> Text(stringResource(R.string.nutube_replies), style = MaterialTheme.typography.headlineSmall, color = TextMain)
             }
 
             val busy = when (mode) {
@@ -279,10 +279,10 @@ fun BoxScope.YouTubePlayerPanel(
                 PanelMode.HOME -> buildList {
                     val chapters = info?.chapters.orEmpty()
                     if (chapters.isEmpty() && state.related.isEmpty() && !state.relatedLoading) {
-                        add(PanelEntry(stringResource(R.string.onetube_no_chapters), null))
+                        add(PanelEntry(stringResource(R.string.nutube_no_chapters), null))
                     }
                     if (chapters.isNotEmpty()) {
-                        add(PanelEntry(stringResource(R.string.onetube_chapters_label), null))
+                        add(PanelEntry(stringResource(R.string.nutube_chapters_label), null))
                         chapters.forEach { (title, startMs) ->
                             add(PanelEntry(title, formatChapterTime(startMs)) {
                                 onSeekTo(startMs)
@@ -290,7 +290,7 @@ fun BoxScope.YouTubePlayerPanel(
                             })
                         }
                     }
-                    add(PanelEntry(stringResource(R.string.onetube_related_videos), null))
+                    add(PanelEntry(stringResource(R.string.nutube_related_videos), null))
                     state.related.forEach { item ->
                         add(PanelEntry(
                             title = item.title,
@@ -342,10 +342,10 @@ fun BoxScope.YouTubePlayerPanel(
             if (!busy && (entries.isEmpty() || (mode == PanelMode.REPLIES && state.replies.isEmpty()))) {
                 Text(
                     when (mode) {
-                        PanelMode.HOME -> if (state.relatedLoading) stringResource(R.string.onetube_loading_recommendations) else stringResource(R.string.onetube_no_chapters)
-                        PanelMode.PLAYLISTS -> stringResource(R.string.onetube_no_playlists)
-                        PanelMode.COMMENTS -> stringResource(R.string.onetube_no_comments)
-                        PanelMode.REPLIES -> stringResource(R.string.onetube_no_replies)
+                        PanelMode.HOME -> if (state.relatedLoading) stringResource(R.string.nutube_loading_recommendations) else stringResource(R.string.nutube_no_chapters)
+                        PanelMode.PLAYLISTS -> stringResource(R.string.nutube_no_playlists)
+                        PanelMode.COMMENTS -> stringResource(R.string.nutube_no_comments)
+                        PanelMode.REPLIES -> stringResource(R.string.nutube_no_replies)
                     },
                     style = MaterialTheme.typography.bodyMedium, color = TextMuted,
                     // In the replies the comment itself has the top.
@@ -370,7 +370,7 @@ fun BoxScope.YouTubePlayerPanel(
                             }
                         }
                     } else null,
-                    headerSpoken = stringResource(R.string.onetube_sort_by) + ", " + stringResource(if (state.commentsSort == 1) R.string.onetube_newest else R.string.onetube_top),
+                    headerSpoken = stringResource(R.string.nutube_sort_by) + ", " + stringResource(if (state.commentsSort == 1) R.string.nutube_newest else R.string.nutube_top),
                     onHeaderStep = { delta ->
                         val next = (state.commentsSort + delta).coerceIn(0, 1)
                         if (next != state.commentsSort) {
@@ -395,7 +395,7 @@ fun BoxScope.YouTubePlayerPanel(
             }
             if (inComments && entries.isNotEmpty()) {
                 Text(
-                    if (state.signedIn) stringResource(com.nuvio.tv.mobile.touchHint(R.string.onetube_hold_ok_like, R.string.onetube_hold_like_touch)) else stringResource(R.string.onetube_sign_in_like_comments),
+                    if (state.signedIn) stringResource(com.nuvio.tv.mobile.touchHint(R.string.nutube_hold_ok_like, R.string.nutube_hold_like_touch)) else stringResource(R.string.nutube_sign_in_like_comments),
                     style = MaterialTheme.typography.bodySmall, color = TextMuted
                 )
             }
@@ -421,14 +421,14 @@ private fun RecommendationsContent(
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
-                text = title.ifBlank { stringResource(R.string.onetube_up_next) },
+                text = title.ifBlank { stringResource(R.string.nutube_up_next) },
                 style = MaterialTheme.typography.headlineSmall,
                 color = TextMain,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.spokenHeading().weight(1f)
             )
-            Text(stringResource(R.string.onetube_back_return), style = MaterialTheme.typography.bodySmall, color = TextMuted)
+            Text(stringResource(R.string.nutube_back_return), style = MaterialTheme.typography.bodySmall, color = TextMuted)
         }
 
         LazyColumn(
@@ -437,7 +437,7 @@ private fun RecommendationsContent(
         ) {
             if (chapters.isNotEmpty()) {
                 item {
-                    Text(stringResource(R.string.onetube_chapters), style = MaterialTheme.typography.titleSmall, color = TextMain)
+                    Text(stringResource(R.string.nutube_chapters), style = MaterialTheme.typography.titleSmall, color = TextMain)
                 }
                 item {
                     LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -459,12 +459,12 @@ private fun RecommendationsContent(
             }
 
             item {
-                Text(stringResource(R.string.onetube_related_suggestions), style = MaterialTheme.typography.titleSmall, color = TextMain)
+                Text(stringResource(R.string.nutube_related_suggestions), style = MaterialTheme.typography.titleSmall, color = TextMain)
             }
             if (related.isEmpty() && loading) {
-                item { Text(stringResource(R.string.onetube_loading_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
+                item { Text(stringResource(R.string.nutube_loading_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
             } else if (related.isEmpty()) {
-                item { Text(stringResource(R.string.onetube_no_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
+                item { Text(stringResource(R.string.nutube_no_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
             } else {
                 item {
                     LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -633,15 +633,15 @@ private fun ChannelRecommendationCard(
                 )
             }
             Text(
-                stringResource(R.string.onetube_channel_tag),
-                color = OneTubeColors.OnImage,
+                stringResource(R.string.nutube_channel_tag),
+                color = NuTubeColors.OnImage,
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(6.dp)
                     .clip(RoundedCornerShape(4.dp))
-                    .background(OneTubeColors.Shade.copy(alpha = 0.75f))
+                    .background(NuTubeColors.Shade.copy(alpha = 0.75f))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             )
         }

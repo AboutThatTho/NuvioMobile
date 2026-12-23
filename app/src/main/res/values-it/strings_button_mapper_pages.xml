@@ -10,7 +10,7 @@
     <string name="button_mapper_page_downloads">"Download"</string>
     <string name="button_mapper_page_collections">"Collezioni"</string>
     <string name="button_mapper_open_page">"Apri %1$s"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Pagina App"</string>
     <string name="button_mapper_open_page_subtitle">"Apri la pagina %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Apri il menu ingranaggio"</string>
@@ -18,7 +18,7 @@
     <string name="button_mapper_open_google_home">"Apri Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Apri il pannello Google Home del menu ingranaggio (solo Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Vai a ciò che è in riproduzione"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"Apri ciò che è in riproduzione: Musica, un video OneTube o l\'app che sta suonando"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Apri ciò che è in riproduzione: Musica, un video nuTube o l\'app che sta suonando"</string>
     <string name="button_mapper_background_audio_play_pause">"Riproduci/metti in pausa l\'audio in background"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"Mette in pausa o riprende ciò che mostra la scheda In riproduzione della Home, anche sotto un video"</string>
     <string name="button_mapper_open_recent_apps">"Apri le app recenti"</string>

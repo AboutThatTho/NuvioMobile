@@ -10,7 +10,7 @@ import android.content.Context
  * gave a token, and the video is kept here. The newest [MAX] are kept.
  */
 internal object YouTubeNotInterested {
-    private const val PREFS = "onetube_not_interested"
+    private const val PREFS = "nutube_not_interested"
     private const val KEY_IDS = "video_ids"
     private const val MAX = 500
 
@@ -19,6 +19,7 @@ internal object YouTubeNotInterested {
     private fun ids(context: Context): LinkedHashSet<String> = cache ?: synchronized(this) {
         cache ?: LinkedHashSet(
             context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+                .also { NuTubeOldNames.moveNotInterested(context.applicationContext, it, KEY_IDS) }
                 .getString(KEY_IDS, null)?.split(',')?.filter { it.isNotBlank() }.orEmpty()
         ).also { cache = it }
     }

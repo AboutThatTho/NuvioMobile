@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Tryk: glem det (Kalender vælger selv kanalen igen)"</string>
     <string name="iptv_gx_empty_search_touch">"Tryk på Grupper over kanalerne og derefter Søg."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Siden appen startede."</string>
-    <string name="onetube_hold_like_touch">"Tryk og hold på en kommentar for at synes godt om den."</string>
+    <string name="nutube_hold_like_touch">"Tryk og hold på en kommentar for at synes godt om den."</string>
     <string name="home_rows_option_hold_page_touch">"Tryk og hold for kampsiden"</string>
     <string name="home_rows_option_hold_play_touch">"Tryk og hold for at afspille kampen med det samme"</string>
     <string name="nutube_tab_order_hint_touch">"Tryk på en fane for at tage den, og tryk derefter på stedet, den skal hen."</string>

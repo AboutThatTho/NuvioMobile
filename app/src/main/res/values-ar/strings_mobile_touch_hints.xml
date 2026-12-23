@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"انقر: نسيانه (يختار التقويم القناة بنفسه مجددًا)"</string>
     <string name="iptv_gx_empty_search_touch">"انقر على المجموعات فوق القنوات ثم على البحث."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"منذ بدء تشغيل التطبيق."</string>
-    <string name="onetube_hold_like_touch">"اضغط مطوّلًا على تعليق للإعجاب به."</string>
+    <string name="nutube_hold_like_touch">"اضغط مطوّلًا على تعليق للإعجاب به."</string>
     <string name="home_rows_option_hold_page_touch">"اضغط مطوّلًا لفتح صفحة المباراة"</string>
     <string name="home_rows_option_hold_play_touch">"اضغط مطوّلًا لتشغيل المباراة مباشرة"</string>
     <string name="nutube_tab_order_hint_touch">"اضغط على علامة تبويب لالتقاطها، ثم اضغط على المكان الذي تريد وضعها فيه."</string>

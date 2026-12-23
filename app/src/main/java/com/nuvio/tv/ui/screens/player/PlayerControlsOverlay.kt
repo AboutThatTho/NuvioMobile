@@ -162,7 +162,7 @@ internal fun PlayerControlsOverlay(
     youtubeChatOn: Boolean,
     onYouTubeLoop: (() -> Unit)?,
     /** Leaves the player with the video carrying on: as sound alone, or in the small window. */
-    onYouTubeCarryOn: ((com.nuvio.tv.youtube.OneTubeBackground.CarryOn) -> Unit)?,
+    onYouTubeCarryOn: ((com.nuvio.tv.youtube.NuTubeBackground.CarryOn) -> Unit)?,
     youtubeRepeat: com.nuvio.tv.youtube.NuTubeRepeat,
     /** nuTube's quality menu (null while a live stream is on). */
     onYouTubeQuality: (() -> Unit)? = null,
@@ -218,7 +218,7 @@ internal fun PlayerControlsOverlay(
     // White text over video: a soft dark shadow behind it, on top of the fade.
     val overlayShadow = remember { Shadow(color = Color.Black.copy(alpha = 0.85f), offset = Offset(0f, 2f), blurRadius = 8f) }
     val progressUpTarget = if (showYouTubeButton) {
-        // OneTube: its action row sits above the seek bar; Up always reaches it.
+        // nuTube: its action row sits above the seek bar; Up always reaches it.
         youtubeActionsFocusRequester
     } else if (isLivePlayback) {
         progressBarUpFocusRequester ?: playPauseFocusRequester
@@ -370,7 +370,7 @@ internal fun PlayerControlsOverlay(
 
             if (!com.nuvio.tv.youtube.LocalNuTubeUpright.current) Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
-            // OneTube: Down from its action row goes to the seek bar, or to Play on a live stream.
+            // nuTube: Down from its action row goes to the seek bar, or to Play on a live stream.
             val youtubeDown = if (isLivePlayback) playPauseFocusRequester else progressBarFocusRequester
             val underVideo = com.nuvio.tv.youtube.LocalNuTubeUpright.current // Phone: the page under an upright video has these buttons
             // YouTube actions, above the seek bar.
@@ -383,18 +383,18 @@ internal fun PlayerControlsOverlay(
                     ) {
                         // Order (owner, Dec 17): playlist previous/next, channel, like, dislike, comments, find similar, then the rest.
                         onYouTubePrevious?.let { previous ->
-                            ControlButton(Icons.Default.SkipPrevious, contentDescription = stringResource(R.string.onetube_label_previous), onClick = previous, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
+                            ControlButton(Icons.Default.SkipPrevious, contentDescription = stringResource(R.string.nutube_label_previous), onClick = previous, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
                         }
                         onYouTubeNext?.let { next ->
-                            ControlButton(Icons.Default.SkipNext, contentDescription = stringResource(R.string.onetube_label_next), onClick = next, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
+                            ControlButton(Icons.Default.SkipNext, contentDescription = stringResource(R.string.nutube_label_next), onClick = next, downFocusRequester = youtubeDown, onFocused = onResetHideTimer)
                         }
                         if (!underVideo) onYouTubeChannel?.let { channel ->
                             ControlButton(
                                 icon = Icons.Default.AccountCircle,
                                 avatarUrl = youtubeChannelImage,
-                                contentDescription = stringResource(R.string.onetube_label_channel),
+                                contentDescription = stringResource(R.string.nutube_label_channel),
                                 onClick = channel,
-                                // Hold OK hides the channel from the OneTube page (it moved here from the side menu).
+                                // Hold OK hides the channel from the nuTube page (it moved here from the side menu).
                                 onLongClick = onYouTubeHideChannel,
                                 downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
@@ -402,7 +402,7 @@ internal fun PlayerControlsOverlay(
                         if (!underVideo) onYouTubeLike?.let { like ->
                             ControlButton(
                                 icon = Icons.Default.ThumbUp,
-                                contentDescription = if (youtubeLiked) stringResource(R.string.onetube_label_unlike) else stringResource(R.string.onetube_label_like),
+                                contentDescription = if (youtubeLiked) stringResource(R.string.nutube_label_unlike) else stringResource(R.string.nutube_label_like),
                                 onClick = like,
                                 focusRequester = youtubeActionsFocusRequester,
                                 downFocusRequester = youtubeDown,
@@ -413,7 +413,7 @@ internal fun PlayerControlsOverlay(
                         if (!underVideo) onYouTubeDislike?.let { dislike ->
                             ControlButton(
                                 icon = Icons.Default.ThumbDown,
-                                contentDescription = if (youtubeDisliked) stringResource(R.string.onetube_label_undislike) else stringResource(R.string.onetube_label_dislike),
+                                contentDescription = if (youtubeDisliked) stringResource(R.string.nutube_label_undislike) else stringResource(R.string.nutube_label_dislike),
                                 onClick = dislike,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer,
@@ -423,7 +423,7 @@ internal fun PlayerControlsOverlay(
                         if (!underVideo) onYouTubeComments?.let { comments ->
                             ControlButton(
                                 icon = Icons.Default.Forum,
-                                contentDescription = stringResource(R.string.onetube_label_comments),
+                                contentDescription = stringResource(R.string.nutube_label_comments),
                                 onClick = comments,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer
@@ -431,7 +431,7 @@ internal fun PlayerControlsOverlay(
                         }
                         if (!underVideo && YouTubePageScrollUi.ENABLED) {
                             ControlButton(
-                                Icons.Default.Explore, contentDescription = stringResource(R.string.onetube_label_related),
+                                Icons.Default.Explore, contentDescription = stringResource(R.string.nutube_label_related),
                                 onClick = onShowYouTubeRecommendations,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer
@@ -440,7 +440,7 @@ internal fun PlayerControlsOverlay(
                         if (!underVideo) onYouTubeSubscribe?.let { subscribe ->
                             ControlButton(
                                 icon = if (youtubeSubscribed) Icons.Default.NotificationsActive else Icons.Default.PersonAdd,
-                                contentDescription = if (youtubeSubscribed) stringResource(R.string.onetube_label_subscribed) else stringResource(R.string.onetube_label_subscribe),
+                                contentDescription = if (youtubeSubscribed) stringResource(R.string.nutube_label_subscribed) else stringResource(R.string.nutube_label_subscribe),
                                 onClick = subscribe, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
@@ -455,7 +455,7 @@ internal fun PlayerControlsOverlay(
                         onYouTubeQuality?.let { quality ->
                             ControlButton(
                                 icon = Icons.Default.HighQuality,
-                                contentDescription = stringResource(R.string.onetube_quality),
+                                contentDescription = stringResource(R.string.nutube_quality),
                                 onClick = quality, downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
@@ -470,14 +470,14 @@ internal fun PlayerControlsOverlay(
                         if (!isLivePlayback) onYouTubeCarryOn?.let { carryOn ->
                             ControlButton(
                                 icon = Icons.Default.Headphones,
-                                contentDescription = stringResource(R.string.onetube_label_background_audio),
-                                onClick = { carryOn(com.nuvio.tv.youtube.OneTubeBackground.CarryOn.AUDIO) },
+                                contentDescription = stringResource(R.string.nutube_label_background_audio),
+                                onClick = { carryOn(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.AUDIO) },
                                 downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                             ControlButton(
                                 icon = Icons.Default.PictureInPictureAlt,
                                 contentDescription = stringResource(R.string.pip_title),
-                                onClick = { carryOn(com.nuvio.tv.youtube.OneTubeBackground.CarryOn.WINDOW) },
+                                onClick = { carryOn(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) },
                                 downFocusRequester = youtubeDown, onFocused = onResetHideTimer
                             )
                         }
@@ -491,9 +491,9 @@ internal fun PlayerControlsOverlay(
                                 },
                                 contentDescription = stringResource(
                                     when (youtubeRepeat) {
-                                        com.nuvio.tv.youtube.NuTubeRepeat.NEXT -> R.string.onetube_repeat_next
-                                        com.nuvio.tv.youtube.NuTubeRepeat.ONE -> R.string.onetube_repeat_one
-                                        com.nuvio.tv.youtube.NuTubeRepeat.STOP -> R.string.onetube_repeat_stop
+                                        com.nuvio.tv.youtube.NuTubeRepeat.NEXT -> R.string.nutube_repeat_next
+                                        com.nuvio.tv.youtube.NuTubeRepeat.ONE -> R.string.nutube_repeat_one
+                                        com.nuvio.tv.youtube.NuTubeRepeat.STOP -> R.string.nutube_repeat_stop
                                     }
                                 ),
                                 onClick = loop, downFocusRequester = youtubeDown, onFocused = onResetHideTimer,
@@ -503,7 +503,7 @@ internal fun PlayerControlsOverlay(
                         onYouTubeChat?.let { chat ->
                             ControlButton(
                                 icon = Icons.Default.Forum,
-                                contentDescription = if (youtubeChatOn) stringResource(R.string.onetube_label_chat_hide) else stringResource(R.string.onetube_label_chat_show),
+                                contentDescription = if (youtubeChatOn) stringResource(R.string.nutube_label_chat_hide) else stringResource(R.string.nutube_label_chat_show),
                                 onClick = chat, downFocusRequester = youtubeDown, onFocused = onResetHideTimer,
                                 contentColor = if (youtubeChatOn) NuvioTheme.colors.Secondary else Color.White
                             )
@@ -513,7 +513,7 @@ internal fun PlayerControlsOverlay(
                             ControlButton(
                                 // Crossed-out eye while hidden; open eye when shown. Press again to toggle.
                                 icon = if (youtubeChannelHidden) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-                                contentDescription = if (youtubeChannelHidden) stringResource(R.string.onetube_label_channel_show) else stringResource(R.string.onetube_label_channel_hide),
+                                contentDescription = if (youtubeChannelHidden) stringResource(R.string.nutube_label_channel_show) else stringResource(R.string.nutube_label_channel_hide),
                                 onClick = hide,
                                 downFocusRequester = youtubeDown,
                                 onFocused = onResetHideTimer
@@ -641,7 +641,7 @@ internal fun PlayerControlsOverlay(
                         )
                     }
 
-                    if (!showYouTubeButton) // OneTube: a YouTube video has no other sources
+                    if (!showYouTubeButton) // nuTube: a YouTube video has no other sources
                     ControlButton(
                         icon = Icons.Default.SwapHoriz,
                         iconPainter = customSourcePainter,
@@ -729,7 +729,7 @@ internal fun PlayerControlsOverlay(
                             if (showYouTubeButton && !com.nuvio.tv.youtube.LocalNuTubeUpright.current) onYouTubeSavePlaylist?.let { savePlaylist ->
                                 ControlButton(
                                     icon = Icons.Default.PlaylistAdd,
-                                    contentDescription = stringResource(R.string.onetube_save_to_playlist),
+                                    contentDescription = stringResource(R.string.nutube_save_to_playlist),
                                     onClick = savePlaylist,
                                     upFocusRequester = progressUpTarget,
                                     onDownKey = onHideControls,

@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"தட்டு: மறந்துவிடு (நாட்காட்டி மீண்டும் தானே சேனலைத் தேர்ந்தெடுக்கும்)"</string>
     <string name="iptv_gx_empty_search_touch">"சேனல்களுக்கு மேலுள்ள \"குழுக்கள்\", பிறகு \"தேடல்\" தட்டவும்."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"ஆப் தொடங்கியதிலிருந்து."</string>
-    <string name="onetube_hold_like_touch">"கருத்தை விரும்ப அதை அழுத்திப் பிடிக்கவும்."</string>
+    <string name="nutube_hold_like_touch">"கருத்தை விரும்ப அதை அழுத்திப் பிடிக்கவும்."</string>
     <string name="home_rows_option_hold_page_touch">"போட்டிப் பக்கத்திற்கு அழுத்திப் பிடிக்கவும்"</string>
     <string name="home_rows_option_hold_play_touch">"போட்டியை உடனே இயக்க அழுத்திப் பிடிக்கவும்"</string>
     <string name="nutube_tab_order_hint_touch">"ஒரு தாவலை எடுக்கத் தட்டவும், பிறகு அது போகும் இடத்தைத் தட்டவும்."</string>

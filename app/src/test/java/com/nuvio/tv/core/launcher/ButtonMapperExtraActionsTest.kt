@@ -45,7 +45,7 @@ class ButtonMapperExtraActionsTest {
     fun `pages and the gear menu run inside Nuvio, or launch it`() {
         val bridge = Bridge()
         val executor = ButtonActionExecutor(bridge)
-        val page = ButtonAction.OpenPage(MappablePage.ONETUBE)
+        val page = ButtonAction.OpenPage(MappablePage.NUTUBE)
         assertEquals(ActionExecutionResult.ExecutedViaLauncherIntent(page), executor.execute(page))
         assertEquals(
             ActionExecutionResult.ExecutedViaLauncherIntent(ButtonAction.OpenQuickSettings),

@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"点按：忘记它（日历会重新自行选择频道）"</string>
     <string name="iptv_gx_empty_search_touch">"点按频道上方的“分组”，然后点按“搜索”。"</string>
     <string name="iptv_settings_support_report_subtitle_touch">"自应用启动以来。"</string>
-    <string name="onetube_hold_like_touch">"长按评论可点赞。"</string>
+    <string name="nutube_hold_like_touch">"长按评论可点赞。"</string>
     <string name="home_rows_option_hold_page_touch">"长按打开比赛页面"</string>
     <string name="home_rows_option_hold_play_touch">"长按直接播放比赛"</string>
     <string name="nutube_tab_order_hint_touch">"点按一个标签将其拿起，再点按要放置的位置。"</string>

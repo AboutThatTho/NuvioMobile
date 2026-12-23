@@ -37,13 +37,13 @@ internal fun YouTubeTabMenu(
             onClick = {
                 onDismiss()
                 move.pickUp(tab.name)
-                Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.onetube_tab_move_hint, R.string.mobile_move_hint_touch), Toast.LENGTH_SHORT).show()
+                Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.nutube_tab_move_hint, R.string.mobile_move_hint_touch), Toast.LENGTH_SHORT).show()
             }
         )
         NuvioMenuRow(
-            stringResource(R.string.onetube_tab_hide),
+            stringResource(R.string.nutube_tab_hide),
             enabled = showing.size > 1,
-            description = stringResource(R.string.onetube_tab_hide_description),
+            description = stringResource(R.string.nutube_tab_hide_description),
             onClick = {
                 onDismiss()
                 hideTabFromStrip(context, tab, showing)?.let(onHidden)

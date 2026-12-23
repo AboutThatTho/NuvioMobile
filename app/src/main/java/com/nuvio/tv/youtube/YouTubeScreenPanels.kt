@@ -40,25 +40,25 @@ internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
     }
     if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Code boxes and a tappable link on a phone, no QR
         Box(Modifier.fillMaxSize(), Alignment.Center) {
-            com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.onetube_sign_in_title), stringResource(R.string.onetube_phone_code_hint, account.url), account.url, account.activateLink, account.code.orEmpty(), stringResource(R.string.onetube_waiting_approval), stringResource(R.string.action_cancel), onCancel)
+            com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.nutube_sign_in_title), stringResource(R.string.nutube_phone_code_hint, account.url), account.url, account.activateLink, account.code.orEmpty(), stringResource(R.string.nutube_waiting_approval), stringResource(R.string.action_cancel), onCancel)
         }
         return
     }
     Box(Modifier.fillMaxSize(), Alignment.Center) {
         Row(horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically) {
             qr?.let {
-                Image(it, contentDescription = stringResource(R.string.onetube_qr_sign_in), modifier = Modifier.size(260.dp).clip(RoundedCornerShape(12.dp)))
+                Image(it, contentDescription = stringResource(R.string.nutube_qr_sign_in), modifier = Modifier.size(260.dp).clip(RoundedCornerShape(12.dp)))
             }
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-                Text(stringResource(R.string.onetube_sign_in_title), style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
+                Text(stringResource(R.string.nutube_sign_in_title), style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())
                 Text(
-                    if (qr != null) stringResource(R.string.onetube_scan_code_hint, account.url)
-                    else stringResource(R.string.onetube_phone_code_hint, account.url),
+                    if (qr != null) stringResource(R.string.nutube_scan_code_hint, account.url)
+                    else stringResource(R.string.nutube_phone_code_hint, account.url),
                     style = androidx.tv.material3.MaterialTheme.typography.bodyLarge,
                     color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary
                 )
                 Text(account.code.orEmpty(), style = androidx.tv.material3.MaterialTheme.typography.displaySmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary)
-                Text(stringResource(R.string.onetube_waiting_approval), style = androidx.tv.material3.MaterialTheme.typography.bodyMedium, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary)
+                Text(stringResource(R.string.nutube_waiting_approval), style = androidx.tv.material3.MaterialTheme.typography.bodyMedium, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary)
                 TabChip(stringResource(R.string.action_cancel), selected = false, onClick = onCancel)
             }
         }
@@ -82,7 +82,7 @@ internal fun SuggestionRow(
 ) {
     Column(modifier.padding(top = HEADER_GAP - HEADER_LINE_SLACK), verticalArrangement = Arrangement.spacedBy(HEADER_GAP)) {
         Text(
-            if (recent) stringResource(R.string.onetube_recent_searches) else stringResource(R.string.onetube_suggestions),
+            if (recent) stringResource(R.string.nutube_recent_searches) else stringResource(R.string.nutube_suggestions),
             style = androidx.tv.material3.MaterialTheme.typography.labelMedium,
             color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary,
             modifier = Modifier.padding(start = CARD_EDGE)
@@ -104,7 +104,7 @@ internal fun SuggestionRow(
             }
             if (recent) item {
                 TabChip(
-                    stringResource(R.string.onetube_clear_search_history),
+                    stringResource(R.string.nutube_clear_search_history),
                     selected = false,
                     upFocusRequester = upFocusRequester,
                     downFocusRequester = downFocusRequester,

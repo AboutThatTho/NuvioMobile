@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Ketuk: lupakan (Kalender kembali memilih salurannya sendiri)"</string>
     <string name="iptv_gx_empty_search_touch">"Ketuk Grup di atas saluran, lalu Pencarian."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"Sejak aplikasi dibuka."</string>
-    <string name="onetube_hold_like_touch">"Tekan dan tahan komentar untuk menyukainya."</string>
+    <string name="nutube_hold_like_touch">"Tekan dan tahan komentar untuk menyukainya."</string>
     <string name="home_rows_option_hold_page_touch">"Tekan dan tahan untuk halaman pertandingan"</string>
     <string name="home_rows_option_hold_play_touch">"Tekan dan tahan untuk langsung memutar pertandingan"</string>
     <string name="nutube_tab_order_hint_touch">"Ketuk tab untuk mengambilnya, lalu ketuk tempat tujuannya."</string>

@@ -172,7 +172,7 @@ fun PlayerScreen(
     onYouTubeChat: (() -> Unit)? = null,
     youtubeChatOn: Boolean = false,
     /** nuTube's repeat button, and what happens when the video ends. */
-    onYouTubeLoop: (() -> Unit)? = null, onYouTubeCarryOn: ((com.nuvio.tv.youtube.OneTubeBackground.CarryOn) -> Unit)? = null,
+    onYouTubeLoop: (() -> Unit)? = null, onYouTubeCarryOn: ((com.nuvio.tv.youtube.NuTubeBackground.CarryOn) -> Unit)? = null,
     youtubeRepeat: com.nuvio.tv.youtube.NuTubeRepeat = com.nuvio.tv.youtube.NuTubeRepeat.NEXT,
     /** Previous and next videos of this session (null while a live stream is on). */
     onYouTubePrevious: (() -> Unit)? = null,
@@ -188,7 +188,7 @@ fun PlayerScreen(
     val uiState by viewModel.uiState.collectAsState()
     // Seek thumbnails (off unless turned on in Settings > Playback).
     PlayerSeekThumbsHook(viewModel)
-    // OneTube: the whole player (video and controls) scrolls up when the YouTube page opens.
+    // nuTube: the whole player (video and controls) scrolls up when the YouTube page opens.
     val youtubeScroll by animateFloatAsState(
         targetValue = if (YouTubePageScrollUi.ENABLED) uiState.youTubeScrollFraction else 0f,
         animationSpec = tween(460),
@@ -670,7 +670,7 @@ fun PlayerScreen(
             .mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) }) // Tap shows or hides the controls, double-tap skips 10s on a phone
             .nuTubeFullScreenDrag(enabled = uprightSetting && !playerPanelOpen, upright = uprightNow) // Fork: drag up for full screen, down to leave it
             .onPreviewKeyEvent { keyEvent ->
-                if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true // OneTube
+                if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true // nuTube
                 // Pause and More/Back update the controller before Compose can
                 // attach the buttons. An outgoing seek bar must not see this press.
                 if (controlFocus.ownsConfirm(keyEvent.nativeKeyEvent)) return@onPreviewKeyEvent true
@@ -2143,7 +2143,7 @@ fun PlayerScreen(
             }
         }
 
-        // OneTube: up next, SponsorBlock, chat and the video's page
+        // nuTube: up next, SponsorBlock, chat and the video's page
         if (uprightSetting) NuTubeUprightPanelRoom(underVideo = uprightNow && uiState.showYouTubePanel, content = extraOverlay)
         else extraOverlay()
 

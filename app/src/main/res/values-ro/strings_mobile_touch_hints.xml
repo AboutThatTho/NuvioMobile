@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"Atinge: uită alegerea (Calendarul alege din nou singur canalul)"</string>
     <string name="iptv_gx_empty_search_touch">"Atinge Grupuri deasupra canalelor, apoi Caută."</string>
     <string name="iptv_settings_support_report_subtitle_touch">"De la pornirea aplicației."</string>
-    <string name="onetube_hold_like_touch">"Ține apăsat pe un comentariu ca să-l apreciezi."</string>
+    <string name="nutube_hold_like_touch">"Ține apăsat pe un comentariu ca să-l apreciezi."</string>
     <string name="home_rows_option_hold_page_touch">"Ține apăsat pentru pagina meciului"</string>
     <string name="home_rows_option_hold_play_touch">"Ține apăsat ca să redai meciul imediat"</string>
     <string name="nutube_tab_order_hint_touch">"Apasă pe o filă ca s-o ridici, apoi pe locul unde vrei s-o muți."</string>

@@ -16,7 +16,7 @@ private val MENU_ON_BACK = setOf(
 
 /**
  * Back on Search, Library, Discover and Apps opens the side menu, as it already does on Live TV, On Demand, Sports,
- * OneTube and Music. The page's own Back steps (Search moving back to its field, say) still come first. Search
+ * nuTube and Music. The page's own Back steps (Search moving back to its field, say) still come first. Search
  * opened from the guide or On Demand keeps going back there. Called by Nuvio One's root page wrapper for menu pages.
  */
 @Composable

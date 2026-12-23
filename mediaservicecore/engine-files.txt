@@ -1,4 +1,4 @@
-# SmartTube's engine is pinned unchanged in third_party/MediaServiceCore (docs/ONETUBE_ENGINE.md).
+# SmartTube's engine is pinned unchanged in third_party/MediaServiceCore (docs/NUTUBE_ENGINE.md).
 # Its Java and Kotlin sources are compiled from there, with these exceptions (paths under <module>/src/main/java):
 #   changed <module> <path> <sha1>: our version in mediaservicecore/<module>/ours/<path> is used instead. The sha1 is
 #     SmartTube's version that ours was made from (line endings and trailing blanks ignored); the build stops if

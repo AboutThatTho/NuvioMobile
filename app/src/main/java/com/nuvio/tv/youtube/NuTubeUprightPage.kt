@@ -87,7 +87,7 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
             }
         }
         if (state.related.isNotEmpty()) {
-            item(key = "related") { Heading(stringResource(R.string.onetube_related_videos), Modifier.padding(horizontal = edge)) }
+            item(key = "related") { Heading(stringResource(R.string.nutube_related_videos), Modifier.padding(horizontal = edge)) }
             items(state.related) { item -> RelatedLine(item, actions, Modifier.padding(horizontal = edge)) }
         }
         // The details couldn't be loaded: without this the page under the video was blank.
@@ -192,21 +192,21 @@ private fun ActionRow(info: YtVideoInfo, actions: NuTubeUprightActions, edge: an
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
     ) {
         Pill(
-            label = info.likeCount?.takeIf { it.isNotBlank() } ?: stringResource(R.string.onetube_label_like),
+            label = info.likeCount?.takeIf { it.isNotBlank() } ?: stringResource(R.string.nutube_label_like),
             icon = Icons.Default.ThumbUp,
-            iconLabel = stringResource(if (info.liked) R.string.onetube_label_unlike else R.string.onetube_label_like),
+            iconLabel = stringResource(if (info.liked) R.string.nutube_label_unlike else R.string.nutube_label_like),
             on = info.liked,
             onClick = actions.onLike,
         )
         Pill(
-            label = info.dislikeCount ?: stringResource(R.string.onetube_label_dislike),
+            label = info.dislikeCount ?: stringResource(R.string.nutube_label_dislike),
             icon = Icons.Default.ThumbDown,
-            iconLabel = stringResource(if (info.disliked) R.string.onetube_label_undislike else R.string.onetube_label_dislike),
+            iconLabel = stringResource(if (info.disliked) R.string.nutube_label_undislike else R.string.nutube_label_dislike),
             on = info.disliked,
             onClick = actions.onDislike,
         )
-        Pill(stringResource(R.string.onetube_label_comments), actions.onComments, icon = Icons.Default.Forum)
-        Pill(stringResource(R.string.onetube_save_to_playlist), actions.onSave, icon = Icons.AutoMirrored.Filled.PlaylistAdd)
+        Pill(stringResource(R.string.nutube_label_comments), actions.onComments, icon = Icons.Default.Forum)
+        Pill(stringResource(R.string.nutube_save_to_playlist), actions.onSave, icon = Icons.AutoMirrored.Filled.PlaylistAdd)
     }
 }
 
@@ -243,7 +243,7 @@ private fun Pill(
 @Composable
 private fun Chapters(info: YtVideoInfo, onSeekTo: (Long) -> Unit, edge: androidx.compose.ui.unit.Dp) {
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-        Heading(stringResource(R.string.onetube_chapters_label), Modifier.padding(horizontal = edge))
+        Heading(stringResource(R.string.nutube_chapters_label), Modifier.padding(horizontal = edge))
         LazyRow(
             contentPadding = PaddingValues(horizontal = edge),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),

@@ -187,8 +187,8 @@ internal fun CommentsSortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit =
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Text(stringResource(R.string.onetube_sort_by), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
-        listOf(R.string.onetube_top, R.string.onetube_newest).forEachIndexed { index, label ->
+        Text(stringResource(R.string.nutube_sort_by), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+        listOf(R.string.nutube_top, R.string.nutube_newest).forEachIndexed { index, label ->
             val picked = index == sort
             Text(
                 stringResource(label),
@@ -204,6 +204,6 @@ internal fun CommentsSortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit =
                     .spokenTap(Role.Tab, chosen = picked) { onTap(index) }
             )
         }
-        if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.onetube_switch_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
+        if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.nutube_switch_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
     }
 }

@@ -19,7 +19,7 @@
     <string name="iptv_calendar_forget_touch">"टैप: इसे भूल जाएँ (कैलेंडर फिर खुद चैनल चुनेगा)"</string>
     <string name="iptv_gx_empty_search_touch">"चैनलों के ऊपर ग्रुप पर, फिर खोज पर टैप करें।"</string>
     <string name="iptv_settings_support_report_subtitle_touch">"ऐप शुरू होने के बाद से।"</string>
-    <string name="onetube_hold_like_touch">"कमेंट पसंद करने के लिए उसे दबाकर रखें।"</string>
+    <string name="nutube_hold_like_touch">"कमेंट पसंद करने के लिए उसे दबाकर रखें।"</string>
     <string name="home_rows_option_hold_page_touch">"मैच के पेज के लिए दबाकर रखें"</string>
     <string name="home_rows_option_hold_play_touch">"मैच सीधे चलाने के लिए दबाकर रखें"</string>
     <string name="nutube_tab_order_hint_touch">"टैब उठाने के लिए उस पर टैप करें, फिर जहाँ रखना हो वहाँ टैप करें।"</string>

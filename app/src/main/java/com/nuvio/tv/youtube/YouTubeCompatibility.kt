@@ -54,12 +54,12 @@ internal data class YouTubeDeviceProfile(
     /** A short explanation for the settings screen, shown in brackets inside a sentence. */
     fun reason(context: Context): String = context.getString(
         when {
-            !hasHardwareAvc -> R.string.onetube_compat_why_decoding
-            !hasHardwareVp9 -> R.string.onetube_compat_why_no_vp9
+            !hasHardwareAvc -> R.string.nutube_compat_why_decoding
+            !hasHardwareVp9 -> R.string.nutube_compat_why_no_vp9
             maxVp9Height != null && maxVp9Height < 1080 ->
-                return context.getString(R.string.onetube_compat_why_vp9_limited, maxVp9Height)
-            lowRamDevice || totalRamBytes in 1L..ONE_AND_HALF_GB -> R.string.onetube_compat_why_memory
-            else -> R.string.onetube_compat_why_full
+                return context.getString(R.string.nutube_compat_why_vp9_limited, maxVp9Height)
+            lowRamDevice || totalRamBytes in 1L..ONE_AND_HALF_GB -> R.string.nutube_compat_why_memory
+            else -> R.string.nutube_compat_why_full
         }
     )
 }

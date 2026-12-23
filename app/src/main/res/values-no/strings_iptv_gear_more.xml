@@ -14,7 +14,7 @@
     <string name="iptv_gp_your_group">Din gruppe</string>
     <string name="iptv_gp_group_not_found">Gruppe ikke funnet</string>
     <string name="iptv_gp_not_in_playlists">Ikke i spillelistene dine nå</string>
-    <string name="iptv_gp_onetube_connected">"nuTube-kontoen din er koblet til"</string>
-    <string name="iptv_gp_onetube_get_code">"Få en kode du kan skrive inn på youtube.com/activate"</string>
-    <string name="iptv_gp_onetube_go_to">"Gå til %1$s på telefonen eller datamaskinen, og skriv inn:"</string>
+    <string name="iptv_gp_nutube_connected">"nuTube-kontoen din er koblet til"</string>
+    <string name="iptv_gp_nutube_get_code">"Få en kode du kan skrive inn på youtube.com/activate"</string>
+    <string name="iptv_gp_nutube_go_to">"Gå til %1$s på telefonen eller datamaskinen, og skriv inn:"</string>
 </resources>

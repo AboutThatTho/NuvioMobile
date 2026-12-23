@@ -178,7 +178,7 @@ internal fun <T : Enum<T>> OrderEditor(
                     }
                     Text("${index + 1}", color = textColor, style = MaterialTheme.typography.bodyMedium)
                     Text(
-                        if (dimmed) stringResource(R.string.onetube_tab_hidden, label(item)) else label(item),
+                        if (dimmed) stringResource(R.string.nutube_tab_hidden, label(item)) else label(item),
                         color = textColor,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = if (isGrabbed) FontWeight.Bold else FontWeight.Normal,

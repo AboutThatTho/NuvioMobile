@@ -242,7 +242,7 @@ class PlayerViewModel @Inject constructor(
     fun getCurrentStreamUrl(): String = controller.getCurrentStreamUrl()
     fun isYouTubePlayback(): Boolean = com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(controller.contentId)
 
-    /** The YouTube video id behind this playback, if it is a OneTube video. */
+    /** The YouTube video id behind this playback, if it is a nuTube video. */
     fun youtubeVideoId(): String? = controller.contentId
         ?.takeIf { com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(it) }
         ?.removePrefix(com.nuvio.tv.youtube.YouTubeProgress.ID_PREFIX)

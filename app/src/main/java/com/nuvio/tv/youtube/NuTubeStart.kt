@@ -30,5 +30,5 @@ object NuTubeStart {
      * the player). Null when nothing could look it up.
      */
     suspend fun await(videoId: String): Result<YtPlayable>? =
-        pending.remove(videoId)?.await() ?: OneTubeStreamRefresh.lookup(videoId)
+        pending.remove(videoId)?.await() ?: NuTubeStreamRefresh.lookup(videoId)
 }

@@ -10,7 +10,7 @@
     <string name="button_mapper_page_downloads">"Atsisiuntimai"</string>
     <string name="button_mapper_page_collections">"Kolekcijos"</string>
     <string name="button_mapper_open_page">"Atidaryti %1$s"</string>
-    <string name="button_mapper_page_onetube">"OneTube"</string>
+    <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Programų puslapis"</string>
     <string name="button_mapper_open_page_subtitle">"Atidaryti puslapį „%1$s“"</string>
     <string name="button_mapper_open_quick_settings">"Atidaryti krumpliaračio meniu"</string>
@@ -18,7 +18,7 @@
     <string name="button_mapper_open_google_home">"Atidaryti Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Atidaryti krumpliaračio meniu skydelį „Google Home“ (tik Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Eiti į „Dabar leidžiama“"</string>
-    <string name="button_mapper_open_now_playing_subtitle">"Atidaryti tai, kas leidžiama: muziką, OneTube vaizdo įrašą ar leidžiančią programą"</string>
+    <string name="button_mapper_open_now_playing_subtitle">"Atidaryti tai, kas leidžiama: muziką, nuTube vaizdo įrašą ar leidžiančią programą"</string>
     <string name="button_mapper_background_audio_play_pause">"Leisti / pristabdyti fono garsą"</string>
     <string name="button_mapper_background_audio_play_pause_subtitle">"Pristabdyti arba tęsti tai, ką rodo Pagrindinio kortelė „Dabar leidžiama“, net po vaizdo įrašu"</string>
     <string name="button_mapper_open_recent_apps">"Atidaryti paskiausias programas"</string>

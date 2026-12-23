@@ -289,7 +289,7 @@ internal fun ModernSidebarScaffold(
     }
 
     // Back with the sidebar open closes it onto the page underneath. Composed only while it is open, so its
-    // callback is the newest and runs before the pages' own (Library, Search, Calendar, the guide, OneTube...
+    // callback is the newest and runs before the pages' own (Library, Search, Calendar, the guide, nuTube...
     // open the sidebar with a handler of their own and turn it off while it is open) and the back stack's,
     // which went Home.
     if (launcherMode() && isSidebarExpanded && !sidebarCollapsePending && currentRoute in rootRoutes) {
