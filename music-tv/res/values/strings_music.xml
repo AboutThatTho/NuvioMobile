@@ -51,7 +51,7 @@
     <string name="music_settings_equalizer">Equalizer</string>
     <string name="music_settings_download_quality">Download quality</string>
     <string name="music_settings_wifi_only">Wi-Fi only</string>
-    <string name="music_settings_sleep_timer">Sleep timer</string>
+    <string name="music_settings_sleep_timer">Sleep Timer</string>
     <string name="music_nav_label">Music</string>
     <string name="music_p2_0_mb">0 MB</string>
     <string name="music_p2_add_songs_from_now_playing">Add songs from Now Playing → Playlist.</string>
@@ -255,7 +255,6 @@
     <string name="music_integrations_subtitle">"Last.fm, music sources and your own server."</string>
     <string name="music_settings_detail_radio">"Starts a radio mix when the queue ends."</string>
     <string name="music_settings_detail_skip_silence">"Skips long silent passages inside a track."</string>
-    <string name="music_settings_pauses_in">"Pauses in %1$s."</string>
     <string name="music_account_scan_or_go">"Scan the code with your phone, or go to %1$s and enter:"</string>
     <string name="music_settings_unsupported">"Not supported on this device; the choice is remembered."</string>
     <string name="music_account_waiting_approve">"Waiting for you to approve it."</string>
@@ -269,7 +268,6 @@
     <string name="music_settings_detail_keep_playing">"Music continues while you browse movies, Live TV and your libraries. It pauses when a video starts."</string>
     <string name="music_settings_downloads_mobile">"Downloads can use mobile data."</string>
     <string name="music_settings_detail_lyrics_speed">"Lyrics and progress follow the speed."</string>
-    <string name="music_settings_pauses_after">"Pauses playback after the chosen time."</string>
     <string name="music_webdav_subtitle">"Stream music from your own server."</string>
     <string name="music_server">"Server"</string>
     <string name="music_waiting_for_phone">"Waiting for your phone."</string>

@@ -125,6 +125,7 @@ object SidebarPageMenuRequest {
         Screen.DownloadsPage.route to SideMenuPages.DOWNLOADS,
         Screen.YouTube.route to SideMenuPages.YOUTUBE,
         Screen.Music.route to SideMenuPages.MUSIC,
+        com.nuvio.tv.RADIO_MENU_ROUTE to SideMenuPages.RADIO,
     )
 }
 
@@ -162,12 +163,12 @@ fun SidebarPageMenu() {
     val name = when (id) {
         SideMenuPages.YOUTUBE -> com.nuvio.tv.NUTUBE_LABEL
         SideMenuPages.MUSIC -> stringResource(R.string.music_nav_label)
+        SideMenuPages.RADIO -> stringResource(R.string.radio_nav_label)
         else -> SideMenuPages.NAMES[id] ?: id
     }
 
     fun setHidden(off: Boolean) = update {
-        val now = SideMenuPages.hidden(it.sideMenuHidden)
-        it.copy(sideMenuHidden = (if (off) now + id else now - id).joinToString(","))
+        it.copy(sideMenuHidden = SideMenuPages.withHidden(it.sideMenuHidden, id, off))
     }
 
     fun hide() {

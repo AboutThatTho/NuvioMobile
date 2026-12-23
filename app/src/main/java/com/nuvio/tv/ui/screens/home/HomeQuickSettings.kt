@@ -11,7 +11,6 @@ import android.content.pm.PackageManager
 import android.media.AudioDeviceInfo
 import android.media.AudioManager
 import android.provider.Settings
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
@@ -76,6 +75,13 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.launcher.ButtonKeyEventHandler
+import com.nuvio.tv.core.launcher.ButtonAction
+import com.nuvio.tv.core.apps.MenuApp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.material.icons.filled.Groups
+import androidx.compose.material.icons.filled.Bedtime
 import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
@@ -106,8 +112,13 @@ internal fun HomeQuickSettingsPanel(
     onOpenCameras: () -> Unit,
     onOpenNuvioSettings: () -> Unit,
     onOpenLibrary: () -> Unit,
+    onOpenWatchParty: () -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
+    /** Off on Home, whose top bar already shows what's playing. */
+    showNowPlaying: Boolean = true,
+    /** Watch Party can be used here (its server is set up), so it has a tile. */
+    partyAvailable: Boolean = false,
     /** The tile being carried (hold OK, Move), as the apps are; the drawer leaves Back to it meanwhile. */
     move: AppMoveState = rememberAppMoveState()
 ) {
@@ -249,6 +260,19 @@ internal fun HomeQuickSettingsPanel(
                 )
             }
         }
+        val nowPlaying = if (showNowPlaying) rememberGearNowPlaying() else null
+        // The audio ended, and its card went with the highlight on it.
+        var panelLostFocus by remember { mutableIntStateOf(0) }
+        nowPlaying?.let { now ->
+            DisposableEffect(Unit) { onDispose { panelLostFocus++ } }
+            GearNowPlayingTile(now, onOpen = {
+                // Button Mapper's own action: it also brings Nuvio to the front when the panel is open over another app.
+                ButtonKeyEventHandler.fromContext(context)?.actionExecutor?.execute(ButtonAction.OpenNowPlaying)
+                onDismiss()
+            })
+        }
+        var sleepTimerOpen by remember { mutableStateOf(false) }
+        if (sleepTimerOpen) GearSleepTimerMenu(onDismiss = { sleepTimerOpen = false }, onHome = onDismiss)
         val tiles = listOf(
             QuickTile(HomeQuickTile.APPS, Icons.Default.Apps, null, onClick = onOpenApps),
             QuickTile(HomeQuickTile.NUVIO_SETTINGS, Icons.Default.Home, null) {
@@ -260,6 +284,8 @@ internal fun HomeQuickSettingsPanel(
                 onDismiss(); onOpenLibrary()
             },
             QuickTile(HomeQuickTile.CAMERAS, Icons.Default.Videocam, null, onClick = onOpenCameras),
+            QuickTile(HomeQuickTile.SLEEP_TIMER, Icons.Default.Bedtime, sleepTimerTileValue()) { sleepTimerOpen = true },
+            if (partyAvailable) QuickTile(HomeQuickTile.WATCH_PARTY, Icons.Default.Groups, null, onClick = onOpenWatchParty) else null,
             // Starts Nuvio's own screensaver (the artwork one); with it switched off, opens its settings instead.
             QuickTile(HomeQuickTile.SCREENSAVER, Icons.Default.Wallpaper, null, art = true) {
                 val saver = ambient
@@ -291,36 +317,71 @@ internal fun HomeQuickSettingsPanel(
         ).filterNotNull()
         val arranged = rememberHomeQuickTiles()
         val visible = arranged.order.filterNot { it in arranged.hidden }.mapNotNull { id -> tiles.firstOrNull { it.id == id } }
+        // Pinned apps and radio stations: a row of icons over the tiles, held and moved like Home's Apps row.
+        val pinnedIds by remember { HomeGearPins.flow(context) }.collectAsState()
+        val pins = rememberGearPins(pinnedIds.orEmpty())
+        val pinIds = pins.map { it.packageName }
+        var pinMenuFor by remember { mutableStateOf<MenuApp?>(null) }
         var menuFor by remember { mutableStateOf<HomeQuickTile?>(null) }
         // The tile with the highlight was hidden: the first one takes it.
         var hides by remember { mutableIntStateOf(0) }
-        LaunchedEffect(hides) {
-            if (hides == 0) return@LaunchedEffect
+        LaunchedEffect(hides, panelLostFocus) {
+            if (hides == 0 && panelLostFocus == 0) return@LaunchedEffect
             repeat(2) { withFrameNanos { } }
             firstFocus.tryRequestFocus()
         }
-        // One parent for every tile, so a tile carried to another row keeps the highlight.
-        FlowRow(
-            modifier = Modifier.fillMaxWidth().appMoveKeys(move, rowSize = { 2 }) { delta ->
+        Column(
+            // A pin steps along its row (or to the row under it), a tile through the two columns.
+            Modifier.fillMaxWidth().appMoveKeys(move, rowSize = { if (move.carrying !in pinIds) 2 else if (pins.size > GEAR_PINS_PER_ROW) GEAR_PINS_PER_ROW else 1 }) { delta ->
                 val shown = visible.map { it.id }
+                move.carrying?.takeIf { it in pinIds }?.let { pin ->
+                    HomeGearPins.move(context, pin, clampedStep(pinIds.indexOf(pin), delta, pinIds.lastIndex), pinIds)
+                    return@appMoveKeys
+                }
                 val carried = shown.firstOrNull { it.name == move.carrying } ?: return@appMoveKeys
                 HomeQuickTiles.move(context, carried, clampedStep(shown.indexOf(carried), delta, shown.lastIndex), shown)
             },
-            maxItemsInEachRow = 2,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            visible.forEachIndexed { index, tile ->
-                key(tile.id) {
-                    QuickSettingsTile(
-                        tile.copy(onClick = { if (!move.placeAt(tile.id.name, visible.map { it.id.name })) tile.onClick() }),
-                        moving = move.carrying == tile.id.name,
-                        onLongClick = { menuFor = tile.id },
-                        modifier = Modifier.weight(1f).then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
-                    )
+            if (pins.isNotEmpty()) GearPinsRow(
+                pins,
+                carrying = move.carrying,
+                onOpen = { app -> if (!move.placeAt(app.packageName, pinIds) && openGearPin(context, app.packageName)) onDismiss() },
+                onLongClick = { pinMenuFor = it }
+            )
+            // One parent for every tile, so a tile carried to another row keeps the highlight.
+            FlowRow(
+                Modifier.fillMaxWidth(),
+                maxItemsInEachRow = 2,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                visible.forEachIndexed { index, tile ->
+                    key(tile.id) {
+                        QuickSettingsTile(
+                            tile.copy(onClick = { if (!move.placeAt(tile.id.name, visible.map { it.id.name })) tile.onClick() }),
+                            moving = move.carrying == tile.id.name,
+                            onLongClick = { menuFor = tile.id },
+                            modifier = Modifier.weight(1f).then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
+                        )
+                    }
                 }
+                if (visible.size % 2 == 1) Spacer(Modifier.weight(1f))
             }
-            if (visible.size % 2 == 1) Spacer(Modifier.weight(1f))
+        }
+        val moveHint = {
+            android.widget.Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
+        }
+        pinMenuFor?.let { app ->
+            GearPinMenu(
+                app = app,
+                canMove = pins.size > 1,
+                onOpen = { if (openGearPin(context, app.packageName)) onDismiss() },
+                onMove = { move.pickUp(app.packageName); moveHint() },
+                onUnpin = { HomeGearPins.setPinned(context, app.packageName, false); hides++ },
+                onDismiss = { pinMenuFor = null },
+                onHome = onDismiss
+            )
         }
         menuFor?.let { id ->
             val tile = visible.firstOrNull { it.id == id }
@@ -330,7 +391,7 @@ internal fun HomeQuickSettingsPanel(
                 canChange = visible.size > 1,
                 onMove = {
                     move.pickUp(id.name)
-                    android.widget.Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
+                    moveHint()
                 },
                 onHide = { HomeQuickTiles.setHidden(context, id, true); hides++ },
                 onDismiss = { menuFor = null },
@@ -398,7 +459,7 @@ private fun QuickSettingsTile(tile: QuickTile, moving: Boolean, onLongClick: () 
         ),
         // Carried: the same accent frame as an app being moved.
         border = CardDefaults.border(
-            focusedBorder = if (moving) Border(BorderStroke(4.dp, NuvioTheme.colors.Secondary), shape = shape) else Border.None
+            focusedBorder = gearTileBorder(moving, shape)
         ),
         scale = CardDefaults.scale(focusedScale = if (moving) 1.06f else 1.03f)
     ) {
@@ -414,14 +475,14 @@ private fun QuickSettingsTile(tile: QuickTile, moving: Boolean, onLongClick: () 
                 Column(Modifier.weight(1f)) {
                     // One line: the padding is set so the longest label ("Launcher Settings") fits the 440dp panel's tiles.
                     // With bigger system text it no longer fits: it takes a second line, or ends in dots above a value.
-                    val bigText = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1f
+                    val wraps = androidx.compose.ui.platform.LocalDensity.current.fontScale > 1f
                     Text(
                         stringResource(tile.id.labelRes),
                         style = MaterialTheme.typography.titleSmall,
                         color = LocalContentColor.current,
-                        maxLines = if (bigText && tile.value == null) 2 else 1,
-                        softWrap = bigText,
-                        overflow = if (bigText) androidx.compose.ui.text.style.TextOverflow.Ellipsis else androidx.compose.ui.text.style.TextOverflow.Clip
+                        maxLines = if (wraps && tile.value == null) 2 else 1,
+                        softWrap = wraps,
+                        overflow = if (wraps) androidx.compose.ui.text.style.TextOverflow.Ellipsis else androidx.compose.ui.text.style.TextOverflow.Clip
                     )
                     tile.value?.let {
                         Text(it, style = MaterialTheme.typography.labelSmall, color = LocalContentColor.current.copy(alpha = 0.7f), maxLines = 1)
@@ -448,6 +509,26 @@ private fun QuickTileMenu(
         NuvioMenuRow(stringResource(R.string.app_action_open), onClick = { onDismiss(); tile.onClick() }, modifier = Modifier.focusRequester(first))
         NuvioMenuRow(stringResource(R.string.app_action_move), enabled = canChange, onClick = { onDismiss(); onMove() })
         NuvioMenuRow(stringResource(R.string.app_action_hide_from_gear), enabled = canChange, onClick = { onDismiss(); onHide() })
+    }
+}
+
+/** Hold OK on a pinned app: open it, move it or take it off the panel. */
+@Composable
+private fun GearPinMenu(
+    app: MenuApp,
+    canMove: Boolean,
+    onOpen: () -> Unit,
+    onMove: () -> Unit,
+    onUnpin: () -> Unit,
+    onDismiss: () -> Unit,
+    onHome: () -> Unit
+) {
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { first.tryRequestFocus() }
+    NuvioMenuDialog(title = app.label, onDismiss = onDismiss, onHome = onHome) {
+        NuvioMenuRow(stringResource(R.string.app_action_open), onClick = { onDismiss(); onOpen() }, modifier = Modifier.focusRequester(first))
+        NuvioMenuRow(stringResource(R.string.app_action_move), enabled = canMove, onClick = { onDismiss(); onMove() })
+        NuvioMenuRow(stringResource(R.string.app_action_unpin_from_gear_panel), onClick = { onDismiss(); onUnpin() })
     }
 }
 

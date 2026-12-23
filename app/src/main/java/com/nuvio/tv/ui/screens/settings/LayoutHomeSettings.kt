@@ -32,6 +32,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalContext
+import com.nuvio.tv.ui.screens.home.HomeSize
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -75,6 +77,9 @@ internal fun LayoutHomeLayoutSection(
             )
         }
     }
+
+    // The phone has its own layout, which isn't scaled.
+    if (!com.nuvio.tv.mobile.rememberIsMobileView()) HomeSizeRows()
 
     if (uiState.selectedLayout == HomeLayout.MODERN) {
         SettingsToggleRow(
@@ -154,6 +159,48 @@ internal fun LayoutHomeLayoutSection(
     }
 }
 
+/** Whether catalog rows' names also say the add-on and the type. Also on Reorder Home Catalogs. */
+@Composable
+internal fun LayoutRowNamesSection(uiState: LayoutSettingsUiState, onEvent: (LayoutSettingsEvent) -> Unit) {
+    if (uiState.selectedLayout != HomeLayout.MODERN) {
+        SettingsToggleRow(
+            title = stringResource(R.string.layout_addon_name),
+            subtitle = stringResource(R.string.layout_addon_name_sub),
+            checked = uiState.catalogAddonNameEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetCatalogAddonNameEnabled(!uiState.catalogAddonNameEnabled)) }
+        )
+    }
+    SettingsToggleRow(
+        title = stringResource(R.string.layout_catalog_type),
+        subtitle = stringResource(R.string.layout_catalog_type_sub),
+        checked = uiState.catalogTypeSuffixEnabled,
+        onToggle = { onEvent(LayoutSettingsEvent.SetCatalogTypeSuffixEnabled(!uiState.catalogTypeSuffixEnabled)) }
+    )
+}
+
+/** How big Home and its text are. */
+@Composable
+private fun HomeSizeRows() {
+    val context = LocalContext.current
+    val size = HomeSize.remembered()
+    SliderSettingsItem(
+        title = stringResource(R.string.launcher_settings_interface_size),
+        subtitle = stringResource(R.string.launcher_settings_interface_size_desc),
+        values = HomeSize.OPTIONS,
+        selected = size.interfacePercent,
+        valueText = stringResource(R.string.launcher_settings_percent, size.interfacePercent),
+        onValueChange = { HomeSize.set(context, size.copy(interfacePercent = it)) }
+    )
+    SliderSettingsItem(
+        title = stringResource(R.string.launcher_settings_text_size),
+        subtitle = stringResource(R.string.launcher_settings_text_size_desc),
+        values = HomeSize.OPTIONS,
+        selected = size.textPercent,
+        valueText = stringResource(R.string.launcher_settings_percent, size.textPercent),
+        onValueChange = { HomeSize.set(context, size.copy(textPercent = it)) }
+    )
+}
+
 @Composable
 internal fun LayoutHomeContentSection(
     uiState: LayoutSettingsUiState,
@@ -174,19 +221,8 @@ internal fun LayoutHomeContentSection(
             checked = uiState.posterLabelsEnabled,
             onToggle = { onEvent(LayoutSettingsEvent.SetPosterLabelsEnabled(!uiState.posterLabelsEnabled)) }
         )
-        SettingsToggleRow(
-            title = stringResource(R.string.layout_addon_name),
-            subtitle = stringResource(R.string.layout_addon_name_sub),
-            checked = uiState.catalogAddonNameEnabled,
-            onToggle = { onEvent(LayoutSettingsEvent.SetCatalogAddonNameEnabled(!uiState.catalogAddonNameEnabled)) }
-        )
     }
-    SettingsToggleRow(
-        title = stringResource(R.string.layout_catalog_type),
-        subtitle = stringResource(R.string.layout_catalog_type_sub),
-        checked = uiState.catalogTypeSuffixEnabled,
-        onToggle = { onEvent(LayoutSettingsEvent.SetCatalogTypeSuffixEnabled(!uiState.catalogTypeSuffixEnabled)) }
-    )
+    LayoutRowNamesSection(uiState, onEvent)
     SettingsToggleRow(
         title = stringResource(R.string.layout_hide_unreleased),
         subtitle = stringResource(R.string.layout_hide_unreleased_sub),

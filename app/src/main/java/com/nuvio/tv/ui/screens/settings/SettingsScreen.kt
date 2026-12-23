@@ -227,7 +227,8 @@ fun SettingsScreen(
         visibleSettingsCategories(
             isEssentialMode = isEssentialMode,
             isDebugBuild = BuildConfig.IS_DEBUG_BUILD,
-            isWatchPartyAvailable = isWatchPartyAvailable
+            // On a TV it is in the gear panel, which the phone view does not have.
+            isWatchPartyAvailable = isWatchPartyAvailable && mobileSettingsView
         ).filter { !mobileSettingsView || it != SettingsCategory.DEFAULT_LAUNCHER && it != SettingsCategory.LAUNCHER_BUTTONS && it != SettingsCategory.SIDE_MENU } // A phone has no launcher role or remote buttons
     }
     val visibleSections = visibleCategories.map { category -> settingsSectionSpec(category) }

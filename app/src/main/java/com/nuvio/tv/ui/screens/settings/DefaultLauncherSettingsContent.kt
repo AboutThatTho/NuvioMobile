@@ -19,6 +19,7 @@ import androidx.compose.material.icons.filled.PhotoSizeSelectLarge
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SportsScore
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Palette
@@ -26,6 +27,7 @@ import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Title
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.ViewModule
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.runtime.Composable
@@ -67,6 +69,8 @@ import com.nuvio.tv.core.apps.rememberAppTileShape
 import com.nuvio.tv.core.launcher.AccessibilityWatchdog
 import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
 import com.nuvio.tv.launcher.LauncherNowPlayingSettings
+import com.nuvio.tv.launcher.NowPlayingControl
+import com.nuvio.tv.launcher.NowPlayingControls
 import com.nuvio.tv.ui.components.rememberLauncherSetupState
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
@@ -114,6 +118,10 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
 
     val navigationSounds by remember { com.nuvio.tv.core.launcher.NavigationSounds.enabled(context) }.collectAsState()
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
+    val resumeAfterVideo by remember { LauncherNowPlayingSettings.resumeAfterVideo(context) }.collectAsState()
+    val cardControls by remember { NowPlayingControls.shown(context) }.collectAsState()
+    var showControlsDialog by remember { mutableStateOf(false) }
+    if (showControlsDialog) NowPlayingControlsDialog(onDismiss = { showControlsDialog = false })
     val sportsScores by remember { com.nuvio.tv.ui.screens.home.HomeSportsScores.enabled(context) }.collectAsState()
     val playingDots by remember { LauncherNowPlayingSettings.playingDots(context) }.collectAsState()
     val playingInMenu by remember { LauncherNowPlayingSettings.playingAppInMenu(context) }.collectAsState()
@@ -274,6 +282,21 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             description = stringResource(R.string.launcher_settings_now_playing_card_desc),
             checked = nowPlayingCard,
             onToggle = { LauncherNowPlayingSettings.setCardOnHome(context, !nowPlayingCard) }
+        )
+        PageToggle(
+            label = stringResource(R.string.launcher_settings_resume_after_video),
+            icon = Icons.Default.PlayArrow,
+            description = stringResource(R.string.launcher_settings_resume_after_video_desc),
+            checked = resumeAfterVideo,
+            onToggle = { LauncherNowPlayingSettings.setResumeAfterVideo(context, !resumeAfterVideo) }
+        )
+        PageRow(
+            label = stringResource(R.string.launcher_settings_now_playing_controls),
+            icon = Icons.Default.Tune,
+            description = stringResource(R.string.launcher_settings_now_playing_controls_desc),
+            value = NowPlayingControl.entries.filter { it in cardControls }.map { stringResource(it.labelRes) }.joinToString(", ")
+                .ifEmpty { stringResource(R.string.launcher_settings_none) },
+            onClick = { showControlsDialog = true }
         )
         PageToggle(
             label = stringResource(R.string.launcher_settings_sports_scores),

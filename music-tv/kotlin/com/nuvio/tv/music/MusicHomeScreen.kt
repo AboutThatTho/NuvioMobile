@@ -51,7 +51,12 @@ import androidx.compose.ui.res.stringResource
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.collectAsState
 import com.nuvio.tv.R
+import com.nuvio.tv.radio.RadioLibrary
+import com.nuvio.tv.radio.RadioMusicHomeRow
+import com.nuvio.tv.radio.prepareRadio
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.core.util.knownText
@@ -150,6 +155,12 @@ private fun MusicHomeFeed(
             addAll(state.curation.forgotten.map { it.videoId })
         }
     }
+    val context = LocalContext.current
+    remember(context) { MusicHomePins.init(context); prepareRadio(context) }
+    val pins by MusicHomePins.pins.collectAsState()
+    val stationFavorites by RadioLibrary.favorites.collectAsState()
+    val stationRecents by RadioLibrary.recents.collectAsState()
+    val hasStations = stationFavorites.isNotEmpty() || stationRecents.isNotEmpty()
     val jumpBackSongs = recentSongs.filterNot { it.videoId in curatedIds }
 
     // The feed fills in over a few moments: Jump back in can arrive before the hero, Quick picks and the daily
@@ -159,6 +170,7 @@ private fun MusicHomeFeed(
     val rows = homeRows.visibleRows()
     val topSections = listOf(heroItem != null) + rows.map { row ->
         when (row) {
+            MusicHomeRow.PINS -> pins.isNotEmpty()
             MusicHomeRow.QUICK_PICKS -> state.curation.quickPicks.isNotEmpty()
             MusicHomeRow.DAILY_MIXES -> state.curation.dailyMixes.isNotEmpty()
             MusicHomeRow.JUMP_BACK -> jumpBackSongs.isNotEmpty()
@@ -193,6 +205,12 @@ private fun MusicHomeFeed(
         val curation = state.curation
         rows.forEach { row ->
             when (row) {
+                MusicHomeRow.PINS -> if (pins.isNotEmpty()) {
+                    item(key = "your-music") { MusicPinsRow(pins) }
+                }
+                MusicHomeRow.RADIO -> if (hasStations) {
+                    item(key = "radio-stations") { RadioMusicHomeRow(onPlayed = {}) }
+                }
                 MusicHomeRow.QUICK_PICKS -> if (curation.quickPicks.isNotEmpty()) {
                     item(key = "curated-quick") {
                         MusicCuratedSongsRow(
@@ -339,6 +357,22 @@ private fun MusicHomeFeed(
             }
         }
     }
+}
+
+/** Your Music: what you pinned, newest first. OK plays it, hold OK opens its menu. */
+@Composable
+private fun MusicPinsRow(pins: List<MusicHomePin>) {
+    val context = LocalContext.current
+    MusicShelfRow(
+        shelf = HomeShelf(
+            title = stringResource(R.string.home_rows_music_pins_title),
+            items = pins.map { ShelfItem(title = it.title, subtitle = it.subtitle, thumbnailUrl = it.imageUrl, videoId = it.key, browseId = null) }
+        ),
+        onItemClick = { _, index -> pins.getOrNull(index)?.let { MusicHomePins.play(context, it) } },
+        onItemHold = { _, index ->
+            pins.getOrNull(index)?.let { pin -> MusicItemMenu.openPin(pin, fromHome = false) { MusicHomePins.play(context, pin) } }
+        }
+    )
 }
 
 @Composable
@@ -527,6 +561,7 @@ private fun MusicHero(
                     )
                     MusicArtwork(
                         url = item.thumbnailUrl,
+                        name = item.title,
                         modifier = Modifier.size(art),
                         cornerRadius = 14.dp,
                         iconSize = 52.dp,

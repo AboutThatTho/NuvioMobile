@@ -97,8 +97,6 @@ class LiveTvSession @Inject constructor(repository: LiveTvRepository, prefs: Liv
     val collapsedPlaylists = MutableStateFlow<Set<String>>(emptySet())
     /** The saved folded playlists have been loaded into [collapsedPlaylists]. */
     var collapsedLoaded = false
-    /** Sleep timer: when playback stops (null = off). Kept while the app is open. */
-    val sleepAtMs = MutableStateFlow<Long?>(null)
     /** The "closed while starting" note has been shown (once per app launch). */
     var crashNoticeShown = false
 }
@@ -622,9 +620,6 @@ class LiveTvViewModel @Inject constructor(
             }
         }
     }
-
-    /** Sleep timer: lives in the playback controller, so it works on every screen. */
-    val sleepAtMs: StateFlow<Long?> = playback.sleepAtMs
 
     /** The group the guide was showing before a search, for Back from the results. */
     internal var searchReturnGroup: String? = null

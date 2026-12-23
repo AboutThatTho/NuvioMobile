@@ -139,6 +139,7 @@ internal fun LiveTvPreferences.writeChoices(p: MutablePreferences, before: Prefe
     p[own(Keys.recordingsInSidebar, to)] = menuSrc.recordingsInSidebar
     p[own(Keys.calendarInMenu, to)] = menuSrc.calendarInMenu
     p[own(Keys.sideMenuLine, to)] = menuSrc.sideMenuLine
+    p[own(Keys.sideMenuNuTubeLine, to)] = menuSrc.sideMenuNuTubeLine
     p[own(Keys.sideMenuFit, to)] = menuSrc.sideMenuFit
     p[own(Keys.sideMenuOrder, to)] = menuSrc.sideMenuOrder
     p[own(Keys.openOn, to)] = menuSrc.openOn
@@ -324,6 +325,7 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         sideMenuHidden = p[Keys.sideMenuHidden] ?: d.sideMenuHidden,
         calendarInMenu = p[Keys.calendarInMenu] ?: d.calendarInMenu,
         sideMenuLine = p[Keys.sideMenuLine] ?: d.sideMenuLine,
+        sideMenuNuTubeLine = p[Keys.sideMenuNuTubeLine] ?: d.sideMenuNuTubeLine,
         sideMenuFit = p[Keys.sideMenuFit] ?: d.sideMenuFit,
         calendarUpcomingRow = p[Keys.calendarUpcomingRow] ?: d.calendarUpcomingRow,
         calendarNewEpisodeCards = p[Keys.calendarNewEpisodeCards] ?: d.calendarNewEpisodeCards,

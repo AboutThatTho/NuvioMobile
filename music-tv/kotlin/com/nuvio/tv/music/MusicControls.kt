@@ -48,6 +48,8 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
@@ -230,21 +232,26 @@ internal fun NowPlayingChip(
     playback: MusicPlayerStore.State,
     onClick: () -> Unit,
     onLongClick: (() -> Unit)? = null,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    /** Only the cover, where the name has no room. */
+    coverOnly: Boolean = false
 ) = MusicNuvioSize {
+    val name = playback.song?.let { "${it.title}, ${it.artist}" }.orEmpty()
     Button(
         onClick = onClick,
         onLongClick = onLongClick,
         modifier = modifier
+            .then(if (coverOnly) Modifier.semantics { contentDescription = name } else Modifier)
             .musicReturnFocus()
             .height(NUVIO_TAB_ROUND)
             .widthIn(max = 190.dp)
             .mobileTap(onClick = onClick, onLongPress = onLongClick),
         colors = musicButtonColors(false),
         border = ButtonDefaults.border(border = skinControlBorder(CircleShape)),
-        contentPadding = PaddingValues(start = 6.dp, end = NuvioTheme.spacing.md)
+        contentPadding = PaddingValues(start = 6.dp, end = if (coverOnly) 6.dp else NuvioTheme.spacing.md)
     ) {
-        MusicArtwork(url = playback.song?.thumbnailUrl, modifier = Modifier.size(28.dp), cornerRadius = 14.dp, iconSize = 13.dp, artworkPx = 180)
+        MusicArtwork(url = playback.song?.thumbnailUrl, modifier = Modifier.size(28.dp), cornerRadius = 14.dp, iconSize = 13.dp, artworkPx = 180, name = playback.song?.title)
+        if (coverOnly) return@Button
         Spacer(Modifier.width(NuvioTheme.spacing.sm))
         Column(Modifier.weight(1f, fill = false)) {
             Text(playback.song?.title.orEmpty(), fontSize = MusicType.Small, lineHeight = MusicType.HeadingLine, maxLines = 1, overflow = TextOverflow.Ellipsis)

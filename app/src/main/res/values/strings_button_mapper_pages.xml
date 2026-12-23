@@ -15,7 +15,7 @@
     <string name="button_mapper_open_page">Open %1$s</string>
     <string name="button_mapper_open_page_subtitle">Open the %1$s page</string>
     <string name="button_mapper_open_quick_settings">Open Quick Settings</string>
-    <string name="button_mapper_open_quick_settings_subtitle">Open Quick Settings at the top of Home</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Open Quick Settings over whatever is on screen</string>
     <string name="button_mapper_open_google_home">Open Google Home</string>
     <string name="button_mapper_open_google_home_subtitle">Open Quick Settings\' Google Home panel (Google TV only)</string>
     <string name="button_mapper_open_now_playing">Jump to Now Playing</string>

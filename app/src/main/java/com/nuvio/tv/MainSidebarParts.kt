@@ -66,11 +66,19 @@ internal fun SidebarFocusRecoveryEffect(
     }
 }
 
+/** The side menu's Radio entry: not a page of its own but Music's Radio tab. */
+internal const val RADIO_MENU_ROUTE = "radio_menu_entry"
+
 internal fun navigateToDrawerRoute(
     navController: NavHostController,
     currentRoute: String?,
     targetRoute: String
 ) {
+    if (targetRoute == RADIO_MENU_ROUTE) {
+        com.nuvio.tv.music.MusicLaunch.openRadio()
+        navigateToDrawerRoute(navController, currentRoute, Screen.Music.route)
+        return
+    }
     // nuTube playing in the background as audio: its page opens on that video again.
     if (targetRoute == Screen.YouTube.route && com.nuvio.tv.youtube.NuTubeBackground.reopenFromMenu()) return
     // Search picked from the side menu always shows everything, even when the

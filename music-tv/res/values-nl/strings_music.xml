@@ -260,7 +260,6 @@
     <string name="music_integrations_subtitle">"Last.fm, muziekbronnen en je eigen server."</string>
     <string name="music_settings_detail_radio">"Start een radiomix wanneer de wachtrij eindigt."</string>
     <string name="music_settings_detail_skip_silence">"Slaat lange stille stukken in een nummer over."</string>
-    <string name="music_settings_pauses_in">"Pauzeert over %1$s."</string>
     <string name="music_account_scan_or_go">"Scan de code met je telefoon of ga naar %1$s en voer in:"</string>
     <string name="music_settings_applied">"Toegepast op de muziekspeler."</string>
     <string name="music_settings_unsupported">"Niet ondersteund op dit apparaat; de keuze wordt onthouden."</string>
@@ -275,7 +274,6 @@
     <string name="music_settings_detail_keep_playing">"Muziek blijft spelen terwijl je films, Live TV en je bibliotheken bekijkt. Het pauzeert wanneer een video start."</string>
     <string name="music_settings_downloads_mobile">"Downloads kunnen mobiele data gebruiken."</string>
     <string name="music_settings_detail_lyrics_speed">"Songtekst en voortgang volgen de snelheid."</string>
-    <string name="music_settings_pauses_after">"Pauzeert de weergave na de gekozen tijd."</string>
     <string name="music_webdav_subtitle">"Stream muziek vanaf je eigen server."</string>
     <string name="music_server">"Server"</string>
     <string name="music_waiting_for_phone">"Wachten op je telefoon."</string>

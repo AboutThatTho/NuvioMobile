@@ -30,6 +30,7 @@ import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.LibraryMusic
 import androidx.compose.material.icons.filled.VideoLibrary
 import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.CalendarMonth
@@ -196,7 +197,7 @@ val LocalSplashBackground = compositionLocalOf { SplashBackground() }
 internal const val SIDEBAR_AUTO_COLLAPSE_DELAY_MS = 3_000L
 internal const val SIDEBAR_FOCUS_RECOVERY_ATTEMPTS = 15
 
-private const val MAX_SUPPORTED_FONT_SCALE = 1.15f
+internal const val MAX_SUPPORTED_FONT_SCALE = 1.15f
 
 data class DrawerItem(
     val route: String,
@@ -973,7 +974,7 @@ open class MainActivity : ComponentActivity() {
                     var optimisticRoute by remember { mutableStateOf<String?>(null) }
                     val navBackStackEntry by navController.currentBackStackEntryAsState()
                     val actualRoute = navBackStackEntry?.destination?.route
-                    val currentRoute = optimisticRoute ?: actualRoute
+                    val currentRoute = optimisticRoute?.let { if (it == RADIO_MENU_ROUTE) Screen.Music.route else it } ?: actualRoute // Radio is Music's Radio tab
                     startupDestination = startupDestinationForRoute(actualRoute ?: startDestination)
 
                     LaunchedEffect(actualRoute) {
@@ -1294,8 +1295,7 @@ open class MainActivity : ComponentActivity() {
                     // Home first and Settings at the bottom; the pages between in the
                     // order set in Settings → Sidebar, with a thin line above Live TV's own pages.
                     val drawerItems = remember(
-                        strNavHome,
-                        strNavDiscover,
+                        strNavHome, strNavDiscover,
                         strNavSearch,
                         strNavLibrary,
                         strNavMusic,
@@ -1314,7 +1314,7 @@ open class MainActivity : ComponentActivity() {
                         homeHidden,
                         sideMenuOrder,
                         sideMenuHidden,
-                        sideMenuLine,
+                        sideMenuLine, liveTvSettingsNow.sideMenuNuTubeLine,
                         launcherMenu
                     ) {
                         val pages = com.nuvio.tv.livetv.calendar.SideMenuPages
@@ -1334,8 +1334,9 @@ open class MainActivity : ComponentActivity() {
                             pages.ON_DEMAND -> if (onDemandInSidebar) DrawerItem(route = Screen.OnDemand.route, label = strNavLive.onDemand, icon = Icons.Default.VideoLibrary) else null
                             pages.DOWNLOADS -> if (downloadsInSidebar) DrawerItem(route = Screen.DownloadsPage.route, label = strNavDownloads, icon = Icons.Default.Download) else null
                             // nuTube and Music are ordinary menu pages, so Sidebar can switch them off and move them.
-                            pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = true, nowPlaying = launcherMenu.playingPage == id) else null
+                            pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = liveTvSettingsNow.sideMenuNuTubeLine, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
+                            pages.RADIO -> if (id !in hiddenPages) DrawerItem(route = RADIO_MENU_ROUTE, label = strNavLive.radio, icon = Icons.Default.Radio, nowPlaying = launcherMenu.playingPage == id) else null
                             else -> null
                         }
                         buildList {

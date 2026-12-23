@@ -21,6 +21,9 @@ import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.home.HomeGearPins
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -55,6 +58,7 @@ fun InstalledAppActionsDialog(
     /** Home was pressed: close this and whatever opened it. */
     onHome: () -> Unit = onDismiss
 ) {
+    val context = LocalContext.current
     val first = remember { FocusRequester() }
     var renaming by remember { mutableStateOf(false) }
     var choosingIcon by remember { mutableStateOf(false) }
@@ -92,6 +96,11 @@ fun InstalledAppActionsDialog(
                 onClick = { onDismiss(); onSetPinned(!app.pinned) }
             )
         }
+        val pinnedToGear = app.packageName in HomeGearPins.flow(context).collectAsState().value.orEmpty()
+        NuvioMenuRow(
+            stringResource(if (pinnedToGear) R.string.app_action_unpin_from_gear_panel else R.string.app_action_pin_to_gear_panel),
+            onClick = { onDismiss(); HomeGearPins.setPinned(context, app.packageName, !pinnedToGear) }
+        )
         NuvioMenuRow(stringResource(R.string.app_action_rename), onClick = { renaming = true })
         if (iconChooser != null) {
             NuvioMenuRow(stringResource(R.string.app_action_change_icon), onClick = { choosingIcon = true })

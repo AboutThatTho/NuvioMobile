@@ -72,6 +72,10 @@ import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.mobile.mobileSp
+import com.nuvio.tv.radio.RADIO_SEARCH_SHOWN
+import com.nuvio.tv.radio.RADIO_SEARCH_SHOWN_ALL
+import com.nuvio.tv.radio.RadioStationRow
+import com.nuvio.tv.radio.rememberRadioSearch
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -85,6 +89,8 @@ internal fun MusicSearchScreen(
     onTrackClick: (Song) -> Unit,
     onBrowseClick: (BrowseItem) -> Unit,
     onLoadMore: () -> Unit,
+    /** A radio station was started: show Now Playing. */
+    onStationPlayed: () -> Unit,
     modifier: Modifier = Modifier,
     boxFocus: FocusRequester = remember { FocusRequester() },
     onBoxShown: (Boolean) -> Unit = {}
@@ -108,6 +114,13 @@ internal fun MusicSearchScreen(
         editing = false
         keyboard?.hide()
     }
+
+    // Radio Stations is a filter of its own: Music's others are YouTube Music's.
+    var stationsOnly by remember { mutableStateOf(false) }
+    val stations = rememberRadioSearch(
+        state.query, active = state.submitted && (stationsOnly || state.filter == SearchFilter.ALL),
+        limit = if (stationsOnly) RADIO_SEARCH_SHOWN_ALL else RADIO_SEARCH_SHOWN
+    )
 
     val listState = rememberLazyListState()
     val nearEnd by remember {
@@ -202,11 +215,12 @@ internal fun MusicSearchScreen(
             SearchFilter.entries.forEachIndexed { index, filter ->
                 MusicSubTab(
                     label = stringResource(filter.nameRes),
-                    selected = state.filter == filter,
-                    onClick = { onFilterChange(filter) },
+                    selected = !stationsOnly && state.filter == filter,
+                    onClick = { stationsOnly = false; onFilterChange(filter) },
                     modifier = if (index == 0) Modifier.focusRequester(firstFilterFocus) else Modifier
                 )
             }
+            MusicSubTab(stringResource(R.string.radio_stations), selected = stationsOnly, onClick = { stationsOnly = true })
         }
 
         if (state.suggestions.isNotEmpty() && state.query.isNotBlank()) {
@@ -269,6 +283,19 @@ internal fun MusicSearchScreen(
 
         when {
             // Addon answers can arrive before YouTube's; show them instead of hiding the list.
+            // Stations come from Radio's own search, so they show whatever YouTube Music says.
+            state.submitted && stations.isNotEmpty() && (stationsOnly || (state.rows.isEmpty() && !state.loading)) -> LazyColumn(
+                modifier = Modifier.weight(1f),
+                contentPadding = PaddingValues(horizontal = 26.dp, vertical = 4.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                itemsIndexed(stations, key = { _, station -> "r:${station.id}" }) { index, _ -> RadioStationRow(stations, index, onStationPlayed) }
+            }
+            stationsOnly && state.submitted -> MusicEmptyState(
+                title = stringResource(R.string.music_p2_no_results),
+                message = stringResource(R.string.music_search_no_match, state.query),
+                modifier = Modifier.weight(1f)
+            )
             state.loading && state.rows.isEmpty() -> MusicLoading(Modifier.weight(1f).fillMaxWidth())
             !state.submitted -> MusicEmptyState(
                 title = stringResource(R.string.music_p2_search_music),
@@ -422,6 +449,14 @@ internal fun MusicSearchScreen(
                                     )
                                 }
                             }
+                            if (stations.isNotEmpty()) {
+                                item(key = "search-stations-header") {
+                                    SearchGroupHeader(stringResource(R.string.radio_stations)) { stationsOnly = true }
+                                }
+                                itemsIndexed(stations, key = { _, station -> "r:${station.id}" }) { index, _ ->
+                                    RadioStationRow(stations, index, onStationPlayed)
+                                }
+                            }
                         } else {
                             itemsIndexed(
                                 items = state.rows,
@@ -528,6 +563,7 @@ private fun SearchTopResult(
     ) {
         MusicArtwork(
             url = artwork,
+            name = title,
             modifier = Modifier.size(mobileDp(150.dp, 96.dp)),
             cornerRadius = 14.dp,
             iconSize = 48.dp,

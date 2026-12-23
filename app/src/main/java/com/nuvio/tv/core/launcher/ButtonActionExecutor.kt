@@ -105,6 +105,8 @@ class AndroidButtonActionPlatformBridge(
         }.isSuccess
         if (!launched) {
             showMissingAppToast(appLabel.ifBlank { cleanPkg })
+        } else {
+            com.nuvio.tv.core.apps.RecentApps.note(context, cleanPkg)
         }
         return launched
     }
@@ -149,6 +151,8 @@ class AndroidButtonActionPlatformBridge(
     override fun openRecentApps(): Boolean = LauncherAccessibilityService.performGlobalRecents()
 
     override fun startNuvioWithAction(action: ButtonAction): Boolean = runCatching {
+        // The gear panel opens over the app in front instead of bringing Nuvio up.
+        if (action == ButtonAction.OpenQuickSettings) return com.nuvio.tv.ui.screens.home.GearPanelActivity.open(context)
         val intent = Intent(context, MainActivity::class.java).apply {
             addFlags(
                 Intent.FLAG_ACTIVITY_NEW_TASK or

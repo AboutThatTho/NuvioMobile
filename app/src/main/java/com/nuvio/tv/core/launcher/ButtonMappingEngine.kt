@@ -275,11 +275,14 @@ class ButtonMappingEngine(
 
     /**
      * Cancels all pending gestures across all buttons (e.g., on Activity pause, focus loss, or capture start).
+     * A button still held after its long press fired is kept: what it opened (a panel, an app) takes the focus,
+     * and its release must not then count as a new press.
      */
     fun cancelAll() {
         synchronized(lock) {
-            keyStates.values.forEach { it.resetAll() }
-            keyStates.clear()
+            val released = keyStates.values.filterNot { it.isDown && it.longPressFired }
+            released.forEach { it.resetAll() }
+            keyStates.values.removeAll(released.toSet())
         }
     }
 

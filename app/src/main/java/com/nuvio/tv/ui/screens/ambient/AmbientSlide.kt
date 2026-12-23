@@ -16,5 +16,9 @@ data class AmbientSlide(
     /** The catalog it came from ("Trending this week"): the hero's small line over the title. */
     val catalogName: String? = null,
     /** The title itself, for the hero's Add to Library and Rate buttons. */
-    val item: MetaPreview? = null
+    val item: MetaPreview? = null,
+    /** One of the viewer's own pictures: shown without a title. */
+    val isPhoto: Boolean = false,
+    /** A second upright photo, shown to the right of the first so the two fill the screen. */
+    val secondPhotoUrl: String? = null
 )

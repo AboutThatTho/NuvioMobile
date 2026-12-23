@@ -204,7 +204,6 @@ class RecordingStartTest {
             every { scheduler.schedules } returns MutableStateFlow(emptyList())
             every { scheduler.series } returns MutableStateFlow(emptyList())
             every { playback.state } returns MutableStateFlow(LivePlaybackState(channelKey = channel.key))
-            every { playback.sleepAtMs } returns MutableStateFlow(null)
             every { playback.playingChannel } returns channel
             every { playback.liveUrlFor(channel) } returns channel.url
             val recordingContext = mockk<android.content.Context>(relaxed = true)

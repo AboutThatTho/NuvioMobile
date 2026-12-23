@@ -6,6 +6,39 @@ One plain line per change, added in the commit that makes it. This is the source
 
 - Search: Music now has its own tab and shows up under Everything, even if you've taken Music off the side menu.
 - Search: the settings button no longer gets pushed off the edge when every search tab is showing.
+- Home: Make Home bigger or smaller with two new sliders, Interface Size and Text Size (75 to 110%).
+- Home: Music or radio that a video interrupted comes back on the Now Playing card when you leave the video. Press play to go on, or let it continue by itself with a new setting. Works with Spotify and other apps too, and after Live TV.
+- Home: The Now Playing card has a heart that adds the song to your Liked Songs.
+- Home: New rows for Home: any playlist, Your Music (what you pinned in Music), and your favorite, recent, popular and collected radio stations.
+- Home: Music and radio tiles are the same size as app tiles, with sharper covers and the artist's picture faded in on the right, away from the text.
+- Home: Hold OK on a song, album or station on Home for its options, without opening Music.
+- Home: Hold OK on an app to pin it to the gear panel.
+- Home: Reorder Home Catalogs now also has the Live TV row, row names and Collections, so everything about Home rows is on one page.
+- Home: Music and radio rows no longer say "Movie" behind their name.
+- Gear Panel: Hold the Home button to open the gear panel anywhere, also during a movie or over apps like Netflix. Change it or turn it off in the Button Mapper.
+- Gear Panel: When you open the panel outside Home, it shows what's playing. Now Playing has a new look, the same on Home.
+- Gear Panel: Pick the buttons Now Playing has (previous, play, next, favorite) in Settings > Launcher > Now Playing. Previous is off to start with.
+- Gear Panel: The last 6 apps you used are at the top of the panel's Apps drawer.
+- Gear Panel: A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
+- Gear Panel: Watch Party is in the gear panel now instead of in Settings: join with a code, see and invite members, change host settings, leave or end it.
+- Gear Panel: Pin apps and radio stations to a new row of icons in the gear panel. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
+- Radio: New Radio tab in Music with free stations from all over the world, by country and genre.
+- Radio: Favorite stations, make your own collections, and put them on Home.
+- Radio: Rows for favorites, recently played and popular stations, plus an A to Z list of your country's 300 most liked stations.
+- Radio: See the song that's on, like it or add it to a playlist. Next and previous switch to another station in the same row.
+- Radio: Stations show up in Music search, with their own filter.
+- Radio: Set a standard country, and send songs you hear on the radio to Last.fm (both optional).
+- Radio: Radio can be its own page in the side menu (off by default).
+- Music: Your Music: a row on Home and in Music with the songs, artists, albums, playlists and stations you pin.
+- Music: Any playlist, including Liked Songs and YouTube playlists, can be a Home row, shuffled anew each time the app starts if you like.
+- Music: Hold OK on a song, album, artist or playlist to like it, add it to a playlist or pin it.
+- Music: Songs and stations without a picture get a colored music note tile instead of a grey icon.
+- Ambient Mode: Show your own photos, from the TV or a USB drive: all of them or one album, up to 200 in a new random order each time.
+- Ambient Mode: Upright photos are shown two side by side, so they fill the screen.
+- Ambient Mode: If your photos can't be found, the normal catalog artwork shows.
+- Side Menu: You can show the new launcher logo at the top of the side menu, in your app icon's color (off to start with, so the pages fill the menu).
+- Side Menu: The line above nuTube can be turned off.
+- Settings: Search in Settings finds more, including Music, Radio, Home, Launcher and Ambient Mode settings.
 - Settings: Search Settings is now a search box right in the side list. Press OK, type, and results appear beside it as you go.
 - Settings: Appearance opens on its first setting. Launcher Theme sits below Accent Color, and Settings Theme is part of Settings Style.
 - Settings: the side list is in four groups with a line between them: you and how the app looks, where things come from, the app's pages, and the TV itself.

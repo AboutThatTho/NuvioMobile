@@ -204,6 +204,10 @@ internal fun ModernSidebarBlurPanel(
                 }
             }
         }
+        if (com.nuvio.tv.launcher.rememberMenuLogoShown().value) Box(
+            Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm),
+            contentAlignment = Alignment.Center
+        ) { com.nuvio.tv.launcher.MenuLogo(alpha = sidebarLabelAlpha) }
         // Shrinks a little to fit when the pages don't (Settings → Sidebar).
         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
         androidx.compose.foundation.layout.BoxWithConstraints(

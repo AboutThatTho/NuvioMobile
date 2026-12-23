@@ -361,6 +361,12 @@ internal fun LegacySidebarScaffold(
                             .fillMaxSize()
                             .padding(vertical = 8.dp)
                     ) {
+                        // Its room is kept while the menu is closed, so the icons don't jump when it opens.
+                        val menuLogoShown by com.nuvio.tv.launcher.rememberMenuLogoShown()
+                        if (menuLogoShown) Box(
+                            Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm).height(com.nuvio.tv.launcher.MENU_LOGO_HEIGHT),
+                            contentAlignment = Alignment.Center
+                        ) { if (isExpanded) com.nuvio.tv.launcher.MenuLogo() }
                         // Shrinks a little to fit when the pages don't (Settings → Sidebar).
                         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
                         androidx.compose.foundation.layout.BoxWithConstraints(

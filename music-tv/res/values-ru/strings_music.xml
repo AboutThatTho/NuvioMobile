@@ -260,7 +260,6 @@
     <string name="music_integrations_subtitle">"Last.fm, источники музыки и ваш сервер."</string>
     <string name="music_settings_detail_radio">"Запускает радиомикс после окончания очереди."</string>
     <string name="music_settings_detail_skip_silence">"Пропускает длинные паузы внутри трека."</string>
-    <string name="music_settings_pauses_in">"Пауза через %1$s."</string>
     <string name="music_account_scan_or_go">"Отсканируйте код телефоном или перейдите на %1$s и введите:"</string>
     <string name="music_settings_applied">"Применено к музыкальному проигрывателю."</string>
     <string name="music_settings_unsupported">"Не поддерживается на этом устройстве; выбор запоминается."</string>
@@ -275,7 +274,6 @@
     <string name="music_settings_detail_keep_playing">"Музыка продолжает играть, пока вы просматриваете фильмы, Live TV и библиотеки. Она приостанавливается при запуске видео."</string>
     <string name="music_settings_downloads_mobile">"Загрузки могут использовать мобильные данные."</string>
     <string name="music_settings_detail_lyrics_speed">"Текст и прогресс следуют за скоростью."</string>
-    <string name="music_settings_pauses_after">"Приостанавливает воспроизведение после выбранного времени."</string>
     <string name="music_webdav_subtitle">"Транслируйте музыку со своего сервера."</string>
     <string name="music_server">"Сервер"</string>
     <string name="music_waiting_for_phone">"Ожидание телефона."</string>

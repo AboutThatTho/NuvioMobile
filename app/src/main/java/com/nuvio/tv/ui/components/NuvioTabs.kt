@@ -58,9 +58,15 @@ fun NuvioTab(
     /** An unselected tab's fill in place of the card colour (tabs sharing one bubble: clear). */
     restColor: Color? = null,
     /** False keeps a focused tab its own size (it still lights up). */
-    lift: Boolean = true
+    lift: Boolean = true,
+    /** Closer sides and no lift, for a strip short of room (see [NuvioTabRow]). */
+    compact: Boolean = false
 ) {
-    NuvioTabSurface(selected, onClick, modifier, onLongClick = onLongClick, enabled = enabled, restColor = restColor, lift = lift) {
+    val padding = if (compact) PaddingValues(horizontal = NuvioTheme.spacing.sm) else null
+    NuvioTabSurface(
+        selected, onClick, if (compact) modifier.height(NUVIO_TAB_ROUND) else modifier, onLongClick = onLongClick, enabled = enabled,
+        contentPadding = padding, restColor = restColor, lift = lift && !compact
+    ) {
         if (leading != null) {
             leading()
             Spacer(Modifier.width(NuvioTheme.spacing.sm))
@@ -166,12 +172,12 @@ private val NUVIO_LIFT_MOST = 5.dp
 fun nuvioLift(width: Dp): Float =
     if (width > 0.dp) minOf(FOCUSED_SCALE, 1f + NUVIO_LIFT_MOST * 2 / width) else FOCUSED_SCALE
 
-/** A strip of [NuvioTab]s, spaced like Library's. */
+/** A strip of [NuvioTab]s, spaced like Library's; [compact] sets them closer, for compact tabs. */
 @Composable
-fun NuvioTabRow(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+fun NuvioTabRow(modifier: Modifier = Modifier, compact: Boolean = false, content: @Composable RowScope.() -> Unit) {
     Row(
         modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+        horizontalArrangement = Arrangement.spacedBy(if (compact) NuvioTheme.spacing.sm else NuvioTheme.spacing.md),
         verticalAlignment = Alignment.CenterVertically,
         content = content
     )

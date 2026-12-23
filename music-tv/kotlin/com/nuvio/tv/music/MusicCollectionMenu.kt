@@ -29,7 +29,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /**
- * Hold OK on an album or playlist card: Open, Play and Download (every song in it). The songs are looked up when
+ * Hold OK on an album or playlist card: Open, Play, Pin to Your Music and Download (every song in it). The songs are looked up when
  * Play or Download is picked. Uses NuTube's side sheet, which ignores the held OK until it's pressed again, so the
  * menu stays open after the hold.
  */
@@ -39,8 +39,11 @@ internal fun MusicCollectionMenu(
     subtitle: String?,
     onOpen: (() -> Unit)?,
     onPlay: ((List<Song>) -> Unit)?,
-    loadSongs: suspend () -> List<Song>,
+    /** The songs to play or download; null when [onPlay] finds them itself, and there is no Download then. */
+    loadSongs: (suspend () -> List<Song>)?,
     onClose: () -> Unit,
+    /** What Pin to Your Music pins; null: it can't be pinned. */
+    pin: MusicHomePin? = null,
 ) {
     val context = LocalContext.current
     val app = context.applicationContext
@@ -50,7 +53,7 @@ internal fun MusicCollectionMenu(
         if (busy) return
         busy = true
         scope.launch {
-            val songs = runCatching { withContext(Dispatchers.IO) { loadSongs() } }.getOrDefault(emptyList())
+            val songs = runCatching { withContext(Dispatchers.IO) { loadSongs?.invoke().orEmpty() } }.getOrDefault(emptyList())
                 .filter { it.videoId.isNotBlank() }
             busy = false
             if (songs.isEmpty()) Toast.makeText(app, app.getString(R.string.music_lib_none_found), Toast.LENGTH_LONG).show()
@@ -62,8 +65,10 @@ internal fun MusicCollectionMenu(
         fun req() = if (!firstUsed) { firstUsed = true; first } else null
         if (onOpen != null) NuTubeSheetRow(stringResource(R.string.music_lib_open), requester = req(), onClick = { onClose(); onOpen() })
         if (onPlay != null) NuTubeSheetRow(stringResource(R.string.music_action_play), requester = req(), onClick = {
-            withSongs { onClose(); onPlay(it) }
+            if (loadSongs == null) { onClose(); onPlay(emptyList()) } else withSongs { onClose(); onPlay(it) }
         })
+        if (pin != null) MusicPinRow(pin, onClose)
+        if (loadSongs == null) return@NuTubeSheet
         NuTubeSheetRow(
             stringResource(R.string.music_lib_download_all),
             value = if (busy) stringResource(R.string.music_lib_finding) else null,
@@ -89,7 +94,7 @@ internal suspend fun musicBrowseSongs(browseId: String): List<Song> =
 
 /**
  * Hold OK on any song, album or playlist card (Home, Explore, Search, Discover): the song's menu (Play, Download…)
- * or the album/playlist's (Open, Download all). Artists and mood pages have no menu. Returns the key handler to put on
+ * or the album/playlist's (Open, Pin to Your Music, Download all). Artists can be opened or pinned; mood pages have no menu. Returns the key handler to put on
  * the card; [onOpen] is what OK does.
  */
 @Composable
@@ -105,7 +110,7 @@ internal fun rememberShelfItemHold(
     val scope = rememberCoroutineScope()
     val hold = remember { MusicHold() }
     var menu by remember { mutableStateOf(false) }
-    val collection = videoId == null && browseId != null && isCollectionId(browseId)
+    val collection = videoId == null && MusicHomePin.of(browseId, title, subtitle, thumbnailUrl) != null
     if (menu) {
         if (videoId != null) MusicSongMenu(
             Song(videoId = videoId, title = title, artist = subtitle, thumbnailUrl = thumbnailUrl, isVideo = isVideo),
@@ -116,12 +121,21 @@ internal fun rememberShelfItemHold(
             subtitle = subtitle.takeIf { it.isNotBlank() },
             onOpen = onOpen,
             onPlay = null,
-            loadSongs = { musicBrowseSongs(browseId!!) },
+            loadSongs = if (isCollectionId(browseId!!)) ({ musicBrowseSongs(browseId) }) else null,
             onClose = { menu = false },
+            pin = MusicHomePin.of(browseId, title, subtitle, thumbnailUrl),
         )
     }
     if (videoId == null && !collection) return Modifier
     return Modifier.onPreviewKeyEvent { e -> hold.onKey(e, scope) { menu = true } }.mobileHold { menu = true }
+}
+
+/** The keys and touch for hold OK, for something with a menu of its own. */
+@Composable
+internal fun rememberHoldKeys(onHold: () -> Unit): Modifier {
+    val scope = rememberCoroutineScope()
+    val hold = remember { MusicHold() }
+    return Modifier.onPreviewKeyEvent { e -> hold.onKey(e, scope, onHold) }.mobileHold(onHold)
 }
 
 /** An album, playlist or mix page (not an artist's channel or a mood). */

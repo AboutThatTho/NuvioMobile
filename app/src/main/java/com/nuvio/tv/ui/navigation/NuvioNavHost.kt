@@ -50,7 +50,6 @@ import com.nuvio.tv.mobile.mobilePage as composable // A phone's pages leave roo
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.nuvio.tv.core.build.AppFeaturePolicy
-import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.ui.screens.CatalogSeeAllScreen
@@ -255,26 +254,6 @@ private fun PlaybackNavHost(
 
     fun isPlayerToStream(from: String, to: String): Boolean {
         return from.startsWith("player/") && to.startsWith("stream/")
-    }
-
-    fun openPartyMedia(media: PartyMedia) {
-        if (navController.currentDestination?.route?.startsWith("player/") == true) navController.popBackStack()
-        navController.navigate(
-            Screen.Stream.createRoute(
-                videoId = media.videoId ?: media.metaId,
-                contentType = media.type,
-                title = media.title,
-                poster = media.poster,
-                backdrop = media.background,
-                logo = media.logo,
-                season = media.season,
-                episode = media.episode,
-                episodeName = media.episodeTitle,
-                contentId = media.metaId,
-                contentName = media.title,
-                manualSelection = true
-            )
-        )
     }
 
     NavHost(
@@ -561,6 +540,7 @@ private fun PlaybackNavHost(
                     openMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } }
                 )
             ) {
+            com.nuvio.tv.ui.screens.home.HomeSizeScope {
             HomeScreen(
                 onOpenMusic = {
                     // Same options as the side menu, so the menu's Home (and Back) works from Music.
@@ -571,6 +551,7 @@ private fun PlaybackNavHost(
                     }
                 },
                 onNavigateToSettings = { com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, null) },
+                onOpenWatchParty = navController::openParty,
                 // The gear panel's Library button, opened like the side menu opens it.
                 onOpenLibrary = {
                     navController.navigate(Screen.Library.route) {
@@ -663,13 +644,14 @@ private fun PlaybackNavHost(
             )
             }
             }
+            }
         }
 
         detailDestination(navController, context)
 
         streamDestination(navController)
 
-        playerDestination(navController, discoverMixNav, ::openPartyMedia)
+        playerDestination(navController, discoverMixNav, navController::openPartyMedia)
 
         discoverPages(navController)
 
@@ -1242,7 +1224,7 @@ private fun PlaybackNavHost(
             PartyScreen(
                 initialCode = backStackEntry.arguments?.getString("code").orEmpty(),
                 onBackPress = { navController.popBackStack() },
-                onWatch = ::openPartyMedia
+                onWatch = navController::openPartyMedia
             )
         }
 
@@ -1315,7 +1297,8 @@ private fun PlaybackNavHost(
 
         settingsComposable(Screen.CatalogOrder.route) {
             CatalogOrderScreen(
-                onBackPress = { navController.popBackStack() }
+                onBackPress = { navController.popBackStack() },
+                onNavigateToCollections = { navController.navigate(Screen.Collections.route) }
             )
         }
 
