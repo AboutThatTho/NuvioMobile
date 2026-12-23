@@ -1020,7 +1020,9 @@ internal fun SportsDialog(
                 .mobileDialogScroll()
         ) {
             header?.invoke()
-            Column(Modifier.padding(NuvioTheme.spacing.xl)) { content() }
+            // The highlighted button grows by a share of its width: a wide pop-up needs more room at its sides.
+            val sides = if (rememberIsPhoneDevice()) NuvioTheme.spacing.xl else maxOf(NuvioTheme.spacing.xl, width * 0.05f + NuvioTheme.spacing.sm)
+            Column(Modifier.padding(horizontal = sides, vertical = NuvioTheme.spacing.xl)) { content() }
         }
     }
 }
