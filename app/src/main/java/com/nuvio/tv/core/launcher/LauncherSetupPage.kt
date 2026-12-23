@@ -133,7 +133,7 @@ pre{background:rgba(0,0,0,.4);border-radius:8px;padding:8px;margin:6px 0;font-si
 </div>
 <h4>Try this</h4>
 <ul class="tips">
-<li>On the TV, open the <b>Pre-Flight Checklist</b> on the setup screen. When it says <b>Ready for Launch!</b>, you're good to go.</li>
+<li>On the TV, choose <b>?</b> on the setup screen, then <b>Check TV Settings</b>. When it says <b>Ready for Launch!</b>, you're good to go.</li>
 <li>Put your phone and the TV on the same Wi-Fi. Turn off any VPN on the phone, and don't use a guest network.</li>
 <li class="tWireless">Pairing codes change every time. Type the one on the TV right now, and leave its box open while you pair.</li>
 <li class="tNetwork">If the TV asks <b>Allow debugging?</b>, tick <b>Always allow</b>, then choose <b>Allow</b> with the remote.</li>
