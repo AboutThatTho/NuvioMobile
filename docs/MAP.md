@@ -575,7 +575,6 @@ shared helpers: `docs/HELPERS.md`.
 - `InstalledAppsHomeRow.kt`: InstalledAppsHomeRow()
 - `LauncherLogo.kt`: LAUNCHER_LOGO_WIDTH_FRACTION, LauncherLogo(), launcherLogoPng()
 - `LauncherSetupState.kt`: LauncherSetupState, rememberLauncherSetupState()
-- `LauncherSidebarProfile.kt`: LauncherPillProfileAvatar()
 - `LongListJumps.kt`: LongListJumps, rememberLongListJumps()
 - `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), NuvioMenuRow()
 - `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_HEIGHT, NuvioTabDefaults
@@ -882,6 +881,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `OrderEditor.kt`
+- `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), RecordEarlyPicker(), RecordLatePicker()
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
@@ -895,7 +895,7 @@ shared helpers: `docs/HELPERS.md`.
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
 - `WakeHomeRecoveryToggle.kt`: WakeHomeRecoveryToggle()
-- `YouTubeSettingsContent.kt`: YouTubeSettingsContent()
+- `YouTubeSettingsContent.kt`: YouTubeSettingsContent(), NuTubeAccountMenu()
 
 ## tv/ui/screens/setup
 
@@ -3411,7 +3411,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebugSettingsScreen.kt`: DebugSettingsContent()
 - `DebugSettingsViewModel.kt`: DebugSettingsViewModel, DebugSettingsUiState, DebugSettingsEvent
 - `DiagnosticsCard.kt`: diagnosticsCardItems(), DiagnosticsSectionCard(), DiagnosticRow()
-- `DownloadsSettingsContent.kt`: DownloadsSettingsContent()
+- `DownloadsSettingsContent.kt`: DownloadsSettingsContent(), DownloadPlaces(), DownloadQualities()
 - `DriveFolderDialog.kt`: DriveFolderDialog()
 - `EssentialPlaybackSettingsContent.kt`: EssentialPlaybackSettingsContent()
 - `ExperienceModeConfirmationDialog.kt`: ExperienceModeConfirmationDialog()

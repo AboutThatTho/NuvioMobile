@@ -88,7 +88,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 303 in 175 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 304 in 176 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -248,6 +248,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MediaServerSettingsScreen.kt`
   - `NetworkFolderDialog.kt`
   - `OrderEditor.kt`
+  - `PageSettingsPanels.kt`
   - `PerformanceModeRow.kt`
   - `PictureBrowserDialog.kt`
   - `PlaybackAutoPlaySettings.kt` ×2
@@ -299,7 +300,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 154 in 37 files.
+`NuvioMenuRow`. 161 in 38 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -347,6 +348,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`
   - `LauncherDeviceTools.kt` ×2
+  - `PageSettingsPanels.kt` ×7
   - `PerformanceModeRow.kt` ×3
   - `RecordingPlaceDialogs.kt` ×3
   - `UsenetSourcesCard.kt` ×7
