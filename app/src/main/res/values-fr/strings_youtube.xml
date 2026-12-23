@@ -254,8 +254,6 @@
     <string name="onetube_repeat_next">"Lire la vidéo suivante"</string>
     <string name="onetube_repeat_one">"Répéter cette vidéo"</string>
     <string name="onetube_repeat_stop">"Arrêter après cette vidéo"</string>
-    <string name="onetube_mini_window_title">"Afficher la vidéo dans une petite fenêtre"</string>
-    <string name="onetube_mini_window_sub">"Quand Continuer la lecture en arrière-plan est activé, la vidéo que vous quittez reste dans un coin pendant que vous parcourez Nuvio. OK sur la carte Lecture en cours la rouvre en plein écran."</string>
     <string name="onetube_label_previous">"Vidéo précédente"</string>
     <string name="onetube_label_next">"Vidéo suivante"</string>
     <string name="onetube_label_unlike">"Retirer le j\'aime"</string>

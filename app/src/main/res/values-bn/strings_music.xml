@@ -76,7 +76,6 @@
     <string name="music_phone_connected_to">"%1$s-এর সঙ্গে সংযুক্ত"</string>
     <string name="music_party_waiting_upper">"অপেক্ষা করছে"</string>
     <string name="music_account_fallback">"অ্যাকাউন্ট"</string>
-    <string name="music_stop_and_clear">"প্লেব্যাক থামাতে ও কিউ মুছতে ধরে রাখুন"</string>
     <string name="music_gemini_title">"Gemini-র প্রস্তাব"</string>
     <string name="music_gemini_subtitle">"অ্যালবাম ও ট্র্যাকের প্রস্তাবের জন্য নিজের Gemini কী ব্যবহার করুন। Gemini কখনও প্লেব্যাকের সোর্স বাছে না।"</string>
     <string name="music_gemini_key">"Gemini API কী"</string>
@@ -84,7 +83,6 @@
     <string name="music_gemini_save">"কী সেভ করুন"</string>
     <string name="music_gemini_replace">"কী বদলান"</string>
     <string name="music_gemini_remove">"কী সরান"</string>
-    <string name="music_gemini_configured">"কী এই প্রোফাইলের জন্য সেভ হয়েছে এবং আপনার অন্য টিভিতে সিঙ্ক হয়েছে।"</string>
     <string name="music_gemini_generate">"প্রস্তাব তৈরি করুন"</string>
     <string name="music_gemini_generating">"Gemini-কে জিজ্ঞাসা করা হচ্ছে…"</string>
     <string name="music_gemini_clear">"প্রস্তাব মুছুন"</string>
@@ -97,9 +95,6 @@
     <string name="music_gemini_picks_title">"Gemini-র বাছাই"</string>
     <string name="music_gemini_picks_subtitle">"এই প্রোফাইলে শোনা গান অনুযায়ী প্রস্তাব"</string>
     <string name="music_gemini_albums_title">"Gemini-র বাছা অ্যালবাম"</string>
-    <string name="music_video_minimize">"ছোট করুন"</string>
-    <string name="music_video_expand">"বড় করুন"</string>
-    <string name="music_video_close">"ভিডিও বন্ধ করুন"</string>
     <string name="music_home_because">"কারণ আপনি শুনেছেন"</string>
     <string name="music_settings_home_rows_detail">"বাম/ডান সারি সরায়; OK দেখায় বা লুকায়"</string>
     <string name="music_settings_pin_library">"আপনার লাইব্রেরি পিন করুন"</string>

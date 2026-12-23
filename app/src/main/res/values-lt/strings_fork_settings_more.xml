@@ -32,8 +32,6 @@
     <string name="music_mx_folder_off">"Išjungta · pasirinkite aplanką, kad atsisiuntimus pasiektumėte ne programoje"</string>
     <string name="music_mx_folder_stop">"Nebeįrašyti kopijų į aplanką"</string>
     <string name="music_mx_folder_stop_detail">"Atsisiuntimai lieka programoje. Jau nukopijuoti failai išsaugomi."</string>
-    <string name="launcher_mx_onetube_bg_title">"Tęsti atkūrimą fone"</string>
-    <string name="launcher_mx_onetube_bg_sub">"nuTube garsas toliau skamba fone, kol naršote Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Aukštyn ir žemyn renkasi skirtuką. Paspauskite OK, kad jį paimtumėte, perkelkite ir vėl spauskite OK, kad padėtumėte. Baigę spauskite Atgal."</string>
     <string name="launcher_mx_menu_rename_a11y">"Pervardyti šoniniame meniu"</string>
     <string name="launcher_mx_menu_name_title">"Pavadinimas šoniniame meniu"</string>

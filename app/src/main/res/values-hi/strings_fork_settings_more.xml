@@ -29,8 +29,6 @@
     <string name="music_mx_folder_off">"बंद · ऐप के बाहर से डाउनलोड पाने के लिए फ़ोल्डर चुनें"</string>
     <string name="music_mx_folder_stop">"फ़ोल्डर में कॉपी सहेजना बंद करें"</string>
     <string name="music_mx_folder_stop_detail">"डाउनलोड ऐप में रहते हैं। पहले से कॉपी की गई फ़ाइलें बनी रहती हैं।"</string>
-    <string name="launcher_mx_onetube_bg_title">"बैकग्राउंड में चलाते रहें"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Nuvio ब्राउज़ करते समय nuTube का ऑडियो बैकग्राउंड में चलता रहता है।"</string>
     <string name="launcher_mx_tab_order_hint">"ऊपर और नीचे से टैब चुनें। उठाने के लिए OK दबाएँ, उसे खिसकाएँ, फिर रखने के लिए OK दबाएँ। काम पूरा होने पर वापस दबाएँ।"</string>
     <string name="launcher_mx_menu_rename_a11y">"साइड मेनू में नाम बदलें"</string>
     <string name="launcher_mx_menu_name_title">"साइड मेनू में नाम"</string>

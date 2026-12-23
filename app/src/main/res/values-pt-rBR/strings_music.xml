@@ -59,7 +59,6 @@
     <string name="music_discover_title">"Descobrir"</string>
     <string name="music_navidrome_connected_as">"Conectado como %1$s"</string>
     <string name="music_account_fallback">"Conta"</string>
-    <string name="music_stop_and_clear">"Segure para parar e limpar a fila"</string>
     <string name="music_gemini_title">"Sugestões do Gemini"</string>
     <string name="music_gemini_subtitle">"Use sua própria chave do Gemini para sugestões de álbuns e faixas. O Gemini nunca escolhe a fonte de reprodução."</string>
     <string name="music_gemini_key">"Chave de API do Gemini"</string>
@@ -67,7 +66,6 @@
     <string name="music_gemini_save">"Salvar chave"</string>
     <string name="music_gemini_replace">"Trocar chave"</string>
     <string name="music_gemini_remove">"Remover chave"</string>
-    <string name="music_gemini_configured">"Chave salva para este perfil e sincronizada com suas outras TVs."</string>
     <string name="music_gemini_generate">"Gerar sugestões"</string>
     <string name="music_gemini_generating">"Perguntando ao Gemini…"</string>
     <string name="music_gemini_clear">"Limpar sugestões"</string>
@@ -80,9 +78,6 @@
     <string name="music_gemini_picks_title">"Escolhido pelo Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Sugestões baseadas no que este perfil ouve"</string>
     <string name="music_gemini_albums_title">"Álbuns escolhidos pelo Gemini"</string>
-    <string name="music_video_minimize">"Minimizar"</string>
-    <string name="music_video_expand">"Expandir"</string>
-    <string name="music_video_close">"Fechar vídeo"</string>
     <string name="music_home_because">"Porque você ouviu"</string>
     <string name="music_settings_home_rows_detail">"Esquerda/Direita move uma fileira; OK mostra ou oculta"</string>
     <string name="music_settings_pin_library">"Fixar sua biblioteca"</string>

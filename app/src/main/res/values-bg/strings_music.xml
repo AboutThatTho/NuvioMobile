@@ -67,7 +67,6 @@
     <string name="music_phone_connected_to">"Свързано към %1$s"</string>
     <string name="music_party_waiting_upper">"ЧАКАНЕ"</string>
     <string name="music_account_fallback">"Акаунт"</string>
-    <string name="music_stop_and_clear">"Задръжте, за да спрете и да изчистите опашката"</string>
     <string name="music_gemini_title">"Предложения от Gemini"</string>
     <string name="music_gemini_subtitle">"Използвайте собствен ключ за Gemini за предложения за албуми и песни. Gemini никога не избира източника за възпроизвеждане."</string>
     <string name="music_gemini_key">"API ключ за Gemini"</string>
@@ -75,7 +74,6 @@
     <string name="music_gemini_save">"Запазване на ключа"</string>
     <string name="music_gemini_replace">"Смяна на ключа"</string>
     <string name="music_gemini_remove">"Премахване на ключа"</string>
-    <string name="music_gemini_configured">"Ключът е запазен за този профил и е синхронизиран с другите ви телевизори."</string>
     <string name="music_gemini_generate">"Създаване на предложения"</string>
     <string name="music_gemini_generating">"Запитване до Gemini…"</string>
     <string name="music_gemini_clear">"Изчистване на предложенията"</string>
@@ -88,9 +86,6 @@
     <string name="music_gemini_picks_title">"Избрано от Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Предложения според слушането в този профил"</string>
     <string name="music_gemini_albums_title">"Албуми, избрани от Gemini"</string>
-    <string name="music_video_minimize">"Свиване"</string>
-    <string name="music_video_expand">"Разгъване"</string>
-    <string name="music_video_close">"Затваряне на видеото"</string>
     <string name="music_home_because">"Защото слушахте"</string>
     <string name="music_settings_home_rows_detail">"Наляво/Надясно мести ред; OK го показва или скрива"</string>
     <string name="music_settings_pin_library">"Закачане на библиотеката ви"</string>

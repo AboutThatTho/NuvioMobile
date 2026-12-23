@@ -74,7 +74,6 @@
     <string name="music_phone_connected_to">"Prijungta prie %1$s"</string>
     <string name="music_party_waiting_upper">"LAUKIAMA"</string>
     <string name="music_account_fallback">"Paskyra"</string>
-    <string name="music_stop_and_clear">"Laikykite, kad sustabdytumėte ir išvalytumėte eilę"</string>
     <string name="music_gemini_title">"Gemini pasiūlymai"</string>
     <string name="music_gemini_subtitle">"Naudokite savo Gemini raktą albumų ir dainų pasiūlymams. Gemini niekada nesirenka atkūrimo šaltinio."</string>
     <string name="music_gemini_key">"Gemini API raktas"</string>
@@ -82,7 +81,6 @@
     <string name="music_gemini_save">"Įrašyti raktą"</string>
     <string name="music_gemini_replace">"Pakeisti raktą"</string>
     <string name="music_gemini_remove">"Pašalinti raktą"</string>
-    <string name="music_gemini_configured">"Raktas įrašytas šiam profiliui ir sinchronizuotas su kitais jūsų TV."</string>
     <string name="music_gemini_generate">"Kurti pasiūlymus"</string>
     <string name="music_gemini_generating">"Klausiama Gemini…"</string>
     <string name="music_gemini_clear">"Išvalyti pasiūlymus"</string>
@@ -95,9 +93,6 @@
     <string name="music_gemini_picks_title">"Parinko Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Pasiūlymai pagal šio profilio klausymą"</string>
     <string name="music_gemini_albums_title">"Gemini parinkti albumai"</string>
-    <string name="music_video_minimize">"Sumažinti"</string>
-    <string name="music_video_expand">"Išskleisti"</string>
-    <string name="music_video_close">"Uždaryti vaizdo įrašą"</string>
     <string name="music_home_because">"Nes klausėtės"</string>
     <string name="music_settings_home_rows_detail">"Kairėn / dešinėn perkelia eilutę; OK ją rodo arba slepia"</string>
     <string name="music_settings_pin_library">"Prisegti jūsų biblioteką"</string>

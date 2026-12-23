@@ -253,7 +253,6 @@
     <string name="sharing_f_profile_layout_settings_modern_hero_full_screen_backdrop">"Fundo do destaque em tela cheia (layout Moderno)"</string>
     <string name="sharing_f_profile_layout_settings_next_up_from_furthest_episode">"A seguir a partir do episódio mais avançado assistido"</string>
     <string name="sharing_f_profile_layout_settings_prefer_external_meta_addon_detail">"Preferir detalhes do addon aos integrados"</string>
-    <string name="sharing_f_profile_layout_settings_random_episode_enabled">"Botão de episódio aleatório"</string>
     <string name="sharing_f_profile_layout_settings_search_discover_enabled">"Descobrir na Busca"</string>
     <string name="sharing_f_profile_layout_settings_show_unaired_next_up">"Mostrar episódios não exibidos em A seguir"</string>
     <string name="sharing_f_profile_layout_settings_smooth_bring_into_view_enabled">"Rolagem suave até o item destacado"</string>
@@ -265,7 +264,6 @@
     <string name="sharing_f_profile_library_preferences_library_sort_option">"Ordem da biblioteca"</string>
     <string name="sharing_f_profile_trakt_settings_next_up_from_furthest_episode">"A seguir a partir do episódio mais avançado (Trakt)"</string>
     <string name="sharing_f_profile_trakt_settings_rating_source">"Fonte de notas"</string>
-    <string name="sharing_f_profile_discover_selection_selected_catalog_key">"Catálogo Descobrir"</string>
     <string name="sharing_f_profile_trakt_settings_show_meta_comments">"Mostrar comentários nas páginas de detalhes"</string>
     <string name="sharing_f_profile_trakt_settings_show_unaired_next_up">"Mostrar episódios não exibidos em A seguir (Trakt)"</string>
     <string name="sharing_f_profile_trakt_settings_simkl_anime_id_preference">"Preferência de ID de anime do Simkl"</string>

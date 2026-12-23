@@ -32,8 +32,6 @@
     <string name="music_mx_folder_off">"Desligado · escolha uma pasta para aceder às transferências fora da app"</string>
     <string name="music_mx_folder_stop">"Parar de guardar cópias na pasta"</string>
     <string name="music_mx_folder_stop_detail">"As transferências ficam na app. Os ficheiros já copiados são mantidos."</string>
-    <string name="launcher_mx_onetube_bg_title">"Continuar a reproduzir em segundo plano"</string>
-    <string name="launcher_mx_onetube_bg_sub">"O áudio do nuTube continua em segundo plano enquanto navega pelo Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Cima e Baixo escolhem um separador. Prima OK para o agarrar, mova-o e prima OK para o largar. Voltar quando terminar."</string>
     <string name="launcher_mx_menu_rename_a11y">"Mudar o nome no menu lateral"</string>
     <string name="launcher_mx_menu_name_title">"Nome no menu lateral"</string>

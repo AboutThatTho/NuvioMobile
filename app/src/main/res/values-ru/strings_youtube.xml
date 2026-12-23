@@ -255,8 +255,6 @@
     <string name="onetube_repeat_next">"Включить следующее видео"</string>
     <string name="onetube_repeat_one">"Повторять это видео"</string>
     <string name="onetube_repeat_stop">"Остановить после этого видео"</string>
-    <string name="onetube_mini_window_title">"Показывать видео в маленьком окне"</string>
-    <string name="onetube_mini_window_sub">"Если включено «Продолжать играть в фоне», видео остаётся в углу, пока вы пользуетесь Nuvio. OK на карточке «Сейчас играет» снова открывает его на весь экран."</string>
     <string name="onetube_label_previous">"Предыдущее видео"</string>
     <string name="onetube_label_next">"Следующее видео"</string>
     <string name="onetube_label_unlike">"Убрать лайк"</string>

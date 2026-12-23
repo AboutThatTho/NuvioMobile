@@ -73,7 +73,6 @@
     <string name="music_phone_connected_to">"已连接到 %1$s"</string>
     <string name="music_party_waiting_upper">"等待中"</string>
     <string name="music_account_fallback">"账户"</string>
-    <string name="music_stop_and_clear">"按住可停止播放并清空队列"</string>
     <string name="music_gemini_title">"Gemini 建议"</string>
     <string name="music_gemini_subtitle">"使用你自己的 Gemini 密钥获取专辑和曲目建议。Gemini 从不选择播放来源。"</string>
     <string name="music_gemini_key">"Gemini API 密钥"</string>
@@ -81,7 +80,6 @@
     <string name="music_gemini_save">"保存密钥"</string>
     <string name="music_gemini_replace">"更换密钥"</string>
     <string name="music_gemini_remove">"移除密钥"</string>
-    <string name="music_gemini_configured">"密钥已为此个人资料保存，并同步到你的其他电视。"</string>
     <string name="music_gemini_generate">"生成建议"</string>
     <string name="music_gemini_generating">"正在询问 Gemini…"</string>
     <string name="music_gemini_clear">"清除建议"</string>
@@ -94,9 +92,6 @@
     <string name="music_gemini_picks_title">"由 Gemini 挑选"</string>
     <string name="music_gemini_picks_subtitle">"根据此个人资料的收听习惯生成的建议"</string>
     <string name="music_gemini_albums_title">"Gemini 精选专辑"</string>
-    <string name="music_video_minimize">"最小化"</string>
-    <string name="music_video_expand">"展开"</string>
-    <string name="music_video_close">"关闭视频"</string>
     <string name="music_home_because">"因为你听过"</string>
     <string name="music_settings_home_rows_detail">"左/右键移动行；OK 显示或隐藏"</string>
     <string name="music_settings_pin_library">"固定你的媒体库"</string>

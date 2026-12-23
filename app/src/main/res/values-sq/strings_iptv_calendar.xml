@@ -174,7 +174,6 @@
     <string name="iptv_calendar_ui_all_day">Gjithë ditën</string>
     <string name="iptv_calendar_ui_week">Java</string>
     <string name="iptv_calendar_channel_gone">një kanal që nuk është më në listën tuaj të luajtjes</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"Regjistrimi u anulua"</string>
     <string name="iptv_calendar_next_episode_finale">Episodi tjetër (finalja)</string>
     <string name="iptv_calendar_next_episode">Episodi tjetër</string>
     <string name="iptv_calendar_ok_forget">OK: harro</string>
@@ -186,40 +185,12 @@
     <string name="iptv_calendar_status_ended">Përfunduar</string>
     <string name="iptv_calendar_status_waiting">Në pritje të lajmeve për një sezon tjetër</string>
     <string name="iptv_calendar_status_running">Ende nuk janë njoftuar episode të reja</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"Kujtesa u anulua"</string>
-    <string name="iptv_calendar_notice_cancelled">"Anuluar"</string>
     <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"Në udhëzues nuk u gjet asnjë nga kanalet e tua që e jep. Kërko kanalin më poshtë: tani e tutje përdoret për këtë program."</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Për një kanal që nuk u gjet: tani e tutje përdoret për këtë program"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"Shkruaj një pjesë të emrit të kanalit"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"Përdor sërish kanalet e udhëzuesit"</string>
     <string name="iptv_calendar_badge_reminder">"KUJTESË"</string>
-    <string name="iptv_calendar_notice_bell_on">"Zilja aktive: episodet e reja të %1$s do të shfaqen te Faqja kryesore dhe te Kalendari"</string>
-    <string name="iptv_calendar_notice_bell_off">"Zilja u çaktivizua për %1$s"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"Zilja aktive: do të marrësh një kartë te Faqja kryesore kur %1$s të mund të shihet në shtëpi"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$s është në Kalendarin tënd"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$s është në Kalendarin tënd (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$s u hoq nga Kalendari yt"</string>
-    <string name="iptv_calendar_notice_cant_follow">"Nuk u gjet \"%1$s\" për ta ndjekur"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$s përdor %2$s tani e tutje"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$s përdor sërish kanalet e gjetura në udhëzues"</string>
-    <string name="iptv_calendar_notice_channel_gone">"Ai kanal nuk është më në listën tënde"</string>
-    <string name="iptv_calendar_theaters_on">"Në kinema %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"Ishte në kinema %1$s"</string>
-    <string name="iptv_calendar_home_from">"Për ta parë në shtëpi %1$s"</string>
-    <string name="iptv_calendar_home_since">"Për ta parë në shtëpi që nga %1$s"</string>
-    <string name="iptv_calendar_disc_from">"Në disk %1$s"</string>
-    <string name="iptv_calendar_disc_since">"Në disk që nga %1$s"</string>
-    <string name="iptv_calendar_home_no_date">"Ende pa datë për ta parë në shtëpi"</string>
-    <string name="iptv_calendar_chip_recording_on">"Po regjistrohet në %1$s"</string>
-    <string name="iptv_calendar_chip_recording_series">"Po regjistrohen episodet e reja"</string>
-    <string name="iptv_calendar_chip_record_on">"Regjistro në %1$s"</string>
-    <string name="iptv_calendar_chip_waiting">"Regjistrohet kur të dalë në udhëzues"</string>
-    <string name="iptv_calendar_chip_options">"Opsionet e Live TV"</string>
-    <string name="iptv_calendar_next_season_premieres">"Premiera e sezonit %1$s"</string>
-    <string name="iptv_calendar_home_now_out">"Tani mund të shihet në shtëpi"</string>
-    <string name="iptv_calendar_home_on_now">"Tani në %1$s"</string>
-    <string name="iptv_calendar_home_on_at">"Në %1$s %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (rrjet televiziv)"</string>
     <string name="iptv_calendar_tag_series_premiere">"Premiera e serialit"</string>
     <string name="iptv_calendar_tag_season_premiere">"Premiera e sezonit"</string>
@@ -228,20 +199,6 @@
     <string name="iptv_calendar_tag_on_tv">"Në TV"</string>
     <string name="iptv_calendar_why_library">"BIBLIOTEKA"</string>
     <string name="iptv_calendar_why_lists">"LISTAT E TUA"</string>
-    <string name="iptv_calendar_home_on">"Në shtëpi %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"Ende nuk mund të shihet në shtëpi"</string>
-    <string name="iptv_calendar_airing_failed">"Programet e sotme nuk u morën dot. Kontrollo lidhjen."</string>
-    <string name="iptv_calendar_saved_for_show">"Po përdoret %1$s për %2$s (e caktove ti)"</string>
-    <string name="iptv_calendar_saved_for_network">"Përdor gjithmonë %1$s për %2$s"</string>
-    <string name="iptv_calendar_notice_no_channel">"Nuk u kuptua në cilin kanal jepet"</string>
-    <string name="iptv_calendar_notice_already_aired">"Ky film është dhënë tashmë"</string>
-    <string name="iptv_calendar_status_development">"Në zhvillim"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"Ky episod nuk është në udhëzuesin tënd"</string>
-    <string name="iptv_calendar_notice_reminder_set">"Do të të kujtohet kur %1$s të fillojë në %2$s"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: do të regjistrohet sapo të dalë në udhëzues"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: do të të kujtohet sapo të dalë në udhëzues"</string>
-    <string name="iptv_calendar_notice_series_off">"U ndal regjistrimi i episodeve të reja të %1$s"</string>
-    <string name="iptv_calendar_notice_series_on">"Po regjistrohet çdo episod i ri i %1$s sapo del në udhëzues"</string>
     <string name="iptv_calendar_home_out_now">"Tashmë ka dalë"</string>
     <string name="iptv_calendar_vs">"vs"</string>
     <string name="iptv_calendar_nothing_airing">"S\'transmetohet asgjë"</string>
@@ -255,13 +212,5 @@
     <plurals name="iptv_calendar_ui_on_your_calendar">
         <item quantity="one">"%d në kalendarin tënd"</item>
         <item quantity="other">"%d në kalendarin tënd"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%d episod (gjithë sezoni)"</item>
-        <item quantity="other">"%d episode (gjithë sezoni)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%d episod"</item>
-        <item quantity="other">"%d episode"</item>
     </plurals>
 </resources>

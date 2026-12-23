@@ -44,7 +44,6 @@
     <string name="button_mapper_refresh">"Оновлення"</string>
     <string name="button_mapper_global_status_active_value">"Активний"</string>
     <string name="hero_landing_page_indicator">"%1$d з %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Профілі"</string>
     <string name="settings_default_launcher">"Лаунчер"</string>
     <string name="app_action_change_icon">"Змінити значок"</string>
     <string name="app_action_change_background">"Змінити фон"</string>
@@ -142,20 +141,14 @@
     <string name="preflight_debug_wireless">"Бездротове налагодження"</string>
     <string name="preflight_debug_adb">"Налагодження ADB"</string>
     <string name="preflight_debug_network">"Налагодження через мережу"</string>
-    <string name="preflight_dev_title">"Увімкніть параметри розробника"</string>
     <string name="preflight_dev_body">"Перейдіть до %1$s → Про пристрій. Виділіть %2$s і натисніть OK 7 разів, доки телевізор не повідомить, що ви розробник. Потім поверніться сюди."</string>
     <string name="preflight_open_about">"Відкрити «Про пристрій»"</string>
-    <string name="preflight_debug_title">"Увімкніть %1$s"</string>
     <string name="preflight_debug_body">"Перейдіть до %1$s → Параметри розробника та ввімкніть %2$s. Потім поверніться сюди."</string>
     <string name="preflight_debug_fire_note">"Під час налаштування телевізор запитає двічі: запит на підключення, а потім дозвіл на налагодження. Щоразу натискайте Вниз, а потім OK."</string>
     <string name="preflight_open_developer">"Відкрити параметри розробника"</string>
-    <string name="preflight_already_on">"Уже ввімкнено"</string>
-    <string name="preflight_auto_hint">"Сторінка продовжить сама, щойно перемикач буде ввімкнено."</string>
     <string name="preflight_ready_title">"Готово до старту"</string>
-    <string name="preflight_not_ready_title">"Майже готово"</string>
     <string name="preflight_ready_body">"Відскануйте код телефоном, і він зробить решту."</string>
     <string name="preflight_ready_body_fire">"Відскануйте код телефоном. Коли телевізор покаже запит на підключення, а потім дозвіл на налагодження, щоразу натискайте Вниз, а потім OK."</string>
-    <string name="preflight_back_to_code">"Назад до коду"</string>
     <string name="setup_phone_first_heading">"Налаштувати з телефона"</string>
     <string name="setup_phone_first_body">"Відскануйте код. Телефон спершу виконає вхід у Nuvio, а потім проведе вас через решту кроків, поки телевізор робить роботу."</string>
     <string name="setup_phone_first_tv_instead">"Налаштувати на цьому телевізорі"</string>
@@ -175,7 +168,6 @@
     <string name="setup_step_failed_hint">"Можна зробити це з комп\'ютера через ADB або продовжити без цього."</string>
     <string name="setup_show_computer_steps">"Показати кроки для комп\'ютера"</string>
     <string name="setup_step_done">"Цей крок уже виконано."</string>
-    <string name="preflight_start_over">"Почати спочатку"</string>
     <string name="setup_computer_title">"Налаштувати з комп\'ютера"</string>
     <string name="setup_computer_intro">"На комп\'ютері в тій самій мережі Wi-Fi з установленим ADB підключіться до телевізора й виконайте команду нижче."</string>
     <string name="setup_finish_title">"Готуємо все"</string>
@@ -217,7 +209,6 @@
     <string name="appearance_app_tile_shape_circle">"Коло"</string>
     <string name="appearance_icon_pack_row_title">"Набір значків"</string>
     <string name="launcher_accessibility_service_description">"Дозволяє Nuvio розпізнавати кнопку «Додому» та бути стандартним лаунчером."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Ручне масштабування"</string>
     <string name="quick_settings_all_settings">"Усі налаштування"</string>
     <string name="quick_settings_screensaver">"Заставка"</string>
@@ -247,7 +238,6 @@
     <string name="launcher_settings_weather_city_not_found">"Не вдалося знайти це місто"</string>
     <string name="update_banner_updated_to">"Оновлено до %1$s"</string>
     <string name="update_banner_see_notes">"Відкрийте примітки до випуску, щоб побачити новинки."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Музика походить із Nuvio One від zoga2o3 (GPL-3.0). Не пов\'язано з Nuvio One і не схвалено ним."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Цей застосунок — форк Nuvio + IPTV від homelessbrian (GPL-3.0): телегід Live TV, центр Спорту та служби синхронізації й спортивних даних — усе звідти. Не пов\'язано з Nuvio + IPTV і не схвалено ним."</string>
     <string name="apps_row_wallpaper_title">"Фон рядка застосунків"</string>
@@ -411,9 +401,6 @@
     <string name="layout_hero_landing_sub">"Головна відкривається повноекранною каруселлю, а ваші рядки визирають унизу. Вгору з рядків повертає до неї."</string>
     <string name="launcher_settings_notifications_in_gear">"Сповіщення в панелі шестерні"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Приховує кнопку «Сповіщення» на Головній і показує сповіщення в панелі шестерні."</string>
-    <string name="launcher_settings_section_home_sounds">"Кнопка «Додому» та звуки"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Що відкриває «Додому» на пульті та клацання під час руху виділення."</string>
-    <string name="launcher_settings_section_profiles_desc">"Коли Nuvio повертається до вибору профілю."</string>
     <string name="launcher_settings_section_apps_desc">"Рядок застосунків на Головній і сторінка застосунків: стиль плиток, розмір, фон і набір значків."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Годинник, погода та значки вгорі Головної та в режимі Ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Що показує Головна, коли щось відтворюється."</string>

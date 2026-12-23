@@ -47,7 +47,6 @@
     <string name="button_mapper_refresh">"ריענון"</string>
     <string name="button_mapper_global_status_active_value">"פעיל"</string>
     <string name="hero_landing_page_indicator">"%1$d מתוך %2$d"</string>
-    <string name="launcher_settings_section_profiles">"פרופילים"</string>
     <string name="settings_default_launcher">"מסך הפתיחה"</string>
     <string name="app_action_change_icon">"שינוי סמל"</string>
     <string name="app_action_change_background">"שינוי רקע"</string>
@@ -145,20 +144,14 @@
     <string name="preflight_debug_wireless">"ניפוי באגים אלחוטי"</string>
     <string name="preflight_debug_adb">"ניפוי באגים ב-ADB"</string>
     <string name="preflight_debug_network">"ניפוי באגים ברשת"</string>
-    <string name="preflight_dev_title">"הפעילו את האפשרויות למפתחים"</string>
     <string name="preflight_dev_body">"עברו אל %1$s ← מידע כללי. סמנו את %2$s ולחצו OK ‏7 פעמים, עד שהטלוויזיה תודיע שאתם מפתחים. אחר כך חזרו לכאן."</string>
     <string name="preflight_open_about">"פתיחת מידע כללי"</string>
-    <string name="preflight_debug_title">"הפעילו את %1$s"</string>
     <string name="preflight_debug_body">"עברו אל %1$s ← אפשרויות למפתחים והפעילו את %2$s. אחר כך חזרו לכאן."</string>
     <string name="preflight_debug_fire_note">"במהלך ההגדרה הטלוויזיה שואלת פעמיים: בקשת חיבור ואז אישור ניפוי באגים. בשתיהן לחצו למטה ואז OK."</string>
     <string name="preflight_open_developer">"פתיחת אפשרויות למפתחים"</string>
-    <string name="preflight_already_on">"זה כבר פועל"</string>
-    <string name="preflight_auto_hint">"העמוד ימשיך לבד ברגע שהמתג יופעל."</string>
     <string name="preflight_ready_title">"מוכנים להמראה"</string>
-    <string name="preflight_not_ready_title">"כמעט סיימנו"</string>
     <string name="preflight_ready_body">"סרקו את הקוד בטלפון והוא יעשה את השאר."</string>
     <string name="preflight_ready_body_fire">"סרקו את הקוד בטלפון. כשהטלוויזיה תציג בקשת חיבור ואז אישור ניפוי באגים, לחצו בכל אחת למטה ואז OK."</string>
-    <string name="preflight_back_to_code">"חזרה לקוד"</string>
     <string name="setup_phone_first_heading">"הגדרה עם הטלפון"</string>
     <string name="setup_phone_first_body">"סרקו את הקוד. הטלפון קודם מחבר אתכם ל-Nuvio, ואז מדריך אתכם בשאר בזמן שהטלוויזיה עובדת."</string>
     <string name="setup_phone_first_tv_instead">"הגדרה בטלוויזיה הזו במקום"</string>
@@ -178,7 +171,6 @@
     <string name="setup_step_failed_hint">"אפשר לעשות זאת ממחשב עם ADB, או להמשיך בלי זה."</string>
     <string name="setup_show_computer_steps">"הצגת השלבים במחשב"</string>
     <string name="setup_step_done">"השלב הזה כבר הושלם."</string>
-    <string name="preflight_start_over">"התחלה מחדש"</string>
     <string name="setup_computer_title">"הגדרה ממחשב"</string>
     <string name="setup_computer_intro">"במחשב עם ADB באותה רשת Wi-Fi, התחברו לטלוויזיה הזו והריצו את הפקודה שלמטה."</string>
     <string name="setup_finish_title">"מכינים הכול"</string>
@@ -220,7 +212,6 @@
     <string name="appearance_app_tile_shape_circle">"עיגול"</string>
     <string name="appearance_icon_pack_row_title">"ערכת סמלים"</string>
     <string name="launcher_accessibility_service_description">"מאפשר ל-Nuvio לזהות את לחצן Home ולשמש כמסך הפתיחה המוגדר כברירת מחדל."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"זום ידני"</string>
     <string name="quick_settings_all_settings">"כל ההגדרות"</string>
     <string name="quick_settings_screensaver">"שומר מסך"</string>
@@ -250,7 +241,6 @@
     <string name="launcher_settings_weather_city_not_found">"העיר הזו לא נמצאה"</string>
     <string name="update_banner_updated_to">"עודכן ל-%1$s"</string>
     <string name="update_banner_see_notes">"פתחו את הערות הגרסה כדי לראות מה חדש."</string>
-    <string name="licenses_attributions_nuvio_one_body">"המוזיקה מגיעה מ-Nuvio One של zoga2o3 ‏(GPL-3.0). ללא קשר ל-Nuvio One וללא אישור מטעמו."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"האפליקציה היא פיצול של Nuvio + IPTV של homelessbrian ‏(GPL-3.0): מדריך Live TV, מרכז הספורט ושירותי הסנכרון ונתוני הספורט מגיעים משם. ללא קשר ל-Nuvio + IPTV וללא אישור מטעמו."</string>
     <string name="apps_row_wallpaper_title">"רקע שורת האפליקציות"</string>
@@ -414,9 +404,6 @@
     <string name="layout_hero_landing_sub">"מסך הבית נפתח בקרוסלה במסך מלא והשורות שלכם מציצות מלמטה. למעלה מהשורות מחזיר אליה."</string>
     <string name="launcher_settings_notifications_in_gear">"התראות בחלונית גלגל השיניים"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"מסתיר את לחצן ההתראות במסך הבית ומציג את ההתראות בחלונית גלגל השיניים."</string>
-    <string name="launcher_settings_section_home_sounds">"לחצן Home וצלילים"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"מה Home בשלט פותח, והנקישה כשהסימון זז."</string>
-    <string name="launcher_settings_section_profiles_desc">"מתי Nuvio חוזר לבחירת הפרופיל."</string>
     <string name="launcher_settings_section_apps_desc">"שורת האפליקציות במסך הבית ועמוד האפליקציות: סגנון האריחים, גודל, רקע וערכת סמלים."</string>
     <string name="launcher_settings_section_clock_weather_desc">"השעון, מזג האוויר והתגים בראש מסך הבית ובמצב סביבתי."</string>
     <string name="launcher_settings_section_now_playing_desc">"מה מסך הבית מציג כשמשהו מתנגן."</string>

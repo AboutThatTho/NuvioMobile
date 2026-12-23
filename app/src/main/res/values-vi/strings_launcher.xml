@@ -45,7 +45,6 @@
     <string name="button_mapper_refresh">"Làm mới"</string>
     <string name="button_mapper_global_status_active_value">"Đang bật"</string>
     <string name="hero_landing_page_indicator">"%1$d / %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Hồ sơ"</string>
     <string name="settings_default_launcher">"Trình khởi chạy"</string>
     <string name="app_action_change_icon">"Đổi biểu tượng"</string>
     <string name="app_action_change_background">"Đổi hình nền"</string>
@@ -143,20 +142,14 @@
     <string name="preflight_debug_wireless">"Gỡ lỗi không dây"</string>
     <string name="preflight_debug_adb">"Gỡ lỗi ADB"</string>
     <string name="preflight_debug_network">"Gỡ lỗi qua mạng"</string>
-    <string name="preflight_dev_title">"Bật tùy chọn nhà phát triển"</string>
     <string name="preflight_dev_body">"Vào %1$s → Giới thiệu. Chọn %2$s và nhấn OK 7 lần cho đến khi TV báo bạn là nhà phát triển. Sau đó quay lại đây."</string>
     <string name="preflight_open_about">"Mở Giới thiệu"</string>
-    <string name="preflight_debug_title">"Bật %1$s"</string>
     <string name="preflight_debug_body">"Vào %1$s → Tùy chọn nhà phát triển và bật %2$s. Sau đó quay lại đây."</string>
     <string name="preflight_debug_fire_note">"Khi thiết lập, TV sẽ hỏi hai lần: yêu cầu kết nối, rồi cho phép gỡ lỗi. Cả hai lần, nhấn Xuống rồi OK."</string>
     <string name="preflight_open_developer">"Mở tùy chọn nhà phát triển"</string>
-    <string name="preflight_already_on">"Đã bật sẵn"</string>
-    <string name="preflight_auto_hint">"Trang này tự chuyển tiếp khi bạn bật công tắc."</string>
     <string name="preflight_ready_title">"Sẵn sàng cất cánh"</string>
-    <string name="preflight_not_ready_title">"Sắp xong rồi"</string>
     <string name="preflight_ready_body">"Quét mã bằng điện thoại, phần còn lại điện thoại sẽ lo."</string>
     <string name="preflight_ready_body_fire">"Quét mã bằng điện thoại. Khi TV hiện yêu cầu kết nối rồi cho phép gỡ lỗi, nhấn Xuống rồi OK ở mỗi lần."</string>
-    <string name="preflight_back_to_code">"Quay lại mã"</string>
     <string name="setup_phone_first_heading">"Thiết lập bằng điện thoại"</string>
     <string name="setup_phone_first_body">"Quét mã. Điện thoại sẽ đăng nhập Nuvio cho bạn trước, rồi hướng dẫn phần còn lại trong khi TV tự làm."</string>
     <string name="setup_phone_first_tv_instead">"Thiết lập trên TV này"</string>
@@ -176,7 +169,6 @@
     <string name="setup_step_failed_hint">"Bạn có thể làm việc này từ máy tính có ADB hoặc tiếp tục mà không cần."</string>
     <string name="setup_show_computer_steps">"Hiện các bước trên máy tính"</string>
     <string name="setup_step_done">"Bước này đã xong."</string>
-    <string name="preflight_start_over">"Bắt đầu lại"</string>
     <string name="setup_computer_title">"Thiết lập từ máy tính"</string>
     <string name="setup_computer_intro">"Trên máy tính cùng mạng Wi-Fi và đã cài ADB, kết nối với TV này rồi chạy lệnh bên dưới."</string>
     <string name="setup_finish_title">"Đang chuẩn bị mọi thứ"</string>
@@ -218,7 +210,6 @@
     <string name="appearance_app_tile_shape_circle">"Tròn"</string>
     <string name="appearance_icon_pack_row_title">"Gói biểu tượng"</string>
     <string name="launcher_accessibility_service_description">"Cho phép Nuvio nhận diện nút Home và làm trình khởi chạy mặc định."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Thu phóng thủ công"</string>
     <string name="quick_settings_all_settings">"Tất cả cài đặt"</string>
     <string name="quick_settings_screensaver">"Trình bảo vệ màn hình"</string>
@@ -248,7 +239,6 @@
     <string name="launcher_settings_weather_city_not_found">"Không tìm thấy thành phố đó"</string>
     <string name="update_banner_updated_to">"Đã cập nhật lên %1$s"</string>
     <string name="update_banner_see_notes">"Mở Ghi chú phát hành để xem có gì mới."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Phần Âm nhạc lấy từ Nuvio One của zoga2o3 (GPL-3.0). Không liên kết với Nuvio One và không được Nuvio One bảo trợ."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Ứng dụng này là bản phân nhánh của Nuvio + IPTV do homelessbrian làm (GPL-3.0): lịch phát sóng Live TV, trung tâm Thể thao, dịch vụ đồng bộ và dữ liệu thể thao đều từ đó. Không liên kết với Nuvio + IPTV và không được Nuvio + IPTV bảo trợ."</string>
     <string name="apps_row_wallpaper_title">"Nền hàng ứng dụng"</string>
@@ -412,9 +402,6 @@
     <string name="layout_hero_landing_sub">"Trang chủ mở bằng băng chuyền nổi bật toàn màn hình, các hàng của bạn ló ra bên dưới. Nhấn Lên từ các hàng để quay lại."</string>
     <string name="launcher_settings_notifications_in_gear">"Thông báo trong bảng bánh răng"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Ẩn nút Thông báo trên Trang chủ và liệt kê thông báo trong bảng bánh răng."</string>
-    <string name="launcher_settings_section_home_sounds">"Nút Home &amp; âm thanh"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Nút Home trên điều khiển mở gì, và tiếng tách khi vùng chọn di chuyển."</string>
-    <string name="launcher_settings_section_profiles_desc">"Khi nào Nuvio trở về màn hình chọn hồ sơ."</string>
     <string name="launcher_settings_section_apps_desc">"Hàng ứng dụng trên Trang chủ và trang ứng dụng: kiểu ô, kích cỡ, nền và gói biểu tượng."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Đồng hồ, thời tiết và huy hiệu ở đầu Trang chủ và trong chế độ môi trường xung quanh."</string>
     <string name="launcher_settings_section_now_playing_desc">"Trang chủ hiện gì khi đang phát nội dung."</string>

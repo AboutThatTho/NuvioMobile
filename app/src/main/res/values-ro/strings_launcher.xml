@@ -43,7 +43,6 @@
     <string name="button_mapper_refresh">"Actualizează"</string>
     <string name="button_mapper_global_status_active_value">"Activ"</string>
     <string name="hero_landing_page_indicator">"%1$d din %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profiluri"</string>
     <string name="settings_default_launcher">"Lansator"</string>
     <string name="app_action_change_icon">"Schimbă pictograma"</string>
     <string name="app_action_change_background">"Schimbă fundalul"</string>
@@ -141,20 +140,14 @@
     <string name="preflight_debug_wireless">"Depanare wireless"</string>
     <string name="preflight_debug_adb">"Depanare ADB"</string>
     <string name="preflight_debug_network">"Depanare prin rețea"</string>
-    <string name="preflight_dev_title">"Activează opțiunile pentru dezvoltatori"</string>
     <string name="preflight_dev_body">"Mergi la %1$s → Despre. Selectează %2$s și apasă OK de 7 ori, până când TV-ul spune că ești dezvoltator. Apoi revino aici."</string>
     <string name="preflight_open_about">"Deschide Despre"</string>
-    <string name="preflight_debug_title">"Activează %1$s"</string>
     <string name="preflight_debug_body">"Mergi la %1$s → Opțiuni pentru dezvoltatori și activează %2$s. Apoi revino aici."</string>
     <string name="preflight_debug_fire_note">"În timpul configurării, TV-ul întreabă de două ori: o cerere de conectare, apoi permiterea depanării. La ambele, apasă Jos, apoi OK."</string>
     <string name="preflight_open_developer">"Deschide opțiunile pentru dezvoltatori"</string>
-    <string name="preflight_already_on">"Este deja activat"</string>
-    <string name="preflight_auto_hint">"Pagina trece singură mai departe după ce activezi comutatorul."</string>
     <string name="preflight_ready_title">"Gata de lansare"</string>
-    <string name="preflight_not_ready_title">"Aproape gata"</string>
     <string name="preflight_ready_body">"Scanează codul cu telefonul și el face restul."</string>
     <string name="preflight_ready_body_fire">"Scanează codul cu telefonul. Când TV-ul arată o cerere de conectare și apoi permiterea depanării, apasă Jos, apoi OK la fiecare."</string>
-    <string name="preflight_back_to_code">"Înapoi la cod"</string>
     <string name="setup_phone_first_heading">"Configurează cu telefonul"</string>
     <string name="setup_phone_first_body">"Scanează codul. Telefonul te conectează mai întâi la Nuvio, apoi te ghidează prin rest cât timp TV-ul face treaba."</string>
     <string name="setup_phone_first_tv_instead">"Configurează pe acest TV"</string>
@@ -174,7 +167,6 @@
     <string name="setup_step_failed_hint">"Poți face asta de pe un calculator cu ADB sau poți continua fără."</string>
     <string name="setup_show_computer_steps">"Arată pașii pentru calculator"</string>
     <string name="setup_step_done">"Acest pas este deja făcut."</string>
-    <string name="preflight_start_over">"Ia-o de la capăt"</string>
     <string name="setup_computer_title">"Configurează de pe un calculator"</string>
     <string name="setup_computer_intro">"Pe un calculator cu ADB instalat, de pe același Wi-Fi, conectează-te la acest TV, apoi rulează comanda de mai jos."</string>
     <string name="setup_finish_title">"Se pregătește totul"</string>
@@ -216,7 +208,6 @@
     <string name="appearance_app_tile_shape_circle">"Cerc"</string>
     <string name="appearance_icon_pack_row_title">"Pachet de pictograme"</string>
     <string name="launcher_accessibility_service_description">"Permite Nuvio să detecteze butonul Home și să fie lansatorul tău implicit."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Zoom manual"</string>
     <string name="quick_settings_all_settings">"Toate setările"</string>
     <string name="quick_settings_screensaver">"Economizor de ecran"</string>
@@ -246,7 +237,6 @@
     <string name="launcher_settings_weather_city_not_found">"Orașul nu a fost găsit"</string>
     <string name="update_banner_updated_to">"Actualizat la %1$s"</string>
     <string name="update_banner_see_notes">"Deschide Note de lansare ca să vezi noutățile."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Muzică vine din Nuvio One de zoga2o3 (GPL-3.0). Fără legătură cu Nuvio One și fără aprobarea sa."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Aplicația este un fork al Nuvio + IPTV de homelessbrian (GPL-3.0): de acolo vin ghidul Live TV, centrul Sport și serviciile de sincronizare și date sportive. Fără legătură cu Nuvio + IPTV și fără aprobarea sa."</string>
     <string name="apps_row_wallpaper_title">"Fundalul rândului de aplicații"</string>
@@ -410,9 +400,6 @@
     <string name="layout_hero_landing_sub">"Acasă se deschide cu un carusel pe tot ecranul, iar rândurile tale se văd puțin dedesubt. Sus din rânduri revine la el."</string>
     <string name="launcher_settings_notifications_in_gear">"Notificări în panoul rotiță"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Ascunde butonul Notificări din Acasă și le listează în panoul rotiță."</string>
-    <string name="launcher_settings_section_home_sounds">"Butonul Home și sunete"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Ce deschide Home de pe telecomandă și clicul la mutarea selecției."</string>
-    <string name="launcher_settings_section_profiles_desc">"Când revine Nuvio la alegerea profilului."</string>
     <string name="launcher_settings_section_apps_desc">"Rândul de aplicații din Acasă și pagina Aplicații: stil, mărime, fundal și pachet de pictograme."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Ceasul, vremea și insignele din partea de sus a paginii Acasă și din modul ambiental."</string>
     <string name="launcher_settings_section_now_playing_desc">"Ce arată Acasă cât timp se redă ceva."</string>

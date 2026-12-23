@@ -71,7 +71,6 @@
     <string name="music_phone_connected_to">"E lidhur me %1$s"</string>
     <string name="music_party_waiting_upper">"NË PRITJE"</string>
     <string name="music_account_fallback">"Llogaria"</string>
-    <string name="music_stop_and_clear">"Mbaj për të ndalur luajtjen dhe pastruar radhën"</string>
     <string name="music_gemini_title">"Sugjerimet e Gemini"</string>
     <string name="music_gemini_subtitle">"Përdor çelësin tënd Gemini për sugjerime albumesh dhe këngësh. Gemini nuk e zgjedh kurrë burimin e luajtjes."</string>
     <string name="music_gemini_key">"Çelësi API i Gemini"</string>
@@ -79,7 +78,6 @@
     <string name="music_gemini_save">"Ruaj çelësin"</string>
     <string name="music_gemini_replace">"Zëvendëso çelësin"</string>
     <string name="music_gemini_remove">"Hiq çelësin"</string>
-    <string name="music_gemini_configured">"Çelësi u ruajt për këtë profil dhe u sinkronizua me televizorët e tu të tjerë."</string>
     <string name="music_gemini_generate">"Krijo sugjerime"</string>
     <string name="music_gemini_generating">"Po pyetet Gemini…"</string>
     <string name="music_gemini_clear">"Pastro sugjerimet"</string>
@@ -92,9 +90,6 @@
     <string name="music_gemini_picks_title">"Zgjedhur nga Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Sugjerime sipas dëgjimeve të këtij profili"</string>
     <string name="music_gemini_albums_title">"Albumet e zgjedhura nga Gemini"</string>
-    <string name="music_video_minimize">"Minimizo"</string>
-    <string name="music_video_expand">"Zgjero"</string>
-    <string name="music_video_close">"Mbyll videon"</string>
     <string name="music_home_because">"Sepse dëgjove"</string>
     <string name="music_settings_home_rows_detail">"Majtas/Djathtas e lëviz rreshtin; OK e shfaq ose e fsheh"</string>
     <string name="music_settings_pin_library">"Fikso bibliotekën tënde"</string>

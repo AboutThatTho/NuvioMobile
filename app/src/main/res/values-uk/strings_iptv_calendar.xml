@@ -176,7 +176,6 @@
     <string name="iptv_calendar_ui_all_day">Весь день</string>
     <string name="iptv_calendar_ui_week">Тиждень</string>
     <string name="iptv_calendar_channel_gone">канал, якого більше немає у вашому плейлисті</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"Запис скасовано"</string>
     <string name="iptv_calendar_next_episode_finale">Наступна серія (фінал)</string>
     <string name="iptv_calendar_next_episode">Наступна серія</string>
     <string name="iptv_calendar_ok_forget">OK: забути</string>
@@ -188,40 +187,12 @@
     <string name="iptv_calendar_status_ended">Завершено</string>
     <string name="iptv_calendar_status_waiting">Очікуємо новин про наступний сезон</string>
     <string name="iptv_calendar_status_running">Нових серій ще не оголошено</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"Нагадування скасовано"</string>
-    <string name="iptv_calendar_notice_cancelled">"Скасовано"</string>
     <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"У телегіді не знайдено вашого каналу, який це показує. Знайдіть канал нижче: відтепер він використовуватиметься для цієї передачі."</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Для каналу, якого не знайдено: відтепер він використовуватиметься для цієї передачі"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"Введіть частину назви каналу"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"Знову використовувати канали з телегіда"</string>
     <string name="iptv_calendar_badge_reminder">"НАГАДУВАННЯ"</string>
-    <string name="iptv_calendar_notice_bell_on">"Дзвіночок увімкнено: нові серії %1$s з\'являтимуться на Головній і у вашому Календарі"</string>
-    <string name="iptv_calendar_notice_bell_off">"Дзвіночок для %1$s вимкнено"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"Дзвіночок увімкнено: на Головній з\'явиться картка, коли %1$s можна буде дивитися вдома"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$s у вашому Календарі"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$s у вашому Календарі (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$s вилучено з вашого Календаря"</string>
-    <string name="iptv_calendar_notice_cant_follow">"Не вдалося знайти «%1$s» для відстеження"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$s відтепер використовує %2$s"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$s знову використовує канали, знайдені в телегіді"</string>
-    <string name="iptv_calendar_notice_channel_gone">"Цього каналу вже немає у вашому плейлисті"</string>
-    <string name="iptv_calendar_theaters_on">"У кіно %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"Було в кіно %1$s"</string>
-    <string name="iptv_calendar_home_from">"Можна дивитися вдома %1$s"</string>
-    <string name="iptv_calendar_home_since">"Можна дивитися вдома з %1$s"</string>
-    <string name="iptv_calendar_disc_from">"На диску %1$s"</string>
-    <string name="iptv_calendar_disc_since">"На диску з %1$s"</string>
-    <string name="iptv_calendar_home_no_date">"Дати для перегляду вдома ще немає"</string>
-    <string name="iptv_calendar_chip_recording_on">"Запис на %1$s"</string>
-    <string name="iptv_calendar_chip_recording_series">"Запис нових серій"</string>
-    <string name="iptv_calendar_chip_record_on">"Записати на %1$s"</string>
-    <string name="iptv_calendar_chip_waiting">"Запишеться, коли з\'явиться в телегіді"</string>
-    <string name="iptv_calendar_chip_options">"Параметри Live TV"</string>
-    <string name="iptv_calendar_next_season_premieres">"Прем\'єра сезону %1$s"</string>
-    <string name="iptv_calendar_home_now_out">"Уже можна дивитися вдома"</string>
-    <string name="iptv_calendar_home_on_now">"Зараз на %1$s"</string>
-    <string name="iptv_calendar_home_on_at">"На %1$s %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (мережа)"</string>
     <string name="iptv_calendar_tag_series_premiere">"Прем\'єра серіалу"</string>
     <string name="iptv_calendar_tag_season_premiere">"Прем\'єра сезону"</string>
@@ -230,20 +201,6 @@
     <string name="iptv_calendar_tag_on_tv">"На ТБ"</string>
     <string name="iptv_calendar_why_library">"БІБЛІОТЕКА"</string>
     <string name="iptv_calendar_why_lists">"ВАШІ СПИСКИ"</string>
-    <string name="iptv_calendar_home_on">"Удома %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"Ще не можна дивитися вдома"</string>
-    <string name="iptv_calendar_airing_failed">"Не вдалося отримати сьогоднішні передачі. Перевірте з\'єднання."</string>
-    <string name="iptv_calendar_saved_for_show">"Для %2$s використовується %1$s (задано вами)"</string>
-    <string name="iptv_calendar_saved_for_network">"Завжди використовувати %1$s для %2$s"</string>
-    <string name="iptv_calendar_notice_no_channel">"Не вдалося визначити, на якому це каналі"</string>
-    <string name="iptv_calendar_notice_already_aired">"Цей фільм уже показали"</string>
-    <string name="iptv_calendar_status_development">"У розробці"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"Цієї серії немає у вашому телегіді"</string>
-    <string name="iptv_calendar_notice_reminder_set">"Вам нагадають, коли %1$s почнеться на %2$s"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: запишеться, щойно з\'явиться в телегіді"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: вам нагадають, щойно з\'явиться в телегіді"</string>
-    <string name="iptv_calendar_notice_series_off">"Нові серії %1$s більше не записуються"</string>
-    <string name="iptv_calendar_notice_series_on">"Кожна нова серія %1$s записуватиметься, щойно з\'явиться в телегіді"</string>
     <string name="iptv_calendar_home_out_now">"Уже вийшло"</string>
     <string name="iptv_calendar_nothing_airing">"Нічого не виходить"</string>
     <string name="iptv_calendar_badge_rec">"REC"</string>
@@ -257,17 +214,5 @@
         <item quantity="few">"%d у вашому календарі"</item>
         <item quantity="many">"%d у вашому календарі"</item>
         <item quantity="other">"%d у вашому календарі"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%d серія (увесь сезон)"</item>
-        <item quantity="few">"%d серії (увесь сезон)"</item>
-        <item quantity="many">"%d серій (увесь сезон)"</item>
-        <item quantity="other">"%d серії (увесь сезон)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%d серія"</item>
-        <item quantity="few">"%d серії"</item>
-        <item quantity="many">"%d серій"</item>
-        <item quantity="other">"%d серії"</item>
     </plurals>
 </resources>

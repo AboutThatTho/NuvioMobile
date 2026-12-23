@@ -3315,7 +3315,6 @@
     <string name="appearance_app_icon_launcher_colour_off">"Kapalı: açılış animasyonundaki LAUNCHER sözcüğü beyazdır"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Eklentilerinizi yükleyin, kaldırın ve sıralayın"</string>
     <string name="settings_content_discovery_section_sources">"Kaynaklar"</string>
-    <string name="settings_content_discovery_section_home">"Ana Ekran"</string>
     <string name="audio_autoplay_trailers_sub_direct_only">"Detay ve oynatma sonrası ekranlarında fragmanları otomatik oynat. Doğrudan fragman akışı döndüren bir meta eklentisi gerekir; bu sürümde YouTube fragmanları desteklenmez."</string>
     <string name="sub_show_only_preferred_languages_needs_language">"Önce tercih edilen veya ikincil bir altyazı dili seçin"</string>
     <string name="layout_hide_calendar">"Takvimi Gizle"</string>

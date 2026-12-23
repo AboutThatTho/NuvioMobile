@@ -32,8 +32,6 @@
     <string name="music_mx_folder_off">"Kapalı · indirmelere uygulama dışından ulaşmak için bir klasör seç"</string>
     <string name="music_mx_folder_stop">"Klasöre Kopya Kaydetmeyi Durdur"</string>
     <string name="music_mx_folder_stop_detail">"İndirmeler uygulamada kalır. Kopyalanmış dosyalar korunur."</string>
-    <string name="launcher_mx_onetube_bg_title">"Arka planda çalmaya devam et"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Sen Nuvio\'da gezinirken nuTube sesi arka planda sürer."</string>
     <string name="launcher_mx_tab_order_hint">"Yukarı ve Aşağı bir sekme seçer. Almak için OK\'e bas, taşı, bırakmak için yine OK. Bitince Geri."</string>
     <string name="launcher_mx_menu_rename_a11y">"Yan menüde yeniden adlandır"</string>
     <string name="launcher_mx_menu_name_title">"Yan Menüdeki Ad"</string>

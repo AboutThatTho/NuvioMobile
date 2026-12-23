@@ -256,8 +256,6 @@
     <string name="onetube_repeat_next">"Odtwórz następny film"</string>
     <string name="onetube_repeat_one">"Powtarzaj ten film"</string>
     <string name="onetube_repeat_stop">"Zatrzymaj po tym filmie"</string>
-    <string name="onetube_mini_window_title">"Pokazuj film w małym oknie"</string>
-    <string name="onetube_mini_window_sub">"Gdy Odtwarzaj dalej w tle jest włączone, opuszczony film zostaje w rogu, gdy poruszasz się po Nuvio. OK na karcie Teraz odtwarzane otwiera go znów na pełnym ekranie."</string>
     <string name="onetube_label_previous">"Poprzedni film"</string>
     <string name="onetube_label_next">"Następny film"</string>
     <string name="onetube_label_unlike">"Cofnij polubienie"</string>

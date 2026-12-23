@@ -117,8 +117,6 @@
     <string name="onetube_repeat_next">"अगला वीडियो चलाएँ"</string>
     <string name="onetube_repeat_one">"यह वीडियो दोहराएँ"</string>
     <string name="onetube_repeat_stop">"इस वीडियो के बाद रुकें"</string>
-    <string name="onetube_mini_window_title">"वीडियो छोटी विंडो में दिखाएँ"</string>
-    <string name="onetube_mini_window_sub">"\"बैकग्राउंड में चलाते रहें\" चालू होने पर, जिस वीडियो को आप छोड़ते हैं वह Nuvio में घूमते समय कोने में रहता है। \"अभी चल रहा है\" कार्ड पर OK उसे फिर फ़ुल स्क्रीन में खोलता है।"</string>
     <string name="onetube_label_previous">"पिछला वीडियो"</string>
     <string name="onetube_label_next">"अगला वीडियो"</string>
     <string name="onetube_label_unlike">"पसंद हटाएँ"</string>

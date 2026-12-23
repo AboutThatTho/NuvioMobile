@@ -33,8 +33,6 @@
     <string name="music_mx_folder_off">"Ανενεργό · επιλέξτε φάκελο για να έχετε τις λήψεις και εκτός εφαρμογής"</string>
     <string name="music_mx_folder_stop">"Διακοπή αποθήκευσης αντιγράφων στον φάκελο"</string>
     <string name="music_mx_folder_stop_detail">"Οι λήψεις μένουν στην εφαρμογή. Τα αρχεία που έχουν ήδη αντιγραφεί διατηρούνται."</string>
-    <string name="launcher_mx_onetube_bg_title">"Συνέχιση αναπαραγωγής στο παρασκήνιο"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Ο ήχος του nuTube συνεχίζει στο παρασκήνιο όσο περιηγείστε στο Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Επιλέξτε καρτέλα με Πάνω και Κάτω. Πατήστε OK για να την πιάσετε, μετακινήστε την και OK για να την αφήσετε. Πίσω όταν τελειώσετε."</string>
     <string name="launcher_mx_menu_rename_a11y">"Μετονομασία στο πλευρικό μενού"</string>
     <string name="launcher_mx_menu_name_title">"Όνομα στο πλευρικό μενού"</string>

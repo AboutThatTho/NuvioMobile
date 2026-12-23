@@ -31,8 +31,6 @@
     <string name="music_mx_folder_off">"Uit · kies een map om downloads buiten de app te bereiken"</string>
     <string name="music_mx_folder_stop">"Geen kopieën meer opslaan in de map"</string>
     <string name="music_mx_folder_stop_detail">"Downloads blijven in de app. Al gekopieerde bestanden blijven bewaard."</string>
-    <string name="launcher_mx_onetube_bg_title">"Op de achtergrond doorspelen"</string>
-    <string name="launcher_mx_onetube_bg_sub">"De audio van nuTube gaat op de achtergrond door terwijl je door Nuvio bladert."</string>
     <string name="launcher_mx_tab_order_hint">"Omhoog en Omlaag kiezen een tabblad. Druk op OK om het op te pakken, verplaats het en druk op OK om het neer te zetten. Terug als je klaar bent."</string>
     <string name="launcher_mx_menu_rename_a11y">"Hernoemen in het zijmenu"</string>
     <string name="launcher_mx_menu_name_title">"Naam in het zijmenu"</string>

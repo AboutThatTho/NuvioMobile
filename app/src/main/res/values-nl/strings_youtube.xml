@@ -254,8 +254,6 @@
     <string name="onetube_repeat_next">"Volgende video afspelen"</string>
     <string name="onetube_repeat_one">"Deze video herhalen"</string>
     <string name="onetube_repeat_stop">"Stoppen na deze video"</string>
-    <string name="onetube_mini_window_title">"De video in een klein venster tonen"</string>
-    <string name="onetube_mini_window_sub">"Met Op de achtergrond doorspelen aan blijft een video die je verlaat in een hoek staan terwijl je door Nuvio bladert. OK op de kaart Speelt nu opent hem weer op volledig scherm."</string>
     <string name="onetube_label_previous">"Vorige video"</string>
     <string name="onetube_label_next">"Volgende video"</string>
     <string name="onetube_label_unlike">"Vind-ik-leuk verwijderen"</string>

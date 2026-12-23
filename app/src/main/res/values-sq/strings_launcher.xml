@@ -42,7 +42,6 @@
     <string name="button_mapper_refresh">"Rifresko"</string>
     <string name="button_mapper_global_status_active_value">"Aktiv"</string>
     <string name="hero_landing_page_indicator">"%1$d nga %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profilet"</string>
     <string name="settings_default_launcher">"Launcher-i"</string>
     <string name="app_action_change_icon">"Ndrysho ikonën"</string>
     <string name="app_action_change_background">"Ndrysho sfondin"</string>
@@ -140,20 +139,14 @@
     <string name="preflight_debug_wireless">"Korrigjimi me valë"</string>
     <string name="preflight_debug_adb">"Korrigjimi ADB"</string>
     <string name="preflight_debug_network">"Korrigjimi në rrjet"</string>
-    <string name="preflight_dev_title">"Aktivizo opsionet e zhvilluesit"</string>
     <string name="preflight_dev_body">"Shko te %1$s → Rreth. Thekso %2$s dhe shtyp OK 7 herë, derisa televizori të thotë se je zhvillues. Pastaj kthehu këtu."</string>
     <string name="preflight_open_about">"Hap Rreth"</string>
-    <string name="preflight_debug_title">"Aktivizo %1$s"</string>
     <string name="preflight_debug_body">"Shko te %1$s → Opsionet e zhvilluesit dhe aktivizo %2$s. Pastaj kthehu këtu."</string>
     <string name="preflight_debug_fire_note">"Gjatë konfigurimit televizori pyet dy herë: një kërkesë lidhjeje, pastaj lejimin e korrigjimit. Në të dyja, shtyp Poshtë, pastaj OK."</string>
     <string name="preflight_open_developer">"Hap opsionet e zhvilluesit"</string>
-    <string name="preflight_already_on">"Është aktivizuar tashmë"</string>
-    <string name="preflight_auto_hint">"Kjo faqe vazhdon vetë sapo çelësi të aktivizohet."</string>
     <string name="preflight_ready_title">"Gati për nisje"</string>
-    <string name="preflight_not_ready_title">"Pothuajse gati"</string>
     <string name="preflight_ready_body">"Skano kodin me telefon dhe ai bën pjesën tjetër."</string>
     <string name="preflight_ready_body_fire">"Skano kodin me telefon. Kur televizori të tregojë një kërkesë lidhjeje dhe pastaj lejimin e korrigjimit, shtyp Poshtë, pastaj OK për secilën."</string>
-    <string name="preflight_back_to_code">"Kthehu te kodi"</string>
     <string name="setup_phone_first_heading">"Konfiguro me telefon"</string>
     <string name="setup_phone_first_body">"Skano kodin. Telefoni të fut fillimisht në Nuvio, pastaj të udhëzon për pjesën tjetër ndërsa televizori bën punën."</string>
     <string name="setup_phone_first_tv_instead">"Konfiguro në këtë televizor"</string>
@@ -173,7 +166,6 @@
     <string name="setup_step_failed_hint">"Mund ta bësh nga një kompjuter me ADB ose të vazhdosh pa të."</string>
     <string name="setup_show_computer_steps">"Shfaq hapat në kompjuter"</string>
     <string name="setup_step_done">"Ky hap është kryer tashmë."</string>
-    <string name="preflight_start_over">"Fillo nga e para"</string>
     <string name="setup_computer_title">"Konfiguro nga një kompjuter"</string>
     <string name="setup_computer_intro">"Në një kompjuter me ADB në të njëjtin Wi-Fi, lidhu me këtë televizor, pastaj ekzekuto komandën më poshtë."</string>
     <string name="setup_finish_title">"Po përgatisim gjithçka"</string>
@@ -215,7 +207,6 @@
     <string name="appearance_app_tile_shape_circle">"Rreth"</string>
     <string name="appearance_icon_pack_row_title">"Paketa e ikonave"</string>
     <string name="launcher_accessibility_service_description">"Lejon që Nuvio të zbulojë butonin Home dhe të jetë launcher-i yt i parazgjedhur."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Zmadhim manual"</string>
     <string name="quick_settings_all_settings">"Të gjitha cilësimet"</string>
     <string name="quick_settings_screensaver">"Mbrojtësi i ekranit"</string>
@@ -245,7 +236,6 @@
     <string name="launcher_settings_weather_city_not_found">"Ai qytet nuk u gjet"</string>
     <string name="update_banner_updated_to">"U përditësua në %1$s"</string>
     <string name="update_banner_see_notes">"Hap shënimet e versionit për të parë çfarë ka të re."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Muzika vjen nga Nuvio One i zoga2o3 (GPL-3.0). Pa lidhje me Nuvio One dhe pa miratim prej tij."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Ky aplikacion është degëzim i Nuvio + IPTV nga homelessbrian (GPL-3.0): udhëzuesi i Live TV, qendra e Sportit dhe shërbimet e sinkronizimit dhe të të dhënave sportive vijnë prej tij. Pa lidhje me Nuvio + IPTV dhe pa miratim prej tij."</string>
     <string name="apps_row_wallpaper_title">"Sfondi i rreshtit të aplikacioneve"</string>
@@ -409,9 +399,6 @@
     <string name="layout_hero_landing_sub">"Faqja kryesore hapet me një karusel në ekran të plotë dhe rreshtat e tu duken poshtë. Lart nga rreshtat të kthen te ai."</string>
     <string name="launcher_settings_notifications_in_gear">"Njoftimet te paneli i ingranazhit"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Fsheh butonin Njoftimet te Faqja kryesore dhe i rendit njoftimet te paneli i ingranazhit."</string>
-    <string name="launcher_settings_section_home_sounds">"Butoni Home dhe tingujt"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Çfarë hap Home në telekomandë dhe klikimi kur lëviz theksimi."</string>
-    <string name="launcher_settings_section_profiles_desc">"Kur Nuvio kthehet te zgjedhja e profilit."</string>
     <string name="launcher_settings_section_apps_desc">"Rreshti i aplikacioneve te Faqja kryesore dhe faqja e aplikacioneve: stili, madhësia, sfondi dhe paketa e ikonave."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Ora, moti dhe distintivët në krye të Faqes kryesore dhe në mënyrën ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Çfarë shfaq Faqja kryesore kur diçka po luhet."</string>

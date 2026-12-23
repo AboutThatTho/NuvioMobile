@@ -128,8 +128,6 @@
     <string name="onetube_repeat_next">"Відтворити наступне відео"</string>
     <string name="onetube_repeat_one">"Повторювати це відео"</string>
     <string name="onetube_repeat_stop">"Зупинитися після цього відео"</string>
-    <string name="onetube_mini_window_title">"Показувати відео в малому вікні"</string>
-    <string name="onetube_mini_window_sub">"Якщо ввімкнено «Продовжувати відтворення у фоні», відео, з якого ви вийшли, залишається в кутку, поки ви користуєтеся Nuvio. OK на картці «Зараз відтворюється» знову відкриває його на весь екран."</string>
     <string name="onetube_label_previous">"Попереднє відео"</string>
     <string name="onetube_label_next">"Наступне відео"</string>
     <string name="onetube_label_unlike">"Скасувати вподобання"</string>

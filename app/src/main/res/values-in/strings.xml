@@ -3201,7 +3201,6 @@
     <string name="about_update_optimize_install_subtitle">"Peluncuran pertama setelah pembaruan lebih cepat, tetapi aplikasi tertutup sekitar satu menit selama instalasi. Nonaktifkan untuk memakai layar penginstal Android"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Instal, hapus, dan urutkan addon Anda"</string>
     <string name="settings_content_discovery_section_sources">"Sumber"</string>
-    <string name="settings_content_discovery_section_home">"Beranda"</string>
     <string name="settings_tracking_completion_title">"Batas Sudah Ditonton"</string>
     <string name="settings_tracking_completion_subtitle">"Persentase pemutaran agar judul ditandai sudah ditonton. Penanda kredit akhir diutamakan jika tersedia."</string>
     <string name="settings_tracking_completion_value">"%1$s%%"</string>

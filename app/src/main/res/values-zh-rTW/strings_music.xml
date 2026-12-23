@@ -73,7 +73,6 @@
     <string name="music_phone_connected_to">"已連線到 %1$s"</string>
     <string name="music_party_waiting_upper">"等待中"</string>
     <string name="music_account_fallback">"帳戶"</string>
-    <string name="music_stop_and_clear">"按住可停止播放並清空佇列"</string>
     <string name="music_gemini_title">"Gemini 建議"</string>
     <string name="music_gemini_subtitle">"使用你自己的 Gemini 金鑰取得專輯和曲目建議。Gemini 絕不會選擇播放來源。"</string>
     <string name="music_gemini_key">"Gemini API 金鑰"</string>
@@ -81,7 +80,6 @@
     <string name="music_gemini_save">"儲存金鑰"</string>
     <string name="music_gemini_replace">"更換金鑰"</string>
     <string name="music_gemini_remove">"移除金鑰"</string>
-    <string name="music_gemini_configured">"金鑰已為此個人檔案儲存，並同步到你的其他電視。"</string>
     <string name="music_gemini_generate">"產生建議"</string>
     <string name="music_gemini_generating">"正在詢問 Gemini…"</string>
     <string name="music_gemini_clear">"清除建議"</string>
@@ -94,9 +92,6 @@
     <string name="music_gemini_picks_title">"由 Gemini 挑選"</string>
     <string name="music_gemini_picks_subtitle">"根據此個人檔案的收聽習慣產生的建議"</string>
     <string name="music_gemini_albums_title">"Gemini 精選專輯"</string>
-    <string name="music_video_minimize">"最小化"</string>
-    <string name="music_video_expand">"展開"</string>
-    <string name="music_video_close">"關閉影片"</string>
     <string name="music_home_because">"因為你聽過"</string>
     <string name="music_settings_home_rows_detail">"左/右鍵移動列；OK 顯示或隱藏"</string>
     <string name="music_settings_pin_library">"釘選你的媒體庫"</string>

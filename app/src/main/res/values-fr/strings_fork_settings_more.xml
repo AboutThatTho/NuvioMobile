@@ -31,8 +31,6 @@
     <string name="music_mx_folder_off">"Désactivé · choisissez un dossier pour accéder aux téléchargements hors de l\'appli"</string>
     <string name="music_mx_folder_stop">"Ne plus enregistrer de copies dans le dossier"</string>
     <string name="music_mx_folder_stop_detail">"Les téléchargements restent dans l\'appli. Les fichiers déjà copiés sont conservés."</string>
-    <string name="launcher_mx_onetube_bg_title">"Continuer la lecture en arrière-plan"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Le son de nuTube continue en arrière-plan pendant que vous parcourez Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Haut et Bas choisissent un onglet. Appuyez sur OK pour le saisir, déplacez-le, puis OK pour le poser. Retour quand vous avez fini."</string>
     <string name="launcher_mx_menu_rename_a11y">"Renommer dans le menu latéral"</string>
     <string name="launcher_mx_menu_name_title">"Nom dans le menu latéral"</string>

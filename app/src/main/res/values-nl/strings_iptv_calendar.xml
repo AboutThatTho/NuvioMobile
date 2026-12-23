@@ -171,7 +171,6 @@
     <string name="iptv_calendar_ui_all_day">Hele dag</string>
     <string name="iptv_calendar_ui_month">Maand</string>
     <string name="iptv_calendar_channel_gone">een zender die niet meer in je afspeellijst staat</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"Opname geannuleerd"</string>
     <string name="iptv_calendar_next_episode_finale">Volgende aflevering (finale)</string>
     <string name="iptv_calendar_next_episode">Volgende aflevering</string>
     <string name="iptv_calendar_ok_forget">OK: vergeten</string>
@@ -182,40 +181,12 @@
     <string name="iptv_calendar_status_ended">Afgelopen</string>
     <string name="iptv_calendar_status_waiting">Wachten op nieuws over een nieuw seizoen</string>
     <string name="iptv_calendar_status_running">Nog geen nieuwe afleveringen aangekondigd</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"Herinnering geannuleerd"</string>
-    <string name="iptv_calendar_notice_cancelled">"Geannuleerd"</string>
     <string name="iptv_calendar_kicker_live_tv">"LIVE-TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"Geen van je zenders zendt het uit volgens je gids. Zoek de zender hieronder: die wordt vanaf nu voor deze serie gebruikt."</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Voor een zender die niet is gevonden: die wordt vanaf nu voor deze serie gebruikt"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"Typ een deel van de zendernaam"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"Weer de zenders uit de gids gebruiken"</string>
     <string name="iptv_calendar_badge_reminder">"HERINNERING"</string>
-    <string name="iptv_calendar_notice_bell_on">"Bel aan: nieuwe afleveringen van %1$s verschijnen op Home en in je Kalender"</string>
-    <string name="iptv_calendar_notice_bell_off">"Bel uitgezet voor %1$s"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"Bel aan: je krijgt een kaart op Home als %1$s thuis te kijken is"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$s staat in je Kalender"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$s staat in je Kalender (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$s uit je Kalender gehaald"</string>
-    <string name="iptv_calendar_notice_cant_follow">"Kan \"%1$s\" niet vinden om te volgen"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$s gebruikt vanaf nu %2$s"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$s gebruikt weer de zenders uit je gids"</string>
-    <string name="iptv_calendar_notice_channel_gone">"Die zender staat niet meer in je playlist"</string>
-    <string name="iptv_calendar_theaters_on">"In de bioscoop %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"Was in de bioscoop %1$s"</string>
-    <string name="iptv_calendar_home_from">"Thuis te kijken %1$s"</string>
-    <string name="iptv_calendar_home_since">"Thuis te kijken sinds %1$s"</string>
-    <string name="iptv_calendar_disc_from">"Op schijf %1$s"</string>
-    <string name="iptv_calendar_disc_since">"Op schijf sinds %1$s"</string>
-    <string name="iptv_calendar_home_no_date">"Nog geen datum om thuis te kijken"</string>
-    <string name="iptv_calendar_chip_recording_on">"Wordt opgenomen op %1$s"</string>
-    <string name="iptv_calendar_chip_recording_series">"Nieuwe afleveringen worden opgenomen"</string>
-    <string name="iptv_calendar_chip_record_on">"Opnemen op %1$s"</string>
-    <string name="iptv_calendar_chip_waiting">"Wordt opgenomen zodra het in je gids staat"</string>
-    <string name="iptv_calendar_chip_options">"Live-tv-opties"</string>
-    <string name="iptv_calendar_next_season_premieres">"Start van seizoen %1$s"</string>
-    <string name="iptv_calendar_home_now_out">"Nu thuis te kijken"</string>
-    <string name="iptv_calendar_home_on_now">"Nu op %1$s"</string>
-    <string name="iptv_calendar_home_on_at">"Op %1$s %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (netwerk)"</string>
     <string name="iptv_calendar_tag_series_premiere">"Start van de serie"</string>
     <string name="iptv_calendar_tag_season_premiere">"Seizoensstart"</string>
@@ -224,20 +195,6 @@
     <string name="iptv_calendar_tag_on_tv">"Op tv"</string>
     <string name="iptv_calendar_why_library">"BIBLIOTHEEK"</string>
     <string name="iptv_calendar_why_lists">"JOUW LIJSTEN"</string>
-    <string name="iptv_calendar_home_on">"Thuis %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"Nog niet thuis te kijken"</string>
-    <string name="iptv_calendar_airing_failed">"Kan de programma\'s van vandaag niet ophalen. Controleer je verbinding."</string>
-    <string name="iptv_calendar_saved_for_show">"Gebruikt %1$s voor %2$s (door jou ingesteld)"</string>
-    <string name="iptv_calendar_saved_for_network">"Altijd %1$s gebruiken voor %2$s"</string>
-    <string name="iptv_calendar_notice_no_channel">"Kan niet zien op welke zender dit is"</string>
-    <string name="iptv_calendar_notice_already_aired">"Deze film is al uitgezonden"</string>
-    <string name="iptv_calendar_status_development">"In ontwikkeling"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"Deze aflevering staat niet in je gids"</string>
-    <string name="iptv_calendar_notice_reminder_set">"Je krijgt een herinnering als %1$s begint op %2$s"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: wordt opgenomen zodra het in je gids staat"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: je krijgt een herinnering zodra het in je gids staat"</string>
-    <string name="iptv_calendar_notice_series_off">"Nieuwe afleveringen van %1$s worden niet meer opgenomen"</string>
-    <string name="iptv_calendar_notice_series_on">"Elke nieuwe aflevering van %1$s wordt opgenomen zodra die in je gids verschijnt"</string>
     <string name="iptv_calendar_home_out_now">"Nu uit"</string>
     <string name="iptv_calendar_vs">"vs"</string>
     <string name="iptv_calendar_live">"● LIVE"</string>
@@ -256,12 +213,4 @@
         <item quantity="other">"%d in je agenda"</item>
     </plurals>
     <string name="iptv_calendar_score_live">"Live"</string>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%d aflevering (heel seizoen)"</item>
-        <item quantity="other">"%d afleveringen (heel seizoen)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%d aflevering"</item>
-        <item quantity="other">"%d afleveringen"</item>
-    </plurals>
 </resources>

@@ -49,7 +49,6 @@
     <string name="button_mapper_refresh">"تحديث"</string>
     <string name="button_mapper_global_status_active_value">"نشط"</string>
     <string name="hero_landing_page_indicator">"%1$d من %2$d"</string>
-    <string name="launcher_settings_section_profiles">"الملفات الشخصية"</string>
     <string name="settings_default_launcher">"اللانشر"</string>
     <string name="app_action_change_icon">"تغيير الأيقونة"</string>
     <string name="app_action_change_background">"تغيير الخلفية"</string>
@@ -147,20 +146,14 @@
     <string name="preflight_debug_wireless">"تصحيح الأخطاء اللاسلكي"</string>
     <string name="preflight_debug_adb">"تصحيح أخطاء ADB"</string>
     <string name="preflight_debug_network">"تصحيح الأخطاء عبر الشبكة"</string>
-    <string name="preflight_dev_title">"تشغيل خيارات المطوّرين"</string>
     <string name="preflight_dev_body">"انتقل إلى %1$s ← حول. حدد %2$s واضغط OK ‏7 مرات حتى يخبرك التلفزيون بأنك مطوّر. ثم عُد إلى هنا."</string>
     <string name="preflight_open_about">"فتح حول"</string>
-    <string name="preflight_debug_title">"تشغيل %1$s"</string>
     <string name="preflight_debug_body">"انتقل إلى %1$s ← خيارات المطوّرين وشغّل %2$s. ثم عُد إلى هنا."</string>
     <string name="preflight_debug_fire_note">"أثناء الإعداد يسألك التلفزيون مرتين: طلب اتصال ثم السماح بتصحيح الأخطاء. في كلتيهما اضغط أسفل ثم OK."</string>
     <string name="preflight_open_developer">"فتح خيارات المطوّرين"</string>
-    <string name="preflight_already_on">"مفعّل بالفعل"</string>
-    <string name="preflight_auto_hint">"تنتقل هذه الصفحة تلقائيًا بعد تشغيل المفتاح."</string>
     <string name="preflight_ready_title">"جاهز للانطلاق"</string>
-    <string name="preflight_not_ready_title">"اقتربنا من النهاية"</string>
     <string name="preflight_ready_body">"امسح الرمز بهاتفك وسيتولى الباقي."</string>
     <string name="preflight_ready_body_fire">"امسح الرمز بهاتفك. عندما يعرض التلفزيون طلب اتصال ثم السماح بتصحيح الأخطاء، اضغط أسفل ثم OK في كل منهما."</string>
-    <string name="preflight_back_to_code">"العودة إلى الرمز"</string>
     <string name="setup_phone_first_heading">"الإعداد بهاتفك"</string>
     <string name="setup_phone_first_body">"امسح الرمز. يسجّل هاتفك دخولك إلى Nuvio أولًا، ثم يرشدك في الباقي بينما يقوم التلفزيون بالعمل."</string>
     <string name="setup_phone_first_tv_instead">"الإعداد على هذا التلفزيون بدلًا من ذلك"</string>
@@ -180,7 +173,6 @@
     <string name="setup_step_failed_hint">"يمكنك إجراء ذلك من كمبيوتر عبر ADB أو المتابعة بدونه."</string>
     <string name="setup_show_computer_steps">"عرض خطوات الكمبيوتر"</string>
     <string name="setup_step_done">"اكتملت هذه الخطوة بالفعل."</string>
-    <string name="preflight_start_over">"البدء من جديد"</string>
     <string name="setup_computer_title">"الإعداد من كمبيوتر"</string>
     <string name="setup_computer_intro">"على كمبيوتر متصل بشبكة Wi-Fi نفسها ومثبّت عليه ADB، اتصل بهذا التلفزيون ثم نفّذ الأمر أدناه."</string>
     <string name="setup_finish_title">"جارٍ تجهيز كل شيء"</string>
@@ -222,7 +214,6 @@
     <string name="appearance_app_tile_shape_circle">"دائرة"</string>
     <string name="appearance_icon_pack_row_title">"حزمة الأيقونات"</string>
     <string name="launcher_accessibility_service_description">"يتيح لـ Nuvio التعرّف على زر Home والعمل كلانشر افتراضي."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"تكبير يدوي"</string>
     <string name="quick_settings_all_settings">"كل الإعدادات"</string>
     <string name="quick_settings_screensaver">"شاشة التوقف"</string>
@@ -252,7 +243,6 @@
     <string name="launcher_settings_weather_city_not_found">"تعذّر العثور على هذه المدينة"</string>
     <string name="update_banner_updated_to">"تم التحديث إلى %1$s"</string>
     <string name="update_banner_see_notes">"افتح ملاحظات الإصدار لمعرفة الجديد."</string>
-    <string name="licenses_attributions_nuvio_one_body">"قسم الموسيقى من Nuvio One من تطوير zoga2o3 ‏(GPL-3.0). لا تربطنا به أي علاقة رسمية ولا يحظى باعتماد Nuvio One."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"هذا التطبيق مشتق من Nuvio + IPTV من تطوير homelessbrian ‏(GPL-3.0): فدليل Live TV ومركز الرياضة وخدمات المزامنة وبيانات الرياضة كلها منه. لا تربطنا به أي علاقة رسمية ولا يحظى باعتماد Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"خلفية صف التطبيقات"</string>
@@ -416,9 +406,6 @@
     <string name="layout_hero_landing_sub">"تفتح الرئيسية على عرض دوّار بملء الشاشة وتظهر أطراف صفوفك أسفله. اضغط أعلى من صفوفك للعودة إليه."</string>
     <string name="launcher_settings_notifications_in_gear">"الإشعارات في لوحة الترس"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"يخفي زر الإشعارات في الرئيسية ويعرض إشعاراتك في لوحة الترس بدلًا منه."</string>
-    <string name="launcher_settings_section_home_sounds">"زر Home والأصوات"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"ما يفتحه زر Home في جهاز التحكم، والنقرة عند تحرك التحديد."</string>
-    <string name="launcher_settings_section_profiles_desc">"متى يعود Nuvio إلى اختيار الملف الشخصي."</string>
     <string name="launcher_settings_section_apps_desc">"صف التطبيقات في الرئيسية وصفحة التطبيقات: النمط والحجم والخلفية وحزمة الأيقونات."</string>
     <string name="launcher_settings_section_clock_weather_desc">"الساعة والطقس والشارات أعلى الرئيسية وفي الوضع المحيطي."</string>
     <string name="launcher_settings_section_now_playing_desc">"ما تعرضه الرئيسية أثناء تشغيل شيء ما."</string>

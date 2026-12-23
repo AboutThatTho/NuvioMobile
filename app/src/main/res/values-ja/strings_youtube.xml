@@ -127,8 +127,6 @@
     <string name="onetube_repeat_next">"次の動画を再生"</string>
     <string name="onetube_repeat_one">"この動画をリピート"</string>
     <string name="onetube_repeat_stop">"この動画の後で停止"</string>
-    <string name="onetube_mini_window_title">"小さなウィンドウで動画を表示"</string>
-    <string name="onetube_mini_window_sub">"「バックグラウンドで再生を続ける」がオンの場合、離れた動画はNuvioの操作中も隅に残ります。再生中カードでOKを押すと全画面に戻ります。"</string>
     <string name="onetube_label_previous">"前の動画"</string>
     <string name="onetube_label_next">"次の動画"</string>
     <string name="onetube_label_unlike">"高評価を取り消す"</string>

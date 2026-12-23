@@ -129,8 +129,6 @@
     <string name="onetube_repeat_next">"Αναπαραγωγή επόμενου βίντεο"</string>
     <string name="onetube_repeat_one">"Επανάληψη αυτού του βίντεο"</string>
     <string name="onetube_repeat_stop">"Διακοπή μετά από αυτό το βίντεο"</string>
-    <string name="onetube_mini_window_title">"Εμφάνιση του βίντεο σε μικρό παράθυρο"</string>
-    <string name="onetube_mini_window_sub">"Με ενεργή τη Συνέχιση αναπαραγωγής στο παρασκήνιο, το βίντεο που αφήνετε μένει σε μια γωνία όσο κινείστε στο Nuvio. Το OK στην κάρτα Παίζει τώρα το ανοίγει ξανά σε πλήρη οθόνη."</string>
     <string name="onetube_label_previous">"Προηγούμενο βίντεο"</string>
     <string name="onetube_label_next">"Επόμενο βίντεο"</string>
     <string name="onetube_label_unlike">"Αφαίρεση «Μου αρέσει»"</string>

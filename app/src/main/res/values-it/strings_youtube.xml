@@ -252,8 +252,6 @@
     <string name="onetube_repeat_next">"Riproduci il video successivo"</string>
     <string name="onetube_repeat_one">"Ripeti questo video"</string>
     <string name="onetube_repeat_stop">"Fermati dopo questo video"</string>
-    <string name="onetube_mini_window_title">"Mostra il video in una finestra piccola"</string>
-    <string name="onetube_mini_window_sub">"Con Continua la riproduzione in background attivo, il video che lasci resta in un angolo mentre ti muovi in Nuvio. OK sulla scheda In riproduzione lo riapre a schermo intero."</string>
     <string name="onetube_label_previous">"Video precedente"</string>
     <string name="onetube_label_next">"Video successivo"</string>
     <string name="onetube_label_unlike">"Rimuovi Mi piace"</string>

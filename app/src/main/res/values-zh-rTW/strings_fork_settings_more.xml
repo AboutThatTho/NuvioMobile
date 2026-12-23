@@ -31,8 +31,6 @@
     <string name="music_mx_folder_off">"關閉 · 選擇一個資料夾，以便在應用程式外存取下載內容"</string>
     <string name="music_mx_folder_stop">"停止將副本儲存到資料夾"</string>
     <string name="music_mx_folder_stop_detail">"下載內容會留在應用程式中。已複製的檔案會保留。"</string>
-    <string name="launcher_mx_onetube_bg_title">"在背景繼續播放"</string>
-    <string name="launcher_mx_onetube_bg_sub">"瀏覽 Nuvio 時，nuTube 音訊會在背景繼續播放。"</string>
     <string name="launcher_mx_tab_order_hint">"用上下鍵選擇標籤。按 OK 拿起，移動後再按 OK 放下。完成後按返回。"</string>
     <string name="launcher_mx_menu_rename_a11y">"在側邊選單中重新命名"</string>
     <string name="launcher_mx_menu_name_title">"側邊選單中的名稱"</string>

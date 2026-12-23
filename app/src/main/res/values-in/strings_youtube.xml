@@ -128,8 +128,6 @@
     <string name="onetube_repeat_next">"Putar Video Berikutnya"</string>
     <string name="onetube_repeat_one">"Ulangi Video Ini"</string>
     <string name="onetube_repeat_stop">"Berhenti Setelah Video Ini"</string>
-    <string name="onetube_mini_window_title">"Tampilkan Video di Jendela Kecil"</string>
-    <string name="onetube_mini_window_sub">"Jika Terus putar di latar belakang aktif, video yang Anda tinggalkan tetap di sudut saat Anda menjelajahi Nuvio. OK pada kartu Sedang Diputar membukanya lagi di layar penuh."</string>
     <string name="onetube_label_previous">"Video Sebelumnya"</string>
     <string name="onetube_label_next">"Video Berikutnya"</string>
     <string name="onetube_label_unlike">"Batalkan Suka"</string>

@@ -121,8 +121,6 @@
     <string name="onetube_repeat_next">"Spill neste video"</string>
     <string name="onetube_repeat_one">"Gjenta denne videoen"</string>
     <string name="onetube_repeat_stop">"Stopp etter denne videoen"</string>
-    <string name="onetube_mini_window_title">"Vis videoen i et lite vindu"</string>
-    <string name="onetube_mini_window_sub">"Når Fortsett avspillingen i bakgrunnen er på, blir en video du forlater, i et hjørne mens du bruker Nuvio. OK på Spilles nå-kortet åpner den i fullskjerm igjen."</string>
     <string name="onetube_label_previous">"Forrige video"</string>
     <string name="onetube_label_next">"Neste video"</string>
     <string name="onetube_label_unlike">"Fjern liker"</string>

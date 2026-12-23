@@ -1,5 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_library_followed_artists">"Καλλιτέχνες που ακολουθείτε"</string>
-    <string name="music_library_followed_artists_empty">"Οι καλλιτέχνες που ακολουθείτε στο YouTube Music θα εμφανίζονται εδώ."</string>
 </resources>

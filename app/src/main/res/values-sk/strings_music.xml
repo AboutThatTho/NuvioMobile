@@ -74,7 +74,6 @@
     <string name="music_phone_connected_to">"Pripojené k %1$s"</string>
     <string name="music_party_waiting_upper">"ČAKÁ SA"</string>
     <string name="music_account_fallback">"Účet"</string>
-    <string name="music_stop_and_clear">"Podržaním zastavíte prehrávanie a vymažete poradie"</string>
     <string name="music_gemini_title">"Návrhy Gemini"</string>
     <string name="music_gemini_subtitle">"Použite vlastný kľúč Gemini na návrhy albumov a skladieb. Gemini nikdy nevyberá zdroj prehrávania."</string>
     <string name="music_gemini_key">"Kľúč API Gemini"</string>
@@ -82,7 +81,6 @@
     <string name="music_gemini_save">"Uložiť kľúč"</string>
     <string name="music_gemini_replace">"Nahradiť kľúč"</string>
     <string name="music_gemini_remove">"Odstrániť kľúč"</string>
-    <string name="music_gemini_configured">"Kľúč je uložený pre tento profil a synchronizovaný s ďalšími televízormi."</string>
     <string name="music_gemini_generate">"Vytvoriť návrhy"</string>
     <string name="music_gemini_generating">"Pýtame sa Gemini…"</string>
     <string name="music_gemini_clear">"Vymazať návrhy"</string>
@@ -95,9 +93,6 @@
     <string name="music_gemini_picks_title">"Vybralo Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Návrhy podľa toho, čo tento profil počúva"</string>
     <string name="music_gemini_albums_title">"Albumy vybrané Gemini"</string>
-    <string name="music_video_minimize">"Minimalizovať"</string>
-    <string name="music_video_expand">"Rozbaliť"</string>
-    <string name="music_video_close">"Zavrieť video"</string>
     <string name="music_home_because">"Pretože ste počúvali"</string>
     <string name="music_settings_home_rows_detail">"Doľava/Doprava presunie riadok; OK ho zobrazí alebo skryje"</string>
     <string name="music_settings_pin_library">"Pripnúť vašu knižnicu"</string>

@@ -44,7 +44,6 @@
     <string name="button_mapper_refresh">"Frissítés"</string>
     <string name="button_mapper_global_status_active_value">"Aktív"</string>
     <string name="hero_landing_page_indicator">"%1$d / %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profilok"</string>
     <string name="settings_default_launcher">"Indító"</string>
     <string name="app_action_change_icon">"Ikon módosítása"</string>
     <string name="app_action_change_background">"Háttér módosítása"</string>
@@ -142,20 +141,14 @@
     <string name="preflight_debug_wireless">"Vezeték nélküli hibakeresés"</string>
     <string name="preflight_debug_adb">"ADB-hibakeresés"</string>
     <string name="preflight_debug_network">"Hálózati hibakeresés"</string>
-    <string name="preflight_dev_title">"Kapcsold be a fejlesztői beállításokat"</string>
     <string name="preflight_dev_body">"Nyisd meg: %1$s → Névjegy. Állj erre: %2$s, és nyomd meg 7-szer az OK gombot, amíg a TV azt nem írja, hogy fejlesztő vagy. Aztán gyere vissza ide."</string>
     <string name="preflight_open_about">"Névjegy megnyitása"</string>
-    <string name="preflight_debug_title">"Kapcsold be: %1$s"</string>
     <string name="preflight_debug_body">"Nyisd meg: %1$s → Fejlesztői beállítások, és kapcsold be: %2$s. Aztán gyere vissza ide."</string>
     <string name="preflight_debug_fire_note">"Beállítás közben a TV kétszer kérdez: csatlakozási kérés, majd hibakeresés engedélyezése. Mindkettőnél nyomd meg a Le, majd az OK gombot."</string>
     <string name="preflight_open_developer">"Fejlesztői beállítások megnyitása"</string>
-    <string name="preflight_already_on">"Már be van kapcsolva"</string>
-    <string name="preflight_auto_hint">"Ez az oldal magától továbblép, ha a kapcsoló be van kapcsolva."</string>
     <string name="preflight_ready_title">"Indulásra kész"</string>
-    <string name="preflight_not_ready_title">"Már majdnem kész"</string>
     <string name="preflight_ready_body">"Olvasd be a kódot a telefonoddal, a többit elintézi."</string>
     <string name="preflight_ready_body_fire">"Olvasd be a kódot a telefonoddal. Amikor a TV csatlakozási kérést, majd hibakeresési engedélyt mutat, mindegyiknél nyomd meg a Le, majd az OK gombot."</string>
-    <string name="preflight_back_to_code">"Vissza a kódhoz"</string>
     <string name="setup_phone_first_heading">"Beállítás telefonnal"</string>
     <string name="setup_phone_first_body">"Olvasd be a kódot. A telefonod először bejelentkeztet a Nuvióba, aztán végigvezet a többin, miközben a TV dolgozik."</string>
     <string name="setup_phone_first_tv_instead">"Beállítás inkább ezen a TV-n"</string>
@@ -175,7 +168,6 @@
     <string name="setup_step_failed_hint">"Megteheted számítógépről, ADB-vel, vagy folytathatod nélküle."</string>
     <string name="setup_show_computer_steps">"Számítógépes lépések"</string>
     <string name="setup_step_done">"Ez a lépés már kész."</string>
-    <string name="preflight_start_over">"Újrakezdés"</string>
     <string name="setup_computer_title">"Beállítás számítógépről"</string>
     <string name="setup_computer_intro">"Ugyanazon a Wi-Fi-n lévő, ADB-vel ellátott számítógépről csatlakozz ehhez a TV-hez, majd futtasd a lenti parancsot."</string>
     <string name="setup_finish_title">"Minden előkészítése"</string>
@@ -217,7 +209,6 @@
     <string name="appearance_app_tile_shape_circle">"Kör"</string>
     <string name="appearance_icon_pack_row_title">"Ikoncsomag"</string>
     <string name="launcher_accessibility_service_description">"A Nuvio így felismeri a Home gombot, és alapértelmezett indítóként működhet."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Kézi nagyítás"</string>
     <string name="quick_settings_all_settings">"Minden beállítás"</string>
     <string name="quick_settings_screensaver">"Képernyővédő"</string>
@@ -247,7 +238,6 @@
     <string name="launcher_settings_weather_city_not_found">"Ez a város nem található"</string>
     <string name="update_banner_updated_to">"Frissítve erre: %1$s"</string>
     <string name="update_banner_see_notes">"Az újdonságokat a Kiadási megjegyzéseknél találod."</string>
-    <string name="licenses_attributions_nuvio_one_body">"A Zene a Nuvio One-ból származik, készítője zoga2o3 (GPL-3.0). Nem áll kapcsolatban a Nuvio One-nal, és az nem támogatja."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Ez az app a homelessbrian által készített Nuvio + IPTV forkja (GPL-3.0): onnan jön a Live TV műsorújság, a Sport központ, valamint a szinkronizálási és sportadat-szolgáltatás. Nem áll kapcsolatban a Nuvio + IPTV-vel, és az nem támogatja."</string>
     <string name="apps_row_wallpaper_title">"Alkalmazássor háttere"</string>
@@ -411,9 +401,6 @@
     <string name="layout_hero_landing_sub">"A Kezdőlap teljes képernyős kiemelt körhintával nyílik, alatta épp látszanak a soraid. A sorokból a Fel visz vissza hozzá."</string>
     <string name="launcher_settings_notifications_in_gear">"Értesítések a fogaskerék panelen"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Elrejti az Értesítések gombot a Kezdőlapon, és a fogaskerék panelen sorolja fel őket."</string>
-    <string name="launcher_settings_section_home_sounds">"Home gomb és hangok"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Mit nyit meg a távirányító Home gombja, és a kattanás a kijelölés mozgásakor."</string>
-    <string name="launcher_settings_section_profiles_desc">"Mikor térjen vissza a Nuvio a profilválasztóhoz."</string>
     <string name="launcher_settings_section_apps_desc">"A Kezdőlap alkalmazássora és az Alkalmazások oldal: csempestílus, méret, háttér és ikoncsomag."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Az óra, az időjárás és a jelvények a Kezdőlap tetején és Ambient módban."</string>
     <string name="launcher_settings_section_now_playing_desc">"Mit mutat a Kezdőlap, amíg valami szól."</string>

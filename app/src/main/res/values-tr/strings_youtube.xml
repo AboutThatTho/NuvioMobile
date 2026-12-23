@@ -256,8 +256,6 @@
     <string name="onetube_repeat_next">"Sonraki Videoyu Oynat"</string>
     <string name="onetube_repeat_one">"Bu Videoyu Yinele"</string>
     <string name="onetube_repeat_stop">"Bu Videodan Sonra Dur"</string>
-    <string name="onetube_mini_window_title">"Videoyu Küçük Pencerede Göster"</string>
-    <string name="onetube_mini_window_sub">"Arka planda çalmaya devam et açıkken bıraktığın video, Nuvio\'da gezinirken bir köşede kalır. Şimdi Çalıyor kartında OK onu yeniden tam ekran açar."</string>
     <string name="onetube_label_previous">"Önceki Video"</string>
     <string name="onetube_label_next">"Sonraki Video"</string>
     <string name="onetube_label_unlike">"Beğeniyi Kaldır"</string>

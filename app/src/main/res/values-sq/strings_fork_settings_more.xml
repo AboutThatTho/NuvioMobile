@@ -30,8 +30,6 @@
     <string name="music_mx_folder_off">"Joaktiv · zgjidh një dosje për t\'i arritur shkarkimet jashtë aplikacionit"</string>
     <string name="music_mx_folder_stop">"Mos ruaj më kopje në dosje"</string>
     <string name="music_mx_folder_stop_detail">"Shkarkimet mbeten në aplikacion. Skedarët e kopjuar tashmë ruhen."</string>
-    <string name="launcher_mx_onetube_bg_title">"Vazhdo luajtjen në sfond"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Audioja e nuTube vazhdon në sfond ndërsa lëviz nëpër Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Lart dhe Poshtë zgjedhin një skedë. Shtyp OK për ta marrë, zhvendose, pastaj OK për ta lënë. Kthehu kur të mbarosh."</string>
     <string name="launcher_mx_menu_rename_a11y">"Riemërto në menunë anësore"</string>
     <string name="launcher_mx_menu_name_title">"Emri në menunë anësore"</string>

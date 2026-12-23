@@ -256,8 +256,6 @@
     <string name="onetube_repeat_next">"تشغيل الفيديو التالي"</string>
     <string name="onetube_repeat_one">"تكرار هذا الفيديو"</string>
     <string name="onetube_repeat_stop">"التوقف بعد هذا الفيديو"</string>
-    <string name="onetube_mini_window_title">"عرض الفيديو في نافذة صغيرة"</string>
-    <string name="onetube_mini_window_sub">"عند تفعيل متابعة التشغيل في الخلفية، يبقى الفيديو الذي تغادره في زاوية أثناء تنقلك في Nuvio. اضغط OK على بطاقة قيد التشغيل الآن لفتحه بملء الشاشة مجددًا."</string>
     <string name="onetube_label_previous">"الفيديو السابق"</string>
     <string name="onetube_label_next">"الفيديو التالي"</string>
     <string name="onetube_label_unlike">"إزالة الإعجاب"</string>

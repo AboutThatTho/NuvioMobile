@@ -495,7 +495,6 @@
     <string name="music_gemini_playlists">"Playlist"</string>
     <string name="music_settings_row_position">"%1$d di %2$d"</string>
     <string name="music_settings_row_hidden">"Nascosti"</string>
-    <string name="music_stop_and_clear">"Tieni premuto per fermare la riproduzione e svuotare la coda"</string>
     <string name="music_gemini_title">"Suggerimenti di Gemini"</string>
     <string name="music_gemini_subtitle">"Usa la tua chiave Gemini per suggerimenti di album e brani. Gemini non sceglie mai la sorgente di riproduzione."</string>
     <string name="music_gemini_key">"Chiave API di Gemini"</string>
@@ -503,7 +502,6 @@
     <string name="music_gemini_save">"Salva chiave"</string>
     <string name="music_gemini_replace">"Sostituisci chiave"</string>
     <string name="music_gemini_remove">"Rimuovi chiave"</string>
-    <string name="music_gemini_configured">"Chiave salvata per questo profilo e sincronizzata con le altre TV."</string>
     <string name="music_gemini_generate">"Genera suggerimenti"</string>
     <string name="music_gemini_generating">"Richiesta a Gemini…"</string>
     <string name="music_gemini_clear">"Cancella suggerimenti"</string>
@@ -516,9 +514,6 @@
     <string name="music_gemini_picks_title">"Scelto da Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Suggerimenti in base agli ascolti di questo profilo"</string>
     <string name="music_gemini_albums_title">"Album scelti da Gemini"</string>
-    <string name="music_video_minimize">"Riduci"</string>
-    <string name="music_video_expand">"Espandi"</string>
-    <string name="music_video_close">"Chiudi video"</string>
     <string name="music_home_because">"Perché hai ascoltato"</string>
     <string name="music_settings_home_rows_detail">"Sinistra/Destra sposta una riga; OK la mostra o la nasconde"</string>
     <string name="music_settings_pin_library">"Fissa la tua libreria"</string>

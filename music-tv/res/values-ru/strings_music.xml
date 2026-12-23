@@ -499,7 +499,6 @@
     <string name="music_gemini_playlists">"Плейлисты"</string>
     <string name="music_settings_row_position">"%1$d из %2$d"</string>
     <string name="music_settings_row_hidden">"Скрыты"</string>
-    <string name="music_stop_and_clear">"Удерживайте, чтобы остановить и очистить очередь"</string>
     <string name="music_gemini_title">"Рекомендации Gemini"</string>
     <string name="music_gemini_subtitle">"Используйте свой ключ Gemini для рекомендаций альбомов и треков. Gemini никогда не выбирает источник воспроизведения."</string>
     <string name="music_gemini_key">"Ключ API Gemini"</string>
@@ -507,7 +506,6 @@
     <string name="music_gemini_save">"Сохранить ключ"</string>
     <string name="music_gemini_replace">"Заменить ключ"</string>
     <string name="music_gemini_remove">"Удалить ключ"</string>
-    <string name="music_gemini_configured">"Ключ сохранён для этого профиля и синхронизирован с другими телевизорами."</string>
     <string name="music_gemini_generate">"Создать рекомендации"</string>
     <string name="music_gemini_generating">"Спрашиваем Gemini…"</string>
     <string name="music_gemini_clear">"Очистить рекомендации"</string>
@@ -520,9 +518,6 @@
     <string name="music_gemini_picks_title">"Выбор Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Рекомендации по прослушиваниям этого профиля"</string>
     <string name="music_gemini_albums_title">"Альбомы от Gemini"</string>
-    <string name="music_video_minimize">"Свернуть"</string>
-    <string name="music_video_expand">"Развернуть"</string>
-    <string name="music_video_close">"Закрыть видео"</string>
     <string name="music_home_because">"Потому что вы слушали"</string>
     <string name="music_settings_home_rows_detail">"Влево/вправо двигает ряд; OK показывает или скрывает его"</string>
     <string name="music_settings_pin_library">"Закрепить медиатеку"</string>

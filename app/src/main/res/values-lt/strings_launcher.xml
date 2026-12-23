@@ -41,7 +41,6 @@
     <string name="button_mapper_refresh">"Atnaujinti"</string>
     <string name="button_mapper_global_status_active_value">"Aktyvus"</string>
     <string name="hero_landing_page_indicator">"%1$d iš %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profiliai"</string>
     <string name="settings_default_launcher">"Paleidiklis"</string>
     <string name="app_action_change_icon">"Keisti piktogramą"</string>
     <string name="app_action_change_background">"Keisti foną"</string>
@@ -139,20 +138,14 @@
     <string name="preflight_debug_wireless">"Belaidis derinimas"</string>
     <string name="preflight_debug_adb">"ADB derinimas"</string>
     <string name="preflight_debug_network">"Tinklo derinimas"</string>
-    <string name="preflight_dev_title">"Įjunkite kūrėjo parinktis"</string>
     <string name="preflight_dev_body">"Eikite į %1$s → Apie. Pažymėkite %2$s ir 7 kartus paspauskite OK, kol TV praneš, kad esate kūrėjas. Tada grįžkite čia."</string>
     <string name="preflight_open_about">"Atidaryti „Apie“"</string>
-    <string name="preflight_debug_title">"Įjunkite %1$s"</string>
     <string name="preflight_debug_body">"Eikite į %1$s → Kūrėjo parinktys ir įjunkite %2$s. Tada grįžkite čia."</string>
     <string name="preflight_debug_fire_note">"Nustatymo metu TV klausia du kartus: prisijungimo užklausa, tada leidimas derinti. Abu kartus paspauskite žemyn, tada OK."</string>
     <string name="preflight_open_developer">"Atidaryti kūrėjo parinktis"</string>
-    <string name="preflight_already_on">"Jau įjungta"</string>
-    <string name="preflight_auto_hint">"Įjungus jungiklį, šis puslapis tęsis pats."</string>
     <string name="preflight_ready_title">"Pasiruošta startui"</string>
-    <string name="preflight_not_ready_title">"Beveik baigta"</string>
     <string name="preflight_ready_body">"Nuskaitykite kodą telefonu, o visa kita jis atliks pats."</string>
     <string name="preflight_ready_body_fire">"Nuskaitykite kodą telefonu. Kai TV parodys prisijungimo užklausą, o paskui leidimą derinti, kaskart paspauskite žemyn, tada OK."</string>
-    <string name="preflight_back_to_code">"Atgal prie kodo"</string>
     <string name="setup_phone_first_heading">"Nustatyti telefonu"</string>
     <string name="setup_phone_first_body">"Nuskaitykite kodą. Telefonas pirmiausia prijungs jus prie Nuvio, tada parodys kitus veiksmus, o TV atliks darbą."</string>
     <string name="setup_phone_first_tv_instead">"Nustatyti šiame TV"</string>
@@ -172,7 +165,6 @@
     <string name="setup_step_failed_hint">"Tai galite atlikti iš kompiuterio su ADB arba tęsti be to."</string>
     <string name="setup_show_computer_steps">"Rodyti veiksmus kompiuteryje"</string>
     <string name="setup_step_done">"Šis veiksmas jau atliktas."</string>
-    <string name="preflight_start_over">"Pradėti iš naujo"</string>
     <string name="setup_computer_title">"Nustatyti iš kompiuterio"</string>
     <string name="setup_computer_intro">"Kompiuteryje, kuris yra tame pačiame Wi-Fi tinkle ir turi ADB, prisijunkite prie šio TV, tada įvykdykite toliau pateiktą komandą."</string>
     <string name="setup_finish_title">"Viskas ruošiama"</string>
@@ -214,7 +206,6 @@
     <string name="appearance_app_tile_shape_circle">"Apskritimas"</string>
     <string name="appearance_icon_pack_row_title">"Piktogramų paketas"</string>
     <string name="launcher_accessibility_service_description">"Leidžia Nuvio aptikti pradžios mygtuką ir būti numatytuoju paleidikliu."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Rankinis mastelis"</string>
     <string name="quick_settings_all_settings">"Visi nustatymai"</string>
     <string name="quick_settings_screensaver">"Ekrano užsklanda"</string>
@@ -244,7 +235,6 @@
     <string name="launcher_settings_weather_city_not_found">"To miesto rasti nepavyko"</string>
     <string name="update_banner_updated_to">"Atnaujinta į %1$s"</string>
     <string name="update_banner_see_notes">"Atidarykite leidimo pastabas ir sužinokite, kas nauja."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Muzika paimta iš zoga2o3 sukurto Nuvio One (GPL-3.0). Nesusijusi su Nuvio One ir jo nepatvirtinta."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Ši programa yra homelessbrian sukurto Nuvio + IPTV (GPL-3.0) atšaka: iš jo paimtas Live TV gidas, sporto centras bei sinchronizavimo ir sporto duomenų paslaugos. Nesusijusi su Nuvio + IPTV ir jo nepatvirtinta."</string>
     <string name="apps_row_wallpaper_title">"Programų eilutės fonas"</string>
@@ -408,9 +398,6 @@
     <string name="layout_hero_landing_sub">"Pagrindinis atsidaro su viso ekrano karusele, o apačioje matyti jūsų eilučių kraštas. Aukštyn iš eilučių grąžina į ją."</string>
     <string name="launcher_settings_notifications_in_gear">"Pranešimai krumpliaračio skydelyje"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Paslepia Pranešimų mygtuką Pagrindiniame ir rodo pranešimus krumpliaračio skydelyje."</string>
-    <string name="launcher_settings_section_home_sounds">"Pradžios mygtukas ir garsai"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Ką atidaro pultelio pradžios mygtukas ir spragtelėjimas judant žymekliui."</string>
-    <string name="launcher_settings_section_profiles_desc">"Kada Nuvio grįžta į profilio pasirinkimą."</string>
     <string name="launcher_settings_section_apps_desc">"Programų eilutė Pagrindiniame ir Programų puslapis: plytelių stilius, dydis, fonas ir piktogramų paketas."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Laikrodis, orai ir ženkleliai Pagrindinio viršuje ir aplinkos režimu."</string>
     <string name="launcher_settings_section_now_playing_desc">"Ką Pagrindinis rodo, kai kas nors leidžiama."</string>

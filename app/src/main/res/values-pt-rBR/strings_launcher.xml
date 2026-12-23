@@ -37,7 +37,6 @@
     <string name="button_mapper_refresh">"Atualizar"</string>
     <string name="button_mapper_global_status_active_value">"Ativo"</string>
     <string name="hero_landing_page_indicator">"%1$d de %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Perfis"</string>
     <string name="settings_default_launcher">"Launcher"</string>
     <string name="app_action_change_icon">"Trocar ícone"</string>
     <string name="app_action_change_background">"Trocar fundo"</string>
@@ -135,20 +134,14 @@
     <string name="preflight_debug_wireless">"Depuração sem fio"</string>
     <string name="preflight_debug_adb">"Depuração ADB"</string>
     <string name="preflight_debug_network">"Depuração de rede"</string>
-    <string name="preflight_dev_title">"Ative as opções do desenvolvedor"</string>
     <string name="preflight_dev_body">"Vá em %1$s → Sobre. Destaque %2$s e pressione OK 7 vezes, até a TV dizer que você é um desenvolvedor. Depois volte aqui."</string>
     <string name="preflight_open_about">"Abrir Sobre"</string>
-    <string name="preflight_debug_title">"Ative %1$s"</string>
     <string name="preflight_debug_body">"Vá em %1$s → Opções do desenvolvedor e ative %2$s. Depois volte aqui."</string>
     <string name="preflight_debug_fire_note">"Durante a configuração, a TV pergunta duas vezes: uma solicitação de conexão e depois Permitir depuração. Nas duas, pressione Baixo e depois OK."</string>
     <string name="preflight_open_developer">"Abrir opções do desenvolvedor"</string>
-    <string name="preflight_already_on">"Já está ativado"</string>
-    <string name="preflight_auto_hint">"Esta página avança sozinha quando a opção for ativada."</string>
     <string name="preflight_ready_title">"Pronto para decolar"</string>
-    <string name="preflight_not_ready_title">"Quase lá"</string>
     <string name="preflight_ready_body">"Escaneie o código com o celular e ele faz o resto."</string>
     <string name="preflight_ready_body_fire">"Escaneie o código com o celular. Quando a TV mostrar uma solicitação de conexão e depois Permitir depuração, pressione Baixo e OK em cada uma."</string>
-    <string name="preflight_back_to_code">"Voltar ao código"</string>
     <string name="setup_phone_first_heading">"Configurar com o celular"</string>
     <string name="setup_phone_first_body">"Escaneie o código. O celular primeiro entra na sua conta do Nuvio e depois guia você pelo resto, enquanto a TV faz o trabalho."</string>
     <string name="setup_phone_first_tv_instead">"Configurar nesta TV"</string>
@@ -168,7 +161,6 @@
     <string name="setup_step_failed_hint">"Você pode fazer isso em um computador com ADB ou continuar sem isso."</string>
     <string name="setup_show_computer_steps">"Mostrar passos no computador"</string>
     <string name="setup_step_done">"Esta etapa já foi concluída."</string>
-    <string name="preflight_start_over">"Recomeçar"</string>
     <string name="setup_computer_title">"Configurar pelo computador"</string>
     <string name="setup_computer_intro">"Em um computador no mesmo Wi-Fi e com ADB instalado, conecte-se a esta TV e execute o comando abaixo."</string>
     <string name="setup_finish_title">"Deixando tudo pronto"</string>
@@ -210,7 +202,6 @@
     <string name="appearance_app_tile_shape_circle">"Círculo"</string>
     <string name="appearance_icon_pack_row_title">"Pacote de ícones"</string>
     <string name="launcher_accessibility_service_description">"Permite que o Nuvio detecte o botão Home e funcione como seu launcher padrão."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Zoom manual"</string>
     <string name="quick_settings_all_settings">"Todas as configurações"</string>
     <string name="quick_settings_screensaver">"Protetor de tela"</string>
@@ -240,7 +231,6 @@
     <string name="launcher_settings_weather_city_not_found">"Não foi possível encontrar essa cidade"</string>
     <string name="update_banner_updated_to">"Atualizado para %1$s"</string>
     <string name="update_banner_see_notes">"Abra as Notas da versão para ver as novidades."</string>
-    <string name="licenses_attributions_nuvio_one_body">"A Música vem do Nuvio One, de zoga2o3 (GPL-3.0). Sem afiliação nem endosso do Nuvio One."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Este app é um fork do Nuvio + IPTV, de homelessbrian (GPL-3.0): o guia de TV ao vivo, a central de Esportes e os serviços de sincronização e de dados esportivos vêm dele. Sem afiliação nem endosso do Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"Fundo da fileira de apps"</string>
@@ -404,9 +394,6 @@
     <string name="layout_hero_landing_sub">"O Início abre em um carrossel de destaque em tela cheia, com suas fileiras aparecendo embaixo. Cima, a partir das fileiras, volta para ele."</string>
     <string name="launcher_settings_notifications_in_gear">"Notificações no painel da engrenagem"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Oculta o botão Notificações no Início e lista suas notificações no painel da engrenagem."</string>
-    <string name="launcher_settings_section_home_sounds">"Botão Home e sons"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"O que o Home do controle abre e o clique quando o destaque se move."</string>
-    <string name="launcher_settings_section_profiles_desc">"Quando o Nuvio volta à escolha de perfil."</string>
     <string name="launcher_settings_section_apps_desc">"A fileira de apps do Início e a página de apps: estilo, tamanho, fundo e pacote de ícones."</string>
     <string name="launcher_settings_section_clock_weather_desc">"O relógio, o clima e os selos no topo do Início e no modo ambiente."</string>
     <string name="launcher_settings_section_now_playing_desc">"O que o Início mostra enquanto algo está tocando."</string>

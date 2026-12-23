@@ -3392,7 +3392,6 @@
     <string name="library_added_to_status">"Dodato u %1$s"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Instalirajte, uklonite i rasporedite dodatke"</string>
     <string name="settings_content_discovery_section_sources">"Izvori"</string>
-    <string name="settings_content_discovery_section_home">"Početna"</string>
     <string name="player_play_without_audio">"Ipak pusti bez zvuka"</string>
     <string name="player_audio_unavailable_hint">"Zvučni zapis ovog strima ne može da se dešifruje jer nedostaje njegov DRM ključ. Video i dalje možete gledati bez zvuka."</string>
     <string name="autosync_status_partial">"Delimično usklađeno"</string>

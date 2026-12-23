@@ -128,8 +128,6 @@
     <string name="onetube_repeat_next">"Phát video tiếp theo"</string>
     <string name="onetube_repeat_one">"Lặp lại video này"</string>
     <string name="onetube_repeat_stop">"Dừng sau video này"</string>
-    <string name="onetube_mini_window_title">"Hiện video trong cửa sổ nhỏ"</string>
-    <string name="onetube_mini_window_sub">"Khi bật Tiếp tục phát trong nền, video bạn rời đi sẽ ở lại một góc trong lúc bạn dùng Nuvio. OK trên thẻ Đang phát để mở lại toàn màn hình."</string>
     <string name="onetube_label_previous">"Video trước"</string>
     <string name="onetube_label_next">"Video tiếp theo"</string>
     <string name="onetube_label_unlike">"Bỏ thích"</string>

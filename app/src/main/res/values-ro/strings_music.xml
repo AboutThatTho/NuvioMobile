@@ -74,7 +74,6 @@
     <string name="music_phone_connected_to">"Conectat la %1$s"</string>
     <string name="music_party_waiting_upper">"SE AȘTEAPTĂ"</string>
     <string name="music_account_fallback">"Cont"</string>
-    <string name="music_stop_and_clear">"Ține apăsat ca să oprești redarea și să golești coada"</string>
     <string name="music_gemini_title">"Sugestii Gemini"</string>
     <string name="music_gemini_subtitle">"Folosește propria cheie Gemini pentru sugestii de albume și piese. Gemini nu alege niciodată sursa redării."</string>
     <string name="music_gemini_key">"Cheie API Gemini"</string>
@@ -82,7 +81,6 @@
     <string name="music_gemini_save">"Salvează cheia"</string>
     <string name="music_gemini_replace">"Înlocuiește cheia"</string>
     <string name="music_gemini_remove">"Elimină cheia"</string>
-    <string name="music_gemini_configured">"Cheia a fost salvată pentru acest profil și sincronizată cu celelalte TV-uri ale tale."</string>
     <string name="music_gemini_generate">"Generează sugestii"</string>
     <string name="music_gemini_generating">"Se întreabă Gemini…"</string>
     <string name="music_gemini_clear">"Șterge sugestiile"</string>
@@ -95,9 +93,6 @@
     <string name="music_gemini_picks_title">"Alese de Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Sugestii după ce ascultă acest profil"</string>
     <string name="music_gemini_albums_title">"Albume alese de Gemini"</string>
-    <string name="music_video_minimize">"Minimizează"</string>
-    <string name="music_video_expand">"Extinde"</string>
-    <string name="music_video_close">"Închide videoclipul"</string>
     <string name="music_home_because">"Pentru că ai ascultat"</string>
     <string name="music_settings_home_rows_detail">"Stânga/Dreapta mută un rând; OK îl arată sau îl ascunde"</string>
     <string name="music_settings_pin_library">"Fixează biblioteca ta"</string>

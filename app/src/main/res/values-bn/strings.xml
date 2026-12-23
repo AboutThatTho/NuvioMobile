@@ -2937,7 +2937,6 @@
     <string name="about_update_optimize_install_subtitle">"আপডেটের পর প্রথমবার দ্রুত চালু হয়, তবে ইনস্টল হওয়ার সময় অ্যাপটি প্রায় এক মিনিট বন্ধ থাকে। Android-এর ইনস্টলার স্ক্রিন ব্যবহার করতে বন্ধ করুন"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"আপনার অ্যাডন ইনস্টল করুন, সরান এবং সাজান"</string>
     <string name="settings_content_discovery_section_sources">"সোর্স"</string>
-    <string name="settings_content_discovery_section_home">"হোম"</string>
     <string name="settings_tracking_completion_title">"দেখা হিসেবে ধরার সীমা"</string>
     <string name="settings_tracking_completion_subtitle">"কোনো টাইটেল দেখা হিসেবে চিহ্নিত করতে প্লেব্যাকের যত শতাংশ দরকার। থাকলে শেষের ক্রেডিট মার্কার অগ্রাধিকার পায়।"</string>
     <string name="settings_tracking_completion_value">"%1$s%%"</string>

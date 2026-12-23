@@ -30,8 +30,6 @@
     <string name="music_mx_folder_off">"Nonaktif · pilih folder agar unduhan bisa diakses dari luar aplikasi"</string>
     <string name="music_mx_folder_stop">"Berhenti Menyimpan Salinan ke Folder"</string>
     <string name="music_mx_folder_stop_detail">"Unduhan tetap ada di aplikasi. File yang sudah disalin tetap disimpan."</string>
-    <string name="launcher_mx_onetube_bg_title">"Terus putar di latar belakang"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Audio nuTube terus diputar di latar belakang saat Anda menjelajahi Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Atas dan Bawah memilih tab. Tekan OK untuk mengambilnya, pindahkan, lalu OK untuk meletakkannya. Kembali jika sudah selesai."</string>
     <string name="launcher_mx_menu_rename_a11y">"Ganti nama di menu samping"</string>
     <string name="launcher_mx_menu_name_title">"Nama di Menu Samping"</string>

@@ -253,8 +253,6 @@
     <string name="onetube_repeat_next">"Nächstes Video abspielen"</string>
     <string name="onetube_repeat_one">"Dieses Video wiederholen"</string>
     <string name="onetube_repeat_stop">"Nach diesem Video anhalten"</string>
-    <string name="onetube_mini_window_title">"Video in einem kleinen Fenster zeigen"</string>
-    <string name="onetube_mini_window_sub">"Ist Im Hintergrund weiterspielen an, bleibt ein verlassenes Video in einer Ecke, während du in Nuvio unterwegs bist. OK auf der Karte Jetzt läuft öffnet es wieder im Vollbild."</string>
     <string name="onetube_label_previous">"Vorheriges Video"</string>
     <string name="onetube_label_next">"Nächstes Video"</string>
     <string name="onetube_label_unlike">"Gefällt mir entfernen"</string>

@@ -1,5 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_library_followed_artists">"追蹤的藝人"</string>
-    <string name="music_library_followed_artists_empty">"你在 YouTube Music 上追蹤的藝人會顯示在這裡。"</string>
 </resources>

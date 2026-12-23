@@ -125,8 +125,6 @@
     <string name="onetube_repeat_next">"அடுத்த வீடியோவை இயக்கு"</string>
     <string name="onetube_repeat_one">"இந்த வீடியோவை மீண்டும் இயக்கு"</string>
     <string name="onetube_repeat_stop">"இந்த வீடியோவுக்குப் பின் நிறுத்து"</string>
-    <string name="onetube_mini_window_title">"சிறிய சாளரத்தில் வீடியோவைக் காட்டு"</string>
-    <string name="onetube_mini_window_sub">"\"பின்னணியில் தொடர்ந்து இயக்கு\" இயக்கத்தில் இருந்தால், நீங்கள் விட்டுச்சென்ற வீடியோ Nuvio-இல் உலாவும்போது மூலையில் இருக்கும். \"இப்போது இயங்குகிறது\" அட்டையில் OK அழுத்தினால் மீண்டும் முழுத்திரையில் திறக்கும்."</string>
     <string name="onetube_label_previous">"முந்தைய வீடியோ"</string>
     <string name="onetube_label_next">"அடுத்த வீடியோ"</string>
     <string name="onetube_label_unlike">"விருப்பத்தை நீக்கு"</string>

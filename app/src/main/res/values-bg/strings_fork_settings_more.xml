@@ -30,8 +30,6 @@
     <string name="music_mx_folder_off">"Изкл. · изберете папка, за да имате достъп до изтеглянията извън приложението"</string>
     <string name="music_mx_folder_stop">"Спиране на копирането в папката"</string>
     <string name="music_mx_folder_stop_detail">"Изтеглянията остават в приложението. Вече копираните файлове се запазват."</string>
-    <string name="launcher_mx_onetube_bg_title">"Продължаване във фонов режим"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Звукът от nuTube продължава във фонов режим, докато разглеждате Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Нагоре и Надолу избират раздел. Натиснете OK, за да го вземете, преместете го и натиснете OK, за да го пуснете. Назад, когато сте готови."</string>
     <string name="launcher_mx_menu_rename_a11y">"Преименуване в страничното меню"</string>
     <string name="launcher_mx_menu_name_title">"Име в страничното меню"</string>

@@ -179,7 +179,6 @@
     <string name="iptv_calendar_ui_agenda">"予定"</string>
     <string name="iptv_calendar_ui_month">"月"</string>
     <string name="iptv_calendar_channel_gone">プレイリストにもうないチャンネル</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"録画をキャンセルしました"</string>
     <string name="iptv_calendar_next_episode_finale">次のエピソード（最終回）</string>
     <string name="iptv_calendar_next_episode">次のエピソード</string>
     <string name="iptv_calendar_ok_forget">OK：忘れる</string>
@@ -190,40 +189,12 @@
     <string name="iptv_calendar_status_ended">終了</string>
     <string name="iptv_calendar_status_waiting">新シーズンのニュースを待っています</string>
     <string name="iptv_calendar_status_running">新しいエピソードはまだ発表されていません</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"リマインダーをキャンセルしました"</string>
-    <string name="iptv_calendar_notice_cancelled">"打ち切り"</string>
     <string name="iptv_calendar_kicker_live_tv">"ライブTV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"番組表で、これを放送する登録チャンネルが見つかりませんでした。下でチャンネルを検索してください。今後このシリーズに使います。"</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"見つからなかったチャンネル用：今後このシリーズに使います"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"チャンネル名の一部を入力"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"番組表のチャンネルに戻す"</string>
     <string name="iptv_calendar_badge_reminder">"リマインダー"</string>
-    <string name="iptv_calendar_notice_bell_on">"ベルをオンにしました：%1$sの新エピソードをホームとカレンダーに表示します"</string>
-    <string name="iptv_calendar_notice_bell_off">"%1$sのベルをオフにしました"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"ベルをオンにしました：%1$sが自宅で見られるようになるとホームにカードを表示します"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$sはカレンダーに入っています"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$sはカレンダーに入っています(%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$sをカレンダーから外しました"</string>
-    <string name="iptv_calendar_notice_cant_follow">"フォローする「%1$s」が見つかりませんでした"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$sは今後%2$sを使います"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$sは番組表で見つかったチャンネルに戻りました"</string>
-    <string name="iptv_calendar_notice_channel_gone">"そのチャンネルはプレイリストにもうありません"</string>
-    <string name="iptv_calendar_theaters_on">"劇場公開 %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"劇場公開済み %1$s"</string>
-    <string name="iptv_calendar_home_from">"自宅で視聴可 %1$s"</string>
-    <string name="iptv_calendar_home_since">"%1$sから自宅で視聴可"</string>
-    <string name="iptv_calendar_disc_from">"ディスク発売 %1$s"</string>
-    <string name="iptv_calendar_disc_since">"%1$sからディスク発売中"</string>
-    <string name="iptv_calendar_home_no_date">"自宅で見られる日は未定"</string>
-    <string name="iptv_calendar_chip_recording_on">"%1$sで録画予定"</string>
-    <string name="iptv_calendar_chip_recording_series">"新エピソードを録画中"</string>
-    <string name="iptv_calendar_chip_record_on">"%1$sで録画"</string>
-    <string name="iptv_calendar_chip_waiting">"番組表に載ったら録画"</string>
-    <string name="iptv_calendar_chip_options">"Live TVのオプション"</string>
-    <string name="iptv_calendar_next_season_premieres">"シーズン%1$s初回"</string>
-    <string name="iptv_calendar_home_now_out">"自宅で視聴できます"</string>
-    <string name="iptv_calendar_home_on_now">"%1$sで放送中"</string>
-    <string name="iptv_calendar_home_on_at">"%1$sで%2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s(放送局)"</string>
     <string name="iptv_calendar_tag_series_premiere">"シリーズ初回"</string>
     <string name="iptv_calendar_tag_season_premiere">"シーズン初回"</string>
@@ -232,20 +203,6 @@
     <string name="iptv_calendar_tag_on_tv">"テレビ放送"</string>
     <string name="iptv_calendar_why_library">"ライブラリ"</string>
     <string name="iptv_calendar_why_lists">"マイリスト"</string>
-    <string name="iptv_calendar_home_on">"自宅で %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"自宅ではまだ見られません"</string>
-    <string name="iptv_calendar_airing_failed">"今日の番組を取得できませんでした。接続を確認してください。"</string>
-    <string name="iptv_calendar_saved_for_show">"%2$sには%1$sを使用中(自分で選択)"</string>
-    <string name="iptv_calendar_saved_for_network">"%2$sには常に%1$sを使用"</string>
-    <string name="iptv_calendar_notice_no_channel">"放送チャンネルがわかりませんでした"</string>
-    <string name="iptv_calendar_notice_already_aired">"この映画はすでに放送されました"</string>
-    <string name="iptv_calendar_status_development">"開発中"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"このエピソードは番組表にありません"</string>
-    <string name="iptv_calendar_notice_reminder_set">"%2$sで%1$sが始まるとお知らせします"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s：番組表に載り次第録画します"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s：番組表に載り次第お知らせします"</string>
-    <string name="iptv_calendar_notice_series_off">"%1$sの新エピソードの録画をやめました"</string>
-    <string name="iptv_calendar_notice_series_on">"%1$sの新エピソードは、番組表に載るたびに録画します"</string>
     <string name="iptv_calendar_home_out_now">"公開中"</string>
     <string name="iptv_calendar_live">"● ライブ"</string>
     <string name="iptv_calendar_badge_rec">"REC"</string>
@@ -255,10 +212,4 @@
         <item quantity="other">"カレンダーに%d件"</item>
     </plurals>
     <string name="iptv_calendar_tag_new">"新着"</string>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="other">"%d話（全話）"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="other">"%d話"</item>
-    </plurals>
 </resources>

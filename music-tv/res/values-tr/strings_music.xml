@@ -495,7 +495,6 @@
     <string name="music_gemini_playlists">"Oynatma listeleri"</string>
     <string name="music_settings_row_position">"%1$d / %2$d"</string>
     <string name="music_settings_row_hidden">"Gizlenen"</string>
-    <string name="music_stop_and_clear">"Çalmayı durdurup sırayı temizlemek için basılı tut"</string>
     <string name="music_gemini_title">"Gemini önerileri"</string>
     <string name="music_gemini_subtitle">"Albüm ve parça önerileri için kendi Gemini anahtarını kullan. Gemini oynatma kaynağını asla seçmez."</string>
     <string name="music_gemini_key">"Gemini API anahtarı"</string>
@@ -503,7 +502,6 @@
     <string name="music_gemini_save">"Anahtarı kaydet"</string>
     <string name="music_gemini_replace">"Anahtarı değiştir"</string>
     <string name="music_gemini_remove">"Anahtarı kaldır"</string>
-    <string name="music_gemini_configured">"Anahtar bu profil için kaydedildi ve diğer TV\'lerinle eşitlendi."</string>
     <string name="music_gemini_generate">"Öneri oluştur"</string>
     <string name="music_gemini_generating">"Gemini\'ye soruluyor…"</string>
     <string name="music_gemini_clear">"Önerileri temizle"</string>
@@ -516,9 +514,6 @@
     <string name="music_gemini_picks_title">"Gemini seçti"</string>
     <string name="music_gemini_picks_subtitle">"Bu profilin dinlediklerine göre öneriler"</string>
     <string name="music_gemini_albums_title">"Gemini albüm seçimleri"</string>
-    <string name="music_video_minimize">"Küçült"</string>
-    <string name="music_video_expand">"Genişlet"</string>
-    <string name="music_video_close">"Videoyu kapat"</string>
     <string name="music_home_because">"Şunu dinlediğin için"</string>
     <string name="music_settings_home_rows_detail">"Sol/Sağ satırı taşır; OK gösterir veya gizler"</string>
     <string name="music_settings_pin_library">"Kütüphaneni Sabitle"</string>

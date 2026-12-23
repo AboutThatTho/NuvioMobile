@@ -48,7 +48,6 @@
     <string name="button_mapper_refresh">"Yenile"</string>
     <string name="button_mapper_global_status_active_value">"Aktif"</string>
     <string name="hero_landing_page_indicator">"%1$d / %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profiller"</string>
     <string name="settings_default_launcher">"Launcher"</string>
     <string name="app_action_change_icon">"Simgeyi Değiştir"</string>
     <string name="app_action_change_background">"Arka Planı Değiştir"</string>
@@ -146,20 +145,14 @@
     <string name="preflight_debug_wireless">"Kablosuz Hata Ayıklama"</string>
     <string name="preflight_debug_adb">"ADB Hata Ayıklama"</string>
     <string name="preflight_debug_network">"Ağ Üzerinden Hata Ayıklama"</string>
-    <string name="preflight_dev_title">"Geliştirici Seçeneklerini Aç"</string>
     <string name="preflight_dev_body">"%1$s → Hakkında bölümüne git. %2$s öğesini vurgula ve TV geliştirici olduğunu söyleyene kadar 7 kez OK\'e bas. Sonra buraya dön."</string>
     <string name="preflight_open_about">"Hakkında\'yı Aç"</string>
-    <string name="preflight_debug_title">"Aç: %1$s"</string>
     <string name="preflight_debug_body">"%1$s → Geliştirici seçenekleri bölümüne git ve %2$s öğesini aç. Sonra buraya dön."</string>
     <string name="preflight_debug_fire_note">"Kurulum sırasında TV iki kez sorar: bir bağlantı isteği, sonra Hata ayıklamaya izin ver. İkisinde de Aşağı, sonra OK\'e bas."</string>
     <string name="preflight_open_developer">"Geliştirici Seçeneklerini Aç"</string>
-    <string name="preflight_already_on">"Zaten Açık"</string>
-    <string name="preflight_auto_hint">"Anahtar açılınca bu sayfa kendiliğinden ilerler."</string>
     <string name="preflight_ready_title">"Başlamaya Hazır"</string>
-    <string name="preflight_not_ready_title">"Neredeyse Tamam"</string>
     <string name="preflight_ready_body">"Kodu telefonunla tara, gerisini o yapar."</string>
     <string name="preflight_ready_body_fire">"Kodu telefonunla tara. TV bir bağlantı isteği, sonra Hata ayıklamaya izin ver gösterince her birinde Aşağı, sonra OK\'e bas."</string>
-    <string name="preflight_back_to_code">"Koda Dön"</string>
     <string name="setup_phone_first_heading">"Telefonunla Kur"</string>
     <string name="setup_phone_first_body">"Kodu tara. Telefonun önce Nuvio\'ya giriş yapmanı sağlar, sonra TV işi yaparken seni yönlendirir."</string>
     <string name="setup_phone_first_tv_instead">"Bunun Yerine Bu TV\'de Kur"</string>
@@ -179,7 +172,6 @@
     <string name="setup_step_failed_hint">"Bunu ADB\'li bir bilgisayardan yapabilir veya onsuz devam edebilirsin."</string>
     <string name="setup_show_computer_steps">"Bilgisayar Adımlarını Göster"</string>
     <string name="setup_step_done">"Bu adım zaten tamam."</string>
-    <string name="preflight_start_over">"Baştan Başla"</string>
     <string name="setup_computer_title">"Bilgisayardan Kur"</string>
     <string name="setup_computer_intro">"Aynı Wi-Fi\'da, ADB yüklü bir bilgisayarda bu TV\'ye bağlan, sonra aşağıdaki komutu çalıştır."</string>
     <string name="setup_finish_title">"Her Şey Hazırlanıyor"</string>
@@ -221,7 +213,6 @@
     <string name="appearance_app_tile_shape_circle">"Daire"</string>
     <string name="appearance_icon_pack_row_title">"Simge Paketi"</string>
     <string name="launcher_accessibility_service_description">"Nuvio\'nun Home tuşunu algılamasını ve varsayılan launcher\'ın olmasını sağlar."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Elle yakınlaştırma"</string>
     <string name="quick_settings_all_settings">"Tüm Ayarlar"</string>
     <string name="quick_settings_screensaver">"Ekran Koruyucu"</string>
@@ -251,7 +242,6 @@
     <string name="launcher_settings_weather_city_not_found">"O şehir bulunamadı"</string>
     <string name="update_banner_updated_to">"%1$s sürümüne güncellendi"</string>
     <string name="update_banner_see_notes">"Yenilikleri görmek için sürüm notlarını aç."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Müzik, zoga2o3\'ün Nuvio One uygulamasından gelir (GPL-3.0). Nuvio One ile bağlantılı değildir ve onun tarafından desteklenmez."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Bu uygulama homelessbrian\'ın Nuvio + IPTV uygulamasının bir çatalıdır (GPL-3.0): Canlı TV rehberi, Spor merkezi, eşitleme ve spor verisi hizmetleri oradan gelir. Nuvio + IPTV ile bağlantılı değildir ve onun tarafından desteklenmez."</string>
     <string name="apps_row_wallpaper_title">"Uygulama Satırı Arka Planı"</string>
@@ -415,9 +405,6 @@
     <string name="layout_hero_landing_sub">"Ana sayfa, altından satırların göründüğü tam ekran bir öne çıkanlar şeridiyle açılır. Satırlardan Yukarı ona döner."</string>
     <string name="launcher_settings_notifications_in_gear">"Bildirimler Dişli Panelinde"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Ana sayfadaki Bildirimler düğmesini gizler ve bildirimlerini dişli panelinde listeler."</string>
-    <string name="launcher_settings_section_home_sounds">"Home Tuşu ve Sesler"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Kumandadaki Home\'un neyi açtığı ve vurgu hareket edince çıkan tık."</string>
-    <string name="launcher_settings_section_profiles_desc">"Nuvio\'nun profil seçiciye ne zaman döneceği."</string>
     <string name="launcher_settings_section_apps_desc">"Ana sayfadaki uygulama satırı ve Uygulamalar sayfası: kutucuk stili, boyut, arka plan ve simge paketi."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Ana sayfanın üstündeki ve Ortam Modundaki saat, hava durumu ve rozetler."</string>
     <string name="launcher_settings_section_now_playing_desc">"Bir şey çalarken Ana sayfanın gösterdikleri."</string>

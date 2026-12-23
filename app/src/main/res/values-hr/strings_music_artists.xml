@@ -1,5 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_library_followed_artists">"Izvođači koje pratiš"</string>
-    <string name="music_library_followed_artists_empty">"Ovdje će se prikazati izvođači koje pratiš na YouTube Musicu."</string>
 </resources>

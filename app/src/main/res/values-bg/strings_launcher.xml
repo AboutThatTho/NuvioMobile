@@ -42,7 +42,6 @@
     <string name="button_mapper_refresh">"Обновяване"</string>
     <string name="button_mapper_global_status_active_value">"Активно"</string>
     <string name="hero_landing_page_indicator">"%1$d от %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Профили"</string>
     <string name="settings_default_launcher">"Стартер"</string>
     <string name="app_action_change_icon">"Смяна на иконата"</string>
     <string name="app_action_change_background">"Смяна на фона"</string>
@@ -140,20 +139,14 @@
     <string name="preflight_debug_wireless">"Безжично отстраняване на грешки"</string>
     <string name="preflight_debug_adb">"Отстраняване на грешки през ADB"</string>
     <string name="preflight_debug_network">"Отстраняване на грешки в мрежата"</string>
-    <string name="preflight_dev_title">"Включете опциите за програмисти"</string>
     <string name="preflight_dev_body">"Отидете в %1$s → Всичко за. Откройте %2$s и натиснете OK 7 пъти, докато телевизорът съобщи, че сте програмист. После се върнете тук."</string>
     <string name="preflight_open_about">"Отваряне на „Всичко за“"</string>
-    <string name="preflight_debug_title">"Включете %1$s"</string>
     <string name="preflight_debug_body">"Отидете в %1$s → Опции за програмисти и включете %2$s. После се върнете тук."</string>
     <string name="preflight_debug_fire_note">"По време на настройването телевизорът пита два пъти: заявка за свързване и после разрешение за отстраняване на грешки. И двата пъти натиснете Надолу, после OK."</string>
     <string name="preflight_open_developer">"Отваряне на опциите за програмисти"</string>
-    <string name="preflight_already_on">"Вече е включено"</string>
-    <string name="preflight_auto_hint">"Страницата продължава сама, щом превключвателят се включи."</string>
     <string name="preflight_ready_title">"Готово за старт"</string>
-    <string name="preflight_not_ready_title">"Почти готово"</string>
     <string name="preflight_ready_body">"Сканирайте кода с телефона си и той ще свърши останалото."</string>
     <string name="preflight_ready_body_fire">"Сканирайте кода с телефона си. Когато телевизорът покаже заявка за свързване, а после разрешение за отстраняване на грешки, всеки път натиснете Надолу, после OK."</string>
-    <string name="preflight_back_to_code">"Обратно към кода"</string>
     <string name="setup_phone_first_heading">"Настройване с телефона"</string>
     <string name="setup_phone_first_body">"Сканирайте кода. Телефонът първо ви вписва в Nuvio, после ви води през останалото, докато телевизорът върши работата."</string>
     <string name="setup_phone_first_tv_instead">"Настройване на този телевизор"</string>
@@ -173,7 +166,6 @@
     <string name="setup_step_failed_hint">"Вместо това можете да го направите от компютър с ADB или да продължите без него."</string>
     <string name="setup_show_computer_steps">"Показване на стъпките за компютър"</string>
     <string name="setup_step_done">"Тази стъпка вече е изпълнена."</string>
-    <string name="preflight_start_over">"Започване отначало"</string>
     <string name="setup_computer_title">"Настройване от компютър"</string>
     <string name="setup_computer_intro">"На компютър в същата Wi-Fi мрежа с инсталиран ADB се свържете с този телевизор и изпълнете командата по-долу."</string>
     <string name="setup_finish_title">"Подготвяме всичко"</string>
@@ -215,7 +207,6 @@
     <string name="appearance_app_tile_shape_circle">"Кръг"</string>
     <string name="appearance_icon_pack_row_title">"Пакет с икони"</string>
     <string name="launcher_accessibility_service_description">"Позволява на Nuvio да засича бутона „Начало“ и да бъде ваш стартер по подразбиране."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Ръчно мащабиране"</string>
     <string name="quick_settings_all_settings">"Всички настройки"</string>
     <string name="quick_settings_screensaver">"Скрийнсейвър"</string>
@@ -245,7 +236,6 @@
     <string name="launcher_settings_weather_city_not_found">"Този град не беше намерен"</string>
     <string name="update_banner_updated_to">"Актуализирано до %1$s"</string>
     <string name="update_banner_see_notes">"Отворете бележките за версията, за да видите новостите."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Музиката идва от Nuvio One на zoga2o3 (GPL-3.0). Без връзка с Nuvio One и без одобрение от него."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Това приложение е разклонение на Nuvio + IPTV от homelessbrian (GPL-3.0): програмният водач на Live TV, спортният център и услугите за синхронизация и спортни данни идват оттам. Без връзка с Nuvio + IPTV и без одобрение от него."</string>
     <string name="apps_row_wallpaper_title">"Фон на реда с приложения"</string>
@@ -409,9 +399,6 @@
     <string name="layout_hero_landing_sub">"Начало се отваря с въртележка на цял екран, а редовете ви надничат отдолу. Нагоре от редовете връща към нея."</string>
     <string name="launcher_settings_notifications_in_gear">"Известия в панела със зъбното колело"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Скрива бутона „Известия“ в Начало и показва известията в панела със зъбното колело."</string>
-    <string name="launcher_settings_section_home_sounds">"Бутон „Начало“ и звуци"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Какво отваря „Начало“ на дистанционното и щракването при преместване на открояването."</string>
-    <string name="launcher_settings_section_profiles_desc">"Кога Nuvio се връща към избора на профил."</string>
     <string name="launcher_settings_section_apps_desc">"Редът с приложения в Начало и страницата с приложения: стил, размер, фон и пакет с икони."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Часовникът, времето и значките горе в Начало и в атмосферен режим."</string>
     <string name="launcher_settings_section_now_playing_desc">"Какво показва Начало, докато нещо се възпроизвежда."</string>

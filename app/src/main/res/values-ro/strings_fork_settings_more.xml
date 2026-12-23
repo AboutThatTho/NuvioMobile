@@ -33,8 +33,6 @@
     <string name="music_mx_folder_off">"Oprit · alege un dosar ca să ajungi la descărcări din afara aplicației"</string>
     <string name="music_mx_folder_stop">"Nu mai salva copii în dosar"</string>
     <string name="music_mx_folder_stop_detail">"Descărcările rămân în aplicație. Fișierele deja copiate se păstrează."</string>
-    <string name="launcher_mx_onetube_bg_title">"Continuă redarea în fundal"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Sunetul nuTube continuă în fundal cât timp navighezi în Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Sus și Jos aleg o filă. Apasă OK ca s-o ridici, mut-o, apoi OK ca s-o lași. Înapoi când ai terminat."</string>
     <string name="launcher_mx_menu_rename_a11y">"Redenumește în meniul lateral"</string>
     <string name="launcher_mx_menu_name_title">"Numele din meniul lateral"</string>

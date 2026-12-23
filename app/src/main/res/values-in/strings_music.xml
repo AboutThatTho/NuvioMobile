@@ -68,7 +68,6 @@
     <string name="music_phone_connected_to">"Terhubung ke %1$s"</string>
     <string name="music_party_waiting_upper">"MENUNGGU"</string>
     <string name="music_account_fallback">"Akun"</string>
-    <string name="music_stop_and_clear">"Tahan untuk menghentikan pemutaran dan mengosongkan antrean"</string>
     <string name="music_gemini_title">"Saran Gemini"</string>
     <string name="music_gemini_subtitle">"Gunakan kunci Gemini Anda sendiri untuk saran album dan lagu. Gemini tidak pernah memilih sumber pemutaran."</string>
     <string name="music_gemini_key">"Kunci API Gemini"</string>
@@ -76,7 +75,6 @@
     <string name="music_gemini_save">"Simpan kunci"</string>
     <string name="music_gemini_replace">"Ganti kunci"</string>
     <string name="music_gemini_remove">"Hapus kunci"</string>
-    <string name="music_gemini_configured">"Kunci disimpan untuk profil ini dan disinkronkan ke TV Anda yang lain."</string>
     <string name="music_gemini_generate">"Buat saran"</string>
     <string name="music_gemini_generating">"Bertanya kepada Gemini…"</string>
     <string name="music_gemini_clear">"Hapus saran"</string>
@@ -89,9 +87,6 @@
     <string name="music_gemini_picks_title">"Dipilih oleh Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Saran berdasarkan yang didengarkan profil ini"</string>
     <string name="music_gemini_albums_title">"Album pilihan Gemini"</string>
-    <string name="music_video_minimize">"Perkecil"</string>
-    <string name="music_video_expand">"Perluas"</string>
-    <string name="music_video_close">"Tutup video"</string>
     <string name="music_home_because">"Karena Anda mendengarkan"</string>
     <string name="music_settings_home_rows_detail">"Kiri/Kanan memindahkan baris; OK menampilkan atau menyembunyikannya"</string>
     <string name="music_settings_pin_library">"Sematkan Pustaka Anda"</string>

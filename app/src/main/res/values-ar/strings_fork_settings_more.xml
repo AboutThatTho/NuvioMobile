@@ -33,8 +33,6 @@
     <string name="music_mx_folder_off">"معطّل · اختر مجلدًا للوصول إلى التنزيلات من خارج التطبيق"</string>
     <string name="music_mx_folder_stop">"إيقاف حفظ النسخ في المجلد"</string>
     <string name="music_mx_folder_stop_detail">"تبقى التنزيلات في التطبيق. ويُحتفظ بالملفات المنسوخة سابقًا."</string>
-    <string name="launcher_mx_onetube_bg_title">"متابعة التشغيل في الخلفية"</string>
-    <string name="launcher_mx_onetube_bg_sub">"يستمر صوت nuTube في الخلفية أثناء تنقلك في Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"اختر تبويبًا بأعلى وأسفل. اضغط OK لالتقاطه وحرّكه ثم OK لوضعه. اضغط رجوع عند الانتهاء."</string>
     <string name="launcher_mx_menu_rename_a11y">"إعادة التسمية في القائمة الجانبية"</string>
     <string name="launcher_mx_menu_name_title">"الاسم في القائمة الجانبية"</string>

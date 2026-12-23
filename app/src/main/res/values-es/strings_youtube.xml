@@ -256,8 +256,6 @@
     <string name="onetube_repeat_next">"Reproducir el siguiente vídeo"</string>
     <string name="onetube_repeat_one">"Repetir este vídeo"</string>
     <string name="onetube_repeat_stop">"Detenerse después de este vídeo"</string>
-    <string name="onetube_mini_window_title">"Mostrar el vídeo en una ventana pequeña"</string>
-    <string name="onetube_mini_window_sub">"Con Seguir reproduciendo en segundo plano activado, el vídeo que dejas se queda en una esquina mientras te mueves por Nuvio. OK en la tarjeta Reproduciendo ahora lo abre de nuevo a pantalla completa."</string>
     <string name="onetube_label_previous">"Vídeo anterior"</string>
     <string name="onetube_label_next">"Vídeo siguiente"</string>
     <string name="onetube_label_unlike">"Quitar me gusta"</string>

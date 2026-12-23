@@ -41,7 +41,6 @@
     <string name="button_mapper_refresh">"Uppdatera"</string>
     <string name="button_mapper_global_status_active_value">"Aktiv"</string>
     <string name="hero_landing_page_indicator">"%1$d av %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profiler"</string>
     <string name="settings_default_launcher">"Startapp"</string>
     <string name="app_action_change_icon">"Byt ikon"</string>
     <string name="app_action_change_background">"Byt bakgrund"</string>
@@ -139,20 +138,14 @@
     <string name="preflight_debug_wireless">"Trådlös felsökning"</string>
     <string name="preflight_debug_adb">"ADB-felsökning"</string>
     <string name="preflight_debug_network">"Nätverksfelsökning"</string>
-    <string name="preflight_dev_title">"Slå på utvecklaralternativ"</string>
     <string name="preflight_dev_body">"Gå till %1$s → Om. Markera %2$s och tryck OK 7 gånger, tills TV:n säger att du är utvecklare. Kom sedan tillbaka hit."</string>
     <string name="preflight_open_about">"Öppna Om"</string>
-    <string name="preflight_debug_title">"Slå på %1$s"</string>
     <string name="preflight_debug_body">"Gå till %1$s → Utvecklaralternativ och slå på %2$s. Kom sedan tillbaka hit."</string>
     <string name="preflight_debug_fire_note">"Under inställningen frågar TV:n två gånger: en anslutningsbegäran och sedan om felsökning ska tillåtas. Tryck Ner och sedan OK båda gångerna."</string>
     <string name="preflight_open_developer">"Öppna utvecklaralternativ"</string>
-    <string name="preflight_already_on">"Det är redan på"</string>
-    <string name="preflight_auto_hint">"Sidan går vidare av sig själv när reglaget är på."</string>
     <string name="preflight_ready_title">"Redo för start"</string>
-    <string name="preflight_not_ready_title">"Nästan klart"</string>
     <string name="preflight_ready_body">"Skanna koden med telefonen, så gör den resten."</string>
     <string name="preflight_ready_body_fire">"Skanna koden med telefonen. När TV:n visar en anslutningsbegäran och sedan frågar om felsökning trycker du Ner och sedan OK på båda."</string>
-    <string name="preflight_back_to_code">"Tillbaka till koden"</string>
     <string name="setup_phone_first_heading">"Ställ in med telefonen"</string>
     <string name="setup_phone_first_body">"Skanna koden. Telefonen loggar först in dig på Nuvio och guidar dig sedan genom resten medan TV:n gör jobbet."</string>
     <string name="setup_phone_first_tv_instead">"Ställ in på den här TV:n i stället"</string>
@@ -172,7 +165,6 @@
     <string name="setup_step_failed_hint">"Du kan göra det från en dator med ADB, eller fortsätta utan."</string>
     <string name="setup_show_computer_steps">"Visa steg för dator"</string>
     <string name="setup_step_done">"Det här steget är redan klart."</string>
-    <string name="preflight_start_over">"Börja om"</string>
     <string name="setup_computer_title">"Ställ in från en dator"</string>
     <string name="setup_computer_intro">"På en dator med ADB på samma Wi-Fi ansluter du till TV:n och kör sedan kommandot nedan."</string>
     <string name="setup_finish_title">"Gör allt klart"</string>
@@ -214,7 +206,6 @@
     <string name="appearance_app_tile_shape_circle">"Cirkel"</string>
     <string name="appearance_icon_pack_row_title">"Ikonpaket"</string>
     <string name="launcher_accessibility_service_description">"Låter Nuvio känna av Home-knappen och fungera som din standardstartapp."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Manuell zoom"</string>
     <string name="quick_settings_all_settings">"Alla inställningar"</string>
     <string name="quick_settings_screensaver">"Skärmsläckare"</string>
@@ -244,7 +235,6 @@
     <string name="launcher_settings_weather_city_not_found">"Hittade inte den staden"</string>
     <string name="update_banner_updated_to">"Uppdaterad till %1$s"</string>
     <string name="update_banner_see_notes">"Öppna Versionsinformation för att se vad som är nytt."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Musik kommer från Nuvio One av zoga2o3 (GPL-3.0). Inte knutet till eller godkänt av Nuvio One."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Appen är en fork av Nuvio + IPTV av homelessbrian (GPL-3.0): TV-guiden för Live TV, sporthubben samt synk- och sportdatatjänsterna kommer därifrån. Inte knutet till eller godkänt av Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"Appradens bakgrund"</string>
@@ -408,9 +398,6 @@
     <string name="layout_hero_landing_sub">"Hem öppnas med en karusell i helskärm och dina rader kikar fram nedanför. Upp från raderna går tillbaka till den."</string>
     <string name="launcher_settings_notifications_in_gear">"Aviseringar i kugghjulspanelen"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Döljer knappen Aviseringar på Hem och listar aviseringarna i kugghjulspanelen i stället."</string>
-    <string name="launcher_settings_section_home_sounds">"Home-knappen och ljud"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Vad Home på fjärrkontrollen öppnar och klicket när markeringen flyttas."</string>
-    <string name="launcher_settings_section_profiles_desc">"När Nuvio går tillbaka till profilväljaren."</string>
     <string name="launcher_settings_section_apps_desc">"Appraden på Hem och appsidan: stil, storlek, bakgrund och ikonpaket."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Klockan, vädret och märkena högst upp på Hem och i omgivningsläge."</string>
     <string name="launcher_settings_section_now_playing_desc">"Vad Hem visar när något spelas."</string>

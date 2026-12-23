@@ -65,7 +65,6 @@
     <string name="music_phone_connected_to">"%1$s से कनेक्टेड"</string>
     <string name="music_party_waiting_upper">"इंतज़ार में"</string>
     <string name="music_account_fallback">"अकाउंट"</string>
-    <string name="music_stop_and_clear">"प्लेबैक रोकने और कतार खाली करने के लिए दबाए रखें"</string>
     <string name="music_gemini_title">"Gemini के सुझाव"</string>
     <string name="music_gemini_subtitle">"एल्बम और ट्रैक के सुझावों के लिए अपनी Gemini की इस्तेमाल करें। Gemini कभी प्लेबैक सोर्स नहीं चुनता।"</string>
     <string name="music_gemini_key">"Gemini API की"</string>
@@ -73,7 +72,6 @@
     <string name="music_gemini_save">"की सहेजें"</string>
     <string name="music_gemini_replace">"की बदलें"</string>
     <string name="music_gemini_remove">"की हटाएँ"</string>
-    <string name="music_gemini_configured">"की इस प्रोफ़ाइल के लिए सहेजी गई और आपके दूसरे टीवी से सिंक हुई।"</string>
     <string name="music_gemini_generate">"सुझाव बनाएँ"</string>
     <string name="music_gemini_generating">"Gemini से पूछा जा रहा है…"</string>
     <string name="music_gemini_clear">"सुझाव हटाएँ"</string>
@@ -86,9 +84,6 @@
     <string name="music_gemini_picks_title">"Gemini ने चुना"</string>
     <string name="music_gemini_picks_subtitle">"इस प्रोफ़ाइल के सुने गानों पर आधारित सुझाव"</string>
     <string name="music_gemini_albums_title">"Gemini के चुने एल्बम"</string>
-    <string name="music_video_minimize">"छोटा करें"</string>
-    <string name="music_video_expand">"बड़ा करें"</string>
-    <string name="music_video_close">"वीडियो बंद करें"</string>
     <string name="music_home_because">"क्योंकि आपने सुना"</string>
     <string name="music_settings_home_rows_detail">"बाएँ/दाएँ से रो खिसकती है; OK उसे दिखाता या छिपाता है"</string>
     <string name="music_settings_pin_library">"अपनी लाइब्रेरी पिन करें"</string>

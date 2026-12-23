@@ -46,7 +46,6 @@
     <string name="button_mapper_refresh">"Actualiser"</string>
     <string name="button_mapper_global_status_active_value">"Actif"</string>
     <string name="hero_landing_page_indicator">"%1$d sur %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profils"</string>
     <string name="settings_default_launcher">"Launcher"</string>
     <string name="app_action_change_icon">"Changer l\'icône"</string>
     <string name="app_action_change_background">"Changer l\'arrière-plan"</string>
@@ -144,20 +143,14 @@
     <string name="preflight_debug_wireless">"Débogage sans fil"</string>
     <string name="preflight_debug_adb">"Débogage ADB"</string>
     <string name="preflight_debug_network">"Débogage réseau"</string>
-    <string name="preflight_dev_title">"Activez les options pour les développeurs"</string>
     <string name="preflight_dev_body">"Allez dans %1$s → À propos. Sélectionnez %2$s et appuyez 7 fois sur OK, jusqu\'à ce que la TV indique que vous êtes développeur. Puis revenez ici."</string>
     <string name="preflight_open_about">"Ouvrir À propos"</string>
-    <string name="preflight_debug_title">"Activez %1$s"</string>
     <string name="preflight_debug_body">"Allez dans %1$s → Options pour les développeurs et activez %2$s. Puis revenez ici."</string>
     <string name="preflight_debug_fire_note">"Pendant la configuration, la TV demande deux fois : une demande de connexion, puis Autoriser le débogage. Dans les deux cas, appuyez sur Bas, puis OK."</string>
     <string name="preflight_open_developer">"Ouvrir les options pour les développeurs"</string>
-    <string name="preflight_already_on">"C\'est déjà activé"</string>
-    <string name="preflight_auto_hint">"Cette page avance toute seule une fois l\'option activée."</string>
     <string name="preflight_ready_title">"Prêt au lancement"</string>
-    <string name="preflight_not_ready_title">"On y est presque"</string>
     <string name="preflight_ready_body">"Scannez le code avec votre téléphone, il fait le reste."</string>
     <string name="preflight_ready_body_fire">"Scannez le code avec votre téléphone. Quand la TV affiche une demande de connexion puis Autoriser le débogage, appuyez sur Bas, puis OK à chaque fois."</string>
-    <string name="preflight_back_to_code">"Revenir au code"</string>
     <string name="setup_phone_first_heading">"Configurer avec votre téléphone"</string>
     <string name="setup_phone_first_body">"Scannez le code. Votre téléphone vous connecte d\'abord à Nuvio, puis vous guide pendant que la TV fait le travail."</string>
     <string name="setup_phone_first_tv_instead">"Configurer plutôt sur cette TV"</string>
@@ -177,7 +170,6 @@
     <string name="setup_step_failed_hint">"Vous pouvez le faire depuis un ordinateur avec ADB, ou continuer sans."</string>
     <string name="setup_show_computer_steps">"Afficher les étapes sur ordinateur"</string>
     <string name="setup_step_done">"Cette étape est déjà faite."</string>
-    <string name="preflight_start_over">"Recommencer"</string>
     <string name="setup_computer_title">"Configurer depuis un ordinateur"</string>
     <string name="setup_computer_intro">"Sur un ordinateur du même Wi-Fi avec ADB installé, connectez-vous à cette TV, puis lancez la commande ci-dessous."</string>
     <string name="setup_finish_title">"Derniers préparatifs"</string>
@@ -219,7 +211,6 @@
     <string name="appearance_app_tile_shape_circle">"Cercle"</string>
     <string name="appearance_icon_pack_row_title">"Pack d\'icônes"</string>
     <string name="launcher_accessibility_service_description">"Permet à Nuvio de détecter le bouton Accueil et de servir de launcher par défaut."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Zoom manuel"</string>
     <string name="quick_settings_all_settings">"Tous les paramètres"</string>
     <string name="quick_settings_screensaver">"Économiseur d\'écran"</string>
@@ -249,7 +240,6 @@
     <string name="launcher_settings_weather_city_not_found">"Ville introuvable"</string>
     <string name="update_banner_updated_to">"Mis à jour vers %1$s"</string>
     <string name="update_banner_see_notes">"Ouvrez les notes de version pour voir les nouveautés."</string>
-    <string name="licenses_attributions_nuvio_one_body">"La musique vient de Nuvio One par zoga2o3 (GPL-3.0). Sans affiliation ni approbation de Nuvio One."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Cette appli est un fork de Nuvio + IPTV par homelessbrian (GPL-3.0) : le guide TV en direct, l\'espace Sports et les services de synchronisation et de données sportives en viennent. Sans affiliation ni approbation de Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"Arrière-plan de la rangée d\'applis"</string>
@@ -413,9 +403,6 @@
     <string name="layout_hero_landing_sub">"L\'accueil s\'ouvre sur un carrousel plein écran, vos rangées dépassant en dessous. Haut depuis vos rangées y revient."</string>
     <string name="launcher_settings_notifications_in_gear">"Notifications dans le panneau de l\'engrenage"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Masque le bouton Notifications de l\'accueil et affiche vos notifications dans le panneau de l\'engrenage."</string>
-    <string name="launcher_settings_section_home_sounds">"Bouton Accueil et sons"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Ce qu\'ouvre Accueil sur la télécommande, et le clic quand la sélection se déplace."</string>
-    <string name="launcher_settings_section_profiles_desc">"Quand Nuvio revient au choix du profil."</string>
     <string name="launcher_settings_section_apps_desc">"La rangée d\'applis de l\'accueil et la page Applis : style, taille, arrière-plan et pack d\'icônes."</string>
     <string name="launcher_settings_section_clock_weather_desc">"L\'horloge, la météo et les badges en haut de l\'accueil et en mode ambiant."</string>
     <string name="launcher_settings_section_now_playing_desc">"Ce qu\'affiche l\'accueil pendant une lecture."</string>

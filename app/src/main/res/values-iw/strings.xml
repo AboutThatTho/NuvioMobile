@@ -3344,7 +3344,6 @@
     <string name="appearance_app_icon_launcher_colour_off">"כבוי: המילה LAUNCHER באנימציית הפתיחה לבנה"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"התקנה, הסרה וסידור של התוספים"</string>
     <string name="settings_content_discovery_section_sources">"מקורות"</string>
-    <string name="settings_content_discovery_section_home">"מסך הבית"</string>
     <string name="audio_autoplay_trailers_sub_direct_only">"ניגון טריילרים אוטומטית במסכי הפרטים ואחרי ההפעלה. נדרש תוסף מטא-דאטה שמחזיר מקורות טריילר ישירים; טריילרים מ-YouTube אינם נתמכים בגרסה זו."</string>
     <string name="layout_hide_calendar">"הסתרת לוח השנה"</string>
     <string name="layout_hide_calendar_sub">"הסרת לוח השנה מסרגל הצד."</string>

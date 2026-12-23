@@ -177,7 +177,6 @@
     <string name="iptv_calendar_ui_all_day">Visą dieną</string>
     <string name="iptv_calendar_ui_week">Savaitė</string>
     <string name="iptv_calendar_channel_gone">kanalas, kurio jūsų grojaraštyje daugiau nėra</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"Įrašymas atšauktas"</string>
     <string name="iptv_calendar_next_episode_finale">Kita serija (finalas)</string>
     <string name="iptv_calendar_next_episode">Kita serija</string>
     <string name="iptv_calendar_ok_forget">OK: pamiršti</string>
@@ -188,40 +187,12 @@
     <string name="iptv_calendar_status_ended">Baigtas</string>
     <string name="iptv_calendar_status_waiting">Laukiama žinių apie kitą sezoną</string>
     <string name="iptv_calendar_status_running">Naujų serijų dar nepaskelbta</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"Priminimas atšauktas"</string>
-    <string name="iptv_calendar_notice_cancelled">"Atšauktas"</string>
     <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"Gide nerasta jūsų kanalo, kuris tai rodo. Žemiau suraskite kanalą: nuo šiol jis bus naudojamas šiam serialui."</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Kanalui, kuris nerastas: nuo šiol jis bus naudojamas šiam serialui"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"Įveskite dalį kanalo pavadinimo"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"Vėl naudoti gido kanalus"</string>
     <string name="iptv_calendar_badge_reminder">"PRIMINIMAS"</string>
-    <string name="iptv_calendar_notice_bell_on">"Varpelis įjungtas: naujos „%1$s“ serijos bus rodomos Pagrindiniame ir Kalendoriuje"</string>
-    <string name="iptv_calendar_notice_bell_off">"„%1$s“ varpelis išjungtas"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"Varpelis įjungtas: Pagrindiniame gausite kortelę, kai „%1$s“ bus galima žiūrėti namuose"</string>
-    <string name="iptv_calendar_notice_on_calendar">"„%1$s“ yra jūsų Kalendoriuje"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"„%1$s“ yra jūsų Kalendoriuje (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"„%1$s“ pašalinta iš Kalendoriaus"</string>
-    <string name="iptv_calendar_notice_cant_follow">"Nepavyko rasti „%1$s“, kad galėtumėte sekti"</string>
-    <string name="iptv_calendar_notice_uses_channel">"„%1$s“ nuo šiol naudoja %2$s"</string>
-    <string name="iptv_calendar_notice_uses_guide">"„%1$s“ vėl naudoja gide rastus kanalus"</string>
-    <string name="iptv_calendar_notice_channel_gone">"To kanalo jūsų grojaraštyje nebėra"</string>
-    <string name="iptv_calendar_theaters_on">"Kino teatruose %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"Rodyta kino teatruose %1$s"</string>
-    <string name="iptv_calendar_home_from">"Žiūrėti namuose %1$s"</string>
-    <string name="iptv_calendar_home_since">"Žiūrėti namuose nuo %1$s"</string>
-    <string name="iptv_calendar_disc_from">"Diske %1$s"</string>
-    <string name="iptv_calendar_disc_since">"Diske nuo %1$s"</string>
-    <string name="iptv_calendar_home_no_date">"Žiūrėjimo namuose datos dar nėra"</string>
-    <string name="iptv_calendar_chip_recording_on">"Įrašoma per %1$s"</string>
-    <string name="iptv_calendar_chip_recording_series">"Įrašomos naujos serijos"</string>
-    <string name="iptv_calendar_chip_record_on">"Įrašyti per %1$s"</string>
-    <string name="iptv_calendar_chip_waiting">"Bus įrašyta, kai atsiras gide"</string>
-    <string name="iptv_calendar_chip_options">"Live TV parinktys"</string>
-    <string name="iptv_calendar_next_season_premieres">"%1$s sezono premjera"</string>
-    <string name="iptv_calendar_home_now_out">"Jau galima žiūrėti namuose"</string>
-    <string name="iptv_calendar_home_on_now">"Dabar per %1$s"</string>
-    <string name="iptv_calendar_home_on_at">"Per %1$s %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (televizijos tinklas)"</string>
     <string name="iptv_calendar_tag_series_premiere">"Serialo premjera"</string>
     <string name="iptv_calendar_tag_season_premiere">"Sezono premjera"</string>
@@ -230,20 +201,6 @@
     <string name="iptv_calendar_tag_on_tv">"Per TV"</string>
     <string name="iptv_calendar_why_library">"BIBLIOTEKA"</string>
     <string name="iptv_calendar_why_lists">"JŪSŲ SĄRAŠAI"</string>
-    <string name="iptv_calendar_home_on">"Namuose %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"Namuose dar žiūrėti negalima"</string>
-    <string name="iptv_calendar_airing_failed">"Nepavyko gauti šios dienos laidų. Patikrinkite ryšį."</string>
-    <string name="iptv_calendar_saved_for_show">"%2$s: naudojamas %1$s (nustatėte jūs)"</string>
-    <string name="iptv_calendar_saved_for_network">"%2$s: visada naudoti %1$s"</string>
-    <string name="iptv_calendar_notice_no_channel">"Nepavyko nustatyti, per kurį kanalą rodoma"</string>
-    <string name="iptv_calendar_notice_already_aired">"Šis filmas jau parodytas"</string>
-    <string name="iptv_calendar_status_development">"Kuriama"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"Šios serijos jūsų gide nėra"</string>
-    <string name="iptv_calendar_notice_reminder_set">"Priminsime, kai „%1$s“ prasidės per %2$s"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: bus įrašyta, kai tik atsiras gide"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: priminsime, kai tik atsiras gide"</string>
-    <string name="iptv_calendar_notice_series_off">"Naujos „%1$s“ serijos nebeįrašomos"</string>
-    <string name="iptv_calendar_notice_series_on">"Įrašoma kiekviena nauja „%1$s“ serija, kai ji atsiranda gide"</string>
     <string name="iptv_calendar_home_out_now">"Jau išleista"</string>
     <string name="iptv_calendar_vs">"prieš"</string>
     <string name="iptv_calendar_nothing_airing">"Nieko nerodoma"</string>
@@ -258,16 +215,4 @@
         <item quantity="other">"%d jūsų kalendoriuje"</item>
     </plurals>
     <string name="iptv_calendar_tag_new">"Nauja"</string>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%d serija (visas sezonas)"</item>
-        <item quantity="few">"%d serijos (visas sezonas)"</item>
-        <item quantity="many">"%d serijos (visas sezonas)"</item>
-        <item quantity="other">"%d serijų (visas sezonas)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%d serija"</item>
-        <item quantity="few">"%d serijos"</item>
-        <item quantity="many">"%d serijos"</item>
-        <item quantity="other">"%d serijų"</item>
-    </plurals>
 </resources>

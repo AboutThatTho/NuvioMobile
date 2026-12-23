@@ -39,7 +39,6 @@
     <string name="button_mapper_stop">"रोकें"</string>
     <string name="button_mapper_refresh">"रिफ्रेश"</string>
     <string name="hero_landing_page_indicator">"%2$d में से %1$d"</string>
-    <string name="launcher_settings_section_profiles">"प्रोफाइल"</string>
     <string name="settings_default_launcher">"लॉन्चर"</string>
     <string name="app_action_change_icon">"आइकन बदलें"</string>
     <string name="app_action_change_background">"बैकग्राउंड बदलें"</string>
@@ -137,20 +136,14 @@
     <string name="preflight_debug_wireless">"वायरलेस डीबगिंग"</string>
     <string name="preflight_debug_adb">"ADB डीबगिंग"</string>
     <string name="preflight_debug_network">"नेटवर्क डीबगिंग"</string>
-    <string name="preflight_dev_title">"डेवलपर विकल्प चालू करें"</string>
     <string name="preflight_dev_body">"%1$s → परिचय पर जाएँ। %2$s को हाइलाइट करें और 7 बार OK दबाएँ, जब तक टीवी न कहे कि आप डेवलपर हैं। फिर यहाँ वापस आएँ।"</string>
     <string name="preflight_open_about">"परिचय खोलें"</string>
-    <string name="preflight_debug_title">"%1$s चालू करें"</string>
     <string name="preflight_debug_body">"%1$s → डेवलपर विकल्प पर जाएँ और %2$s चालू करें। फिर यहाँ वापस आएँ।"</string>
     <string name="preflight_debug_fire_note">"सेटअप के दौरान टीवी दो बार पूछता है: पहले कनेक्शन अनुरोध, फिर डीबगिंग की अनुमति। दोनों पर नीचे, फिर OK दबाएँ।"</string>
     <string name="preflight_open_developer">"डेवलपर विकल्प खोलें"</string>
-    <string name="preflight_already_on">"यह पहले से चालू है"</string>
-    <string name="preflight_auto_hint">"स्विच चालू होते ही यह पेज अपने आप आगे बढ़ेगा।"</string>
     <string name="preflight_ready_title">"शुरू करने के लिए तैयार"</string>
-    <string name="preflight_not_ready_title">"बस थोड़ा और"</string>
     <string name="preflight_ready_body">"अपने फ़ोन से कोड स्कैन करें, बाकी काम वही कर देगा।"</string>
     <string name="preflight_ready_body_fire">"अपने फ़ोन से कोड स्कैन करें। जब टीवी पर कनेक्शन अनुरोध और फिर डीबगिंग की अनुमति आए, तो हर बार नीचे, फिर OK दबाएँ।"</string>
-    <string name="preflight_back_to_code">"कोड पर वापस जाएँ"</string>
     <string name="setup_phone_first_heading">"अपने फ़ोन से सेटअप करें"</string>
     <string name="setup_phone_first_body">"कोड स्कैन करें। फ़ोन पहले आपको Nuvio में साइन इन कराता है, फिर बाकी चरण बताता है, जबकि काम टीवी करता है।"</string>
     <string name="setup_phone_first_tv_instead">"इसके बजाय इसी टीवी पर सेटअप करें"</string>
@@ -170,7 +163,6 @@
     <string name="setup_step_failed_hint">"इसके बजाय आप ADB वाले कंप्यूटर से यह कर सकते हैं, या इसके बिना आगे बढ़ सकते हैं।"</string>
     <string name="setup_show_computer_steps">"कंप्यूटर के चरण दिखाएँ"</string>
     <string name="setup_step_done">"यह चरण पहले ही पूरा हो चुका है।"</string>
-    <string name="preflight_start_over">"फिर से शुरू करें"</string>
     <string name="setup_computer_title">"कंप्यूटर से सेटअप करें"</string>
     <string name="setup_computer_intro">"इसी Wi-Fi पर ADB वाले कंप्यूटर से इस टीवी से कनेक्ट करें, फिर नीचे की कमांड चलाएँ।"</string>
     <string name="setup_finish_title">"सब कुछ तैयार हो रहा है"</string>
@@ -212,7 +204,6 @@
     <string name="appearance_app_tile_shape_circle">"गोला"</string>
     <string name="appearance_icon_pack_row_title">"आइकन पैक"</string>
     <string name="launcher_accessibility_service_description">"इससे Nuvio होम बटन पहचान सकता है और आपका डिफ़ॉल्ट लॉन्चर बन सकता है।"</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"मैन्युअल ज़ूम"</string>
     <string name="quick_settings_all_settings">"सभी सेटिंग्स"</string>
     <string name="quick_settings_screensaver">"स्क्रीनसेवर"</string>
@@ -242,7 +233,6 @@
     <string name="launcher_settings_weather_city_not_found">"वह शहर नहीं मिला"</string>
     <string name="update_banner_updated_to">"%1$s पर अपडेट हुआ"</string>
     <string name="update_banner_see_notes">"नया क्या है, देखने के लिए रिलीज़ नोट्स खोलें।"</string>
-    <string name="licenses_attributions_nuvio_one_body">"म्यूज़िक zoga2o3 के Nuvio One (GPL-3.0) से आता है। Nuvio One से कोई संबंध या समर्थन नहीं।"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"यह ऐप homelessbrian के Nuvio + IPTV (GPL-3.0) का फ़ोर्क है: Live TV गाइड, स्पोर्ट्स हब और सिंक व स्पोर्ट्स डेटा सेवाएँ सब वहीं से आती हैं। Nuvio + IPTV से कोई संबंध या समर्थन नहीं।"</string>
     <string name="apps_row_wallpaper_title">"ऐप्स रो का बैकग्राउंड"</string>
@@ -406,9 +396,6 @@
     <string name="layout_hero_landing_sub">"होम फ़ुल-स्क्रीन हीरो कैरोसेल पर खुलता है और नीचे आपकी रो झलकती हैं। अपनी रो से ऊपर दबाने पर वहीं लौटते हैं।"</string>
     <string name="launcher_settings_notifications_in_gear">"गियर पैनल में सूचनाएँ"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"होम पर सूचनाएँ बटन छिपाता है और आपकी सूचनाएँ गियर पैनल में दिखाता है।"</string>
-    <string name="launcher_settings_section_home_sounds">"होम बटन और आवाज़ें"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"रिमोट का होम बटन क्या खोलता है, और हाइलाइट खिसकने की क्लिक।"</string>
-    <string name="launcher_settings_section_profiles_desc">"Nuvio प्रोफ़ाइल चयन पर कब लौटता है।"</string>
     <string name="launcher_settings_section_apps_desc">"होम की ऐप्स रो और ऐप्स पेज: टाइल स्टाइल, आकार, बैकग्राउंड और आइकन पैक।"</string>
     <string name="launcher_settings_section_clock_weather_desc">"होम के ऊपर और एम्बिएंट मोड में घड़ी, मौसम और बैज।"</string>
     <string name="launcher_settings_section_now_playing_desc">"कुछ चलते समय होम क्या दिखाता है।"</string>

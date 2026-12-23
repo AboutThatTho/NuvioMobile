@@ -495,7 +495,6 @@
     <string name="music_gemini_playlists">"Afspeellijsten"</string>
     <string name="music_settings_row_position">"%1$d van %2$d"</string>
     <string name="music_settings_row_hidden">"Verborgen"</string>
-    <string name="music_stop_and_clear">"Ingedrukt houden om te stoppen en de wachtrij te wissen"</string>
     <string name="music_gemini_title">"Suggesties van Gemini"</string>
     <string name="music_gemini_subtitle">"Gebruik je eigen Gemini-sleutel voor suggesties van albums en nummers. Gemini kiest nooit de afspeelbron."</string>
     <string name="music_gemini_key">"Gemini-API-sleutel"</string>
@@ -503,7 +502,6 @@
     <string name="music_gemini_save">"Sleutel opslaan"</string>
     <string name="music_gemini_replace">"Sleutel vervangen"</string>
     <string name="music_gemini_remove">"Sleutel verwijderen"</string>
-    <string name="music_gemini_configured">"Sleutel opgeslagen voor dit profiel en gesynchroniseerd met je andere tv\'s."</string>
     <string name="music_gemini_generate">"Suggesties maken"</string>
     <string name="music_gemini_generating">"Gemini vragen…"</string>
     <string name="music_gemini_clear">"Suggesties wissen"</string>
@@ -516,9 +514,6 @@
     <string name="music_gemini_picks_title">"Gekozen door Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Suggesties op basis van wat dit profiel luistert"</string>
     <string name="music_gemini_albums_title">"Albumkeuzes van Gemini"</string>
-    <string name="music_video_minimize">"Minimaliseren"</string>
-    <string name="music_video_expand">"Vergroten"</string>
-    <string name="music_video_close">"Video sluiten"</string>
     <string name="music_home_because">"Omdat je luisterde naar"</string>
     <string name="music_settings_home_rows_detail">"Links/Rechts verplaatst een rij; OK toont of verbergt die"</string>
     <string name="music_settings_pin_library">"Je bibliotheek vastzetten"</string>

@@ -44,7 +44,6 @@
     <string name="button_mapper_refresh">"Obnoviť"</string>
     <string name="button_mapper_global_status_active_value">"Aktívne"</string>
     <string name="hero_landing_page_indicator">"%1$d z %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profily"</string>
     <string name="settings_default_launcher">"Spúšťač"</string>
     <string name="app_action_change_icon">"Zmeniť ikonu"</string>
     <string name="app_action_change_background">"Zmeniť pozadie"</string>
@@ -142,20 +141,14 @@
     <string name="preflight_debug_wireless">"Bezdrôtové ladenie"</string>
     <string name="preflight_debug_adb">"Ladenie ADB"</string>
     <string name="preflight_debug_network">"Ladenie cez sieť"</string>
-    <string name="preflight_dev_title">"Zapnite možnosti pre vývojárov"</string>
     <string name="preflight_dev_body">"Otvorte %1$s → Informácie. Zvýraznite %2$s a stlačte OK 7-krát, kým televízor neoznámi, že ste vývojár. Potom sa sem vráťte."</string>
     <string name="preflight_open_about">"Otvoriť Informácie"</string>
-    <string name="preflight_debug_title">"Zapnite %1$s"</string>
     <string name="preflight_debug_body">"Otvorte %1$s → Možnosti pre vývojárov a zapnite %2$s. Potom sa sem vráťte."</string>
     <string name="preflight_debug_fire_note">"Počas nastavenia sa televízor opýta dvakrát: žiadosť o pripojenie a povolenie ladenia. V oboch prípadoch stlačte Dole a potom OK."</string>
     <string name="preflight_open_developer">"Otvoriť možnosti pre vývojárov"</string>
-    <string name="preflight_already_on">"Už je zapnuté"</string>
-    <string name="preflight_auto_hint">"Stránka sa posunie sama, keď prepínač zapnete."</string>
     <string name="preflight_ready_title">"Pripravené na štart"</string>
-    <string name="preflight_not_ready_title">"Už len kúsok"</string>
     <string name="preflight_ready_body">"Naskenujte kód telefónom a ten urobí zvyšok."</string>
     <string name="preflight_ready_body_fire">"Naskenujte kód telefónom. Keď televízor zobrazí žiadosť o pripojenie a potom povolenie ladenia, pri každej stlačte Dole a potom OK."</string>
-    <string name="preflight_back_to_code">"Späť na kód"</string>
     <string name="setup_phone_first_heading">"Nastaviť telefónom"</string>
     <string name="setup_phone_first_body">"Naskenujte kód. Telefón vás najprv prihlási do Nuvia a potom vás prevedie zvyškom, kým televízor pracuje."</string>
     <string name="setup_phone_first_tv_instead">"Radšej nastaviť na tomto televízore"</string>
@@ -175,7 +168,6 @@
     <string name="setup_step_failed_hint">"Môžete to urobiť z počítača cez ADB alebo pokračovať bez toho."</string>
     <string name="setup_show_computer_steps">"Zobraziť kroky pre počítač"</string>
     <string name="setup_step_done">"Tento krok je už hotový."</string>
-    <string name="preflight_start_over">"Začať odznova"</string>
     <string name="setup_computer_title">"Nastaviť z počítača"</string>
     <string name="setup_computer_intro">"Na počítači s ADB na rovnakej Wi-Fi sa pripojte k tomuto televízoru a spustite príkaz nižšie."</string>
     <string name="setup_finish_title">"Všetko sa pripravuje"</string>
@@ -217,7 +209,6 @@
     <string name="appearance_app_tile_shape_circle">"Kruh"</string>
     <string name="appearance_icon_pack_row_title">"Balík ikon"</string>
     <string name="launcher_accessibility_service_description">"Umožní Nuviu rozpoznať tlačidlo Home a fungovať ako predvolený spúšťač."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Ručné priblíženie"</string>
     <string name="quick_settings_all_settings">"Všetky nastavenia"</string>
     <string name="quick_settings_screensaver">"Šetrič obrazovky"</string>
@@ -247,7 +238,6 @@
     <string name="launcher_settings_weather_city_not_found">"Toto mesto sa nenašlo"</string>
     <string name="update_banner_updated_to">"Aktualizované na %1$s"</string>
     <string name="update_banner_see_notes">"Čo je nové, nájdete v Poznámkach k vydaniu."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Hudba pochádza z Nuvio One od zoga2o3 (GPL-3.0). Nie je prepojená s Nuvio One ani ním schválená."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Táto aplikácia je fork Nuvio + IPTV od homelessbrian (GPL-3.0): pochádza z neho sprievodca Live TV, športové centrum aj služby synchronizácie a športových údajov. Nie je prepojená s Nuvio + IPTV ani ním schválená."</string>
     <string name="apps_row_wallpaper_title">"Pozadie riadka aplikácií"</string>
@@ -411,9 +401,6 @@
     <string name="layout_hero_landing_sub">"Domov sa otvorí karuselom na celú obrazovku a vaše riadky vykúkajú zospodu. Hore z riadkov sa k nemu vrátite."</string>
     <string name="launcher_settings_notifications_in_gear">"Upozornenia v paneli ozubeného kolieska"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Skryje tlačidlo Upozornenia na Domov a upozornenia zobrazí v paneli ozubeného kolieska."</string>
-    <string name="launcher_settings_section_home_sounds">"Tlačidlo Home a zvuky"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Čo otvára Home na ovládači a kliknutie pri pohybe zvýraznenia."</string>
-    <string name="launcher_settings_section_profiles_desc">"Kedy sa Nuvio vráti na výber profilu."</string>
     <string name="launcher_settings_section_apps_desc">"Riadok aplikácií na Domov a stránka aplikácií: štýl dlaždíc, veľkosť, pozadie a balík ikon."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Hodiny, počasie a odznaky hore na Domov a v režime Ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Čo ukazuje Domov, kým niečo hrá."</string>

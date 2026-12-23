@@ -2998,7 +2998,6 @@
     <string name="about_update_optimize_install_subtitle">"Greitesnis pirmas paleidimas po naujinimo, bet diegiant programa maždaug minutei užsidaro. Išjunkite, kad būtų rodomas „Android“ diegimo ekranas"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Diekite, šalinkite ir rikiuokite priedus"</string>
     <string name="settings_content_discovery_section_sources">"Šaltiniai"</string>
-    <string name="settings_content_discovery_section_home">"Pradžia"</string>
     <string name="settings_tracking_completion_title">"Peržiūrėjimo riba"</string>
     <string name="settings_tracking_completion_subtitle">"Kiek procentų reikia atkurti, kad pavadinimas būtų pažymėtas kaip žiūrėtas. Jei yra, pirmenybė teikiama baigiamųjų titrų žymoms."</string>
     <string name="settings_tracking_completion_value">"%1$s%%"</string>

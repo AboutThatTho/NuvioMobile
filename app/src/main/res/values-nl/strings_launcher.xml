@@ -48,7 +48,6 @@
     <string name="button_mapper_refresh">"Vernieuwen"</string>
     <string name="button_mapper_global_status_active_value">"Actief"</string>
     <string name="hero_landing_page_indicator">"%1$d van %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profielen"</string>
     <string name="settings_default_launcher">"Launcher"</string>
     <string name="app_action_change_icon">"Pictogram wijzigen"</string>
     <string name="app_action_change_background">"Achtergrond wijzigen"</string>
@@ -146,20 +145,14 @@
     <string name="preflight_debug_wireless">"Draadloze foutopsporing"</string>
     <string name="preflight_debug_adb">"ADB-foutopsporing"</string>
     <string name="preflight_debug_network">"Netwerkfoutopsporing"</string>
-    <string name="preflight_dev_title">"Ontwikkelaarsopties aanzetten"</string>
     <string name="preflight_dev_body">"Ga naar %1$s → Info. Markeer %2$s en druk 7 keer op OK, tot de tv zegt dat je ontwikkelaar bent. Kom dan hier terug."</string>
     <string name="preflight_open_about">"Info openen"</string>
-    <string name="preflight_debug_title">"%1$s aanzetten"</string>
     <string name="preflight_debug_body">"Ga naar %1$s → Ontwikkelaarsopties en zet %2$s aan. Kom dan hier terug."</string>
     <string name="preflight_debug_fire_note">"Tijdens het instellen vraagt de tv twee keer iets: een verbindingsverzoek en daarna Foutopsporing toestaan. Druk bij beide op Omlaag en dan op OK."</string>
     <string name="preflight_open_developer">"Ontwikkelaarsopties openen"</string>
-    <string name="preflight_already_on">"Het staat al aan"</string>
-    <string name="preflight_auto_hint">"Deze pagina gaat vanzelf verder zodra de schakelaar aan staat."</string>
     <string name="preflight_ready_title">"Klaar voor de start"</string>
-    <string name="preflight_not_ready_title">"Bijna klaar"</string>
     <string name="preflight_ready_body">"Scan de code met je telefoon, die doet de rest."</string>
     <string name="preflight_ready_body_fire">"Scan de code met je telefoon. Als de tv een verbindingsverzoek en daarna Foutopsporing toestaan toont, druk dan telkens op Omlaag en dan op OK."</string>
-    <string name="preflight_back_to_code">"Terug naar de code"</string>
     <string name="setup_phone_first_heading">"Instellen met je telefoon"</string>
     <string name="setup_phone_first_body">"Scan de code. Je telefoon meldt je eerst aan bij Nuvio en leidt je dan door de rest, terwijl de tv het werk doet."</string>
     <string name="setup_phone_first_tv_instead">"Liever op deze tv instellen"</string>
@@ -179,7 +172,6 @@
     <string name="setup_step_failed_hint">"Je kunt dit ook vanaf een computer met ADB doen, of zonder verdergaan."</string>
     <string name="setup_show_computer_steps">"Stappen voor computer tonen"</string>
     <string name="setup_step_done">"Deze stap is al gedaan."</string>
-    <string name="preflight_start_over">"Opnieuw beginnen"</string>
     <string name="setup_computer_title">"Instellen vanaf een computer"</string>
     <string name="setup_computer_intro">"Verbind op een computer op dezelfde wifi met ADB geïnstalleerd met deze tv en voer dan de opdracht hieronder uit."</string>
     <string name="setup_finish_title">"Alles wordt klaargemaakt"</string>
@@ -221,7 +213,6 @@
     <string name="appearance_app_tile_shape_circle">"Cirkel"</string>
     <string name="appearance_icon_pack_row_title">"Pictogrampakket"</string>
     <string name="launcher_accessibility_service_description">"Hiermee kan Nuvio de Home-knop herkennen en je standaardlauncher zijn."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Handmatige zoom"</string>
     <string name="quick_settings_all_settings">"Alle instellingen"</string>
     <string name="quick_settings_screensaver">"Screensaver"</string>
@@ -251,7 +242,6 @@
     <string name="launcher_settings_weather_city_not_found">"Kan die stad niet vinden"</string>
     <string name="update_banner_updated_to">"Bijgewerkt naar %1$s"</string>
     <string name="update_banner_see_notes">"Open de release-opmerkingen om te zien wat er nieuw is."</string>
-    <string name="licenses_attributions_nuvio_one_body">"De muziek komt van Nuvio One van zoga2o3 (GPL-3.0). Niet verbonden met of goedgekeurd door Nuvio One."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Deze app is een fork van Nuvio + IPTV van homelessbrian (GPL-3.0): de live-tv-gids, het sportgedeelte en de diensten voor synchronisatie en sportgegevens komen daarvandaan. Niet verbonden met of goedgekeurd door Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"Achtergrond van de Apps-rij"</string>
@@ -415,9 +405,6 @@
     <string name="layout_hero_landing_sub">"Home opent met een schermvullende carrousel, met je rijen net zichtbaar eronder. Omhoog vanuit je rijen gaat ernaar terug."</string>
     <string name="launcher_settings_notifications_in_gear">"Meldingen in het tandwielpaneel"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Verbergt de knop Meldingen op Home en toont je meldingen in het tandwielpaneel."</string>
-    <string name="launcher_settings_section_home_sounds">"Home-knop en geluiden"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Wat Home op de afstandsbediening opent en de klik als de markering beweegt."</string>
-    <string name="launcher_settings_section_profiles_desc">"Wanneer Nuvio teruggaat naar de profielkeuze."</string>
     <string name="launcher_settings_section_apps_desc">"De Apps-rij op Home en de Apps-pagina: tegelstijl, grootte, achtergrond en pictogrampakket."</string>
     <string name="launcher_settings_section_clock_weather_desc">"De klok, het weer en de badges bovenaan Home en in de sfeermodus."</string>
     <string name="launcher_settings_section_now_playing_desc">"Wat Home toont terwijl er iets speelt."</string>

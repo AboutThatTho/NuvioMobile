@@ -129,8 +129,6 @@
     <string name="onetube_repeat_next">"Leisti kitą vaizdo įrašą"</string>
     <string name="onetube_repeat_one">"Kartoti šį vaizdo įrašą"</string>
     <string name="onetube_repeat_stop">"Sustoti po šio vaizdo įrašo"</string>
-    <string name="onetube_mini_window_title">"Rodyti vaizdo įrašą mažame lange"</string>
-    <string name="onetube_mini_window_sub">"Kai įjungta „Tęsti atkūrimą fone“, paliktas vaizdo įrašas lieka kampe, kol naršote Nuvio. OK ant kortelės „Dabar leidžiama“ vėl atidaro jį visame ekrane."</string>
     <string name="onetube_label_previous">"Ankstesnis vaizdo įrašas"</string>
     <string name="onetube_label_next">"Kitas vaizdo įrašas"</string>
     <string name="onetube_label_unlike">"Pašalinti „patinka“"</string>

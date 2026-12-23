@@ -130,8 +130,6 @@
     <string name="onetube_repeat_next">"播放下一个视频"</string>
     <string name="onetube_repeat_one">"重复此视频"</string>
     <string name="onetube_repeat_stop">"此视频后停止"</string>
-    <string name="onetube_mini_window_title">"在小窗口中显示视频"</string>
-    <string name="onetube_mini_window_sub">"开启“在后台继续播放”后，你离开的视频会在你浏览 Nuvio 时停留在角落。在“正在播放”卡片上按 OK 可重新全屏打开。"</string>
     <string name="onetube_label_previous">"上一个视频"</string>
     <string name="onetube_label_next">"下一个视频"</string>
     <string name="onetube_label_unlike">"取消点赞"</string>

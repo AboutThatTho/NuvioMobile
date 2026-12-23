@@ -1,5 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_library_followed_artists">"Artistët e ndjekur"</string>
-    <string name="music_library_followed_artists_empty">"Artistët që ndjek në YouTube Music do të shfaqen këtu."</string>
 </resources>

@@ -33,8 +33,6 @@
     <string name="music_mx_folder_off">"Tắt · chọn thư mục để mở bản tải từ ngoài ứng dụng"</string>
     <string name="music_mx_folder_stop">"Ngừng lưu bản sao vào thư mục"</string>
     <string name="music_mx_folder_stop_detail">"Bản tải vẫn ở trong ứng dụng. Các tệp đã sao chép được giữ lại."</string>
-    <string name="launcher_mx_onetube_bg_title">"Tiếp tục phát trong nền"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Âm thanh nuTube vẫn phát trong nền khi bạn dùng Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Lên và Xuống để chọn thẻ. Nhấn OK để nhấc thẻ, di chuyển, rồi OK để đặt xuống. Nhấn Quay lại khi xong."</string>
     <string name="launcher_mx_menu_rename_a11y">"Đổi tên trong menu bên"</string>
     <string name="launcher_mx_menu_name_title">"Tên trong menu bên"</string>

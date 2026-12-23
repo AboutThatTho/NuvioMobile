@@ -29,8 +29,6 @@
     <string name="music_mx_folder_off">"Izklopljeno · izberite mapo za dostop do prenosov zunaj aplikacije"</string>
     <string name="music_mx_folder_stop">"Prenehaj shranjevati kopije v mapo"</string>
     <string name="music_mx_folder_stop_detail">"Prenosi ostanejo v aplikaciji. Že kopirane datoteke se ohranijo."</string>
-    <string name="launcher_mx_onetube_bg_title">"Predvajaj naprej v ozadju"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Zvok nuTube se predvaja v ozadju, medtem ko brskate po Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Gor in dol izbereta zavihek. Pritisnite OK, da ga primete, premaknite ga in z OK spustite. Ko končate, pritisnite Nazaj."</string>
     <string name="launcher_mx_menu_rename_a11y">"Preimenuj v stranskem meniju"</string>
     <string name="launcher_mx_menu_name_title">"Ime v stranskem meniju"</string>

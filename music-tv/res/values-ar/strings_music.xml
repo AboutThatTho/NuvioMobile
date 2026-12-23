@@ -495,7 +495,6 @@
     <string name="music_gemini_playlists">"قوائم التشغيل"</string>
     <string name="music_settings_row_position">"%1$d من %2$d"</string>
     <string name="music_settings_row_hidden">"مخفية"</string>
-    <string name="music_stop_and_clear">"اضغط مطوّلًا لإيقاف التشغيل ومسح قائمة الانتظار"</string>
     <string name="music_gemini_title">"اقتراحات Gemini"</string>
     <string name="music_gemini_subtitle">"استخدم مفتاح Gemini الخاص بك لاقتراح ألبومات ومقاطع. لا يختار Gemini مصدر التشغيل أبدًا."</string>
     <string name="music_gemini_key">"مفتاح Gemini API"</string>
@@ -503,7 +502,6 @@
     <string name="music_gemini_save">"حفظ المفتاح"</string>
     <string name="music_gemini_replace">"استبدال المفتاح"</string>
     <string name="music_gemini_remove">"إزالة المفتاح"</string>
-    <string name="music_gemini_configured">"حُفظ المفتاح لهذا الملف الشخصي وتمت مزامنته مع أجهزة التلفزيون الأخرى لديك."</string>
     <string name="music_gemini_generate">"إنشاء اقتراحات"</string>
     <string name="music_gemini_generating">"جارٍ سؤال Gemini…"</string>
     <string name="music_gemini_clear">"مسح الاقتراحات"</string>
@@ -516,9 +514,6 @@
     <string name="music_gemini_picks_title">"من اختيار Gemini"</string>
     <string name="music_gemini_picks_subtitle">"اقتراحات مبنية على ما يسمعه هذا الملف الشخصي"</string>
     <string name="music_gemini_albums_title">"ألبومات اختارها Gemini"</string>
-    <string name="music_video_minimize">"تصغير"</string>
-    <string name="music_video_expand">"توسيع"</string>
-    <string name="music_video_close">"إغلاق الفيديو"</string>
     <string name="music_home_because">"لأنك استمعت إلى"</string>
     <string name="music_settings_home_rows_detail">"اليسار/اليمين ينقل الصف، وOK يظهره أو يخفيه"</string>
     <string name="music_settings_pin_library">"تثبيت مكتبتك"</string>

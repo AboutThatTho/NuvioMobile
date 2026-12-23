@@ -72,7 +72,6 @@
     <string name="music_phone_connected_to">"%1$s உடன் இணைக்கப்பட்டது"</string>
     <string name="music_party_waiting_upper">"காத்திருக்கிறது"</string>
     <string name="music_account_fallback">"கணக்கு"</string>
-    <string name="music_stop_and_clear">"இயக்கத்தை நிறுத்தி வரிசையை அழிக்க அழுத்திப் பிடிக்கவும்"</string>
     <string name="music_gemini_title">"Gemini பரிந்துரைகள்"</string>
     <string name="music_gemini_subtitle">"ஆல்பம், பாடல் பரிந்துரைகளுக்கு உங்கள் சொந்த Gemini விசையைப் பயன்படுத்தவும். Gemini ஒருபோதும் இயக்க மூலத்தைத் தேர்ந்தெடுக்காது."</string>
     <string name="music_gemini_key">"Gemini API விசை"</string>
@@ -80,7 +79,6 @@
     <string name="music_gemini_save">"விசையைச் சேமி"</string>
     <string name="music_gemini_replace">"விசையை மாற்று"</string>
     <string name="music_gemini_remove">"விசையை அகற்று"</string>
-    <string name="music_gemini_configured">"விசை இந்தச் சுயவிவரத்திற்குச் சேமிக்கப்பட்டு, உங்கள் மற்ற டிவிகளுடன் ஒத்திசைக்கப்பட்டது."</string>
     <string name="music_gemini_generate">"பரிந்துரைகளை உருவாக்கு"</string>
     <string name="music_gemini_generating">"Gemini-இடம் கேட்கிறது…"</string>
     <string name="music_gemini_clear">"பரிந்துரைகளை அழி"</string>
@@ -93,9 +91,6 @@
     <string name="music_gemini_picks_title">"Gemini தேர்ந்தது"</string>
     <string name="music_gemini_picks_subtitle">"இந்தச் சுயவிவரம் கேட்பவற்றைப் பொறுத்த பரிந்துரைகள்"</string>
     <string name="music_gemini_albums_title">"Gemini ஆல்பம் தேர்வுகள்"</string>
-    <string name="music_video_minimize">"சிறிதாக்கு"</string>
-    <string name="music_video_expand">"விரிவாக்கு"</string>
-    <string name="music_video_close">"வீடியோவை மூடு"</string>
     <string name="music_home_because">"நீங்கள் கேட்டதால்"</string>
     <string name="music_settings_home_rows_detail">"இடது/வலது வரிசையை நகர்த்தும்; OK அதைக் காட்டும் அல்லது மறைக்கும்"</string>
     <string name="music_settings_pin_library">"உங்கள் நூலகத்தைப் பின் செய்"</string>

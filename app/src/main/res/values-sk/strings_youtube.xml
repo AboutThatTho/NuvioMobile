@@ -128,8 +128,6 @@
     <string name="onetube_repeat_next">"Prehrať ďalšie video"</string>
     <string name="onetube_repeat_one">"Opakovať toto video"</string>
     <string name="onetube_repeat_stop">"Zastaviť po tomto videu"</string>
-    <string name="onetube_mini_window_title">"Zobraziť video v malom okne"</string>
-    <string name="onetube_mini_window_sub">"Keď je zapnuté Pokračovať v prehrávaní na pozadí, opustené video ostane v rohu, kým sa pohybujete v Nuviu. OK na karte Práve hrá ho znova otvorí na celú obrazovku."</string>
     <string name="onetube_label_previous">"Predchádzajúce video"</string>
     <string name="onetube_label_next">"Ďalšie video"</string>
     <string name="onetube_label_unlike">"Zrušiť páči sa mi"</string>

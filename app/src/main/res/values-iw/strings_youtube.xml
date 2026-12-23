@@ -131,8 +131,6 @@
     <string name="onetube_repeat_next">"ניגון הסרטון הבא"</string>
     <string name="onetube_repeat_one">"חזרה על הסרטון הזה"</string>
     <string name="onetube_repeat_stop">"עצירה אחרי הסרטון הזה"</string>
-    <string name="onetube_mini_window_title">"הצגת הסרטון בחלון קטן"</string>
-    <string name="onetube_mini_window_sub">"כש\"המשך ניגון ברקע\" פועל, סרטון שיצאתם ממנו נשאר בפינה בזמן שעוברים ב-Nuvio. OK על הכרטיס \"מתנגן כעת\" פותח אותו שוב במסך מלא."</string>
     <string name="onetube_label_previous">"הסרטון הקודם"</string>
     <string name="onetube_label_next">"הסרטון הבא"</string>
     <string name="onetube_label_unlike">"ביטול אהבתי"</string>

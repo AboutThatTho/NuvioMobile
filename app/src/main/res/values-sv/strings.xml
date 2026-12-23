@@ -4054,7 +4054,6 @@
     <string name="appearance_app_icon_launcher_colour_off">"Av: ordet LAUNCHER i startanimationen är vitt"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Installera, ta bort och ordna dina tillägg"</string>
     <string name="settings_content_discovery_section_sources">"Källor"</string>
-    <string name="settings_content_discovery_section_home">"Hem"</string>
     <string name="audio_autoplay_trailers_sub_direct_only">"Spela upp trailrar automatiskt på informationsskärmar och efter uppspelning. Kräver ett metadatatillägg som returnerar direkta trailerströmmar. YouTube-trailrar stöds inte i den här versionen."</string>
     <string name="layout_hide_calendar">"Dölj kalendern"</string>
     <string name="layout_hide_calendar_sub">"Ta bort Kalender från sidofältet."</string>

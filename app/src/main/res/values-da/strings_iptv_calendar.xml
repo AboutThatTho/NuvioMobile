@@ -170,7 +170,6 @@
     <string name="iptv_calendar_ui_all_day">Hele dagen</string>
     <string name="iptv_calendar_ui_week">Uge</string>
     <string name="iptv_calendar_channel_gone">en kanal, der ikke længere er i din playlist</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"Optagelse annulleret"</string>
     <string name="iptv_calendar_next_episode_finale">Næste afsnit (finale)</string>
     <string name="iptv_calendar_next_episode">Næste afsnit</string>
     <string name="iptv_calendar_ok_forget">OK: glem</string>
@@ -182,40 +181,12 @@
     <string name="iptv_calendar_status_ended">Afsluttet</string>
     <string name="iptv_calendar_status_waiting">Venter på nyt om en ny sæson</string>
     <string name="iptv_calendar_status_running">Ingen nye afsnit annonceret endnu</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"Påmindelse annulleret"</string>
-    <string name="iptv_calendar_notice_cancelled">"Aflyst"</string>
     <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"Ingen af dine kanaler viser det ifølge din guide. Søg efter kanalen nedenfor: den bruges til serien fra nu af."</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Til en kanal, der ikke blev fundet: den bruges til serien fra nu af"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"Skriv en del af kanalens navn"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"Brug guidens kanaler igen"</string>
     <string name="iptv_calendar_badge_reminder">"PÅMINDELSE"</string>
-    <string name="iptv_calendar_notice_bell_on">"Klokken er til: nye afsnit af %1$s vises på Hjem og i din Kalender"</string>
-    <string name="iptv_calendar_notice_bell_off">"Klokken er slået fra for %1$s"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"Klokken er til: du får et kort på Hjem, når %1$s kan ses derhjemme"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$s er i din Kalender"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$s er i din Kalender (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$s er fjernet fra din Kalender"</string>
-    <string name="iptv_calendar_notice_cant_follow">"Kunne ikke finde \"%1$s\" at følge"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$s bruger %2$s fra nu af"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$s bruger igen kanalerne fundet i din guide"</string>
-    <string name="iptv_calendar_notice_channel_gone">"Den kanal er ikke længere i din playliste"</string>
-    <string name="iptv_calendar_theaters_on">"I biografen %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"Var i biografen %1$s"</string>
-    <string name="iptv_calendar_home_from">"Kan ses derhjemme %1$s"</string>
-    <string name="iptv_calendar_home_since">"Kan ses derhjemme siden %1$s"</string>
-    <string name="iptv_calendar_disc_from">"På disk %1$s"</string>
-    <string name="iptv_calendar_disc_since">"På disk siden %1$s"</string>
-    <string name="iptv_calendar_home_no_date">"Ingen dato endnu for at se den derhjemme"</string>
-    <string name="iptv_calendar_chip_recording_on">"Optager på %1$s"</string>
-    <string name="iptv_calendar_chip_recording_series">"Optager nye afsnit"</string>
-    <string name="iptv_calendar_chip_record_on">"Optag på %1$s"</string>
-    <string name="iptv_calendar_chip_waiting">"Optages, når det er i din guide"</string>
-    <string name="iptv_calendar_chip_options">"Live TV-muligheder"</string>
-    <string name="iptv_calendar_next_season_premieres">"Sæson %1$s har premiere"</string>
-    <string name="iptv_calendar_home_now_out">"Kan nu ses derhjemme"</string>
-    <string name="iptv_calendar_home_on_now">"På %1$s nu"</string>
-    <string name="iptv_calendar_home_on_at">"På %1$s %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (netværk)"</string>
     <string name="iptv_calendar_tag_series_premiere">"Seriepremiere"</string>
     <string name="iptv_calendar_tag_season_premiere">"Sæsonpremiere"</string>
@@ -224,20 +195,6 @@
     <string name="iptv_calendar_tag_on_tv">"På tv"</string>
     <string name="iptv_calendar_why_library">"BIBLIOTEK"</string>
     <string name="iptv_calendar_why_lists">"DINE LISTER"</string>
-    <string name="iptv_calendar_home_on">"Hjemme %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"Kan ikke ses derhjemme endnu"</string>
-    <string name="iptv_calendar_airing_failed">"Kunne ikke hente dagens programmer. Tjek din forbindelse."</string>
-    <string name="iptv_calendar_saved_for_show">"Bruger %1$s til %2$s (valgt af dig)"</string>
-    <string name="iptv_calendar_saved_for_network">"Brug altid %1$s til %2$s"</string>
-    <string name="iptv_calendar_notice_no_channel">"Kunne ikke afgøre, hvilken kanal det er på"</string>
-    <string name="iptv_calendar_notice_already_aired">"Denne film er allerede vist"</string>
-    <string name="iptv_calendar_status_development">"Under udvikling"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"Dette afsnit er ikke i din guide"</string>
-    <string name="iptv_calendar_notice_reminder_set">"Du får en påmindelse, når %1$s starter på %2$s"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: optages, så snart det er i din guide"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: du får en påmindelse, så snart det er i din guide"</string>
-    <string name="iptv_calendar_notice_series_off">"Nye afsnit af %1$s optages ikke længere"</string>
-    <string name="iptv_calendar_notice_series_on">"Optager alle nye afsnit af %1$s, efterhånden som de kommer i din guide"</string>
     <string name="iptv_calendar_home_out_now">"Ude nu"</string>
     <string name="iptv_calendar_vs">"mod"</string>
     <string name="iptv_calendar_live">"● LIVE"</string>
@@ -255,13 +212,5 @@
     <plurals name="iptv_calendar_ui_on_your_calendar">
         <item quantity="one">"%d i din kalender"</item>
         <item quantity="other">"%d i din kalender"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%d afsnit (hele sæsonen)"</item>
-        <item quantity="other">"%d afsnit (hele sæsonen)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%d afsnit"</item>
-        <item quantity="other">"%d afsnit"</item>
     </plurals>
 </resources>

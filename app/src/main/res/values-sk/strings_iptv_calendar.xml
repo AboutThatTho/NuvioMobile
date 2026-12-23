@@ -177,7 +177,6 @@
     <string name="iptv_calendar_ui_week">Týždeň</string>
     <string name="iptv_calendar_ui_month">Mesiac</string>
     <string name="iptv_calendar_channel_gone">kanál, ktorý už nie je vo vašom zozname skladieb</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"Nahrávanie zrušené"</string>
     <string name="iptv_calendar_next_episode_finale">Nasledujúca epizóda (finále)</string>
     <string name="iptv_calendar_next_episode">Nasledujúca epizóda</string>
     <string name="iptv_calendar_ok_forget">OK: zabudnúť</string>
@@ -189,40 +188,12 @@
     <string name="iptv_calendar_status_ended">Ukončené</string>
     <string name="iptv_calendar_status_waiting">Čakám na správy o ďalšej sezóne</string>
     <string name="iptv_calendar_status_running">Zatiaľ neboli oznámené žiadne nové epizódy</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"Pripomienka zrušená"</string>
-    <string name="iptv_calendar_notice_cancelled">"Zrušené"</string>
     <string name="iptv_calendar_kicker_live_tv">"ŽIVÁ TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"V sprievodcovi sa nenašiel žiadny váš kanál, ktorý to vysiela. Vyhľadajte kanál nižšie: odteraz sa bude pre tento seriál používať."</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Pre kanál, ktorý sa nenašiel: odteraz sa bude pre tento seriál používať"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"Napíšte časť názvu kanála"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"Znova použiť kanály zo sprievodcu"</string>
     <string name="iptv_calendar_badge_reminder">"PRIPOMIENKA"</string>
-    <string name="iptv_calendar_notice_bell_on">"Zvonček zapnutý: nové epizódy %1$s sa zobrazia na Domov a vo vašom Kalendári"</string>
-    <string name="iptv_calendar_notice_bell_off">"Zvonček vypnutý pre %1$s"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"Zvonček zapnutý: na Domov sa zobrazí karta, keď bude %1$s dostupné na sledovanie doma"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$s je vo vašom Kalendári"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$s je vo vašom Kalendári (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$s odstránené z Kalendára"</string>
-    <string name="iptv_calendar_notice_cant_follow">"Nepodarilo sa nájsť „%1$s“ na sledovanie"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$s odteraz používa %2$s"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$s znova používa kanály nájdené v sprievodcovi"</string>
-    <string name="iptv_calendar_notice_channel_gone">"Tento kanál už nie je vo vašom playliste"</string>
-    <string name="iptv_calendar_theaters_on">"V kinách %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"V kinách bolo %1$s"</string>
-    <string name="iptv_calendar_home_from">"Doma dostupné %1$s"</string>
-    <string name="iptv_calendar_home_since">"Doma dostupné od %1$s"</string>
-    <string name="iptv_calendar_disc_from">"Na disku %1$s"</string>
-    <string name="iptv_calendar_disc_since">"Na disku od %1$s"</string>
-    <string name="iptv_calendar_home_no_date">"Dátum pre sledovanie doma zatiaľ nie je"</string>
-    <string name="iptv_calendar_chip_recording_on">"Nahráva sa na %1$s"</string>
-    <string name="iptv_calendar_chip_recording_series">"Nahrávajú sa nové epizódy"</string>
-    <string name="iptv_calendar_chip_record_on">"Nahrávať na %1$s"</string>
-    <string name="iptv_calendar_chip_waiting">"Nahrá sa, keď bude v sprievodcovi"</string>
-    <string name="iptv_calendar_chip_options">"Možnosti Live TV"</string>
-    <string name="iptv_calendar_next_season_premieres">"Premiéra %1$s. série"</string>
-    <string name="iptv_calendar_home_now_out">"Už dostupné na sledovanie doma"</string>
-    <string name="iptv_calendar_home_on_now">"Teraz na %1$s"</string>
-    <string name="iptv_calendar_home_on_at">"Na %1$s %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (stanica)"</string>
     <string name="iptv_calendar_tag_series_premiere">"Premiéra seriálu"</string>
     <string name="iptv_calendar_tag_season_premiere">"Premiéra série"</string>
@@ -231,20 +202,6 @@
     <string name="iptv_calendar_tag_on_tv">"V TV"</string>
     <string name="iptv_calendar_why_library">"KNIŽNICA"</string>
     <string name="iptv_calendar_why_lists">"VAŠE ZOZNAMY"</string>
-    <string name="iptv_calendar_home_on">"Doma %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"Zatiaľ nedostupné na sledovanie doma"</string>
-    <string name="iptv_calendar_airing_failed">"Nepodarilo sa načítať dnešné relácie. Skontrolujte pripojenie."</string>
-    <string name="iptv_calendar_saved_for_show">"Pre %2$s sa používa %1$s (nastavili ste vy)"</string>
-    <string name="iptv_calendar_saved_for_network">"Pre %2$s sa vždy používa %1$s"</string>
-    <string name="iptv_calendar_notice_no_channel">"Nepodarilo sa zistiť, na ktorom kanáli to je"</string>
-    <string name="iptv_calendar_notice_already_aired">"Tento film sa už vysielal"</string>
-    <string name="iptv_calendar_status_development">"Vo vývoji"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"Táto epizóda nie je vo vašom sprievodcovi"</string>
-    <string name="iptv_calendar_notice_reminder_set">"Upozorníme vás, keď %1$s začne na %2$s"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: nahrá sa hneď, ako bude v sprievodcovi"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: upozorníme vás hneď, ako bude v sprievodcovi"</string>
-    <string name="iptv_calendar_notice_series_off">"Nové epizódy %1$s sa už nenahrávajú"</string>
-    <string name="iptv_calendar_notice_series_on">"Každá nová epizóda %1$s sa nahrá, keď sa objaví v sprievodcovi"</string>
     <string name="iptv_calendar_home_out_now">"Už vyšlo"</string>
     <string name="iptv_calendar_vs">"vs"</string>
     <string name="iptv_calendar_badge_rec">"REC"</string>
@@ -257,17 +214,5 @@
         <item quantity="few">"%d v kalendári"</item>
         <item quantity="many">"%d v kalendári"</item>
         <item quantity="other">"%d v kalendári"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%d epizóda (celá séria)"</item>
-        <item quantity="few">"%d epizódy (celá séria)"</item>
-        <item quantity="many">"%d epizódy (celá séria)"</item>
-        <item quantity="other">"%d epizód (celá séria)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%d epizóda"</item>
-        <item quantity="few">"%d epizódy"</item>
-        <item quantity="many">"%d epizódy"</item>
-        <item quantity="other">"%d epizód"</item>
     </plurals>
 </resources>

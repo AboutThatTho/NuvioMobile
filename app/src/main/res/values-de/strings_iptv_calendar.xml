@@ -176,7 +176,6 @@
     <string name="iptv_calendar_ui_week">Woche</string>
     <string name="iptv_calendar_ui_month">Monat</string>
     <string name="iptv_calendar_channel_gone">Ein Sender, der nicht mehr in deiner Playlist ist</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"Aufnahme abgebrochen"</string>
     <string name="iptv_calendar_next_episode_finale">Nächste Folge (Finale)</string>
     <string name="iptv_calendar_next_episode">Nächste Folge</string>
     <string name="iptv_calendar_ok_forget">OK: vergessen</string>
@@ -187,40 +186,12 @@
     <string name="iptv_calendar_status_ended">Abgeschlossen</string>
     <string name="iptv_calendar_status_waiting">Wartet auf Neuigkeiten zu einer weiteren Staffel</string>
     <string name="iptv_calendar_status_running">Noch keine neuen Folgen angekündigt</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"Erinnerung abgebrochen"</string>
-    <string name="iptv_calendar_notice_cancelled">"Abgesetzt"</string>
     <string name="iptv_calendar_kicker_live_tv">"LIVE-TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"Laut deinem Programmführer zeigt es keiner deiner Sender. Suche den Sender unten: Er wird ab jetzt für diese Serie verwendet."</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Für einen nicht gefundenen Sender: Er wird ab jetzt für diese Serie verwendet"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"Gib einen Teil des Sendernamens ein"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"Wieder die Sender aus dem Programmführer verwenden"</string>
     <string name="iptv_calendar_badge_reminder">"ERINNERUNG"</string>
-    <string name="iptv_calendar_notice_bell_on">"Glocke an: Neue Folgen von %1$s erscheinen auf der Startseite und in deinem Kalender"</string>
-    <string name="iptv_calendar_notice_bell_off">"Glocke für %1$s ausgeschaltet"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"Glocke an: Du bekommst eine Karte auf der Startseite, wenn %1$s für zu Hause verfügbar ist"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$s ist in deinem Kalender"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$s ist in deinem Kalender (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$s aus deinem Kalender entfernt"</string>
-    <string name="iptv_calendar_notice_cant_follow">"\"%1$s\" wurde nicht gefunden und kann nicht verfolgt werden"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$s verwendet ab jetzt %2$s"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$s verwendet wieder die Sender aus deinem Programmführer"</string>
-    <string name="iptv_calendar_notice_channel_gone">"Dieser Sender ist nicht mehr in deiner Playlist"</string>
-    <string name="iptv_calendar_theaters_on">"Im Kino %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"Lief im Kino %1$s"</string>
-    <string name="iptv_calendar_home_from">"Zu Hause zu sehen %1$s"</string>
-    <string name="iptv_calendar_home_since">"Zu Hause zu sehen seit %1$s"</string>
-    <string name="iptv_calendar_disc_from">"Auf Disc %1$s"</string>
-    <string name="iptv_calendar_disc_since">"Auf Disc seit %1$s"</string>
-    <string name="iptv_calendar_home_no_date">"Noch kein Termin für zu Hause"</string>
-    <string name="iptv_calendar_chip_recording_on">"Wird auf %1$s aufgenommen"</string>
-    <string name="iptv_calendar_chip_recording_series">"Neue Folgen werden aufgenommen"</string>
-    <string name="iptv_calendar_chip_record_on">"Auf %1$s aufnehmen"</string>
-    <string name="iptv_calendar_chip_waiting">"Wird aufgenommen, sobald es im Programmführer steht"</string>
-    <string name="iptv_calendar_chip_options">"Live-TV-Optionen"</string>
-    <string name="iptv_calendar_next_season_premieres">"Start von Staffel %1$s"</string>
-    <string name="iptv_calendar_home_now_out">"Jetzt zu Hause zu sehen"</string>
-    <string name="iptv_calendar_home_on_now">"Jetzt auf %1$s"</string>
-    <string name="iptv_calendar_home_on_at">"Auf %1$s %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (Sendernetz)"</string>
     <string name="iptv_calendar_tag_series_premiere">"Serienstart"</string>
     <string name="iptv_calendar_tag_season_premiere">"Staffelstart"</string>
@@ -229,20 +200,6 @@
     <string name="iptv_calendar_tag_on_tv">"Im TV"</string>
     <string name="iptv_calendar_why_library">"BIBLIOTHEK"</string>
     <string name="iptv_calendar_why_lists">"DEINE LISTEN"</string>
-    <string name="iptv_calendar_home_on">"Zu Hause %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"Noch nicht zu Hause zu sehen"</string>
-    <string name="iptv_calendar_airing_failed">"Die heutigen Serien konnten nicht geladen werden. Prüfe deine Verbindung."</string>
-    <string name="iptv_calendar_saved_for_show">"Verwendet %1$s für %2$s (von dir festgelegt)"</string>
-    <string name="iptv_calendar_saved_for_network">"Immer %1$s für %2$s verwenden"</string>
-    <string name="iptv_calendar_notice_no_channel">"Es ließ sich nicht feststellen, auf welchem Sender das läuft"</string>
-    <string name="iptv_calendar_notice_already_aired">"Dieser Film lief bereits"</string>
-    <string name="iptv_calendar_status_development">"In Entwicklung"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"Diese Folge steht nicht in deinem Programmführer"</string>
-    <string name="iptv_calendar_notice_reminder_set">"Du wirst erinnert, wenn %1$s auf %2$s beginnt"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: wird aufgenommen, sobald es in deinem Programmführer steht"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: Erinnerung folgt, sobald es in deinem Programmführer steht"</string>
-    <string name="iptv_calendar_notice_series_off">"Neue Folgen von %1$s werden nicht mehr aufgenommen"</string>
-    <string name="iptv_calendar_notice_series_on">"Jede neue Folge von %1$s wird aufgenommen, sobald sie in deinem Programmführer auftaucht"</string>
     <string name="iptv_calendar_home_out_now">"Jetzt verfügbar"</string>
     <string name="iptv_calendar_vs">"vs"</string>
     <string name="iptv_calendar_live">"● LIVE"</string>
@@ -256,12 +213,4 @@
         <item quantity="other">"%d in deinem Kalender"</item>
     </plurals>
     <string name="iptv_calendar_score_live">"Live"</string>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%d Folge (ganze Staffel)"</item>
-        <item quantity="other">"%d Folgen (ganze Staffel)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%d Folge"</item>
-        <item quantity="other">"%d Folgen"</item>
-    </plurals>
 </resources>

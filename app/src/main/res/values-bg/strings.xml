@@ -2997,7 +2997,6 @@
     <string name="about_update_optimize_install_subtitle">"По-бързо първо стартиране след актуализация, но приложението се затваря за около минута, докато се инсталира. Изключете, за да използвате инсталатора на Android"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Инсталиране, премахване и подреждане на добавките"</string>
     <string name="settings_content_discovery_section_sources">"Източници"</string>
-    <string name="settings_content_discovery_section_home">"Начало"</string>
     <string name="settings_tracking_completion_title">"Праг за гледано"</string>
     <string name="settings_tracking_completion_subtitle">"Процент от възпроизвеждането, нужен, за да се отбележи заглавие като гледано. Маркерите за финалните надписи имат предимство, когато са налични."</string>
     <string name="settings_tracking_completion_value">"%1$s%%"</string>

@@ -40,7 +40,6 @@
     <string name="button_mapper_stop">"Stopp"</string>
     <string name="button_mapper_refresh">"Bildwiederholrate"</string>
     <string name="hero_landing_page_indicator">"%1$d von %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profile"</string>
     <string name="settings_default_launcher">"Launcher"</string>
     <string name="app_action_change_icon">"Symbol ändern"</string>
     <string name="app_action_change_background">"Hintergrund ändern"</string>
@@ -138,20 +137,14 @@
     <string name="preflight_debug_wireless">"Debugging über WLAN"</string>
     <string name="preflight_debug_adb">"ADB-Debugging"</string>
     <string name="preflight_debug_network">"Netzwerk-Debugging"</string>
-    <string name="preflight_dev_title">"Entwickleroptionen einschalten"</string>
     <string name="preflight_dev_body">"Gehe zu %1$s → Info. Markiere %2$s und drücke 7-mal OK, bis der Fernseher meldet, dass du Entwickler bist. Komm dann hierher zurück."</string>
     <string name="preflight_open_about">"Info öffnen"</string>
-    <string name="preflight_debug_title">"%1$s einschalten"</string>
     <string name="preflight_debug_body">"Gehe zu %1$s → Entwickleroptionen und schalte %2$s ein. Komm dann hierher zurück."</string>
     <string name="preflight_debug_fire_note">"Während der Einrichtung fragt der Fernseher zweimal: eine Verbindungsanfrage, dann Debugging zulassen. Drücke bei beiden Runter, dann OK."</string>
     <string name="preflight_open_developer">"Entwickleroptionen öffnen"</string>
-    <string name="preflight_already_on">"Ist schon eingeschaltet"</string>
-    <string name="preflight_auto_hint">"Diese Seite geht von selbst weiter, sobald der Schalter an ist."</string>
     <string name="preflight_ready_title">"Startklar"</string>
-    <string name="preflight_not_ready_title">"Fast geschafft"</string>
     <string name="preflight_ready_body">"Scanne den Code mit dem Handy, den Rest erledigt es."</string>
     <string name="preflight_ready_body_fire">"Scanne den Code mit dem Handy. Wenn der Fernseher eine Verbindungsanfrage und dann Debugging zulassen zeigt, drücke jeweils Runter, dann OK."</string>
-    <string name="preflight_back_to_code">"Zurück zum Code"</string>
     <string name="setup_phone_first_heading">"Mit dem Handy einrichten"</string>
     <string name="setup_phone_first_body">"Scanne den Code. Dein Handy meldet dich zuerst bei Nuvio an und führt dich dann durch den Rest, während der Fernseher die Arbeit macht."</string>
     <string name="setup_phone_first_tv_instead">"Stattdessen an diesem Fernseher einrichten"</string>
@@ -171,7 +164,6 @@
     <string name="setup_step_failed_hint">"Du kannst das stattdessen an einem Computer mit ADB erledigen oder ohne es weitermachen."</string>
     <string name="setup_show_computer_steps">"Schritte am Computer anzeigen"</string>
     <string name="setup_step_done">"Dieser Schritt ist schon erledigt."</string>
-    <string name="preflight_start_over">"Von vorn beginnen"</string>
     <string name="setup_computer_title">"Am Computer einrichten"</string>
     <string name="setup_computer_intro">"Verbinde dich an einem Computer im selben WLAN mit installiertem ADB mit diesem Fernseher und führe dann den Befehl unten aus."</string>
     <string name="setup_finish_title">"Alles wird vorbereitet"</string>
@@ -213,7 +205,6 @@
     <string name="appearance_app_tile_shape_circle">"Kreis"</string>
     <string name="appearance_icon_pack_row_title">"Symbolpaket"</string>
     <string name="launcher_accessibility_service_description">"Damit kann Nuvio die Home-Taste erkennen und als dein Standard-Launcher dienen."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Manueller Zoom"</string>
     <string name="quick_settings_all_settings">"Alle Einstellungen"</string>
     <string name="quick_settings_screensaver">"Bildschirmschoner"</string>
@@ -243,7 +234,6 @@
     <string name="launcher_settings_weather_city_not_found">"Diese Stadt wurde nicht gefunden"</string>
     <string name="update_banner_updated_to">"Auf %1$s aktualisiert"</string>
     <string name="update_banner_see_notes">"Öffne die Versionshinweise, um zu sehen, was neu ist."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Die Musik stammt von Nuvio One von zoga2o3 (GPL-3.0). Nicht mit Nuvio One verbunden oder von Nuvio One unterstützt."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Diese App ist ein Fork von Nuvio + IPTV von homelessbrian (GPL-3.0): Der Live-TV-Programmführer, der Sportbereich und die Dienste für Synchronisierung und Sportdaten stammen von dort. Nicht mit Nuvio + IPTV verbunden oder von dort unterstützt."</string>
     <string name="apps_row_wallpaper_title">"Hintergrund der Apps-Reihe"</string>
@@ -407,9 +397,6 @@
     <string name="layout_hero_landing_sub">"Die Startseite öffnet mit einem bildschirmfüllenden Karussell, darunter schauen deine Reihen hervor. Hoch aus den Reihen führt dorthin zurück."</string>
     <string name="launcher_settings_notifications_in_gear">"Benachrichtigungen im Zahnradfeld"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Blendet die Schaltfläche Benachrichtigungen auf der Startseite aus und zeigt sie stattdessen im Zahnradfeld."</string>
-    <string name="launcher_settings_section_home_sounds">"Home-Taste und Töne"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Was Home auf der Fernbedienung öffnet, und das Klicken beim Bewegen der Markierung."</string>
-    <string name="launcher_settings_section_profiles_desc">"Wann Nuvio zur Profilauswahl zurückkehrt."</string>
     <string name="launcher_settings_section_apps_desc">"Die Apps-Reihe auf der Startseite und die Apps-Seite: Kachelstil, Größe, Hintergrund und Symbolpaket."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Uhr, Wetter und Symbole oben auf der Startseite und im Ambiente-Modus."</string>
     <string name="launcher_settings_section_now_playing_desc">"Was die Startseite zeigt, während etwas läuft."</string>

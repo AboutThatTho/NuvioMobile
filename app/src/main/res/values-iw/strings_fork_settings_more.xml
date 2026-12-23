@@ -33,8 +33,6 @@
     <string name="music_mx_folder_off">"כבוי · בחרו תיקייה כדי לגשת להורדות מחוץ לאפליקציה"</string>
     <string name="music_mx_folder_stop">"הפסקת שמירת עותקים בתיקייה"</string>
     <string name="music_mx_folder_stop_detail">"ההורדות נשארות באפליקציה. קבצים שכבר הועתקו נשמרים."</string>
-    <string name="launcher_mx_onetube_bg_title">"המשך ניגון ברקע"</string>
-    <string name="launcher_mx_onetube_bg_sub">"השמע של nuTube ממשיך ברקע בזמן שמנווטים ב-Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"למעלה ולמטה בוחרים כרטיסייה. OK מרים אותה, מזיזים, ו-OK מניח. בסיום לוחצים חזרה."</string>
     <string name="launcher_mx_menu_rename_a11y">"שינוי שם בתפריט הצד"</string>
     <string name="launcher_mx_menu_name_title">"שם בתפריט הצד"</string>

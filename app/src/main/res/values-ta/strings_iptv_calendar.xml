@@ -177,7 +177,6 @@
     <string name="iptv_calendar_ui_all_day">நாள் முழுவதும்</string>
     <string name="iptv_calendar_ui_week">வாரம்</string>
     <string name="iptv_calendar_channel_gone">இனி உங்கள் பிளேலிஸ்ட்டில் இல்லாத சேனல்</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"பதிவு ரத்து செய்யப்பட்டது"</string>
     <string name="iptv_calendar_next_episode_finale">அடுத்த அத்தியாயம் (இறுதி)</string>
     <string name="iptv_calendar_next_episode">அடுத்த அத்தியாயம்</string>
     <string name="iptv_calendar_ok_forget">OK: மறந்துவிடவும்</string>
@@ -189,40 +188,12 @@
     <string name="iptv_calendar_status_ended">முடிந்தது</string>
     <string name="iptv_calendar_status_waiting">மற்றொரு சீசனின் செய்திக்காகக் காத்திருக்கிறது</string>
     <string name="iptv_calendar_status_running">புதிய அத்தியாயங்கள் எதுவும் இன்னும் அறிவிக்கப்படவில்லை</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"நினைவூட்டல் ரத்து செய்யப்பட்டது"</string>
-    <string name="iptv_calendar_notice_cancelled">"ரத்து செய்யப்பட்டது"</string>
     <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"வழிகாட்டியில் இதைக் காட்டும் உங்கள் சேனல் எதுவும் கிடைக்கவில்லை. கீழே சேனலைத் தேடவும்: இனி இந்த நிகழ்ச்சிக்கு அதுவே பயன்படும்."</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"கிடைக்காத சேனலுக்கு: இனி இந்த நிகழ்ச்சிக்கு அதுவே பயன்படும்"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"சேனல் பெயரின் ஒரு பகுதியை உள்ளிடவும்"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"வழிகாட்டியின் சேனல்களை மீண்டும் பயன்படுத்து"</string>
     <string name="iptv_calendar_badge_reminder">"நினைவூட்டல்"</string>
-    <string name="iptv_calendar_notice_bell_on">"மணி இயக்கம்: %1$s-இன் புதிய எபிசோடுகள் முகப்பிலும் நாட்காட்டியிலும் காட்டப்படும்"</string>
-    <string name="iptv_calendar_notice_bell_off">"%1$s-க்கான மணி முடக்கப்பட்டது"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"மணி இயக்கம்: %1$s வீட்டில் பார்க்க வந்ததும் முகப்பில் அட்டை வரும்"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$s உங்கள் நாட்காட்டியில் உள்ளது"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$s உங்கள் நாட்காட்டியில் உள்ளது (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$s நாட்காட்டியிலிருந்து அகற்றப்பட்டது"</string>
-    <string name="iptv_calendar_notice_cant_follow">"பின்தொடர \"%1$s\" கிடைக்கவில்லை"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$s இனி %2$s-ஐப் பயன்படுத்தும்"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$s வழிகாட்டியில் கிடைத்த சேனல்களை மீண்டும் பயன்படுத்தும்"</string>
-    <string name="iptv_calendar_notice_channel_gone">"அந்த சேனல் இப்போது உங்கள் பிளேலிஸ்ட்டில் இல்லை"</string>
-    <string name="iptv_calendar_theaters_on">"திரையரங்குகளில் %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"திரையரங்குகளில் வந்தது %1$s"</string>
-    <string name="iptv_calendar_home_from">"வீட்டில் பார்க்க %1$s"</string>
-    <string name="iptv_calendar_home_since">"வீட்டில் பார்க்கலாம் %1$s முதல்"</string>
-    <string name="iptv_calendar_disc_from">"டிஸ்க்கில் %1$s"</string>
-    <string name="iptv_calendar_disc_since">"டிஸ்க்கில் %1$s முதல்"</string>
-    <string name="iptv_calendar_home_no_date">"வீட்டில் பார்க்கும் தேதி இன்னும் இல்லை"</string>
-    <string name="iptv_calendar_chip_recording_on">"%1$s-இல் பதிவாகிறது"</string>
-    <string name="iptv_calendar_chip_recording_series">"புதிய எபிசோடுகள் பதிவாகின்றன"</string>
-    <string name="iptv_calendar_chip_record_on">"%1$s-இல் பதிவு செய்யவும்"</string>
-    <string name="iptv_calendar_chip_waiting">"வழிகாட்டியில் வந்ததும் பதிவாகும்"</string>
-    <string name="iptv_calendar_chip_options">"Live TV விருப்பங்கள்"</string>
-    <string name="iptv_calendar_next_season_premieres">"சீசன் %1$s தொடக்கம்"</string>
-    <string name="iptv_calendar_home_now_out">"இப்போது வீட்டில் பார்க்கலாம்"</string>
-    <string name="iptv_calendar_home_on_now">"இப்போது %1$s-இல்"</string>
-    <string name="iptv_calendar_home_on_at">"%1$s-இல் %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (நெட்வொர்க்)"</string>
     <string name="iptv_calendar_tag_series_premiere">"தொடர் தொடக்கம்"</string>
     <string name="iptv_calendar_tag_season_premiere">"சீசன் தொடக்கம்"</string>
@@ -231,20 +202,6 @@
     <string name="iptv_calendar_tag_on_tv">"டிவியில்"</string>
     <string name="iptv_calendar_why_library">"நூலகம்"</string>
     <string name="iptv_calendar_why_lists">"உங்கள் பட்டியல்கள்"</string>
-    <string name="iptv_calendar_home_on">"வீட்டில் %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"வீட்டில் பார்க்க இன்னும் வரவில்லை"</string>
-    <string name="iptv_calendar_airing_failed">"இன்றைய நிகழ்ச்சிகளைப் பெற முடியவில்லை. இணைப்பைச் சரிபார்க்கவும்."</string>
-    <string name="iptv_calendar_saved_for_show">"%2$s-க்கு %1$s பயன்படுகிறது (நீங்கள் அமைத்தது)"</string>
-    <string name="iptv_calendar_saved_for_network">"%2$s-க்கு எப்போதும் %1$s"</string>
-    <string name="iptv_calendar_notice_no_channel">"இது எந்த சேனலில் என்று அறிய முடியவில்லை"</string>
-    <string name="iptv_calendar_notice_already_aired">"இந்தத் திரைப்படம் ஏற்கெனவே ஒளிபரப்பானது"</string>
-    <string name="iptv_calendar_status_development">"உருவாக்கத்தில்"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"இந்த எபிசோட் உங்கள் வழிகாட்டியில் இல்லை"</string>
-    <string name="iptv_calendar_notice_reminder_set">"%2$s-இல் %1$s தொடங்கும்போது நினைவூட்டப்படும்"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: வழிகாட்டியில் வந்ததும் பதிவாகும்"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: வழிகாட்டியில் வந்ததும் நினைவூட்டப்படும்"</string>
-    <string name="iptv_calendar_notice_series_off">"%1$s-இன் புதிய எபிசோடுகளின் பதிவு நிறுத்தப்பட்டது"</string>
-    <string name="iptv_calendar_notice_series_on">"%1$s-இன் ஒவ்வொரு புதிய எபிசோடும் வழிகாட்டியில் வந்ததும் பதிவாகும்"</string>
     <string name="iptv_calendar_home_out_now">"இப்போது கிடைக்கும்"</string>
     <string name="iptv_calendar_vs">"எதிர்"</string>
     <string name="iptv_calendar_nothing_airing">"ஒளிபரப்பு எதுவுமில்லை"</string>
@@ -255,13 +212,5 @@
     <plurals name="iptv_calendar_ui_on_your_calendar">
         <item quantity="one">"உங்கள் நாட்காட்டியில் %d"</item>
         <item quantity="other">"உங்கள் நாட்காட்டியில் %d"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%d எபிசோடு (முழு சீசன்)"</item>
-        <item quantity="other">"%d எபிசோடுகள் (முழு சீசன்)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%d எபிசோடு"</item>
-        <item quantity="other">"%d எபிசோடுகள்"</item>
     </plurals>
 </resources>

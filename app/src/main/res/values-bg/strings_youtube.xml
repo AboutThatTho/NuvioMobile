@@ -129,8 +129,6 @@
     <string name="onetube_repeat_next">"Пускане на следващото видео"</string>
     <string name="onetube_repeat_one">"Повтаряне на това видео"</string>
     <string name="onetube_repeat_stop">"Спиране след това видео"</string>
-    <string name="onetube_mini_window_title">"Показване на видеото в малък прозорец"</string>
-    <string name="onetube_mini_window_sub">"При включено „Продължаване във фонов режим“ видеото, от което излезете, остава в ъгъла, докато се движите из Nuvio. OK върху картата „Сега се възпроизвежда“ го отваря отново на цял екран."</string>
     <string name="onetube_label_previous">"Предишно видео"</string>
     <string name="onetube_label_next">"Следващо видео"</string>
     <string name="onetube_label_unlike">"Премахване на харесването"</string>

@@ -129,8 +129,6 @@
     <string name="onetube_repeat_next">"Spela nästa video"</string>
     <string name="onetube_repeat_one">"Upprepa videon"</string>
     <string name="onetube_repeat_stop">"Stoppa efter videon"</string>
-    <string name="onetube_mini_window_title">"Visa videon i ett litet fönster"</string>
-    <string name="onetube_mini_window_sub">"När Fortsätt spela i bakgrunden är på ligger videon du lämnar kvar i ett hörn medan du rör dig i Nuvio. OK på kortet Spelas nu öppnar den i helskärm igen."</string>
     <string name="onetube_label_previous">"Föregående video"</string>
     <string name="onetube_label_next">"Nästa video"</string>
     <string name="onetube_label_unlike">"Ta bort gillning"</string>

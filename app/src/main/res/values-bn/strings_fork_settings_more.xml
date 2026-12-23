@@ -33,8 +33,6 @@
     <string name="music_mx_folder_off">"বন্ধ · অ্যাপের বাইরে থেকে ডাউনলোড পেতে একটি ফোল্ডার বেছে নিন"</string>
     <string name="music_mx_folder_stop">"ফোল্ডারে কপি সেভ করা বন্ধ করুন"</string>
     <string name="music_mx_folder_stop_detail">"ডাউনলোড অ্যাপেই থাকে। আগে কপি করা ফাইল রেখে দেওয়া হয়।"</string>
-    <string name="launcher_mx_onetube_bg_title">"ব্যাকগ্রাউন্ডে চালিয়ে যান"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Nuvio-তে ঘোরার সময় nuTube-এর অডিও ব্যাকগ্রাউন্ডে চলতে থাকে।"</string>
     <string name="launcher_mx_tab_order_hint">"উপর ও নিচ দিয়ে ট্যাব বাছুন। তুলতে OK চাপুন, সরান, তারপর রাখতে OK। শেষ হলে পিছনে চাপুন।"</string>
     <string name="launcher_mx_menu_rename_a11y">"সাইড মেনুতে নাম বদলান"</string>
     <string name="launcher_mx_menu_name_title">"সাইড মেনুর নাম"</string>

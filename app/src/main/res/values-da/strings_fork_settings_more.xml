@@ -30,8 +30,6 @@
     <string name="music_mx_folder_off">"Fra · vælg en mappe for at få adgang til downloads uden for appen"</string>
     <string name="music_mx_folder_stop">"Stop med at gemme kopier i mappen"</string>
     <string name="music_mx_folder_stop_detail">"Downloads bliver i appen. Filer, der allerede er kopieret, beholdes."</string>
-    <string name="launcher_mx_onetube_bg_title">"Fortsæt afspilning i baggrunden"</string>
-    <string name="launcher_mx_onetube_bg_sub">"nuTube-lyden fortsætter i baggrunden, mens du bruger Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Op og Ned vælger en fane. Tryk OK for at tage den, flyt den, og tryk OK for at slippe den. Tilbage, når du er færdig."</string>
     <string name="launcher_mx_menu_rename_a11y">"Omdøb i sidemenuen"</string>
     <string name="launcher_mx_menu_name_title">"Navn i sidemenuen"</string>

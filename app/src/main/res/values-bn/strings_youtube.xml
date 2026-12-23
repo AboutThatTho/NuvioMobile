@@ -128,8 +128,6 @@
     <string name="onetube_repeat_next">"পরের ভিডিও চালান"</string>
     <string name="onetube_repeat_one">"এই ভিডিও আবার চালান"</string>
     <string name="onetube_repeat_stop">"এই ভিডিওর পর থামুন"</string>
-    <string name="onetube_mini_window_title">"ছোট উইন্ডোতে ভিডিও দেখান"</string>
-    <string name="onetube_mini_window_sub">"\"ব্যাকগ্রাউন্ডে চালিয়ে যান\" চালু থাকলে, যে ভিডিও ছেড়ে যান তা Nuvio-তে ঘোরার সময় কোণে থাকে। এখন চলছে কার্ডে OK চাপলে আবার পূর্ণ স্ক্রিনে খোলে।"</string>
     <string name="onetube_label_previous">"আগের ভিডিও"</string>
     <string name="onetube_label_next">"পরের ভিডিও"</string>
     <string name="onetube_label_unlike">"লাইক সরান"</string>

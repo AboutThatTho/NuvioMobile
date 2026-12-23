@@ -29,8 +29,6 @@
     <string name="music_mx_folder_off">"முடக்கம் · பதிவிறக்கங்களை ஆப்பிற்கு வெளியே அணுக கோப்புறையைத் தேர்வுசெய்யவும்"</string>
     <string name="music_mx_folder_stop">"கோப்புறையில் நகல் சேமிப்பதை நிறுத்து"</string>
     <string name="music_mx_folder_stop_detail">"பதிவிறக்கங்கள் ஆப்பிலேயே இருக்கும். ஏற்கெனவே நகலெடுத்த கோப்புகள் வைக்கப்படும்."</string>
-    <string name="launcher_mx_onetube_bg_title">"பின்னணியில் தொடர்ந்து இயக்கு"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Nuvio-இல் உலாவும்போது nuTube ஆடியோ பின்னணியில் தொடரும்."</string>
     <string name="launcher_mx_tab_order_hint">"மேல், கீழ் மூலம் தாவலைத் தேர்ந்தெடுக்கவும். எடுக்க OK அழுத்தி, நகர்த்தி, வைக்க மீண்டும் OK அழுத்தவும். முடிந்ததும் பின்செல்."</string>
     <string name="launcher_mx_menu_rename_a11y">"பக்க மெனுவில் பெயர் மாற்று"</string>
     <string name="launcher_mx_menu_name_title">"பக்க மெனுவில் பெயர்"</string>

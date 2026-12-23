@@ -43,7 +43,6 @@
     <string name="button_mapper_refresh">"更新"</string>
     <string name="button_mapper_global_status_active_value">"有効"</string>
     <string name="hero_landing_page_indicator">"%1$d / %2$d"</string>
-    <string name="launcher_settings_section_profiles">"プロフィール"</string>
     <string name="settings_default_launcher">"ランチャー"</string>
     <string name="app_action_change_icon">"アイコンを変更"</string>
     <string name="app_action_change_background">"背景を変更"</string>
@@ -141,20 +140,14 @@
     <string name="preflight_debug_wireless">"ワイヤレスデバッグ"</string>
     <string name="preflight_debug_adb">"ADBデバッグ"</string>
     <string name="preflight_debug_network">"ネットワークデバッグ"</string>
-    <string name="preflight_dev_title">"開発者向けオプションをオンにする"</string>
     <string name="preflight_dev_body">"%1$s → デバイス情報を開き、%2$sを選んで、開発者になったと表示されるまでOKを7回押します。その後ここに戻ってください。"</string>
     <string name="preflight_open_about">"デバイス情報を開く"</string>
-    <string name="preflight_debug_title">"%1$sをオンにする"</string>
     <string name="preflight_debug_body">"%1$s → 開発者向けオプションを開き、%2$sをオンにします。その後ここに戻ってください。"</string>
     <string name="preflight_debug_fire_note">"設定中、テレビは接続の要求とデバッグの許可の2回確認します。どちらも下、OKの順に押してください。"</string>
     <string name="preflight_open_developer">"開発者向けオプションを開く"</string>
-    <string name="preflight_already_on">"すでにオンです"</string>
-    <string name="preflight_auto_hint">"スイッチをオンにすると、このページは自動で進みます。"</string>
     <string name="preflight_ready_title">"準備完了"</string>
-    <string name="preflight_not_ready_title">"あと少し"</string>
     <string name="preflight_ready_body">"スマホでコードをスキャンすれば、残りはスマホが行います。"</string>
     <string name="preflight_ready_body_fire">"スマホでコードをスキャンしてください。テレビに接続の要求、続いてデバッグの許可が表示されたら、それぞれ下、OKの順に押します。"</string>
-    <string name="preflight_back_to_code">"コードに戻る"</string>
     <string name="setup_phone_first_heading">"スマホで設定"</string>
     <string name="setup_phone_first_body">"コードをスキャンしてください。まずスマホからNuvioにログインし、その後はテレビが作業する間、スマホが手順を案内します。"</string>
     <string name="setup_phone_first_tv_instead">"代わりにこのテレビで設定"</string>
@@ -174,7 +167,6 @@
     <string name="setup_step_failed_hint">"パソコンからADBで設定するか、このまま続けられます。"</string>
     <string name="setup_show_computer_steps">"パソコンでの手順を表示"</string>
     <string name="setup_step_done">"このステップは完了しています。"</string>
-    <string name="preflight_start_over">"最初からやり直す"</string>
     <string name="setup_computer_title">"パソコンから設定"</string>
     <string name="setup_computer_intro">"同じWi-FiにあるADB入りのパソコンからこのテレビに接続し、下のコマンドを実行してください。"</string>
     <string name="setup_finish_title">"準備をしています"</string>
@@ -216,7 +208,6 @@
     <string name="appearance_app_tile_shape_circle">"円"</string>
     <string name="appearance_icon_pack_row_title">"アイコンパック"</string>
     <string name="launcher_accessibility_service_description">"NuvioがHomeボタンを検出し、デフォルトのランチャーとして動作できるようにします。"</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"手動ズーム"</string>
     <string name="quick_settings_all_settings">"すべての設定"</string>
     <string name="quick_settings_screensaver">"スクリーンセーバー"</string>
@@ -246,7 +237,6 @@
     <string name="launcher_settings_weather_city_not_found">"その都市が見つかりませんでした"</string>
     <string name="update_banner_updated_to">"%1$sに更新しました"</string>
     <string name="update_banner_see_notes">"新機能は「リリースノート」で確認できます。"</string>
-    <string name="licenses_attributions_nuvio_one_body">"音楽はzoga2o3によるNuvio One(GPL-3.0)に由来します。Nuvio Oneとは提携しておらず、承認も受けていません。"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"このアプリはhomelessbrianによるNuvio + IPTV(GPL-3.0)のフォークです。Live TVの番組表、スポーツハブ、同期とスポーツデータのサービスはそこに由来します。Nuvio + IPTVとは提携しておらず、承認も受けていません。"</string>
     <string name="apps_row_wallpaper_title">"アプリ行の背景"</string>
@@ -410,9 +400,6 @@
     <string name="layout_hero_landing_sub">"ホームを全画面カルーセルで開き、下に行を少し見せます。行から上を押すとカルーセルに戻ります。"</string>
     <string name="launcher_settings_notifications_in_gear">"歯車パネルに通知を表示"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"ホームの通知ボタンを隠し、代わりに歯車パネルに通知を表示します。"</string>
-    <string name="launcher_settings_section_home_sounds">"Homeボタンと音"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"リモコンのHomeで開くものと、選択が移動するときのクリック音。"</string>
-    <string name="launcher_settings_section_profiles_desc">"Nuvioがプロフィール選択に戻るタイミング。"</string>
     <string name="launcher_settings_section_apps_desc">"ホームのアプリ行とアプリページ：タイルのスタイル、サイズ、背景、アイコンパック。"</string>
     <string name="launcher_settings_section_clock_weather_desc">"ホーム上部とアンビエントモードの時計、天気、バッジ。"</string>
     <string name="launcher_settings_section_now_playing_desc">"再生中にホームに表示するもの。"</string>

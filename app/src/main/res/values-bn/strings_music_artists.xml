@@ -1,5 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_library_followed_artists">"অনুসরণ করা শিল্পী"</string>
-    <string name="music_library_followed_artists_empty">"YouTube Music-এ আপনি যে শিল্পীদের অনুসরণ করেন তারা এখানে দেখাবে।"</string>
 </resources>

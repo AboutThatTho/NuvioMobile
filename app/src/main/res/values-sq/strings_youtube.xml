@@ -128,8 +128,6 @@
     <string name="onetube_repeat_next">"Luaj videon tjetër"</string>
     <string name="onetube_repeat_one">"Përsërite këtë video"</string>
     <string name="onetube_repeat_stop">"Ndalo pas kësaj videoje"</string>
-    <string name="onetube_mini_window_title">"Shfaq videon në një dritare të vogël"</string>
-    <string name="onetube_mini_window_sub">"Me Vazhdo luajtjen në sfond aktive, videoja që lë mbetet në një cep ndërsa lëviz nëpër Nuvio. OK te karta Po luhet tani e hap sërish në ekran të plotë."</string>
     <string name="onetube_label_previous">"Videoja e mëparshme"</string>
     <string name="onetube_label_next">"Videoja tjetër"</string>
     <string name="onetube_label_unlike">"Hiq pëlqimin"</string>

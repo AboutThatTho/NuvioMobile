@@ -76,7 +76,6 @@
     <string name="music_phone_connected_to">"Під’єднано до %1$s"</string>
     <string name="music_party_waiting_upper">"ОЧІКУВАННЯ"</string>
     <string name="music_account_fallback">"Акаунт"</string>
-    <string name="music_stop_and_clear">"Утримуйте, щоб зупинити відтворення й очистити чергу"</string>
     <string name="music_gemini_title">"Поради Gemini"</string>
     <string name="music_gemini_subtitle">"Використовуйте власний ключ Gemini для порад альбомів і треків. Gemini ніколи не вибирає джерело відтворення."</string>
     <string name="music_gemini_key">"Ключ API Gemini"</string>
@@ -84,7 +83,6 @@
     <string name="music_gemini_save">"Зберегти ключ"</string>
     <string name="music_gemini_replace">"Замінити ключ"</string>
     <string name="music_gemini_remove">"Вилучити ключ"</string>
-    <string name="music_gemini_configured">"Ключ збережено для цього профілю та синхронізовано з іншими телевізорами."</string>
     <string name="music_gemini_generate">"Створити поради"</string>
     <string name="music_gemini_generating">"Запит до Gemini…"</string>
     <string name="music_gemini_clear">"Очистити поради"</string>
@@ -97,9 +95,6 @@
     <string name="music_gemini_picks_title">"Вибрано Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Поради за прослуховуваннями цього профілю"</string>
     <string name="music_gemini_albums_title">"Альбоми від Gemini"</string>
-    <string name="music_video_minimize">"Згорнути"</string>
-    <string name="music_video_expand">"Розгорнути"</string>
-    <string name="music_video_close">"Закрити відео"</string>
     <string name="music_home_because">"Бо ви слухали"</string>
     <string name="music_settings_home_rows_detail">"Вліво/Вправо рухає рядок; OK показує або приховує"</string>
     <string name="music_settings_pin_library">"Закріпити вашу бібліотеку"</string>

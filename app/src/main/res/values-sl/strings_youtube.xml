@@ -124,8 +124,6 @@
     <string name="onetube_repeat_next">"Predvajaj naslednji video"</string>
     <string name="onetube_repeat_one">"Ponavljaj ta video"</string>
     <string name="onetube_repeat_stop">"Ustavi po tem videu"</string>
-    <string name="onetube_mini_window_title">"Prikaži video v majhnem oknu"</string>
-    <string name="onetube_mini_window_sub">"Ko je vklopljeno Predvajaj naprej v ozadju, ostane video, ki ga zapustite, v kotu, medtem ko se premikate po Nuvio. OK na kartici Zdaj se predvaja ga znova odpre čez cel zaslon."</string>
     <string name="onetube_label_previous">"Prejšnji video"</string>
     <string name="onetube_label_next">"Naslednji video"</string>
     <string name="onetube_label_unlike">"Odstrani všeček"</string>

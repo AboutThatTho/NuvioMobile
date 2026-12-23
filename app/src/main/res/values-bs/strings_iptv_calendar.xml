@@ -173,7 +173,6 @@
     <string name="iptv_calendar_ui_all_day">Cijeli dan</string>
     <string name="iptv_calendar_ui_week">Sedmica</string>
     <string name="iptv_calendar_channel_gone">kanal koji više nije u vašoj listi</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"Snimanje otkazano"</string>
     <string name="iptv_calendar_next_episode_finale">Sljedeća epizoda (finale)</string>
     <string name="iptv_calendar_next_episode">Sljedeća epizoda</string>
     <string name="iptv_calendar_ok_forget">OK: zaboravi</string>
@@ -185,40 +184,12 @@
     <string name="iptv_calendar_status_ended">Završeno</string>
     <string name="iptv_calendar_status_waiting">Čekanje vijesti o novoj sezoni</string>
     <string name="iptv_calendar_status_running">Još nema najavljenih novih epizoda</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"Podsjetnik otkazan"</string>
-    <string name="iptv_calendar_notice_cancelled">"Otkazano"</string>
     <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"U vodiču nije pronađen nijedan tvoj kanal koji ovo prikazuje. Potraži kanal ispod: od sada se koristi za ovu seriju."</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Za kanal koji nije pronađen: od sada se koristi za ovu seriju"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"Upiši dio naziva kanala"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"Ponovo koristi kanale iz vodiča"</string>
     <string name="iptv_calendar_badge_reminder">"PODSJETNIK"</string>
-    <string name="iptv_calendar_notice_bell_on">"Zvono uključeno: nove epizode za %1$s prikazat će se na Početnoj i u Kalendaru"</string>
-    <string name="iptv_calendar_notice_bell_off">"Zvono isključeno za %1$s"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"Zvono uključeno: dobit ćeš karticu na Početnoj kad se %1$s može gledati kod kuće"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$s je u tvom Kalendaru"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$s je u tvom Kalendaru (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$s je uklonjeno iz Kalendara"</string>
-    <string name="iptv_calendar_notice_cant_follow">"Nije pronađeno \"%1$s\" za praćenje"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$s od sada koristi %2$s"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$s ponovo koristi kanale pronađene u vodiču"</string>
-    <string name="iptv_calendar_notice_channel_gone">"Taj kanal više nije na tvojoj plejlisti"</string>
-    <string name="iptv_calendar_theaters_on">"U kinima %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"Bilo u kinima %1$s"</string>
-    <string name="iptv_calendar_home_from">"Za gledanje kod kuće %1$s"</string>
-    <string name="iptv_calendar_home_since">"Za gledanje kod kuće od %1$s"</string>
-    <string name="iptv_calendar_disc_from">"Na disku %1$s"</string>
-    <string name="iptv_calendar_disc_since">"Na disku od %1$s"</string>
-    <string name="iptv_calendar_home_no_date">"Još nema datuma za gledanje kod kuće"</string>
-    <string name="iptv_calendar_chip_recording_on">"Snima se na %1$s"</string>
-    <string name="iptv_calendar_chip_recording_series">"Snimaju se nove epizode"</string>
-    <string name="iptv_calendar_chip_record_on">"Snimi na %1$s"</string>
-    <string name="iptv_calendar_chip_waiting">"Snima se kad se pojavi u vodiču"</string>
-    <string name="iptv_calendar_chip_options">"Opcije za Live TV"</string>
-    <string name="iptv_calendar_next_season_premieres">"Premijera sezone %1$s"</string>
-    <string name="iptv_calendar_home_now_out">"Sada se može gledati kod kuće"</string>
-    <string name="iptv_calendar_home_on_now">"Sada na %1$s"</string>
-    <string name="iptv_calendar_home_on_at">"Na %1$s %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (TV mreža)"</string>
     <string name="iptv_calendar_tag_series_premiere">"Premijera serije"</string>
     <string name="iptv_calendar_tag_season_premiere">"Premijera sezone"</string>
@@ -227,20 +198,6 @@
     <string name="iptv_calendar_tag_on_tv">"Na TV-u"</string>
     <string name="iptv_calendar_why_library">"BIBLIOTEKA"</string>
     <string name="iptv_calendar_why_lists">"TVOJE LISTE"</string>
-    <string name="iptv_calendar_home_on">"Kod kuće %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"Još se ne može gledati kod kuće"</string>
-    <string name="iptv_calendar_airing_failed">"Današnje emisije nisu učitane. Provjeri vezu."</string>
-    <string name="iptv_calendar_saved_for_show">"Koristi se %1$s za %2$s (tvoj izbor)"</string>
-    <string name="iptv_calendar_saved_for_network">"Uvijek se koristi %1$s za %2$s"</string>
-    <string name="iptv_calendar_notice_no_channel">"Nije moguće utvrditi na kojem je kanalu"</string>
-    <string name="iptv_calendar_notice_already_aired">"Ovaj film je već prikazan"</string>
-    <string name="iptv_calendar_status_development">"U razvoju"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"Ova epizoda nije u tvom vodiču"</string>
-    <string name="iptv_calendar_notice_reminder_set">"Dobit ćeš podsjetnik kad %1$s počne na %2$s"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: snimit će se čim bude u vodiču"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: dobit ćeš podsjetnik čim bude u vodiču"</string>
-    <string name="iptv_calendar_notice_series_off">"Nove epizode za %1$s se više ne snimaju"</string>
-    <string name="iptv_calendar_notice_series_on">"Snima se svaka nova epizoda za %1$s čim se pojavi u vodiču"</string>
     <string name="iptv_calendar_home_out_now">"Već dostupno"</string>
     <string name="iptv_calendar_vs">"vs"</string>
     <string name="iptv_calendar_nothing_airing">"Ništa se ne emituje"</string>
@@ -256,15 +213,5 @@
         <item quantity="one">"%d u tvom kalendaru"</item>
         <item quantity="few">"%d u tvom kalendaru"</item>
         <item quantity="other">"%d u tvom kalendaru"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%d epizoda (cijela sezona)"</item>
-        <item quantity="few">"%d epizode (cijela sezona)"</item>
-        <item quantity="other">"%d epizoda (cijela sezona)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%d epizoda"</item>
-        <item quantity="few">"%d epizode"</item>
-        <item quantity="other">"%d epizoda"</item>
     </plurals>
 </resources>

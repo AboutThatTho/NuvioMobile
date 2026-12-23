@@ -1,5 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="music_library_followed_artists">"Sekami atlikėjai"</string>
-    <string name="music_library_followed_artists_empty">"Čia bus rodomi atlikėjai, kuriuos sekate YouTube Music."</string>
 </resources>

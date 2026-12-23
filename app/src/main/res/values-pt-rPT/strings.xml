@@ -2211,9 +2211,6 @@
     <string name="ratings_unavailable">As classificações dos episódios estão indisponíveis.</string>
     <string name="ratings_load_error">Não foi possível carregar as classificações dos episódios.</string>
     <string name="ratings_season_summary">Temporada %1$d - %2$d episódios</string>
-    <string name="discover_empty_no_catalog_title">Selecione um catálogo</string>
-    <string name="discover_empty_no_catalog_subtitle">Escolha um catálogo de descoberta para explorar</string>
-    <string name="discover_empty_no_content_subtitle">Experimente um género ou catálogo diferente</string>
     <!-- AddonManagerScreen -->
 
     <!-- PluginScreen -->
@@ -2254,7 +2251,6 @@
     <string name="profile_pin_verify_error">Não foi possível verificar o PIN. Tente novamente.</string>
     <string name="profile_pin_incorrect">O PIN atual está incorreto.</string>
     <string name="profile_pin_current_required">Este perfil já tem um PIN. Introduza o PIN atual para o alterar.</string>
-    <string name="discover_disabled_subtitle">Ative a descoberta nas definições de Layout</string>
     <!-- Library -->
 
     <!-- Error messages (shared) -->
@@ -3103,15 +3099,10 @@
     <string name="stream_test_video_bitrate">Taxa de bits média do vídeo: %1$s</string>
     <string name="stream_test_error_connection">A ligação falhou. A hiperligação da última fonte reproduzida pode ter expirado ou estar inacessível. Reproduz o vídeo novamente e tenta outra vez.</string>
     <string name="random_episode_title">Aleatório</string>
-    <string name="random_episode_caught_up">Já viu todos os episódios. Escolha \"Todos os episódios\" para ver novamente.</string>
-    <string name="shuffle_choose_episodes">Escolha quais os episódios a reproduzir aleatoriamente.</string>
-    <string name="shuffle_preview_title">O seu episódio</string>
-    <string name="shuffle_only_episode">Este é o único episódio na sua seleção.</string>
     <string name="shuffle_stop">Parar aleatório</string>
     <string name="shuffle_enabled_all">Aleatório ativado · Todos os episódios</string>
     <string name="shuffle_enabled_unwatched">Aleatório ativado · Episódios por ver</string>
     <string name="shuffle_disabled">Aleatório desativado</string>
-    <string name="shuffle_save_failed">Não foi possível atualizar a reprodução aleatória. Tente novamente.</string>
     <string name="shuffle_badge">Modo aleatório de episódios ativado</string>
     <!-- Subtitle AutoSync -->
     <string name="autosync_setting_title">Sincronização automática de legendas</string>
@@ -3155,7 +3146,6 @@
     <string name="appearance_app_icon_launcher_colour_off">"Desativado: a palavra LAUNCHER na animação de arranque é branca"</string>
     <string name="settings_content_discovery_addons_list_subtitle">"Instalar, remover e ordenar as extensões"</string>
     <string name="settings_content_discovery_section_sources">"Fontes"</string>
-    <string name="settings_content_discovery_section_home">"Início"</string>
     <string name="settings_tracking_completion_title">"Limite para marcar como visto"</string>
     <string name="settings_tracking_completion_subtitle">"Percentagem de reprodução necessária para marcar um título como visto. Os marcadores dos créditos finais têm prioridade quando disponíveis."</string>
     <string name="settings_tracking_completion_value">"%1$s%%"</string>

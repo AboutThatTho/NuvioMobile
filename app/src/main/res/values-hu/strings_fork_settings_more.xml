@@ -33,8 +33,6 @@
     <string name="music_mx_folder_off">"Ki · válassz mappát, hogy az appon kívül is elérd a letöltéseket"</string>
     <string name="music_mx_folder_stop">"Mappába mentés leállítása"</string>
     <string name="music_mx_folder_stop_detail">"A letöltések az appban maradnak. A már átmásolt fájlok megmaradnak."</string>
-    <string name="launcher_mx_onetube_bg_title">"Lejátszás folytatása a háttérben"</string>
-    <string name="launcher_mx_onetube_bg_sub">"A nuTube hangja a háttérben tovább szól, amíg a Nuvióban böngészel."</string>
     <string name="launcher_mx_tab_order_hint">"Fel és Le: lap kiválasztása. OK-val felveszed, mozgatod, majd OK-val leteszed. Ha kész vagy, Vissza."</string>
     <string name="launcher_mx_menu_rename_a11y">"Átnevezés az oldalmenüben"</string>
     <string name="launcher_mx_menu_name_title">"Név az oldalmenüben"</string>

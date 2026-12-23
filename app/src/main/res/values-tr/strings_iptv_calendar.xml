@@ -175,7 +175,6 @@
     <string name="iptv_calendar_ui_all_day">Tüm gün</string>
     <string name="iptv_calendar_ui_week">Hafta</string>
     <string name="iptv_calendar_channel_gone">çalma listende artık olmayan bir kanal</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"Kayıt iptal edildi"</string>
     <string name="iptv_calendar_next_episode_finale">Sonraki bölüm (final)</string>
     <string name="iptv_calendar_next_episode">Sonraki bölüm</string>
     <string name="iptv_calendar_ok_forget">OK: unut</string>
@@ -187,40 +186,12 @@
     <string name="iptv_calendar_status_ended">Sona Erdi</string>
     <string name="iptv_calendar_status_waiting">Başka bir sezon haberi bekleniyor</string>
     <string name="iptv_calendar_status_running">Henüz yeni bölüm duyurulmadı</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"Hatırlatma iptal edildi"</string>
-    <string name="iptv_calendar_notice_cancelled">"İptal Edildi"</string>
     <string name="iptv_calendar_kicker_live_tv">"CANLI TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"Rehberinde bunu yayınlayan bir kanalın bulunamadı. Aşağıdan kanalı ara: bundan sonra bu dizi için o kullanılır."</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"Bulunamayan bir kanal için: bundan sonra bu dizi için o kullanılır"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"Kanal adının bir kısmını yaz"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"Yeniden rehberdeki kanalları kullan"</string>
     <string name="iptv_calendar_badge_reminder">"HATIRLATICI"</string>
-    <string name="iptv_calendar_notice_bell_on">"Zil açık: %1$s dizisinin yeni bölümleri Ana sayfada ve Takviminde görünecek"</string>
-    <string name="iptv_calendar_notice_bell_off">"%1$s için zil kapatıldı"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"Zil açık: %1$s evde izlenebilir olunca Ana sayfada bir kart göreceksin"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$s Takviminde"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$s Takviminde (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$s Takviminden çıkarıldı"</string>
-    <string name="iptv_calendar_notice_cant_follow">"Takip etmek için \"%1$s\" bulunamadı"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$s bundan sonra %2$s kanalını kullanıyor"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$s yeniden rehberinde bulunan kanalları kullanıyor"</string>
-    <string name="iptv_calendar_notice_channel_gone">"O kanal artık oynatma listende yok"</string>
-    <string name="iptv_calendar_theaters_on">"Sinemalarda %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"Sinemalardaydı %1$s"</string>
-    <string name="iptv_calendar_home_from">"Evde izlenebilir %1$s"</string>
-    <string name="iptv_calendar_home_since">"Şu tarihten beri evde: %1$s"</string>
-    <string name="iptv_calendar_disc_from">"Diskte %1$s"</string>
-    <string name="iptv_calendar_disc_since">"Şu tarihten beri diskte: %1$s"</string>
-    <string name="iptv_calendar_home_no_date">"Evde izlemek için henüz tarih yok"</string>
-    <string name="iptv_calendar_chip_recording_on">"%1$s kanalında kaydediliyor"</string>
-    <string name="iptv_calendar_chip_recording_series">"Yeni bölümler kaydediliyor"</string>
-    <string name="iptv_calendar_chip_record_on">"%1$s kanalında kaydet"</string>
-    <string name="iptv_calendar_chip_waiting">"Rehberine girince kaydedilir"</string>
-    <string name="iptv_calendar_chip_options">"Canlı TV seçenekleri"</string>
-    <string name="iptv_calendar_next_season_premieres">"%1$s. sezon başlıyor"</string>
-    <string name="iptv_calendar_home_now_out">"Artık evde izlenebilir"</string>
-    <string name="iptv_calendar_home_on_now">"Şimdi %1$s kanalında"</string>
-    <string name="iptv_calendar_home_on_at">"%1$s kanalında %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (yayın ağı)"</string>
     <string name="iptv_calendar_tag_series_premiere">"Dizi başlangıcı"</string>
     <string name="iptv_calendar_tag_season_premiere">"Sezon başlangıcı"</string>
@@ -229,20 +200,6 @@
     <string name="iptv_calendar_tag_on_tv">"TV\'de"</string>
     <string name="iptv_calendar_why_library">"KÜTÜPHANE"</string>
     <string name="iptv_calendar_why_lists">"LİSTELERİN"</string>
-    <string name="iptv_calendar_home_on">"Evde %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"Henüz evde izlenemiyor"</string>
-    <string name="iptv_calendar_airing_failed">"Bugünün programları alınamadı. Bağlantını kontrol et."</string>
-    <string name="iptv_calendar_saved_for_show">"%2$s için %1$s kullanılıyor (sen ayarladın)"</string>
-    <string name="iptv_calendar_saved_for_network">"%2$s için her zaman %1$s kullanılıyor"</string>
-    <string name="iptv_calendar_notice_no_channel">"Bunun hangi kanalda olduğu anlaşılamadı"</string>
-    <string name="iptv_calendar_notice_already_aired">"Bu film zaten yayınlandı"</string>
-    <string name="iptv_calendar_status_development">"Geliştiriliyor"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"Bu bölüm rehberinde yok"</string>
-    <string name="iptv_calendar_notice_reminder_set">"%1$s, %2$s kanalında başlayınca hatırlatılacak"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: rehberine girer girmez kaydedilecek"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: rehberine girer girmez hatırlatılacak"</string>
-    <string name="iptv_calendar_notice_series_off">"%1$s dizisinin yeni bölümleri artık kaydedilmiyor"</string>
-    <string name="iptv_calendar_notice_series_on">"%1$s dizisinin her yeni bölümü rehberinde göründükçe kaydedilecek"</string>
     <string name="iptv_calendar_home_out_now">"Şimdi yayında"</string>
     <string name="iptv_calendar_vs">"vs"</string>
     <string name="iptv_calendar_nothing_airing">"Yayın yok"</string>
@@ -255,13 +212,5 @@
     <plurals name="iptv_calendar_ui_on_your_calendar">
         <item quantity="one">"Takviminizde %d"</item>
         <item quantity="other">"Takviminizde %d"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%d bölüm (tüm sezon)"</item>
-        <item quantity="other">"%d bölüm (tüm sezon)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%d bölüm"</item>
-        <item quantity="other">"%d bölüm"</item>
     </plurals>
 </resources>

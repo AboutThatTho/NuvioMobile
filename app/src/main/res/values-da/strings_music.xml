@@ -67,7 +67,6 @@
     <string name="music_phone_connected_to">"Forbundet til %1$s"</string>
     <string name="music_party_waiting_upper">"VENTER"</string>
     <string name="music_account_fallback">"Konto"</string>
-    <string name="music_stop_and_clear">"Hold for at stoppe afspilningen og rydde køen"</string>
     <string name="music_gemini_title">"Gemini-forslag"</string>
     <string name="music_gemini_subtitle">"Brug din egen Gemini-nøgle til forslag om album og numre. Gemini vælger aldrig afspilningskilden."</string>
     <string name="music_gemini_key">"Gemini API-nøgle"</string>
@@ -75,7 +74,6 @@
     <string name="music_gemini_save">"Gem nøgle"</string>
     <string name="music_gemini_replace">"Udskift nøgle"</string>
     <string name="music_gemini_remove">"Fjern nøgle"</string>
-    <string name="music_gemini_configured">"Nøglen er gemt for denne profil og synkroniseret til dine andre tv."</string>
     <string name="music_gemini_generate">"Lav forslag"</string>
     <string name="music_gemini_generating">"Spørger Gemini…"</string>
     <string name="music_gemini_clear">"Ryd forslag"</string>
@@ -88,9 +86,6 @@
     <string name="music_gemini_picks_title">"Valgt af Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Forslag ud fra det, denne profil hører"</string>
     <string name="music_gemini_albums_title">"Albumvalg fra Gemini"</string>
-    <string name="music_video_minimize">"Minimer"</string>
-    <string name="music_video_expand">"Udvid"</string>
-    <string name="music_video_close">"Luk video"</string>
     <string name="music_home_because">"Fordi du lyttede"</string>
     <string name="music_settings_home_rows_detail">"Venstre/Højre flytter en række; OK viser eller skjuler den"</string>
     <string name="music_settings_pin_library">"Fastgør dit bibliotek"</string>

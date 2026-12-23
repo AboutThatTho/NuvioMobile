@@ -73,7 +73,6 @@
     <string name="music_phone_connected_to">"Đã kết nối với %1$s"</string>
     <string name="music_party_waiting_upper">"ĐANG CHỜ"</string>
     <string name="music_account_fallback">"Tài khoản"</string>
-    <string name="music_stop_and_clear">"Giữ để dừng phát và xóa hàng đợi"</string>
     <string name="music_gemini_title">"Gợi ý của Gemini"</string>
     <string name="music_gemini_subtitle">"Dùng khóa Gemini của riêng bạn để nhận gợi ý album và bài hát. Gemini không bao giờ chọn nguồn phát."</string>
     <string name="music_gemini_key">"Khóa API Gemini"</string>
@@ -81,7 +80,6 @@
     <string name="music_gemini_save">"Lưu khóa"</string>
     <string name="music_gemini_replace">"Thay khóa"</string>
     <string name="music_gemini_remove">"Xóa khóa"</string>
-    <string name="music_gemini_configured">"Đã lưu khóa cho hồ sơ này và đồng bộ với các TV khác của bạn."</string>
     <string name="music_gemini_generate">"Tạo gợi ý"</string>
     <string name="music_gemini_generating">"Đang hỏi Gemini…"</string>
     <string name="music_gemini_clear">"Xóa gợi ý"</string>
@@ -94,9 +92,6 @@
     <string name="music_gemini_picks_title">"Gemini chọn"</string>
     <string name="music_gemini_picks_subtitle">"Gợi ý dựa trên những gì hồ sơ này nghe"</string>
     <string name="music_gemini_albums_title">"Album do Gemini chọn"</string>
-    <string name="music_video_minimize">"Thu nhỏ"</string>
-    <string name="music_video_expand">"Mở rộng"</string>
-    <string name="music_video_close">"Đóng video"</string>
     <string name="music_home_because">"Vì bạn đã nghe"</string>
     <string name="music_settings_home_rows_detail">"Trái/Phải để di chuyển hàng; OK để hiện hoặc ẩn"</string>
     <string name="music_settings_pin_library">"Ghim thư viện của bạn"</string>

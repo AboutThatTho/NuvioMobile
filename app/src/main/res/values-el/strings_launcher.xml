@@ -44,7 +44,6 @@
     <string name="button_mapper_refresh">"Ανανέωση"</string>
     <string name="button_mapper_global_status_active_value">"Ενεργό"</string>
     <string name="hero_landing_page_indicator">"%1$d από %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Προφίλ"</string>
     <string name="settings_default_launcher">"Εκκινητής"</string>
     <string name="app_action_change_icon">"Αλλαγή εικονιδίου"</string>
     <string name="app_action_change_background">"Αλλαγή φόντου"</string>
@@ -142,20 +141,14 @@
     <string name="preflight_debug_wireless">"Ασύρματος εντοπισμός σφαλμάτων"</string>
     <string name="preflight_debug_adb">"Εντοπισμός σφαλμάτων ADB"</string>
     <string name="preflight_debug_network">"Εντοπισμός σφαλμάτων δικτύου"</string>
-    <string name="preflight_dev_title">"Ενεργοποιήστε τις επιλογές για προγραμματιστές"</string>
     <string name="preflight_dev_body">"Πηγαίνετε στο %1$s → Πληροφορίες. Επιλέξτε %2$s και πατήστε OK 7 φορές, μέχρι η τηλεόραση να πει ότι είστε προγραμματιστής. Μετά γυρίστε εδώ."</string>
     <string name="preflight_open_about">"Άνοιγμα Πληροφοριών"</string>
-    <string name="preflight_debug_title">"Ενεργοποιήστε: %1$s"</string>
     <string name="preflight_debug_body">"Πηγαίνετε στο %1$s → Επιλογές για προγραμματιστές και ενεργοποιήστε το %2$s. Μετά γυρίστε εδώ."</string>
     <string name="preflight_debug_fire_note">"Στη ρύθμιση η τηλεόραση ρωτά δύο φορές: αίτημα σύνδεσης και μετά άδεια εντοπισμού σφαλμάτων. Και στα δύο, πατήστε Κάτω και μετά OK."</string>
     <string name="preflight_open_developer">"Άνοιγμα επιλογών για προγραμματιστές"</string>
-    <string name="preflight_already_on">"Είναι ήδη ενεργό"</string>
-    <string name="preflight_auto_hint">"Η σελίδα προχωρά μόνη της μόλις ενεργοποιηθεί ο διακόπτης."</string>
     <string name="preflight_ready_title">"Έτοιμοι για εκτόξευση"</string>
-    <string name="preflight_not_ready_title">"Σχεδόν τελειώσαμε"</string>
     <string name="preflight_ready_body">"Σαρώστε τον κωδικό με το κινητό και θα κάνει τα υπόλοιπα."</string>
     <string name="preflight_ready_body_fire">"Σαρώστε τον κωδικό με το κινητό. Όταν η τηλεόραση δείξει αίτημα σύνδεσης και μετά άδεια εντοπισμού σφαλμάτων, πατήστε Κάτω και μετά OK σε καθένα."</string>
-    <string name="preflight_back_to_code">"Πίσω στον κωδικό"</string>
     <string name="setup_phone_first_heading">"Ρύθμιση με το κινητό"</string>
     <string name="setup_phone_first_body">"Σαρώστε τον κωδικό. Το κινητό σάς συνδέει πρώτα στο Nuvio και μετά σας καθοδηγεί στα υπόλοιπα, ενώ η τηλεόραση κάνει τη δουλειά."</string>
     <string name="setup_phone_first_tv_instead">"Ρύθμιση σε αυτή την τηλεόραση"</string>
@@ -175,7 +168,6 @@
     <string name="setup_step_failed_hint">"Μπορείτε να το κάνετε από υπολογιστή με ADB ή να συνεχίσετε χωρίς αυτό."</string>
     <string name="setup_show_computer_steps">"Εμφάνιση βημάτων για υπολογιστή"</string>
     <string name="setup_step_done">"Αυτό το βήμα έχει ήδη γίνει."</string>
-    <string name="preflight_start_over">"Από την αρχή"</string>
     <string name="setup_computer_title">"Ρύθμιση από υπολογιστή"</string>
     <string name="setup_computer_intro">"Σε υπολογιστή στο ίδιο Wi-Fi με εγκατεστημένο το ADB, συνδεθείτε με αυτή την τηλεόραση και εκτελέστε την παρακάτω εντολή."</string>
     <string name="setup_finish_title">"Ετοιμάζουμε τα πάντα"</string>
@@ -217,7 +209,6 @@
     <string name="appearance_app_tile_shape_circle">"Κύκλος"</string>
     <string name="appearance_icon_pack_row_title">"Πακέτο εικονιδίων"</string>
     <string name="launcher_accessibility_service_description">"Επιτρέπει στο Nuvio να εντοπίζει το κουμπί Home και να λειτουργεί ως προεπιλεγμένος εκκινητής."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Χειροκίνητο ζουμ"</string>
     <string name="quick_settings_all_settings">"Όλες οι ρυθμίσεις"</string>
     <string name="quick_settings_screensaver">"Προφύλαξη οθόνης"</string>
@@ -247,7 +238,6 @@
     <string name="launcher_settings_weather_city_not_found">"Δεν βρέθηκε αυτή η πόλη"</string>
     <string name="update_banner_updated_to">"Ενημερώθηκε σε %1$s"</string>
     <string name="update_banner_see_notes">"Ανοίξτε τις Σημειώσεις έκδοσης για να δείτε τα νέα."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Η Μουσική προέρχεται από το Nuvio One του zoga2o3 (GPL-3.0). Χωρίς σχέση με το Nuvio One ή έγκριση από αυτό."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Η εφαρμογή είναι fork του Nuvio + IPTV του homelessbrian (GPL-3.0): από εκεί προέρχονται ο οδηγός Live TV, το κέντρο Αθλητικών και οι υπηρεσίες συγχρονισμού και αθλητικών δεδομένων. Χωρίς σχέση με το Nuvio + IPTV ή έγκριση από αυτό."</string>
     <string name="apps_row_wallpaper_title">"Φόντο σειράς εφαρμογών"</string>
@@ -411,9 +401,6 @@
     <string name="layout_hero_landing_sub">"Η Αρχική ανοίγει με καρουζέλ πλήρους οθόνης και οι σειρές σας φαίνονται λίγο από κάτω. Το Πάνω από τις σειρές επιστρέφει σε αυτό."</string>
     <string name="launcher_settings_notifications_in_gear">"Ειδοποιήσεις στον πίνακα γραναζιού"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Κρύβει το κουμπί Ειδοποιήσεις στην Αρχική και τις δείχνει στον πίνακα γραναζιού."</string>
-    <string name="launcher_settings_section_home_sounds">"Κουμπί Home και ήχοι"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Τι ανοίγει το Home στο τηλεχειριστήριο και το κλικ όταν κινείται η επιλογή."</string>
-    <string name="launcher_settings_section_profiles_desc">"Πότε το Nuvio επιστρέφει στην επιλογή προφίλ."</string>
     <string name="launcher_settings_section_apps_desc">"Η σειρά εφαρμογών της Αρχικής και η σελίδα εφαρμογών: στυλ, μέγεθος, φόντο και πακέτο εικονιδίων."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Το ρολόι, ο καιρός και τα σήματα στην κορυφή της Αρχικής και στη λειτουργία περιβάλλοντος."</string>
     <string name="launcher_settings_section_now_playing_desc">"Τι δείχνει η Αρχική όσο παίζει κάτι."</string>

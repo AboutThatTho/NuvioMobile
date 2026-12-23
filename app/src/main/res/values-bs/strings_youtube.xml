@@ -121,8 +121,6 @@
     <string name="onetube_repeat_next">"Pusti sljedeći video"</string>
     <string name="onetube_repeat_one">"Ponavljaj ovaj video"</string>
     <string name="onetube_repeat_stop">"Stani nakon ovog videa"</string>
-    <string name="onetube_mini_window_title">"Prikaži video u malom prozoru"</string>
-    <string name="onetube_mini_window_sub">"Uz uključeno Nastavi svirati u pozadini, video koji napustiš ostaje u uglu dok se krećeš kroz Nuvio. OK na kartici Sada svira ponovo ga otvara preko cijelog ekrana."</string>
     <string name="onetube_label_previous">"Prethodni video"</string>
     <string name="onetube_label_next">"Sljedeći video"</string>
     <string name="onetube_label_unlike">"Ukloni lajk"</string>

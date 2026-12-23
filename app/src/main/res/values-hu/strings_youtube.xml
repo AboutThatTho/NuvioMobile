@@ -129,8 +129,6 @@
     <string name="onetube_repeat_next">"Következő videó lejátszása"</string>
     <string name="onetube_repeat_one">"Videó ismétlése"</string>
     <string name="onetube_repeat_stop">"Leállás a videó után"</string>
-    <string name="onetube_mini_window_title">"Videó kis ablakban"</string>
-    <string name="onetube_mini_window_sub">"Ha a Lejátszás folytatása a háttérben be van kapcsolva, az elhagyott videó egy sarokban marad, amíg a Nuvióban mozogsz. OK a Most játszott kártyán: újra teljes képernyő."</string>
     <string name="onetube_label_previous">"Előző videó"</string>
     <string name="onetube_label_next">"Következő videó"</string>
     <string name="onetube_label_unlike">"Kedvelés visszavonása"</string>

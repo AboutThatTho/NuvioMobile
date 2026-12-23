@@ -42,7 +42,6 @@
     <string name="button_mapper_stop">"Berhenti"</string>
     <string name="button_mapper_global_status_active_value">"Aktif"</string>
     <string name="hero_landing_page_indicator">"%1$d dari %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profil"</string>
     <string name="settings_default_launcher">"Launcher"</string>
     <string name="app_action_change_icon">"Ganti Ikon"</string>
     <string name="app_action_change_background">"Ganti Latar Belakang"</string>
@@ -140,20 +139,14 @@
     <string name="preflight_debug_wireless">"Proses Debug Nirkabel"</string>
     <string name="preflight_debug_adb">"Proses Debug ADB"</string>
     <string name="preflight_debug_network">"Proses Debug Jaringan"</string>
-    <string name="preflight_dev_title">"Nyalakan Opsi Pengembang"</string>
     <string name="preflight_dev_body">"Buka %1$s → Tentang. Sorot %2$s dan tekan OK 7 kali, sampai TV menyatakan Anda seorang pengembang. Lalu kembali ke sini."</string>
     <string name="preflight_open_about">"Buka Tentang"</string>
-    <string name="preflight_debug_title">"Nyalakan %1$s"</string>
     <string name="preflight_debug_body">"Buka %1$s → Opsi pengembang dan nyalakan %2$s. Lalu kembali ke sini."</string>
     <string name="preflight_debug_fire_note">"Selama penyiapan, TV bertanya dua kali: permintaan koneksi, lalu Izinkan proses debug. Pada keduanya, tekan Bawah, lalu OK."</string>
     <string name="preflight_open_developer">"Buka Opsi Pengembang"</string>
-    <string name="preflight_already_on">"Sudah Menyala"</string>
-    <string name="preflight_auto_hint">"Halaman ini lanjut sendiri setelah tombolnya menyala."</string>
     <string name="preflight_ready_title">"Siap Diluncurkan"</string>
-    <string name="preflight_not_ready_title">"Hampir Selesai"</string>
     <string name="preflight_ready_body">"Pindai kode dengan ponsel, sisanya ditangani ponsel."</string>
     <string name="preflight_ready_body_fire">"Pindai kode dengan ponsel. Saat TV menampilkan permintaan koneksi lalu Izinkan proses debug, tekan Bawah, lalu OK pada masing-masing."</string>
-    <string name="preflight_back_to_code">"Kembali ke Kode"</string>
     <string name="setup_phone_first_heading">"Siapkan dengan Ponsel"</string>
     <string name="setup_phone_first_body">"Pindai kodenya. Ponsel memasukkan Anda ke Nuvio dulu, lalu memandu sisanya sementara TV mengerjakannya."</string>
     <string name="setup_phone_first_tv_instead">"Siapkan di TV Ini Saja"</string>
@@ -173,7 +166,6 @@
     <string name="setup_step_failed_hint">"Anda bisa melakukannya dari komputer dengan ADB, atau lanjut tanpanya."</string>
     <string name="setup_show_computer_steps">"Tampilkan Langkah di Komputer"</string>
     <string name="setup_step_done">"Langkah ini sudah selesai."</string>
-    <string name="preflight_start_over">"Mulai Lagi"</string>
     <string name="setup_computer_title">"Siapkan dari Komputer"</string>
     <string name="setup_computer_intro">"Di komputer pada Wi-Fi yang sama dengan ADB terpasang, hubungkan ke TV ini, lalu jalankan perintah di bawah."</string>
     <string name="setup_finish_title">"Menyiapkan Semuanya"</string>
@@ -215,7 +207,6 @@
     <string name="appearance_app_tile_shape_circle">"Lingkaran"</string>
     <string name="appearance_icon_pack_row_title">"Paket Ikon"</string>
     <string name="launcher_accessibility_service_description">"Memungkinkan Nuvio mendeteksi tombol Beranda dan menjadi launcher default Anda."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Zoom manual"</string>
     <string name="quick_settings_all_settings">"Semua Pengaturan"</string>
     <string name="quick_settings_screensaver">"Screensaver"</string>
@@ -245,7 +236,6 @@
     <string name="launcher_settings_weather_city_not_found">"Kota itu tidak ditemukan"</string>
     <string name="update_banner_updated_to">"Diperbarui ke %1$s"</string>
     <string name="update_banner_see_notes">"Buka catatan rilis untuk melihat yang baru."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Musik berasal dari Nuvio One oleh zoga2o3 (GPL-3.0). Tidak berafiliasi dengan atau didukung oleh Nuvio One."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Aplikasi ini adalah fork dari Nuvio + IPTV oleh homelessbrian (GPL-3.0): panduan Live TV, pusat Olahraga, serta layanan sinkronisasi dan data olahraga semuanya berasal darinya. Tidak berafiliasi dengan atau didukung oleh Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"Latar Baris Aplikasi"</string>
@@ -409,9 +399,6 @@
     <string name="layout_hero_landing_sub">"Beranda terbuka dengan korsel unggulan layar penuh, dan baris Anda mengintip di bawahnya. Atas dari baris Anda kembali ke sana."</string>
     <string name="launcher_settings_notifications_in_gear">"Notifikasi di Panel Roda Gigi"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Menyembunyikan tombol Notifikasi di Beranda dan menampilkan notifikasi Anda di panel roda gigi."</string>
-    <string name="launcher_settings_section_home_sounds">"Tombol Beranda &amp; Suara"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Yang dibuka tombol Beranda di remote, dan bunyi klik saat sorotan bergerak."</string>
-    <string name="launcher_settings_section_profiles_desc">"Kapan Nuvio kembali ke pemilih profil."</string>
     <string name="launcher_settings_section_apps_desc">"Baris aplikasi di Beranda dan halaman Aplikasi: gaya ubin, ukuran, latar, dan paket ikon."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Jam, cuaca, dan lencana di atas Beranda dan di Mode Ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Yang ditampilkan Beranda saat ada yang diputar."</string>

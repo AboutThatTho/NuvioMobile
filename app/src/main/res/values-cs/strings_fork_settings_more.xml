@@ -30,8 +30,6 @@
     <string name="music_mx_folder_off">"Vypnuto · vyberte složku, abyste měli stažené soubory i mimo aplikaci"</string>
     <string name="music_mx_folder_stop">"Přestat ukládat kopie do složky"</string>
     <string name="music_mx_folder_stop_detail">"Stažené položky zůstávají v aplikaci. Už zkopírované soubory zůstanou."</string>
-    <string name="launcher_mx_onetube_bg_title">"Přehrávat dál na pozadí"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Zvuk nuTube hraje dál na pozadí, zatímco procházíte Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Nahoru a Dolů vybírají kartu. Stiskem OK ji uchopíte, přesunete a dalším OK položíte. Až skončíte, stiskněte Zpět."</string>
     <string name="launcher_mx_menu_rename_a11y">"Přejmenovat v boční nabídce"</string>
     <string name="launcher_mx_menu_name_title">"Název v boční nabídce"</string>

@@ -127,8 +127,6 @@
     <string name="onetube_repeat_next">"Redă videoclipul următor"</string>
     <string name="onetube_repeat_one">"Repetă acest videoclip"</string>
     <string name="onetube_repeat_stop">"Oprește după acest videoclip"</string>
-    <string name="onetube_mini_window_title">"Arată videoclipul într-o fereastră mică"</string>
-    <string name="onetube_mini_window_sub">"Cu Continuă redarea în fundal pornită, videoclipul din care ieși rămâne într-un colț cât timp te miști prin Nuvio. OK pe cardul Se redă acum îl deschide din nou pe tot ecranul."</string>
     <string name="onetube_label_previous">"Videoclipul anterior"</string>
     <string name="onetube_label_next">"Videoclipul următor"</string>
     <string name="onetube_label_unlike">"Elimină aprecierea"</string>

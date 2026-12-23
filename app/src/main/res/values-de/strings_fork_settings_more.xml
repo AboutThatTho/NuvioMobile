@@ -31,8 +31,6 @@
     <string name="music_mx_folder_off">"Aus · wähle einen Ordner, um Downloads außerhalb der App zu erreichen"</string>
     <string name="music_mx_folder_stop">"Keine Kopien mehr im Ordner speichern"</string>
     <string name="music_mx_folder_stop_detail">"Downloads bleiben in der App. Bereits kopierte Dateien bleiben erhalten."</string>
-    <string name="launcher_mx_onetube_bg_title">"Im Hintergrund weiterspielen"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Der Ton von nuTube läuft im Hintergrund weiter, während du in Nuvio unterwegs bist."</string>
     <string name="launcher_mx_tab_order_hint">"Hoch und Runter wählen einen Tab. Mit OK aufnehmen, verschieben, mit OK ablegen. Zurück, wenn du fertig bist."</string>
     <string name="launcher_mx_menu_rename_a11y">"Im Seitenmenü umbenennen"</string>
     <string name="launcher_mx_menu_name_title">"Name im Seitenmenü"</string>

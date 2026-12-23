@@ -33,8 +33,6 @@
     <string name="music_mx_folder_off">"オフ · フォルダを選ぶと、アプリの外からもダウンロードを使えます"</string>
     <string name="music_mx_folder_stop">"フォルダへのコピー保存をやめる"</string>
     <string name="music_mx_folder_stop_detail">"ダウンロードはアプリに残ります。コピー済みのファイルもそのままです。"</string>
-    <string name="launcher_mx_onetube_bg_title">"バックグラウンドで再生を続ける"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Nuvioを操作している間も、nuTubeの音声がバックグラウンドで続きます。"</string>
     <string name="launcher_mx_tab_order_hint">"上/下でタブを選びます。OKで持ち上げて移動し、もう一度OKで置きます。終わったら戻るを押します。"</string>
     <string name="launcher_mx_menu_rename_a11y">"サイドメニューでの名前を変更"</string>
     <string name="launcher_mx_menu_name_title">"サイドメニューでの名前"</string>

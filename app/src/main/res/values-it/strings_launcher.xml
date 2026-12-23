@@ -45,7 +45,6 @@
     <string name="button_mapper_refresh">"Aggiorna"</string>
     <string name="button_mapper_global_status_active_value">"Attivo"</string>
     <string name="hero_landing_page_indicator">"%1$d di %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profili"</string>
     <string name="settings_default_launcher">"Launcher"</string>
     <string name="app_action_change_icon">"Cambia icona"</string>
     <string name="app_action_change_background">"Cambia sfondo"</string>
@@ -143,20 +142,14 @@
     <string name="preflight_debug_wireless">"Debug wireless"</string>
     <string name="preflight_debug_adb">"Debug ADB"</string>
     <string name="preflight_debug_network">"Debug di rete"</string>
-    <string name="preflight_dev_title">"Attiva le Opzioni sviluppatore"</string>
     <string name="preflight_dev_body">"Vai in %1$s → Informazioni. Evidenzia %2$s e premi OK 7 volte, finché la TV dice che sei uno sviluppatore. Poi torna qui."</string>
     <string name="preflight_open_about">"Apri Informazioni"</string>
-    <string name="preflight_debug_title">"Attiva %1$s"</string>
     <string name="preflight_debug_body">"Vai in %1$s → Opzioni sviluppatore e attiva %2$s. Poi torna qui."</string>
     <string name="preflight_debug_fire_note">"Durante la configurazione la TV chiede due volte: una richiesta di connessione, poi Consenti debug. In entrambi i casi premi Giù, poi OK."</string>
     <string name="preflight_open_developer">"Apri Opzioni sviluppatore"</string>
-    <string name="preflight_already_on">"È già attivo"</string>
-    <string name="preflight_auto_hint">"Questa pagina va avanti da sola quando l\'opzione è attiva."</string>
     <string name="preflight_ready_title">"Pronti al lancio"</string>
-    <string name="preflight_not_ready_title">"Ci siamo quasi"</string>
     <string name="preflight_ready_body">"Scansiona il codice con il telefono: al resto pensa lui."</string>
     <string name="preflight_ready_body_fire">"Scansiona il codice con il telefono. Quando la TV mostra una richiesta di connessione e poi Consenti debug, premi ogni volta Giù, poi OK."</string>
-    <string name="preflight_back_to_code">"Torna al codice"</string>
     <string name="setup_phone_first_heading">"Configura con il telefono"</string>
     <string name="setup_phone_first_body">"Scansiona il codice. Il telefono ti fa prima accedere a Nuvio, poi ti guida mentre la TV fa il lavoro."</string>
     <string name="setup_phone_first_tv_instead">"Configura invece su questa TV"</string>
@@ -176,7 +169,6 @@
     <string name="setup_step_failed_hint">"Puoi farlo da un computer con ADB, oppure continuare senza."</string>
     <string name="setup_show_computer_steps">"Mostra i passaggi per computer"</string>
     <string name="setup_step_done">"Questo passaggio è già fatto."</string>
-    <string name="preflight_start_over">"Ricomincia"</string>
     <string name="setup_computer_title">"Configura da un computer"</string>
     <string name="setup_computer_intro">"Su un computer nello stesso Wi-Fi con ADB installato, collegati a questa TV, poi esegui il comando qui sotto."</string>
     <string name="setup_finish_title">"Prepariamo tutto"</string>
@@ -218,7 +210,6 @@
     <string name="appearance_app_tile_shape_circle">"Cerchio"</string>
     <string name="appearance_icon_pack_row_title">"Pacchetto di icone"</string>
     <string name="launcher_accessibility_service_description">"Permette a Nuvio di rilevare il tasto Home e fare da launcher predefinito."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Zoom manuale"</string>
     <string name="quick_settings_all_settings">"Tutte le impostazioni"</string>
     <string name="quick_settings_screensaver">"Salvaschermo"</string>
@@ -248,7 +239,6 @@
     <string name="launcher_settings_weather_city_not_found">"Impossibile trovare quella città"</string>
     <string name="update_banner_updated_to">"Aggiornato a %1$s"</string>
     <string name="update_banner_see_notes">"Apri le note di rilascio per vedere le novità."</string>
-    <string name="licenses_attributions_nuvio_one_body">"La musica viene da Nuvio One di zoga2o3 (GPL-3.0). Non affiliato né approvato da Nuvio One."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Questa app è un fork di Nuvio + IPTV di homelessbrian (GPL-3.0): la guida TV in diretta, l\'area Sport e i servizi di sincronizzazione e dati sportivi vengono da lì. Non affiliata né approvata da Nuvio + IPTV."</string>
     <string name="apps_row_wallpaper_title">"Sfondo della riga App"</string>
@@ -412,9 +402,6 @@
     <string name="layout_hero_landing_sub">"La Home si apre con un carosello a schermo intero e le tue righe che spuntano sotto. Su dalle righe torna lì."</string>
     <string name="launcher_settings_notifications_in_gear">"Notifiche nel pannello ingranaggio"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Nasconde il pulsante Notifiche della Home e mostra le notifiche nel pannello ingranaggio."</string>
-    <string name="launcher_settings_section_home_sounds">"Tasto Home e suoni"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Cosa apre Home sul telecomando e il clic quando l\'evidenziazione si sposta."</string>
-    <string name="launcher_settings_section_profiles_desc">"Quando Nuvio torna alla scelta del profilo."</string>
     <string name="launcher_settings_section_apps_desc">"La riga App nella Home e la pagina App: stile, dimensioni, sfondo e pacchetto di icone."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Orologio, meteo e badge in cima alla Home e in modalità ambiente."</string>
     <string name="launcher_settings_section_now_playing_desc">"Cosa mostra la Home mentre qualcosa è in riproduzione."</string>

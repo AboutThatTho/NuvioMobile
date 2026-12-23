@@ -44,7 +44,6 @@
     <string name="button_mapper_refresh">"重新整理"</string>
     <string name="button_mapper_global_status_active_value">"啟用"</string>
     <string name="hero_landing_page_indicator">"%1$d / %2$d"</string>
-    <string name="launcher_settings_section_profiles">"個人資料"</string>
     <string name="settings_default_launcher">"啟動器"</string>
     <string name="app_action_change_icon">"變更圖示"</string>
     <string name="app_action_change_background">"變更背景"</string>
@@ -142,20 +141,14 @@
     <string name="preflight_debug_wireless">"無線偵錯"</string>
     <string name="preflight_debug_adb">"ADB 偵錯"</string>
     <string name="preflight_debug_network">"網路偵錯"</string>
-    <string name="preflight_dev_title">"開啟開發人員選項"</string>
     <string name="preflight_dev_body">"前往 %1$s → 關於。選取 %2$s 並按 OK 7 次，直到電視提示你已是開發人員。然後回到這裡。"</string>
     <string name="preflight_open_about">"開啟「關於」"</string>
-    <string name="preflight_debug_title">"開啟 %1$s"</string>
     <string name="preflight_debug_body">"前往 %1$s → 開發人員選項，開啟 %2$s。然後回到這裡。"</string>
     <string name="preflight_debug_fire_note">"設定過程中電視會詢問兩次：先是連線要求，然後是「允許偵錯」。兩次都按下鍵，再按 OK。"</string>
     <string name="preflight_open_developer">"前往開發人員選項"</string>
-    <string name="preflight_already_on">"已經開啟了"</string>
-    <string name="preflight_auto_hint">"開關開啟後，此頁面會自動繼續。"</string>
     <string name="preflight_ready_title">"準備就緒"</string>
-    <string name="preflight_not_ready_title">"就快好了"</string>
     <string name="preflight_ready_body">"用手機掃描代碼，剩下的由手機完成。"</string>
     <string name="preflight_ready_body_fire">"用手機掃描代碼。當電視先後顯示連線要求和「允許偵錯」時，每次都按下鍵，再按 OK。"</string>
-    <string name="preflight_back_to_code">"返回代碼"</string>
     <string name="setup_phone_first_heading">"用手機設定"</string>
     <string name="setup_phone_first_body">"掃描代碼。手機會先為你登入 Nuvio，然後引導你完成其餘步驟，由電視完成實際工作。"</string>
     <string name="setup_phone_first_tv_instead">"改為在此電視上設定"</string>
@@ -175,7 +168,6 @@
     <string name="setup_step_failed_hint">"你可以改用電腦透過 ADB 完成，或直接繼續。"</string>
     <string name="setup_show_computer_steps">"顯示電腦操作步驟"</string>
     <string name="setup_step_done">"此步驟已完成。"</string>
-    <string name="preflight_start_over">"重新開始"</string>
     <string name="setup_computer_title">"用電腦設定"</string>
     <string name="setup_computer_intro">"在同一 Wi-Fi 下已安裝 ADB 的電腦上，連線至此電視，然後執行下面的指令。"</string>
     <string name="setup_finish_title">"正在準備一切"</string>
@@ -217,7 +209,6 @@
     <string name="appearance_app_tile_shape_circle">"圓形"</string>
     <string name="appearance_icon_pack_row_title">"圖示包"</string>
     <string name="launcher_accessibility_service_description">"允許 Nuvio 偵測主畫面鍵並作為你的預設啟動器。"</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"手動縮放"</string>
     <string name="quick_settings_all_settings">"所有設定"</string>
     <string name="quick_settings_screensaver">"螢幕保護程式"</string>
@@ -247,7 +238,6 @@
     <string name="launcher_settings_weather_city_not_found">"找不到該城市"</string>
     <string name="update_banner_updated_to">"已更新至 %1$s"</string>
     <string name="update_banner_see_notes">"開啟版本資訊查看新內容。"</string>
-    <string name="licenses_attributions_nuvio_one_body">"音樂功能來自 zoga2o3 的 Nuvio One（GPL-3.0）。與 Nuvio One 無關聯，也未獲其認可。"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"此應用程式是 homelessbrian 的 Nuvio + IPTV（GPL-3.0）的分支：Live TV 指南、運動中心以及同步和體育資料服務均來自它。與 Nuvio + IPTV 無關聯，也未獲其認可。"</string>
     <string name="apps_row_wallpaper_title">"應用程式列背景"</string>
@@ -411,9 +401,6 @@
     <string name="layout_hero_landing_sub">"首頁以全螢幕主打輪播開啟，你的各列在下方露出。從各列按上鍵可返回輪播。"</string>
     <string name="launcher_settings_notifications_in_gear">"齒輪面板中的通知"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"隱藏首頁上的通知按鈕，改為在齒輪面板中列出你的通知。"</string>
-    <string name="launcher_settings_section_home_sounds">"主畫面鍵和音效"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"遙控器主畫面鍵開啟的內容，以及醒目顯示移動時的喀嗒聲。"</string>
-    <string name="launcher_settings_section_profiles_desc">"Nuvio 何時返回個人檔案選擇畫面。"</string>
     <string name="launcher_settings_section_apps_desc">"首頁的應用程式列和應用程式頁面：圖塊樣式、大小、背景和圖示包。"</string>
     <string name="launcher_settings_section_clock_weather_desc">"首頁頂端和環境模式中的時鐘、天氣和徽章。"</string>
     <string name="launcher_settings_section_now_playing_desc">"播放內容時首頁顯示什麼。"</string>

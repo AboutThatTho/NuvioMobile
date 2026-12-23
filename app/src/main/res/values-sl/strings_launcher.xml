@@ -43,7 +43,6 @@
     <string name="button_mapper_stop">"Ustavi"</string>
     <string name="button_mapper_refresh">"Frekvenca osveževanja"</string>
     <string name="hero_landing_page_indicator">"%1$d od %2$d"</string>
-    <string name="launcher_settings_section_profiles">"Profili"</string>
     <string name="settings_default_launcher">"Zaganjalnik"</string>
     <string name="app_action_change_icon">"Spremeni ikono"</string>
     <string name="app_action_change_background">"Spremeni ozadje"</string>
@@ -141,20 +140,14 @@
     <string name="preflight_debug_wireless">"Brezžično odpravljanje napak"</string>
     <string name="preflight_debug_adb">"Odpravljanje napak ADB"</string>
     <string name="preflight_debug_network">"Omrežno odpravljanje napak"</string>
-    <string name="preflight_dev_title">"Vklopite možnosti za razvijalce"</string>
     <string name="preflight_dev_body">"Pojdite v %1$s → Vizitka. Označite %2$s in 7-krat pritisnite OK, dokler televizor ne sporoči, da ste razvijalec. Nato se vrnite sem."</string>
     <string name="preflight_open_about">"Odpri Vizitko"</string>
-    <string name="preflight_debug_title">"Vklopite %1$s"</string>
     <string name="preflight_debug_body">"Pojdite v %1$s → Možnosti za razvijalce in vklopite %2$s. Nato se vrnite sem."</string>
     <string name="preflight_debug_fire_note">"Med nastavitvijo televizor vpraša dvakrat: najprej zahteva za povezavo, nato dovoljenje za odpravljanje napak. Obakrat pritisnite dol in nato OK."</string>
     <string name="preflight_open_developer">"Odpri možnosti za razvijalce"</string>
-    <string name="preflight_already_on">"Je že vklopljeno"</string>
-    <string name="preflight_auto_hint">"Ta stran se nadaljuje sama, ko je stikalo vklopljeno."</string>
     <string name="preflight_ready_title">"Pripravljeno za vzlet"</string>
-    <string name="preflight_not_ready_title">"Skoraj smo tam"</string>
     <string name="preflight_ready_body">"Skenirajte kodo s telefonom, ta pa bo uredil vse drugo."</string>
     <string name="preflight_ready_body_fire">"Skenirajte kodo s telefonom. Ko televizor prikaže zahtevo za povezavo in nato dovoljenje za odpravljanje napak, vsakič pritisnite dol in nato OK."</string>
-    <string name="preflight_back_to_code">"Nazaj na kodo"</string>
     <string name="setup_phone_first_heading">"Nastavi s telefonom"</string>
     <string name="setup_phone_first_body">"Skenirajte kodo. Telefon vas najprej prijavi v Nuvio, nato vas vodi skozi preostalo, medtem ko televizor opravi delo."</string>
     <string name="setup_phone_first_tv_instead">"Raje nastavi na tem televizorju"</string>
@@ -174,7 +167,6 @@
     <string name="setup_step_failed_hint">"To lahko uredite iz računalnika z ADB ali nadaljujete brez tega."</string>
     <string name="setup_show_computer_steps">"Prikaži korake za računalnik"</string>
     <string name="setup_step_done">"Ta korak je že opravljen."</string>
-    <string name="preflight_start_over">"Začni znova"</string>
     <string name="setup_computer_title">"Nastavi iz računalnika"</string>
     <string name="setup_computer_intro">"V računalniku z nameščenim ADB v istem omrežju Wi-Fi se povežite s tem televizorjem in zaženite spodnji ukaz."</string>
     <string name="setup_finish_title">"Vse pripravljamo"</string>
@@ -216,7 +208,6 @@
     <string name="appearance_app_tile_shape_circle">"Krog"</string>
     <string name="appearance_icon_pack_row_title">"Paket ikon"</string>
     <string name="launcher_accessibility_service_description">"Nuvio lahko zazna gumb Domov in je vaš privzeti zaganjalnik."</string>
-    <string name="licenses_attributions_nuvio_one_title">"Nuvio One"</string>
     <string name="iptv_gear_manual_zoom">"Ročna povečava"</string>
     <string name="quick_settings_all_settings">"Vse nastavitve"</string>
     <string name="quick_settings_screensaver">"Ohranjevalnik zaslona"</string>
@@ -246,7 +237,6 @@
     <string name="launcher_settings_weather_city_not_found">"Tega kraja ni bilo mogoče najti"</string>
     <string name="update_banner_updated_to">"Posodobljeno na %1$s"</string>
     <string name="update_banner_see_notes">"Odprite opombe ob izdaji, da vidite novosti."</string>
-    <string name="licenses_attributions_nuvio_one_body">"Glasba prihaja iz Nuvio One avtorja zoga2o3 (GPL-3.0). Ni povezano z Nuvio One in ga ta ne podpira."</string>
     <string name="licenses_attributions_nuvio_plus_iptv_title">"Nuvio + IPTV"</string>
     <string name="licenses_attributions_nuvio_plus_iptv_body">"Ta aplikacija je razvejitev Nuvio + IPTV avtorja homelessbrian (GPL-3.0): od tam so spored Live TV, športno središče ter storitve za sinhronizacijo in športne podatke. Ni povezano z Nuvio + IPTV in ga ta ne podpira."</string>
     <string name="apps_row_wallpaper_title">"Ozadje vrstice aplikacij"</string>
@@ -410,9 +400,6 @@
     <string name="layout_hero_landing_sub">"Stran Domov se odpre s celozaslonskim vrtiljakom, vaše vrstice pa pokukajo spodaj. Gor iz vrstic vas vrne nanj."</string>
     <string name="launcher_settings_notifications_in_gear">"Obvestila v plošči zobnika"</string>
     <string name="launcher_settings_notifications_in_gear_desc">"Skrije gumb Obvestila na strani Domov in obvestila prikaže v plošči zobnika."</string>
-    <string name="launcher_settings_section_home_sounds">"Gumb Domov in zvoki"</string>
-    <string name="launcher_settings_section_home_sounds_desc">"Kaj odpre gumb Domov na daljincu in klik ob premiku označbe."</string>
-    <string name="launcher_settings_section_profiles_desc">"Kdaj se Nuvio vrne na izbiro profila."</string>
     <string name="launcher_settings_section_apps_desc">"Vrstica aplikacij na strani Domov in stran Aplikacije: slog ploščic, velikost, ozadje in paket ikon."</string>
     <string name="launcher_settings_section_clock_weather_desc">"Ura, vreme in značke na vrhu strani Domov in v ambientnem načinu."</string>
     <string name="launcher_settings_section_now_playing_desc">"Kaj prikazuje stran Domov, ko se kaj predvaja."</string>

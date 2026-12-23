@@ -74,7 +74,6 @@
     <string name="music_phone_connected_to">"Povezano na %1$s"</string>
     <string name="music_party_waiting_upper">"ČEKA SE"</string>
     <string name="music_account_fallback">"Nalog"</string>
-    <string name="music_stop_and_clear">"Drži za zaustavljanje i brisanje reda čekanja"</string>
     <string name="music_gemini_title">"Gemini predlozi"</string>
     <string name="music_gemini_subtitle">"Koristi sopstveni Gemini ključ za predloge albuma i pesama. Gemini nikad ne bira izvor reprodukcije."</string>
     <string name="music_gemini_key">"Gemini API ključ"</string>
@@ -82,7 +81,6 @@
     <string name="music_gemini_save">"Sačuvaj ključ"</string>
     <string name="music_gemini_replace">"Zameni ključ"</string>
     <string name="music_gemini_remove">"Ukloni ključ"</string>
-    <string name="music_gemini_configured">"Ključ je sačuvan za ovaj profil i sinhronizovan sa tvojim drugim TV-ima."</string>
     <string name="music_gemini_generate">"Napravi predloge"</string>
     <string name="music_gemini_generating">"Pitamo Gemini…"</string>
     <string name="music_gemini_clear">"Obriši predloge"</string>
@@ -95,9 +93,6 @@
     <string name="music_gemini_picks_title">"Odabrao Gemini"</string>
     <string name="music_gemini_picks_subtitle">"Predlozi prema slušanju ovog profila"</string>
     <string name="music_gemini_albums_title">"Gemini izbor albuma"</string>
-    <string name="music_video_minimize">"Umanji"</string>
-    <string name="music_video_expand">"Proširi"</string>
-    <string name="music_video_close">"Zatvori video"</string>
     <string name="music_home_because">"Jer slušaš"</string>
     <string name="music_settings_home_rows_detail">"Levo/desno pomera red; OK ga prikazuje ili skriva"</string>
     <string name="music_settings_pin_library">"Zakači svoju biblioteku"</string>

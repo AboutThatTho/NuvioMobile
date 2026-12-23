@@ -178,7 +178,6 @@
     <string name="iptv_calendar_ui_all_day">সারাদিন</string>
     <string name="iptv_calendar_ui_week">সপ্তাহ</string>
     <string name="iptv_calendar_channel_gone">আপনার প্লেলিস্টে আর নেই এমন একটি চ্যানেল</string>
-    <string name="iptv_calendar_notice_recording_cancelled">"রেকর্ডিং বাতিল হয়েছে"</string>
     <string name="iptv_calendar_next_episode_finale">পরের পর্ব (ফিনালে)</string>
     <string name="iptv_calendar_next_episode">পরের পর্ব</string>
     <string name="iptv_calendar_ok_forget">OK: ভুলে যান</string>
@@ -190,40 +189,12 @@
     <string name="iptv_calendar_status_ended">শেষ</string>
     <string name="iptv_calendar_status_waiting">আরেকটি সিজনের খবরের অপেক্ষায়</string>
     <string name="iptv_calendar_status_running">এখনও কোনো নতুন পর্বের ঘোষণা হয়নি</string>
-    <string name="iptv_calendar_notice_reminder_cancelled">"রিমাইন্ডার বাতিল হয়েছে"</string>
-    <string name="iptv_calendar_notice_cancelled">"বাতিল"</string>
     <string name="iptv_calendar_kicker_live_tv">"LIVE TV"</string>
     <string name="iptv_calendar_none_of_your_channels_were_found_showing_it">"গাইডে আপনার এমন কোনো চ্যানেল পাওয়া যায়নি যা এটি দেখাচ্ছে। নিচে চ্যানেলটি খুঁজুন: এখন থেকে এই শোয়ের জন্য সেটিই ব্যবহার হবে।"</string>
     <string name="iptv_calendar_for_a_channel_that_wasn_t_found_it">"যে চ্যানেল পাওয়া যায়নি তার জন্য: এখন থেকে এই শোয়ের জন্য সেটিই ব্যবহার হবে"</string>
     <string name="iptv_calendar_type_part_of_the_channel_s_name">"চ্যানেলের নামের কিছু অংশ লিখুন"</string>
     <string name="iptv_calendar_use_the_guide_s_channels_again">"আবার গাইডের চ্যানেল ব্যবহার করুন"</string>
     <string name="iptv_calendar_badge_reminder">"রিমাইন্ডার"</string>
-    <string name="iptv_calendar_notice_bell_on">"বেল চালু: %1$s-এর নতুন পর্ব হোমে ও আপনার ক্যালেন্ডারে দেখাবে"</string>
-    <string name="iptv_calendar_notice_bell_off">"%1$s-এর বেল বন্ধ করা হয়েছে"</string>
-    <string name="iptv_calendar_notice_bell_on_movie">"বেল চালু: %1$s ঘরে বসে দেখার জন্য এলে হোমে একটি কার্ড পাবেন"</string>
-    <string name="iptv_calendar_notice_on_calendar">"%1$s আপনার ক্যালেন্ডারে আছে"</string>
-    <string name="iptv_calendar_notice_on_calendar_channel">"%1$s আপনার ক্যালেন্ডারে আছে (%2$s)"</string>
-    <string name="iptv_calendar_notice_off_calendar">"%1$s আপনার ক্যালেন্ডার থেকে সরানো হয়েছে"</string>
-    <string name="iptv_calendar_notice_cant_follow">"অনুসরণ করার জন্য \"%1$s\" পাওয়া যায়নি"</string>
-    <string name="iptv_calendar_notice_uses_channel">"%1$s এখন থেকে %2$s ব্যবহার করবে"</string>
-    <string name="iptv_calendar_notice_uses_guide">"%1$s আবার গাইডে পাওয়া চ্যানেল ব্যবহার করবে"</string>
-    <string name="iptv_calendar_notice_channel_gone">"সেই চ্যানেল আপনার প্লেলিস্টে আর নেই"</string>
-    <string name="iptv_calendar_theaters_on">"প্রেক্ষাগৃহে %1$s"</string>
-    <string name="iptv_calendar_theaters_was">"প্রেক্ষাগৃহে ছিল %1$s"</string>
-    <string name="iptv_calendar_home_from">"ঘরে দেখার জন্য %1$s"</string>
-    <string name="iptv_calendar_home_since">"ঘরে দেখা যায় %1$s থেকে"</string>
-    <string name="iptv_calendar_disc_from">"ডিস্কে %1$s"</string>
-    <string name="iptv_calendar_disc_since">"ডিস্কে %1$s থেকে"</string>
-    <string name="iptv_calendar_home_no_date">"ঘরে দেখার তারিখ এখনও নেই"</string>
-    <string name="iptv_calendar_chip_recording_on">"%1$s-এ রেকর্ড হচ্ছে"</string>
-    <string name="iptv_calendar_chip_recording_series">"নতুন পর্ব রেকর্ড হচ্ছে"</string>
-    <string name="iptv_calendar_chip_record_on">"%1$s-এ রেকর্ড করুন"</string>
-    <string name="iptv_calendar_chip_waiting">"গাইডে এলে রেকর্ড হবে"</string>
-    <string name="iptv_calendar_chip_options">"Live TV অপশন"</string>
-    <string name="iptv_calendar_next_season_premieres">"সিজন %1$s-এর প্রিমিয়ার"</string>
-    <string name="iptv_calendar_home_now_out">"এখন ঘরে দেখা যায়"</string>
-    <string name="iptv_calendar_home_on_now">"এখন %1$s-এ"</string>
-    <string name="iptv_calendar_home_on_at">"%1$s-এ %2$s"</string>
     <string name="iptv_calendar_saved_network">"%1$s (নেটওয়ার্ক)"</string>
     <string name="iptv_calendar_tag_series_premiere">"সিরিজ প্রিমিয়ার"</string>
     <string name="iptv_calendar_tag_season_premiere">"সিজন প্রিমিয়ার"</string>
@@ -232,20 +203,6 @@
     <string name="iptv_calendar_tag_on_tv">"টিভিতে"</string>
     <string name="iptv_calendar_why_library">"লাইব্রেরি"</string>
     <string name="iptv_calendar_why_lists">"আপনার তালিকা"</string>
-    <string name="iptv_calendar_home_on">"ঘরে %1$s"</string>
-    <string name="iptv_calendar_home_not_yet">"এখনও ঘরে দেখার জন্য আসেনি"</string>
-    <string name="iptv_calendar_airing_failed">"আজকের শো আনা যায়নি। সংযোগ দেখুন।"</string>
-    <string name="iptv_calendar_saved_for_show">"%2$s-এর জন্য %1$s ব্যবহার হচ্ছে (আপনি ঠিক করেছেন)"</string>
-    <string name="iptv_calendar_saved_for_network">"%2$s-এর জন্য সবসময় %1$s"</string>
-    <string name="iptv_calendar_notice_no_channel">"এটি কোন চ্যানেলে তা বোঝা যায়নি"</string>
-    <string name="iptv_calendar_notice_already_aired">"এই মুভি আগেই প্রচারিত হয়েছে"</string>
-    <string name="iptv_calendar_status_development">"নির্মাণের পরিকল্পনায়"</string>
-    <string name="iptv_calendar_notice_not_in_guide">"এই পর্ব আপনার গাইডে নেই"</string>
-    <string name="iptv_calendar_notice_reminder_set">"%2$s-এ %1$s শুরু হলে আপনাকে মনে করিয়ে দেওয়া হবে"</string>
-    <string name="iptv_calendar_notice_wait_record">"%1$s: গাইডে এলেই রেকর্ড হবে"</string>
-    <string name="iptv_calendar_notice_wait_remind">"%1$s: গাইডে এলেই মনে করিয়ে দেওয়া হবে"</string>
-    <string name="iptv_calendar_notice_series_off">"%1$s-এর নতুন পর্ব রেকর্ড করা বন্ধ হয়েছে"</string>
-    <string name="iptv_calendar_notice_series_on">"%1$s-এর প্রতিটি নতুন পর্ব গাইডে এলেই রেকর্ড হবে"</string>
     <string name="iptv_calendar_home_out_now">"এখন পাওয়া যাচ্ছে"</string>
     <string name="iptv_calendar_nothing_airing">"কিছু সম্প্রচার নেই"</string>
     <string name="iptv_calendar_badge_rec">"REC"</string>
@@ -255,13 +212,5 @@
     <plurals name="iptv_calendar_ui_on_your_calendar">
         <item quantity="one">"আপনার ক্যালেন্ডারে %dটি"</item>
         <item quantity="other">"আপনার ক্যালেন্ডারে %dটি"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_whole">
-        <item quantity="one">"%dটি পর্ব (পুরো সিজন)"</item>
-        <item quantity="other">"%dটি পর্ব (পুরো সিজন)"</item>
-    </plurals>
-    <plurals name="iptv_calendar_season_part">
-        <item quantity="one">"%dটি পর্ব"</item>
-        <item quantity="other">"%dটি পর্ব"</item>
     </plurals>
 </resources>

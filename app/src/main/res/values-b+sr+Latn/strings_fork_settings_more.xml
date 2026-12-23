@@ -33,8 +33,6 @@
     <string name="music_mx_folder_off">"Isključeno · izaberi folder da preuzimanjima pristupiš izvan aplikacije"</string>
     <string name="music_mx_folder_stop">"Prestani čuvati kopije u folder"</string>
     <string name="music_mx_folder_stop_detail">"Preuzimanja ostaju u aplikaciji. Već kopirani fajlovi se zadržavaju."</string>
-    <string name="launcher_mx_onetube_bg_title">"Nastavi da svira u pozadini"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Zvuk iz nuTubea nastavlja se u pozadini dok se krećeš kroz Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Gore i dole biraju karticu. Pritisni OK da je uzmeš, pomeri je, pa OK da je spustiš. Nazad kad završiš."</string>
     <string name="launcher_mx_menu_rename_a11y">"Preimenuj u bočnom meniju"</string>
     <string name="launcher_mx_menu_name_title">"Naziv u bočnom meniju"</string>

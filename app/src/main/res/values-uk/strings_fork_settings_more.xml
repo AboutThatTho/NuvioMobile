@@ -31,8 +31,6 @@
     <string name="music_mx_folder_off">"Вимкнено · виберіть папку, щоб мати доступ до завантажень поза застосунком"</string>
     <string name="music_mx_folder_stop">"Не зберігати копії в папку"</string>
     <string name="music_mx_folder_stop_detail">"Завантаження залишаються в застосунку. Уже скопійовані файли зберігаються."</string>
-    <string name="launcher_mx_onetube_bg_title">"Продовжувати відтворення у фоні"</string>
-    <string name="launcher_mx_onetube_bg_sub">"Звук nuTube продовжує грати у фоні, поки ви переглядаєте Nuvio."</string>
     <string name="launcher_mx_tab_order_hint">"Кнопки Вгору й Вниз вибирають вкладку. Натисніть OK, щоб узяти її, перемістіть, і знову OK, щоб відпустити. Коли завершите — Назад."</string>
     <string name="launcher_mx_menu_rename_a11y">"Перейменувати в бічному меню"</string>
     <string name="launcher_mx_menu_name_title">"Назва в бічному меню"</string>
