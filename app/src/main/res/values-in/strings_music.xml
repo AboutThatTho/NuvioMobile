@@ -37,7 +37,6 @@
     <string name="music_p2_waiting_for_approval">"Menunggu persetujuan…"</string>
     <string name="music_p2_downloading_pct">"Mengunduh · %1$d%%"</string>
     <string name="music_p2_connected_as">"Terhubung sebagai %1$s"</string>
-    <string name="music_tab_discover">"Temukan"</string>
     <string name="music_sources_on">"Aktif"</string>
     <string name="music_sources_off">"Mati"</string>
     <string name="music_gemini_cancel">"Batal"</string>
@@ -62,7 +61,6 @@
     <string name="music_share_play">"Putar"</string>
     <string name="music_share_download">"Unduh"</string>
     <string name="music_account_current">"Saat Ini"</string>
-    <string name="music_discover_title">"Temukan"</string>
     <string name="music_search_show_all">"Tampilkan semua"</string>
     <string name="music_navidrome_connected_as">"Terhubung sebagai %1$s"</string>
     <string name="music_phone_connected_to">"Terhubung ke %1$s"</string>
@@ -93,7 +91,6 @@
     <string name="music_settings_pin_library_detail">"Pertahankan playlist Anda di atas Beranda"</string>
     <string name="music_settings_reset_rows">"Atur Ulang Baris Beranda"</string>
     <string name="music_settings_reset_rows_detail">"Kembalikan setiap baris ke tempat biasanya"</string>
-    <string name="music_tab_explore">"Jelajahi"</string>
     <string name="music_tab_local">"Lokal"</string>
     <string name="music_sidebar_party">"Pesta"</string>
     <string name="music_section_jump_back_in">"Lanjutkan lagi"</string>
@@ -143,7 +140,6 @@
     <string name="music_p2_allow_storage_access">"Izinkan akses penyimpanan"</string>
     <string name="music_p2_allow_storage_access_above_to">"Izinkan akses penyimpanan di atas untuk membagikan musik lokal."</string>
     <string name="music_p2_artist">"Artis"</string>
-    <string name="music_p2_browse">"JELAJAHI"</string>
     <string name="music_p2_canvas_lyrics">"Lirik Canvas"</string>
     <string name="music_p2_catalogue_track">"Lagu katalog"</string>
     <string name="music_p2_choose_download_on_an_album">"Pilih Unduh pada album, playlist, atau lagu agar tersimpan offline."</string>
@@ -173,7 +169,6 @@
     <string name="music_p2_lyrics">"Lirik"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Lirik lagu ini tidak disinkronkan dengan waktu."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Kelola unduhan, ulangi yang gagal, dan kosongkan ruang di layar Unduhan."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Suasana, momen, dan genre untuk setiap sesi mendengarkan."</string>
     <string name="music_p2_music_on_this_tv_usb">"Musik di TV ini, drive USB, dan folder berbagi jaringan."</string>
     <string name="music_p2_music_playlist">"Playlist musik"</string>
     <string name="music_p2_music_video">"Video musik"</string>
@@ -184,7 +179,6 @@
     <string name="music_p2_no_songs_yet">"Belum ada lagu"</string>
     <string name="music_p2_not_liked">"Tidak disukai"</string>
     <string name="music_p2_nothing_downloaded_yet">"Belum ada unduhan"</string>
-    <string name="music_p2_nothing_to_explore">"Tidak ada yang bisa dijelajahi"</string>
     <string name="music_p2_nothing_to_play">"Tidak ada yang bisa diputar"</string>
     <string name="music_p2_now_playing">"SEDANG DIPUTAR"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio perlu izin untuk membaca file musik di perangkat ini dan drive USB."</string>
@@ -236,7 +230,6 @@
     <string name="music_p2_upload">"Unggah"</string>
     <string name="music_p2_upload_local_music">"Unggah musik lokal"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Mengunggah lagu lokal ke folder “Nuvio Music” di Drive Anda."</string>
-    <string name="music_p2_video">"Video"</string>
     <string name="music_p2_video_upload">"Unggah video"</string>
     <string name="music_p2_waiting">"Menunggu…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Menunggu Wi-Fi. Unduhan dilanjutkan di jaringan tanpa kuota."</string>
@@ -250,7 +243,6 @@
     <string name="music_p2_download_failed_retry">"Gagal mengunduh · pilih untuk mengulang"</string>
     <string name="music_p2_songs_you_like_heart">"Lagu yang Anda sukai akan muncul di sini. Pakai tombol hati di Sedang Diputar."</string>
     <string name="music_p2_sign_in_to_see_liked">"Masuk ke YouTube Music untuk melihat lagu yang disukai dan playlist."</string>
-    <string name="music_p2_service_no_moods">"Layanan musik tidak mengirim suasana atau genre."</string>
     <string name="music_integrations_spotify_account">"akun Spotify Anda"</string>
     <string name="music_integrations_spotify_subtitle">"Masuk di TV ini, atau impor playlist publik."</string>
     <string name="music_p2_playing_from_source">"DIPUTAR DARI %1$s"</string>
@@ -389,18 +381,6 @@
     <string name="music_party_step_add_help">"Lagu masuk ke antrean bersama."</string>
     <string name="music_party_clear_up_next">"Kosongkan berikutnya"</string>
     <string name="music_party_approval_off">"Persetujuan: Nonaktif"</string>
-    <string name="music_video_load_failed">"Video musik ini tidak dapat dimuat."</string>
-    <string name="music_video_unavailable">"Video tidak tersedia"</string>
-    <string name="music_video_previous_track">"Lagu sebelumnya"</string>
-    <string name="music_video_back_resumes">"Kembali melanjutkan lagu"</string>
-    <string name="music_video_forward_10">"Maju 10 detik"</string>
-    <string name="music_video_switch_audio">"Beralih ke audio"</string>
-    <string name="music_video_play_failed">"Video musik ini tidak dapat diputar."</string>
-    <string name="music_video_back_10">"Mundur 10 detik"</string>
-    <string name="music_video_back_song">"Kembali ke lagu"</string>
-    <string name="music_video_label">"VIDEO MUSIK"</string>
-    <string name="music_video_next_track">"Lagu berikutnya"</string>
-    <string name="music_video_back_now_playing">"Kembali ke Sedang Diputar"</string>
     <string name="music_new_qr">"QR baru"</string>
     <string name="music_phone_wifi_help">"Hanya bisa diakses di Wi-Fi yang sama. Tautan ini berakhir setelah lima menit."</string>
     <string name="music_phone_scan_help">"Pindai kode dan isi formulir di ponsel. TV tetap menyimpan formulir yang diketik."</string>
@@ -423,15 +403,11 @@
     <string name="music_home_daily_mixes">"Campuran harian Anda"</string>
     <string name="music_home_daily_mixes_sub">"Artis favorit Anda, dipadukan dengan musik serupa"</string>
     <string name="music_home_from_account">"Dari akun Anda"</string>
-    <string name="music_discover_learning">"Temukan masih belajar"</string>
     <string name="music_discover_weekly">"Temuan Mingguan"</string>
-    <string name="music_discover_weekly_sub">"Campuran mingguan musik baru Anda — baru setiap minggu"</string>
     <string name="music_discover_radar">"Radar Rilis"</string>
     <string name="music_discover_radar_sub">"Album dan single terbaru dari artis yang Anda putar"</string>
     <string name="music_discover_fans">"Penggemar juga suka"</string>
     <string name="music_discover_fans_sub">"Artis yang mirip dengan yang Anda putar, tetapi belum pernah Anda dengar"</string>
-    <string name="music_explore_new_releases">"Rilis baru"</string>
-    <string name="music_explore_charts">"Tangga lagu"</string>
     <string name="music_screen_playlist">"Playlist"</string>
     <string name="music_screen_youtube_account">"Akun YouTube Music"</string>
     <string name="music_navidrome_albums">"Album"</string>
@@ -474,8 +450,6 @@
     <string name="music_share_repeat_all">"Ulangi semua"</string>
     <string name="music_share_volume">"Volume"</string>
     <string name="music_discover_empty">"Putar dan sukai beberapa lagu, lalu kembali untuk campuran mingguan, rilis baru, dan artis terkait."</string>
-    <string name="music_discover_subtitle">"Musik yang baru bagi Anda, dipilih dari yang Anda sukai"</string>
-    <string name="music_explore_loading">"Memuat rilis baru dan tangga lagu…"</string>
     <string name="music_home_building">"Menyusun pilihan dari yang Anda putar dan sukai…"</string>
     <string name="music_home_from_youtube">"DARI YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify terhubung."</string>

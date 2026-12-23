@@ -34,11 +34,9 @@
     <string name="music_p2_streaming">"סטרימינג"</string>
     <string name="music_p2_this_device">"המכשיר הזה"</string>
     <string name="music_p2_up_next">"הבא בתור"</string>
-    <string name="music_p2_video">"וידאו"</string>
     <string name="music_p2_waiting_for_approval">"ממתין לאישור…"</string>
     <string name="music_p2_downloading_pct">"מוריד · %1$d%%"</string>
     <string name="music_p2_connected_as">"מחוברים בתור %1$s"</string>
-    <string name="music_tab_discover">"גילוי"</string>
     <string name="music_sources_on">"פעיל"</string>
     <string name="music_sources_off">"כבוי"</string>
     <string name="music_gemini_cancel">"ביטול"</string>
@@ -69,7 +67,6 @@
     <string name="music_share_play">"הפעלה"</string>
     <string name="music_share_next">"הבא"</string>
     <string name="music_share_download">"הורדה"</string>
-    <string name="music_discover_title">"גילוי"</string>
     <string name="music_search_show_all">"הצגת הכול"</string>
     <string name="music_navidrome_connected_as">"מחוברים בתור %1$s"</string>
     <string name="music_phone_connected_to">"מחובר אל %1$s"</string>
@@ -100,7 +97,6 @@
     <string name="music_settings_pin_library_detail">"רשימות ההשמעה שלכם נשארות בראש מסך הבית"</string>
     <string name="music_settings_reset_rows">"איפוס השורות במסך הבית"</string>
     <string name="music_settings_reset_rows_detail">"החזרת כל שורה למקום הרגיל שלה"</string>
-    <string name="music_tab_explore">"גילוי"</string>
     <string name="music_tab_local">"מקומי"</string>
     <string name="music_sidebar_party">"מסיבה"</string>
     <string name="music_section_jump_back_in">"חזרה למה שהפסקתם"</string>
@@ -150,7 +146,6 @@
     <string name="music_p2_allow_storage_access">"אישור גישה לאחסון"</string>
     <string name="music_p2_allow_storage_access_above_to">"אשרו גישה לאחסון למעלה כדי לשתף מוזיקה מקומית."</string>
     <string name="music_p2_artist">"אמן"</string>
-    <string name="music_p2_browse">"עיון"</string>
     <string name="music_p2_canvas_lyrics">"מילות שיר על ה-Canvas"</string>
     <string name="music_p2_catalogue_track">"רצועה מהקטלוג"</string>
     <string name="music_p2_choose_download_on_an_album">"בחרו הורדה באלבום, ברשימת השמעה או ברצועה כדי לשמור אותם לא מקוון."</string>
@@ -181,7 +176,6 @@
     <string name="music_p2_lyrics">"מילות השיר"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"מילות השיר של הרצועה הזו אינן מסונכרנות בזמן."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"ניהול הורדות, ניסיון חוזר לכושלות ופינוי מקום במסך ההורדות."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"מצבי רוח, רגעים וז׳אנרים לכל חדר האזנה."</string>
     <string name="music_p2_music_on_this_tv_usb">"מוזיקה בטלוויזיה הזו, בכונני USB ובשיתוף הרשת שלך."</string>
     <string name="music_p2_music_playlist">"רשימת השמעה של מוזיקה"</string>
     <string name="music_p2_music_video">"קליפ"</string>
@@ -191,7 +185,6 @@
     <string name="music_p2_no_songs_yet">"אין עדיין שירים"</string>
     <string name="music_p2_not_liked">"לא סומן בלייק"</string>
     <string name="music_p2_nothing_downloaded_yet">"עדיין לא הורד דבר"</string>
-    <string name="music_p2_nothing_to_explore">"אין מה לגלות"</string>
     <string name="music_p2_nothing_to_play">"אין מה לנגן"</string>
     <string name="music_p2_now_playing">"מתנגן עכשיו"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio זקוק להרשאה לקריאת קובצי מוזיקה במכשיר הזה ובכונני USB."</string>
@@ -256,7 +249,6 @@
     <string name="music_p2_download_failed_retry">"ההורדה נכשלה · בחרו לניסיון נוסף"</string>
     <string name="music_p2_songs_you_like_heart">"שירים שתאהבו יופיעו כאן. השתמשו בלב שבמסך מתנגן עכשיו."</string>
     <string name="music_p2_sign_in_to_see_liked">"התחברו ל-YouTube Music כדי לראות את השירים שאהבתם ואת רשימות ההשמעה."</string>
-    <string name="music_p2_service_no_moods">"שירות המוזיקה לא שלח מצבי רוח או ז׳אנרים."</string>
     <string name="music_integrations_spotify_account">"חשבון Spotify שלך"</string>
     <string name="music_integrations_spotify_subtitle">"התחברו בטלוויזיה הזו, או ייבאו רשימת השמעה ציבורית."</string>
     <string name="music_p2_playing_from_source">"מתנגן מ-%1$s"</string>
@@ -390,18 +382,6 @@
     <string name="music_party_step_add_help">"הוא נכנס לתור המשותף."</string>
     <string name="music_party_clear_up_next">"ניקוי הבאים בתור"</string>
     <string name="music_party_approval_off">"אישור: כבוי"</string>
-    <string name="music_video_load_failed">"לא ניתן היה לטעון את הקליפ."</string>
-    <string name="music_video_unavailable">"הסרטון לא זמין"</string>
-    <string name="music_video_previous_track">"הרצועה הקודמת"</string>
-    <string name="music_video_back_resumes">"״חזרה״ ממשיך את השיר"</string>
-    <string name="music_video_forward_10">"10 שניות קדימה"</string>
-    <string name="music_video_switch_audio">"מעבר לשמע"</string>
-    <string name="music_video_play_failed">"לא ניתן היה לנגן את הקליפ."</string>
-    <string name="music_video_back_10">"10 שניות אחורה"</string>
-    <string name="music_video_back_song">"חזרה לשיר"</string>
-    <string name="music_video_label">"קליפ"</string>
-    <string name="music_video_next_track">"הרצועה הבאה"</string>
-    <string name="music_video_back_now_playing">"חזרה למתנגן עכשיו"</string>
     <string name="music_new_qr">"QR חדש"</string>
     <string name="music_phone_wifi_help">"נגיש רק באותה רשת Wi-Fi. הקישור פג אחרי חמש דקות."</string>
     <string name="music_phone_scan_help">"סרקו את הקוד ומלאו את הטופס בטלפון. גם הטלוויזיה שומרת את מה שהוקלד."</string>
@@ -424,15 +404,11 @@
     <string name="music_home_daily_mixes">"המיקסים היומיים שלך"</string>
     <string name="music_home_daily_mixes_sub">"האמנים האהובים עליך, בשילוב מוזיקה דומה"</string>
     <string name="music_home_from_account">"מהחשבון שלך"</string>
-    <string name="music_discover_learning">"״גילוי״ עדיין לומד"</string>
     <string name="music_discover_weekly">"גילוי שבועי"</string>
-    <string name="music_discover_weekly_sub">"המיקס השבועי שלך עם מוזיקה טרייה, חדש בכל שבוע"</string>
     <string name="music_discover_radar">"רדאר יציאות"</string>
     <string name="music_discover_radar_sub">"האלבומים והסינגלים האחרונים של אמנים שאתם משמיעים"</string>
     <string name="music_discover_fans">"מעריצים אוהבים גם"</string>
     <string name="music_discover_fans_sub">"אמנים דומים לאלה שאתם משמיעים, שעוד לא שמעתם"</string>
-    <string name="music_explore_new_releases">"יציאות חדשות"</string>
-    <string name="music_explore_charts">"מצעדים"</string>
     <string name="music_screen_youtube_account">"חשבון YouTube Music"</string>
     <string name="music_navidrome_albums">"אלבומים"</string>
     <string name="music_party_approve">"אישור %1$s"</string>
@@ -480,8 +456,6 @@
     <string name="music_share_volume">"עוצמת קול"</string>
     <string name="music_account_current">"נוכחי"</string>
     <string name="music_discover_empty">"נגנו וסמנו בלייק כמה שירים, ואז חזרו למיקס שבועי, ליציאות חדשות ולאמנים קשורים."</string>
-    <string name="music_discover_subtitle">"מוזיקה חדשה לך, שנבחרה לפי מה שאתם אוהבים"</string>
-    <string name="music_explore_loading">"טוען יציאות חדשות ומצעדים…"</string>
     <string name="music_home_building">"בונה את הבחירות לפי מה שאתם משמיעים ואוהבים…"</string>
     <string name="music_home_from_youtube">"מ-YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify מחובר."</string>

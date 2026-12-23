@@ -42,8 +42,8 @@ import javax.inject.Inject
 /** The top tabs of the Music section. Library and Settings join these in a later wave. */
 enum class MusicTab(val title: String, @StringRes val titleRes: Int) {
     HOME("Home", R.string.music_tab_home),
-    DISCOVER("Discover", R.string.music_tab_discover),
-    EXPLORE("Explore", R.string.music_tab_explore),
+    NEW("New", R.string.music_tab_new),
+    MIXES("Mixes", R.string.music_tab_mixes),
     LIBRARY("Library", R.string.music_tab_library),
     LOCAL("Local", R.string.music_tab_local),
     RADIO("Radio", R.string.radio_nav_label),
@@ -230,6 +230,9 @@ class MusicViewModel @Inject constructor(
                 }
             }
             loadHome()
+            // Home's Find Your Mood row, once the rest of Home has loaded.
+            homeJob?.join()
+            if (_state.value.explore.sections.isEmpty()) loadExplore()
         }
         // Likes and playlist edits change the taste fingerprint. Rebuild quietly while
         // the personal tabs are open; recents are left out so playback does not churn it.
@@ -239,7 +242,7 @@ class MusicViewModel @Inject constructor(
                 liked.size to playlists.size
             }.distinctUntilChanged().collectLatest {
                 delay(2_000L)
-                if (_state.value.tab == MusicTab.HOME || _state.value.tab == MusicTab.DISCOVER) {
+                if (_state.value.tab == MusicTab.HOME || _state.value.tab == MusicTab.MIXES) {
                     loadCuration()
                 }
             }
@@ -269,19 +272,19 @@ class MusicViewModel @Inject constructor(
                 // Cache/fingerprint check: rebuild only when likes, playlists or seeds changed.
                 loadCuration()
             }
-            MusicTab.DISCOVER -> if (_state.value.home.curation.isEmpty &&
+            MusicTab.MIXES -> if (_state.value.home.curation.isEmpty &&
                 !_state.value.home.curationLoading
             ) {
                 loadHome()
             } else {
                 loadCuration()
             }
-            MusicTab.EXPLORE -> if (_state.value.explore.sections.isEmpty() &&
+            // The Search tab shows the moods and genres.
+            MusicTab.NEW, MusicTab.SEARCH -> if (_state.value.explore.sections.isEmpty() &&
                 _state.value.explore.error == null
             ) {
                 loadExplore()
             }
-            MusicTab.SEARCH -> Unit
             MusicTab.LIBRARY -> loadAccountLibrary()
             MusicTab.LOCAL, MusicTab.RADIO -> Unit
         }

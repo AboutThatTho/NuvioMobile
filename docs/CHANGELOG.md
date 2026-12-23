@@ -34,6 +34,14 @@ One plain line per change, added in the commit that makes it. This is the source
 - Radio: Stations show up in Music search, with their own filter.
 - Radio: Set a standard country, and send songs you hear on the radio to Last.fm (both optional).
 - Radio: Radio can be its own page in the side menu (off by default).
+- Music: The top of Music's Home is now full width, with several picks to flip through over their own picture, like the Home carousel and nuTube's channel pages.
+- Music: Open a song's music video and it plays in the nuTube player, from the moment the song was at. Previous and next go through your music queue, and Back returns to the song where the video got to. The separate music video player is gone.
+- Music: Explore is now New: new albums and singles, then the charts.
+- Music: Discover is now Mixes: your Discover Weekly and daily mixes as big tiles in their cover's color.
+- Music: The Search tab shows moods and genres to browse until you type something.
+- Music: Home has bigger Quick Picks cards in their cover's color, songs in a compact two-column list, and a Find Your Mood row.
+- Music: Coming back from a music video finds the tab, album or playlist you had open.
+- Music: Row names on Music pages are in Title Case, such as Quick Picks.
 - Music: Your Music: a row on Home and in Music with the songs, artists, albums, playlists and stations you pin.
 - Music: Any playlist, including Liked Songs and YouTube playlists, can be a Home row, shuffled anew each time the app starts if you like.
 - Music: Hold OK on a song, album, artist or playlist to like it, add it to a playlist or pin it.

@@ -34,11 +34,9 @@
     <string name="music_p2_stop">"Leállítás"</string>
     <string name="music_p2_this_device">"Ez az eszköz"</string>
     <string name="music_p2_up_next">"Következő"</string>
-    <string name="music_p2_video">"Videó"</string>
     <string name="music_p2_waiting_for_approval">"Várakozás a jóváhagyásra..."</string>
     <string name="music_p2_downloading_pct">"Letöltés · %1$d%%"</string>
     <string name="music_p2_connected_as">"Csatlakoztatva %1$s néven"</string>
-    <string name="music_tab_discover">"Felfedezés"</string>
     <string name="music_sources_on">"Be"</string>
     <string name="music_sources_off">"Ki"</string>
     <string name="music_gemini_cancel">"Mégse"</string>
@@ -69,7 +67,6 @@
     <string name="music_share_play">"Lejátszás"</string>
     <string name="music_share_download">"Letöltés"</string>
     <string name="music_account_current">"Aktuális"</string>
-    <string name="music_discover_title">"Felfedezés"</string>
     <string name="music_search_show_all">"Összes mutatása"</string>
     <string name="music_navidrome_connected_as">"Csatlakoztatva %1$s néven"</string>
     <string name="music_phone_connected_to">"Csatlakoztatva ide: %1$s"</string>
@@ -100,7 +97,6 @@
     <string name="music_settings_pin_library_detail">"A lejátszási listáid a Kezdőlap tetején maradnak"</string>
     <string name="music_settings_reset_rows">"Kezdőlapi sorok visszaállítása"</string>
     <string name="music_settings_reset_rows_detail">"Minden sor vissza a szokásos helyére"</string>
-    <string name="music_tab_explore">"Felfedezés"</string>
     <string name="music_tab_local">"Helyi"</string>
     <string name="music_sidebar_party">"Buli"</string>
     <string name="music_section_jump_back_in">"Folytasd a hallgatást"</string>
@@ -150,7 +146,6 @@
     <string name="music_p2_allow_storage_access">"Tárhely-hozzáférés engedélyezése"</string>
     <string name="music_p2_allow_storage_access_above_to">"Engedélyezd fent a tárhely elérését a helyi zene megosztásához."</string>
     <string name="music_p2_artist">"Előadó"</string>
-    <string name="music_p2_browse">"BÖNGÉSZÉS"</string>
     <string name="music_p2_canvas_lyrics">"Canvas dalszöveg"</string>
     <string name="music_p2_catalogue_track">"Katalógusbeli szám"</string>
     <string name="music_p2_choose_download_on_an_album">"Válaszd a Letöltés lehetőséget egy albumnál, listánál vagy számnál az offline hallgatáshoz."</string>
@@ -180,7 +175,6 @@
     <string name="music_p2_lyrics">"Dalszöveg"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Ennek a számnak a dalszövege nincs időzítve."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"A Letöltések képernyőn kezelheted a letöltéseket, újrapróbálhatod a sikerteleneket, és helyet szabadíthatsz fel."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Hangulatok, pillanatok és műfajok minden zenehallgatáshoz."</string>
     <string name="music_p2_music_on_this_tv_usb">"Zene ezen a TV-n, USB-meghajtókon és a hálózati megosztáson."</string>
     <string name="music_p2_music_playlist">"Zenei lejátszási lista"</string>
     <string name="music_p2_music_video">"Videoklip"</string>
@@ -191,7 +185,6 @@
     <string name="music_p2_no_songs_yet">"Még nincsenek számok"</string>
     <string name="music_p2_not_liked">"Nincs kedvelve"</string>
     <string name="music_p2_nothing_downloaded_yet">"Még nincs letöltés"</string>
-    <string name="music_p2_nothing_to_explore">"Nincs mit felfedezni"</string>
     <string name="music_p2_nothing_to_play">"Nincs mit lejátszani"</string>
     <string name="music_p2_now_playing">"MOST SZÓL"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"A Nuvio-nak engedély kell az eszközön és az USB-meghajtókon lévő zenefájlok olvasásához."</string>
@@ -256,7 +249,6 @@
     <string name="music_p2_download_failed_retry">"A letöltés nem sikerült · válaszd az újrapróbáláshoz"</string>
     <string name="music_p2_songs_you_like_heart">"A kedvelt számaid itt jelennek meg. Használd a szívet a Most szól képernyőn."</string>
     <string name="music_p2_sign_in_to_see_liked">"Jelentkezz be a YouTube Musicba a kedvelt számaid és listáid megtekintéséhez."</string>
-    <string name="music_p2_service_no_moods">"A zeneszolgáltatás nem küldött hangulatokat vagy műfajokat."</string>
     <string name="music_integrations_spotify_account">"a Spotify-fiókod"</string>
     <string name="music_integrations_spotify_subtitle">"Jelentkezz be ezen a TV-n, vagy importálj egy nyilvános listát."</string>
     <string name="music_p2_playing_from_source">"LEJÁTSZÁS INNEN: %1$s"</string>
@@ -390,18 +382,6 @@
     <string name="music_party_step_add_help">"A közös sorba kerül."</string>
     <string name="music_party_clear_up_next">"Következők törlése"</string>
     <string name="music_party_approval_off">"Jóváhagyás: Ki"</string>
-    <string name="music_video_load_failed">"Ezt a videoklipet nem sikerült betölteni."</string>
-    <string name="music_video_unavailable">"A videó nem elérhető"</string>
-    <string name="music_video_previous_track">"Előző szám"</string>
-    <string name="music_video_back_resumes">"A Vissza folytatja a számot"</string>
-    <string name="music_video_forward_10">"10 másodperc előre"</string>
-    <string name="music_video_switch_audio">"Váltás hangra"</string>
-    <string name="music_video_play_failed">"Ezt a videoklipet nem sikerült lejátszani."</string>
-    <string name="music_video_back_10">"10 másodperc vissza"</string>
-    <string name="music_video_back_song">"Vissza a számhoz"</string>
-    <string name="music_video_label">"VIDEOKLIP"</string>
-    <string name="music_video_next_track">"Következő szám"</string>
-    <string name="music_video_back_now_playing">"Vissza a Most szól-ra"</string>
     <string name="music_new_qr">"Új QR"</string>
     <string name="music_phone_wifi_help">"Csak azonos Wi-Fin érhető el. A link öt perc múlva lejár."</string>
     <string name="music_phone_scan_help">"Olvasd be a kódot, és töltsd ki az űrlapot a telefonon. A TV is megtartja a beírt űrlapot."</string>
@@ -424,15 +404,11 @@
     <string name="music_home_daily_mixes">"Napi mixeid"</string>
     <string name="music_home_daily_mixes_sub">"Kedvenc előadóid, hozzájuk hasonló zenékkel"</string>
     <string name="music_home_from_account">"A fiókodból"</string>
-    <string name="music_discover_learning">"A Felfedezés még tanul"</string>
     <string name="music_discover_weekly">"Heti felfedezés"</string>
-    <string name="music_discover_weekly_sub">"Heti friss zenei válogatásod — minden héten új"</string>
     <string name="music_discover_radar">"Megjelenésradar"</string>
     <string name="music_discover_radar_sub">"A legújabb albumok és kislemezek a hallgatott előadóidtól"</string>
     <string name="music_discover_fans">"A rajongók ezt is szeretik"</string>
     <string name="music_discover_fans_sub">"A hallgatottakhoz közel álló előadók, akiket még nem hallgattál"</string>
-    <string name="music_explore_new_releases">"Új megjelenések"</string>
-    <string name="music_explore_charts">"Slágerlisták"</string>
     <string name="music_screen_youtube_account">"YouTube Music-fiók"</string>
     <string name="music_navidrome_albums">"Albumok"</string>
     <string name="music_party_approve">"%1$s jóváhagyása"</string>
@@ -476,8 +452,6 @@
     <string name="music_share_repeat_all">"Összes ismétlése"</string>
     <string name="music_share_volume">"Hangerő"</string>
     <string name="music_discover_empty">"Hallgass és kedvelj pár számot, aztán gyere vissza heti mixért, új megjelenésekért és rokon előadókért."</string>
-    <string name="music_discover_subtitle">"Neked új zenék, a kedvenceid alapján"</string>
-    <string name="music_explore_loading">"Új megjelenések és slágerlisták betöltése…"</string>
     <string name="music_home_building">"Válogatás készül abból, amit hallgatsz és kedvelsz…"</string>
     <string name="music_home_from_youtube">"A YOUTUBE MUSICRÓL"</string>
     <string name="music_integrations_spotify_connected">"Spotify csatlakoztatva."</string>

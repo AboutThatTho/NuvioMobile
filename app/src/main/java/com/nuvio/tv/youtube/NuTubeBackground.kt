@@ -6,6 +6,7 @@ import android.os.Looper
 import android.util.Log
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.music.InAppMusic
+import com.nuvio.tv.music.MusicVideoSession
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -99,12 +100,13 @@ object NuTubeBackground {
     /** True while [song] is a nuTube video carried on as audio (Music leaves it alone then). */
     fun owns(song: Song?): Boolean = song != null && song.videoId == _videoId.value
 
-    /** The nuTube player screen has gone. Carries the video on when one of its two buttons closed it, or the setting says to. */
-    fun onPlayerLeft(context: Context, last: Snapshot?) {
+    /** The nuTube player screen has gone. Carries the video on when one of its two buttons closed it, or the setting says to.
+     *  A [musicVideo] left any other way goes back to its song in Music. */
+    fun onPlayerLeft(context: Context, last: Snapshot?, musicVideo: Boolean = false) {
         val pressed = leavingAs
         leavingAs = null
         last ?: return
-        val mode = pressed ?: if (last.playing && YouTubeSettings.keepPlayingOnBack(context)) CarryOn.AUDIO else return
+        val mode = pressed ?: if (last.playing && !musicVideo && YouTubeSettings.keepPlayingOnBack(context)) CarryOn.AUDIO else return
         // Where the video actually stopped: its last reported position plus the time since (it was playing until
         // now), so the sound neither repeats nor skips what was just heard.
         val since = (android.os.SystemClock.elapsedRealtime() - last.atMs).coerceIn(0L, 2_000L)
@@ -275,11 +277,14 @@ fun NuTubeBackgroundPlayerHooks(
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val snapshot = androidx.compose.runtime.remember(videoId) { arrayOfNulls<NuTubeBackground.Snapshot>(1) }
+    val musicVideo = androidx.compose.runtime.remember(videoId) { MusicVideoSession.owns(videoId) }
     androidx.compose.runtime.LaunchedEffect(videoId) {
+        MusicVideoSession.onPlayerShows(videoId)
         val id = videoId ?: return@LaunchedEffect
         kotlinx.coroutines.flow.combine(player.playbackTimeline, player.uiState) { t, ui -> t to ui.isPlaying }
             .collect { (t, playing) ->
                 if (t.duration <= 0) return@collect
+                MusicVideoSession.onProgress(id, t.currentPosition, t.duration, playing)
                 val i = info()
                 snapshot[0] = NuTubeBackground.Snapshot(
                     videoId = id,
@@ -294,7 +299,7 @@ fun NuTubeBackgroundPlayerHooks(
             }
     }
     androidx.compose.runtime.DisposableEffect(videoId) {
-        onDispose { if (videoId != null) NuTubeBackground.onPlayerLeft(context, snapshot[0]) }
+        onDispose { if (videoId != null) NuTubeBackground.onPlayerLeft(context, snapshot[0], musicVideo) }
     }
     androidx.compose.runtime.LaunchedEffect(Unit) {
         player.uiState.collect { ui ->

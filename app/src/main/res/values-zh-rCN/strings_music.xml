@@ -34,11 +34,9 @@
     <string name="music_p2_streaming">"流媒体"</string>
     <string name="music_p2_this_device">"此设备"</string>
     <string name="music_p2_up_next">"接下来"</string>
-    <string name="music_p2_video">"视频"</string>
     <string name="music_p2_waiting_for_approval">"正在等待批准…"</string>
     <string name="music_p2_downloading_pct">"正在下载 · %1$d%%"</string>
     <string name="music_p2_connected_as">"以 %1$s 身份连接"</string>
-    <string name="music_tab_discover">"发现"</string>
     <string name="music_sources_on">"开启"</string>
     <string name="music_sources_off">"关闭"</string>
     <string name="music_gemini_cancel">"取消"</string>
@@ -67,7 +65,6 @@
     <string name="music_share_play">"播放"</string>
     <string name="music_share_download">"下载"</string>
     <string name="music_account_current">"播出中"</string>
-    <string name="music_discover_title">"发现"</string>
     <string name="music_search_show_all">"全部显示"</string>
     <string name="music_navidrome_connected_as">"以 %1$s 身份连接"</string>
     <string name="music_phone_connected_to">"已连接到 %1$s"</string>
@@ -98,7 +95,6 @@
     <string name="music_settings_pin_library_detail">"将你的播放列表保留在首页顶部"</string>
     <string name="music_settings_reset_rows">"重置首页各行"</string>
     <string name="music_settings_reset_rows_detail">"将每一行放回原来的位置"</string>
-    <string name="music_tab_explore">"探索"</string>
     <string name="music_tab_local">"本地"</string>
     <string name="music_sidebar_party">"派对"</string>
     <string name="music_section_jump_back_in">"继续收听"</string>
@@ -148,7 +144,6 @@
     <string name="music_p2_allow_storage_access">"允许访问存储"</string>
     <string name="music_p2_allow_storage_access_above_to">"请先在上方允许访问存储，才能共享本地音乐。"</string>
     <string name="music_p2_artist">"歌手"</string>
-    <string name="music_p2_browse">"浏览"</string>
     <string name="music_p2_canvas_lyrics">"动态画布歌词"</string>
     <string name="music_p2_catalogue_track">"曲库曲目"</string>
     <string name="music_p2_choose_download_on_an_album">"在专辑、播放列表或曲目上选择“下载”，即可离线保存。"</string>
@@ -178,7 +173,6 @@
     <string name="music_p2_lyrics">"歌词"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"此曲目的歌词没有时间同步。"</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"在“下载”页面管理下载、重试失败项目和释放空间。"</string>
-    <string name="music_p2_moods_moments_and_genres_for">"适合各种场合的心情、时刻和流派。"</string>
     <string name="music_p2_music_on_this_tv_usb">"此电视、U 盘和网络共享上的音乐。"</string>
     <string name="music_p2_music_playlist">"音乐播放列表"</string>
     <string name="music_p2_music_video">"音乐视频"</string>
@@ -189,7 +183,6 @@
     <string name="music_p2_no_songs_yet">"还没有歌曲"</string>
     <string name="music_p2_not_liked">"未喜欢"</string>
     <string name="music_p2_nothing_downloaded_yet">"还没有下载内容"</string>
-    <string name="music_p2_nothing_to_explore">"没有可探索的内容"</string>
     <string name="music_p2_nothing_to_play">"没有可播放的内容"</string>
     <string name="music_p2_now_playing">"正在播放"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio 需要权限才能读取此设备和 U 盘上的音乐文件。"</string>
@@ -254,7 +247,6 @@
     <string name="music_p2_download_failed_retry">"下载失败 · 选择以重试"</string>
     <string name="music_p2_songs_you_like_heart">"你喜欢的歌曲会显示在这里。请使用“正在播放”中的心形按钮。"</string>
     <string name="music_p2_sign_in_to_see_liked">"登录 YouTube Music 查看你赞过的歌曲和播放列表。"</string>
-    <string name="music_p2_service_no_moods">"音乐服务未返回任何心情或流派。"</string>
     <string name="music_integrations_spotify_account">"你的 Spotify 账户"</string>
     <string name="music_integrations_spotify_subtitle">"在此电视上登录，或导入公开播放列表。"</string>
     <string name="music_p2_playing_from_source">"播放来源：%1$s"</string>
@@ -390,18 +382,6 @@
     <string name="music_party_step_add_help">"它会进入共享队列。"</string>
     <string name="music_party_clear_up_next">"清空待播"</string>
     <string name="music_party_approval_off">"审批：关"</string>
-    <string name="music_video_load_failed">"无法加载此音乐视频。"</string>
-    <string name="music_video_unavailable">"视频不可用"</string>
-    <string name="music_video_previous_track">"上一首"</string>
-    <string name="music_video_back_resumes">"按返回键回到歌曲"</string>
-    <string name="music_video_forward_10">"快进 10 秒"</string>
-    <string name="music_video_switch_audio">"切换到音频"</string>
-    <string name="music_video_play_failed">"无法播放此音乐视频。"</string>
-    <string name="music_video_back_10">"快退 10 秒"</string>
-    <string name="music_video_back_song">"返回歌曲"</string>
-    <string name="music_video_label">"音乐视频"</string>
-    <string name="music_video_next_track">"下一首"</string>
-    <string name="music_video_back_now_playing">"返回正在播放"</string>
     <string name="music_new_qr">"新二维码"</string>
     <string name="music_phone_wifi_help">"仅同一 Wi-Fi 可访问。此链接五分钟后失效。"</string>
     <string name="music_phone_scan_help">"扫描二维码并在手机上填写表单。电视也会保留已输入的表单。"</string>
@@ -424,15 +404,11 @@
     <string name="music_home_daily_mixes">"你的每日合辑"</string>
     <string name="music_home_daily_mixes_sub">"你喜爱的歌手，搭配风格相近的音乐"</string>
     <string name="music_home_from_account">"来自你的账户"</string>
-    <string name="music_discover_learning">"“发现”仍在了解你的喜好"</string>
     <string name="music_discover_weekly">"每周发现"</string>
-    <string name="music_discover_weekly_sub">"每周新鲜音乐合辑——每周更新"</string>
     <string name="music_discover_radar">"新歌雷达"</string>
     <string name="music_discover_radar_sub">"你常听歌手的最新专辑和单曲"</string>
     <string name="music_discover_fans">"乐迷还喜欢"</string>
     <string name="music_discover_fans_sub">"与你常听歌手风格相近、你还没听过的歌手"</string>
-    <string name="music_explore_new_releases">"新发行"</string>
-    <string name="music_explore_charts">"排行榜"</string>
     <string name="music_screen_youtube_account">"YouTube Music 账户"</string>
     <string name="music_navidrome_albums">"专辑"</string>
     <string name="music_party_approve">"批准 %1$s"</string>
@@ -474,8 +450,6 @@
     <string name="music_share_repeat_all">"列表循环"</string>
     <string name="music_share_volume">"音量"</string>
     <string name="music_discover_empty">"播放并喜欢几首歌后再回来，即可获得每周合辑、新发行和相关歌手。"</string>
-    <string name="music_discover_subtitle">"根据你的喜好挑选的新音乐"</string>
-    <string name="music_explore_loading">"正在加载新发行和排行榜…"</string>
     <string name="music_home_building">"正在根据你的播放和喜好生成精选…"</string>
     <string name="music_home_from_youtube">"来自 YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify 已连接。"</string>

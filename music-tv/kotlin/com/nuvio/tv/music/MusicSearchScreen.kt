@@ -67,6 +67,8 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import com.music.bitchord.data.model.MoodGenre
+import com.music.bitchord.data.model.MoodGenreSection
 import com.nuvio.tv.R
 import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.mobile.mobileDp
@@ -91,6 +93,9 @@ internal fun MusicSearchScreen(
     onLoadMore: () -> Unit,
     /** A radio station was started: show Now Playing. */
     onStationPlayed: () -> Unit,
+    /** Moods and genres to browse until something is searched for. */
+    moods: List<MoodGenreSection> = emptyList(),
+    onMoodClick: (MoodGenre) -> Unit = {},
     modifier: Modifier = Modifier,
     boxFocus: FocusRequester = remember { FocusRequester() },
     onBoxShown: (Boolean) -> Unit = {}
@@ -297,6 +302,7 @@ internal fun MusicSearchScreen(
                 modifier = Modifier.weight(1f)
             )
             state.loading && state.rows.isEmpty() -> MusicLoading(Modifier.weight(1f).fillMaxWidth())
+            !state.submitted && moods.isNotEmpty() -> MusicMoodBrowser(moods, onMoodClick, Modifier.weight(1f))
             !state.submitted -> MusicEmptyState(
                 title = stringResource(R.string.music_p2_search_music),
                 message = stringResource(R.string.music_p2_find_a_song_an_album),

@@ -38,7 +38,6 @@
     <string name="music_p2_waiting_for_approval">"Čekání na schválení…"</string>
     <string name="music_p2_downloading_pct">"Stahování · %1$d%%"</string>
     <string name="music_p2_connected_as">"Připojeno jako %1$s"</string>
-    <string name="music_tab_discover">"Objevovat"</string>
     <string name="music_sources_on">"Zapnuto"</string>
     <string name="music_sources_off">"Vypnuto"</string>
     <string name="music_gemini_cancel">"Zrušit"</string>
@@ -66,7 +65,6 @@
     <string name="music_share_next">"Další"</string>
     <string name="music_share_download">"Stáhnout"</string>
     <string name="music_account_current">"Aktuální"</string>
-    <string name="music_discover_title">"Objevovat"</string>
     <string name="music_search_show_all">"Zobrazit vše"</string>
     <string name="music_navidrome_connected_as">"Připojeno jako %1$s"</string>
     <string name="music_phone_connected_to">"Připojeno k %1$s"</string>
@@ -97,7 +95,6 @@
     <string name="music_settings_pin_library_detail">"Nechat vaše playlisty nahoře na domovské stránce"</string>
     <string name="music_settings_reset_rows">"Obnovit řádky domovské stránky"</string>
     <string name="music_settings_reset_rows_detail">"Vrátit každý řádek na obvyklé místo"</string>
-    <string name="music_tab_explore">"Prozkoumat"</string>
     <string name="music_tab_local">"Místní"</string>
     <string name="music_sidebar_party">"Párty"</string>
     <string name="music_section_jump_back_in">"Vraťte se k poslechu"</string>
@@ -148,7 +145,6 @@
     <string name="music_p2_allow_storage_access">"Povolit přístup k úložišti"</string>
     <string name="music_p2_allow_storage_access_above_to">"Pro sdílení místní hudby povolte výše přístup k úložišti."</string>
     <string name="music_p2_artist">"Interpret"</string>
-    <string name="music_p2_browse">"PROCHÁZET"</string>
     <string name="music_p2_canvas_lyrics">"Text na plátně"</string>
     <string name="music_p2_catalogue_track">"Skladba z katalogu"</string>
     <string name="music_p2_choose_download_on_an_album">"Volbou Stáhnout u alba, playlistu nebo skladby je budete mít offline."</string>
@@ -178,7 +174,6 @@
     <string name="music_p2_lyrics">"Text"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Text této skladby není časově synchronizovaný."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Stahování, opakování neúspěšných a volné místo spravujte na obrazovce Stahování."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Nálady, chvíle a žánry pro každý poslech."</string>
     <string name="music_p2_music_on_this_tv_usb">"Hudba z této televize, USB disků a síťového sdílení."</string>
     <string name="music_p2_music_playlist">"Hudební playlist"</string>
     <string name="music_p2_music_video">"Hudební video"</string>
@@ -188,7 +183,6 @@
     <string name="music_p2_no_songs_yet">"Zatím žádné skladby"</string>
     <string name="music_p2_not_liked">"Nelíbí se"</string>
     <string name="music_p2_nothing_downloaded_yet">"Zatím nic staženo"</string>
-    <string name="music_p2_nothing_to_explore">"Nic k prozkoumání"</string>
     <string name="music_p2_nothing_to_play">"Nic k přehrání"</string>
     <string name="music_p2_now_playing">"PRÁVĚ HRAJE"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio potřebuje oprávnění ke čtení hudebních souborů v zařízení a na USB discích."</string>
@@ -239,7 +233,6 @@
     <string name="music_p2_upload">"Nahrát"</string>
     <string name="music_p2_upload_local_music">"Nahrát místní hudbu"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Nahraje místní skladby do složky „Nuvio Music“ na vašem Disku."</string>
-    <string name="music_p2_video">"Video"</string>
     <string name="music_p2_video_upload">"Nahrání videa"</string>
     <string name="music_p2_waiting">"Čekání…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Čeká se na Wi-Fi. Stahování bude pokračovat v neměřené síti."</string>
@@ -253,7 +246,6 @@
     <string name="music_p2_download_failed_retry">"Stahování selhalo · vyberte pro opakování"</string>
     <string name="music_p2_songs_you_like_heart">"Zde se zobrazí skladby, které se vám líbí. Použijte srdce v Právě hraje."</string>
     <string name="music_p2_sign_in_to_see_liked">"Pro zobrazení oblíbených skladeb a playlistů se přihlaste k YouTube Music."</string>
-    <string name="music_p2_service_no_moods">"Hudební služba neposlala žádné nálady ani žánry."</string>
     <string name="music_integrations_spotify_account">"váš účet Spotify"</string>
     <string name="music_integrations_spotify_subtitle">"Přihlaste se na této televizi nebo importujte veřejný playlist."</string>
     <string name="music_p2_playing_from_source">"PŘEHRÁVÁ SE Z %1$s"</string>
@@ -390,18 +382,6 @@
     <string name="music_party_step_add_help">"Zařadí se do sdílené fronty."</string>
     <string name="music_party_clear_up_next">"Vymazat nadcházející"</string>
     <string name="music_party_approval_off">"Schvalování: vyp."</string>
-    <string name="music_video_load_failed">"Toto hudební video se nepodařilo načíst."</string>
-    <string name="music_video_unavailable">"Video není dostupné"</string>
-    <string name="music_video_previous_track">"Předchozí skladba"</string>
-    <string name="music_video_back_resumes">"Zpět obnoví skladbu"</string>
-    <string name="music_video_forward_10">"O 10 sekund vpřed"</string>
-    <string name="music_video_switch_audio">"Přepnout na zvuk"</string>
-    <string name="music_video_play_failed">"Toto hudební video se nepodařilo přehrát."</string>
-    <string name="music_video_back_10">"O 10 sekund zpět"</string>
-    <string name="music_video_back_song">"Zpět ke skladbě"</string>
-    <string name="music_video_label">"HUDEBNÍ VIDEO"</string>
-    <string name="music_video_next_track">"Další skladba"</string>
-    <string name="music_video_back_now_playing">"Zpět na Právě hraje"</string>
     <string name="music_new_qr">"Nový QR"</string>
     <string name="music_phone_wifi_help">"Dostupné jen na stejné Wi-Fi. Platnost odkazu vyprší za pět minut."</string>
     <string name="music_phone_scan_help">"Naskenujte kód a vyplňte formulář v telefonu. Na televizi zůstává i psaný formulář."</string>
@@ -424,15 +404,11 @@
     <string name="music_home_daily_mixes">"Vaše denní mixy"</string>
     <string name="music_home_daily_mixes_sub">"Vaši oblíbení interpreti s podobnou hudbou"</string>
     <string name="music_home_from_account">"Z vašeho účtu"</string>
-    <string name="music_discover_learning">"Objevovat se stále učí"</string>
     <string name="music_discover_weekly">"Discover Weekly"</string>
-    <string name="music_discover_weekly_sub">"Váš týdenní mix nové hudby — každý týden nový"</string>
     <string name="music_discover_radar">"Radar novinek"</string>
     <string name="music_discover_radar_sub">"Nejnovější alba a singly interpretů, které posloucháte"</string>
     <string name="music_discover_fans">"Fanoušci mají rádi i"</string>
     <string name="music_discover_fans_sub">"Interpreti blízcí těm, které posloucháte a které jste ještě neslyšeli"</string>
-    <string name="music_explore_new_releases">"Nově vydané"</string>
-    <string name="music_explore_charts">"Žebříčky"</string>
     <string name="music_screen_playlist">"Playlist"</string>
     <string name="music_screen_youtube_account">"Účet YouTube Music"</string>
     <string name="music_navidrome_albums">"Alba"</string>
@@ -480,8 +456,6 @@
     <string name="music_share_repeat_all">"Opakovat vše"</string>
     <string name="music_share_volume">"Hlasitost"</string>
     <string name="music_discover_empty">"Pusťte si a označte pár skladeb a pak se vraťte pro týdenní mix, novinky a příbuzné interprety."</string>
-    <string name="music_discover_subtitle">"Pro vás nová hudba vybraná podle toho, co máte rádi"</string>
-    <string name="music_explore_loading">"Načítání novinek a žebříčků…"</string>
     <string name="music_home_building">"Sestavují se tipy z toho, co posloucháte a máte rádi…"</string>
     <string name="music_home_from_youtube">"Z YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify připojeno."</string>

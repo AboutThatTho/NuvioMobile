@@ -280,8 +280,11 @@ internal fun MusicArtwork(
     iconSize: Dp = 30.dp,
     artworkPx: Int = 480,
     /** What the picture is of: without one, or if it doesn't load, a music note in this name's colour stands in. */
-    name: String? = null
+    name: String? = null,
+    /** Gets the picture's own colour once it has loaded ([rememberArtTint]). */
+    onArtColor: ((Color) -> Unit)? = null
 ) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val shape = RoundedCornerShape(cornerRadius)
     val (first, second) = musicAuroraColors()
     // YouTube serves every size from the same image URL. Ask for a sharp source instead of
@@ -318,10 +321,21 @@ internal fun MusicArtwork(
                 contentDescription = null,
                 error = note,
                 contentScale = ContentScale.Crop,
+                onSuccess = { loaded ->
+                    if (onArtColor != null) scope.launch { MusicArtColors.sample(url, loaded.result.image)?.let(onArtColor) }
+                },
                 modifier = Modifier.fillMaxSize()
             )
         }
     }
+}
+
+/**
+ * A focused card or tile, drawn bigger, not resized: a resized focused card made the taller square cards in a mixed row
+ * count as "below" it, so Down jumped along the row instead of to the next row.
+ */
+internal fun Modifier.musicLift(by: () -> Float): Modifier = drawWithContent {
+    scale(by(), by(), Offset(size.width / 2f, size.height / 2f)) { this@drawWithContent.drawContent() }
 }
 
 @Composable
@@ -345,13 +359,7 @@ internal fun MusicCard(
     Column(
         modifier
             .width(if (item.isVideo) rememberMusicVideoWidth() else cover)
-            // Drawn bigger, not resized: a resized focused card made the taller square cards in a mixed row
-            // count as "below" it, so Down jumped along the row instead of to the next row.
-            .drawWithContent {
-                scale(cardScale, cardScale, Offset(size.width / 2f, size.height / 2f)) {
-                    this@drawWithContent.drawContent()
-                }
-            }
+            .musicLift { cardScale }
             .onFocusChanged { focused = it.isFocused }
             .then(holdKeys)
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
@@ -458,7 +466,7 @@ internal fun MusicShelfRow(
             }
         }
         Spacer(Modifier.height(10.dp))
-        MusicCardRow { first ->
+        MusicCardRow(square = shelf.items.any { !it.isVideo }) { first ->
             itemsIndexed(
                 items = shelf.items,
                 key = { index, item ->

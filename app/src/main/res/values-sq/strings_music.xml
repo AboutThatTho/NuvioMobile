@@ -37,7 +37,6 @@
     <string name="music_p2_waiting_for_approval">"Në pritje të miratimit…"</string>
     <string name="music_p2_downloading_pct">"Po shkarkohet · %1$d%%"</string>
     <string name="music_p2_connected_as">"Lidhur si %1$s"</string>
-    <string name="music_tab_discover">"Zbulo"</string>
     <string name="music_sources_on">"Aktiv"</string>
     <string name="music_sources_off">"Joaktiv"</string>
     <string name="music_gemini_cancel">"Anulo"</string>
@@ -65,7 +64,6 @@
     <string name="music_share_play">"Luaj"</string>
     <string name="music_share_download">"Shkarkimi"</string>
     <string name="music_account_current">"Aktual"</string>
-    <string name="music_discover_title">"Zbulo"</string>
     <string name="music_search_show_all">"Shfaq të gjitha"</string>
     <string name="music_navidrome_connected_as">"Lidhur si %1$s"</string>
     <string name="music_phone_connected_to">"E lidhur me %1$s"</string>
@@ -96,7 +94,6 @@
     <string name="music_settings_pin_library_detail">"Mbaj listat e tua në krye të Faqes kryesore"</string>
     <string name="music_settings_reset_rows">"Rivendos rreshtat e Faqes kryesore"</string>
     <string name="music_settings_reset_rows_detail">"Kthen çdo rresht në vendin e zakonshëm"</string>
-    <string name="music_tab_explore">"Eksploro"</string>
     <string name="music_tab_local">"Lokale"</string>
     <string name="music_sidebar_party">"Festë"</string>
     <string name="music_section_jump_back_in">"Kthehu aty ku ishe"</string>
@@ -146,7 +143,6 @@
     <string name="music_p2_allow_storage_access">"Lejo qasjen te memoria"</string>
     <string name="music_p2_allow_storage_access_above_to">"Lejo më lart qasjen te memoria për të ndarë muzikën lokale."</string>
     <string name="music_p2_artist">"Artisti"</string>
-    <string name="music_p2_browse">"SHFLETO"</string>
     <string name="music_p2_canvas_lyrics">"Tekste Canvas"</string>
     <string name="music_p2_catalogue_track">"Këngë nga katalogu"</string>
     <string name="music_p2_choose_download_on_an_album">"Zgjidh Shkarko te një album, listë ose këngë për ta mbajtur jashtë linje."</string>
@@ -176,7 +172,6 @@
     <string name="music_p2_lyrics">"Teksti"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Teksti i kësaj kënge nuk është i sinkronizuar në kohë."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Menaxho shkarkimet, riprovo ato që dështuan dhe liro hapësirë te ekrani Shkarkimet."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Humore, çaste dhe zhanre për çdo rast dëgjimi."</string>
     <string name="music_p2_music_on_this_tv_usb">"Muzikë në këtë televizor, në USB dhe në dosjen e rrjetit."</string>
     <string name="music_p2_music_playlist">"Listë muzikore"</string>
     <string name="music_p2_music_video">"Videoklip"</string>
@@ -187,7 +182,6 @@
     <string name="music_p2_no_songs_yet">"S\'ka ende këngë"</string>
     <string name="music_p2_not_liked">"Jo e pëlqyer"</string>
     <string name="music_p2_nothing_downloaded_yet">"S\'ka ende shkarkime"</string>
-    <string name="music_p2_nothing_to_explore">"S\'ka asgjë për të eksploruar"</string>
     <string name="music_p2_nothing_to_play">"S\'ka asgjë për të luajtur"</string>
     <string name="music_p2_now_playing">"PO LUHET"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio ka nevojë për leje për të lexuar skedarët muzikorë në këtë pajisje dhe në USB."</string>
@@ -239,7 +233,6 @@
     <string name="music_p2_upload">"Ngarko"</string>
     <string name="music_p2_upload_local_music">"Ngarko muzikë lokale"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Ngarkon këngët lokale te dosja \"Nuvio Music\" në Drive-in tënd."</string>
-    <string name="music_p2_video">"Video"</string>
     <string name="music_p2_video_upload">"Ngarkim videoje"</string>
     <string name="music_p2_waiting">"Po pritet…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Po pritet Wi-Fi. Shkarkimet vazhdojnë në një rrjet pa kufi të dhënash."</string>
@@ -253,7 +246,6 @@
     <string name="music_p2_download_failed_retry">"Shkarkimi dështoi · zgjidh për të riprovuar"</string>
     <string name="music_p2_songs_you_like_heart">"Këtu do të shfaqen këngët që pëlqen. Përdor zemrën te \"Po luhet\"."</string>
     <string name="music_p2_sign_in_to_see_liked">"Hyr në YouTube Music për të parë këngët e pëlqyera dhe listat."</string>
-    <string name="music_p2_service_no_moods">"Shërbimi i muzikës nuk dërgoi humore apo zhanre."</string>
     <string name="music_integrations_spotify_account">"llogaria jote Spotify"</string>
     <string name="music_integrations_spotify_subtitle">"Hyr në këtë televizor, ose importo një listë publike."</string>
     <string name="music_p2_playing_from_source">"PO LUHET NGA %1$s"</string>
@@ -390,18 +382,6 @@
     <string name="music_party_step_add_help">"Shkon në radhën e përbashkët."</string>
     <string name="music_party_clear_up_next">"Pastro në vazhdim"</string>
     <string name="music_party_approval_off">"Miratimi: joaktiv"</string>
-    <string name="music_video_load_failed">"Ky videoklip nuk u ngarkua dot."</string>
-    <string name="music_video_unavailable">"Videoja nuk ofrohet"</string>
-    <string name="music_video_previous_track">"Kënga e mëparshme"</string>
-    <string name="music_video_back_resumes">"Kthehu vazhdon këngën"</string>
-    <string name="music_video_forward_10">"10 sekonda përpara"</string>
-    <string name="music_video_switch_audio">"Kalo te audio"</string>
-    <string name="music_video_play_failed">"Ky videoklip nuk u luajt dot."</string>
-    <string name="music_video_back_10">"10 sekonda prapa"</string>
-    <string name="music_video_back_song">"Kthehu te kënga"</string>
-    <string name="music_video_label">"VIDEOKLIP"</string>
-    <string name="music_video_next_track">"Kënga tjetër"</string>
-    <string name="music_video_back_now_playing">"Kthehu te \"Po luhet\""</string>
     <string name="music_new_qr">"QR i ri"</string>
     <string name="music_phone_wifi_help">"Arrihet vetëm në të njëjtin Wi-Fi. Kjo lidhje skadon pas pesë minutash."</string>
     <string name="music_phone_scan_help">"Skano kodin dhe plotëso formularin në telefon. Televizori e mban edhe formularin e shkruar aty."</string>
@@ -424,15 +404,11 @@
     <string name="music_home_daily_mixes">"Mikset e tua ditore"</string>
     <string name="music_home_daily_mixes_sub">"Artistët e tu të preferuar, përzier me muzikë si e tyre"</string>
     <string name="music_home_from_account">"Nga llogaria jote"</string>
-    <string name="music_discover_learning">"Zbulo po mëson ende"</string>
     <string name="music_discover_weekly">"Zbulimet e javës"</string>
-    <string name="music_discover_weekly_sub">"Miksi yt javor me muzikë të re — i ri çdo javë"</string>
     <string name="music_discover_radar">"Radari i publikimeve"</string>
     <string name="music_discover_radar_sub">"Albumet dhe singlet më të fundit nga artistët që dëgjon"</string>
     <string name="music_discover_fans">"Fansat pëlqejnë edhe"</string>
     <string name="music_discover_fans_sub">"Artistë të afërt me ata që dëgjon, që s\'i ke dëgjuar ende"</string>
-    <string name="music_explore_new_releases">"Publikime të reja"</string>
-    <string name="music_explore_charts">"Klasifikimet"</string>
     <string name="music_screen_youtube_account">"Llogaria YouTube Music"</string>
     <string name="music_navidrome_albums">"Albumet"</string>
     <string name="music_party_approve">"Mirato %1$s"</string>
@@ -476,8 +452,6 @@
     <string name="music_share_repeat_all">"Përsërit të gjitha"</string>
     <string name="music_share_volume">"Volumi"</string>
     <string name="music_discover_empty">"Luaj dhe pëlqe disa këngë, pastaj kthehu për miksin javor, publikime të reja dhe artistë të ngjashëm."</string>
-    <string name="music_discover_subtitle">"Muzikë e re për ty, zgjedhur nga ajo që të pëlqen"</string>
-    <string name="music_explore_loading">"Po ngarkohen publikimet e reja dhe klasifikimet…"</string>
     <string name="music_home_building">"Po përgatiten zgjedhjet nga ajo që dëgjon dhe pëlqen…"</string>
     <string name="music_home_from_youtube">"NGA YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify u lidh."</string>

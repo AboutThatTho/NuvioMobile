@@ -33,7 +33,6 @@
     <string name="music_p2_waiting_for_approval">"Venter på godkendelse…"</string>
     <string name="music_p2_downloading_pct">"Downloader · %1$d%%"</string>
     <string name="music_p2_connected_as">"Tilknyttet som %1$s"</string>
-    <string name="music_tab_discover">"Opdag"</string>
     <string name="music_sources_on">"Til"</string>
     <string name="music_sources_off">"Fra"</string>
     <string name="music_gemini_cancel">"Annuller"</string>
@@ -61,7 +60,6 @@
     <string name="music_share_shuffle">"Bland"</string>
     <string name="music_share_play">"Afspil"</string>
     <string name="music_account_current">"Aktuel"</string>
-    <string name="music_discover_title">"Opdag"</string>
     <string name="music_search_show_all">"Vis alle"</string>
     <string name="music_navidrome_connected_as">"Tilknyttet som %1$s"</string>
     <string name="music_phone_connected_to">"Forbundet til %1$s"</string>
@@ -93,13 +91,11 @@
     <string name="music_settings_reset_rows">"Nulstil rækker på Hjem"</string>
     <string name="music_settings_reset_rows_detail">"Sæt alle rækker tilbage på deres sædvanlige plads"</string>
     <string name="music_downloads_title">"Downloads"</string>
-    <string name="music_p2_video">"Video"</string>
     <string name="music_p2_stop">"Stop"</string>
     <string name="music_p2_pause">"Pause"</string>
     <string name="music_p2_next">"Næste"</string>
     <string name="music_p2_working">"Arbejder…"</string>
     <string name="music_share_previous">"Forrige"</string>
-    <string name="music_tab_explore">"Udforsk"</string>
     <string name="music_tab_local">"Lokal"</string>
     <string name="music_sidebar_party">"Fest"</string>
     <string name="music_section_jump_back_in">"Fortsæt hvor du slap"</string>
@@ -149,7 +145,6 @@
     <string name="music_p2_allow_storage_access">"Tillad adgang til lageret"</string>
     <string name="music_p2_allow_storage_access_above_to">"Tillad adgang til lageret ovenfor for at dele lokal musik."</string>
     <string name="music_p2_artist">"Kunstner"</string>
-    <string name="music_p2_browse">"GENNEMSE"</string>
     <string name="music_p2_canvas_lyrics">"Canvas-sangtekster"</string>
     <string name="music_p2_catalogue_track">"Katalognummer"</string>
     <string name="music_p2_choose_download_on_an_album">"Vælg Download på et album, en playliste eller et nummer for at have det offline."</string>
@@ -179,7 +174,6 @@
     <string name="music_p2_lyrics">"Sangtekst"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Sangteksten er ikke tidssynkroniseret for dette nummer."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Administrer downloads, prøv fejlede igen, og frigør plads på skærmen Downloads."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Stemninger, øjeblikke og genrer til ethvert lytterum."</string>
     <string name="music_p2_music_on_this_tv_usb">"Musik på dette tv, USB-drev og dit netværksdrev."</string>
     <string name="music_p2_music_playlist">"Musikplayliste"</string>
     <string name="music_p2_music_video">"Musikvideo"</string>
@@ -189,7 +183,6 @@
     <string name="music_p2_no_songs_yet">"Ingen sange endnu"</string>
     <string name="music_p2_not_liked">"Ikke liket"</string>
     <string name="music_p2_nothing_downloaded_yet">"Intet downloadet endnu"</string>
-    <string name="music_p2_nothing_to_explore">"Intet at udforske"</string>
     <string name="music_p2_nothing_to_play">"Intet at afspille"</string>
     <string name="music_p2_now_playing">"AFSPILLES NU"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio skal have tilladelse til at læse musikfiler på denne enhed og på USB-drev."</string>
@@ -254,7 +247,6 @@
     <string name="music_p2_download_failed_retry">"Download mislykkedes · vælg for at prøve igen"</string>
     <string name="music_p2_songs_you_like_heart">"Sange, du synes om, vises her. Brug hjertet på Afspilles nu."</string>
     <string name="music_p2_sign_in_to_see_liked">"Log ind på YouTube Music for at se dine likede sange og playlister."</string>
-    <string name="music_p2_service_no_moods">"Musiktjenesten sendte ingen stemninger eller genrer."</string>
     <string name="music_integrations_spotify_account">"din Spotify-konto"</string>
     <string name="music_integrations_spotify_subtitle">"Log ind på dette tv, eller importer en offentlig playliste."</string>
     <string name="music_p2_playing_from_source">"AFSPILLES FRA %1$s"</string>
@@ -390,18 +382,6 @@
     <string name="music_party_step_add_help">"Den lander i den fælles kø."</string>
     <string name="music_party_clear_up_next">"Ryd næste"</string>
     <string name="music_party_approval_off">"Godkendelse: Fra"</string>
-    <string name="music_video_load_failed">"Musikvideoen kunne ikke indlæses."</string>
-    <string name="music_video_unavailable">"Videoen er ikke tilgængelig"</string>
-    <string name="music_video_previous_track">"Forrige nummer"</string>
-    <string name="music_video_back_resumes">"Tilbage genoptager sangen"</string>
-    <string name="music_video_forward_10">"10 sekunder frem"</string>
-    <string name="music_video_switch_audio">"Skift til lyd"</string>
-    <string name="music_video_play_failed">"Musikvideoen kunne ikke afspilles."</string>
-    <string name="music_video_back_10">"10 sekunder tilbage"</string>
-    <string name="music_video_back_song">"Tilbage til sangen"</string>
-    <string name="music_video_label">"MUSIKVIDEO"</string>
-    <string name="music_video_next_track">"Næste nummer"</string>
-    <string name="music_video_back_now_playing">"Tilbage til Afspilles nu"</string>
     <string name="music_new_qr">"Ny QR"</string>
     <string name="music_phone_wifi_help">"Kan kun nås på samme wi-fi. Linket udløber efter fem minutter."</string>
     <string name="music_phone_scan_help">"Scan koden, og udfyld formularen på telefonen. Tv\'et beholder også formularen til indtastning."</string>
@@ -424,15 +404,11 @@
     <string name="music_home_daily_mixes">"Dine daglige mix"</string>
     <string name="music_home_daily_mixes_sub">"Dine yndlingskunstnere blandet med lignende musik"</string>
     <string name="music_home_from_account">"Fra din konto"</string>
-    <string name="music_discover_learning">"Udforsk lærer dig stadig at kende"</string>
     <string name="music_discover_weekly">"Ugens opdagelser"</string>
-    <string name="music_discover_weekly_sub">"Dit ugentlige mixtape med ny musik — nyt hver uge"</string>
     <string name="music_discover_radar">"Udgivelsesradar"</string>
     <string name="music_discover_radar_sub">"De nyeste albums og singler fra kunstnere, du hører"</string>
     <string name="music_discover_fans">"Fans kan også lide"</string>
     <string name="music_discover_fans_sub">"Kunstnere tæt på dem, du hører, som du ikke har hørt endnu"</string>
-    <string name="music_explore_new_releases">"Nye udgivelser"</string>
-    <string name="music_explore_charts">"Hitlister"</string>
     <string name="music_screen_youtube_account">"YouTube Music-konto"</string>
     <string name="music_navidrome_albums">"Albums"</string>
     <string name="music_party_approve">"Godkend %1$s"</string>
@@ -476,8 +452,6 @@
     <string name="music_share_download">"Download"</string>
     <string name="music_share_volume">"Lydstyrke"</string>
     <string name="music_discover_empty">"Afspil og like et par sange, og kom så tilbage for et ugentligt mix, nye udgivelser og beslægtede kunstnere."</string>
-    <string name="music_discover_subtitle">"Musik, der er ny for dig, valgt ud fra det, du elsker"</string>
-    <string name="music_explore_loading">"Indlæser nye udgivelser og hitlister…"</string>
     <string name="music_home_building">"Sammensætter forslag ud fra det, du hører og liker…"</string>
     <string name="music_home_from_youtube">"FRA YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify tilknyttet."</string>

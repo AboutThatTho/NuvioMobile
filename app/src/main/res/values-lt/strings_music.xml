@@ -33,11 +33,9 @@
     <string name="music_p2_streaming">"Transliacijos"</string>
     <string name="music_p2_this_device">"Šis įrenginys"</string>
     <string name="music_p2_up_next">"Toliau"</string>
-    <string name="music_p2_video">"Vaizdas"</string>
     <string name="music_p2_waiting_for_approval">"Laukiama patvirtinimo…"</string>
     <string name="music_p2_downloading_pct">"Siunčiama · %1$d%%"</string>
     <string name="music_p2_connected_as">"Prisijungta kaip %1$s"</string>
-    <string name="music_tab_discover">"Atrasti"</string>
     <string name="music_sources_on">"Įjungta"</string>
     <string name="music_sources_off">"Išjungta"</string>
     <string name="music_gemini_cancel">"Atšaukti"</string>
@@ -68,7 +66,6 @@
     <string name="music_share_play">"Leisti"</string>
     <string name="music_share_download">"Atsisiųsti"</string>
     <string name="music_account_current">"Dabartinis"</string>
-    <string name="music_discover_title">"Atrasti"</string>
     <string name="music_search_show_all">"Rodyti visus"</string>
     <string name="music_navidrome_connected_as">"Prisijungta kaip %1$s"</string>
     <string name="music_phone_connected_to">"Prijungta prie %1$s"</string>
@@ -99,7 +96,6 @@
     <string name="music_settings_pin_library_detail">"Laikyti jūsų grojaraščius Pagrindinio viršuje"</string>
     <string name="music_settings_reset_rows">"Atkurti Pagrindinio eilutes"</string>
     <string name="music_settings_reset_rows_detail">"Grąžinti kiekvieną eilutę į įprastą vietą"</string>
-    <string name="music_tab_explore">"Naršyti"</string>
     <string name="music_tab_local">"Vietinė"</string>
     <string name="music_sidebar_party">"Vakarėlis"</string>
     <string name="music_section_jump_back_in">"Grįžkite prie"</string>
@@ -149,7 +145,6 @@
     <string name="music_p2_allow_storage_access">"Leisti prieigą prie saugyklos"</string>
     <string name="music_p2_allow_storage_access_above_to">"Kad galėtumėte bendrinti vietinę muziką, viršuje leiskite prieigą prie saugyklos."</string>
     <string name="music_p2_artist">"Atlikėjas"</string>
-    <string name="music_p2_browse">"NARŠYTI"</string>
     <string name="music_p2_canvas_lyrics">"Canvas žodžiai"</string>
     <string name="music_p2_catalogue_track">"Katalogo kūrinys"</string>
     <string name="music_p2_choose_download_on_an_album">"Albume, grojaraštyje ar kūrinyje pasirinkite „Atsisiųsti“, kad turėtumėte neprisijungę."</string>
@@ -180,7 +175,6 @@
     <string name="music_p2_lyrics">"Dainos žodžiai"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Šio kūrinio žodžiai nesinchronizuoti su laiku."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Ekrane „Atsisiuntimai“ tvarkykite atsisiuntimus, kartokite nepavykusius ir atlaisvinkite vietos."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Nuotaikos, akimirkos ir žanrai kiekvienam klausymui."</string>
     <string name="music_p2_music_on_this_tv_usb">"Muzika šiame televizoriuje, USB atmintinėse ir tinklo bendrinimo aplanke."</string>
     <string name="music_p2_music_playlist">"Muzikos grojaraštis"</string>
     <string name="music_p2_music_video">"Muzikinis klipas"</string>
@@ -191,7 +185,6 @@
     <string name="music_p2_no_songs_yet">"Dainų dar nėra"</string>
     <string name="music_p2_not_liked">"Nepažymėta „Patinka“"</string>
     <string name="music_p2_nothing_downloaded_yet">"Dar nieko neatsisiųsta"</string>
-    <string name="music_p2_nothing_to_explore">"Nėra ką naršyti"</string>
     <string name="music_p2_nothing_to_play">"Nėra ką groti"</string>
     <string name="music_p2_now_playing">"DABAR LEIDŽIAMA"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio reikia leidimo skaityti muzikos failus šiame įrenginyje ir USB atmintinėse."</string>
@@ -256,7 +249,6 @@
     <string name="music_p2_download_failed_retry">"Atsisiųsti nepavyko · pasirinkite ir kartokite"</string>
     <string name="music_p2_songs_you_like_heart">"Čia bus rodomos jums patikusios dainos. Spauskite širdelę ekrane „Dabar leidžiama“."</string>
     <string name="music_p2_sign_in_to_see_liked">"Prisijunkite prie „YouTube Music“, kad matytumėte patikusias dainas ir grojaraščius."</string>
-    <string name="music_p2_service_no_moods">"Muzikos paslauga neatsiuntė nuotaikų ar žanrų."</string>
     <string name="music_integrations_spotify_account">"jūsų Spotify paskyra"</string>
     <string name="music_integrations_spotify_subtitle">"Prisijunkite šiame televizoriuje arba importuokite viešą grojaraštį."</string>
     <string name="music_p2_playing_from_source">"GROJAMA IŠ %1$s"</string>
@@ -390,18 +382,6 @@
     <string name="music_party_step_add_help">"Ji atsiduria bendroje eilėje."</string>
     <string name="music_party_clear_up_next">"Išvalyti tolesnius"</string>
     <string name="music_party_approval_off">"Tvirtinimas: išjungtas"</string>
-    <string name="music_video_load_failed">"Šio muzikinio klipo įkelti nepavyko."</string>
-    <string name="music_video_unavailable">"Vaizdo įrašas nepasiekiamas"</string>
-    <string name="music_video_previous_track">"Ankstesnis kūrinys"</string>
-    <string name="music_video_back_resumes">"„Atgal“ tęsia dainą"</string>
-    <string name="music_video_forward_10">"10 sekundžių į priekį"</string>
-    <string name="music_video_switch_audio">"Perjungti į garsą"</string>
-    <string name="music_video_play_failed">"Šio muzikinio klipo paleisti nepavyko."</string>
-    <string name="music_video_back_10">"10 sekundžių atgal"</string>
-    <string name="music_video_back_song">"Grįžti į dainą"</string>
-    <string name="music_video_label">"MUZIKINIS KLIPAS"</string>
-    <string name="music_video_next_track">"Kitas kūrinys"</string>
-    <string name="music_video_back_now_playing">"Grįžti į „Dabar leidžiama“"</string>
     <string name="music_new_qr">"Naujas QR"</string>
     <string name="music_phone_wifi_help">"Pasiekiama tik tame pačiame Wi-Fi. Nuoroda galioja penkias minutes."</string>
     <string name="music_phone_scan_help">"Nuskaitykite kodą ir užpildykite formą telefone. Įvesta forma lieka ir televizoriuje."</string>
@@ -424,15 +404,11 @@
     <string name="music_home_daily_mixes">"Jūsų dienos rinkiniai"</string>
     <string name="music_home_daily_mixes_sub">"Mėgstami atlikėjai ir panaši į juos muzika"</string>
     <string name="music_home_from_account">"Iš jūsų paskyros"</string>
-    <string name="music_discover_learning">"Atradimai dar mokosi"</string>
     <string name="music_discover_weekly">"Savaitės atradimai"</string>
-    <string name="music_discover_weekly_sub">"Kassavaitinis naujos muzikos rinkinys – kas savaitę naujas"</string>
     <string name="music_discover_radar">"Naujų leidinių radaras"</string>
     <string name="music_discover_radar_sub">"Naujausi jūsų klausomų atlikėjų albumai ir singlai"</string>
     <string name="music_discover_fans">"Gerbėjams taip pat patinka"</string>
     <string name="music_discover_fans_sub">"Atlikėjai, artimi jūsų klausomiems, kurių dar negirdėjote"</string>
-    <string name="music_explore_new_releases">"Naujienos"</string>
-    <string name="music_explore_charts">"Topai"</string>
     <string name="music_screen_youtube_account">"„YouTube Music“ paskyra"</string>
     <string name="music_navidrome_albums">"Albumai"</string>
     <string name="music_party_approve">"Patvirtinti %1$s"</string>
@@ -480,8 +456,6 @@
     <string name="music_share_repeat_all">"Kartoti viską"</string>
     <string name="music_share_volume">"Garsumas"</string>
     <string name="music_discover_empty">"Paklausykite ir pažymėkite kelias dainas, o vėliau grįžkite – lauks savaitės rinkinys, naujienos ir panašūs atlikėjai."</string>
-    <string name="music_discover_subtitle">"Jums nauja muzika, atrinkta pagal tai, ką mėgstate"</string>
-    <string name="music_explore_loading">"Įkeliamos naujienos ir topai…"</string>
     <string name="music_home_building">"Sudaromi pasiūlymai pagal tai, ką klausote ir mėgstate…"</string>
     <string name="music_home_from_youtube">"IŠ „YOUTUBE MUSIC“"</string>
     <string name="music_integrations_spotify_connected">"Spotify prijungta."</string>

@@ -35,7 +35,6 @@
     <string name="music_p2_waiting_for_approval">"Väntar på godkännande…"</string>
     <string name="music_p2_downloading_pct">"Laddar ned · %1$d%%"</string>
     <string name="music_p2_connected_as">"Ansluten som %1$s"</string>
-    <string name="music_tab_discover">"Utforska"</string>
     <string name="music_sources_on">"På"</string>
     <string name="music_sources_off">"Av"</string>
     <string name="music_gemini_cancel">"Avbryt"</string>
@@ -64,7 +63,6 @@
     <string name="music_error_something">"Något gick fel"</string>
     <string name="music_share_play">"Spela upp"</string>
     <string name="music_account_current">"Aktuell"</string>
-    <string name="music_discover_title">"Utforska"</string>
     <string name="music_search_show_all">"Visa alla"</string>
     <string name="music_navidrome_connected_as">"Ansluten som %1$s"</string>
     <string name="music_phone_connected_to">"Ansluten till %1$s"</string>
@@ -95,7 +93,6 @@
     <string name="music_settings_pin_library_detail">"Behåll dina spellistor högst upp på Hem"</string>
     <string name="music_settings_reset_rows">"Återställ raderna på Hem"</string>
     <string name="music_settings_reset_rows_detail">"Sätt tillbaka alla rader på sin vanliga plats"</string>
-    <string name="music_tab_explore">"Utforska"</string>
     <string name="music_tab_local">"Lokalt"</string>
     <string name="music_sidebar_party">"Fest"</string>
     <string name="music_section_jump_back_in">"Fortsätt där du var"</string>
@@ -145,7 +142,6 @@
     <string name="music_p2_allow_storage_access">"Tillåt lagringsåtkomst"</string>
     <string name="music_p2_allow_storage_access_above_to">"Tillåt lagringsåtkomst ovan för att dela lokal musik."</string>
     <string name="music_p2_artist">"Artist"</string>
-    <string name="music_p2_browse">"BLÄDDRA"</string>
     <string name="music_p2_canvas_lyrics">"Låttexter på Canvas"</string>
     <string name="music_p2_catalogue_track">"Katalogspår"</string>
     <string name="music_p2_choose_download_on_an_album">"Välj Ladda ner på ett album, en spellista eller ett spår för att ha det offline."</string>
@@ -176,7 +172,6 @@
     <string name="music_p2_lyrics">"Låttext"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Låttexten är inte tidssynkad för det här spåret."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Hantera nedladdningar, försök igen och frigör utrymme på skärmen Nedladdningar."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Stämningar, stunder och genrer för alla lyssnarrum."</string>
     <string name="music_p2_music_on_this_tv_usb">"Musik på den här TV:n, USB-enheter och din nätverksdelning."</string>
     <string name="music_p2_music_playlist">"Musikspellista"</string>
     <string name="music_p2_music_video">"Musikvideo"</string>
@@ -187,7 +182,6 @@
     <string name="music_p2_no_songs_yet">"Inga låtar än"</string>
     <string name="music_p2_not_liked">"Inte gillad"</string>
     <string name="music_p2_nothing_downloaded_yet">"Inget nedladdat än"</string>
-    <string name="music_p2_nothing_to_explore">"Inget att utforska"</string>
     <string name="music_p2_nothing_to_play">"Inget att spela upp"</string>
     <string name="music_p2_now_playing">"SPELAS NU"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio behöver behörighet för att läsa musikfiler på den här enheten och på USB-enheter."</string>
@@ -240,7 +234,6 @@
     <string name="music_p2_upload">"Ladda upp"</string>
     <string name="music_p2_upload_local_music">"Ladda upp lokal musik"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Laddar upp lokala spår till en mapp ”Nuvio Music” på din egen Drive."</string>
-    <string name="music_p2_video">"Video"</string>
     <string name="music_p2_video_upload">"Videouppladdning"</string>
     <string name="music_p2_waiting">"Väntar…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Väntar på wifi. Nedladdningarna återupptas på ett nätverk utan datagräns."</string>
@@ -254,7 +247,6 @@
     <string name="music_p2_download_failed_retry">"Nedladdningen misslyckades · välj för att försöka igen"</string>
     <string name="music_p2_songs_you_like_heart">"Låtar du gillar visas här. Använd hjärtat på Spelas nu."</string>
     <string name="music_p2_sign_in_to_see_liked">"Logga in på YouTube Music för att se dina gillade låtar och spellistor."</string>
-    <string name="music_p2_service_no_moods">"Musiktjänsten skickade inga stämningar eller genrer."</string>
     <string name="music_integrations_spotify_account">"ditt Spotify-konto"</string>
     <string name="music_integrations_spotify_subtitle">"Logga in på den här TV:n eller importera en offentlig spellista."</string>
     <string name="music_p2_playing_from_source">"SPELAS FRÅN %1$s"</string>
@@ -388,18 +380,6 @@
     <string name="music_party_step_add_help">"Den hamnar i den gemensamma kön."</string>
     <string name="music_party_clear_up_next">"Rensa nästa"</string>
     <string name="music_party_approval_off">"Godkännande: Av"</string>
-    <string name="music_video_load_failed">"Det gick inte att läsa in musikvideon."</string>
-    <string name="music_video_unavailable">"Videon är inte tillgänglig"</string>
-    <string name="music_video_previous_track">"Föregående spår"</string>
-    <string name="music_video_back_resumes">"Bakåt återupptar låten"</string>
-    <string name="music_video_forward_10">"Spola framåt 10 sekunder"</string>
-    <string name="music_video_switch_audio">"Byt till ljud"</string>
-    <string name="music_video_play_failed">"Det gick inte att spela upp musikvideon."</string>
-    <string name="music_video_back_10">"Spola bakåt 10 sekunder"</string>
-    <string name="music_video_back_song">"Tillbaka till låten"</string>
-    <string name="music_video_label">"MUSIKVIDEO"</string>
-    <string name="music_video_next_track">"Nästa spår"</string>
-    <string name="music_video_back_now_playing">"Tillbaka till Spelas nu"</string>
     <string name="music_new_qr">"Ny QR"</string>
     <string name="music_phone_wifi_help">"Går bara att nå på samma wifi. Länken slutar gälla efter fem minuter."</string>
     <string name="music_phone_scan_help">"Skanna koden och fyll i formuläret på telefonen. TV:n behåller också det du skrivit."</string>
@@ -422,15 +402,11 @@
     <string name="music_home_daily_mixes">"Dina dagliga mixar"</string>
     <string name="music_home_daily_mixes_sub">"Dina favoritartister blandade med liknande musik"</string>
     <string name="music_home_from_account">"Från ditt konto"</string>
-    <string name="music_discover_learning">"Upptäck lär sig fortfarande"</string>
     <string name="music_discover_weekly">"Veckans upptäckter"</string>
-    <string name="music_discover_weekly_sub">"Ditt veckoblandband med ny musik, nytt varje vecka"</string>
     <string name="music_discover_radar">"Releaseradar"</string>
     <string name="music_discover_radar_sub">"De senaste albumen och singlarna från artister du spelar"</string>
     <string name="music_discover_fans">"Fans gillar även"</string>
     <string name="music_discover_fans_sub">"Artister som liknar dem du spelar och som du inte spelat än"</string>
-    <string name="music_explore_new_releases">"Nya släpp"</string>
-    <string name="music_explore_charts">"Topplistor"</string>
     <string name="music_screen_youtube_account">"YouTube Music-konto"</string>
     <string name="music_navidrome_albums">"Album"</string>
     <string name="music_party_approve">"Godkänn %1$s"</string>
@@ -476,8 +452,6 @@
     <string name="music_share_download">"Ladda ner"</string>
     <string name="music_share_volume">"Volym"</string>
     <string name="music_discover_empty">"Spela och gilla några låtar och kom sedan tillbaka för en veckomix, nya släpp och liknande artister."</string>
-    <string name="music_discover_subtitle">"Musik som är ny för dig, vald utifrån det du älskar"</string>
-    <string name="music_explore_loading">"Läser in nya släpp och topplistor…"</string>
     <string name="music_home_building">"Bygger dina val utifrån det du spelar och gillar…"</string>
     <string name="music_home_from_youtube">"FRÅN YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify anslutet."</string>

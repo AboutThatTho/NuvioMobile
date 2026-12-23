@@ -36,11 +36,9 @@
     <string name="music_p2_streaming">"Стримінг"</string>
     <string name="music_p2_this_device">"Цей пристрій"</string>
     <string name="music_p2_up_next">"Далі"</string>
-    <string name="music_p2_video">"Відео"</string>
     <string name="music_p2_waiting_for_approval">"Очікування підтвердження…"</string>
     <string name="music_p2_downloading_pct">"Завантаження · %1$d%%"</string>
     <string name="music_p2_connected_as">"Підключено як %1$s"</string>
-    <string name="music_tab_discover">"Навігатор"</string>
     <string name="music_sources_on">"Увімк"</string>
     <string name="music_sources_off">"Вимк"</string>
     <string name="music_gemini_cancel">"Скасувати"</string>
@@ -70,7 +68,6 @@
     <string name="music_share_next">"Далі"</string>
     <string name="music_share_download">"Завантажити"</string>
     <string name="music_account_current">"Поточний"</string>
-    <string name="music_discover_title">"Навігатор"</string>
     <string name="music_search_show_all">"Показати все"</string>
     <string name="music_navidrome_connected_as">"Підключено як %1$s"</string>
     <string name="music_phone_connected_to">"Під’єднано до %1$s"</string>
@@ -101,7 +98,6 @@
     <string name="music_settings_pin_library_detail">"Тримати ваші плейлисти вгорі Головної"</string>
     <string name="music_settings_reset_rows">"Скинути рядки Головної"</string>
     <string name="music_settings_reset_rows_detail">"Повернути кожен рядок на звичне місце"</string>
-    <string name="music_tab_explore">"Огляд"</string>
     <string name="music_tab_local">"Локальні"</string>
     <string name="music_sidebar_party">"Вечірка"</string>
     <string name="music_section_jump_back_in">"Продовжити слухати"</string>
@@ -151,7 +147,6 @@
     <string name="music_p2_allow_storage_access">"Дозволити доступ до сховища"</string>
     <string name="music_p2_allow_storage_access_above_to">"Дозвольте вище доступ до сховища, щоб ділитися локальною музикою."</string>
     <string name="music_p2_artist">"Виконавець"</string>
-    <string name="music_p2_browse">"ОГЛЯД"</string>
     <string name="music_p2_canvas_lyrics">"Текст на полотні"</string>
     <string name="music_p2_catalogue_track">"Трек із каталогу"</string>
     <string name="music_p2_choose_download_on_an_album">"Виберіть «Завантажити» в альбомі, плейлисті чи треку, щоб слухати офлайн."</string>
@@ -181,7 +176,6 @@
     <string name="music_p2_lyrics">"Текст пісні"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Текст цього треку не синхронізований."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Керуйте завантаженнями, повторами й вільним місцем на екрані «Завантаження»."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Настрої, моменти й жанри для кожної нагоди."</string>
     <string name="music_p2_music_on_this_tv_usb">"Музика з телевізора, USB-накопичувачів і мережевої папки."</string>
     <string name="music_p2_music_playlist">"Музичний плейлист"</string>
     <string name="music_p2_music_video">"Музичне відео"</string>
@@ -191,7 +185,6 @@
     <string name="music_p2_no_songs_yet">"Пісень ще немає"</string>
     <string name="music_p2_not_liked">"Не вподобано"</string>
     <string name="music_p2_nothing_downloaded_yet">"Ще нічого не завантажено"</string>
-    <string name="music_p2_nothing_to_explore">"Нема що переглянути"</string>
     <string name="music_p2_nothing_to_play">"Нема що відтворити"</string>
     <string name="music_p2_now_playing">"ЗАРАЗ ГРАЄ"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio потрібен дозвіл читати музичні файли на пристрої та USB-накопичувачах."</string>
@@ -255,7 +248,6 @@
     <string name="music_p2_download_failed_retry">"Помилка завантаження · виберіть, щоб повторити"</string>
     <string name="music_p2_songs_you_like_heart">"Тут з’являться вподобані пісні. Натискайте серце в «Зараз грає»."</string>
     <string name="music_p2_sign_in_to_see_liked">"Увійдіть у YouTube Music, щоб бачити вподобані пісні та плейлисти."</string>
-    <string name="music_p2_service_no_moods">"Музичний сервіс не надіслав настроїв чи жанрів."</string>
     <string name="music_integrations_spotify_account">"ваш обліковий запис Spotify"</string>
     <string name="music_integrations_spotify_subtitle">"Увійдіть на цьому телевізорі або імпортуйте публічний плейлист."</string>
     <string name="music_p2_playing_from_source">"ГРАЄ З %1$s"</string>
@@ -391,18 +383,6 @@
     <string name="music_party_step_add_help">"Вона потрапить у спільну чергу."</string>
     <string name="music_party_clear_up_next">"Очистити чергу"</string>
     <string name="music_party_approval_off">"Схвалення: вимк."</string>
-    <string name="music_video_load_failed">"Не вдалося завантажити це музичне відео."</string>
-    <string name="music_video_unavailable">"Відео недоступне"</string>
-    <string name="music_video_previous_track">"Попередній трек"</string>
-    <string name="music_video_back_resumes">"«Назад» повертає пісню"</string>
-    <string name="music_video_forward_10">"Вперед на 10 секунд"</string>
-    <string name="music_video_switch_audio">"Перейти на звук"</string>
-    <string name="music_video_play_failed">"Не вдалося відтворити це музичне відео."</string>
-    <string name="music_video_back_10">"Назад на 10 секунд"</string>
-    <string name="music_video_back_song">"Назад до пісні"</string>
-    <string name="music_video_label">"МУЗИЧНЕ ВІДЕО"</string>
-    <string name="music_video_next_track">"Наступний трек"</string>
-    <string name="music_video_back_now_playing">"Назад до «Зараз грає»"</string>
     <string name="music_new_qr">"Новий QR"</string>
     <string name="music_phone_wifi_help">"Доступно лише в тій самій Wi-Fi. Посилання діє п’ять хвилин."</string>
     <string name="music_phone_scan_help">"Скануйте код і заповніть форму на телефоні. Введення з пульта теж лишається."</string>
@@ -425,15 +405,11 @@
     <string name="music_home_daily_mixes">"Ваші щоденні мікси"</string>
     <string name="music_home_daily_mixes_sub">"Ваші улюблені виконавці та схожа музика"</string>
     <string name="music_home_from_account">"З вашого облікового запису"</string>
-    <string name="music_discover_learning">"«Відкриття» ще навчається"</string>
     <string name="music_discover_weekly">"Discover Weekly"</string>
-    <string name="music_discover_weekly_sub">"Ваш щотижневий мікс нової музики — щотижня новий"</string>
     <string name="music_discover_radar">"Радар новинок"</string>
     <string name="music_discover_radar_sub">"Нові альбоми й сингли виконавців, яких ви слухаєте"</string>
     <string name="music_discover_fans">"Фанам також подобається"</string>
     <string name="music_discover_fans_sub">"Виконавці, близькі до ваших, яких ви ще не слухали"</string>
-    <string name="music_explore_new_releases">"Новинки"</string>
-    <string name="music_explore_charts">"Чарти"</string>
     <string name="music_screen_youtube_account">"Обліковий запис YouTube Music"</string>
     <string name="music_navidrome_albums">"Альбоми"</string>
     <string name="music_party_approve">"Схвалити %1$s"</string>
@@ -480,8 +456,6 @@
     <string name="music_share_repeat_all">"Повторювати все"</string>
     <string name="music_share_volume">"Гучність"</string>
     <string name="music_discover_empty">"Послухайте й вподобайте кілька пісень, а потім повертайтеся по тижневий мікс, новинки та схожих виконавців."</string>
-    <string name="music_discover_subtitle">"Нова для вас музика, дібрана за вашими вподобаннями"</string>
-    <string name="music_explore_loading">"Завантаження новинок і чартів…"</string>
     <string name="music_home_building">"Складаємо добірку з того, що ви слухаєте й вподобали…"</string>
     <string name="music_home_from_youtube">"З YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify підключено."</string>

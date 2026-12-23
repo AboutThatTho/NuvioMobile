@@ -33,7 +33,6 @@
     <string name="music_p2_waiting_for_approval">"स्वीकृति की प्रतीक्षा हो रही है…"</string>
     <string name="music_p2_downloading_pct">"डाउनलोड हो रहा है · %1$d%%"</string>
     <string name="music_p2_connected_as">"%1$s के रूप में कनेक्टेड"</string>
-    <string name="music_tab_discover">"डिस्कवर"</string>
     <string name="music_sources_on">"चालू"</string>
     <string name="music_sources_off">"ऑफ"</string>
     <string name="music_gemini_cancel">"रद्द करें"</string>
@@ -59,7 +58,6 @@
     <string name="music_share_shuffle">"शफ़ल"</string>
     <string name="music_share_play">"चलाएँ"</string>
     <string name="music_account_current">"वर्तमान"</string>
-    <string name="music_discover_title">"डिस्कवर"</string>
     <string name="music_search_show_all">"सभी दिखाएँ"</string>
     <string name="music_navidrome_connected_as">"%1$s के रूप में कनेक्टेड"</string>
     <string name="music_phone_connected_to">"%1$s से कनेक्टेड"</string>
@@ -91,7 +89,6 @@
     <string name="music_settings_reset_rows">"होम रो रीसेट करें"</string>
     <string name="music_settings_reset_rows_detail">"हर रो को उसकी सामान्य जगह पर रखें"</string>
     <string name="music_p2_results">"नतीजे"</string>
-    <string name="music_p2_video">"वीडियो"</string>
     <string name="music_p2_disconnect">"डिस्कनेक्ट करें"</string>
     <string name="music_p2_source">"सोर्स"</string>
     <string name="music_nav_label">"संगीत"</string>
@@ -99,7 +96,6 @@
     <string name="music_p2_next">"अगला"</string>
     <string name="music_p2_working">"काम हो रहा है…"</string>
     <string name="music_share_previous">"पिछला"</string>
-    <string name="music_tab_explore">"एक्सप्लोर"</string>
     <string name="music_tab_local">"लोकल"</string>
     <string name="music_sidebar_party">"पार्टी"</string>
     <string name="music_section_jump_back_in">"फिर से सुनें"</string>
@@ -149,7 +145,6 @@
     <string name="music_p2_allow_storage_access">"स्टोरेज की अनुमति दें"</string>
     <string name="music_p2_allow_storage_access_above_to">"लोकल संगीत साझा करने के लिए ऊपर स्टोरेज की अनुमति दें।"</string>
     <string name="music_p2_artist">"कलाकार"</string>
-    <string name="music_p2_browse">"ब्राउज़ करें"</string>
     <string name="music_p2_canvas_lyrics">"कैनवस लिरिक्स"</string>
     <string name="music_p2_catalogue_track">"कैटलॉग ट्रैक"</string>
     <string name="music_p2_choose_download_on_an_album">"ऑफ़लाइन रखने के लिए किसी एल्बम, प्लेलिस्ट या ट्रैक पर डाउनलोड चुनें।"</string>
@@ -179,7 +174,6 @@
     <string name="music_p2_lyrics">"लिरिक्स"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"इस ट्रैक के लिरिक्स समय के साथ सिंक नहीं हैं।"</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"डाउनलोड स्क्रीन में डाउनलोड प्रबंधित करें, विफल को दोबारा करें और जगह खाली करें।"</string>
-    <string name="music_p2_moods_moments_and_genres_for">"सुनने के हर कमरे के लिए मूड, पल और शैलियाँ।"</string>
     <string name="music_p2_music_on_this_tv_usb">"इस टीवी, USB ड्राइव और आपके नेटवर्क शेयर का संगीत।"</string>
     <string name="music_p2_music_playlist">"संगीत प्लेलिस्ट"</string>
     <string name="music_p2_music_video">"म्यूज़िक वीडियो"</string>
@@ -189,7 +183,6 @@
     <string name="music_p2_no_songs_yet">"अभी कोई गाना नहीं"</string>
     <string name="music_p2_not_liked">"लाइक नहीं"</string>
     <string name="music_p2_nothing_downloaded_yet">"अभी कुछ डाउनलोड नहीं"</string>
-    <string name="music_p2_nothing_to_explore">"एक्सप्लोर करने को कुछ नहीं"</string>
     <string name="music_p2_nothing_to_play">"चलाने को कुछ नहीं"</string>
     <string name="music_p2_now_playing">"अभी चल रहा"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"इस डिवाइस और USB ड्राइव की संगीत फ़ाइलें पढ़ने के लिए Nuvio को अनुमति चाहिए।"</string>
@@ -252,7 +245,6 @@
     <string name="music_p2_download_failed_retry">"डाउनलोड विफल · दोबारा करने के लिए चुनें"</string>
     <string name="music_p2_songs_you_like_heart">"आपके पसंदीदा गाने यहाँ दिखेंगे। अभी चल रहा पर दिल का बटन इस्तेमाल करें।"</string>
     <string name="music_p2_sign_in_to_see_liked">"अपने लाइक किए गाने और प्लेलिस्ट देखने के लिए YouTube Music में साइन इन करें।"</string>
-    <string name="music_p2_service_no_moods">"संगीत सेवा ने कोई मूड या शैली नहीं भेजी।"</string>
     <string name="music_integrations_spotify_account">"आपका Spotify अकाउंट"</string>
     <string name="music_integrations_spotify_subtitle">"इस टीवी पर साइन इन करें, या कोई सार्वजनिक प्लेलिस्ट इंपोर्ट करें।"</string>
     <string name="music_p2_playing_from_source">"%1$s से चल रहा"</string>
@@ -390,18 +382,6 @@
     <string name="music_party_step_add_help">"यह साझा कतार में जाता है।"</string>
     <string name="music_party_clear_up_next">"आगे की कतार साफ़ करें"</string>
     <string name="music_party_approval_off">"मंज़ूरी: बंद"</string>
-    <string name="music_video_load_failed">"यह म्यूज़िक वीडियो लोड नहीं हो सका।"</string>
-    <string name="music_video_unavailable">"वीडियो उपलब्ध नहीं"</string>
-    <string name="music_video_previous_track">"पिछला ट्रैक"</string>
-    <string name="music_video_back_resumes">"बैक से गाना जारी होता है"</string>
-    <string name="music_video_forward_10">"10 सेकंड आगे"</string>
-    <string name="music_video_switch_audio">"ऑडियो पर जाएँ"</string>
-    <string name="music_video_play_failed">"यह म्यूज़िक वीडियो नहीं चल सका।"</string>
-    <string name="music_video_back_10">"10 सेकंड पीछे"</string>
-    <string name="music_video_back_song">"गाने पर लौटें"</string>
-    <string name="music_video_label">"म्यूज़िक वीडियो"</string>
-    <string name="music_video_next_track">"अगला ट्रैक"</string>
-    <string name="music_video_back_now_playing">"अभी चल रहा पर लौटें"</string>
     <string name="music_new_qr">"नया QR"</string>
     <string name="music_phone_wifi_help">"केवल उसी Wi-Fi पर पहुँचा जा सकता है। यह लिंक पाँच मिनट बाद समाप्त होता है।"</string>
     <string name="music_phone_scan_help">"कोड स्कैन करें और फ़ोन पर फ़ॉर्म भरें। टीवी पर लिखा फ़ॉर्म भी बना रहता है।"</string>
@@ -424,15 +404,11 @@
     <string name="music_home_daily_mixes">"आपके रोज़ के मिक्स"</string>
     <string name="music_home_daily_mixes_sub">"आपके पसंदीदा कलाकार, उनके जैसे संगीत के साथ"</string>
     <string name="music_home_from_account">"आपके अकाउंट से"</string>
-    <string name="music_discover_learning">"डिस्कवर अभी सीख रहा है"</string>
     <string name="music_discover_weekly">"साप्ताहिक खोज"</string>
-    <string name="music_discover_weekly_sub">"ताज़ा संगीत का आपका साप्ताहिक मिक्सटेप — हर हफ़्ते नया"</string>
     <string name="music_discover_radar">"रिलीज़ रडार"</string>
     <string name="music_discover_radar_sub">"आपके सुने कलाकारों के नए एल्बम और सिंगल"</string>
     <string name="music_discover_fans">"प्रशंसक यह भी पसंद करते हैं"</string>
     <string name="music_discover_fans_sub">"आपके सुने कलाकारों जैसे कलाकार, जिन्हें आपने अभी नहीं सुना"</string>
-    <string name="music_explore_new_releases">"नई रिलीज़"</string>
-    <string name="music_explore_charts">"चार्ट"</string>
     <string name="music_screen_youtube_account">"YouTube Music अकाउंट"</string>
     <string name="music_navidrome_albums">"एल्बम"</string>
     <string name="music_party_approve">"%1$s को मंज़ूर करें"</string>
@@ -476,8 +452,6 @@
     <string name="music_share_download">"डाउनलोड"</string>
     <string name="music_share_volume">"वॉल्यूम"</string>
     <string name="music_discover_empty">"कुछ गाने चलाएँ और लाइक करें, फिर साप्ताहिक मिक्स, नई रिलीज़ और मिलते कलाकारों के लिए लौटें।"</string>
-    <string name="music_discover_subtitle">"आपके लिए नया संगीत, आपकी पसंद से चुना हुआ"</string>
-    <string name="music_explore_loading">"नई रिलीज़ और चार्ट लोड हो रहे हैं…"</string>
     <string name="music_home_building">"आपके चलाए और लाइक किए के आधार पर सुझाव बन रहे हैं…"</string>
     <string name="music_home_from_youtube">"YOUTUBE MUSIC से"</string>
     <string name="music_integrations_spotify_connected">"Spotify जुड़ गया।"</string>

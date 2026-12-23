@@ -64,177 +64,73 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import com.music.bitchord.data.model.MoodGenreSection
 
 /** Mood tiles fetch their cover two at a time; the repository caches the shelves. */
 private val moodCoverGate = Semaphore(2)
 
-@Composable
-internal fun MusicExploreScreen(
-    state: MusicExploreState,
-    onMoodClick: (MoodGenre) -> Unit,
-    onMoodBack: () -> Unit,
-    onShelfItemClick: (HomeShelf, Int) -> Unit,
-    onPlayShelfItem: (HomeShelf, Int) -> Unit,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val selected = state.selected
-    if (selected == null) {
-        val hasAnything = state.sections.isNotEmpty() ||
-            state.releases.isNotEmpty() || state.charts.isNotEmpty()
-        when {
-            state.loading && !hasAnything -> MusicLoading(modifier.fillMaxSize())
-            state.error != null && !hasAnything ->
-                MusicErrorState(state.error, onRetry, modifier)
-            !hasAnything -> MusicEmptyState(
-                title = stringResource(R.string.music_p2_nothing_to_explore),
-                message = stringResource(R.string.music_p2_service_no_moods),
-                modifier = modifier,
-                onRetry = onRetry
-            )
-            else -> MoodList(
-                state = state,
-                onMoodClick = onMoodClick,
-                onShelfItemClick = onShelfItemClick,
-                modifier = modifier
-            )
-        }
-    } else {
-        MoodDetail(
-            state = state,
-            onBack = onMoodBack,
-            onRetry = { selected?.let(onMoodClick) },
-            onShelfItemClick = onShelfItemClick,
-            onPlayShelfItem = onPlayShelfItem,
-            modifier = modifier
-        )
-    }
-}
+private val MOOD_TILE_HEIGHT = 96.dp
+private val HOME_MOOD_WIDTH = 220.dp
+private const val HOME_MOODS = 8
 
+/** Every mood and genre as tiles: the Search tab, until something is searched for. */
 @Composable
-private fun MoodList(
-    state: MusicExploreState,
-    onMoodClick: (MoodGenre) -> Unit,
-    onShelfItemClick: (HomeShelf, Int) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val firstMoodFocus = remember { FocusRequester() }
-    val columns = if (rememberIsMobileView()) 2 else 3
+internal fun MusicMoodBrowser(sections: List<MoodGenreSection>, onMoodClick: (MoodGenre) -> Unit, modifier: Modifier = Modifier) {
+    val columns = if (rememberIsMobileView()) 2 else 4
     val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize().listTopFade(listState),
-        contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(24.dp)
+        contentPadding = PaddingValues(top = 6.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        item(key = "explore-header") {
-            ExploreHeader()
-        }
-        itemsIndexed(
-            items = state.sections,
-            key = { index, section -> "${section.title}#$index" }
-        ) { sectionIndex, section ->
-            Column {
-                // The mockup goes straight from the screen head into the mood grid. Keep the
-                // label only when the server actually returns several groups.
-                if (state.sections.size > 1) {
-                    MusicSectionHeader(title = section.title)
-                    Spacer(Modifier.height(10.dp))
-                }
-                Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                    section.items.chunked(columns).forEachIndexed { rowIndex, row ->
-                        Row(
-                            Modifier.fillMaxWidth().padding(horizontal = 26.dp),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            row.forEachIndexed { columnIndex, mood ->
-                                val absoluteIndex = rowIndex * columns + columnIndex
-                                MoodTile(
-                                    mood = mood,
-                                    modifier = Modifier
-                                        .weight(1f)
-                                        .then(
-                                            if (sectionIndex == 0 && absoluteIndex == 0) {
-                                                Modifier.focusRequester(firstMoodFocus)
-                                            } else {
-                                                Modifier
-                                            }
-                                        ),
-                                    onClick = { onMoodClick(mood) }
-                                )
-                            }
-                            repeat(columns - row.size) {
-                                Spacer(Modifier.weight(1f))
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        if (state.releases.isNotEmpty()) {
-            item(key = "explore-releases-header") {
-                MusicSectionHeader(title = stringResource(R.string.music_explore_new_releases))
-            }
-            itemsIndexed(
-                items = state.releases,
-                key = { index, shelf -> "release#${shelf.title}#$index" }
-            ) { _, shelf ->
-                MusicShelfRow(
-                    shelf = shelf,
-                    onItemClick = { _, index -> onShelfItemClick(shelf, index) }
-                )
-            }
-        }
-        if (state.charts.isNotEmpty()) {
-            item(key = "explore-charts-header") {
-                MusicSectionHeader(title = stringResource(R.string.music_explore_charts))
-            }
-            itemsIndexed(
-                items = state.charts,
-                key = { index, shelf -> "chart#${shelf.title}#$index" }
-            ) { _, shelf ->
-                MusicShelfRow(
-                    shelf = shelf,
-                    onItemClick = { _, index -> onShelfItemClick(shelf, index) }
-                )
-            }
-        }
-        if (state.extrasLoading && state.releases.isEmpty() && state.charts.isEmpty()) {
-            item(key = "explore-extras-loading") {
-                Text(
-                    text = stringResource(R.string.music_explore_loading),
-                    color = MusicPalette.textSecondary,
-                    fontSize = MusicType.Tiny,
-                    modifier = Modifier.padding(horizontal = 26.dp)
-                )
+        sections.forEachIndexed { at, section ->
+            item(key = "title#$at") { MusicSectionHeader(title = section.title, modifier = Modifier.padding(top = if (at == 0) 0.dp else 10.dp)) }
+            // A line at a time, so only the tiles on screen look their covers up.
+            itemsIndexed(section.items.chunked(columns), key = { line, _ -> "$at#$line" }) { _, row ->
+                MusicTileGrid(row, columns) { _, mood, width -> MusicMoodTile(mood, width) { onMoodClick(mood) } }
             }
         }
     }
 }
 
+/** Home's Find Your Mood: the first moods in a row, then Show All, which opens the Search tab's full list. */
 @Composable
-private fun ExploreHeader() {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
-        Text(
-            text = stringResource(R.string.music_tab_explore),
-            color = MusicPalette.text,
-            fontFamily = MusicDisplay,
-            fontSize = MusicType.Display,
-            lineHeight = MusicType.HeadingLine,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.spokenHeading()
-        )
-        Spacer(Modifier.height(5.dp))
-        Text(
-            text = stringResource(R.string.music_p2_moods_moments_and_genres_for),
-            color = MusicPalette.textSecondary,
-            fontSize = MusicType.Body
-        )
+internal fun MusicMoodRow(moods: List<MoodGenre>, onMoodClick: (MoodGenre) -> Unit, onShowAll: () -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        MusicSectionHeader(title = stringResource(R.string.music_home_find_mood))
+        Spacer(Modifier.height(10.dp))
+        MusicCardRow { first ->
+            itemsIndexed(moods.take(HOME_MOODS), key = { index, mood -> "${mood.browseId}#$index" }) { index, mood ->
+                MusicMoodTile(mood, Modifier.width(HOME_MOOD_WIDTH).then(if (index == 0) first else Modifier)) { onMoodClick(mood) }
+            }
+            item(key = "show-all") {
+                var focused by remember { mutableStateOf(false) }
+                Box(
+                    Modifier
+                        .widthIn(min = HOME_MOOD_WIDTH / 2)
+                        .height(MOOD_TILE_HEIGHT)
+                        .onFocusChanged { focused = it.isFocused }
+                        .musicHighlight(focused, RoundedCornerShape(15.dp), rest = MusicPalette.surfaceRaised)
+                        .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onShowAll)
+                        .padding(horizontal = 15.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = stringResource(R.string.music_search_show_all),
+                        color = MusicPalette.text, fontSize = MusicType.Title, fontWeight = FontWeight.Bold, maxLines = 1
+                    )
+                }
+            }
+        }
     }
 }
 
+/** A mood or genre in YouTube's own colour for it, with its first cover at the right. */
 @Composable
-private fun MoodTile(
+internal fun MusicMoodTile(
     mood: MoodGenre,
     modifier: Modifier = Modifier,
     onClick: () -> Unit
@@ -271,16 +167,13 @@ private fun MoodTile(
     val light = lerp(base, MusicPalette.background, 0.46f)
     val dark = lerp(base, MusicPalette.background, 0.64f)
     val shape = RoundedCornerShape(15.dp)
-    // The tile is 109 dp tall with 15 dp padding, so the cover fills the inner height; a phone's tile is narrow.
-    val coverSize = mobileDp(79.dp, 52.dp)
+    // The tile is 96 dp tall with 15 dp padding, so the cover fills the inner height; a phone's tile is narrow.
+    val coverSize = mobileDp(66.dp, 52.dp)
     val background = Brush.linearGradient(listOf(light, dark))
     Box(
         modifier
-            .height(109.dp)
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            }
+            .height(MOOD_TILE_HEIGHT)
+            .musicLift { scale }
             .clip(shape)
             .background(background)
             .border(
@@ -313,27 +206,19 @@ private fun MoodTile(
             maxLines = 2,
             overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
             modifier = Modifier
-                .align(Alignment.TopStart)
+                .align(Alignment.CenterStart)
                 .padding(end = coverSize + 12.dp)
-        )
-        Text(
-            text = stringResource(R.string.music_p2_browse),
-            color = MusicLook.OnImage.copy(alpha = 0.68f),
-            fontSize = MusicType.Tiny,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = MusicType.LabelSpacing,
-            modifier = Modifier.align(Alignment.BottomStart)
         )
     }
 }
 
+/** One mood or genre: its shelves, under Back and its name. */
 @Composable
-private fun MoodDetail(
+internal fun MusicMoodScreen(
     state: MusicExploreState,
     onBack: () -> Unit,
     onRetry: () -> Unit,
     onShelfItemClick: (HomeShelf, Int) -> Unit,
-    onPlayShelfItem: (HomeShelf, Int) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val mood = state.selected ?: return
@@ -391,10 +276,7 @@ private fun MoodDetail(
                 items = state.selectedShelves,
                 key = { index, shelf -> "${shelf.title}#$index" }
             ) { _, shelf ->
-                MusicShelfRow(
-                    shelf = shelf,
-                    onItemClick = { _, index -> onShelfItemClick(shelf, index) }
-                )
+                MusicLayoutShelf(shelf) { index -> onShelfItemClick(shelf, index) }
             }
         }
     }

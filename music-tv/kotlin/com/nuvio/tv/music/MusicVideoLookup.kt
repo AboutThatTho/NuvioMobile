@@ -17,6 +17,9 @@ import kotlinx.coroutines.launch
 internal class MusicVideoLookup(private val scope: CoroutineScope) {
     private var pending: Job? = null
 
+    /** A selection's video is still being looked up. */
+    val waiting: Boolean get() = pending?.isActive == true
+
     fun select(song: Song, resolve: suspend (Song) -> Song?, show: (Song) -> Unit) {
         cancel()
         pending = scope.launch {
