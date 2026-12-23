@@ -19,6 +19,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.sports.SportsSettings
 import com.nuvio.tv.livetv.sports.SportsViewModel
+import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuHeading
 import com.nuvio.tv.ui.components.NuvioMenuRow

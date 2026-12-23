@@ -73,6 +73,7 @@ import androidx.compose.ui.unit.sp
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import com.nuvio.tv.mobile.mobileDialogMargin
 import com.nuvio.tv.mobile.mobileDialogScroll
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
