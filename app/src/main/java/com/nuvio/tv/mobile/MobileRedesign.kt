@@ -8,8 +8,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.platform.LocalConfiguration
 import com.nuvio.tv.livetv.sports.SportsLaunch
 import com.nuvio.tv.livetv.ui.ModernLook
+import kotlin.math.abs
 
 /*
  * The redesigned pages (`livetv/mui`) are drawn for a TV's width. A phone held sideways gets them, with its finger
@@ -44,6 +48,21 @@ private fun rememberOnLate(on: Boolean): Boolean {
     }
     return on && late
 }
+
+/**
+ * Phone: while the screen is turning, the page of the way it was held is laid out once in the new shape, cramped or cut
+ * off, before the page for the new way takes over. Nothing is drawn until the page and the screen agree again.
+ */
+@Composable
+internal fun Modifier.hiddenWhileTurning(): Modifier {
+    if (!rememberIsPhoneDevice()) return this
+    val screen = LocalConfiguration.current
+    val madeFor = screen.screenWidthDp * screen.densityDpi / 160f
+    return drawWithContent { if (abs(size.width - madeFor) < madeFor * TURNED) drawContent() }
+}
+
+/** A turn changes the width by far more than this; a cutout or a system bar by less. */
+private const val TURNED = 0.25f
 
 /** Smaller than this and the redesign's text and buttons are too small for a phone. */
 private const val SIDEWAYS_MIN = 0.72f

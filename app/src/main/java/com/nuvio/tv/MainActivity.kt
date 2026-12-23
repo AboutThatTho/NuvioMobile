@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
+import com.nuvio.tv.mobile.hiddenWhileTurning
 import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.ui.screens.ambient.AmbientIdleController
 import com.nuvio.tv.ui.screens.ambient.AmbientModeHost
@@ -1439,7 +1440,7 @@ open class MainActivity : ComponentActivity() {
                             screensaverShowing = screensaverShowing,
                             onIdle = handleSwitchProfile
                         )
-                        Box(modifier = Modifier.fillMaxSize()) {
+                        Box(modifier = Modifier.fillMaxSize().hiddenWhileTurning()) {
                             CompositionLocalProvider(
                                 LocalMediaAccess provides rememberMediaAccess(activeProfileId, actualRoute, navController),
                                 LocalNavViewModelStoreOwner provides navViewModelStoreOwner, com.nuvio.tv.mobile.LocalPhonePages provides com.nuvio.tv.mobile.rememberPhonePages(),
