@@ -124,7 +124,6 @@ internal fun MusicCardRow(
     content: androidx.compose.foundation.lazy.LazyListScope.(first: Modifier) -> Unit,
 ) {
     val first = remember { FocusRequester() }
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val rowState = androidx.compose.foundation.lazy.rememberLazyListState()
     var focused by remember { mutableStateOf(false) }
     // Set once you press a key in the row. Until then a highlight the page put here by itself while loading
@@ -140,7 +139,8 @@ internal fun MusicCardRow(
             modifier = Modifier
                 .rowEdgeFade(rowState, 27.dp)
                 .onFocusChanged {
-                    if (focused && !it.hasFocus && !used) scope.launch { rowState.scrollToItem(0) }
+                    // On the next layout: scrolling at once crashes when the row has just left the page.
+                    if (focused && !it.hasFocus && !used) rowState.requestScrollToItem(0)
                     focused = it.hasFocus
                 }
                 .onPreviewKeyEvent { used = true; false }

@@ -15,6 +15,11 @@ One plain line per change, added in the commit that makes it. This is the source
 - Home: Hold OK on an app to pin it to the gear panel.
 - Home: Reorder Home Catalogs now also has the Live TV row, row names and Collections, so everything about Home rows is on one page.
 - Home: Music and radio rows no longer say "Movie" behind their name.
+- Home: Titles above the rows are no longer drawn twice on top of each other, and no title shows over the Apps row.
+- Home: No more thin line beside the artist picture on Music and radio rows.
+- Home: In Reorder Home Catalogs, the first row scrolls into full view when you move down to it.
+- Side Menu: All page names fit now ("On Demand" was cut short), and a long menu shrinks a little more to fit under the logo. If it still doesn't fit, it fades out at the edge instead of being cut off.
+- Music: Fixed a possible crash when moving quickly between rows of songs or stations.
 - Gear Panel: Hold the Home button to open the gear panel anywhere, also during a movie or over apps like Netflix. Change it or turn it off in the Button Mapper.
 - Gear Panel: When you open the panel outside Home, it shows what's playing. Now Playing has a new look, the same on Home.
 - Gear Panel: Pick the buttons Now Playing has (previous, play, next, favorite) in Settings > Launcher > Now Playing. Previous is off to start with.

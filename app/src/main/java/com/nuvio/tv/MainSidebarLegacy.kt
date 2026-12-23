@@ -1,5 +1,6 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.activity.compose.BackHandler
@@ -377,10 +378,12 @@ internal fun LegacySidebarScaffold(
                             val room = maxHeight - 8.dp
                             // Shrinks towards the icons' middle, so they stay in the middle of the menu.
                             val iconsAt = (itemInset + NuvioTheme.sizes.avatars.md / 2) / maxWidth.coerceAtLeast(1.dp)
+                            val pagesScroll = androidx.compose.foundation.rememberScrollState()
                             Column(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                                    .listEdgeFade(pagesScroll)
+                                    .verticalScroll(pagesScroll)
                                     // Room for the highlighted item, which grows a little.
                                     .padding(vertical = 4.dp)
                             ) {

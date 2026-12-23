@@ -53,6 +53,13 @@ fun Modifier.rowEdgeFade(state: LazyListState, startPadding: Dp = ROW_FADE + HIG
 fun Modifier.listTopFade(state: LazyListState): Modifier =
     edgeFade(LIST_TOP_FADE, 0.dp, vertical = true, before = state::distanceToStart, after = { 0f })
 
+/** A short list that may just miss fitting (the side menu's pages): fades out at both ends while there is more there. */
+fun Modifier.listEdgeFade(state: ScrollState): Modifier = edgeFade(
+    LIST_TOP_FADE, LIST_TOP_FADE, vertical = true,
+    before = { state.value.toFloat() },
+    after = { (state.maxValue - state.value).toFloat() }
+)
+
 /** The same fade for a grid. */
 fun Modifier.listTopFade(state: LazyGridState): Modifier = edgeFade(
     LIST_TOP_FADE, 0.dp, vertical = true,

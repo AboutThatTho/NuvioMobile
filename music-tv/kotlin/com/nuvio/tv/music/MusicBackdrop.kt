@@ -105,7 +105,8 @@ internal object MusicBackdrop {
     internal fun draw(picture: Bitmap): Bitmap {
         val out = Bitmap.createBitmap(WIDTH, HEIGHT, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
-        val area = RectF(WIDTH * LEFT, 0f, WIDTH.toFloat(), HEIGHT.toFloat())
+        // On a whole pixel: half a pixel wouldn't fade out, and showed as a thin line down the page.
+        val area = RectF((WIDTH * LEFT).toInt().toFloat(), 0f, WIDTH.toFloat(), HEIGHT.toFloat())
         val smooth = Paint(Paint.FILTER_BITMAP_FLAG or Paint.DITHER_FLAG)
         val from = crop(picture, area.width() / area.height())
         // Blurred under the sharp one, so the edges melt away instead of showing half a face.
