@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.statusBarsPadding
 import com.nuvio.tv.mobile.rememberIsMobileView
@@ -291,7 +292,7 @@ fun LibraryScreen(
         modifier = Modifier
             .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Clear of the status bar in the mobile view
             .fillMaxSize()
-            .background(NuvioTheme.colors.Page)
+            .pageBackground(NuvioTheme.colors.Page)
             .restoreGridFocus {
                 val key = lastFocusedPosterKey?.takeIf { it in visibleItemIndexByKey } ?: firstVisibleCardKey
                 key?.let { posterFocusRequesters[it] }

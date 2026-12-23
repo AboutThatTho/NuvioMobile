@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Home
@@ -395,7 +396,7 @@ fun MusicScreen(
         Column(
             Modifier
                 .fillMaxSize()
-                .background(NuvioTheme.colors.Page)
+                .pageBackground(NuvioTheme.colors.Page)
         ) {
             MusicTopNavigation(
                 selectedTab = state.tab,

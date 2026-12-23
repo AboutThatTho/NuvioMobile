@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.AppColors
 import com.nuvio.tv.core.util.knownText
@@ -362,9 +364,9 @@ internal fun resolveBackdrop(style: String): String {
 @Composable
 internal fun Modifier.guideBackdrop(styleKey: String, modern: Boolean = ModernLook.on): Modifier {
     // Modern Interface: one flat charcoal, no colored glow (unless a background colour is picked: see MuiLiveTvScreen).
-    if (modern) return this.background(ModernLook.Background)
+    if (modern) return pageBackground(Modifier.background(ModernLook.Background))
     val style = resolveBackdrop(styleKey)
-    if (style == GuideColors.BLACK_BACKDROP) return this.background(LiveLook.Shade)
+    if (style == GuideColors.BLACK_BACKDROP) return pageBackground(Modifier.background(LiveLook.Shade))
     // One modifier per style, kept across redraws. Built fresh on every pass, its picture was
     // painted again (by the processor, five full-screen gradients) each time anything on the
     // screen changed: that was the guide's freezing.
@@ -385,7 +387,7 @@ internal fun Modifier.guideBackdrop(styleKey: String, modern: Boolean = ModernLo
             }
         }
     }
-    return this.then(painter)
+    return pageBackground(painter)
 }
 
 private fun backdropBrushes(style: String, w: Float, h: Float): List<Brush> {
@@ -571,7 +573,7 @@ internal fun ThemeGlow(backdrop: String, modifier: Modifier = Modifier) {
     if (style == GuideColors.BLACK_BACKDROP) return
     val accent = NuvioTheme.colors.Secondary
     val top = NuvioTheme.colors.BackgroundElevated
-    Box(modifier = modifier.drawBehind { drawThemeGlow(accent, top, size.width, size.height, style) })
+    Box(modifier = modifier.behindStatusBar().drawBehind { drawThemeGlow(accent, top, size.width, size.height, style) })
 }
 
 /**

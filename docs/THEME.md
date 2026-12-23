@@ -15,6 +15,9 @@ find the nearest upstream screen and match it.
   or, for a single feature's palette, into that feature's named set (`SportsLook`, `LiveLook`, `GuideColors`, `OneTubeColors`).
 - Dialogs, panels, menus and highlights are drawn by the shared pieces, so that they follow the theme the user picked
   (Classic or Glass): `docs/THEMES.md`, checked by `scripts/gen_theme_surfaces.py`.
+- A page's background goes up behind a phone's status bar: paint it with `Modifier.pageBackground(NuvioTheme.colors.Page)`
+  (not `.background`), and put `.behindStatusBar()` after the size of a picture or glow drawn behind a page
+  (`mobile/MobileStatusBarRoom.kt`). Neither changes anything on a TV.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 
 ## 2. Menus are Nuvio's menus

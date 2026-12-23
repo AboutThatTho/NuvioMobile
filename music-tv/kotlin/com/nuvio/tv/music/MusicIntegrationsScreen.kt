@@ -6,10 +6,10 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -88,7 +88,7 @@ internal fun MusicIntegrationsScreen(
 
     BackHandler(onBack = onClose)
 
-    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
+    Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         Column(Modifier.fillMaxSize().padding(horizontal = 26.dp, vertical = 8.dp)) {
             MusicPageHeader(
                 title = stringResource(R.string.music_integrations_title),

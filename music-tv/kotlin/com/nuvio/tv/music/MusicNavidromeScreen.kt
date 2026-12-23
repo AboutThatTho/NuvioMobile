@@ -7,6 +7,7 @@
 package com.nuvio.tv.music
 
 
+import com.nuvio.tv.mobile.pageBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -183,7 +184,7 @@ internal fun MusicNavidromeScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
+    Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
             MusicPageHeader(
                 title = stringResource(R.string.music_integrations_navidrome),

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
@@ -14,7 +15,6 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.util.Log
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -643,7 +643,7 @@ fun SearchScreen(
                 }
                 false
             }
-            .background(NuvioTheme.colors.Page),
+            .pageBackground(NuvioTheme.colors.Page),
         contentAlignment = Alignment.TopCenter
     ) {
         // A channel picked in the results plays behind them (TiviMate style).

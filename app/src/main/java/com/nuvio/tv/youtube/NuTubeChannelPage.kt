@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.mobile.behindStatusBar
 import androidx.compose.foundation.background
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -175,7 +176,7 @@ internal fun NuTubeChannelBackdrop(state: YtUiState, shown: Boolean, height: Dp)
     val thumbnail = newest.thumbnail ?: return
     val alpha by animateFloatAsState(if (shown) 1f else 0f, tween(220), label = "channelBackdrop") // theme-check: ok: an animation's debug name, never shown
     val page = NuvioTheme.colors.Background
-    Box(Modifier.fillMaxWidth().height(height).graphicsLayer { this.alpha = alpha }) {
+    Box(Modifier.fillMaxWidth().height(height).behindStatusBar().graphicsLayer { this.alpha = alpha }) {
         AsyncImage(
             // The biggest still YouTube keeps; older videos may not have it, then the card's own picture.
             model = newest.videoId?.let { "https://i.ytimg.com/vi/$it/maxresdefault.jpg" } ?: thumbnail,

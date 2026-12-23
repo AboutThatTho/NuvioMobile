@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 
 import androidx.compose.animation.core.LinearEasing
@@ -207,7 +208,7 @@ internal fun MusicNowPlayingScreen(
         }
     }
 
-    Box(modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
+    Box(modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         MusicAuroraBackground(
             modifier = Modifier.fillMaxSize()
         )

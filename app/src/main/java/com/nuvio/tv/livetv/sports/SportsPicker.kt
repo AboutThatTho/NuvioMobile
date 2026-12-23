@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioPrimitives
@@ -167,7 +168,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
     }
     LaunchedEffect(Unit) { delay(150); runCatching { firstSport.requestFocus() } }
 
-    Box(Modifier.fillMaxSize().background(colors.Page)) {
+    Box(Modifier.fillMaxSize().pageBackground(colors.Page)) {
         val phone = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Phone layout
         Column(Modifier.fillMaxSize().then(if (phone) Modifier.statusBarsPadding() else Modifier).padding(start = if (phone) 12.dp else 56.dp, end = if (phone) 12.dp else 44.dp, top = if (phone) 12.dp else 26.dp)) {
             if (phone) {

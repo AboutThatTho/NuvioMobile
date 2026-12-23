@@ -140,22 +140,13 @@ fun MobileScaffold(
     val navigationRoom = androidx.compose.foundation.layout.WindowInsets.Companion.navigationBars.asPaddingValues().calculateBottomPadding()
     var barHeight by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(BAR_HEIGHT + navigationRoom) }
     Box(Modifier.fillMaxSize()) {
-        // Search draws its field at the very top; keep it below the status bar (Home draws behind it on purpose).
         val baseRoute = currentRoute?.substringBefore('?')
         val liveFullNow by com.nuvio.tv.livetv.ui.LiveTvFullscreen.active.collectAsState()
-        // Every page sits below the status bar but the few drawn behind it on purpose (routesBehindStatusBar).
-        val padTop = !liveFullNow && baseRoute != null && baseRoute.substringBefore('/') !in routesBehindStatusBar
-        // Eased, so switching tabs slides the page under/out of the status bar instead of jumping.
         val topInset = androidx.compose.foundation.layout.WindowInsets.Companion.statusBars.asPaddingValues().calculateTopPadding()
-        val animTop by androidx.compose.animation.core.animateDpAsState(if (padTop) topInset else 0.dp, androidx.compose.animation.core.tween(300), label = "mobileTopInset")
-        // The status bar's room is given here, so pages that add their own (statusBarsPadding) don't add it twice.
-        val insets = Modifier.padding(top = animTop).then(
-            if (padTop) Modifier.consumeWindowInsets(androidx.compose.foundation.layout.WindowInsets.Companion.statusBars) else Modifier
-        )
-        Box(Modifier.fillMaxSize().then(insets)) {
-            // Each page keeps clear of the bar itself (mobilePage), so it doesn't change size as the bar goes.
+        Box(Modifier.fillMaxSize()) {
+            // Each page keeps clear of the bar and the clock itself (mobilePage), so it doesn't change size as the bar goes.
             androidx.compose.runtime.CompositionLocalProvider(
-                LocalMobileBarRoom provides MobileBarRoom(rootRoutes, if (liveFullNow) 0.dp else barHeight)
+                LocalMobileBarRoom provides MobileBarRoom(rootRoutes, if (liveFullNow) 0.dp else barHeight, topInset, liveFullNow)
             ) {
                 AppPages(
                     navController = navController,
@@ -172,7 +163,7 @@ fun MobileScaffold(
             )
             if (currentRoute != null && currentRoute.substringBefore('?') in routesNeedingBack) {
                 Box(
-                    Modifier.align(Alignment.TopStart).then(if (padTop) Modifier else Modifier.statusBarsPadding()).padding(8.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
+                    Modifier.align(Alignment.TopStart).statusBarsPadding().padding(8.dp).size(44.dp).clip(androidx.compose.foundation.shape.CircleShape)
                         .background(Color.Black.copy(alpha = 0.55f))
                         .clickable(role = Role.Button) { navController.popBackStack() },
                     contentAlignment = Alignment.Center,
@@ -327,6 +318,6 @@ internal val routesHoldingLandscape = setOf("player", "live_tv_player", "live_tv
  * Pages drawn behind the status bar on purpose: Home's hero, a title's backdrop, the players, the profile picker.
  * Every other page sits below it; listing the pages that needed it missed Library, Apps, Settings and more.
  */
-private val routesBehindStatusBar = setOf(
+internal val routesBehindStatusBar = setOf(
     "home", "detail", "player", "live_tv_player", "live_tv_multiview", "sports_multiview", "profile_selection",
 )

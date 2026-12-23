@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.stream
 
+import com.nuvio.tv.mobile.behindStatusBar
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.Box
@@ -51,6 +52,7 @@ internal fun StreamBackdrop(
 
     Box(modifier = modifier
         .fillMaxSize()
+        .behindStatusBar()
         .graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
     ) {
         // Backdrop image

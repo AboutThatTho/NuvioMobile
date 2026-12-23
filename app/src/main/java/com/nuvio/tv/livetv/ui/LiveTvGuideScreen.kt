@@ -2183,6 +2183,7 @@ private fun LiveTvGuideScreenBody(
         // them (the background and the theme glow), which looks the same.
         if (!fullscreen && pb != null && rb != null && pb.width > 1f) {
             val backdropResolved = resolveBackdrop(settings.guideBackdrop)
+            val above = com.nuvio.tv.mobile.LocalStatusBarRoom.current().toFloat()
             val accent = NuvioTheme.colors.Secondary
             val glowTop = NuvioTheme.colors.BackgroundElevated
             val showGlow = !ModernLook.on && (settings.showProgramDetails || settings.showPreview)
@@ -2201,8 +2202,10 @@ private fun LiveTvGuideScreenBody(
                 ) {
                     // Exactly what's behind the window: the guide's freeform backdrop.
                     translate(-left, -top) {
-                        drawGuideBackdrop(backdropResolved, rootW, rb.height)
-                        if (showGlow) drawThemeGlow(accent, glowTop, rootW, glowH, backdropResolved)
+                        translate(0f, -above) { // It starts up behind a phone's status bar (pageBackground).
+                            drawGuideBackdrop(backdropResolved, rootW, rb.height + above)
+                            if (showGlow) drawThemeGlow(accent, glowTop, rootW, glowH + above, backdropResolved)
+                        }
                         // The preview sits on the header's glass panel; paint that too.
                         val gb = headerGlassBounds
                         if (gb != null) {
