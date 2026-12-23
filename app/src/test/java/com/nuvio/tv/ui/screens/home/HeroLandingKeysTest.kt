@@ -245,17 +245,21 @@ class HeroLandingKeysTest {
             slides.value = List(3) { AmbientSlide("$it", "Title $it", "", null, emptyList(), itemId = "$it", apiType = "movie", catalogName = "New") }
             settled.value = true
         }
+        compose.waitForIdle()
         compose.mainClock.advanceTimeBy(500)
         compose.onNode(isFocused()).assertExists()
         assertEquals(false, true in seen)
         compose.runOnIdle { trigger = 1 }
+        compose.waitForIdle()
         compose.mainClock.advanceTimeBy(500)
         assertEquals("Home on the hero", false, true in seen)
         press(Key.DirectionDown)
+        compose.waitForIdle()
         compose.mainClock.advanceTimeBy(1000)
         assertEquals("Down reaches the card", true, seen.last())
         seen.clear()
         compose.runOnIdle { trigger = 2 }
+        compose.waitForIdle()
         compose.mainClock.advanceTimeBy(1000)
         assertEquals("Home in the rows: once off the card, and not back", listOf(false), seen)
     }
@@ -286,6 +290,7 @@ class HeroLandingKeysTest {
         compose.mainClock.advanceTimeBy(300)
         assertEquals(false, focused)
         compose.runOnIdle { settled.value = true }
+        compose.waitForIdle()
         compose.mainClock.advanceTimeBy(300)
         assertEquals(true, focused)
     }

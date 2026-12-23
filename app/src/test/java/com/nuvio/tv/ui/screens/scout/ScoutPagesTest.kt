@@ -181,6 +181,9 @@ class ScoutPagesTest {
     private fun press(key: Key) = press(listOf(key))
     private fun named(name: String) = compose.onNodeWithContentDescription(name)
 
+    /** The window's own Back: a key sent to the page alone doesn't reach it. */
+    private lateinit var back: androidx.activity.OnBackPressedDispatcher
+
     private fun show(onMixes: Boolean = false) {
         val posters = mockk<PosterOptionsViewModel>(relaxed = true)
         every { posters.controller.state } returns MutableStateFlow(PosterOptionsState())
@@ -189,6 +192,7 @@ class ScoutPagesTest {
         SingletonImageLoader.setUnsafe(ImageLoader.Builder(ApplicationProvider.getApplicationContext<android.content.Context>()).allowHardware(false).coroutineContext(Dispatchers.Main.immediate).build()) // Robolectric cannot decode two pictures at once
         compose.setContent {
             NuvioTheme {
+                back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
                 CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
                     ScoutScreen(
                         onOpenTitle = { id, _ -> opened = id },
@@ -315,7 +319,10 @@ class ScoutPagesTest {
         verify { ratings.setRating(match { it.id == "tmdb:0" }, ScoutRating.LOVE) }
         named("Rate").assertIsFocused()
         compose.onNodeWithText("I like this").assertDoesNotExist()
-        press(listOf(Key.DirectionCenter, Key.Back))
+        press(Key.DirectionCenter)
+        compose.onNodeWithText("I like this").assertExists()
+        compose.runOnIdle { back.onBackPressed() }
+        settle()
         named("Rate").assertIsFocused()
         press(listOf(Key.DirectionCenter, Key.DirectionRight, Key.DirectionRight))
         named("Add to Channel").assertIsFocused()

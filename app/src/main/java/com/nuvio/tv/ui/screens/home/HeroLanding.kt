@@ -408,7 +408,7 @@ internal fun HeroLandingHost(
                     onEnter = {
                         if (holdRows()) {
                             turnedAway[0] = true
-                            if (!active || !HeroLanding.focusHero()) cancelFocusChange()
+                            if (heroFocused || !active || !HeroLanding.focusHero()) cancelFocusChange()
                         }
                     }
                 }

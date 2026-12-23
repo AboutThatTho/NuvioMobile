@@ -1,5 +1,10 @@
 package com.nuvio.tv
 
+import org.junit.After
+import io.mockk.unmockkAll
+import io.mockk.mockkObject
+import io.mockk.every
+import com.nuvio.tv.ui.components.LaunchAnimationGpu
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -19,8 +24,12 @@ import org.robolectric.annotation.Config
 class StartupSplashOverlayTest {
     @get:Rule val compose = createComposeRule()
 
+    @After fun tearDown() = unmockkAll()
+
     @Test
     fun `after the profile picker the animation plays to its end over Home, once per pick`() {
+        mockkObject(LaunchAnimationGpu) // no graphics here
+        every { LaunchAnimationGpu.surfaceSupported(any()) } returns false
         val played = mutableListOf<LaunchAnimationState>()
         var destination by mutableStateOf(StartupDestination.ProfileSelection)
         var loading by mutableStateOf(false)
