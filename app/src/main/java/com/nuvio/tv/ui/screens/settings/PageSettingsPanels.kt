@@ -216,7 +216,8 @@ internal fun RecordLatePicker(s: LiveTvSettings, update: ((LiveTvSettings) -> Li
 private fun DownloadsPanel(onClose: () -> Unit, onAll: () -> Unit) {
     val profile = com.nuvio.tv.livetv.ondemand.activeDownloadProfile()
     Panel(stringResource(R.string.mui_dl_settings), onClose, onAll) { first ->
-        val row: DownloadRow = { title, _, value, modifier, onClick -> NuvioMenuRow(title, onClick = onClick, modifier = modifier, value = value) }
+        // The folder or quality goes under the name: beside it, a phone has no room for both.
+        val row: DownloadRow = { title, _, value, modifier, onClick -> NuvioMenuRow(title, onClick = onClick, modifier = modifier, description = value) }
         if (profile != null) {
             NuvioMenuHeading(stringResource(R.string.dls_where))
             DownloadPlaces(profile, first, row)
