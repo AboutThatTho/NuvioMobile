@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"顯示在首頁、快速設定和螢幕保護程式上。「自動」跟隨電視的日期和時間設定。"</string>
     <string name="launcher_settings_clock_12">"12 小時制"</string>
     <string name="launcher_settings_clock_24">"24 小時制"</string>
-    <string name="launcher_settings_show_ambient_clock">"在環境模式下顯示時鐘"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"螢幕保護程式右上角的時間和日期。"</string>
-    <string name="launcher_settings_show_ambient_weather">"在環境模式下顯示天氣"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"螢幕保護程式上時間下方的溫度。"</string>
     <string name="launcher_settings_weather_units">"天氣單位"</string>
     <string name="launcher_settings_weather_units_desc">"「自動」使用天氣所屬國家/地區的單位。"</string>
     <string name="launcher_settings_weather_location">"天氣位置"</string>
@@ -530,4 +526,16 @@
     <string name="top_bar_editor_notifications_note">"隱藏後，通知會改在快速設定中列出。"</string>
     <string name="top_bar_editor_weather_note">"隱藏後也會從快速設定中移除。"</string>
     <string name="top_bar_editor_vpn_note">"隱藏圖示後，VPN 仍會繼續運作。"</string>
+    <string name="top_bar_editor_separate">"分開個人檔案"</string>
+    <string name="top_bar_editor_combine">"與個人檔案合併"</string>
+    <string name="top_bar_editor_together_note">"您的個人檔案圖片會開啟快速設定。分開後，會有一個設定齒輪和一個個人檔案按鈕。"</string>
+    <string name="top_bar_editor_apart_note">"齒輪會開啟快速設定。合併後，只有一個帶有您圖片的按鈕。"</string>
+    <string name="top_bar_editor_profile_note">"開啟個人檔案選擇畫面。隱藏後，您的個人檔案仍在快速設定中。"</string>
+    <string name="home_top_bar_profile">"個人檔案"</string>
+    <string name="launcher_settings_ambient_info">"在環境模式下顯示資訊"</string>
+    <string name="launcher_settings_ambient_info_desc">"螢幕保護程式右上角的時間、日期和天氣。"</string>
+    <string name="launcher_settings_ambient_info_both">"兩者都顯示"</string>
+    <string name="launcher_settings_ambient_info_clock">"僅顯示時鐘"</string>
+    <string name="launcher_settings_ambient_info_weather">"僅顯示天氣"</string>
+    <string name="launcher_settings_ambient_info_none">"兩者都隱藏"</string>
 </resources>

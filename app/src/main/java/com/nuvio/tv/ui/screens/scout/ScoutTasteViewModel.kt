@@ -142,22 +142,14 @@ class ScoutTasteViewModel @Inject constructor(
         )
     }.flowOn(Dispatchers.Default).conflate().stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), ScoutTasteState())
 
-    // The row shows at once from memory; the choice is saved once the viewer has rested on it, not on every move.
+    // The row shows from memory for as long as the page is open: giving way to the store once it was saved showed the
+    // old row for a moment, as [state] reads the store a little later. The choice is saved once the viewer has rested on it, not on every move.
     // It is saved for the profile that made it, and still saved if the screen closes before the rest is over.
     private val _rowShown = MutableStateFlow<TasteRowChoice?>(null)
     internal val rowShown: StateFlow<TasteRowChoice?> = _rowShown
     private val rowSaver = TasteRowSaver(viewModelScope, closingSaves, TASTE_ROW_SAVE_MS) { saveTasteRow(store, it) }
 
     init {
-        // The row in memory gives way once the store agrees with it, or once another profile is shown.
-        viewModelScope.launch {
-            store.profile.collect { profile ->
-                val shown = _rowShown.value ?: return@collect
-                if (profile.profileId != shown.profileId || (rowSaver.pending == null && profile.settings.tasteRow == shown.row)) {
-                    _rowShown.value = null
-                }
-            }
-        }
         viewModelScope.launch { engine.refreshIfDue() }
         viewModelScope.launch {
             watched.value = withContext(Dispatchers.Default) { watchProgress.tasteHistory.first() }

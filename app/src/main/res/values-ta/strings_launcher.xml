@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"முகப்பிலும், விரைவு அமைப்புகளிலும், ஸ்கிரீன்சேவரிலும். \"தானியங்கி\" டிவியின் தேதி மற்றும் நேர அமைப்பைப் பின்பற்றும்."</string>
     <string name="launcher_settings_clock_12">"12 மணிநேரம்"</string>
     <string name="launcher_settings_clock_24">"24 மணிநேரம்"</string>
-    <string name="launcher_settings_show_ambient_clock">"ஆம்பியண்ட் பயன்முறையில் கடிகாரம்"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"ஸ்கிரீன்சேவரின் மேல் வலதில் நேரமும் தேதியும்."</string>
-    <string name="launcher_settings_show_ambient_weather">"ஆம்பியண்ட் பயன்முறையில் வானிலை"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"ஸ்கிரீன்சேவரில் நேரத்தின் கீழே வெப்பநிலை."</string>
     <string name="launcher_settings_weather_units">"வானிலை அலகுகள்"</string>
     <string name="launcher_settings_weather_units_desc">"\"தானியங்கி\" வானிலை காட்டப்படும் நாட்டின் அலகுகளைப் பயன்படுத்தும்."</string>
     <string name="launcher_settings_weather_location">"வானிலை இருப்பிடம்"</string>
@@ -533,4 +529,16 @@
     <string name="top_bar_editor_notifications_note">"மறைக்கப்பட்டிருக்கும்போது, உங்கள் அறிவிப்புகள் விரைவு அமைப்புகளில் காட்டப்படும்."</string>
     <string name="top_bar_editor_weather_note">"இதை மறைத்தால் விரைவு அமைப்புகளிலிருந்தும் நீக்கப்படும்."</string>
     <string name="top_bar_editor_vpn_note">"பேட்ஜ் மறைக்கப்பட்டாலும் VPN தொடர்ந்து இயங்கும்."</string>
+    <string name="top_bar_editor_separate">"சுயவிவரத்தைப் பிரி"</string>
+    <string name="top_bar_editor_combine">"சுயவிவரத்துடன் இணை"</string>
+    <string name="top_bar_editor_together_note">"உங்கள் சுயவிவரப் படம் விரைவு அமைப்புகளைத் திறக்கும். பிரித்தால் அமைப்புகளுக்கான கியரும் சுயவிவரப் பொத்தானும் கிடைக்கும்."</string>
+    <string name="top_bar_editor_apart_note">"கியர் விரைவு அமைப்புகளைத் திறக்கும். இணைத்தால் உங்கள் சுயவிவரப் படத்துடன் ஒரே பொத்தான் இருக்கும்."</string>
+    <string name="top_bar_editor_profile_note">"சுயவிவரத் தேர்வைத் திறக்கும். மறைத்தாலும் உங்கள் சுயவிவரம் விரைவு அமைப்புகளில் இருக்கும்."</string>
+    <string name="home_top_bar_profile">"சுயவிவரம்"</string>
+    <string name="launcher_settings_ambient_info">"ஆம்பியண்ட் பயன்முறையில் தகவல்"</string>
+    <string name="launcher_settings_ambient_info_desc">"ஸ்கிரீன்சேவரின் மேல் வலதில் நேரம், தேதி, வானிலை."</string>
+    <string name="launcher_settings_ambient_info_both">"இரண்டையும் காட்டு"</string>
+    <string name="launcher_settings_ambient_info_clock">"கடிகாரம் மட்டும்"</string>
+    <string name="launcher_settings_ambient_info_weather">"வானிலை மட்டும்"</string>
+    <string name="launcher_settings_ambient_info_none">"இரண்டையும் மறை"</string>
 </resources>

@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.runtime.State
+import androidx.compose.animation.animateColorAsState
 import android.content.Context
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -96,6 +99,8 @@ internal fun HeroLandingArt(
     moving: Boolean,
     context: Context,
     onAccent: (Color?) -> Unit,
+    /** The first picture is up, or couldn't be loaded. */
+    onPictureShown: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val background = NuvioTheme.colors.Background
@@ -119,13 +124,14 @@ internal fun HeroLandingArt(
         if (pictures.lastOrNull()?.slideId == slide.id) return@LaunchedEffect
         if (pictures.isNotEmpty()) delay(SETTLE_MS)
         // Until the new picture is ready the old one stays. One that can't be loaded leaves it there.
-        val image = loadHeroBitmap(context, slide, light) ?: return@LaunchedEffect
-        val color = loadHeroColor(context, slide)
+        val image = loadHeroBitmap(context, slide, light) ?: return@LaunchedEffect onPictureShown()
+        val color = loadHeroColor(context, upgradeTmdbImageUrl(slide.backdropUrl))
         val glow = if (light || color == null) null else withContext(Dispatchers.Default) { bakeHeroGlow(heroGlowColor(color)) }
         // One fade at a time: never more than two pictures are drawn, or held.
         snapshotFlow { pictures.size }.first { it <= 1 }
         pictures += HeroPicture(slide.id, image, glow, nextAmbientMotion(pictures.lastOrNull()?.motion), fadeIn = !letGo)
         letGo = false
+        onPictureShown()
         onAccent(color?.let { Color(heroAccent(it)) })
     }
 
@@ -169,9 +175,9 @@ private suspend fun loadHeroBitmap(context: Context, slide: AmbientSlide, light:
     (context.imageLoader.execute(heroPictureRequest(context, slide, light)) as? SuccessResult)?.image?.toBitmap()?.asImageBitmap()
 
 /** The picture's own colour, read from a thumbnail of it (the full picture's pixels may be out of reach on the GPU). */
-private suspend fun loadHeroColor(context: Context, slide: AmbientSlide): Int? {
+private suspend fun loadHeroColor(context: Context, url: String?): Int? {
     val request = ImageRequest.Builder(context)
-        .data(upgradeTmdbImageUrl(slide.backdropUrl))
+        .data(url)
         .size(HERO_COLOR_SAMPLE_WIDTH, HERO_COLOR_SAMPLE_WIDTH * 9 / 16)
         .allowHardware(false)
         .crossfade(false)
@@ -183,6 +189,15 @@ private suspend fun loadHeroColor(context: Context, slide: AmbientSlide): Int? {
         bitmap.getPixels(pixels, 0, bitmap.width, 0, 0, bitmap.width, bitmap.height)
         heroArtColor(pixels)
     }
+}
+
+/** The colour the carousel would give text over the picture at [url]; it eases from one picture's to the next. */
+@Composable
+internal fun rememberHeroAccent(url: String?): State<Color> {
+    val context = LocalContext.current
+    var color by remember { mutableStateOf<Color?>(null) }
+    LaunchedEffect(url) { color = url?.let { loadHeroColor(context, it) }?.let { Color(heroAccent(it)) } }
+    return animateColorAsState(color ?: NuvioTheme.colors.TextPrimary, label = "heroAccent") // theme-check: ok: animation debug label, not shown
 }
 
 /** Where a picture is along its path, [travelledMs] after it began to move: eased there and back, without end. */

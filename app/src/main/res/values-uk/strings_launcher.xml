@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"На Головній, у швидких налаштуваннях та на заставці. «Автоматично» — за налаштуваннями дати й часу телевізора."</string>
     <string name="launcher_settings_clock_12">"12-годинний"</string>
     <string name="launcher_settings_clock_24">"24-годинний"</string>
-    <string name="launcher_settings_show_ambient_clock">"Показувати годинник у режимі Ambient"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Час і дата вгорі праворуч на заставці."</string>
-    <string name="launcher_settings_show_ambient_weather">"Показувати погоду в режимі Ambient"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Температура під часом на заставці."</string>
     <string name="launcher_settings_weather_units">"Одиниці погоди"</string>
     <string name="launcher_settings_weather_units_desc">"«Автоматично» — за країною, для якої показано погоду."</string>
     <string name="launcher_settings_weather_location">"Місце для погоди"</string>
@@ -539,4 +535,16 @@
     <string name="top_bar_editor_notifications_note">"Якщо сховати, сповіщення будуть у швидких налаштуваннях."</string>
     <string name="top_bar_editor_weather_note">"Після приховування зникне й зі швидких налаштувань."</string>
     <string name="top_bar_editor_vpn_note">"VPN працює далі, навіть якщо його значок сховано."</string>
+    <string name="top_bar_editor_separate">"Відокремити профіль"</string>
+    <string name="top_bar_editor_combine">"Об\'єднати з профілем"</string>
+    <string name="top_bar_editor_together_note">"Фото профілю відкриває Швидкі налаштування. Відокремте його, щоб мати шестерню налаштувань і кнопку профілю."</string>
+    <string name="top_bar_editor_apart_note">"Шестерня відкриває Швидкі налаштування. Об\'єднайте їх в одну кнопку з фото профілю."</string>
+    <string name="top_bar_editor_profile_note">"Відкриває вибір профілю. Якщо приховати, профіль залишиться у Швидких налаштуваннях."</string>
+    <string name="home_top_bar_profile">"Профіль"</string>
+    <string name="launcher_settings_ambient_info">"Інформація в режимі Ambient"</string>
+    <string name="launcher_settings_ambient_info_desc">"Час, дата й погода вгорі праворуч на заставці."</string>
+    <string name="launcher_settings_ambient_info_both">"Показувати обидва"</string>
+    <string name="launcher_settings_ambient_info_clock">"Лише годинник"</string>
+    <string name="launcher_settings_ambient_info_weather">"Лише погода"</string>
+    <string name="launcher_settings_ambient_info_none">"Приховати обидва"</string>
 </resources>

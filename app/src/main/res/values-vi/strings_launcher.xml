@@ -219,10 +219,6 @@
     <string name="launcher_settings_clock_format_desc">"Trên Trang chủ, trong Cài đặt nhanh và trên trình bảo vệ màn hình. Tự động theo cài đặt Ngày &amp; Giờ của TV."</string>
     <string name="launcher_settings_clock_12">"12 giờ"</string>
     <string name="launcher_settings_clock_24">"24 giờ"</string>
-    <string name="launcher_settings_show_ambient_clock">"Hiện đồng hồ ở chế độ môi trường xung quanh"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Ngày giờ ở góc trên bên phải trình bảo vệ màn hình."</string>
-    <string name="launcher_settings_show_ambient_weather">"Hiện thời tiết ở chế độ môi trường xung quanh"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Nhiệt độ bên dưới giờ trên trình bảo vệ màn hình."</string>
     <string name="launcher_settings_weather_units">"Đơn vị thời tiết"</string>
     <string name="launcher_settings_weather_units_desc">"Tự động dùng đơn vị của quốc gia được xem thời tiết."</string>
     <string name="launcher_settings_weather_location">"Vị trí thời tiết"</string>
@@ -530,4 +526,16 @@
     <string name="top_bar_editor_notifications_note">"Khi ẩn, thông báo của bạn được liệt kê trong Cài đặt nhanh."</string>
     <string name="top_bar_editor_weather_note">"Ẩn mục này cũng sẽ bỏ nó khỏi Cài đặt nhanh."</string>
     <string name="top_bar_editor_vpn_note">"VPN vẫn hoạt động khi biểu tượng của nó bị ẩn."</string>
+    <string name="top_bar_editor_separate">"Tách hồ sơ"</string>
+    <string name="top_bar_editor_combine">"Gộp với hồ sơ"</string>
+    <string name="top_bar_editor_together_note">"Ảnh hồ sơ mở Cài đặt nhanh. Tách ra để có biểu tượng bánh răng cài đặt và nút hồ sơ riêng."</string>
+    <string name="top_bar_editor_apart_note">"Biểu tượng bánh răng mở Cài đặt nhanh. Gộp lại để có một nút duy nhất với ảnh hồ sơ của bạn."</string>
+    <string name="top_bar_editor_profile_note">"Mở màn hình chọn hồ sơ. Khi ẩn, hồ sơ của bạn vẫn có trong Cài đặt nhanh."</string>
+    <string name="home_top_bar_profile">"Hồ sơ"</string>
+    <string name="launcher_settings_ambient_info">"Hiện thông tin ở chế độ môi trường xung quanh"</string>
+    <string name="launcher_settings_ambient_info_desc">"Ngày giờ và thời tiết ở góc trên bên phải trình bảo vệ màn hình."</string>
+    <string name="launcher_settings_ambient_info_both">"Hiện cả hai"</string>
+    <string name="launcher_settings_ambient_info_clock">"Chỉ hiện đồng hồ"</string>
+    <string name="launcher_settings_ambient_info_weather">"Chỉ hiện thời tiết"</string>
+    <string name="launcher_settings_ambient_info_none">"Ẩn cả hai"</string>
 </resources>

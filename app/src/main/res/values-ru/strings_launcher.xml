@@ -219,10 +219,6 @@
     <string name="launcher_settings_clock_format_desc">"На главной, в быстрых настройках и на заставке. «Автоматически» следует настройке даты и времени телевизора."</string>
     <string name="launcher_settings_clock_12">"12-часовой"</string>
     <string name="launcher_settings_clock_24">"24-часовой"</string>
-    <string name="launcher_settings_show_ambient_clock">"Часы в режиме Ambient"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Время и дата вверху справа на заставке."</string>
-    <string name="launcher_settings_show_ambient_weather">"Погода в режиме Ambient"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Температура под временем на заставке."</string>
     <string name="launcher_settings_weather_units">"Единицы погоды"</string>
     <string name="launcher_settings_weather_units_desc">"«Автоматически» — по стране, для которой показана погода."</string>
     <string name="launcher_settings_weather_location">"Место для погоды"</string>
@@ -539,4 +535,16 @@
     <string name="top_bar_editor_notifications_note">"Если скрыть, уведомления будут в быстрых настройках."</string>
     <string name="top_bar_editor_weather_note">"При скрытии исчезнет и из быстрых настроек."</string>
     <string name="top_bar_editor_vpn_note">"VPN продолжает работать, даже если значок скрыт."</string>
+    <string name="top_bar_editor_separate">"Отделить профиль"</string>
+    <string name="top_bar_editor_combine">"Объединить с профилем"</string>
+    <string name="top_bar_editor_together_note">"Фото профиля открывает Быстрые настройки. Отделите его, чтобы были шестерёнка настроек и кнопка профиля."</string>
+    <string name="top_bar_editor_apart_note">"Шестерёнка открывает Быстрые настройки. Объедините их в одну кнопку с фото профиля."</string>
+    <string name="top_bar_editor_profile_note">"Открывает выбор профиля. Если скрыть, профиль останется в Быстрых настройках."</string>
+    <string name="home_top_bar_profile">"Профиль"</string>
+    <string name="launcher_settings_ambient_info">"Информация в режиме Ambient"</string>
+    <string name="launcher_settings_ambient_info_desc">"Время, дата и погода вверху справа на заставке."</string>
+    <string name="launcher_settings_ambient_info_both">"Показывать оба"</string>
+    <string name="launcher_settings_ambient_info_clock">"Только часы"</string>
+    <string name="launcher_settings_ambient_info_weather">"Только погода"</string>
+    <string name="launcher_settings_ambient_info_none">"Скрыть оба"</string>
 </resources>

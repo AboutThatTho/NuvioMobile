@@ -222,10 +222,6 @@
     <string name="launcher_settings_clock_format_desc">"Op Home, in Snelle instellingen en op de screensaver. Automatisch volgt de instelling Datum en tijd van de tv."</string>
     <string name="launcher_settings_clock_12">"12 uur"</string>
     <string name="launcher_settings_clock_24">"24 uur"</string>
-    <string name="launcher_settings_show_ambient_clock">"Klok tonen in de sfeermodus"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"De tijd en datum rechtsboven op de screensaver."</string>
-    <string name="launcher_settings_show_ambient_weather">"Weer tonen in de sfeermodus"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"De temperatuur onder de tijd op de screensaver."</string>
     <string name="launcher_settings_weather_units">"Weereenheden"</string>
     <string name="launcher_settings_weather_units_desc">"Automatisch gebruikt die van het land waarvoor het weer geldt."</string>
     <string name="launcher_settings_weather_location">"Weerlocatie"</string>
@@ -533,4 +529,16 @@
     <string name="top_bar_editor_notifications_note">"Als dit verborgen is, staan je meldingen in Snelle instellingen."</string>
     <string name="top_bar_editor_weather_note">"Als je dit verbergt, verdwijnt het ook uit Snelle instellingen."</string>
     <string name="top_bar_editor_vpn_note">"De VPN blijft werken als het pictogram verborgen is."</string>
+    <string name="top_bar_editor_separate">"Profiel losmaken"</string>
+    <string name="top_bar_editor_combine">"Met profiel combineren"</string>
+    <string name="top_bar_editor_together_note">"Je profielfoto opent Snelle instellingen. Maak ze los voor een tandwiel voor instellingen en een profielknop."</string>
+    <string name="top_bar_editor_apart_note">"Het tandwiel opent Snelle instellingen. Combineer ze tot één knop met je profielfoto."</string>
+    <string name="top_bar_editor_profile_note">"Opent de profielkeuze. Als hij verborgen is, staat je profiel nog in Snelle instellingen."</string>
+    <string name="home_top_bar_profile">"Profiel"</string>
+    <string name="launcher_settings_ambient_info">"Info tonen in de sfeermodus"</string>
+    <string name="launcher_settings_ambient_info_desc">"De tijd, de datum en het weer rechtsboven op de screensaver."</string>
+    <string name="launcher_settings_ambient_info_both">"Beide tonen"</string>
+    <string name="launcher_settings_ambient_info_clock">"Alleen klok tonen"</string>
+    <string name="launcher_settings_ambient_info_weather">"Alleen weer tonen"</string>
+    <string name="launcher_settings_ambient_info_none">"Beide verbergen"</string>
 </resources>

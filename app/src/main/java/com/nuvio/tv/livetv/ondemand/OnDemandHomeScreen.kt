@@ -936,15 +936,15 @@ private fun PlaylistChoiceRow(name: String, detail: String?, selected: Boolean, 
     }
 }
 
-/** Puts the playlist list just below its button, left edges lined up, kept on screen. */
-private class BelowButton(private val gapPx: Int) : androidx.compose.ui.window.PopupPositionProvider {
+/** Puts a list just below its button, left edges lined up, kept on screen and [edgePx] from its sides. */
+internal class BelowButton(private val gapPx: Int, private val edgePx: Int = 0) : androidx.compose.ui.window.PopupPositionProvider {
     override fun calculatePosition(
         anchorBounds: androidx.compose.ui.unit.IntRect,
         windowSize: androidx.compose.ui.unit.IntSize,
         layoutDirection: androidx.compose.ui.unit.LayoutDirection,
         popupContentSize: androidx.compose.ui.unit.IntSize
     ): androidx.compose.ui.unit.IntOffset {
-        val x = anchorBounds.left.coerceIn(0, (windowSize.width - popupContentSize.width).coerceAtLeast(0))
+        val x = anchorBounds.left.coerceIn(edgePx, (windowSize.width - popupContentSize.width - edgePx).coerceAtLeast(edgePx))
         val y = (anchorBounds.bottom + gapPx).coerceAtMost((windowSize.height - popupContentSize.height).coerceAtLeast(0))
         return androidx.compose.ui.unit.IntOffset(x, y)
     }

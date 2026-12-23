@@ -6,6 +6,7 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -345,8 +346,11 @@ fun ModernHomeContent(
         pendingRowFocusNonce.intValue++
     }
 
+    // Each press once: coming back from a title keeps the place.
+    var topHandled by rememberSaveable { mutableIntStateOf(0) }
     LaunchedEffect(scrollToTopTrigger) {
-        if (scrollToTopTrigger > 0) {
+        if (scrollToTopTrigger > 0 && scrollToTopTrigger != topHandled) {
+            topHandled = scrollToTopTrigger
             focusTopOfHome()
         }
     }

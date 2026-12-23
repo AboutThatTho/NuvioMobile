@@ -217,10 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"হোমে, কুইক সেটিংসে ও স্ক্রিনসেভারে। স্বয়ংক্রিয় টিভির তারিখ ও সময়ের সেটিং অনুসরণ করে।"</string>
     <string name="launcher_settings_clock_12">"12 ঘণ্টা"</string>
     <string name="launcher_settings_clock_24">"24 ঘণ্টা"</string>
-    <string name="launcher_settings_show_ambient_clock">"অ্যাম্বিয়েন্ট মোডে ঘড়ি দেখান"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"স্ক্রিনসেভারের উপরে ডানদিকে সময় ও তারিখ।"</string>
-    <string name="launcher_settings_show_ambient_weather">"অ্যাম্বিয়েন্ট মোডে আবহাওয়া দেখান"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"স্ক্রিনসেভারে সময়ের নিচে তাপমাত্রা।"</string>
     <string name="launcher_settings_weather_units">"আবহাওয়ার একক"</string>
     <string name="launcher_settings_weather_units_desc">"স্বয়ংক্রিয় যে দেশের আবহাওয়া তার একক ব্যবহার করে।"</string>
     <string name="launcher_settings_weather_location">"আবহাওয়ার অবস্থান"</string>
@@ -533,4 +529,16 @@
     <string name="top_bar_editor_notifications_note">"লুকানো থাকলে আপনার বিজ্ঞপ্তিগুলো কুইক সেটিংসে দেখানো হয়।"</string>
     <string name="top_bar_editor_weather_note">"এটি লুকালে কুইক সেটিংস থেকেও সরে যায়।"</string>
     <string name="top_bar_editor_vpn_note">"ব্যাজ লুকানো থাকলেও VPN চলতে থাকে।"</string>
+    <string name="top_bar_editor_separate">"প্রোফাইল আলাদা করুন"</string>
+    <string name="top_bar_editor_combine">"প্রোফাইলের সঙ্গে একত্র করুন"</string>
+    <string name="top_bar_editor_together_note">"আপনার প্রোফাইল ছবি কুইক সেটিংস খোলে। আলাদা করলে একটি সেটিংস গিয়ার ও একটি প্রোফাইল বোতাম পাবেন।"</string>
+    <string name="top_bar_editor_apart_note">"গিয়ারটি কুইক সেটিংস খোলে। একত্র করলে প্রোফাইল ছবিসহ একটিই বোতাম থাকবে।"</string>
+    <string name="top_bar_editor_profile_note">"প্রোফাইল বাছাই খোলে। লুকানো থাকলেও আপনার প্রোফাইল কুইক সেটিংসে থাকে।"</string>
+    <string name="home_top_bar_profile">"প্রোফাইল"</string>
+    <string name="launcher_settings_ambient_info">"অ্যাম্বিয়েন্ট মোডে তথ্য দেখান"</string>
+    <string name="launcher_settings_ambient_info_desc">"স্ক্রিনসেভারের উপরে ডানদিকে সময়, তারিখ ও আবহাওয়া।"</string>
+    <string name="launcher_settings_ambient_info_both">"দুটোই দেখান"</string>
+    <string name="launcher_settings_ambient_info_clock">"শুধু ঘড়ি দেখান"</string>
+    <string name="launcher_settings_ambient_info_weather">"শুধু আবহাওয়া দেখান"</string>
+    <string name="launcher_settings_ambient_info_none">"দুটোই লুকান"</string>
 </resources>

@@ -216,10 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"В Начало, в бързите настройки и на скрийнсейвъра. „Автоматично“ следва настройката за дата и час на телевизора."</string>
     <string name="launcher_settings_clock_12">"12-часов"</string>
     <string name="launcher_settings_clock_24">"24-часов"</string>
-    <string name="launcher_settings_show_ambient_clock">"Часовник в атмосферен режим"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Часът и датата горе вдясно на скрийнсейвъра."</string>
-    <string name="launcher_settings_show_ambient_weather">"Време в атмосферен режим"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Температурата под часа на скрийнсейвъра."</string>
     <string name="launcher_settings_weather_units">"Мерни единици за времето"</string>
     <string name="launcher_settings_weather_units_desc">"„Автоматично“ използва държавата, за която е прогнозата."</string>
     <string name="launcher_settings_weather_location">"Местоположение за времето"</string>
@@ -533,4 +529,16 @@
     <string name="top_bar_editor_notifications_note">"Когато е скрито, известията ви се показват в бързите настройки."</string>
     <string name="top_bar_editor_weather_note">"Скриването го маха и от бързите настройки."</string>
     <string name="top_bar_editor_vpn_note">"VPN продължава да работи, когато значката му е скрита."</string>
+    <string name="top_bar_editor_separate">"Отделяне на профила"</string>
+    <string name="top_bar_editor_combine">"Обединяване с профила"</string>
+    <string name="top_bar_editor_together_note">"Снимката на профила отваря „Бързи настройки“. Отделете ги, за да имате зъбно колело за настройки и бутон за профила."</string>
+    <string name="top_bar_editor_apart_note">"Зъбното колело отваря „Бързи настройки“. Обединете ги в един бутон със снимката на профила."</string>
+    <string name="top_bar_editor_profile_note">"Отваря избора на профил. Когато е скрит, профилът ви остава в „Бързи настройки“."</string>
+    <string name="home_top_bar_profile">"Профил"</string>
+    <string name="launcher_settings_ambient_info">"Информация в атмосферен режим"</string>
+    <string name="launcher_settings_ambient_info_desc">"Часът, датата и времето горе вдясно на скрийнсейвъра."</string>
+    <string name="launcher_settings_ambient_info_both">"Показване и на двете"</string>
+    <string name="launcher_settings_ambient_info_clock">"Само часовник"</string>
+    <string name="launcher_settings_ambient_info_weather">"Само времето"</string>
+    <string name="launcher_settings_ambient_info_none">"Скриване и на двете"</string>
 </resources>

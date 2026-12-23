@@ -217,10 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"Na strani Domov, v hitrih nastavitvah in na ohranjevalniku zaslona. Samodejno sledi nastavitvi datuma in ure televizorja."</string>
     <string name="launcher_settings_clock_12">"12-urni"</string>
     <string name="launcher_settings_clock_24">"24-urni"</string>
-    <string name="launcher_settings_show_ambient_clock">"Prikaži uro v ambientnem načinu"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Ura in datum zgoraj desno na ohranjevalniku zaslona."</string>
-    <string name="launcher_settings_show_ambient_weather">"Prikaži vreme v ambientnem načinu"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatura pod uro na ohranjevalniku zaslona."</string>
     <string name="launcher_settings_weather_units">"Vremenske enote"</string>
     <string name="launcher_settings_weather_units_desc">"Samodejno uporabi enote države, za katero je vreme."</string>
     <string name="launcher_settings_weather_location">"Lokacija za vreme"</string>
@@ -539,4 +535,16 @@
     <string name="top_bar_editor_notifications_note">"Ko je skrito, so obvestila navedena v hitrih nastavitvah."</string>
     <string name="top_bar_editor_weather_note">"S skritjem izgine tudi iz hitrih nastavitev."</string>
     <string name="top_bar_editor_vpn_note">"VPN deluje tudi, ko je njegova značka skrita."</string>
+    <string name="top_bar_editor_separate">"Loči profil"</string>
+    <string name="top_bar_editor_combine">"Združi s profilom"</string>
+    <string name="top_bar_editor_together_note">"Slika profila odpre Hitre nastavitve. Ločite ju, da dobite zobnik za nastavitve in gumb za profil."</string>
+    <string name="top_bar_editor_apart_note">"Zobnik odpre Hitre nastavitve. Združite ju v en gumb s sliko profila."</string>
+    <string name="top_bar_editor_profile_note">"Odpre izbiro profila. Ko je skrit, je profil še vedno v Hitrih nastavitvah."</string>
+    <string name="home_top_bar_profile">"Profil"</string>
+    <string name="launcher_settings_ambient_info">"Prikaži informacije v ambientnem načinu"</string>
+    <string name="launcher_settings_ambient_info_desc">"Ura, datum in vreme zgoraj desno na ohranjevalniku zaslona."</string>
+    <string name="launcher_settings_ambient_info_both">"Prikaži oboje"</string>
+    <string name="launcher_settings_ambient_info_clock">"Prikaži samo uro"</string>
+    <string name="launcher_settings_ambient_info_weather">"Prikaži samo vreme"</string>
+    <string name="launcher_settings_ambient_info_none">"Skrij oboje"</string>
 </resources>

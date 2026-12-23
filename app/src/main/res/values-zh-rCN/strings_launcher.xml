@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"显示在首页、快捷设置和屏幕保护程序上。“自动”跟随电视的日期和时间设置。"</string>
     <string name="launcher_settings_clock_12">"12 小时制"</string>
     <string name="launcher_settings_clock_24">"24 小时制"</string>
-    <string name="launcher_settings_show_ambient_clock">"在环境模式下显示时钟"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"屏幕保护程序右上角的时间和日期。"</string>
-    <string name="launcher_settings_show_ambient_weather">"在环境模式下显示天气"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"屏幕保护程序上时间下方的温度。"</string>
     <string name="launcher_settings_weather_units">"天气单位"</string>
     <string name="launcher_settings_weather_units_desc">"“自动”使用天气所属国家/地区的单位。"</string>
     <string name="launcher_settings_weather_location">"天气位置"</string>
@@ -530,4 +526,16 @@
     <string name="top_bar_editor_notifications_note">"隐藏后，通知会改在快捷设置中列出。"</string>
     <string name="top_bar_editor_weather_note">"隐藏后也会从快捷设置中移除。"</string>
     <string name="top_bar_editor_vpn_note">"隐藏图标后，VPN 仍会继续工作。"</string>
+    <string name="top_bar_editor_separate">"分开个人资料"</string>
+    <string name="top_bar_editor_combine">"与个人资料合并"</string>
+    <string name="top_bar_editor_together_note">"您的个人资料头像会打开快捷设置。分开后，将有一个设置齿轮和一个个人资料按钮。"</string>
+    <string name="top_bar_editor_apart_note">"齿轮会打开快捷设置。合并后，只有一个带您头像的按钮。"</string>
+    <string name="top_bar_editor_profile_note">"打开个人资料选择界面。隐藏后，您的个人资料仍在快捷设置中。"</string>
+    <string name="home_top_bar_profile">"个人资料"</string>
+    <string name="launcher_settings_ambient_info">"在环境模式下显示信息"</string>
+    <string name="launcher_settings_ambient_info_desc">"屏幕保护程序右上角的时间、日期和天气。"</string>
+    <string name="launcher_settings_ambient_info_both">"两者都显示"</string>
+    <string name="launcher_settings_ambient_info_clock">"仅显示时钟"</string>
+    <string name="launcher_settings_ambient_info_weather">"仅显示天气"</string>
+    <string name="launcher_settings_ambient_info_none">"两者都隐藏"</string>
 </resources>

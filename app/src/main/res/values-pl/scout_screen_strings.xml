@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Zobacz, czego nauczył się „Odkrywaj”, i to dostosuj</string>
     <string name="scout_q_who">Kto ogląda</string>
     <string name="scout_watch_anything">Cokolwiek</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Serial</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Dokumentalny</string>
@@ -78,7 +77,6 @@
     <string name="scout_region_africa">Afryka</string>
     <string name="scout_region_latin_america">Ameryka Łacińska</string>
     <string name="scout_region_australia_nz">Australia i NZ</string>
-    <string name="scout_q_how_long">Jak długo</string>
     <string name="scout_slice_action">Pełne akcji</string>
     <string name="scout_slice_scary">Straszne</string>
     <string name="scout_slice_romantic">Romantyczne</string>
@@ -197,4 +195,5 @@
     <string name="scout_country_this_tv">Ten telewizor</string>
     <string name="scout_country_empty">Teraz nie ma nic do pokazania: %1$s</string>
     <string name="scout_country_empty_sub">Spróbuj później lub zmień kraj.</string>
+    <string name="scout_regional">"Regionalne"</string>
 </resources>

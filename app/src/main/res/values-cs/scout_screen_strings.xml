@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Podívejte se, co se „Objevovat“ naučil, a upravte to</string>
     <string name="scout_q_who">Kdo se dívá</string>
     <string name="scout_watch_anything">Cokoli</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Seriál</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Dokumentární</string>
@@ -78,7 +77,6 @@
     <string name="scout_region_africa">Afrika</string>
     <string name="scout_region_latin_america">Latinská Amerika</string>
     <string name="scout_region_australia_nz">Austrálie a NZ</string>
-    <string name="scout_q_how_long">Jak dlouho</string>
     <string name="scout_slice_action">Plné akce</string>
     <string name="scout_slice_scary">Strašidelné</string>
     <string name="scout_slice_romantic">Romantické</string>
@@ -197,4 +195,5 @@
     <string name="scout_country_this_tv">Tato TV</string>
     <string name="scout_country_empty">Pro %1$s teď není co zobrazit</string>
     <string name="scout_country_empty_sub">Zkuste to později nebo změňte zemi.</string>
+    <string name="scout_regional">"Regionální"</string>
 </resources>

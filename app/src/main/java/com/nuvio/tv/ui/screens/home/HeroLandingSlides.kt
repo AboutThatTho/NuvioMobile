@@ -100,6 +100,7 @@ internal fun HeroLandingSlides(
     buttons: HeroButtons,
     shownButtons: List<HeroButton>,
     actions: HeroTitleActions?,
+    onPictureShown: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -131,7 +132,7 @@ internal fun HeroLandingSlides(
         label = "heroLandingAccent" // theme-check: ok: animation debug label, not shown
     )
     BoxWithConstraints(modifier = modifier.fillMaxSize()) {
-        HeroLandingArt(slide = slide, visible = running, light = light, moving = !performance, context = context, onAccent = { pictureColor = it })
+        HeroLandingArt(slide = slide, visible = running, light = light, moving = !performance, context = context, onAccent = { pictureColor = it }, onPictureShown = onPictureShown)
         Column(
             modifier = Modifier
                 .align(Alignment.BottomStart)
@@ -176,15 +177,21 @@ private fun HeroLandingCatalog(name: String?, accent: () -> Color) {
         transitionSpec = { fadeIn(tween(TEXT_IN_MS, delayMillis = TEXT_OUT_MS)) togetherWith fadeOut(tween(TEXT_OUT_MS)) using null },
         label = "heroLandingCatalog" // theme-check: ok: animation debug label, not shown
     ) {
-        if (it != null) Text(
-            text = it.uppercase(),
-            style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.18.em).onArt(),
-            color = accent(),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.widthIn(max = LOGO_MAX_WIDTH)
-        )
+        if (it != null) HeroArtLabel(it, accent, Modifier.widthIn(max = LOGO_MAX_WIDTH))
     }
+}
+
+/** A short line over a title's art, in small spaced capitals and the art's own colour ([rememberHeroAccent]). */
+@Composable
+internal fun HeroArtLabel(text: String, accent: () -> Color, modifier: Modifier = Modifier) {
+    Text(
+        text = text.uppercase(),
+        style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold, letterSpacing = 0.18.em).onArt(),
+        color = accent(),
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier
+    )
 }
 
 @Composable

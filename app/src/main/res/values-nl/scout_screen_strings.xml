@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Bekijk wat “Ontdekken” heeft geleerd en pas het aan</string>
     <string name="scout_q_who">Wie kijkt er</string>
     <string name="scout_watch_anything">Maakt niet uit</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Serie</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Documentaire</string>
@@ -72,7 +71,6 @@
     <string name="scout_region_africa">Afrika</string>
     <string name="scout_region_latin_america">Latijns-Amerika</string>
     <string name="scout_region_australia_nz">Australië en NZ</string>
-    <string name="scout_q_how_long">Hoe lang</string>
     <string name="scout_slice_action">Vol actie</string>
     <string name="scout_slice_scary">Eng</string>
     <string name="scout_slice_romantic">Romantisch</string>
@@ -191,4 +189,5 @@
     <string name="scout_country_this_tv">Deze tv</string>
     <string name="scout_country_empty">Nu niets te tonen voor %1$s</string>
     <string name="scout_country_empty_sub">Probeer het later opnieuw of wijzig het land.</string>
+    <string name="scout_regional">"Regionaal"</string>
 </resources>

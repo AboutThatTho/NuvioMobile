@@ -223,10 +223,6 @@
     <string name="launcher_settings_clock_format_desc">"في الرئيسية والإعدادات السريعة وشاشة التوقف. يتبع الخيار التلقائي إعداد التاريخ والوقت في التلفزيون."</string>
     <string name="launcher_settings_clock_12">"12 ساعة"</string>
     <string name="launcher_settings_clock_24">"24 ساعة"</string>
-    <string name="launcher_settings_show_ambient_clock">"عرض الساعة في الوضع المحيطي"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"الوقت والتاريخ أعلى يمين شاشة التوقف."</string>
-    <string name="launcher_settings_show_ambient_weather">"عرض الطقس في الوضع المحيطي"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"درجة الحرارة تحت الوقت في شاشة التوقف."</string>
     <string name="launcher_settings_weather_units">"وحدات الطقس"</string>
     <string name="launcher_settings_weather_units_desc">"يستخدم الخيار التلقائي بلد موقع الطقس."</string>
     <string name="launcher_settings_weather_location">"موقع الطقس"</string>
@@ -545,4 +541,16 @@
     <string name="top_bar_editor_notifications_note">"عند إخفائه، تظهر إشعاراتك في الإعدادات السريعة بدلًا من ذلك."</string>
     <string name="top_bar_editor_weather_note">"إخفاؤه يزيله أيضًا من الإعدادات السريعة."</string>
     <string name="top_bar_editor_vpn_note">"تبقى VPN تعمل عند إخفاء شارتها."</string>
+    <string name="top_bar_editor_separate">"فصل الملف الشخصي"</string>
+    <string name="top_bar_editor_combine">"دمج مع الملف الشخصي"</string>
+    <string name="top_bar_editor_together_note">"تفتح صورة ملفك الشخصي الإعدادات السريعة. افصلهما ليظهر زر ترس للإعدادات وزر للملف الشخصي."</string>
+    <string name="top_bar_editor_apart_note">"يفتح الترس الإعدادات السريعة. ادمجهما ليصبحا زرًا واحدًا بصورة ملفك الشخصي."</string>
+    <string name="top_bar_editor_profile_note">"يفتح اختيار الملف الشخصي. عند إخفائه يبقى ملفك الشخصي في الإعدادات السريعة."</string>
+    <string name="home_top_bar_profile">"الملف الشخصي"</string>
+    <string name="launcher_settings_ambient_info">"عرض المعلومات في الوضع المحيطي"</string>
+    <string name="launcher_settings_ambient_info_desc">"الوقت والتاريخ والطقس أعلى يمين شاشة التوقف."</string>
+    <string name="launcher_settings_ambient_info_both">"عرض كليهما"</string>
+    <string name="launcher_settings_ambient_info_clock">"عرض الساعة فقط"</string>
+    <string name="launcher_settings_ambient_info_weather">"عرض الطقس فقط"</string>
+    <string name="launcher_settings_ambient_info_none">"إخفاء كليهما"</string>
 </resources>

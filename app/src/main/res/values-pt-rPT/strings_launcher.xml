@@ -216,10 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"No Início, nas definições rápidas e na proteção de ecrã. Automático segue a definição de data e hora da TV."</string>
     <string name="launcher_settings_clock_12">"12 horas"</string>
     <string name="launcher_settings_clock_24">"24 horas"</string>
-    <string name="launcher_settings_show_ambient_clock">"Mostrar relógio no modo ambiente"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"A hora e a data no canto superior direito da proteção de ecrã."</string>
-    <string name="launcher_settings_show_ambient_weather">"Mostrar meteorologia no modo ambiente"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"A temperatura por baixo da hora na proteção de ecrã."</string>
     <string name="launcher_settings_weather_units">"Unidades da meteorologia"</string>
     <string name="launcher_settings_weather_units_desc">"Automático usa as do país a que a meteorologia se refere."</string>
     <string name="launcher_settings_weather_location">"Local da meteorologia"</string>
@@ -536,4 +532,16 @@
     <string name="top_bar_editor_notifications_note">"Quando está oculto, as suas notificações aparecem nas definições rápidas."</string>
     <string name="top_bar_editor_weather_note">"Ao ocultar, também sai das definições rápidas."</string>
     <string name="top_bar_editor_vpn_note">"A VPN continua a funcionar com o distintivo oculto."</string>
+    <string name="top_bar_editor_separate">"Separar o perfil"</string>
+    <string name="top_bar_editor_combine">"Juntar ao perfil"</string>
+    <string name="top_bar_editor_together_note">"A sua foto de perfil abre as Definições rápidas. Separe-os para ter uma roda dentada de definições e um botão de perfil."</string>
+    <string name="top_bar_editor_apart_note">"A roda dentada abre as Definições rápidas. Junte-os para ter um só botão com a sua foto de perfil."</string>
+    <string name="top_bar_editor_profile_note">"Abre a escolha de perfil. Quando está oculto, o seu perfil continua nas Definições rápidas."</string>
+    <string name="home_top_bar_profile">"Perfil"</string>
+    <string name="launcher_settings_ambient_info">"Mostrar informações no modo ambiente"</string>
+    <string name="launcher_settings_ambient_info_desc">"A hora, a data e a meteorologia no canto superior direito da proteção de ecrã."</string>
+    <string name="launcher_settings_ambient_info_both">"Mostrar ambos"</string>
+    <string name="launcher_settings_ambient_info_clock">"Mostrar só o relógio"</string>
+    <string name="launcher_settings_ambient_info_weather">"Mostrar só a meteorologia"</string>
+    <string name="launcher_settings_ambient_info_none">"Ocultar ambos"</string>
 </resources>

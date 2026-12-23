@@ -221,10 +221,6 @@
     <string name="launcher_settings_clock_format_desc">"במסך הבית, בהגדרות המהירות ובשומר המסך. אוטומטי עוקב אחרי הגדרת התאריך והשעה של הטלוויזיה."</string>
     <string name="launcher_settings_clock_12">"12 שעות"</string>
     <string name="launcher_settings_clock_24">"24 שעות"</string>
-    <string name="launcher_settings_show_ambient_clock">"הצגת שעון במצב סביבתי"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"השעה והתאריך בפינה הימנית העליונה של שומר המסך."</string>
-    <string name="launcher_settings_show_ambient_weather">"הצגת מזג אוויר במצב סביבתי"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"הטמפרטורה מתחת לשעה בשומר המסך."</string>
     <string name="launcher_settings_weather_units">"יחידות מזג אוויר"</string>
     <string name="launcher_settings_weather_units_desc">"אוטומטי משתמש במדינה שמזג האוויר שייך אליה."</string>
     <string name="launcher_settings_weather_location">"מיקום מזג האוויר"</string>
@@ -539,4 +535,16 @@
     <string name="top_bar_editor_notifications_note">"כשהפריט מוסתר, ההתראות מופיעות בהגדרות המהירות."</string>
     <string name="top_bar_editor_weather_note">"הסתרה מסירה אותו גם מההגדרות המהירות."</string>
     <string name="top_bar_editor_vpn_note">"ה-VPN ממשיך לפעול גם כשהתג שלו מוסתר."</string>
+    <string name="top_bar_editor_separate">"הפרדת הפרופיל"</string>
+    <string name="top_bar_editor_combine">"איחוד עם הפרופיל"</string>
+    <string name="top_bar_editor_together_note">"תמונת הפרופיל פותחת את ההגדרות המהירות. הפרידו ביניהם כדי לקבל גלגל שיניים להגדרות וכפתור פרופיל."</string>
+    <string name="top_bar_editor_apart_note">"גלגל השיניים פותח את ההגדרות המהירות. אחדו אותם לכפתור אחד עם תמונת הפרופיל."</string>
+    <string name="top_bar_editor_profile_note">"פותח את בחירת הפרופיל. כשהוא מוסתר, הפרופיל נשאר בהגדרות המהירות."</string>
+    <string name="home_top_bar_profile">"פרופיל"</string>
+    <string name="launcher_settings_ambient_info">"הצגת מידע במצב סביבתי"</string>
+    <string name="launcher_settings_ambient_info_desc">"השעה, התאריך ומזג האוויר בפינה הימנית העליונה של שומר המסך."</string>
+    <string name="launcher_settings_ambient_info_both">"הצגת שניהם"</string>
+    <string name="launcher_settings_ambient_info_clock">"הצגת השעון בלבד"</string>
+    <string name="launcher_settings_ambient_info_weather">"הצגת מזג האוויר בלבד"</string>
+    <string name="launcher_settings_ambient_info_none">"הסתרת שניהם"</string>
 </resources>

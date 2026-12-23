@@ -216,10 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"Di Beranda, di Setelan Cepat, dan di screensaver. Otomatis mengikuti pengaturan Tanggal &amp; Waktu TV."</string>
     <string name="launcher_settings_clock_12">"12 Jam"</string>
     <string name="launcher_settings_clock_24">"24 Jam"</string>
-    <string name="launcher_settings_show_ambient_clock">"Tampilkan Jam di Mode Ambient"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Waktu dan tanggal di kanan atas screensaver."</string>
-    <string name="launcher_settings_show_ambient_weather">"Tampilkan Cuaca di Mode Ambient"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Suhu di bawah waktu pada screensaver."</string>
     <string name="launcher_settings_weather_units">"Satuan Cuaca"</string>
     <string name="launcher_settings_weather_units_desc">"Otomatis memakai satuan negara lokasi cuacanya."</string>
     <string name="launcher_settings_weather_location">"Lokasi Cuaca"</string>
@@ -530,4 +526,16 @@
     <string name="top_bar_editor_notifications_note">"Saat disembunyikan, notifikasi Anda tampil di Setelan Cepat."</string>
     <string name="top_bar_editor_weather_note">"Menyembunyikannya juga menghapusnya dari Setelan Cepat."</string>
     <string name="top_bar_editor_vpn_note">"VPN tetap berjalan saat lencananya disembunyikan."</string>
+    <string name="top_bar_editor_separate">"Pisahkan Profil"</string>
+    <string name="top_bar_editor_combine">"Gabungkan dengan Profil"</string>
+    <string name="top_bar_editor_together_note">"Foto profil Anda membuka Setelan Cepat. Pisahkan agar ada ikon roda gigi setelan dan tombol profil."</string>
+    <string name="top_bar_editor_apart_note">"Ikon roda gigi membuka Setelan Cepat. Gabungkan agar menjadi satu tombol dengan foto profil Anda."</string>
+    <string name="top_bar_editor_profile_note">"Membuka pemilih profil. Saat disembunyikan, profil Anda tetap ada di Setelan Cepat."</string>
+    <string name="home_top_bar_profile">"Profil"</string>
+    <string name="launcher_settings_ambient_info">"Tampilkan Info di Mode Ambient"</string>
+    <string name="launcher_settings_ambient_info_desc">"Waktu, tanggal, dan cuaca di kanan atas screensaver."</string>
+    <string name="launcher_settings_ambient_info_both">"Tampilkan Keduanya"</string>
+    <string name="launcher_settings_ambient_info_clock">"Tampilkan Jam Saja"</string>
+    <string name="launcher_settings_ambient_info_weather">"Tampilkan Cuaca Saja"</string>
+    <string name="launcher_settings_ambient_info_none">"Sembunyikan Keduanya"</string>
 </resources>

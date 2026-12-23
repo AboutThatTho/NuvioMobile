@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">查看 “发现” 学到了什么，并进行调整</string>
     <string name="scout_q_who">谁在看</string>
     <string name="scout_watch_anything">都可以</string>
-    <string name="scout_watch_movie">电影</string>
     <string name="scout_watch_series">剧集</string>
     <string name="scout_watch_anime">动画</string>
     <string name="scout_watch_documentary">纪录片</string>
@@ -69,7 +68,6 @@
     <string name="scout_region_africa">非洲</string>
     <string name="scout_region_latin_america">拉丁美洲</string>
     <string name="scout_region_australia_nz">澳大利亚和新西兰</string>
-    <string name="scout_q_how_long">时长</string>
     <string name="scout_slice_action">动作十足</string>
     <string name="scout_slice_scary">恐怖</string>
     <string name="scout_slice_romantic">浪漫</string>
@@ -188,4 +186,5 @@
     <string name="scout_country_this_tv">此电视</string>
     <string name="scout_country_empty">%1$s 目前没有可显示的内容</string>
     <string name="scout_country_empty_sub">请稍后重试或更改国家/地区。</string>
+    <string name="scout_regional">"地区"</string>
 </resources>

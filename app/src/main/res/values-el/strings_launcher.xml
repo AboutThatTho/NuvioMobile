@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"Στην Αρχική, στις Γρήγορες ρυθμίσεις και στην προφύλαξη οθόνης. Το Αυτόματο ακολουθεί τη ρύθμιση ημερομηνίας και ώρας της τηλεόρασης."</string>
     <string name="launcher_settings_clock_12">"12 ωρών"</string>
     <string name="launcher_settings_clock_24">"24 ωρών"</string>
-    <string name="launcher_settings_show_ambient_clock">"Εμφάνιση ρολογιού στη λειτουργία περιβάλλοντος"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Η ώρα και η ημερομηνία πάνω δεξιά στην προφύλαξη οθόνης."</string>
-    <string name="launcher_settings_show_ambient_weather">"Εμφάνιση καιρού στη λειτουργία περιβάλλοντος"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Η θερμοκρασία κάτω από την ώρα στην προφύλαξη οθόνης."</string>
     <string name="launcher_settings_weather_units">"Μονάδες καιρού"</string>
     <string name="launcher_settings_weather_units_desc">"Το Αυτόματο χρησιμοποιεί τη χώρα στην οποία αφορά ο καιρός."</string>
     <string name="launcher_settings_weather_location">"Τοποθεσία καιρού"</string>
@@ -533,4 +529,16 @@
     <string name="top_bar_editor_notifications_note">"Όταν είναι κρυφό, οι ειδοποιήσεις σας εμφανίζονται στις Γρήγορες ρυθμίσεις."</string>
     <string name="top_bar_editor_weather_note">"Η απόκρυψη το αφαιρεί και από τις Γρήγορες ρυθμίσεις."</string>
     <string name="top_bar_editor_vpn_note">"Το VPN συνεχίζει να λειτουργεί όταν το σήμα του είναι κρυφό."</string>
+    <string name="top_bar_editor_separate">"Διαχωρισμός προφίλ"</string>
+    <string name="top_bar_editor_combine">"Συνδυασμός με το προφίλ"</string>
+    <string name="top_bar_editor_together_note">"Η εικόνα προφίλ ανοίγει τις Γρήγορες ρυθμίσεις. Διαχωρίστε τα για να έχετε γρανάζι ρυθμίσεων και κουμπί προφίλ."</string>
+    <string name="top_bar_editor_apart_note">"Το γρανάζι ανοίγει τις Γρήγορες ρυθμίσεις. Συνδυάστε τα για να έχετε ένα κουμπί με την εικόνα προφίλ σας."</string>
+    <string name="top_bar_editor_profile_note">"Ανοίγει την επιλογή προφίλ. Όταν είναι κρυφό, το προφίλ σας παραμένει στις Γρήγορες ρυθμίσεις."</string>
+    <string name="home_top_bar_profile">"Προφίλ"</string>
+    <string name="launcher_settings_ambient_info">"Εμφάνιση πληροφοριών στη λειτουργία περιβάλλοντος"</string>
+    <string name="launcher_settings_ambient_info_desc">"Η ώρα, η ημερομηνία και ο καιρός πάνω δεξιά στην προφύλαξη οθόνης."</string>
+    <string name="launcher_settings_ambient_info_both">"Εμφάνιση και των δύο"</string>
+    <string name="launcher_settings_ambient_info_clock">"Εμφάνιση μόνο ρολογιού"</string>
+    <string name="launcher_settings_ambient_info_weather">"Εμφάνιση μόνο καιρού"</string>
+    <string name="launcher_settings_ambient_info_none">"Απόκρυψη και των δύο"</string>
 </resources>

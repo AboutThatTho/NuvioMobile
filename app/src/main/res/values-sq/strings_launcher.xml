@@ -216,10 +216,6 @@
     <string name="launcher_settings_clock_format_desc">"Te Faqja kryesore, te cilësimet e shpejta dhe te mbrojtësi i ekranit. Automatike ndjek cilësimin e datës dhe orës së televizorit."</string>
     <string name="launcher_settings_clock_12">"12 orë"</string>
     <string name="launcher_settings_clock_24">"24 orë"</string>
-    <string name="launcher_settings_show_ambient_clock">"Shfaq orën në mënyrën ambient"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Ora dhe data lart djathtas te mbrojtësi i ekranit."</string>
-    <string name="launcher_settings_show_ambient_weather">"Shfaq motin në mënyrën ambient"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatura nën orën te mbrojtësi i ekranit."</string>
     <string name="launcher_settings_weather_units">"Njësitë e motit"</string>
     <string name="launcher_settings_weather_units_desc">"Automatike përdor vendin për të cilin është moti."</string>
     <string name="launcher_settings_weather_location">"Vendndodhja e motit"</string>
@@ -533,4 +529,16 @@
     <string name="top_bar_editor_notifications_note">"Kur është i fshehur, njoftimet shfaqen te cilësimet e shpejta."</string>
     <string name="top_bar_editor_weather_note">"Fshehja e heq edhe nga cilësimet e shpejta."</string>
     <string name="top_bar_editor_vpn_note">"VPN-ja vazhdon të punojë kur distinktivi i saj është i fshehur."</string>
+    <string name="top_bar_editor_separate">"Nda profilin"</string>
+    <string name="top_bar_editor_combine">"Bashko me profilin"</string>
+    <string name="top_bar_editor_together_note">"Fotoja e profilit hap Cilësimet e shpejta. Ndaji për të pasur një ingranazh cilësimesh dhe një buton profili."</string>
+    <string name="top_bar_editor_apart_note">"Ingranazhi hap Cilësimet e shpejta. Bashkoji për të pasur një buton të vetëm me foton e profilit."</string>
+    <string name="top_bar_editor_profile_note">"Hap zgjedhjen e profilit. Kur është i fshehur, profili yt mbetet te Cilësimet e shpejta."</string>
+    <string name="home_top_bar_profile">"Profili"</string>
+    <string name="launcher_settings_ambient_info">"Shfaq informacionin në mënyrën ambient"</string>
+    <string name="launcher_settings_ambient_info_desc">"Ora, data dhe moti lart djathtas te mbrojtësi i ekranit."</string>
+    <string name="launcher_settings_ambient_info_both">"Shfaqi të dyja"</string>
+    <string name="launcher_settings_ambient_info_clock">"Shfaq vetëm orën"</string>
+    <string name="launcher_settings_ambient_info_weather">"Shfaq vetëm motin"</string>
+    <string name="launcher_settings_ambient_info_none">"Fshihi të dyja"</string>
 </resources>

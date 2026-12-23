@@ -215,10 +215,6 @@
     <string name="launcher_settings_clock_format_desc">"På Hjem, i Hurtige indstillinger og på pauseskærmen. Automatisk følger tv\'ets indstilling for dato og tid."</string>
     <string name="launcher_settings_clock_12">"12 timer"</string>
     <string name="launcher_settings_clock_24">"24 timer"</string>
-    <string name="launcher_settings_show_ambient_clock">"Vis ur i ambienttilstand"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Klokkeslæt og dato øverst til højre på pauseskærmen."</string>
-    <string name="launcher_settings_show_ambient_weather">"Vis vejr i ambienttilstand"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperaturen under klokkeslættet på pauseskærmen."</string>
     <string name="launcher_settings_weather_units">"Vejrenheder"</string>
     <string name="launcher_settings_weather_units_desc">"Automatisk bruger det land, vejret gælder for."</string>
     <string name="launcher_settings_weather_location">"Vejrsted"</string>
@@ -533,4 +529,16 @@
     <string name="top_bar_editor_notifications_note">"Når den er skjult, vises dine notifikationer i Hurtige indstillinger i stedet."</string>
     <string name="top_bar_editor_weather_note">"Skjuler du det, fjernes det også fra Hurtige indstillinger."</string>
     <string name="top_bar_editor_vpn_note">"VPN'en virker stadig, når dens mærke er skjult."</string>
+    <string name="top_bar_editor_separate">"Adskil profilen"</string>
+    <string name="top_bar_editor_combine">"Kombiner med profilen"</string>
+    <string name="top_bar_editor_together_note">"Dit profilbillede åbner Hurtige indstillinger. Adskil dem for at få et tandhjul til indstillinger og en profilknap."</string>
+    <string name="top_bar_editor_apart_note">"Tandhjulet åbner Hurtige indstillinger. Kombiner dem for at få én knap med dit profilbillede."</string>
+    <string name="top_bar_editor_profile_note">"Åbner profilvalget. Når den er skjult, findes din profil stadig i Hurtige indstillinger."</string>
+    <string name="home_top_bar_profile">"Profil"</string>
+    <string name="launcher_settings_ambient_info">"Vis oplysninger i ambienttilstand"</string>
+    <string name="launcher_settings_ambient_info_desc">"Klokkeslæt, dato og vejr øverst til højre på pauseskærmen."</string>
+    <string name="launcher_settings_ambient_info_both">"Vis begge"</string>
+    <string name="launcher_settings_ambient_info_clock">"Vis kun ur"</string>
+    <string name="launcher_settings_ambient_info_weather">"Vis kun vejr"</string>
+    <string name="launcher_settings_ambient_info_none">"Skjul begge"</string>
 </resources>

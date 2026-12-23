@@ -142,12 +142,13 @@ fun ScoutAddToMixLine(item: MetaPreview, onDone: () -> Unit) {
     }
 }
 
-/** Which of the viewer's channels a show goes in, or a new one. */
+/** Which of the viewer's channels a show goes in, or a new one. [dropDown] opens it below the button beside it. */
 @Composable
 internal fun ScoutAddToMixDialog(
     item: MetaPreview,
     onDismiss: () -> Unit,
     onDone: () -> Unit,
+    dropDown: Boolean = false,
     viewModel: ScoutAddToMixViewModel = hiltViewModel()
 ) {
     val mixes by viewModel.mixes.collectAsStateWithLifecycle()
@@ -166,7 +167,7 @@ internal fun ScoutAddToMixDialog(
         )
         return
     }
-    NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.scout_mixes_add_title, item.name)) {
+    val choices: @Composable () -> Unit = {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             if (mixes.isNotEmpty()) {
                 LazyColumn(modifier = Modifier.heightIn(max = 240.dp), contentPadding = PaddingValues(vertical = NuvioTheme.spacing.sm), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
@@ -192,6 +193,8 @@ internal fun ScoutAddToMixDialog(
             )
         }
     }
+    if (dropDown) ScoutDropDown(onDismiss) { choices() }
+    else NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.scout_mixes_add_title, item.name)) { choices() }
 }
 
 private fun androidx.compose.foundation.lazy.LazyListScope.itemsIndexed(

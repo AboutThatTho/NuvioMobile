@@ -473,6 +473,7 @@ open class MainActivity : ComponentActivity() {
             var splashTriggered by remember { mutableStateOf(false) }
             // Overrides splash background with the currently focused profile
             // so the splash matches the profile selection background.
+            var splashCovering by remember { mutableStateOf(false) } // The remote's keys must not reach Home under it
             var focusedSplashColor by remember { mutableStateOf<String?>(null) }
             var focusedSplashBgUrl by remember { mutableStateOf<String?>(null) }
             var focusedSplashCacheKey by remember { mutableStateOf<String?>(null) }
@@ -834,7 +835,7 @@ open class MainActivity : ComponentActivity() {
                     // Wrap everything in a Box. This prevents any black flash between
                     // profile selection and the home content
                     Box(modifier = com.nuvio.tv.core.launcher.WakeFocusRescue.trackWakeFocus(Modifier.fillMaxSize()).onPreviewKeyEvent {
-                        (intro?.playing == true && !startupLoadingState.guideReady && it.key != Key.Back) ||
+                        (splashCovering && hasSelectedProfileThisSession && !startupLoadingState.guideReady && it.key != Key.Back) || (intro?.playing == true && !startupLoadingState.guideReady && it.key != Key.Back) ||
                             com.nuvio.tv.launcher.SidebarPageMenuRequest.handleKey(it.nativeKeyEvent) // Side-menu Move
                     }) {
 
@@ -1586,7 +1587,8 @@ open class MainActivity : ComponentActivity() {
                     }
                     StartupSplashOverlay(
                         showSplash = showSplash || (!guideReady && intro?.playing == true),
-                        intro = intro,
+                        intro = intro, onCovering = { splashCovering = it },
+                        replay = { com.nuvio.tv.launcher.AppIconSplash.launchAnimation(context) }.takeIf { motionScale?.scaleFactor != 0f },
                         startupDestination = startupDestination,
                         splashBackground = splashBackground,
                         onSplashHidden = {

@@ -222,10 +222,6 @@
     <string name="launcher_settings_clock_format_desc">"Ana sayfada, Hızlı Ayarlar\'da ve ekran koruyucuda. Otomatik, TV\'nin Tarih ve Saat ayarını izler."</string>
     <string name="launcher_settings_clock_12">"12 Saat"</string>
     <string name="launcher_settings_clock_24">"24 Saat"</string>
-    <string name="launcher_settings_show_ambient_clock">"Ortam Modunda Saati Göster"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Ekran koruyucunun sağ üstündeki saat ve tarih."</string>
-    <string name="launcher_settings_show_ambient_weather">"Ortam Modunda Hava Durumunu Göster"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Ekran koruyucuda saatin altındaki sıcaklık."</string>
     <string name="launcher_settings_weather_units">"Hava Durumu Birimleri"</string>
     <string name="launcher_settings_weather_units_desc">"Otomatik, hava durumunun ait olduğu ülkenin birimlerini kullanır."</string>
     <string name="launcher_settings_weather_location">"Hava Durumu Konumu"</string>
@@ -533,4 +529,16 @@
     <string name="top_bar_editor_notifications_note">"Gizlendiğinde bildirimlerin Hızlı Ayarlar'da listelenir."</string>
     <string name="top_bar_editor_weather_note">"Gizlemek onu Hızlı Ayarlar'dan da kaldırır."</string>
     <string name="top_bar_editor_vpn_note">"Rozeti gizliyken VPN çalışmaya devam eder."</string>
+    <string name="top_bar_editor_separate">"Profili Ayır"</string>
+    <string name="top_bar_editor_combine">"Profille Birleştir"</string>
+    <string name="top_bar_editor_together_note">"Profil resminiz Hızlı Ayarlar\'ı açar. Ayırırsanız bir ayar çarkı ve bir profil düğmesi olur."</string>
+    <string name="top_bar_editor_apart_note">"Çark Hızlı Ayarlar\'ı açar. Birleştirirseniz profil resminizle tek bir düğme olur."</string>
+    <string name="top_bar_editor_profile_note">"Profil seçiciyi açar. Gizlendiğinde profiliniz Hızlı Ayarlar\'da kalır."</string>
+    <string name="home_top_bar_profile">"Profil"</string>
+    <string name="launcher_settings_ambient_info">"Ortam Modunda Bilgileri Göster"</string>
+    <string name="launcher_settings_ambient_info_desc">"Ekran koruyucunun sağ üstündeki saat, tarih ve hava durumu."</string>
+    <string name="launcher_settings_ambient_info_both">"İkisini de Göster"</string>
+    <string name="launcher_settings_ambient_info_clock">"Yalnızca Saati Göster"</string>
+    <string name="launcher_settings_ambient_info_weather">"Yalnızca Hava Durumunu Göster"</string>
+    <string name="launcher_settings_ambient_info_none">"İkisini de Gizle"</string>
 </resources>

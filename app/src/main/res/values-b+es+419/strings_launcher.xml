@@ -212,10 +212,6 @@
     <string name="launcher_settings_clock_format_desc">"En Inicio, en la configuración rápida y en el protector de pantalla. Automático sigue la configuración de fecha y hora de la TV."</string>
     <string name="launcher_settings_clock_12">"12 horas"</string>
     <string name="launcher_settings_clock_24">"24 horas"</string>
-    <string name="launcher_settings_show_ambient_clock">"Mostrar el reloj en el modo ambiente"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"La hora y la fecha en la esquina superior derecha del protector de pantalla."</string>
-    <string name="launcher_settings_show_ambient_weather">"Mostrar el clima en el modo ambiente"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"La temperatura bajo la hora en el protector de pantalla."</string>
     <string name="launcher_settings_weather_units">"Unidades del clima"</string>
     <string name="launcher_settings_weather_units_desc">"Automático usa las del país para el que se muestra el clima."</string>
     <string name="launcher_settings_weather_location">"Ubicación del clima"</string>
@@ -445,4 +441,16 @@
     <string name="top_bar_editor_notifications_note">"Si está oculto, tus notificaciones aparecen en la configuración rápida."</string>
     <string name="top_bar_editor_weather_note">"Al ocultarlo también se quita de la configuración rápida."</string>
     <string name="top_bar_editor_vpn_note">"La VPN sigue funcionando aunque su distintivo esté oculto."</string>
+    <string name="top_bar_editor_separate">"Separar el perfil"</string>
+    <string name="top_bar_editor_combine">"Combinar con el perfil"</string>
+    <string name="top_bar_editor_together_note">"Tu foto de perfil abre Configuración rápida. Sepáralos para tener un engranaje de ajustes y un botón de perfil."</string>
+    <string name="top_bar_editor_apart_note">"El engranaje abre Configuración rápida. Combínalos para tener un solo botón con tu foto de perfil."</string>
+    <string name="top_bar_editor_profile_note">"Abre el selector de perfil. Si lo ocultas, tu perfil sigue en Configuración rápida."</string>
+    <string name="home_top_bar_profile">"Perfil"</string>
+    <string name="launcher_settings_ambient_info">"Mostrar información en el modo ambiente"</string>
+    <string name="launcher_settings_ambient_info_desc">"La hora, la fecha y el clima en la esquina superior derecha del protector de pantalla."</string>
+    <string name="launcher_settings_ambient_info_both">"Mostrar ambos"</string>
+    <string name="launcher_settings_ambient_info_clock">"Mostrar solo el reloj"</string>
+    <string name="launcher_settings_ambient_info_weather">"Mostrar solo el clima"</string>
+    <string name="launcher_settings_ambient_info_none">"Ocultar ambos"</string>
 </resources>

@@ -191,11 +191,11 @@ internal fun HomeTopBarWeather(icon: ImageVector, degrees: String) {
 // grey, 0xFF9A9DA3, was lost on many backdrops).
 private val WeatherGrey = Color(0xFFD3D6DB)
 
-/** The same reading in the gear panel, beside the date and in its style. Shows nothing until Home has fetched it. */
+/** The same reading in the gear panel, beside the time. Shows nothing until Home has fetched it. */
 @Composable
 internal fun HomeWeatherInline() {
     val weather = HomeWeather.now.collectAsState().value ?: return
-    val color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary // white like the time, apart from the grey date
+    val color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(4.dp)) {
         Icon(weather.icon, contentDescription = null, tint = color, modifier = Modifier.size(16.dp))
         Text("${weather.degrees}°", style = androidx.tv.material3.MaterialTheme.typography.titleMedium, color = color, maxLines = 1)

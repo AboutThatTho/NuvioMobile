@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"Na Početnoj, u brzim podešavanjima i na čuvaru ekrana. Automatski prati podešavanje datuma i vremena TV-a."</string>
     <string name="launcher_settings_clock_12">"12-satni"</string>
     <string name="launcher_settings_clock_24">"24-satni"</string>
-    <string name="launcher_settings_show_ambient_clock">"Prikaži sat u ambijentalnom režimu"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Vreme i datum gore desno na čuvaru ekrana."</string>
-    <string name="launcher_settings_show_ambient_weather">"Prikaži prognozu u ambijentalnom režimu"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatura ispod vremena na čuvaru ekrana."</string>
     <string name="launcher_settings_weather_units">"Mjerne jedinice prognoze"</string>
     <string name="launcher_settings_weather_units_desc">"Automatski koristi jedinice zemlje za koju je prognoza."</string>
     <string name="launcher_settings_weather_location">"Lokacija za prognozu"</string>
@@ -536,4 +532,16 @@
     <string name="top_bar_editor_notifications_note">"Kad je skriveno, obaveštenja su navedena u brzim podešavanjima."</string>
     <string name="top_bar_editor_weather_note">"Skrivanjem se uklanja i iz brzih podešavanja."</string>
     <string name="top_bar_editor_vpn_note">"VPN radi i kad je njegova oznaka skrivena."</string>
+    <string name="top_bar_editor_separate">"Odvoji profil"</string>
+    <string name="top_bar_editor_combine">"Spoji sa profilom"</string>
+    <string name="top_bar_editor_together_note">"Slika profila otvara Brza podešavanja. Odvojite ih da biste imali zupčanik za podešavanja i dugme za profil."</string>
+    <string name="top_bar_editor_apart_note">"Zupčanik otvara Brza podešavanja. Spojite ih da biste imali jedno dugme sa slikom profila."</string>
+    <string name="top_bar_editor_profile_note">"Otvara izbor profila. Kad je sakriveno, vaš profil je i dalje u Brzim podešavanjima."</string>
+    <string name="home_top_bar_profile">"Profil"</string>
+    <string name="launcher_settings_ambient_info">"Prikaži informacije u ambijentalnom režimu"</string>
+    <string name="launcher_settings_ambient_info_desc">"Vreme, datum i vremenska prognoza gore desno na čuvaru ekrana."</string>
+    <string name="launcher_settings_ambient_info_both">"Prikaži oboje"</string>
+    <string name="launcher_settings_ambient_info_clock">"Prikaži samo sat"</string>
+    <string name="launcher_settings_ambient_info_weather">"Prikaži samo vremensku prognozu"</string>
+    <string name="launcher_settings_ambient_info_none">"Sakrij oboje"</string>
 </resources>

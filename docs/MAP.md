@@ -659,10 +659,10 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
 - `HeroLanding.kt`: HeroPeek, LocalHeroPeek, LocalCentredRowPeek, centredUnderHero(), HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
-- `HeroLandingActions.kt`: HeroButton, HeroTitleActions, rememberHeroTitleActions(), HeroButtons, HeroLandingButtons()
-- `HeroLandingArt.kt`: heroPictureRequest(), HeroLandingArt(), heroDriftAt(), inverseSmoothStep(), HeroDriftPace
+- `HeroLandingActions.kt`: HeroButton, HeroTitleActions, rememberHeroTitleActions(), HeroButtons, HeroLandingButtons(), heroRateMotion()
+- `HeroLandingArt.kt`: heroPictureRequest(), HeroLandingArt(), rememberHeroAccent(), heroDriftAt(), inverseSmoothStep(), HeroDriftPace
 - `HeroLandingShade.kt`: HERO_FADE_WIDTH, HERO_FADE_HEIGHT, HERO_GLOW_WIDTH, HERO_GLOW_HEIGHT, HERO_COLOR_SAMPLE_WIDTH, smoothStep(), heroFadePixels(), modernHeroShadePixels(), bakeModernHeroShade(), heroGlowPixels(), +5
-- `HeroLandingSlides.kt`: HeroLandingSlides(), heroMetaLine()
+- `HeroLandingSlides.kt`: HeroLandingSlides(), HeroArtLabel(), heroMetaLine()
 - `HeroLandingViewModel.kt`: HeroLandingViewModel
 - `HomeMixMenu.kt`: HomeMixTarget, HomeMixMenuViewModel, HomeMixMenu(), homeMixMenu()
 - `HomeMusicPill.kt`: HomeMusicPill()
@@ -829,20 +829,20 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/scout
 
 - `ScoutAddToMix.kt`: ScoutAddToMixViewModel, scoutMixPreview(), HideDialogWindowWhile(), ScoutAddToMixLine(), ScoutAddToMixDialog(), ScoutMixNameDialog()
-- `ScoutCountryPage.kt`: COUNTRY_PREFIX, ScoutCountryState, ScoutCountryViewModel, scoutCountryName(), scoutCountryRowName(), scoutCountryWhy(), ScoutCountryTabs(), scoutCountryTabKey(), ScoutCountryTiles(), ScoutCountryDialog(), +1
-- `ScoutHero.kt`: LOGO_TALL, LOGO_SMALL, ScoutHeroBlock(), ScoutHeroActions(), ScoutCircleIcon(), ScoutHeroKind(), SCOUT_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +4
+- `ScoutCountryPage.kt`: ScoutCountryState, ScoutCountryViewModel, scoutCountryName(), scoutCountryRowName(), scoutCountryWhy(), ScoutCountryTabs(), scoutCountryTabKey(), ScoutCountryTiles(), ScoutCountryFirstFocus()
+- `ScoutHero.kt`: LOGO_TALL, LOGO_SMALL, ScoutHeroBlock(), ScoutHeroActions(), ScoutCircleIcon(), ScoutHeroKind(), SCOUT_FOCUS_PLAY, HERO_KIND, HERO_REASON, HERO_OVERVIEW, +3
 - `ScoutMixNavViewModel.kt`: ScoutMixNavViewModel
 - `ScoutMixOwnScreen.kt`: ScoutMixOwnState, ScoutMixOwnViewModel, scoutFamilyRecipe(), ScoutMixOwnScreen()
 - `ScoutMixScreen.kt`: ScoutMixScreen()
 - `ScoutMixViewModel.kt`: comingWithout(), mixQueueTiles(), ScoutMixUiState, ScoutMixViewModel
 - `ScoutNavViewModel.kt`: ScoutNavViewModel
-- `ScoutPageParts.kt`: SCOUT_BACKDROP_WIDTH, SCOUT_TILE_IMAGE_WIDTH, ScoutBackdrop(), ScoutWord(), scoutCentredStyle(), scoutCardColors(), scoutCardBorder(), ScoutCircle(), ScoutTabItem, ScoutTabs(), +5
+- `ScoutPageParts.kt`: SCOUT_BACKDROP_WIDTH, SCOUT_TILE_IMAGE_WIDTH, ScoutBackdrop(), ScoutWord(), scoutCentredStyle(), scoutCardColors(), scoutCardBorder(), ScoutCircle(), CIRCLE, ScoutTabItem, +6
 - `ScoutPickerScreen.kt`: ScoutPickerScreen()
 - `ScoutPickerViewModel.kt`: ScoutPickerTile, ScoutPickerState, ScoutPickerViewModel
 - `ScoutPicksScreens.kt`: SCOUT_QUICK_START_COUNT, ScoutQuickState, ScoutQuickStartViewModel, ScoutQuickStartGate(), ScoutQuickStartScreen(), ScoutWordsState, ScoutWordsViewModel, ScoutWordsScreen()
 - `ScoutReadyMixesPage.kt`: READY_FOCUS_PLAY, READY_FOCUS_OWN, ScoutReadyTileState, ScoutReadyState, ScoutReadyMixesViewModel, scoutDistinctArt(), scoutDistinctNames(), readyMixName(), ScoutReadyHero(), scoutReadyTabKey(), +3
 - `ScoutScreen.kt`: ScoutFocusRoom, scoutReadingStyle(), scoutPanel(), ScoutScreen(), ScoutTopRow(), toPreview(), ScoutPageTitle(), scoutRowBounds(), scoutRowExit(), ScoutQuestion(), +1
-- `ScoutScreenDialogs.kt`: ScoutWhoLabel, scoutWhoLabel(), ScoutLengthDialog(), ScoutWhoDialog()
+- `ScoutScreenDialogs.kt`: ScoutWhoLabel, scoutWhoLabel(), ScoutLengthDropDown(), ScoutWhoDialog()
 - `ScoutTasteScreen.kt`: SCOUT_ROW_TITLES, SCOUT_ROW_DIRECTORS, SCOUT_ROW_ACTORS, ScoutTasteHero(), ScoutTasteBottom(), ScoutTasteDialogs()
 - `ScoutTasteViewModel.kt`: TasteRowChoice, TasteRowSaver, saveTasteRow(), ScoutShapingTitle, scoutShapingTitles(), ScoutTasteState, ScoutTasteViewModel
 - `ScoutViewModel.kt`: ScoutShownPick, ScoutTab, ScoutScreenState, nextRowTurn(), SCOUT_FOCUS_FOR_YOU, SCOUT_FOCUS_THREE_MORE, scoutEpisodeFits(), ScoutViewModel
@@ -2556,7 +2556,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
 - `OnDemandDatabase.kt`: VodKind, FL_SURE, FL_GUESS, DUP_KEY, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
 - `OnDemandHome.kt`: VodHomeState, VodGroupEntry, VodHomeIds, OnDemandHomeSettings, settingsOnly()
-- `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
+- `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), BelowButton, OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
 - `OnDemandLanguages.kt`: OnDemandLanguages
 - `OnDemandPlay.kt`: OnDemandPlay, OnDemandVersionPicker(), VodTwins
 - `OnDemandProviderDialog.kt`: ProviderDetailDialog()
@@ -3403,6 +3403,10 @@ shared helpers: `docs/HELPERS.md`.
 - `ProfileSelectionScreen.kt`: ProfileSelectionSpacing, ProfileBackgroundArtwork, ProfileCardFocusEasing, ProfilePinLength, ProfileSelectionMode, ProfilePinOverlayState, AdminPinPurpose, ProfilePinEntryStage, ProfileSelectionScreen()
 - `ProfileSelectionViewModel.kt`: CreateProfileResult, ProfileSelectionViewModel
 - `ProfileSettingsCopyDialogs.kt`: ProfileSettingsSourceDialog(), CopyProfileSettingsDialog()
+
+## tv/ui/screens/scout
+
+- `ScoutDropDown.kt`: ScoutDropDownTallest, ScoutDropDown()
 
 ## tv/ui/screens/search
 

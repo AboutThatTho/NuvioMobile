@@ -2,6 +2,18 @@
 
 package com.nuvio.tv.ui.screens.scout
 
+import com.nuvio.tv.core.image.sizedHomeArtworkUrl
+import com.nuvio.tv.ui.screens.home.rememberHeroAccent
+import com.nuvio.tv.ui.screens.home.heroRateMotion
+import com.nuvio.tv.ui.screens.home.HeroArtLabel
+import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.scout.ScoutRateChip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.runtime.key
+import androidx.compose.animation.AnimatedContent
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -69,7 +81,7 @@ internal fun ScoutHeroBlock(
     focus: (String) -> Modifier,
     controller: PosterOptionsController,
     onOpen: () -> Unit,
-    onRate: () -> Unit,
+    onRate: (ScoutRating?) -> Unit,
     kind: String? = null
 ) {
     val pick = shown.pick
@@ -82,14 +94,20 @@ internal fun ScoutHeroBlock(
         kind?.let { ScoutHeroKind(it, modifier = Modifier.layoutId(HERO_KIND)) }
         ScoutHeroLogo(logo, pick.name, if (compact) LOGO_SMALL else LOGO_TALL)
         Text(scoutMetaLine(shown), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
-        Text(
-            text = scoutReasonLine(shown),
+        val reasonPlace = Modifier.layoutId(HERO_REASON).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.44f))
+        val said = shown.reason?.takeIf { it.isNotBlank() }
+        // A whole sentence stays one; Discover's own few words are a label, as the home carousel names its catalog.
+        if (said != null) Text(
+            text = said,
             style = MaterialTheme.typography.titleSmall,
             color = NuvioTheme.colors.TextPrimary,
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.layoutId(HERO_REASON).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.44f))
-        )
+            modifier = reasonPlace
+        ) else {
+            val accent by rememberHeroAccent((pick.backdrop ?: pick.poster)?.let { sizedHomeArtworkUrl(it, SCOUT_BACKDROP_WIDTH) })
+            HeroArtLabel(scoutWhyLabel(shown), { accent }, reasonPlace)
+        }
         pick.overview?.takeIf { it.isNotBlank() }?.let { overview ->
             Text(
                 text = overview,
@@ -107,14 +125,64 @@ internal fun ScoutHeroBlock(
                 onClick = { scope.launch { inLibrary = controller.toggleLibraryOf(preview) } },
                 modifier = focus("hero_library")
             ) { ScoutCircleIcon(if (inLibrary) Icons.Default.Check else Icons.Default.Add) }
-            if (ratingsOn) ScoutCircle(stringResource(R.string.scout_rate), onRate, focus("hero_rate")) { ScoutRatingIcon(rating, ICON) }
+            if (ratingsOn) key(pick.key) { ScoutHeroRate(rating, onRate, focus("hero_rate")) }
             // A channel plays episodes, so a film has nothing to add to one.
             if (ScoutMixes.available && ScoutMixes.canHold(preview.apiType)) {
-                ScoutCircle(stringResource(R.string.scout_mixes_add), { choosingChannel = true }, focus("hero_channel")) { ScoutCircleIcon(Icons.Default.Shuffle) }
+                Box {
+                    ScoutCircle(stringResource(R.string.scout_mixes_add), { choosingChannel = true }, focus("hero_channel")) { ScoutCircleIcon(Icons.Default.Shuffle) }
+                    if (choosingChannel) ScoutAddToMixDialog(preview, onDismiss = { choosingChannel = false }, onDone = { choosingChannel = false }, dropDown = true)
+                }
             }
         }
     }
-    if (choosingChannel) ScoutAddToMixDialog(preview, onDismiss = { choosingChannel = false }, onDone = { choosingChannel = false })
+}
+
+/** Rate, which opens out into its three choices as it does on the home carousel. Leaving them or Back closes it again. */
+@Composable
+private fun ScoutHeroRate(rating: ScoutRating?, onRate: (ScoutRating?) -> Unit, button: Modifier) {
+    var open by remember { mutableStateOf(false) }
+    val circle = remember { FocusRequester() }
+    val first = remember { FocusRequester() }
+    val scope = rememberCoroutineScope()
+    fun close() {
+        open = false
+        scope.launch { circle.requestFocusAfterFrames() }
+    }
+    AnimatedContent(
+        targetState = open,
+        transitionSpec = { heroRateMotion(clip = false) },
+        contentAlignment = Alignment.TopStart,
+        label = "scoutRate" // theme-check: ok: animation debug label, not shown
+    ) { choices ->
+        if (choices) {
+            BackHandler(enabled = open) { close() }
+            LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
+            // Moving between the choices drops the focus for a moment, so it only counts as left once that has settled.
+            var inside by remember { mutableStateOf(false) }
+            var entered by remember { mutableStateOf(false) }
+            LaunchedEffect(inside) {
+                if (inside) entered = true
+                else if (entered) open = false
+            }
+            Row(
+                modifier = Modifier.height(CIRCLE).onFocusChanged { inside = it.hasFocus },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+            ) {
+                ScoutRating.entries.forEach { choice ->
+                    ScoutRateChip(
+                        rating = choice,
+                        selected = choice == rating,
+                        onClick = {
+                            onRate(if (choice == rating) null else choice)
+                            close()
+                        },
+                        focusRequester = first.takeIf { choice == (rating ?: ScoutRating.LIKE) }
+                    )
+                }
+            }
+        } else ScoutCircle(stringResource(R.string.scout_rate), { open = true }, button.focusRequester(circle)) { ScoutRatingIcon(rating, ICON) }
+    }
 }
 
 /** The row of round buttons under a hero. Up from the first strip of tiles always comes to its first one. */
@@ -221,11 +289,11 @@ internal fun scoutMetaLine(shown: ScoutShownPick): String {
 }
 
 @Composable
-internal fun scoutReasonLine(shown: ScoutShownPick): String = shown.reason?.takeIf { it.isNotBlank() } ?: when (val why = scoutWhy(shown.pick, shown.detail, shown.suitsEveryone)) {
+private fun scoutWhyLabel(shown: ScoutShownPick): String = when (val why = scoutWhy(shown.pick, shown.detail, shown.suitsEveryone)) {
     ScoutWhy.SuitsEveryone -> stringResource(R.string.scout_why_everyone)
     is ScoutWhy.Close -> stringResource(R.string.scout_why_close, why.name)
     ScoutWhy.Finished -> stringResource(R.string.scout_why_finished)
     ScoutWhy.Gem -> stringResource(R.string.scout_why_gem)
     ScoutWhy.WellRated -> stringResource(R.string.scout_why_well_rated)
     ScoutWhy.New -> stringResource(R.string.scout_why_new)
-}
+}.removeSuffix(".")

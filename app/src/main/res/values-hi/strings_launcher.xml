@@ -213,10 +213,6 @@
     <string name="launcher_settings_clock_format_desc">"होम पर, क्विक सेटिंग्स में और स्क्रीनसेवर पर। ऑटोमैटिक, टीवी की तारीख और समय की सेटिंग के अनुसार चलता है।"</string>
     <string name="launcher_settings_clock_12">"12 घंटे"</string>
     <string name="launcher_settings_clock_24">"24 घंटे"</string>
-    <string name="launcher_settings_show_ambient_clock">"एम्बिएंट मोड में घड़ी दिखाएँ"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"स्क्रीनसेवर के ऊपर दाईं ओर समय और तारीख।"</string>
-    <string name="launcher_settings_show_ambient_weather">"एम्बिएंट मोड में मौसम दिखाएँ"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"स्क्रीनसेवर पर समय के नीचे तापमान।"</string>
     <string name="launcher_settings_weather_units">"मौसम की इकाइयाँ"</string>
     <string name="launcher_settings_weather_units_desc">"ऑटोमैटिक उस देश की इकाइयाँ इस्तेमाल करता है जहाँ का मौसम है।"</string>
     <string name="launcher_settings_weather_location">"मौसम का स्थान"</string>
@@ -533,4 +529,16 @@
     <string name="top_bar_editor_notifications_note">"छिपाने पर आपकी सूचनाएँ क्विक सेटिंग्स में दिखती हैं।"</string>
     <string name="top_bar_editor_weather_note">"इसे छिपाने पर यह क्विक सेटिंग्स से भी हट जाता है।"</string>
     <string name="top_bar_editor_vpn_note">"बैज छिपा होने पर भी VPN चलता रहता है।"</string>
+    <string name="top_bar_editor_separate">"प्रोफ़ाइल अलग करें"</string>
+    <string name="top_bar_editor_combine">"प्रोफ़ाइल के साथ जोड़ें"</string>
+    <string name="top_bar_editor_together_note">"आपकी प्रोफ़ाइल फ़ोटो क्विक सेटिंग्स खोलती है। अलग करने पर सेटिंग्स गियर और प्रोफ़ाइल बटन दोनों मिलेंगे।"</string>
+    <string name="top_bar_editor_apart_note">"गियर क्विक सेटिंग्स खोलता है। जोड़ने पर आपकी प्रोफ़ाइल फ़ोटो वाला एक ही बटन रहेगा।"</string>
+    <string name="top_bar_editor_profile_note">"प्रोफ़ाइल चयन खोलता है। छिपाने पर भी आपकी प्रोफ़ाइल क्विक सेटिंग्स में रहती है।"</string>
+    <string name="home_top_bar_profile">"प्रोफ़ाइल"</string>
+    <string name="launcher_settings_ambient_info">"एम्बिएंट मोड में जानकारी दिखाएँ"</string>
+    <string name="launcher_settings_ambient_info_desc">"स्क्रीनसेवर के ऊपर दाईं ओर समय, तारीख और मौसम।"</string>
+    <string name="launcher_settings_ambient_info_both">"दोनों दिखाएँ"</string>
+    <string name="launcher_settings_ambient_info_clock">"सिर्फ़ घड़ी दिखाएँ"</string>
+    <string name="launcher_settings_ambient_info_weather">"सिर्फ़ मौसम दिखाएँ"</string>
+    <string name="launcher_settings_ambient_info_none">"दोनों छिपाएँ"</string>
 </resources>

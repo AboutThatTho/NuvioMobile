@@ -215,10 +215,6 @@
     <string name="launcher_settings_clock_format_desc">"Pagrindiniame, sparčiuosiuose nustatymuose ir ekrano užsklandoje. „Automatiškai“ naudoja TV datos ir laiko nustatymą."</string>
     <string name="launcher_settings_clock_12">"12 val."</string>
     <string name="launcher_settings_clock_24">"24 val."</string>
-    <string name="launcher_settings_show_ambient_clock">"Rodyti laikrodį aplinkos režimu"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Laikas ir data ekrano užsklandos viršuje dešinėje."</string>
-    <string name="launcher_settings_show_ambient_weather">"Rodyti orus aplinkos režimu"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatūra po laiku ekrano užsklandoje."</string>
     <string name="launcher_settings_weather_units">"Orų vienetai"</string>
     <string name="launcher_settings_weather_units_desc">"„Automatiškai“ naudoja šalies, kurios orai rodomi, vienetus."</string>
     <string name="launcher_settings_weather_location">"Orų vieta"</string>
@@ -539,4 +535,16 @@
     <string name="top_bar_editor_notifications_note">"Kai paslėpta, pranešimai rodomi sparčiuosiuose nustatymuose."</string>
     <string name="top_bar_editor_weather_note">"Paslėpus dingsta ir iš sparčiųjų nustatymų."</string>
     <string name="top_bar_editor_vpn_note">"VPN veikia ir tada, kai jo ženklelis paslėptas."</string>
+    <string name="top_bar_editor_separate">"Atskirti profilį"</string>
+    <string name="top_bar_editor_combine">"Sujungti su profiliu"</string>
+    <string name="top_bar_editor_together_note">"Profilio nuotrauka atidaro Sparčiuosius nustatymus. Atskirkite, kad turėtumėte nustatymų krumpliaratį ir profilio mygtuką."</string>
+    <string name="top_bar_editor_apart_note">"Krumpliaratis atidaro Sparčiuosius nustatymus. Sujunkite, kad turėtumėte vieną mygtuką su profilio nuotrauka."</string>
+    <string name="top_bar_editor_profile_note">"Atidaro profilio pasirinkimą. Kai paslėpta, profilis lieka Sparčiuosiuose nustatymuose."</string>
+    <string name="home_top_bar_profile">"Profilis"</string>
+    <string name="launcher_settings_ambient_info">"Rodyti informaciją aplinkos režimu"</string>
+    <string name="launcher_settings_ambient_info_desc">"Laikas, data ir orai ekrano užsklandos viršuje dešinėje."</string>
+    <string name="launcher_settings_ambient_info_both">"Rodyti abu"</string>
+    <string name="launcher_settings_ambient_info_clock">"Rodyti tik laikrodį"</string>
+    <string name="launcher_settings_ambient_info_weather">"Rodyti tik orus"</string>
+    <string name="launcher_settings_ambient_info_none">"Slėpti abu"</string>
 </resources>

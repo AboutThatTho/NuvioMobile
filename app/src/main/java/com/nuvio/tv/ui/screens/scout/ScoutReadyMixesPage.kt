@@ -1,7 +1,9 @@
 package com.nuvio.tv.ui.screens.scout
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -50,7 +52,6 @@ import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
 private const val NAMES_SHOWN = 4
-private const val READY_PREFIX = "ready_"
 private const val READY_TILE_PREFIX = "ready_tile_"
 private const val READY_TAB_PREFIX = "ready_tab_"
 private const val READY_FOCUS_TRIES = 8
@@ -304,15 +305,20 @@ internal fun ScoutReadyTiles(
     onOpen: (String) -> Unit
 ) {
     key(state.tab) {
-        ScoutStrip(tileHeight, up = entry(READY_FOCUS_PLAY), first = state.tiles.firstOrNull()?.let { entry(READY_TILE_PREFIX + it.mix.id) }) {
-            items(state.tiles, key = { it.mix.id }) { tile ->
+        val list = rememberLazyListState()
+        val scope = rememberCoroutineScope()
+        ScoutStrip(tileHeight, up = entry(READY_FOCUS_PLAY), first = state.tiles.firstOrNull()?.let { entry(READY_TILE_PREFIX + it.mix.id) }, whole = list) {
+            itemsIndexed(state.tiles, key = { _, tile -> tile.mix.id }) { index, tile ->
                 ScoutWideTile(
                     picture = tile.art,
                     title = readyMixName(tile.mix),
                     line = null,
                     height = tileHeight,
                     onClick = { onOpen(tile.mix.id) },
-                    onFocused = { onFocusMix(tile.mix.id) },
+                    onFocused = {
+                        onFocusMix(tile.mix.id)
+                        scope.launch { list.showWhole(index) }
+                    },
                     modifier = focus(READY_TILE_PREFIX + tile.mix.id)
                 )
             }
@@ -321,14 +327,14 @@ internal fun ScoutReadyTiles(
 }
 
 /**
- * Focus lands on the first tile when the page opens, as it does on the picks. Coming back from a channel or from making one it
- * returns to what was pressed. Tries for a while, as the page may still be sliding in.
+ * Focus stays on the word that opened the page, and coming back from a channel or from making one it returns to what
+ * was pressed. With neither, it lands on the first tile. Tries for a while, as the page may still be sliding in.
  */
 @Composable
 internal fun ScoutReadyFirstFocus(state: ScoutReadyState, last: String?, entry: (String) -> FocusRequester) {
     val first = state.tiles.firstOrNull()?.mix?.id ?: return
     LaunchedEffect(Unit) {
-        val back = last?.takeIf { it.startsWith(READY_PREFIX) }
+        val back = last?.takeIf { it != SCOUT_FOCUS_FOR_YOU }
         if (back != null) repeat(READY_FOCUS_TRIES) {
             if (entry(back).requestFocusAfterFrames()) return@LaunchedEffect
         }

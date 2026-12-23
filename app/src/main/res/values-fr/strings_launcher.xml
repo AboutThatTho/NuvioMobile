@@ -220,10 +220,6 @@
     <string name="launcher_settings_clock_format_desc">"Sur l\'accueil, dans les réglages rapides et sur l\'économiseur d\'écran. Automatique suit le réglage Date et heure de la TV."</string>
     <string name="launcher_settings_clock_12">"12 heures"</string>
     <string name="launcher_settings_clock_24">"24 heures"</string>
-    <string name="launcher_settings_show_ambient_clock">"Afficher l\'horloge en mode ambiant"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"L\'heure et la date en haut à droite de l\'économiseur d\'écran."</string>
-    <string name="launcher_settings_show_ambient_weather">"Afficher la météo en mode ambiant"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"La température sous l\'heure sur l\'économiseur d\'écran."</string>
     <string name="launcher_settings_weather_units">"Unités météo"</string>
     <string name="launcher_settings_weather_units_desc">"Automatique utilise celles du pays dont la météo est affichée."</string>
     <string name="launcher_settings_weather_location">"Lieu de la météo"</string>
@@ -536,4 +532,16 @@
     <string name="top_bar_editor_notifications_note">"Une fois masqué, vos notifications apparaissent dans les réglages rapides."</string>
     <string name="top_bar_editor_weather_note">"Le masquer le retire aussi des réglages rapides."</string>
     <string name="top_bar_editor_vpn_note">"Le VPN continue de fonctionner quand son badge est masqué."</string>
+    <string name="top_bar_editor_separate">"Séparer le profil"</string>
+    <string name="top_bar_editor_combine">"Réunir avec le profil"</string>
+    <string name="top_bar_editor_together_note">"Votre photo de profil ouvre les Réglages rapides. Séparez-les pour avoir un engrenage de réglages et un bouton de profil."</string>
+    <string name="top_bar_editor_apart_note">"L\'engrenage ouvre les Réglages rapides. Réunissez-les pour avoir un seul bouton avec votre photo de profil."</string>
+    <string name="top_bar_editor_profile_note">"Ouvre le choix du profil. Une fois masqué, votre profil reste dans les Réglages rapides."</string>
+    <string name="home_top_bar_profile">"Profil"</string>
+    <string name="launcher_settings_ambient_info">"Afficher les infos en mode ambiant"</string>
+    <string name="launcher_settings_ambient_info_desc">"L\'heure, la date et la météo en haut à droite de l\'économiseur d\'écran."</string>
+    <string name="launcher_settings_ambient_info_both">"Afficher les deux"</string>
+    <string name="launcher_settings_ambient_info_clock">"Afficher seulement l\'horloge"</string>
+    <string name="launcher_settings_ambient_info_weather">"Afficher seulement la météo"</string>
+    <string name="launcher_settings_ambient_info_none">"Masquer les deux"</string>
 </resources>

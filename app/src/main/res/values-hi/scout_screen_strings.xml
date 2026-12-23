@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">देखें कि “डिस्कवर” ने क्या सीखा, और उसे बदलें</string>
     <string name="scout_q_who">कौन देख रहा है</string>
     <string name="scout_watch_anything">कुछ भी</string>
-    <string name="scout_watch_movie">फ़िल्म</string>
     <string name="scout_watch_series">सीरीज़</string>
     <string name="scout_watch_anime">एनीमे</string>
     <string name="scout_watch_documentary">डॉक्यूमेंट्री</string>
@@ -72,7 +71,6 @@
     <string name="scout_region_africa">अफ़्रीका</string>
     <string name="scout_region_latin_america">लैटिन अमेरिका</string>
     <string name="scout_region_australia_nz">ऑस्ट्रेलिया और NZ</string>
-    <string name="scout_q_how_long">कितनी देर</string>
     <string name="scout_slice_action">एक्शन से भरपूर</string>
     <string name="scout_slice_scary">डरावना</string>
     <string name="scout_slice_romantic">रोमांटिक</string>
@@ -191,4 +189,5 @@
     <string name="scout_country_this_tv">यह टीवी</string>
     <string name="scout_country_empty">अभी %1$s के लिए दिखाने को कुछ नहीं है</string>
     <string name="scout_country_empty_sub">बाद में फिर कोशिश करें या देश बदलें।</string>
+    <string name="scout_regional">"क्षेत्रीय"</string>
 </resources>

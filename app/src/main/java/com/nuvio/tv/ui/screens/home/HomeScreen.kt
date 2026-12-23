@@ -80,6 +80,8 @@ private data class HomePosterOptionsTarget(
 
 internal val LocalHomeContinueWatchingDownload = compositionLocalOf<(ContinueWatchingItem) -> (() -> Unit)?> { { null } }
 
+/** Under the splash: time for the first cards to draw their pictures. */
+private const val HOME_SETTLE_MS = 600L
 private const val HOME_STABLE_GATE_TIMEOUT_MS = 5_000L
 
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -313,10 +315,17 @@ fun HomeScreen(
         sharedSplashEnabled = LocalStartupSplashEnabled.current,
         startupComplete = startupLoadingState?.complete != false
     )
-    LaunchedEffect(showStartupLoader, startupLoadingState) {
-        if (!showStartupLoader) {
-            startupLoadingState?.complete = true
-        }
+    // The full hero loads along with the rows, and the splash stays until its picture is up and the rows' first
+    // pictures have had a moment (HeroLandingViewModel gives up waiting by itself).
+    val heroReady = if (uiState.homeLayout == HomeLayout.MODERN && !com.nuvio.tv.mobile.rememberIsMobileView()) {
+        hiltViewModel<HeroLandingViewModel>().ready.collectAsStateWithLifecycle().value
+    } else {
+        true
+    }
+    LaunchedEffect(showStartupLoader, heroReady, startupLoadingState) {
+        if (showStartupLoader || !heroReady) return@LaunchedEffect
+        delay(HOME_SETTLE_MS)
+        startupLoadingState?.complete = true
     }
 
     Box(

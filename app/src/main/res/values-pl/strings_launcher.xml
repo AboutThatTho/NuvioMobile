@@ -221,10 +221,6 @@
     <string name="launcher_settings_clock_format_desc">"Na ekranie głównym, w szybkich ustawieniach i na wygaszaczu. Automatycznie oznacza zgodnie z ustawieniem Data i godzina telewizora."</string>
     <string name="launcher_settings_clock_12">"12-godzinny"</string>
     <string name="launcher_settings_clock_24">"24-godzinny"</string>
-    <string name="launcher_settings_show_ambient_clock">"Pokazuj zegar w trybie otoczenia"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Godzina i data w prawym górnym rogu wygaszacza."</string>
-    <string name="launcher_settings_show_ambient_weather">"Pokazuj pogodę w trybie otoczenia"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatura pod godziną na wygaszaczu."</string>
     <string name="launcher_settings_weather_units">"Jednostki pogody"</string>
     <string name="launcher_settings_weather_units_desc">"Automatycznie używa jednostek kraju, którego dotyczy pogoda."</string>
     <string name="launcher_settings_weather_location">"Lokalizacja pogody"</string>
@@ -539,4 +535,16 @@
     <string name="top_bar_editor_notifications_note">"Gdy jest ukryte, powiadomienia są w szybkich ustawieniach."</string>
     <string name="top_bar_editor_weather_note">"Ukrycie usuwa to także z szybkich ustawień."</string>
     <string name="top_bar_editor_vpn_note">"VPN działa dalej, gdy jego znaczek jest ukryty."</string>
+    <string name="top_bar_editor_separate">"Oddziel profil"</string>
+    <string name="top_bar_editor_combine">"Połącz z profilem"</string>
+    <string name="top_bar_editor_together_note">"Zdjęcie profilowe otwiera Szybkie ustawienia. Oddziel je, aby mieć zębatkę ustawień i przycisk profilu."</string>
+    <string name="top_bar_editor_apart_note">"Zębatka otwiera Szybkie ustawienia. Połącz je, aby mieć jeden przycisk ze zdjęciem profilowym."</string>
+    <string name="top_bar_editor_profile_note">"Otwiera wybór profilu. Gdy jest ukryty, profil nadal jest w Szybkich ustawieniach."</string>
+    <string name="home_top_bar_profile">"Profil"</string>
+    <string name="launcher_settings_ambient_info">"Pokazuj informacje w trybie otoczenia"</string>
+    <string name="launcher_settings_ambient_info_desc">"Godzina, data i pogoda w prawym górnym rogu wygaszacza."</string>
+    <string name="launcher_settings_ambient_info_both">"Pokaż oba"</string>
+    <string name="launcher_settings_ambient_info_clock">"Pokaż tylko zegar"</string>
+    <string name="launcher_settings_ambient_info_weather">"Pokaż tylko pogodę"</string>
+    <string name="launcher_settings_ambient_info_none">"Ukryj oba"</string>
 </resources>

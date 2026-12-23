@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"Na Domov, v rýchlych nastaveniach a na šetriči obrazovky. Automatické sa riadi nastavením dátumu a času televízora."</string>
     <string name="launcher_settings_clock_12">"12-hodinový"</string>
     <string name="launcher_settings_clock_24">"24-hodinový"</string>
-    <string name="launcher_settings_show_ambient_clock">"Zobraziť hodiny v režime Ambient"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Čas a dátum vpravo hore na šetriči obrazovky."</string>
-    <string name="launcher_settings_show_ambient_weather">"Zobraziť počasie v režime Ambient"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Teplota pod časom na šetriči obrazovky."</string>
     <string name="launcher_settings_weather_units">"Jednotky počasia"</string>
     <string name="launcher_settings_weather_units_desc">"Automatické používa krajinu, pre ktorú je počasie."</string>
     <string name="launcher_settings_weather_location">"Miesto pre počasie"</string>
@@ -539,4 +535,16 @@
     <string name="top_bar_editor_notifications_note">"Keď je skryté, upozornenia nájdete v rýchlych nastaveniach."</string>
     <string name="top_bar_editor_weather_note">"Skrytím zmizne aj z rýchlych nastavení."</string>
     <string name="top_bar_editor_vpn_note">"VPN funguje ďalej, aj keď je jej odznak skrytý."</string>
+    <string name="top_bar_editor_separate">"Oddeliť profil"</string>
+    <string name="top_bar_editor_combine">"Spojiť s profilom"</string>
+    <string name="top_bar_editor_together_note">"Profilová fotka otvára Rýchle nastavenia. Oddelením získate ozubené koliesko nastavení a tlačidlo profilu."</string>
+    <string name="top_bar_editor_apart_note">"Ozubené koliesko otvára Rýchle nastavenia. Spojením získate jedno tlačidlo s profilovou fotkou."</string>
+    <string name="top_bar_editor_profile_note">"Otvorí výber profilu. Keď je skryté, profil nájdete naďalej v Rýchlych nastaveniach."</string>
+    <string name="home_top_bar_profile">"Profil"</string>
+    <string name="launcher_settings_ambient_info">"Zobraziť informácie v režime Ambient"</string>
+    <string name="launcher_settings_ambient_info_desc">"Čas, dátum a počasie vpravo hore na šetriči obrazovky."</string>
+    <string name="launcher_settings_ambient_info_both">"Zobraziť oboje"</string>
+    <string name="launcher_settings_ambient_info_clock">"Zobraziť iba hodiny"</string>
+    <string name="launcher_settings_ambient_info_weather">"Zobraziť iba počasie"</string>
+    <string name="launcher_settings_ambient_info_none">"Skryť oboje"</string>
 </resources>

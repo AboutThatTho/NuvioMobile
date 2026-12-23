@@ -217,10 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"În Acasă, în setările rapide și pe economizorul de ecran. Automat urmează setarea de dată și oră a TV-ului."</string>
     <string name="launcher_settings_clock_12">"12 ore"</string>
     <string name="launcher_settings_clock_24">"24 de ore"</string>
-    <string name="launcher_settings_show_ambient_clock">"Afișează ceasul în modul ambiental"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Ora și data din dreapta sus pe economizorul de ecran."</string>
-    <string name="launcher_settings_show_ambient_weather">"Afișează vremea în modul ambiental"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"Temperatura de sub oră pe economizorul de ecran."</string>
     <string name="launcher_settings_weather_units">"Unități pentru vreme"</string>
     <string name="launcher_settings_weather_units_desc">"Automat folosește țara pentru care este vremea."</string>
     <string name="launcher_settings_weather_location">"Locația pentru vreme"</string>
@@ -536,4 +532,16 @@
     <string name="top_bar_editor_notifications_note">"Când este ascuns, notificările tale apar în setările rapide."</string>
     <string name="top_bar_editor_weather_note">"Dacă îl ascunzi, dispare și din setările rapide."</string>
     <string name="top_bar_editor_vpn_note">"VPN-ul funcționează în continuare când insigna lui este ascunsă."</string>
+    <string name="top_bar_editor_separate">"Separă profilul"</string>
+    <string name="top_bar_editor_combine">"Combină cu profilul"</string>
+    <string name="top_bar_editor_together_note">"Poza de profil deschide Setări rapide. Separă-le ca să ai o rotiță pentru setări și un buton de profil."</string>
+    <string name="top_bar_editor_apart_note">"Rotița deschide Setări rapide. Combină-le ca să ai un singur buton cu poza de profil."</string>
+    <string name="top_bar_editor_profile_note">"Deschide alegerea profilului. Când e ascuns, profilul tău rămâne în Setări rapide."</string>
+    <string name="home_top_bar_profile">"Profil"</string>
+    <string name="launcher_settings_ambient_info">"Afișează informații în modul ambiental"</string>
+    <string name="launcher_settings_ambient_info_desc">"Ora, data și vremea din dreapta sus pe economizorul de ecran."</string>
+    <string name="launcher_settings_ambient_info_both">"Afișează ambele"</string>
+    <string name="launcher_settings_ambient_info_clock">"Afișează doar ceasul"</string>
+    <string name="launcher_settings_ambient_info_weather">"Afișează doar vremea"</string>
+    <string name="launcher_settings_ambient_info_none">"Ascunde ambele"</string>
 </resources>

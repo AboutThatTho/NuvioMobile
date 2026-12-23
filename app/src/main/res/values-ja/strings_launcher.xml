@@ -217,10 +217,6 @@
     <string name="launcher_settings_clock_format_desc">"ホーム、クイック設定、スクリーンセーバーに表示します。「自動」はテレビの日付と時刻の設定に従います。"</string>
     <string name="launcher_settings_clock_12">"12時間制"</string>
     <string name="launcher_settings_clock_24">"24時間制"</string>
-    <string name="launcher_settings_show_ambient_clock">"アンビエントモードに時計を表示"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"スクリーンセーバー右上の時刻と日付。"</string>
-    <string name="launcher_settings_show_ambient_weather">"アンビエントモードに天気を表示"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"スクリーンセーバーの時刻の下に表示する気温。"</string>
     <string name="launcher_settings_weather_units">"天気の単位"</string>
     <string name="launcher_settings_weather_units_desc">"「自動」は天気の対象の国に合わせます。"</string>
     <string name="launcher_settings_weather_location">"天気の場所"</string>
@@ -530,4 +526,16 @@
     <string name="top_bar_editor_notifications_note">"非表示にすると、通知はクイック設定に表示されます。"</string>
     <string name="top_bar_editor_weather_note">"非表示にすると、クイック設定からも消えます。"</string>
     <string name="top_bar_editor_vpn_note">"バッジを非表示にしても、VPNは動作し続けます。"</string>
+    <string name="top_bar_editor_separate">"プロフィールを分ける"</string>
+    <string name="top_bar_editor_combine">"プロフィールとまとめる"</string>
+    <string name="top_bar_editor_together_note">"プロフィール画像でクイック設定が開きます。分けると、設定の歯車とプロフィールボタンが別々になります。"</string>
+    <string name="top_bar_editor_apart_note">"歯車でクイック設定が開きます。まとめると、プロフィール画像のボタン1つになります。"</string>
+    <string name="top_bar_editor_profile_note">"プロフィール選択を開きます。非表示にしても、プロフィールはクイック設定に残ります。"</string>
+    <string name="home_top_bar_profile">"プロフィール"</string>
+    <string name="launcher_settings_ambient_info">"アンビエントモードに情報を表示"</string>
+    <string name="launcher_settings_ambient_info_desc">"スクリーンセーバー右上の時刻、日付、天気。"</string>
+    <string name="launcher_settings_ambient_info_both">"両方を表示"</string>
+    <string name="launcher_settings_ambient_info_clock">"時計のみ表示"</string>
+    <string name="launcher_settings_ambient_info_weather">"天気のみ表示"</string>
+    <string name="launcher_settings_ambient_info_none">"両方を非表示"</string>
 </resources>

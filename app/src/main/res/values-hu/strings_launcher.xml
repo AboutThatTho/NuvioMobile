@@ -218,10 +218,6 @@
     <string name="launcher_settings_clock_format_desc">"A Kezdőlapon, a Gyorsbeállításokban és a képernyővédőn. Az Automatikus a TV dátum- és időbeállítását követi."</string>
     <string name="launcher_settings_clock_12">"12 órás"</string>
     <string name="launcher_settings_clock_24">"24 órás"</string>
-    <string name="launcher_settings_show_ambient_clock">"Óra Ambient módban"</string>
-    <string name="launcher_settings_show_ambient_clock_desc">"Az idő és a dátum a képernyővédő jobb felső sarkában."</string>
-    <string name="launcher_settings_show_ambient_weather">"Időjárás Ambient módban"</string>
-    <string name="launcher_settings_show_ambient_weather_desc">"A hőmérséklet az idő alatt a képernyővédőn."</string>
     <string name="launcher_settings_weather_units">"Időjárás mértékegysége"</string>
     <string name="launcher_settings_weather_units_desc">"Az Automatikus az időjárás helye szerinti országot követi."</string>
     <string name="launcher_settings_weather_location">"Időjárás helye"</string>
@@ -533,4 +529,16 @@
     <string name="top_bar_editor_notifications_note">"Ha rejtett, az értesítéseid a Gyorsbeállításokban jelennek meg."</string>
     <string name="top_bar_editor_weather_note">"Elrejtéskor a Gyorsbeállításokból is kikerül."</string>
     <string name="top_bar_editor_vpn_note">"A VPN akkor is működik, ha a jelvénye rejtett."</string>
+    <string name="top_bar_editor_separate">"Profil különválasztása"</string>
+    <string name="top_bar_editor_combine">"Összevonás a profillal"</string>
+    <string name="top_bar_editor_together_note">"A profilképed a Gyorsbeállításokat nyitja meg. Válaszd külön őket, ha fogaskerék és profilgomb is kell."</string>
+    <string name="top_bar_editor_apart_note">"A fogaskerék a Gyorsbeállításokat nyitja meg. Vond össze őket egyetlen gombbá a profilképeddel."</string>
+    <string name="top_bar_editor_profile_note">"Megnyitja a profilválasztót. Ha el van rejtve, a profilod továbbra is ott van a Gyorsbeállításokban."</string>
+    <string name="home_top_bar_profile">"Profil"</string>
+    <string name="launcher_settings_ambient_info">"Információk Ambient módban"</string>
+    <string name="launcher_settings_ambient_info_desc">"Az idő, a dátum és az időjárás a képernyővédő jobb felső sarkában."</string>
+    <string name="launcher_settings_ambient_info_both">"Mindkettő megjelenítése"</string>
+    <string name="launcher_settings_ambient_info_clock">"Csak az óra"</string>
+    <string name="launcher_settings_ambient_info_weather">"Csak az időjárás"</string>
+    <string name="launcher_settings_ambient_info_none">"Mindkettő elrejtése"</string>
 </resources>

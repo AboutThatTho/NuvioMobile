@@ -227,11 +227,11 @@ internal fun ScoutCircle(
     }
 }
 
-private val CIRCLE = 44.dp
+internal val CIRCLE = 44.dp
 
 internal data class ScoutTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null)
 
-/** The row of tabs, drawn as the details page draws its Seasons. */
+/** The row of tabs, drawn as the details page draws its Seasons. [under] is for a [ScoutDropDown] below one of them. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun ScoutTabs(
@@ -242,7 +242,8 @@ internal fun ScoutTabs(
     selected: FocusRequester = FocusRequester.Default,
     entry: (ScoutTabItem) -> FocusRequester? = { null },
     whole: Boolean = false,
-    down: FocusRequester? = null
+    down: FocusRequester? = null,
+    under: @Composable (ScoutTabItem) -> Unit = {}
 ) {
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -255,31 +256,38 @@ internal fun ScoutTabs(
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             itemsIndexed(items, key = { _, item -> item.key }) { index, item ->
-                ScoutTab(item, focus(item.key), {
-                    onFocused(item)
-                    if (whole) scope.launch { list.showWhole(index) }
-                }, {
-                    if (!com.nuvio.tv.mobile.keyHintsShown) onFocused(item) // A finger has no highlight to rest on a tab
-                    onClick(item)
-                })
+                Box {
+                    ScoutTab(item, focus(item.key), {
+                        onFocused(item)
+                        if (whole) scope.launch { list.showWhole(index) }
+                    }, {
+                        if (!com.nuvio.tv.mobile.keyHintsShown) onFocused(item) // A finger has no highlight to rest on a tab
+                        onClick(item)
+                    })
+                    under(item)
+                }
             }
         }
     }
 }
 
-/** The strip of tiles along the bottom of a page. It opens on [first], then on the tile that had focus last; Up goes to [up]. */
+/**
+ * The strip of tiles along the bottom of a page. It opens on [first], then on the tile that had focus last; Up goes to [up].
+ * With [whole] the caller keeps every tile on screen whole ([showWhole]), and the wider gap keeps the next one out of sight.
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun ScoutStrip(tileHeight: Dp, up: FocusRequester, first: FocusRequester?, tiles: LazyListScope.() -> Unit) {
-    CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec) {
+internal fun ScoutStrip(tileHeight: Dp, up: FocusRequester, first: FocusRequester?, whole: LazyListState? = null, tiles: LazyListScope.() -> Unit) {
+    CompositionLocalProvider(LocalBringIntoViewSpec provides if (whole != null) ScoutNoBringIntoView else NuvioScrollDefaults.smoothScrollSpec) {
         LazyRow(
+            state = whole ?: rememberLazyListState(),
             modifier = Modifier
                 .fillMaxWidth()
                 .height(tileHeight + NuvioTheme.spacing.sm)
                 .scoutRowBounds(up = up)
                 .then(first?.let { Modifier.focusRestorer(it) } ?: Modifier),
             contentPadding = PaddingValues(horizontal = ScoutFocusRoom, vertical = NuvioTheme.spacing.xs),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+            horizontalArrangement = Arrangement.spacedBy(if (whole != null) NuvioTheme.spacing.xl else NuvioTheme.spacing.md),
             content = tiles
         )
     }
@@ -294,7 +302,7 @@ private object ScoutNoBringIntoView : BringIntoViewSpec {
  * whole: the row always rests with a chip at its start edge, never one cut in half.
  */
 internal suspend fun LazyListState.showWhole(index: Int) {
-    repeat(2) {
+    repeat(2) { pass ->
         val info = layoutInfo
         val end = info.viewportEndOffset - info.afterContentPadding
         val visible = info.visibleItemsInfo
@@ -302,7 +310,11 @@ internal suspend fun LazyListState.showWhole(index: Int) {
         when {
             item == null && visible.isNotEmpty() && index > visible.last().index -> animateScrollBy(end / 2f)
             item == null || item.offset < 0 -> return animateScrollToItem(index)
-            item.offset + item.size <= end -> return
+            item.offset + item.size <= end -> {
+                // The first pass only brought it on screen, wherever that left the row.
+                if (pass > 0) visible.firstOrNull { it.offset >= 0 }?.let { animateScrollToItem(it.index) }
+                return
+            }
             else -> return animateScrollToItem(visible.first { item.offset + item.size - it.offset <= end || it.index == index }.index)
         }
     }

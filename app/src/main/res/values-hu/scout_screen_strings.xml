@@ -5,7 +5,6 @@
     <string name="scout_your_taste_sub">Nézd meg, mit tanult a „Felfedezés”, és módosítsd</string>
     <string name="scout_q_who">Ki nézi</string>
     <string name="scout_watch_anything">Bármi</string>
-    <string name="scout_watch_movie">Film</string>
     <string name="scout_watch_series">Sorozat</string>
     <string name="scout_watch_anime">Anime</string>
     <string name="scout_watch_documentary">Dokumentumfilm</string>
@@ -72,7 +71,6 @@
     <string name="scout_region_africa">Afrika</string>
     <string name="scout_region_latin_america">Latin-Amerika</string>
     <string name="scout_region_australia_nz">Ausztrália és Új-Zéland</string>
-    <string name="scout_q_how_long">Milyen hosszú</string>
     <string name="scout_slice_action">Akciódús</string>
     <string name="scout_slice_scary">Ijesztő</string>
     <string name="scout_slice_romantic">Romantikus</string>
@@ -191,4 +189,5 @@
     <string name="scout_country_this_tv">Ez a tévé</string>
     <string name="scout_country_empty">Jelenleg nincs mit mutatni itt: %1$s</string>
     <string name="scout_country_empty_sub">Próbáld újra később, vagy válts országot.</string>
+    <string name="scout_regional">"Regionális"</string>
 </resources>
