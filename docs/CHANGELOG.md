@@ -30,7 +30,6 @@ One plain line per change, added in the commit that makes it. This is the source
 - First setup screen: a cleaner look with just the QR code and two buttons under it, in the style of our promo art with "Everything Nuvio. Right at Home."
 - First setup screen: the pre-flight checklist is gone from the start. If your phone connects and the TV's debugging setting is off, the TV now shows you where to turn it on.
 - First setup screen: a ? button opens a colorful help window for when your phone won't scan, setup gets stuck, or you don't have a phone.
-- First setup screen: a ? button has the help for when your phone won't connect, and setting up without a phone.
 - Discover: the Channels button at the top is no longer cut off on the right when it's highlighted.
 - Buttons and tabs with long names, like Create Your Own Channel, no longer cover the button beside them when highlighted.
 - Discover: the buttons in the All / Movies / Series row and on a channel's page have space between them.
