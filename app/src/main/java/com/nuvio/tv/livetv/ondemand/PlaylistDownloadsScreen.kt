@@ -261,7 +261,8 @@ internal fun PlaylistDownloadsScreen(
                         Spacer(Modifier.height(8.dp))
                         LiveText(
                             stringResource(if (folder == null) R.string.iptv_od_no_downloads_folder else R.string.iptv_od_no_downloads_hint),
-                            size = LiveType.Body, color = colors.TextSecondary, maxLines = 3
+                            size = LiveType.Body, color = colors.TextSecondary, maxLines = 3,
+                            align = androidx.compose.ui.text.style.TextAlign.Center,
                         )
                     }
                 }
