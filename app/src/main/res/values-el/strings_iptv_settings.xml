@@ -73,7 +73,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Δεν έχει ληφθεί ακόμα"</string>
     <string name="iptv_settings_updating">"Ενημέρωση…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Το Live TV είναι απενεργοποιημένο"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Ο οδηγός, η σειρά του στην Αρχική και όλα τα υπόλοιπα του Live TV είναι απενεργοποιημένα. Ενεργοποιούνται και απενεργοποιούνται στις Ρυθμίσεις → Μενού &amp; Λειτουργίες."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Ο οδηγός, η σειρά του στην Αρχική και όλα τα υπόλοιπα του Live TV είναι απενεργοποιημένα. Ενεργοποιούνται και απενεργοποιούνται στις Ρυθμίσεις → Πλευρική μπάρα."</string>
     <string name="iptv_settings_turn_on">"Ενεργοποίηση"</string>
     <string name="iptv_settings_import_from_google_drive">"Εισαγωγή από το Google Drive;"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Το αντίγραφο ασφαλείας του Google Drive συνδυάζεται με τη ρύθμιση αυτής της TV και αποθηκεύεται. Τίποτα δεν διαγράφεται από το Google Drive σας."</string>
@@ -778,7 +778,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Οποιαδήποτε ομάδα από οποιαδήποτε λίστα αναπαραγωγής, και δική σας</string>
     <string name="iptv_gear_info_bar_stays_for">Η μπάρα πληροφοριών παραμένει για</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Μετά την αλλαγή καναλιού ή το πάτημα του OK</string>
-    <string name="iptv_side_menu_menu_features">"Μενού &amp; Λειτουργίες"</string>
+    <string name="iptv_side_menu_menu_features">"Πλευρική μπάρα"</string>
     <string name="phone_same_menu">"Ίδιο μενού με τον launcher"</string>
     <string name="phone_same_menu_on">"Αν αλλάξετε το μενού ή την αρχική σελίδα εδώ ή στην τηλεόραση, αλλάζουν και στα δύο. Απενεργοποιήστε το για να έχει αυτό το τηλέφωνο τα δικά του."</string>
     <string name="phone_same_menu_off">"Αυτό το τηλέφωνο έχει δικό του μενού και αρχική σελίδα. Ενεργοποιήστε το για να επιστρέψετε σε αυτά του launcher."</string>

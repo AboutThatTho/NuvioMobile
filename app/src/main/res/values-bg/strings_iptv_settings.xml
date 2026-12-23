@@ -73,7 +73,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Все още не е изтеглено"</string>
     <string name="iptv_settings_updating">"Актуализиране…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV е изключено"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Програмният водач, неговият ред на Начало и всичко останало на Live TV е изключено. Включва се и се изключва в Настройки → Меню и функции."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Програмният водач, неговият ред на Начало и всичко останало на Live TV е изключено. Включва се и се изключва в Настройки → Странична лента."</string>
     <string name="iptv_settings_turn_on">"Включване"</string>
     <string name="iptv_settings_import_from_google_drive">"Импортиране от Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Вашето резервно копие в Google Drive се комбинира с настройката на този телевизор и се запазва. Нищо не се изтрива от вашия Google Drive."</string>
@@ -778,7 +778,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Всяка група от всеки плейлист, включително твоите</string>
     <string name="iptv_gear_info_bar_stays_for">Лентата с информация остава за</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">След смяна на канал или натискане на OK</string>
-    <string name="iptv_side_menu_menu_features">Меню и функции</string>
+    <string name="iptv_side_menu_menu_features">"Странична лента"</string>
     <string name="phone_same_menu">"Същото меню като в лаунчера"</string>
     <string name="phone_same_menu_on">"Промяна на менюто или началната страница тук или на телевизора променя и двете. Изключете, за да има този телефон свои."</string>
     <string name="phone_same_menu_off">"Този телефон има собствено меню и начална страница. Включете, за да се върнете към тези на лаунчера."</string>

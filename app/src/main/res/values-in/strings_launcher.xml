@@ -212,8 +212,8 @@
     <string name="quick_settings_audio_output">"Output Audio"</string>
     <string name="quick_settings_accessibility">"Aksesibilitas"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Jam &amp; Cuaca"</string>
-    <string name="launcher_settings_clock_format_desc">"Di Beranda, di panel roda gigi, dan di screensaver. Otomatis mengikuti pengaturan Tanggal &amp; Waktu TV."</string>
+    <string name="launcher_settings_section_clock_weather">"Setelan Cepat"</string>
+    <string name="launcher_settings_clock_format_desc">"Di Beranda, di Setelan Cepat, dan di screensaver. Otomatis mengikuti pengaturan Tanggal &amp; Waktu TV."</string>
     <string name="launcher_settings_clock_12">"12 Jam"</string>
     <string name="launcher_settings_clock_24">"24 Jam"</string>
     <string name="launcher_settings_show_ambient_clock">"Tampilkan Jam di Mode Ambient"</string>
@@ -262,7 +262,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"Baris aplikasi Anda di Beranda, untuk profil ini."</string>
     <string name="launcher_settings_tile_style_desc">"Tampilan aplikasi di baris Aplikasi Beranda."</string>
     <string name="launcher_settings_menu_tile_style">"Gaya Menu Aplikasi"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"Tampilan aplikasi di halaman Aplikasi dan di panel roda gigi."</string>
+    <string name="launcher_settings_menu_tile_style_desc">"Tampilan aplikasi di halaman Aplikasi dan di Setelan Cepat."</string>
     <string name="launcher_settings_app_names_desc">"Kapan nama tampil di bawah aplikasi di Beranda."</string>
     <string name="launcher_settings_row_size">"Ukuran Kartu Baris Aplikasi"</string>
     <string name="launcher_settings_row_orientation">"Orientasi Baris Aplikasi"</string>
@@ -390,7 +390,7 @@
     <string name="layout_hero_landing">"Korsel Unggulan Penuh"</string>
     <string name="layout_hero_landing_sub">"Beranda terbuka dengan korsel unggulan layar penuh, dan baris Anda mengintip di bawahnya. Atas dari baris Anda kembali ke sana."</string>
     <string name="launcher_settings_section_apps_desc">"Baris aplikasi di Beranda dan halaman Aplikasi: gaya ubin, ukuran, latar, dan paket ikon."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Jam, cuaca, dan lencana di atas Beranda dan di Mode Ambient."</string>
+    <string name="launcher_settings_section_clock_weather_desc">"Apa yang tampil di bagian atas Beranda dan urutannya, serta jam dan cuaca di sana dan di Mode Ambient."</string>
     <string name="launcher_settings_section_now_playing_desc">"Yang ditampilkan Beranda saat ada yang diputar."</string>
     <string name="now_playing_next">"Berikutnya"</string>
     <plurals name="apps_hidden_note">
@@ -430,10 +430,10 @@
     <string name="setup_sync_retry">Coba Lagi</string>
     <string name="setup_sync_later">Nanti Saja</string>
     <string name="preflight_ready_body_paired">Ponsel Anda sedang menyelesaikan penyiapan.</string>
-    <string name="launcher_settings_top_bar_order">Urutan Tombol</string>
-    <string name="launcher_settings_top_bar_order_desc">Urutan tombol, jam, dan cuaca di kanan atas Beranda.</string>
+    <string name="launcher_settings_top_bar_order">"Atur Bilah"</string>
+    <string name="launcher_settings_top_bar_order_desc">"Pilih apa yang tampil di kanan atas Beranda, dan urutannya."</string>
     <string name="launcher_settings_hidden_tiles">Ubin Tersembunyi</string>
-    <string name="launcher_settings_hidden_tiles_desc">Ubin yang Anda sembunyikan dari menu roda gigi. Tahan OK pada ubin di sana untuk memindah atau menyembunyikan.</string>
+    <string name="launcher_settings_hidden_tiles_desc">Ubin yang Anda sembunyikan dari Setelan Cepat. Tahan OK pada ubin di sana untuk memindah atau menyembunyikan.</string>
     <string name="launcher_settings_hidden_tiles_hint">Pilih salah satu untuk menampilkannya lagi</string>
     <string name="home_top_bar_now_playing">Sedang Diputar &amp; Skor</string>
     <string name="home_top_bar_vpn">Lencana VPN</string>
@@ -441,8 +441,8 @@
     <string name="home_top_bar_clock">Jam</string>
     <string name="home_top_bar_weather">Cuaca</string>
     <string name="launcher_settings_size_small">Kecil</string>
-    <string name="layout_hero_landing_centred_row">Tengahkan Baris Pertama Pendek</string>
-    <string name="layout_hero_landing_centred_row_sub">Di karusel utama, baris pertama yang tidak memenuhi layar, seperti Aplikasi, berada di tengah. Kembali ke kiri saat Anda turun ke sana.</string>
+    <string name="layout_hero_landing_centred_row">"Tengahkan Baris Pertama di Bawah Korsel"</string>
+    <string name="layout_hero_landing_centred_row_sub">"Menempatkan baris pertama di tengah layar saat korsel tampil, hanya jika seluruh baris muat: baris dengan kartu lebih banyak dari ruang layar tetap di kiri. Baris bergeser kembali ke kiri saat Anda turun ke sana."</string>
     <string name="performance_mode">Mode Performa</string>
     <string name="performance_mode_desc">Membuat Nuvio lebih ringan di perangkat lambat: tanpa blur, poster yang melebar, trailer di Beranda atau gambar bergerak, latar lebih kecil, dan pembaruan menunggu selagi Anda menjelajah. Pengaturan Anda kembali saat dimatikan.</string>
     <string name="performance_mode_automatic">Otomatis</string>
@@ -521,4 +521,13 @@
     <string name="search_still_searching_subtitle">Hasil muncul saat diterima</string>
     <string name="link_music_not_found">“%1$s” tidak ditemukan di Musik</string>
     <string name="link_music_nothing">Belum ada musik untuk diputar</string>
+    <string name="top_bar_editor_hint">"Kiri dan Kanan memilih bagian. OK mengangkatnya untuk dipindah, dan OK lagi menaruhnya. Tekan Bawah untuk menyembunyikan atau menampilkannya."</string>
+    <string name="top_bar_editor_hint_touch">"Ketuk bagian untuk memilihnya, lalu ketuk tempat tujuannya."</string>
+    <string name="top_bar_editor_hide">"Sembunyikan"</string>
+    <string name="top_bar_editor_show">"Tampilkan"</string>
+    <string name="top_bar_editor_always">"Selalu Tampil"</string>
+    <string name="top_bar_editor_hidden">"%1$s (Tersembunyi)"</string>
+    <string name="top_bar_editor_notifications_note">"Saat disembunyikan, notifikasi Anda tampil di Setelan Cepat."</string>
+    <string name="top_bar_editor_weather_note">"Menyembunyikannya juga menghapusnya dari Setelan Cepat."</string>
+    <string name="top_bar_editor_vpn_note">"VPN tetap berjalan saat lencananya disembunyikan."</string>
 </resources>

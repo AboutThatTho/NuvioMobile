@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Todavía no se ha descargado"</string>
     <string name="iptv_settings_updating">"Actualizando…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"La TV en directo está desactivada"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"La guía, su fila en Inicio y todas las demás funciones de TV en directo están desactivadas. Puedes activarlas o desactivarlas en Ajustes → Menú y funciones."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"La guía, su fila en Inicio y todas las demás funciones de TV en directo están desactivadas. Puedes activarlas o desactivarlas en Ajustes → Barra lateral."</string>
     <string name="iptv_settings_turn_on">"Activar"</string>
     <string name="iptv_settings_import_from_google_drive">"¿Importar desde Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"La copia de seguridad de Google Drive se combina con la configuración de este televisor y se guarda. No se elimina nada de Google Drive."</string>
@@ -782,7 +782,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Cualquier grupo de cualquier lista, también los tuyos</string>
     <string name="iptv_gear_info_bar_stays_for">La barra de info se queda</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Después de cambiar de canal o pulsar OK</string>
-    <string name="iptv_side_menu_menu_features">"Menú y funciones"</string>
+    <string name="iptv_side_menu_menu_features">"Barra lateral"</string>
     <string name="phone_same_menu">"Mismo menú que el launcher"</string>
     <string name="phone_same_menu_on">"Si cambias el menú o la página de inicio aquí o en la tele, cambian en ambos. Desactívalo para que este móvil tenga los suyos."</string>
     <string name="phone_same_menu_off">"Este móvil tiene su propio menú y página de inicio. Actívalo para volver a los del launcher."</string>

@@ -13,10 +13,10 @@
     <string name="button_mapper_page_onetube">"OneTube"</string>
     <string name="button_mapper_page_apps">"Strona Aplikacje"</string>
     <string name="button_mapper_open_page_subtitle">"Otwórz stronę %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Otwórz menu koła zębatego"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Otwórz menu koła zębatego u góry ekranu głównego"</string>
+    <string name="button_mapper_open_quick_settings">"Otwórz szybkich ustawień"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"Otwórz szybkich ustawień u góry ekranu głównego"</string>
     <string name="button_mapper_open_google_home">"Otwórz Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Otwórz panel Google Home w menu koła zębatego (tylko Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Otwórz panel Google Home w szybkich ustawieniach (tylko Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Przejdź do tego, co gra"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Otwórz to, co gra: Muzykę, film z OneTube lub grającą aplikację"</string>
     <string name="button_mapper_background_audio_play_pause">"Odtwarzaj/wstrzymaj dźwięk w tle"</string>

@@ -210,8 +210,8 @@
     <string name="quick_settings_audio_output">"Audioausgabe"</string>
     <string name="quick_settings_accessibility">"Bedienungshilfen"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Uhr und Wetter"</string>
-    <string name="launcher_settings_clock_format_desc">"Auf der Startseite, im Zahnradfeld und auf dem Bildschirmschoner. Automatisch folgt der Einstellung Datum und Uhrzeit des Fernsehers."</string>
+    <string name="launcher_settings_section_clock_weather">"Schnelleinstellungen"</string>
+    <string name="launcher_settings_clock_format_desc">"Auf der Startseite, in den Schnelleinstellungen und auf dem Bildschirmschoner. Automatisch folgt der Einstellung Datum und Uhrzeit des Fernsehers."</string>
     <string name="launcher_settings_clock_12">"12 Stunden"</string>
     <string name="launcher_settings_clock_24">"24 Stunden"</string>
     <string name="launcher_settings_show_ambient_clock">"Uhr im Ambiente-Modus anzeigen"</string>
@@ -260,7 +260,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"Die Reihe deiner Apps auf der Startseite, für dieses Profil."</string>
     <string name="launcher_settings_tile_style_desc">"Wie Apps in der Apps-Reihe der Startseite aussehen."</string>
     <string name="launcher_settings_menu_tile_style">"Stil des Apps-Menüs"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"Wie Apps auf der Apps-Seite und im Zahnradfeld aussehen."</string>
+    <string name="launcher_settings_menu_tile_style_desc">"Wie Apps auf der Apps-Seite und in den Schnelleinstellungen aussehen."</string>
     <string name="launcher_settings_app_names_desc">"Wann Namen unter den Apps auf der Startseite erscheinen."</string>
     <string name="launcher_settings_row_size">"Kartengröße der Apps-Reihe"</string>
     <string name="launcher_settings_row_orientation">"Ausrichtung der Apps-Reihe"</string>
@@ -388,7 +388,7 @@
     <string name="layout_hero_landing">"Großes Hero-Karussell"</string>
     <string name="layout_hero_landing_sub">"Die Startseite öffnet mit einem bildschirmfüllenden Karussell, darunter schauen deine Reihen hervor. Hoch aus den Reihen führt dorthin zurück."</string>
     <string name="launcher_settings_section_apps_desc">"Die Apps-Reihe auf der Startseite und die Apps-Seite: Kachelstil, Größe, Hintergrund und Symbolpaket."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Uhr, Wetter und Symbole oben auf der Startseite und im Ambiente-Modus."</string>
+    <string name="launcher_settings_section_clock_weather_desc">"Was oben auf der Startseite erscheint und in welcher Reihenfolge, dazu Uhr und Wetter dort und im Ambiente-Modus."</string>
     <string name="launcher_settings_section_now_playing_desc">"Was die Startseite zeigt, während etwas läuft."</string>
     <plurals name="apps_hidden_note">
         <item quantity="one">"%1$d App ist hier ausgeblendet. Du findest sie über das Zahnrad unter Startseite → Apps."</item>
@@ -433,10 +433,10 @@
     <string name="setup_sync_retry">Erneut versuchen</string>
     <string name="setup_sync_later">Später erledigen</string>
     <string name="preflight_ready_body_paired">Dein Handy schließt die Einrichtung ab.</string>
-    <string name="launcher_settings_top_bar_order">Reihenfolge der Tasten</string>
-    <string name="launcher_settings_top_bar_order_desc">Die Reihenfolge von Tasten, Uhr und Wetter oben rechts auf der Startseite.</string>
+    <string name="launcher_settings_top_bar_order">"Leiste anordnen"</string>
+    <string name="launcher_settings_top_bar_order_desc">"Wähle, was oben rechts auf der Startseite erscheint und in welcher Reihenfolge."</string>
     <string name="launcher_settings_hidden_tiles">Ausgeblendete Kacheln</string>
-    <string name="launcher_settings_hidden_tiles_desc">Kacheln, die du im Zahnradmenü ausgeblendet hast. Halte dort OK auf einer Kachel, um sie zu verschieben oder auszublenden.</string>
+    <string name="launcher_settings_hidden_tiles_desc">Kacheln, die du in den Schnelleinstellungen ausgeblendet hast. Halte dort OK auf einer Kachel, um sie zu verschieben oder auszublenden.</string>
     <string name="launcher_settings_hidden_tiles_hint">Zum Einblenden auswählen</string>
     <string name="home_top_bar_now_playing">Läuft gerade &amp; Ergebnisse</string>
     <string name="home_top_bar_vpn">VPN-Anzeige</string>
@@ -444,8 +444,8 @@
     <string name="home_top_bar_clock">Uhr</string>
     <string name="home_top_bar_weather">Wetter</string>
     <string name="launcher_settings_size_small">Klein</string>
-    <string name="layout_hero_landing_centred_row">Kurze erste Reihe zentrieren</string>
-    <string name="layout_hero_landing_centred_row_sub">Auf dem Hero-Karussell steht eine erste Reihe, die den Bildschirm nicht füllt, z. B. Apps, in der Mitte. Sie rückt nach links, sobald du zu ihr hinuntergehst.</string>
+    <string name="layout_hero_landing_centred_row">"Erste Reihe unter dem Karussell zentrieren"</string>
+    <string name="layout_hero_landing_centred_row_sub">"Setzt die erste Reihe in die Mitte des Bildschirms, solange das Karussell zu sehen ist, aber nur, wenn die ganze Reihe passt: Eine Reihe mit mehr Karten, als Platz haben, bleibt links. Sie rückt nach links, sobald du zu ihr hinuntergehst."</string>
     <string name="performance_mode">Leistungsmodus</string>
     <string name="performance_mode_desc">Macht Nuvio auf langsameren Geräten leichter: keine Unschärfe, keine sich vergrößernden Poster, Trailer auf der Startseite oder bewegten Bilder, kleinere Hintergründe, und Updates warten, während du stöberst. Deine Einstellungen kehren zurück, wenn er aus ist.</string>
     <string name="performance_mode_automatic">Automatisch</string>
@@ -524,4 +524,13 @@
     <string name="search_still_searching_subtitle">Ergebnisse erscheinen hier, sobald sie eintreffen</string>
     <string name="link_music_not_found">„%1$s“ wurde in Musik nicht gefunden</string>
     <string name="link_music_nothing">Es gibt noch keine Musik zum Abspielen</string>
+    <string name="top_bar_editor_hint">"Links und Rechts wählen ein Element. OK nimmt es auf, um es zu verschieben, und OK legt es wieder ab. Drücke Unten, um es aus- oder einzublenden."</string>
+    <string name="top_bar_editor_hint_touch">"Tippe auf ein Element, um es auszuwählen, und dann auf die Stelle, an die es soll."</string>
+    <string name="top_bar_editor_hide">"Ausblenden"</string>
+    <string name="top_bar_editor_show">"Einblenden"</string>
+    <string name="top_bar_editor_always">"Immer sichtbar"</string>
+    <string name="top_bar_editor_hidden">"%1$s (ausgeblendet)"</string>
+    <string name="top_bar_editor_notifications_note">"Wenn ausgeblendet, stehen deine Benachrichtigungen in den Schnelleinstellungen."</string>
+    <string name="top_bar_editor_weather_note">"Wird es ausgeblendet, verschwindet es auch aus den Schnelleinstellungen."</string>
+    <string name="top_bar_editor_vpn_note">"Das VPN läuft weiter, auch wenn sein Symbol ausgeblendet ist."</string>
 </resources>

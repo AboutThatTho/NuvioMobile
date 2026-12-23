@@ -555,7 +555,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Belum ada tautan. Pada pertandingan, tahan OK → Perbaiki Channel, pilih channel yang benar, lalu pilih jaringan atau tim untuk terus memakainya.</string>
     <string name="sportsui_settings_notice_updating">Memperbarui Olahraga…</string>
     <string name="sportsui_settings_notice_removed">Dihapus: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Halaman Olahraga, pengingat pertandingan, dan skor di bilah info sedang nonaktif. Nyalakan atau matikan di Pengaturan → Menu &amp; Fitur."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Halaman Olahraga, pengingat pertandingan, dan skor di bilah info sedang nonaktif. Nyalakan atau matikan di Pengaturan → Bilah Samping."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Urutan baris tim dan liga Anda di Olahraga Saya"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Semua Acara menampilkan liga di wilayah Anda, plus apa pun yang Anda ikuti"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV tertinggal dari pertandingan langsung. Skor, waktu pertandingan, hasil, dan pemberitahuan skor menunggu selama ini agar tidak tampil sebelum Anda melihatnya"</string>

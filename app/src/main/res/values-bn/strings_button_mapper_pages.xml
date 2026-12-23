@@ -13,10 +13,10 @@
     <string name="button_mapper_page_onetube">"OneTube"</string>
     <string name="button_mapper_page_apps">"অ্যাপ পেজ"</string>
     <string name="button_mapper_open_page_subtitle">"%1$s পেজ খুলুন"</string>
-    <string name="button_mapper_open_quick_settings">"গিয়ার মেনু খুলুন"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"হোমের উপরের গিয়ার মেনু খুলুন"</string>
+    <string name="button_mapper_open_quick_settings">"কুইক সেটিংস খুলুন"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"হোমের উপরের কুইক সেটিংস খুলুন"</string>
     <string name="button_mapper_open_google_home">"Google Home খুলুন"</string>
-    <string name="button_mapper_open_google_home_subtitle">"গিয়ার মেনুর Google Home প্যানেল খুলুন (শুধু Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"কুইক সেটিংসের Google Home প্যানেল খুলুন (শুধু Google TV)"</string>
     <string name="button_mapper_open_now_playing">"এখন চলছে-তে যান"</string>
     <string name="button_mapper_open_now_playing_subtitle">"যা চলছে তা খুলুন: মিউজিক, OneTube ভিডিও বা যে অ্যাপ চলছে"</string>
     <string name="button_mapper_background_audio_play_pause">"ব্যাকগ্রাউন্ড অডিও চালান/থামান"</string>

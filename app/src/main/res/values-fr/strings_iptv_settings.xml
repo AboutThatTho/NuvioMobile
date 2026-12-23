@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Pas encore téléchargé"</string>
     <string name="iptv_settings_updating">"Mise à jour…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"La TV en direct est désactivée"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Le guide, sa rangée sur l’accueil et tout le reste de la TV en direct sont désactivés. Cela s’active et se désactive dans Paramètres → Menu et fonctionnalités."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Le guide, sa rangée sur l’accueil et tout le reste de la TV en direct sont désactivés. Cela s’active et se désactive dans Paramètres → Barre latérale."</string>
     <string name="iptv_settings_turn_on">"Activer"</string>
     <string name="iptv_settings_import_from_google_drive">"Importer depuis Google Drive ?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Votre sauvegarde Google Drive est fusionnée avec la configuration de ce téléviseur et enregistrée. Rien n’est supprimé de votre Google Drive."</string>
@@ -782,7 +782,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">N\'importe quel groupe de n\'importe quelle playlist, les vôtres aussi</string>
     <string name="iptv_gear_info_bar_stays_for">La barre d\'infos reste pendant</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Après un changement de chaîne ou une pression sur OK</string>
-    <string name="iptv_side_menu_menu_features">"Menu et fonctionnalités"</string>
+    <string name="iptv_side_menu_menu_features">"Barre latérale"</string>
     <string name="phone_same_menu">"Même menu que le launcher"</string>
     <string name="phone_same_menu_on">"Modifier le menu ou la page d'ouverture ici ou sur la TV change les deux. Désactivez pour que ce téléphone ait les siens."</string>
     <string name="phone_same_menu_off">"Ce téléphone a son propre menu et sa propre page d'ouverture. Activez pour reprendre ceux du launcher."</string>

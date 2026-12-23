@@ -208,8 +208,8 @@
     <string name="quick_settings_audio_output">"Salida de audio"</string>
     <string name="quick_settings_accessibility">"Accesibilidad"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Reloj y clima"</string>
-    <string name="launcher_settings_clock_format_desc">"En Inicio, en el panel del engranaje y en el protector de pantalla. Automático sigue la configuración de fecha y hora de la TV."</string>
+    <string name="launcher_settings_section_clock_weather">"Configuración rápida"</string>
+    <string name="launcher_settings_clock_format_desc">"En Inicio, en la configuración rápida y en el protector de pantalla. Automático sigue la configuración de fecha y hora de la TV."</string>
     <string name="launcher_settings_clock_12">"12 horas"</string>
     <string name="launcher_settings_clock_24">"24 horas"</string>
     <string name="launcher_settings_show_ambient_clock">"Mostrar el reloj en el modo ambiente"</string>
@@ -258,7 +258,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"La fila de tus apps en Inicio, para este perfil."</string>
     <string name="launcher_settings_tile_style_desc">"Aspecto de las apps en la fila de apps de Inicio."</string>
     <string name="launcher_settings_menu_tile_style">"Estilo del menú de apps"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"Aspecto de las apps en la página de apps y en el panel del engranaje."</string>
+    <string name="launcher_settings_menu_tile_style_desc">"Aspecto de las apps en la página de apps y en la configuración rápida."</string>
     <string name="launcher_settings_app_names_desc">"Cuándo se muestran los nombres bajo las apps en Inicio."</string>
     <string name="launcher_settings_row_size">"Tamaño de las tarjetas de apps"</string>
     <string name="launcher_settings_row_orientation">"Orientación de la fila de apps"</string>
@@ -386,7 +386,7 @@
     <string name="layout_hero_landing">"Carrusel destacado completo"</string>
     <string name="layout_hero_landing_sub">"Inicio se abre con un carrusel destacado a pantalla completa y tus filas asomando debajo. Arriba desde tus filas vuelve a él."</string>
     <string name="launcher_settings_section_apps_desc">"La fila de apps de Inicio y la página de apps: estilo, tamaño, fondo y paquete de íconos."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"El reloj, el clima y los indicadores en la parte superior de Inicio y en el modo ambiente."</string>
+    <string name="launcher_settings_section_clock_weather_desc">"Qué se muestra en la parte superior de Inicio y en qué orden, y el reloj y el clima ahí y en el modo ambiente."</string>
     <string name="launcher_settings_section_now_playing_desc">"Qué muestra Inicio mientras se reproduce algo."</string>
     <string name="app_action_rename">"Renombrar"</string>
     <plurals name="apps_hidden_note">
@@ -420,7 +420,7 @@
     <string name="self_setup_help_failed">Abre la lista de verificación previa para ver si todo sigue activado y presiona Reintentar en tu teléfono. La página ofrece más soluciones.</string>
     <string name="setup_sync_body">Tu cuenta de Nuvio trae a esta TV tu configuración del launcher, la TV en vivo, Música y nuTube, y mantiene iguales todas las TV en las que inicies sesión.</string>
     <string name="setup_sync_not_done_body">No se pudo confirmar que tu configuración llegara a esta TV. Verifica la conexión a Internet de la TV y vuelve a intentarlo.</string>
-    <string name="launcher_settings_top_bar_order_desc">El orden de los botones, el reloj y el clima arriba a la derecha del inicio.</string>
+    <string name="launcher_settings_top_bar_order_desc">"Elige qué se muestra arriba a la derecha de Inicio y en qué orden."</string>
     <string name="home_top_bar_weather">Clima</string>
     <string name="cameras_empty">Mira aquí las cámaras de tu casa, a pantalla completa o en una ventana pequeña sobre lo que estés viendo.</string>
     <string name="cameras_add">Agregar una cámara</string>
@@ -433,4 +433,16 @@
     <string name="camera_phone_title">Agregar cámaras desde el teléfono</string>
     <string name="camera_phone_added">Agregada. Ya está en la TV.</string>
     <string name="search_start_subtitle_nutube">Escribe un video, canal o lista</string>
+    <string name="launcher_settings_top_bar_order">"Organizar la barra"</string>
+    <string name="layout_hero_landing_centred_row">"Centrar la primera fila bajo el carrusel"</string>
+    <string name="layout_hero_landing_centred_row_sub">"Coloca la primera fila en el centro de la pantalla mientras se muestra el carrusel, solo cuando cabe entera: una fila con más tarjetas de las que caben se queda a la izquierda. Vuelve a la izquierda cuando bajas a ella."</string>
+    <string name="top_bar_editor_hint">"Izquierda y Derecha eligen un elemento. OK lo levanta para moverlo y OK otra vez lo suelta. Presiona Abajo para ocultarlo o mostrarlo."</string>
+    <string name="top_bar_editor_hint_touch">"Toca un elemento para elegirlo y luego toca el lugar donde debe ir."</string>
+    <string name="top_bar_editor_hide">"Ocultar"</string>
+    <string name="top_bar_editor_show">"Mostrar"</string>
+    <string name="top_bar_editor_always">"Siempre visible"</string>
+    <string name="top_bar_editor_hidden">"%1$s (oculto)"</string>
+    <string name="top_bar_editor_notifications_note">"Si está oculto, tus notificaciones aparecen en la configuración rápida."</string>
+    <string name="top_bar_editor_weather_note">"Al ocultarlo también se quita de la configuración rápida."</string>
+    <string name="top_bar_editor_vpn_note">"La VPN sigue funcionando aunque su distintivo esté oculto."</string>
 </resources>

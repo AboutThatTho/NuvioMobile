@@ -13,10 +13,10 @@
     <string name="button_mapper_page_onetube">"OneTube"</string>
     <string name="button_mapper_page_apps">"Страница с приложения"</string>
     <string name="button_mapper_open_page_subtitle">"Отваряне на страницата %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Отваряне на менюто със зъбното колело"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Отваря менюто със зъбното колело най-горе в Начало"</string>
+    <string name="button_mapper_open_quick_settings">"Отваряне на бързите настройки"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"Отваря бързите настройки най-горе в Начало"</string>
     <string name="button_mapper_open_google_home">"Отваряне на Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Отваря панела Google Home в менюто със зъбното колело (само Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Отваря панела Google Home в бързите настройки (само Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Към възпроизвежданото в момента"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Отваря това, което се възпроизвежда: Музика, видео в OneTube или активното приложение"</string>
     <string name="button_mapper_background_audio_play_pause">"Пускане/пауза на звука във фонов режим"</string>

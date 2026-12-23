@@ -73,7 +73,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Inte nedladdad än"</string>
     <string name="iptv_settings_updating">"Uppdaterar…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV är avstängt"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"TV-guiden, dess rad på Hem och allt annat från Live TV är avstängt. Det slås på och av i Inställningar → Meny &amp; funktioner."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"TV-guiden, dess rad på Hem och allt annat från Live TV är avstängt. Det slås på och av i Inställningar → Sidofält."</string>
     <string name="iptv_settings_turn_on">"Slå på"</string>
     <string name="iptv_settings_import_from_google_drive">"Importera från Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Din säkerhetskopia i Google Drive kombineras med den här TV:ns installation och sparas. Ingenting raderas från din Google Drive."</string>
@@ -778,7 +778,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Vilken grupp som helst från vilken spellista som helst, även dina egna</string>
     <string name="iptv_gear_info_bar_stays_for">Infofältet stannar i</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Efter kanalbyte eller när du trycker på OK</string>
-    <string name="iptv_side_menu_menu_features">"Meny &amp; funktioner"</string>
+    <string name="iptv_side_menu_menu_features">"Sidofält"</string>
     <string name="phone_same_menu">"Samma meny som launchern"</string>
     <string name="phone_same_menu_on">"Ändrar du menyn eller startsidan här eller på tv:n ändras båda. Stäng av för att ge den här telefonen en egen."</string>
     <string name="phone_same_menu_off">"Den här telefonen har en egen meny och startsida. Slå på för att gå tillbaka till launcherns."</string>

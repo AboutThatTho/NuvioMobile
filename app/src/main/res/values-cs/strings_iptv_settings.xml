@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Zatím nestaženo"</string>
     <string name="iptv_settings_updating">"Aktualizace…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV je vypnuté"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Průvodce, jeho řada na Domů a vše ostatní z Live TV je vypnuté. Zapíná a vypíná se v Nastavení → Nabídka a funkce."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Průvodce, jeho řada na Domů a vše ostatní z Live TV je vypnuté. Zapíná a vypíná se v Nastavení → Boční panel."</string>
     <string name="iptv_settings_turn_on">"Zapnout"</string>
     <string name="iptv_settings_import_from_google_drive">"Importovat z Disku Google?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Vaše záloha na Disku Google se spojí s nastavením této TV a uloží. Z Disku Google se nic nesmaže."</string>
@@ -783,7 +783,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Jakákoli skupina z jakéhokoli playlistu, i vaše vlastní</string>
     <string name="iptv_gear_info_bar_stays_for">Informační lišta zůstane</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Po přepnutí kanálu nebo stisknutí OK</string>
-    <string name="iptv_side_menu_menu_features">"Nabídka a funkce"</string>
+    <string name="iptv_side_menu_menu_features">"Boční panel"</string>
     <string name="phone_same_menu">"Stejná nabídka jako v launcheru"</string>
     <string name="phone_same_menu_on">"Změna nabídky nebo úvodní stránky zde či na televizi změní obojí. Vypněte, aby měl tento telefon vlastní."</string>
     <string name="phone_same_menu_off">"Tento telefon má vlastní nabídku a úvodní stránku. Zapnutím se vrátíte k těm z launcheru."</string>

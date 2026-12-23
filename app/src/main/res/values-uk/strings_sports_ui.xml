@@ -567,7 +567,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Посилань ще немає. На грі утримуйте OK → «Виправити канал», виберіть правильний канал, а потім виберіть мережу або команду, щоб і надалі його використовувати.</string>
     <string name="sportsui_settings_notice_updating">Оновлення спорту…</string>
     <string name="sportsui_settings_notice_removed">Видалено: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Сторінку Спорт, нагадування про матчі та рахунки на інформаційній панелі вимкнено. Увімкнути й вимкнути: Налаштування → Меню та функції."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Сторінку Спорт, нагадування про матчі та рахунки на інформаційній панелі вимкнено. Увімкнути й вимкнути: Налаштування → Бічна панель."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Порядок рядків ваших команд і ліг у «Мій Спорт»"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"«Усі події» показує ліги вашого регіону та все, за чим ви стежите"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV відстає від живого матчу. Рахунки, час гри, результати та сповіщення про голи чекають стільки часу, щоб не з\'явитися раніше, ніж ви це побачите"</string>

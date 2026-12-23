@@ -73,7 +73,7 @@
     <string name="iptv_settings_not_downloaded_yet">"अभी तक डाउनलोड नहीं हुआ"</string>
     <string name="iptv_settings_updating">"अपडेट हो रहा है…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV बंद है"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"गाइड, होम पर उसकी रो और Live TV का बाकी सब बंद है। यह सेटिंग्स → Menu &amp; Features में चालू और बंद होता है।"</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"गाइड, होम पर उसकी रो और Live TV का बाकी सब बंद है। यह सेटिंग्स → साइडबार में चालू और बंद होता है।"</string>
     <string name="iptv_settings_turn_on">"चालू करें"</string>
     <string name="iptv_settings_import_from_google_drive">"Google Drive से आयात करें?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"आपका Google Drive बैकअप इस टीवी के सेटअप के साथ मिलाकर सहेजा जाता है। आपके Google Drive से कुछ भी नहीं हटाया जाता।"</string>
@@ -778,7 +778,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">किसी भी प्लेलिस्ट का कोई भी ग्रुप, आपका अपना भी</string>
     <string name="iptv_gear_info_bar_stays_for">जानकारी बार कितनी देर रहे</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">चैनल बदलने या OK दबाने के बाद</string>
-    <string name="iptv_side_menu_menu_features">"मेनू और सुविधाएँ"</string>
+    <string name="iptv_side_menu_menu_features">"साइडबार"</string>
     <string name="phone_same_menu">"लॉन्चर जैसा ही मेनू"</string>
     <string name="phone_same_menu_on">"यहाँ या टीवी पर मेनू या शुरुआती पेज बदलने से दोनों बदलते हैं। इस फ़ोन का अपना मेनू रखने के लिए बंद करें।"</string>
     <string name="phone_same_menu_off">"इस फ़ोन का अपना मेनू और शुरुआती पेज है। लॉन्चर वाले पर लौटने के लिए चालू करें।"</string>

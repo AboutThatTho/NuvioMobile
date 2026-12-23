@@ -557,7 +557,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Ainda não há links. Em um jogo, segure OK → Corrigir canal, escolha o canal certo e depois escolha uma rede ou um time para continuar usando-o.</string>
     <string name="sportsui_settings_notice_updating">Atualizando Esportes…</string>
     <string name="sportsui_settings_notice_removed">Removido: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A página Esportes, os lembretes de jogos e os placares na barra de informações estão desativados. Isso se ativa e desativa em Configurações → Menu e recursos."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A página Esportes, os lembretes de jogos e os placares na barra de informações estão desativados. Isso se ativa e desativa em Configurações → Barra lateral."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"A ordem das fileiras dos seus times e ligas em Meus Esportes"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Todos os eventos mostra as ligas da sua região e tudo que você segue"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"O IPTV fica atrasado em relação ao jogo real. Placares, tempo de jogo, resultados e avisos de pontos esperam este tempo para não aparecerem antes de você ver"</string>

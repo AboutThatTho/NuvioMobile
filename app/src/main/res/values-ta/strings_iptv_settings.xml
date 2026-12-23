@@ -73,7 +73,7 @@
     <string name="iptv_settings_not_downloaded_yet">"இன்னும் பதிவிறக்கப்படவில்லை"</string>
     <string name="iptv_settings_updating">"புதுப்பிக்கிறது…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV முடக்கப்பட்டுள்ளது"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"வழிகாட்டி, முகப்பில் அதன் வரிசை மற்றும் Live TV இன் மற்ற அனைத்தும் முடக்கப்பட்டுள்ளது. இது அமைப்புகள் → மெனு &amp; அம்சங்களில் இயக்கப்பட்டு முடக்கப்படுகிறது."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"வழிகாட்டி, முகப்பில் அதன் வரிசை மற்றும் Live TV இன் மற்ற அனைத்தும் முடக்கப்பட்டுள்ளது. இது அமைப்புகள் → பக்கப்பட்டியில் இயக்கப்பட்டு முடக்கப்படுகிறது."</string>
     <string name="iptv_settings_turn_on">"இயக்கவும்"</string>
     <string name="iptv_settings_import_from_google_drive">"Google Drive இலிருந்து இறக்குமதி செய்யவா?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"உங்கள் Google Drive காப்பு இந்த TV இன் அமைப்புடன் இணைக்கப்பட்டு சேமிக்கப்படுகிறது. உங்கள் Google Drive இலிருந்து எதுவும் நீக்கப்படாது."</string>
@@ -778,7 +778,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">எந்தப் பிளேலிஸ்ட்டிலிருந்தும் எந்தக் குழுவும், உங்களுடையதும் கூட</string>
     <string name="iptv_gear_info_bar_stays_for">தகவல் பட்டை இருக்கும் நேரம்</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">சேனல் மாற்றிய பிறகு அல்லது OK அழுத்திய பிறகு</string>
-    <string name="iptv_side_menu_menu_features">"மெனு &amp; அம்சங்கள்"</string>
+    <string name="iptv_side_menu_menu_features">"பக்கப்பட்டி"</string>
     <string name="phone_same_menu">"லாஞ்சரில் உள்ள அதே மெனு"</string>
     <string name="phone_same_menu_on">"இங்கோ டிவியிலோ மெனு அல்லது தொடக்கப் பக்கத்தை மாற்றினால் இரண்டும் மாறும். இந்த ஃபோனுக்குத் தனியாக வைக்க அணைக்கவும்."</string>
     <string name="phone_same_menu_off">"இந்த ஃபோனுக்குத் தனி மெனுவும் தொடக்கப் பக்கமும் உள்ளன. லாஞ்சரில் உள்ளதற்குத் திரும்ப இயக்கவும்."</string>

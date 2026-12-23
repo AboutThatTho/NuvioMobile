@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Les vérifications s\'exécutent sur les pages de matchs et sur les stations groupées du guide TV.</string>
     <string name="iptv_sports_settings_subtitle">Scores et programmes, et lesquelles de vos chaînes diffusent chaque match</string>
     <string name="iptv_sports_turned_off">Le sport est désactivé</string>
-    <string name="iptv_sports_turned_off_hint">La page Sports, les rappels de matchs et les scores sur la barre d\'infos sont désactivés. Cela s\'active et se désactive dans Réglages → Menu et fonctionnalités.</string>
+    <string name="iptv_sports_turned_off_hint">La page Sports, les rappels de matchs et les scores sur la barre d\'infos sont désactivés. Cela s\'active et se désactive dans Réglages → Barre latérale.</string>
     <string name="iptv_sports_your_teams">Vos équipes</string>
     <string name="iptv_sports_teams_leagues_follow">Équipes et ligues que je suis</string>
     <string name="iptv_sports_follow_none">Rien pour le moment. Suivez des équipes et des ligues pour les voir sur Mes Sports.</string>

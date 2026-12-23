@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Проверки запускаются на страницах игр и на сгруппированных станциях в ТВ-гиде.</string>
     <string name="iptv_sports_settings_subtitle">Счёт и расписание, а также какие из ваших каналов показывают каждую игру</string>
     <string name="iptv_sports_turned_off">Спорт выключен</string>
-    <string name="iptv_sports_turned_off_hint">Страница «Спорт», напоминания об играх и счёт на панели информации выключены. Включается и выключается в «Настройки → Меню и функции».</string>
+    <string name="iptv_sports_turned_off_hint">Страница «Спорт», напоминания об играх и счёт на панели информации выключены. Включается и выключается в «Настройки → Боковая панель».</string>
     <string name="iptv_sports_your_teams">Ваши команды</string>
     <string name="iptv_sports_teams_leagues_follow">Команды и лиги, которые я отслеживаю</string>
     <string name="iptv_sports_follow_none">Пока пусто. Отслеживайте команды и лиги, чтобы видеть их в «Моём спорте».</string>

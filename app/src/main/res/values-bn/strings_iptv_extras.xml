@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">খেলার পাতায় ও টিভি গাইডের গ্রুপ করা স্টেশনে চেক চলে।</string>
     <string name="iptv_sports_settings_subtitle">স্কোর ও শিডিউল, আর আপনার কোন চ্যানেল প্রতিটি খেলা দেখায়</string>
     <string name="iptv_sports_turned_off">স্পোর্টস বন্ধ আছে</string>
-    <string name="iptv_sports_turned_off_hint">স্পোর্টস পাতা, খেলার রিমাইন্ডার ও ইনফো বারে স্কোর বন্ধ আছে। এটি সেটিংস → মেনু ও ফিচারে চালু ও বন্ধ করা যায়।</string>
+    <string name="iptv_sports_turned_off_hint">স্পোর্টস পাতা, খেলার রিমাইন্ডার ও ইনফো বারে স্কোর বন্ধ আছে। এটি সেটিংস → সাইডবারে চালু ও বন্ধ করা যায়।</string>
     <string name="iptv_sports_your_teams">আপনার টিম</string>
     <string name="iptv_sports_teams_leagues_follow">আমি যেসব টিম ও লিগ ফলো করি</string>
     <string name="iptv_sports_follow_none">এখনও কিছু নেই। মাই স্পোর্টসে দেখতে টিম ও লিগ ফলো করুন।</string>

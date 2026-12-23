@@ -539,7 +539,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Noch keine Links. Halte bei einem Spiel OK → Sender korrigieren, wähle den richtigen Sender und dann ein Netzwerk oder ein Team, um ihn weiter zu verwenden.</string>
     <string name="sportsui_settings_notice_updating">Sports wird aktualisiert…</string>
     <string name="sportsui_settings_notice_removed">Entfernt: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Die Sportseite, Spielerinnerungen und Ergebnisse in der Infoleiste sind aus. Ein- und ausgeschaltet wird das unter Einstellungen → Menü &amp; Funktionen."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Die Sportseite, Spielerinnerungen und Ergebnisse in der Infoleiste sind aus. Ein- und ausgeschaltet wird das unter Einstellungen → Seitenleiste."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Die Reihenfolge der Reihen deiner Teams und Ligen in Mein Sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Alle Events zeigt die Ligen deiner Region und alles, dem du folgst"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV hinkt dem Live-Spiel hinterher. Spielstände, Spieluhren, Ergebnisse und Tormeldungen warten so lange, damit sie nicht erscheinen, bevor du es siehst"</string>

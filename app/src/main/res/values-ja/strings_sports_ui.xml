@@ -568,7 +568,7 @@
     <string name="sportsui_settings_notice_updating">スポーツを更新しています…</string>
     <string name="sportsui_settings_notice_removed">削除しました：%1$s</string>
     <string name="sportsui_yesterday">"昨日"</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"スポーツページ、試合のリマインダー、情報バーのスコアはオフです。設定 → メニューと機能でオン/オフを切り替えられます。"</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"スポーツページ、試合のリマインダー、情報バーのスコアはオフです。設定 → サイドバーでオン/オフを切り替えられます。"</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"マイスポーツのチームとリーグの行の並び順"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"すべてのイベントには、地域のリーグとフォロー中のものが表示されます"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTVは実際の試合より遅れます。映像より先に表示されないよう、スコア、試合時計、得点の通知をこの時間だけ遅らせます"</string>

@@ -13,10 +13,10 @@
     <string name="button_mapper_page_onetube">"OneTube"</string>
     <string name="button_mapper_page_apps">"Страница приложений"</string>
     <string name="button_mapper_open_page_subtitle">"Открыть страницу «%1$s»"</string>
-    <string name="button_mapper_open_quick_settings">"Открыть меню шестерёнки"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Открыть меню шестерёнки вверху главной"</string>
+    <string name="button_mapper_open_quick_settings">"Открыть быстрые настройки"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"Открыть быстрые настройки вверху главной"</string>
     <string name="button_mapper_open_google_home">"Открыть Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Открыть панель Google Home в меню шестерёнки (только Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Открыть панель Google Home в быстрых настройках (только Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Перейти к тому, что играет"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Открыть то, что играет: Музыку, видео OneTube или приложение"</string>
     <string name="button_mapper_background_audio_play_pause">"Пауза/воспроизведение фонового звука"</string>

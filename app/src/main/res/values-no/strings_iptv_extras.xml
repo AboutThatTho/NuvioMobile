@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Sjekker kjøres på kampsider og på grupperte stasjoner i TV-guiden.</string>
     <string name="iptv_sports_settings_subtitle">Resultater og program, og hvilke av kanalene dine som viser hver kamp</string>
     <string name="iptv_sports_turned_off">Sports er slått av</string>
-    <string name="iptv_sports_turned_off_hint">Sports-siden, kamppåminnelser og resultater på infolinjen er av. Det slås av og på i Innstillinger → Meny og funksjoner.</string>
+    <string name="iptv_sports_turned_off_hint">Sports-siden, kamppåminnelser og resultater på infolinjen er av. Det slås av og på i Innstillinger → Sidefelt.</string>
     <string name="iptv_sports_your_teams">Mine lag</string>
     <string name="iptv_sports_teams_leagues_follow">Lag og ligaer jeg følger</string>
     <string name="iptv_sports_follow_none">Ingenting ennå. Følg lag og ligaer for å se dem på Min sports.</string>

@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Kontroller körs på matchsidor och på grupperade stationer i TV-guiden.</string>
     <string name="iptv_sports_settings_subtitle">Resultat och scheman, och vilka av dina kanaler som visar varje match</string>
     <string name="iptv_sports_turned_off">Sport är avstängt</string>
-    <string name="iptv_sports_turned_off_hint">Sportsidan, matchpåminnelser och resultat i infofältet är av. Det slås på och av i Inställningar → Meny &amp; funktioner.</string>
+    <string name="iptv_sports_turned_off_hint">Sportsidan, matchpåminnelser och resultat i infofältet är av. Det slås på och av i Inställningar → Sidofält.</string>
     <string name="iptv_sports_your_teams">Dina lag</string>
     <string name="iptv_sports_teams_leagues_follow">Lag och ligor jag följer</string>
     <string name="iptv_sports_follow_none">Inget än. Följ lag och ligor för att se dem på Min sport.</string>

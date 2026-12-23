@@ -12,10 +12,10 @@
     <string name="button_mapper_page_onetube">"OneTube"</string>
     <string name="button_mapper_page_apps">"Stran Aplikacije"</string>
     <string name="button_mapper_open_page_subtitle">"Odpri stran %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Odpri meni zobnika"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Odpre meni zobnika na vrhu strani Domov"</string>
+    <string name="button_mapper_open_quick_settings">"Odpri hitre nastavitve"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"Odpre hitre nastavitve na vrhu strani Domov"</string>
     <string name="button_mapper_open_google_home">"Odpri Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Odpre ploščo Google Home v meniju zobnika (samo Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Odpre ploščo Google Home v hitrih nastavitvah (samo Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Skoči na Zdaj se predvaja"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Odpre, kar se predvaja: Glasbo, video OneTube ali aplikacijo, ki predvaja"</string>
     <string name="button_mapper_background_audio_play_pause">"Predvajaj/ustavi zvok v ozadju"</string>

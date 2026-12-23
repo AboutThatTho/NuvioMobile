@@ -561,7 +561,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Još nema poveznica. Na utakmici drži OK → Popravi kanal, odaberi pravi kanal, a zatim odaberi mrežu ili momčad da ga i dalje koristiš.</string>
     <string name="sportsui_settings_notice_updating">Ažuriranje Sporta…</string>
     <string name="sportsui_settings_notice_removed">Uklonjeno: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Stranica Sport, podsjetnici za utakmice i rezultati na traci informacija su isključeni. Uključuju se i isključuju u Postavke → Izbornik i značajke."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Stranica Sport, podsjetnici za utakmice i rezultati na traci informacija su isključeni. Uključuju se i isključuju u Postavke → Bočna traka."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Redoslijed redaka tvojih timova i liga u Moj sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Svi događaji prikazuje lige tvoje regije i sve što pratiš"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV kasni za stvarnom utakmicom. Rezultati, sat utakmice i obavijesti o golovima čekaju ovoliko da se ne prikažu prije nego to vidiš"</string>

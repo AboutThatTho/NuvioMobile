@@ -13,10 +13,10 @@
     <string name="button_mapper_page_onetube">"OneTube"</string>
     <string name="button_mapper_page_apps">"Σελίδα εφαρμογών"</string>
     <string name="button_mapper_open_page_subtitle">"Άνοιγμα της σελίδας %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Άνοιγμα μενού γραναζιού"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Ανοίγει το μενού γραναζιού στην κορυφή της Αρχικής"</string>
+    <string name="button_mapper_open_quick_settings">"Άνοιγμα Γρήγορων ρυθμίσεων"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"Ανοίγει τις Γρήγορες ρυθμίσεις στην κορυφή της Αρχικής"</string>
     <string name="button_mapper_open_google_home">"Άνοιγμα Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Ανοίγει τον πίνακα Google Home στο μενού γραναζιού (μόνο Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Ανοίγει τον πίνακα Google Home στις Γρήγορες ρυθμίσεις (μόνο Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Μετάβαση σε ό,τι παίζει τώρα"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Ανοίγει ό,τι παίζει: Μουσική, ένα βίντεο OneTube ή την εφαρμογή που παίζει"</string>
     <string name="button_mapper_background_audio_play_pause">"Αναπαραγωγή/παύση ήχου παρασκηνίου"</string>

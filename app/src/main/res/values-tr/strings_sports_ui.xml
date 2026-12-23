@@ -561,7 +561,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Henüz bağlantı yok. Bir maçta OK\'e basılı tut → Kanalı Düzelt, doğru kanalı seç, sonra kullanmaya devam etmek için bir kanal veya takım seç.</string>
     <string name="sportsui_settings_notice_updating">Spor güncelleniyor…</string>
     <string name="sportsui_settings_notice_removed">Kaldırıldı: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Spor sayfası, maç hatırlatmaları ve bilgi çubuğundaki skorlar kapalı. Ayarlar → Menü ve Özellikler\'den açılıp kapatılır."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Spor sayfası, maç hatırlatmaları ve bilgi çubuğundaki skorlar kapalı. Ayarlar → Kenar Çubuğu\'den açılıp kapatılır."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Sporum\'daki takım ve lig satırlarının sırası"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Tüm Etkinlikler bölgenin liglerini ve takip ettiklerini gösterir"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV canlı maçın gerisinden gelir. Skorlar, maç saatleri, sonuçlar ve gol uyarıları sen görmeden çıkmasın diye bu kadar bekler"</string>

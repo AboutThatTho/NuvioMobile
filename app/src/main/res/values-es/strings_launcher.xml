@@ -216,8 +216,8 @@
     <string name="quick_settings_audio_output">"Salida de audio"</string>
     <string name="quick_settings_accessibility">"Accesibilidad"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Reloj y tiempo"</string>
-    <string name="launcher_settings_clock_format_desc">"En Inicio, en el panel del engranaje y en el salvapantallas. Automático sigue el ajuste de fecha y hora de la TV."</string>
+    <string name="launcher_settings_section_clock_weather">"Ajustes rápidos"</string>
+    <string name="launcher_settings_clock_format_desc">"En Inicio, en los ajustes rápidos y en el salvapantallas. Automático sigue el ajuste de fecha y hora de la TV."</string>
     <string name="launcher_settings_clock_12">"12 horas"</string>
     <string name="launcher_settings_clock_24">"24 horas"</string>
     <string name="launcher_settings_show_ambient_clock">"Mostrar el reloj en el modo ambiente"</string>
@@ -266,7 +266,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"La fila de tus apps en Inicio, para este perfil."</string>
     <string name="launcher_settings_tile_style_desc">"Aspecto de las apps en la fila de apps de Inicio."</string>
     <string name="launcher_settings_menu_tile_style">"Estilo del menú de apps"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"Aspecto de las apps en la página de apps y en el panel del engranaje."</string>
+    <string name="launcher_settings_menu_tile_style_desc">"Aspecto de las apps en la página de apps y en los ajustes rápidos."</string>
     <string name="launcher_settings_app_names_desc">"Cuándo se muestran los nombres bajo las apps en Inicio."</string>
     <string name="launcher_settings_row_size">"Tamaño de las tarjetas de apps"</string>
     <string name="launcher_settings_row_orientation">"Orientación de la fila de apps"</string>
@@ -394,7 +394,7 @@
     <string name="layout_hero_landing">"Carrusel destacado completo"</string>
     <string name="layout_hero_landing_sub">"Inicio se abre con un carrusel destacado a pantalla completa y tus filas asomando debajo. Arriba desde tus filas vuelve a él."</string>
     <string name="launcher_settings_section_apps_desc">"La fila de apps de Inicio y la página de apps: estilo, tamaño, fondo y paquete de iconos."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"El reloj, el tiempo y los indicadores en la parte superior de Inicio y en el modo ambiente."</string>
+    <string name="launcher_settings_section_clock_weather_desc">"Qué se muestra en la parte superior de Inicio y en qué orden, y el reloj y el tiempo ahí y en el modo ambiente."</string>
     <string name="launcher_settings_section_now_playing_desc">"Qué muestra Inicio mientras se reproduce algo."</string>
     <plurals name="apps_hidden_note">
         <item quantity="one">"%1$d app está oculta aquí. La encontrarás bajo el engranaje en Inicio → Apps."</item>
@@ -436,10 +436,10 @@
     <string name="setup_sync_retry">Reintentar</string>
     <string name="setup_sync_later">Hacerlo más tarde</string>
     <string name="preflight_ready_body_paired">Tu teléfono está terminando la configuración.</string>
-    <string name="launcher_settings_top_bar_order">Orden de los botones</string>
-    <string name="launcher_settings_top_bar_order_desc">El orden de los botones, el reloj y el tiempo arriba a la derecha del inicio.</string>
+    <string name="launcher_settings_top_bar_order">"Organizar la barra"</string>
+    <string name="launcher_settings_top_bar_order_desc">"Elige qué se muestra arriba a la derecha de Inicio y en qué orden."</string>
     <string name="launcher_settings_hidden_tiles">Mosaicos ocultos</string>
-    <string name="launcher_settings_hidden_tiles_desc">Mosaicos que has ocultado desde el menú del engranaje. Mantén OK sobre un mosaico para moverlo u ocultarlo.</string>
+    <string name="launcher_settings_hidden_tiles_desc">Mosaicos que has ocultado de los ajustes rápidos. Mantén OK sobre un mosaico para moverlo u ocultarlo.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selecciona uno para volver a mostrarlo</string>
     <string name="home_top_bar_now_playing">En reproducción y resultados</string>
     <string name="home_top_bar_vpn">Indicador de VPN</string>
@@ -447,8 +447,8 @@
     <string name="home_top_bar_clock">Reloj</string>
     <string name="home_top_bar_weather">El tiempo</string>
     <string name="launcher_settings_size_small">Pequeño</string>
-    <string name="layout_hero_landing_centred_row">Centrar una primera fila corta</string>
-    <string name="layout_hero_landing_centred_row_sub">En el carrusel principal, una primera fila que no llena la pantalla, como Apps, queda en el centro. Vuelve a la izquierda al bajar hasta ella.</string>
+    <string name="layout_hero_landing_centred_row">"Centrar la primera fila bajo el carrusel"</string>
+    <string name="layout_hero_landing_centred_row_sub">"Coloca la primera fila en el centro de la pantalla mientras se muestra el carrusel, solo cuando cabe entera: una fila con más tarjetas de las que caben se queda a la izquierda. Vuelve a la izquierda cuando bajas a ella."</string>
     <string name="performance_mode">Modo de rendimiento</string>
     <string name="performance_mode_desc">Aligera Nuvio en equipos lentos: sin desenfoque, pósteres que se amplían, tráileres en el inicio ni imágenes en movimiento, fondos más pequeños, y las actualizaciones esperan mientras navegas. Tus ajustes vuelven al desactivarlo.</string>
     <string name="performance_mode_automatic">Automático</string>
@@ -527,4 +527,13 @@
     <string name="search_still_searching_subtitle">Los resultados aparecen a medida que llegan</string>
     <string name="link_music_not_found">No se encontró «%1$s» en Música</string>
     <string name="link_music_nothing">Todavía no hay música para reproducir</string>
+    <string name="top_bar_editor_hint">"Izquierda y Derecha eligen un elemento. OK lo levanta para moverlo y OK otra vez lo suelta. Pulsa Abajo para ocultarlo o mostrarlo."</string>
+    <string name="top_bar_editor_hint_touch">"Toca un elemento para elegirlo y luego toca el lugar donde debe ir."</string>
+    <string name="top_bar_editor_hide">"Ocultar"</string>
+    <string name="top_bar_editor_show">"Mostrar"</string>
+    <string name="top_bar_editor_always">"Siempre visible"</string>
+    <string name="top_bar_editor_hidden">"%1$s (oculto)"</string>
+    <string name="top_bar_editor_notifications_note">"Si está oculto, tus notificaciones aparecen en los ajustes rápidos."</string>
+    <string name="top_bar_editor_weather_note">"Al ocultarlo también se quita de los ajustes rápidos."</string>
+    <string name="top_bar_editor_vpn_note">"La VPN sigue funcionando aunque su distintivo esté oculto."</string>
 </resources>

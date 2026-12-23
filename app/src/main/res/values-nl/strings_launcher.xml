@@ -218,8 +218,8 @@
     <string name="quick_settings_audio_output">"Audio-uitvoer"</string>
     <string name="quick_settings_accessibility">"Toegankelijkheid"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Klok en weer"</string>
-    <string name="launcher_settings_clock_format_desc">"Op Home, in het tandwielpaneel en op de screensaver. Automatisch volgt de instelling Datum en tijd van de tv."</string>
+    <string name="launcher_settings_section_clock_weather">"Snelle instellingen"</string>
+    <string name="launcher_settings_clock_format_desc">"Op Home, in Snelle instellingen en op de screensaver. Automatisch volgt de instelling Datum en tijd van de tv."</string>
     <string name="launcher_settings_clock_12">"12 uur"</string>
     <string name="launcher_settings_clock_24">"24 uur"</string>
     <string name="launcher_settings_show_ambient_clock">"Klok tonen in de sfeermodus"</string>
@@ -268,7 +268,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"De rij met je apps op Home, voor dit profiel."</string>
     <string name="launcher_settings_tile_style_desc">"Hoe apps eruitzien in de Apps-rij op Home."</string>
     <string name="launcher_settings_menu_tile_style">"Stijl van het Apps-menu"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"Hoe apps eruitzien op de Apps-pagina en in het tandwielpaneel."</string>
+    <string name="launcher_settings_menu_tile_style_desc">"Hoe apps eruitzien op de Apps-pagina en in Snelle instellingen."</string>
     <string name="launcher_settings_app_names_desc">"Wanneer namen onder de apps op Home staan."</string>
     <string name="launcher_settings_row_size">"Kaartgrootte van de Apps-rij"</string>
     <string name="launcher_settings_row_orientation">"Richting van de Apps-rij"</string>
@@ -396,7 +396,7 @@
     <string name="layout_hero_landing">"Volledige uitgelichte carrousel"</string>
     <string name="layout_hero_landing_sub">"Home opent met een schermvullende carrousel, met je rijen net zichtbaar eronder. Omhoog vanuit je rijen gaat ernaar terug."</string>
     <string name="launcher_settings_section_apps_desc">"De Apps-rij op Home en de Apps-pagina: tegelstijl, grootte, achtergrond en pictogrampakket."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"De klok, het weer en de badges bovenaan Home en in de sfeermodus."</string>
+    <string name="launcher_settings_section_clock_weather_desc">"Wat er bovenaan Home staat en in welke volgorde, en de klok en het weer daar en in de sfeermodus."</string>
     <string name="launcher_settings_section_now_playing_desc">"Wat Home toont terwijl er iets speelt."</string>
     <plurals name="apps_hidden_note">
         <item quantity="one">"%1$d app is hier verborgen. Je vindt hem onder het tandwiel bij Home → Apps."</item>
@@ -433,10 +433,10 @@
     <string name="setup_sync_retry">Opnieuw proberen</string>
     <string name="setup_sync_later">Later doen</string>
     <string name="preflight_ready_body_paired">Je telefoon rondt de installatie af.</string>
-    <string name="launcher_settings_top_bar_order">Volgorde van knoppen</string>
-    <string name="launcher_settings_top_bar_order_desc">De volgorde van de knoppen, klok en het weer rechtsboven op het startscherm.</string>
+    <string name="launcher_settings_top_bar_order">"Balk indelen"</string>
+    <string name="launcher_settings_top_bar_order_desc">"Kies wat er rechtsboven op Home staat, en in welke volgorde."</string>
     <string name="launcher_settings_hidden_tiles">Verborgen tegels</string>
-    <string name="launcher_settings_hidden_tiles_desc">Tegels die je via het tandwielmenu hebt verborgen. Houd daar OK op een tegel ingedrukt om te verplaatsen of verbergen.</string>
+    <string name="launcher_settings_hidden_tiles_desc">Tegels die je via Snelle instellingen hebt verborgen. Houd daar OK op een tegel ingedrukt om te verplaatsen of verbergen.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selecteer er een om weer te tonen</string>
     <string name="home_top_bar_now_playing">Nu te zien en uitslagen</string>
     <string name="home_top_bar_vpn">VPN-badge</string>
@@ -444,8 +444,8 @@
     <string name="home_top_bar_clock">Klok</string>
     <string name="home_top_bar_weather">Weer</string>
     <string name="launcher_settings_size_small">Klein</string>
-    <string name="layout_hero_landing_centred_row">Korte eerste rij centreren</string>
-    <string name="layout_hero_landing_centred_row_sub">Op de hero-carrousel staat een eerste rij die het scherm niet vult, zoals Apps, in het midden. Hij schuift terug naar links als je ernaartoe omlaag gaat.</string>
+    <string name="layout_hero_landing_centred_row">"Eerste rij onder de carrousel centreren"</string>
+    <string name="layout_hero_landing_centred_row_sub">"Zet de eerste rij in het midden van het scherm zolang de carrousel te zien is, alleen als de hele rij past: een rij met meer kaarten dan er ruimte is, blijft links. Hij schuift terug naar links als je ernaartoe gaat."</string>
     <string name="performance_mode">Prestatiemodus</string>
     <string name="performance_mode_desc">Maakt Nuvio lichter op tragere kastjes: geen vervaging, uitvouwende posters, trailers op het startscherm of bewegende beelden, kleinere achtergronden, en updates wachten terwijl je bladert. Je eigen instellingen komen terug als hij uit staat.</string>
     <string name="performance_mode_automatic">Automatisch</string>
@@ -524,4 +524,13 @@
     <string name="search_still_searching_subtitle">Resultaten verschijnen hier zodra ze binnenkomen</string>
     <string name="link_music_not_found">‘%1$s’ niet gevonden in Muziek</string>
     <string name="link_music_nothing">Er is nog geen muziek om af te spelen</string>
+    <string name="top_bar_editor_hint">"Links en Rechts kiezen een onderdeel. OK pakt het op om te verplaatsen, nog een keer OK zet het neer. Druk op Omlaag om het te verbergen of te tonen."</string>
+    <string name="top_bar_editor_hint_touch">"Tik op een onderdeel om het te kiezen en tik dan op de plek waar het moet komen."</string>
+    <string name="top_bar_editor_hide">"Verbergen"</string>
+    <string name="top_bar_editor_show">"Tonen"</string>
+    <string name="top_bar_editor_always">"Altijd zichtbaar"</string>
+    <string name="top_bar_editor_hidden">"%1$s (verborgen)"</string>
+    <string name="top_bar_editor_notifications_note">"Als dit verborgen is, staan je meldingen in Snelle instellingen."</string>
+    <string name="top_bar_editor_weather_note">"Als je dit verbergt, verdwijnt het ook uit Snelle instellingen."</string>
+    <string name="top_bar_editor_vpn_note">"De VPN blijft werken als het pictogram verborgen is."</string>
 </resources>

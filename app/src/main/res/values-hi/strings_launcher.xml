@@ -209,8 +209,8 @@
     <string name="quick_settings_audio_output">"ऑडियो आउटपुट"</string>
     <string name="quick_settings_accessibility">"सुलभता"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"घड़ी और मौसम"</string>
-    <string name="launcher_settings_clock_format_desc">"होम पर, गियर पैनल में और स्क्रीनसेवर पर। ऑटोमैटिक, टीवी की तारीख और समय की सेटिंग के अनुसार चलता है।"</string>
+    <string name="launcher_settings_section_clock_weather">"क्विक सेटिंग्स"</string>
+    <string name="launcher_settings_clock_format_desc">"होम पर, क्विक सेटिंग्स में और स्क्रीनसेवर पर। ऑटोमैटिक, टीवी की तारीख और समय की सेटिंग के अनुसार चलता है।"</string>
     <string name="launcher_settings_clock_12">"12 घंटे"</string>
     <string name="launcher_settings_clock_24">"24 घंटे"</string>
     <string name="launcher_settings_show_ambient_clock">"एम्बिएंट मोड में घड़ी दिखाएँ"</string>
@@ -259,7 +259,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"इस प्रोफ़ाइल के लिए होम पर आपके ऐप्स की रो।"</string>
     <string name="launcher_settings_tile_style_desc">"होम की ऐप्स रो में ऐप्स कैसे दिखते हैं।"</string>
     <string name="launcher_settings_menu_tile_style">"ऐप्स मेनू की स्टाइल"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"ऐप्स पेज और गियर पैनल में ऐप्स कैसे दिखते हैं।"</string>
+    <string name="launcher_settings_menu_tile_style_desc">"ऐप्स पेज और क्विक सेटिंग्स में ऐप्स कैसे दिखते हैं।"</string>
     <string name="launcher_settings_app_names_desc">"होम पर ऐप्स के नीचे नाम कब दिखते हैं।"</string>
     <string name="launcher_settings_row_size">"ऐप्स रो के कार्ड का आकार"</string>
     <string name="launcher_settings_row_orientation">"ऐप्स रो की दिशा"</string>
@@ -387,7 +387,7 @@
     <string name="layout_hero_landing">"फ़ुल हीरो कैरोसेल"</string>
     <string name="layout_hero_landing_sub">"होम फ़ुल-स्क्रीन हीरो कैरोसेल पर खुलता है और नीचे आपकी रो झलकती हैं। अपनी रो से ऊपर दबाने पर वहीं लौटते हैं।"</string>
     <string name="launcher_settings_section_apps_desc">"होम की ऐप्स रो और ऐप्स पेज: टाइल स्टाइल, आकार, बैकग्राउंड और आइकन पैक।"</string>
-    <string name="launcher_settings_section_clock_weather_desc">"होम के ऊपर और एम्बिएंट मोड में घड़ी, मौसम और बैज।"</string>
+    <string name="launcher_settings_section_clock_weather_desc">"होम में ऊपर क्या और किस क्रम में दिखे, और वहाँ व एंबिएंट मोड में घड़ी और मौसम।"</string>
     <string name="launcher_settings_section_now_playing_desc">"कुछ चलते समय होम क्या दिखाता है।"</string>
     <string name="launcher_settings_show">"दिखाएँ"</string>
     <plurals name="profile_idle_minutes">
@@ -433,10 +433,10 @@
     <string name="setup_sync_retry">फिर कोशिश करें</string>
     <string name="setup_sync_later">बाद में करें</string>
     <string name="preflight_ready_body_paired">आपका फ़ोन सेटअप पूरा कर रहा है।</string>
-    <string name="launcher_settings_top_bar_order">बटन क्रम</string>
-    <string name="launcher_settings_top_bar_order_desc">होम के ऊपर दाईं ओर बटन, घड़ी और मौसम का क्रम।</string>
+    <string name="launcher_settings_top_bar_order">"बार व्यवस्थित करें"</string>
+    <string name="launcher_settings_top_bar_order_desc">"चुनें कि होम के ऊपर दाईं ओर क्या दिखे और किस क्रम में।"</string>
     <string name="launcher_settings_hidden_tiles">छिपी टाइलें</string>
-    <string name="launcher_settings_hidden_tiles_desc">गियर मेनू से छिपाई गई टाइलें। वहाँ टाइल पर OK दबाए रखकर उसे खिसकाएँ या छिपाएँ।</string>
+    <string name="launcher_settings_hidden_tiles_desc">क्विक सेटिंग्स से छिपाई गई टाइलें। वहाँ टाइल पर OK दबाए रखकर उसे खिसकाएँ या छिपाएँ।</string>
     <string name="launcher_settings_hidden_tiles_hint">फिर दिखाने के लिए कोई चुनें</string>
     <string name="home_top_bar_now_playing">अभी चल रहा है और स्कोर</string>
     <string name="home_top_bar_vpn">VPN बैज</string>
@@ -444,8 +444,8 @@
     <string name="home_top_bar_clock">घड़ी</string>
     <string name="home_top_bar_weather">मौसम</string>
     <string name="launcher_settings_size_small">छोटा</string>
-    <string name="layout_hero_landing_centred_row">छोटी पहली पंक्ति बीच में रखें</string>
-    <string name="layout_hero_landing_centred_row_sub">मुख्य कैरोसेल पर, स्क्रीन न भरने वाली पहली पंक्ति, जैसे ऐप्स, बीच में रहती है। उस पर नीचे जाने पर वह बाईं ओर खिसकती है।</string>
+    <string name="layout_hero_landing_centred_row">"कैरोसेल के नीचे पहली रो को बीच में रखें"</string>
+    <string name="layout_hero_landing_centred_row_sub">"कैरोसेल दिखने के दौरान पहली रो को स्क्रीन के बीच में रखता है, सिर्फ़ तब जब पूरी रो आ जाए: जगह से ज़्यादा कार्ड वाली रो बाईं ओर ही रहती है। नीचे जाने पर यह वापस बाईं ओर खिसक जाती है।"</string>
     <string name="performance_mode">प्रदर्शन मोड</string>
     <string name="performance_mode_desc">धीमे डिवाइस पर Nuvio को हल्का बनाता है: न धुंधलापन, न फैलते पोस्टर, न होम पर ट्रेलर या चलती कलाकृति, छोटे बैकड्रॉप, और ब्राउज़ करते समय अपडेट रुकते हैं। बंद करने पर आपकी सेटिंग्स लौट आती हैं।</string>
     <string name="performance_mode_automatic">ऑटो</string>
@@ -524,4 +524,13 @@
     <string name="search_still_searching_subtitle">नतीजे आते ही दिखते हैं</string>
     <string name="link_music_not_found">संगीत में \'%1$s\' नहीं मिला</string>
     <string name="link_music_nothing">अभी चलाने के लिए कोई संगीत नहीं</string>
+    <string name="top_bar_editor_hint">"बाएँ और दाएँ से कोई हिस्सा चुनें। OK से उसे खिसकाने के लिए उठाएँ और फिर OK से रखें। छिपाने या दिखाने के लिए नीचे दबाएँ।"</string>
+    <string name="top_bar_editor_hint_touch">"किसी हिस्से को चुनने के लिए उस पर टैप करें, फिर जहाँ रखना है वहाँ टैप करें।"</string>
+    <string name="top_bar_editor_hide">"छिपाएँ"</string>
+    <string name="top_bar_editor_show">"दिखाएँ"</string>
+    <string name="top_bar_editor_always">"हमेशा दिखता है"</string>
+    <string name="top_bar_editor_hidden">"%1$s (छिपा हुआ)"</string>
+    <string name="top_bar_editor_notifications_note">"छिपाने पर आपकी सूचनाएँ क्विक सेटिंग्स में दिखती हैं।"</string>
+    <string name="top_bar_editor_weather_note">"इसे छिपाने पर यह क्विक सेटिंग्स से भी हट जाता है।"</string>
+    <string name="top_bar_editor_vpn_note">"बैज छिपा होने पर भी VPN चलता रहता है।"</string>
 </resources>

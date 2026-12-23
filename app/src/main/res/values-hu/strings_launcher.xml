@@ -214,8 +214,8 @@
     <string name="quick_settings_audio_output">"Hangkimenet"</string>
     <string name="quick_settings_accessibility">"Kisegítő lehetőségek"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Óra és időjárás"</string>
-    <string name="launcher_settings_clock_format_desc">"A Kezdőlapon, a fogaskerék panelen és a képernyővédőn. Az Automatikus a TV dátum- és időbeállítását követi."</string>
+    <string name="launcher_settings_section_clock_weather">"Gyorsbeállítások"</string>
+    <string name="launcher_settings_clock_format_desc">"A Kezdőlapon, a Gyorsbeállításokban és a képernyővédőn. Az Automatikus a TV dátum- és időbeállítását követi."</string>
     <string name="launcher_settings_clock_12">"12 órás"</string>
     <string name="launcher_settings_clock_24">"24 órás"</string>
     <string name="launcher_settings_show_ambient_clock">"Óra Ambient módban"</string>
@@ -264,7 +264,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"Az alkalmazásaid sora a Kezdőlapon, ehhez a profilhoz."</string>
     <string name="launcher_settings_tile_style_desc">"Hogyan néznek ki az alkalmazások a Kezdőlap alkalmazássorában."</string>
     <string name="launcher_settings_menu_tile_style">"Alkalmazásmenü stílusa"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"Hogyan néznek ki az alkalmazások az Alkalmazások oldalon és a fogaskerék panelen."</string>
+    <string name="launcher_settings_menu_tile_style_desc">"Hogyan néznek ki az alkalmazások az Alkalmazások oldalon és a Gyorsbeállításokban."</string>
     <string name="launcher_settings_app_names_desc">"Mikor látszanak a nevek az alkalmazások alatt a Kezdőlapon."</string>
     <string name="launcher_settings_row_size">"Alkalmazássor kártyamérete"</string>
     <string name="launcher_settings_row_orientation">"Alkalmazássor tájolása"</string>
@@ -392,7 +392,7 @@
     <string name="layout_hero_landing">"Teljes képernyős kiemelt körhinta"</string>
     <string name="layout_hero_landing_sub">"A Kezdőlap teljes képernyős kiemelt körhintával nyílik, alatta épp látszanak a soraid. A sorokból a Fel visz vissza hozzá."</string>
     <string name="launcher_settings_section_apps_desc">"A Kezdőlap alkalmazássora és az Alkalmazások oldal: csempestílus, méret, háttér és ikoncsomag."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Az óra, az időjárás és a jelvények a Kezdőlap tetején és Ambient módban."</string>
+    <string name="launcher_settings_section_clock_weather_desc">"Mi látszódjon a Kezdőlap tetején és milyen sorrendben, valamint az óra és az időjárás ott és ambiens módban."</string>
     <string name="launcher_settings_section_now_playing_desc">"Mit mutat a Kezdőlap, amíg valami szól."</string>
     <string name="now_playing_next">"Következő"</string>
     <plurals name="apps_hidden_note">
@@ -433,10 +433,10 @@
     <string name="setup_sync_retry">Újra</string>
     <string name="setup_sync_later">Később</string>
     <string name="preflight_ready_body_paired">A telefonod fejezi be a beállítást.</string>
-    <string name="launcher_settings_top_bar_order">Gombok sorrendje</string>
-    <string name="launcher_settings_top_bar_order_desc">A gombok, az óra és az időjárás sorrendje a kezdőlap jobb felső sarkában.</string>
+    <string name="launcher_settings_top_bar_order">"Sáv elrendezése"</string>
+    <string name="launcher_settings_top_bar_order_desc">"Válaszd ki, mi látszódjon a Kezdőlap jobb felső sarkában, és milyen sorrendben."</string>
     <string name="launcher_settings_hidden_tiles">Rejtett csempék</string>
-    <string name="launcher_settings_hidden_tiles_desc">A fogaskerék menüből elrejtett csempék. Tartsd nyomva az OK-t egy csempén a mozgatáshoz vagy elrejtéshez.</string>
+    <string name="launcher_settings_hidden_tiles_desc">A Gyorsbeállításokból elrejtett csempék. Tartsd nyomva az OK-t egy csempén a mozgatáshoz vagy elrejtéshez.</string>
     <string name="launcher_settings_hidden_tiles_hint">Válassz egyet az újbóli megjelenítéshez</string>
     <string name="home_top_bar_now_playing">Most játszott és eredmények</string>
     <string name="home_top_bar_vpn">VPN-jelvény</string>
@@ -444,8 +444,8 @@
     <string name="home_top_bar_clock">Óra</string>
     <string name="home_top_bar_weather">Időjárás</string>
     <string name="launcher_settings_size_small">Kicsi</string>
-    <string name="layout_hero_landing_centred_row">Rövid első sor középre</string>
-    <string name="layout_hero_landing_centred_row_sub">A fő körhintán a képernyőt ki nem töltő első sor, például az Alkalmazások, középen áll. Amikor lemész rá, balra csúszik.</string>
+    <string name="layout_hero_landing_centred_row">"Az első sor középre a körhinta alatt"</string>
+    <string name="layout_hero_landing_centred_row_sub">"Az első sort a képernyő közepére teszi, amíg a körhinta látszik, de csak ha az egész sor elfér: ha több kártya van benne, mint amennyi elfér, balra marad. Visszacsúszik balra, amikor lelépsz rá."</string>
     <string name="performance_mode">Teljesítmény mód</string>
     <string name="performance_mode_desc">Könnyebbé teszi a Nuviót a lassabb eszközökön: nincs elmosás, táguló plakát, előzetes a kezdőlapon vagy mozgó kép, kisebbek a hátterek, a frissítések pedig megvárják, amíg böngészel. Kikapcsolva visszaállnak a saját beállításaid.</string>
     <string name="performance_mode_automatic">Automatikus</string>
@@ -524,4 +524,13 @@
     <string name="search_still_searching_subtitle">A találatok érkezés szerint jelennek meg</string>
     <string name="link_music_not_found">„%1$s” nem található a Zenében</string>
     <string name="link_music_nothing">Még nincs lejátszható zene</string>
+    <string name="top_bar_editor_hint">"A Bal és a Jobb gomb választ elemet. Az OK felemeli az áthelyezéshez, újabb OK leteszi. A Le gombbal elrejtheted vagy megjelenítheted."</string>
+    <string name="top_bar_editor_hint_touch">"Koppints egy elemre a kiválasztásához, majd oda, ahová kerüljön."</string>
+    <string name="top_bar_editor_hide">"Elrejtés"</string>
+    <string name="top_bar_editor_show">"Megjelenítés"</string>
+    <string name="top_bar_editor_always">"Mindig látható"</string>
+    <string name="top_bar_editor_hidden">"%1$s (rejtett)"</string>
+    <string name="top_bar_editor_notifications_note">"Ha rejtett, az értesítéseid a Gyorsbeállításokban jelennek meg."</string>
+    <string name="top_bar_editor_weather_note">"Elrejtéskor a Gyorsbeállításokból is kikerül."</string>
+    <string name="top_bar_editor_vpn_note">"A VPN akkor is működik, ha a jelvénye rejtett."</string>
 </resources>

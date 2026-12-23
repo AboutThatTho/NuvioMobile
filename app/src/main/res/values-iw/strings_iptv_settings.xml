@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"עוד לא הורד"</string>
     <string name="iptv_settings_updating">"מעדכן…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV כבוי"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"המדריך, השורה שלו בבית וכל שאר חלקי Live TV כבויים. מפעילים ומכבים אותו בהגדרות ← תפריט ותכונות."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"המדריך, השורה שלו בבית וכל שאר חלקי Live TV כבויים. מפעילים ומכבים אותו בהגדרות ← סרגל צד."</string>
     <string name="iptv_settings_turn_on">"הפעלה"</string>
     <string name="iptv_settings_import_from_google_drive">"לייבא מ-Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"הגיבוי שלך ב-Google Drive ישולב עם ההגדרה של הטלוויזיה הזו וישמר. שום דבר לא יימחק מ-Google Drive."</string>
@@ -782,7 +782,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">כל קבוצה מכל רשימת השמעה, גם משלכם</string>
     <string name="iptv_gear_info_bar_stays_for">סרגל המידע נשאר למשך</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">לאחר החלפת ערוץ או לחיצה על OK</string>
-    <string name="iptv_side_menu_menu_features">"תפריט ותכונות"</string>
+    <string name="iptv_side_menu_menu_features">"סרגל צד"</string>
     <string name="phone_same_menu">"אותו תפריט כמו בלאנצ'ר"</string>
     <string name="phone_same_menu_on">"שינוי התפריט או דף הפתיחה כאן או בטלוויזיה משנה את שניהם. כבו כדי שלטלפון הזה יהיו משלו."</string>
     <string name="phone_same_menu_off">"לטלפון הזה יש תפריט ודף פתיחה משלו. הפעילו כדי לחזור לאלה של הלאנצ'ר."</string>

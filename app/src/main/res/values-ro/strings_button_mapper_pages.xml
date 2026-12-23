@@ -13,10 +13,10 @@
     <string name="button_mapper_page_onetube">"OneTube"</string>
     <string name="button_mapper_page_apps">"Pagina Aplicații"</string>
     <string name="button_mapper_open_page_subtitle">"Deschide pagina %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Deschide meniul rotiță"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Deschide meniul rotiță din partea de sus a paginii Acasă"</string>
+    <string name="button_mapper_open_quick_settings">"Deschide setările rapide"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"Deschide setările rapide din partea de sus a paginii Acasă"</string>
     <string name="button_mapper_open_google_home">"Deschide Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Deschide panoul Google Home din meniul rotiță (doar Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Deschide panoul Google Home din setările rapide (doar Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Mergi la ce se redă"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Deschide ce se redă: Muzică, un videoclip OneTube sau aplicația care redă"</string>
     <string name="button_mapper_background_audio_play_pause">"Redă/oprește sunetul din fundal"</string>

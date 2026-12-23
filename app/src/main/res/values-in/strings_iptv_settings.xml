@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Belum diunduh"</string>
     <string name="iptv_settings_updating">"Memperbarui…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV Dinonaktifkan"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Panduan, barisnya di Beranda, dan semua fitur Live TV lainnya mati. Diaktifkan dan dinonaktifkan di Pengaturan → Menu &amp; Fitur."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Panduan, barisnya di Beranda, dan semua fitur Live TV lainnya mati. Diaktifkan dan dinonaktifkan di Pengaturan → Bilah Samping."</string>
     <string name="iptv_settings_turn_on">"Aktifkan"</string>
     <string name="iptv_settings_import_from_google_drive">"Impor dari Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Cadangan Google Drive Anda digabungkan dengan penyiapan TV ini lalu disimpan. Tidak ada yang dihapus dari Google Drive Anda."</string>
@@ -780,7 +780,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Grup apa pun dari playlist mana pun, termasuk buatanmu</string>
     <string name="iptv_gear_info_bar_stays_for">Bar info tampil selama</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Setelah ganti channel atau menekan OK</string>
-    <string name="iptv_side_menu_menu_features">"Menu &amp; Fitur"</string>
+    <string name="iptv_side_menu_menu_features">"Bilah Samping"</string>
     <string name="phone_same_menu">"Menu Sama dengan Launcher"</string>
     <string name="phone_same_menu_on">"Mengubah menu atau halaman pembuka di sini atau di TV akan mengubah keduanya. Matikan agar ponsel ini punya sendiri."</string>
     <string name="phone_same_menu_off">"Ponsel ini punya menu dan halaman pembuka sendiri. Nyalakan untuk kembali memakai milik launcher."</string>

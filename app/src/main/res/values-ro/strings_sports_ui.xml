@@ -550,7 +550,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Nicio legătură încă. Pe un meci, ține apăsat OK → Repară canalul, alege canalul potrivit, apoi alege o rețea sau o echipă pentru a-l folosi în continuare.</string>
     <string name="sportsui_settings_notice_updating">Se actualizează Sportul…</string>
     <string name="sportsui_settings_notice_removed">Eliminat: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Pagina Sport, mementourile de meciuri și scorurile din bara de informații sunt oprite. Se pornesc și se opresc din Setări → Meniu și funcții."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Pagina Sport, mementourile de meciuri și scorurile din bara de informații sunt oprite. Se pornesc și se opresc din Setări → Bară laterală."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Ordinea rândurilor cu echipele și ligile tale în Sportul meu"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Toate evenimentele arată ligile din regiunea ta și tot ce urmărești"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV-ul este în urma meciului real. Scorurile, cronometrul și alertele de gol așteaptă atât, ca să nu apară înainte să vezi faza"</string>

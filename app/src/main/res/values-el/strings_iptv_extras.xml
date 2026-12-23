@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Οι έλεγχοι εκτελούνται σε σελίδες αγώνων και σε ομαδοποιημένους σταθμούς στον οδηγό τηλεόρασης.</string>
     <string name="iptv_sports_settings_subtitle">Σκορ και προγράμματα, και ποια από τα κανάλια σας δείχνουν κάθε αγώνα</string>
     <string name="iptv_sports_turned_off">Τα Αθλήματα είναι απενεργοποιημένα</string>
-    <string name="iptv_sports_turned_off_hint">Η σελίδα Αθλημάτων, οι υπενθυμίσεις αγώνων και τα σκορ στη μπάρα πληροφοριών είναι απενεργοποιημένα. Ενεργοποιείται και απενεργοποιείται στις Ρυθμίσεις → Μενού &amp; Λειτουργίες.</string>
+    <string name="iptv_sports_turned_off_hint">Η σελίδα Αθλημάτων, οι υπενθυμίσεις αγώνων και τα σκορ στη μπάρα πληροφοριών είναι απενεργοποιημένα. Ενεργοποιείται και απενεργοποιείται στις Ρυθμίσεις → Πλευρική μπάρα.</string>
     <string name="iptv_sports_your_teams">Οι ομάδες μου</string>
     <string name="iptv_sports_teams_leagues_follow">Ομάδες και λίγκες που ακολουθώ</string>
     <string name="iptv_sports_follow_none">Τίποτα ακόμα. Ακολουθήστε ομάδες και λίγκες για να τις δείτε στα Αθλήματά μου.</string>

@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"尚未下載"</string>
     <string name="iptv_settings_updating">"正在更新…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV 已關閉"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"節目指南、主頁上的行以及 Live TV 的所有功能都已關閉。可在 設定 → 選單和功能 中開啟或關閉。"</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"節目指南、主頁上的行以及 Live TV 的所有功能都已關閉。可在 設定 → 側邊欄 中開啟或關閉。"</string>
     <string name="iptv_settings_turn_on">"開啟"</string>
     <string name="iptv_settings_import_from_google_drive">"從 Google Drive 匯入？"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"你的 Google Drive 備份將與這臺電視的設定合併並儲存。不會從 Google Drive 刪除任何內容。"</string>
@@ -780,7 +780,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">任何播放清單中的分組，也包括你自己的</string>
     <string name="iptv_gear_info_bar_stays_for">資訊條保留</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">切換頻道或按 OK 之後</string>
-    <string name="iptv_side_menu_menu_features">選單與功能</string>
+    <string name="iptv_side_menu_menu_features">"側邊欄"</string>
     <string name="phone_same_menu">"與桌面使用相同選單"</string>
     <string name="phone_same_menu_on">"在這裡或電視上變更選單或啟動頁面，兩邊都會改變。關閉後，這支手機可使用自己的設定。"</string>
     <string name="phone_same_menu_off">"這支手機使用自己的選單和啟動頁面。開啟即可恢復為桌面的設定。"</string>

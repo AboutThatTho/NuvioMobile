@@ -566,7 +566,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">இன்னும் இணைப்புகள் எதுவும் இல்லை. ஒரு விளையாட்டில், OK-ஐ அழுத்திப் பிடித்து → சேனலைச் சரிசெய், சரியான சேனலைத் தேர்ந்தெடுத்து, பிறகு அதைத் தொடர்ந்து பயன்படுத்த நெட்வொர்க் அல்லது அணியைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="sportsui_settings_notice_updating">விளையாட்டைப் புதுப்பிக்கிறது…</string>
     <string name="sportsui_settings_notice_removed">அகற்றப்பட்டது: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"விளையாட்டுப் பக்கம், போட்டி நினைவூட்டல்கள், தகவல் பட்டியின் ஸ்கோர்கள் முடங்கியுள்ளன. இவற்றை அமைப்புகள் → மெனு &amp; அம்சங்கள் பகுதியில் இயக்கலாம் அல்லது முடக்கலாம்."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"விளையாட்டுப் பக்கம், போட்டி நினைவூட்டல்கள், தகவல் பட்டியின் ஸ்கோர்கள் முடங்கியுள்ளன. இவற்றை அமைப்புகள் → பக்கப்பட்டி பகுதியில் இயக்கலாம் அல்லது முடக்கலாம்."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"\"எனது விளையாட்டு\" பகுதியில் உங்கள் அணிகள், லீக்குகளின் வரிசை முறை"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"\"அனைத்து நிகழ்வுகள்\" உங்கள் பகுதியின் லீக்குகளையும் நீங்கள் பின்தொடர்பவற்றையும் காட்டும்"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV நேரலைப் போட்டியைவிடப் பின்தங்கி வரும். நீங்கள் பார்க்கும் முன் தெரியாதபடி ஸ்கோர்கள், போட்டி நேரம், முடிவுகள், ஸ்கோர் அறிவிப்புகள் இவ்வளவு நேரம் காத்திருக்கும்"</string>

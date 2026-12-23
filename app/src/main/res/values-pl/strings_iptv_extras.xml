@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Sprawdzanie działa na stronach meczów i na zgrupowanych stacjach w przewodniku TV.</string>
     <string name="iptv_sports_settings_subtitle">Wyniki i terminarze oraz to, które z Twoich kanałów pokazują każdy mecz</string>
     <string name="iptv_sports_turned_off">Sport wyłączony</string>
-    <string name="iptv_sports_turned_off_hint">Strona Sport, przypomnienia o meczach i wyniki na pasku informacji są wyłączone. Włącza i wyłącza się to w Ustawienia → Menu i funkcje.</string>
+    <string name="iptv_sports_turned_off_hint">Strona Sport, przypomnienia o meczach i wyniki na pasku informacji są wyłączone. Włącza i wyłącza się to w Ustawienia → Pasek boczny.</string>
     <string name="iptv_sports_your_teams">Twoje drużyny</string>
     <string name="iptv_sports_teams_leagues_follow">Drużyny i ligi, które obserwuję</string>
     <string name="iptv_sports_follow_none">Jeszcze nic. Obserwuj drużyny i ligi, aby widzieć je w Mój Sport.</string>

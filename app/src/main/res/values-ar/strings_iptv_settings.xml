@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"لم يُنزَّل بعد"</string>
     <string name="iptv_settings_updating">"جارٍ التحديث…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV متوقف"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"الدليل وصفه في الرئيسية وكل ما يخص Live TV متوقف. يُشغَّل ويُوقف من الإعدادات ← القائمة والميزات."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"الدليل وصفه في الرئيسية وكل ما يخص Live TV متوقف. يُشغَّل ويُوقف من الإعدادات ← الشريط الجانبي."</string>
     <string name="iptv_settings_turn_on">"تشغيل"</string>
     <string name="iptv_settings_import_from_google_drive">"استيراد من Google Drive؟"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"تُدمج نسختك الاحتياطية في Google Drive مع إعداد هذا التلفاز وتُحفظ. لا يُحذف شيء من Google Drive."</string>
@@ -785,7 +785,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">أي مجموعة من أي قائمة تشغيل، بما فيها مجموعاتك</string>
     <string name="iptv_gear_info_bar_stays_for">يبقى شريط المعلومات لمدة</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">بعد تغيير القناة أو الضغط على OK</string>
-    <string name="iptv_side_menu_menu_features">"القائمة والميزات"</string>
+    <string name="iptv_side_menu_menu_features">"الشريط الجانبي"</string>
     <string name="phone_same_menu">"نفس قائمة المشغّل"</string>
     <string name="phone_same_menu_on">"تغيير القائمة أو صفحة البدء هنا أو على التلفاز يغيّرهما معًا. أوقفه ليكون لهذا الهاتف إعداده الخاص."</string>
     <string name="phone_same_menu_off">"لهذا الهاتف قائمته وصفحة بدء خاصة به. شغّله للعودة إلى إعداد المشغّل."</string>

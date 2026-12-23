@@ -73,7 +73,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Još nije preuzeto"</string>
     <string name="iptv_settings_updating">"Ažuriranje…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV je isključen"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Vodič, njegov red na početnoj i sve ostalo od Live TV-a je isključeno. Uključuje se i isključuje u Postavke → Meni i funkcije."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Vodič, njegov red na početnoj i sve ostalo od Live TV-a je isključeno. Uključuje se i isključuje u Postavke → Bočna traka."</string>
     <string name="iptv_settings_turn_on">"Uključi"</string>
     <string name="iptv_settings_import_from_google_drive">"Uvesti iz Google Drivea?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Vaša rezerva na Google Driveu spaja se s postavkama ovog TV-a i sprema. Ništa se ne briše s Vašeg Google Drivea."</string>
@@ -779,7 +779,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Bilo koja grupa iz bilo koje liste, i vaša</string>
     <string name="iptv_gear_info_bar_stays_for">Info traka ostaje</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Nakon promjene kanala ili pritiska na OK</string>
-    <string name="iptv_side_menu_menu_features">Meni i funkcije</string>
+    <string name="iptv_side_menu_menu_features">"Bočna traka"</string>
     <string name="phone_same_menu">"Isti meni kao na launcheru"</string>
     <string name="phone_same_menu_on">"Promjena menija ili početne stranice ovdje ili na TV-u mijenja oba. Isključite da ovaj telefon ima svoje."</string>
     <string name="phone_same_menu_off">"Ovaj telefon ima svoj meni i početnu stranicu. Uključite za povratak na one s launchera."</string>

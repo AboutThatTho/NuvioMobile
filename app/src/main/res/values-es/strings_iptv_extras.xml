@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Las comprobaciones se hacen en las páginas de partidos y en las emisoras agrupadas de la guía de TV.</string>
     <string name="iptv_sports_settings_subtitle">Marcadores y horarios, y qué canales tuyos muestran cada partido</string>
     <string name="iptv_sports_turned_off">Deportes está desactivado</string>
-    <string name="iptv_sports_turned_off_hint">La página de Deportes, los recordatorios de partidos y los marcadores en la barra de info están desactivados. Se activa y desactiva en Ajustes → Menú y funciones.</string>
+    <string name="iptv_sports_turned_off_hint">La página de Deportes, los recordatorios de partidos y los marcadores en la barra de info están desactivados. Se activa y desactiva en Ajustes → Barra lateral.</string>
     <string name="iptv_sports_your_teams">Tus equipos</string>
     <string name="iptv_sports_teams_leagues_follow">Equipos y ligas que sigo</string>
     <string name="iptv_sports_follow_none">Nada todavía. Sigue equipos y ligas para verlos en Mis Deportes.</string>

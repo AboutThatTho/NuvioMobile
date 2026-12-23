@@ -213,8 +213,8 @@
     <string name="quick_settings_audio_output">"অডিও আউটপুট"</string>
     <string name="quick_settings_accessibility">"অ্যাক্সেসিবিলিটি"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"ঘড়ি ও আবহাওয়া"</string>
-    <string name="launcher_settings_clock_format_desc">"হোমে, গিয়ার প্যানেলে ও স্ক্রিনসেভারে। স্বয়ংক্রিয় টিভির তারিখ ও সময়ের সেটিং অনুসরণ করে।"</string>
+    <string name="launcher_settings_section_clock_weather">"কুইক সেটিংস"</string>
+    <string name="launcher_settings_clock_format_desc">"হোমে, কুইক সেটিংসে ও স্ক্রিনসেভারে। স্বয়ংক্রিয় টিভির তারিখ ও সময়ের সেটিং অনুসরণ করে।"</string>
     <string name="launcher_settings_clock_12">"12 ঘণ্টা"</string>
     <string name="launcher_settings_clock_24">"24 ঘণ্টা"</string>
     <string name="launcher_settings_show_ambient_clock">"অ্যাম্বিয়েন্ট মোডে ঘড়ি দেখান"</string>
@@ -263,7 +263,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"এই প্রোফাইলের জন্য হোমে আপনার অ্যাপের সারি।"</string>
     <string name="launcher_settings_tile_style_desc">"হোমের অ্যাপ সারিতে অ্যাপ কেমন দেখায়।"</string>
     <string name="launcher_settings_menu_tile_style">"অ্যাপ মেনুর স্টাইল"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"অ্যাপ পেজে ও গিয়ার প্যানেলে অ্যাপ কেমন দেখায়।"</string>
+    <string name="launcher_settings_menu_tile_style_desc">"অ্যাপ পেজে ও কুইক সেটিংসে অ্যাপ কেমন দেখায়।"</string>
     <string name="launcher_settings_app_names_desc">"হোমে অ্যাপের নিচে কখন নাম দেখায়।"</string>
     <string name="launcher_settings_row_size">"অ্যাপ সারির কার্ডের আকার"</string>
     <string name="launcher_settings_row_orientation">"অ্যাপ সারির দিক"</string>
@@ -391,7 +391,7 @@
     <string name="layout_hero_landing">"পূর্ণ হিরো ক্যারোসেল"</string>
     <string name="layout_hero_landing_sub">"হোম পূর্ণ স্ক্রিনের হিরো ক্যারোসেল দিয়ে খোলে, নিচে আপনার সারিগুলো একটু দেখা যায়। সারি থেকে উপরে গেলে এতে ফেরে।"</string>
     <string name="launcher_settings_section_apps_desc">"হোমের অ্যাপ সারি ও অ্যাপ পেজ: টাইলের স্টাইল, আকার, ব্যাকগ্রাউন্ড ও আইকন প্যাক।"</string>
-    <string name="launcher_settings_section_clock_weather_desc">"হোমের উপরে ও অ্যাম্বিয়েন্ট মোডে ঘড়ি, আবহাওয়া ও ব্যাজ।"</string>
+    <string name="launcher_settings_section_clock_weather_desc">"হোমের উপরে কী দেখাবে ও কোন ক্রমে, আর সেখানে ও অ্যাম্বিয়েন্ট মোডে ঘড়ি ও আবহাওয়া।"</string>
     <string name="launcher_settings_section_now_playing_desc">"কিছু চলার সময় হোম কী দেখায়।"</string>
     <string name="now_playing_next">"পরবর্তী"</string>
     <plurals name="apps_hidden_note">
@@ -433,10 +433,10 @@
     <string name="setup_sync_retry">আবার চেষ্টা করুন</string>
     <string name="setup_sync_later">পরে করুন</string>
     <string name="preflight_ready_body_paired">আপনার ফোন সেটআপ শেষ করছে।</string>
-    <string name="launcher_settings_top_bar_order">বোতামের ক্রম</string>
-    <string name="launcher_settings_top_bar_order_desc">হোমের উপরের ডানদিকে বোতাম, ঘড়ি ও আবহাওয়ার ক্রম।</string>
+    <string name="launcher_settings_top_bar_order">"বার সাজান"</string>
+    <string name="launcher_settings_top_bar_order_desc">"হোমের উপরের ডানদিকে কী দেখাবে এবং কোন ক্রমে, তা বেছে নিন।"</string>
     <string name="launcher_settings_hidden_tiles">লুকানো টাইল</string>
-    <string name="launcher_settings_hidden_tiles_desc">গিয়ার মেনু থেকে লুকানো টাইল। সেখানে টাইলে OK ধরে রেখে সরান বা লুকান।</string>
+    <string name="launcher_settings_hidden_tiles_desc">কুইক সেটিংস থেকে লুকানো টাইল। সেখানে টাইলে OK ধরে রেখে সরান বা লুকান।</string>
     <string name="launcher_settings_hidden_tiles_hint">আবার দেখাতে একটি বেছে নিন</string>
     <string name="home_top_bar_now_playing">এখন চলছে ও স্কোর</string>
     <string name="home_top_bar_vpn">VPN ব্যাজ</string>
@@ -444,8 +444,8 @@
     <string name="home_top_bar_clock">ঘড়ি</string>
     <string name="home_top_bar_weather">আবহাওয়া</string>
     <string name="launcher_settings_size_small">ছোট</string>
-    <string name="layout_hero_landing_centred_row">ছোট প্রথম সারি মাঝখানে রাখুন</string>
-    <string name="layout_hero_landing_centred_row_sub">প্রধান ক্যারোসেলে স্ক্রিন না ভরা প্রথম সারি, যেমন অ্যাপ, মাঝখানে থাকে। সেখানে নামলে তা বাঁ দিকে সরে যায়।</string>
+    <string name="layout_hero_landing_centred_row">"ক্যারোসেলের নিচে প্রথম সারি মাঝখানে রাখুন"</string>
+    <string name="layout_hero_landing_centred_row_sub">"ক্যারোসেল দেখানোর সময় প্রথম সারিটি পর্দার মাঝখানে রাখে, শুধু পুরো সারি আঁটলে: জায়গার চেয়ে বেশি কার্ডের সারি বাঁ দিকেই থাকে। নিচে নামলে এটি আবার বাঁ দিকে সরে যায়।"</string>
     <string name="performance_mode">পারফরম্যান্স মোড</string>
     <string name="performance_mode_desc">ধীর ডিভাইসে Nuvio হালকা করে: ঝাপসা ভাব, বড় হওয়া পোস্টার, হোমে ট্রেলার বা চলমান শিল্পকর্ম বন্ধ, ছোট ব্যাকড্রপ, আর ব্রাউজ করার সময় আপডেট অপেক্ষা করে। বন্ধ করলে আপনার সেটিংস ফিরে আসে।</string>
     <string name="performance_mode_automatic">অটো</string>
@@ -524,4 +524,13 @@
     <string name="search_still_searching_subtitle">ফলাফল আসার সাথে সাথে দেখা যায়</string>
     <string name="link_music_not_found">মিউজিকে \'%1$s\' পাওয়া যায়নি</string>
     <string name="link_music_nothing">চালানোর মতো কোনো মিউজিক এখনো নেই</string>
+    <string name="top_bar_editor_hint">"বাঁ ও ডান দিয়ে একটি অংশ বাছুন। OK চাপলে সরানোর জন্য ওঠে, আবার OK চাপলে বসে। লুকাতে বা দেখাতে নিচে চাপুন।"</string>
+    <string name="top_bar_editor_hint_touch">"একটি অংশ বেছে নিতে ট্যাপ করুন, তারপর যেখানে যাবে সেখানে ট্যাপ করুন।"</string>
+    <string name="top_bar_editor_hide">"লুকান"</string>
+    <string name="top_bar_editor_show">"দেখান"</string>
+    <string name="top_bar_editor_always">"সবসময় দেখায়"</string>
+    <string name="top_bar_editor_hidden">"%1$s (লুকানো)"</string>
+    <string name="top_bar_editor_notifications_note">"লুকানো থাকলে আপনার বিজ্ঞপ্তিগুলো কুইক সেটিংসে দেখানো হয়।"</string>
+    <string name="top_bar_editor_weather_note">"এটি লুকালে কুইক সেটিংস থেকেও সরে যায়।"</string>
+    <string name="top_bar_editor_vpn_note">"ব্যাজ লুকানো থাকলেও VPN চলতে থাকে।"</string>
 </resources>

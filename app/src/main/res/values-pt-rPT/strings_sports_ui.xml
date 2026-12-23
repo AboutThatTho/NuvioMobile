@@ -557,7 +557,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Ainda não há ligações. Num jogo, mantenha OK premido → Corrigir canal, escolha o canal certo e depois escolha uma rede ou uma equipa para continuar a usá-lo.</string>
     <string name="sportsui_settings_notice_updating">A atualizar Desporto…</string>
     <string name="sportsui_settings_notice_removed">Removido: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A página Desporto, os lembretes de jogos e os resultados na barra de informações estão desligados. Liga-se e desliga-se em Definições → Menu e funcionalidades."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A página Desporto, os lembretes de jogos e os resultados na barra de informações estão desligados. Liga-se e desliga-se em Definições → Barra lateral."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"A ordem das filas das suas equipas e ligas em O meu desporto"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Todos os eventos mostra as ligas da sua região e tudo o que segue"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"A IPTV vai atrasada em relação ao jogo. Os resultados, tempos de jogo e avisos de golos esperam este tempo para não aparecerem antes de os ver"</string>

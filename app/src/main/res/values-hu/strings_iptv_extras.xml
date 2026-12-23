@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Az ellenőrzések a meccsoldalakon és a tévéműsorújság csoportosított állomásain futnak.</string>
     <string name="iptv_sports_settings_subtitle">Eredmények és menetrendek, és hogy melyik csatornád mutatja az egyes meccseket</string>
     <string name="iptv_sports_turned_off">A Sport ki van kapcsolva</string>
-    <string name="iptv_sports_turned_off_hint">A Sport oldal, a meccsemlékeztetők és az eredmények az infósávon ki vannak kapcsolva. A Beállítások → Menü és funkciók menüpontban kapcsolható be és ki.</string>
+    <string name="iptv_sports_turned_off_hint">A Sport oldal, a meccsemlékeztetők és az eredmények az infósávon ki vannak kapcsolva. A Beállítások → Oldalsáv menüpontban kapcsolható be és ki.</string>
     <string name="iptv_sports_your_teams">A csapataid</string>
     <string name="iptv_sports_teams_leagues_follow">Követett csapatok és ligák</string>
     <string name="iptv_sports_follow_none">Még semmi. Követhetsz csapatokat és ligákat, hogy lásd őket a Saját Sportom oldalon.</string>

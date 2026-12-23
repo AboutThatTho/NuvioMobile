@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">チェックは試合ページとテレビ番組表のグループ化された放送局で実行されます。</string>
     <string name="iptv_sports_settings_subtitle">スコアと日程、および各試合を放送するチャンネル</string>
     <string name="iptv_sports_turned_off">スポーツはオフです</string>
-    <string name="iptv_sports_turned_off_hint">スポーツページ、試合のリマインダー、情報バーのスコアはオフです。「設定 → メニューと機能」でオン／オフを切り替えます。</string>
+    <string name="iptv_sports_turned_off_hint">スポーツページ、試合のリマインダー、情報バーのスコアはオフです。「設定 → サイドバー」でオン／オフを切り替えます。</string>
     <string name="iptv_sports_your_teams">あなたのチーム</string>
     <string name="iptv_sports_teams_leagues_follow">フォロー中のチームとリーグ</string>
     <string name="iptv_sports_follow_none">まだ何もありません。チームとリーグをフォローするとマイ・スポーツに表示されます。</string>

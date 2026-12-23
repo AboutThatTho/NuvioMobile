@@ -212,8 +212,8 @@
     <string name="quick_settings_audio_output">"Аудио изход"</string>
     <string name="quick_settings_accessibility">"Достъпност"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Часовник и време"</string>
-    <string name="launcher_settings_clock_format_desc">"В Начало, в панела със зъбното колело и на скрийнсейвъра. „Автоматично“ следва настройката за дата и час на телевизора."</string>
+    <string name="launcher_settings_section_clock_weather">"Бързи настройки"</string>
+    <string name="launcher_settings_clock_format_desc">"В Начало, в бързите настройки и на скрийнсейвъра. „Автоматично“ следва настройката за дата и час на телевизора."</string>
     <string name="launcher_settings_clock_12">"12-часов"</string>
     <string name="launcher_settings_clock_24">"24-часов"</string>
     <string name="launcher_settings_show_ambient_clock">"Часовник в атмосферен режим"</string>
@@ -262,7 +262,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"Редът с приложенията ви в Начало, за този профил."</string>
     <string name="launcher_settings_tile_style_desc">"Как изглеждат приложенията в реда в Начало."</string>
     <string name="launcher_settings_menu_tile_style">"Стил на менюто с приложения"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"Как изглеждат приложенията на страницата с приложения и в панела със зъбното колело."</string>
+    <string name="launcher_settings_menu_tile_style_desc">"Как изглеждат приложенията на страницата с приложения и в бързите настройки."</string>
     <string name="launcher_settings_app_names_desc">"Кога се показват имената под приложенията в Начало."</string>
     <string name="launcher_settings_row_size">"Размер на картите с приложения"</string>
     <string name="launcher_settings_row_orientation">"Ориентация на реда с приложения"</string>
@@ -390,7 +390,7 @@
     <string name="layout_hero_landing">"Голяма въртележка на цял екран"</string>
     <string name="layout_hero_landing_sub">"Начало се отваря с въртележка на цял екран, а редовете ви надничат отдолу. Нагоре от редовете връща към нея."</string>
     <string name="launcher_settings_section_apps_desc">"Редът с приложения в Начало и страницата с приложения: стил, размер, фон и пакет с икони."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Часовникът, времето и значките горе в Начало и в атмосферен режим."</string>
+    <string name="launcher_settings_section_clock_weather_desc">"Какво се показва най-горе в Начало и в какъв ред, както и часовникът и времето там и в режим на околна среда."</string>
     <string name="launcher_settings_section_now_playing_desc">"Какво показва Начало, докато нещо се възпроизвежда."</string>
     <string name="now_playing_play">"Пускане"</string>
     <string name="now_playing_next">"Следващо"</string>
@@ -433,10 +433,10 @@
     <string name="setup_sync_retry">Опитайте отново</string>
     <string name="setup_sync_later">По-късно</string>
     <string name="preflight_ready_body_paired">Телефонът ви довършва настройката.</string>
-    <string name="launcher_settings_top_bar_order">Ред на бутоните</string>
-    <string name="launcher_settings_top_bar_order_desc">Редът на бутоните, часовника и времето горе вдясно на началния екран.</string>
+    <string name="launcher_settings_top_bar_order">"Подреждане на лентата"</string>
+    <string name="launcher_settings_top_bar_order_desc">"Изберете какво се показва горе вдясно на Начало и в какъв ред."</string>
     <string name="launcher_settings_hidden_tiles">Скрити плочки</string>
-    <string name="launcher_settings_hidden_tiles_desc">Плочки, скрити от менюто със зъбно колело. Задръжте OK върху плочка там, за да я преместите или скриете.</string>
+    <string name="launcher_settings_hidden_tiles_desc">Плочки, скрити от бързите настройки. Задръжте OK върху плочка там, за да я преместите или скриете.</string>
     <string name="launcher_settings_hidden_tiles_hint">Изберете, за да се покаже отново</string>
     <string name="home_top_bar_now_playing">Сега се пуска и резултати</string>
     <string name="home_top_bar_vpn">Значка VPN</string>
@@ -444,8 +444,8 @@
     <string name="home_top_bar_clock">Часовник</string>
     <string name="home_top_bar_weather">Времето</string>
     <string name="launcher_settings_size_small">Малък</string>
-    <string name="layout_hero_landing_centred_row">Центриране на кратък първи ред</string>
-    <string name="layout_hero_landing_centred_row_sub">В главната въртележка първи ред, който не запълва екрана, напр. „Приложения“, стои в средата. Връща се вляво, когато слезете на него.</string>
+    <string name="layout_hero_landing_centred_row">"Центриране на първия ред под въртележката"</string>
+    <string name="layout_hero_landing_centred_row_sub">"Поставя първия ред в средата на екрана, докато се вижда въртележката, само когато се побира целият: ред с повече карти, отколкото се побират, остава вляво. Връща се вляво, когато слезете до него."</string>
     <string name="performance_mode">Режим на производителност</string>
     <string name="performance_mode_desc">Олекотява Nuvio на по-бавни устройства: без замъгляване, разширяващи се плакати, трейлъри на началния екран и движещи се изображения, по-малки фонове, а актуализациите изчакват, докато разглеждате. Настройките ви се връщат при изключване.</string>
     <string name="performance_mode_automatic">Автоматично</string>
@@ -524,4 +524,13 @@
     <string name="search_still_searching_subtitle">Резултатите се показват, щом пристигнат</string>
     <string name="link_music_not_found">„%1$s“ не е намерено в Музика</string>
     <string name="link_music_nothing">Още няма музика за пускане</string>
+    <string name="top_bar_editor_hint">"Наляво и Надясно избират елемент. OK го вдига за преместване, а OK отново го оставя. Натиснете Надолу, за да го скриете или покажете."</string>
+    <string name="top_bar_editor_hint_touch">"Докоснете елемент, за да го изберете, после докоснете мястото, където да отиде."</string>
+    <string name="top_bar_editor_hide">"Скриване"</string>
+    <string name="top_bar_editor_show">"Показване"</string>
+    <string name="top_bar_editor_always">"Винаги се показва"</string>
+    <string name="top_bar_editor_hidden">"%1$s (скрито)"</string>
+    <string name="top_bar_editor_notifications_note">"Когато е скрито, известията ви се показват в бързите настройки."</string>
+    <string name="top_bar_editor_weather_note">"Скриването го маха и от бързите настройки."</string>
+    <string name="top_bar_editor_vpn_note">"VPN продължава да работи, когато значката му е скрита."</string>
 </resources>

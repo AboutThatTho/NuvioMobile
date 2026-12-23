@@ -12,10 +12,10 @@
     <string name="button_mapper_page_onetube">"OneTube"</string>
     <string name="button_mapper_page_apps">"Apps-Seite"</string>
     <string name="button_mapper_open_page_subtitle">"Die Seite %1$s öffnen"</string>
-    <string name="button_mapper_open_quick_settings">"Zahnradmenü öffnen"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Das Zahnradmenü oben auf der Startseite öffnen"</string>
+    <string name="button_mapper_open_quick_settings">"Schnelleinstellungen öffnen"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"Die Schnelleinstellungen oben auf der Startseite öffnen"</string>
     <string name="button_mapper_open_google_home">"Google Home öffnen"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Das Google-Home-Feld im Zahnradmenü öffnen (nur Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Das Google-Home-Feld in den Schnelleinstellungen öffnen (nur Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Zur laufenden Wiedergabe"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Öffnen, was gerade läuft: Musik, ein OneTube-Video oder die spielende App"</string>
     <string name="button_mapper_background_audio_play_pause">"Hintergrund-Audio abspielen/pausieren"</string>

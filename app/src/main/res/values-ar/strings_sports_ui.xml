@@ -568,7 +568,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">لا توجد روابط بعد. في مباراة، اضغط مطولًا على OK ← إصلاح القناة، واختر القناة الصحيحة، ثم اختر شبكة أو فريقًا لمواصلة استخدامها.</string>
     <string name="sportsui_settings_notice_updating">جارٍ تحديث الرياضة…</string>
     <string name="sportsui_settings_notice_removed">تمت الإزالة: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"صفحة الرياضة وتذكيرات المباريات والنتائج على شريط المعلومات متوقفة. يمكنك تشغيلها وإيقافها من الإعدادات ← القائمة والميزات."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"صفحة الرياضة وتذكيرات المباريات والنتائج على شريط المعلومات متوقفة. يمكنك تشغيلها وإيقافها من الإعدادات ← الشريط الجانبي."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"ترتيب صفوف فرقك ودورياتك في رياضاتي"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"يعرض كل الأحداث دوريات منطقتك وكل ما تتابعه"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"يتأخر IPTV عن المباراة الفعلية. تنتظر النتائج وتوقيت المباراة وتنبيهات التسجيل هذه المدة كي لا تظهر قبل أن تشاهدها"</string>

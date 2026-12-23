@@ -73,7 +73,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Ikke downloadet endnu"</string>
     <string name="iptv_settings_updating">"Opdaterer…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV er slået fra"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Guiden, dens række på Hjem og alt andet fra Live TV er slået fra. Det slås til og fra i Indstillinger → Menu og funktioner."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Guiden, dens række på Hjem og alt andet fra Live TV er slået fra. Det slås til og fra i Indstillinger → Sidebjælke."</string>
     <string name="iptv_settings_turn_on">"Slå til"</string>
     <string name="iptv_settings_import_from_google_drive">"Importer fra Google Drev?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Din sikkerhedskopi fra Google Drev kombineres med opsætningen på dette TV og gemmes. Intet slettes fra dit Google Drev."</string>
@@ -778,7 +778,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Enhver gruppe fra enhver playlist, også dine egne</string>
     <string name="iptv_gear_info_bar_stays_for">Infobjælken bliver i</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Efter kanalskift eller tryk på OK</string>
-    <string name="iptv_side_menu_menu_features">"Menu og funktioner"</string>
+    <string name="iptv_side_menu_menu_features">"Sidebjælke"</string>
     <string name="phone_same_menu">"Samme menu som launcheren"</string>
     <string name="phone_same_menu_on">"Ændrer du menuen eller startsiden her eller på dit tv, ændres begge. Slå fra for at give denne telefon sin egen."</string>
     <string name="phone_same_menu_off">"Denne telefon har sin egen menu og startside. Slå til for at gå tilbage til launcherens."</string>

@@ -211,8 +211,8 @@
     <string name="quick_settings_audio_output">"Lydudgang"</string>
     <string name="quick_settings_accessibility">"Tilgængelighed"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Ur og vejr"</string>
-    <string name="launcher_settings_clock_format_desc">"På Hjem, i tandhjulspanelet og på pauseskærmen. Automatisk følger tv\'ets indstilling for dato og tid."</string>
+    <string name="launcher_settings_section_clock_weather">"Hurtige indstillinger"</string>
+    <string name="launcher_settings_clock_format_desc">"På Hjem, i Hurtige indstillinger og på pauseskærmen. Automatisk følger tv\'ets indstilling for dato og tid."</string>
     <string name="launcher_settings_clock_12">"12 timer"</string>
     <string name="launcher_settings_clock_24">"24 timer"</string>
     <string name="launcher_settings_show_ambient_clock">"Vis ur i ambienttilstand"</string>
@@ -261,7 +261,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"Rækken med dine apps på Hjem for denne profil."</string>
     <string name="launcher_settings_tile_style_desc">"Hvordan apps ser ud i apprækken på Hjem."</string>
     <string name="launcher_settings_menu_tile_style">"Appmenuens stil"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"Hvordan apps ser ud på Apps-siden og i tandhjulspanelet."</string>
+    <string name="launcher_settings_menu_tile_style_desc">"Hvordan apps ser ud på Apps-siden og i Hurtige indstillinger."</string>
     <string name="launcher_settings_app_names_desc">"Hvornår navne vises under apps på Hjem."</string>
     <string name="launcher_settings_row_size">"Kortstørrelse i apprækken"</string>
     <string name="launcher_settings_row_orientation">"Apprækkens retning"</string>
@@ -389,7 +389,7 @@
     <string name="layout_hero_landing">"Stor karrusel i fuld skærm"</string>
     <string name="layout_hero_landing_sub">"Hjem åbner med en karrusel i fuld skærm, hvor dine rækker titter frem nedenunder. Op fra rækkerne fører tilbage til den."</string>
     <string name="launcher_settings_section_apps_desc">"Apprækken på Hjem og Apps-siden: feltstil, størrelse, baggrund og ikonpakke."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Uret, vejret og badges øverst på Hjem og i ambienttilstand."</string>
+    <string name="launcher_settings_section_clock_weather_desc">"Hvad der vises øverst på Hjem og i hvilken rækkefølge, samt ur og vejr dér og i Ambient-tilstand."</string>
     <string name="launcher_settings_section_now_playing_desc">"Hvad Hjem viser, mens noget afspilles."</string>
     <plurals name="profile_idle_minutes">
         <item quantity="one">"%1$d minut"</item>
@@ -433,10 +433,10 @@
     <string name="setup_sync_retry">Prøv igen</string>
     <string name="setup_sync_later">Gør det senere</string>
     <string name="preflight_ready_body_paired">Din telefon gør opsætningen færdig.</string>
-    <string name="launcher_settings_top_bar_order">Rækkefølge af knapper</string>
-    <string name="launcher_settings_top_bar_order_desc">Rækkefølgen af knapper, ur og vejr øverst til højre på startskærmen.</string>
+    <string name="launcher_settings_top_bar_order">"Arranger bjælken"</string>
+    <string name="launcher_settings_top_bar_order_desc">"Vælg, hvad der vises øverst til højre på Hjem, og i hvilken rækkefølge."</string>
     <string name="launcher_settings_hidden_tiles">Skjulte felter</string>
-    <string name="launcher_settings_hidden_tiles_desc">Felter, du har skjult fra tandhjulsmenuen. Hold OK på et felt der for at flytte eller skjule det.</string>
+    <string name="launcher_settings_hidden_tiles_desc">Felter, du har skjult fra Hurtige indstillinger. Hold OK på et felt der for at flytte eller skjule det.</string>
     <string name="launcher_settings_hidden_tiles_hint">Vælg et for at vise det igen</string>
     <string name="home_top_bar_now_playing">Afspiller nu og resultater</string>
     <string name="home_top_bar_vpn">VPN-mærke</string>
@@ -444,8 +444,8 @@
     <string name="home_top_bar_clock">Ur</string>
     <string name="home_top_bar_weather">Vejr</string>
     <string name="launcher_settings_size_small">Lille</string>
-    <string name="layout_hero_landing_centred_row">Centrer en kort første række</string>
-    <string name="layout_hero_landing_centred_row_sub">På hovedkarrusellen står en første række, der ikke fylder skærmen, f.eks. Apps, i midten. Den glider til venstre, når du går ned til den.</string>
+    <string name="layout_hero_landing_centred_row">"Centrer første række under karrusellen"</string>
+    <string name="layout_hero_landing_centred_row_sub">"Placerer første række midt på skærmen, mens karrusellen vises, men kun når hele rækken kan være der: En række med flere kort, end der er plads til, bliver til venstre. Den glider tilbage til venstre, når du går ned til den."</string>
     <string name="performance_mode">Ydelsestilstand</string>
     <string name="performance_mode_desc">Gør Nuvio lettere på langsomme bokse: ingen sløring, udvidende plakater, trailere på startskærmen eller bevægelige billeder, mindre baggrunde, og opdateringer venter, mens du browser. Dine egne indstillinger kommer tilbage, når den er slået fra.</string>
     <string name="performance_mode_automatic">Automatisk</string>
@@ -524,4 +524,13 @@
     <string name="search_still_searching_subtitle">Resultaterne vises her, efterhånden som de kommer</string>
     <string name="link_music_not_found">“%1$s” blev ikke fundet i Musik</string>
     <string name="link_music_nothing">Der er ingen musik at afspille endnu</string>
+    <string name="top_bar_editor_hint">"Venstre og Højre vælger et element. OK løfter det, så du kan flytte det, og OK igen sætter det ned. Tryk Ned for at skjule eller vise det."</string>
+    <string name="top_bar_editor_hint_touch">"Tryk på et element for at vælge det, og tryk derefter på stedet, det skal hen."</string>
+    <string name="top_bar_editor_hide">"Skjul"</string>
+    <string name="top_bar_editor_show">"Vis"</string>
+    <string name="top_bar_editor_always">"Vises altid"</string>
+    <string name="top_bar_editor_hidden">"%1$s (skjult)"</string>
+    <string name="top_bar_editor_notifications_note">"Når den er skjult, vises dine notifikationer i Hurtige indstillinger i stedet."</string>
+    <string name="top_bar_editor_weather_note">"Skjuler du det, fjernes det også fra Hurtige indstillinger."</string>
+    <string name="top_bar_editor_vpn_note">"VPN'en virker stadig, når dens mærke er skjult."</string>
 </resources>

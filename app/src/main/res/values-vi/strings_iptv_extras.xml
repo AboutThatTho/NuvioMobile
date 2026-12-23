@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Các lần kiểm tra chạy trên trang trận đấu và trên các đài đã gom nhóm trong hướng dẫn TV.</string>
     <string name="iptv_sports_settings_subtitle">Tỉ số và lịch thi đấu, và kênh nào của bạn chiếu từng trận</string>
     <string name="iptv_sports_turned_off">Thể thao đang tắt</string>
-    <string name="iptv_sports_turned_off_hint">Trang Thể thao, nhắc nhở trận đấu và tỉ số trên thanh thông tin đang tắt. Bật/tắt trong Cài đặt → Menu &amp; Tính năng.</string>
+    <string name="iptv_sports_turned_off_hint">Trang Thể thao, nhắc nhở trận đấu và tỉ số trên thanh thông tin đang tắt. Bật/tắt trong Cài đặt → Thanh bên.</string>
     <string name="iptv_sports_your_teams">Đội của bạn</string>
     <string name="iptv_sports_teams_leagues_follow">Đội và giải đấu tôi theo dõi</string>
     <string name="iptv_sports_follow_none">Chưa có gì. Theo dõi đội và giải đấu để xem chúng trên Thể thao của tôi.</string>

@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Chưa tải xuống"</string>
     <string name="iptv_settings_updating">"Đang cập nhật…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV đang tắt"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Lịch, hàng của nó trên Trang chủ và mọi thứ khác của Live TV đều đang tắt. Bật hoặc tắt trong Cài đặt → Menu và tính năng."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Lịch, hàng của nó trên Trang chủ và mọi thứ khác của Live TV đều đang tắt. Bật hoặc tắt trong Cài đặt → Thanh bên."</string>
     <string name="iptv_settings_turn_on">"Bật"</string>
     <string name="iptv_settings_import_from_google_drive">"Nhập từ Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Bản sao lưu Google Drive sẽ được gộp với thiết lập của TV này và lưu lại. Không có gì bị xóa khỏi Google Drive."</string>
@@ -780,7 +780,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Bất kỳ nhóm nào từ bất kỳ danh sách phát nào, kể cả nhóm của bạn</string>
     <string name="iptv_gear_info_bar_stays_for">Thanh thông tin hiển thị trong</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Sau khi đổi kênh hoặc nhấn OK</string>
-    <string name="iptv_side_menu_menu_features">"Menu &amp; Tính năng"</string>
+    <string name="iptv_side_menu_menu_features">"Thanh bên"</string>
     <string name="phone_same_menu">"Cùng menu với launcher"</string>
     <string name="phone_same_menu_on">"Đổi menu hoặc trang mở đầu ở đây hay trên TV sẽ đổi cả hai. Tắt để điện thoại này có menu riêng."</string>
     <string name="phone_same_menu_off">"Điện thoại này có menu và trang mở đầu riêng. Bật để quay lại menu của launcher."</string>

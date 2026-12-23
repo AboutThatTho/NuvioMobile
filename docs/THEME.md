@@ -151,6 +151,9 @@ let new hard-coding in. Meant on purpose (a QR code's white, a brand's colour): 
 `// theme-check: ok: <why>`. A file that is a table of colours (team colours) has `theme-check: off` at the top.
 Run it before committing a UI change: `python scripts/check_hardcoded.py`.
 
+Translations do not follow the English by themselves. After adding or rewording a text, and after a merge, run
+`python scripts/check_translations.py`: it names every text a language was left behind on.
+
 ## 8. Cards and tiles: one size across the app
 
 A card of the same kind is the same size on every page, and follows the user's poster size (Settings > Layout,

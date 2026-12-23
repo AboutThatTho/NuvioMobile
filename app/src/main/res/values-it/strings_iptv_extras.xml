@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">I controlli vengono eseguiti sulle pagine delle partite e sulle emittenti raggruppate nella guida TV.</string>
     <string name="iptv_sports_settings_subtitle">Punteggi e calendari, e quali dei tuoi canali trasmettono ogni partita</string>
     <string name="iptv_sports_turned_off">Lo Sport è disattivato</string>
-    <string name="iptv_sports_turned_off_hint">La pagina Sport, i promemoria delle partite e i punteggi sulla barra info sono disattivati. Si attiva e disattiva in Impostazioni → Menu e funzioni.</string>
+    <string name="iptv_sports_turned_off_hint">La pagina Sport, i promemoria delle partite e i punteggi sulla barra info sono disattivati. Si attiva e disattiva in Impostazioni → Barra laterale.</string>
     <string name="iptv_sports_your_teams">Le tue squadre</string>
     <string name="iptv_sports_teams_leagues_follow">Squadre e leghe che seguo</string>
     <string name="iptv_sports_follow_none">Ancora niente. Segui squadre e leghe per vederle in Il mio Sport.</string>

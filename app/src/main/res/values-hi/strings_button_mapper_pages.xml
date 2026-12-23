@@ -12,10 +12,10 @@
     <string name="button_mapper_page_onetube">"OneTube"</string>
     <string name="button_mapper_page_apps">"ऐप्स पेज"</string>
     <string name="button_mapper_open_page_subtitle">"%1$s पेज खोलें"</string>
-    <string name="button_mapper_open_quick_settings">"गियर मेनू खोलें"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"होम में सबसे ऊपर मौजूद गियर मेनू खोलें"</string>
+    <string name="button_mapper_open_quick_settings">"क्विक सेटिंग्स खोलें"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">"होम में सबसे ऊपर मौजूद क्विक सेटिंग्स खोलें"</string>
     <string name="button_mapper_open_google_home">"Google Home खोलें"</string>
-    <string name="button_mapper_open_google_home_subtitle">"गियर मेनू का Google Home पैनल खोलें (सिर्फ़ Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"क्विक सेटिंग्स का Google Home पैनल खोलें (सिर्फ़ Google TV)"</string>
     <string name="button_mapper_open_now_playing">"अभी चल रहे पर जाएँ"</string>
     <string name="button_mapper_open_now_playing_subtitle">"जो चल रहा है उसे खोलें: म्यूज़िक, OneTube वीडियो या चल रहा ऐप"</string>
     <string name="button_mapper_background_audio_play_pause">"बैकग्राउंड ऑडियो चलाएँ/रोकें"</string>

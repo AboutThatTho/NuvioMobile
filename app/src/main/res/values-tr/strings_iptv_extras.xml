@@ -460,7 +460,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Denetimler maç sayfalarında ve TV rehberindeki gruplandırılmış kanallarda çalışır.</string>
     <string name="iptv_sports_settings_subtitle">Skorlar ve fikstürler, ve her maçı kanallarından hangilerinin gösterdiği</string>
     <string name="iptv_sports_turned_off">Spor Kapalı</string>
-    <string name="iptv_sports_turned_off_hint">Spor sayfası, maç hatırlatmaları ve bilgi çubuğundaki skorlar kapalı. Ayarlar → Menü ve Özellikler\'den açılıp kapatılır.</string>
+    <string name="iptv_sports_turned_off_hint">Spor sayfası, maç hatırlatmaları ve bilgi çubuğundaki skorlar kapalı. Ayarlar → Kenar Çubuğu\'den açılıp kapatılır.</string>
     <string name="iptv_sports_your_teams">Takımların</string>
     <string name="iptv_sports_teams_leagues_follow">Takip Ettiğim Takımlar ve Ligler</string>
     <string name="iptv_sports_follow_none">Henüz bir şey yok. Sporlarım\'da görmek için takım ve lig takip et.</string>

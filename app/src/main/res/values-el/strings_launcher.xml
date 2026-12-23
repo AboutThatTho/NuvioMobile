@@ -214,8 +214,8 @@
     <string name="quick_settings_audio_output">"Έξοδος ήχου"</string>
     <string name="quick_settings_accessibility">"Προσβασιμότητα"</string>
     <string name="quick_settings_google_home">"Google Home"</string>
-    <string name="launcher_settings_section_clock_weather">"Ρολόι και καιρός"</string>
-    <string name="launcher_settings_clock_format_desc">"Στην Αρχική, στον πίνακα γραναζιού και στην προφύλαξη οθόνης. Το Αυτόματο ακολουθεί τη ρύθμιση ημερομηνίας και ώρας της τηλεόρασης."</string>
+    <string name="launcher_settings_section_clock_weather">"Γρήγορες ρυθμίσεις"</string>
+    <string name="launcher_settings_clock_format_desc">"Στην Αρχική, στις Γρήγορες ρυθμίσεις και στην προφύλαξη οθόνης. Το Αυτόματο ακολουθεί τη ρύθμιση ημερομηνίας και ώρας της τηλεόρασης."</string>
     <string name="launcher_settings_clock_12">"12 ωρών"</string>
     <string name="launcher_settings_clock_24">"24 ωρών"</string>
     <string name="launcher_settings_show_ambient_clock">"Εμφάνιση ρολογιού στη λειτουργία περιβάλλοντος"</string>
@@ -264,7 +264,7 @@
     <string name="launcher_settings_apps_row_shown_desc">"Η σειρά με τις εφαρμογές σας στην Αρχική, για αυτό το προφίλ."</string>
     <string name="launcher_settings_tile_style_desc">"Πώς φαίνονται οι εφαρμογές στη σειρά εφαρμογών της Αρχικής."</string>
     <string name="launcher_settings_menu_tile_style">"Στυλ μενού εφαρμογών"</string>
-    <string name="launcher_settings_menu_tile_style_desc">"Πώς φαίνονται οι εφαρμογές στη σελίδα εφαρμογών και στον πίνακα γραναζιού."</string>
+    <string name="launcher_settings_menu_tile_style_desc">"Πώς φαίνονται οι εφαρμογές στη σελίδα εφαρμογών και στις Γρήγορες ρυθμίσεις."</string>
     <string name="launcher_settings_app_names_desc">"Πότε φαίνονται τα ονόματα κάτω από τις εφαρμογές στην Αρχική."</string>
     <string name="launcher_settings_row_size">"Μέγεθος καρτών σειράς εφαρμογών"</string>
     <string name="launcher_settings_row_orientation">"Προσανατολισμός σειράς εφαρμογών"</string>
@@ -392,7 +392,7 @@
     <string name="layout_hero_landing">"Καρουζέλ πλήρους οθόνης"</string>
     <string name="layout_hero_landing_sub">"Η Αρχική ανοίγει με καρουζέλ πλήρους οθόνης και οι σειρές σας φαίνονται λίγο από κάτω. Το Πάνω από τις σειρές επιστρέφει σε αυτό."</string>
     <string name="launcher_settings_section_apps_desc">"Η σειρά εφαρμογών της Αρχικής και η σελίδα εφαρμογών: στυλ, μέγεθος, φόντο και πακέτο εικονιδίων."</string>
-    <string name="launcher_settings_section_clock_weather_desc">"Το ρολόι, ο καιρός και τα σήματα στην κορυφή της Αρχικής και στη λειτουργία περιβάλλοντος."</string>
+    <string name="launcher_settings_section_clock_weather_desc">"Τι εμφανίζεται στην κορυφή της Αρχικής και με ποια σειρά, καθώς και το ρολόι και ο καιρός εκεί και στη λειτουργία περιβάλλοντος."</string>
     <string name="launcher_settings_section_now_playing_desc">"Τι δείχνει η Αρχική όσο παίζει κάτι."</string>
     <string name="now_playing_next">"Επόμενο"</string>
     <plurals name="apps_hidden_note">
@@ -433,10 +433,10 @@
     <string name="setup_sync_retry">Δοκιμή ξανά</string>
     <string name="setup_sync_later">Αργότερα</string>
     <string name="preflight_ready_body_paired">Το τηλέφωνό σας ολοκληρώνει τη ρύθμιση.</string>
-    <string name="launcher_settings_top_bar_order">Σειρά κουμπιών</string>
-    <string name="launcher_settings_top_bar_order_desc">Η σειρά των κουμπιών, του ρολογιού και του καιρού επάνω δεξιά στην Αρχική.</string>
+    <string name="launcher_settings_top_bar_order">"Διάταξη της μπάρας"</string>
+    <string name="launcher_settings_top_bar_order_desc">"Επιλέξτε τι εμφανίζεται επάνω δεξιά στην Αρχική και με ποια σειρά."</string>
     <string name="launcher_settings_hidden_tiles">Κρυφά πλακίδια</string>
-    <string name="launcher_settings_hidden_tiles_desc">Πλακίδια που κρύψατε από το μενού με το γρανάζι. Κρατήστε πατημένο το OK σε ένα πλακίδιο για μετακίνηση ή απόκρυψη.</string>
+    <string name="launcher_settings_hidden_tiles_desc">Πλακίδια που κρύψατε από τις Γρήγορες ρυθμίσεις. Κρατήστε πατημένο το OK σε ένα πλακίδιο για μετακίνηση ή απόκρυψη.</string>
     <string name="launcher_settings_hidden_tiles_hint">Επιλέξτε ένα για να εμφανιστεί ξανά</string>
     <string name="home_top_bar_now_playing">Τώρα παίζει και σκορ</string>
     <string name="home_top_bar_vpn">Σήμα VPN</string>
@@ -444,8 +444,8 @@
     <string name="home_top_bar_clock">Ρολόι</string>
     <string name="home_top_bar_weather">Καιρός</string>
     <string name="launcher_settings_size_small">Μικρό</string>
-    <string name="layout_hero_landing_centred_row">Κεντράρισμα σύντομης πρώτης σειράς</string>
-    <string name="layout_hero_landing_centred_row_sub">Στο κεντρικό καρουζέλ, μια πρώτη σειρά που δεν γεμίζει την οθόνη, όπως οι Εφαρμογές, μένει στη μέση. Μετακινείται αριστερά όταν κατεβαίνετε σε αυτή.</string>
+    <string name="layout_hero_landing_centred_row">"Κεντράρισμα της πρώτης σειράς κάτω από το καρουζέλ"</string>
+    <string name="layout_hero_landing_centred_row_sub">"Τοποθετεί την πρώτη σειρά στη μέση της οθόνης όσο εμφανίζεται το καρουζέλ, μόνο όταν χωράει ολόκληρη: μια σειρά με περισσότερες κάρτες από όσες χωρούν μένει αριστερά. Επιστρέφει αριστερά όταν κατεβείτε σε αυτήν."</string>
     <string name="performance_mode">Λειτουργία απόδοσης</string>
     <string name="performance_mode_desc">Ελαφραίνει το Nuvio σε πιο αργές συσκευές: χωρίς θόλωμα, επεκτεινόμενες αφίσες, τρέιλερ στην Αρχική ή κινούμενα γραφικά, μικρότερα φόντα, και οι ενημερώσεις περιμένουν ενώ περιηγείστε. Οι ρυθμίσεις σας επανέρχονται όταν απενεργοποιηθεί.</string>
     <string name="performance_mode_automatic">Αυτόματα</string>
@@ -524,4 +524,13 @@
     <string name="search_still_searching_subtitle">Τα αποτελέσματα εμφανίζονται καθώς φτάνουν</string>
     <string name="link_music_not_found">Το «%1$s» δεν βρέθηκε στη Μουσική</string>
     <string name="link_music_nothing">Δεν υπάρχει ακόμη μουσική για αναπαραγωγή</string>
+    <string name="top_bar_editor_hint">"Αριστερά και Δεξιά επιλέγουν ένα στοιχείο. Το OK το σηκώνει για μετακίνηση και το OK ξανά το αφήνει. Πατήστε Κάτω για απόκρυψη ή εμφάνιση."</string>
+    <string name="top_bar_editor_hint_touch">"Πατήστε ένα στοιχείο για να το επιλέξετε και μετά το σημείο όπου θέλετε να πάει."</string>
+    <string name="top_bar_editor_hide">"Απόκρυψη"</string>
+    <string name="top_bar_editor_show">"Εμφάνιση"</string>
+    <string name="top_bar_editor_always">"Εμφανίζεται πάντα"</string>
+    <string name="top_bar_editor_hidden">"%1$s (κρυφό)"</string>
+    <string name="top_bar_editor_notifications_note">"Όταν είναι κρυφό, οι ειδοποιήσεις σας εμφανίζονται στις Γρήγορες ρυθμίσεις."</string>
+    <string name="top_bar_editor_weather_note">"Η απόκρυψη το αφαιρεί και από τις Γρήγορες ρυθμίσεις."</string>
+    <string name="top_bar_editor_vpn_note">"Το VPN συνεχίζει να λειτουργεί όταν το σήμα του είναι κρυφό."</string>
 </resources>

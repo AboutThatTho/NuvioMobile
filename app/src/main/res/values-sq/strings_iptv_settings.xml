@@ -73,7 +73,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Ende nuk është shkarkuar"</string>
     <string name="iptv_settings_updating">"Duke përditësuar…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV është e fikur"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Udhëzuesi, rreshti i tij në faqen kryesore dhe çdo gjë tjetër e Live TV është e fikur. Ndizet dhe fiket te Cilësimet → Menuja dhe Veçoritë."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Udhëzuesi, rreshti i tij në faqen kryesore dhe çdo gjë tjetër e Live TV është e fikur. Ndizet dhe fiket te Cilësimet → Shiriti anësor."</string>
     <string name="iptv_settings_turn_on">"Ndiz"</string>
     <string name="iptv_settings_import_from_google_drive">"Të importohet nga Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Rezerva jote në Google Drive bashkohet me konfigurimin e këtij televizori dhe ruhet. Asgjë nuk fshihet nga Google Drive yt."</string>
@@ -778,7 +778,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Çdo grup nga çdo listë luajtjeje, edhe tuajat</string>
     <string name="iptv_gear_info_bar_stays_for">Shiriti i infos qëndron për</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Pas ndërrimit të kanalit ose shtypjes së OK</string>
-    <string name="iptv_side_menu_menu_features">"Menuja dhe Veçoritë"</string>
+    <string name="iptv_side_menu_menu_features">"Shiriti anësor"</string>
     <string name="phone_same_menu">"E njëjta meny si në launcher"</string>
     <string name="phone_same_menu_on">"Ndryshimi i menysë ose i faqes së hapjes këtu ose në TV i ndryshon të dyja. Çaktivizoje që ky telefon të ketë të vetat."</string>
     <string name="phone_same_menu_off">"Ky telefon ka menynë dhe faqen e hapjes të vetat. Aktivizoje për t'u kthyer te ato të launcher-it."</string>

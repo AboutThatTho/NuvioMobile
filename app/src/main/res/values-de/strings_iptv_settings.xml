@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Noch nicht heruntergeladen"</string>
     <string name="iptv_settings_updating">"Wird aktualisiert…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live-TV ist ausgeschaltet"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Der Programmführer, seine Reihe auf der Startseite und alles andere von Live-TV ist aus. Ein- und ausgeschaltet wird es unter Einstellungen → Menü &amp; Funktionen."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Der Programmführer, seine Reihe auf der Startseite und alles andere von Live-TV ist aus. Ein- und ausgeschaltet wird es unter Einstellungen → Seitenleiste."</string>
     <string name="iptv_settings_turn_on">"Einschalten"</string>
     <string name="iptv_settings_import_from_google_drive">"Aus Google Drive importieren?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Deine Google-Drive-Sicherung wird mit der Einrichtung dieses Fernsehers zusammengeführt und gespeichert. In deinem Google Drive wird nichts gelöscht."</string>
@@ -781,7 +781,7 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Jede Gruppe aus jeder Playlist, auch deine eigenen</string>
     <string name="iptv_gear_info_bar_stays_for">Infobereich bleibt sichtbar für</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Nach Senderwechsel oder Drücken von OK</string>
-    <string name="iptv_side_menu_menu_features">"Menü &amp; Funktionen"</string>
+    <string name="iptv_side_menu_menu_features">"Seitenleiste"</string>
     <string name="phone_same_menu">"Gleiches Menü wie im Launcher"</string>
     <string name="phone_same_menu_on">"Änderungen am Menü oder an der Startseite hier oder am TV gelten für beide. Ausschalten, damit dieses Handy eigene hat."</string>
     <string name="phone_same_menu_off">"Dieses Handy hat ein eigenes Menü und eine eigene Startseite. Einschalten, um wieder die des Launchers zu nutzen."</string>

@@ -552,7 +552,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Ancora nessun collegamento. Su una partita, tieni premuto OK → Correggi canale, scegli il canale giusto, poi scegli una rete o una squadra per continuare a usarlo.</string>
     <string name="sportsui_settings_notice_updating">Aggiornamento Sport…</string>
     <string name="sportsui_settings_notice_removed">Rimosso: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"La pagina Sport, i promemoria delle partite e i risultati nella barra info sono disattivati. Si attiva e disattiva in Impostazioni → Menu e funzioni."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"La pagina Sport, i promemoria delle partite e i risultati nella barra info sono disattivati. Si attiva e disattiva in Impostazioni → Barra laterale."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"L\'ordine delle righe delle tue squadre e dei tuoi campionati in I miei Sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Tutti gli eventi mostra i campionati della tua zona, più quelli che segui"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"L\'IPTV è in ritardo rispetto alla partita. Punteggi, cronometri, risultati e avvisi attendono questo tempo per non apparire prima che tu li veda"</string>
