@@ -135,6 +135,11 @@ import kotlinx.coroutines.delay
 private const val HALF_HOUR = 30 * 60_000L
 private val PPM = 5.5.dp        // width of one minute (design: 165 px per half hour)
 private val NAME_W = 313.dp
+
+/** Room for a channel name in that column: about this much a letter, and never less or more than these. */
+private const val NAME_LETTER = 10f
+private const val NAME_LEAST = 64f
+private const val NAME_MOST = 190f
 private val ROW_H = 64.dp
 private const val GUIDE_STEP_ROWS = 3
 
@@ -215,6 +220,17 @@ internal fun MuiGuide(
     val density = LocalDensity.current
     val wDp = with(density) { wPx.toDp() }
     val detailed = settings.showChannelNames && settings.detailedGuideRows
+    // The channel box is as wide as what is in it: most of the names, and the marks this list has.
+    val catchupMarks = remember(channels) { channels.any { it.catchup != null } }
+    val nameRoom = remember(channels) {
+        val lengths = channels.map { it.name.length }.sorted()
+        ((lengths.getOrNull(lengths.size * 9 / 10) ?: 0) * NAME_LETTER).coerceIn(NAME_LEAST, NAME_MOST).dp
+    }
+    val fitted = nameRoom + 52.dp + // its padding and the star
+        (if (settings.showChannelLogos) 79.dp else 0.dp) +
+        (if (settings.showChannelNumbers && settings.twoLineChannelNames && !detailed) 46.dp else 0.dp) +
+        (if (catchupMarks) 22.dp else 0.dp) +
+        (if (settings.showQualityBadges) QUALITY_SLOT + 6.dp else 0.dp)
     val nameW = when {
         wDp <= 0.dp -> NAME_W
         // Numbers and logos only: room for them plus the favourite star, catch-up mark and quality badge,
@@ -224,8 +240,8 @@ internal fun MuiGuide(
             (if (settings.showChannelLogos) LOGO_ONLY_H * LOGO_ONLY_WIDE else 0.dp) +
             44.dp + // star + catch-up mark
             (if (settings.showQualityBadges) QUALITY_SLOT + 6.dp else 0.dp)).coerceAtLeast(90.dp)
-        detailed -> (wDp * 0.34f).coerceIn(230.dp, 420.dp)
-        else -> (wDp * 0.26f).coerceIn(190.dp, 330.dp)
+        detailed -> minOf(fitted, (wDp * 0.34f).coerceIn(230.dp, 420.dp))
+        else -> minOf(fitted, (wDp * 0.26f).coerceIn(190.dp, 330.dp))
     }
     val ppm = if (wDp > 0.dp) ((wDp - nameW) / 195f).coerceIn(3.4.dp, 6.5.dp) else PPM
     // The current day opens around now. Other days open at local midnight, including DST changes.
@@ -1092,11 +1108,11 @@ internal fun MuiGuide(
                                     }
                                 },
                                 onClick = { okChannel(ch) }, onLong = { onChannelMenu(ch) },
-                            ) { focused -> GuideNameCell(ch, settings, rowSel, nameW, focused, favorite = ch.key in favoriteKeys, playing = ch.key == playingKey, quality = guideQuality(ch, qualityMap, settings.showQualityBadges)) }
+                            ) { focused -> GuideNameCell(ch, settings, rowSel, nameW, focused, favorite = ch.key in favoriteKeys, playing = ch.key == playingKey, quality = guideQuality(ch, qualityMap, settings.showQualityBadges), catchupMarks = catchupMarks) }
                         } else {
                             // Only the channel label observes row highlighting, not its programme list.
                             val label: @Composable () -> Unit = {
-                                GuideNameCell(ch, settings, rowSel, nameW, favorite = ch.key in favoriteKeys, playing = ch.key == playingKey, quality = guideQuality(ch, qualityMap, settings.showQualityBadges))
+                                GuideNameCell(ch, settings, rowSel, nameW, favorite = ch.key in favoriteKeys, playing = ch.key == playingKey, quality = guideQuality(ch, qualityMap, settings.showQualityBadges), catchupMarks = catchupMarks)
                             }
                             // Phone: a tap on the channel plays it and a long press opens its options.
                             if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) Box(
@@ -1344,7 +1360,7 @@ internal fun GuideProgramDescription(vm: LiveTvViewModel, channel: LiveChannel, 
  * long names on two lines, or detailed rows (the matchup above the feed name and number).
  */
 @Composable
-private fun GuideNameCell(ch: LiveChannel, s: com.nuvio.tv.livetv.model.LiveTvSettings, rowSel: Boolean, nameW: androidx.compose.ui.unit.Dp, focused: Boolean = false, favorite: Boolean = false, playing: Boolean = false, quality: String? = null) {
+private fun GuideNameCell(ch: LiveChannel, s: com.nuvio.tv.livetv.model.LiveTvSettings, rowSel: Boolean, nameW: androidx.compose.ui.unit.Dp, focused: Boolean = false, favorite: Boolean = false, playing: Boolean = false, quality: String? = null, catchupMarks: Boolean = true) {
     val nameColor = if (rowSel) Mui.Text else Mui.Text.copy(alpha = 0.86f)
     val accent = Mui.accent
     Row(
@@ -1400,7 +1416,7 @@ private fun GuideNameCell(ch: LiveChannel, s: com.nuvio.tv.livetv.model.LiveTvSe
             if (favorite) androidx.compose.material3.Icon(Icons.Filled.Star, null, tint = Mui.Star, modifier = Modifier.fillMaxSize())
         }
         // Catch-up on this channel: the same mark as the classic guide and the Channels tab.
-        Box(Modifier.padding(start = 6.dp).size(16.dp)) {
+        if (catchupMarks) Box(Modifier.padding(start = 6.dp).size(16.dp)) {
             if (ch.catchup != null) androidx.compose.material3.Icon(
                 Icons.Filled.History,
                 stringResource(R.string.iptv_guide_catch_up),
