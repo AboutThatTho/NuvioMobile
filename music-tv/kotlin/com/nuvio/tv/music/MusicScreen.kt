@@ -36,7 +36,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Pause
-import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
@@ -941,7 +941,7 @@ internal fun MusicTopNavigation(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
             onOpenAccount, toPage.focusRequester(barButtons.account), picture = accountAvatar
         )
-        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, toPage.focusRequester(barButtons.settings))
+        MusicRoundButton(Icons.Default.Tune, stringResource(R.string.music_settings_content_description), onOpenSettings, toPage.focusRequester(barButtons.settings))
     }
     MusicNuvioSize {
         Column {

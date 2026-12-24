@@ -44,10 +44,10 @@ import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.RepeatOne
-import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.Videocam
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -279,7 +279,7 @@ internal fun MusicNowPlayingScreen(
                 )
                 Spacer(Modifier.width(8.dp))
                 MusicRoundButton(
-                    icon = Icons.Default.Settings,
+                    icon = Icons.Default.Tune,
                     label = stringResource(R.string.music_settings_screen_title),
                     onClick = onOpenSettings
                 )

@@ -152,6 +152,7 @@ Everything since 1.2.6-beta.1.
 - Row names on Music pages are in Title Case, such as Quick Picks.
 - Music's Home rows can be reordered and hidden, and your library pinned, the same on all your TVs.
 - One setting decides if videos keep playing when you back out.
+- Music's settings button is a sliders icon now, so it no longer looks like the button for Quick Settings.
 - The remote's Play/Pause goes to the video you're watching, never to Music.
 - Fixed a possible crash when moving quickly between rows of songs or stations.
 - Radio: New Radio tab in Music with free stations from all over the world, by country and genre.
