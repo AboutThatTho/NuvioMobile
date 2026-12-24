@@ -170,6 +170,9 @@ to change a line, change the KDoc.
   - `NuvioGroupHeading()`: The small heading over a group of rows in a panel, a dialog or Settings.
   - `NuvioMessage()`: What a page or a panel says when it has nothing to show or couldn't load: [title], [text] under it, and one button ([action], [onAction]).
   - `nuvioFieldLook()`: How a text box looks: its fill, corner and edge, and the theme's highlight while [focused].
+  - `nuvioRowLook()`: How a row of a list looks: [rest] behind it, and the theme's highlight and ring while [focused].
+  - `LocalNuvioDensity`: The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there.
+  - `NuvioSectionHeading()`: The heading over a row or a section of a page, with an optional line under it.
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
 - `NuvioTabs.kt`
@@ -395,6 +398,9 @@ to change a line, change the KDoc.
   - `RecompositionHighlighterFlag`
 - `RtlKeyUtils.kt`
   - `RtlKeyUtils`
+- `SafePinning.kt`
+  - `SafePinnableContainer`: A list item's [PinnableContainer] that shrugs when the item is already gone.
+  - `SafePinning()`: Put inside a lazy list's item, around what can be highlighted.
 - `SmoothDownscaleTransformation.kt`
   - `SmoothDownscaleTransformation`
 - `StableHolders.kt`
