@@ -24,6 +24,7 @@ Everything since 1.2.6-beta.1.
 - The video player's panels follow the theme you picked: audio, subtitles, chapters, episodes, zoom and the pop-ups.
 - Chapters: The one that's playing stands out in your accent color.
 - Add-ons, Home row order and collections follow the theme you picked.
+- Reorder Home Catalogs: "Add a row" and "Follow addons order" look like the other settings rows.
 - Highlighted rows in lists look the same on every page, including Live TV's groups and channels.
 - Page titles are the same size and in the same place on Music, Discover and On Demand's pages.
 - Titles in dialogs, player panels and setup pages use the font picked in Settings; some were drawn in Android's own.

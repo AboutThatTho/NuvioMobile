@@ -5,7 +5,6 @@ package com.nuvio.tv.ui.screens.addon
 import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.components.NuvioSwitchButton
 import com.nuvio.tv.ui.components.pageBackground
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -39,6 +38,7 @@ import androidx.compose.material.icons.filled.FolderOpen
 import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.Title
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
+import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -97,7 +97,12 @@ fun CatalogOrderScreen(
     if (editingNames) com.nuvio.tv.ui.screens.settings.RowNamesDialog(rowsSetup, onDismiss = { editingNames = false })
     // Add a row, the Live TV row above the others, what rows' names say and Collections, under the header.
     val liveRowHeaderExtras: @Composable () -> Unit = {
-        AddLiveRowCard(onClick = { addingRow = true })
+        SettingsActionRow(
+            title = stringResource(R.string.home_rows_add_button),
+            subtitle = stringResource(R.string.home_rows_add_button_hint),
+            leadingIcon = Icons.Default.Add,
+            onClick = { addingRow = true }
+        )
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
         SettingsActionRow(
             title = stringResource(R.string.settings_home_live_row),
@@ -306,34 +311,14 @@ private fun CatalogOrderHeader(
         color = NuvioTheme.colors.TextSecondary,
     )
     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = stringResource(R.string.catalog_order_follow_addons),
-                style = MaterialTheme.typography.titleMedium,
-                color = NuvioTheme.colors.TextPrimary,
-            )
-            Text(
-                text = stringResource(R.string.catalog_order_follow_addons_desc),
-                style = MaterialTheme.typography.bodySmall,
-                color = NuvioTheme.colors.TextSecondary,
-            )
-        }
-        NuvioSwitchButton(
-            on = followAddonsOrder,
-            onToggle = {
-                if (movingKey == null) {
-                    onToggleFollowAddons(!followAddonsOrder)
-                }
-            },
-            enabled = movingKey == null
-        )
-    }
-    Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+    SettingsToggleRow(
+        title = stringResource(R.string.catalog_order_follow_addons),
+        subtitle = stringResource(R.string.catalog_order_follow_addons_desc),
+        checked = followAddonsOrder,
+        onToggle = { onToggleFollowAddons(!followAddonsOrder) },
+        enabled = movingKey == null,
+    )
+    Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
     extras()
     }
 }
@@ -504,47 +489,6 @@ private fun CatalogOrderCard(
                     }
                 }
 
-            }
-        }
-    }
-}
-
-/** The Add a row button at the top of the list. */
-@Composable
-private fun AddLiveRowCard(onClick: () -> Unit) {
-    androidx.tv.material3.Card(
-        onClick = onClick,
-        modifier = Modifier.fillMaxWidth(),
-        colors = androidx.tv.material3.CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = androidx.tv.material3.CardDefaults.border(
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        shape = androidx.tv.material3.CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        scale = androidx.tv.material3.CardDefaults.scale(focusedScale = 1f)
-    ) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(20.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Icon(imageVector = Icons.Default.Add, contentDescription = null, tint = NuvioTheme.colors.Primary)
-            Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
-            Column {
-                Text(
-                    text = stringResource(R.string.home_rows_add_button),
-                    style = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.Bold),
-                    color = NuvioTheme.colors.TextPrimary
-                )
-                Text(
-                    text = stringResource(R.string.home_rows_add_button_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextSecondary
-                )
             }
         }
     }

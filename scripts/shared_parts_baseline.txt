@@ -120,7 +120,7 @@
 0 1 0 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/addon/AddonManagerDialogs.kt
 0 1 0 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/addon/AddonManagerEntryCards.kt
 2 3 0 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/addon/AddonManagerScreen.kt
-1 2 0 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/addon/CatalogOrderScreen.kt
+0 2 0 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/addon/CatalogOrderScreen.kt
 0 2 0 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/addon/EssentialAddonSetupScreen.kt
 0 1 0 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/calendar/CalendarDayPanel.kt
 0 3 2 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/calendar/CalendarMonthView.kt
