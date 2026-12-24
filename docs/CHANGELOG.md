@@ -242,3 +242,5 @@ Everything since 1.2.6-beta.1.
 - New TV banner with the new logo, in all six icon colors.
 - The new logo replaces the old one in About, on the sign-in screen and on every page your phone opens, in the color you picked for the app icon.
 - Backups now save in Downloads › Nuvio Launcher. Backups you made before still show up under Restore.
+- Music's phone pages (linking a service, Navidrome and Party) show the Nuvio Launcher logo and name; no page says "Nuvio One" anymore.
+- Emby and Navidrome now list the TV's Music as Nuvio Launcher instead of NuvioOne.
