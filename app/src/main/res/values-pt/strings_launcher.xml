@@ -178,6 +178,9 @@
     <string name="wizard_make_home">"Definir como app de Início"</string>
     <string name="wizard_override_lost">"Uma atualização desativou a substituição do botão Home, então Home pode voltar a abrir o launcher da TV. Reative abaixo."</string>
     <string name="wizard_skip">"Agora não, só usar o app"</string>
+    <string name="setup_skip_launcher">"Pular configuração do launcher"</string>
+    <string name="mobile_welcome_title">"Entrar no Nuvio"</string>
+    <string name="mobile_welcome_body">"Traga seus complementos, sua biblioteca e seu progresso para este dispositivo."</string>
     <string name="wizard_status_home">"App de Início"</string>
     <string name="wizard_status_override">"Substituição do botão Home"</string>
     <string name="wizard_turn_on_override">"Ativar substituição do botão Home"</string>

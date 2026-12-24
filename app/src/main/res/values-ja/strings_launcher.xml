@@ -187,6 +187,9 @@
     <string name="wizard_make_home">"ホームアプリに設定"</string>
     <string name="wizard_override_lost">"アップデートでHomeボタンの引き継ぎがオフになったため、Homeでテレビ標準のランチャーが開くことがあります。下でオンに戻してください。"</string>
     <string name="wizard_skip">"今はしない、アプリだけ使う"</string>
+    <string name="setup_skip_launcher">"ランチャーの設定をスキップ"</string>
+    <string name="mobile_welcome_title">"Nuvioにログイン"</string>
+    <string name="mobile_welcome_body">"アドオン、ライブラリ、視聴の進み具合をこのデバイスでも使えます。"</string>
     <string name="wizard_status_home">"ホームアプリ"</string>
     <string name="wizard_status_override">"Homeボタンの引き継ぎ"</string>
     <string name="wizard_turn_on_override">"Homeボタンの引き継ぎをオンにする"</string>

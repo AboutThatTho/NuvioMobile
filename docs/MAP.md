@@ -576,6 +576,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +10
+- `MobileWelcome.kt`: MobileWelcome()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuCard.kt`: SameMenuCard()
 
@@ -958,7 +959,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeProblemDialog.kt`: HomeProblemDialog()
 - `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
-- `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage(), PROMO_TEXT
+- `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage(), PromoSlogan(), promoCard(), PROMO_TEXT
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
 - `PreflightChecklist.kt`: PreflightChecklist(), AllSetCheck(), ALL_SET_COLORS
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
@@ -1270,6 +1271,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
+- `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
 
@@ -3190,7 +3192,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AccountSignOutConfirmationDialog.kt`: AccountSignOutConfirmationDialog()
 - `AccountUiState.kt`: AccountConnectedStats, ProfileSyncStats, SyncOverview, AccountUiState
 - `AccountViewModel.kt`: AccountViewModel
-- `AuthQrSignInScreen.kt`: AuthQrSignInScreen()
+- `AuthQrSignInScreen.kt`: AuthQrSignInScreen(), MobileLinkSignIn(), AuthEmailLoginForm()
 - `AuthSignInScreen.kt`: AuthSignInScreen()
 - `InputField.kt`: InputField()
 - `ServerConnectionDialogs.kt`: ServerOptionsMenuHost()

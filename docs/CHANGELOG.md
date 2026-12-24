@@ -219,3 +219,6 @@ Everything since 1.2.6-beta.1.
 - Home opens Nuvio again when the TV turns its own launcher back on by itself, for example after a restart.
 - Go Back to the TV's Own Launcher now works when that launcher was turned off or removed, and Nuvio stops taking Home over afterwards.
 - The option to turn the TV's own launcher back on stays in Settings after you've removed that launcher.
+- Phones and tablets no longer get the TV's Home screen setup. They open on a matching welcome screen where you sign in to Nuvio or skip it, with no QR code.
+- Tablets now respond to touch when held sideways too, the same as phones.
+- The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.

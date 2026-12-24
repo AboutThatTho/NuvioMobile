@@ -139,7 +139,7 @@ private val PaneBorder = Color.White.copy(alpha = 0.07f)
  * the account sync, so it runs while the rest of the setup does): on the phone route the setup's one QR code does both,
  * on the TV route Nuvio's sign-in screen shows before the steps. Progress is read from the real system state, so it is
  * always right after a restart or a trip to Settings. Everything is optional and can be done later from Settings →
- * Launcher; "Not Now, Just Use the App" leaves it all for later.
+ * Launcher; "Skip Launcher Setup" leaves it all for later.
  */
 @Composable
 fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFinished: () -> Unit) {
@@ -308,7 +308,7 @@ private fun WelcomeScreen(onStart: () -> Unit, onSkip: () -> Unit) {
             }
             Spacer(Modifier.height(10.dp))
             OutlinedButton(onClick = onSkip, modifier = Modifier.fillMaxWidth()) {
-                Text(stringResource(R.string.wizard_skip))
+                Text(stringResource(R.string.setup_skip_launcher))
             }
         }
     )

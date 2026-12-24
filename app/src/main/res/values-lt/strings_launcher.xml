@@ -185,6 +185,9 @@
     <string name="wizard_make_home">"Padaryti pradžios programa"</string>
     <string name="wizard_override_lost">"Atnaujinimas išjungė pradžios mygtuko perėmimą, todėl jis gali vėl atidaryti TV paleidiklį. Vėl įjunkite jį žemiau."</string>
     <string name="wizard_skip">"Ne dabar, tik naudoti programą"</string>
+    <string name="setup_skip_launcher">"Praleisti paleidiklio sąranką"</string>
+    <string name="mobile_welcome_title">"Prisijungti prie Nuvio"</string>
+    <string name="mobile_welcome_body">"Perkelkite priedus, biblioteką ir žiūrėjimo eigą į šį įrenginį."</string>
     <string name="wizard_status_home">"Pradžios programa"</string>
     <string name="wizard_status_override">"Pradžios mygtuko perėmimas"</string>
     <string name="wizard_turn_on_override">"Įjungti pradžios mygtuko perėmimą"</string>

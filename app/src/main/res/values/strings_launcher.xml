@@ -227,6 +227,8 @@
 <string name="setup_slogan_second" translatable="false">Right at Home.</string>
 <string name="setup_scan_heading">Scan to Get Started</string>
 <string name="setup_scan_body">We\'ll get you signed in to Nuvio and make Nuvio Launcher your device\'s home screen.</string>
+<string name="mobile_welcome_title">Sign In to Nuvio</string>
+<string name="mobile_welcome_body">Bring your add-ons, library and watch progress to this device.</string>
 <string name="setup_failed_retry">Press Try Again on your phone, or choose ? for help.</string>
 <string name="setup_phone_late">Phone not connecting? Choose ? for help.</string>
 <string name="setup_help_title">Need Help?</string>
@@ -320,6 +322,7 @@
 <string name="wizard_override_lost">An update turned off the Home button override, so Home may open the TV\'s own launcher again. Turn it back on below.</string>
     
 <string name="wizard_skip">Not Now, Just Use the App</string>
+<string name="setup_skip_launcher">Skip Launcher Setup</string>
     
 <string name="wizard_start">Start</string>
     

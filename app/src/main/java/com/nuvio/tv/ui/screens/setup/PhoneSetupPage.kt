@@ -30,6 +30,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
@@ -68,16 +69,13 @@ internal fun PhoneSetupPage(
         Column(Modifier.weight(1f)) {
             LauncherLogo(modifier = Modifier.height(72.dp))
             Spacer(Modifier.height(28.dp))
-            Column(Modifier.semantics(mergeDescendants = true) { heading() }) {
-                Text(stringResource(R.string.setup_slogan_first), style = MaterialTheme.typography.displayLarge, color = NuvioTheme.colors.TextPrimary)
-                Text(stringResource(R.string.setup_slogan_second), style = MaterialTheme.typography.displayLarge.copy(brush = Brush.horizontalGradient(PROMO_TEXT)))
-            }
+            PromoSlogan(MaterialTheme.typography.displayLarge)
         }
         Column(Modifier.width(360.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             ScanCard(phoneUrl, body, status, tone)
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f), scale = OutlinedButtonDefaults.scale(focusedScale = 1.03f)) {
-                    Text(stringResource(R.string.wizard_skip), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                    Text(stringResource(R.string.setup_skip_launcher), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 }
                 val help = stringResource(R.string.setup_help_title)
                 OutlinedIconButton(onClick = onHelp, modifier = Modifier.focusRequester(helpFocus).semantics { contentDescription = help }) {
@@ -88,10 +86,23 @@ internal fun PhoneSetupPage(
     }
 }
 
+/** "Everything Nuvio. Right at Home." on two lines, the second in the promo art's gradient. */
+@Composable
+internal fun PromoSlogan(style: TextStyle) {
+    Column(Modifier.semantics(mergeDescendants = true) { heading() }) {
+        Text(stringResource(R.string.setup_slogan_first), style = style, color = NuvioTheme.colors.TextPrimary)
+        Text(stringResource(R.string.setup_slogan_second), style = style.copy(brush = Brush.horizontalGradient(PROMO_TEXT)))
+    }
+}
+
+/** The see-through card of the promo art, as wide as its place. */
+internal fun Modifier.promoCard(): Modifier =
+    fillMaxWidth().background(CARD_FILL, CARD_SHAPE).border(1.dp, CARD_BORDER, CARD_SHAPE).padding(horizontal = 24.dp, vertical = 20.dp)
+
 @Composable
 private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: PhoneSetupTone) {
     Column(
-        Modifier.fillMaxWidth().background(CARD_FILL, CARD_SHAPE).border(1.dp, CARD_BORDER, CARD_SHAPE).padding(horizontal = 24.dp, vertical = 20.dp),
+        Modifier.promoCard(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
