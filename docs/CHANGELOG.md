@@ -66,6 +66,7 @@ Everything since 1.2.6-beta.1.
 - Titles above the rows are no longer drawn twice on top of each other, and no title shows over the Apps row.
 - No more thin line beside the artist picture on Music and radio rows.
 - In Reorder Home Catalogs, the first row scrolls into full view when you move down to it.
+- Reorder Home Catalogs: a row that is switched off no longer gets squeezed text.
 
 ### Discover
 
@@ -205,6 +206,7 @@ Everything since 1.2.6-beta.1.
 
 ### Speed and reliability
 
+- Closing a video no longer leaves some of its memory in use until the app restarts (with Parallel Connections on).
 - Performance Mode (Automatic, On or Off) for slower boxes, and a lighter Home for everyone.
 - Wake-up Recovery fixes Home not answering the remote after standby (on by default on TCL).
 - "Getting things set up" no longer appears every time the TV wakes.
