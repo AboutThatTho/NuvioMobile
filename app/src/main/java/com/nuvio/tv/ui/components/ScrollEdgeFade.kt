@@ -25,6 +25,9 @@ import kotlin.math.roundToInt
 internal val ROW_FADE = 48.dp
 private val LIST_TOP_FADE = 28.dp
 
+/** As tall as a line of large text, so none is seen half. */
+private val LIST_FOOT_FADE = 48.dp
+
 /** Past the empty strip of a scroll arrow: how long the fade into it is. */
 private val ARROW_FADE = 16.dp
 
@@ -59,6 +62,10 @@ fun Modifier.listEdgeFade(state: ScrollState): Modifier = edgeFade(
     before = { state.value.toFloat() },
     after = { (state.maxValue - state.value).toFloat() }
 )
+
+/** The same for a long text or list with nothing else at its foot (lyrics): its last line fades out instead of being cut in half. */
+fun Modifier.listEdgeFade(state: LazyListState): Modifier =
+    edgeFade(LIST_TOP_FADE, LIST_FOOT_FADE, vertical = true, before = state::distanceToStart, after = state::distanceToEnd)
 
 /** The same fade for a grid. */
 fun Modifier.listTopFade(state: LazyGridState): Modifier = edgeFade(

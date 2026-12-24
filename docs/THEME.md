@@ -88,6 +88,8 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Every button is `NuvioActionButton` (a name, an optional icon), `NuvioRoundButton` (only an icon) or, for an inside of
   its own, `NuvioButtonSurface` (`ui/components/NuvioButtons.kt`). They take their size, colours, edge and highlight
   from the theme, and handle the remote, a tap and a long press. Don't draw one, and don't add `mobileTap` to one.
+- On a page drawn in a colour of its own (Now Playing), buttons and tabs are glass like the Home hero's, so they take it on:
+  wrap them in `LocalGlassButtons provides true`; don't give them a colour.
 - `selected`: it is on, or the choice in use (a tab's look). `primary`: the main action of a pop-up, in the accent.
 - `SettingsDialogActionButton`, `NuvioDialogButton`, `MusicButton`, `MusicRoundButton`, `PillButton` (Recordings) and
   `SportsAction` are names ported code uses; inside they only call these. New code uses the shared ones.

@@ -210,7 +210,11 @@ val NUVIO_SUB_TAB_HEIGHT = 28.dp
 @OptIn(ExperimentalTvMaterial3Api::class)
 /** Fill of the tab you are on. */
 @Composable
-internal fun skinTabFill(): Color = if (NuvioTheme.skin.outlinedTabs) NuvioTheme.colors.FocusRing.copy(alpha = 0.12f) else NuvioTheme.colors.FocusBackground
+internal fun skinTabFill(): Color = when {
+    NuvioTheme.skin.outlinedTabs -> NuvioTheme.colors.FocusRing.copy(alpha = 0.12f)
+    LocalGlassButtons.current -> NuvioTheme.colors.TextPrimary.copy(alpha = GLASS_SELECTED_ALPHA)
+    else -> NuvioTheme.colors.FocusBackground
+}
 
 /** Text and icon of the tab you are on. */
 @Composable
@@ -228,7 +232,7 @@ object NuvioTabDefaults {
      * tabs sitting together in one bubble), text in the primary colour.
      */
     @Composable
-    fun colors(selected: Boolean, rest: androidx.compose.ui.graphics.Color = NuvioTheme.colors.BackgroundCard): ButtonColors =
+    fun colors(selected: Boolean, rest: androidx.compose.ui.graphics.Color = buttonRest(NuvioTheme.colors.BackgroundCard)): ButtonColors =
         ButtonDefaults.colors(
             containerColor = if (selected) skinTabFill() else rest,
             contentColor = if (selected) skinTabInk() else NuvioTheme.colors.TextPrimary,

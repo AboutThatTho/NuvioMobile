@@ -14,6 +14,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.AnimatedContent
+import com.nuvio.tv.ui.components.GLASS_BUTTON_ALPHA
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinControlShape
 import androidx.compose.animation.animateColorAsState
@@ -234,7 +235,7 @@ private fun HeroPill(
     content: @Composable RowScope.() -> Unit
 ) {
     val fill by animateColorAsState(
-        NuvioTheme.colors.TextPrimary.copy(alpha = if (highlighted) 1f else 0.16f),
+        NuvioTheme.colors.TextPrimary.copy(alpha = if (highlighted) 1f else GLASS_BUTTON_ALPHA),
         label = "heroLandingButton" // theme-check: ok: animation debug label, not shown
     )
     val ring = NuvioTheme.spacing.xxs
