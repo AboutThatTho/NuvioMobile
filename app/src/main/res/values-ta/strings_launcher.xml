@@ -146,10 +146,10 @@
     <string name="preflight_ready_body">"மொபைலால் குறியீட்டை ஸ்கேன் செய்யவும், மீதியை அதுவே செய்யும்."</string>
     <string name="preflight_ready_body_fire">"மொபைலால் குறியீட்டை ஸ்கேன் செய்யவும். டிவியில் இணைப்புக் கோரிக்கையும் பிறகு பிழைதிருத்த அனுமதியும் வரும்போது ஒவ்வொன்றிலும் கீழ், பிறகு OK அழுத்தவும்."</string>
     <string name="setup_flow_welcome_heading">"அமைக்கலாம்"</string>
-    <string name="setup_home_body">"முகப்பு ஆப்பைத் தேர்வுசெய்யுமாறு Android கேட்கும். Nuvio TV Launcher-ஐத் தேர்ந்து, \"இயல்பாக அமை\" என்பதை அழுத்தவும்."</string>
+    <string name="setup_home_body">"முகப்பு ஆப்பைத் தேர்வுசெய்யுமாறு Android கேட்கும். Nuvio Launcher-ஐத் தேர்ந்து, \"இயல்பாக அமை\" என்பதை அழுத்தவும்."</string>
     <string name="setup_home_title">"Nuvio-ஐ உங்கள் முகப்பு ஆப்பாக்கவும்"</string>
     <string name="setup_notifications_body">"முகப்புத் திரையில் மணியின் கீழ் டிவி அறிவிப்புகளைக் காட்ட Nuvio-ஐ அனுமதிக்கும்."</string>
-    <string name="setup_notifications_hint">"திறக்கும் பட்டியலில் Nuvio TV Launcher-ஐ இயக்கி, பின்செல் அழுத்தவும்."</string>
+    <string name="setup_notifications_hint">"திறக்கும் பட்டியலில் Nuvio Launcher-ஐ இயக்கி, பின்செல் அழுத்தவும்."</string>
     <string name="setup_notifications_title">"டிவி அறிவிப்புகளைக் காட்டவும்"</string>
     <string name="setup_override_blocked">"Play Store-இலிருந்து நிறுவாத ஆப்ஸுக்கு Android இந்தச் சுவிட்சைத் தடுக்கிறது; இந்த டிவியில் அதை அனுமதிக்கும் மெனு இல்லை."</string>
     <string name="setup_override_body">"Google TV முதலில் தன் முகப்புத் திரையைத் திறக்கும். முகப்பு பொத்தான் மேலாணை, அதன் இடத்தை Nuvio எடுக்க உதவும்."</string>

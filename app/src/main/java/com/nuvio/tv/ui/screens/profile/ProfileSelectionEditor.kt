@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.util.tapBehind
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
@@ -17,8 +18,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.gestures.detectTapGestures
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -139,9 +138,7 @@ internal fun CreateProfileOverlay(
                     false
                 }
             }
-            .pointerInput(Unit) {
-                detectTapGestures { onDismiss() }
-            },
+            .tapBehind(onDismiss),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -149,7 +146,7 @@ internal fun CreateProfileOverlay(
                 .fillMaxWidth(0.92f)
                 .widthIn(max = ProfileSelectionSpacing.EditorPanelMaxWidth)
                 .skinPanel(RoundedCornerShape(20.dp))
-                .pointerInput(Unit) { detectTapGestures { } }
+                .tapBehind()
                 .padding(NuvioTheme.spacing.xxl),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
@@ -467,9 +464,7 @@ internal fun EditProfileOverlay(
                     false
                 }
             }
-            .pointerInput(Unit) {
-                detectTapGestures { onDismiss() }
-            },
+            .tapBehind(onDismiss),
         contentAlignment = Alignment.Center
     ) {
         Column(
@@ -477,7 +472,7 @@ internal fun EditProfileOverlay(
                 .fillMaxWidth(0.92f)
                 .widthIn(max = ProfileSelectionSpacing.EditorPanelMaxWidth)
                 .skinPanel(RoundedCornerShape(20.dp))
-                .pointerInput(Unit) { detectTapGestures { } }
+                .tapBehind()
                 .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.statusBarsPadding().padding(vertical = 16.dp).verticalScroll(androidx.compose.foundation.rememberScrollState()) else Modifier) // Scrolls on a phone
                 .padding(com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxl, 16.dp)),
             horizontalAlignment = Alignment.CenterHorizontally

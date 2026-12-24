@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"Lưu thiết lập của tôi"</string>
     <string name="iptv_setup_sync_not_now">"Để sau"</string>
     <string name="iptv_setup_sync_saved_title">"Bạn có thiết lập Live TV đã lưu"</string>
-    <string name="iptv_setup_sync_saved_body">"TV này cũng có thiết lập riêng. Kết hợp sẽ giữ danh sách phát và hướng dẫn từ cả hai. Dùng thiết lập đã lưu sẽ thay thế thiết lập trên TV này."</string>
+    <string name="iptv_setup_sync_saved_body">"Thiết bị này cũng có thiết lập riêng. Kết hợp sẽ giữ danh sách phát và hướng dẫn từ cả hai. Dùng thiết lập đã lưu sẽ thay thế thiết lập trên thiết bị này."</string>
     <string name="iptv_setup_sync_combine">"Kết hợp cả hai"</string>
     <string name="iptv_setup_sync_use_saved">"Dùng thiết lập đã lưu"</string>
     <string name="iptv_live_notice_switched_backup">%1$s hiện không hoạt động. Đã chuyển sang %2$s từ %3$s.</string>

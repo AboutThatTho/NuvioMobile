@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"Simpan Pengaturanku"</string>
     <string name="iptv_setup_sync_not_now">"Tidak Sekarang"</string>
     <string name="iptv_setup_sync_saved_title">"Kamu punya pengaturan Live TV yang tersimpan"</string>
-    <string name="iptv_setup_sync_saved_body">"TV ini juga punya pengaturannya sendiri. Gabungkan mempertahankan playlist dan panduan dari keduanya. Pakai pengaturan yang tersimpan menggantikan yang ada di TV ini."</string>
+    <string name="iptv_setup_sync_saved_body">"Perangkat ini juga punya pengaturannya sendiri. Gabungkan mempertahankan playlist dan panduan dari keduanya. Pakai pengaturan yang tersimpan menggantikan yang ada di perangkat ini."</string>
     <string name="iptv_setup_sync_combine">"Gabungkan Keduanya"</string>
     <string name="iptv_setup_sync_use_saved">"Pakai Pengaturan yang Tersimpan"</string>
     <string name="iptv_live_notice_switched_backup">%1$s sedang tidak berfungsi. Beralih ke %2$s dari %3$s.</string>

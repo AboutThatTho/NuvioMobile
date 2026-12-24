@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"मेरा सेटअप सहेजें"</string>
     <string name="iptv_setup_sync_not_now">"अभी नहीं"</string>
     <string name="iptv_setup_sync_saved_title">"आपका सहेजा हुआ Live TV सेटअप है"</string>
-    <string name="iptv_setup_sync_saved_body">"इस टीवी का अपना सेटअप भी है। दोनों मिलाने से दोनों की प्लेलिस्ट और गाइड रहते हैं। सहेजा हुआ सेटअप इस्तेमाल करने से इस टीवी पर जो है वह बदल जाता है।"</string>
+    <string name="iptv_setup_sync_saved_body">"इस डिवाइस का अपना सेटअप भी है। दोनों मिलाने से दोनों की प्लेलिस्ट और गाइड रहते हैं। सहेजा हुआ सेटअप इस्तेमाल करने से इस डिवाइस पर जो है वह बदल जाता है।"</string>
     <string name="iptv_setup_sync_combine">"दोनों मिलाएँ"</string>
     <string name="iptv_setup_sync_use_saved">"सहेजा हुआ सेटअप इस्तेमाल करें"</string>
     <string name="iptv_live_notice_switched_backup">%1$s अभी ठीक से काम नहीं कर रहा। %3$s से %2$s पर बदल दिया गया।</string>

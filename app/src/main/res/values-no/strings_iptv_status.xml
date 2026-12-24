@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">«Lagre oppsettet mitt»</string>
     <string name="iptv_setup_sync_not_now">«Ikke nå»</string>
     <string name="iptv_setup_sync_saved_title">«Du har et lagret Nuvio-oppsett»</string>
-    <string name="iptv_setup_sync_saved_body">«Denne TV-en har sitt eget oppsett også. Kombiner beholder spillelistene og guidene fra begge. Bruk det lagrede oppsettet erstatter det som er på denne TV-en.»</string>
+    <string name="iptv_setup_sync_saved_body">«Denne enheten har sitt eget oppsett også. Kombiner beholder spillelistene og guidene fra begge. Bruk det lagrede oppsettet erstatter det som er på denne enheten.»</string>
     <string name="iptv_setup_sync_combine">«Kombiner begge»</string>
     <string name="iptv_setup_sync_use_saved">«Bruk det lagrede oppsettet»</string>
     <string name="iptv_live_notice_switched_backup">%1$s fungerer ikke akkurat nå. Byttet til %2$s fra %3$s.</string>

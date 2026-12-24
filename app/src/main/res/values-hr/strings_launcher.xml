@@ -145,10 +145,10 @@
     <string name="preflight_ready_body">"Skeniraj kod mobitelom i on će odraditi ostalo."</string>
     <string name="preflight_ready_body_fire">"Skeniraj kod mobitelom. Kad TV prikaže zahtjev za povezivanje, a zatim dopuštenje za otklanjanje pogrešaka, svaki put pritisni Dolje, pa OK."</string>
     <string name="setup_flow_welcome_heading">"Idemo postaviti"</string>
-    <string name="setup_home_body">"Android će tražiti da odabereš početnu aplikaciju. Odaberi Nuvio TV Launcher, pa Postavi kao zadano."</string>
+    <string name="setup_home_body">"Android će tražiti da odabereš početnu aplikaciju. Odaberi Nuvio Launcher, pa Postavi kao zadano."</string>
     <string name="setup_home_title">"Neka Nuvio bude tvoja početna aplikacija"</string>
     <string name="setup_notifications_body">"Omogućuje Nuviju prikaz obavijesti TV-a ispod zvona na početnom zaslonu."</string>
-    <string name="setup_notifications_hint">"Na popisu koji se otvori uključi Nuvio TV Launcher, pa pritisni Natrag."</string>
+    <string name="setup_notifications_hint">"Na popisu koji se otvori uključi Nuvio Launcher, pa pritisni Natrag."</string>
     <string name="setup_notifications_title">"Prikaži obavijesti TV-a"</string>
     <string name="setup_override_blocked">"Android blokira ovaj prekidač za aplikacije koje nisu iz Trgovine Play, a ovaj TV nema izbornik kojim bi se to dopustilo."</string>
     <string name="setup_override_body">"Google TV prvo otvara vlastiti početni zaslon. Preuzimanje tipke Home omogućuje Nuviju da ga zamijeni."</string>

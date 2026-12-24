@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">"Nuvio"</string>
     <string name="tv_channel_continue_watching">"Continuar a ver"</string>
     <string name="type_movie">"Filme"</string>
     <string name="type_movies">"Filmes"</string>
@@ -1903,7 +1902,7 @@
     <string name="cd_trailer_controls">"Controlos do trailer"</string>
     <string name="cd_seek_bar">"Barra de progresso"</string>
     <string name="cd_unlink">"Desligar"</string>
-    <string name="cd_nuvio_logo">"NuvioTV"</string>
+    <string name="cd_nuvio_logo">"Nuvio Launcher"</string>
     <string name="cd_trakt_logo">"Logótipo do Trakt"</string>
     <string name="cd_trakt_qr">"QR de ativação do Trakt"</string>
     <string name="cd_imdb">"IMDb"</string>
@@ -1914,7 +1913,6 @@
     <string name="cd_expand">"Expandir %1$s"</string>
     <string name="cd_collapse">"Recolher %1$s"</string>
     <string name="cd_qr_login">"Código de início de sessão por QR"</string>
-    <string name="cd_nuvio">"Nuvio"</string>
     <string name="debug_signin_success">"Sessão iniciada com sucesso"</string>
     <string name="debug_generate_description">"Item %1$s #%2$d gerado por depuração"</string>
     <string name="debug_generate_result_failed">"Falha: %1$s"</string>
@@ -2194,7 +2192,7 @@
     <string name="autoplay_regex_preset_english">"Inglês"</string>
     <string name="autoplay_regex_preset_no_cam_ts">"Sem CAM/TS"</string>
     <string name="autoplay_regex_preset_no_remux_hdr">"Sem REMUX/HDR"</string>
-    <string name="playback_player_internal_desc">"Usar o leitor incorporado do NuvioTV"</string>
+    <string name="playback_player_internal_desc">"Usar o leitor incorporado do Nuvio Launcher"</string>
     <string name="player_torrent_peer_info">"%1$d seeds · %2$d peers"</string>
     <string name="player_torrent_buffered_status">"%1$s em buffer · %2$s · %3$s"</string>
     <string name="player_torrent_status">"%1$s · %2$s"</string>
@@ -2666,7 +2664,7 @@
     <string name="update_channel_beta_description">"Atualizações antecipadas que podem conter erros, avariar funcionalidades ou comportar-se de forma inesperada."</string>
     <string name="about_supporters_contributors_subtitle">"Apoie o projeto e veja os créditos da comunidade"</string>
     <string name="about_licenses_attributions_subtitle">"Fontes de dados, agradecimentos e licenças Android"</string>
-    <string name="licenses_attributions_subtitle">"Fornecedores de dados, créditos de serviços e licenças de reprodução Android usados pelo Nuvio TV."</string>
+    <string name="licenses_attributions_subtitle">"Fornecedores de dados, créditos de serviços e licenças de reprodução Android usados pelo Nuvio Launcher."</string>
     <string name="licenses_attributions_haze_body">"Usado para efeitos de desfoque do fundo. Criado por Chris Banes. Licenciado sob a Apache License, Version 2.0."</string>
     <string name="licenses_attributions_nuvio_body">"O código-fonte e os termos da licença estão disponíveis no repositório do projeto. Licenciado sob a GNU General Public License v3.0."</string>
     <string name="licenses_attributions_tmdb_body">"O Nuvio usa a API do TMDB para metadados de filmes e séries, imagens, trailers, elenco, dados de produção, coleções e recomendações. Este produto usa a API do TMDB, mas não é aprovado nem certificado pelo TMDB."</string>

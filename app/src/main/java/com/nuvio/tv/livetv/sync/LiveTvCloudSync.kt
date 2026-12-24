@@ -199,6 +199,18 @@ class LiveTvCloudSync @Inject constructor(
     /** Whether a Nuvio account is signed in on this TV that Setup Sync can use. */
     fun accountSignedIn(): Boolean = available && authManager.authState.value is AuthState.FullAccount
 
+    /** Signed in with Setup Sync off, never turned off by the person, and its page not shown for this account yet. */
+    fun needsAsking(): Boolean {
+        val uid = (authManager.authState.value as? AuthState.FullAccount)?.userId ?: return false
+        return available && !isEnabled(uid) && !store.getBoolean(KEY_DECLINED + uid, false) && !store.getBoolean(KEY_ASKED + uid, false)
+    }
+
+    /** Setup Sync's page was shown and answered for this account. */
+    fun markAsked() {
+        val uid = (authManager.authState.value as? AuthState.FullAccount)?.userId ?: return
+        store.edit().putBoolean(KEY_ASKED + uid, true).apply()
+    }
+
     // ------------------------------------------------------------------ what the settings screen does
 
     fun syncNow() {
@@ -850,6 +862,7 @@ class LiveTvCloudSync @Inject constructor(
         const val CLOUD_URL = "https://livetv-cloud.nuvioplusiptv.workers.dev"
         private const val KEY_ENABLED = "enabled_"
         private const val KEY_DECLINED = "declined_"
+        private const val KEY_ASKED = "asked_"
         private const val KEY_BASE_USER = "base_user"
         private const val KEY_LAST_SYNC = "last_sync"
         private const val KEY_LOCAL_HASH = "local_hash"

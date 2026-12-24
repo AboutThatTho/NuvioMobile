@@ -226,6 +226,18 @@ Everything since 1.2.6-beta.1.
 - The option to turn the TV's own launcher back on stays in Settings after you've removed that launcher.
 - Phones and tablets no longer get the TV's Home screen setup. They open on a matching welcome screen where you sign in to Nuvio or skip it, with no QR code.
 - Tablets now respond to touch when held sideways too, the same as phones.
+- Tablets and phones: Every button in the quick settings panel takes taps, and a press and hold opens its menu. The same goes for the Notifications panel and the profile editor.
+- Tablets and phones held sideways: A menu button is always at the top left, so there's always something to tap to open the side menu.
+- Tablets and phones: Swiping in from the edge opens the side menu and it stays open; it used to flash and close.
+- Tablets: Settings at the bottom of the side menu is no longer under the tablet's own taskbar, where it couldn't be tapped.
+- Tablets and phones: Home scrolls as one page, with the hero moving away with the rows, and the clock and buttons at the top step aside.
+- Tablets and phones: Swipe the hero left or right for the next or previous title. Its Play, Library and Rate buttons take taps, and it moves on by itself.
 - Create Your Own Channel: the line of text under the title is gone, so the top of the page has room to breathe.
 - Create Your Own Channel: the "Kind" row is now called "Genre", in every language.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
+- Setup Sync's page now shows after you sign in even if you skip the launcher setup, and on phones and tablets. If you were already signed in without syncing, it shows once the next time you open the app.
+- The app is now called "Nuvio Launcher" everywhere, in every language, including the name under its icon. Test builds are called "Nuvio Launcher Test".
+- New app icon on phones and tablets: the Nuvio logo with "Launcher" under it, filling the whole icon, in all six icon colors.
+- New TV banner with the new logo, in all six icon colors.
+- The new logo replaces the old one in About, on the sign-in screen and on every page your phone opens, in the color you picked for the app icon.
+- Backups now save in Downloads › Nuvio Launcher. Backups you made before still show up under Restore.

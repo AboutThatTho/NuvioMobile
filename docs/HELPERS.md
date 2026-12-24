@@ -29,7 +29,7 @@ to change a line, change the KDoc.
   - `brandGradientBackground()`: The purple-to-black diagonal gradient the sign-in screen uses behind the Nuvio logo, so the launcher setup looks like the rest of first-run instead of a plai...
   - `promoGlowBackground()`: The launcher's promo art behind the setup's first screen: near-black violet, lit purple top left and teal bottom right.
 - `BrandWordmark.kt`
-  - `BrandWordmark()`
+  - `BrandWordmark()`: [LauncherLogo] in the colours picked under App Icon & Banner.
 - `CardDepthEffect.kt`
   - `LocalCardDepthStyle`
   - `nuvioCardDepth()`
@@ -371,6 +371,7 @@ to change a line, change the KDoc.
   - `spokenHeading()`: Marks a page or section title as a heading, so TalkBack can jump from one to the next.
   - `spokenButton()`: A drawn button that only answers a finger (`mobileTap`): what TalkBack calls it, in place of what is drawn in it.
   - `quietTap()`: A dialog's dim background, or the panel on it, taking a finger's tap.
+  - `tapBehind()`: A tap on what lies behind a panel's buttons ([quietTap] without the focus).
   - `spokenChosen()`: The chosen one of a list, for a row or card that shows it only with a colour or a tick.
   - `spokenActions()`: Offers what otherwise takes a press and hold, a drag or a key as named actions in TalkBack's menu.
   - `spokenMore()`: What a press and hold does, as TalkBack's "More actions".
@@ -630,7 +631,7 @@ to change a line, change the KDoc.
 - `AppLocaleContext.kt`
   - `withAppLocale()`: Resolves this context against the app's own language setting.
 - `AppLogo.kt`
-  - `readAppLogoBytes()`: Raw bytes of the app wordmark image, served to the web-config pages, or null when the resource cannot be read.
+  - `readAppLogoBytes()`: The launcher logo as a PNG for the web-config pages, or null when it can't be drawn.
 - `EpisodeReleaseDateParser.kt`
   - `parseEpisodeReleaseLocalDate()`: Converts timestamped episode releases into the viewer's local calendar date.
   - `isEpisodeReleaseAired()`: Returns whether a known release has been reached.

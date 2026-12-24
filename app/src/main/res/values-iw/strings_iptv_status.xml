@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"שמירת ההגדרות שלי"</string>
     <string name="iptv_setup_sync_not_now">"לא עכשיו"</string>
     <string name="iptv_setup_sync_saved_title">"יש לכם הגדרת Live TV שמורה"</string>
-    <string name="iptv_setup_sync_saved_body">"לטלוויזיה הזו יש גם הגדרה משלה. שילוב שומר את רשימות ההשמעה והמדריכים משניהם. שימוש בהגדרה השמורה מחליף את מה שיש בטלוויזיה הזו."</string>
+    <string name="iptv_setup_sync_saved_body">"למכשיר הזה יש גם הגדרה משלה. שילוב שומר את רשימות ההשמעה והמדריכים משניהם. שימוש בהגדרה השמורה מחליף את מה שיש במכשיר הזה."</string>
     <string name="iptv_setup_sync_combine">"שילוב של שתיהן"</string>
     <string name="iptv_setup_sync_use_saved">"שימוש בהגדרה השמורה"</string>
     <string name="iptv_live_notice_switched_backup">%1$s לא עובד כרגע. עברנו ל-%2$s מ-%3$s.</string>

@@ -57,6 +57,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.LocalContentFocusRequester
 import com.nuvio.tv.LocalOpenSidebar
+import com.nuvio.tv.domain.model.DiscoverRating
+import com.nuvio.tv.mobile.mobileHeroSwipe
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.screens.detail.upgradeTmdbImageUrl
 import com.nuvio.tv.ui.theme.NuvioSpacing
@@ -66,7 +68,7 @@ import com.nuvio.tv.ui.util.tryRequestFocus
 private const val HERO_PEEK_FALLBACK = 0.31f
 
 /** Under the first row, so its cards don't touch the screen's edge. */
-private val PEEK_BOTTOM_MARGIN = NuvioSpacing.tokens.lg
+internal val PEEK_BOTTOM_MARGIN = NuvioSpacing.tokens.lg
 
 /**
  * How much of the first row shows under the hero: all of it, whatever its card style and size. Measured by
@@ -85,11 +87,23 @@ internal class HeroPeek {
     /** The Live TV row opens right under the full hero, and no channel is previewing in the rows' own hero (set by ModernHomeRowsList). */
     var heroOverDrawer by mutableStateOf(false)
 
+    /**
+     * On a phone or tablet the hero and the rows are one page moved by the finger: how far it is scrolled, in px (set by
+     * ModernHomeRowsList). Null on a TV, where the highlight moves it ([scrolled]).
+     */
+    var touchScroll by mutableStateOf<(() -> Float)?>(null)
+
+    /** Back to the hero by touch's own scrolling (a keyboard's Up from the first row). */
+    var scrollToHero: () -> Unit = {}
+
+    /** The hero's height, all of the page. */
+    var pagePx by mutableIntStateOf(0)
+
     /** The page is scrolled all the way past the full hero: nothing of it shows. */
-    fun pastHero(): Boolean = scrolled() >= 1f && drawerShown() <= 0f
+    fun pastHero(): Boolean = touchScroll?.let { it() >= pagePx } ?: (scrolled() >= 1f && drawerShown() <= 0f)
 
     /** How much of the rows' own hero shows. */
-    fun rowsHeroAlpha(): Float = rowsHeroAlphaAt(scrolled()) * (1f - drawerShown())
+    fun rowsHeroAlpha(): Float = if (touchScroll != null) 0f else rowsHeroAlphaAt(scrolled()) * (1f - drawerShown())
 
     /** Settings › Layout › Center a Short First Row. */
     var centresShortRow by mutableStateOf(false)
@@ -108,7 +122,7 @@ internal class HeroPeek {
         if (rowPx == 0) screenPx * HERO_PEEK_FALLBACK else viewportPx - heightPx(screenPx, marginPx)
 
     /** Where the rows are now, below their own place. */
-    fun rowsOffsetPx(screenPx: Float, marginPx: Float): Float = (1f - scrolled()) * shiftPx(screenPx, marginPx)
+    fun rowsOffsetPx(screenPx: Float, marginPx: Float): Float = if (touchScroll != null) 0f else (1f - scrolled()) * shiftPx(screenPx, marginPx)
 }
 
 /** Set on the Home page under the full-screen hero only (collections reuse its rows). */
@@ -181,6 +195,11 @@ internal fun HeroLandingHost(
     val active = slides.isNotEmpty()
 
     val peek = viewModel.peek
+    val touch = active && com.nuvio.tv.mobile.rememberTouchHome()
+    androidx.compose.runtime.DisposableEffect(touch) {
+        peek.touchScroll = if (touch) ({ 0f }) else null
+        onDispose { peek.touchScroll = null }
+    }
     var landing by remember { mutableStateOf(viewModel.landing || scrollToTopTrigger != viewModel.topHandled) }
     var rowsFocused by remember { mutableStateOf(false) }
     var heroFocused by remember { mutableStateOf(false) }
@@ -209,6 +228,34 @@ internal fun HeroLandingHost(
     val nextKey = if (rtl) Key.DirectionLeft else Key.DirectionRight
     val menuKey = if (rtl) Key.DirectionRight else Key.DirectionLeft
     val openSideMenu = LocalOpenSidebar.current
+
+    /** OK on [button], or on the [choice] of rating Rate has opened. */
+    fun press(button: HeroButton, choice: DiscoverRating?) {
+        val slide = slides.getOrNull(slideIndex) ?: return
+        val item = slide.item
+        if (item == null || actions == null || button == HeroButton.PLAY) {
+            // The page that opens shows this while it loads; left alone it is the first row's picture.
+            HeroBackdropState.update(upgradeTmdbImageUrl(slide.backdropUrl))
+            onOpen(slide.itemId, slide.apiType)
+        } else if (button == HeroButton.LIBRARY) {
+            actions.onToggleLibrary(item)
+        } else if (choice == null) {
+            buttons.openChoices(actions.rating?.invoke(item))
+        } else {
+            // The rating it already has, picked again, takes it off.
+            actions.onRate(item, choice.takeIf { it != actions.rating?.invoke(item) })
+            buttons.closeChoices()
+        }
+    }
+
+    /** What TalkBack and a tap do with the hero: open the title. */
+    fun Modifier.heroOpens(): Modifier = semantics(mergeDescendants = true) {
+        role = Role.Button
+        onClick {
+            slides.getOrNull(slideIndex)?.let { onOpen(it.itemId, it.apiType) }
+            true
+        }
+    }
 
     LaunchedEffect(enabled) { if (enabled) viewModel.refreshIfStale() }
 
@@ -281,7 +328,12 @@ internal fun HeroLandingHost(
     Box(
         modifier = modifier
             .fillMaxSize()
-            .onSizeChanged { pageHeightPx = it.height }
+            .onSizeChanged { pageHeightPx = it.height; peek.pagePx = it.height }
+            .mobileHeroSwipe(touch, bottomPx = { pageHeightPx - peek.heightPx(pageHeightPx.toFloat(), margin) - (peek.touchScroll?.invoke() ?: 0f) }) { forward ->
+                buttons.closeChoices()
+                slideIndex = Math.floorMod(slideIndex + if (forward) 1 else -1, slides.size)
+                pagedByHand = true
+            }
             .then(if (active) Modifier.pageBackground(SolidColor(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)) else Modifier)
             .onPreviewKeyEvent { event ->
                 // Keys before the hero has loaded are the person using the rows: don't take Home over later.
@@ -296,7 +348,7 @@ internal fun HeroLandingHost(
                     .fillMaxSize()
                     .graphicsLayer {
                         // Scrolls with the rows, as one page: always solid, never fading in or out by itself.
-                        translationY = -progress * peek.shiftPx(size.height, PEEK_BOTTOM_MARGIN.toPx())
+                        translationY = -(peek.touchScroll?.invoke() ?: (progress * peek.shiftPx(size.height, PEEK_BOTTOM_MARGIN.toPx())))
                         alpha = if (peek.pastHero()) 0f else 1f // scrolled past: not drawn
                     }
                     .focusRequester(HeroLanding.requester)
@@ -306,6 +358,7 @@ internal fun HeroLandingHost(
                         if (it.hasFocus) {
                             landing = true
                             downIntent = false
+                            peek.scrollToHero()
                         }
                     }
                     .upToHomeTopBar() // Up reaches the launcher's top bar (HomeTopBarHeader.kt)
@@ -317,23 +370,7 @@ internal fun HeroLandingHost(
                                 true
                             }
                             event.type == KeyEventType.KeyUp && event.key.isSelectKey() -> {
-                                slides.getOrNull(slideIndex)?.let { slide ->
-                                    val item = slide.item
-                                    val choice = buttons.choice
-                                    if (item == null || actions == null || buttons.selected == HeroButton.PLAY) {
-                                        // The page that opens shows this while it loads; left alone it is the first row's picture.
-                                        HeroBackdropState.update(upgradeTmdbImageUrl(slide.backdropUrl))
-                                        onOpen(slide.itemId, slide.apiType)
-                                    } else if (buttons.selected == HeroButton.LIBRARY) {
-                                        actions.onToggleLibrary(item)
-                                    } else if (choice == null) {
-                                        buttons.openChoices(actions.rating?.invoke(item))
-                                    } else {
-                                        // The rating it already has, picked again, takes it off.
-                                        actions.onRate(item, choice.takeIf { it != actions.rating?.invoke(item) })
-                                        buttons.closeChoices()
-                                    }
-                                }
+                                press(buttons.selected, buttons.choice)
                                 true
                             }
                             event.type != KeyEventType.KeyDown -> false
@@ -354,15 +391,11 @@ internal fun HeroLandingHost(
                             else -> false
                         }
                     }
-                    .focusable()
-                    .semantics(mergeDescendants = true) {
-                        role = Role.Button
-                        onClick {
-                            slides.getOrNull(slideIndex)?.let { onOpen(it.itemId, it.apiType) }
-                            true
-                        }
-                    }
+                    .focusable() // theme-check: ok: heroOpens takes the tap
+                    // By touch only the part above the rows opens the title (below).
+                    .then(if (touch) Modifier else Modifier.heroOpens())
             ) {
+                if (touch) Box(Modifier.fillMaxWidth().fillMaxHeight((1f - peek.heightPx(pageHeightPx.toFloat(), margin) / pageHeightPx.coerceAtLeast(1)).coerceIn(0f, 1f)).heroOpens())
                 androidx.compose.runtime.DisposableEffect(Unit) {
                     HeroLanding.attached = true
                     onDispose { HeroLanding.attached = false }
@@ -373,11 +406,13 @@ internal fun HeroLandingHost(
                     index = slideIndex.coerceIn(0, slides.lastIndex),
                     onAdvance = { slideIndex = (slideIndex + 1) % slides.size; pagedByHand = false },
                     pagedByHand = pagedByHand,
-                    visible = showLanding || onScreen,
+                    visible = if (touch) onScreen else showLanding || onScreen,
+                    touch = touch,
                     focused = heroFocused,
                     buttons = buttons,
                     shownButtons = shownButtons,
                     actions = actions,
+                    onPress = if (touch) ({ button, choice -> press(button, choice) }) else null,
                     onPictureShown = viewModel::onPictureShown
                 )
                 // Blends the picture's bottom edge into the page as it scrolls up.
@@ -387,7 +422,7 @@ internal fun HeroLandingHost(
                         .fillMaxWidth()
                         .fillMaxHeight(0.3f)
                         .underSideMenu()
-                        .graphicsLayer { alpha = (progress * 4f).coerceAtMost(1f) }
+                        .graphicsLayer { alpha = ((peek.touchScroll?.let { it() / size.height } ?: progress) * 4f).coerceAtMost(1f) }
                         .background(Brush.verticalGradient(listOf(Color.Transparent, com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)))
                 )
             }

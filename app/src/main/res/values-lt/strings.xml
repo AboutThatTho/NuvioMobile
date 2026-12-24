@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="type_movie">Filmas</string>
     <string name="type_series">Serialas</string>
     <string name="type_unknown">Nežinoma</string>
@@ -1047,7 +1046,7 @@
     <string name="about_licenses_attributions">Licencijos ir šaltiniai</string>
     <string name="about_licenses_attributions_subtitle">Duomenų šaltiniai, padėkos ir „Android“ licencijos</string>
     <string name="licenses_attributions_title">Licencijos ir šaltiniai</string>
-    <string name="licenses_attributions_subtitle">„Nuvio TV“ naudojami duomenų teikėjai, paslaugų šaltiniai ir „Android“ atkūrimo licencijos.</string>
+    <string name="licenses_attributions_subtitle">„Nuvio Launcher“ naudojami duomenų teikėjai, paslaugų šaltiniai ir „Android“ atkūrimo licencijos.</string>
     <string name="licenses_attributions_section_app">PROGRAMOS LICENCIJA</string>
     <string name="licenses_attributions_section_data">DUOMENYS IR PASLAUGOS</string>
     <string name="licenses_attributions_section_playback">„ANDROID“ ATKŪRIMO LICENCIJOS</string>
@@ -2253,7 +2252,7 @@
     <string name="cd_trailer_controls">Anonso valdikliai</string>
     <string name="cd_seek_bar">Persukimo juosta</string>
     <string name="cd_unlink">Atsieti</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">„Trakt“ logotipas</string>
     <string name="cd_trakt_qr">„Trakt“ aktyvavimo QR kodas</string>
     <string name="cd_imdb">IMDb</string>
@@ -2264,7 +2263,6 @@
     <string name="cd_expand">Išskleisti %1$s</string>
     <string name="cd_collapse">Suskleisti %1$s</string>
     <string name="cd_qr_login">Prisijungimo QR kodas</string>
-    <string name="cd_nuvio">Nuvio</string>
     <string name="debug_signin_success">Sėkmingai prisijungta</string>
     <string name="debug_generate_description">Derinimo metu sukurtas %1$s elementas Nr. %2$d</string>
     <string name="debug_generate_result_failed">Nepavyko: %1$s</string>
@@ -2573,7 +2571,7 @@
     <string name="autoplay_regex_preset_english">Anglų</string>
     <string name="autoplay_regex_preset_no_cam_ts">Be CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Be REMUX/HDR</string>
-    <string name="playback_player_internal_desc">Naudoti integruotą „NuvioTV“ grotuvą</string>
+    <string name="playback_player_internal_desc">Naudoti integruotą „Nuvio Launcher“ grotuvą</string>
     <string name="player_torrent_peer_info">Siuntėjų: %1$d · dalyvių: %2$d</string>
     <string name="player_torrent_buffered_status">Buferyje: %1$s · %2$s · %3$s</string>
     <string name="player_torrent_status">%1$s · %2$s</string>

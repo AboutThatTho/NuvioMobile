@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"Bewaar mijn instellingen"</string>
     <string name="iptv_setup_sync_not_now">"Niet nu"</string>
     <string name="iptv_setup_sync_saved_title">"Je hebt opgeslagen Live TV-instellingen"</string>
-    <string name="iptv_setup_sync_saved_body">"Deze tv heeft ook zijn eigen instellingen. Combineren behoudt de afspeellijsten en gidsen van beide. De opgeslagen instellingen gebruiken vervangt wat er op deze tv staat."</string>
+    <string name="iptv_setup_sync_saved_body">"Dit apparaat heeft ook zijn eigen instellingen. Combineren behoudt de afspeellijsten en gidsen van beide. De opgeslagen instellingen gebruiken vervangt wat er op dit apparaat staat."</string>
     <string name="iptv_setup_sync_combine">"Beide combineren"</string>
     <string name="iptv_setup_sync_use_saved">"Opgeslagen instellingen gebruiken"</string>
     <string name="iptv_live_notice_switched_backup">%1$s werkt op dit moment niet. Overgeschakeld naar %2$s vanaf %3$s.</string>

@@ -142,10 +142,10 @@
     <string name="preflight_ready_body">"Scanne den Code mit dem Handy, den Rest erledigt es."</string>
     <string name="preflight_ready_body_fire">"Scanne den Code mit dem Handy. Wenn der Fernseher eine Verbindungsanfrage und dann Debugging zulassen zeigt, drücke jeweils Runter, dann OK."</string>
     <string name="setup_flow_welcome_heading">"Los geht\'s mit der Einrichtung"</string>
-    <string name="setup_home_body">"Android bittet dich, eine Home-App zu wählen. Wähle Nuvio TV Launcher und dann Als Standard festlegen."</string>
+    <string name="setup_home_body">"Android bittet dich, eine Home-App zu wählen. Wähle Nuvio Launcher und dann Als Standard festlegen."</string>
     <string name="setup_home_title">"Mach Nuvio zu deiner Home-App"</string>
     <string name="setup_notifications_body">"Damit kann Nuvio die Benachrichtigungen deines Fernsehers unter der Glocke auf der Startseite zeigen."</string>
-    <string name="setup_notifications_hint">"Schalte in der Liste Nuvio TV Launcher ein und drücke dann Zurück."</string>
+    <string name="setup_notifications_hint">"Schalte in der Liste Nuvio Launcher ein und drücke dann Zurück."</string>
     <string name="setup_notifications_title">"Benachrichtigungen des Fernsehers anzeigen"</string>
     <string name="setup_override_blocked">"Android sperrt diesen Schalter für Apps, die nicht aus dem Play Store stammen, und dieser Fernseher hat kein Menü, um ihn zu erlauben."</string>
     <string name="setup_override_body">"Google TV öffnet zuerst seinen eigenen Startbildschirm. Mit der Übernahme der Home-Taste kann Nuvio das übernehmen."</string>

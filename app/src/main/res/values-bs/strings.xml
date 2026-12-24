@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="type_movie">Film</string>
     <string name="type_series">Serija</string>
     <string name="type_unknown">Nepoznato</string>
@@ -1217,7 +1216,7 @@
     <string name="cd_preview">Pregled</string>
     <string name="cd_test">Testiraj</string>
     <string name="cd_unlink">Odspoji</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Trakt Logo</string>
     <string name="cd_trakt_qr">Trakt QR za aktivaciju</string>
     <string name="cd_imdb">IMDb</string>
@@ -1227,7 +1226,6 @@
     <string name="cd_expand">Proširi %1$s</string>
     <string name="cd_collapse">Skupi %1$s</string>
     <string name="cd_qr_login">QR kod za prijavu</string>
-    <string name="cd_nuvio">Nuvio</string>
 
     <!-- Debug -->
     <string name="debug_signin_success">Uspješno prijavljeno</string>
@@ -1539,7 +1537,7 @@
     <string name="about_licenses_attributions">"Licence i zasluge"</string>
     <string name="licenses_attributions_title">"Licence i zasluge"</string>
     <string name="about_licenses_attributions_subtitle">"Izvori podataka, zahvale i Android licence"</string>
-    <string name="licenses_attributions_subtitle">"Provajderi podataka, zasluge za usluge i Android licence za reprodukciju koje koristi Nuvio TV."</string>
+    <string name="licenses_attributions_subtitle">"Provajderi podataka, zasluge za usluge i Android licence za reprodukciju koje koristi Nuvio Launcher."</string>
     <string name="licenses_attributions_section_app">"LICENCA APLIKACIJE"</string>
     <string name="licenses_attributions_section_data">"PODACI I USLUGE"</string>
     <string name="licenses_attributions_section_playback">"ANDROID LICENCE ZA REPRODUKCIJU"</string>
@@ -2895,7 +2893,7 @@
     <string name="autoplay_regex_preset_dolby_atmos_dts">"Dolby Atmos / DTS"</string>
     <string name="autoplay_regex_preset_no_cam_ts">"Bez CAM/TS"</string>
     <string name="autoplay_regex_preset_no_remux_hdr">"Bez REMUX/HDR"</string>
-    <string name="playback_player_internal_desc">"Koristi ugrađeni player NuvioTV-a"</string>
+    <string name="playback_player_internal_desc">"Koristi ugrađeni player Nuvio Launcher-a"</string>
     <string name="player_torrent_peer_info">"%1$d seedova · %2$d peerova"</string>
     <string name="player_torrent_buffered_status">"%1$s u baferu · %2$s · %3$s"</string>
     <string name="player_torrent_status">"%1$s · %2$s"</string>

@@ -151,10 +151,10 @@
     <string name="preflight_ready_body">"امسح الرمز بهاتفك وسيتولى الباقي."</string>
     <string name="preflight_ready_body_fire">"امسح الرمز بهاتفك. عندما يعرض التلفزيون طلب اتصال ثم السماح بتصحيح الأخطاء، اضغط أسفل ثم OK في كل منهما."</string>
     <string name="setup_flow_welcome_heading">"لنبدأ الإعداد"</string>
-    <string name="setup_home_body">"سيطلب منك Android اختيار تطبيق الشاشة الرئيسية. اختر Nuvio TV Launcher ثم التعيين كافتراضي."</string>
+    <string name="setup_home_body">"سيطلب منك Android اختيار تطبيق الشاشة الرئيسية. اختر Nuvio Launcher ثم التعيين كافتراضي."</string>
     <string name="setup_home_title">"اجعل Nuvio تطبيق الشاشة الرئيسية"</string>
     <string name="setup_notifications_body">"يتيح لـ Nuvio عرض إشعارات تلفزيونك تحت الجرس في الشاشة الرئيسية."</string>
-    <string name="setup_notifications_hint">"في القائمة التي تُفتح، شغّل Nuvio TV Launcher ثم اضغط رجوع."</string>
+    <string name="setup_notifications_hint">"في القائمة التي تُفتح، شغّل Nuvio Launcher ثم اضغط رجوع."</string>
     <string name="setup_notifications_title">"عرض إشعارات تلفزيونك"</string>
     <string name="setup_override_blocked">"يمنع Android هذا المفتاح للتطبيقات غير المثبّتة من متجر Play، ولا توجد في هذا التلفزيون قائمة للسماح به."</string>
     <string name="setup_override_body">"يفتح Google TV شاشته الرئيسية أولًا. تجاوز زر Home يتيح لـ Nuvio أن يحل محلها."</string>

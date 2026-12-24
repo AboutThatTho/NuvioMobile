@@ -59,6 +59,7 @@ import coil3.imageLoader
 import coil3.request.ImageRequest
 import com.nuvio.tv.R
 import com.nuvio.tv.core.performance.PerformanceMode
+import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.ui.screens.ambient.AmbientSlide
 import com.nuvio.tv.ui.screens.settings.MemoryBudget
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -101,6 +102,10 @@ internal fun HeroLandingSlides(
     shownButtons: List<HeroButton>,
     actions: HeroTitleActions?,
     onPictureShown: () -> Unit,
+    /** By touch the hero never has the highlight: it moves on by itself while it is on screen. */
+    touch: Boolean = false,
+    /** A finger on a button (null on a TV: the hero takes OK for them). */
+    onPress: ((HeroButton, DiscoverRating?) -> Unit)? = null,
     modifier: Modifier = Modifier
 ) {
     val context = LocalContext.current
@@ -120,8 +125,8 @@ internal fun HeroLandingSlides(
         next.logoUrl?.let { context.imageLoader.enqueue(ImageRequest.Builder(context).data(it).build()) }
     }
     // Moving along the buttons starts the wait over, and choosing a rating holds the title.
-    LaunchedEffect(index, slides.size, running, focused, buttons.selected, buttons.choice) {
-        if (!running || !focused || slides.size < 2 || buttons.choice != null) return@LaunchedEffect
+    LaunchedEffect(index, slides.size, running, focused || touch, buttons.selected, buttons.choice) {
+        if (!running || !(focused || touch) || slides.size < 2 || buttons.choice != null) return@LaunchedEffect
         delay(if (pagedByHand) AFTER_PAGING_MS else AUTO_ADVANCE_MS)
         onAdvance()
     }
@@ -158,7 +163,8 @@ internal fun HeroLandingSlides(
                     shown = shownButtons,
                     focused = focused,
                     inLibrary = slide.item?.let { actions?.inLibrary?.invoke(it) } == true,
-                    rating = slide.item?.let { actions?.rating?.invoke(it) }
+                    rating = slide.item?.let { actions?.rating?.invoke(it) },
+                    onPress = onPress
                 )
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     HeroLandingCatalog(slide.catalogName, accent = { accent })
