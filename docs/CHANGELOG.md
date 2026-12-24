@@ -90,6 +90,9 @@ Everything since 1.2.6-beta.1.
 - Make Home bigger or smaller with two new sliders, Interface Size and Text Size (75 to 110%).
 - Music or radio that a video interrupted comes back on the Now Playing card when you leave the video. Press play to go on, or let it continue by itself with a new setting. Works with Spotify and other apps too, and after Live TV.
 - The Now Playing card has a heart that adds the song to your Liked Songs.
+- OK on the Now Playing card opens Music's player for a song or radio station, instead of the Music or Radio page.
+- Open in Music (hold OK on a song on Home) plays the song in its row and opens Music's player.
+- An app that has both a TV and a phone version opens its TV version from the Now Playing card, pinned apps and the remote button.
 - New rows for Home: any playlist, Your Music (what you pinned in Music), and your favorite, recent, popular and collected radio stations.
 - Music and radio tiles are the same size as app tiles, with sharper covers and the artist's picture faded in on the right, away from the text.
 - Hold OK on a song, album or station on Home for its options, without opening Music.
