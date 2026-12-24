@@ -421,6 +421,7 @@
     <string name="launcher_settings_hidden_tiles">Ô đã ẩn</string>
     <string name="launcher_settings_hidden_tiles_desc">Các ô bạn đã ẩn từ Cài đặt nhanh. Giữ OK trên một ô ở đó để di chuyển hoặc ẩn.</string>
     <string name="launcher_settings_hidden_tiles_hint">Chọn một ô để hiện lại</string>
+    <string name="launcher_settings_gear_pins_desc">Đặt các trang của Nuvio và kênh yêu thích lên đầu Cài đặt nhanh, bên cạnh các ứng dụng đã ghim.</string>
     <string name="home_top_bar_now_playing">Đang phát và tỷ số</string>
     <string name="home_top_bar_vpn">Huy hiệu VPN</string>
     <string name="home_top_bar_profile_settings">Hồ sơ và cài đặt</string>

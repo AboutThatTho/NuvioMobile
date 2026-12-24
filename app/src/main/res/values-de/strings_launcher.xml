@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Ausgeblendete Kacheln</string>
     <string name="launcher_settings_hidden_tiles_desc">Kacheln, die du in den Schnelleinstellungen ausgeblendet hast. Halte dort OK auf einer Kachel, um sie zu verschieben oder auszublenden.</string>
     <string name="launcher_settings_hidden_tiles_hint">Zum Einblenden auswählen</string>
+    <string name="launcher_settings_gear_pins_desc">Lege Seiten von Nuvio und deine Lieblingssender oben in die Schnelleinstellungen, neben deine angepinnten Apps.</string>
     <string name="home_top_bar_now_playing">Läuft gerade &amp; Ergebnisse</string>
     <string name="home_top_bar_vpn">VPN-Anzeige</string>
     <string name="home_top_bar_profile_settings">Profil &amp; Einstellungen</string>

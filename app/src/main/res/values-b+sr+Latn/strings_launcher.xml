@@ -427,6 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Skrivene pločice</string>
     <string name="launcher_settings_hidden_tiles_desc">Pločice sakrivene iz brzih podešavanja. Drži OK na pločici za pomicanje ili skrivanje.</string>
     <string name="launcher_settings_hidden_tiles_hint">Odaberi jednu za ponovni prikaz</string>
+    <string name="launcher_settings_gear_pins_desc">Stavi Nuvio stranice i omiljene kanale na vrh brzih podešavanja, pored zakačenih aplikacija.</string>
     <string name="home_top_bar_now_playing">Sada svira i rezultati</string>
     <string name="home_top_bar_vpn">Oznaka VPN-a</string>
     <string name="home_top_bar_profile_settings">Profil i podešavanja</string>

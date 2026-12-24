@@ -421,6 +421,7 @@
     <string name="launcher_settings_hidden_tiles">非表示のタイル</string>
     <string name="launcher_settings_hidden_tiles_desc">クイック設定で非表示にしたタイルです。そこでタイルのOKを長押しすると移動や非表示ができます。</string>
     <string name="launcher_settings_hidden_tiles_hint">選ぶともう一度表示します</string>
+    <string name="launcher_settings_gear_pins_desc">Nuvioのページとお気に入りのチャンネルを、クイック設定の上部でピン留めしたアプリの横に置けます。</string>
     <string name="home_top_bar_now_playing">再生中とスコア</string>
     <string name="home_top_bar_vpn">VPNバッジ</string>
     <string name="home_top_bar_profile_settings">プロフィールと設定</string>

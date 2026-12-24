@@ -427,6 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Tuiles masquées</string>
     <string name="launcher_settings_hidden_tiles_desc">Les tuiles masquées dans les réglages rapides. Maintenez OK sur une tuile pour la déplacer ou la masquer.</string>
     <string name="launcher_settings_hidden_tiles_hint">Sélectionnez-en une pour la réafficher</string>
+    <string name="launcher_settings_gear_pins_desc">Placez des pages de Nuvio et vos chaînes favorites en haut des réglages rapides, à côté de vos applis épinglées.</string>
     <string name="home_top_bar_now_playing">En cours &amp; scores</string>
     <string name="home_top_bar_vpn">Badge VPN</string>
     <string name="home_top_bar_profile_settings">Profil &amp; paramètres</string>

@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">লুকানো টাইল</string>
     <string name="launcher_settings_hidden_tiles_desc">কুইক সেটিংস থেকে লুকানো টাইল। সেখানে টাইলে OK ধরে রেখে সরান বা লুকান।</string>
     <string name="launcher_settings_hidden_tiles_hint">আবার দেখাতে একটি বেছে নিন</string>
+    <string name="launcher_settings_gear_pins_desc">Nuvio-র পৃষ্ঠা ও আপনার প্রিয় চ্যানেলগুলো কুইক সেটিংসের উপরে, পিন করা অ্যাপের পাশে রাখুন।</string>
     <string name="home_top_bar_now_playing">এখন চলছে ও স্কোর</string>
     <string name="home_top_bar_vpn">VPN ব্যাজ</string>
     <string name="home_top_bar_profile_settings">প্রোফাইল ও সেটিংস</string>

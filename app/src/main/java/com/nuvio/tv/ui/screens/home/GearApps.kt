@@ -31,16 +31,20 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -54,6 +58,7 @@ import com.nuvio.tv.core.apps.MenuApp
 import com.nuvio.tv.core.apps.RecentApps
 import com.nuvio.tv.launcher.launcherApps
 import com.nuvio.tv.ui.theme.NuvioButtonColors
+import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import kotlinx.coroutines.delay
 
 /** Recent Apps is one line. */
@@ -69,7 +74,7 @@ internal fun rememberMenuApps(packages: List<String>): List<MenuApp> {
     }.value
 }
 
-/** What's pinned to the panel: apps, and radio stations as if they were apps ([RadioGearPins]). */
+/** What's pinned to the panel: apps, and radio stations, Nuvio's pages and TV channels as if they were apps. */
 @Composable
 internal fun rememberGearPins(ids: List<String>): List<MenuApp> {
     val context = LocalContext.current
@@ -81,8 +86,16 @@ private val lastPins = mutableMapOf<String, MenuApp>()
 
 private suspend fun loadGearPins(context: Context, ids: List<String>): List<MenuApp> {
     RadioLogos.init(context)
+    val pages = if (ids.any { GearPage.of(it) != null }) GearPage.available(context) else emptyList()
     return ids.mapNotNull { id ->
-        val pin = RadioGearPins.station(context, id)?.let { MenuApp(id, it.name, null, glyph = false, picture = RadioLogos.logoFor(it)) } ?: launcherApps(context).menuApp(id)
+        val page = GearPage.of(id)
+        val station = RadioGearPins.station(context, id)
+        val pin = when {
+            page != null -> if (page in pages) MenuApp(id, page.label(context), null, glyph = false) else null
+            station != null -> MenuApp(id, station.name, null, glyph = false, picture = RadioLogos.logoFor(station))
+            ChannelGearPins.isChannel(id) -> ChannelGearPins.pin(context, id)
+            else -> launcherApps(context).menuApp(id)
+        }
         if (pin == null) lastPins.remove(id) else lastPins[id] = pin
         pin
     }
@@ -100,8 +113,10 @@ internal fun WarmGearPins() {
 
 private const val WARM_AFTER_MS = 4_000L
 
-/** Opens a pin: the app, or the station starts playing. False when the app can't be opened. */
+/** Opens a pin: the app, page or channel, or the station starts playing. False when the app can't be opened. */
 internal fun openGearPin(context: Context, id: String): Boolean {
+    GearPage.of(id)?.let { openGearPage(context, it); return true }
+    if (ChannelGearPins.isChannel(id)) { ChannelGearPins.open(context, id); return true }
     val station = RadioGearPins.station(context, id) ?: return launcherApps(context).launch(id)
     RadioPlayback.play(context, listOf(station), 0)
     return true
@@ -186,7 +201,7 @@ internal fun GearTile(
 /** Places in one line of the gear panel's pins. */
 internal const val GEAR_PINS_PER_ROW = 6
 
-/** The gear panel's pinned apps and stations: icons in one bar, more lines when they don't fit one. Hold OK for a pin's menu. */
+/** The gear panel's pins: icons in one bar, more lines when they don't fit one. Hold OK for a pin's menu. */
 @Composable
 internal fun GearPinsRow(pins: List<MenuApp>, carrying: String?, onOpen: (MenuApp) -> Unit, onLongClick: (MenuApp) -> Unit) {
     FlowRow(
@@ -214,9 +229,20 @@ internal fun GearPinsRow(pins: List<MenuApp>, carrying: String?, onOpen: (MenuAp
     }
 }
 
-/** An app's side-menu icon; a one-colour one takes the text's colour. */
+/** An app's side-menu icon, or a pinned page's; a one-colour one takes the text's colour. */
 @Composable
 internal fun MenuAppIcon(app: MenuApp, size: Dp) {
+    GearPage.of(app.packageName)?.let { page ->
+        val painter = page.iconRes?.let { rememberRawSvgPainter(it, size) } ?: rememberVectorPainter(page.icon!!)
+        Icon(painter, contentDescription = app.label, tint = LocalContentColor.current, modifier = Modifier.size(size))
+        return
+    }
+    if (ChannelGearPins.isChannel(app.packageName)) {
+        var failed by remember(app.picture) { mutableStateOf(app.picture.isNullOrBlank()) }
+        if (failed) Icon(Icons.Default.LiveTv, contentDescription = app.label, tint = LocalContentColor.current, modifier = Modifier.size(size))
+        else coil3.compose.AsyncImage(app.picture, contentDescription = app.label, modifier = Modifier.size(size), onError = { failed = true })
+        return
+    }
     if (app.picture != null) {
         coil3.compose.AsyncImage(
             model = app.picture,

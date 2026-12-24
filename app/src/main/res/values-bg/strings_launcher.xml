@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Скрити плочки</string>
     <string name="launcher_settings_hidden_tiles_desc">Плочки, скрити от бързите настройки. Задръжте OK върху плочка там, за да я преместите или скриете.</string>
     <string name="launcher_settings_hidden_tiles_hint">Изберете, за да се покаже отново</string>
+    <string name="launcher_settings_gear_pins_desc">Поставете страници на Nuvio и любимите си канали най-горе в бързите настройки, до закачените приложения.</string>
     <string name="home_top_bar_now_playing">Сега се пуска и резултати</string>
     <string name="home_top_bar_vpn">Значка VPN</string>
     <string name="home_top_bar_profile_settings">Профил и настройки</string>

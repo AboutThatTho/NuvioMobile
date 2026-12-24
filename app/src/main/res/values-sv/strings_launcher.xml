@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Dolda rutor</string>
     <string name="launcher_settings_hidden_tiles_desc">Rutor du har dolt från snabbinställningarna. Håll in OK på en ruta där för att flytta eller dölja den.</string>
     <string name="launcher_settings_hidden_tiles_hint">Välj en för att visa den igen</string>
+    <string name="launcher_settings_gear_pins_desc">Lägg sidor från Nuvio och dina favoritkanaler överst i snabbinställningarna, bredvid dina fästa appar.</string>
     <string name="home_top_bar_now_playing">Spelas nu och resultat</string>
     <string name="home_top_bar_vpn">VPN-märke</string>
     <string name="home_top_bar_profile_settings">Profil och inställningar</string>

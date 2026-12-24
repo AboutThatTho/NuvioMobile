@@ -430,6 +430,7 @@
     <string name="launcher_settings_hidden_tiles">Paslėptos plytelės</string>
     <string name="launcher_settings_hidden_tiles_desc">Plytelės, paslėptos iš sparčiųjų nustatymų. Laikykite OK ant plytelės, kad ją perkeltumėte ar paslėptumėte.</string>
     <string name="launcher_settings_hidden_tiles_hint">Pasirinkite, kad vėl rodytų</string>
+    <string name="launcher_settings_gear_pins_desc">Įdėkite „Nuvio“ puslapius ir mėgstamus kanalus sparčiųjų nustatymų viršuje, šalia prisegtų programų.</string>
     <string name="home_top_bar_now_playing">Dabar leidžiama ir rezultatai</string>
     <string name="home_top_bar_vpn">VPN ženklelis</string>
     <string name="home_top_bar_profile_settings">Profilis ir nustatymai</string>

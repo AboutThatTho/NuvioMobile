@@ -63,6 +63,7 @@ internal fun LauncherClockWeatherSettings() {
         onClick = { ordering = true }
     )
     if (ordering) TopBarEditor(onDone = { ordering = false })
+    GearPinsSettingsRow()
     HiddenTilesSettingsRow()
     val clockSpot = LauncherClockVisibility.Spot.AMBIENT_CLOCK
     val weatherSpot = LauncherClockVisibility.Spot.AMBIENT_WEATHER

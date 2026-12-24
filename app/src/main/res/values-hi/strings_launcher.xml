@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">छिपी टाइलें</string>
     <string name="launcher_settings_hidden_tiles_desc">क्विक सेटिंग्स से छिपाई गई टाइलें। वहाँ टाइल पर OK दबाए रखकर उसे खिसकाएँ या छिपाएँ।</string>
     <string name="launcher_settings_hidden_tiles_hint">फिर दिखाने के लिए कोई चुनें</string>
+    <string name="launcher_settings_gear_pins_desc">Nuvio के पेज और अपने पसंदीदा चैनल क्विक सेटिंग्स में सबसे ऊपर, पिन किए गए ऐप के पास रखें।</string>
     <string name="home_top_bar_now_playing">अभी चल रहा है और स्कोर</string>
     <string name="home_top_bar_vpn">VPN बैज</string>
     <string name="home_top_bar_profile_settings">प्रोफ़ाइल और सेटिंग्स</string>

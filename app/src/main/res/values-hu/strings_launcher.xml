@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Rejtett csempék</string>
     <string name="launcher_settings_hidden_tiles_desc">A Gyorsbeállításokból elrejtett csempék. Tartsd nyomva az OK-t egy csempén a mozgatáshoz vagy elrejtéshez.</string>
     <string name="launcher_settings_hidden_tiles_hint">Válassz egyet az újbóli megjelenítéshez</string>
+    <string name="launcher_settings_gear_pins_desc">Tedd a Nuvio oldalait és a kedvenc csatornáidat a Gyorsbeállítások tetejére, a kitűzött alkalmazások mellé.</string>
     <string name="home_top_bar_now_playing">Most játszott és eredmények</string>
     <string name="home_top_bar_vpn">VPN-jelvény</string>
     <string name="home_top_bar_profile_settings">Profil és beállítások</string>

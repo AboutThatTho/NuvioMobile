@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">மறைக்கப்பட்ட டைல்கள்</string>
     <string name="launcher_settings_hidden_tiles_desc">விரைவு அமைப்புகளிலிருந்து நீங்கள் மறைத்த டைல்கள். அங்கு டைலில் OK அழுத்திப் பிடித்து நகர்த்தவும் அல்லது மறைக்கவும்.</string>
     <string name="launcher_settings_hidden_tiles_hint">மீண்டும் காட்ட ஒன்றைத் தேர்ந்தெடுக்கவும்</string>
+    <string name="launcher_settings_gear_pins_desc">Nuvio பக்கங்களையும் உங்கள் விருப்பமான சேனல்களையும் விரைவு அமைப்புகளின் மேலே, பின் செய்த ஆப்களுக்கு அருகில் வைக்கவும்.</string>
     <string name="home_top_bar_now_playing">இப்போது இயங்குவது &amp; ஸ்கோர்கள்</string>
     <string name="home_top_bar_vpn">VPN பேட்ஜ்</string>
     <string name="home_top_bar_profile_settings">சுயவிவரம் &amp; அமைப்புகள்</string>

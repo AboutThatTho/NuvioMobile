@@ -223,6 +223,7 @@ internal fun settingsSearchCatalogue(
     }
     group(SettingsCategory.DEFAULT_LAUNCHER) {
         row(R.string.launcher_settings_home_button)
+        row(R.string.app_action_pin_to_gear_panel, R.string.launcher_settings_gear_pins_desc)
         row(R.string.launcher_settings_apps_row_shown, R.string.launcher_settings_apps_row_shown_desc)
         row(R.string.launcher_settings_tile_style, R.string.launcher_settings_tile_style_desc)
         row(R.string.launcher_settings_menu_tile_style, R.string.launcher_settings_menu_tile_style_desc)
