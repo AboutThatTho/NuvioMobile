@@ -2,13 +2,10 @@
 
 package com.nuvio.tv.ui.screens.discover
 
-import com.nuvio.tv.ui.components.menuReturn
-import com.nuvio.tv.ui.components.NuvioPageTop
-import com.nuvio.tv.ui.components.NuvioActionButton
-import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -24,15 +21,13 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Insights
 import androidx.compose.material.icons.filled.Mic
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.foundation.rememberScrollState
-import com.nuvio.tv.domain.model.DiscoverRating
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
@@ -46,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
@@ -54,6 +50,8 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -71,12 +69,23 @@ import com.nuvio.tv.core.discover.DiscoverWatch
 import com.nuvio.tv.core.discover.ask.AskFailure
 import com.nuvio.tv.core.discover.discoverRegion
 import com.nuvio.tv.domain.model.ContentType
+import com.nuvio.tv.domain.model.DiscoverPick
+import com.nuvio.tv.domain.model.DiscoverRating
+import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.PosterShape
-import com.nuvio.tv.domain.model.DiscoverPick
-import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.domain.model.UserProfile
+import com.nuvio.tv.livetv.mui.MuiStillScroll
+import com.nuvio.tv.livetv.mui.muiEdgeFade
+import com.nuvio.tv.mobile.mobilePageScroll
+import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioPageTop
+import com.nuvio.tv.ui.components.NuvioRoundButton
+import com.nuvio.tv.ui.components.NuvioTabRow
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
+import com.nuvio.tv.ui.components.menuReturn
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsHost
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsViewModel
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
@@ -84,7 +93,6 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.discover.ask.AskInputBar
 import com.nuvio.tv.ui.screens.discover.ask.failureText
 import com.nuvio.tv.ui.screens.settings.DiscoverThumbsPage
-import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
@@ -113,13 +121,12 @@ private const val CHOOSING_WHO = "who"
 private const val CHOOSING_COUNTRY = "country"
 private const val FOCUS_TRIES = 8
 private const val WORD_MIXES = "word_mixes"
-private const val WORD_KIND = "word_kind"
+private const val WORD_KIND = "word_kind_"
 private val COMPACT_PAGE = 680.dp
 private const val ROW_TILES = 4
 /** The strip of tiles along the bottom, as a part of the page's height. */
 private const val STRIP_SHARE = .21f
 private val MOBILE_STRIP = 112.dp
-private val TOP_CIRCLE = 36.dp
 private val HERO_PLACE = BiasAlignment(-1f, 0f)
 
 /** Room for the focus edge. Goes inside a scroll modifier, which clips, and comes off the padding outside it. */
@@ -280,7 +287,7 @@ fun DiscoverScreen(
                     top = NuvioTheme.spacing.md
                 )
         ) {
-        val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+        val phone = com.nuvio.tv.mobile.rememberIsCompact()
         val cardScale = com.nuvio.tv.ui.components.pageCardScale()
         val stripHeight = (this@page.maxHeight * STRIP_SHARE * cardScale).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
         // Just under a quarter of the row each, so rounding never pushes the fourth tile past the end.
@@ -555,7 +562,7 @@ private fun discoverTabItems(state: DiscoverScreenState): List<DiscoverTabItem> 
     }
 }
 
-/** The top of the page: the kind of title and Channels as words, and everything else as round icons at the end. */
+/** The top of the page: the kinds of title and Channels as its main tabs, and everything else as round buttons at the end. */
 @Composable
 internal fun DiscoverTopRow(
     answers: DiscoverAnswers,
@@ -582,61 +589,58 @@ internal fun DiscoverTopRow(
     onCountry: () -> Unit
 ) {
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
-    // The words begin where the row of moods below them does.
-    val words: @Composable (Modifier) -> Unit = { slide ->
-        Row(slide) {
-            DiscoverKindPicker(
-                watch = answers.watch,
-                regional = regional,
-                countryOn = countryOn,
-                on = !mixesOn && !onTaste,
-                button = focus(WORD_KIND),
-                onWatch = onWatch,
-                onCountry = onCountry
-            )
-            if (com.nuvio.tv.domain.model.DiscoverMixes.available) {
-                DiscoverWord(stringResource(R.string.discover_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
-            }
+    // The tabs begin where the row of moods below them does.
+    val tabs: @Composable () -> Unit = {
+        DiscoverKindTabs(
+            watch = answers.watch,
+            regional = regional,
+            countryOn = countryOn,
+            on = !mixesOn && !onTaste,
+            tab = { focus(WORD_KIND + it) },
+            onWatch = onWatch,
+            onCountry = onCountry
+        )
+        if (com.nuvio.tv.domain.model.DiscoverMixes.available) {
+            DiscoverWord(stringResource(R.string.discover_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
         }
     }
     val icons: @Composable () -> Unit = {
-        Row(Modifier.padding(start = if (upright) 0.dp else NuvioTheme.spacing.md, end = FOCUS_ROOM), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        Row(Modifier.padding(end = FOCUS_ROOM), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             if (onAsk != null) {
-                DiscoverCircle(stringResource(R.string.discover_or_just_ask), onAsk, focus("ask"), TOP_CIRCLE, on = asking, quiet = true) { DiscoverCircleIcon(Icons.Default.Mic) }
+                NuvioRoundButton(Icons.Default.Mic, stringResource(R.string.discover_or_just_ask), onAsk, focus("ask"), selected = asking)
             }
             Box {
-                DiscoverCircle(stringResource(answers.time.labelRes), onLength, focus("word_length"), TOP_CIRCLE, on = answers.time != DiscoverTime.ANY, quiet = true) {
-                    DiscoverCircleIcon(Icons.Default.Schedule)
-                }
+                NuvioRoundButton(Icons.Default.Schedule, stringResource(answers.time.labelRes), onLength, focus("word_length"), selected = answers.time != DiscoverTime.ANY)
                 if (lengthOpen) DiscoverLengthDropDown(answers, onChoose = onTime, onDismiss = { onTime(null) })
             }
-            DiscoverCircle(stringResource(R.string.discover_your_taste), onOpenTaste, focus(TAB_TASTE), TOP_CIRCLE, on = onTaste, quiet = true) { DiscoverCircleIcon(Icons.Default.Insights) }
+            NuvioRoundButton(Icons.Default.Insights, stringResource(R.string.discover_your_taste), onOpenTaste, focus(TAB_TASTE), selected = onTaste)
             val joined = profiles.filter { it.id in others }
             val active = profiles.firstOrNull { it.id == activeId }
-            DiscoverCircle(
-                label = when (discoverWhoLabel(joined.size, family)) {
-                    DiscoverWhoLabel.JUST_ME -> stringResource(R.string.discover_just_me)
-                    DiscoverWhoLabel.FAMILY -> stringResource(R.string.discover_family_night)
-                    DiscoverWhoLabel.WITH_ONE -> stringResource(R.string.discover_who_and, joined.first().name)
-                    DiscoverWhoLabel.COUNT -> stringResource(R.string.discover_who_count, joined.size + 1)
-                },
-                onClick = onWho,
-                modifier = focus("word_who"),
-                size = TOP_CIRCLE,
-                on = joined.isNotEmpty() || family,
-                quiet = true
-            ) {
-                if (joined.isNotEmpty() || family || active == null) DiscoverCircleIcon(Icons.Default.Groups)
-                else ProfileAvatarCircle(active.name, active.avatarColorHex, size = TOP_CIRCLE - NuvioTheme.spacing.sm, avatarImageUrl = pictures[active.id])
+            val who = when (discoverWhoLabel(joined.size, family)) {
+                DiscoverWhoLabel.JUST_ME -> stringResource(R.string.discover_just_me)
+                DiscoverWhoLabel.FAMILY -> stringResource(R.string.discover_family_night)
+                DiscoverWhoLabel.WITH_ONE -> stringResource(R.string.discover_who_and, joined.first().name)
+                DiscoverWhoLabel.COUNT -> stringResource(R.string.discover_who_count, joined.size + 1)
             }
+            val together = joined.isNotEmpty() || family
+            val picture: (@Composable () -> Unit)? = active?.takeIf { !together }?.let { me ->
+                { ProfileAvatarCircle(me.name, me.avatarColorHex, size = NUVIO_TAB_ROUND - NuvioTheme.spacing.sm, avatarImageUrl = pictures[me.id]) }
+            }
+            NuvioRoundButton(Icons.Default.Groups, who, onWho, focus("word_who").semantics { contentDescription = who }, selected = together, content = picture)
         }
     }
     val exits = Modifier.discoverRowExit(down = down)
-    com.nuvio.tv.ui.components.TabLine { if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { words(Modifier.padding(start = FOCUS_ROOM)) }
-    else Row(exits.fillMaxWidth()) {
-        Box(Modifier.weight(1f)) { words(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = FOCUS_ROOM)) }
-        icons()
-    } }
+    com.nuvio.tv.ui.components.TabLine {
+        if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { NuvioTabRow(Modifier.padding(start = FOCUS_ROOM)) { tabs() } }
+        else Row(exits.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+            val scroll = rememberScrollState()
+            Box(
+                Modifier.weight(1f)
+                    .muiEdgeFade(start = if (scroll.canScrollBackward) FOCUS_ROOM else 0.dp, end = if (scroll.canScrollForward) FOCUS_ROOM else 0.dp)
+            ) { MuiStillScroll { NuvioTabRow(Modifier.horizontalScroll(scroll).padding(horizontal = FOCUS_ROOM), compact = true) { tabs() } } }
+            icons()
+        }
+    }
 }
 
 /** What the page says in place of a title. */

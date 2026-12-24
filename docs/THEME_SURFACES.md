@@ -393,8 +393,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/components/`
   - `NuvioTabs.kt` ×2
 - `ui/screens/discover/`
-  - `DiscoverKindPicker.kt`
-  - `DiscoverPageParts.kt` ×2
+  - `DiscoverKindTabs.kt` ×2
+  - `DiscoverPageParts.kt`
   - `DiscoverStatsPage.kt` ×2
   - `DiscoverTasteScreen.kt` ×3
 - `ui/screens/library/`

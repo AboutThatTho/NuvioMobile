@@ -140,7 +140,7 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
   height or text size in a page, or pad the bar's row above and below (it squashes them).
   `scripts/gen_theme_surfaces.py --check` fails on a page that draws a tab by hand; Nuvio's own strips are named there.
 - **Main tabs are words only, as Library's**: `NuvioTab`, or `MuiTab` on the redesigned pages. No icon beside the name.
-  A button among them that opens a list has an arrow (Discover's kind, Sports' day). Too many to fit go on a second row, as Sports' sports do. Round buttons that aren't tabs (search, settings, tools) stay icons.
+  A button among them that opens a list has an arrow (Sports' day). Too many to fit go on a second row, as Sports' sports do. Round buttons that aren't tabs (search, settings, tools) stay icons.
 - **Up lands on the tab you are on**: put a page's line of tabs, with the buttons beside them, in `TabLine { … }`
   (`ui/components/SelectedTabFocus.kt`). The shared tabs do the rest; without it Up picks whichever button is nearest.
 - **Closing the side menu goes back to where you were**: `Modifier.menuReturn()` on the page's full-size
