@@ -133,13 +133,15 @@ internal fun MuiDownloadsHeader(
         if (savingText != null && !com.nuvio.tv.mobile.rememberIsMobileView()) MuiText(savingText, size = 14, color = Mui.Dim)
         if (canMoveAll) MuiTopRound(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.iptv_od_move_all), onClick = onMoveAll)
         // A plain round ⚙. It opens the folder picker: the only download setting.
+        val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onSettings)
         MuiTopRound(
             Icons.Default.Settings,
             stringResource(if (folderChosen) R.string.mui_dl_settings else R.string.iptv_od_choose_dl_folder),
             selected = !folderChosen,
             iconOnly = folderChosen, // Until a folder is picked the name says what is missing
+            modifier = gear.modifier,
             requester = folderRequester,
-            onClick = onSettings,
+            onClick = gear.onClick,
         )
     })
 }

@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.ContentScale
 import coil3.compose.AsyncImage
 import com.nuvio.tv.ui.components.NuvioMenuDropDown
+import com.nuvio.tv.ui.components.NuvioSettingsDropDown
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.runtime.Composable
@@ -30,8 +31,6 @@ import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.sports.SportsSettings
 import com.nuvio.tv.livetv.sports.SportsViewModel
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
-import com.nuvio.tv.ui.components.NuvioMenuDialog
-import com.nuvio.tv.ui.components.NuvioMenuHeading
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.youtube.YouTubeSettings
@@ -40,7 +39,7 @@ import com.nuvio.tv.youtube.refreshNow
 import kotlinx.coroutines.delay
 
 /*
- * A page's settings button opens a small panel over the page: what you change most, then All Settings
+ * A page's settings button drops down a small panel over the page: what you change most, then All Settings
  * (docs/THEME.md). The panels of Sports, nuTube ([NuTubePanel], opened by its page), Recordings and Downloads; Home, Live TV, Calendar, Search, Music
  * and On Demand have their own, with the same last row ([AllSettingsRow]).
  */
@@ -85,7 +84,7 @@ internal fun AllSettingsRow(onClick: () -> Unit) =
 private fun Panel(title: String, onClose: () -> Unit, onAll: () -> Unit, rows: @Composable (FocusRequester) -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
-    NuvioMenuDialog(title = title, onDismiss = onClose, suppressFirstKeyUp = false) {
+    NuvioSettingsDropDown(title = title, onDismiss = onClose) {
         rows(first)
         AllSettingsRow(onAll)
     }
@@ -244,11 +243,7 @@ private fun DownloadsPanel(onClose: () -> Unit, onAll: () -> Unit) {
     Panel(stringResource(R.string.mui_dl_settings), onClose, onAll) { first ->
         // The folder or quality goes under the name: beside it, a phone has no room for both.
         val row: DownloadRow = { title, _, value, modifier, onClick -> NuvioMenuRow(title, onClick = onClick, modifier = modifier, description = value) }
-        if (profile != null) {
-            NuvioMenuHeading(stringResource(R.string.dls_where))
-            DownloadPlaces(profile, first, row)
-        }
-        NuvioMenuHeading(stringResource(R.string.dls_quality))
+        if (profile != null) DownloadPlaces(profile, first, row)
         DownloadQualities(first.takeIf { profile == null }, row)
     }
 }

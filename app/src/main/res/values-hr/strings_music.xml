@@ -126,7 +126,6 @@
     <string name="music_account_sign_out_youtube">"Odjavi se iz YouTube Music"</string>
     <string name="music_account_qr">"QR kod za prijavu"</string>
     <string name="music_settings_screen_title">"Postavke glazbe"</string>
-    <string name="music_settings_subtitle">"Reprodukcija, zvuk, preuzimanja i mjerači vremena"</string>
     <string name="music_settings_hint">"LIJEVO / DESNO ZA PROMJENU"</string>
     <string name="music_settings_audio_quality">"Kvaliteta zvuka"</string>
     <string name="music_settings_autoplay">"Automatska reprodukcija"</string>

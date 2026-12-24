@@ -124,7 +124,6 @@
     <string name="music_account_sign_out_youtube">"Logga ut från YouTube Music"</string>
     <string name="music_account_qr">"QR-kod för inloggning"</string>
     <string name="music_settings_screen_title">"Musikinställningar"</string>
-    <string name="music_settings_subtitle">"Uppspelning, ljud, nedladdningar och timers"</string>
     <string name="music_settings_hint">"VÄNSTER / HÖGER FÖR ATT ÄNDRA"</string>
     <string name="music_settings_audio_quality">"Ljudkvalitet"</string>
     <string name="music_settings_autoplay">"Autouppspelning"</string>

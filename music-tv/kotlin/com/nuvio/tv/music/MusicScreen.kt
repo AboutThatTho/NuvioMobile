@@ -941,7 +941,8 @@ internal fun MusicTopNavigation(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
             onOpenAccount, toPage.focusRequester(barButtons.account), picture = accountAvatar
         )
-        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, toPage.focusRequester(barButtons.settings))
+        val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onOpenSettings)
+        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), gear.onClick, gear.modifier.then(toPage).focusRequester(barButtons.settings))
     }
     MusicNuvioSize {
         Column {

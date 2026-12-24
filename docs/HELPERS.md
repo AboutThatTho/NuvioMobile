@@ -190,6 +190,11 @@ to change a line, change the KDoc.
   - `NuvioSectionHeading()`: The heading over a row or a section of a page, with an optional line under it.
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
+- `NuvioSettingsDrop.kt`
+  - `SettingsButtonPlace`: A page's settings button that its panel drops down from: put [modifier] on the button and give it [onClick] ([rememberSettingsButton]).
+  - `rememberSettingsButton()`
+  - `NuvioSettingsDropDown()`: A page's settings panel, dropping down from the button that opened it; a plain menu when none did.
+  - `endCircle()`: The round end of a button that also shows its name; the button itself when it is round.
 - `NuvioTabs.kt`
   - `NuvioTab()`: Nuvio's tab, the look of Library's Saved / Cloud / Servers tabs (LibraryViewModeRow): a TV button, the selected tab in the focus-background colour, the other...
   - `NuvioTabSurface()`: [NuvioTab] with its inside left to the caller: an icon-only filter, a logo, a count.

@@ -43,7 +43,6 @@
     <string name="music_account_qr">QR code pour se connecter</string>
     <string name="music_settings_title">Paramètres</string>
     <string name="music_settings_screen_title">Paramètres de musique</string>
-    <string name="music_settings_subtitle">Lecture, son, téléchargements et minuteurs</string>
     <string name="music_settings_hint">GAUCHE / DROITE POUR MODIFIER</string>
     <string name="music_settings_audio_quality">Qualité audio</string>
     <string name="music_settings_autoplay">Lecture automatique</string>

@@ -67,10 +67,11 @@ internal fun MuiSportsTopBar(
             MuiTab(stringResource(t.label), selected = t == tab, onLong = onArrange.takeIf { t == SportsTab.MINE || t == SportsTab.EVENTS }) { onTab(t) }
         }
     }
+    val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onSettings)
     val buttons: @Composable () -> Unit = {
         if (onMultiview != null) MuiTopRound(Icons.Outlined.GridView, stringResource(R.string.mui_multiview), onClick = onMultiview)
         MuiTopRound(Icons.Filled.StarBorder, stringResource(R.string.mui_follow), onClick = onFollow)
-        MuiTopRound(Icons.Filled.Settings, stringResource(R.string.msp_sports_settings), iconOnly = true, onClick = onSettings)
+        MuiTopRound(Icons.Filled.Settings, stringResource(R.string.msp_sports_settings), iconOnly = true, modifier = gear.modifier, onClick = gear.onClick)
     }
     TabLine(selectedTab = selectedTab) {
         if (rememberIsMobileView()) MuiSportsUprightBar(buttons, tabs)

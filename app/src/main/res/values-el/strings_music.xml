@@ -128,7 +128,6 @@
     <string name="music_account_sign_out_youtube">"Αποσύνδεση από το YouTube Music"</string>
     <string name="music_account_qr">"Κωδικός QR για σύνδεση"</string>
     <string name="music_settings_screen_title">"Ρυθμίσεις μουσικής"</string>
-    <string name="music_settings_subtitle">"Αναπαραγωγή, ήχος, λήψεις και χρονοδιακόπτες"</string>
     <string name="music_settings_hint">"ΑΡΙΣΤΕΡΑ / ΔΕΞΙΑ ΓΙΑ ΑΛΛΑΓΗ"</string>
     <string name="music_settings_audio_quality">"Ποιότητα ήχου"</string>
     <string name="music_settings_autoplay">"Αυτόματη αναπαραγωγή"</string>
