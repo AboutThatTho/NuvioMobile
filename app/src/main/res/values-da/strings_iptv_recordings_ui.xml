@@ -60,7 +60,7 @@
     <string name="iptv_recui_delete_all_title">Slet alle af \"%1$s\"?</string>
     <string name="iptv_recui_delete_all_detail">Dette sletter alle %1$d afsnit. Det kan ikke fortrydes.</string>
     <string name="iptv_recui_delete_all">Slet alle</string>
-    <string name="iptv_recui_delete_title">\"Slet \\\"%1$s\\\"?\"</string>
+    <string name="iptv_recui_delete_title">"Slet \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Den optager stadig. Dette stopper den og sletter det, der er optaget.</string>
     <string name="iptv_recui_cant_undo">Dette kan ikke fortrydes.</string>
     <string name="iptv_recui_today_date">I dag · %1$s</string>

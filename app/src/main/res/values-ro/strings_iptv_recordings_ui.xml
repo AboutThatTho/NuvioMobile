@@ -60,7 +60,7 @@
     <string name="iptv_recui_delete_all_title">Ștergi toate episoadele din „%1$s”?</string>
     <string name="iptv_recui_delete_all_detail">Aceasta șterge toate cele %1$d episoade. Nu se poate anula.</string>
     <string name="iptv_recui_delete_all">Șterge tot</string>
-    <string name="iptv_recui_delete_title">\"Ștergi \\\"%1$s\\\"?\"</string>
+    <string name="iptv_recui_delete_title">"Ștergi \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Încă înregistrează. Aceasta o oprește și șterge ce s-a înregistrat.</string>
     <string name="iptv_recui_cant_undo">Nu se poate anula.</string>
     <string name="iptv_recui_today_date">Azi · %1$s</string>

@@ -60,7 +60,7 @@
     <string name="iptv_recui_delete_all_title">Slette alt av «%1$s»?</string>
     <string name="iptv_recui_delete_all_detail">Dette sletter alle %1$d episoder. Det kan ikke angres.</string>
     <string name="iptv_recui_delete_all">Slett alle</string>
-    <string name="iptv_recui_delete_title">\"Slette \"%1$s\"?\"</string>
+    <string name="iptv_recui_delete_title">"Slette \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Det tas fortsatt opp. Dette stopper det og sletter det som er tatt opp.</string>
     <string name="iptv_recui_cant_undo">Dette kan ikke angres.</string>
     <string name="iptv_recui_today_date">I dag · %1$s</string>

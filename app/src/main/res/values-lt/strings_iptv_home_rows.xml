@@ -165,7 +165,7 @@
     <string name="home_rows_add_hint">Pasirinkite, ką rodys eilutė.</string>
     <string name="home_rows_pick_sports_all_detail">Šiuo metu vykstančios rungtynės, turinčios kanalą, tada netrukus prasidėsiančios rungtynės. Kai niekas nevyksta – artimiausios rungtynės. Tos pačios kortelės kaip sporto puslapyje.</string>
     <string name="home_rows_vod_continue_hint">Jūsų tiekėjo filmai ir serijos, kuriuos pradėjote ir nebaigėte, paskutiniai žiūrėti pirmi. OK tęsia nuo ten, kur sustojote</string>
-    <string name="home_rows_limit_all">\"Visi\"</string>
+    <string name="home_rows_limit_all">"Visi"</string>
     <string name="home_rows_sports_live_title">Tiesiogiai dabar Sporte</string>
     <string name="home_rows_started_at">Prasidėjo %1$s</string>
 </resources>

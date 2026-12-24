@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="button_mapper_x_sec_pages">"„Pagini”"</string>
+    <string name="button_mapper_x_sec_pages">"Pagini"</string>
     <string name="button_mapper_page_discover">"Descoperă"</string>
     <string name="button_mapper_page_music">"Muzică"</string>
     <string name="button_mapper_page_calendar">"Calendar"</string>

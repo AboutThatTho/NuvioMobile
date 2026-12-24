@@ -143,7 +143,7 @@
     <string name="iptv_guide_cancel_reminder">Откажи напомнянето</string>
     <string name="iptv_guide_catch_up">Catch-up</string>
     <string name="iptv_guide_change_logo_menu">Смени логото…</string>
-    <string name="iptv_guide_channel_title">\"%1$d  %2$s\"</string>
+    <string name="iptv_guide_channel_title">"%1$d  %2$s"</string>
     <string name="iptv_guide_clear_recent">Изчисти наскоро гледаните</string>
     <string name="iptv_guide_copied_channels_one">Копиран %1$d канал в %2$s</string>
     <string name="iptv_guide_copied_channels_other">Копирани %1$d канала в %2$s</string>
@@ -219,7 +219,7 @@
     <string name="iptv_guide_logo_from_phone">Лого от телефона</string>
     <string name="iptv_guide_logo_libraries">Библиотеки с лога</string>
     <string name="iptv_guide_logo_phone_prompt">Поставете уеб адреса на логото (връзка към картина, завършваща на .png, .jpg, .svg…), после натиснете Изпрати към телевизора.</string>
-    <string name="iptv_guide_logo_phone_steps">1. Сложете телефона си на същия Wi-Fi като този телевизор.\\n2. Сканирайте кода с камерата на телефона си.\\n3. Поставете уеб адреса на логото и натиснете Изпрати към телевизора.</string>
+    <string name="iptv_guide_logo_phone_steps">1. Сложете телефона си на същия Wi-Fi като този телевизор.\n2. Сканирайте кода с камерата на телефона си.\n3. Поставете уеб адреса на логото и натиснете Изпрати към телевизора.</string>
     <string name="iptv_guide_logo_sources_hint">Къде търси Смени логото. Изключете тези, които не искате в списъка.</string>
     <string name="iptv_guide_looking_in_libraries">Търсене в библиотеките с лога и TMDB…</string>
     <string name="iptv_guide_manage_visibility_menu">Управлявай видимостта…</string>

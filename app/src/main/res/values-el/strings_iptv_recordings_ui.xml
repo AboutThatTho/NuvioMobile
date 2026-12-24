@@ -61,7 +61,7 @@
     <string name="iptv_recui_delete_all_title">Διαγραφή όλων των \"%1$s\";</string>
     <string name="iptv_recui_delete_all_detail">Αυτό διαγράφει όλα τα %1$d επεισόδια. Δεν μπορεί να αναιρεθεί.</string>
     <string name="iptv_recui_delete_all">Διαγραφή όλων</string>
-    <string name="iptv_recui_delete_title">\"Διαγραφή \"%1$s\";\"</string>
+    <string name="iptv_recui_delete_title">"Διαγραφή \"%1$s\";"</string>
     <string name="iptv_recui_delete_recording_detail">Εξακολουθεί να εγγράφεται. Αυτό τη σταματά και διαγράφει ό,τι έχει εγγραφεί.</string>
     <string name="iptv_recui_cant_undo">Αυτό δεν μπορεί να αναιρεθεί.</string>
     <string name="iptv_recui_today_date">Σήμερα · %1$s</string>

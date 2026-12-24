@@ -35,8 +35,8 @@
     <string name="iptv_status_drive_unreachable">"Google Drive-ஐ அடைய முடியவில்லை (%1$s)."</string>
     <string name="iptv_status_drive_access_removed">"Google Drive அணுகல் அகற்றப்பட்டது. ஒத்திசைவைத் தொடர மீண்டும் இணைக்கவும்."</string>
     <string name="iptv_status_google_detail">" Google கூறுகிறது: %1$s"</string>
-    <string name="iptv_status_google_invalid_client">\"Google இந்த பில்டின் உள்நுழைவு கிளையண்டை அடையாளம் காணவில்லை. கிளையண்ட் ID மற்றும் ரகசியம் சரியாக உள்ளதா என்றும், அதன் வகை \\\"TVs and Limited Input devices\\\" என்றும் சரிபார்க்கவும்.%1$s\"</string>
-    <string name="iptv_status_google_unauthorized_client">\"இந்த உள்நுழைவு கிளையண்ட் TV உள்நுழைவைப் பயன்படுத்த அனுமதிக்கப்படவில்லை. \\\"TVs and Limited Input devices\\\" வகையில் ஒன்றை உருவாக்கவும்.%1$s\"</string>
+    <string name="iptv_status_google_invalid_client">"Google இந்த பில்டின் உள்நுழைவு கிளையண்டை அடையாளம் காணவில்லை. கிளையண்ட் ID மற்றும் ரகசியம் சரியாக உள்ளதா என்றும், அதன் வகை \"TVs and Limited Input devices\" என்றும் சரிபார்க்கவும்.%1$s"</string>
+    <string name="iptv_status_google_unauthorized_client">"இந்த உள்நுழைவு கிளையண்ட் TV உள்நுழைவைப் பயன்படுத்த அனுமதிக்கப்படவில்லை. \"TVs and Limited Input devices\" வகையில் ஒன்றை உருவாக்கவும்.%1$s"</string>
     <string name="iptv_status_google_invalid_scope">"Google இந்தச் செயலிக்கு Drive அனுமதியை மறுத்தது.%1$s"</string>
     <string name="iptv_status_google_org_internal">"இந்தச் செயலி ஒரு நிறுவனத்திற்கு மட்டுமே வரையறுக்கப்பட்டுள்ளது. Google Cloud-இல் பார்வையாளர்களை External ஆக அமைக்கவும்.%1$s"</string>
     <string name="iptv_status_google_rate_limited">"மிக அதிக முயற்சிகள். ஒரு நிமிடம் காத்திருந்து மீண்டும் முயற்சிக்கவும்."</string>
