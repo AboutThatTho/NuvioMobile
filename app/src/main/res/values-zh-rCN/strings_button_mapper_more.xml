@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"正在加载已安装的应用…"</string>
     <string name="button_mapper_x_no_apps_match">"没有与“%1$s”匹配的已安装应用。"</string>
     <string name="button_mapper_x_home_removed">"主页键映射已移除。选择此项可恢复主页键的默认分配。"</string>
-    <string name="button_mapper_x_home_defaults">"单击：回到首页顶部 • 双击：切换个人资料 • 长按：未分配"</string>
+    <string name="button_mapper_x_home_defaults">"单击：回到首页顶部 • 双击：切换个人资料 • 长按：打开快捷设置"</string>
     <string name="button_mapper_x_mapper_disabled">"映射已停用"</string>
     <string name="button_mapper_x_factory_default">"出厂默认"</string>
     <string name="button_mapper_x_single_double_long">"单击：%1$s • 双击：%2$s • 长按：%3$s"</string>

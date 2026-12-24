@@ -50,7 +50,7 @@
     <string name="button_mapper_x_loading_apps">"Telepített alkalmazások betöltése…"</string>
     <string name="button_mapper_x_no_apps_match">"Nincs „%1$s” nevű telepített alkalmazás."</string>
     <string name="button_mapper_x_home_removed">"A Home hozzárendelése törölve. Válaszd ki az alap Home gomb visszaállításához."</string>
-    <string name="button_mapper_x_home_defaults">"Egy nyomás: Kezdőlap teteje • Dupla: Profilváltó • Hosszú: Nincs hozzárendelve"</string>
+    <string name="button_mapper_x_home_defaults">"Egy nyomás: Kezdőlap teteje • Dupla: Profilváltó • Hosszú: Gyorsbeállítások megnyitása"</string>
     <string name="button_mapper_x_mapper_disabled">"Gombkiosztó kikapcsolva"</string>
     <string name="button_mapper_x_factory_default">"Gyári alapbeállítás"</string>
     <string name="button_mapper_x_single_double_long">"Egy nyomás: %1$s • Dupla: %2$s • Hosszú: %3$s"</string>

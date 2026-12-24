@@ -275,6 +275,7 @@ Everything since 1.2.6-beta.1.
 - The side menu no longer opens without a highlight, ignoring the remote, when Left and Right are pressed quickly.
 - Smooth Volume Buttons is on by default.
 - Button Mapper can open recent apps, and a normal Back press works when a long or double press is mapped.
+- Button Mapper says what holding the Home button does by default: it opens Quick Settings.
 - Links that open Music, Live TV, nuTube or a search from other apps.
 - Updated to Nuvio 1.2.0-beta.9.
 - Turning off the TV's own launcher no longer risks a black screen: Google's setup app, which was taking over Home, is turned off with it, and if Home doesn't end up on Nuvio everything is turned back on.

@@ -50,7 +50,7 @@
     <string name="button_mapper_x_loading_apps">"Indlæser installerede apps…"</string>
     <string name="button_mapper_x_no_apps_match">"Ingen installerede apps matcher \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"Tildelingen for Hjem-knappen er fjernet. Vælg for at gendanne standardtildelingerne."</string>
-    <string name="button_mapper_x_home_defaults">"Enkelt: til toppen af Hjem • Dobbelt: profilskifter • Langt: ikke tildelt"</string>
+    <string name="button_mapper_x_home_defaults">"Enkelt: til toppen af Hjem • Dobbelt: profilskifter • Langt: åbn Hurtige indstillinger"</string>
     <string name="button_mapper_x_mapper_disabled">"Knaptildeling slået fra"</string>
     <string name="button_mapper_x_factory_default">"Fabriksstandard"</string>
     <string name="button_mapper_x_single_double_long">"Enkelt: %1$s • Dobbelt: %2$s • Langt: %3$s"</string>

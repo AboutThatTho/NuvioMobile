@@ -50,7 +50,7 @@
     <string name="button_mapper_x_loading_apps">"正在載入已安裝的應用程式…"</string>
     <string name="button_mapper_x_no_apps_match">"沒有符合「%1$s」的已安裝應用程式。"</string>
     <string name="button_mapper_x_home_removed">"主畫面鍵的對應已移除。選取即可還原主畫面鍵的預設指派。"</string>
-    <string name="button_mapper_x_home_defaults">"按一下：回到首頁頂端 • 按兩下：切換個人檔案 • 長按：未指派"</string>
+    <string name="button_mapper_x_home_defaults">"按一下：回到首頁頂端 • 按兩下：切換個人檔案 • 長按：開啟快速設定"</string>
     <string name="button_mapper_x_mapper_disabled">"對應已停用"</string>
     <string name="button_mapper_x_factory_default">"原廠預設"</string>
     <string name="button_mapper_x_single_double_long">"按一下：%1$s • 按兩下：%2$s • 長按：%3$s"</string>

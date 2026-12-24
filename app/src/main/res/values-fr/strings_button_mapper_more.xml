@@ -52,7 +52,7 @@
     <string name="button_mapper_x_loading_apps">"Chargement des applications installées…"</string>
     <string name="button_mapper_x_no_apps_match">"Aucune application installée ne correspond à « %1$s »."</string>
     <string name="button_mapper_x_home_removed">"L\'attribution d\'Accueil a été supprimée. Sélectionnez pour rétablir les attributions par défaut du bouton Accueil."</string>
-    <string name="button_mapper_x_home_defaults">"Simple : haut de l\'accueil • Double : changer de profil • Long : non attribué"</string>
+    <string name="button_mapper_x_home_defaults">"Simple : haut de l\'accueil • Double : changer de profil • Long : ouvrir les réglages rapides"</string>
     <string name="button_mapper_x_mapper_disabled">"Attribution désactivée"</string>
     <string name="button_mapper_x_factory_default">"Réglage d\'usine"</string>
     <string name="button_mapper_x_single_double_long">"Simple : %1$s • Double : %2$s • Long : %3$s"</string>

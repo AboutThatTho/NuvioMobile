@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"A carregar as aplicações instaladas…"</string>
     <string name="button_mapper_x_no_apps_match">"Nenhuma aplicação instalada corresponde a \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"O mapeamento do botão Início foi removido. Selecione para repor as atribuições predefinidas."</string>
-    <string name="button_mapper_x_home_defaults">"Um toque: ir para o topo do Início • Dois toques: mudar de perfil • Manter: não atribuído"</string>
+    <string name="button_mapper_x_home_defaults">"Um toque: ir para o topo do Início • Dois toques: mudar de perfil • Manter: abrir definições rápidas"</string>
     <string name="button_mapper_x_mapper_disabled">"Mapeador desativado"</string>
     <string name="button_mapper_x_factory_default">"Predefinição de fábrica"</string>
     <string name="button_mapper_x_single_double_long">"Um toque: %1$s • Dois toques: %2$s • Manter: %3$s"</string>

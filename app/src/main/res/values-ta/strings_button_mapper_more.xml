@@ -48,7 +48,7 @@
     <string name="button_mapper_x_loading_apps">"நிறுவிய பயன்பாடுகள் ஏற்றப்படுகின்றன…"</string>
     <string name="button_mapper_x_no_apps_match">"\"%1$s\"-உடன் பொருந்தும் நிறுவிய பயன்பாடு இல்லை."</string>
     <string name="button_mapper_x_home_removed">"முகப்பு பொத்தானின் செயல்கள் அகற்றப்பட்டன. இயல்புநிலையை மீட்டெடுக்கத் தேர்ந்தெடுக்கவும்."</string>
-    <string name="button_mapper_x_home_defaults">"ஒருமுறை: முகப்பின் மேலே • இருமுறை: சுயவிவர மாற்றி • நீண்ட: ஒதுக்கப்படவில்லை"</string>
+    <string name="button_mapper_x_home_defaults">"ஒருமுறை: முகப்பின் மேலே • இருமுறை: சுயவிவர மாற்றி • நீண்ட: விரைவு அமைப்புகளைத் திற"</string>
     <string name="button_mapper_x_mapper_disabled">"பொத்தான் அமைப்பு முடக்கம்"</string>
     <string name="button_mapper_x_factory_default">"தொழிற்சாலை இயல்புநிலை"</string>
     <string name="button_mapper_x_single_double_long">"ஒருமுறை: %1$s • இருமுறை: %2$s • நீண்ட: %3$s"</string>

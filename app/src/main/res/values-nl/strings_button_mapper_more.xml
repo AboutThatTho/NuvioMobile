@@ -52,7 +52,7 @@
     <string name="button_mapper_x_loading_apps">"Geïnstalleerde apps laden…"</string>
     <string name="button_mapper_x_no_apps_match">"Geen geïnstalleerde app komt overeen met \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"De toewijzing van Home is verwijderd. Selecteer om de standaardtoewijzingen van de Home-knop te herstellen."</string>
-    <string name="button_mapper_x_home_defaults">"Eén keer: naar boven op Home • Dubbel: profiel wisselen • Lang: niet toegewezen"</string>
+    <string name="button_mapper_x_home_defaults">"Eén keer: naar boven op Home • Dubbel: profiel wisselen • Lang: snelle instellingen openen"</string>
     <string name="button_mapper_x_mapper_disabled">"Toewijzing uitgeschakeld"</string>
     <string name="button_mapper_x_factory_default">"Fabrieksinstelling"</string>
     <string name="button_mapper_x_single_double_long">"Eén keer: %1$s • Dubbel: %2$s • Lang: %3$s"</string>
