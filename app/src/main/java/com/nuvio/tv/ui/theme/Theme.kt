@@ -153,7 +153,10 @@ private fun ProvideSkinColors(colors: SkinColors, content: @Composable () -> Uni
         LocalNuvioExtendedColors provides colors.extended,
         LocalThemePalette provides scheme.skin.palette,
         LocalNuvioFocusRingStyle provides colors.focusRing,
-        LocalNuvioTextStyles provides textStyles
+        LocalNuvioTextStyles provides textStyles,
+        // Fork: the phone library's Text without a style was drawn in the system's font.
+        androidx.compose.material3.LocalTextStyle provides
+            androidx.compose.material3.LocalTextStyle.current.copy(fontFamily = typography.bodyLarge.fontFamily)
     ) {
         MaterialTheme(
             colorScheme = darkColorScheme(
