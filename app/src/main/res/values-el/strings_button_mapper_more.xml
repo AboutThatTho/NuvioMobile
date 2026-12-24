@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"Φόρτωση εγκατεστημένων εφαρμογών…"</string>
     <string name="button_mapper_x_no_apps_match">"Καμία εγκατεστημένη εφαρμογή δεν ταιριάζει με \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"Η αντιστοίχιση του Home αφαιρέθηκε. Επιλέξτε για επαναφορά των προεπιλεγμένων αναθέσεων του κουμπιού Home."</string>
-    <string name="button_mapper_x_home_defaults">"Απλό: Κορυφή της Αρχικής • Διπλό: Αλλαγή προφίλ • Παρατεταμένο: Χωρίς ανάθεση"</string>
+    <string name="button_mapper_x_home_defaults">"Απλό: Κορυφή της Αρχικής • Διπλό: Αλλαγή προφίλ • Παρατεταμένο: Άνοιγμα Γρήγορων ρυθμίσεων"</string>
     <string name="button_mapper_x_mapper_disabled">"Η αντιστοίχιση είναι ανενεργή"</string>
     <string name="button_mapper_x_factory_default">"Εργοστασιακή προεπιλογή"</string>
     <string name="button_mapper_x_single_double_long">"Απλό: %1$s • Διπλό: %2$s • Παρατεταμένο: %3$s"</string>

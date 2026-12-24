@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"Laddar installerade appar…"</string>
     <string name="button_mapper_x_no_apps_match">"Inga installerade appar matchar \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"Home-tilldelningen togs bort. Välj för att återställa Home-knappens standard."</string>
-    <string name="button_mapper_x_home_defaults">"Enkel: Överst på Hem • Dubbel: Profilväxlare • Lång: Inte tilldelad"</string>
+    <string name="button_mapper_x_home_defaults">"Enkel: Överst på Hem • Dubbel: Profilväxlare • Lång: Öppna snabbinställningarna"</string>
     <string name="button_mapper_x_mapper_disabled">"Knappinställning av"</string>
     <string name="button_mapper_x_factory_default">"Fabriksinställning"</string>
     <string name="button_mapper_x_single_double_long">"Enkel: %1$s • Dubbel: %2$s • Lång: %3$s"</string>

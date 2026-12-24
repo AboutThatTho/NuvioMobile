@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"Завантаження встановлених застосунків…"</string>
     <string name="button_mapper_x_no_apps_match">"Немає встановлених застосунків, що відповідають «%1$s»."</string>
     <string name="button_mapper_x_home_removed">"Призначення кнопки «Додому» видалено. Виберіть, щоб відновити стандартні призначення."</string>
-    <string name="button_mapper_x_home_defaults">"Один раз: угору на Головній • Двічі: зміна профілю • Довго: не призначено"</string>
+    <string name="button_mapper_x_home_defaults">"Один раз: угору на Головній • Двічі: зміна профілю • Довго: відкрити швидкі налаштування"</string>
     <string name="button_mapper_x_mapper_disabled">"Призначення вимкнено"</string>
     <string name="button_mapper_x_factory_default">"Заводське налаштування"</string>
     <string name="button_mapper_x_single_double_long">"Один раз: %1$s • Двічі: %2$s • Довго: %3$s"</string>

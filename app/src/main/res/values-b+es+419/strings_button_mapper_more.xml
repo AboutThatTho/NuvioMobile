@@ -48,7 +48,7 @@
     <string name="button_mapper_x_loading_apps">"Cargando las aplicaciones instaladas…"</string>
     <string name="button_mapper_x_no_apps_match">"Ninguna aplicación instalada coincide con \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"Se quitó la asignación de Inicio. Selecciona para restaurar las asignaciones predeterminadas del botón Inicio."</string>
-    <string name="button_mapper_x_home_defaults">"Una vez: ir arriba en Inicio • Dos veces: cambiar de perfil • Mantener: sin asignar"</string>
+    <string name="button_mapper_x_home_defaults">"Una vez: ir arriba en Inicio • Dos veces: cambiar de perfil • Mantener: abrir la configuración rápida"</string>
     <string name="button_mapper_x_mapper_disabled">"Asignador desactivado"</string>
     <string name="button_mapper_x_factory_default">"Valor de fábrica"</string>
     <string name="button_mapper_x_single_double_long">"Una vez: %1$s • Dos veces: %2$s • Mantener: %3$s"</string>

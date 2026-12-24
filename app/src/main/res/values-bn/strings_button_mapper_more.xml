@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"ইনস্টল করা অ্যাপ্লিকেশন লোড হচ্ছে…"</string>
     <string name="button_mapper_x_no_apps_match">"\"%1$s\"-এর সঙ্গে মেলে এমন কোনো ইনস্টল করা অ্যাপ্লিকেশন নেই।"</string>
     <string name="button_mapper_x_home_removed">"হোম বোতামের ম্যাপিং সরানো হয়েছে। ডিফল্ট নির্ধারণ ফেরাতে নির্বাচন করুন।"</string>
-    <string name="button_mapper_x_home_defaults">"একবার: হোমের উপরে যান • দুবার: প্রোফাইল বদল • দীর্ঘ: নির্ধারিত নয়"</string>
+    <string name="button_mapper_x_home_defaults">"একবার: হোমের উপরে যান • দুবার: প্রোফাইল বদল • দীর্ঘ: কুইক সেটিংস খুলুন"</string>
     <string name="button_mapper_x_mapper_disabled">"ম্যাপার বন্ধ"</string>
     <string name="button_mapper_x_factory_default">"ফ্যাক্টরি ডিফল্ট"</string>
     <string name="button_mapper_x_single_double_long">"একবার: %1$s • দুবার: %2$s • দীর্ঘ: %3$s"</string>

@@ -50,7 +50,7 @@
     <string name="button_mapper_x_loading_apps">"Загружаем установленные приложения…"</string>
     <string name="button_mapper_x_no_apps_match">"Нет установленных приложений по запросу «%1$s»."</string>
     <string name="button_mapper_x_home_removed">"Назначение кнопки «Домой» удалено. Выберите, чтобы вернуть стандартные действия."</string>
-    <string name="button_mapper_x_home_defaults">"Нажатие: в начало главной • Двойное: смена профиля • Удержание: не назначено"</string>
+    <string name="button_mapper_x_home_defaults">"Нажатие: в начало главной • Двойное: смена профиля • Удержание: открыть быстрые настройки"</string>
     <string name="button_mapper_x_mapper_disabled">"Настройка кнопок выключена"</string>
     <string name="button_mapper_x_factory_default">"Заводская настройка"</string>
     <string name="button_mapper_x_single_double_long">"Нажатие: %1$s • Двойное: %2$s • Удержание: %3$s"</string>

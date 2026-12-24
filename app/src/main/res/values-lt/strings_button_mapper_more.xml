@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"Įkeliamos įdiegtos programos…"</string>
     <string name="button_mapper_x_no_apps_match">"Nėra įdiegtų programų, atitinkančių „%1$s“."</string>
     <string name="button_mapper_x_home_removed">"Pradžios mygtuko priskyrimas pašalintas. Pasirinkite, kad atkurtumėte numatytuosius veiksmus."</string>
-    <string name="button_mapper_x_home_defaults">"Kartą: į Pagrindinio viršų • Dukart: profilio keitimas • Ilgai: nepriskirta"</string>
+    <string name="button_mapper_x_home_defaults">"Kartą: į Pagrindinio viršų • Dukart: profilio keitimas • Ilgai: atidaryti sparčiuosius nustatymus"</string>
     <string name="button_mapper_x_mapper_disabled">"Priskyrimas išjungtas"</string>
     <string name="button_mapper_x_factory_default">"Gamyklinis numatytasis"</string>
     <string name="button_mapper_x_single_double_long">"Kartą: %1$s • Dukart: %2$s • Ilgai: %3$s"</string>

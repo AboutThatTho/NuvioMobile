@@ -49,7 +49,7 @@
     <string name="button_mapper_x_loading_apps">"इंस्टॉल ऐप्लिकेशन लोड हो रहे हैं…"</string>
     <string name="button_mapper_x_no_apps_match">"\"%1$s\" से मेल खाता कोई इंस्टॉल ऐप्लिकेशन नहीं है।"</string>
     <string name="button_mapper_x_home_removed">"होम बटन की मैपिंग हटा दी गई। डिफ़ॉल्ट असाइनमेंट बहाल करने के लिए चुनें।"</string>
-    <string name="button_mapper_x_home_defaults">"एक बार: होम के ऊपर जाएँ • दो बार: प्रोफ़ाइल बदलें • देर तक: असाइन नहीं"</string>
+    <string name="button_mapper_x_home_defaults">"एक बार: होम के ऊपर जाएँ • दो बार: प्रोफ़ाइल बदलें • देर तक: क्विक सेटिंग्स खोलें"</string>
     <string name="button_mapper_x_mapper_disabled">"मैपर बंद है"</string>
     <string name="button_mapper_x_factory_default">"फ़ैक्टरी डिफ़ॉल्ट"</string>
     <string name="button_mapper_x_single_double_long">"एक बार: %1$s • दो बार: %2$s • देर तक: %3$s"</string>

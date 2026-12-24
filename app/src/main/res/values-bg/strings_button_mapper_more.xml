@@ -50,7 +50,7 @@
     <string name="button_mapper_x_loading_apps">"Зареждане на инсталираните приложения…"</string>
     <string name="button_mapper_x_no_apps_match">"Няма инсталирани приложения, отговарящи на „%1$s“."</string>
     <string name="button_mapper_x_home_removed">"Действията на бутона „Начало“ са премахнати. Изберете, за да ги върнете по подразбиране."</string>
-    <string name="button_mapper_x_home_defaults">"Веднъж: най-горе в Начало • Два пъти: смяна на профил • Задържане: не е зададено"</string>
+    <string name="button_mapper_x_home_defaults">"Веднъж: най-горе в Начало • Два пъти: смяна на профил • Задържане: отваряне на бързите настройки"</string>
     <string name="button_mapper_x_mapper_disabled">"Задаването е изключено"</string>
     <string name="button_mapper_x_factory_default">"Фабрична настройка"</string>
     <string name="button_mapper_x_single_double_long">"Веднъж: %1$s • Два пъти: %2$s • Задържане: %3$s"</string>

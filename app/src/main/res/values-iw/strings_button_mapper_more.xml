@@ -52,7 +52,7 @@
     <string name="button_mapper_x_loading_apps">"טוענים את האפליקציות המותקנות…"</string>
     <string name="button_mapper_x_no_apps_match">"אין אפליקציה מותקנת שתואמת ל-\"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"המיפוי של Home הוסר. בחרו כדי לשחזר את הקצאות ברירת המחדל של לחצן Home."</string>
-    <string name="button_mapper_x_home_defaults">"לחיצה: ראש מסך הבית • כפולה: החלפת פרופיל • ארוכה: לא הוקצה"</string>
+    <string name="button_mapper_x_home_defaults">"לחיצה: ראש מסך הבית • כפולה: החלפת פרופיל • ארוכה: פתיחת ההגדרות המהירות"</string>
     <string name="button_mapper_x_mapper_disabled">"המיפוי כבוי"</string>
     <string name="button_mapper_x_factory_default">"ברירת מחדל של היצרן"</string>
     <string name="button_mapper_x_single_double_long">"לחיצה: %1$s • כפולה: %2$s • ארוכה: %3$s"</string>
