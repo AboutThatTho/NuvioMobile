@@ -61,6 +61,7 @@ Everything since 1.2.6-beta.1.
 - Hold OK on a song, album or station on Home for its options, without opening Music.
 - Home's Notifications panel looks like the quick settings panel, and shows times in your 12 or 24-hour setting.
 - Hold OK on an app to pin it to Quick Settings.
+- App Colour, a new background for Home's apps: a glow in the highlighted app's main color, like red for YouTube (Settings > Launcher > Background).
 - Reorder Home Catalogs now also has the Live TV row, row names and Collections, so everything about Home rows is on one page.
 - Music and radio rows no longer say "Movie" behind their name.
 - Titles above the rows are no longer drawn twice on top of each other, and no title shows over the Apps row.

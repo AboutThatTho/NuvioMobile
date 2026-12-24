@@ -15,6 +15,8 @@ import java.io.File
 enum class AppsBackdropMode(val key: String) {
     /** A dim glow in the theme's colours (the default). */
     GLOW("glow"),
+    /** The same glow in the highlighted app's main colour (red for YouTube); the theme's glow for grey icons. */
+    APP_COLOUR("app_colour"),
     /** The app's own artwork, blurred. */
     ARTWORK("artwork"),
     /** A picture of the user's own ([AppsRowBackdropStore.wallpaper]); the glow until one is chosen. */

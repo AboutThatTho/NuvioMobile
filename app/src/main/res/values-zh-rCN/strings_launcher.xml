@@ -243,6 +243,8 @@
     <string name="launcher_settings_names_focused">"选中时"</string>
     <string name="launcher_settings_app_background">"应用背景"</string>
     <string name="launcher_settings_background_glow">"光晕"</string>
+    <string name="launcher_settings_background_app_colour">"应用颜色"</string>
+    <string name="launcher_settings_background_app_colour_desc">"应用高亮时首页背后：该应用主色的光晕，例如 YouTube 为红色。"</string>
     <string name="launcher_settings_background_artwork">"应用插图"</string>
     <string name="launcher_settings_wallpaper">"自定义图片"</string>
     <string name="launcher_settings_home_desc_works">"遥控器上的主页键会打开 Nuvio。选择此项可重新运行设置。"</string>

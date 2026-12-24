@@ -248,6 +248,8 @@
     <string name="launcher_settings_names_focused">"عند التحديد"</string>
     <string name="launcher_settings_app_background">"خلفية التطبيق"</string>
     <string name="launcher_settings_background_glow">"توهّج"</string>
+    <string name="launcher_settings_background_app_colour">"لون التطبيق"</string>
+    <string name="launcher_settings_background_app_colour_desc">"خلف الرئيسية أثناء تحديد تطبيق: توهّج باللون الرئيسي لذلك التطبيق، مثل الأحمر لـ YouTube."</string>
     <string name="launcher_settings_background_artwork">"صورة التطبيق"</string>
     <string name="launcher_settings_wallpaper">"صورة مخصصة"</string>
     <string name="launcher_settings_home_desc_works">"زر Home في جهاز التحكم يفتح Nuvio. اختر هذا لإجراء الإعداد مجددًا."</string>
