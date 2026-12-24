@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.channelsForPicker
 import com.nuvio.tv.livetv.sports.nowAndNext
@@ -113,7 +114,7 @@ internal fun MuiLeagueNetworks(
         LazyColumn(
             room,
             verticalArrangement = Arrangement.spacedBy(8.dp),
-            contentPadding = PaddingValues(top = 4.dp, bottom = 40.dp, start = 4.dp, end = 4.dp),
+            contentPadding = PaddingValues(top = 4.dp, bottom = 40.dp),
         ) {
             items(ordered, key = { it.network.id }) { t ->
                 NetworkRow(t, guide[t.lead?.key], now, use24h, playing = videoOn && playingTile === t,
@@ -137,17 +138,25 @@ internal fun MuiLeagueNetworks(
     Row(Modifier.fillMaxSize().padding(end = 40.dp, bottom = 24.dp)) {
         list(Modifier.width(if (videoOn) 560.dp else 760.dp).fillMaxHeight())
         Spacer(Modifier.width(28.dp))
-        val shown = playingTile ?: ordered.firstOrNull { it.network.id == focusedId }
+        val shown = playingTile ?: ordered.firstOrNull { it.network.id == focusedId } ?: ordered.firstOrNull()
+        // The window is there once something plays; until then what's on stands at the top, level with the list.
+        val window by vm.sportsWindow.collectAsStateWithLifecycle()
         Column(Modifier.weight(1f).fillMaxHeight().padding(top = 4.dp)) {
-            if (videoOn) {
+            if (videoOn && (window != null || playingTile != null)) {
                 MuiSportsVideo(vm, Modifier.fillMaxWidth().aspectRatio(16f / 9f))
                 Spacer(Modifier.height(16.dp))
             }
-            shown?.let { t ->
+            shown?.let { t -> Column(Modifier.fillMaxWidth().skinCard(NetworkCard, Mui.Card).padding(horizontal = 20.dp, vertical = 16.dp)) {
                 val p = guide[t.lead?.key]
                 MuiText(t.network.name, size = 16, color = Mui.Dim)
                 p?.first?.let { cur ->
                     MuiText(cur.title, size = 24, strong = true, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
+                    if (now in cur.startMs until cur.stopMs) {
+                        val done = (now - cur.startMs).toFloat() / (cur.stopMs - cur.startMs)
+                        Box(Modifier.padding(vertical = 8.dp).fillMaxWidth().height(4.dp).clip(CircleShape).background(Mui.Line)) {
+                            Box(Modifier.fillMaxWidth(done).fillMaxHeight().background(Mui.accent))
+                        }
+                    }
                     val times = "${formatClock(cur.startMs, use24h)} – ${formatClock(cur.stopMs, use24h)}"
                     val next = p.second?.let { n -> stringResource(R.string.msp_next_at, n.title, formatClock(n.startMs, use24h)) }
                     MuiText(listOfNotNull(times, next).joinToString(" · "), size = 15, color = Mui.Dim, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
@@ -155,7 +164,7 @@ internal fun MuiLeagueNetworks(
                 Spacer(Modifier.height(14.dp))
                 if (com.nuvio.tv.mobile.keyHintsShown) Hint(if (videoOn && playingTile !== t) stringResource(R.string.msp_ok_play_here) else stringResource(R.string.msp_ok_full_screen))
                 Hint(stringResource(com.nuvio.tv.mobile.touchHint(R.string.msp_hold_ok_networks, R.string.sportsui_networks_hint_touch)))
-            }
+            } }
         }
     }
 
@@ -181,6 +190,9 @@ internal fun MuiNetworkPicker(net: LeagueNetwork, vm: SportsViewModel, onClose: 
     )
 }
 
+/** The corners of a network and of the card about it. */
+private val NetworkCard = RoundedCornerShape(16.dp)
+
 @Composable
 private fun Hint(text: String) {
     MuiText(text, size = 14, color = Mui.Dim, modifier = Modifier.padding(top = 4.dp))
@@ -198,10 +210,10 @@ private fun NetworkRow(
         p?.second != null -> stringResource(R.string.msp_next_at, p.second!!.title, formatClock(p.second!!.startMs, use24h))
         else -> stringResource(R.string.msp_no_guide)
     }
-    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), scale = 1f, fill = Mui.Focus,
+    MuiFocusBox(Modifier.fillMaxWidth(), shape = NetworkCard, row = true,
         onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick) { focused ->
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(if (focused) Color.Transparent else Mui.Card)
+            Modifier.fillMaxWidth().skinCard(NetworkCard, if (focused) Color.Transparent else Mui.Card)
                 .padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {

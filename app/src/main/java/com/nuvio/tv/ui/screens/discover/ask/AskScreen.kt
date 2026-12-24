@@ -2,7 +2,10 @@
 
 package com.nuvio.tv.ui.screens.discover.ask
 
+import com.nuvio.tv.ui.components.NuvioSectionHeading
+import com.nuvio.tv.ui.theme.solidCardColor
 import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.ui.components.pageBackground
 import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.Crossfade
@@ -137,7 +140,7 @@ fun AskScreen(
         }
     }
 
-    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+    Box(Modifier.fillMaxSize().pageBackground()) {
         when (state.stage) {
             AskStage.CHOOSE_AI -> ChooseAiContent(state, viewModel)
             AskStage.ASK -> AskContent(state, viewModel)
@@ -155,7 +158,7 @@ internal fun pagePadding(): PaddingValues = PaddingValues(
 
 @Composable
 internal fun Modifier.askGlass(shape: Shape): Modifier =
-    background(NuvioTheme.colors.BackgroundCard.copy(alpha = .88f), shape)
+    background(solidCardColor.copy(alpha = .88f), shape)
 
 @Composable
 internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
@@ -443,6 +446,7 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
             BoxWithConstraints(Modifier.fillMaxWidth()) {
                 val width = if (upright) MOBILE_CARD else (maxWidth - NuvioTheme.spacing.md * (ASK_STARTERS - 1)) / ASK_STARTERS
                 Row(
+                    // clip-check: ok: its cards keep their size when highlighted
                     modifier = Modifier.horizontalScroll(rememberScrollState()).padding(vertical = ASK_FOCUS_ROOM / 2),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {
@@ -501,14 +505,8 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
 }
 
 @Composable
-internal fun SectionHeading(text: String, bottom: Dp = NuvioTheme.spacing.md) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleLarge,
-        color = NuvioTheme.colors.TextPrimary,
-        modifier = Modifier.padding(bottom = bottom)
-    )
-}
+internal fun SectionHeading(text: String, bottom: Dp = NuvioTheme.spacing.md) =
+    NuvioSectionHeading(text, Modifier.padding(bottom = bottom))
 
 @Composable
 private fun StarterCard(starter: AskStarter, onClick: () -> Unit, onFocused: () -> Unit, modifier: Modifier) {

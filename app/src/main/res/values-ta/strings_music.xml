@@ -323,7 +323,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, பிளேலிஸ்ட் இறக்குமதி, உங்கள் சேவையகம்."</string>
     <string name="music_settings_detail_radio">"வரிசை முடிந்ததும் ரேடியோ கலவை தொடங்கும்."</string>
     <string name="music_settings_detail_skip_silence">"பாடலுக்குள் உள்ள நீண்ட அமைதிப் பகுதிகளைத் தவிர்க்கும்."</string>
-    <string name="music_settings_pauses_in">"%1$s இல் நிற்கும்."</string>
     <string name="music_account_scan_or_go">"ஃபோனால் குறியீட்டை ஸ்கேன் செய்யவும், அல்லது %1$s க்குச் சென்று உள்ளிடவும்:"</string>
     <string name="music_settings_unsupported">"இந்தச் சாதனத்தில் ஆதரவு இல்லை; தேர்வு நினைவில் இருக்கும்."</string>
     <string name="music_account_waiting_approve">"உங்கள் ஒப்புதலுக்குக் காத்திருக்கிறது."</string>
@@ -337,7 +336,6 @@
     <string name="music_settings_detail_keep_playing">"திரைப்படங்கள், Live TV, நூலகங்களை உலாவும்போது இசை தொடரும். வீடியோ தொடங்கும்போது நிற்கும்."</string>
     <string name="music_settings_downloads_mobile">"பதிவிறக்கங்கள் மொபைல் தரவைப் பயன்படுத்தலாம்."</string>
     <string name="music_settings_detail_lyrics_speed">"பாடல்வரிகளும் முன்னேற்றமும் வேகத்தைப் பின்பற்றும்."</string>
-    <string name="music_settings_pauses_after">"தேர்ந்த நேரத்திற்குப் பின் இயக்கத்தை நிறுத்தும்."</string>
     <string name="music_webdav_subtitle">"உங்கள் சேவையகத்திலிருந்து இசையை ஸ்ட்ரீம் செய்யவும்."</string>
     <string name="music_server">"சேவையகம்"</string>
     <string name="music_waiting_for_phone">"உங்கள் ஃபோனுக்குக் காத்திருக்கிறது."</string>

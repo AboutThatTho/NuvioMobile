@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.domain.model.CardDepthSurface
 import com.nuvio.tv.ui.components.LocalCardDepthStyle
@@ -312,7 +313,7 @@ fun CastSection(
                                 .width(NuvioTheme.spacing.hairline)
                                 .height(72.dp)
                                 .offset(x = -deadSpace / 2)
-                                .background(NuvioTheme.colors.SurfaceVariant.copy(alpha = 0.9f))
+                                .background(NuvioTheme.colors.SurfaceVariant.faded(0.9f))
                         )
                     }
                 }

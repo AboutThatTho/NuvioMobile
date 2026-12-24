@@ -2,10 +2,12 @@
 
 package com.nuvio.tv.ui.screens.discover
 
-import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.menuReturn
+import com.nuvio.tv.ui.components.NuvioPageTop
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,7 +15,6 @@ import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
@@ -22,9 +23,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.AutoAwesome
 import androidx.compose.material.icons.filled.Explore
@@ -47,25 +46,18 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -92,11 +84,8 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.discover.ask.AskInputBar
 import com.nuvio.tv.ui.screens.discover.ask.failureText
 import com.nuvio.tv.ui.screens.settings.DiscoverThumbsPage
-import com.nuvio.tv.mobile.MobileTwoLines
 import com.nuvio.tv.mobile.mobilePageScroll
-import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 
@@ -127,12 +116,9 @@ private const val WORD_MIXES = "word_mixes"
 private const val WORD_KIND = "word_kind"
 private val COMPACT_PAGE = 680.dp
 private const val ROW_TILES = 4
-private const val TASTE_ACROSS = 10
 /** The strip of tiles along the bottom, as a part of the page's height. */
 private const val STRIP_SHARE = .21f
 private val MOBILE_STRIP = 112.dp
-private val MOBILE_TASTE_TILE = 150.dp
-private val MOBILE_TASTE_SLOT = 92.dp
 private val TOP_CIRCLE = 36.dp
 private val HERO_PLACE = BiasAlignment(-1f, 0f)
 
@@ -144,11 +130,6 @@ private val FOCUS_ROOM = DiscoverFocusRoom
 @Composable
 @ReadOnlyComposable
 internal fun discoverReadingStyle() = MaterialTheme.typography.bodySmall.let { it.copy(lineHeight = it.fontSize * 1.5f) }
-
-/** The page's boxes. */
-@Composable
-internal fun Modifier.discoverPanel(shape: Shape): Modifier =
-    background(NuvioTheme.colors.BackgroundCard, shape)
 
 @Composable
 fun DiscoverScreen(
@@ -175,7 +156,8 @@ fun DiscoverScreen(
     val requesters = remember { HashMap<String, FocusRequester>() }
     var choosing by rememberSaveable { mutableStateOf<String?>(null) }
     var showThumbs by rememberSaveable { mutableStateOf(false) }
-    var chosenGenre by rememberSaveable { mutableStateOf<String?>(null) }
+    var statsOpen by rememberSaveable { mutableStateOf(false) }
+    var statsPlace by rememberSaveable { mutableStateOf<String?>(null) }
     var confirmFresh by rememberSaveable { mutableStateOf(false) }
     var mixesOpen by rememberSaveable { mutableStateOf(startOnMixes) }
     var mixesOpened by remember { mutableStateOf(false) }
@@ -202,6 +184,8 @@ fun DiscoverScreen(
 
     BackHandler(enabled = showThumbs) { showThumbs = false }
     BackHandler(enabled = !showThumbs && (state.surprise || state.moreLike != null || state.asking)) { viewModel.backToMoods() }
+    // Each of these is left with Back (the handlers around here).
+    com.nuvio.tv.mobile.MobileInnerPage((mixesOpen && !startOnMixes) || countryOpen || showThumbs || state.surprise || state.moreLike != null || state.asking || (!startOnTaste && state.tab == DiscoverTab.Taste))
     LaunchedEffect(state.askFailure) { if (state.askFailure == AskFailure.NO_KEY) onAsk?.invoke() }
 
     LaunchedEffect(Unit) {
@@ -210,9 +194,10 @@ fun DiscoverScreen(
             viewModel.focusTab(DiscoverTab.Taste)
         }
     }
-    BackHandler(enabled = !showThumbs && !startOnTaste && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null && !state.asking) { viewModel.leaveTaste() }
-    LaunchedEffect(state.surprise, state.moreLike != null, state.asking, state.pinFor, showThumbs, state.tab == DiscoverTab.Taste, mixesOpen, countryOpen) {
-        if (state.pinFor != null || showThumbs || state.asking || mixesOpen || countryOpen) return@LaunchedEffect
+    BackHandler(enabled = !showThumbs && !statsOpen && !startOnTaste && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null && !state.asking) { viewModel.leaveTaste() }
+    BackHandler(enabled = statsOpen && !showThumbs) { statsOpen = false }
+    LaunchedEffect(state.surprise, state.moreLike != null, state.asking, state.pinFor, showThumbs, statsOpen, state.tab == DiscoverTab.Taste, mixesOpen, countryOpen) {
+        if (state.pinFor != null || showThumbs || statsOpen || state.asking || mixesOpen || countryOpen) return@LaunchedEffect
         val first = if (state.surprise) DISCOVER_FOCUS_THREE_MORE else DISCOVER_FOCUS_FOR_YOU
         repeat(FOCUS_TRIES) {
             val target = requesters[viewModel.focusPending ?: viewModel.focusKey] ?: requesters[first]
@@ -235,7 +220,7 @@ fun DiscoverScreen(
         Box(
             Modifier
                 .fillMaxSize()
-                .background(NuvioTheme.colors.Background)
+                .pageBackground()
                 .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall())
         ) {
             DiscoverThumbsPage(
@@ -246,22 +231,44 @@ fun DiscoverScreen(
         return
     }
 
+    if (statsOpen && taste != null && tasteModel != null) {
+        val stats by tasteModel.stats.collectAsStateWithLifecycle()
+        val span by tasteModel.statsSpan.collectAsStateWithLifecycle()
+        Box(Modifier.fillMaxSize().pageBackground()) {
+            DiscoverBackdrop(taste.summary.backdrops.firstOrNull(), wide = true)
+            Box(Modifier.padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = NuvioTheme.spacing.lg)) {
+                DiscoverStatsPage(
+                    state = taste,
+                    stats = stats,
+                    span = span,
+                    place = statsPlace,
+                    onPlace = { statsPlace = it },
+                    onSpan = tasteModel::showSpan,
+                    onSeeMore = { onOpenSlice("genre_$it") },
+                    onLeaveOut = tasteModel::toggleLeaveOut,
+                    onThumbs = { showThumbs = true },
+                    onBack = { statsOpen = false }
+                )
+            }
+        }
+        return
+    }
+
     fun rate(pick: DiscoverPick, chosen: DiscoverRating?) =
         ratings.setRating(DiscoverTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie", pick.name, pick.poster), chosen)
     fun openPick(pick: DiscoverPick) = onOpenTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie")
     val onTaste = !mixesOpen && !countryOpen && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null
-    if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) page@{
+    if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().pageBackground().menuReturn()) page@{
         val compact = maxHeight < COMPACT_PAGE
-        val tallest = maxHeight * .31f
         // Mixes covers the whole page, so the picks backdrop under it is not drawn while it is open.
         if (!mixesOpen && !countryOpen) DiscoverBackdrop(
             picture = if (onTaste) taste?.summary?.backdrops?.firstOrNull() else state.hero?.pick?.backdrop,
             wide = onTaste
         )
-        if (mixesOpen) Box(Modifier.matchParentSize().background(NuvioTheme.colors.Background)) {
+        if (mixesOpen) Box(Modifier.matchParentSize().pageBackground()) {
             DiscoverBackdrop(settledMixArt(readyState?.focusedTile?.art))
         }
-        if (countryOpen) Box(Modifier.matchParentSize().background(NuvioTheme.colors.Background)) {
+        if (countryOpen) Box(Modifier.matchParentSize().pageBackground()) {
             DiscoverBackdrop(settledMixArt(countryState.focusedTitle?.pick?.let { it.backdrop ?: it.poster }))
         }
         BoxWithConstraints(
@@ -278,8 +285,6 @@ fun DiscoverScreen(
         val stripHeight = (this@page.maxHeight * STRIP_SHARE * cardScale).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
         // Just under a quarter of the row each, so rounding never pushes the fourth tile past the end.
         val mixTileHeight = if (phone) stripHeight else (discoverTileHeight(maxWidth, ROW_TILES) - .5.dp) * cardScale
-        val tasteTileHeight = if (phone) MOBILE_TASTE_TILE else (discoverTileHeight(maxWidth, ROW_TILES) * cardScale).coerceAtMost(tallest)
-        val tasteSlot = if (phone) MOBILE_TASTE_SLOT else (maxWidth - FOCUS_ROOM * 2 - NuvioTheme.spacing.lg * (TASTE_ACROSS - 1)) / TASTE_ACROSS
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
         val heroBox = Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM, vertical = NuvioTheme.spacing.sm)
         // The same list instance while the tabs read the same, so the tab row can skip a rebuild.
@@ -396,28 +401,22 @@ fun DiscoverScreen(
                 )
                 key(countryState.country) { DiscoverCountryFirstFocus(countryState, viewModel.focusKey, entry) }
             } else if (onTaste) {
-                val hero: @Composable () -> Unit = { if (taste != null && tasteModel != null) DiscoverTasteHero(taste, ::focus, chosenGenre, onGenre = { chosenGenre = it }, onOpenSlice = onOpenSlice, onLeaveOut = tasteModel::leaveOut) }
-                val bottom: @Composable () -> Unit = {
-                    if (taste != null && tasteModel != null) DiscoverTasteBottom(
-                        state = taste,
-                        viewModel = tasteModel,
-                        height = tasteTileHeight,
-                        slot = tasteSlot,
-                        focus = ::focus,
-                        onOpenTitle = onOpenTitle,
-                        onOpenPerson = onOpenPerson,
-                        onThumbs = { showThumbs = true },
-                        onStartFresh = { confirmFresh = true }
-                    )
-                }
-                if (phone) Column(Modifier.weight(1f).mobilePageScroll()) {
-                    Box(Modifier.padding(horizontal = FOCUS_ROOM)) { hero() }
-                    Spacer(Modifier.height(NuvioTheme.spacing.xl))
-                    bottom()
-                } else {
-                    Box(Modifier.weight(1f).fillMaxWidth().padding(horizontal = FOCUS_ROOM), contentAlignment = Alignment.TopStart) { hero() }
-                    bottom()
-                }
+                if (taste != null && tasteModel != null) DiscoverTastePage(
+                    state = taste,
+                    viewModel = tasteModel,
+                    focus = ::focus,
+                    entry = entry,
+                    onOpenTitle = onOpenTitle,
+                    onOpenPerson = onOpenPerson,
+                    onThumbs = { showThumbs = true },
+                    onStartFresh = { confirmFresh = true },
+                    onStats = {
+                        statsPlace = null
+                        viewModel.focusKey = TASTE_STATS_KEY
+                        statsOpen = true
+                    },
+                    modifier = Modifier.weight(1f)
+                )
             } else {
                 if (state.asking) Box(Modifier.fillMaxWidth().padding(horizontal = FOCUS_ROOM)) {
                     AskInputBar(onAsk = viewModel::ask, focusIn = entry(ASK_INPUT), down = entry(DISCOVER_FOCUS_FOR_YOU))
@@ -504,7 +503,7 @@ fun DiscoverScreen(
     )
 
     state.pinFor?.let { profile ->
-        Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+        Box(Modifier.fillMaxSize().pageBackground()) {
             com.nuvio.tv.ui.screens.profile.ProfilePinOverlay(
                 state = com.nuvio.tv.ui.screens.profile.ProfilePinOverlayState.Unlock(profile),
                 isWorking = state.pinChecking,
@@ -584,8 +583,8 @@ internal fun DiscoverTopRow(
 ) {
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     // The words begin where the row of moods below them does.
-    MobileTwoLines(Modifier.fillMaxWidth().discoverRowExit(down = down), NuvioTheme.spacing.sm, Alignment.Top, fill = true, start = {
-        Row(Modifier.horizontalScroll(rememberScrollState()).padding(start = FOCUS_ROOM)) {
+    val words: @Composable (Modifier) -> Unit = { slide ->
+        Row(slide) {
             DiscoverKindPicker(
                 watch = answers.watch,
                 regional = regional,
@@ -599,8 +598,9 @@ internal fun DiscoverTopRow(
                 DiscoverWord(stringResource(R.string.discover_premix_word), onMixes, focus(WORD_MIXES), on = mixesOn)
             }
         }
-    }, end = {
-        Row(Modifier.padding(start = if (upright) FOCUS_ROOM else NuvioTheme.spacing.md, end = FOCUS_ROOM), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    }
+    val icons: @Composable () -> Unit = {
+        Row(Modifier.padding(start = if (upright) 0.dp else NuvioTheme.spacing.md, end = FOCUS_ROOM), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             if (onAsk != null) {
                 DiscoverCircle(stringResource(R.string.discover_or_just_ask), onAsk, focus("ask"), TOP_CIRCLE, on = asking, quiet = true) { DiscoverCircleIcon(Icons.Default.Mic) }
             }
@@ -630,7 +630,13 @@ internal fun DiscoverTopRow(
                 else ProfileAvatarCircle(active.name, active.avatarColorHex, size = TOP_CIRCLE - NuvioTheme.spacing.sm, avatarImageUrl = pictures[active.id])
             }
         }
-    })
+    }
+    val exits = Modifier.discoverRowExit(down = down)
+    com.nuvio.tv.ui.components.TabLine { if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { words(Modifier.padding(start = FOCUS_ROOM)) }
+    else Row(exits.fillMaxWidth()) {
+        Box(Modifier.weight(1f)) { words(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = FOCUS_ROOM)) }
+        icons()
+    } }
 }
 
 /** What the page says in place of a title. */
@@ -700,46 +706,11 @@ internal fun DiscoverPick.toPreview() = MetaPreview(
 )
 
 @Composable
-internal fun DiscoverPageTitle(
-    subtitle: String,
-    inset: Dp = FOCUS_ROOM,
-    subtitleLines: Int = 1,
-    end: @Composable RowScope.() -> Unit = {}
-) {
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Upright, the buttons go on a line of their own
-        Column(Modifier.fillMaxWidth().padding(horizontal = inset), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                Icon(Icons.Default.Explore, null, Modifier.size(28.dp), tint = NuvioTheme.colors.Secondary)
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.titleLarge.copy(textDirection = subtitle.contentTextDirection()),
-                    color = NuvioTheme.colors.TextPrimary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Row(Modifier.mobileScrollX(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), content = end)
-        }
-        return
-    }
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = inset),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-    ) {
-        Icon(Icons.Default.Explore, null, Modifier.size(28.dp), tint = NuvioTheme.colors.Secondary)
-        Text(stringResource(R.string.nav_discover), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1, modifier = Modifier.alignByBaseline())
-        Text(
-            text = subtitle,
-            style = MaterialTheme.typography.titleMedium.copy(textDirection = subtitle.contentTextDirection()),
-            color = NuvioTheme.colors.TextSecondary,
-            maxLines = subtitleLines,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).alignByBaseline()
-        )
-        end()
-    }
-}
+internal fun DiscoverPageTitle(title: String, actions: (@Composable RowScope.() -> Unit)? = null) = NuvioPageTop(
+    title,
+    leading = { Icon(Icons.Default.Explore, null, Modifier.size(28.dp), tint = NuvioTheme.colors.Secondary) },
+    actions = actions
+)
 
 /**
  * Left and Right stay inside: the end of a row is the end, wherever something else happens to sit further along.
@@ -782,47 +753,10 @@ internal fun DiscoverChip(
     icon: (@Composable () -> Unit)? = null,
     trailing: (@Composable (focused: Boolean) -> Unit)? = null
 ) {
-    val secondary = NuvioTheme.colors.Secondary
     var focused by remember { mutableStateOf(false) }
-    val press = { if (enabled) onClick() }
-    val chip = modifier
-        .onFocusChanged { focused = it.isFocused }
-        .alpha(if (enabled) 1f else .45f)
-    val shape = RoundedCornerShape(NuvioTheme.radii.full)
-    Button(
-        onClick = press,
-        modifier = chip,
-        shape = ButtonDefaults.shape(shape),
-        scale = ButtonDefaults.scale(focusedScale = 1f),
-        colors = ButtonDefaults.colors(
-            containerColor = when {
-                primary -> secondary
-                on -> NuvioTheme.colors.FocusBackground
-                else -> NuvioTheme.colors.BackgroundCard
-            },
-            focusedContainerColor = NuvioTheme.colors.TextPrimary,
-            contentColor = if (primary) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.Background
-        ),
-        border = ButtonDefaults.border(
-            border = if (on) Border(androidx.compose.foundation.BorderStroke(1.dp, secondary), shape = shape) else Border.None,
-            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs, filled = primary), shape = shape)
-        ),
-        contentPadding = PaddingValues(horizontal = 18.dp, vertical = 10.dp)
-    ) {
-        DiscoverChipContent(label, icon, MaterialTheme.typography.labelLarge)
-        trailing?.let {
-            Spacer(Modifier.width(8.dp))
-            it(focused)
-        }
-    }
-}
-
-@Composable
-private fun DiscoverChipContent(label: String, icon: (@Composable () -> Unit)?, style: androidx.compose.ui.text.TextStyle) {
-    if (icon != null) {
-        icon()
-        Spacer(Modifier.width(8.dp))
-    }
-    Text(label, style = style, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    NuvioActionButton(
+        label, onClick, modifier.onFocusChanged { focused = it.isFocused }, selected = on, primary = primary, enabled = enabled,
+        lift = false, // a chip that grows counts as being above or below its neighbours
+        leading = icon, trailing = trailing?.let { { it(focused) } }
+    )
 }

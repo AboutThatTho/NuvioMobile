@@ -1,6 +1,6 @@
 package com.nuvio.tv.music
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,6 +14,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Refresh
@@ -42,6 +43,7 @@ import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.Dispatchers
@@ -132,6 +134,7 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
                 }
             )
             Spacer(Modifier.height(14.dp))
+            val albumList = rememberLazyListState()
             when {
                 !config.configured -> NavidromeEmpty(stringResource(R.string.music_err_emby_off))
                 album != null -> if (!songsLoading && songsError == null && songs.isEmpty()) {
@@ -146,7 +149,8 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
                 albums.isEmpty() && !loading -> NavidromeEmpty(stringResource(R.string.music_emby_no_albums))
                 albums.isEmpty() -> MusicLoading(Modifier.weight(1f).fillMaxWidth())
                 else -> LazyColumn(
-                    Modifier.fillMaxWidth().weight(1f),
+                    Modifier.fillMaxWidth().weight(1f).listTopFade(albumList),
+                    state = albumList,
                     contentPadding = PaddingValues(bottom = 24.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp)
                 ) {

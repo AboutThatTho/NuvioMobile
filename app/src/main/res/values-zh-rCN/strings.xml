@@ -444,11 +444,9 @@
     <string name="settings_content_discovery">内容 &amp; 扩展</string>
     <string name="settings_content_discovery_subtitle">扩展、插件、目录与发现来源</string>
     <string name="settings_content_discovery_plugins_subtitle">管理仓库和流提供者</string>
-    <string name="settings_integration">集成 &amp; 追踪</string>
     <string name="settings_playback">播放</string>
     <string name="settings_tracking_title">追踪</string>
     <string name="settings_tracking_description">连接追踪提供者，并选择由哪一个为您提供媒体库和继续观看数据。</string>
-    <string name="tracking_accounts_title">账户</string>
     <string name="tracking_accounts_subtitle">连接并管理追踪服务</string>
     <string name="tracking_sources_title">来源</string>
     <string name="tracking_sources_subtitle">选择 Nuvio 从哪里读取您的媒体库和观看进度。播放记录会同步到所有已连接的服务。</string>
@@ -2963,7 +2961,7 @@
     <string name="detail_rewatch_not_recorded">"Simkl 未记录本次重看。"</string>
     <string name="detail_more_like_this_powered_by_simkl">"由 Simkl 提供支持"</string>
     <string name="ambient_mode_title">"氛围模式"</string>
-    <string name="ambient_mode_subtitle">"电视闲置时展示目录中的精美图片"</string>
+    <string name="ambient_mode_subtitle">电视闲置时展示目录中的精美图片或您自己的照片</string>
     <string name="ambient_mode_enabled_subtitle">"一段时间无遥控器操作后，用背景图铺满屏幕"</string>
     <string name="ambient_mode_timeout">"启动时间"</string>
     <string name="ambient_mode_timeout_subtitle">"闲置多久后进入氛围模式"</string>
@@ -3435,4 +3433,5 @@
     <string name="profile_pin_unlock_action">解锁</string>
     <string name="subtitle_on">开</string>
     <string name="livetv_guide_filter_unknown_help">在频道筛选中开启“包含未知语言”，即可显示没有语言标记的信号源。</string>
+    <string name="settings_integrations_subtitle">您的追踪账户，以及与 Nuvio 配合使用的服务</string>
 </resources>

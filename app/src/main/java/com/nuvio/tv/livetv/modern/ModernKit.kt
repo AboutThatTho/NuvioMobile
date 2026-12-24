@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.modern
 
+import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.ui.components.nuvioTileLook
 import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.graphics.BitmapFactory
@@ -46,7 +48,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -356,15 +357,11 @@ internal fun ModernMatchCard(
     val left = bandColor(teamColor(sides[0].team))
     val right = bandColor(teamColor(sides[1].team))
     val shape = RoundedCornerShape(18.dp)
-    val ring = NuvioTheme.colors.FocusRing
     val accent = NuvioTheme.colors.Secondary
-    val scaleOn = ModernPrefs.scaleOn
     Box(
         modifier
             .then(if (fill) Modifier.fillMaxSize() else Modifier.height(150.dp))
-            .graphicsLayer { val s = if (focused && scaleOn) 1.03f else 1f; scaleX = s; scaleY = s }
-            .clip(shape)
-            .background(ModernLook.Card)
+            .nuvioTileLook(focused, shape, ModernLook.Card, if (playing) BorderStroke(2.dp, accent) else null, lift = ModernPrefs.scaleOn)
             // The pinned-score strip (fill): the design's card, 135° from one team's colour through a dark blend to the other's.
             .then(if (fill) Modifier.matchGradient(
                 com.nuvio.tv.livetv.mui.measuredTeamColor(sides[0].team.name) ?: teamColor(sides[0].team),
@@ -388,11 +385,6 @@ internal fun ModernMatchCard(
                     )
                 }
             }
-            .then(
-                if (focused) Modifier.border(3.dp, ring, shape)
-                else if (playing) Modifier.border(2.dp, accent, shape)
-                else Modifier
-            )
     ) {
         Box(Modifier.align(Alignment.TopCenter).padding(top = if (fill) 5.dp else 10.dp)) {
             StateBadge(ev, playing = playing, use24h = use24h)

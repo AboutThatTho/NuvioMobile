@@ -14,7 +14,7 @@
     <string name="button_mapper_page_apps">"Pagina Aplicații"</string>
     <string name="button_mapper_open_page_subtitle">"Deschide pagina %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Deschide setările rapide"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Deschide setările rapide din partea de sus a paginii Acasă"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Deschide setările rapide peste ce este pe ecran</string>
     <string name="button_mapper_open_google_home">"Deschide Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Deschide panoul Google Home din setările rapide (doar Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Mergi la ce se redă"</string>

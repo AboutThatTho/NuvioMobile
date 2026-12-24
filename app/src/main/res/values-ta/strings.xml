@@ -361,7 +361,6 @@
     <string name="settings_account">அக்கவுண்ட்</string>
     <string name="settings_profiles">புரொஃபைல்கள்</string>
     <string name="settings_layout">அமைப்பு வடிவம்</string>
-    <string name="settings_integration">ஒருங்கிணைப்புகள் &amp; Tracking</string>
     <string name="settings_playback">இயக்கம்</string>
     <string name="settings_advanced">மேம்பட்டது</string>
     <string name="settings_advanced_subtitle">செயல்திறன், வழிசெலுத்தல், கேச் மற்றும் ஆய்வு</string>
@@ -2130,7 +2129,7 @@
     <string name="appearance_launcher_artwork">"லாஞ்சர் படக்கலை"</string>
     <string name="appearance_launcher_artwork_subtitle">"உங்கள் TV முகப்புத் திரையில் Nuvio எப்படித் தோன்ற வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
     <string name="ambient_mode_title">"சூழல் பயன்முறை"</string>
-    <string name="ambient_mode_subtitle">"TV சும்மா இருக்கும்போது உங்கள் பட்டியல்களின் படங்களைக் காட்டு"</string>
+    <string name="ambient_mode_subtitle">TV சும்மா இருக்கும்போது உங்கள் பட்டியல்களின் படங்கள் அல்லது உங்கள் சொந்தப் புகைப்படங்களைக் காட்டு</string>
     <string name="ambient_mode_enabled_subtitle">"சிறிது நேரம் ரிமோட் உள்ளீடு இல்லையெனில் திரையைப் பின்னணிப் படங்களால் நிரப்பு"</string>
     <string name="ambient_mode_timeout">"தொடங்கும் நேரம்"</string>
     <string name="ambient_mode_timeout_subtitle">"சூழல் பயன்முறை தொடங்கும் முன் காத்திருக்கும் நேரம்"</string>
@@ -2200,7 +2199,6 @@
     <string name="settings_content_discovery_plugins_subtitle">"களஞ்சியங்களையும் ஸ்ட்ரீம் வழங்குநர்களையும் நிர்வகி"</string>
     <string name="settings_tracking_title">"கண்காணிப்பு"</string>
     <string name="settings_tracking_description">"கண்காணிப்புச் சேவைகளை இணைத்து, உங்கள் நூலகத்தையும் தொடர்ந்து பார்ப்பதையும் எது இயக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும்."</string>
-    <string name="tracking_accounts_title">"கணக்குகள்"</string>
     <string name="debrid_section_account">"கணக்குகள்"</string>
     <string name="tracking_accounts_subtitle">"கண்காணிப்புச் சேவைகளை இணைத்து நிர்வகி"</string>
     <string name="tracking_sources_subtitle">"Nuvio உங்கள் நூலகத்தையும் பார்வை முன்னேற்றத்தையும் எங்கிருந்து படிக்க வேண்டும் எனத் தேர்ந்தெடுக்கவும். இயக்கம் இணைக்கப்பட்ட எல்லாச் சேவைகளுக்கும் scrobble செய்யப்படும்."</string>
@@ -3436,4 +3434,5 @@
     <string name="profile_pin_unlock_action">திற</string>
     <string name="subtitle_on">இயக்கத்தில்</string>
     <string name="livetv_guide_filter_unknown_help">மொழிக் குறி இல்லாத ஊட்டங்களைக் காட்ட சேனல் வடிகட்டிகளில் \'தெரியாத மொழிகளையும் சேர்\' என்பதை இயக்கவும்.</string>
+    <string name="settings_integrations_subtitle">உங்கள் கண்காணிப்புக் கணக்குகள் மற்றும் Nuvio இணைந்து செயல்படும் சேவைகள்</string>
 </resources>

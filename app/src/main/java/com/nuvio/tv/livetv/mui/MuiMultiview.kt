@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
@@ -59,10 +60,10 @@ internal fun Modifier.muiPickerPanel(radius: Dp = 20.dp): Modifier {
 }
 
 /** The remote's highlight, drawn by hand: the lists keep their own cursor, so nothing here takes system focus. */
+@Composable
 private fun Modifier.pickerCursor(on: Boolean, tint: Boolean): Modifier {
     val shape = RoundedCornerShape(12.dp)
-    return this.clip(shape)
-        .background(if (on) Mui.Focus else if (tint) Mui.Raised else Color.Transparent)
+    return this.skinCard(shape, if (on) Mui.Focus else if (tint) Mui.Raised else Color.Transparent)
         .then(if (on) Modifier.border(2.dp, Mui.Ring, shape) else Modifier)
 }
 
@@ -83,7 +84,7 @@ internal fun MuiMiniPill(
 ) {
     MuiFocusBox(
         modifier = modifier,
-        shape = RoundedCornerShape(50),
+        shape = com.nuvio.tv.ui.components.skinControlShape(),
         scale = MUI_BUTTON_LIFT,
         ring = false,
         onClick = if (enabled) onClick else null,
@@ -92,7 +93,7 @@ internal fun MuiMiniPill(
         val fg = if (!enabled && !focused) Mui.Dim else muiButtonText(focused)
         Row(
             Modifier.then(if (center) Modifier.fillMaxWidth() else Modifier)
-                .height(34.dp).muiButton(focused, selected && !subtle, off).padding(horizontal = 16.dp),
+                .height(muiButtonHeight(small = true)).muiButton(focused, selected && !subtle, off).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = if (center) Arrangement.Center else Arrangement.Start,
         ) {
@@ -100,7 +101,7 @@ internal fun MuiMiniPill(
                 Icon(icon, null, tint = fg, modifier = Modifier.size(15.dp))
                 Spacer(Modifier.width(7.dp))
             }
-            MuiText(text, size = 14, strong = selected, color = fg)
+            MuiButtonText(text, fg, small = true)
         }
     }
 }
@@ -110,7 +111,7 @@ internal fun MuiMiniPill(
 internal fun MuiLayoutPill(label: String, modifier: Modifier = Modifier, icon: @Composable () -> Unit, onClick: () -> Unit) {
     MuiFocusBox(modifier = modifier, shape = RoundedCornerShape(50), scale = 1f, onClick = onClick) { _ ->
         Row(
-            Modifier.height(34.dp).muiButton(focused = false, selected = false, off = Mui.Card).padding(horizontal = 14.dp),
+            Modifier.height(muiButtonHeight(small = true)).muiButton(focused = false, selected = false, off = Mui.Card).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             icon()

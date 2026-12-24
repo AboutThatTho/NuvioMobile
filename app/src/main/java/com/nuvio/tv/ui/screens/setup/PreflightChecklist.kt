@@ -10,8 +10,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.tv.material3.ButtonDefaults
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.graphicsLayer
-import com.nuvio.tv.ui.components.LocalDarkPanels
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.animation.core.animateFloatAsState
 import android.content.Context
 import android.content.Intent
@@ -80,7 +78,7 @@ private const val READY_MS = 2_200L
 private const val READY_FADE_MS = 180
 
 /**
- * Pre-flight checklist over the setup's first screen: looks at Developer options and this TV's debugging switch by
+ * "Check TV Settings" over the setup's first screen, when debugging being off stops the phone or from the "?": looks at Developer options and this TV's debugging switch by
  * itself, one after the other. One that is on gets a check; one that is off says how to switch it on, with a button to
  * the right Settings screen, and is looked at again every second, so coming back from Settings carries on without a
  * press. While the phone waits for a pairing code, that shows as a third line. With everything on it says so and closes.
@@ -95,6 +93,7 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
             delay(1_000)
         }
     }
+    val phoneSeen by session.phoneSeen.collectAsStateWithLifecycle()
     val setup by session.state.collectAsStateWithLifecycle()
     // Latched, so the line stays (and gets its check) once the code has been typed.
     var askedForCode by remember { mutableStateOf(false) }
@@ -152,64 +151,63 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
     LaunchedEffect(at == READY, rowOff, at) { if (at < READY) focus.requestFocusAfterFrames() }
 
     val finished by animateFloatAsState(if (at == READY) 1f else 0f, tween(READY_FADE_MS), label = "preflightReady") // theme-check: ok: animation label
-    CompositionLocalProvider(LocalDarkPanels provides true) {
-        NuvioDialog(onDismiss = onClose, title = stringResource(R.string.preflight_title), width = 560.dp) {
-            // The checklist keeps its place while "ready" fades in over it, so the window never changes size.
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
-                Column(
-                    Modifier.fillMaxWidth().graphicsLayer { alpha = 1f - finished; clip = false }
-                        .then(if (at == READY) Modifier.clearAndSetSemantics {} else Modifier),
-                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
-                ) {
+    NuvioDialog(onDismiss = onClose, title = stringResource(R.string.setup_check_tv), width = 560.dp, containerBrush = PROMO_PANEL, containerBorderColor = PROMO_EDGE) {
+        // The checklist keeps its place while "ready" fades in over it, so the window never changes size.
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+            Column(
+                Modifier.fillMaxWidth().graphicsLayer { alpha = 1f - finished; clip = false }
+                    .then(if (at == READY) Modifier.clearAndSetSemantics {} else Modifier),
+                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+            ) {
+                PreflightRow(
+                    mark(CHECK_DEV), stringResource(R.string.preflight_item_dev),
+                    body = stringResource(R.string.preflight_dev_body, place, buildItem),
+                    button = stringResource(R.string.preflight_open_about), focus = focus,
+                    onOpen = { openAbout(context, family) }
+                )
+                PreflightRow(
+                    mark(CHECK_DEBUGGING), debugName,
+                    body = stringResource(R.string.preflight_debug_body, place, debugName) +
+                        if (family == TvFamily.FIRE_TV) " " + stringResource(R.string.preflight_debug_fire_note) else "",
+                    button = stringResource(R.string.preflight_open_developer), focus = focus,
+                    onOpen = { openDeveloperOptions(context, family) }
+                )
+                if (askedForCode) {
                     PreflightRow(
-                        mark(CHECK_DEV), stringResource(R.string.preflight_item_dev),
-                        body = stringResource(R.string.preflight_dev_body, place, buildItem),
-                        button = stringResource(R.string.preflight_open_about), focus = focus,
-                        onOpen = { openAbout(context, family) }
-                    )
-                    PreflightRow(
-                        mark(CHECK_DEBUGGING), debugName,
-                        body = stringResource(R.string.preflight_debug_body, place, debugName) +
-                            if (family == TvFamily.FIRE_TV) " " + stringResource(R.string.preflight_debug_fire_note) else "",
+                        mark(CHECK_PAIRING), stringResource(R.string.preflight_item_pairing),
+                        body = stringResource(R.string.preflight_pairing_body, place),
                         button = stringResource(R.string.preflight_open_developer), focus = focus,
                         onOpen = { openDeveloperOptions(context, family) }
                     )
-                    if (askedForCode) {
-                        PreflightRow(
-                            mark(CHECK_PAIRING), stringResource(R.string.preflight_item_pairing),
-                            body = stringResource(R.string.preflight_pairing_body, place),
-                            button = stringResource(R.string.preflight_open_developer), focus = focus,
-                            onOpen = { openDeveloperOptions(context, family) }
-                        )
-                    }
-                    Button(
-                        onClick = onClose,
-                        modifier = Modifier.align(Alignment.End).then(if (rowOff) Modifier else Modifier.focusRequester(focus)),
-                        scale = ButtonDefaults.scale(focusedScale = 1.04f)
-                    ) {
-                        Text(stringResource(R.string.self_setup_close))
-                    }
                 }
-                if (at == READY) Row(
-                    Modifier.fillMaxWidth().graphicsLayer { alpha = finished },
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+                Button(
+                    onClick = onClose,
+                    modifier = Modifier.align(Alignment.End).then(if (rowOff) Modifier else Modifier.focusRequester(focus)),
+                    scale = ButtonDefaults.scale(focusedScale = 1.04f)
                 ) {
-                    AllSetCheck(64.dp)
-                    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-                        Text(stringResource(R.string.preflight_ready_title), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
-                        Text(
-                            stringResource(
-                                when {
-                                    askedForCode -> R.string.preflight_ready_body_paired
-                                    family == TvFamily.FIRE_TV -> R.string.preflight_ready_body_fire
-                                    else -> R.string.preflight_ready_body
-                                }
-                            ),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = NuvioTheme.colors.TextSecondary
-                        )
-                    }
+                    Text(stringResource(R.string.self_setup_close))
+                }
+            }
+            if (at == READY) Row(
+                Modifier.fillMaxWidth().graphicsLayer { alpha = finished },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+            ) {
+                AllSetCheck(64.dp)
+                Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+                    Text(stringResource(R.string.preflight_ready_title), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
+                    Text(
+                        stringResource(
+                            when {
+                                askedForCode -> R.string.preflight_ready_body_paired
+                                family == TvFamily.FIRE_TV -> if (phoneSeen) R.string.preflight_debug_fire_note else R.string.preflight_ready_body_fire
+                                phoneSeen -> R.string.preflight_ready_body_paired
+                                else -> R.string.preflight_ready_body
+                            }
+                        ),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = NuvioTheme.colors.TextSecondary
+                    )
                 }
             }
         }
@@ -264,7 +262,7 @@ internal fun AllSetCheck(size: Dp) {
     }
 }
 
-private val ALL_SET_COLORS = listOf(Color(0xFF7A3FF0), Color(0xFF3FD1E8)) // theme-check: ok: the phone page's own colours
+internal val ALL_SET_COLORS = listOf(Color(0xFF7A3FF0), Color(0xFF3FD1E8)) // theme-check: ok: the phone page's own colours
 
 /** The page with the "press OK 7 times" item. Fire TV: My Fire TV (About is one row in). */
 private fun openAbout(context: Context, family: TvFamily) {

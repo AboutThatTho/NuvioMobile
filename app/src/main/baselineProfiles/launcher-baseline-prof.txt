@@ -92,6 +92,8 @@ Lcom/nuvio/tv/ui/screens/home/*HomeMixMenu*;
 HSPLcom/nuvio/tv/ui/screens/home/*HomeMixMenu*;->**(**)**
 Lcom/nuvio/tv/ui/theme/*NuvioSkin*;
 HSPLcom/nuvio/tv/ui/theme/*NuvioSkin*;->**(**)**
+Lcom/nuvio/tv/ui/theme/MaterialTones*;
+HSPLcom/nuvio/tv/ui/theme/MaterialTones*;->**(**)**
 Lcom/nuvio/tv/ui/components/*SkinSurfaces*;
 HSPLcom/nuvio/tv/ui/components/*SkinSurfaces*;->**(**)**
 Lcom/nuvio/tv/ui/components/*SkinFrost*;

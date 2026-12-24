@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.R
@@ -437,30 +439,17 @@ internal fun ManageVodGroupsPanel(
 
 /** A heading inside the list (Tidy View, Hidden, Groups). */
 @Composable
-private fun SectionTitle(text: String) {
-    LiveText(
-        text.uppercase(), size = LiveType.Small, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextSecondary,
-        modifier = Modifier.spokenHeading().padding(start = 8.dp, top = 8.dp, bottom = 2.dp)
-    )
-}
+private fun SectionTitle(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = 8.dp))
 
 @Composable
 private fun ToggleSwitch(on: Boolean, focused: Boolean, name: String?, onClick: () -> Unit) { // No name: the row around it is the switch
-    val colors = NuvioTheme.colors
-    Box(
-        modifier = Modifier
-            .width(44.dp)
-            .height(24.dp)
-            .clip(RoundedCornerShape(12.dp))
+    com.nuvio.tv.ui.components.NuvioSwitch(
+        on,
+        Modifier
             .then(if (name == null) Modifier.clearAndSetSemantics { } else Modifier.spokenSwitch(on).semantics { contentDescription = name })
             .clickable(role = Role.Switch, onClick = onClick)
-            .background(if (on) colors.Secondary else LiveLook.Tint.copy(alpha = 0.18f))
-            .border(if (focused) 2.dp else 0.dp, if (focused) colors.FocusRing else Color.Transparent, RoundedCornerShape(12.dp))
-            .padding(3.dp),
-        contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart
-    ) {
-        Box(Modifier.size(18.dp).clip(CircleShape).background(LiveLook.OnImage))
-    }
+            .then(if (focused) Modifier.border(com.nuvio.tv.ui.components.skinControlRing(NuvioTheme.spacing.xxs), CircleShape) else Modifier)
+    )
 }
 
 @Composable
@@ -469,10 +458,8 @@ private fun IconSquare(icon: androidx.compose.ui.graphics.vector.ImageVector, la
     Box(
         modifier = Modifier
             .size(34.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
-            .background(if (focused) colors.FocusBackground else LiveLook.Tint.copy(alpha = 0.08f))
-            .border(if (focused) com.nuvio.tv.ui.components.skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(8.dp)),
+            .nuvioRowLook(focused, RoundedCornerShape(8.dp), LiveLook.Tint.copy(alpha = 0.08f))
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(
@@ -484,55 +471,10 @@ private fun IconSquare(icon: androidx.compose.ui.graphics.vector.ImageVector, la
 }
 
 @Composable
-private fun PanelButton(label: String, primary: Boolean, focused: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
-    val colors = NuvioTheme.colors
-    val shape = RoundedCornerShape(12.dp)
-    Box(
-        modifier = modifier
-            .height(48.dp)
-            .clip(shape)
-            .clickable(role = Role.Button, onClick = onClick)
-            .background(
-                when {
-                    primary -> colors.Secondary
-                    focused -> com.nuvio.tv.livetv.mui.Mui.Focus
-                    else -> LiveLook.Tint.copy(alpha = 0.06f)
-                }
-            )
-            .border(if (focused) androidx.compose.foundation.BorderStroke(2.dp, com.nuvio.tv.livetv.mui.Mui.accent) else androidx.compose.foundation.BorderStroke(if (primary) 0.dp else 1.dp, LiveLook.Tint.copy(alpha = 0.15f)), shape),
-        contentAlignment = Alignment.Center
-    ) {
-        LiveText(label, size = LiveType.Title, weight = FontWeight.SemiBold, color = if (primary) colors.OnSecondary else colors.TextPrimary)
-    }
-}
+private fun PanelButton(label: String, primary: Boolean, focused: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) =
+    NuvioButtonLook(label, focused, modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onClick), primary = primary)
 
 /** The group's sort on its line ("A–Z", or "Default" when it follows Default Sort Order). */
 @Composable
-private fun SortChip(label: String, custom: Boolean, focused: Boolean, onClick: () -> Unit) {
-    val colors = NuvioTheme.colors
-    Box(
-        modifier = Modifier
-            .height(34.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(role = Role.Button, onClick = onClick)
-            .background(
-                when {
-                    custom -> colors.Secondary
-                    focused -> com.nuvio.tv.livetv.mui.Mui.Focus
-                    else -> LiveLook.Tint.copy(alpha = 0.08f)
-                }
-            )
-            .border(if (focused) androidx.compose.foundation.BorderStroke(2.dp, com.nuvio.tv.livetv.mui.Mui.accent) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(8.dp))
-            .padding(horizontal = 10.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        LiveText(
-            label, size = LiveType.Small, weight = FontWeight.SemiBold, maxLines = 1,
-            color = when {
-                custom -> colors.OnSecondary
-                focused -> colors.TextPrimary
-                else -> colors.TextSecondary
-            }
-        )
-    }
-}
+private fun SortChip(label: String, custom: Boolean, focused: Boolean, onClick: () -> Unit) =
+    NuvioButtonLook(label, focused, Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onClick), selected = custom, height = 34.dp)

@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">In onda ora</string>
     <string name="iptv_calendar_watched_badge">✓ VISTO</string>
     <string name="iptv_calendar_out_at_home">Da vedere a casa</string>
-    <string name="iptv_calendar_episodes_count">%1$d episodi</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d episodi (tutta la stagione)</string>
     <string name="iptv_calendar_live_badge">● IN DIRETTA</string>
     <string name="iptv_calendar_this_week">Questa settimana</string>
     <string name="iptv_calendar_next_week">Settimana prossima</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">Smetti di guardare</string>
     <string name="iptv_player_back_to_live">Torna alla diretta</string>
     <string name="iptv_player_go_live">Vai alla diretta</string>
-    <string name="iptv_player_sleep_timer_off">Timer di spegnimento disattivato</string>
     <string name="iptv_player_sleep_timer_set">Timer di spegnimento: %1$d min</string>
     <string name="iptv_player_bell_on_it">Su di esso</string>
     <string name="iptv_player_screen_size_set">Dimensioni schermo: %1$s</string>

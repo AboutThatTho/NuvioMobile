@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.multiview
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import kotlinx.coroutines.delay
@@ -61,7 +62,6 @@ import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.mui.muiPickerPanel
 import com.nuvio.tv.livetv.sports.SportsBadge
 import com.nuvio.tv.livetv.sports.SportsLook
-import com.nuvio.tv.livetv.sports.sportsFrame
 import com.nuvio.tv.livetv.ui.ChannelLogo
 import com.nuvio.tv.livetv.ui.GuideColors
 import com.nuvio.tv.livetv.ui.LiveText
@@ -71,7 +71,6 @@ import com.nuvio.tv.livetv.ui.glass
 import com.nuvio.tv.livetv.ui.glassColor
 import com.nuvio.tv.livetv.ui.resolveBackdrop
 import com.nuvio.tv.ui.theme.NuvioTheme
-import androidx.compose.ui.unit.sp
 
 /*
  * The look both Multiview screens share (opened from Live TV and from Sports): the Sports cards'
@@ -120,26 +119,9 @@ internal fun MultiviewChip(
         com.nuvio.tv.livetv.mui.MuiMiniPill(text, modifier, selected, enabled, icon, subtle, center, onClick)
         return
     }
-    var focused by remember { mutableStateOf(false) }
-    // Picked: filled with the theme colour. Only the remote's highlight is an outline.
-    val color = when {
-        selected -> NuvioTheme.colors.OnSecondary
-        enabled -> NuvioTheme.colors.TextPrimary
-        else -> NuvioTheme.colors.TextSecondary
-    }
-    Row(
-        modifier.onFocusChanged { focused = it.isFocused }
-            .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp,
-                background = if (selected) NuvioTheme.colors.Secondary else SportsLook.Card)
-            .semantics { if (!enabled) disabled() }
-            .clickable { if (enabled) onClick() }
-            .padding(horizontal = 11.dp, vertical = 5.dp),
-        horizontalArrangement = if (center) Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally) else Arrangement.spacedBy(5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(13.dp))
-        LiveText(text, color = color, size = 12.sp, weight = if (selected) FontWeight.Bold else FontWeight.Medium)
-    }
+    NuvioActionButton(
+        text, { if (enabled) onClick() }, modifier.semantics { if (!enabled) disabled() }, icon = icon, selected = selected, compact = true
+    )
 }
 
 /** "On now" for a card or pane: the show and its times, or nothing when the guide has none. */
@@ -362,17 +344,8 @@ internal fun MultiviewLayoutButton(label: String, layout: MultiviewLayout, modif
         }, onClick = onClick)
         return
     }
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        modifier.onFocusChanged { focused = it.isFocused }
-            .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        MultiviewLayoutIcon(layout, Modifier.width(26.dp).height(16.dp))
-        LiveText(label, size = LiveType.Small, weight = FontWeight.Bold)
-        Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(14.dp))
-    }
+    NuvioActionButton(
+        label, onClick, modifier, compact = true, leading = { MultiviewLayoutIcon(layout, Modifier.width(26.dp).height(16.dp)) },
+        trailing = { Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(14.dp)) }
+    )
 }

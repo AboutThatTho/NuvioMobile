@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">Jetzt läuft</string>
     <string name="iptv_calendar_watched_badge">✓ ANGESEHEN</string>
     <string name="iptv_calendar_out_at_home">Zu Hause ansehbar</string>
-    <string name="iptv_calendar_episodes_count">%1$d Folgen</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d Folgen (ganze Staffel)</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Diese Woche</string>
     <string name="iptv_calendar_next_week">Nächste Woche</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">Ansehen beenden</string>
     <string name="iptv_player_back_to_live">Zurück zu Live</string>
     <string name="iptv_player_go_live">Zu Live</string>
-    <string name="iptv_player_sleep_timer_off">Sleep-Timer aus</string>
     <string name="iptv_player_sleep_timer_set">Sleep-Timer: %1$d Min.</string>
     <string name="iptv_player_bell_on_it">Darauf</string>
     <string name="iptv_player_screen_size_set">Bildschirmgröße: %1$s</string>

@@ -14,7 +14,7 @@
     <string name="button_mapper_page_apps">"ஆப்ஸ் பக்கம்"</string>
     <string name="button_mapper_open_page_subtitle">"%1$s பக்கத்தைத் திற"</string>
     <string name="button_mapper_open_quick_settings">"விரைவு அமைப்புகளைத் திற"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"முகப்பின் மேலுள்ள விரைவு அமைப்புகளைத் திறக்கும்"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">திரையில் எது இருந்தாலும் அதன் மேல் விரைவு அமைப்புகளைத் திறக்கும்</string>
     <string name="button_mapper_open_google_home">"Google Home-ஐத் திற"</string>
     <string name="button_mapper_open_google_home_subtitle">"விரைவு அமைப்புகளின் Google Home பேனலைத் திறக்கும் (Google TV மட்டும்)"</string>
     <string name="button_mapper_open_now_playing">"இப்போது இயங்குவதற்குச் செல்"</string>

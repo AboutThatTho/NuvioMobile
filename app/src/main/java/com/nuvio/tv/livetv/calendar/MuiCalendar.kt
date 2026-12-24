@@ -2,6 +2,12 @@
 
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.menuReturn
+import androidx.compose.ui.graphics.Color
+import com.nuvio.tv.livetv.mui.NuvioSize
+import com.nuvio.tv.livetv.mui.MuiRoundButton
+import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.mui.muiScreenBackground
 import com.nuvio.tv.livetv.mui.MuiRowScroll
 import com.nuvio.tv.livetv.mui.rightEdgeFade
@@ -16,7 +22,6 @@ import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -33,9 +38,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ViewAgenda
-import androidx.compose.material.icons.filled.ViewWeek
-import androidx.compose.material.icons.filled.CalendarViewMonth
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.filled.NotificationsActive
@@ -51,7 +53,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -62,6 +63,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.mui.MuiTopBarRowHeight
+import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.MobileTopLine
 import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiFocusBox
 import com.nuvio.tv.livetv.mui.MuiGlowRoom
@@ -70,12 +74,10 @@ import com.nuvio.tv.livetv.mui.muiTabStrip
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
-import com.nuvio.tv.livetv.mui.MuiTopBarHeight
 import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.livetv.ui.formatClock
 import kotlinx.coroutines.delay
-import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -83,18 +85,20 @@ import java.time.temporal.ChronoUnit
 import com.nuvio.tv.livetv.mui.MuiTopBarClockGap
 import com.nuvio.tv.livetv.mui.MuiBarClock
 import com.nuvio.tv.livetv.mui.muiPageFrame
+import com.nuvio.tv.ui.components.TabLine
 import com.nuvio.tv.livetv.mui.MuiTopBarGap
+import com.nuvio.tv.livetv.mui.MuiTab
 import com.nuvio.tv.livetv.mui.muiTopBarRow
 
 /*
- * The Calendar in the Modern look (the approved Calendar boards: Agenda, Week and Month). This file only
- * draws; CalendarScreen keeps every bit of state, every menu and every action and passes them in, so the
- * classic look is untouched. Week, Month and the Agenda (Upcoming and Recently aired) show picture cards with the
- * show's artwork; Airing today, Following and Hidden keep the plain rows (MuiCalList).
+ * The Calendar (the approved Calendar boards: Agenda, Week and Month; upright on a phone: MuiCalendarPhone.kt). This
+ * file only draws; CalendarScreen keeps every bit of state, every menu and every action and passes them in. Week,
+ * Month and the Agenda (Upcoming and Recently aired) show picture cards with the show's artwork; Airing today,
+ * Following and Hidden keep the plain rows (MuiCalList).
  */
 
 /** One filter button next to the title (Shows, Movies, On my TV, Games, or Airing today's own). */
-internal class MuiCalFilter(val label: String, val selected: Boolean, val icon: androidx.compose.ui.graphics.vector.ImageVector? = null, val onClick: () -> Unit)
+internal class MuiCalFilter(val label: String, val selected: Boolean, val onClick: () -> Unit)
 
 /** One tab under the title. */
 internal class MuiCalTabItem(val label: String, val selected: Boolean, val requester: FocusRequester?, val onClick: () -> Unit)
@@ -129,40 +133,41 @@ internal fun MuiCalendarChrome(
     viewFocus: FocusRequester,
     body: @Composable () -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().muiScreenBackground().muiPageFrame()) {
-        Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
-            Row(Modifier.weight(1f).muiTabStrip(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
-                if (viewsShown) {
-                    // Tabs always show their names.
-                    listOf(
-                        Triple("LIST", stringResource(R.string.calendar_view_agenda), Icons.Filled.ViewAgenda),
-                        Triple("WEEK", stringResource(R.string.iptv_calendar_view_week), Icons.Filled.ViewWeek),
-                        Triple("MONTH", stringResource(R.string.calendar_view_month), Icons.Filled.CalendarViewMonth),
-                    ).forEach { (v, text, icon) ->
-                        MuiTopRound(
-                            icon, text, selected = view == v, showName = true,
-                            requester = if (view == v) viewFocus else null,
-                            onClick = { onView(v) },
-                        )
-                    }
-                }
-                // The filters show their names too.
-                filters.forEach { f ->
-                    val icon = f.icon
-                    if (icon != null) MuiTopRound(icon, f.label, selected = f.selected, showName = true, onClick = f.onClick)
-                    else MuiPill(f.label, selected = f.selected, height = MuiTopBarHeight, onClick = f.onClick)
+    Column(Modifier.fillMaxSize().muiScreenBackground().menuReturn().muiPageFrame()) {
+        val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+        val views: @Composable () -> Unit = {
+            if (viewsShown) {
+                // Tabs always show their names.
+                listOf(
+                    "LIST" to stringResource(R.string.calendar_view_agenda),
+                    "WEEK" to stringResource(R.string.iptv_calendar_view_week),
+                    "MONTH" to stringResource(R.string.calendar_view_month),
+                ).forEach { (v, text) ->
+                    MuiTab(
+                        text, selected = view == v,
+                        requester = if (view == v) viewFocus else null,
+                        onClick = { onView(v) },
+                    )
                 }
             }
-            // A plain round ⚙ beside the clock, like the other round buttons; its name shows while highlighted.
-            MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_cal_settings), onClick = onSettings)
-            MuiBarClock(clock, Modifier.padding(start = MuiTopBarClockGap - MuiTopBarGap))
+            filters.forEach { f -> MuiTab(f.label, selected = f.selected, onClick = f.onClick) }
         }
+        // A plain round ⚙, like the other round buttons; its name shows while highlighted.
+        val gear: @Composable () -> Unit = { MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_cal_settings), iconOnly = true, onClick = onSettings) }
+        if (upright) MobileTopLine(Modifier.height(MuiTopBarRowHeight), buttons = gear, tabs = views)
+        else TabLine { Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+            Row(Modifier.weight(1f).muiTabStrip(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+                views()
+            }
+            gear()
+            MuiBarClock(clock, Modifier.padding(start = MuiTopBarClockGap - MuiTopBarGap))
+        } }
         Spacer(Modifier.height(10.dp))
         // The tabs are one full-width group: Up from the list always comes here (never past it to a filter above), and
         // lands on the tab you are on.
         val currentTab = tabs.firstOrNull { it.selected }?.requester
         Row(
-            Modifier.fillMaxWidth().focusProperties { enter = { currentTab ?: FocusRequester.Default } }.focusGroup(),
+            Modifier.fillMaxWidth().mobileScrollX().focusProperties { enter = { currentTab ?: FocusRequester.Default } }.focusGroup(),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             tabs.forEach { t ->
@@ -171,9 +176,12 @@ internal fun MuiCalendarChrome(
                     onClick = t.onClick,
                 )
             }
-            Spacer(Modifier.weight(1f))
-            if (note != null) MuiText(note, size = 13, color = Mui.Dim)
+            if (!upright) {
+                Spacer(Modifier.weight(1f))
+                if (note != null) MuiText(note, size = 13, color = Mui.Dim)
+            }
         }
+        if (upright && note != null) MuiText(note, Modifier.padding(top = 8.dp, start = 2.dp), size = 13, color = Mui.Dim)
         Spacer(Modifier.height(14.dp))
         Box(Modifier.weight(1f).fillMaxWidth()) { body() }
     }
@@ -181,15 +189,8 @@ internal fun MuiCalendarChrome(
 
 /** What is on the page when there is nothing to list (still loading, nothing coming, a failed load). */
 @Composable
-internal fun MuiCalEmpty(text: String, headline: String? = null, action: String? = null, actionFocus: FocusRequester? = null, onAction: () -> Unit = {}) {
-    Column(Modifier.fillMaxSize().padding(top = 60.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        if (headline != null) MuiText(headline, size = 20, strong = true)
-        MuiText(text, size = 15, color = Mui.Dim, maxLines = 3, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.width(560.dp))
-        if (action != null) {
-            Spacer(Modifier.height(6.dp))
-            MuiPill(action, selected = true, height = 38.dp, requester = actionFocus, onClick = onAction)
-        }
-    }
+internal fun MuiCalEmpty(text: String, headline: String? = null, action: String? = null, actionFocus: FocusRequester? = null, onAction: () -> Unit = {}) = NuvioSize {
+    com.nuvio.tv.ui.components.NuvioMessage(headline, text, Modifier.fillMaxSize(), action = action, actionFocus = actionFocus, onAction = onAction)
 }
 
 // -------------------------------------------------------------------- rows
@@ -237,9 +238,9 @@ internal fun muiRow(e: CalendarEntry, st: CalendarLiveStatus, use24h: Boolean, o
 @Composable
 private fun MuiCalRowView(row: MuiCalRow, modifier: Modifier) {
     val shape = com.nuvio.tv.ui.components.pageCardShape(14.dp)
-    MuiFocusBox(modifier.fillMaxWidth(), shape = shape, scale = 1f, onClick = row.onOpen, onLong = row.onLong) { focused ->
+    MuiFocusBox(modifier.fillMaxWidth(), shape = shape, row = true, onClick = row.onOpen, onLong = row.onLong) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(72.dp).clip(shape).background(if (focused) Mui.Focus else Mui.Card).padding(horizontal = 14.dp),
+            Modifier.fillMaxWidth().height(72.dp).skinCard(shape, if (focused) Color.Transparent else Mui.Card).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {
@@ -260,7 +261,7 @@ private fun MuiCalRowView(row: MuiCalRow, modifier: Modifier) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     if (row.badgeRed) Box(Modifier.size(9.dp).clip(CircleShape).background(Mui.Live))
                     else Icon(Icons.Default.NotificationsActive, null, tint = Mui.Text.copy(alpha = 0.85f), modifier = Modifier.size(15.dp))
-                    MuiText(row.badge, size = 13, color = Mui.Text.copy(alpha = 0.85f))
+                    if (!com.nuvio.tv.mobile.rememberIsMobileView()) MuiText(row.badge, size = 13, color = Mui.Text.copy(alpha = 0.85f)) // The mark alone: the title needs the room
                 }
             }
         }
@@ -448,7 +449,7 @@ private fun MuiChannelChip(e: CalendarEntry, modifier: Modifier, height: android
 
 /** A picture card: the art with its pill and marks, the title and one line under it. */
 @Composable
-private fun MuiCalCard(
+internal fun MuiCalCard(
     e: CalendarEntry,
     st: CalendarLiveStatus,
     pill: String?,
@@ -467,7 +468,7 @@ private fun MuiCalCard(
         onFocusChange = { if (it) onFocused() }, onClick = onOpen, onLong = onLong,
     ) { focused ->
         Column(
-            Modifier.fillMaxWidth().clip(shape).background(if (focused) Mui.Focus else Mui.Card),
+            Modifier.fillMaxWidth().skinCard(shape, if (focused) Mui.Focus else Mui.Card),
             verticalArrangement = Arrangement.spacedBy(5.dp),
         ) {
             // The picture is the card's full width, as on the other pages' cards.
@@ -506,7 +507,7 @@ private fun MuiCalBanner(
     val context = LocalContext.current
     val today = LocalDate.now()
     val shape = RoundedCornerShape(18.dp)
-    Box(modifier.fillMaxWidth().clip(shape).background(Mui.Card)) {
+    Box(modifier.fillMaxWidth().skinCard(shape, Mui.Card)) {
         val art = muiBackdrop(e)
         if (e.kind == CalendarKind.GAME) {
             MuiCalArt(e, Modifier.align(Alignment.CenterEnd).fillMaxHeight().fillMaxWidth(0.55f), 150.dp)
@@ -516,7 +517,7 @@ private fun MuiCalBanner(
         Box(
             Modifier.fillMaxSize().background(
                 androidx.compose.ui.graphics.Brush.horizontalGradient(
-                    0f to Mui.Card, 0.36f to Mui.Card.copy(alpha = 0.9f), 0.62f to Mui.Card.copy(alpha = 0.35f), 1f to Mui.Card.copy(alpha = 0.05f)
+                    0f to Mui.CardSolid, 0.36f to Mui.CardSolid.copy(alpha = 0.9f), 0.62f to Mui.CardSolid.copy(alpha = 0.35f), 1f to Mui.CardSolid.copy(alpha = 0.05f)
                 )
             )
         )
@@ -565,12 +566,12 @@ private fun MuiCalBanner(
                 )
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                MuiPill(stringResource(R.string.tmdb_details_title), selected = false, height = 34.dp, off = Mui.Raised, onClick = onOpen)
+                MuiPill(stringResource(R.string.tmdb_details_title), selected = false, small = true, off = Mui.Raised, onClick = onOpen)
                 MuiPill(
                     if (st.recording || st.series) stringResource(R.string.iptv_gear_recording)
                     else if (st.reminder) stringResource(R.string.iptv_guide_reminder_set)
                     else stringResource(R.string.mpb_more),
-                    selected = false, height = 34.dp, off = Mui.Raised, onClick = onOptions,
+                    selected = false, small = true, off = Mui.Raised, onClick = onOptions,
                 )
             }
         }
@@ -624,6 +625,7 @@ internal fun MuiAgenda(
             )
         }.filter { it.entries.isNotEmpty() }
     }
+    if (com.nuvio.tv.mobile.rememberIsMobileView()) return MuiCalPhoneCards(rails.map { MuiCalGroup(it.label, it.entries) }, days = true, use24h, status, onOpen, onOptions)
     val restoredAt = remember {
         rails.withIndex().firstNotNullOfOrNull { (r, rail) -> rail.entries.indexOfFirst { it.key == restore }.takeIf { it >= 0 }?.let { r to it } }
     }
@@ -747,7 +749,7 @@ internal fun MuiWeek(
             MuiText(range, size = 17, strong = true)
             MuiNavButton(Icons.Default.ChevronRight) { start = start.plusWeeks(1) }
             if (start != thisWeek) {
-                MuiPill(stringResource(R.string.iptv_calendar_this_week), selected = false, height = 32.dp, onClick = { runCatching { prevFocus.requestFocus() }; start = thisWeek })
+                MuiPill(stringResource(R.string.iptv_calendar_this_week), selected = false, small = true, onClick = { runCatching { prevFocus.requestFocus() }; start = thisWeek })
             }
         }
         Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -757,8 +759,7 @@ internal fun MuiWeek(
                 val isToday = day == today
                 val shape = RoundedCornerShape(14.dp)
                 Column(
-                    Modifier.weight(1f).fillMaxHeight().clip(shape)
-                        .background(if (isToday) Mui.accent.copy(alpha = 0.10f) else Mui.Card)
+                    Modifier.weight(1f).fillMaxHeight().skinCard(shape, if (isToday) Mui.accent.copy(alpha = 0.10f) else Mui.Card)
                         .then(if (isToday) Modifier.border(1.dp, Mui.accent, shape) else Modifier)
                         .padding(horizontal = 6.dp, vertical = 8.dp),
                     verticalArrangement = Arrangement.spacedBy(6.dp),
@@ -811,13 +812,8 @@ internal fun MuiWeek(
 }
 
 @Composable
-private fun MuiNavButton(icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    MuiFocusBox(modifier, shape = CircleShape, scale = 1f, onClick = onClick) { focused ->
-        Box(Modifier.size(34.dp).clip(CircleShape).background(if (focused) Mui.Focus else Mui.Raised), contentAlignment = Alignment.Center) {
-            Icon(icon, null, tint = Mui.Text, modifier = Modifier.size(18.dp))
-        }
-    }
-}
+internal fun MuiNavButton(icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier = Modifier, label: String? = null, onClick: () -> Unit) =
+    MuiRoundButton(icon, label.orEmpty(), modifier, small = true, onClick = onClick)
 
 // -------------------------------------------------------------------- month
 
@@ -868,7 +864,7 @@ internal fun MuiMonth(
                 MuiText(shown.format(DateTimeFormatter.ofPattern("MMMM yyyy", locale)), size = 17, strong = true)
                 MuiNavButton(Icons.Default.ChevronRight) { shown = shown.plusMonths(1) }
                 if (shown != YearMonth.now()) {
-                    MuiPill(stringResource(R.string.calendar_today), selected = false, height = 32.dp, onClick = { runCatching { prevFocus.requestFocus() }; shown = YearMonth.now() })
+                    MuiPill(stringResource(R.string.calendar_today), selected = false, small = true, onClick = { runCatching { prevFocus.requestFocus() }; shown = YearMonth.now() })
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -895,13 +891,13 @@ internal fun MuiMonth(
                                 onClick = { if (list.isNotEmpty()) onDay(day, list) },
                             ) { focused ->
                                 Column(
-                                    Modifier.fillMaxSize().clip(shape)
-                                        .background(
+                                    Modifier.fillMaxSize().skinCard(
+                                            shape,
                                             when {
                                                 focused -> Mui.Focus
                                                 isToday -> Mui.accent.copy(alpha = 0.10f)
                                                 inMonth -> Mui.Card
-                                                else -> Mui.Card.copy(alpha = 0.5f)
+                                                else -> Mui.Card.faded(0.5f)
                                             }
                                         )
                                         .then(if (isToday) Modifier.border(1.dp, Mui.accent, shape) else Modifier)
@@ -952,7 +948,7 @@ private fun MuiMonthDayPanel(
     locale: java.util.Locale,
 ) {
     Column(
-        Modifier.width(320.dp).fillMaxHeight().clip(RoundedCornerShape(18.dp)).background(Mui.Card).padding(14.dp),
+        Modifier.width(320.dp).fillMaxHeight().skinCard(RoundedCornerShape(18.dp), Mui.Card).padding(14.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -993,7 +989,7 @@ private fun MuiMonthDayPanel(
 @Composable
 private fun MuiPanelRow(e: CalendarEntry, time: String?, st: CalendarLiveStatus) {
     Row(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp)).background(Mui.Raised).padding(6.dp),
+        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(10.dp), Mui.Raised).padding(6.dp),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         Box(Modifier.size(width = 34.dp, height = 50.dp).clip(RoundedCornerShape(6.dp))) {

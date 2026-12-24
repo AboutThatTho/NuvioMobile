@@ -69,8 +69,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"இந்த டிவியில் மட்டும் இந்தக் கணக்கின் இணைப்பை நீக்கும்"</string>
     <string name="nutube_settings_thumbnail_previews">"தேர்வில் முன்னோட்டம்"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"நீங்கள் நிற்கும் அட்டையில் சிறிய கிளிப் இயங்கும்"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"முன்னோட்ட ஒலி"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"இது இயக்கத்தில் இல்லையெனில் முன்னோட்டங்கள் ஒலியின்றி இயங்கும்"</string>
     <string name="nutube_settings_automatically_select_subtitles">"வசனங்கள் இயல்பாக இயக்கம்"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"வீடியோவில் உங்கள் மொழி வசனம் இருந்தால் அதை இயக்கும்"</string>
     <string name="nutube_settings_content_region">"வீடியோக்களுக்கான நாடு"</string>
@@ -89,7 +87,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"வீடியோவுக்குள்ளிருந்து எடுத்த படம்"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"nuTube பக்கம் காட்டுவதை வடிகட்டவும். வரலாறு ஒருபோதும் வடிகட்டப்படாது."</string>
     <string name="nutube_settings_hide_shorts">"Shorts-ஐ மறை"</string>
-    <string name="nutube_settings_short_vertical_videos">"ஒரு நிமிடத்திற்குக் குறைவான செங்குத்து கிளிப்கள்"</string>
+    <string name="nutube_settings_short_vertical_videos">"ஒரு நிமிடத்திற்குக் குறைவான செங்குத்து கிளிப்கள். தேடலில் இவற்றுக்கு இன்னும் ஒரு வரிசை உள்ளது"</string>
+    <string name="nutube_preview_with_sound">"ஒலியுடன்"</string>
+    <string name="nutube_preview_no_sound">"ஒலி இல்லாமல்"</string>
     <string name="nutube_settings_hide_watched_videos">"பார்த்தவற்றை மறை"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"இங்கே அல்லது உங்கள் கணக்கில் கிட்டத்தட்ட முடித்த வீடியோக்களைத் தவிர்க்கும்"</string>
     <string name="nutube_settings_hide_upcoming_videos">"இன்னும் நேரலையாகாத வீடியோக்களை மறை"</string>

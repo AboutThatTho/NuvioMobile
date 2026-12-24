@@ -380,7 +380,7 @@
     <string name="appearance_launcher_artwork">ランチャーアートワーク</string>
     <string name="appearance_launcher_artwork_subtitle">TVのホーム画面にNuvioを表示する方法を選択</string>
     <string name="ambient_mode_title">アンビエントモード</string>
-    <string name="ambient_mode_subtitle">TVがアイドル状態のときにカタログのアートワークを表示</string>
+    <string name="ambient_mode_subtitle">テレビを操作していない間、カタログのアートワークや自分の写真を表示</string>
     <string name="ambient_mode_enabled_subtitle">リモコン入力がない状態が続くとバックドロップで画面を埋める</string>
     <string name="ambient_mode_timeout">開始まで</string>
     <string name="ambient_mode_timeout_subtitle">アンビエントモード開始までの待ち時間</string>
@@ -484,11 +484,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">アドオンのインストール、削除、並べ替え</string>
     <string name="settings_content_discovery_section_sources">ソース</string>
     <string name="settings_content_discovery_plugins_subtitle">リポジトリとストリームプロバイダーを管理</string>
-    <string name="settings_integration">連携 &amp; トラッキング</string>
     <string name="settings_playback">再生</string>
     <string name="settings_tracking_title">トラッキング</string>
     <string name="settings_tracking_description">トラッキングプロバイダーを接続し、ライブラリと視聴を続けるに使用するプロバイダーを選択します。</string>
-    <string name="tracking_accounts_title">アカウント</string>
     <string name="tracking_accounts_subtitle">トラッキングサービスを接続・管理</string>
     <string name="tracking_sources_title">ソース</string>
     <string name="tracking_sources_subtitle">Nuvioがライブラリと視聴進行状況を読み取る場所を選択。再生スクロブルはすべての接続サービスに送信されます。</string>
@@ -3444,4 +3442,5 @@
     <string name="profile_pin_unlock_action">ロック解除</string>
     <string name="subtitle_on">オン</string>
     <string name="livetv_guide_filter_unknown_help">言語ラベルのない配信を表示するには、チャンネルフィルターで「不明な言語を含める」をオンにしてください。</string>
+    <string name="settings_integrations_subtitle">視聴記録アカウントと、Nuvioが連携するサービス</string>
 </resources>

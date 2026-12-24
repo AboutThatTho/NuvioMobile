@@ -73,8 +73,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Kopplar bort kontot bara på den här TV:n"</string>
     <string name="nutube_settings_thumbnail_previews">"Förhandsvisa vid markering"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Ett kort klipp spelas på kortet du stannar på"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Ljud i förhandsvisning"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Förhandsvisningar är tysta om det här inte är på"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Undertexter på som standard"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Slår på undertexter på ditt språk när videon har dem"</string>
     <string name="nutube_settings_content_region">"Land för videor"</string>
@@ -93,7 +91,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"En stillbild från själva videon"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtrera vad nuTube-sidan visar. Historiken filtreras aldrig."</string>
     <string name="nutube_settings_hide_shorts">"Dölj Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Stående klipp under en minut"</string>
+    <string name="nutube_settings_short_vertical_videos">"Stående klipp under en minut. Sökningen har fortfarande en rad för dem"</string>
+    <string name="nutube_preview_with_sound">"Med ljud"</string>
+    <string name="nutube_preview_no_sound">"Utan ljud"</string>
     <string name="nutube_settings_hide_watched_videos">"Dölj det du har sett"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Utelämnar videor du nästan sett klart, här eller på ditt konto"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Dölj videor som inte börjat än"</string>

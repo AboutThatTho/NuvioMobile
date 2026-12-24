@@ -7,10 +7,15 @@
 package com.nuvio.tv.music
 
 
+import com.nuvio.tv.ui.components.knownToMenu
+import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.NuvioSectionHeading
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.nuvio.tv.ui.components.NuvioMessage
+import com.nuvio.tv.ui.components.nuvioFieldLook
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -54,7 +59,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -65,7 +69,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
@@ -97,10 +100,9 @@ import com.music.bitchord.data.model.artworkAt
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
-import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
-import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.spokenPlaying
@@ -123,7 +125,6 @@ internal fun MusicCardRow(
     content: androidx.compose.foundation.lazy.LazyListScope.(first: Modifier) -> Unit,
 ) {
     val first = remember { FocusRequester() }
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val rowState = androidx.compose.foundation.lazy.rememberLazyListState()
     var focused by remember { mutableStateOf(false) }
     // Set once you press a key in the row. Until then a highlight the page put here by itself while loading
@@ -137,8 +138,10 @@ internal fun MusicCardRow(
         LazyRow(
             state = rowState,
             modifier = Modifier
+                .rowEdgeFade(rowState, 27.dp)
                 .onFocusChanged {
-                    if (focused && !it.hasFocus && !used) scope.launch { rowState.scrollToItem(0) }
+                    // On the next layout: scrolling at once crashes when the row has just left the page.
+                    if (focused && !it.hasFocus && !used) rowState.requestScrollToItem(0)
                     focused = it.hasFocus
                 }
                 .onPreviewKeyEvent { used = true; false }
@@ -276,7 +279,9 @@ internal fun MusicArtwork(
     modifier: Modifier = Modifier,
     cornerRadius: Dp = 10.dp,
     iconSize: Dp = 30.dp,
-    artworkPx: Int = 480
+    artworkPx: Int = 480,
+    /** What the picture is of: without one, or if it doesn't load, a music note in this name's colour stands in. */
+    name: String? = null
 ) {
     val shape = RoundedCornerShape(cornerRadius)
     val (first, second) = musicAuroraColors()
@@ -298,7 +303,10 @@ internal fun MusicArtwork(
             .border(1.dp, MusicLook.OnImage.copy(alpha = 0.07f), shape),
         contentAlignment = Alignment.Center
     ) {
-        if (imageUrl.isNullOrBlank()) {
+        val note = name?.let { androidx.compose.ui.res.painterResource(MusicNoteTile.drawable(it)) }
+        if (imageUrl.isNullOrBlank() && note != null) {
+            androidx.compose.foundation.Image(note, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        } else if (imageUrl.isNullOrBlank()) {
             Icon(
                 Icons.Default.MusicNote,
                 contentDescription = null,
@@ -309,6 +317,7 @@ internal fun MusicArtwork(
             AsyncImage(
                 model = imageUrl,
                 contentDescription = null,
+                error = note,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize()
             )
@@ -320,28 +329,19 @@ internal fun MusicArtwork(
 internal fun MusicCard(
     item: ShelfItem,
     modifier: Modifier = Modifier,
+    /** Hold OK, for a card with a menu of its own (a radio station); null: the song, album or playlist's. */
+    onHold: (() -> Unit)? = null,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu, or an album/playlist's (Open, Download all).
-    val holdKeys = rememberShelfItemHold(item.title, item.subtitle, item.thumbnailUrl, item.videoId, item.browseId, item.isVideo, onClick)
-    val cardScale by animateFloatAsState(
-        targetValue = if (focused) 1.035f else 1f,
-        animationSpec = tween(140),
-        label = "musicCardScale"
-    )
+    val holdKeys = if (onHold != null) rememberHoldKeys(onHold) else rememberShelfItemHold(item.title, item.subtitle, item.thumbnailUrl, item.videoId, item.browseId, item.isVideo, onClick)
     val artShape = com.nuvio.tv.ui.components.pageCardShape(12.dp)
     val cover = rememberMusicCoverSize()
     Column(
         modifier
             .width(if (item.isVideo) rememberMusicVideoWidth() else cover)
-            // Drawn bigger, not resized: a resized focused card made the taller square cards in a mixed row
-            // count as "below" it, so Down jumped along the row instead of to the next row.
-            .drawWithContent {
-                scale(cardScale, cardScale, Offset(size.width / 2f, size.height / 2f)) {
-                    this@drawWithContent.drawContent()
-                }
-            }
+            .knownToMenu()
             .onFocusChanged { focused = it.isFocused }
             .then(holdKeys)
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
@@ -355,21 +355,16 @@ internal fun MusicCard(
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(if (item.isVideo) 16f / 9f else 1f)
-                .clip(artShape)
+                // Only the picture lifts: a card that grew made the taller square cards in a mixed row count as
+                // "below" it, so Down jumped along the row instead of to the next row.
+                .nuvioTileLook(focused, artShape)
         ) {
             MusicArtwork(
                 url = item.thumbnailUrl,
+                name = item.title,
                 modifier = Modifier.fillMaxSize(),
                 cornerRadius = com.nuvio.tv.ui.components.pageCorner(12.dp)
             )
-            // Drawn after the artwork, which otherwise covers a border on the container.
-            if (focused) {
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), artShape)
-                )
-            }
             // The mockup only reveals the play affordance on the focused card.
             if (item.videoId != null && focused) {
                 Box(
@@ -420,7 +415,8 @@ internal fun MusicCard(
 internal fun MusicShelfRow(
     shelf: HomeShelf,
     onItemClick: (ShelfItem, Int) -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onItemHold: ((ShelfItem, Int) -> Unit)? = null
 ) {
     Column(modifier.fillMaxWidth()) {
         Column(Modifier.padding(horizontal = 26.dp)) {
@@ -453,7 +449,12 @@ internal fun MusicShelfRow(
                     "${item.videoId ?: item.browseId ?: item.title}#$index"
                 }
             ) { index, item ->
-                MusicCard(item = item, modifier = if (index == 0) first else Modifier, onClick = { onItemClick(item, index) })
+                MusicCard(
+                    item = item,
+                    modifier = if (index == 0) first else Modifier,
+                    onHold = onItemHold?.let { hold -> { hold(item, index) } },
+                    onClick = { onItemClick(item, index) }
+                )
             }
         }
     }
@@ -509,6 +510,7 @@ internal fun MusicTrackRow(
         if (showArtwork) {
             MusicArtwork(
                 url = song.thumbnailUrl,
+                name = song.title,
                 modifier = Modifier.size(44.dp),
                 cornerRadius = 7.dp,
                 iconSize = 18.dp
@@ -594,9 +596,11 @@ internal fun MusicBrowseRow(
     modifier: Modifier = Modifier,
     /** An album or playlist's page: hold OK opens its menu (Open, Download all). */
     browseId: String? = null,
+    /** Hold OK, for a row with a menu of its own (a radio station). */
+    onHold: (() -> Unit)? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
-    val holdKeys = rememberShelfItemHold(title, subtitle, thumbnailUrl, null, browseId?.takeIf { type != BrowseType.ARTIST }, false, onClick)
+    val holdKeys = if (onHold != null) rememberHoldKeys(onHold) else rememberShelfItemHold(title, subtitle, thumbnailUrl, null, browseId, false, onClick)
     Row(
         modifier
             .fillMaxWidth()
@@ -611,6 +615,7 @@ internal fun MusicBrowseRow(
     ) {
         MusicArtwork(
             url = thumbnailUrl,
+            name = title,
             modifier = Modifier
                 .size(48.dp)
                 .clip(if (type == BrowseType.ARTIST) CircleShape else RoundedCornerShape(8.dp)),
@@ -652,72 +657,15 @@ internal fun MusicBrowseRow(
 
 
 @Composable
-internal fun MusicSectionHeader(
-    title: String,
-    modifier: Modifier = Modifier,
-    subtitle: String? = null
-) {
-    Column(modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
-        Text(
-            text = title,
-            color = MusicPalette.text,
-            fontFamily = MusicDisplay,
-            fontSize = MusicType.Large,
-            lineHeight = MusicType.TitleLine,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.spokenHeading()
-        )
-        if (!subtitle.isNullOrBlank()) {
-            Spacer(Modifier.height(4.dp))
-            Text(
-                text = subtitle,
-                color = MusicPalette.textSecondary,
-                fontSize = MusicType.Tiny,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-        }
-    }
-}
+internal fun MusicSectionHeader(title: String, modifier: Modifier = Modifier, subtitle: String? = null) =
+    NuvioSectionHeading(title, modifier.fillMaxWidth().padding(horizontal = 26.dp), subtitle)
 
 @Composable
-internal fun MusicLoading(modifier: Modifier = Modifier) {
-    Box(modifier, contentAlignment = Alignment.Center) {
-        androidx.compose.material3.CircularProgressIndicator(
-            color = MusicPalette.accent,
-            strokeWidth = 3.dp,
-            modifier = Modifier.size(38.dp)
-        )
-    }
-}
+internal fun MusicLoading(modifier: Modifier = Modifier) = com.nuvio.tv.ui.components.LoadingIndicator(modifier)
 
 @Composable
-internal fun MusicErrorState(
-    message: String,
-    onRetry: () -> Unit,
-    modifier: Modifier = Modifier
-) {
-    Column(
-        modifier.fillMaxSize().padding(40.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Text(
-            text = stringResource(R.string.music_error_something),
-            color = MusicPalette.text,
-            fontSize = MusicType.Headline,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(Modifier.height(8.dp))
-        Text(
-            text = knownText(message),
-            color = MusicPalette.textSecondary,
-            fontSize = MusicType.Body
-        )
-        Spacer(Modifier.height(20.dp))
-        MusicRetryButton(onRetry)
-    }
-}
+internal fun MusicErrorState(message: String, onRetry: () -> Unit, modifier: Modifier = Modifier) =
+    MusicEmptyState(stringResource(R.string.music_error_something), knownText(message), modifier, onRetry, icon = null)
 
 /** When Try again was last pressed: the button goes away while it loads, and takes the focus back if it fails again. */
 private var retriedAtMs = 0L
@@ -746,45 +694,13 @@ internal fun MusicEmptyState(
     title: String,
     message: String,
     modifier: Modifier = Modifier,
-    onRetry: (() -> Unit)? = null
-) {
-    Column(
-        modifier.fillMaxSize().padding(40.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally
-    ) {
-        Box(
-            Modifier
-                .size(84.dp)
-                .clip(CircleShape)
-                .background(MusicPalette.surfaceRaised),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                Icons.Default.MusicNote,
-                contentDescription = null,
-                tint = MusicPalette.textSecondary,
-                modifier = Modifier.size(36.dp)
-            )
-        }
-        Spacer(Modifier.height(18.dp))
-        Text(
-            text = title,
-            color = MusicPalette.text,
-            fontSize = MusicType.Headline,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(Modifier.height(6.dp))
-        Text(
-            text = message,
-            color = MusicPalette.textSecondary,
-            fontSize = MusicType.Body
-        )
-        if (onRetry != null) {
-            Spacer(Modifier.height(20.dp))
-            MusicRetryButton(onRetry)
-        }
-    }
+    onRetry: (() -> Unit)? = null,
+    icon: ImageVector? = Icons.Default.MusicNote
+) = MusicNuvioSize {
+    NuvioMessage(
+        title, message, modifier.fillMaxSize().padding(NuvioTheme.spacing.xxl), icon,
+        button = if (onRetry != null) ({ MusicRetryButton(onRetry) }) else null
+    )
 }
 
 /** "3:07" / "1:02:44"; negative or unknown lengths become "0:00". */
@@ -885,12 +801,7 @@ internal fun MusicTextField(
         Box(
             Modifier
                 .fillMaxWidth()
-                .clip(RoundedCornerShape(10.dp))
-                .background(NuvioTheme.colors.Field)
-                .border(
-                    if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, MusicPalette.border),
-                    RoundedCornerShape(10.dp)
-                )
+                .nuvioFieldLook(focused)
                 .padding(horizontal = 12.dp, vertical = 11.dp)
         ) {
             BasicTextField(

@@ -2,6 +2,10 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.knownToMenu
+import com.nuvio.tv.ui.components.NuvioMenuRow
+import androidx.compose.ui.semantics.selected
+import com.nuvio.tv.ui.components.NuvioTile
 import com.nuvio.tv.youtube.tabStripEdgeFade
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.foundation.BorderStroke
@@ -15,8 +19,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -63,7 +65,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.PlatformTextStyle
 import androidx.compose.ui.text.TextStyle
@@ -192,7 +193,7 @@ internal fun DiscoverCircle(
     ) {
         Card(
             onClick = { if (enabled) onClick() },
-            modifier = modifier
+            modifier = modifier.knownToMenu()
                 .size(size)
                 .onFocusChanged { focused = it.isFocused }
                 .semantics {
@@ -209,6 +210,8 @@ internal fun DiscoverCircle(
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { icon() }
         }
+        // Nothing is highlighted on an upright phone, so a quiet name never shows there: no empty room for it either.
+        if (quiet && com.nuvio.tv.mobile.rememberIsMobileView()) return@Column
         // Takes no more room than the button, so a long name never pushes the buttons apart.
         Text(
             text = label,
@@ -231,7 +234,10 @@ internal val CIRCLE = 44.dp
 
 internal data class DiscoverTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null)
 
-/** The row of tabs, drawn as the details page draws its Seasons. [under] is for a [DiscoverDropDown] below one of them. */
+/**
+ * The row of tabs, drawn as the details page draws its Seasons. [under] is for a [DiscoverDropDown] below one of them.
+ * [room]: what is left above and below for the focused tab to grow into.
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 internal fun DiscoverTabs(
@@ -243,6 +249,7 @@ internal fun DiscoverTabs(
     entry: (DiscoverTabItem) -> FocusRequester? = { null },
     whole: Boolean = false,
     down: FocusRequester? = null,
+    room: Dp = NuvioTheme.spacing.sm,
     under: @Composable (DiscoverTabItem) -> Unit = {}
 ) {
     val list = rememberLazyListState()
@@ -252,7 +259,7 @@ internal fun DiscoverTabs(
         LazyRow(
             state = list,
             modifier = Modifier.fillMaxWidth().tabStripEdgeFade(list).discoverRowBounds(down = down).focusRestorer(landing),
-            contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = NuvioTheme.spacing.sm),
+            contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = room),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             itemsIndexed(items, key = { _, item -> item.key }) { index, item ->
@@ -346,17 +353,14 @@ internal fun DiscoverPosterTile(
 ) {
     val shape = com.nuvio.tv.ui.components.pageCardShape(NuvioTheme.radii.md)
     val seen = stringResource(R.string.episodes_cd_watched)
-    Card(
+    NuvioTile(
         onClick = onClick,
         onLongClick = onLongClick,
         modifier = modifier
             .size(width = height * 2f / 3f, height = height)
             .onFocusChanged { if (it.isFocused) onFocused() }
             .semantics { contentDescription = if (watched) "$title, $seen" else title },
-        shape = CardDefaults.shape(shape),
-        scale = CardDefaults.scale(focusedScale = 1f),
-        colors = CardDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard, focusedContainerColor = NuvioTheme.colors.BackgroundCard),
-        border = discoverCardBorder(shape)
+        shape = shape
     ) {
         Box(Modifier.fillMaxSize().clearAndSetSemantics { }) {
             // Under the picture, so it only shows for a title with no poster or one that is still loading.
@@ -411,18 +415,13 @@ internal fun DiscoverWideTile(
     badge: String? = null
 ) {
     val shape = com.nuvio.tv.ui.components.pageCardShape(NuvioTheme.radii.md)
-    Card(
+    NuvioTile(
         onClick = onClick,
         onLongClick = onLongClick,
         modifier = modifier
             .size(width = height * 16f / 9f, height = height)
             .onFocusChanged { if (it.isFocused) onFocused() },
-        shape = CardDefaults.shape(shape),
-        scale = CardDefaults.scale(focusedScale = 1f),
-        colors = CardDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard, focusedContainerColor = NuvioTheme.colors.BackgroundCard),
-        border = CardDefaults.border(
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
-        )
+        shape = shape
     ) {
         Box(Modifier.fillMaxSize()) {
             AsyncImage(
@@ -475,42 +474,8 @@ internal fun DiscoverOptionRow(
     modifier: Modifier = Modifier,
     note: String? = null,
     leading: (@Composable () -> Unit)? = null
-) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(NuvioTheme.radii.full)
-    Card(
-        onClick = onClick,
-        modifier = modifier
-            .fillMaxWidth()
-            .onFocusChanged { focused = it.isFocused },
-        shape = CardDefaults.shape(shape),
-        scale = CardDefaults.scale(focusedScale = 1f),
-        colors = discoverCardColors(NuvioTheme.colors.BackgroundCard, NuvioTheme.colors.TextPrimary),
-        border = discoverCardBorder(shape)
-    ) {
-        Row(
-            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-        ) {
-            leading?.invoke()
-            Text(
-                text = label,
-                style = MaterialTheme.typography.bodyLarge,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f)
-            )
-            note?.let {
-                Text(it, style = MaterialTheme.typography.bodySmall, color = if (focused) NuvioTheme.colors.Background else NuvioTheme.colors.TextSecondary, maxLines = 1)
-            }
-            if (on) {
-                Box(Modifier.size(NuvioTheme.spacing.xl).background(NuvioTheme.colors.Secondary, CircleShape), contentAlignment = Alignment.Center) {
-                    Icon(Icons.Default.Check, null, Modifier.size(NuvioTheme.spacing.lg), tint = NuvioTheme.colors.OnSecondary)
-                }
-            } else {
-                Spacer(Modifier.size(NuvioTheme.spacing.xl))
-            }
-        }
-    }
-}
+) = NuvioMenuRow(
+    label, onClick, modifier.semantics { selected = on },
+    value = listOfNotNull(note, "\u2713".takeIf { on }).joinToString("  ").ifBlank { null },
+    leading = leading
+)

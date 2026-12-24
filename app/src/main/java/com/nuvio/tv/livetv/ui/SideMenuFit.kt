@@ -37,7 +37,7 @@ fun sideMenuArrangement(pinned: Int): Arrangement.Vertical = object : Arrangemen
 }
 
 /** Smallest size the menu shrinks to; below this it scrolls as before so items stay readable. */
-private const val MIN_MENU_SCALE = 0.7f
+private const val MIN_MENU_SCALE = 0.65f
 
 /**
  * Side menu: when the pages don't fit in [available] height, draw them all a little smaller

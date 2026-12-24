@@ -258,6 +258,7 @@ class ProfileManager internal constructor(
 
     /** Runs on [dispatcher], from [removeLocalProfileData]. */
     private suspend fun deleteProfileDataAsync(profileId: Int) {
+        com.nuvio.tv.core.apps.RecentApps.forget(context, profileId)
         if (profileId == 1) return
 
         VpnPlaybackProtection.removeUserProfile(profileId)

@@ -368,7 +368,7 @@
     <string name="appearance_launcher_artwork">Launcher-illustratie</string>
     <string name="appearance_launcher_artwork_subtitle">Kies hoe Nuvio op je tv-startscherm verschijnt</string>
     <string name="ambient_mode_title">Ambient-modus</string>
-    <string name="ambient_mode_subtitle">Toon illustraties uit je catalogi wanneer de tv niet wordt gebruikt</string>
+    <string name="ambient_mode_subtitle">Toon artwork uit je catalogi of je eigen foto\'s terwijl de tv niets doet</string>
     <string name="ambient_mode_enabled_subtitle">Vul het scherm met achtergronden als de afstandsbediening een tijd niet is gebruikt</string>
     <string name="ambient_mode_timeout">Starten na</string>
     <string name="ambient_mode_timeout_subtitle">Hoe lang er gewacht wordt voordat de Ambient-modus start</string>
@@ -470,11 +470,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Installeer, verwijder en orden je add-ons</string>
     <string name="settings_content_discovery_section_sources">Bronnen</string>
     <string name="settings_content_discovery_plugins_subtitle">Beheer repositories en streamproviders</string>
-    <string name="settings_integration">Integraties &amp; Tracking</string>
     <string name="settings_playback">Afspelen</string>
     <string name="settings_tracking_title">Tracking</string>
     <string name="settings_tracking_description">Verbind trackingproviders en kies welke je bibliotheek en Verder kijken aanstuurt.</string>
-    <string name="tracking_accounts_title">Accounts</string>
     <string name="tracking_accounts_subtitle">Trackingservices verbinden en beheren</string>
     <string name="tracking_sources_title">Bronnen</string>
     <string name="tracking_sources_subtitle">Kies waar Nuvio je bibliotheek en kijkvoortgang uitleest. Tijdens het afspelen wordt naar elke verbonden service gescrobbeld.</string>
@@ -3297,4 +3295,5 @@
     <string name="profile_pin_unlock_action">Ontgrendelen</string>
     <string name="subtitle_on">Aan</string>
     <string name="livetv_guide_filter_unknown_help">Zet Onbekende talen opnemen aan bij de zenderfilters om feeds zonder taallabel te tonen.</string>
+    <string name="settings_integrations_subtitle">Je trackingaccounts en de diensten waarmee Nuvio werkt</string>
 </resources>

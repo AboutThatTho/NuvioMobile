@@ -3,6 +3,38 @@
 package com.nuvio.tv.ui.components
 
 import android.view.KeyEvent as AndroidKeyEvent
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.toSize
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
+import com.nuvio.tv.sidebarLabelInline
+import com.nuvio.tv.sidebarLabelText
+import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.theme.AppColors
+import com.nuvio.tv.ui.theme.NuvioMotion
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -80,14 +112,13 @@ fun NuvioMenuDialog(
 
 /** A small heading over a group of rows. */
 @Composable
-fun NuvioMenuHeading(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextSecondary,
-        modifier = Modifier.spokenHeading().padding(top = NuvioTheme.spacing.sm)
-    )
-}
+fun NuvioMenuHeading(text: String) = NuvioGroupHeading(text)
+
+/** The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides. */
+internal fun menuRowLift(width: Dp): Float = if (width <= 0.dp) 1f else 1f + MENU_ROW_ROOM * 2 / width
+
+/** How far a highlighted row may reach over each of its ends. */
+private val MENU_ROW_ROOM = 14.dp
 
 /**
  * One action: a Nuvio button. [value] shows at its end; [description] is one short line under the label;
@@ -106,19 +137,24 @@ fun NuvioMenuRow(
     /** How much it grows with the highlight: less for a row that fills a panel, which would cut off its sides. */
     focusedScale: Float = 1.1f
 ) {
+    var width by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
     Button(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
         // TV buttons take no touch: a finger on the phone goes through mobileTap.
         modifier = modifier.fillMaxWidth()
+            .onSizeChanged { width = with(density) { it.width.toDp() } }
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
-        scale = ButtonDefaults.scale(focusedScale = focusedScale),
+        shape = ButtonDefaults.shape(skinControlShape()),
+        scale = ButtonDefaults.scale(focusedScale = minOf(focusedScale, NuvioTheme.skin.parts.buttonLift, menuRowLift(width))),
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContainerColor = skinFocusFill(NuvioButtonColors.focusedContainer),
-            focusedContentColor = if (NuvioTheme.skin.softRows) NuvioTheme.colors.TextPrimary else NuvioButtonColors.focusedContent
+            focusedContainerColor = NuvioButtonColors.focusedContainer,
+            focusedContentColor = NuvioButtonColors.focusedContent,
+            disabledContainerColor = NuvioTheme.colors.DisabledContainer
         )
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -143,6 +179,83 @@ fun NuvioMenuRow(
                     color = LocalContentColor.current.copy(alpha = 0.7f),
                     maxLines = 1,
                     modifier = Modifier.padding(start = NuvioTheme.spacing.md)
+                )
+            }
+        }
+    }
+}
+
+/**
+ * A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture
+ * ([anchor], its place on the screen in pixels), which stays where it was, now in the panel's top corner beside the [title].
+ */
+@Composable
+internal fun NuvioMenuDropDown(
+    title: String,
+    anchor: Rect,
+    onDismiss: () -> Unit,
+    picture: @Composable () -> Unit,
+    content: @Composable ColumnScope.() -> Unit
+) = AppColors {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        AmbientDialogEffect(onDismiss)
+        // The dialog's own place on the screen, to line the panel up with the page under it.
+        var window by remember { mutableStateOf<Rect?>(null) }
+        Box(
+            Modifier.fillMaxSize().onGloballyPositioned { window = Rect(it.positionOnScreen(), it.size.toSize()) },
+            contentAlignment = Alignment.TopEnd
+        ) {
+            val screen = window ?: return@Box
+            val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+            val density = LocalDensity.current
+            val gap = NuvioTheme.spacing.md
+            val side = with(density) { anchor.width.toDp() }
+            val top = (with(density) { (anchor.top - screen.top).toDp() } - gap).coerceAtLeast(0.dp)
+            val end = (with(density) { (if (rtl) anchor.left - screen.left else screen.right - anchor.right).toDp() } - gap).coerceAtLeast(0.dp)
+            // Stays as wide as it has been: a row whose value gets shorter ("No Sound" to "Off") must not pull the panel in.
+            var widest by remember { mutableStateOf(280.dp) }
+            val opened = remember { Animatable(0f) }
+            LaunchedEffect(Unit) { opened.animateTo(1f, tween(NuvioMotion.tokens.durations.fast)) }
+            Column(
+                Modifier
+                    .padding(top = top, end = end, bottom = gap)
+                    .graphicsLayer {
+                        transformOrigin = TransformOrigin(if (rtl) 0f else 1f, 0f) // out of the picture's corner
+                        alpha = opened.value
+                        scaleX = 0.85f + 0.15f * opened.value
+                        scaleY = scaleX
+                    }
+                    .widthIn(min = widest, max = 460.dp)
+                    .width(IntrinsicSize.Max)
+                    .onSizeChanged { widest = maxOf(widest, with(density) { it.width.toDp() }) }
+                    .skinPanel(RoundedCornerShape(side / 2 + gap), fill = NuvioTheme.colors.BackgroundElevated, borderWidth = NuvioTheme.spacing.hairline) // round the picture
+                    .padding(top = gap)
+            ) {
+                Row(
+                    Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.xl, end = gap),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        sidebarLabelText(title),
+                        inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
+                        style = MaterialTheme.typography.titleLarge,
+                        color = NuvioTheme.colors.TextPrimary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.spokenHeading().weight(1f).padding(end = NuvioTheme.spacing.md)
+                    )
+                    Box(
+                        Modifier.size(side).skinCard(CircleShape, NuvioTheme.colors.BackgroundCard).clip(CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) { picture() }
+                }
+                Column(
+                    Modifier
+                        .weight(1f, fill = false)
+                        .verticalScroll(rememberScrollState())
+                        .padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.md),
+                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+                    content = content
                 )
             }
         }

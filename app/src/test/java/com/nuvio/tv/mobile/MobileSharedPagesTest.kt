@@ -49,7 +49,7 @@ class MobileSharedPagesTest {
                 }
             } }
             // As the app does: the bottom bar's room upright, none sideways.
-            if (upright) CompositionLocalProvider(LocalMobileBarRoom provides MobileBarRoom(setOf("home", "sports"), 60.dp)) { pages() }
+            if (upright) CompositionLocalProvider(LocalMobileBarRoom provides MobileBarRoom(60.dp)) { pages() }
             else Box { Box { pages() } }
         }
         settle()
@@ -67,6 +67,24 @@ class MobileSharedPagesTest {
             assertEquals("sports", nav.currentDestination?.route)
         }
         activity.pause().stop().destroy()
+    }
+
+    @Test
+    fun `every page has the bottom bar but the full-screen ones`() {
+        val with = listOf("home", "discover", "discover_ask_question/{q}", "detail/{itemId}/{itemType}?x={x}", "recording_settings", "a_new_page")
+        val without = listOf(null, "player/{streamUrl}/{title}?y={y}", "stream/{videoId}", "live_tv_player", "sports_multiview", "profile_selection")
+        assertEquals(with, with.filter { hasBottomBar(it) })
+        assertEquals(emptyList<String?>(), without.filter { hasBottomBar(it) })
+    }
+
+    @Test
+    fun `a page opened from another one has a Back button`() {
+        assertEquals(true, needsBackButton("discover", previous = "search", start = "home"))
+        assertEquals(true, needsBackButton("discover_ask", previous = "discover", start = "home"))
+        assertEquals(true, needsBackButton("about", previous = "home", start = "home"))
+        assertEquals("from the menu", false, needsBackButton("discover", previous = "home", start = "home"))
+        assertEquals("the first page", false, needsBackButton("youtube", previous = null, start = "home"))
+        assertEquals("has its own", false, needsBackButton("detail/{itemId}/{itemType}?x={x}", previous = "home", start = "home"))
     }
 
     private fun settle() {

@@ -7,10 +7,9 @@
     <string name="nutube_dl_in_progress">Prenašanje…</string>
     <string name="nutube_dl_finding">Iskanje kakovosti…</string>
     <string name="nutube_dl_save_to">Shrani v</string>
-    <string name="nutube_dl_save_videos_to">Videe s YouTuba shranjuj v</string>
+    <string name="nutube_dl_save_videos_to">Kam shraniti videe nuTube</string>
     <string name="nutube_dl_save_videos_hint">Kam gredo prenosi iz NuTube. Če ne izberete ločene mape, so z drugimi prenosi.</string>
-    <string name="nutube_dl_same_as_downloads">Enako kot drugi prenosi</string>
-    <string name="nutube_dl_same_as_downloads_in">Enako kot drugi prenosi (%1$s)</string>
+    <string name="nutube_dl_same_as_downloads">Enako kot Filmi in serije</string>
     <string name="nutube_dl_own_folder">Lastna mapa</string>
     <string name="nutube_dl_videos">Videi</string>
     <string name="nutube_dl_none_saved">Še ni prenesenih videov. V predvajalniku NuTube uporabite Prenesi.</string>

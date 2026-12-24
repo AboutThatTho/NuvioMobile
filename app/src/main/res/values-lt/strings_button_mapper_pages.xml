@@ -14,7 +14,7 @@
     <string name="button_mapper_page_apps">"Programų puslapis"</string>
     <string name="button_mapper_open_page_subtitle">"Atidaryti puslapį „%1$s“"</string>
     <string name="button_mapper_open_quick_settings">"Atidaryti sparčiuosius nustatymus"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Atidaryti sparčiuosius nustatymus Pagrindinio viršuje"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Atidaryti sparčiuosius nustatymus virš bet ko, kas rodoma ekrane</string>
     <string name="button_mapper_open_google_home">"Atidaryti Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Atidaryti sparčiųjų nustatymų skydelį „Google Home“ (tik Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Eiti į „Dabar leidžiama“"</string>

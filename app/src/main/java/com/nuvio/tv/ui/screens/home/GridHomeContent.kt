@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.graphics.SolidColor
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawerHost
 import com.nuvio.tv.livetv.home.LiveTvHomeRow
 import com.nuvio.tv.livetv.home.LocalLiveTvHintHere
@@ -104,6 +106,7 @@ import com.nuvio.tv.ui.components.rememberArtworkBackedCardGlow
 import com.nuvio.tv.ui.components.rememberCollectionFolderCover
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.runtime.collectAsState
+import com.nuvio.tv.ui.components.fittedTo
 
 @OptIn(ExperimentalTvMaterial3Api::class, ExperimentalFoundationApi::class, ExperimentalComposeUiApi::class)
 @Composable
@@ -456,7 +459,7 @@ fun GridHomeContent(
         return
     }
 
-    Box(modifier = Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+    Box(modifier = Modifier.fillMaxSize().pageBackground(SolidColor(NuvioTheme.colors.Background))) {
         val contentFocusRequester = LocalContentFocusRequester.current
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val gridWidth = maxWidth
@@ -465,13 +468,15 @@ fun GridHomeContent(
         val spacing = NuvioTheme.spacing.md
         val availableWidth = gridWidth - horizontalPadding
         val globalLandscape = LocalLandscapePosterMode.current
+        val gridRowCount = if (posterCardStyle.width.value.toInt() <= 104) 2 else 3
+        @Suppress("NAME_SHADOWING")
+        val posterCardStyle = posterCardStyle.fittedTo(availableWidth, spacing, globalLandscape)
         val landscapeGridMinWidth = posterCardStyle.height // portrait height ≈ good landscape card width
         val gridColumnMinSize = if (globalLandscape) landscapeGridMinWidth else posterCardStyle.width
         val actualColumnsPerRow = remember(availableWidth, gridColumnMinSize, spacing) {
             val cols = ((availableWidth + spacing) / (gridColumnMinSize + spacing)).toInt()
             cols.coerceAtLeast(1)
         }
-        val gridRowCount = if (posterCardStyle.width.value.toInt() <= 104) 2 else 3
 
         // Trim content items per section so SeeAll never ends up alone on a new row.
         val trimmedPostItems = remember(postItems, actualColumnsPerRow, gridRowCount) {

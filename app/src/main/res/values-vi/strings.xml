@@ -368,7 +368,7 @@
     <string name="appearance_launcher_artwork">Ảnh hiển thị Trình khởi chạy</string>
     <string name="appearance_launcher_artwork_subtitle">Chọn cách Nuvio hiển thị trên màn hình chính TV của bạn</string>
     <string name="ambient_mode_title">Chế độ môi trường xung quanh</string>
-    <string name="ambient_mode_subtitle">Hiển thị ảnh từ danh mục khi TV ở chế độ chờ</string>
+    <string name="ambient_mode_subtitle">Hiển thị ảnh từ danh mục hoặc ảnh của bạn khi TV không được dùng</string>
     <string name="ambient_mode_enabled_subtitle">Lấp đầy màn hình bằng phông nền sau một khoảng thời gian không nhận thao tác từ điều khiển</string>
     <string name="ambient_mode_timeout">Bắt đầu sau</string>
     <string name="ambient_mode_timeout_subtitle">Thời gian chờ trước khi Chế độ môi trường xung quanh bắt đầu</string>
@@ -470,11 +470,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Cài đặt, xóa và sắp xếp các tiện ích</string>
     <string name="settings_content_discovery_section_sources">Nguồn</string>
     <string name="settings_content_discovery_plugins_subtitle">Quản lý kho lưu trữ và nhà cung cấp luồng phát</string>
-    <string name="settings_integration">Tích hợp &amp; Theo dõi</string>
     <string name="settings_playback">Phát lại</string>
     <string name="settings_tracking_title">Theo dõi</string>
     <string name="settings_tracking_description">Kết nối các dịch vụ theo dõi và chọn dịch vụ cung cấp dữ liệu cho Thư viện và Tiếp tục xem.</string>
-    <string name="tracking_accounts_title">Tài khoản</string>
     <string name="tracking_accounts_subtitle">Kết nối và quản lý các dịch vụ theo dõi</string>
     <string name="tracking_sources_title">Nguồn</string>
     <string name="tracking_sources_subtitle">Chọn nơi Nuvio lấy dữ liệu Thư viện và tiến độ xem của bạn. Nhật ký phát lại sẽ được đồng bộ với tất cả dịch vụ liên kết.</string>
@@ -3561,4 +3559,5 @@
     <string name="stream_test_btn_run_again">Chạy lại</string>
     <string name="discover_loading">Đang tải...</string>
     <string name="livetv_guide_filter_unknown_help">Bật Gồm cả ngôn ngữ không xác định trong bộ lọc kênh để hiện các luồng không gắn nhãn ngôn ngữ.</string>
+    <string name="settings_integrations_subtitle">Các tài khoản theo dõi của bạn và những dịch vụ Nuvio hoạt động cùng</string>
 </resources>

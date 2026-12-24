@@ -382,7 +382,7 @@
     <string name="appearance_launcher_artwork">Grafika pokretača</string>
     <string name="appearance_launcher_artwork_subtitle">Odaberi kako se Nuvio prikazuje na početnom zaslonu TV-a</string>
     <string name="ambient_mode_title">Ambijentalni način</string>
-    <string name="ambient_mode_subtitle">Prikaži grafike iz tvojih kataloga dok TV miruje</string>
+    <string name="ambient_mode_subtitle">Prikazuj grafike iz kataloga ili vlastite fotografije dok TV miruje</string>
     <string name="ambient_mode_enabled_subtitle">Ispuni zaslon pozadinskim slikama nakon razdoblja bez korištenja daljinskog upravljača</string>
     <string name="ambient_mode_timeout">Pokreni nakon</string>
     <string name="ambient_mode_timeout_subtitle">Koliko dugo čekati prije pokretanja ambijentalnog načina</string>
@@ -485,11 +485,9 @@
     <string name="settings_content_discovery">Sadržaj &amp; Dodaci</string>
     <string name="settings_content_discovery_subtitle">Dodaci, pluginovi, katalozi i izvori za otkrivanje</string>
     <string name="settings_content_discovery_plugins_subtitle">Upravljaj repozitorijima i pružateljima streamova</string>
-    <string name="settings_integration">Integracije &amp; Praćenje</string>
     <string name="settings_playback">Reprodukcija</string>
     <string name="settings_tracking_title">Praćenje</string>
     <string name="settings_tracking_description">Poveži usluge praćenja i odaberi koja pokreće tvoju biblioteku i Nastavi gledati.</string>
-    <string name="tracking_accounts_title">Računi</string>
     <string name="tracking_accounts_subtitle">Poveži i upravljaj uslugama praćenja</string>
     <string name="tracking_sources_title">Izvori</string>
     <string name="tracking_sources_subtitle">Odaberi odakle Nuvio čita tvoju biblioteku i napredak gledanja. Reprodukcija se scrobbla na sve povezane usluge.</string>
@@ -3420,4 +3418,5 @@
     <string name="profile_pin_unlock_action">Otključaj</string>
     <string name="subtitle_on">Uključeno</string>
     <string name="livetv_guide_filter_unknown_help">Uključi „Uključi nepoznate jezike” u filtrima kanala za prikaz prijenosa bez oznake jezika.</string>
+    <string name="settings_integrations_subtitle">Tvoji računi za praćenje i usluge s kojima Nuvio radi</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -225,7 +226,7 @@ internal fun LogoSidePanel(
                         } else Modifier
                     )
                     .background(panelBackground, panelShape)
-                    .then(if (!classic) Modifier.border(1.dp, NuvioTheme.colors.Border.copy(alpha = 0.9f), panelShape) else Modifier)
+                    .then(if (!classic) Modifier.border(1.dp, NuvioTheme.colors.Border.faded(0.9f), panelShape) else Modifier)
             )
             .padding(horizontal = if (classic) NuvioTheme.spacing.card.outer else 16.dp, vertical = 20.dp)
     ) {
@@ -276,7 +277,7 @@ internal fun LogoSidePanel(
             }
         }
         Spacer(Modifier.height(10.dp))
-        Box(Modifier.fillMaxWidth().height(1.dp).background(NuvioTheme.colors.Border.copy(alpha = 0.5f)))
+        Box(Modifier.fillMaxWidth().height(1.dp).background(NuvioTheme.colors.Border.faded(0.5f)))
         Spacer(Modifier.height(8.dp))
 
         val list = choices.orEmpty()

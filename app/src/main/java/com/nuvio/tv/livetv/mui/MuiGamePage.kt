@@ -2,7 +2,14 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.mobile.pageBackground
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.graphics.SolidColor
+import com.nuvio.tv.ui.components.rowEdgeFade
+import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.toggleReminder
 import com.nuvio.tv.livetv.sports.alertsFromFollows
@@ -39,27 +46,14 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Build
-import androidx.compose.material.icons.filled.Campaign
-import androidx.compose.material.icons.filled.FastForward
-import androidx.compose.material.icons.filled.FiberManualRecord
-import androidx.compose.material.icons.filled.NotificationsActive
-import androidx.compose.material.icons.filled.NotificationsNone
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.PlayArrow
-import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material.icons.filled.SwapVert
 import androidx.compose.material.icons.filled.Public
-import androidx.compose.material.icons.filled.LiveTv
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Dashboard
-import androidx.compose.material.icons.filled.Timeline
-import androidx.compose.material.icons.filled.Leaderboard
 import androidx.compose.material.icons.filled.Info
-import androidx.compose.material.icons.filled.EmojiEvents
-import androidx.compose.material.icons.filled.Percent
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -81,7 +75,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalContext
@@ -90,7 +83,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
@@ -169,37 +161,13 @@ private const val TAB_INFO = "info"
 private const val TAB_PLAYERS = "players"
 private const val TAB_CHANCE = "chance"
 
-/** The icon beside each tab's name on the game page. */
-private fun gameTabIcon(key: String): ImageVector = when (key) {
-    TAB_CHANNELS -> Icons.Filled.LiveTv
-    TAB_REPLAYS -> Icons.Filled.History
-    TAB_OVERVIEW -> Icons.Filled.Dashboard
-    TAB_FORM -> Icons.Filled.Timeline
-    TAB_TABLE -> Icons.Filled.Leaderboard
-    TAB_INFO -> Icons.Filled.Info
-    TAB_PLAYERS -> Icons.Filled.EmojiEvents
-    TAB_CHANCE -> Icons.Filled.Percent
-    else -> Icons.Filled.Info
-}
-
 /**
  * The game's buttons (Record, Score alerts, Pin score, Follow…): round icons that only show their name while the
  * remote is on them, like overlay mode's buttons, so the row stays small. On ones are filled with the theme colour.
  */
 @Composable
-@Suppress("UNUSED_PARAMETER")
-private fun GameAction(
-    text: String,
-    selected: Boolean,
-    off: Color = Mui.Raised,
-    height: Dp = 46.dp,
-    vector: ImageVector,
-    tint: Color? = null,
-    requester: FocusRequester? = null,
-    onClick: () -> Unit,
-) {
-    MuiActionRound(vector, text, requester = requester, tint = tint, size = height, selected = selected, onClick = onClick)
-}
+private fun GameAction(text: String, selected: Boolean, requester: FocusRequester? = null, onClick: () -> Unit) =
+    MuiPill(text, selected, requester = requester, small = true, off = Mui.OnPanel, onClick = onClick)
 
 /** Board 1: the sheet takes 780 of 1280 px. */
 private val SHEET_W = 730.dp
@@ -347,6 +315,7 @@ internal fun MuiGamePage(
     var fixOpen by remember { mutableStateOf(false) }
     var liveOpen by remember { mutableStateOf(false) }
     var sortMenu by remember { mutableStateOf(false) }
+    var followMenu by remember { mutableStateOf(false) }
     var orderOpen by remember { mutableStateOf(false) }
     var lineups by remember(ev.id) { mutableStateOf(false) }
     var fullTable by remember(ev.id) { mutableStateOf(false) }
@@ -356,7 +325,7 @@ internal fun MuiGamePage(
     // Focus always lands inside the sheet (see the note on the old drawer): the first channel or replay,
     // else the first button, else the first tab; asked again whenever focus slips out.
     val childOpen by androidx.compose.runtime.rememberUpdatedState(
-        sortMenu || recordOpen || fixOpen || liveOpen || orderOpen || lineups || fullTable
+        sortMenu || followMenu || recordOpen || fixOpen || liveOpen || orderOpen || lineups || fullTable
     )
     val entry = remember { FocusRequester() }
     val firstTab = remember { FocusRequester() }
@@ -378,6 +347,7 @@ internal fun MuiGamePage(
         }
     }
     val listState = androidx.compose.foundation.lazy.rememberLazyListState()
+    val pageTop = rememberGamePageTop(listState)
     val previewReq = remember { FocusRequester() }
     val keepWindow = settings.videoWindow && hasChannels && !finished && windowInUse
     // OK on a channel: it plays in the window, and the highlight goes up to the window so the picture is in view
@@ -394,12 +364,13 @@ internal fun MuiGamePage(
     }
     LaunchedEffect(zipUp) { if (zipUp) { delay(8_000); zipUp = false } }
     val upright = rememberIsMobileView()
+    com.nuvio.tv.mobile.MobileInnerPage(upright)
     MuiScale {
     Box(Modifier.fillMaxSize().pageBackground(Modifier.background(Mui.Veil)).muiOwnsRemote(onClose)) {
         GamePageColumn(
             // Upright on a phone it's the whole screen.
-            (if (upright) Modifier.fillMaxSize().pageBackground(Modifier.background(Mui.Card)) else Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(SHEET_W)
-                .clip(RoundedCornerShape(topStart = 26.dp, bottomStart = 26.dp)).background(Mui.Card))
+            (if (upright) Modifier.fillMaxSize().pageBackground(Mui.page ?: SolidColor(Mui.Bg)) else Modifier.align(Alignment.CenterEnd).fillMaxHeight().width(SHEET_W)
+                .skinPanel(RoundedCornerShape(topStart = 26.dp, bottomStart = 26.dp), fill = Mui.Card, border = null))
                 .onFocusChanged { panelFocused = it.hasFocus }
                 .focusRequester(panelReq)
                 .gamePageFocus(childOpen),
@@ -436,7 +407,7 @@ internal fun MuiGamePage(
             }
             item(key = "title") {
                 Column {
-                    MuiText(if (two) "${sides[0].team.name} ${if (sport.homeFirst) "vs" else "at"} ${sides[1].team.name}" else ev.title, size = 26, strong = true, maxLines = 2)
+                    MuiText(if (two) matchTitle(sides, sport) else ev.title, size = 26, strong = true, maxLines = 2)
                     val places = if (two && !hideScores) tablePlaces(st, sides) else null
                     val detail = if (two) listOfNotNull(x?.venue, places?.let { stringResource(R.string.msp_in_the_table, it.first, it.second) }).joinToString(" · ")
                         else listOfNotNull(league?.name, ev.subtitle, cornerStatus(ctx, ev, use24h, hideScores)).joinToString(" · ")
@@ -451,67 +422,62 @@ internal fun MuiGamePage(
                 val pins by SportsLive.pins.collectAsStateWithLifecycle()
                 val alertsOn = follows.alertGames.any { it.eventId == ev.id }
                 Column {
-                    LazyRow(Modifier.muiGlowRoom().muiRememberFocus(), horizontalArrangement = Arrangement.spacedBy(10.dp), contentPadding = muiGlowPadding(top = 4.dp, bottom = 4.dp)) {
+                    // By name: a row of symbols had to be tried one by one to learn what each did.
+                    androidx.compose.foundation.layout.FlowRow(
+                        Modifier.padding(vertical = 4.dp).then(pageTop).muiRememberFocus(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
                         if (ev.state == GameState.PRE && ev.hasTime) {
-                            item {
-                                GameAction(if (reminded) stringResource(R.string.mui7_reminder_on) else stringResource(R.string.mui7_reminder_set), reminded, off = Mui.Raised, height = 46.dp,
-                                    vector = if (reminded) Icons.Filled.NotificationsActive else Icons.Filled.NotificationsNone,
-                                    requester = if (!rowsFirst) entry else null,
-                                    onClick = { vm.repo.toggleReminder(ev) })
-                            }
-                            if (reminded) item {
+                            GameAction(if (reminded) stringResource(R.string.mui7_reminder_on) else stringResource(R.string.mui7_reminder_set), reminded,
+                                requester = if (!rowsFirst) entry else null,
+                                onClick = { vm.repo.toggleReminder(ev) })
+                            if (reminded) {
                                 val auto = follows.reminders.firstOrNull { it.eventId == ev.id }?.autoSwitch ?: settings.autoSwitch
-                                GameAction(if (auto) stringResource(R.string.msp_auto_switch_on) else stringResource(R.string.msp_auto_switch), auto, off = Mui.Raised, height = 46.dp,
-                                    vector = Icons.Filled.FastForward, onClick = {
+                                GameAction(if (auto) stringResource(R.string.msp_auto_switch_on) else stringResource(R.string.msp_auto_switch), auto, onClick = {
                                         vm.repo.setAutoSwitch(ev, !auto)
                                         LiveTvNotice.show(ctx.getString(if (auto) R.string.iptv_sports_will_ask_before_switching else R.string.iptv_sports_will_switch_before_start))
                                     })
                             }
                         }
-                        if (ev.hasTime && !finished && ownChannels.isNotEmpty()) item {
-                            GameAction(if (rec) stringResource(R.string.msp_recording_set) else stringResource(R.string.mui_record), rec, off = Mui.Raised, height = 46.dp,
-                                vector = Icons.Filled.FiberManualRecord, tint = Mui.Live,
+                        if (ev.hasTime && !finished && ownChannels.isNotEmpty()) {
+                            GameAction(if (rec) stringResource(R.string.msp_recording_set) else stringResource(R.string.mui_record), rec,
                                 requester = if (!rowsFirst && ev.state != GameState.PRE) entry else null,
                                 onClick = {
                                     if (rec) { vm.cancelRecording(ev); LiveTvNotice.show(ctx.getString(R.string.iptv_sports_recording_cancelled)) } else recordOpen = true
                                 })
                         }
                         val fromStart = matches.firstOrNull { it.catchup }
-                        if (fromStart != null && ev.state == GameState.LIVE) item {
-                            GameAction(stringResource(R.string.mui_from_the_start), false, off = Mui.Raised, height = 46.dp, vector = Icons.Filled.Replay, onClick = {
+                        if (fromStart != null && ev.state == GameState.LIVE) {
+                            GameAction(stringResource(R.string.mui_from_the_start), false, onClick = {
                                 if (vm.watchFromStart(ev, fromStart)) { SportsLaunch.openedFromSports(ev.id); onWatch(fromStart) }
                             })
                         }
-                        if (!finished && two && !hideScores && !vm.repo.alertsFromFollows(ev, follows)) item {
-                            GameAction(if (alertsOn) stringResource(R.string.msp_score_alerts_on) else stringResource(R.string.msp_score_alerts), alertsOn, off = Mui.Raised, height = 46.dp,
-                                vector = Icons.Filled.Campaign, onClick = {
+                        if (!finished && two && !hideScores && !vm.repo.alertsFromFollows(ev, follows)) {
+                            GameAction(if (alertsOn) stringResource(R.string.msp_score_alerts_on) else stringResource(R.string.msp_score_alerts), alertsOn, onClick = {
                                     vm.repo.toggleGameAlerts(ev)
                                     LiveTvNotice.show(ctx.getString(if (alertsOn) R.string.iptv_sports_score_alerts_off else R.string.iptv_sports_score_alerts_notice))
                                 })
                         }
-                        if (ev.state == GameState.LIVE && two && showScore && settings.pinnedScores) item {
+                        if (ev.state == GameState.LIVE && two && showScore && settings.pinnedScores) {
                             val pinned = ev.id in pins
-                            GameAction(if (pinned) stringResource(R.string.msp_pinned) else stringResource(R.string.mpb_pin), pinned, off = Mui.Raised, height = 46.dp,
-                                vector = Icons.Filled.PushPin, onClick = {
+                            GameAction(if (pinned) stringResource(R.string.msp_pinned) else stringResource(R.string.mpb_pin), pinned, onClick = {
                                     val on = SportsLive.togglePin(ev.id)
                                     LiveTvNotice.show(ctx.getString(if (on) R.string.iptv_sports_score_pinned_notice else R.string.iptv_sports_score_unpinned))
                                 })
                         }
-                        if (two) sides.forEach { sd ->
-                            item(key = "follow:${sd.team.id}") {
-                                val on = follows.followedTeam(sd.team) != null
-                                GameAction(if (on) stringResource(R.string.msp_following_team, sd.team.name) else stringResource(R.string.msp_follow_team, sd.team.name), on,
-                                    off = Mui.Raised, height = 46.dp, vector = if (on) Icons.Filled.Star else Icons.Filled.StarBorder,
-                                    requester = if (!rowsFirst && finished && sd == sides[0]) entry else null,
-                                    onClick = { vm.repo.toggleTeam(sd.team) })
-                            }
+                        // One button for both teams; it asks which.
+                        if (two) {
+                            val on = sides.any { follows.followedTeam(it.team) != null }
+                            GameAction(stringResource(if (on) R.string.iptv_sports_following else R.string.mui_follow), on,
+                                requester = if (!rowsFirst && finished) entry else null,
+                                onClick = { followMenu = true })
                         }
                         // As on the classic page: a game the scores call finished may still be on (overtime, the broadcast running on).
-                        if (finished) item {
-                            GameAction(stringResource(R.string.iptv_sports_watch_live_channel), false, off = Mui.Raised, height = 46.dp, vector = Icons.Filled.LiveTv, onClick = { liveOpen = true })
+                        if (finished) {
+                            GameAction(stringResource(R.string.iptv_sports_watch_live_channel), false, onClick = { liveOpen = true })
                         }
-                        if (!finished) item {
-                            GameAction(stringResource(R.string.iptv_sports_fix_channel), false, off = Mui.Raised, height = 46.dp, vector = Icons.Filled.Build, onClick = { fixOpen = true })
+                        if (!finished) {
+                            GameAction(stringResource(R.string.iptv_sports_fix_channel), false, onClick = { fixOpen = true })
                         }
                     }
                     if (reminded && ev.state == GameState.PRE) ReminderLine(ev, settings.remindMinutes, use24h)
@@ -522,13 +488,14 @@ internal fun MuiGamePage(
                 Column {
                     // Coming into the tab row from above or below lands on the tab you are on (not on whichever tab
                     // sits under the button you came from, which would open it); Left / Right still switch tabs.
+                    val tabRow = rememberLazyListState()
                     LazyRow(
-                        Modifier.muiGlowRoom().focusProperties { enter = { firstTab } }.focusGroup(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = muiGlowPadding(top = 4.dp, bottom = 4.dp),
+                        Modifier.muiGlowRoom().rowEdgeFade(tabRow).then(pageTop).focusProperties { enter = { firstTab } }.focusGroup(),
+                        state = tabRow, horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = muiGlowPadding(top = 4.dp, bottom = 4.dp),
                     ) {
                         tabs.forEachIndexed { _, (key, label) ->
                             item(key = key) {
-                                MuiPill(label, tabKey == key, height = 42.dp, off = Color.Transparent, vector = gameTabIcon(key),
+                                MuiSubTab(label, tabKey == key, off = Mui.OnPanel,
                                     requester = if (key == tabKey) firstTab else null,
                                     onFocusChange = { if (it) tab = key },
                                     onClick = { tab = key })
@@ -591,6 +558,14 @@ internal fun MuiGamePage(
         SportsLaunch.openedLiveChannelFromEndedGame(ev.id)
         onWatchChannel(channel)
     }
+    if (followMenu) MuiMenu(
+        title = stringResource(R.string.mui_follow), onClose = { followMenu = false },
+        items = sides.map { sd ->
+            val on = follows.followedTeam(sd.team) != null
+            MuiItem(stringResource(if (on) R.string.msp_following_team else R.string.msp_follow_team, sd.team.name), selected = on,
+                icon = if (on) Icons.Filled.Star else Icons.Filled.StarBorder) { vm.repo.toggleTeam(sd.team) }
+        } + MuiItem(stringResource(R.string.mui_done), icon = Icons.Filled.Check) { followMenu = false },
+    )
     if (sortMenu) {
         val sortOk = liveSettings != null && playlists != null
         MuiMenu(
@@ -638,14 +613,26 @@ internal fun GamePageColumn(
         if (showPreview) {
             Box(Modifier.fillMaxWidth().padding(start = edge, top = 24.dp, end = edge)) { preview() }
         }
-        LazyColumn(
+        MuiStillScroll { LazyColumn(
             modifier = Modifier.fillMaxWidth().weight(1f),
             state = state,
             contentPadding = PaddingValues(start = edge, top = if (showPreview) 12.dp else 24.dp, end = edge, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
             content = content,
-        )
+        ) }
     }
+}
+
+/** For the page's buttons and tabs: with the highlight on them the page stands at its top, whatever the tab shows. */
+@Composable
+internal fun rememberGamePageTop(state: LazyListState): Modifier {
+    var focused by remember { mutableStateOf(false) }
+    LaunchedEffect(focused) {
+        if (!focused) return@LaunchedEffect
+        androidx.compose.runtime.withFrameNanos { } // After the list's own answer to the highlight moving
+        if (state.canScrollBackward) state.animateScrollToItem(0)
+    }
+    return Modifier.onFocusChanged { focused = it.hasFocus }
 }
 
 // ------------------------------------------------------------------ the top of the page
@@ -673,7 +660,7 @@ private fun GameHeader(
                     Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         if (ev.hasTime) MuiText(com.nuvio.tv.livetv.ui.formatClock(ev.startMs, use24h), size = 26, weight = FontWeight.Black)
                         else MuiText(startLabel(ctx, ev, use24h), size = 20, weight = FontWeight.Black)
-                        if (ev.hasTime) MuiText(com.nuvio.tv.livetv.sports.countdownLabel(ctx, ev.startMs, now), size = 14, weight = FontWeight.SemiBold, color = Color(0xFFE3E7EE))
+                        if (ev.hasTime) MuiText(com.nuvio.tv.livetv.sports.dayWord(ctx, ev.startMs, now) + " · " + com.nuvio.tv.livetv.sports.countdownLabel(ctx, ev.startMs, now), size = 14, weight = FontWeight.SemiBold, color = Color(0xFFE3E7EE))
                         Box(Modifier.clip(RoundedCornerShape(50)).background(Color(0x99000000)).padding(horizontal = 10.dp, vertical = 4.dp)) {
                             MuiText(league?.name ?: "", size = 12, weight = FontWeight.SemiBold)
                         }
@@ -696,7 +683,7 @@ private fun GameHeader(
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 when (ev.state) {
                     GameState.LIVE -> MuiLiveTag(text = listOf(stringResource(R.string.mpb_live).uppercase(Locale.getDefault()), ev.status).filter { !it.isNullOrBlank() }.joinToString(" · "))
-                    GameState.PRE -> MuiText(startLabel(ctx, ev, use24h), size = 17, weight = FontWeight.SemiBold, color = Color(0xFFE6E8EC))
+                    GameState.PRE -> MuiText(com.nuvio.tv.livetv.sports.whenLabel(ctx, ev, now, use24h, hideScores), size = 17, weight = FontWeight.SemiBold, color = Color(0xFFE6E8EC))
                     else -> MuiText(cornerStatus(ctx, ev, use24h, hideScores).uppercase(Locale.getDefault()), size = 15, strong = true, color = Color(0xFFE6E8EC))
                 }
                 // Smaller when it has to be: the whole score always shows.
@@ -847,10 +834,10 @@ private fun PlayRow(
     badges: @Composable () -> Unit = {},
     onClick: () -> Unit,
 ) {
-    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), scale = 1f, requester = requester, fill = Mui.Focus, onClick = onClick) { focused ->
+    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), row = true, requester = requester, onClick = onClick) { focused ->
         Box(Modifier.fillMaxWidth()) {
             Row(
-                Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(if (focused) Color.Transparent else Mui.Raised.copy(alpha = 0.55f))
+                Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), if (focused) Color.Transparent else Mui.Raised.faded(0.55f))
                     .padding(horizontal = 14.dp, vertical = 10.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
@@ -900,7 +887,7 @@ internal fun GameChannelHeader(title: String, onSort: () -> Unit) {
     // The button sits at the far right. Give it the whole row as a vertical focus target.
     Row(Modifier.focusGroup(), verticalAlignment = Alignment.CenterVertically) {
         SectionHead(title, Modifier.weight(1f))
-        MuiPill(stringResource(R.string.msp_sort_recheck), false, height = 38.dp, off = Mui.Raised, vector = Icons.Filled.SwapVert, onClick = onSort)
+        MuiPill(stringResource(R.string.msp_sort_recheck), false, small = true, off = Mui.OnPanel, onClick = onSort)
     }
 }
 
@@ -977,7 +964,7 @@ private fun LazyListScope.channelsTab(
     if (regionChoice.isNotBlank() && !noneInRegion && elsewhere > 0) item(key = "ch:regions") {
         val name = ChannelRegions.shortNameRes(regionChoice)?.let { stringResource(it) } ?: ChannelRegions.shortName(regionChoice)
         MuiPill(if (otherRegions) stringResource(R.string.iptv_sports_only_region_channels, name) else stringResource(R.string.iptv_sports_more_other_regions, elsewhere).trim(),
-            false, height = 40.dp, off = Mui.Raised, onClick = onOtherRegions)
+            false, small = true, off = Mui.OnPanel, onClick = onOtherRegions)
     }
 }
 
@@ -1110,11 +1097,11 @@ private fun LazyListScope.replaysTab(
     // Only for people who don't have Nuvio Live Sports, and only when there's nothing else to watch.
     if (suggestNuvio && !looking && replays.isEmpty()) item(key = "rp:nuvio") {
         Column(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(Mui.Raised).padding(horizontal = 18.dp, vertical = 16.dp),
+            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(18.dp), Mui.Raised).padding(horizontal = 18.dp, vertical = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             MuiText(stringResource(R.string.msp_no_replays), size = 15, color = Color(0xFFD6DBE4), maxLines = 3)
-            MuiPill(stringResource(R.string.msp_get_nuvio_sports), false, height = 40.dp, off = Mui.Card, requester = if (none) entry else null, onClick = onOpenAddons)
+            MuiPill(stringResource(R.string.msp_get_nuvio_sports), false, small = true, off = Mui.Card, requester = if (none) entry else null, onClick = onOpenAddons)
         }
     }
 }
@@ -1232,7 +1219,7 @@ private fun LazyListScope.overviewTab(
     }
     if (!hideScores && x != null && x.lineups.isNotEmpty()) item(key = "ov:lineups") {
         Column {
-            MuiPill(stringResource(R.string.iptv_sports_tab_lineups), lineupsOpen, height = 40.dp, off = Mui.Raised, onClick = onLineups)
+            MuiPill(stringResource(R.string.iptv_sports_tab_lineups), lineupsOpen, small = true, off = Mui.OnPanel, onClick = onLineups)
             if (lineupsOpen) {
                 Spacer(Modifier.height(10.dp))
                 ReadBlock {
@@ -1419,7 +1406,7 @@ private fun LazyListScope.tableTab(st: Standings?, cut: TableCut?, x: GameExtras
             g.rows.subList(from, to).forEach { r ->
                 item(key = "tb:r:${g.name}:${r.id}") {
                     val mine = r.id in cut.mine
-                    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp), scale = 1f, ring = false, fill = Mui.Focus) { focused ->
+                    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp), row = true) { focused ->
                         Row(
                             Modifier.fillMaxWidth().height(42.dp).clip(RoundedCornerShape(10.dp))
                                 .background(if (focused) Color.Transparent else if (mine) Mui.accent.copy(alpha = 0.16f) else Color.Transparent)
@@ -1435,7 +1422,7 @@ private fun LazyListScope.tableTab(st: Standings?, cut: TableCut?, x: GameExtras
                 }
             }
             if (!full && (from > 0 || to < g.rows.size)) item(key = "tb:more:${g.name}") {
-                MuiPill(stringResource(R.string.msp_full_table), false, height = 40.dp, off = Mui.Raised, onClick = onFull)
+                MuiPill(stringResource(R.string.msp_full_table), false, small = true, off = Mui.OnPanel, onClick = onFull)
             }
         }
         item(key = "tb:hint") { MuiText(if (full) stringResource(R.string.msp_table_shaded) else if (com.nuvio.tv.mobile.keyHintsShown) stringResource(R.string.msp_table_hint) else stringResource(R.string.msp_table_shaded), size = 14, color = Mui.Dim) }

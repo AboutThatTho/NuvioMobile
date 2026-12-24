@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">Şimdi yayında</string>
     <string name="iptv_calendar_watched_badge">✓ İZLENDİ</string>
     <string name="iptv_calendar_out_at_home">Evde izlemeye açıldı</string>
-    <string name="iptv_calendar_episodes_count">%1$d bölüm</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d bölüm (tüm sezon)</string>
     <string name="iptv_calendar_live_badge">● CANLI</string>
     <string name="iptv_calendar_this_week">Bu hafta</string>
     <string name="iptv_calendar_next_week">Gelecek hafta</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">İzlemeyi durdur</string>
     <string name="iptv_player_back_to_live">Canlıya dön</string>
     <string name="iptv_player_go_live">Canlıya dön</string>
-    <string name="iptv_player_sleep_timer_off">Uyku zamanlayıcısı kapalı</string>
     <string name="iptv_player_sleep_timer_set">Uyku zamanlayıcısı: %1$d dk</string>
     <string name="iptv_player_bell_on_it">Açık</string>
     <string name="iptv_player_screen_size_set">Ekran boyutu: %1$s</string>

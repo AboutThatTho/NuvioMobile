@@ -14,7 +14,7 @@
     <string name="button_mapper_page_apps">"Stranica Aplikacije"</string>
     <string name="button_mapper_open_page_subtitle">"Otvori stranicu %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Otvori brze postavke"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Otvori brze postavke na vrhu Početne"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Otvori brze postavke preko onoga što je na ekranu</string>
     <string name="button_mapper_open_google_home">"Otvori Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Otvori panel Google Home u brzim postavkama (samo Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Idi na Sada svira"</string>

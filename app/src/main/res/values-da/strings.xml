@@ -371,7 +371,6 @@
     <string name="settings_content_discovery">Indhold &amp; Addons</string>
     <string name="settings_content_discovery_subtitle">Add-ons, plugins, kataloger og opdagelseskilder</string>
     <string name="settings_content_discovery_plugins_subtitle">Administrer repositories og stream-udbydere</string>
-    <string name="settings_integration">Integrationer &amp; Tracking</string>
     <string name="settings_playback">Afspilning</string>
     <string name="settings_advanced">Avanceret</string>
     <string name="settings_advanced_subtitle">Ydeevne, navigation, cache og diagnostik</string>
@@ -2504,7 +2503,7 @@
     <string name="appearance_launcher_artwork">"Launcher-grafik"</string>
     <string name="appearance_launcher_artwork_subtitle">"Vælg, hvordan Nuvio vises på tv\'ets startskærm"</string>
     <string name="ambient_mode_title">"Stemningstilstand"</string>
-    <string name="ambient_mode_subtitle">"Vis grafik fra dine kataloger, når tv\'et står ubrugt"</string>
+    <string name="ambient_mode_subtitle">Vis grafik fra dine kataloger eller dine egne fotos, når tv\'et står ubrugt</string>
     <string name="ambient_mode_enabled_subtitle">"Fyld skærmen med baggrundsbilleder efter en periode uden input fra fjernbetjeningen"</string>
     <string name="ambient_mode_timeout">"Start efter"</string>
     <string name="ambient_mode_timeout_subtitle">"Ventetid, før Stemningstilstand starter"</string>
@@ -2567,7 +2566,6 @@
     <string name="layout_custom_poster_screen_home">"Hjem"</string>
     <string name="settings_tracking_title">"Sporing"</string>
     <string name="settings_tracking_description">"Tilknyt sporingstjenester, og vælg, hvilken der styrer dit bibliotek og Fortsæt med at se."</string>
-    <string name="tracking_accounts_title">"Konti"</string>
     <string name="tracking_accounts_subtitle">"Tilknyt og administrer sporingstjenester"</string>
     <string name="tracking_sources_subtitle">"Vælg, hvor Nuvio læser dit bibliotek og seerfremskridt fra. Afspilning scrobbles til alle tilknyttede tjenester."</string>
     <string name="tracking_trakt_features_title">"Trakt-funktioner"</string>
@@ -3432,4 +3430,5 @@
     <string name="profile_pin_unlock_action">Lås op</string>
     <string name="subtitle_on">Til</string>
     <string name="livetv_guide_filter_unknown_help">Slå Medtag ukendte sprog til i kanalfiltrene for at vise streams uden sprogmærke.</string>
+    <string name="settings_integrations_subtitle">Dine trackingkonti og de tjenester, Nuvio arbejder med</string>
 </resources>

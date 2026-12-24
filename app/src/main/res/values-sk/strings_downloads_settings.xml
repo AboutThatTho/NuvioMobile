@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Stiahnuté</string>
     <string name="dls_subtitle">Kam sa ukladá každé stiahnutie a v akej kvalite</string>
-    <string name="dls_where">Kam sa ukladajú</string>
+    <string name="dls_where">Kam sa ukladajú stiahnuté súbory</string>
     <string name="dls_movies">Filmy a seriály</string>
     <string name="dls_movies_hint">Na požiadanie, doplnky a debrid</string>
     <string name="dls_videos">Videá NuTube</string>

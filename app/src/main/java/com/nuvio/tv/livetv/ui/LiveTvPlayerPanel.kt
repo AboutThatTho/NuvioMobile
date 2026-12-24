@@ -1,5 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.ui.draw.alpha
+import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.NuvioButtonLook
+import com.nuvio.tv.ui.theme.faded
 import androidx.compose.foundation.background
 import androidx.compose.ui.graphics.SolidColor
 import com.nuvio.tv.R
@@ -58,7 +62,6 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -71,7 +74,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
-import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.modern.modernBar
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -396,7 +398,7 @@ internal fun LiveTvPlayerPanel(
                     val posterHeight = maxOf(76.dp, middleHeight)
                     Box(
                         Modifier.width(posterHeight * (52f / 76f)).height(posterHeight).clip(shape)
-                            .background(colors.BackgroundCard.copy(alpha = 0.85f))
+                            .background(colors.BackgroundCard.faded(0.85f))
                             .border(1.dp, LiveLook.Tint.copy(alpha = 0.12f), shape),
                         contentAlignment = Alignment.Center
                     ) {
@@ -599,41 +601,16 @@ private fun MultiviewButton(focused: Boolean, onClick: () -> Unit) = PillButton(
 
 /** A small pill with an icon and a word (Game, Multiview): white when highlighted. */
 @Composable
-private fun PillButton(icon: ImageVector, label: String, focused: Boolean, onClick: () -> Unit = {}) {
-    val shape = RoundedCornerShape(15.dp)
-    val foreground = if (focused) LiveLook.HighlightInk else NuvioTheme.colors.TextPrimary
-    Row(
-        modifier = Modifier.height(29.dp).clip(shape)
-            .background(if (focused) LiveLook.Highlight else LiveLook.Tint.copy(alpha = 0.10f))
-            .border(if (focused) 2.dp else 1.dp,
-                LiveLook.Tint.copy(alpha = if (focused) 0.9f else 0.16f), shape)
-            .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        Icon(icon, contentDescription = null, tint = foreground, modifier = Modifier.size(15.dp))
-        LiveText(label, size = LiveType.Small, weight = FontWeight.Bold, color = foreground)
-    }
-}
+private fun PillButton(icon: ImageVector, label: String, focused: Boolean, onClick: () -> Unit = {}) =
+    NuvioButtonLook(label, focused, Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onClick), icon = icon, height = 30.dp)
 
 /** A round icon button on the bar: white when highlighted. */
 @Composable
-private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, contentDescription: String? = null, onTap: (() -> Unit)? = null) {
-    val colors = NuvioTheme.colors
-    val size: Dp = if (big) 32.dp else 27.dp
-    Box(
-        modifier = Modifier
-            .graphicsLayer { val s = if (focused) 1.08f else 1f; scaleX = s; scaleY = s }
-            .size(size)
-            .clip(CircleShape)
-            .background(if (focused) LiveLook.Highlight else LiveLook.Tint.copy(alpha = if (big) 0.18f else 0.10f))
-            .border(if (focused) 3.dp else 0.dp, if (focused) LiveLook.Tint.copy(alpha = 0.25f) else Color.Transparent, CircleShape)
-            .then(if (onTap != null) Modifier.clickable(role = Role.Button, onClick = onTap) else Modifier), // Touch
-        contentAlignment = Alignment.Center
-    ) {
-        Icon(icon, contentDescription = contentDescription, tint = if (focused) LiveLook.HighlightInk else colors.TextPrimary, modifier = Modifier.size(if (big) 18.dp else 15.dp))
-    }
-}
+private fun RoundButton(icon: ImageVector, focused: Boolean, big: Boolean, contentDescription: String? = null, onTap: (() -> Unit)? = null) =
+    NuvioButtonLook(
+        null, focused, if (onTap != null) Modifier.clip(CircleShape).clickable(role = Role.Button, onClick = onTap) else Modifier, // Touch
+        icon = icon, height = if (big) 34.dp else 30.dp, spoken = contentDescription
+    )
 
 /**
  * The progress bar: start, the bar, end · how long is left. While moving through a recording
@@ -809,14 +786,10 @@ internal fun RowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pillsFoc
                         val fg = if (focused) focusedTextColor(true) else if (isSel) colors.TextPrimary else colors.TextSecondary
                         Row(
                             Modifier
-                                .graphicsLayer { val sc = if (focused) 1.06f else 1f; scaleX = sc; scaleY = sc }
                                 .height(24.dp)
-                                .clip(shape)
-                                .background(cell.background)
-                                .border(
-                                    if (focused || isSel) 2.dp else 1.dp,
-                                    if (focused) cell.border else if (isSel) colors.Secondary else LiveLook.Tint.copy(alpha = 0.10f),
-                                    shape
+                                .nuvioTileLook(
+                                    focused, shape, cell.background,
+                                    if (isSel) androidx.compose.foundation.BorderStroke(2.dp, colors.Secondary) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.10f))
                                 )
                                 .padding(horizontal = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -1029,14 +1002,12 @@ private fun RecentTile(
     val cell = liveCellColors(focused, LiveLook.Shade.copy(alpha = 0.45f))
     Box(
         modifier = Modifier
-            .graphicsLayer { val s = if (focused) 1.06f else 1f; scaleX = s; scaleY = s; alpha = if (dim) 0.6f else 1f }
             .width(width)
             .height(TILE_H)
-            .clip(shape)
+            .alpha(if (dim) 0.6f else 1f)
             // Dark, not white-tinted: stays readable over bright video regardless of what's
             // behind the (translucent) bar, instead of relying on contrast with the picture.
-            .background(cell.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) cell.border else LiveLook.Tint.copy(alpha = 0.12f), shape)
+            .nuvioTileLook(focused, shape, cell.background, androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.12f)))
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),

@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.mobile.mobileOpenLink
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -404,9 +407,9 @@ private fun AuthQrLoginPane(
                         .mobileTap(onClick = { if (!uiState.isLoading) onRefreshOrSignOut() }), // A finger tap in the mobile view
                     colors = ButtonDefaults.colors(
                         containerColor = AuthSecondaryButtonBackground,
-                        focusedContainerColor = Color.White,
+                        focusedContainerColor = skinNavFill(true, Color.White),
                         contentColor = AuthTextPrimary,
-                        focusedContentColor = Color.Black,
+                        focusedContentColor = skinNavContent(true, Color.Black),
                         disabledContainerColor = AuthSecondaryButtonBackground.copy(alpha = 0.45f)
                     ),
                     border = ButtonDefaults.border(
@@ -434,9 +437,9 @@ private fun AuthQrLoginPane(
                 }).mobileTap(onBackOrContinue), // A finger tap in the mobile view
                 colors = ButtonDefaults.colors(
                     containerColor = AuthSecondaryButtonBackground,
-                    focusedContainerColor = Color.White,
+                    focusedContainerColor = skinNavFill(true, Color.White),
                     contentColor = AuthTextPrimary,
-                    focusedContentColor = Color.Black
+                    focusedContentColor = skinNavContent(true, Color.Black)
                 ),
                 border = ButtonDefaults.border(
                     border = androidx.tv.material3.Border(
@@ -533,10 +536,10 @@ private fun AuthEmailLoginForm(
             enabled = canSignIn,
             modifier = Modifier.fillMaxWidth().mobileTap(onClick = { if (canSignIn) submit() }), // A finger tap in the mobile view
             colors = ButtonDefaults.colors(
-                containerColor = Color.White,
-                focusedContainerColor = Color.White,
-                contentColor = Color.Black,
-                focusedContentColor = Color.Black,
+                containerColor = skinNavFill(true, Color.White),
+                focusedContainerColor = skinNavFill(true, Color.White),
+                contentColor = skinNavContent(true, Color.Black),
+                focusedContentColor = skinNavContent(true, Color.Black),
                 disabledContainerColor = Color.White.copy(alpha = 0.12f),
                 disabledContentColor = AuthTextPrimary.copy(alpha = 0.58f)
             ),
@@ -772,7 +775,7 @@ private fun StatusPill(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.copy(alpha = 0.35f), RoundedCornerShape(NuvioTheme.radii.md))
+            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.faded(0.35f), RoundedCornerShape(NuvioTheme.radii.md))
             .background(containerColor, RoundedCornerShape(NuvioTheme.radii.md))
             .padding(horizontal = NuvioTheme.spacing.md, vertical = 10.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
@@ -818,7 +821,7 @@ private fun AccountConnectedStatsStrip(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(NuvioTheme.spacing.hairline)
-                .background(NuvioTheme.colors.Border.copy(alpha = 0.8f))
+                .background(NuvioTheme.colors.Border.faded(0.8f))
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -835,7 +838,7 @@ private fun AccountConnectedStatsStrip(
                         modifier = Modifier
                             .height(44.dp)
                             .width(NuvioTheme.spacing.hairline)
-                            .background(NuvioTheme.colors.Border.copy(alpha = 0.75f))
+                            .background(NuvioTheme.colors.Border.faded(0.75f))
                     )
                 }
             }
@@ -844,7 +847,7 @@ private fun AccountConnectedStatsStrip(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(NuvioTheme.spacing.hairline)
-                .background(NuvioTheme.colors.Border.copy(alpha = 0.8f))
+                .background(NuvioTheme.colors.Border.faded(0.8f))
         )
     }
 }

@@ -1,17 +1,22 @@
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.NuvioPageTop
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -28,15 +33,18 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.SavedStateHandle
@@ -62,7 +70,9 @@ import com.nuvio.tv.core.discover.DiscoverWidened
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.mobile.MobileTwoLines
 import com.nuvio.tv.mobile.mobilePageScroll
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.tabStripEdgeFade
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CompletableDeferred
@@ -80,7 +90,7 @@ import javax.inject.Inject
 private const val SETTLE_MS = 500L
 private const val LINE_PREFIX = "own_"
 private const val FOCUS_MIX_IT = "own_mix_it"
-private val LABEL_WIDTH = 180.dp
+private val LABEL_MAX_WIDTH = 180.dp
 private val POSTER_HEIGHT = 186.dp
 
 data class DiscoverMixOwnState(
@@ -213,6 +223,16 @@ private fun ownNote(state: DiscoverMixOwnState): String? {
     return listOfNotNull(goes, why).joinToString(". ")
 }
 
+/** As wide as the longest of [labels], so the choices start right after them in every language. */
+@Composable
+private fun ownLabelWidth(labels: List<String>, style: TextStyle): Dp {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    return remember(labels, style, density) {
+        with(density) { labels.maxOf { measurer.measure(it, style, maxLines = 1).size.width }.toDp() + 1.dp }.coerceAtMost(LABEL_MAX_WIDTH)
+    }
+}
+
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 fun DiscoverMixOwnScreen(
@@ -230,7 +250,11 @@ fun DiscoverMixOwnScreen(
     val recipe = state.recipe
     val picks = state.preview?.picks.orEmpty().take(DISCOVER_READY_SHOWS)
     val name = ownMixName(recipe)
-    BoxWithConstraints(Modifier.fillMaxSize().background(NuvioTheme.colors.Background)) {
+    val lines = ownLines(recipe)
+    val labelStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
+    val labelWidth = ownLabelWidth(lines.map { stringResource(it.label) }, labelStyle)
+    val scrolls = rememberIsPhoneDevice()
+    Box(Modifier.fillMaxSize().pageBackground()) {
         DiscoverBackdrop(picks.firstNotNullOfOrNull { it.backdrop }, wide = true)
         Column(
             modifier = Modifier
@@ -239,24 +263,21 @@ fun DiscoverMixOwnScreen(
                 .padding(
                     start = com.nuvio.tv.mobile.discoverEdge() - DiscoverFocusRoom,
                     end = com.nuvio.tv.mobile.discoverEdge() - DiscoverFocusRoom,
-                    top = NuvioTheme.spacing.lg
-                ),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+                    top = NuvioTheme.spacing.lg,
+                    bottom = NuvioTheme.spacing.lg
+                )
         ) {
-            Column(Modifier.padding(horizontal = DiscoverFocusRoom)) {
-                Text(stringResource(R.string.discover_premix_own), style = MaterialTheme.typography.headlineLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
-                Text(stringResource(R.string.discover_premix_own_sub), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 2)
-            }
-            ownLines(recipe).forEach { line ->
+            NuvioPageTop(stringResource(R.string.discover_premix_own), Modifier.padding(horizontal = DiscoverFocusRoom), stringResource(R.string.discover_premix_own_sub))
+            Spacer(Modifier.height(NuvioTheme.spacing.xs))
+            lines.forEach { line ->
                 MobileTwoLines(Modifier, 0.dp, start = {
                     Text(
                         text = stringResource(line.label),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
+                        style = labelStyle,
                         color = NuvioTheme.colors.TextPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.padding(start = DiscoverFocusRoom).width(LABEL_WIDTH)
+                        modifier = Modifier.padding(start = DiscoverFocusRoom).width(labelWidth)
                     )
                 }, end = {
                     val items = line.options.map { (code, label) -> DiscoverTabItem(LINE_PREFIX + line.key + "_" + code, stringResource(label), code == line.chosen) }
@@ -267,10 +288,12 @@ fun DiscoverMixOwnScreen(
                         focus = { Modifier.focusRequester(requester(it)) },
                         onFocused = { item -> viewModel.change { line.apply(it, item.key.removePrefix(LINE_PREFIX + line.key + "_")) } },
                         onClick = { },
-                        whole = true
+                        whole = true,
+                        room = NuvioTheme.spacing.xs
                     )
                 })
             }
+            Spacer(Modifier.height(NuvioTheme.spacing.xs))
             Row(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = DiscoverFocusRoom),
                 verticalAlignment = Alignment.CenterVertically,
@@ -278,7 +301,7 @@ fun DiscoverMixOwnScreen(
             ) {
                 Row(
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-                    modifier = Modifier.focusGroup().then(if (picks.isNotEmpty()) Modifier.focusRestorer(requester(FOCUS_MIX_IT)) else Modifier)
+                    modifier = (if (picks.isNotEmpty()) Modifier.focusRestorer(requester(FOCUS_MIX_IT)) else Modifier).focusGroup()
                 ) {
                     DiscoverChip(
                         label = stringResource(R.string.discover_premix_mix_it),
@@ -297,11 +320,13 @@ fun DiscoverMixOwnScreen(
                     Text(note, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
                 }
             }
-            Spacer(Modifier.height(NuvioTheme.spacing.xs))
+            Spacer(Modifier.height(NuvioTheme.spacing.md))
             val strip = rememberLazyListState()
             LaunchedEffect(picks.map { it.key }) { strip.scrollToItem(0) }
             LazyRow(
                 state = strip,
+                // On a TV the posters take the height the choices leave, so they are always whole.
+                modifier = (if (scrolls) Modifier.height(POSTER_HEIGHT) else Modifier.weight(1f)).tabStripEdgeFade(strip),
                 contentPadding = PaddingValues(horizontal = DiscoverFocusRoom),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                 userScrollEnabled = !com.nuvio.tv.mobile.keyHintsShown
@@ -312,10 +337,10 @@ fun DiscoverMixOwnScreen(
                         contentDescription = pick.name,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .height(POSTER_HEIGHT)
-                            .width(POSTER_HEIGHT * 2f / 3f)
-                            .clip(RoundedCornerShape(NuvioTheme.radii.md))
-                            .background(NuvioTheme.colors.BackgroundCard)
+                            .heightIn(max = POSTER_HEIGHT)
+                            .fillMaxHeight()
+                            .aspectRatio(2f / 3f, matchHeightConstraintsFirst = true)
+                            .skinCard(RoundedCornerShape(NuvioTheme.radii.md), NuvioTheme.colors.BackgroundCard)
                     )
                 }
             }

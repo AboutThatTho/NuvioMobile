@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">På nu</string>
     <string name="iptv_calendar_watched_badge">✓ SEDD</string>
     <string name="iptv_calendar_out_at_home">Ute för att titta hemma</string>
-    <string name="iptv_calendar_episodes_count">%1$d avsnitt</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d avsnitt (hel säsong)</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Den här veckan</string>
     <string name="iptv_calendar_next_week">Nästa vecka</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">Sluta titta</string>
     <string name="iptv_player_back_to_live">Tillbaka till live</string>
     <string name="iptv_player_go_live">Gå till live</string>
-    <string name="iptv_player_sleep_timer_off">Insomningstimer av</string>
     <string name="iptv_player_sleep_timer_set">Insomningstimer: %1$d min</string>
     <string name="iptv_player_bell_on_it">På den</string>
     <string name="iptv_player_screen_size_set">Skärmstorlek: %1$s</string>

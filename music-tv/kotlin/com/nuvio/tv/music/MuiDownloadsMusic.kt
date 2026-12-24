@@ -9,7 +9,7 @@
 
 package com.nuvio.tv.music
 
-import androidx.compose.foundation.background
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -46,7 +46,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
@@ -167,7 +166,7 @@ internal fun MuiDownloadsMusic(
             if (active.isNotEmpty()) item(key = "active") {
                 val now = active.firstOrNull { it.status == VodDownloadStatus.DOWNLOADING } ?: active.first()
                 Column(
-                    Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mui.Card).padding(horizontal = 14.dp, vertical = 12.dp),
+                    Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Card).padding(horizontal = 14.dp, vertical = 12.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -192,14 +191,13 @@ internal fun MuiDownloadsMusic(
                 MuiFocusBox(
                     modifier = Modifier.fillMaxWidth().then(if (g.key == groups.first().key) Modifier.focusRequester(firstRequester) else Modifier),
                     shape = RoundedCornerShape(14.dp),
-                    scale = 1f,
+                    row = true,
                     requester = req,
                     onFocusChange = { if (it) shownKey = g.key },
                     onClick = { runCatching { firstTrack.requestFocus() } },
                 ) { focused ->
                     Row(
-                        Modifier.fillMaxWidth().height(76.dp).clip(RoundedCornerShape(14.dp))
-                            .background(if (focused || g.key == shown.key) Mui.Raised else Mui.Card).padding(horizontal = 9.dp),
+                        Modifier.fillMaxWidth().height(76.dp).skinCard(RoundedCornerShape(14.dp), if (focused) Color.Transparent else if (g.key == shown.key) Mui.Raised else Mui.Card).padding(horizontal = 9.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
@@ -278,7 +276,7 @@ private fun MusicGroupCard(
     val where = group.songs.firstNotNullOfOrNull { it.folderLabel.takeIf { l -> l.isNotBlank() } }
 
     Column(
-        modifier.clip(RoundedCornerShape(18.dp)).background(Mui.Card).padding(22.dp)
+        modifier.skinCard(RoundedCornerShape(18.dp), Mui.Card).padding(22.dp)
             .focusProperties {
                 enter = { if (rows.isNotEmpty()) firstTrack else buttonReq }
                 exit = { d -> if (d == androidx.compose.ui.focus.FocusDirection.Left) backToList() ?: FocusRequester.Default else FocusRequester.Default }
@@ -337,7 +335,7 @@ private fun MusicGroupCard(
                 MuiFocusBox(
                     modifier = Modifier.fillMaxWidth().then(if (i == 0) Modifier.focusRequester(firstTrack) else Modifier),
                     shape = RoundedCornerShape(10.dp),
-                    scale = 1f,
+                    row = true,
                     // Hold OK: the song's menu (needs Music running for its downloads and likes).
                     onLong = if (live) ({ menuFor = r.song }) else null,
                     onClick = {
@@ -350,8 +348,7 @@ private fun MusicGroupCard(
                     },
                 ) { focused ->
                     Row(
-                        Modifier.fillMaxWidth().height(40.dp).clip(RoundedCornerShape(10.dp))
-                            .background(if (focused) Mui.Raised else Color.Transparent).padding(horizontal = 8.dp),
+                        Modifier.fillMaxWidth().height(40.dp).skinCard(RoundedCornerShape(10.dp), if (focused) Mui.Raised else Color.Transparent).padding(horizontal = 8.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {

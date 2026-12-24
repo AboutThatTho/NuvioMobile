@@ -5,6 +5,7 @@
 
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinPanel
@@ -38,7 +39,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -902,8 +903,7 @@ private fun EpisodeItem(
                 modifier = Modifier
                     .width(130.dp)
                     .height(90.dp)
-                    .clip(RoundedCornerShape(NuvioTheme.radii.md))
-                    .background(NuvioTheme.colors.SurfaceVariant)
+                    .skinCard(RoundedCornerShape(NuvioTheme.radii.md), NuvioTheme.colors.SurfaceVariant)
             ) {
                 AsyncImage(
                     model = thumbnailRequest,

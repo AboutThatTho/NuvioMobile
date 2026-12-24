@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -130,8 +131,7 @@ internal fun ButtonCaptureDialog(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(NuvioTheme.radii.md))
-                                .background(NuvioTheme.colors.BackgroundCard)
+                                .skinCard(RoundedCornerShape(NuvioTheme.radii.md), NuvioTheme.colors.BackgroundCard)
                                 .border(
                                     NuvioTheme.spacing.hairline,
                                     NuvioTheme.colors.Border,
@@ -208,8 +208,7 @@ internal fun ButtonCaptureDialog(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(NuvioTheme.radii.md))
-                                .background(NuvioTheme.colors.BackgroundCard)
+                                .skinCard(RoundedCornerShape(NuvioTheme.radii.md), NuvioTheme.colors.BackgroundCard)
                                 .border(
                                     NuvioTheme.spacing.hairline,
                                     NuvioTheme.colors.Border,

@@ -1,7 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.LocalPageUnderMenu
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.AppColors
 import com.nuvio.tv.core.util.knownText
@@ -370,11 +372,13 @@ internal fun Modifier.guideBackdrop(styleKey: String, modern: Boolean = ModernLo
     // One modifier per style, kept across redraws. Built fresh on every pass, its picture was
     // painted again (by the processor, five full-screen gradients) each time anything on the
     // screen changed: that was the guide's freezing.
-    val painter = androidx.compose.runtime.remember(style) {
+    val under = LocalPageUnderMenu.current // Glass, Material: it runs on under the side menu
+    val painter = androidx.compose.runtime.remember(style, under) {
         Modifier.drawWithCache {
             // Painted once into a half-size picture, then just copied to the screen. The
             // gradients are soft, so the half-size picture looks the same.
-            val w = size.width.toInt().coerceAtLeast(1)
+            val extra = under.roundToPx()
+            val w = size.width.toInt().coerceAtLeast(1) + extra
             val h = size.height.toInt().coerceAtLeast(1)
             val bw = (w / 2).coerceAtLeast(1)
             val bh = (h / 2).coerceAtLeast(1)
@@ -383,7 +387,8 @@ internal fun Modifier.guideBackdrop(styleKey: String, modern: Boolean = ModernLo
                 this, layoutDirection, androidx.compose.ui.graphics.Canvas(bmp), androidx.compose.ui.geometry.Size(bw.toFloat(), bh.toFloat())
             ) { drawGuideBackdrop(style, bw.toFloat(), bh.toFloat()) }
             onDrawBehind {
-                drawImage(bmp, dstSize = androidx.compose.ui.unit.IntSize(w, h))
+                val left = if (layoutDirection == androidx.compose.ui.unit.LayoutDirection.Ltr) -extra else 0
+                drawImage(bmp, dstOffset = androidx.compose.ui.unit.IntOffset(left, 0), dstSize = androidx.compose.ui.unit.IntSize(w, h))
             }
         }
     }
@@ -439,14 +444,19 @@ internal fun guideSurfaceVariant(): Color {
 internal val GuideGlassEdge = LiveLook.Tint.copy(alpha = 0.10f)
 
 /** Background / border / text colors for a focused or unfocused guide cell. */
-internal data class LiveCellColors(val background: Color, val border: Color, val text: Color)
+internal data class LiveCellColors(val background: Color, val border: Color, val text: Color, val focused: Boolean = false)
+
+/** A row in these colours: Nuvio's row, with the ring only while it has the highlight. */
+@Composable
+internal fun Modifier.liveCellLook(colors: LiveCellColors, shape: androidx.compose.ui.graphics.Shape): Modifier =
+    nuvioRowLook(colors.focused, shape, colors.background)
 
 @Composable
 internal fun liveCellColors(focused: Boolean, idle: Color, idleText: Color = NuvioTheme.colors.TextPrimary): LiveCellColors {
     if (!focused) return LiveCellColors(idle, Color.Transparent, idleText)
     // Focus is always the ring (with the theme's soft focus tint behind it); a solid
     // accent fill means "selected" and is never used for focus.
-    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.skin.controlFocusRim ?: NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary)
+    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.skin.controlFocusRing ?: NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary, focused = true)
 }
 
 
@@ -469,9 +479,7 @@ internal fun LiveFocusRow(
     val colors = liveCellColors(focused, if (selected) NuvioTheme.colors.Secondary else Color.Transparent)
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(colors.background)
-            .border(2.dp, colors.border, RoundedCornerShape(8.dp))
+            .liveCellLook(colors, RoundedCornerShape(8.dp))
             .onFocusChanged {
                 focused = it.isFocused
                 if (it.isFocused) onFocused?.invoke()
@@ -662,12 +670,7 @@ internal fun muiSheetColor(level: String): Color =
 /** Nuvio's highlight for a menu line or tile: its focus fill and ring; [idle] is drawn while the remote is elsewhere. */
 @Composable
 internal fun Modifier.muiRowFocus(focused: Boolean, shape: androidx.compose.ui.graphics.Shape, idle: Color = Color.Transparent): Modifier =
-    this.clip(shape)
-        .background(if (focused) NuvioTheme.colors.FocusBackground else idle, shape)
-        .border(
-            if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent),
-            shape
-        )
+    nuvioRowLook(focused, shape, idle)
 
 
 /**

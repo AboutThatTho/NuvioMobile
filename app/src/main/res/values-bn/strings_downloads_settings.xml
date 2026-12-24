@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">ডাউনলোড</string>
     <string name="dls_subtitle">প্রতিটি ডাউনলোড কোথায় সংরক্ষিত হয় ও তার মান</string>
-    <string name="dls_where">কোথায় সংরক্ষিত হয়</string>
+    <string name="dls_where">ডাউনলোড কোথায় সংরক্ষিত হয়</string>
     <string name="dls_movies">সিনেমা ও টিভি</string>
     <string name="dls_movies_hint">অন ডিমান্ড, অ্যাড-অন ও debrid</string>
     <string name="dls_videos">NuTube ভিডিও</string>

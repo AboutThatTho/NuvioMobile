@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -70,6 +71,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 
 private const val NuvioRepositoryUrl = "https://github.com/NuvioMedia/NuvioTV"
 private const val NuvioPlusIptvRepositoryUrl = "https://github.com/homelessbrian/NuvioPlusIPTV"
+private const val M3HomeUrl = "https://github.com/saranshma/m3-home"
 private const val GlassioUrl = "https://github.com/mohammadmrh12/glassio"
 private const val TmdbUrl = "https://www.themoviedb.org"
 private const val TraktUrl = "https://trakt.tv"
@@ -163,7 +165,7 @@ private fun LicensesAttributionsDetailsPanel(
 
     Column(
         modifier = modifier
-            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.copy(alpha = 0.5f), RoundedCornerShape(18.dp))
+            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.faded(0.5f), RoundedCornerShape(18.dp))
             .background(NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
             .padding(20.dp)
     ) {
@@ -175,6 +177,7 @@ private fun LicensesAttributionsDetailsPanel(
             Column(
                 modifier = Modifier
                     .fillMaxSize()
+                    .settingsArrowRoom(scrollState)
                     .verticalScroll(scrollState),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
             ) {
@@ -187,6 +190,7 @@ private fun LicensesAttributionsDetailsPanel(
                     )
                     AttributionDetailRow(item = nuvioLicenseItem())
                     AttributionDetailRow(item = glassioLicenseItem())
+                    AttributionDetailRow(item = m3HomeLicenseItem())
                 }
 
                 AttributionSection(
@@ -369,6 +373,13 @@ private fun glassioLicenseItem() = LicenseAttributionItem(
     title = stringResource(R.string.licenses_attributions_glassio_title),
     body = stringResource(R.string.licenses_attributions_glassio_body),
     url = GlassioUrl
+)
+
+@Composable
+private fun m3HomeLicenseItem() = LicenseAttributionItem(
+    title = stringResource(R.string.licenses_attributions_m3home_title),
+    body = stringResource(R.string.licenses_attributions_m3home_body),
+    url = M3HomeUrl
 )
 
 @Composable

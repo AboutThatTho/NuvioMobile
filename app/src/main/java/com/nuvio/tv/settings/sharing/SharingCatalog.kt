@@ -257,6 +257,7 @@ internal object SharingCatalog {
         SharingField("live","side_menu_fit","Fit side menu to screen",SharingCategory.HOME,"Home, menu & Calendar",true,false,null,emptyList(),false,null,"b",false),
         SharingField("live","side_menu_hidden","Hidden menu items",SharingCategory.HOME,"Home, menu & Calendar",true,false,null,emptyList(),false,null,"str",false),
         SharingField("live","side_menu_line","Line in side menu",SharingCategory.HOME,"Home, menu & Calendar",true,false,null,emptyList(),false,null,"b",false),
+        SharingField("live","side_menu_nutube_line","Line above nuTube",SharingCategory.HOME,"Home, menu & Calendar",true,false,null,emptyList(),false,null,"b",false),
         SharingField("live","side_menu_order","Menu order",SharingCategory.HOME,"Home, menu & Calendar",true,false,null,emptyList(),false,null,"str",false),
         SharingField("global:torrent","cache_size","Torrent cache size",SharingCategory.NETWORK,"Peer-to-peer streaming",false,true,null,emptyList(),false,null,"str",false),
         SharingField("global:torrent","enable_upload","Allow uploading",SharingCategory.NETWORK,"Peer-to-peer streaming",false,true,null,emptyList(),false,null,"b",false),

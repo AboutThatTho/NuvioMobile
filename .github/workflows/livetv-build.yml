@@ -32,11 +32,13 @@ jobs:
           git fetch --depth=1 https://github.com/homelessbrian/NuvioPlusIPTV.git "$(cut -d' ' -f1 UPSTREAM_BASE)"
           python3 scripts/gen_map.py --check
 
-      # No new hard-coded UI text, text sizes or colours (docs/THEME.md); and the check's own tests.
+      # No new hard-coded UI text, text sizes or colours, no rows that cut off a highlighted button, no new home-made parts (docs/THEME.md); and the checks' own tests.
       - name: Theme check
         run: |
           python3 scripts/check_hardcoded.py
-          PYTHONPATH=scripts python3 -m unittest scripts.tests.test_check_hardcoded
+          python3 scripts/check_clipping.py
+          python3 scripts/check_shared_parts.py
+          PYTHONPATH=scripts python3 -m unittest scripts.tests.test_check_hardcoded scripts.tests.test_check_clipping scripts.tests.test_check_shared_parts
           python3 scripts/gen_theme_surfaces.py --check
 
       # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.

@@ -1,6 +1,8 @@
 package com.nuvio.tv.ui.screens.library
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.menuReturn
+import com.nuvio.tv.ui.components.NuvioTab
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.statusBarsPadding
 import com.nuvio.tv.mobile.rememberIsMobileView
@@ -25,6 +27,7 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.runtime.getValue
@@ -41,21 +44,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -79,6 +78,7 @@ import com.nuvio.tv.ui.util.restoreGridFocus
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.fittedTo
 
 private const val KEY_REPEAT_THROTTLE_MS = 80L
 
@@ -284,15 +284,17 @@ fun LibraryScreen(
 
     val globalLandscape = com.nuvio.tv.ui.components.LocalLandscapePosterMode.current
 
+    BoxWithConstraints(Modifier.menuReturn()) {
+    val gridCardStyle = if (rememberIsMobileView()) posterCardStyle else posterCardStyle.fittedTo(maxWidth - libraryInset * 2, NuvioTheme.spacing.md, globalLandscape)
     LazyVerticalGrid(
         columns = GridCells.Adaptive(
-            minSize = if (rememberIsMobileView()) 100.dp else if (globalLandscape) posterCardStyle.height else posterCardStyle.width // 2-3 posters across in the mobile view
+            minSize = if (rememberIsMobileView()) 100.dp else if (globalLandscape) gridCardStyle.height else gridCardStyle.width // 2-3 posters across in the mobile view
         ),
         state = gridState,
         modifier = Modifier
             .then(if (rememberIsMobileView()) Modifier.statusBarsPadding() else Modifier) // Clear of the status bar in the mobile view
             .fillMaxSize()
-            .pageBackground(NuvioTheme.colors.Page)
+            .pageBackground()
             .restoreGridFocus {
                 val key = lastFocusedPosterKey?.takeIf { it in visibleItemIndexByKey } ?: firstVisibleCardKey
                 key?.let { posterFocusRequesters[it] }
@@ -327,32 +329,14 @@ fun LibraryScreen(
                 trailing = {
                     Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                     if (viewMode == LibraryViewMode.Cloud) {
-                        Button(
+                        NuvioTab(
+                            text = stringResource(if (uiState.cloudLibrary.isRefreshing) R.string.library_syncing_btn else R.string.cloud_library_refresh),
+                            selected = false,
                             onClick = viewModel::refreshCloudLibrary,
-                            enabled = !uiState.cloudLibrary.isRefreshing,
-                            colors = ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.BackgroundCard,
-                                contentColor = NuvioTheme.colors.TextPrimary
-                            )
-                        ) {
-                            Text(
-                                if (uiState.cloudLibrary.isRefreshing) {
-                                    stringResource(R.string.library_syncing_btn)
-                                } else {
-                                    stringResource(R.string.cloud_library_refresh)
-                                }
-                            )
-                        }
-                    }
-                    Button(
-                        onClick = onOpenDownloads,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextPrimary
+                            enabled = !uiState.cloudLibrary.isRefreshing
                         )
-                    ) {
-                        Text(stringResource(R.string.iptv_od_downloads))
                     }
+                    NuvioTab(text = stringResource(R.string.iptv_od_downloads), selected = false, onClick = onOpenDownloads)
                     }
                 }
             )
@@ -449,7 +433,7 @@ fun LibraryScreen(
                 }
                 GridContentCard(
                     item = previewForLongPress,
-                    posterCardStyle = posterCardStyle,
+                    posterCardStyle = gridCardStyle,
                     isWatched = if (isSeries) item.id in watchedSeriesIds else item.id in watchedMovieIds,
                     isInLibrary = false,
                     focusRequester = posterFocusRequesters.getOrPut(focusKey) { FocusRequester() },
@@ -587,6 +571,7 @@ fun LibraryScreen(
         }
 
         item(span = { GridItemSpan(maxLineSpan) }) { Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm)) }
+    }
     }
 
     if (uiState.showManageDialog && uiState.listManagement != null) {

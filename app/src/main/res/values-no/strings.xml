@@ -210,7 +210,6 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profiler</string>
     <string name="settings_layout">Oppsett</string>
-    <string name="settings_integration">Integrasjoner &amp; Tracking</string>
     <string name="settings_playback">Avspilling</string>
     <string name="settings_advanced">Avansert</string>
     <string name="settings_advanced_subtitle">Kjør nettverkshastighetsdiagnostikk</string>
@@ -1185,7 +1184,7 @@
     <string name="appearance_launcher_artwork">"Startskjermgrafikk"</string>
     <string name="appearance_launcher_artwork_subtitle">"Velg hvordan Nuvio vises på TV-ens startskjerm"</string>
     <string name="ambient_mode_title">"Omgivelsesmodus"</string>
-    <string name="ambient_mode_subtitle">"Vis bilder fra katalogene mens TV-en står urørt"</string>
+    <string name="ambient_mode_subtitle">Vis grafikk fra katalogene dine eller egne bilder mens TV-en står ubrukt</string>
     <string name="ambient_mode_enabled_subtitle">"Fyll skjermen med bakgrunnsbilder etter en stund uten bruk av fjernkontrollen"</string>
     <string name="ambient_mode_timeout">"Start etter"</string>
     <string name="ambient_mode_timeout_subtitle">"Hvor lenge det skal gå før omgivelsesmodus starter"</string>
@@ -1288,7 +1287,6 @@
     <string name="settings_content_discovery_plugins_subtitle">"Administrer depoter og strømleverandører"</string>
     <string name="settings_tracking_title">"Sporing"</string>
     <string name="settings_tracking_description">"Koble til sporingstjenester og velg hvilken som driver Biblioteket og Fortsett å se."</string>
-    <string name="tracking_accounts_title">"Kontoer"</string>
     <string name="debrid_section_account">"Kontoer"</string>
     <string name="tracking_accounts_subtitle">"Koble til og administrer sporingstjenester"</string>
     <string name="tracking_sources_subtitle">"Velg hvor Nuvio henter bibliotek og seerfremdrift fra. Avspilling scrobbles til alle tilkoblede tjenester."</string>
@@ -3330,4 +3328,5 @@
     <string name="profile_pin_unlock_action">Lås opp</string>
     <string name="subtitle_on">På</string>
     <string name="livetv_guide_filter_unknown_help">Slå på Ta med ukjente språk i kanalfiltrene for å vise strømmer uten språkmerking.</string>
+    <string name="settings_integrations_subtitle">Sporingskontoene dine og tjenestene Nuvio fungerer med</string>
 </resources>

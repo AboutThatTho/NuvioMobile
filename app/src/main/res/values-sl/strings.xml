@@ -349,7 +349,6 @@
 	<string name="settings_account">Račun</string>
     <string name="settings_profiles">Profili</string>
     <string name="settings_layout">Postavitev</string>
-    <string name="settings_integration">Integracija &amp; Tracking</string>
     <string name="settings_playback">Predvajanje</string>
     <string name="settings_advanced">Napredno</string>
     <string name="settings_advanced_subtitle">Zmogljivost, navigacija, predpomnilnik in diagnostika</string>
@@ -2054,7 +2053,7 @@
     <string name="appearance_launcher_artwork">"Grafika zaganjalnika"</string>
     <string name="appearance_launcher_artwork_subtitle">"Izberite, kako je Nuvio prikazan na začetnem zaslonu televizorja"</string>
     <string name="ambient_mode_title">"Ambientni način"</string>
-    <string name="ambient_mode_subtitle">"Med mirovanjem televizorja prikazuje grafike iz vaših katalogov"</string>
+    <string name="ambient_mode_subtitle">Med mirovanjem televizorja prikazuje grafike iz vaših katalogov ali vaše fotografije</string>
     <string name="ambient_mode_enabled_subtitle">"Po obdobju brez vnosa z daljinca zapolni zaslon z ozadji"</string>
     <string name="ambient_mode_timeout">"Začni po"</string>
     <string name="ambient_mode_timeout_subtitle">"Koliko časa počakati pred zagonom ambientnega načina"</string>
@@ -2126,7 +2125,6 @@
     <string name="settings_content_discovery_plugins_subtitle">"Upravljanje repozitorijev in ponudnikov virov"</string>
     <string name="settings_tracking_title">"Sledenje"</string>
     <string name="settings_tracking_description">"Povežite ponudnike sledenja in izberite, kateri poganja vašo knjižnico in Nadaljuj z ogledom."</string>
-    <string name="tracking_accounts_title">"Računi"</string>
     <string name="debrid_section_account">"Računi"</string>
     <string name="tracking_accounts_subtitle">"Povežite in upravljajte storitve sledenja"</string>
     <string name="tracking_sources_subtitle">"Izberite, od kod Nuvio bere vašo knjižnico in napredek ogleda. Ogledi se beležijo v vse povezane storitve."</string>
@@ -3379,4 +3377,5 @@
     <string name="profile_pin_unlock_action">Odkleni</string>
     <string name="subtitle_on">Vklopljeno</string>
     <string name="livetv_guide_filter_unknown_help">V filtrih kanalov vklopite »Vključi neznane jezike«, da se prikažejo prenosi brez oznake jezika.</string>
+    <string name="settings_integrations_subtitle">Vaši računi za sledenje in storitve, s katerimi deluje Nuvio</string>
 </resources>

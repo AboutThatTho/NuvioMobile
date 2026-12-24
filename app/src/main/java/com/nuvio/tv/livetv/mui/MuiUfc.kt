@@ -1,10 +1,13 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.rowEdgeFade
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.livetv.sports.toggleReminder
 import com.nuvio.tv.livetv.sports.closeGame
 import com.nuvio.tv.livetv.sports.openGame
 import com.nuvio.tv.livetv.calendar.keepFocusIn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.foundation.border
@@ -164,8 +167,7 @@ internal fun MuiUfcPage(
             // a clip on the outside would cut it off, so a focused hero showed no ring at all.
             MuiFocusBox(Modifier.fillMaxWidth().padding(end = if (rememberIsMobileView()) UPRIGHT_EDGE else 48.dp).height(236.dp), shape = RoundedCornerShape(24.dp), scale = 1f, card = true, onClick = { onOpen(next) }) { _ ->
                 Box(
-                    Modifier.fillMaxSize().clip(RoundedCornerShape(24.dp))
-                        .background(Brush.horizontalGradient(listOf(deepen(base), Mui.Card))),
+                    Modifier.fillMaxSize().clip(RoundedCornerShape(24.dp)).background(Brush.horizontalGradient(listOf(deepen(base), Mui.Card))),
                 ) {
                     if (backdrop != null && backOk) {
                         AsyncImage(model = artRequest(backdrop, 1280, 480), contentDescription = null, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter,
@@ -176,7 +178,7 @@ internal fun MuiUfcPage(
                         UfcPoster(art, next, Modifier.fillMaxHeight().aspectRatio(2f / 3f))
                         Spacer(Modifier.width(24.dp))
                         Column(Modifier.weight(1f)) {
-                            val whenText = dayFmt.format(Date(next.startMs)).uppercase() + (if (hasRealTime(next)) " " + formatClock(next.startMs, use24h) else "")
+                            val whenText = com.nuvio.tv.livetv.sports.dayWord(ctx, next.startMs, now).uppercase() + (if (hasRealTime(next)) " " + formatClock(next.startMs, use24h) else "")
                             MuiText(stringResource(R.string.live_next_event, whenText), size = 15, weight = FontWeight.Bold, color = Color(0xFFE6E8EC))
                             MuiText(next.title, size = if (rememberIsMobileView()) 24 else 36, strong = true, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
                             val sub = listOfNotNull(next.subtitle, next.note).filter { it.isNotBlank() }.joinToString(" · ")
@@ -190,11 +192,13 @@ internal fun MuiUfcPage(
                 }
             }
         }
-        item(key = "ufc-highlights") { HighlightsRow(league, onPlayClip) }
+        item(key = "ufc-highlights") { HighlightsRow(league, onPlay = onPlayClip) }
         if (trailers.isNotEmpty()) {
             item(key = "trailers-title") { MuiText(stringResource(R.string.mui_trailers_highlights), size = 24, strong = true) }
             item(key = "trailers") {
-                LazyRow(Modifier.muiRememberFocus().keepFocusIn(right = true), horizontalArrangement = Arrangement.spacedBy(18.dp), contentPadding = PaddingValues(start = 6.dp, end = 48.dp, top = 6.dp, bottom = 6.dp)) {
+                MuiRowScroll {
+                val rowState = rememberLazyListState()
+                LazyRow(Modifier.glowRoom().rowEdgeFade(rowState, GLOW_ROOM).muiRememberFocus().keepFocusIn(right = true), state = rowState, horizontalArrangement = Arrangement.spacedBy(18.dp), contentPadding = ROW_END) {
                     items(trailers, key = { it.id }) { ev ->
                         val art = arts[ev.id]
                         val image = art?.thumb ?: art?.fanart ?: art?.banner ?: art?.poster
@@ -208,7 +212,7 @@ internal fun MuiUfcPage(
                                     if (clip != null) onPlayClip(clip) else LiveTvNotice.show(noVideo)
                                 }
                             }) { _ ->
-                                Box(Modifier.fillMaxSize().clip(com.nuvio.tv.ui.components.pageCardShape(16.dp)).background(Mui.Raised)) {
+                                Box(Modifier.fillMaxSize().skinCard(com.nuvio.tv.ui.components.pageCardShape(16.dp), Mui.Raised)) {
                                     if (image != null) AsyncImage(model = artRequest(image, 440, 248), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                                     else Box(Modifier.fillMaxSize().angleGradient(listOf(vivid(base), cardMiddle(vivid(base), vivid(companion(base))), vivid(companion(base))), 135f, listOf(0f, 0.5f, 1f)), contentAlignment = Alignment.Center) {
                                         MuiText(shortName(ev.title), size = 20, weight = FontWeight.Black, maxLines = 2, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 40.dp))
@@ -225,11 +229,14 @@ internal fun MuiUfcPage(
                         }
                     }
                 }
+                }
             }
         }
         item(key = "events-title") { MuiText(stringResource(R.string.iptv_sports_events), size = 24, strong = true) }
         item(key = "events") {
-            LazyRow(Modifier.muiRememberFocus().keepFocusIn(right = true), horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = PaddingValues(start = 6.dp, end = 48.dp, top = 6.dp, bottom = 6.dp)) {
+            MuiRowScroll {
+            val rowState = rememberLazyListState()
+            LazyRow(Modifier.glowRoom().rowEdgeFade(rowState, GLOW_ROOM).muiRememberFocus().keepFocusIn(right = true), state = rowState, horizontalArrangement = Arrangement.spacedBy(16.dp), contentPadding = ROW_END) {
                 items(shown, key = { it.id }) { ev ->
                     // Today's event, or else the next one within a week, stands out (accent frame and a TODAY / NEXT tag);
                     // events that are over say Replay, so they are never mistaken for what is coming.
@@ -251,6 +258,7 @@ internal fun MuiUfcPage(
                     }
                 }
             }
+            }
         }
     }
 }
@@ -260,7 +268,7 @@ internal fun MuiUfcPage(
 private fun UfcPoster(art: EventArt?, ev: SportsEvent, modifier: Modifier) {
     val url = art?.poster ?: art?.thumb ?: art?.fanart
     var failed by remember(url) { androidx.compose.runtime.mutableStateOf(false) }
-    Box(modifier.clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(Mui.Raised)) {
+    Box(modifier.skinCard(com.nuvio.tv.ui.components.pageCardShape(14.dp), Mui.Raised)) {
         if (url != null && !failed) {
             AsyncImage(model = artRequest(url, 320, 480), contentDescription = ev.title, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter, modifier = Modifier.fillMaxSize(), onError = { failed = true })
         } else {
@@ -306,6 +314,7 @@ internal fun MuiUfcEventPage(
 ) {
     val noneShow = stringResource(R.string.mui_none_of_channels)
     BackHandler(onBack = onBack)
+    com.nuvio.tv.mobile.MobileInnerPage()
     val matches by vm.matches.collectAsStateWithLifecycle()
     val vod by vm.repo.vodMatches.collectAsStateWithLifecycle()
     val vids by vm.repo.videoMatches.collectAsStateWithLifecycle()
@@ -334,7 +343,7 @@ internal fun MuiUfcEventPage(
             item {
                 Column {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.clip(RoundedCornerShape(50)).background(Mui.Raised).padding(horizontal = 12.dp, vertical = 4.dp)) {
+                        Box(Modifier.skinCard(RoundedCornerShape(50), Mui.Raised).padding(horizontal = 12.dp, vertical = 4.dp)) {
                             MuiText(dateFmt.format(Date(ev.startMs)) + (if (hasRealTime(ev)) " · " + formatClock(ev.startMs, use24h) else ""), size = 15, weight = FontWeight.SemiBold, color = Mui.Dim)
                         }
                     }

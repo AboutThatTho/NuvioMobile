@@ -57,10 +57,6 @@ internal fun IntegrationSettingsContent(
         IntegrationSettingsSection.AnimeSkip -> animeSkipFocusRequester
         IntegrationSettingsSection.Webhooks -> webhookFocus
     }
-    val hubEntryTargetSection = hubReturnSection.takeIf {
-        it != IntegrationSettingsSection.Hub
-    } ?: IntegrationSettingsSection.Debrid
-
     LaunchedEffect(selectedSection, autoFocusEnabled) {
         if (!autoFocusEnabled) return@LaunchedEffect
         val requester = when (selectedSection) {
@@ -76,8 +72,11 @@ internal fun IntegrationSettingsContent(
     }
 
     when (selectedSection) {
-        // One page with Tracking: the integrations' card, then the tracking ones.
-        IntegrationSettingsSection.Hub -> TrackingSettingsContent(integrationItems = {
+        // One page with Tracking: the tracking cards, then the integrations' one.
+        IntegrationSettingsSection.Hub -> TrackingSettingsContent(
+            initialFocusRequester = hubEntryFocusRequester.takeIf { hubReturnSection == IntegrationSettingsSection.Hub },
+            openAtIntegrations = hubReturnSection != IntegrationSettingsSection.Hub,
+            integrationItems = {
             item(key = "integrations") {
                 SettingsGroupCard(title = stringResource(R.string.settings_integrations_section)) {
                     SettingsActionRow(
@@ -85,7 +84,7 @@ internal fun IntegrationSettingsContent(
                         subtitle = stringResource(R.string.settings_debrid_subtitle),
                         leadingIcon = Icons.Default.CloudDownload,
                         onClick = { onSelectSection(IntegrationSettingsSection.Debrid) },
-                        modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Debrid) {
+                        modifier = if (hubReturnSection == IntegrationSettingsSection.Debrid) {
                             Modifier.focusRequester(hubEntryFocusRequester)
                         } else {
                             Modifier
@@ -96,7 +95,7 @@ internal fun IntegrationSettingsContent(
                         subtitle = stringResource(R.string.settings_usenet_subtitle),
                         leadingIcon = Icons.Default.Dns,
                         onClick = { onSelectSection(IntegrationSettingsSection.Usenet) },
-                        modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Usenet) {
+                        modifier = if (hubReturnSection == IntegrationSettingsSection.Usenet) {
                             Modifier.focusRequester(hubEntryFocusRequester)
                         } else {
                             Modifier
@@ -107,7 +106,7 @@ internal fun IntegrationSettingsContent(
                         subtitle = stringResource(R.string.settings_tmdb_subtitle),
                         leadingRawIconRes = R.raw.mdblist_tmdb,
                         onClick = { onSelectSection(IntegrationSettingsSection.Tmdb) },
-                        modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Tmdb) {
+                        modifier = if (hubReturnSection == IntegrationSettingsSection.Tmdb) {
                             Modifier.focusRequester(hubEntryFocusRequester)
                         } else {
                             Modifier
@@ -118,7 +117,7 @@ internal fun IntegrationSettingsContent(
                         subtitle = stringResource(R.string.settings_mdblist_subtitle),
                         leadingRawIconRes = R.raw.mdblist_logo,
                         onClick = { onSelectSection(IntegrationSettingsSection.MdbList) },
-                        modifier = if (hubEntryTargetSection == IntegrationSettingsSection.MdbList) {
+                        modifier = if (hubReturnSection == IntegrationSettingsSection.MdbList) {
                             Modifier.focusRequester(hubEntryFocusRequester)
                         } else {
                             Modifier
@@ -129,7 +128,7 @@ internal fun IntegrationSettingsContent(
                         subtitle = stringResource(R.string.settings_animeskip_subtitle),
                         leadingIcon = Icons.Default.FastForward,
                         onClick = { onSelectSection(IntegrationSettingsSection.AnimeSkip) },
-                        modifier = if (hubEntryTargetSection == IntegrationSettingsSection.AnimeSkip) {
+                        modifier = if (hubReturnSection == IntegrationSettingsSection.AnimeSkip) {
                             Modifier.focusRequester(hubEntryFocusRequester)
                         } else {
                             Modifier
@@ -140,7 +139,7 @@ internal fun IntegrationSettingsContent(
                         subtitle = stringResource(R.string.webhook_summary),
                         leadingIcon = Icons.Default.Link,
                         onClick = { onSelectSection(IntegrationSettingsSection.Webhooks) },
-                        modifier = if (hubEntryTargetSection == IntegrationSettingsSection.Webhooks)
+                        modifier = if (hubReturnSection == IntegrationSettingsSection.Webhooks)
                             Modifier.focusRequester(hubEntryFocusRequester) else Modifier
                     )
                 }

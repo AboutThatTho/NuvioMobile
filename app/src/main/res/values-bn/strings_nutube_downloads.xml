@@ -7,10 +7,9 @@
     <string name="nutube_dl_in_progress">ডাউনলোড হচ্ছে…</string>
     <string name="nutube_dl_finding">মান খোঁজা হচ্ছে…</string>
     <string name="nutube_dl_save_to">সংরক্ষণের জায়গা</string>
-    <string name="nutube_dl_save_videos_to">YouTube ভিডিও সংরক্ষণের জায়গা</string>
+    <string name="nutube_dl_save_videos_to">nuTube ভিডিও কোথায় সংরক্ষণ হবে</string>
     <string name="nutube_dl_save_videos_hint">NuTube ডাউনলোড কোথায় যায়। আলাদা ফোল্ডার না বাছলে সেগুলো অন্য ডাউনলোডের সাথে থাকে।</string>
-    <string name="nutube_dl_same_as_downloads">অন্য ডাউনলোডের মতো</string>
-    <string name="nutube_dl_same_as_downloads_in">অন্য ডাউনলোডের মতো (%1$s)</string>
+    <string name="nutube_dl_same_as_downloads">সিনেমা ও টিভির মতোই</string>
     <string name="nutube_dl_own_folder">নিজস্ব ফোল্ডার</string>
     <string name="nutube_dl_videos">ভিডিও</string>
     <string name="nutube_dl_none_saved">এখনো কোনো ভিডিও ডাউনলোড হয়নি। NuTube প্লেয়ারে \'ডাউনলোড করুন\' ব্যবহার করুন।</string>

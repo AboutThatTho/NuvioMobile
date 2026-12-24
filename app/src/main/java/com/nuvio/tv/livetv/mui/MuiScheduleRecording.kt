@@ -2,7 +2,8 @@
 
 package com.nuvio.tv.livetv.mui
 
-import androidx.compose.foundation.background
+import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -25,7 +26,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -72,18 +72,21 @@ private fun StepRow(label: String, value: String, requester: FocusRequester? = n
                 else -> false
             }
         },
-        shape = RoundedCornerShape(14.dp), scale = 1f, ring = false, requester = requester, fill = Mui.Focus,
+        shape = RoundedCornerShape(14.dp), row = true, requester = requester,
         onClick = { onStep(1) },
-    ) { _ ->
+    ) { focused ->
         Row(
-            Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mui.Raised.copy(alpha = 0.6f)).padding(horizontal = 18.dp, vertical = 12.dp),
+            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), if (focused) androidx.compose.ui.graphics.Color.Transparent else Mui.Raised.faded(0.6f)).padding(horizontal = 18.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MuiText(label, size = 17, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.width(150.dp))
-            Row(Modifier.weight(1f).mobileStepTap(onStep), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim)
-                MuiText(value, size = 19, weight = FontWeight.Bold, modifier = Modifier.weight(1f), align = TextAlign.Center)
-                Icon(Icons.Filled.ChevronRight, null, tint = Mui.Dim)
+            // The arrows stand where their keys are, in a right-to-left language too.
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+                Row(Modifier.weight(1f).mobileStepTap(onStep), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim)
+                    MuiText(value, size = 19, weight = FontWeight.Bold, modifier = Modifier.weight(1f), align = TextAlign.Center)
+                    Icon(Icons.Filled.ChevronRight, null, tint = Mui.Dim)
+                }
             }
         }
     }
@@ -213,7 +216,7 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
             if (custom) {
                 Row(Modifier.padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     WEEK.forEach { d ->
-                        MuiPill(shortDays[d].take(3), selected = d in customDays, height = 40.dp, onClick = {
+                        MuiPill(shortDays[d].take(3), selected = d in customDays, small = true, onClick = {
                             customDays = if (d in customDays) customDays - d else customDays + d; problem = null
                         })
                     }

@@ -14,7 +14,19 @@
     <string name="mui_top_bar">頂部列</string>
     <string name="mui_top_bar_hint">按 OK 在列中新增或移除按鈕。在列中的運動上長按 OK 可移動它。</string>
     <string name="mui_remove_sport">移除運動</string>
-    <string name="mui_remove_sport_hint">從頂部列移除。可用「體育」按鈕加回。</string>
+    <string name="sports_row_remove_hint" formatted="true">從此列移除。長按「%1$s」即可加回。</string>
+    <string name="sports_match_vs" formatted="true">%1$s 對 %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s 客場對 %2$s</string>
+    <string name="sports_no_table_for" formatted="true">沒有 %1$s 的積分榜</string>
+    <string name="sports_pick_day">選擇日期</string>
+    <string name="side_menu_apps_sub">此裝置上的所有應用程式</string>
+    <string name="side_menu_nutube_sub">YouTube：首頁、訂閱內容、播放清單和搜尋</string>
+    <string name="side_menu_music_sub">YouTube Music：歌曲、歌詞、下載內容和你的音樂庫</string>
+    <string name="side_menu_pinned_sub">已釘選的應用程式。點鉛筆可在選單中重新命名。</string>
+    <string name="touch_thumbs_sub">點一下標題即可變更或清除評分</string>
+    <string name="touch_spoiler">點一下以顯示劇透。</string>
+    <string name="touch_ambient_sub">一段時間未觸碰時，用背景圖填滿螢幕</string>
+    <string name="touch_profile_idle_sub">一段時間未使用 Nuvio 時，返回個人檔案選擇畫面。</string>
     <string name="mui_remove_from_top_bar">從頂部列移除</string>
     <string name="mui_unpin_league">取消釘選 %1$s</string>
     <string name="mui_stop_following_league">取消關注 %1$s</string>

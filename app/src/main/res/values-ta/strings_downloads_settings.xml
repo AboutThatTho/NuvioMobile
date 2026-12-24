@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">பதிவிறக்கங்கள்</string>
     <string name="dls_subtitle">ஒவ்வொரு பதிவிறக்கமும் எங்கே சேமிக்கப்படுகிறது, அதன் தரம்</string>
-    <string name="dls_where">சேமிக்கும் இடம்</string>
+    <string name="dls_where">பதிவிறக்கங்கள் சேமிக்கப்படும் இடம்</string>
     <string name="dls_movies">திரைப்படங்கள் &amp; டிவி</string>
     <string name="dls_movies_hint">ஆன் டிமாண்ட், ஆட்-ஆன்கள் மற்றும் debrid</string>
     <string name="dls_videos">NuTube வீடியோக்கள்</string>

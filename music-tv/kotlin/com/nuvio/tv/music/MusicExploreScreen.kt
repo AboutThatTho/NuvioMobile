@@ -6,12 +6,12 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.NuvioPageTop
+import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -35,13 +36,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -57,7 +56,6 @@ import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -118,8 +116,10 @@ private fun MoodList(
 ) {
     val firstMoodFocus = remember { FocusRequester() }
     val columns = if (rememberIsMobileView()) 2 else 3
+    val listState = rememberLazyListState()
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        state = listState,
+        modifier = modifier.fillMaxSize().listTopFade(listState),
         contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(24.dp)
     ) {
@@ -209,25 +209,8 @@ private fun MoodList(
 }
 
 @Composable
-private fun ExploreHeader() {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
-        Text(
-            text = stringResource(R.string.music_tab_explore),
-            color = MusicPalette.text,
-            fontFamily = MusicDisplay,
-            fontSize = MusicType.Display,
-            lineHeight = MusicType.HeadingLine,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.spokenHeading()
-        )
-        Spacer(Modifier.height(5.dp))
-        Text(
-            text = stringResource(R.string.music_p2_moods_moments_and_genres_for),
-            color = MusicPalette.textSecondary,
-            fontSize = MusicType.Body
-        )
-    }
-}
+private fun ExploreHeader() =
+    NuvioPageTop(stringResource(R.string.music_tab_explore), Modifier.padding(horizontal = 26.dp), stringResource(R.string.music_p2_moods_moments_and_genres_for))
 
 @Composable
 private fun MoodTile(
@@ -256,11 +239,6 @@ private fun MoodTile(
             MusicMoodCovers.put(context, mood.browseId, mood.params, url)
         }
     }
-    val scale by animateFloatAsState(
-        targetValue = if (focused) 1.04f else 1f,
-        animationSpec = tween(140),
-        label = "moodTileScale"
-    )
     val base = mood.stripeColor?.let { Color(it) } ?: MusicPalette.accent
     // YouTube's stripe colours range from near-black to pale yellow. Keep every tile
     // recognisably its own hue, but pull the whole set toward ink so the title can stay white.
@@ -273,17 +251,8 @@ private fun MoodTile(
     Box(
         modifier
             .height(109.dp)
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            }
-            .clip(shape)
+            .nuvioTileLook(focused, shape, edge = BorderStroke(NuvioTheme.spacing.xxs, MusicLook.OnImage.copy(alpha = 0.12f)))
             .background(background)
-            .border(
-                if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
-                else BorderStroke(NuvioTheme.spacing.xxs, MusicLook.OnImage.copy(alpha = 0.12f)),
-                shape
-            )
             .onFocusChanged { focused = it.isFocused }
             .clickable(role = Role.Button, onClick = onClick)
             .padding(15.dp)
@@ -337,8 +306,10 @@ private fun MoodDetail(
     LaunchedEffect(mood.browseId) {
         backFocus.tryRequestFocus()
     }
+    val listState = rememberLazyListState()
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        state = listState,
+        modifier = modifier.fillMaxSize().listTopFade(listState),
         contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {

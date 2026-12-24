@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -404,9 +405,7 @@ private fun PlaylistHeader(
             .fillMaxWidth()
             .padding(top = 6.dp)
             .height(32.dp)
-            .clip(shape)
-            .background(colors.background)
-            .border(2.dp, colors.border, shape)
+            .liveCellLook(colors, shape)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
             .spokenFold(!collapsed)
@@ -497,20 +496,9 @@ private fun GroupItem(
         modifier = modifier
             .fillMaxWidth()
             .height(tileHeight)
-            .clip(shape)
-            .background(colors.background)
-            .then(
-                if (modern) {
-                    if (focused) Modifier.border(2.dp, colors.border, shape) else Modifier
-                } else Modifier.border(
-                if (focused) 2.dp else 1.dp,
-                when {
-                    focused -> colors.border
-                    selected -> NuvioTheme.colors.Secondary.copy(alpha = 0.8f)
-                    else -> GuideGlassEdge
-                },
-                shape
-                )
+            .nuvioRowLook(
+                focused, shape, colors.background,
+                if (modern) null else androidx.compose.foundation.BorderStroke(1.dp, if (selected) NuvioTheme.colors.Secondary.copy(alpha = 0.8f) else GuideGlassEdge)
             )
             .onFocusChanged {
                 focused = it.isFocused

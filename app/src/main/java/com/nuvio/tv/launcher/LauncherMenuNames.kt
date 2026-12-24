@@ -1,5 +1,7 @@
 package com.nuvio.tv.launcher
 
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.ui.LiveLook
 import android.content.Context
 import androidx.compose.ui.res.stringResource
@@ -34,11 +36,9 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.livetv.ui.liveCellColors
 import com.nuvio.tv.ui.components.NuvioDialog
-import com.nuvio.tv.ui.components.appMenuButtonColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -121,8 +121,7 @@ private fun MenuNameDialog(current: String, onSave: (String?) -> Unit, onDismiss
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(field)
-                .clip(RoundedCornerShape(10.dp))
-                .background(NuvioTheme.colors.BackgroundCard)
+                .skinCard(RoundedCornerShape(10.dp), NuvioTheme.colors.BackgroundCard)
                 .padding(14.dp)
         )
         DialogButton(stringResource(R.string.launcher_mx_save)) { onSave(text); onDismiss() }
@@ -132,6 +131,4 @@ private fun MenuNameDialog(current: String, onSave: (String?) -> Unit, onDismiss
 }
 
 @Composable
-private fun DialogButton(text: String, onClick: () -> Unit) {
-    Button(onClick = onClick, modifier = Modifier.fillMaxWidth(), colors = appMenuButtonColors()) { Text(text) }
-}
+private fun DialogButton(text: String, onClick: () -> Unit) = NuvioActionButton(text, onClick, Modifier.fillMaxWidth())

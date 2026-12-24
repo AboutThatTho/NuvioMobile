@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.apps
 
+import com.nuvio.tv.ui.components.menuReturn
 import androidx.compose.foundation.layout.Arrangement
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Box
@@ -11,6 +12,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import android.widget.Toast
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.ui.components.appMoveKeys
 import com.nuvio.tv.ui.components.clampedStep
@@ -35,6 +37,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.ui.components.InstalledAppCard
+import com.nuvio.tv.ui.components.fittedCardWidth
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -109,6 +112,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     Column(
         Modifier
             .fillMaxSize()
+            .menuReturn()
             .padding(top = 28.dp, start = 48.dp, end = 48.dp)
     ) {
         if (hiddenCount > 0) {
@@ -129,11 +133,14 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                 )
             }
         } else {
+            BoxWithConstraints {
+            // A pill stays as wide as the longest name needs.
+            val cellWidth = if (pills) pillWidth else fittedCardWidth(maxWidth, gridCellWidth, TILE_GAP)
             LazyVerticalGrid(
                 // Fixed-size cells: Adaptive stretches its columns to fill the row, so the tiles never came out the Home size.
-                columns = GridCells.FixedSize(gridCellWidth),
+                columns = GridCells.FixedSize(cellWidth),
                 contentPadding = PaddingValues(top = 18.dp, bottom = 40.dp),
-                horizontalArrangement = Arrangement.spacedBy(16.dp),
+                horizontalArrangement = Arrangement.spacedBy(TILE_GAP),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 state = gridState,
                 modifier = Modifier
@@ -161,12 +168,13 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                         modifier = Modifier.focusRequester(requesterFor(app.packageName)),
                         // Hidden from the Home row: still here so it can be shown again.
                         dimmed = app.hidden,
-                        width = if (pills) pillWidth else tileWidth,
+                        width = if (pills) pillWidth else tileWidth * (cellWidth / gridCellWidth),
                         menu = true,
                         bannerAspect = tileAspect,
                         pillHeight = if (pills) PILL_HEIGHT else null
                     )
                 }
+            }
             }
         }
     }
@@ -194,3 +202,6 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
 
 /** The Apps page's pills: one height, with a small logo, whatever their width. */
 private val PILL_HEIGHT = 52.dp
+
+/** Between two tiles in a line. */
+private val TILE_GAP = 16.dp

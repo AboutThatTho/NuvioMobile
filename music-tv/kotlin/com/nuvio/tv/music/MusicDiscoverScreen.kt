@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.NuvioPageTop
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,13 +18,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
-import androidx.compose.ui.text.font.FontWeight
+import com.nuvio.tv.ui.components.listTopFade
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Text
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 
@@ -40,6 +41,7 @@ internal fun MusicDiscoverScreen(
     onOpenArtist: (MusicRelatedArtist) -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val listState = rememberLazyListState()
     when {
         loading && curation.isEmpty -> MusicLoading(modifier.fillMaxSize())
         curation.isEmpty -> MusicEmptyState(
@@ -48,27 +50,13 @@ internal fun MusicDiscoverScreen(
             modifier = modifier
         )
         else -> LazyColumn(
-            modifier = modifier.fillMaxSize(),
+            state = listState,
+            modifier = modifier.fillMaxSize().listTopFade(listState),
             contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             item(key = "discover-header") {
-                Column(Modifier.padding(horizontal = 26.dp)) {
-                    Text(
-                        text = stringResource(R.string.music_discover_title),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
-                        fontSize = MusicType.Big,
-                        lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.music_discover_subtitle),
-                        color = MusicPalette.textSecondary,
-                        fontSize = MusicType.Tiny
-                    )
-                }
+                NuvioPageTop(stringResource(R.string.music_discover_title), Modifier.padding(horizontal = 26.dp), stringResource(R.string.music_discover_subtitle))
             }
 
             curation.discoverWeekly?.let { weekly ->

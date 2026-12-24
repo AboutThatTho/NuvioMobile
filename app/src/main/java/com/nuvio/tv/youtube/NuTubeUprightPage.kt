@@ -1,5 +1,7 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.NuvioSectionHeading
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
@@ -27,7 +29,7 @@ import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -105,9 +107,7 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
 }
 
 @Composable
-private fun Heading(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier.spokenHeading(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary)
-}
+private fun Heading(text: String, modifier: Modifier = Modifier) = NuvioSectionHeading(text, modifier, small = true)
 
 /** The title, views and date, and the description, cut short until it's tapped. */
 @Composable
@@ -223,8 +223,7 @@ private fun Pill(
     val colors = NuvioTheme.colors
     Row(
         Modifier
-            .clip(CircleShape)
-            .background(if (filled) colors.Secondary else colors.BackgroundCard)
+            .skinCard(CircleShape, if (filled) colors.Secondary else colors.BackgroundCard)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.md),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
@@ -301,7 +300,7 @@ private fun RelatedLine(item: YtItem, actions: NuTubeUprightActions, modifier: M
 /** A 16:9 picture with the length or start time on its corner. */
 @Composable
 private fun Picture(url: String?, badge: String?, modifier: Modifier) {
-    Box(modifier.aspectRatio(16f / 9f).clip(RoundedCornerShape(NuvioTheme.radii.md)).background(NuvioTheme.colors.SurfaceVariant)) {
+    Box(modifier.aspectRatio(16f / 9f).skinCard(RoundedCornerShape(NuvioTheme.radii.md), NuvioTheme.colors.SurfaceVariant)) {
         if (!url.isNullOrBlank()) AsyncImage(url, contentDescription = null, modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
         if (!badge.isNullOrBlank()) {
             Text(

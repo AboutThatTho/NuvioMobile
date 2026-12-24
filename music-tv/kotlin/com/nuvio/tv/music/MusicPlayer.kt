@@ -16,6 +16,7 @@ import androidx.annotation.StringRes
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
+import androidx.media3.common.Metadata
 import com.google.common.util.concurrent.Futures
 import com.google.common.util.concurrent.ListenableFuture
 import androidx.media3.common.MediaMetadata
@@ -40,6 +41,10 @@ import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.model.LiveTvLoadReport
 import com.nuvio.tv.mediaextras.livePlayback
 import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.radio.RadioPlayback
+import com.nuvio.tv.radio.RadioReconnect
+import com.nuvio.tv.radio.RadioSongLike
+import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.ui.screens.player.PlayerPlaybackNetworking
 import com.nuvio.tv.youtube.HttpStreamRecovery
 import com.nuvio.tv.youtube.NuTubeBackground
@@ -86,8 +91,6 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val repeatMode: RepeatMode = RepeatMode.OFF,
         val shuffle: Boolean = false,
         val error: String? = null,
-        val sleepTimerMinutes: Int? = null,
-        val sleepTimerRemainingMs: Long? = null,
         val videoAvailable: Boolean = false,
         val videoLoading: Boolean = false,
         val videoSong: Song? = null
@@ -103,6 +106,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
 
     private var appContext: Context? = null
     private var player: ExoPlayer? = null
+    /** For radio: like the player's own sources, but past the song cache. */
+    private var liveSourceFactory: DefaultMediaSourceFactory? = null
     private var session: MediaSession? = null
     private var trackSelector: DefaultTrackSelector? = null
     private var audioSessionId: Int = C.AUDIO_SESSION_ID_UNSET
@@ -119,7 +124,6 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     private var listenPlayedMs = 0L
     private var listenRecorded = false
     private var lastListenTickMs = 0L
-    private var sleepTimerEndsAt: Long? = null
     /** The queue before shuffle; used to restore the original order. */
     private var originalQueue: List<Song> = emptyList()
     private var resolvedVideoSong: Song? = null
@@ -196,6 +200,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             }
         }
 
+        liveSourceFactory = DefaultMediaSourceFactory(DefaultDataSource.Factory(app, headerAwareFactory))
         val exoPlayer = ExoPlayer.Builder(app)
             .setTrackSelector(selector)
             .setMediaSourceFactory(
@@ -325,6 +330,14 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             NuTubeBackground.onAudioEnded()
             return
         }
+        // A radio stream that ends has dropped: stop on it instead of switching station.
+        if (auto && RadioStation.isRadio(current.song)) {
+            if (!retryRadio()) {
+                player?.pause()
+                _state.update { it.copy(isPlaying = false, isBuffering = false) }
+            }
+            return
+        }
         // Repeat-one only applies when the track ends on its own; pressing Next still moves on.
         if (auto && current.repeatMode == RepeatMode.ONE) {
             resetListenTracking()
@@ -366,7 +379,8 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
 
     fun previous() {
         val p = player
-        if (p != null && p.currentPosition > 3_000L) {
+        // A station has no start to go back to: always the one before.
+        if (p != null && p.currentPosition > 3_000L && !RadioStation.isRadio(_state.value.song)) {
             p.seekTo(0)
             persistQueue()
             return
@@ -549,24 +563,6 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         MusicEqualizer.apply(preset)
     }
 
-    /** [minutes] null or zero clears the timer; otherwise playback pauses when it expires. */
-    fun setSleepTimer(minutes: Int?) {
-        if (minutes == null || minutes <= 0) {
-            sleepTimerEndsAt = null
-            _state.update {
-                it.copy(sleepTimerMinutes = null, sleepTimerRemainingMs = null)
-            }
-        } else {
-            sleepTimerEndsAt = SystemClock.elapsedRealtime() + minutes * 60_000L
-            _state.update {
-                it.copy(
-                    sleepTimerMinutes = minutes,
-                    sleepTimerRemainingMs = minutes * 60_000L
-                )
-            }
-        }
-    }
-
     fun startRadio(seed: Song) {
         if (seed.videoId.isBlank() || MusicAddonRegistry.isAddonTrack(seed.videoId)) return
         scope.launch {
@@ -648,7 +644,6 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         videoJob?.cancel()
         fadeJob?.cancel()
         fadeOutStarted = false
-        sleepTimerEndsAt = null
         player?.volume = 1f
         player?.stop()
         player?.clearMediaItems()
@@ -666,7 +661,6 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         tickerJob?.cancel()
         fadeJob?.cancel()
         tickerJob = null
-        sleepTimerEndsAt = null
         MusicEqualizer.release()
         runCatching { session?.release() }
         session = null
@@ -722,13 +716,17 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
             if (!localUri.isNullOrBlank()) {
                 currentHeaders = MusicWebDav.headersFor(localUri)
                 appContext?.let { MusicPlaybackService.start(it) }
-                p.setMediaItem(song.toMediaItem(localUri))
+                // A station skips the song cache: that kept the first copy of an HLS playlist, which is fetched again
+                // every few seconds, so play stopped after about 30 s; and an endless stream filled it.
+                val live = liveSourceFactory?.takeIf { RadioStation.isRadio(song) }
+                if (live != null) p.setMediaSource(live.createMediaSource(song.toMediaItem(localUri)))
+                else p.setMediaItem(song.toMediaItem(localUri))
                 p.prepare()
                 applyResumePosition(p, song)
                 if (paused) p.playWhenReady = false else {
                     p.play()
                     startFadeIn()
-                    if (!NuTubeBackground.owns(song)) MusicLibrary.recordPlayed(song)
+                    if (!NuTubeBackground.owns(song) && !RadioStation.isRadio(song)) MusicLibrary.recordPlayed(song)
                 }
                 _state.update {
                     it.copy(isBuffering = false, playbackSource = sourceLabel(song))
@@ -805,6 +803,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         stream?.sourceName?.takeIf { it.isNotBlank() }?.let { return it }
         val id = song.videoId
         return when {
+            RadioStation.isRadio(song) -> text(R.string.radio_nav_label, "Radio")
             id.startsWith("webdav:") -> "WebDAV"
             id.startsWith("navidrome:") -> "Navidrome"
             id.startsWith(MusicEmbyStore.PREFIX) -> if (MusicEmby.config.value.isJellyfin) "Jellyfin" else "Emby"
@@ -961,12 +960,21 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
 
         override fun onIsPlayingChanged(isPlaying: Boolean) {
             _state.update { it.copy(isPlaying = isPlaying) }
+            if (isPlaying) RadioReconnect.playing(_state.value.song)
+        }
+
+        /** A radio stream names the song on air: show it under the station's name. */
+        override fun onMetadata(metadata: Metadata) {
+            val station = _state.value.song?.takeIf(RadioStation::isRadio) ?: return
+            val onAir = RadioSongLike.noteOnAir(station.videoId, RadioPlayback.liveTitle(metadata)) ?: return
+            _state.update { s -> s.copy(song = s.song?.copy(artist = onAir)) }
         }
 
         override fun onPlayerError(error: PlaybackException) {
             val p = player ?: return
             val song = _state.value.song
             val stream = onlineTrack
+            if (p.playWhenReady && retryRadio()) return
             if (song != null && stream != null && p.currentMediaItem?.mediaId == song.videoId &&
                 stream.videoId == song.videoId && p.playWhenReady
             ) {
@@ -1002,6 +1010,20 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                 )
             }
         }
+    }
+
+    /** A dropped radio stream: tries the station again in a moment. False when it has no tries left, or isn't a station. */
+    private fun retryRadio(): Boolean {
+        val dropped = _state.value.song
+        if (!RadioReconnect.shouldRetry(dropped)) return false
+        _state.update { it.copy(isPlaying = false, isBuffering = true, error = null) }
+        scope.launch {
+            delay(RadioReconnect.DELAY_MS)
+            val now = _state.value
+            // Unless something else plays, or it was paused, by then.
+            if (now.song?.videoId == dropped?.videoId && now.isBuffering && player?.playWhenReady == true) playCurrent()
+        }
+        return true
     }
 
     /** Saves the current queue and playhead without waiting for the next tick. */
@@ -1047,7 +1069,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         val position = resumePositionMs
         resumeVideoId = null
         resumePositionMs = 0L
-        if (position > 0L) runCatching { p.seekTo(position) }
+        if (position > 0L && !RadioStation.isRadio(song)) runCatching { p.seekTo(position) }
     }
 
     /**
@@ -1115,7 +1137,7 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
     /** Counts only time the track is actually playing, not pauses or buffering. */
     private fun trackListening() {
         val p = player ?: return
-        val song = _state.value.song ?: return
+        val song = _state.value.song?.takeUnless(RadioStation::isRadio) ?: return
         if (!p.isPlaying) {
             lastListenTickMs = 0L
             return
@@ -1172,24 +1194,6 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
                         persistQueue()
                     }
                     maybeFadeOut()
-                }
-                val end = sleepTimerEndsAt
-                if (end != null) {
-                    val remaining = (end - SystemClock.elapsedRealtime()).coerceAtLeast(0L)
-                    if (remaining == 0L) {
-                        sleepTimerEndsAt = null
-                        p?.pause()
-                        _state.update {
-                            it.copy(
-                                isPlaying = false,
-                                sleepTimerMinutes = null,
-                                sleepTimerRemainingMs = null
-                            )
-                        }
-                        persistQueue()
-                    } else {
-                        _state.update { it.copy(sleepTimerRemainingMs = remaining) }
-                    }
                 }
                 delay(if (fastProgress) 200L else 500L)
             }

@@ -2,7 +2,8 @@
 
 package com.nuvio.tv.livetv.sports
 
-import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.ui.components.rowEdgeFade
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.structuralEqualityPolicy
 import com.nuvio.tv.livetv.ondemand.query
@@ -12,7 +13,6 @@ import com.nuvio.tv.ui.theme.NuvioColors
 import com.nuvio.tv.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -48,7 +48,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusRequester
@@ -311,6 +310,7 @@ internal fun SportsHub(
             val dayFmt = remember { SimpleDateFormat("EEE d", Locale.getDefault()) }
             LazyRow(
                 dm
+                    .rowEdgeFade(tabsState)
                     .onFocusChanged { if (!it.hasFocus) showPickedDay() }
                     .keepFocusWhileHeld(vertical = false)
                     // Coming in from above or below lands on the day you're on, not whichever tab
@@ -338,8 +338,10 @@ internal fun SportsHub(
     val sportBar: @Composable () -> Unit = {
         if (effectiveChip == CHIP_ALL && leagueView == null && allSports.isNotEmpty()) {
             Spacer(Modifier.height(SportsSpace.RowGap))
+            val chipRow = rememberLazyListState()
             LazyRow(
-                Modifier.fillMaxWidth().keepFocusWhileHeld(vertical = false),
+                Modifier.fillMaxWidth().rowEdgeFade(chipRow).keepFocusWhileHeld(vertical = false),
+                state = chipRow,
                 horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
                 contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)
@@ -355,8 +357,10 @@ internal fun SportsHub(
         if (effectiveChip == CHIP_ALL && leagueView == null && allSport != null && leagueChoices.size > 1) {
             val picked = leaguePick?.takeIf { p -> leagueChoices.any { it.id == p } }
             Spacer(Modifier.height(SportsSpace.RowGap))
+            val chipRow = rememberLazyListState()
             LazyRow(
-                Modifier.fillMaxWidth().keepFocusWhileHeld(vertical = false),
+                Modifier.fillMaxWidth().rowEdgeFade(chipRow).keepFocusWhileHeld(vertical = false),
+                state = chipRow,
                 horizontalArrangement = Arrangement.spacedBy(com.nuvio.tv.ui.theme.NuvioTheme.spacing.md),
                 verticalAlignment = Alignment.CenterVertically,
                 contentPadding = PaddingValues(horizontal = com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM, vertical = SportsSpace.RowPad)
@@ -387,6 +391,7 @@ internal fun SportsHub(
             // (Only while its button is laid out: a requester with nothing behind it can't take focus.)
             LazyRow(
                 Modifier.weight(1f)
+                    .rowEdgeFade(topBarState)
                     .focusProperties {
                         enter = {
                             val shown = topBarState.layoutInfo.visibleItemsInfo.any { it.key == effectiveChip }
@@ -819,9 +824,7 @@ private fun LeaguesBar(line: String, modifier: Modifier = Modifier, onClick: () 
     Row(
         modifier
             .fillMaxWidth()
-            .clip(SportsLook.SmallShape)
-            .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else NuvioColors.TextPrimary.copy(alpha = 0.05f))
-            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.08f)), SportsLook.SmallShape)
+            .nuvioRowLook(focused, SportsLook.SmallShape, NuvioColors.TextPrimary.copy(alpha = 0.05f), androidx.compose.foundation.BorderStroke(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.08f)))
             .onFocusChanged { focused = it.isFocused }
             .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .height(SportsSpace.Control)

@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">Sada</string>
     <string name="iptv_calendar_watched_badge">✓ POGLEDANO</string>
     <string name="iptv_calendar_out_at_home">Izašlo za gledanje kod kuće</string>
-    <string name="iptv_calendar_episodes_count">%1$d epizoda</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d epizoda (cijela sezona)</string>
     <string name="iptv_calendar_live_badge">● UŽIVO</string>
     <string name="iptv_calendar_this_week">Ovaj tjedan</string>
     <string name="iptv_calendar_next_week">Sljedeći tjedan</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">Prestani gledati</string>
     <string name="iptv_player_back_to_live">Natrag na uživo</string>
     <string name="iptv_player_go_live">Na uživo</string>
-    <string name="iptv_player_sleep_timer_off">Tajmer za spavanje isključen</string>
     <string name="iptv_player_sleep_timer_set">Tajmer za spavanje: %1$d min</string>
     <string name="iptv_player_bell_on_it">Na njemu</string>
     <string name="iptv_player_screen_size_set">Veličina zaslona: %1$s</string>

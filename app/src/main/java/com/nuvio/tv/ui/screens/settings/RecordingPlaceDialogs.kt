@@ -21,7 +21,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.record.RecordingStorage
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import java.util.Locale
 
@@ -255,11 +254,4 @@ internal fun NetworkPlaceDialog(
 }
 
 @Composable
-private fun PlaceHeading(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
-    )
-}
+private fun PlaceHeading(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.lg))

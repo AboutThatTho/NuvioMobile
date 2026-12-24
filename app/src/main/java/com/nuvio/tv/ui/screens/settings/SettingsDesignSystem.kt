@@ -2,6 +2,12 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.theme.faded
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
+import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -83,7 +89,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardBorder
 import androidx.tv.material3.CardColors
@@ -146,10 +151,15 @@ internal fun isFlatSettingsStyle(): Boolean = NuvioTheme.settingsUiStyle != Sett
 internal fun settingsFocusFillColor(): Color =
     if (NuvioTheme.skin.softRows) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.TextPrimary.copy(alpha = 0.1f)
 
-/** Rows light up in a fill with no ring: the flat settings styles, and themes that draw every row so. */
+/** Rows light up in a fill: the flat settings styles, and themes that draw every row so. */
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
 internal fun settingsRowsAreSoft(): Boolean = isFlatSettingsStyle() || NuvioTheme.skin.softRows
+
+/** The ring on a highlighted row that also lights up: the theme's, or none in the flat settings styles of Classic. */
+@Composable
+internal fun settingsSoftRing(shape: androidx.compose.ui.graphics.Shape, alpha: Float = 1f): Border =
+    if (NuvioTheme.skin.softRows) Border(skinControlRing(NuvioTheme.spacing.xxs, alpha), shape = shape) else Border.None
 
 @Composable
 @androidx.compose.runtime.ReadOnlyComposable
@@ -194,8 +204,10 @@ internal fun settingsRowColors(): CardColors = if (settingsRowsAreSoft()) {
 internal fun settingsRowBorder(
     contentAlpha: Float = 1f,
     shape: RoundedCornerShape = settingsRowShape()
-): CardBorder = if (settingsRowsAreSoft() || com.nuvio.tv.mobile.rememberIsMobileView()) { // No focus ring on a phone
+): CardBorder = if (com.nuvio.tv.mobile.rememberIsMobileView()) { // No focus ring on a phone
     CardDefaults.border(border = Border.None, focusedBorder = Border.None)
+} else if (settingsRowsAreSoft()) {
+    CardDefaults.border(border = Border.None, focusedBorder = settingsSoftRing(shape, contentAlpha))
 } else {
     CardDefaults.border(
         focusedBorder = Border(
@@ -283,8 +295,7 @@ internal fun SettingsBrandPanel(
             Box(
                 modifier = Modifier
                     .size(44.dp)
-                    .clip(CircleShape)
-                    .background(NuvioTheme.colors.BackgroundCard),
+                    .skinCard(CircleShape, NuvioTheme.colors.BackgroundCard),
                 contentAlignment = Alignment.Center
             ) {
                 Icon(
@@ -389,7 +400,7 @@ internal fun SettingsRailButton(
     // The highlight fades from one item to the next, as in the side menu, rather than jumping.
     val containerColor by animateColorAsState(
         targetValue = when {
-            isFocused -> if (soft) settingsFocusFillColor() else NuvioTheme.colors.BackgroundCard
+            isFocused -> if (soft) skinNavFill(true, settingsFocusFillColor()) else NuvioTheme.colors.BackgroundCard
             zen -> Color.Transparent
             showSelected -> NuvioTheme.colors.BackgroundCard
             soft -> Color.Transparent
@@ -398,7 +409,11 @@ internal fun SettingsRailButton(
         label = "settingsRailContainer" // theme-check: ok
     )
     val contentColor by animateColorAsState(
-        targetValue = if (isSelected || isFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
+        targetValue = when {
+            isFocused && soft -> skinNavContent(true, NuvioTheme.colors.TextPrimary)
+            isSelected || isFocused -> NuvioTheme.colors.TextPrimary
+            else -> NuvioTheme.colors.TextSecondary
+        },
         label = "settingsRailContent" // theme-check: ok
     )
     val focusBorderAlpha by animateFloatAsState(if (isFocused && !soft) 1f else 0f, label = "settingsRailFocusBorder") // theme-check: ok
@@ -626,77 +641,6 @@ internal fun SettingsTopBarTab(
 }
 
 @Composable
-internal fun SettingsDetailHeader(
-    title: String,
-    subtitle: String,
-    modifier: Modifier = Modifier
-) {
-    when (NuvioTheme.settingsUiStyle) {
-        SettingsUiStyle.ZEN -> Column(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(start = settingsHeaderInset(), bottom = NuvioTheme.spacing.sm),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-        ) {
-            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
-            com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
-                    color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.spokenHeading()
-                )
-            }
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextTertiary
-            )
-        }
-        SettingsUiStyle.HORIZON -> Column(
-            modifier = modifier
-                .fillMaxWidth()
-                .padding(start = settingsHeaderInset(), bottom = NuvioTheme.spacing.sm),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
-        ) {
-            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
-            com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.headlineLarge.copy(fontWeight = FontWeight.SemiBold),
-                    color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.spokenHeading()
-                )
-            }
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextSecondary
-            )
-        }
-        SettingsUiStyle.CLASSIC -> Column(
-            modifier = modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            // Fork: on a phone, the back arrow sits beside the opened section's title (MobileSettingsList.kt)
-            com.nuvio.tv.mobile.MobileSettingsBackTitle(title) {
-                Text(
-                    text = title,
-                    style = MaterialTheme.typography.headlineMedium,
-                    color = NuvioTheme.colors.TextPrimary,
-                    modifier = Modifier.spokenHeading()
-                )
-            }
-            Text(
-                text = subtitle,
-                style = MaterialTheme.typography.bodyMedium,
-                color = NuvioTheme.colors.TextSecondary
-            )
-        }
-    }
-}
-
-@Composable
 internal fun SettingsGroupCard(
     modifier: Modifier = Modifier,
     title: String? = null,
@@ -730,8 +674,7 @@ internal fun SettingsGroupCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clip(settingsGroupShape())
-                    .background(NuvioTheme.colors.BackgroundCard.copy(alpha = 0.55f))
+                    .skinCard(settingsGroupShape(), NuvioTheme.colors.BackgroundCard.faded(0.55f))
                     .padding(NuvioTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
             ) {
@@ -1247,23 +1190,7 @@ internal fun SettingsDialogActionButton(
     primary: Boolean = false,
     enabled: Boolean = true,
     modifier: Modifier = Modifier
-) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier,
-        colors = ButtonDefaults.colors(
-            containerColor = if (primary) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-            contentColor = NuvioTheme.colors.TextPrimary
-        )
-    ) {
-        Text(
-            text = text,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
+) = NuvioActionButton(text, onClick, modifier, selected = primary, enabled = enabled)
 
 @Composable
 internal fun SettingsChoiceChip(
@@ -1313,10 +1240,10 @@ internal fun SettingsChoiceChip(
                     border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Secondary.copy(alpha = 0.6f)),
                     shape = RoundedCornerShape(SettingsPillRadius)
                 ) else Border.None,
-                focusedBorder = if (selected) Border(
+                focusedBorder = if (selected && !NuvioTheme.skin.softRows) Border(
                     border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Secondary.copy(alpha = 0.6f)),
                     shape = RoundedCornerShape(SettingsPillRadius)
-                ) else Border.None
+                ) else settingsSoftRing(RoundedCornerShape(SettingsPillRadius))
             )
         } else {
             CardDefaults.border(
@@ -1345,44 +1272,4 @@ internal fun SettingsChoiceChip(
 }
 
 @Composable
-internal fun SettingsTogglePill(
-    checked: Boolean,
-    enabled: Boolean
-) {
-    val alpha = if (enabled) 1f else 0.35f
-    val zen = settingsRowsAreSoft()
-    val trackColor = when {
-        zen && checked -> NuvioTheme.colors.Secondary.copy(alpha = 0.9f * alpha)
-        checked -> NuvioTheme.colors.Secondary.copy(alpha = 0.35f * alpha)
-        else -> NuvioTheme.colors.Border.copy(alpha = alpha)
-    }
-    val knobColor = if (zen && checked) {
-        NuvioTheme.colors.OnSecondary.copy(alpha = alpha)
-    } else {
-        Color.White.copy(alpha = alpha)
-    }
-    Box(
-        modifier = Modifier
-            .width(46.dp)
-            .height(NuvioTheme.spacing.xl)
-            .clip(RoundedCornerShape(SettingsPillRadius))
-            .background(trackColor)
-            .then(
-                // Off, the track is nearly the colour of a highlighted row: an outline keeps it visible.
-                if (zen && !checked) {
-                    Modifier.border(NuvioTheme.spacing.hairline, NuvioTheme.colors.TextTertiary.copy(alpha = alpha), RoundedCornerShape(SettingsPillRadius))
-                } else {
-                    Modifier
-                }
-            )
-            .padding(NuvioTheme.spacing.xxs),
-        contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
-    ) {
-        Box(
-            modifier = Modifier
-                .size(20.dp)
-                .clip(CircleShape)
-                .background(knobColor)
-        )
-    }
-}
+internal fun SettingsTogglePill(checked: Boolean, enabled: Boolean) = com.nuvio.tv.ui.components.NuvioSwitch(checked, enabled = enabled)

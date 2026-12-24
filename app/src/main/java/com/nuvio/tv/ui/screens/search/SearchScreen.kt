@@ -1,6 +1,7 @@
 package com.nuvio.tv.ui.screens.search
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.menuReturn
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.home.HeroBackdropState
@@ -634,6 +635,7 @@ fun SearchScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .menuReturn()
             .imeTeardownKeyBypass(imeTeardownKeyBypass)
             .onPreviewKeyEvent { keyEvent ->
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN &&
@@ -643,7 +645,7 @@ fun SearchScreen(
                 }
                 false
             }
-            .pageBackground(NuvioTheme.colors.Page),
+            .pageBackground(),
         contentAlignment = Alignment.TopCenter
     ) {
         // A channel picked in the results plays behind them (TiviMate style).

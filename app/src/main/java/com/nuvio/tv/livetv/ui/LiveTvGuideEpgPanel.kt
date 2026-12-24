@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
@@ -253,7 +254,7 @@ internal fun EpgSidePanel(
                     .background(panelBackground, panelShape)
                     .then(
                         if (!classic) {
-                            Modifier.border(1.dp, NuvioTheme.colors.Border.copy(alpha = 0.9f), panelShape)
+                            Modifier.border(1.dp, NuvioTheme.colors.Border.faded(0.9f), panelShape)
                         } else Modifier
                     )
             )
@@ -331,6 +332,7 @@ internal fun EpgSidePanel(
             Spacer(Modifier.height(8.dp))
             val chips = listOf<Pair<String?, String>>(null to stringResource(R.string.iptv_gx_all_guides)) +
                 sources.map { it.sourceId to "${it.name} (${it.channels.size})" }
+            // clip-check: ok: its buttons keep their size when highlighted
             androidx.compose.foundation.lazy.LazyRow(
                 modifier = Modifier.fillMaxWidth().padding(horizontal = 4.dp),
                 horizontalArrangement = Arrangement.spacedBy(6.dp)
@@ -363,7 +365,7 @@ internal fun EpgSidePanel(
             Modifier
                 .fillMaxWidth()
                 .height(1.dp)
-                .background(NuvioTheme.colors.Border.copy(alpha = 0.5f))
+                .background(NuvioTheme.colors.Border.faded(0.5f))
         )
         Spacer(Modifier.height(8.dp))
 

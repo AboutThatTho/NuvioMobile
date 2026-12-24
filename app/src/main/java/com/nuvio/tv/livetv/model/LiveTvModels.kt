@@ -685,6 +685,8 @@ data class LiveTvSettings(
     val calendarInMenu: Boolean = false,
     /** Side menu: the thin line above the first Live TV page. */
     val sideMenuLine: Boolean = true,
+    /** The thin line above nuTube in the side menu. */
+    val sideMenuNuTubeLine: Boolean = true,
     /** Side menu: draw everything a little smaller when the pages don't fit, instead of scrolling. */
     val sideMenuFit: Boolean = true,
     /** Calendar: your shows' next episodes in Home's Upcoming row. */

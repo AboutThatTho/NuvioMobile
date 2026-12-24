@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.mui
 
-import androidx.compose.foundation.background
+import com.nuvio.tv.ui.components.rowEdgeFade
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -17,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -25,13 +27,14 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.R
 import coil3.compose.AsyncImage
 import com.nuvio.tv.livetv.sports.League
 import com.nuvio.tv.livetv.sports.SportsCatalog
@@ -66,8 +69,9 @@ internal fun MuiTables(
         vm.repo.tableLeagues(follows).ifEmpty { vm.repo.activeLeagues().filter { vm.repo.mayHaveTable(it) }.take(30) }
     }
     val current = selected?.takeIf { id -> leagues.any { it.id == id } } ?: leagues.firstOrNull()?.id
-    if (leagues.isEmpty()) { Note("No tables for your leagues yet. Follow a league or team first."); return }
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(start = 4.dp, end = 48.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
+    if (leagues.isEmpty()) { Note(stringResource(R.string.mui_follow_teams_and_leagues_to_build_my_s)); return }
+    val leagueRow = rememberLazyListState()
+    LazyRow(state = leagueRow, horizontalArrangement = Arrangement.spacedBy(14.dp), contentPadding = PaddingValues(start = 4.dp, end = 48.dp), modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp).rowEdgeFade(leagueRow)) {
         itemsIndexed(leagues, key = { _, l -> l.id }) { i, l ->
             LeagueCircle(l.short, l, current == l.id, Modifier.stopAtSportsRowEnd(i == leagues.lastIndex),
                 onLong = { onMenu(l) }, onClick = { onSelect(l.id) })
@@ -82,7 +86,7 @@ internal fun MuiTables(
     }
     MuiText(league?.name ?: "", size = 20, weight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
     val table = st.second
-    if (table == null) { Note(if (st.first) "No table for ${league?.name ?: "this league"}." else "Loading the table…"); return }
+    if (table == null) { Note(if (st.first) stringResource(R.string.sports_no_table_for, league?.name.orEmpty()) else stringResource(R.string.sportsui_getting_table)); return }
     val cols = table.columns.take(8)
     // Upright on a phone the columns are wider than the screen: the table slides sideways.
     val upright = rememberIsMobileView()
@@ -97,9 +101,9 @@ internal fun MuiTables(
                 }
             }
             items(g.rows, key = { "r:${g.name}:${it.id}" }) { r ->
-                MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), scale = 1f, onClick = { onTeam(current, r, table) }) { focused ->
+                MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), row = true, onClick = { onTeam(current, r, table) }) { focused ->
                     Row(
-                        Modifier.fillMaxWidth().height(46.dp).clip(RoundedCornerShape(12.dp)).background(if (focused) Mui.Raised else Mui.Card)
+                        Modifier.fillMaxWidth().height(46.dp).skinCard(RoundedCornerShape(12.dp), if (focused) Color.Transparent else Mui.Card)
                             .drawBehind { r.zone?.let { drawRect(Color(it.color), size = androidx.compose.ui.geometry.Size(4.dp.toPx(), size.height)) } }
                             .padding(horizontal = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,

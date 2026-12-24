@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
@@ -171,7 +172,7 @@ internal fun MDBListSettingsBody(
                     onMoveBy = onMoveBy,
                     onConfirmMove = onConfirmMove,
                     onCancelMove = onCancelMove,
-                    modifier = Modifier.fillMaxSize(),
+                    modifier = Modifier.fillMaxSize().settingsArrowRoom(mdbScrollState),
                     scrollState = mdbScrollState,
                     rowSpacing = 10.dp,
                     contentPadding = PaddingValues(
@@ -538,11 +539,11 @@ private fun RatingOrderRow(
                             },
                             contentColor = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary,
+                            focusedContentColor = NuvioTheme.colors.FocusContent,
                             disabledContainerColor = if (flat) {
                                 NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.25f)
                             } else {
-                                NuvioTheme.colors.BackgroundCard.copy(alpha = 0.4f)
+                                NuvioTheme.colors.BackgroundCard.faded(0.4f)
                             },
                             disabledContentColor = NuvioTheme.colors.TextTertiary.copy(alpha = 0.4f)
                         )

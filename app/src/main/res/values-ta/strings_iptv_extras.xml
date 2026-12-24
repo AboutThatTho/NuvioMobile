@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">இப்போது ஒளிபரப்பில்</string>
     <string name="iptv_calendar_watched_badge">✓ பார்க்கப்பட்டது</string>
     <string name="iptv_calendar_out_at_home">வீட்டில் பார்க்க வெளியாகிறது</string>
-    <string name="iptv_calendar_episodes_count">%1$d அத்தியாயங்கள்</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d அத்தியாயங்கள் (முழு சீசன்)</string>
     <string name="iptv_calendar_live_badge">● நேரலை</string>
     <string name="iptv_calendar_this_week">இந்த வாரம்</string>
     <string name="iptv_calendar_next_week">அடுத்த வாரம்</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">பார்ப்பதை நிறுத்தவும்</string>
     <string name="iptv_player_back_to_live">நேரலைக்குத் திரும்பவும்</string>
     <string name="iptv_player_go_live">நேரலைக்குச் செல்</string>
-    <string name="iptv_player_sleep_timer_off">உறக்க நேரம் முடக்கப்பட்டுள்ளது</string>
     <string name="iptv_player_sleep_timer_set">உறக்க நேரம்: %1$d நிமிடம்</string>
     <string name="iptv_player_bell_on_it">அதில் உள்ளது</string>
     <string name="iptv_player_screen_size_set">திரை அளவு: %1$s</string>

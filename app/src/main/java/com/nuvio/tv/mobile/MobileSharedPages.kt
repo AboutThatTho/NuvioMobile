@@ -1,6 +1,7 @@
 package com.nuvio.tv.mobile
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -32,7 +33,8 @@ internal fun rememberPhonePages(): (@Composable (AppPagesSetup) -> Unit)? {
 @Composable
 internal fun AppPages(navController: NavHostController, startDestination: String, hideBuiltInHeaders: Boolean, discoverInMenu: Boolean) {
     val setup = AppPagesSetup(navController, startDestination, hideBuiltInHeaders, discoverInMenu)
-    LocalPhonePages.current?.invoke(setup) ?: Pages(setup)
+    val phone = rememberIsPhoneDevice()
+    CompositionLocalProvider(LocalPhoneNav provides navController.takeIf { phone }) { LocalPhonePages.current?.invoke(setup) ?: Pages(setup) }
 }
 
 @Composable

@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Zender hernoemen</string>
     <string name="mui_channel_number">Zendernummer</string>
     <string name="mui_category_options">Categorieopties</string>
-    <string name="mui_this_channel_isn_t_playing">Deze zender speelt niet</string>
-    <string name="mui_press_up_or_down_for_another_channel">Druk Omhoog of Omlaag voor een andere zender</string>
-    <string name="mui_languages">Talen</string>
-    <string name="mui_audio_tracks">Audiotracks</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Volg teams en competities om Mijn sport samen te stellen</string>
     <string name="mui_their_games_results_and_tables_show_up">Hun wedstrijden, uitslagen en standen verschijnen hier.</string>
     <string name="mui_replays_and_highlights">Herhalingen en hoogtepunten</string>

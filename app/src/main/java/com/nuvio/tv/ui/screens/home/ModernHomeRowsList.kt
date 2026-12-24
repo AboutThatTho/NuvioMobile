@@ -353,7 +353,7 @@ internal fun ModernHomeRowsList(
                 .downFromHomeTopBar()
                 .focusProperties {
                     onEnter = {
-                        focusRestorerRequester().takeIf { it != FocusRequester.Default }?.requestFocus()
+                        focusRestorerRequester().takeIf { it != FocusRequester.Default }?.tryRequestFocus()
                     }
                 }
                 .onPreviewKeyEvent { event ->
@@ -457,7 +457,7 @@ internal fun ModernHomeRowsList(
                         else -> "modern_catalog_row"
                     }
                 }
-            ) { rowIndex, row ->
+            ) { rowIndex, row -> com.nuvio.tv.ui.util.SafePinning {
                 val stableOnContinueWatchingOptions = remember(onContinueWatchingOptions) {
                     { item: ContinueWatchingItem -> onContinueWatchingOptions(item) }
                 }
@@ -619,7 +619,7 @@ internal fun ModernHomeRowsList(
                 )
                 }
                 }
-            }
+            } }
         }
         } // LiveTvHomeDrawerHost
     }

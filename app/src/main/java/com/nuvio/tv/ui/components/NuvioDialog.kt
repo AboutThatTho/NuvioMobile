@@ -58,7 +58,7 @@ fun NuvioDialog(
     containerBrush: Brush? = null,
     containerBorderColor: Color? = null,
     containerBorderWidth: Dp = NuvioTheme.spacing.hairline,
-    containerCornerRadius: Dp = NuvioTheme.radii.xl,
+    containerCornerRadius: Dp = NuvioTheme.skin.parts.dialogCorner,
     contentPadding: Dp = NuvioTheme.spacing.xl,
     contentSpacing: Dp = NuvioTheme.spacing.lg,
     backgroundContent: @Composable BoxScope.() -> Unit = {},
@@ -84,7 +84,7 @@ fun NuvioDialog(
                 .heightIn(max = maxDialogHeight)
                 .then(
                     if (containerBrush == null && containerBorderColor == null) {
-                        Modifier.skinPanel(containerShape, fill = panelFill(), borderWidth = containerBorderWidth)
+                        Modifier.skinPanel(containerShape, fill = NuvioTheme.colors.BackgroundElevated, borderWidth = containerBorderWidth)
                     } else {
                         Modifier
                             .clip(containerShape)

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -31,7 +32,6 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Brush
@@ -124,7 +124,7 @@ internal fun MuiProviderTitle(
                             if (isMovie) {
                                 MuiPill(
                                     text = stringResource(R.string.iptv_od_play), selected = true, requester = first,
-                                    vector = Icons.Filled.PlayArrow, height = 46.dp,
+                                    vector = Icons.Filled.PlayArrow,
                                     onClick = {
                                         scope.launch {
                                             val adult = viewModel.isAdult(item)
@@ -133,19 +133,19 @@ internal fun MuiProviderTitle(
                                     },
                                 )
                                 if (canDownload) MuiPill(
-                                    text = stringResource(R.string.iptv_od_download), selected = false, height = 46.dp,
+                                    text = stringResource(R.string.iptv_od_download), selected = false,
                                     onClick = { download(PlaylistDownloadPick(chosen.uid)) },
                                 )
                             }
-                            onFixMatch?.let { fix -> MuiPill(text = stringResource(R.string.iptv_od_fix_match), selected = false, height = 46.dp, onClick = fix) }
-                            onRemoveFromHome?.let { remove -> MuiPill(text = removeLabel, selected = false, height = 46.dp, onClick = remove) }
+                            onFixMatch?.let { fix -> MuiPill(text = stringResource(R.string.iptv_od_fix_match), selected = false, onClick = fix) }
+                            onRemoveFromHome?.let { remove -> MuiPill(text = removeLabel, selected = false, onClick = remove) }
                         }
                         if (isMovie && versions.size > 1) {
                             val v = versions[picked.coerceIn(0, versions.lastIndex)]
                             MuiPill(
                                 text = "$playFrom  ${v.label}" + (if (v.detail.isNotBlank()) " · ${v.detail}" else "") +
                                     "   ·   " + stringResource(R.string.mui_od_copies, versions.size),
-                                selected = false, height = 38.dp,
+                                selected = false, small = true,
                                 onClick = { copiesOpen = true },
                             )
                         }
@@ -169,7 +169,7 @@ internal fun MuiProviderTitle(
                                     items(list, key = { it.id }) { ep ->
                                         MuiFocusBox(
                                             Modifier.width(262.dp).then(if (ep == list.firstOrNull()) Modifier.focusRequester(first) else Modifier),
-                                            shape = RoundedCornerShape(14.dp), scale = 1f, fill = Mui.Raised,
+                                            shape = RoundedCornerShape(14.dp), card = true,
                                             onLong = if (canDownload) ({ download(PlaylistDownloadPick(item.uid, ep.season, ep.episode, ep.id)) }) else null,
                                             onClick = {
                                                 scope.launch {
@@ -177,7 +177,7 @@ internal fun MuiProviderTitle(
                                                 }
                                             },
                                         ) { _ ->
-                                            Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mui.Card).padding(bottom = 12.dp)) {
+                                            Column(Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Card).padding(bottom = 12.dp)) {
                                                 Box(Modifier.fillMaxWidth().height(120.dp).background(Mui.Raised)) {
                                                     if (!ep.image.isNullOrBlank()) AsyncImage(model = ep.image, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                                                 }

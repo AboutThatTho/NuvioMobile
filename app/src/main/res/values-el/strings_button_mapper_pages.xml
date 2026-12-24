@@ -14,7 +14,7 @@
     <string name="button_mapper_page_apps">"Σελίδα εφαρμογών"</string>
     <string name="button_mapper_open_page_subtitle">"Άνοιγμα της σελίδας %1$s"</string>
     <string name="button_mapper_open_quick_settings">"Άνοιγμα Γρήγορων ρυθμίσεων"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Ανοίγει τις Γρήγορες ρυθμίσεις στην κορυφή της Αρχικής"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Ανοίγει τις Γρήγορες ρυθμίσεις πάνω από ό,τι υπάρχει στην οθόνη</string>
     <string name="button_mapper_open_google_home">"Άνοιγμα Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"Ανοίγει τον πίνακα Google Home στις Γρήγορες ρυθμίσεις (μόνο Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Μετάβαση σε ό,τι παίζει τώρα"</string>

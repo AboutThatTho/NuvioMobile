@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Downloads</string>
     <string name="dls_subtitle">Waar elke download wordt opgeslagen en in welke kwaliteit</string>
-    <string name="dls_where">Opslaglocatie</string>
+    <string name="dls_where">Waar downloads worden opgeslagen</string>
     <string name="dls_movies">Films en series</string>
     <string name="dls_movies_hint">On Demand, add-ons en debrid</string>
     <string name="dls_videos">NuTube-video\'s</string>

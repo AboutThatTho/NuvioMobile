@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Prenosi</string>
     <string name="dls_subtitle">Kam se shrani vsak prenos in v kakšni kakovosti</string>
-    <string name="dls_where">Kam se shranijo</string>
+    <string name="dls_where">Kam se shranijo prenosi</string>
     <string name="dls_movies">Filmi in serije</string>
     <string name="dls_movies_hint">Na zahtevo, dodatki in debrid</string>
     <string name="dls_videos">Videoposnetki NuTube</string>

@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">إعادة تسمية القناة</string>
     <string name="mui_channel_number">رقم القناة</string>
     <string name="mui_category_options">خيارات الفئة</string>
-    <string name="mui_this_channel_isn_t_playing">هذه القناة لا تبث</string>
-    <string name="mui_press_up_or_down_for_another_channel">اضغط أعلى أو أسفل لقناة أخرى</string>
-    <string name="mui_languages">اللغات</string>
-    <string name="mui_audio_tracks">المسارات الصوتية</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">تابع الفرق والدوريات لإنشاء «رياضاتي»</string>
     <string name="mui_their_games_results_and_tables_show_up">تظهر هنا مبارياتها ونتائجها وجداولها.</string>
     <string name="mui_replays_and_highlights">الإعادات والملخصات</string>

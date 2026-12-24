@@ -1,8 +1,10 @@
 package com.nuvio.tv.livetv.sports
 
-import com.nuvio.tv.mobile.pageBackground
-import com.nuvio.tv.ui.components.skinFocusFill
-import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.nuvioRowLook
+import androidx.compose.material.icons.filled.Close
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -35,7 +37,6 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -168,7 +169,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
     }
     LaunchedEffect(Unit) { delay(150); runCatching { firstSport.requestFocus() } }
 
-    Box(Modifier.fillMaxSize().pageBackground(colors.Page)) {
+    Box(Modifier.fillMaxSize().pageBackground()) {
         val phone = com.nuvio.tv.mobile.MobileMode.scaffoldShown // Phone layout
         Column(Modifier.fillMaxSize().then(if (phone) Modifier.statusBarsPadding() else Modifier).padding(start = if (phone) 12.dp else 56.dp, end = if (phone) 12.dp else 44.dp, top = if (phone) 12.dp else 26.dp)) {
             if (phone) {
@@ -218,7 +219,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                             )
                             Spacer(Modifier.height(4.dp))
                             val resultRow = androidx.compose.foundation.lazy.rememberLazyListState()
-                            LazyRow(state = resultRow, modifier = Modifier.keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(end = 24.dp)) {
+                            LazyRow(state = resultRow, modifier = Modifier.rowEdgeFade(resultRow).keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(end = 24.dp)) {
                                 items(leagueResults.size, key = { "r" + leagueResults[it].id }) { i ->
                                     val l = leagueResults[i]
                                     LeagueCard(
@@ -265,7 +266,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
                         return@rightPane
                     }
                     // ---- leagues
-                    LazyRow(state = leagueRowState, modifier = Modifier.keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(end = 24.dp)) {
+                    LazyRow(state = leagueRowState, modifier = Modifier.rowEdgeFade(leagueRowState).keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(8.dp), contentPadding = PaddingValues(end = 24.dp)) {
                         items(leagues.size, key = { leagues[it].id }) { i ->
                             val l = leagues[i]
                             LeagueCard(
@@ -365,6 +366,7 @@ fun SportsPicker(viewModel: SportsViewModel, onClose: () -> Unit) {
             }
             if (phone) {
                 Column(Modifier.fillMaxSize()) {
+                    // clip-check: ok: its buttons keep their size when highlighted
                     androidx.compose.foundation.lazy.LazyRow(Modifier.keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                         items(sports, key = { it.name }) { s ->
                             val count = follows.teams.count { SportsCatalog.league(it.leagueId)?.sport == s } +
@@ -541,6 +543,7 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
             if (entries.isEmpty()) {
                 LiveText(sportsText(R.string.sportsui_nothing_yet), color = colors.TextSecondary, size = SportsType.Small)
             } else {
+                // clip-check: ok: its buttons keep their size when highlighted
                 LazyRow(Modifier.weight(1f).keepFocusWhileHeld(vertical = false), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     items(entries.size, key = { entries[it].key }) { i ->
                         val e = entries[i]
@@ -562,20 +565,11 @@ private fun FollowingBar(follows: SportsFollows, viewModel: SportsViewModel, fir
 
 @Composable
 private fun FollowPill(label: String, badge: (@Composable () -> Unit)?, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        modifier
-            .clip(RoundedCornerShape(50))
-            .background(if (focused) skinFocusFill(SportsLook.CardRaised) else SportsLook.CardRaised)
-            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), RoundedCornerShape(50))
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, onClickLabel = stringResource(R.string.cd_remove), interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(start = if (badge != null) 4.dp else 10.dp, end = 10.dp, top = 3.dp, bottom = 3.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        badge?.let { it(); Spacer(Modifier.width(6.dp)) }
-        LiveText(if (focused) "$label  ✕" else label, color = NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.Bold)
-    }
+    val remove = stringResource(R.string.cd_remove)
+    NuvioActionButton(
+        label, onClick, modifier, compact = true, leading = badge,
+        trailing = { androidx.tv.material3.Icon(androidx.compose.material.icons.Icons.Default.Close, contentDescription = remove, modifier = Modifier.size(14.dp)) }
+    )
 }
 
 @Composable
@@ -591,14 +585,8 @@ private fun SportRow(sport: Sport, selected: Boolean, count: Int, modifier: Modi
             }
             .fillMaxWidth()
             .height(40.dp)
-            .clip(SportsLook.SmallShape)
             // Picked: filled with the theme colour. Only the remote's highlight is an outline.
-            .background(if (selected) accent else if (focused) skinFocusFill(Color.Transparent) else Color.Transparent)
-            .border(
-                if (focused) skinControlRing(1.5.dp, filled = selected)
-                else androidx.compose.foundation.BorderStroke(1.5.dp, Color.Transparent),
-                SportsLook.SmallShape
-            )
+            .nuvioRowLook(focused, SportsLook.SmallShape, if (selected) accent else Color.Transparent)
             .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocused() }
             .spokenChosen(selected)
             .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
@@ -607,12 +595,12 @@ private fun SportRow(sport: Sport, selected: Boolean, count: Int, modifier: Modi
     ) {
         Box(
             Modifier.size(28.dp).clip(CircleShape).background(SportsLook.Card)
-                .border(if (focused) NuvioTheme.focusRing.border(1.5.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), CircleShape),
+                .border(1.dp, SportsLook.Border, CircleShape),
             contentAlignment = Alignment.Center
         ) { LiveText(sport.icon, size = SportsType.Body) }
         Spacer(Modifier.width(10.dp))
-        LiveText(stringResource(sport.labelRes), color = if (selected) NuvioTheme.colors.OnSecondary else Color.White, size = 13.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        if (count > 0) SportsBadge("$count", if (selected) NuvioTheme.colors.OnSecondary else accent, if (selected) accent else NuvioTheme.colors.OnSecondary)
+        LiveText(stringResource(sport.labelRes), color = if (selected && !focused) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary, size = 13.sp, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
+        if (count > 0) SportsBadge("$count", if (selected && !focused) NuvioTheme.colors.OnSecondary else accent, if (selected && !focused) accent else NuvioTheme.colors.OnSecondary)
     }
 }
 

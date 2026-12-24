@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.navigation
 import com.nuvio.tv.ui.theme.SettingsTheme
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.components.WithPageCards
+import com.nuvio.tv.ui.theme.NuvioSpacing
 import com.nuvio.tv.ui.components.PlaybackAvailabilityProvider
 import com.nuvio.tv.ui.components.LocalPlaybackAvailability
 import com.nuvio.tv.ui.components.canStream
@@ -10,12 +11,15 @@ import android.widget.Toast
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.R
 import com.nuvio.tv.LocalRootContentInset
+import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.compose.ui.unit.Dp
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import com.nuvio.tv.core.player.LocalBackgroundTrailerController
 import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.SettingsCategory
 import com.nuvio.tv.ui.screens.settings.SettingsPanelPage
+import com.nuvio.tv.ui.screens.settings.PlaybackSection
 import com.nuvio.tv.ui.screens.settings.settingsPanel
 import com.nuvio.tv.ui.screens.home.HOME_HERO_TRAILER_OWNER
 import com.nuvio.tv.ui.components.BackgroundTrailerLayer
@@ -47,7 +51,6 @@ import com.nuvio.tv.mobile.mobilePage as composable // A phone's pages leave roo
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.nuvio.tv.core.build.AppFeaturePolicy
-import com.nuvio.tv.core.party.PartyMedia
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.data.mediaserver.ServerCatalog
 import com.nuvio.tv.ui.screens.CatalogSeeAllScreen
@@ -156,12 +159,14 @@ fun NuvioNavHost(
 
 // Root destinations carry the legacy sidebar inset themselves so the NavHost container
 // keeps a constant width while navigating between root and non-root routes.
+// [margin]: how far in the page starts its content by itself (insetForMargin).
 private fun NavGraphBuilder.rootComposable(
     route: String,
+    margin: Dp = HOME_MARGIN,
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
-        Box(modifier = Modifier.padding(start = LocalRootContentInset.current)) {
+        PageBesideMenu(insetForMargin(LocalRootContentInset.current, margin)) {
             com.nuvio.tv.launcher.LauncherSectionBack(route) // Back opens the side menu
             WithPageCards(route) { content(backStackEntry) }
         }
@@ -181,9 +186,11 @@ private fun NavGraphBuilder.settingsComposable(
  * Live TV fork pages that can be menu pages (Live TV, Recordings, On Demand, Sports, Calendar):
  * moved aside for the older side menu only while the menu is showing (not in Live TV full screen,
  * not when the page was opened from somewhere else), as they were before.
+ * [margin]: as for [rootComposable]. The classic pages keep a wider one than the redesigned ones.
  */
 private fun NavGraphBuilder.forkPageComposable(
     route: String,
+    margin: @Composable () -> Dp = { if (com.nuvio.tv.mobile.redesignedPage()) PAGE_START_MARGIN else 56.dp },
     content: @Composable (NavBackStackEntry) -> Unit
 ) {
     composable(route) { backStackEntry ->
@@ -192,10 +199,8 @@ private fun NavGraphBuilder.forkPageComposable(
             active || com.nuvio.tv.livetv.ui.LiveTvFullscreen.pending
         } else false
         // Full screen must fill its first frame, without waiting for the sidebar inset animation.
-        val inset = if (liveTvFullscreen) 0.dp else com.nuvio.tv.LocalForkPageInset.current
-        Box(modifier = Modifier.padding(start = inset)) {
-            WithPageCards(route) { content(backStackEntry) }
-        }
+        val inset = if (liveTvFullscreen) 0.dp else insetForMargin(com.nuvio.tv.LocalForkPageInset.current, margin())
+        PageBesideMenu(inset) { WithPageCards(route) { content(backStackEntry) } }
     }
 }
 
@@ -250,26 +255,6 @@ private fun PlaybackNavHost(
 
     fun isPlayerToStream(from: String, to: String): Boolean {
         return from.startsWith("player/") && to.startsWith("stream/")
-    }
-
-    fun openPartyMedia(media: PartyMedia) {
-        if (navController.currentDestination?.route?.startsWith("player/") == true) navController.popBackStack()
-        navController.navigate(
-            Screen.Stream.createRoute(
-                videoId = media.videoId ?: media.metaId,
-                contentType = media.type,
-                title = media.title,
-                poster = media.poster,
-                backdrop = media.background,
-                logo = media.logo,
-                season = media.season,
-                episode = media.episode,
-                episodeName = media.episodeTitle,
-                contentId = media.metaId,
-                contentName = media.title,
-                manualSelection = true
-            )
-        )
     }
 
     NavHost(
@@ -556,6 +541,7 @@ private fun PlaybackNavHost(
                     openMusic = { navController.navigate(Screen.Music.route) { launchSingleTop = true } }
                 )
             ) {
+            com.nuvio.tv.ui.screens.home.HomeSizeScope {
             HomeScreen(
                 onOpenMusic = {
                     // Same options as the side menu, so the menu's Home (and Back) works from Music.
@@ -566,6 +552,7 @@ private fun PlaybackNavHost(
                     }
                 },
                 onNavigateToSettings = { com.nuvio.tv.launcher.SettingsCategoryLaunch.openOver(navController, null) },
+                onOpenWatchParty = navController::openParty,
                 // The gear panel's Library button, opened like the side menu opens it.
                 onOpenLibrary = {
                     navController.navigate(Screen.Library.route) {
@@ -658,13 +645,14 @@ private fun PlaybackNavHost(
             )
             }
             }
+            }
         }
 
         detailDestination(navController, context)
 
         streamDestination(navController)
 
-        playerDestination(navController, discoverMixNav, ::openPartyMedia)
+        playerDestination(navController, discoverMixNav, navController::openPartyMedia)
 
         discoverPages(navController)
 
@@ -737,21 +725,21 @@ private fun PlaybackNavHost(
             )
         }
 
-        rootComposable(Screen.Discover.route) { DiscoverMenuPage(navController, inMenu = discoverInMenu) }
+        rootComposable(Screen.Discover.route, margin = NuvioSpacing.tokens.screen.overscanHorizontal) { DiscoverMenuPage(navController, inMenu = discoverInMenu) }
 
-        rootComposable(Screen.DiscoverMixes.route) { DiscoverMixesPage(navController) }
+        rootComposable(Screen.DiscoverMixes.route, margin = NuvioSpacing.tokens.screen.overscanHorizontal) { DiscoverMixesPage(navController) }
 
         composable(Screen.PlaylistDownloads.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
                 onLeave = { navController.popBackStack() },
-                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.DOWNLOADS)
+                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.PLAYBACK, PlaybackSection.DOWNLOADS)
             ) { play -> playDownload(navController, play) }
         }
 
         // The same page from the side menu: a menu page (Back opens the menu).
         forkPageComposable(Screen.DownloadsPage.route) {
             com.nuvio.tv.livetv.ondemand.PlaylistDownloadsScreen(
-                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.DOWNLOADS)
+                onOpenSettings = settingsPanel(SettingsPanelPage.DOWNLOADS, SettingsCategory.PLAYBACK, PlaybackSection.DOWNLOADS)
             ) { play -> playDownload(navController, play) }
         }
 
@@ -930,7 +918,6 @@ private fun PlaybackNavHost(
             // Browse and search, played in Nuvio's own player.
             WithPageCards(Screen.YouTube.route) {
                 com.nuvio.tv.youtube.YouTubeScreen(
-                    onOpenSettings = settingsPanel(SettingsPanelPage.NUTUBE, SettingsCategory.YOUTUBE),
                     onPlay = { item -> navController.navigate(youtubeStartRoute(item)) },
                     onPlayId = { id, title, picture -> navController.navigate(youtubeStartRoute(id, title, picture)) }
                 )
@@ -939,9 +926,7 @@ private fun PlaybackNavHost(
 
         composable(Screen.Music.route) {
             // With the classic menu, Music moves aside for its rail, as the Live TV pages do.
-            Box(modifier = Modifier.padding(start = com.nuvio.tv.LocalForkPageInset.current)) {
-                WithPageCards(Screen.Music.route) { com.nuvio.tv.mediaextras.MusicDestination() }
-            }
+            PageBesideMenu(com.nuvio.tv.LocalForkPageInset.current) { WithPageCards(Screen.Music.route) { com.nuvio.tv.mediaextras.MusicDestination() } }
         }
 
         // Every app installed on the TV.
@@ -1085,7 +1070,7 @@ private fun PlaybackNavHost(
             )
         }
 
-        forkPageComposable(Screen.OnDemand.route) {
+        forkPageComposable(Screen.OnDemand.route, margin = { HOME_MARGIN }) {
             // On Demand in Nuvio's own home layout (Classic, Grid or Modern, as set
             // for Home), with every layout option taken from Home itself.
             // Home's settings, read safely: Home may not be in the history (it's removed when the
@@ -1197,7 +1182,7 @@ private fun PlaybackNavHost(
             }
         }
 
-        rootComposable(Screen.Settings.route) {
+        rootComposable(Screen.Settings.route, margin = PAGE_START_MARGIN) {
             // Fork: a profile the primary profile locked needs its PIN first (SettingsLockGate.kt).
             SettingsTheme { com.nuvio.tv.ui.screens.settings.SettingsLockGate(onCancel = {
                 if (!navController.popBackStack()) navController.navigate(Screen.Home.route)
@@ -1242,7 +1227,7 @@ private fun PlaybackNavHost(
             PartyScreen(
                 initialCode = backStackEntry.arguments?.getString("code").orEmpty(),
                 onBackPress = { navController.popBackStack() },
-                onWatch = ::openPartyMedia
+                onWatch = navController::openPartyMedia
             )
         }
 
@@ -1315,7 +1300,8 @@ private fun PlaybackNavHost(
 
         settingsComposable(Screen.CatalogOrder.route) {
             CatalogOrderScreen(
-                onBackPress = { navController.popBackStack() }
+                onBackPress = { navController.popBackStack() },
+                onNavigateToCollections = { navController.navigate(Screen.Collections.route) }
             )
         }
 

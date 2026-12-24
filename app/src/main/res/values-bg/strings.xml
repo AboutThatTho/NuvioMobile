@@ -351,7 +351,7 @@
     <string name="appearance_launcher_artwork">Рисунки на стартера</string>
     <string name="appearance_launcher_artwork_subtitle">Изберете как Nuvio да се показва на началния екран на вашия телевизор</string>
     <string name="ambient_mode_title">Режим на околната среда</string>
-    <string name="ambient_mode_subtitle">Показвайте произведения на изкуството от вашите каталози, докато телевизорът е неактивен</string>
+    <string name="ambient_mode_subtitle">Показва изображения от вашите каталози или ваши снимки, докато телевизорът е неактивен</string>
     <string name="ambient_mode_enabled_subtitle">Запълване на екрана с фонове след период без дистанционно управление</string>
     <string name="ambient_mode_timeout">Стартирай след</string>
     <string name="ambient_mode_timeout_subtitle">Колко време да се изчака, преди да се стартира Ambient Mode</string>
@@ -449,11 +449,9 @@
     <string name="settings_content_discovery">Съдържание &amp; Добавки</string>
     <string name="settings_content_discovery_subtitle">Добавки, плъгини, каталози и източници за откриване</string>
     <string name="settings_content_discovery_plugins_subtitle">Управление на хранилища и доставчици на стрийминг</string>
-    <string name="settings_integration">Интеграции &amp; Проследяване</string>
     <string name="settings_playback">Възпроизвеждане</string>
     <string name="settings_tracking_title">Проследяване</string>
     <string name="settings_tracking_description">Свържете доставчици на проследяване и изберете кой от тях захранва вашата библиотека и „Продължете да гледате“.</string>
-    <string name="tracking_accounts_title">Профили</string>
     <string name="tracking_accounts_subtitle">Свързване и управление на услуги за проследяване</string>
     <string name="tracking_sources_title">Източници</string>
     <string name="tracking_sources_subtitle">Изберете къде Nuvio да чете вашата библиотека и да наблюдава напредъка. Възпроизвеждането се прехвърля към всяка свързана услуга.</string>
@@ -3315,4 +3313,5 @@
     <string name="profile_pin_unlock_action">Отключване</string>
     <string name="subtitle_on">Вкл.</string>
     <string name="livetv_guide_filter_unknown_help">Включете „Включване на непознати езици“ във филтрите на каналите, за да се виждат потоци без етикет за език.</string>
+    <string name="settings_integrations_subtitle">Вашите акаунти за проследяване и услугите, с които Nuvio работи</string>
 </resources>

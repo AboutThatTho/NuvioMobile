@@ -26,15 +26,25 @@ import dagger.hilt.android.EntryPointAccessors
 fun LauncherNavEffects(navController: NavHostController) {
     val context = LocalContext.current
 
+    // Hold OK on a song or station on Home, and in the radio lists.
+    com.nuvio.tv.music.MusicItemMenuHost()
+
     // Which screen is showing (NuTubeBackground checks whether another video took the player's place), and whether
     // Nuvio's own player is up, full screen Live TV included (the Now playing card makes way for it).
     LaunchedEffect(navController) {
         kotlinx.coroutines.flow.combine(
             navController.currentBackStackEntryFlow,
-            com.nuvio.tv.livetv.ui.LiveTvFullscreen.active
-        ) { entry, liveFullscreen ->
-            NuTubeBackground.currentRoute = entry.destination.route
-            entry.destination.route?.startsWith("player") == true || liveFullscreen
+            com.nuvio.tv.livetv.ui.LiveTvFullscreen.active,
+            com.nuvio.tv.livetv.ui.LiveTvPip.active
+        ) { entry, liveFullscreen, liveWindow ->
+            val route = entry.destination.route
+            NuTubeBackground.currentRoute = route
+            val player = route?.startsWith("player") == true || liveFullscreen
+            NowPlaying.onPage(
+                watching = player || liveWindow || route in LIVE_VIDEO_ROUTES,
+                choosing = route == Screen.Detail.route || route == Screen.Stream.route
+            )
+            player
         }.collect { NowPlaying.onOwnPlayer(it) }
     }
 
@@ -108,6 +118,11 @@ fun LauncherNavEffects(navController: NavHostController) {
         }
     }
 }
+
+/** Pages that play live channels with sound without being full screen. */
+private val LIVE_VIDEO_ROUTES = setOf(
+    Screen.LiveTv.route, Screen.LiveTvPlayer.route, Screen.LiveTvMultiview.route, Screen.SportsMultiview.route
+)
 
 /** Opens a side-menu page the way the menu does. */
 internal fun NavHostController.openMenuPage(route: String) {

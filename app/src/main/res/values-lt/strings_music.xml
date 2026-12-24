@@ -323,7 +323,6 @@
     <string name="music_integrations_subtitle">"Klausymo registravimas, grojaraščių importas ir savas serveris."</string>
     <string name="music_settings_detail_radio">"Eilei pasibaigus paleidžia radijo rinkinį."</string>
     <string name="music_settings_detail_skip_silence">"Praleidžia ilgas tylos atkarpas kūrinyje."</string>
-    <string name="music_settings_pauses_in">"Bus pristabdyta po %1$s."</string>
     <string name="music_account_scan_or_go">"Nuskaitykite kodą telefonu arba eikite į %1$s ir įveskite:"</string>
     <string name="music_settings_unsupported">"Šiame įrenginyje nepalaikoma; pasirinkimas įsimenamas."</string>
     <string name="music_account_waiting_approve">"Laukiama, kol patvirtinsite."</string>
@@ -337,7 +336,6 @@
     <string name="music_settings_detail_keep_playing">"Muzika groja, kol naršote filmus, Live TV ir bibliotekas. Paleidus vaizdo įrašą pristabdoma."</string>
     <string name="music_settings_downloads_mobile">"Atsisiuntimams galima naudoti mobiliuosius duomenis."</string>
     <string name="music_settings_detail_lyrics_speed">"Žodžiai ir eiga atitinka greitį."</string>
-    <string name="music_settings_pauses_after">"Praėjus pasirinktam laikui pristabdo atkūrimą."</string>
     <string name="music_webdav_subtitle">"Transliuokite muziką iš savo serverio."</string>
     <string name="music_waiting_for_phone">"Laukiama jūsų telefono."</string>
     <string name="music_play_folder">"Groti aplanką"</string>

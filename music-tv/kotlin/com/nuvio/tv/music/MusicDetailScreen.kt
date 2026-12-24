@@ -29,6 +29,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -52,10 +53,12 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeShelf
 import kotlin.math.roundToInt
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
 
@@ -120,7 +123,7 @@ internal fun MusicDetailScreen(
 
     LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize(),
+        modifier = modifier.fillMaxSize().listTopFade(listState),
         contentPadding = PaddingValues(top = 20.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
@@ -288,6 +291,7 @@ private fun MusicDetailHeader(
         val cover: @Composable () -> Unit = {
             MusicArtwork(
                 url = state.thumbnailUrl,
+                name = state.title,
                 modifier = Modifier.size(art),
                 cornerRadius = if (state.type == BrowseType.ARTIST) art / 2 else 16.dp,
                 iconSize = 54.dp,
@@ -371,6 +375,19 @@ private fun MusicDetailHeader(
                         progress = if (downloadActive) animatedDownloadProgress else null,
                         onClick = onDownload
                     )
+                    val context = LocalContext.current
+                    androidx.compose.runtime.remember(context) { MusicHomePins.init(context) }
+                    val pins by MusicHomePins.pins.collectAsState()
+                    MusicHomePin.of(state.browseId, state.title, state.subtitle, state.thumbnailUrl)?.let { pin ->
+                        val pinned = pins.any { it.key == pin.key }
+                        MusicButton(
+                            icon = Icons.Default.PushPin,
+                            label = stringResource(if (pinned) R.string.music_pinned else R.string.music_pin),
+                            modifier = toSongs,
+                            active = pinned,
+                            onClick = { MusicHomePins.toggle(context, pin) }
+                        )
+                    }
                 }
             }
         }

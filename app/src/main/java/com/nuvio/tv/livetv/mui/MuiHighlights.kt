@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.mui
 
+import androidx.compose.foundation.lazy.rememberLazyListState
+import com.nuvio.tv.ui.components.rowEdgeFade
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -42,7 +45,12 @@ import com.nuvio.tv.livetv.sports.SportsImages
  * or another app. The row is not there at all while it has nothing to show.
  */
 @Composable
-internal fun HighlightsRow(league: League?, onPlay: (SportsHighlights.Clip) -> Unit) {
+internal fun HighlightsRow(
+    league: League?,
+    /** False where the page already fades its right side. */
+    fadeEnd: Boolean = true,
+    onPlay: (SportsHighlights.Clip) -> Unit,
+) {
     if (league == null) return
     val clips by produceState<List<SportsHighlights.Clip>>(emptyList(), league.id) {
         value = runCatching { SportsHighlights.forLeague(league) }.getOrDefault(emptyList())
@@ -51,12 +59,13 @@ internal fun HighlightsRow(league: League?, onPlay: (SportsHighlights.Clip) -> U
     val ctx = LocalContext.current
     Column(Modifier.fillMaxWidth().padding(top = 6.dp)) {
         MuiText(stringResource(R.string.mui_highlights_recaps), size = 24, strong = true, modifier = Modifier.padding(start = 4.dp, bottom = 6.dp))
-        MuiRowScroll(6.dp) {
-        LazyRow(Modifier.keepFocusIn(right = true), horizontalArrangement = Arrangement.spacedBy(18.dp), contentPadding = PaddingValues(start = 6.dp, end = 48.dp, top = 6.dp, bottom = 6.dp)) {
+        MuiRowScroll {
+        val rowState = rememberLazyListState()
+        LazyRow(Modifier.glowRoom().rowEdgeFade(rowState, GLOW_ROOM, end = fadeEnd).keepFocusIn(right = true), state = rowState, horizontalArrangement = Arrangement.spacedBy(18.dp), contentPadding = ROW_END) {
             items(clips, key = { it.id }) { c ->
                 Column(Modifier.width(CARD_W)) {
                     MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = com.nuvio.tv.ui.components.pageCardShape(16.dp), scale = 1f, card = true, onClick = { onPlay(c) }) { _ ->
-                        Box(Modifier.fillMaxSize().clip(com.nuvio.tv.ui.components.pageCardShape(16.dp)).background(Mui.Raised)) {
+                        Box(Modifier.fillMaxSize().skinCard(com.nuvio.tv.ui.components.pageCardShape(16.dp), Mui.Raised)) {
                             c.thumb?.let { t ->
                                 val req = androidx.compose.runtime.remember(t) { coil3.request.ImageRequest.Builder(ctx).data(SportsImages.secure(t)).size(440, 248).build() }
                                 AsyncImage(model = req, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())

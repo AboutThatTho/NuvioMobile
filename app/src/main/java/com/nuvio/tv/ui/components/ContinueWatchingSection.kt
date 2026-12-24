@@ -242,6 +242,7 @@ fun ContinueWatchingSection(
         LazyRow(
             modifier = Modifier
                 .fillMaxWidth()
+                .rowEdgeFade(listState, NuvioTheme.spacing.xxxl)
                 .focusRequester(rowFocusRequester)
                 .focusRestorer {
                     val visibleIndices = listState.layoutInfo.visibleItemsInfo
@@ -994,8 +995,7 @@ private fun WideCardContent(
                 surface = CardDepthSurface.CONTINUE_WATCHING,
                 style = cardDepthStyle
             )
-            .clip(cardShape)
-            .background(NuvioTheme.colors.BackgroundCard)
+            .skinCard(cardShape, NuvioTheme.colors.BackgroundCard)
     ) {
         Box(
             modifier = Modifier

@@ -8,10 +8,9 @@
     <string name="nutube_dl_in_progress">Pobieranie…</string>
     <string name="nutube_dl_finding">Szukanie jakości…</string>
     <string name="nutube_dl_save_to">Zapisz w</string>
-    <string name="nutube_dl_save_videos_to">Zapisuj filmy z YouTube w</string>
+    <string name="nutube_dl_save_videos_to">Zapisuj filmy z nuTube w</string>
     <string name="nutube_dl_save_videos_hint">Gdzie trafiają pobrane z NuTube. Bez własnego folderu trafiają do innych pobranych.</string>
-    <string name="nutube_dl_same_as_downloads">Tak jak inne pobrane</string>
-    <string name="nutube_dl_same_as_downloads_in">Tak jak inne pobrane (%1$s)</string>
+    <string name="nutube_dl_same_as_downloads">Tak jak Filmy i seriale</string>
     <string name="nutube_dl_own_folder">Własny folder</string>
     <string name="nutube_dl_downloads">Pobrane</string>
     <string name="nutube_dl_not_chosen">Jeszcze nie wybrano</string>

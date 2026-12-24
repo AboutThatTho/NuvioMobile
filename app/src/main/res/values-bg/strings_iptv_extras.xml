@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">В момента</string>
     <string name="iptv_calendar_watched_badge">✓ ГЛЕДАНО</string>
     <string name="iptv_calendar_out_at_home">Излиза за домашно гледане</string>
-    <string name="iptv_calendar_episodes_count">%1$d епизода</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d епизода (целия сезон)</string>
     <string name="iptv_calendar_live_badge">● НА ЖИВО</string>
     <string name="iptv_calendar_this_week">Тази седмица</string>
     <string name="iptv_calendar_next_week">Следващата седмица</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">Спри гледането</string>
     <string name="iptv_player_back_to_live">Обратно на живо</string>
     <string name="iptv_player_go_live">Към живо</string>
-    <string name="iptv_player_sleep_timer_off">Таймерът за заспиване е изключен</string>
     <string name="iptv_player_sleep_timer_set">Таймер за заспиване: %1$d мин</string>
     <string name="iptv_player_bell_on_it">Върху него</string>
     <string name="iptv_player_screen_size_set">Размер на екрана: %1$s</string>

@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Letöltések</string>
     <string name="dls_subtitle">Hová kerül minden letöltés, és milyen minőségben</string>
-    <string name="dls_where">Mentés helye</string>
+    <string name="dls_where">Hová mentődjenek a letöltések</string>
     <string name="dls_movies">Filmek és sorozatok</string>
     <string name="dls_movies_hint">On Demand, kiegészítők és debrid</string>
     <string name="dls_videos">NuTube-videók</string>

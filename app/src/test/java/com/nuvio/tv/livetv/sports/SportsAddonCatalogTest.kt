@@ -23,6 +23,13 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SportsAddonCatalogTest {
+    @Test fun `an add-on's message is not a channel, a stream that names its add-on is`() {
+        assertTrue(SportsAddonSource.isAddonNotice("Please reinstall the addon · We have updated our free addon"))
+        assertTrue(SportsAddonSource.isAddonNotice("Update your add-on to keep watching"))
+        assertTrue(!SportsAddonSource.isAddonNotice("Nebula Sports · TSN SPORTS · ClearKey DASH Plays"))
+        assertTrue(!SportsAddonSource.isAddonNotice("Sports Update · ESPN"))
+    }
+
     @Test fun `a finished game requests replay by default and only an explicit live lookup returns the broadcast`() = runBlocking {
         val base = "https://sports.example.invalid"
         val game = SportsEvent("game", "nfl", System.currentTimeMillis(), true, GameState.POST,

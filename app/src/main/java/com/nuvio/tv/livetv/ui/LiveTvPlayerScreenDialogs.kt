@@ -375,7 +375,7 @@ internal fun SleepTimerDialog(onPick: (Int?) -> Unit, onDismiss: () -> Unit) {
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             MenuItem(stringResource(R.string.iptv_menu_off), Modifier.focusRequester(first)) { onPick(null) }
-            listOf(15, 30, 45, 60, 90, 120).forEach { m ->
+            com.nuvio.tv.core.media.SleepTimer.OPTIONS.forEach { m ->
                 MenuItem(sleepLengthLabel(m)) { onPick(m) }
             }
         }

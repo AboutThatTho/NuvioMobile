@@ -68,6 +68,7 @@ class HomeTopBarOrderTest {
 
     @Before @After fun reset() {
         context.getSharedPreferences("launcher_clock", Context.MODE_PRIVATE).edit().clear().commit()
+        context.getSharedPreferences("info_bar_carry_over", Context.MODE_PRIVATE).edit().clear().commit()
         HomeTopBarOrder.reload(context)
         LauncherClockVisibility.reload(context)
     }
@@ -94,14 +95,40 @@ class HomeTopBarOrderTest {
         assertEquals(order, HomeTopBarOrder.get(context))
     }
 
-    @Test fun `a bar arranged before 1_2_6 is replaced by the stock look, with the bell and the inputs hidden`() {
-        context.getSharedPreferences("launcher_clock", Context.MODE_PRIVATE).edit()
-            .putString("top_bar_order", "CLOCK,SETTINGS").putBoolean("hide_home_now_playing", true).putBoolean("hide_home_clock", true).commit()
-        HomeTopBarOrder.reload(context)
-        LauncherClockVisibility.reload(context)
-        assertEquals(listOf(NOW_PLAYING, WEATHER, SETTINGS, CLOCK), HomeTopBarOrder.get(context).filter { item ->
-            item != HomeTopBarItem.VPN && item != HomeTopBarItem.PROFILE && (item.hiddenBy?.let { LauncherClockVisibility.isShown(context, it) } ?: true)
-        })
+    private fun stored() = context.getSharedPreferences("launcher_clock", Context.MODE_PRIVATE)
+    private fun shown() = HomeTopBarOrder.get(context).filter { item -> item.hiddenBy?.let { LauncherClockVisibility.isShown(context, it) } ?: true }
+    private fun readAgain() { HomeTopBarOrder.reload(context); LauncherClockVisibility.reload(context) }
+
+    @Test fun `a new install gets the new look, with the bell and the inputs hidden`() {
+        assertEquals(stock - setOf(HomeTopBarItem.TV_INPUTS, NOTIFICATIONS), shown())
+        assertTrue(stored().all.isEmpty())
+    }
+
+    @Test fun `a bar arranged before 1_2_6 is kept as it was`() {
+        stored().edit().putString("top_bar_order", "CLOCK,SETTINGS,NOTIFICATIONS").putBoolean("hide_home_weather", true)
+            .putBoolean("separate_home_profile", true).commit()
+        readAgain()
+        assertEquals(listOf(CLOCK, SETTINGS, NOTIFICATIONS), HomeTopBarOrder.get(context).filter { it in setOf(CLOCK, SETTINGS, NOTIFICATIONS) })
+        assertTrue(NOTIFICATIONS in shown() && HomeTopBarItem.TV_INPUTS in shown())
+        assertTrue(WEATHER !in shown())
+        assertTrue(!LauncherClockVisibility.isShown(context, LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS))
+    }
+
+    @Test fun `an updated app whose bar was never arranged keeps the old stock bar, and later changes stay`() {
+        context.getSharedPreferences("info_bar_carry_over", Context.MODE_PRIVATE).edit().putBoolean("had_old_bar", true).commit()
+        readAgain()
+        val old = listOf(NOW_PLAYING, HomeTopBarItem.VPN, HomeTopBarItem.TV_INPUTS, NOTIFICATIONS, HomeTopBarItem.PROFILE, SETTINGS, CLOCK, WEATHER)
+        assertEquals(old, shown())
+        LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.NOTIFICATIONS_BUTTON, false)
+        readAgain()
+        assertEquals(old - NOTIFICATIONS, shown())
+    }
+
+    @Test fun `a bar already saved under the new names is left alone`() {
+        stored().edit().putString("top_bar_order", "CLOCK").putBoolean("info_bar_hide_clock", true).commit()
+        readAgain()
+        assertEquals(stock, HomeTopBarOrder.get(context))
+        assertTrue(CLOCK !in shown())
     }
 
     @Test fun `the time ends in line with the fourth Continue Watching card`() {
@@ -169,7 +196,7 @@ class HomeTopBarOrderTest {
             NuvioTheme {
                 CompositionLocalProvider(LocalHomeProfile provides profile) {
                     // As wide as the panel is inside HomeSettingsDrawer.
-                    Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(FocusRequester(), {}, {}, {}, {}, { dismissed++ }) }
+                    Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(FocusRequester(), {}, {}, {}, {}, {}, { dismissed++ }) }
                 }
             }
         }
@@ -190,7 +217,7 @@ class HomeTopBarOrderTest {
             compose.setContent {
                 NuvioTheme {
                     CompositionLocalProvider(LocalHomeProfile provides profile) {
-                        Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(FocusRequester(), {}, {}, {}, {}, {}) }
+                        Box(Modifier.width(392.dp)) { HomeQuickSettingsPanel(FocusRequester(), {}, {}, {}, {}, {}, {}) }
                     }
                 }
             }

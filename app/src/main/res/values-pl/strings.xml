@@ -130,7 +130,6 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profile</string>
     <string name="settings_layout">Układ</string>
-    <string name="settings_integration">Integracje &amp; Śledzenie</string>
     <string name="settings_playback">Odtwarzanie</string>
     <string name="settings_debug">Debug</string>
     <string name="account_stat_addons">dodatki</string>
@@ -1631,7 +1630,7 @@
     <string name="appearance_launcher_artwork">Grafika launchera</string>
     <string name="appearance_launcher_artwork_subtitle">Wybierz jak Nuvio wygląda na ekranie głównym TV</string>
     <string name="ambient_mode_title">Tryb Ambient</string>
-    <string name="ambient_mode_subtitle">Wyświetlaj grafiki z katalogów gdy TV jest nieaktywny</string>
+    <string name="ambient_mode_subtitle">Pokazuj grafiki z katalogów lub własne zdjęcia, gdy telewizor jest bezczynny</string>
     <string name="ambient_mode_enabled_subtitle">Wypełnij ekran tłami po okresie bez użycia pilota</string>
     <string name="ambient_mode_timeout">Uruchom po</string>
     <string name="ambient_mode_timeout_subtitle">Czas oczekiwania przed uruchomieniem trybu Ambient</string>
@@ -2900,7 +2899,6 @@
     <string name="simkl_sync_now">Synchronizuj teraz</string>
     <string name="simkl_user_fallback">Użytkownik Simkl</string>
     <string name="simkl_visit">Odwiedź Simkl</string>
-    <string name="tracking_accounts_title">Konta</string>
     <string name="tracking_accounts_subtitle">Połącz i zarządzaj usługami śledzenia</string>
     <string name="tracking_connecting_provider">Rozpoczynanie połączenia z %1$s…</string>
     <string name="tracking_finish_connection">Zakończ zatwierdzanie połączenia</string>
@@ -3596,4 +3594,5 @@
     <string name="simkl_watch_progress_selected">Simkl wybrany dla Kontynuuj oglądanie</string>
     <string name="discover_loading">Ladowanie...</string>
     <string name="livetv_guide_filter_unknown_help">Włącz „Uwzględniaj nieznane języki” w filtrach kanałów, aby widzieć strumienie bez oznaczenia języka.</string>
+    <string name="settings_integrations_subtitle">Twoje konta śledzenia i usługi, z którymi działa Nuvio</string>
 </resources>

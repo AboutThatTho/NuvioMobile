@@ -6,7 +6,10 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.menuReturn
+import com.nuvio.tv.ui.components.LocalNuvioDensity
+import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.radio.RadioTab
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Home
@@ -40,10 +43,12 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -56,6 +61,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -88,6 +94,8 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.LocalSidebarExpanded
+import com.nuvio.tv.mobile.MobileTopLine
+import com.nuvio.tv.youtube.tabStripEdgeFade
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -328,6 +336,14 @@ fun MusicScreen(
     // Sent here from elsewhere: open on Local (Settings › Downloads › Google Drive), or play something and show Now playing (the Downloads page's Music tab).
     LaunchedEffect(Unit) {
         if (MusicLaunch.takeLocal()) selectTab(MusicTab.LOCAL)
+        launch {
+            MusicLaunch.radio.collect { asked ->
+                if (!asked) return@collect
+                MusicLaunch.radio.value = false
+                showNowPlaying = false
+                selectTab(MusicTab.RADIO)
+            }
+        }
         MusicLaunch.takePlay()?.let { (songs, index) ->
             MusicPlayer.init(context)
             play(songs, index)
@@ -396,6 +412,7 @@ fun MusicScreen(
         Column(
             Modifier
                 .fillMaxSize()
+                .menuReturn()
                 .pageBackground(NuvioTheme.colors.Page)
         ) {
             MusicTopNavigation(
@@ -629,6 +646,7 @@ fun MusicScreen(
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }
                     )
+                    state.tab == MusicTab.RADIO -> RadioTab(onPlayed = { showNowPlaying = true })
                     else -> MusicSearchScreen(
                         state = state.search,
                         onQueryChange = viewModel::onSearchQueryChanged,
@@ -652,6 +670,7 @@ fun MusicScreen(
                             )
                         },
                         onLoadMore = viewModel::loadMoreSearch,
+                        onStationPlayed = { showNowPlaying = true },
                         boxFocus = searchBoxFocus,
                         onBoxShown = { searchBoxShown = it }
                     )
@@ -752,7 +771,7 @@ fun MusicScreen(
 }
 
 @Composable
-private fun MusicTextTheme(content: @Composable () -> Unit) {
+internal fun MusicTextTheme(content: @Composable () -> Unit) {
     val base = LocalTextStyle.current
     val density = LocalDensity.current
     // Music's text follows the app's font (Settings > Appearance > Fonts) like the other pages.
@@ -832,6 +851,7 @@ private val MusicTopTabs = listOf(
     MusicTab.EXPLORE to R.string.music_tab_explore,
     MusicTab.LIBRARY to R.string.music_tab_library,
     MusicTab.LOCAL to R.string.music_tab_local,
+    MusicTab.RADIO to R.string.radio_nav_label,
     MusicTab.SEARCH to R.string.music_tab_search,
 )
 
@@ -841,7 +861,7 @@ private val TopBarHeight = NUVIO_TAB_ROUND + NUVIO_TAB_LIFT_ROOM * 2
 /** Music's top bar: its tabs, then what is playing, Party, the account, settings and the time. */
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
-private fun MusicTopNavigation(
+internal fun MusicTopNavigation(
     selectedTab: MusicTab,
     onTabSelected: (MusicTab) -> Unit,
     playback: MusicPlayerStore.State,
@@ -862,13 +882,24 @@ private fun MusicTopNavigation(
     val upright = rememberIsMobileView()
     // On the Search page, Down from any top-bar button lands on the search bar, not on the filters under it.
     val toSearch = if (downTarget != null) Modifier.focusProperties { down = downTarget } else Modifier
+    val tabScroll = rememberScrollState()
+    val playing = playback.song != null
+    // Beside the navigation pill or with a song on, the tabs can run out of room. Until every tab is in full view, the bar
+    // gives up, in turn: the song's name (its cover stays), the clock, and only then the tabs' size (docs/THEME.md: one size).
+    var squeeze by remember(playing, LocalConfiguration.current) { mutableIntStateOf(0) }
+    val coverOnly = squeeze >= 1
+    val compact = squeeze >= 3
+    if (!upright) LaunchedEffect(tabScroll.maxValue, playing, squeeze) {
+        repeat(2) { withFrameNanos { } } // The last step is laid out before the room is judged again.
+        if (squeeze < 3 && tabScroll.maxValue in 1 until Int.MAX_VALUE) squeeze = if (playing) squeeze + 1 else maxOf(squeeze + 1, 2) // No song: its name is no step.
+    }
     val tabs: @Composable (Modifier) -> Unit = { width ->
         // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
         // Up from the page lands on the tab you're on, not on whichever is right above.
         val entry = Modifier.focusProperties {
             enter = { if (it == FocusDirection.Up && MusicTopTabs.any { tab -> tab.first == selectedTab }) initialFocus else FocusRequester.Default }
         }.focusGroup()
-        NuvioTabRow(width.then(entry).horizontalScroll(rememberScrollState()).padding(NUVIO_TAB_LIFT_ROOM)) {
+        NuvioTabRow(width.then(entry).then(if (!upright) Modifier.tabStripEdgeFade(tabScroll).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM) else Modifier.padding(NUVIO_TAB_LIFT_ROOM)), compact = compact) {
             MusicTopTabs.forEachIndexed { index, (tab, label) ->
                 NuvioTab(
                     stringResource(label),
@@ -879,13 +910,14 @@ private fun MusicTopNavigation(
                         // Left from the first tab opens Nuvio's menu, like the other pages.
                         .then(if (index > 0) Modifier else Modifier.onPreviewKeyEvent { event ->
                             (event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft).also { if (it) onOpenNuvioMenu() }
-                        })
+                        }),
+                    compact = compact
                 )
             }
         }
     }
     val chip: @Composable () -> Unit = {
-        if (playback.song != null) NowPlayingChip(playback, onOpenNowPlaying, onLongClick = onStopAndClear, modifier = toSearch)
+        if (playing) NowPlayingChip(playback, onOpenNowPlaying, onLongClick = onStopAndClear, modifier = toSearch, coverOnly = coverOnly)
     }
     val buttons: @Composable () -> Unit = {
         // Party stays lit while a party is running.
@@ -898,16 +930,9 @@ private fun MusicTopNavigation(
     }
     MusicNuvioSize {
         if (upright) Column(Modifier.padding(horizontal = NuvioTheme.spacing.sm)) {
-            tabs(Modifier.fillMaxWidth())
-            Row(
-                Modifier.fillMaxWidth().padding(start = NUVIO_TAB_LIFT_ROOM, end = NUVIO_TAB_LIFT_ROOM, bottom = NuvioTheme.spacing.sm),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-            ) {
-                chip()
-                Spacer(Modifier.weight(1f))
-                buttons()
-            }
+            MobileTopLine(Modifier.padding(end = NUVIO_TAB_LIFT_ROOM), buttons = buttons) { tabs(Modifier) }
+            // What is playing, under the line and only while something is.
+            Box(Modifier.padding(horizontal = NUVIO_TAB_LIFT_ROOM)) { chip() }
         } else Row(
             // Level with the navigation pill when there is one, like the other pages' top bars.
             Modifier.muiTopBarInset(MuiChrome.reserveNavPill, NuvioTheme.spacing.sm, TopBarHeight)
@@ -921,14 +946,14 @@ private fun MusicTopNavigation(
             tabs(Modifier.weight(1f))
             chip()
             buttons()
-            MuiTopClock()
+            if (squeeze < 2) MuiTopClock()
         }
     }
 }
 
 
 /** The top bar's round buttons, so closing the window one opened can go back to it. */
-private class MusicBarButtons {
+internal class MusicBarButtons {
     val party = FocusRequester()
     val account = FocusRequester()
     val settings = FocusRequester()

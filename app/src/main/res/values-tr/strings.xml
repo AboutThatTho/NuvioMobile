@@ -365,7 +365,7 @@
     <string name="appearance_launcher_artwork">Başlatıcı Görseli</string>
     <string name="appearance_launcher_artwork_subtitle">Nuvio\'nun TV ana ekranında nasıl görüneceğini seçin</string>
     <string name="ambient_mode_title">Ortam Modu</string>
-    <string name="ambient_mode_subtitle">TV boştayken kataloglarınızdan görseller gösterin</string>
+    <string name="ambient_mode_subtitle">TV boştayken kataloglarınızdan görselleri veya kendi fotoğraflarınızı gösterin</string>
     <string name="ambient_mode_enabled_subtitle">Kumanda girişi olmadan geçen bir sürenin ardından ekranı arka plan görselleriyle doldurun</string>
     <string name="ambient_mode_timeout">Şu Süreden Sonra Başlat</string>
     <string name="ambient_mode_timeout_subtitle">Ortam Modu başlamadan önce ne kadar bekleneceği</string>
@@ -468,11 +468,9 @@
     <string name="settings_content_discovery">İçerik &amp; Eklentiler</string>
     <string name="settings_content_discovery_subtitle">Eklentiler, eklenti paketleri, kataloglar ve içerik bulma kaynakları</string>
     <string name="settings_content_discovery_plugins_subtitle">Depoları ve yayın sağlayıcılarını yönetin</string>
-    <string name="settings_integration">Entegrasyonlar &amp; Takip</string>
     <string name="settings_playback">Oynatma</string>
     <string name="settings_tracking_title">Takip</string>
     <string name="settings_tracking_description">Takip servislerini bağla ve Kütüphane ile İzlemeye Devam Et için hangisinin kullanılacağını seç.</string>
-    <string name="tracking_accounts_title">Hesaplar</string>
     <string name="tracking_accounts_subtitle">Takip servislerini bağla ve yönet</string>
     <string name="tracking_sources_title">Kaynaklar</string>
     <string name="tracking_sources_subtitle">Nuvio\'nun kütüphane ve izleme ilerlemesini nereden okuyacağını seç. Oynatma, bağlı tüm servislere scrobble edilir.</string>
@@ -3460,4 +3458,5 @@
     <string name="profile_pin_unlock_action">Kilidi aç</string>
     <string name="subtitle_on">Açık</string>
     <string name="livetv_guide_filter_unknown_help">Dil etiketi olmayan yayınları görmek için kanal filtrelerinde Bilinmeyen dilleri dahil et\'i açın.</string>
+    <string name="settings_integrations_subtitle">Takip hesaplarınız ve Nuvio\'nun birlikte çalıştığı hizmetler</string>
 </resources>

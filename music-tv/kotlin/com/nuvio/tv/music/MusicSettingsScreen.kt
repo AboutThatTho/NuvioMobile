@@ -32,6 +32,9 @@ import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuHeading
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.settings.AllSettingsRow
+import com.nuvio.tv.core.media.SleepTimer
+import com.nuvio.tv.core.media.rememberSleepTimerMinutesLeft
+import com.nuvio.tv.radio.RadioSettingsRows
 import com.nuvio.tv.ui.screens.settings.LocalAllSettings
 import com.nuvio.tv.ui.screens.settings.SettingsCategory
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -124,6 +127,9 @@ internal object MusicLaunch {
     /** Open on the Local tab (Settings › Downloads › Google Drive: Drive lives there). */
     @Volatile private var local = false
     fun openLocal() { local = true }
+    /** Open on the Radio tab (the side menu's Radio, a station's Now Playing). The Music page takes it back to false. */
+    val radio = MutableStateFlow(false)
+    fun openRadio() { radio.value = true }
     fun takeLocal(): Boolean = local.also { local = false }
 }
 
@@ -213,23 +219,21 @@ internal fun MusicSettingsBody(
 
         // Download quality moved to Settings › Downloads.
 
+        group(stringResource(R.string.radio_nav_label)) { RadioSettingsRows(action, choice) }
+
         MusicHomeRowSettings(profile, choice, action, group)
 
-        // The sleep timer belongs to a live player and is never saved.
-        val playback = runtime?.musicPlayer?.state?.collectAsState()?.value ?: return@Column
-        val timerOptions = listOf<Int?>(null, 15, 30, 45, 60, 90)
-        val remaining = playback.sleepTimerRemainingMs
+        // The one sleep timer for the whole app, never saved as a setting.
+        val timer = SleepTimer.running(context).collectAsState().value
+        val timerLeft = rememberSleepTimerMinutesLeft()
+        val timerOptions = listOf<Int?>(null) + SleepTimer.OPTIONS
         group(stringResource(R.string.music_mx_h_timer)) {
             choice(
                 stringResource(R.string.music_settings_sleep_timer),
-                if (playback.sleepTimerMinutes != null && remaining != null) {
-                    stringResource(R.string.music_settings_pauses_in, formatMusicTime(remaining))
-                } else {
-                    stringResource(R.string.music_settings_pauses_after)
-                },
+                if (timerLeft != null) stringResource(R.string.sleep_timer_left, timerLeft) else stringResource(R.string.sleep_timer_desc),
                 timerOptions.map { if (it == null) stringResource(R.string.music_mx_off) else stringResource(R.string.music_mx_timer_minutes, it) },
-                timerOptions.indexOf(playback.sleepTimerMinutes).coerceAtLeast(0),
-                { player()?.setSleepTimer(timerOptions[it]) }, null
+                timerOptions.indexOf(timer?.minutes).coerceAtLeast(0),
+                { SleepTimer.set(context, timerOptions[it]) }, null
             )
         }
     }

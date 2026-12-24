@@ -713,4 +713,5 @@
     <string name="sharing_f_live_search_start_guide">Tab tìm kiếm từ hướng dẫn</string>
     <string name="sharing_f_live_search_start_ondemand">Tab tìm kiếm từ Theo yêu cầu</string>
     <string name="sharing_f_live_search_everything_catalog">Tất cả bao gồm phim và chương trình</string>
+    <string name="sharing_f_live_side_menu_nutube_line">Đường kẻ trên nuTube</string>
 </resources>

@@ -323,7 +323,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, ייבוא רשימות השמעה והשרת שלך."</string>
     <string name="music_settings_detail_radio">"מתחיל מיקס רדיו כשהתור מסתיים."</string>
     <string name="music_settings_detail_skip_silence">"מדלג על קטעי שקט ארוכים בתוך רצועה."</string>
-    <string name="music_settings_pauses_in">"יושהה בעוד %1$s."</string>
     <string name="music_account_scan_or_go">"סרקו את הקוד בטלפון, או היכנסו אל %1$s והזינו:"</string>
     <string name="music_settings_unsupported">"לא נתמך במכשיר הזה; הבחירה נשמרת."</string>
     <string name="music_account_waiting_approve">"ממתין לאישור שלך."</string>
@@ -337,7 +336,6 @@
     <string name="music_settings_detail_keep_playing">"המוזיקה ממשיכה בזמן העיון בסרטים, בשידור החי ובספריות. היא מושהית כשמתחיל וידאו."</string>
     <string name="music_settings_downloads_mobile">"ההורדות יכולות להשתמש בנתונים סלולריים."</string>
     <string name="music_settings_detail_lyrics_speed">"מילות השיר וההתקדמות עוקבות אחר המהירות."</string>
-    <string name="music_settings_pauses_after">"משהה את הניגון אחרי הזמן שנבחר."</string>
     <string name="music_webdav_subtitle">"הזרמת מוזיקה מהשרת שלך."</string>
     <string name="music_waiting_for_phone">"ממתין לטלפון."</string>
     <string name="music_play_folder">"ניגון תיקייה"</string>

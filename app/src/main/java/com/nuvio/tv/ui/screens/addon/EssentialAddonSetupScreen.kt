@@ -202,7 +202,7 @@ fun EssentialAddonSetupScreen(
                                 containerColor = NuvioTheme.colors.BackgroundElevated,
                                 contentColor = NuvioTheme.colors.TextPrimary,
                                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.Primary
+                                focusedContentColor = NuvioTheme.colors.FocusContent
                             ),
                             shape = ButtonDefaults.shape(RoundedCornerShape(50))
                         ) {
@@ -219,7 +219,7 @@ fun EssentialAddonSetupScreen(
                     containerColor = NuvioTheme.colors.BackgroundCard,
                     contentColor = NuvioTheme.colors.TextPrimary,
                     focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    focusedContentColor = NuvioTheme.colors.Primary
+                    focusedContentColor = NuvioTheme.colors.FocusContent
                 ),
                 shape = ButtonDefaults.shape(RoundedCornerShape(50))
             ) {

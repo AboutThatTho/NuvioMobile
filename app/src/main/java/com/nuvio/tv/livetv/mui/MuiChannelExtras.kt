@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.ui.saveVisibility
 import com.nuvio.tv.livetv.ui.bulkCopyTargets
 import com.nuvio.tv.livetv.ui.channelsWithHidden
@@ -31,11 +32,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
@@ -177,7 +176,7 @@ internal fun MuiArchiveSheet(
 /** One past show: its start time, title, category and length, and the replay mark. */
 @Composable
 private fun PastShowRow(p: com.nuvio.tv.livetv.model.EpgProgram, use24h: Boolean, requester: androidx.compose.ui.focus.FocusRequester?, onFocus: () -> Unit, onLong: () -> Unit, onClick: () -> Unit) {
-    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), scale = 1f, requester = requester, fill = Mui.Focus,
+    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), row = true, requester = requester,
         onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick) { focused ->
         androidx.compose.foundation.layout.Row(
             Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 14.dp),
@@ -213,12 +212,12 @@ private fun CopyChips(channels: List<LiveChannel>) {
     ) {
         channels.take(3).forEach { c ->
             androidx.compose.foundation.layout.Box(
-                Modifier.clip(RoundedCornerShape(50)).background(Mui.Raised).padding(horizontal = 14.dp, vertical = 7.dp)
+                Modifier.skinCard(RoundedCornerShape(50), Mui.Raised).padding(horizontal = 14.dp, vertical = 7.dp)
             ) { MuiText(c.name, size = 14, weight = FontWeight.SemiBold, maxLines = 1) }
         }
         if (channels.size > 3) {
             androidx.compose.foundation.layout.Box(
-                Modifier.clip(RoundedCornerShape(50)).background(Mui.Raised).padding(horizontal = 14.dp, vertical = 7.dp)
+                Modifier.skinCard(RoundedCornerShape(50), Mui.Raised).padding(horizontal = 14.dp, vertical = 7.dp)
             ) { MuiText("+${channels.size - 3}", size = 14, weight = FontWeight.SemiBold, color = Mui.Dim) }
         }
     }

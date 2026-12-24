@@ -385,7 +385,6 @@
     <string name="settings_content_discovery">Obsah &amp; Doplňky</string>
     <string name="settings_content_discovery_subtitle">Doplňky, pluginy, katalogy a zdroje objevování</string>
     <string name="settings_content_discovery_plugins_subtitle">Spravovat repozitáře a poskytovatele streamů</string>
-    <string name="settings_integration">Integrace &amp; Tracking</string>
     <string name="settings_playback">Přehrávání</string>
     <string name="settings_advanced">Pokročilé</string>
     <string name="settings_advanced_subtitle">Výkon, navigace, mezipaměť a diagnostika</string>
@@ -2617,7 +2616,7 @@
     <string name="appearance_launcher_artwork">"Grafika spouštěče"</string>
     <string name="appearance_launcher_artwork_subtitle">"Zvolte, jak se Nuvio zobrazuje na domovské obrazovce televize"</string>
     <string name="ambient_mode_title">"Ambientní režim"</string>
-    <string name="ambient_mode_subtitle">"Zobrazovat grafiku z vašich katalogů, když je televize nečinná"</string>
+    <string name="ambient_mode_subtitle">Zobrazovat grafiku z vašich katalogů nebo vaše fotky, když je televize nečinná</string>
     <string name="ambient_mode_enabled_subtitle">"Po chvíli bez ovládání vyplnit obrazovku pozadími"</string>
     <string name="ambient_mode_timeout">"Spustit po"</string>
     <string name="ambient_mode_timeout_subtitle">"Jak dlouho čekat, než se spustí ambientní režim"</string>
@@ -2673,7 +2672,6 @@
     <string name="settings_content_discovery_section_sources">"Zdroje"</string>
     <string name="settings_tracking_title">"Sledování"</string>
     <string name="settings_tracking_description">"Připojte sledovací služby a zvolte, která pohání Knihovnu a Pokračovat ve sledování."</string>
-    <string name="tracking_accounts_title">"Účty"</string>
     <string name="tracking_accounts_subtitle">"Připojte a spravujte sledovací služby"</string>
     <string name="tracking_sources_title">"Zdroje"</string>
     <string name="tracking_sources_subtitle">"Zvolte, odkud Nuvio čte vaši knihovnu a postup sledování. Přehrávání se scrobbluje do každé připojené služby."</string>
@@ -3451,4 +3449,5 @@
     <string name="profile_pin_unlock_action">Odemknout</string>
     <string name="subtitle_on">Zapnuto</string>
     <string name="livetv_guide_filter_unknown_help">Zapněte ve filtrech kanálů Zahrnout neznámé jazyky, aby se zobrazily streamy bez označení jazyka.</string>
+    <string name="settings_integrations_subtitle">Vaše sledovací účty a služby, se kterými Nuvio spolupracuje</string>
 </resources>

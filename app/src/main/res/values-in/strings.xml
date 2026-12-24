@@ -377,7 +377,6 @@
     <string name="settings_account">Akun</string>
     <string name="settings_profiles">Profil</string>
     <string name="settings_layout">Tata Letak</string>
-    <string name="settings_integration">Integrasi &amp; Pelacakan</string>
     <string name="settings_playback">Pemutaran</string>
     <string name="settings_advanced">Lanjutan</string>
     <string name="settings_advanced_subtitle">Performa, navigasi, cache, dan diagnostik</string>
@@ -2229,7 +2228,7 @@
     <string name="appearance_launcher_artwork">Gambar Peluncur</string>
     <string name="appearance_launcher_artwork_subtitle">Pilih bagaimana Nuvio tampil di layar utama TV Anda</string>
     <string name="ambient_mode_title">Mode Ambien</string>
-    <string name="ambient_mode_subtitle">Tampilkan gambar dari katalog Anda saat TV sedang tidak digunakan</string>
+    <string name="ambient_mode_subtitle">Tampilkan artwork dari katalog Anda atau foto sendiri saat TV tidak digunakan</string>
     <string name="ambient_mode_enabled_subtitle">Isi layar dengan latar belakang setelah beberapa saat tanpa input remote</string>
     <string name="ambient_mode_timeout">Mulai Setelah</string>
     <string name="ambient_mode_timeout_subtitle">Berapa lama menunggu sebelum Mode Ambien dimulai</string>
@@ -2285,7 +2284,6 @@
     <string name="settings_content_discovery_plugins_subtitle">Kelola repositori dan penyedia stream</string>
     <string name="settings_tracking_title">Pelacakan</string>
     <string name="settings_tracking_description">Hubungkan penyedia pelacakan dan pilih yang menggerakkan Pustaka dan Lanjutkan Menonton Anda.</string>
-    <string name="tracking_accounts_title">Akun</string>
     <string name="tracking_accounts_subtitle">Hubungkan dan kelola layanan pelacakan</string>
     <string name="tracking_sources_title">Sumber</string>
     <string name="tracking_sources_subtitle">Pilih tempat Nuvio membaca pustaka dan progres tontonan Anda. Pemutaran melakukan scrobble ke setiap layanan yang terhubung.</string>
@@ -3455,4 +3453,5 @@
     <string name="profile_pin_unlock_action">Buka kunci</string>
     <string name="subtitle_on">Aktif</string>
     <string name="livetv_guide_filter_unknown_help">Aktifkan Sertakan bahasa tak dikenal di filter Channel untuk menampilkan feed tanpa label bahasa.</string>
+    <string name="settings_integrations_subtitle">Akun pelacakan Anda, dan layanan yang didukung Nuvio</string>
 </resources>

@@ -7,10 +7,9 @@
     <string name="nutube_dl_in_progress">正在下载…</string>
     <string name="nutube_dl_finding">正在查找画质…</string>
     <string name="nutube_dl_save_to">保存到</string>
-    <string name="nutube_dl_save_videos_to">将 YouTube 视频保存到</string>
+    <string name="nutube_dl_save_videos_to">nuTube 视频保存到</string>
     <string name="nutube_dl_save_videos_hint">NuTube 下载内容的保存位置。如果不单独指定文件夹，则与其他下载放在一起。</string>
-    <string name="nutube_dl_same_as_downloads">与其他下载相同</string>
-    <string name="nutube_dl_same_as_downloads_in">与其他下载相同（%1$s）</string>
+    <string name="nutube_dl_same_as_downloads">与“电影和剧集”相同</string>
     <string name="nutube_dl_own_folder">单独的文件夹</string>
     <string name="nutube_dl_videos">视频</string>
     <string name="nutube_dl_none_saved">还没有下载的视频。请在 NuTube 播放器中使用“下载”。</string>

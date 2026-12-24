@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">正在播出</string>
     <string name="iptv_calendar_watched_badge">✓ 已看过</string>
     <string name="iptv_calendar_out_at_home">居家观看已上线</string>
-    <string name="iptv_calendar_episodes_count">%1$d 集</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d 集（整季）</string>
     <string name="iptv_calendar_live_badge">● 直播</string>
     <string name="iptv_calendar_this_week">本周</string>
     <string name="iptv_calendar_next_week">下周</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">停止观看</string>
     <string name="iptv_player_back_to_live">回到直播</string>
     <string name="iptv_player_go_live">回到直播</string>
-    <string name="iptv_player_sleep_timer_off">睡眠定时已关</string>
     <string name="iptv_player_sleep_timer_set">睡眠定时：%1$d 分钟</string>
     <string name="iptv_player_bell_on_it">已设置</string>
     <string name="iptv_player_screen_size_set">画面尺寸：%1$s</string>

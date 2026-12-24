@@ -11,7 +11,7 @@ Read these before grepping; grep only inside the package they point to.
 | Home key, Apps key, key handling | `core/launcher/LauncherHost.kt` (all `MainActivity` hooks), `LauncherAccessibilityService.kt` (Fire TV: `FireTvHomeCover.kt`), `HomeKeyGesture.kt`, focus lost after the TV wakes `WakeFocusRescue.kt` |
 | Button Mapper | `core/launcher/ButtonMapping*.kt`, `ButtonActionExecutor.kt`; UI `ui/screens/settings/ButtonMapper*` |
 | Phone / ADB setup, grants, compile | `core/launcher/LauncherSetupPage.kt` (phone page), `PhonePairingSession.kt`, `LocalAdbSetup.kt`; `src/full/.../LoopbackAdbSetup.kt` (Fire TV: `AdbTunnelVpnService`, since Fire OS refuses the TV's own connection) |
-| Setup wizard | `ui/screens/setup/LauncherSetupWizard.kt` (stages; order set in `MainActivity` via `LauncherSetupGate`: sign-in first); QR first screen `PhoneSetupWelcome.kt` (phone signs in first: `SetupPhoneSignIn.kt`), its `PreflightChecklist.kt`; TV-step fallback `SetupComputerSteps.kt`; end `SetupSuggestions.kt`, then `SetupFinish.kt` (optimize now or at standby: `core/launcher/LauncherIdleCompile.kt`); launcher tools in Settings `settings/LauncherDeviceTools.kt` |
+| Setup wizard | `ui/screens/setup/LauncherSetupWizard.kt` (stages; order set in `MainActivity` via `LauncherSetupGate`: sign-in first); QR first screen `PhoneSetupWelcome.kt` (phone signs in first: `SetupPhoneSignIn.kt`), drawn by `PhoneSetupPage.kt`, its "?" `SetupHelpDialog.kt`, the TV's debugging switches `PreflightChecklist.kt` (only when they stop the setup); TV-step fallback `SetupComputerSteps.kt`; end `SetupSuggestions.kt`, then `SetupFinish.kt` (optimize now or at standby: `core/launcher/LauncherIdleCompile.kt`); launcher tools in Settings `settings/LauncherDeviceTools.kt` |
 | Apps row, tiles, icon packs, backdrop | `ui/screens/home/ModernAppsRow.kt`, `AppsRowBackdrop.kt`; `core/apps/*`; `ui/components/InstalledAppCard*` |
 | Apps page | `ui/screens/apps/AppsScreen.kt` |
 | Top bar clock, weather, gear panel and its notifications | `ui/screens/home/HomeTopBarHeader.kt`, `HomeTopBarWeather.kt`, `HomeSettingsDrawer.kt`, `HomeQuickSettings.kt`, `HomeNotifications.kt` (the panel's Notifications section); the order of its items and the profile picture on the settings button `HomeTopBarOrder.kt`; the panel's tiles, moved and hidden `HomeQuickTiles.kt`; clock and weather on/off `LauncherClockVisibility.kt`, in Settings `settings/LauncherClockWeatherSettings.kt`; wiring `LauncherHomeOverlays.kt` |
@@ -30,6 +30,7 @@ Read these before grepping; grep only inside the package they point to.
 | Cameras (quick settings) | `cameras/`: `CamerasPanel.kt` (the page and its dialogs), `CameraView.kt` (full screen and the window's picture), `CameraPlayer.kt`, `OnvifCameras.kt` (finding them), `HomeAssistantCameras.kt`, `CameraPhoneServer.kt` + `assets/cameras/phone.html` |
 | Links other apps open (`nuvio://…`) | `docs/LINKS.md` lists them; `core/deeplink/AreaLink.kt`, `DeepLinkParser.kt` read them, `launcher/AreaLinks.kt` opens them (`music/MusicLinks.kt`, `youtube/NuTubeLinks.kt`) |
 | Shuffle button on a show's page | `data/local/EpisodeShuffleStore.kt` (in memory: until the TV goes to sleep or the app closes), `ui/screens/detail/DetailEpisodeShuffle.kt`, `ui/screens/home/HomeEpisodeShuffle.kt` |
+| What changed since the last beta (one plain line per change, for the "everything new" page) | `docs/CHANGELOG.md` |
 | Navigation routes | `ui/navigation/Screen.kt`, `NuvioNavHost.kt` |
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
 | Strings | launcher `strings_launcher.xml` (+ `strings_button_mapper_more.xml`); Live TV `strings_iptv_*.xml`; Sports `strings_sports_*.xml`; phone `strings_mobile_touch_hints.xml`, `strings_iptv_phone.xml`; the rest `strings.xml` and its siblings. Composables use `stringResource`, Sports `sportsText`, other code `context.withAppLocale()` |
@@ -94,9 +95,9 @@ A big file's parts sit next to it as `<Name><Part>.kt` in the same package. A cl
 | `ui/screens/plugin/PluginScreen` | `Plugin`: Cards, Dialogs, Repos |
 | `ui/screens/profile/ProfileSelectionScreen` | `ProfileSelection`: Grid, Editor, Pin |
 | `ui/screens/settings/LiveTvSettingsContent` | `LiveTvSettings`: Dialogs, Parts, Sync |
-| `ui/screens/settings/SettingsScreen` | `SettingsDetailPane`, `SettingsIntegrations` |
+| `ui/screens/settings/SettingsScreen` | `SettingsDetailPane`, `SettingsIntegrations`, `SettingsSearchField` (search box in the rail) |
 | `ui/screens/settings/DebridSettingsScreen` | `DebridSettings`: Dialogs, Rules, Auth |
-| `youtube/YouTubeScreen` / `YouTubeViewModel` | Screen: Content, Panels, Chips, Menu, Cards. View model: Browse, Rows, Menu, Items, Playback |
+| `youtube/YouTubeScreen` / `YouTubeViewModel` | Screen: Content, Panels, Chips, Menu, Cards, Overlays. View model: Browse, Rows, Menu, Items, Playback |
 | `music/MusicLibraryScreen` | `MusicLibrary`: Rail, Tiles, Playlist |
 | `MainActivity` (side menu) | `MainSidebarLegacy`, `MainSidebarModern`, `MainSidebarParts` |
 

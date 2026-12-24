@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">Práve teraz</string>
     <string name="iptv_calendar_watched_badge">✓ POZRETÉ</string>
     <string name="iptv_calendar_out_at_home">Vyšlo na domáce sledovanie</string>
-    <string name="iptv_calendar_episodes_count">%1$d epizód</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d epizód (celá séria)</string>
     <string name="iptv_calendar_live_badge">● NAŽIVO</string>
     <string name="iptv_calendar_this_week">Tento týždeň</string>
     <string name="iptv_calendar_next_week">Nasledujúci týždeň</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">Prestať sledovať</string>
     <string name="iptv_player_back_to_live">Späť na živé vysielanie</string>
     <string name="iptv_player_go_live">Na živé vysielanie</string>
-    <string name="iptv_player_sleep_timer_off">Časovač vypnutia vypnutý</string>
     <string name="iptv_player_sleep_timer_set">Časovač vypnutia: %1$d min</string>
     <string name="iptv_player_bell_on_it">Na ňom</string>
     <string name="iptv_player_screen_size_set">Veľkosť obrazovky: %1$s</string>

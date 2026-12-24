@@ -7,10 +7,9 @@
     <string name="nutube_dl_in_progress">Đang tải xuống…</string>
     <string name="nutube_dl_finding">Đang tìm chất lượng…</string>
     <string name="nutube_dl_save_to">Lưu vào</string>
-    <string name="nutube_dl_save_videos_to">Lưu video YouTube vào</string>
+    <string name="nutube_dl_save_videos_to">Lưu video nuTube vào</string>
     <string name="nutube_dl_save_videos_hint">Nơi lưu bản tải NuTube. Nếu bạn không chọn thư mục riêng, chúng nằm cùng các bản tải khác.</string>
-    <string name="nutube_dl_same_as_downloads">Giống các bản tải khác</string>
-    <string name="nutube_dl_same_as_downloads_in">Giống các bản tải khác (%1$s)</string>
+    <string name="nutube_dl_same_as_downloads">Giống Phim &amp; TV</string>
     <string name="nutube_dl_own_folder">Thư mục riêng</string>
     <string name="nutube_dl_videos">Video</string>
     <string name="nutube_dl_none_saved">Chưa tải video nào. Dùng Tải xuống trong trình phát NuTube.</string>

@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">Tani në transmetim</string>
     <string name="iptv_calendar_watched_badge">✓ E PARË</string>
     <string name="iptv_calendar_out_at_home">Për t\'u parë në shtëpi</string>
-    <string name="iptv_calendar_episodes_count">%1$d episode</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d episode (i gjithë sezoni)</string>
     <string name="iptv_calendar_live_badge">● DIREKT</string>
     <string name="iptv_calendar_this_week">Këtë javë</string>
     <string name="iptv_calendar_next_week">Javën tjetër</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">Ndalo shikimin</string>
     <string name="iptv_player_back_to_live">Kthehu te transmetimi direkt</string>
     <string name="iptv_player_go_live">Shko direkt</string>
-    <string name="iptv_player_sleep_timer_off">Kohëmatësi i gjumit fikur</string>
     <string name="iptv_player_sleep_timer_set">Kohëmatësi i gjumit: %1$d min</string>
     <string name="iptv_player_bell_on_it">Te ajo</string>
     <string name="iptv_player_screen_size_set">Madhësia e ekranit: %1$s</string>

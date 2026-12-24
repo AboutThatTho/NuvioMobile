@@ -2,7 +2,6 @@
 <resources>
     <string name="iptv_recui_off">Desativado</string>
     <string name="iptv_recui_tab_series">Série</string>
-    <string name="iptv_recui_all_episodes">Todos os episódios</string>
     <string name="iptv_recui_fix_match">Corrigir correspondência</string>
     <string name="iptv_recui_keep_all_value">Todos</string>
     <string name="iptv_recui_default_value">Padrão (%1$s)</string>
@@ -10,7 +9,6 @@
     <string name="iptv_recui_play">Assistir</string>
     <string name="iptv_recui_delete">Apagar</string>
     <string name="iptv_recui_cancel">Cancelar</string>
-    <string name="iptv_recui_stop">Parar</string>
     <string name="iptv_recui_min_left" formatted="true">Faltam %1$d min</string>
     <string name="iptv_recui_info_channel">Canal</string>
     <string name="iptv_recui_info_episode">Episódio</string>
@@ -24,7 +22,6 @@
     <string name="iptv_recui_yesterday">"Ontem"</string>
     <string name="iptv_recui_keep_last_value">"Últimos %1$d"</string>
     <string name="iptv_recui_move_busy_detail">"\"%1$s\"%2$s · %3$s. As gravações já movidas continuam movidas; as demais ficam onde estão."</string>
-    <string name="iptv_recui_add_recording">"+ Nova gravação"</string>
     <string name="iptv_recui_nothing_yet_why">"\"%1$s\" ainda não gravou nada: %2$s"</string>
     <string name="iptv_recui_nothing_yet">"\"%1$s\" ainda não gravou nada. Aguarde alguns segundos."</string>
     <string name="iptv_recui_saving_catchup_now">"Salvando do catch-up agora"</string>
@@ -33,11 +30,6 @@
     <string name="iptv_recui_min_before">"+%1$d min antes"</string>
     <string name="iptv_recui_no_extra">"Sem extra depois"</string>
     <string name="iptv_recui_min_after">"+%1$d min depois"</string>
-    <string name="iptv_recui_tab_recorded">"Gravado"</string>
-    <string name="iptv_recui_tab_scheduled">"Agendado"</string>
-    <string name="iptv_recui_new_episodes">"Episódios novos"</string>
-    <string name="iptv_recui_keep_last">"Manter os últimos %1$d"</string>
-    <string name="iptv_recui_keep_all">"Manter todos"</string>
     <string name="iptv_recui_stopping">"Parando"</string>
     <string name="iptv_recui_of_count">" (%1$d de %2$d)"</string>
     <string name="iptv_recui_size_of">"%1$s de %2$s"</string>
@@ -69,10 +61,6 @@
     <string name="iptv_recui_delete_all">"Excluir tudo"</string>
     <string name="iptv_recui_delete_title">"Excluir \"%1$s\"?"</string>
     <string name="iptv_recui_cant_undo">"Não dá para desfazer."</string>
-    <string name="iptv_recui_starting">"Iniciando…"</string>
-    <string name="iptv_recui_recorded_length">"%1$s gravado"</string>
-    <string name="iptv_recui_watch">"Assistir"</string>
-    <string name="iptv_recui_gear_a11y">"Configurações de gravação"</string>
     <string name="iptv_recui_today_date">"Hoje · %1$s"</string>
     <string name="iptv_recui_tomorrow_date">"Amanhã · %1$s"</string>
     <string name="iptv_recui_couldnt_record">"Não foi possível gravar"</string>
@@ -91,15 +79,12 @@
     <string name="iptv_recui_kept_forever">"Para sempre (nunca apagado por idade)"</string>
     <string name="iptv_recui_this_device">"Este aparelho"</string>
     <string name="iptv_recui_drive_unplugged">"Uma unidade que não está conectada"</string>
-    <string name="iptv_recui_all_watched">"Todos assistidos"</string>
-    <string name="iptv_recui_watched_of">"%1$d de %2$d assistidos"</string>
     <string name="iptv_recui_watched_count">"%1$d assistidos"</string>
     <string name="iptv_recui_new_count">"%1$d novos"</string>
     <string name="iptv_recui_resume_ep">"Retomar %1$s"</string>
     <string name="iptv_recui_mark_all_watched">"Marcar tudo como assistido"</string>
     <string name="iptv_recui_move_all">"Mover tudo para…"</string>
     <string name="iptv_recui_delete_all_episodes">"Excluir todos os episódios"</string>
-    <string name="iptv_recui_n_new">"%1$d novos"</string>
     <string name="iptv_recui_catchup_retry">"Ainda não disponível no provedor: nova tentativa às %1$s (%2$d de %3$d)"</string>
     <string name="iptv_recui_minutes">"%1$d min"</string>
     <string name="iptv_recui_empty_recorded">"Nada gravado ainda. O que você gravar aparece aqui."</string>

@@ -389,7 +389,6 @@
     <string name="settings_account">Účet</string>
     <string name="settings_profiles">Profily</string>
     <string name="settings_layout">Rozloženie</string>
-    <string name="settings_integration">Integrácie &amp; Sledovanie obsahu</string>
     <string name="settings_playback">Prehrávanie</string>
     <string name="settings_advanced">Pokročilé</string>
     <string name="settings_advanced_subtitle">Výkon, navigácia, cache a diagnostika</string>
@@ -2587,7 +2586,6 @@
 <string name="licenses_attributions_simkl_body">Aplikácia Nuvio sa pripája k službe Simkl na účely overenia účtu, zoznamov sledovania, histórie sledovania, priebehu prehrávania a scrobblovania. Údaje o sledovaní filmov, seriálov a anime poskytuje služba Simkl. Aplikácia Nuvio nie je spojená so službou Simkl ani ňou nie je podporovaná.</string>
 <string name="settings_tracking_title">Sledovanie obsahu</string>
 <string name="settings_tracking_description">Pripojte poskytovateľov sledovania obsahu a vyberte, ktorý z nich bude napájať vašu Knižnicu a Pokračovať v sledovaní.</string>
-<string name="tracking_accounts_title">Účty</string>
 <string name="tracking_accounts_subtitle">Pripojiť a spravovať služby sledovania</string>
 <string name="tracking_sources_title">Zdroje</string>
 <string name="tracking_sources_subtitle">Vyberte, odkiaľ má Nuvio načítavať vašu knižnicu a priebeh sledovania. Prehrávanie sa scrobbluje do každej pripojenej služby.</string>
@@ -3095,7 +3093,7 @@
     <string name="autosync_label_synced">Automaticky synchronizované</string>
 
     <string name="ambient_mode_title">Ambientný režim</string>
-    <string name="ambient_mode_subtitle">Zobrazovať obrázky z vašich katalógov, kým je TV neaktívny</string>
+    <string name="ambient_mode_subtitle">Zobrazovať obrázky z vašich katalógov alebo vlastné fotky, kým je TV nečinný</string>
     <string name="ambient_mode_enabled_subtitle">Fill the screen with backdrops after a period with no remote input</string>
     <string name="ambient_mode_timeout">Spustiť po</string>
     <string name="ambient_mode_timeout_subtitle">Ako dlho čakať na spustenie ambientného režimu</string>
@@ -3487,4 +3485,5 @@
     <string name="profile_pin_unlock_action">Odomknúť</string>
     <string name="subtitle_on">Zapnuté</string>
     <string name="livetv_guide_filter_unknown_help">Zapnite vo filtroch kanálov Zahrnúť neznáme jazyky, aby sa zobrazili streamy bez označenia jazyka.</string>
+    <string name="settings_integrations_subtitle">Vaše účty na sledovanie a služby, s ktorými Nuvio pracuje</string>
 </resources>

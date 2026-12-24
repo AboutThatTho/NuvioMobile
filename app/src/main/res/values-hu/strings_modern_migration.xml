@@ -14,7 +14,19 @@
     <string name="mui_top_bar">Felső sáv</string>
     <string name="mui_top_bar_hint">Az OK hozzáad vagy eltávolít egy gombot. Áthelyezéshez tartsa lenyomva az OK-t egy sportágon.</string>
     <string name="mui_remove_sport">Sportág eltávolítása</string>
-    <string name="mui_remove_sport_hint">Kivétel a felső sávból. A Sportok gombbal visszahozható.</string>
+    <string name="sports_row_remove_hint" formatted="true">Kiveszi a sorból. Visszahozásához tartsa nyomva ezt: „%1$s”.</string>
+    <string name="sports_match_vs" formatted="true">%1$s – %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s vendégként: %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Nincs tabella ehhez: %1$s</string>
+    <string name="sports_pick_day">Válassz napot</string>
+    <string name="side_menu_apps_sub">Az eszköz összes alkalmazása</string>
+    <string name="side_menu_nutube_sub">YouTube: kezdőlap, feliratkozások, lejátszási listák és keresés</string>
+    <string name="side_menu_music_sub">YouTube Music: dalok, dalszövegek, letöltések és a könyvtárad</string>
+    <string name="side_menu_pinned_sub">Kitűzött alkalmazás. A ceruza átnevezi a menüben.</string>
+    <string name="touch_thumbs_sub">Koppints egy címre az értékelése módosításához vagy törléséhez</string>
+    <string name="touch_spoiler">Koppints a spoiler megjelenítéséhez.</string>
+    <string name="touch_ambient_sub">Háttérképekkel tölti ki a képernyőt, ha egy ideig nem érintették meg</string>
+    <string name="touch_profile_idle_sub">Visszatér a profilválasztóhoz, ha a Nuviót egy ideig nem használták.</string>
     <string name="mui_remove_from_top_bar">Eltávolítás a felső sávból</string>
     <string name="mui_unpin_league">%1$s rögzítésének feloldása</string>
     <string name="mui_stop_following_league">%1$s követésének leállítása</string>

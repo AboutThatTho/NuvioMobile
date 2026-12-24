@@ -46,12 +46,13 @@ internal enum class HomeTopBarItem(@StringRes val labelRes: Int, val hiddenBy: L
  */
 internal object HomeTopBarOrder {
     private const val PREFS = "launcher_clock"
-    /** New in 1.2.6 with a new stock order: an order from before ("top_bar_order"), here or synced from another TV, is dropped. */
-    private const val KEY = "info_bar_order"
+    /** New in 1.2.6 with a new stock order; a bar from before is carried over ([InfoBarCarryOver]). */
+    const val KEY = "info_bar_order"
     private val _order = MutableStateFlow<List<HomeTopBarItem>?>(null)
     val flow: StateFlow<List<HomeTopBarItem>?> = _order
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .also { InfoBarCarryOver.run(context, it) }
 
     fun get(context: Context): List<HomeTopBarItem> =
         _order.value ?: parseStoredOrder(prefs(context).getString(KEY, null), HomeTopBarItem.entries).also { _order.value = it }

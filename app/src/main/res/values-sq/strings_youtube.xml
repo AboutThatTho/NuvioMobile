@@ -72,8 +72,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"E shkëput këtë llogari vetëm në këtë televizor"</string>
     <string name="nutube_settings_thumbnail_previews">"Parapamja kur theksohet"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Një klip i shkurtër luhet te karta ku ndalesh"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Zëri i parapamjes"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Parapamjet janë pa zë nëse kjo nuk është aktive"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Titrat aktive si parazgjedhje"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Aktivizon titrat në gjuhën tënde sa herë videoja i ka"</string>
     <string name="nutube_settings_content_region">"Vendi për videot"</string>
@@ -92,7 +90,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Një pamje e marrë nga vetë videoja"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtro çfarë shfaq faqja e nuTube. Historiku nuk filtrohet kurrë."</string>
     <string name="nutube_settings_hide_shorts">"Fshih Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Klipe vertikale nën një minutë"</string>
+    <string name="nutube_settings_short_vertical_videos">"Klipe vertikale nën një minutë. Kërkimi ka ende një rresht për to"</string>
+    <string name="nutube_preview_with_sound">"Me zë"</string>
+    <string name="nutube_preview_no_sound">"Pa zë"</string>
     <string name="nutube_settings_hide_watched_videos">"Fshih ato që ke parë"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Lë jashtë videot që i ke mbaruar pothuajse, këtu ose në llogarinë tënde"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Fshih videot që s\'kanë nisur ende"</string>

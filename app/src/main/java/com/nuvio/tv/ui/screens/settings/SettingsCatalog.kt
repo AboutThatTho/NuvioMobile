@@ -2,31 +2,34 @@ package com.nuvio.tv.ui.screens.settings
 
 /** A faint line in the rail separates the groups. */
 internal enum class SettingsRailGroup {
-    YOU,
-    APP,
+    /** You, and how the app looks. */
+    PERSONAL,
+    /** Where things come from and how they play. */
+    SOURCES,
+    /** The app's own pages. */
+    PAGES,
     SYSTEM
 }
 
 internal enum class SettingsCategory(val group: SettingsRailGroup) {
-    SEARCH(SettingsRailGroup.YOU),
+    SEARCH(SettingsRailGroup.PERSONAL),
     // Account & Profiles: profiles, sync to other devices, backups and the Nuvio account on one page.
-    SHARING(SettingsRailGroup.YOU),
-    WATCH_PARTY(SettingsRailGroup.YOU),
-    APPEARANCE(SettingsRailGroup.APP),
-    LAYOUT(SettingsRailGroup.APP),
-    SIDE_MENU(SettingsRailGroup.APP), // Live TV fork
-    DEFAULT_LAUNCHER(SettingsRailGroup.APP), // Launcher
-    CONTENT_DISCOVERY(SettingsRailGroup.APP),
-    PLAYBACK(SettingsRailGroup.APP),
-    DOWNLOADS(SettingsRailGroup.APP),
-    DISCOVER(SettingsRailGroup.APP), // Discover
-    CALENDAR(SettingsRailGroup.APP), // Live TV fork
-    LIVE_TV(SettingsRailGroup.APP), // Live TV fork
-    SPORTS(SettingsRailGroup.APP), // Live TV fork
-    YOUTUBE(SettingsRailGroup.APP),
-    MUSIC(SettingsRailGroup.APP),
-    ON_DEMAND(SettingsRailGroup.APP), // Live TV fork
-    INTEGRATION(SettingsRailGroup.SYSTEM), // Integrations & Tracking
+    SHARING(SettingsRailGroup.PERSONAL),
+    WATCH_PARTY(SettingsRailGroup.PERSONAL),
+    APPEARANCE(SettingsRailGroup.PERSONAL),
+    LAYOUT(SettingsRailGroup.PERSONAL),
+    SIDE_MENU(SettingsRailGroup.PERSONAL), // Live TV fork
+    DEFAULT_LAUNCHER(SettingsRailGroup.PERSONAL), // Launcher
+    CONTENT_DISCOVERY(SettingsRailGroup.SOURCES),
+    INTEGRATION(SettingsRailGroup.SOURCES), // Integrations, with Tracking first
+    PLAYBACK(SettingsRailGroup.SOURCES), // Downloads is one of its sections
+    DISCOVER(SettingsRailGroup.PAGES), // Discover
+    LIVE_TV(SettingsRailGroup.PAGES), // Live TV fork
+    SPORTS(SettingsRailGroup.PAGES), // Live TV fork
+    YOUTUBE(SettingsRailGroup.PAGES),
+    MUSIC(SettingsRailGroup.PAGES),
+    ON_DEMAND(SettingsRailGroup.PAGES), // Live TV fork
+    CALENDAR(SettingsRailGroup.PAGES), // Live TV fork
     LAUNCHER_BUTTONS(SettingsRailGroup.SYSTEM), // Launcher
     VPN(SettingsRailGroup.SYSTEM),
     ADVANCED(SettingsRailGroup.SYSTEM),

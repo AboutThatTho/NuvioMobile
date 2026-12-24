@@ -386,7 +386,7 @@ private fun SupportersTabContent(
                     state = supportersListState,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(14.dp)
+                        .padding(14.dp).settingsArrowRoom(supportersListState)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
@@ -457,7 +457,7 @@ private fun SponsorsTabContent(
                     state = sponsorsListState,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(14.dp)
+                        .padding(14.dp).settingsArrowRoom(sponsorsListState)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
@@ -528,7 +528,7 @@ private fun ContributorsTabContent(
                     state = contributorsListState,
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(14.dp)
+                        .padding(14.dp).settingsArrowRoom(contributorsListState)
                         .focusRestorer(firstRequester),
                     verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                     contentPadding = PaddingValues(top = 6.dp, bottom = NuvioTheme.spacing.sm)
@@ -1091,7 +1091,7 @@ private fun SponsorDetailsDialog(
                     containerColor = NuvioTheme.colors.BackgroundCard,
                     focusedContainerColor = NuvioTheme.colors.FocusBackground,
                     contentColor = NuvioTheme.colors.TextPrimary,
-                    focusedContentColor = NuvioTheme.colors.Primary
+                    focusedContentColor = NuvioTheme.colors.FocusContent
                 ),
                 shape = ButtonDefaults.shape(RoundedCornerShape(50))
             ) {
@@ -1164,7 +1164,7 @@ private fun SupporterDetailsDialog(
                     containerColor = NuvioTheme.colors.BackgroundCard,
                     focusedContainerColor = NuvioTheme.colors.FocusBackground,
                     contentColor = NuvioTheme.colors.TextPrimary,
-                    focusedContentColor = NuvioTheme.colors.Primary
+                    focusedContentColor = NuvioTheme.colors.FocusContent
                 ),
                 shape = ButtonDefaults.shape(RoundedCornerShape(50))
             ) {
@@ -1278,7 +1278,7 @@ private fun ContributorDetailsDialog(
                         containerColor = NuvioTheme.colors.BackgroundCard,
                         focusedContainerColor = NuvioTheme.colors.FocusBackground,
                         contentColor = NuvioTheme.colors.TextPrimary,
-                        focusedContentColor = NuvioTheme.colors.Primary
+                        focusedContentColor = NuvioTheme.colors.FocusContent
                     ),
                     shape = ButtonDefaults.shape(RoundedCornerShape(50))
                 ) {
@@ -1300,7 +1300,7 @@ private fun ContributorDetailsDialog(
                     containerColor = NuvioTheme.colors.BackgroundCard,
                     focusedContainerColor = NuvioTheme.colors.FocusBackground,
                     contentColor = NuvioTheme.colors.TextPrimary,
-                    focusedContentColor = NuvioTheme.colors.Primary
+                    focusedContentColor = NuvioTheme.colors.FocusContent
                 ),
                 shape = ButtonDefaults.shape(RoundedCornerShape(50))
             ) {

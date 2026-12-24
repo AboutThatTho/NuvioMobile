@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.background
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -14,7 +13,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
@@ -23,6 +21,9 @@ import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.screens.home.HomeGearPins
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -57,6 +58,7 @@ fun InstalledAppActionsDialog(
     /** Home was pressed: close this and whatever opened it. */
     onHome: () -> Unit = onDismiss
 ) {
+    val context = LocalContext.current
     val first = remember { FocusRequester() }
     var renaming by remember { mutableStateOf(false) }
     var choosingIcon by remember { mutableStateOf(false) }
@@ -94,6 +96,11 @@ fun InstalledAppActionsDialog(
                 onClick = { onDismiss(); onSetPinned(!app.pinned) }
             )
         }
+        val pinnedToGear = app.packageName in HomeGearPins.flow(context).collectAsState().value.orEmpty()
+        NuvioMenuRow(
+            stringResource(if (pinnedToGear) R.string.app_action_unpin_from_gear_panel else R.string.app_action_pin_to_gear_panel),
+            onClick = { onDismiss(); HomeGearPins.setPinned(context, app.packageName, !pinnedToGear) }
+        )
         NuvioMenuRow(stringResource(R.string.app_action_rename), onClick = { renaming = true })
         if (iconChooser != null) {
             NuvioMenuRow(stringResource(R.string.app_action_change_icon), onClick = { choosingIcon = true })
@@ -128,8 +135,7 @@ private fun RenameDialog(app: InstalledApp, onSave: (String?) -> Unit, onDismiss
             modifier = Modifier
                 .fillMaxWidth()
                 .focusRequester(field)
-                .clip(RoundedCornerShape(10.dp))
-                .background(NuvioTheme.colors.BackgroundCard)
+                .skinCard(RoundedCornerShape(10.dp), NuvioTheme.colors.BackgroundCard)
                 .padding(14.dp)
         )
         NuvioMenuRow(stringResource(R.string.app_rename_save), onClick = { onSave(text); onDismiss() })

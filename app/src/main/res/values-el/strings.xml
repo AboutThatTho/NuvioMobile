@@ -443,7 +443,6 @@
   <string name="settings_account">Λογαριασμός</string>
   <string name="settings_profiles">Προφίλ</string>
   <string name="settings_layout">Διάταξη</string>
-  <string name="settings_integration">Ενσωματώσεις &amp; Παρακολούθηση</string>
   <string name="settings_playback">Αναπαραγωγή</string>
   <string name="settings_advanced">Για προχωρημένους</string>
   <string name="settings_advanced_subtitle">Εκτέλεση διαγνωστικών ταχύτητας δικτύου</string>
@@ -1321,7 +1320,6 @@
   <!-- Tracking (Trakt / Simkl) -->
   <string name="settings_tracking_title">Παρακολούθηση</string>
   <string name="settings_tracking_description">Συνδέστε υπηρεσίες παρακολούθησης και επιλέξτε ποια θα τροφοδοτεί τη Βιβλιοθήκη και τη Συνέχεια παρακολούθησης.</string>
-  <string name="tracking_accounts_title">Λογαριασμοί</string>
   <string name="tracking_accounts_subtitle">Σύνδεση και διαχείριση υπηρεσιών παρακολούθησης</string>
   <string name="tracking_sources_title">Πηγές</string>
   <string name="tracking_sources_subtitle">Επιλέξτε από πού διαβάζει το Nuvio τη βιβλιοθήκη και την πρόοδο παρακολούθησης. Το scrobbling γίνεται σε κάθε συνδεδεμένη υπηρεσία.</string>
@@ -3163,7 +3161,7 @@
   <string name="appearance_launcher_artwork">Εικόνα εκκίνησης</string>
   <string name="appearance_launcher_artwork_subtitle">Επιλέξτε πώς εμφανίζεται το Nuvio στην αρχική οθόνη του TV σας</string>
   <string name="ambient_mode_title">Λειτουργία περιβάλλοντος</string>
-  <string name="ambient_mode_subtitle">Εμφάνιση εικόνων από τους καταλόγους σας όταν η τηλεόραση είναι σε αδράνεια</string>
+  <string name="ambient_mode_subtitle">Εμφάνιση εικόνων από τους καταλόγους σας ή δικών σας φωτογραφιών όταν η τηλεόραση είναι σε αδράνεια</string>
   <string name="ambient_mode_enabled_subtitle">Γέμισμα της οθόνης με εικόνες φόντου μετά από περίοδο χωρίς είσοδο από το τηλεχειριστήριο</string>
   <string name="ambient_mode_timeout">Έναρξη μετά από</string>
   <string name="ambient_mode_timeout_subtitle">Πόση ώρα να περιμένει πριν ξεκινήσει η Λειτουργία περιβάλλοντος</string>
@@ -3351,4 +3349,5 @@
     <string name="profile_pin_unlock_action">Ξεκλείδωμα</string>
     <string name="subtitle_on">Ενεργό</string>
     <string name="livetv_guide_filter_unknown_help">Ενεργοποιήστε τη «Συμπερίληψη άγνωστων γλωσσών» στα φίλτρα καναλιών για να εμφανίζονται ροές χωρίς ετικέτα γλώσσας.</string>
+    <string name="settings_integrations_subtitle">Οι λογαριασμοί παρακολούθησης και οι υπηρεσίες με τις οποίες συνεργάζεται το Nuvio</string>
 </resources>

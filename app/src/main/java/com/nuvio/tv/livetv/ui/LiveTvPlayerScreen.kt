@@ -5,6 +5,8 @@ import com.nuvio.tv.livetv.player.videoQualityOptions
 import com.nuvio.tv.livetv.player.audioTracks
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.R
+import com.nuvio.tv.core.media.SleepTimer
+import com.nuvio.tv.core.media.rememberSleepTimerMinutesLeft
 import com.nuvio.tv.core.util.withAppLocale
 import androidx.compose.ui.res.stringResource
 import android.view.KeyEvent as AndroidKeyEvent
@@ -40,6 +42,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -457,13 +460,10 @@ fun LiveTvPlayerScreen(
         resume = { wasPlaying -> if (wasPlaying) viewModel.playback.player?.playWhenReady = true }
     )
 
-    // Sleep timer: the controller stops playback (on any screen); full screen then closes.
-    val sleepAt by viewModel.sleepAtMs.collectAsStateWithLifecycle()
-    val sleepFired by viewModel.playback.sleepFired.collectAsStateWithLifecycle()
-    val sleepFiredAtStart = remember { viewModel.playback.sleepFired.value }
-    LaunchedEffect(sleepFired) {
-        if (sleepFired != sleepFiredAtStart) onBack()
-    }
+    // Sleep timer (one for the whole app): Live TV stops on any screen, and full screen then closes.
+    val sleepLeft = rememberSleepTimerMinutesLeft()
+    val closeOnSleep by rememberUpdatedState(onBack)
+    LaunchedEffect(Unit) { SleepTimer.fired.collect { closeOnSleep() } }
 
     // Catch-up seeking: Left/Right move a target time; the seek happens once you stop pressing.
     var scrubTargetMs by remember { mutableStateOf<Long?>(null) }
@@ -1677,7 +1677,7 @@ fun LiveTvPlayerScreen(
                     audioLabel = remember(playback.channelKey, bannerVisible) { viewModel.playback.audioLabel() },
                     // The same words as the Screen size list (Fit, Crop, Cinema Zoom…).
                     sizeLabel = context.getString(aspectModeOf(settings.aspectMode).labelResId),
-                    sleepLabel = sleepAt?.let { at -> stringResource(R.string.iptv_player_sleep_minutes, ((at - tick).coerceAtLeast(0) / 60_000 + 1).toInt()) },
+                    sleepLabel = sleepLeft?.let { stringResource(R.string.iptv_player_sleep_minutes, it) },
                     clock = if (settings.clockMode == "never") "" else formatClock(tick, use24h),
                     // "1080p · 50 FPS": the frame rate rounded (23.976 -> 24, 59.94 -> 60).
                     resolution = if (playback.videoHeight > 0) {
@@ -1988,7 +1988,7 @@ fun LiveTvPlayerScreen(
                     dialog = PlayerDialog.NONE
                 },
                 onPickSleep = { minutes ->
-                    viewModel.setSleepTimer(minutes)
+                    SleepTimer.set(context, minutes)
                     toast = if (minutes == null) playerText(R.string.iptv_pl_sleep_off) else playerText(R.string.iptv_pl_sleep_on, minutes)
                     dialog = PlayerDialog.NONE
                     scope.launch { delay(60); runCatching { rootFocus.requestFocus() } }
@@ -2011,7 +2011,7 @@ fun LiveTvPlayerScreen(
                     val mode = com.nuvio.tv.ui.screens.player.AspectMode.entries[i]
                     viewModel.updateSettings { it.copy(aspectMode = mode.name) }
                 },
-                sleepLabel = sleepAt?.let { playerText(R.string.iptv_recui_min_left, ((it - System.currentTimeMillis()) / 60_000 + 1).coerceAtLeast(1)) } ?: playerText(R.string.iptv_gx_off),
+                sleepLabel = sleepLeft?.let { playerText(R.string.iptv_recui_min_left, it) } ?: playerText(R.string.iptv_gx_off),
                 timeAction = timeAction,
                 hidden = BarPart.hiddenOf(settings.barHidden),
                 quickSettings = settings,
@@ -2151,7 +2151,7 @@ fun LiveTvPlayerScreen(
         }
         PlayerDialog.SLEEP -> SleepTimerDialog(
             onPick = { minutes ->
-                viewModel.setSleepTimer(minutes)
+                SleepTimer.set(context, minutes)
                 toast = if (minutes == null) playerText(R.string.iptv_pl_sleep_off) else playerText(R.string.iptv_pl_sleep_on, minutes)
                 dialog = PlayerDialog.NONE
                 scope.launch { delay(60); runCatching { rootFocus.requestFocus() } }

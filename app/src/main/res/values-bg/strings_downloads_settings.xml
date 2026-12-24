@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Изтегляния</string>
     <string name="dls_subtitle">Къде се запазва всяко изтегляне и в какво качество</string>
-    <string name="dls_where">Къде се запазват</string>
+    <string name="dls_where">Къде се запазват изтеглянията</string>
     <string name="dls_movies">Филми и сериали</string>
     <string name="dls_movies_hint">По заявка, добавки и debrid</string>
     <string name="dls_videos">Видеа от NuTube</string>

@@ -71,8 +71,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Deconectează acest cont doar pe acest TV"</string>
     <string name="nutube_settings_thumbnail_previews">"Previzualizare la selectare"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Un clip scurt rulează pe cardul la care te oprești"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Sunet la previzualizare"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Previzualizările sunt fără sunet dacă asta nu este pornită"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Subtitrări pornite implicit"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Activează subtitrarea în limba ta ori de câte ori videoclipul o are"</string>
     <string name="nutube_settings_content_region">"Țara pentru videoclipuri"</string>
@@ -91,7 +89,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Un cadru luat din videoclip"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtrează ce arată pagina nuTube. Istoricul nu este filtrat niciodată."</string>
     <string name="nutube_settings_hide_shorts">"Ascunde Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Clipuri verticale sub un minut"</string>
+    <string name="nutube_settings_short_vertical_videos">"Clipuri verticale sub un minut. Căutarea are în continuare un rând pentru ele"</string>
+    <string name="nutube_preview_with_sound">"Cu sunet"</string>
+    <string name="nutube_preview_no_sound">"Fără sunet"</string>
     <string name="nutube_settings_hide_watched_videos">"Ascunde ce ai văzut"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Omite videoclipurile aproape terminate, aici sau în contul tău"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Ascunde videoclipurile care nu au început"</string>

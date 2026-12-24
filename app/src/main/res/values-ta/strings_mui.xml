@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">சேனலுக்கு மறுபெயரிடு</string>
     <string name="mui_channel_number">சேனல் எண்</string>
     <string name="mui_category_options">வகை விருப்பங்கள்</string>
-    <string name="mui_this_channel_isn_t_playing">இந்தச் சேனல் ஒளிபரப்பில் இல்லை</string>
-    <string name="mui_press_up_or_down_for_another_channel">வேறு சேனலுக்கு மேல் அல்லது கீழ் அழுத்தவும்</string>
-    <string name="mui_languages">மொழிகள்</string>
-    <string name="mui_audio_tracks">ஆடியோ டிராக்குகள்</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">\'என் விளையாட்டுகள்\' உருவாக்க அணிகளையும் லீகுகளையும் பின்தொடரவும்</string>
     <string name="mui_their_games_results_and_tables_show_up">அவற்றின் போட்டிகள், முடிவுகள், புள்ளிப்பட்டியல்கள் இங்கே தோன்றும்.</string>
     <string name="mui_replays_and_highlights">மறுஒளிபரப்புகளும் சிறப்பம்சங்களும்</string>

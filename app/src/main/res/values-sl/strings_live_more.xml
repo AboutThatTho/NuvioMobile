@@ -14,13 +14,6 @@
     <string name="live_leagues_womens">Ženska tekmovanja</string>
     <string name="live_leagues_hide_all">Skrij vsa tekmovanja</string>
     <string name="live_leagues_show_all">Prikaži vsa tekmovanja</string>
-    <string name="live_picture_quality">Kakovost slike</string>
-    <string name="live_reload_video">Znova naloži video</string>
-    <string name="live_channel_hidden">Skrito. Vrnite ga v Upravljanju vidnosti.</string>
-    <string name="live_cant_replay">Ta kanal tega ne more ponoviti</string>
-    <string name="live_sleep_timer_minutes">Časovnik spanja: %1$d min</string>
-    <string name="live_info_resolution">Ločljivost</string>
-    <string name="live_info_captions">Podnapisi</string>
     <string name="live_in_the_bar">V vrstici</string>
     <string name="live_not_in_the_bar">Ni v vrstici</string>
     <string name="live_official_trailer">Uradni napovednik</string>
@@ -29,16 +22,4 @@
     <string name="live_maybe_showing">MORDA</string>
     <string name="live_youtube_short">YouTube Short</string>
     <string name="music_source_no_picker">Ta televizor nima sistemskega izbirnika datotek. Poskusite Na tem televizorju.</string>
-    <plurals name="live_channel_count">
-        <item quantity="one">%1$d kanal</item>
-        <item quantity="two">%1$d kanala</item>
-        <item quantity="few">%1$d kanali</item>
-        <item quantity="other">%1$d kanalov</item>
-    </plurals>
-    <plurals name="live_copy_count">
-        <item quantity="one">%1$d kopija</item>
-        <item quantity="two">%1$d kopiji</item>
-        <item quantity="few">%1$d kopije</item>
-        <item quantity="other">%1$d kopij</item>
-    </plurals>
 </resources>

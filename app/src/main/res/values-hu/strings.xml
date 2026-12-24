@@ -367,7 +367,7 @@
     <string name="appearance_launcher_artwork">Megjelenés a TV kezdőképernyőjén</string>
     <string name="appearance_launcher_artwork_subtitle">Válaszd ki, hogyan jelenjen meg a Nuvio a TV kezdőképernyőjén</string>
     <string name="ambient_mode_title">Ambient mód</string>
-    <string name="ambient_mode_subtitle">Borítóképek megjelenítése a katalógusaidból, amíg a TV tétlen</string>
+    <string name="ambient_mode_subtitle">Borítóképek a katalógusaidból vagy saját fotók, amíg a tévé tétlen</string>
     <string name="ambient_mode_enabled_subtitle">Háttérképek töltik ki a képernyőt, ha egy ideig nem használod a távirányítót</string>
     <string name="ambient_mode_timeout">Indítás ennyi idő után</string>
     <string name="ambient_mode_timeout_subtitle">Mennyi idő elteltével induljon el az Ambient mód</string>
@@ -469,11 +469,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Kiegészítők telepítése, eltávolítása és sorrendjük beállítása</string>
     <string name="settings_content_discovery_section_sources">Források</string>
     <string name="settings_content_discovery_plugins_subtitle">Tárolók és streamszolgáltatók kezelése</string>
-    <string name="settings_integration">Integrációk &amp; Aktivitáskövetés</string>
     <string name="settings_playback">Lejátszás</string>
     <string name="settings_tracking_title">Aktivitáskövetés</string>
     <string name="settings_tracking_description">Követési szolgáltatások csatlakoztatása, valamint a Könyvtár és a Nézés folytatása forrásának kiválasztása</string>
-    <string name="tracking_accounts_title">Fiókok</string>
     <string name="tracking_accounts_subtitle">Követési szolgáltatások csatlakoztatása és kezelése</string>
     <string name="tracking_sources_title">Források</string>
     <string name="tracking_sources_subtitle">Válaszd ki, honnan töltse be a Nuvio a könyvtáradat és a megtekintési állapotot. A lejátszási adatokat minden csatlakoztatott szolgáltatásnak elküldi.</string>
@@ -3302,4 +3300,5 @@
     <string name="profile_pin_unlock_action">Feloldás</string>
     <string name="subtitle_on">Be</string>
     <string name="livetv_guide_filter_unknown_help">Kapcsold be a csatornaszűrőkben az Ismeretlen nyelvek is beállítást a nyelvjelölés nélküli adások megjelenítéséhez.</string>
+    <string name="settings_integrations_subtitle">A követőfiókjaid és a Nuvióval együttműködő szolgáltatások</string>
 </resources>

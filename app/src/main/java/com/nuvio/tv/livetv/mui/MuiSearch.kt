@@ -2,30 +2,19 @@
 
 package com.nuvio.tv.livetv.mui
 
-import androidx.compose.foundation.background
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.LiveTv
-import androidx.compose.material.icons.filled.OndemandVideo
-import androidx.compose.material.icons.filled.Explore
-import androidx.compose.material.icons.filled.Apps
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.SmartDisplay
-import androidx.compose.material.icons.filled.MusicNote
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -35,16 +24,15 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileRowScroll
+import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.livetv.ui.SearchScope
@@ -71,8 +59,8 @@ private fun oldSwitches(origin: String, s: LiveTvSettings): Triple<Boolean, Bool
     else -> Triple(true, true, true)
 }
 
-/** The tabs this search offers: Live TV, On Demand, nuTube and Music only when they are on in the menu settings. */
-private fun tabsFor(s: LiveTvSettings): List<String> {
+/** The tabs this search offers: Live TV, On Demand and nuTube only when they are on in the menu settings. */
+internal fun tabsFor(s: LiveTvSettings): List<String> {
     val apps = SearchScope(live = false, catalog = false, onDemand = false, nuTube = true, music = true).onMenu(s)
     return listOf(MuiSearchTab.EVERYTHING) +
         (if (s.showInSidebar) listOf(MuiSearchTab.LIVE) else emptyList()) +
@@ -152,16 +140,6 @@ internal fun rememberMuiSearch(): MuiSearchModel? {
 }
 
 @Composable
-private fun tabIcon(tab: String): androidx.compose.ui.graphics.vector.ImageVector = when (tab) {
-    MuiSearchTab.LIVE -> Icons.Filled.LiveTv
-    MuiSearchTab.ON_DEMAND -> Icons.Filled.OndemandVideo
-    MuiSearchTab.CATALOG -> Icons.Filled.Explore
-    MuiSearchTab.NUTUBE -> Icons.Filled.SmartDisplay
-    MuiSearchTab.MUSIC -> Icons.Filled.MusicNote
-    else -> Icons.Filled.Apps
-}
-
-@Composable
 private fun tabName(tab: String): String = when (tab) {
     MuiSearchTab.LIVE -> stringResource(R.string.iptv_settings_live_tv)
     MuiSearchTab.ON_DEMAND -> stringResource(R.string.iptv_settings_on_demand)
@@ -190,33 +168,35 @@ internal fun MuiSearchTabs(
         if (downTo != null) down = downTo
     }
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
-    Row(
-        // Upright on a phone the tabs and the gear are wider than the screen: a finger slides them.
-        if (upright) modifier.fillMaxWidth().mobileRowScroll().padding(horizontal = 16.dp) else modifier.fillMaxWidth().padding(horizontal = 52.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
+    val tabs: @Composable () -> Unit = {
         model.tabs.forEachIndexed { i, t ->
-            // Tabs always show their names.
-            MuiTopRound(
-                tabIcon(t), tabName(t), selected = model.tab == t, showName = true,
+            MuiTab(
+                tabName(t), selected = model.tab == t,
                 modifier = keep.then(if (i == 0) Modifier.focusRequester(entry) else Modifier),
                 onClick = { model.setTab(t) },
             )
         }
-        if (!upright) Spacer(Modifier.weight(1f))
-        MuiFocusBox(keep, shape = CircleShape, scale = 1f, requester = gearFocus, onClick = onGear) { _ ->
-            Box(Modifier.size(MuiTopBarHeight).clip(CircleShape).background(Mui.Card), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), tint = Mui.Text, modifier = Modifier.size(20.dp))
-            }
-        }
     }
+    com.nuvio.tv.ui.components.TabLine { Row(
+        // Upright on a phone the tabs and the gear are wider than the screen: a finger slides them.
+        if (upright) modifier.fillMaxWidth().mobileRowScroll().padding(horizontal = 16.dp)
+        else modifier.fillMaxWidth().padding(start = 52.dp - NUVIO_TAB_LIFT_ROOM, end = 52.dp),
+        horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (upright) tabs()
+        // On a TV the gear keeps its place; names too long for the row (another language, a very large font) slide.
+        else Row(
+            Modifier.weight(1f).horizontalScroll(rememberScrollState()).padding(horizontal = NUVIO_TAB_LIFT_ROOM),
+            horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
+            verticalAlignment = Alignment.CenterVertically,
+        ) { tabs() }
+        MuiTopRound(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), modifier = keep, requester = gearFocus, iconOnly = true, onClick = onGear)
+    } }
 }
 
 @Composable
-private fun Heading(text: String) {
-    MuiText(text.uppercase(), size = 12, weight = FontWeight.Bold, color = Mui.Dim, modifier = Modifier.padding(start = 6.dp, top = 16.dp, bottom = 6.dp))
-}
+private fun Heading(text: String) = NuvioSize { com.nuvio.tv.ui.components.NuvioGroupHeading(text) }
 
 
 @Composable
@@ -233,7 +213,7 @@ private fun Choices(options: List<Pair<String, String>>, picked: String, first: 
     FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
         options.forEachIndexed { i, (key, label) ->
             MuiPill(
-                text = label, selected = picked == key, height = 40.dp,
+                text = label, selected = picked == key, small = true,
                 modifier = if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier,
                 onClick = { onPick(key) },
             )

@@ -2,7 +2,11 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.util.SafePinning
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Row
+import com.nuvio.tv.ui.components.ROW_FADE
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.core.AnimationSpec
@@ -572,12 +576,13 @@ internal fun ModernRowSection(
                     val layoutInfo = rowListState.layoutInfo
                     val itemInfo = layoutInfo.visibleItemsInfo.firstOrNull { it.index == expandedIndex }
                         ?: return@collect
-                    val viewportEnd = layoutInfo.viewportEndOffset
+                    // Clear of the row's fade at that edge.
+                    val viewportEnd = layoutInfo.viewportEndOffset - with(density) { ROW_FADE.roundToPx() }
                     val itemEndExpanded = itemInfo.offset + expandedCardWidthPx
                     if (itemEndExpanded > viewportEnd) {
-                        // Scroll just enough to reveal the trailing edge plus a small margin.
+                        // Scroll just enough to reveal the trailing edge.
                         // Flag prevents isBackdropExpandedLambda from collapsing during this scroll.
-                        val overshoot = itemEndExpanded - viewportEnd + with(density) { 15.dp.roundToPx() }
+                        val overshoot = itemEndExpanded - viewportEnd
                         isExpansionScrollActive = true
                         rowListState.animateScrollBy(overshoot.toFloat())
                         isExpansionScrollActive = false
@@ -600,11 +605,13 @@ internal fun ModernRowSection(
                 modifier = Modifier
                     .recompositionHighlighter()
                     .centredUnderHero(rowListState)
+                    .rowEdgeFade(rowListState, rowStartPadding)
                     .then(appsRow.moveKeysModifier(rowListState))
                     .focusRequester(rowFocusRequester)
                     .focusProperties {
                         onEnter = {
-                            itemFocusRequesters[focusedItemByRow[rowKey] ?: 0]?.requestFocus()
+                            // Moving fast, the remembered card can belong to a row just thrown away: that throws, and closed the app.
+                            itemFocusRequesters[focusedItemByRow[rowKey] ?: 0]?.tryRequestFocus()
                         }
                     }
                     .focusGroup(),
@@ -630,7 +637,7 @@ internal fun ModernRowSection(
                             is ModernPayload.InstalledApp -> "installed_app"
                         }
                     }
-                ) { index, item ->
+                ) { index, item -> SafePinning {
                     val requester = itemFocusRequesters.getOrPut(index) { FocusRequester() }
                     val isContinueWatchingRow = row.key == MODERN_CONTINUE_WATCHING_ROW_KEY || row.key == MODERN_UPCOMING_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY
                     val onFocused = remember(row.key, index, isContinueWatchingRow) {
@@ -755,7 +762,7 @@ internal fun ModernRowSection(
                             )
                         }
                     }
-                }
+                } }
             }
         }
     }

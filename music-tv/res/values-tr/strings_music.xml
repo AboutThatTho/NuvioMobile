@@ -260,7 +260,6 @@
     <string name="music_integrations_subtitle">"Last.fm, müzik kaynakları ve kendi sunucunuz."</string>
     <string name="music_settings_detail_radio">"Sıra bittiğinde bir radyo karışımı başlatır."</string>
     <string name="music_settings_detail_skip_silence">"Bir parçadaki uzun sessiz bölümleri atlar."</string>
-    <string name="music_settings_pauses_in">"%1$s içinde duraklar."</string>
     <string name="music_account_scan_or_go">"Kodu telefonunuzla tarayın veya %1$s adresine gidip şunu girin:"</string>
     <string name="music_settings_applied">"Müzik oynatıcısına uygulandı."</string>
     <string name="music_settings_unsupported">"Bu cihazda desteklenmiyor; seçim hatırlanır."</string>
@@ -275,7 +274,6 @@
     <string name="music_settings_detail_keep_playing">"Filmleri, Live TV’yi ve kitaplıklarınızı gezerken müzik devam eder. Bir video başladığında duraklar."</string>
     <string name="music_settings_downloads_mobile">"İndirmeler mobil veri kullanabilir."</string>
     <string name="music_settings_detail_lyrics_speed">"Şarkı sözleri ve ilerleme hıza uyar."</string>
-    <string name="music_settings_pauses_after">"Oynatmayı seçilen süreden sonra duraklatır."</string>
     <string name="music_webdav_subtitle">"Kendi sunucunuzdan müzik yayınlayın."</string>
     <string name="music_server">"Sunucu"</string>
     <string name="music_waiting_for_phone">"Telefonunuz bekleniyor."</string>

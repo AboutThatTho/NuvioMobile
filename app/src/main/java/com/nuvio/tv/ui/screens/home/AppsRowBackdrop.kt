@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.underSideMenu
 import android.graphics.Bitmap
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -180,6 +181,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
         Box(
             Modifier
                 .fillMaxSize()
+                .underSideMenu()
                 .graphicsLayer {
                     this.alpha = alpha.value
                     compositingStrategy = CompositingStrategy.ModulateAlpha
@@ -203,6 +205,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     Box(
         Modifier
             .fillMaxSize()
+            .underSideMenu()
             .graphicsLayer {
                 this.alpha = alpha.value
                 compositingStrategy = CompositingStrategy.ModulateAlpha

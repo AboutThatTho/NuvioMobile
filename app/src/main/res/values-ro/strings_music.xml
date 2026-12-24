@@ -323,7 +323,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, import de playlisturi și serverul tău."</string>
     <string name="music_settings_detail_radio">"Pornește un mix radio când se termină coada."</string>
     <string name="music_settings_detail_skip_silence">"Sare peste pasajele lungi de liniște dintr-o piesă."</string>
-    <string name="music_settings_pauses_in">"Pauză în %1$s."</string>
     <string name="music_account_scan_or_go">"Scanează codul cu telefonul sau accesează %1$s și introdu:"</string>
     <string name="music_settings_unsupported">"Neacceptat pe acest dispozitiv; alegerea este reținută."</string>
     <string name="music_account_waiting_approve">"Se așteaptă aprobarea ta."</string>
@@ -337,7 +336,6 @@
     <string name="music_settings_detail_keep_playing">"Muzica continuă cât timp navighezi prin filme, Live TV și bibliotecile tale. Se pune pe pauză când pornește un videoclip."</string>
     <string name="music_settings_downloads_mobile">"Descărcările pot folosi datele mobile."</string>
     <string name="music_settings_detail_lyrics_speed">"Versurile și progresul urmează viteza."</string>
-    <string name="music_settings_pauses_after">"Pune redarea pe pauză după timpul ales."</string>
     <string name="music_webdav_subtitle">"Redă muzică de pe serverul tău."</string>
     <string name="music_waiting_for_phone">"Se așteaptă telefonul."</string>
     <string name="music_play_folder">"Redă folderul"</string>

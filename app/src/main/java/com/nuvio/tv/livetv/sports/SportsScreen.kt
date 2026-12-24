@@ -608,6 +608,7 @@ fun SportsScreen(
             picker -> SportsPicker(viewModel = viewModel, onClose = { picker = false; returnTo = null; rowsReturning = false; viewModel.repo.markSetUp() })
             tableReq != null -> {
                 BackHandler { tableReq = null }
+                com.nuvio.tv.mobile.MobileInnerPage()
                 TablesPage(
                     viewModel = viewModel,
                     follows = follows,

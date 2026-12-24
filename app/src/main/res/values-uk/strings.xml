@@ -373,7 +373,6 @@
     <string name="settings_account">Акаунт</string>
     <string name="settings_profiles">Профілі</string>
     <string name="settings_layout">Інтерфейс</string>
-    <string name="settings_integration">Інтеграції &amp; Tracking</string>
     <string name="settings_playback">Відтворення</string>
     <string name="settings_advanced">Додатково</string>
     <string name="settings_advanced_subtitle">Запуск діагностики швидкості мережі</string>
@@ -2520,7 +2519,7 @@
     <string name="appearance_launcher_artwork">"Оформлення в лаунчері"</string>
     <string name="appearance_launcher_artwork_subtitle">"Виберіть, як Nuvio виглядає на головному екрані телевізора"</string>
     <string name="ambient_mode_title">"Фоновий режим"</string>
-    <string name="ambient_mode_subtitle">"Показувати обкладинки з ваших каталогів, коли телевізор простоює"</string>
+    <string name="ambient_mode_subtitle">Показувати обкладинки з ваших каталогів або власні фото, коли телевізор простоює</string>
     <string name="ambient_mode_enabled_subtitle">"Заповнювати екран фонами, коли пультом довго не користуються"</string>
     <string name="ambient_mode_timeout">"Запуск через"</string>
     <string name="ambient_mode_timeout_subtitle">"Скільки чекати до запуску фонового режиму"</string>
@@ -2582,7 +2581,6 @@
     <string name="settings_content_discovery_section_sources">"Джерела"</string>
     <string name="settings_tracking_title">"Відстеження"</string>
     <string name="settings_tracking_description">"Підключіть сервіси відстеження та виберіть, який із них живить Бібліотеку й «Продовжити перегляд»."</string>
-    <string name="tracking_accounts_title">"Облікові записи"</string>
     <string name="tracking_accounts_subtitle">"Підключення та керування сервісами відстеження"</string>
     <string name="tracking_sources_title">"Джерела"</string>
     <string name="tracking_sources_subtitle">"Виберіть, звідки Nuvio читає бібліотеку та прогрес. Відтворення скроблиться в усі підключені сервіси."</string>
@@ -3442,4 +3440,5 @@
     <string name="profile_pin_unlock_action">Розблокувати</string>
     <string name="subtitle_on">Увімк.</string>
     <string name="livetv_guide_filter_unknown_help">Увімкніть «Показувати невідомі мови» у фільтрах каналів, щоб бачити потоки без позначки мови.</string>
+    <string name="settings_integrations_subtitle">Ваші облікові записи відстеження та сервіси, з якими працює Nuvio</string>
 </resources>

@@ -148,6 +148,7 @@ class SportsAddonSource @Inject constructor(
         val out = ArrayList<ChannelMatch>()
         for ((g, list) in streams) {
             list.forEachIndexed { i, s ->
+                if (isAddonNotice(s.label)) return@forEachIndexed
                 out += ChannelMatch(
                     channel = channelFor(g, s, i, s.label),
                     score = ADDON_SCORE,
@@ -679,6 +680,10 @@ class SportsAddonSource @Inject constructor(
          * and the start time (within 5 hours; 36 for replays, which are often posted later); other
          * events (a race, a fight card) need most of their words.
          */
+        /** An add-on's message sent as a stream ("Please reinstall the addon"): nothing to watch, so not a channel. */
+        internal fun isAddonNotice(label: String): Boolean = ADDON_NOTICE.containsMatchIn(label)
+        private val ADDON_NOTICE = Regex("\\b(re-?install|update|uninstall)\\b.{0,30}\\badd-?on\\b", RegexOption.IGNORE_CASE)
+
         internal fun gameScore(ev: SportsEvent, g: AddonGame, replay: Boolean): Int {
             val away = ev.away?.team
             val home = ev.home?.team

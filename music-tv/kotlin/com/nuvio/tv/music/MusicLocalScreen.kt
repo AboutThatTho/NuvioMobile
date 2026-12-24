@@ -7,6 +7,7 @@
 package com.nuvio.tv.music
 
 
+import com.nuvio.tv.ui.components.NuvioPageTop
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
@@ -54,6 +56,7 @@ import com.music.bitchord.data.model.Song
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
@@ -93,33 +96,18 @@ internal fun MusicLocalScreen(
     val chooseFiles = rememberMusicFilePicker { songs -> onPlay(songs, 0) }
     val scanFocus = remember { FocusRequester() }
 
+    val listState = rememberLazyListState()
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        state = listState,
+        modifier = modifier.fillMaxSize().listTopFade(listState),
         contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item(key = "local-header") {
-            MusicTextAndActions(
-                modifier = Modifier.padding(horizontal = 26.dp),
-                text = { width ->
-                    Column(width) {
-                        Text(
-                            text = stringResource(R.string.music_p2_local_music),
-                            color = MusicPalette.text,
-                            fontFamily = MusicDisplay,
-                            fontSize = MusicType.Display,
-                            lineHeight = MusicType.HeadingLine,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.spokenHeading()
-                        )
-                        Spacer(Modifier.height(5.dp))
-                        Text(
-                            text = stringResource(R.string.music_dl_local_subtitle),
-                            color = MusicPalette.textSecondary,
-                            fontSize = MusicType.Body
-                        )
-                    }
-                },
+            NuvioPageTop(
+                stringResource(R.string.music_p2_local_music),
+                Modifier.padding(horizontal = 26.dp),
+                stringResource(R.string.music_dl_local_subtitle),
                 actions = {
                     MusicButton(
                         icon = Icons.Default.FolderOpen,

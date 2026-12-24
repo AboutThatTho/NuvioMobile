@@ -24,7 +24,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
@@ -154,8 +153,7 @@ private fun SidebarNavItem(
         Box(
             modifier = Modifier
                 .size(NuvioTheme.sizes.icons.xl - NuvioTheme.spacing.xs)
-                .clip(NavItemIconShape)
-                .background(NuvioTheme.colors.SurfaceVariant),
+                .skinCard(NavItemIconShape, NuvioTheme.colors.SurfaceVariant),
             contentAlignment = Alignment.Center
         ) {
             Icon(

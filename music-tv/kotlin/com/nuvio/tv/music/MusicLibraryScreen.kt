@@ -6,13 +6,12 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.NuvioPageTop
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -20,6 +19,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.PlayArrow
@@ -30,17 +30,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import androidx.tv.material3.Text
 
 
 @Composable
@@ -60,42 +56,20 @@ internal fun MusicLocalPlaylistScreen(
         firstFocus.tryRequestFocus()
     }
 
+    val listState = rememberLazyListState()
     LazyColumn(
-        modifier = modifier.fillMaxSize(),
+        state = listState,
+        modifier = modifier.fillMaxSize().listTopFade(listState),
         contentPadding = PaddingValues(top = 20.dp, bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
         item(key = "local-playlist-header") {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    MusicBackButton(onBack)
-                    Spacer(Modifier.size(14.dp))
-                    Text(
-                        text = stringResource(R.string.music_library_playlist_label),
-                        color = MusicPalette.textSecondary,
-                        fontSize = MusicType.Small,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = playlist.name,
-                    color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
-                    fontSize = MusicType.Display,
-                    lineHeight = MusicType.HeadingLine,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = pluralStringResource(R.plurals.music_track_count, songs.size, songs.size),
-                    color = MusicPalette.textMuted,
-                    fontSize = MusicType.Body
-                )
-                Spacer(Modifier.height(18.dp))
-                MusicActions {
+            NuvioPageTop(
+                playlist.name,
+                Modifier.padding(horizontal = 26.dp).padding(bottom = 12.dp),
+                stringResource(R.string.music_library_playlist_label) + " \u2022 " + pluralStringResource(R.plurals.music_track_count, songs.size, songs.size),
+                leading = { MusicBackButton(onBack) },
+                actions = {
                     MusicButton(
                         icon = Icons.Default.PlayArrow,
                         label = stringResource(R.string.music_action_play),
@@ -108,8 +82,7 @@ internal fun MusicLocalPlaylistScreen(
                         onClick = onDelete
                     )
                 }
-                Spacer(Modifier.height(12.dp))
-            }
+            )
         }
         if (songs.isEmpty()) {
             item(key = "local-playlist-empty") {

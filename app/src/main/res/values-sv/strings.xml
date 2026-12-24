@@ -265,11 +265,9 @@
     <string name="settings_content_discovery">Innehåll &amp; Tillägg</string>
     <string name="settings_content_discovery_subtitle">Tillägg, insticksmoduler, kataloger och källor till nytt innehåll</string>
     <string name="settings_content_discovery_plugins_subtitle">Hantera kodförråd och uppspelningskällor</string>
-    <string name="settings_integration">Integrationer &amp; Visningshistorik och synkronisering</string>
     <string name="settings_playback">Uppspelning</string>
     <string name="settings_tracking_title">Visningshistorik och synkronisering</string>
     <string name="settings_tracking_description">Anslut tjänster för visningshistorik och välj vilken som ska användas för Bibliotek och Fortsätt titta.</string>
-    <string name="tracking_accounts_title">Konton</string>
     <string name="tracking_accounts_subtitle">Anslut och hantera tjänster för visningshistorik</string>
     <string name="tracking_sources_title">Källor</string>
     <string name="tracking_sources_subtitle">Välj varifrån Nuvio hämtar ditt bibliotek och dina uppspelningspositioner. Det du tittar på registreras hos alla anslutna tjänster.</string>
@@ -2477,7 +2475,7 @@
     <string name="appearance_launcher_artwork">Appens ikon och banner</string>
     <string name="appearance_launcher_artwork_subtitle">Välj hur Nuvio ska visas på TV:ns startskärm</string>
     <string name="ambient_mode_title">Viloläge med bilder</string>
-    <string name="ambient_mode_subtitle">Visa bilder från dina kataloger när TV:n inte används</string>
+    <string name="ambient_mode_subtitle">Visa bilder från dina kataloger eller egna foton när TV:n inte används</string>
     <string name="ambient_mode_enabled_subtitle">Visa bakgrundsbilder i helskärm när fjärrkontrollen inte har använts på ett tag</string>
     <string name="ambient_mode_timeout">Starta efter</string>
     <string name="ambient_mode_timeout_subtitle">Välj hur länge TV:n ska vara inaktiv innan bilderna visas</string>
@@ -4153,4 +4151,5 @@
     <string name="profile_pin_unlock_action">Lås upp</string>
     <string name="subtitle_on">På</string>
     <string name="livetv_guide_filter_unknown_help">Slå på Ta med okända språk i kanalfiltren för att visa strömmar utan språkmärkning.</string>
+    <string name="settings_integrations_subtitle">Dina spårningskonton och tjänsterna som Nuvio fungerar med</string>
 </resources>

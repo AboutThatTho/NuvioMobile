@@ -13,7 +13,7 @@
     <string name="button_mapper_page_apps">"Apps-pagina"</string>
     <string name="button_mapper_open_page_subtitle">"De pagina %1$s openen"</string>
     <string name="button_mapper_open_quick_settings">"Snelle instellingen openen"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Snelle instellingen bovenaan Home openen"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Snelle instellingen openen over wat er ook op het scherm staat</string>
     <string name="button_mapper_open_google_home">"Google Home openen"</string>
     <string name="button_mapper_open_google_home_subtitle">"Het Google Home-paneel in Snelle instellingen openen (alleen Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Naar wat nu speelt"</string>

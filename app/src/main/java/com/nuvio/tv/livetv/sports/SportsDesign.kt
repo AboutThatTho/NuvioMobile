@@ -1,9 +1,8 @@
 package com.nuvio.tv.livetv.sports
 
-import com.nuvio.tv.ui.components.skinFocusFill
-import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.theme.AppColors
-import com.nuvio.tv.livetv.ui.muiRowFocus
 import androidx.compose.animation.animateContentSize
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.ExperimentalFoundationApi
@@ -41,8 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusProperties
@@ -92,7 +89,6 @@ import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -180,36 +176,13 @@ internal fun Modifier.sportsFrame(
     accent: Color,
     radius: Dp = 14.dp,
     background: Color = SportsLook.Card,
-    clipContent: Boolean = true,
     chosen: Boolean = false
-): Modifier {
-    val cardShape = RoundedCornerShape(radius)
-    val fill = if (chosen) lerp(background, NuvioTheme.colors.Secondary, 0.26f) else background
-    val ring = NuvioTheme.focusRing.brush()
-    val focusScale = if (focused && (!ModernLook.on || ModernPrefs.scaleOn)) 1.02f else 1f
-    val frame = if (clipContent) {
-        graphicsLayer {
-            scaleX = focusScale
-            scaleY = focusScale
-            shape = cardShape
-            clip = true
-        }.background(fill)
-    } else {
-        // The schedule row insets all its children. Only its background needs rounded corners.
-        scale(focusScale).background(fill, cardShape)
-    }
-    return frame
-        // The border on top of everything inside (team bands reach the edges).
-        .drawWithContent {
-            drawContent()
-            val w = (if (focused || playing) 2.dp else 1.dp).toPx()
-            val topLeft = Offset(w / 2, w / 2)
-            val box = Size(size.width - w, size.height - w)
-            val corner = CornerRadius((radius.toPx() - w / 2).coerceAtLeast(0f))
-            if (focused) drawRoundRect(ring, topLeft = topLeft, size = box, cornerRadius = corner, style = Stroke(w))
-            else drawRoundRect(if (playing) accent else SportsLook.Border, topLeft = topLeft, size = box, cornerRadius = corner, style = Stroke(w))
-        }
-}
+): Modifier = nuvioTileLook(
+    focused, RoundedCornerShape(radius),
+    fill = if (chosen) lerp(background, NuvioTheme.colors.Secondary, 0.26f) else background,
+    edge = if (playing) androidx.compose.foundation.BorderStroke(2.dp, accent) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border),
+    lift = !ModernLook.on || ModernPrefs.scaleOn
+)
 
 // ------------------------------------------------------------------ logos and marks
 
@@ -725,7 +698,7 @@ internal fun UpcomingRow(
         modifier
             .fillMaxWidth()
             .height(if (upright) 62.dp else 50.dp)
-            .sportsFrame(focused, false, accent, radius = 12.dp, clipContent = false)
+            .sportsFrame(focused, false, accent, radius = 12.dp)
             .onFocusChanged { focused = it.isFocused; GameFocus.changed(focusOwner, ev, it.isFocused) }
             .combinedClickable(
                 role = Role.Button,
@@ -927,42 +900,9 @@ internal fun SportsAction(
         )
         return
     }
-    if (dot != null) {
-        Row(
-            modifier
-                .clip(shape)
-                .background(if (selected) NuvioTheme.colors.Secondary else if (focused) skinFocusFill(SportsLook.Card) else SportsLook.Card)
-                .border(
-                    if (focused) skinControlRing(2.dp, filled = selected)
-                    else androidx.compose.foundation.BorderStroke(1.dp, if (selected) NuvioTheme.colors.Secondary else SportsLook.Border),
-                    shape
-                )
-                .onFocusChanged { focused = it.isFocused }
-                .clickable(role = Role.Button, enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-                .padding(horizontal = 14.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Box(Modifier.size(10.dp).clip(RoundedCornerShape(50)).background(dot))
-            Spacer(Modifier.width(7.dp))
-            LiveText(text, color = (if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary).copy(alpha = if (enabled) 1f else 0.45f), size = SportsType.Small, weight = FontWeight.ExtraBold)
-        }
-        return
-    }
-    LiveText(
-        text,
-        modifier = modifier
-            .clip(shape)
-            .background(if (selected) NuvioTheme.colors.Secondary else if (focused) skinFocusFill(SportsLook.Card) else SportsLook.Card)
-            .border(
-                if (focused) skinControlRing(2.dp, filled = selected)
-                else androidx.compose.foundation.BorderStroke(1.dp, if (selected) NuvioTheme.colors.Secondary else SportsLook.Border),
-                shape
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, enabled = enabled, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
-        color = (if (selected) NuvioTheme.colors.OnSecondary else NuvioColors.TextPrimary).copy(alpha = if (enabled) 1f else 0.45f),
-        size = SportsType.Small, weight = FontWeight.ExtraBold
+    NuvioActionButton(
+        text, onClick, modifier, selected = selected, enabled = enabled,
+        leading = dot?.let { { Box(Modifier.size(10.dp).clip(RoundedCornerShape(50)).background(it)) } }
     )
 }
 
@@ -1023,7 +963,9 @@ internal fun SportsDialog(
             header?.invoke()
             // The highlighted button grows by a share of its width: a wide pop-up needs more room at its sides.
             val sides = if (rememberIsPhoneDevice()) NuvioTheme.spacing.xl else maxOf(NuvioTheme.spacing.xl, width * 0.05f + NuvioTheme.spacing.sm)
-            Column(Modifier.padding(horizontal = sides, vertical = NuvioTheme.spacing.xl)) { content() }
+            androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.ui.components.LocalButtonRest provides NuvioTheme.colors.SurfaceVariant) {
+                Column(Modifier.padding(horizontal = sides, vertical = NuvioTheme.spacing.xl)) { content() }
+            }
         }
     }
 }

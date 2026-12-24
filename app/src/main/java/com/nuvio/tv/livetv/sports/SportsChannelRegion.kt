@@ -1,35 +1,24 @@
 package com.nuvio.tv.livetv.sports
 
-import com.nuvio.tv.ui.components.skinFocusFill
-import com.nuvio.tv.ui.components.skinControlRing
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.theme.NuvioColors
 
-import androidx.compose.foundation.border
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.ui.LiveText
@@ -186,27 +175,10 @@ internal object ChannelRegions {
 
 /** The small "🌐 UK ▾" button beside WATCH ON YOUR CHANNELS. */
 @Composable
-internal fun RegionButton(choice: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    // Same size and look as the Sort channels button beside it (SportsAction).
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    LiveText(
-        (ChannelRegions.shortNameRes(choice)?.let { stringResource(it) } ?: ChannelRegions.shortName(choice)) + "  ▾",
-        modifier = modifier
-            .clip(shape)
-            .background((if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.14f) else SportsLook.Card).let { if (focused) skinFocusFill(it) else it })
-            .border(
-                if (focused) skinControlRing(2.dp)
-                else androidx.compose.foundation.BorderStroke(1.dp, if (choice.isNotBlank()) NuvioColors.TextPrimary.copy(alpha = 0.35f) else SportsLook.Border),
-                shape
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 7.dp),
-        color = NuvioColors.TextPrimary,
-        size = SportsType.Small, weight = FontWeight.ExtraBold
-    )
-}
+internal fun RegionButton(choice: String, modifier: Modifier = Modifier, onClick: () -> Unit) = NuvioActionButton(
+    ChannelRegions.shortNameRes(choice)?.let { stringResource(it) } ?: ChannelRegions.shortName(choice), onClick, modifier, selected = choice.isNotBlank(),
+    trailing = { androidx.tv.material3.Icon(androidx.compose.material.icons.Icons.Default.KeyboardArrowDown, contentDescription = null, modifier = Modifier.size(16.dp)) }
+)
 
 /** Pick which region's channels the game page shows (remembered for every game). */
 @Composable

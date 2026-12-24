@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.graphics.SolidColor
+import com.nuvio.tv.ui.components.underSideMenu
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.compose.foundation.focusGroup
 import androidx.activity.compose.BackHandler
 import androidx.compose.runtime.compositionLocalOf
@@ -279,7 +282,7 @@ internal fun HeroLandingHost(
         modifier = modifier
             .fillMaxSize()
             .onSizeChanged { pageHeightPx = it.height }
-            .then(if (active) Modifier.background(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background) else Modifier)
+            .then(if (active) Modifier.pageBackground(SolidColor(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)) else Modifier)
             .onPreviewKeyEvent { event ->
                 // Keys before the hero has loaded are the person using the rows: don't take Home over later.
                 if (event.type == KeyEventType.KeyDown && !active) landing = false
@@ -383,6 +386,7 @@ internal fun HeroLandingHost(
                         .align(Alignment.BottomStart)
                         .fillMaxWidth()
                         .fillMaxHeight(0.3f)
+                        .underSideMenu()
                         .graphicsLayer { alpha = (progress * 4f).coerceAtMost(1f) }
                         .background(Brush.verticalGradient(listOf(Color.Transparent, com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)))
                 )
@@ -391,6 +395,7 @@ internal fun HeroLandingHost(
             Box(
                 Modifier
                     .fillMaxSize()
+                    .underSideMenu()
                     .graphicsLayer { alpha = if (peek.pastHero()) 0f else peek.rowsHeroAlpha() }
                     .background(com.nuvio.tv.ui.theme.NuvioTheme.colors.Background)
             )

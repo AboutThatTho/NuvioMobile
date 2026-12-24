@@ -279,7 +279,6 @@
     <string name="music_link_with_phone">"Vincular con el teléfono"</string>
     <string name="music_settings_detail_radio">"Inicia una mezcla de radio cuando termina la cola."</string>
     <string name="music_settings_detail_skip_silence">"Omite los silencios largos dentro de una pista."</string>
-    <string name="music_settings_pauses_in">"Se pausa en %1$s."</string>
     <string name="music_account_waiting_approve">"Esperando a que lo apruebes."</string>
     <string name="music_account_not_signed_in">"Sin iniciar sesión"</string>
     <string name="music_account_title">"YouTube Music"</string>
@@ -287,7 +286,6 @@
     <string name="music_account_waiting_approval">"Esperando la aprobación del inicio de sesión"</string>
     <string name="music_settings_downloads_mobile">"Las descargas pueden usar datos celulares."</string>
     <string name="music_settings_detail_lyrics_speed">"La letra y el progreso siguen la velocidad."</string>
-    <string name="music_settings_pauses_after">"Pausa la reproducción después del tiempo elegido."</string>
     <string name="music_webdav_subtitle">"Reproduce música desde tu propio servidor."</string>
     <string name="music_waiting_for_phone">"Esperando a tu teléfono."</string>
     <string name="music_play_folder">"Reproducir carpeta"</string>

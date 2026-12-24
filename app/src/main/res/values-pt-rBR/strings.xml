@@ -380,7 +380,7 @@
     <string name="appearance_launcher_artwork">Arte do App</string>
     <string name="appearance_launcher_artwork_subtitle">Escolha como o Nuvio aparece na tela inicial da sua TV</string>
     <string name="ambient_mode_title">Modo Ambiente</string>
-    <string name="ambient_mode_subtitle">Exiba artes dos seus catálogos enquanto a TV estiver em espera</string>
+    <string name="ambient_mode_subtitle">Mostrar artes dos seus catálogos ou suas próprias fotos enquanto a TV está ociosa</string>
     <string name="ambient_mode_enabled_subtitle">Preencha a tela com planos de fundo após um período sem usar o controle remoto</string>
     <string name="ambient_mode_timeout">Iniciar após</string>
     <string name="ambient_mode_timeout_subtitle">Quanto tempo esperar antes de iniciar o Modo Ambiente</string>
@@ -484,11 +484,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Instale, remova e ordene seus addons</string>
     <string name="settings_content_discovery_section_sources">Fontes</string>
     <string name="settings_content_discovery_plugins_subtitle">Gerenciar repositórios e provedores de stream</string>
-    <string name="settings_integration">Integrações &amp; Rastreamento</string>
     <string name="settings_playback">Reprodução</string>
     <string name="settings_tracking_title">Rastreamento</string>
     <string name="settings_tracking_description">Conecte provedores de rastreamento e escolha qual deles alimenta sua Biblioteca e o Continuar Assistindo.</string>
-    <string name="tracking_accounts_title">Contas</string>
     <string name="tracking_accounts_subtitle">Conectar e gerenciar serviços de rastreamento</string>
     <string name="tracking_sources_title">Fontes</string>
     <string name="tracking_sources_subtitle">Escolha de onde o Nuvio lê sua biblioteca e progresso de reprodução. O scrobbling é enviado para todos os serviços conectados.</string>
@@ -3403,7 +3401,6 @@
     <string name="iptv_recording_optimization_heading">"Otimização de gravações"</string>
     <string name="main_settings_search_title">"Pesquisar Configurações"</string>
     <string name="main_settings_search_hint">"Digite o nome de uma configuração ou palavra-chave"</string>
-    <string name="main_settings_search_submit">"Pesquisar"</string>
     <string name="main_settings_search_empty">"Nenhuma configuração encontrada."</string>
     <string name="appearance_app_icon_launcher_colour">"\"LAUNCHER\" segue a cor do ícone"</string>
     <string name="appearance_app_icon_launcher_colour_on">"Ativado: a palavra LAUNCHER na animação de abertura assume as cores do ícone"</string>
@@ -3481,4 +3478,5 @@
     <string name="profile_pin_unlock_action">Desbloquear</string>
     <string name="subtitle_on">Ligado</string>
     <string name="livetv_guide_filter_unknown_help">Ative Incluir idiomas desconhecidos nos filtros de canais para ver sinais sem idioma indicado.</string>
+    <string name="settings_integrations_subtitle">Suas contas de rastreamento e os serviços com que o Nuvio funciona</string>
 </resources>

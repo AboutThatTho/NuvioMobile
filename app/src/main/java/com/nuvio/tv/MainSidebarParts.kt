@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Modifier
@@ -49,6 +50,7 @@ internal fun SidebarFocusRecoveryEffect(
     sidebarOwnsFocus: Boolean,
     sidebarHasFocus: Boolean
 ) {
+    val menuHasFocus by rememberUpdatedState(sidebarHasFocus)
     LaunchedEffect(drawerItems, sidebarOwnsFocus, selectedDrawerRoute, sidebarHasFocus) {
         if (!sidebarOwnsFocus) {
             return@LaunchedEffect
@@ -59,18 +61,30 @@ internal fun SidebarFocusRecoveryEffect(
         }
         val targetRoute = if (selectedVisible) selectedDrawerRoute else drawerItems.firstOrNull()?.route
         val requester = targetRoute?.let { drawerItemFocusRequesters[it] } ?: return@LaunchedEffect
+        // Asking is not enough: the page behind can take the highlight back in the same frame (Left, Right,
+        // Left pressed quickly), which left the menu open and deaf to the remote. Done once it still has it.
+        var asked = false
         repeat(SIDEBAR_FOCUS_RECOVERY_ATTEMPTS) {
             repeat(2) { withFrameNanos { } }
-            if (runCatching { requester.requestFocus() }.getOrDefault(false)) return@LaunchedEffect
+            if (asked && menuHasFocus) return@LaunchedEffect
+            asked = runCatching { requester.requestFocus() }.getOrDefault(false)
         }
     }
 }
+
+/** The side menu's Radio entry: not a page of its own but Music's Radio tab. */
+internal const val RADIO_MENU_ROUTE = "radio_menu_entry"
 
 internal fun navigateToDrawerRoute(
     navController: NavHostController,
     currentRoute: String?,
     targetRoute: String
 ) {
+    if (targetRoute == RADIO_MENU_ROUTE) {
+        com.nuvio.tv.music.MusicLaunch.openRadio()
+        navigateToDrawerRoute(navController, currentRoute, Screen.Music.route)
+        return
+    }
     // nuTube playing in the background as audio: its page opens on that video again.
     if (targetRoute == Screen.YouTube.route && com.nuvio.tv.youtube.NuTubeBackground.reopenFromMenu()) return
     // Search picked from the side menu always shows everything, even when the

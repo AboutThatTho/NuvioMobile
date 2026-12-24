@@ -1,5 +1,6 @@
 package com.nuvio.tv
 
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.activity.compose.BackHandler
@@ -78,10 +79,9 @@ import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.navigation.NuvioNavHost
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.theme.NuvioComponents
-import com.nuvio.tv.ui.theme.NuvioLayout
+import com.nuvio.tv.ui.navigation.PAGE_START_MARGIN
 import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioStrokes
-import androidx.compose.foundation.layout.PaddingValues
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
@@ -142,7 +142,7 @@ internal fun LegacySidebarScaffold(
     val pill = NuvioTheme.skin.sideMenuPill
     // Against the edge, the closed menu is only as wide as its entries and an even margin, so the icons stand in its middle.
     val itemInset = if (pill) SIDE_PILL_INSET else SIDE_BAR_INSET
-    val openDrawerWidth = if (pill) sidebarTokens.legacyExpandedWidth else sidebarTokens.itemWidth + itemInset * 2
+    val openDrawerWidth = if (pill) sidebarTokens.legacyExpandedWidth + SIDE_PILL_MARGIN else sidebarTokens.itemWidth + itemInset * 2
     val openDrawerItemWidth = if (pill) openDrawerWidth - SIDE_PILL_MARGIN - itemInset * 2 else sidebarTokens.itemWidth
 
     val focusManager = LocalFocusManager.current
@@ -273,7 +273,7 @@ internal fun LegacySidebarScaffold(
                                     )
                                 )
                         )
-                        .padding(if (pill) SIDE_PILL_PADDING else PaddingValues(vertical = NuvioTheme.spacing.card.outer))
+                        .padding(vertical = if (pill) NuvioTheme.spacing.none else NuvioTheme.spacing.card.outer)
                         .selectableGroup()
                         .onFocusChanged { drawerHasFocus = it.hasFocus }
                         .onPreviewKeyEvent { keyEvent ->
@@ -362,6 +362,12 @@ internal fun LegacySidebarScaffold(
                             .fillMaxSize()
                             .padding(vertical = 8.dp)
                     ) {
+                        // Its room is kept while the menu is closed, so the icons don't jump when it opens.
+                        val menuLogoShown by com.nuvio.tv.launcher.rememberMenuLogoShown()
+                        if (menuLogoShown) Box(
+                            Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.sm).height(com.nuvio.tv.launcher.MENU_LOGO_HEIGHT),
+                            contentAlignment = Alignment.Center
+                        ) { if (isExpanded) com.nuvio.tv.launcher.MenuLogo() }
                         // Shrinks a little to fit when the pages don't (Settings → Sidebar).
                         val fitMenu = com.nuvio.tv.livetv.ui.LocalSideMenuFit.current
                         androidx.compose.foundation.layout.BoxWithConstraints(
@@ -372,10 +378,12 @@ internal fun LegacySidebarScaffold(
                             val room = maxHeight - 8.dp
                             // Shrinks towards the icons' middle, so they stay in the middle of the menu.
                             val iconsAt = (itemInset + NuvioTheme.sizes.avatars.md / 2) / maxWidth.coerceAtLeast(1.dp)
+                            val pagesScroll = androidx.compose.foundation.rememberScrollState()
                             Column(
                                 modifier = Modifier
                                     .fillMaxSize()
-                                    .verticalScroll(androidx.compose.foundation.rememberScrollState())
+                                    .listEdgeFade(pagesScroll)
+                                    .verticalScroll(pagesScroll)
                                     // Room for the highlighted item, which grows a little.
                                     .padding(vertical = 4.dp)
                             ) {
@@ -504,9 +512,8 @@ internal fun LegacySidebarScaffold(
     }
 }
 
-/** The gap around the long pill, and its padding: the entries keep the height they have in the plain menu. */
-private val SIDE_PILL_MARGIN = 10.dp
-private val SIDE_PILL_PADDING = PaddingValues(vertical = 2.dp)
+/** The gap around the long pill, so it floats clear of the screen's edges. */
+private val SIDE_PILL_MARGIN = 16.dp
 
 /** The same for the menu standing against the edge. */
 private val SIDE_BAR_INSET = 6.dp
@@ -514,16 +521,22 @@ private val SIDE_BAR_INSET = 6.dp
 /** How wide the closed menu is: the pill with its margin, or the entries with [SIDE_BAR_INSET] either side. */
 @Composable
 private fun classicSidebarWidth(): androidx.compose.ui.unit.Dp =
-    if (NuvioTheme.skin.sideMenuPill) NuvioComponents.tokens.sidebar.legacyCollapsedWidth
+    if (NuvioTheme.skin.sideMenuPill) NuvioTheme.sizes.avatars.md + SIDE_PILL_MARGIN + SIDE_PILL_INSET * 2
     else NuvioTheme.sizes.avatars.md + SIDE_BAR_INSET * 2
 
-/** Where pages start beside the menu: as far from it whatever its width. */
+/** Between the menu and what a page starts with, whatever the page: room for a highlighted card to grow in. */
+private val SIDE_BAR_GAP = 10.dp
+
+/** The same beside the floating pill, whose edge shows, so the page needs more room to not look crammed against it. */
+private val SIDE_PILL_GAP = 24.dp
+
+/** Where a page starts beside the menu when it keeps [PAGE_START_MARGIN] itself, so its content comes out that gap from it. */
 @Composable
-private fun classicSidebarOffset(): androidx.compose.ui.unit.Dp =
-    NuvioLayout.tokens.sidebarContentOffset - (NuvioComponents.tokens.sidebar.legacyCollapsedWidth - classicSidebarWidth())
+internal fun classicSidebarOffset(): androidx.compose.ui.unit.Dp =
+    classicSidebarWidth() + (if (NuvioTheme.skin.sideMenuPill) SIDE_PILL_GAP else SIDE_BAR_GAP) - PAGE_START_MARGIN
 
 /** From the pill's edge to its entries, the same on both sides whether it is open or not. */
-private val SIDE_PILL_INSET = 7.dp
+private val SIDE_PILL_INSET = 4.dp
 
 /**
  * The room the classic side menu takes at the screen's start: its own width while it shows, none otherwise. The
@@ -549,12 +562,14 @@ private fun LegacySidebarButton(
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val itemShape = NuvioTheme.shapes.navItem
+    // On the floating pill the page you are on stays marked while the menu is closed.
+    val pill = NuvioTheme.skin.sideMenuPill
     val backgroundColor by animateColorAsState(
         targetValue = skinNavFill(isFocused, when {
             isFocused -> NuvioTheme.colors.FocusBackground
             expanded && selected -> NuvioTheme.colors.Secondary
             else -> Color.Transparent
-        }, selected = expanded && selected),
+        }, selected = selected && (expanded || pill)),
         label = "legacySidebarItemBackground"
     )
     val contentColor by animateColorAsState(
@@ -570,19 +585,20 @@ private fun LegacySidebarButton(
             isFocused -> NuvioTheme.colors.TextPrimary
             expanded && selected -> NuvioTheme.colors.OnSecondary
             selected -> NuvioTheme.colors.Secondary
+            NuvioTheme.skin.navIcon != null -> NuvioTheme.skin.navIcon ?: NuvioTheme.colors.TextSecondary
             !expanded -> NuvioTheme.colors.TextTertiary
             else -> NuvioTheme.colors.TextSecondary
-        }, selected = expanded && selected),
+        }, selected = selected && (expanded || pill)),
         label = "legacySidebarItemIconTint"
     )
-    val selectedCollapsedIconBrush = if (selected && !expanded) {
+    val selectedCollapsedIconBrush = if (selected && !expanded && !pill) {
         NuvioTheme.palette.accentBrush()
     } else {
         null
     }
     val itemScale by animateFloatAsState(
         // The highlighted entry nearly fills the menu: it has no room to grow much.
-        targetValue = if (isFocused && expanded) 1.03f else 1f,
+        targetValue = if (isFocused && expanded && !pill) 1.03f else 1f,
         animationSpec = tween(durationMillis = NuvioMotion.tokens.durations.fast, easing = NuvioMotion.tokens.easings.standard),
         label = "legacySidebarItemScale"
     )

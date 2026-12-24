@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -22,7 +23,6 @@ import androidx.compose.material.icons.outlined.ThumbUp
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
@@ -116,7 +116,7 @@ internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifi
                 model = c.photo,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
-                modifier = Modifier.padding(top = PADDING).size(avatar).clip(CircleShape).background(colors.BackgroundCard)
+                modifier = Modifier.padding(top = PADDING).size(avatar).skinCard(CircleShape, colors.BackgroundCard)
             )
             // The highlight goes round the comment only, clear of the picture and the line that ends at it.
             Spacer(Modifier.width(GAP - PADDING))
@@ -157,7 +157,7 @@ internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifi
 /** "16 replies". YouTube sends the number alone, or already worded. */
 @Composable
 private fun repliesLabel(count: String): String =
-    if (count.any { it.isLetter() } && ' ' in count.trim()) count
+    if (count.any { it.isLetter() } && count.trim().any { it.isWhitespace() }) count // worded: the space is a non-breaking one
     else pluralStringResource(R.plurals.nutube_comment_replies, count.trim().toIntOrNull() ?: 2, count.trim())
 
 /** The line straight down from [from] to [to]. */
@@ -197,8 +197,7 @@ internal fun CommentsSortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit =
                 modifier = Modifier
                     .border(if (picked && focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), CircleShape)
                     .padding(CHIP_FOCUS_GAP)
-                    .clip(CircleShape)
-                    .background(if (picked) scheme.onSurface else NuvioTheme.colors.BackgroundCard)
+                    .skinCard(CircleShape, if (picked) scheme.onSurface else NuvioTheme.colors.BackgroundCard)
                     .padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm)
                     .mobileTap(onClick = { onTap(index) })
                     .spokenTap(Role.Tab, chosen = picked) { onTap(index) }

@@ -372,7 +372,7 @@
     <string name="appearance_launcher_artwork">Aspecto en la pantalla de inicio</string>
     <string name="appearance_launcher_artwork_subtitle">Elige cómo aparece Nuvio en la pantalla de inicio de tu TV</string>
     <string name="ambient_mode_title">Modo ambiente</string>
-    <string name="ambient_mode_subtitle">Muestra imágenes de tus catálogos mientras el televisor está inactivo</string>
+    <string name="ambient_mode_subtitle">Muestra imágenes de tus catálogos o tus propias fotos mientras el televisor está inactivo</string>
     <string name="ambient_mode_enabled_subtitle">Llena la pantalla con fondos tras un período sin usar el mando a distancia</string>
     <string name="ambient_mode_timeout">Iniciar después de</string>
     <string name="ambient_mode_timeout_subtitle">Cuánto tiempo esperar antes de que se inicie el modo ambiente</string>
@@ -474,11 +474,9 @@
     <string name="settings_content_discovery_addons_list_subtitle">Instala, elimina y ordena tus complementos</string>
     <string name="settings_content_discovery_section_sources">Fuentes</string>
     <string name="settings_content_discovery_plugins_subtitle">Administra repositorios y proveedores de transmisión</string>
-    <string name="settings_integration">Integraciones &amp; Seguimiento</string>
     <string name="settings_playback">Reproducción</string>
     <string name="settings_tracking_title">Seguimiento</string>
     <string name="settings_tracking_description">Conecta proveedores de seguimiento y elige cuál impulsa tu Biblioteca y Continuar viendo.</string>
-    <string name="tracking_accounts_title">Cuentas</string>
     <string name="tracking_accounts_subtitle">Conecta y administra servicios de seguimiento</string>
     <string name="tracking_sources_title">Fuentes</string>
     <string name="tracking_sources_subtitle">Elige de dónde lee Nuvio tu biblioteca y tu progreso de visualización. La reproducción hace scrobbling en todos los servicios conectados.</string>
@@ -3324,4 +3322,5 @@
     <string name="profile_pin_unlock_action">Desbloquear</string>
     <string name="subtitle_on">Activado</string>
     <string name="livetv_guide_filter_unknown_help">Activa «Incluir idiomas desconocidos» en los filtros de canales para ver las señales sin idioma indicado.</string>
+    <string name="settings_integrations_subtitle">Tus cuentas de seguimiento y los servicios con los que funciona Nuvio</string>
 </resources>

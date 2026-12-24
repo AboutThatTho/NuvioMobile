@@ -44,7 +44,8 @@ class NuTubeCommentsTest {
             comments = listOf(
                 comment("@first", "The first comment, long enough to run over more than one line of the panel.", "1.2K", "16"),
                 comment("@second", "One reply here", "3", "1"),
-                comment("@third", "No replies", null)
+                comment("@third", "No replies", null),
+                comment("@worded", "Worded by YouTube", null, "5\u00A0replies")
             ),
             signedIn = true
         )
@@ -82,6 +83,7 @@ class NuTubeCommentsTest {
         compose.onNodeWithText("@first • 4 months ago").assertIsDisplayed()
         compose.onNodeWithText("16 replies").assertIsDisplayed()
         compose.onNodeWithText("1 reply").assertIsDisplayed()
+        compose.onNodeWithText("5\u00A0replies").assertExists()
 
         press(Key.DirectionCenter)
         verify { viewModel.loadReplies("replies-@first") }

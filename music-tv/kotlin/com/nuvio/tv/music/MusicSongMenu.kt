@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -24,12 +27,24 @@ import com.nuvio.tv.youtube.NuTubeSheetRow
 import com.nuvio.tv.youtube.VideoFolderSetting
 
 /**
- * Hold OK on a song: Play, Download (or where its download is), and where songs are saved. A side menu like
+ * Hold OK on a song: Play, Like, Add to Playlist, Pin to Your Music, Download (or where its download is), and where songs are saved. A side menu like
  * NuTube's, in the app's theme. Downloaded songs show in Music › Local.
  */
 @Composable
-internal fun MusicSongMenu(song: Song, onPlay: () -> Unit, onClose: () -> Unit) {
+internal fun MusicSongMenu(
+    song: Song,
+    onPlay: () -> Unit,
+    onClose: () -> Unit,
+    /** From Home: opens Music. */
+    onOpenMusic: (() -> Unit)? = null
+) {
     val context = LocalContext.current
+    val liked by MusicLibrary.liked.collectAsState()
+    var picking by remember { mutableStateOf(false) }
+    if (picking) {
+        MusicPlaylistPicker(onPick = { MusicLibrary.addToPlaylist(it, song); onClose() }, onClose = onClose)
+        return
+    }
     val downloads by MusicDownloads.state.collectAsState()
     val entry = downloads.entry(song.videoId)
     val starting = song.videoId in downloads.starting
@@ -43,6 +58,15 @@ internal fun MusicSongMenu(song: Song, onPlay: () -> Unit, onClose: () -> Unit) 
         onClose = onClose,
     ) { first ->
         NuTubeSheetRow(stringResource(R.string.iptv_od_play), requester = first, onClick = { onClose(); onPlay() })
+        if (song.videoId.isNotBlank()) {
+            NuTubeSheetRow(
+                stringResource(if (liked.any { it.videoId == song.videoId }) R.string.music_menu_unlike else R.string.music_menu_like),
+                onClick = { onClose(); MusicLikes.toggle(song) }
+            )
+            NuTubeSheetRow(stringResource(R.string.music_p2_add_to_playlist), onClick = { picking = true })
+            MusicPinRow(MusicHomePin.of(song), onClose)
+        }
+        if (onOpenMusic != null) NuTubeSheetRow(stringResource(R.string.music_menu_open_in_music), onClick = { onClose(); onOpenMusic() })
         if (canDownload) {
             when {
                 entry?.status == MusicDownloadStatus.COMPLETE -> NuTubeSheetRow(

@@ -6,7 +6,8 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 
 import androidx.activity.compose.BackHandler
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.itemsIndexed
@@ -370,6 +372,7 @@ private fun WebDavBrowser(
         }
     }
     Spacer(Modifier.height(12.dp))
+    val listState = rememberLazyListState()
     when {
         loading -> MusicLoading(Modifier.fillMaxWidth().height(220.dp))
         error != null -> MusicErrorState(
@@ -388,7 +391,8 @@ private fun WebDavBrowser(
             )
         }
         else -> LazyColumn(
-            modifier = Modifier.fillMaxWidth().weight(1f),
+            state = listState,
+            modifier = Modifier.fillMaxWidth().weight(1f).listTopFade(listState),
             contentPadding = PaddingValues(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {

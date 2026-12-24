@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Preimenuj kanal</string>
     <string name="mui_channel_number">Broj kanala</string>
     <string name="mui_category_options">Opcije kategorije</string>
-    <string name="mui_this_channel_isn_t_playing">Ovaj kanal ne emitira</string>
-    <string name="mui_press_up_or_down_for_another_channel">Pritisni Gore ili Dolje za drugi kanal</string>
-    <string name="mui_languages">Jezici</string>
-    <string name="mui_audio_tracks">Zvučni zapisi</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Prati timove i lige da složiš Moj sport</string>
     <string name="mui_their_games_results_and_tables_show_up">Ovdje se prikazuju njihove utakmice, rezultati i tablice.</string>
     <string name="mui_replays_and_highlights">Reprize i najbolji trenuci</string>

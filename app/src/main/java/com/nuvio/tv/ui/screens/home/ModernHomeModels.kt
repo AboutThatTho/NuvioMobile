@@ -314,10 +314,9 @@ internal fun ModernCarouselItem.catalogCardMetrics(
             height = landscapeCardHeight
         )
 
-        PosterShape.SQUARE -> ModernCatalogCardMetrics(
-            width = portraitCardHeight,
-            height = portraitCardHeight
-        )
+        // Fork: songs and stations are the size of the Apps row's tiles.
+        PosterShape.SQUARE -> (if (com.nuvio.tv.livetv.home.SavedHomeIds.isMusic(metaPreview?.id.orEmpty())) portraitCardWidth else portraitCardHeight)
+            .let { ModernCatalogCardMetrics(width = it, height = it) }
 
         PosterShape.POSTER -> ModernCatalogCardMetrics(
             width = portraitCardWidth,
@@ -578,7 +577,7 @@ internal fun buildCatalogItem(
         title = item.name,
         logo = item.logo,
         description = item.description,
-        contentTypeText = when (item.apiType.lowercase()) {
+        contentTypeText = if (com.nuvio.tv.livetv.home.SavedHomeIds.isMusic(item.id)) null else when (item.apiType.lowercase()) {
             "movie" -> strTypeMovie.ifBlank { item.apiType.replaceFirstChar { ch -> ch.uppercase() } }
             "series" -> strTypeSeries.ifBlank { item.apiType.replaceFirstChar { ch -> ch.uppercase() } }
             else -> item.apiType.replaceFirstChar { ch -> ch.uppercase() }

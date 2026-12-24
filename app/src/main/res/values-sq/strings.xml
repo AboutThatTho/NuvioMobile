@@ -380,11 +380,9 @@
     <string name="settings_content_discovery">Përmbajtja &amp; Shtesa</string>
     <string name="settings_content_discovery_subtitle">Shtesa, shtojca, katalogë dhe burime zbulimi</string>
     <string name="settings_content_discovery_plugins_subtitle">Menaxho depot dhe ofruesit e transmetimeve</string>
-    <string name="settings_integration">Integrimet &amp; Gjurmimi</string>
     <string name="settings_playback">Riprodhimi</string>
     <string name="settings_tracking_title">Gjurmimi</string>
     <string name="settings_tracking_description">Lidh ofruesit e gjurmimit dhe zgjidh cili prej tyre furnizon Bibliotekën dhe Vazhdo shikimin.</string>
-    <string name="tracking_accounts_title">Llogaritë</string>
     <string name="tracking_accounts_subtitle">Lidh dhe menaxho shërbimet e gjurmimit</string>
     <string name="tracking_sources_title">Burimet</string>
     <string name="tracking_sources_subtitle">Zgjidh nga ku Nuvio lexon bibliotekën dhe progresin e shikimit. Scrobbling i riprodhimit mbetet aktiv për çdo shërbim të lidhur.</string>
@@ -2655,7 +2653,7 @@
     <string name="appearance_launcher_artwork">"Figura e nisësit"</string>
     <string name="appearance_launcher_artwork_subtitle">"Zgjidh si shfaqet Nuvio në ekranin kryesor të televizorit"</string>
     <string name="ambient_mode_title">"Mënyra Ambient"</string>
-    <string name="ambient_mode_subtitle">"Shfaq figura nga katalogët kur televizori rri pa punë"</string>
+    <string name="ambient_mode_subtitle">Shfaq figura nga katalogët ose fotot e tua kur televizori rri pa punë</string>
     <string name="ambient_mode_enabled_subtitle">"Mbush ekranin me sfonde pas njëfarë kohe pa prekur telekomandën"</string>
     <string name="ambient_mode_timeout">"Nis pas"</string>
     <string name="ambient_mode_timeout_subtitle">"Sa të pritet para se të nisë mënyra Ambient"</string>
@@ -3305,4 +3303,5 @@
     <string name="profile_pin_unlock_action">Shkyç</string>
     <string name="subtitle_on">Aktiv</string>
     <string name="livetv_guide_filter_unknown_help">Aktivizo “Përfshi gjuhët e panjohura” te filtrat e kanaleve për të parë transmetimet pa etiketë gjuhe.</string>
+    <string name="settings_integrations_subtitle">Llogaritë e tua të ndjekjes dhe shërbimet me të cilat punon Nuvio</string>
 </resources>

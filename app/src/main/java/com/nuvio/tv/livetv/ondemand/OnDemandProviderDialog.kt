@@ -1,13 +1,11 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -27,7 +24,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -42,12 +38,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
@@ -55,10 +48,7 @@ import com.nuvio.tv.livetv.ui.LiveDialog
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.MenuItem
 import com.nuvio.tv.livetv.ui.guideSurface
-import com.nuvio.tv.livetv.ui.guideSurfaceVariant
-import com.nuvio.tv.livetv.ui.liveCellColors
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -162,6 +152,7 @@ internal fun ProviderDetailDialog(
                     val seasons = episodes.map { it.season }.distinct()
                     val current = season ?: seasons.firstOrNull()
                     if (seasons.isNotEmpty()) {
+                        // clip-check: ok: its buttons keep their size when highlighted
                         LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             items(seasons) { s ->
                                 DialogPill(stringResource(R.string.iptv_od_season, s), s == current) { season = s }
@@ -209,30 +200,8 @@ private fun ProviderPlayRow(label: String, playModifier: Modifier, download: (()
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun DialogPill(label: String, selected: Boolean, icon: Boolean = false, focusRequester: FocusRequester? = null, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val colors = liveCellColors(focused = focused, idle = if (selected) guideSurfaceVariant() else Color.Transparent)
-    val shape = RoundedCornerShape(50)
-    Row(
-        modifier = (if (focusRequester != null) modifier.focusRequester(focusRequester) else modifier)
-            .clip(shape)
-            .background(colors.background)
-            .border(1.dp, if (focused) colors.border else NuvioTheme.colors.Border, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .spokenChosen(selected)
-            .combinedClickable(
-                role = Role.Button,
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick
-            )
-            .padding(horizontal = 16.dp, vertical = 7.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        if (icon) {
-            Icon(Icons.Default.Search, contentDescription = null, tint = colors.text, modifier = Modifier.size(15.dp))
-            Spacer(Modifier.width(6.dp))
-        }
-        LiveText(label, color = colors.text, size = LiveType.Body, weight = if (selected) FontWeight.SemiBold else FontWeight.Normal)
-    }
-}
+private fun DialogPill(label: String, selected: Boolean, icon: Boolean = false, focusRequester: FocusRequester? = null, modifier: Modifier = Modifier, onClick: () -> Unit) =
+    NuvioActionButton(
+        label, onClick, if (focusRequester != null) modifier.focusRequester(focusRequester) else modifier,
+        icon = if (icon) Icons.Default.Search else null, selected = selected
+    )

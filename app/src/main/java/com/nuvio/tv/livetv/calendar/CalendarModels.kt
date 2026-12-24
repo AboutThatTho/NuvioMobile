@@ -333,19 +333,22 @@ object SideMenuPages {
     const val DOWNLOADS = "downloads"
     const val YOUTUBE = "youtube"
     const val MUSIC = "music"
+    /** Music's Radio tab as a page of its own: off until it's switched on ([RADIO_ON]). */
+    const val RADIO = "radio"
+    private const val RADIO_ON = "radio_on"
     /** Every installed app (and the Apps row on Home). */
     const val APPS = "apps"
     /** Settings is always at the bottom of the menu (not in the order); this only lets it be taken off the menu. */
     const val SETTINGS = "settings"
 
     val DEFAULT_ORDER = listOf(
-        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC
+        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC, RADIO
     )
 
     val NAMES = mapOf(
         HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
         SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
-        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", APPS to "Apps"
+        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps"
     )
 
     /** The order as saved, with any page it doesn't mention in its usual place. */
@@ -363,7 +366,21 @@ object SideMenuPages {
         return out
     }
 
-    fun hidden(saved: String): Set<String> = saved.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+    fun hidden(saved: String): Set<String> {
+        val off = saved.split(',').map { it.trim() }.filter { it.isNotEmpty() }.toSet()
+        return if (RADIO_ON in off) off - RADIO else off + RADIO
+    }
+
+    /** What to save as hidden once [id] is taken off the menu ([off]) or put on it. */
+    fun withHidden(saved: String, id: String, off: Boolean): String {
+        val now = hidden(saved)
+        val next = when {
+            id != RADIO -> if (off) now + id else now - id
+            off -> now - RADIO_ON + RADIO
+            else -> now - RADIO + RADIO_ON
+        }
+        return next.joinToString(",")
+    }
 
     /** Live TV's own pages (a thin line goes above the first of them). */
     val LIVE_FAMILY = setOf(LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS)

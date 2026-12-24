@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">Rodoma dabar</string>
     <string name="iptv_calendar_watched_badge">✓ ŽIŪRĖTA</string>
     <string name="iptv_calendar_out_at_home">Galima žiūrėti namuose</string>
-    <string name="iptv_calendar_episodes_count">%1$d serijos</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d serijos (visas sezonas)</string>
     <string name="iptv_calendar_live_badge">● TIESIOGIAI</string>
     <string name="iptv_calendar_this_week">Šią savaitę</string>
     <string name="iptv_calendar_next_week">Kitą savaitę</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">Nustoti žiūrėti</string>
     <string name="iptv_player_back_to_live">Grįžti į tiesioginę transliaciją</string>
     <string name="iptv_player_go_live">Eiti į tiesioginę transliaciją</string>
-    <string name="iptv_player_sleep_timer_off">Miego laikmatis išjungtas</string>
     <string name="iptv_player_sleep_timer_set">Miego laikmatis: %1$d min.</string>
     <string name="iptv_player_bell_on_it">Ant jo</string>
     <string name="iptv_player_screen_size_set">Ekrano dydis: %1$s</string>

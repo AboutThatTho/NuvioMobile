@@ -65,9 +65,10 @@ internal fun MuiSyncColors() {
     val deep = c.blackSurfaces
     val skinned = c.skin.pages.takeUnless { deep } // Super AMOLED stays black in every theme
     val colors = MuiThemeColors(
-        background = c.Background, card = c.BackgroundCard, raised = c.BackgroundElevated, focus = c.FocusBackground,
+        background = c.Background, card = c.BackgroundCard, raised = c.BackgroundElevated, variant = c.SurfaceVariant, focus = c.FocusBackground,
         line = c.Border, ring = c.FocusRing, text = c.TextPrimary, dim = c.TextSecondary, star = c.Rating,
-        buttonFocus = scheme.onSurface, onButtonFocus = scheme.inverseOnSurface, buttonRim = c.skin.controlRim ?: Color.Transparent
+        buttonFocus = c.skin.navFocus?.fill ?: scheme.onSurface, onButtonFocus = c.skin.navFocus?.content ?: scheme.inverseOnSurface, buttonRim = c.skin.controlRim ?: Color.Transparent,
+        outlinedTabs = c.skin.outlinedTabs, glow = c.skin.glow
     )
     val page = if (skinned != null && c.Background != Color.Black) c.Page else null
     val accent = c.Secondary

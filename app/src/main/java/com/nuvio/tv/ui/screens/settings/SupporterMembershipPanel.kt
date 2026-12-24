@@ -387,7 +387,7 @@ private fun MembershipRefreshButton(
             containerColor = Color.Transparent,
             focusedContainerColor = NuvioTheme.colors.FocusBackground,
             contentColor = MembershipSecondaryText,
-            focusedContentColor = NuvioTheme.colors.Primary
+            focusedContentColor = NuvioTheme.colors.FocusContent
         ),
         shape = ButtonDefaults.shape(RoundedCornerShape(50))
     ) {
@@ -496,7 +496,7 @@ private fun MembershipPanelBack(
                 containerColor = NuvioTheme.colors.BackgroundCard,
                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
                 contentColor = NuvioTheme.colors.TextPrimary,
-                focusedContentColor = NuvioTheme.colors.Primary
+                focusedContentColor = NuvioTheme.colors.FocusContent
             ),
             shape = ButtonDefaults.shape(RoundedCornerShape(50))
         ) {

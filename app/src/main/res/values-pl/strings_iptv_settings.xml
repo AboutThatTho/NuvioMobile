@@ -788,6 +788,10 @@
     <string name="phone_same_menu_on">"Zmiana menu lub strony startowej tutaj albo na telewizorze zmienia oba. Wyłącz, aby ten telefon miał własne."</string>
     <string name="phone_same_menu_off">"Ten telefon ma własne menu i stronę startową. Włącz, aby wrócić do tych z launchera."</string>
     <string name="phone_own_menu_bar">"Pierwsze pięć stron poniżej tworzy pasek na dole."</string>
+    <string name="phone_menu_title">"Menu i strona startowa"</string>
+    <string name="phone_menu_about">"Strony w aplikacji, ich kolejność i strona, na której się otwiera. Wyłączona strona jest wyłączona wszędzie."</string>
+    <string name="phone_menu_pages_hint">"Dotknij strony, aby ją włączyć lub wyłączyć. Strzałki przesuwają ją w górę lub w dół."</string>
+    <string name="phone_menu_start_hint">"Przy następnym uruchomieniu aplikacja otworzy się na tej stronie."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Gdy aplikacja startuje"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Aplikacja otwiera się od razu na tej stronie; Wstecz otwiera menu jak zwykle. Działa od następnego uruchomienia aplikacji."</string>
     <string name="iptv_side_menu_pages">"Strony"</string>

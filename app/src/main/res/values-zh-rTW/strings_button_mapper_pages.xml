@@ -14,7 +14,7 @@
     <string name="button_mapper_page_apps">"應用程式頁面"</string>
     <string name="button_mapper_open_page_subtitle">"開啟「%1$s」頁面"</string>
     <string name="button_mapper_open_quick_settings">"開啟快速設定"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"開啟首頁頂端的快速設定"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">在目前畫面上開啟快速設定</string>
     <string name="button_mapper_open_google_home">"開啟 Google Home"</string>
     <string name="button_mapper_open_google_home_subtitle">"開啟快速設定中的 Google Home 面板（僅限 Google TV）"</string>
     <string name="button_mapper_open_now_playing">"跳至正在播放"</string>

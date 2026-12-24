@@ -26,6 +26,7 @@ PIECES = [
     ("Tabs", "`NuvioTab`, `NuvioTabSurface`", r"(?<!fun )\bNuvioTab(?:Surface)?\("),
     ("Highlight", "Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`)",
      r"\bskin(?:FocusFill|ControlRing)\("),
+    ("Cards", "A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`)", r"(?<!fun Modifier)\.(?:skinCard|muiCard)\("),
     ("Control edges", "Light edge of a small control at rest (`skinControlBorder`)", r"\bskinControlBorder\("),
     ("Side menu", "Highlighted entry (`skinNavFill`, `skinNavContent`)", r"\bskinNav(?:Fill|Content)\("),
     ("Settings rows", "Rows, rail and chips of the settings screens", r"(?<!fun )\b(?:settingsRowColors|settingsRowsAreSoft|settingsFocusFillColor)\("),
@@ -48,6 +49,73 @@ ON_PURPOSE = {
     "youtube/ShortsPlayer.kt": "A full-screen video.",
 }
 
+# A rounded surface filled with a card colour by hand has no edge in Glass: it has to be a skinCard. Tiny tags (corners
+# up to 8 dp), surfaces with a border of their own and gradients are left alone.
+CARD_FILL = re.compile(r"\.?clip\((?P<shape>(?:[^()]|\([^()]*\))*)\)\s*\.background\((?!Brush)(?P<fill>(?:[^()]|\((?:[^()]|\([^()]*\))*\))*)\)(?!\s*\.border\()")
+CARD_COLOUR = re.compile(r"\b(?:Mui\.(?:Card|Raised|Sheer|Panel)|BackgroundCard|BackgroundElevated|SurfaceVariant|SportsLook\.Card(?:Raised)?|ModernLook\.Card(?:Raised)?)\b")
+SMALL = re.compile(r"RoundedCornerShape\([1-8]\.dp\)")
+# Many small cells on one glass panel: an edge on each would be busy, and drawn for every cell while scrolling.
+PLAIN_CARDS = {"livetv/mui/MuiGuide.kt"}
+
+
+# A card or edge colour can be see-through already (Glass: white at 9%), so copy(alpha = ...) makes it nearly white.
+STRENGTHENED = re.compile(r"\b(?:Mui\.(?:Card|Raised|Sheer)|colors\.(?:BackgroundCard|SurfaceVariant|Border))\.copy\(alpha\b")
+
+
+def strengthened(text):
+    return [text.count("\n", 0, m.start()) + 1 for m in STRENGTHENED.finditer(text)]
+
+
+# A tab is Nuvio's own (ui/components/NuvioTabs.kt; `MuiTab`, `MuiTopRound`, `MuiSubTab` on the redesigned pages), so every
+# page's tabs are one size and colour. These draw theirs by hand, and why. Nothing else may.
+TABS_ON_PURPOSE = {
+    "MainSidebarLegacy.kt": "The side menu's entries.",
+    "ModernSidebarBlurPanel.kt": "The side menu's entries.",
+    "mobile/MobileScaffold.kt": "The phone's bottom bar.",
+    "livetv/mui/MuiGamePanel.kt": "The panel over a playing game: its tabs are moved by the panel.",
+    "youtube/NuTubeComments.kt": "The comments' sort, in YouTube's own look over the video.",
+    "ui/components/AvatarPickerGrid.kt": "Nuvio's own.",
+    "ui/components/ProfileEditorTabs.kt": "Nuvio's own.",
+    "ui/components/posteroptions/PosterListPickerDialog.kt": "Nuvio's own.",
+    "ui/screens/calendar/CalendarScreen.kt": "Nuvio's own.",
+    "ui/screens/collection/CollectionEditorTmdbPicker.kt": "Nuvio's own.",
+    "ui/screens/collection/CollectionManagementScreen.kt": "Nuvio's own.",
+    "ui/screens/detail/CommentsSection.kt": "Nuvio's own.",
+    "ui/screens/detail/EpisodeRatingsSection.kt": "Nuvio's own.",
+    "ui/screens/detail/EpisodesSeasonTabs.kt": "Nuvio's own.",
+    "ui/screens/detail/MetaDetailsBackdrop.kt": "Nuvio's own.",
+    "ui/screens/library/LibraryListDialogs.kt": "Nuvio's own.",
+    "ui/screens/player/EpisodesSidePanel.kt": "Nuvio's own.",
+    "ui/screens/settings/SettingsDesignSystem.kt": "Nuvio's own.",
+    "ui/screens/settings/SupportersContributorsScreen.kt": "Nuvio's own.",
+}
+TAB_PIECES = {"ui/components/NuvioTabs.kt", "livetv/mui/MuiKit.kt"}
+TAB_ROLE = re.compile(r"\bRole\.Tab\b")
+# A composable named like a tab that is told whether it is selected...
+TAB_FUN = re.compile(r"^[ \t]*(?:(?:private|internal|public) )?fun (?:\w+\.)?\w*Tab(?:Button|Chip|Item|Pill)?\((?P<args>[^{=]*?\bselected: Boolean.*?)\)\s*(?:=|\{).*?(?=^\}|^(?:@|/\*\*|(?:private |internal )?fun ))", re.M | re.S)
+# ...and draws itself.
+TAB_DRAWN = re.compile(r"\.background\(|\bButtonDefaults\.colors\(")
+TAB_SHARED = re.compile(r"\b(?:Nuvio(?:Sub)?Tab(?:Surface|Look)?|MuiTab|MuiTopRound|MuiSubTab)\(")
+
+
+def own_tabs(rel, text):
+    """Lines of [text] that draw a tab by hand."""
+    if rel in TAB_PIECES:
+        return []
+    at = {text.count("\n", 0, m.start()) + 1 for m in TAB_ROLE.finditer(text)
+          if not TAB_SHARED.search(text[text.rfind("\n", 0, m.start()) + 1:m.start()])}
+    at |= {text.count("\n", 0, m.start("args")) + 1 for m in TAB_FUN.finditer(text)
+           if TAB_DRAWN.search(m[0]) and not TAB_SHARED.search(m[0])}
+    return sorted(at)
+
+
+def plain_cards(rel, text):
+    if rel in PLAIN_CARDS:
+        return []
+    return [text.count("\n", 0, m.start()) + 1 for m in CARD_FILL.finditer(text)
+            if CARD_COLOUR.search(m["fill"]) and not SMALL.search(m["shape"])]
+
+
 WINDOW = re.compile(r"^(?!\s*(?:fun|import|\*|//))(?:.*[\s.(])?(?:MobileTouchDialog|Dialog|Popup)\(\s*(?:$|onDismissRequest|popupPositionProvider|alignment)", re.M)
 
 
@@ -60,10 +128,17 @@ def sources():
 def build():
     used = {name: [] for name, _, _ in PIECES}
     bare = []
+    cards = []
+    tabs = {}
+    strong = []
     for path, rel in sources():
         if rel in ("ui/components/SkinSurfaces.kt", "ui/theme/NuvioSkin.kt"):
             continue
         text = path.read_text(encoding="utf-8")
+        cards += [f"{rel}:{line}" for line in plain_cards(rel, text)]
+        strong += [f"{rel}:{line}" for line in strengthened(text)]
+        if at := own_tabs(rel, text):
+            tabs[rel] = at
         themed = False
         for name, _, pattern in PIECES:
             count = len(re.findall(pattern, text))
@@ -72,7 +147,7 @@ def build():
                 themed = themed or name in ("Panels", "Dialogs and menus")
         if WINDOW.search(text) and not themed:
             bare.append(rel)
-    return used, bare
+    return used, bare, cards, tabs, strong
 
 
 def render(used):
@@ -102,10 +177,16 @@ def render(used):
 
 
 def main():
-    used, bare = build()
+    used, bare, cards, tabs, strong = build()
     problems = [f"{rel}: opens a window (Dialog/Popup) without a themed piece. Draw its body with skinPanel or "
                 "NuvioDialog, or name it in ON_PURPOSE." for rel in bare if rel not in ON_PURPOSE]
     problems += [f"{rel}: in ON_PURPOSE but no longer needs to be; remove it." for rel in ON_PURPOSE if rel not in bare]
+    problems += [f"{at}: a card filled by hand. Use Modifier.skinCard(shape, fill), so every theme draws it." for at in cards]
+    problems += [f"{rel}:{line}: a tab drawn by hand. Use NuvioTab (MuiTab on the redesigned pages), so every page's tabs "
+                 "look the same, or name the file in TABS_ON_PURPOSE." for rel, at in tabs.items() if rel not in TABS_ON_PURPOSE for line in at]
+    problems += [f"{rel}: in TABS_ON_PURPOSE but no longer needs to be; remove it." for rel in TABS_ON_PURPOSE if rel not in tabs]
+    problems += [f"{at}: copy(alpha) on a card or edge colour turns nearly white in Glass. Use faded(), or solidCardColor / "
+                 "Mui.CardSolid over a picture (ui/theme/SeeThrough.kt)." for at in strong]
     text = render(used)
     if "--check" in sys.argv:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:

@@ -11,6 +11,9 @@ import android.content.Context
 import android.os.Environment
 import com.nuvio.tv.core.profile.ProfileScopedCredentialStore
 import com.nuvio.tv.core.profile.ProtectedProfilePreferences
+import com.nuvio.tv.radio.RadioCollections
+import com.nuvio.tv.radio.RadioLibrary
+import com.nuvio.tv.radio.RadioScrobble
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -57,6 +60,10 @@ internal class MediaProfileCleanup(private val app: Context) : ProfileScopedCred
         }
         MusicGeminiCache.clear(app, id)
         MusicHomeRows.removeProfile(app, id)
+        MusicHomePins.removeProfile(app, id)
+        RadioLibrary.removeProfile(app, id)
+        RadioCollections.removeProfile(app, id)
+        RadioScrobble.removeProfile(app, id)
         File(app.cacheDir, "MusicStream_p$id").deleteRecursively()
         val folder = app.getExternalFilesDir(Environment.DIRECTORY_MUSIC) ?: File(app.filesDir, "Music")
         File(folder, "NuvioDownloads_p$id").deleteRecursively()

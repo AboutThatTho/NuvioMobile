@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">Nu op tv</string>
     <string name="iptv_calendar_watched_badge">✓ GEKEKEN</string>
     <string name="iptv_calendar_out_at_home">Thuis te bekijken</string>
-    <string name="iptv_calendar_episodes_count">%1$d afleveringen</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d afleveringen (heel seizoen)</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Deze week</string>
     <string name="iptv_calendar_next_week">Volgende week</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">Stoppen met kijken</string>
     <string name="iptv_player_back_to_live">Terug naar live</string>
     <string name="iptv_player_go_live">Naar live</string>
-    <string name="iptv_player_sleep_timer_off">Slaaptimer uit</string>
     <string name="iptv_player_sleep_timer_set">Slaaptimer: %1$d min</string>
     <string name="iptv_player_bell_on_it">Aan</string>
     <string name="iptv_player_screen_size_set">Schermgrootte: %1$s</string>

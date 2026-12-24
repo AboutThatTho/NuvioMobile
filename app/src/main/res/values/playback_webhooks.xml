@@ -1,5 +1,5 @@
 <resources>
-    <string name="webhook_title">Playback webhooks</string>
+    <string name="webhook_title">Playback Webhooks</string>
     <string name="webhook_summary">Send playback events to Home Assistant or another automation service.</string>
     <string name="webhook_local">Only on this TV. Applies to all profiles. Use a trusted endpoint.</string>
     <string name="webhook_enable">Send playback events</string>

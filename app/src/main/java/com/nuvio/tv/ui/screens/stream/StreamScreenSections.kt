@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.stream
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.towardEnd
 import androidx.compose.ui.input.key.Key
@@ -339,7 +340,7 @@ internal fun RightStreamSection(
                         if (hazeState != null) {
                             Color(0xFF1C1C1E).copy(alpha = 0.65f)
                         } else {
-                            NuvioTheme.colors.BackgroundCard.copy(alpha = 0.5f)
+                            NuvioTheme.colors.BackgroundCard.faded(0.5f)
                         }
                     )
                     .padding(NuvioTheme.spacing.lg)

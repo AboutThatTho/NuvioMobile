@@ -433,5 +433,3 @@ internal fun LiveTvPlaybackController.describe(error: PlaybackException): String
         else -> "This channel isn't playing right now"
     }
 }
-
-// ---------------------------------------------------------------- sleep timer

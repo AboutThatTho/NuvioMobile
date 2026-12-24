@@ -68,6 +68,7 @@ val LocalNuvioFocusRingStyle = staticCompositionLocalOf {
 /** The app's colours as one theme ([NuvioSkin]) draws them. */
 private class SkinColors(palette: ThemeColorPalette, amoledMode: Boolean, amoledSurfacesMode: Boolean, skin: NuvioSkin) {
     val scheme = NuvioColorScheme(palette, amoledMode, amoledSurfacesMode, skin)
+    val focusRing = createFocusRingStyle(skin.palette)
     val extended = NuvioExtendedColors(
         backgroundElevated = scheme.BackgroundElevated,
         backgroundCard = scheme.BackgroundCard,
@@ -79,8 +80,15 @@ private class SkinColors(palette: ThemeColorPalette, amoledMode: Boolean, amoled
     )
 }
 
+/** The text styles in the font picked in Settings, before a theme puts its own on the headings. */
+@OptIn(ExperimentalTvMaterial3Api::class)
+private val LocalPlainTypography = staticCompositionLocalOf { NuvioTypography }
+
 /** What [SettingsTheme] switches to; null outside [NuvioTheme]. */
 private val LocalSettingsSkinColors = staticCompositionLocalOf<SkinColors?> { null }
+
+/** The colour theme before a theme draws it, for [SkinPreview]. */
+private val LocalPlainPalette = staticCompositionLocalOf { ThemeColors.White }
 
 @Composable
 fun NuvioTheme(
@@ -95,25 +103,22 @@ fun NuvioTheme(
     content: @Composable () -> Unit
 ) {
     val palette = remember(appTheme, customThemeColors) { ThemeColors.getColorPalette(appTheme, customThemeColors) }
-    val focusRingStyle = createFocusRingStyle(palette)
     val launcherColors = remember(palette, amoledMode, amoledSurfacesMode, launcherSkin) {
-        SkinColors(palette, amoledMode, amoledSurfacesMode, NuvioSkins.of(launcherSkin))
+        SkinColors(palette, amoledMode, amoledSurfacesMode, NuvioSkins.of(launcherSkin, palette))
     }
     val settingsColors = remember(palette, amoledMode, amoledSurfacesMode, settingsSkin) {
-        SkinColors(palette, amoledMode, amoledSurfacesMode, NuvioSkins.of(settingsSkin))
+        SkinColors(palette, amoledMode, amoledSurfacesMode, NuvioSkins.of(settingsSkin, palette))
     }
     val typography = buildNuvioTypography(getFontFamily(appFont))
-    val textStyles = buildNuvioTextStyles(typography)
 
     CompositionLocalProvider(
         LocalSettingsSkinColors provides settingsColors,
-        LocalNuvioTextStyles provides textStyles,
+        LocalPlainPalette provides palette,
         LocalAppTheme provides appTheme,
-        LocalThemePalette provides palette,
         LocalSettingsUiStyle provides settingsUiStyle,
-        LocalNuvioFocusRingStyle provides focusRingStyle
+        LocalPlainTypography provides typography
     ) {
-        ProvideSkinColors(launcherColors, typography) {
+        ProvideSkinColors(launcherColors) {
             com.nuvio.tv.livetv.ui.syncModernLook()
             androidx.compose.foundation.layout.Box(androidx.compose.ui.Modifier.fillMaxSize().mobileSemanticTap()) { content() } // Finger taps reach TV buttons
         }
@@ -125,16 +130,33 @@ fun NuvioTheme(
 @Composable
 fun SettingsTheme(content: @Composable () -> Unit) {
     val colors = LocalSettingsSkinColors.current
-    if (colors == null) content() else ProvideSkinColors(colors, MaterialTheme.typography, content)
+    if (colors == null) content() else ProvideSkinColors(colors, content)
+}
+
+/** [content] in the theme [spec] with the accent in use, whatever theme is on: for the sample page. Pure Black is left out. */
+@Composable
+internal fun SkinPreview(id: AppSkin, spec: SkinSpec = NuvioSkins.spec(id), content: @Composable () -> Unit) {
+    val palette = LocalPlainPalette.current
+    val colors = remember(palette, id, spec) { SkinColors(palette, amoledMode = false, amoledSurfacesMode = false, NuvioSkins.resolve(id, spec, palette)) }
+    ProvideSkinColors(colors, content)
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-private fun ProvideSkinColors(colors: SkinColors, typography: androidx.tv.material3.Typography, content: @Composable () -> Unit) {
+private fun ProvideSkinColors(colors: SkinColors, content: @Composable () -> Unit) {
     val scheme = colors.scheme
+    val plain = LocalPlainTypography.current
+    val typography = remember(plain, scheme.skin.headings) { scheme.skin.headings?.let { plain.withHeadings(it) } ?: plain }
+    val textStyles = remember(typography) { buildNuvioTextStyles(typography) }
     CompositionLocalProvider(
         LocalNuvioColors provides scheme,
-        LocalNuvioExtendedColors provides colors.extended
+        LocalNuvioExtendedColors provides colors.extended,
+        LocalThemePalette provides scheme.skin.palette,
+        LocalNuvioFocusRingStyle provides colors.focusRing,
+        LocalNuvioTextStyles provides textStyles,
+        // Fork: the phone library's Text without a style was drawn in the system's font.
+        androidx.compose.material3.LocalTextStyle provides
+            androidx.compose.material3.LocalTextStyle.current.copy(fontFamily = typography.bodyLarge.fontFamily)
     ) {
         MaterialTheme(
             colorScheme = darkColorScheme(
@@ -167,7 +189,7 @@ object NuvioTheme {
         @ReadOnlyComposable
         get() = LocalNuvioColors.current
 
-    /** The theme drawn here (Classic, Glass): for the shared pieces in SkinSurfaces.kt, not for screens. */
+    /** The theme drawn here (Classic, Glass, Material): for the shared pieces in SkinSurfaces.kt, not for screens. */
     val skin: NuvioSkin
         @Composable
         @ReadOnlyComposable

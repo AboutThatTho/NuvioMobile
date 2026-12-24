@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.mobile.mobileSeek
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioMotion
@@ -335,9 +337,9 @@ internal fun ControlButton(
             },
         colors = IconButtonDefaults.colors(
             containerColor = Color.Transparent,
-            focusedContainerColor = Color.White,
+            focusedContainerColor = skinNavFill(true, Color.White),
             contentColor = contentColor,
-            focusedContentColor = Color.Black
+            focusedContentColor = skinNavContent(true, Color.Black)
         ),
         // Phone: no growing under the highlight; the row scrolls there, and cut the bigger button off at its edge.
         scale = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) IconButtonDefaults.scale(focusedScale = 1f) else IconButtonDefaults.scale(),

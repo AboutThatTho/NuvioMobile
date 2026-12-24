@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.NuvioTab
+import com.nuvio.tv.ui.components.NuvioRoundButton
+import com.nuvio.tv.ui.components.NuvioActionButton
 import android.content.Context
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -24,7 +27,6 @@ import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.List
@@ -50,9 +52,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
@@ -114,11 +118,9 @@ internal fun GuidePhoneTop(
     val search = groups.firstOrNull { it.id == ChannelGroup.SEARCH }
     val shown = remember(groups) { groups.filter { it.id != ChannelGroup.SEARCH } }
     Column(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp)) {
-        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            Row(Modifier.clip(RoundedCornerShape(50)).background(guideSurface()).padding(3.dp)) {
-                ViewButton(stringResource(R.string.mobile_live_on_now), !view.timeline) { view.show(timeline = false); onNow() }
-                ViewButton(stringResource(R.string.mobile_live_timeline), view.timeline) { view.show(timeline = true); onNow() }
-            }
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), Arrangement.spacedBy(NuvioTheme.spacing.sm), Alignment.CenterVertically) {
+            ViewButton(stringResource(R.string.mobile_live_on_now), !view.timeline) { view.show(timeline = false); onNow() }
+            ViewButton(stringResource(R.string.mobile_live_timeline), view.timeline) { view.show(timeline = true); onNow() }
             Spacer(Modifier.weight(1f))
             if (search != null) RoundButton(Icons.Default.Search, stringResource(R.string.iptv_gx_search)) { onGroup(search) }
             RoundButton(Icons.Default.FiberManualRecord, stringResource(R.string.iptv_recordings_recordings), onClick = onRecordings)
@@ -152,43 +154,15 @@ internal fun GuidePhoneTop(
 }
 
 @Composable
-private fun ViewButton(label: String, on: Boolean, onClick: () -> Unit) {
-    Box(
-        Modifier.heightIn(min = 38.dp).clip(RoundedCornerShape(50))
-            .background(if (on) NuvioTheme.colors.Secondary else androidx.compose.ui.graphics.Color.Transparent)
-            .spokenChosen(on).clickable(role = Role.Tab, onClick = onClick).padding(horizontal = 16.dp),
-        contentAlignment = Alignment.Center
-    ) {
-        LiveText(label, size = LiveType.Body, weight = FontWeight.SemiBold, color = if (on) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary)
-    }
-}
+private fun ViewButton(label: String, on: Boolean, onClick: () -> Unit) = NuvioTab(text = label, selected = on, onClick = onClick)
 
 @Composable
-private fun RoundButton(icon: ImageVector, label: String, onClick: () -> Unit) {
-    Box(Modifier.size(44.dp).clip(CircleShape).clickable(role = Role.Button, onClick = onClick), contentAlignment = Alignment.Center) {
-        Icon(icon, contentDescription = label, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(22.dp))
-    }
-}
+private fun RoundButton(icon: ImageVector, label: String, onClick: () -> Unit) = NuvioRoundButton(icon, label, onClick)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun GroupButton(group: ChannelGroup, on: Boolean, onClick: () -> Unit, onHold: () -> Unit) {
-    Row(
-        Modifier.height(40.dp).clip(RoundedCornerShape(50))
-            .background(if (on) NuvioTheme.colors.FocusBackground else guideSurface())
-            .spokenChosen(on)
-            .combinedClickable(role = Role.Tab, onClick = onClick, onLongClick = onHold)
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        val ink = NuvioTheme.colors.TextPrimary
-        if (group.locked) {
-            Icon(Icons.Default.Lock, null, tint = ink, modifier = Modifier.size(14.dp))
-            Spacer(Modifier.width(6.dp))
-        }
-        LiveText(group.title, size = LiveType.Body, weight = FontWeight.SemiBold, color = ink)
-    }
-}
+private fun GroupButton(group: ChannelGroup, on: Boolean, onClick: () -> Unit, onHold: () -> Unit) =
+    NuvioActionButton(group.title, onClick, icon = if (group.locked) Icons.Default.Lock else null, selected = on, onLongClick = onHold)
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -236,7 +210,11 @@ internal fun GuidePhoneRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.width(GUIDE_PHONE_LOGO).fillMaxHeight().then(if (on != null) Modifier.spokenName(name) else Modifier), contentAlignment = Alignment.Center) {
-            ChannelLogo(channel.logo, backup = channel.logoBackup, size = 44.dp)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                ChannelLogo(channel.logo, backup = channel.logoBackup, size = 44.dp)
+                // With a show on, its title has the first line, so the channel's name goes here. The box already speaks it.
+                if (on != null) LiveText(name, Modifier.padding(horizontal = 4.dp).clearAndSetSemantics { }, NuvioTheme.colors.TextSecondary, LiveType.Small, align = TextAlign.Center)
+            }
         }
         Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -258,7 +236,7 @@ internal fun GuidePhoneRow(
                 }
             }
             LiveText(
-                next?.let { stringResource(R.string.mobile_live_next, formatClock(it.startMs, use24h), it.title) } ?: if (on != null) name else stringResource(R.string.iptv_guide_no_information),
+                next?.let { stringResource(R.string.mobile_live_next, formatClock(it.startMs, use24h), it.title) } ?: if (on != null) "" else stringResource(R.string.iptv_guide_no_information),
                 size = LiveType.Small, color = NuvioTheme.colors.TextSecondary
             )
         }

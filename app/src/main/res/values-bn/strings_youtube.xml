@@ -72,8 +72,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"শুধু এই টিভিতে অ্যাকাউন্টটি আনলিঙ্ক করে"</string>
     <string name="nutube_settings_thumbnail_previews">"হাইলাইটে প্রিভিউ"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"যে কার্ডে থামেন তাতে ছোট ক্লিপ চলে"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"প্রিভিউয়ের শব্দ"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"এটি চালু না থাকলে প্রিভিউ নীরব থাকে"</string>
     <string name="nutube_settings_automatically_select_subtitles">"ডিফল্টভাবে সাবটাইটেল চালু"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"ভিডিওতে আপনার ভাষার সাবটাইটেল থাকলেই চালু করে"</string>
     <string name="nutube_settings_content_region">"ভিডিওর দেশ"</string>
@@ -92,7 +90,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"ভিডিওর ভেতর থেকে নেওয়া স্থির ছবি"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"nuTube পেজে কী দেখাবে তা ফিল্টার করুন। হিস্ট্রি কখনও ফিল্টার হয় না।"</string>
     <string name="nutube_settings_hide_shorts">"Shorts লুকান"</string>
-    <string name="nutube_settings_short_vertical_videos">"এক মিনিটের কম খাড়া ক্লিপ"</string>
+    <string name="nutube_settings_short_vertical_videos">"এক মিনিটের কম খাড়া ক্লিপ। সার্চে এগুলোর জন্য এখনও একটি সারি থাকে"</string>
+    <string name="nutube_preview_with_sound">"শব্দসহ"</string>
+    <string name="nutube_preview_no_sound">"শব্দ ছাড়া"</string>
     <string name="nutube_settings_hide_watched_videos">"দেখা ভিডিও লুকান"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"এখানে বা আপনার অ্যাকাউন্টে প্রায় শেষ করা ভিডিও বাদ দেয়"</string>
     <string name="nutube_settings_hide_upcoming_videos">"এখনও লাইভ হয়নি এমন ভিডিও লুকান"</string>

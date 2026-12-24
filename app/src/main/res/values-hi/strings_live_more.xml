@@ -14,13 +14,6 @@
     <string name="live_leagues_womens">महिला प्रतियोगिताएँ</string>
     <string name="live_leagues_hide_all">सभी प्रतियोगिताएँ छिपाएँ</string>
     <string name="live_leagues_show_all">सभी प्रतियोगिताएँ दिखाएँ</string>
-    <string name="live_picture_quality">तस्वीर की क्वालिटी</string>
-    <string name="live_reload_video">वीडियो फिर लोड करें</string>
-    <string name="live_channel_hidden">छिपा दिया। \'दृश्यता प्रबंधित करें\' से वापस लाएँ।</string>
-    <string name="live_cant_replay">यह चैनल उसे दोबारा नहीं चला सकता</string>
-    <string name="live_sleep_timer_minutes">स्लीप टाइमर: %1$d मिनट</string>
-    <string name="live_info_resolution">रिज़ॉल्यूशन</string>
-    <string name="live_info_captions">सबटाइटल</string>
     <string name="live_in_the_bar">पट्टी पर</string>
     <string name="live_not_in_the_bar">पट्टी पर नहीं</string>
     <string name="live_official_trailer">आधिकारिक ट्रेलर</string>
@@ -29,12 +22,4 @@
     <string name="live_maybe_showing">शायद</string>
     <string name="live_youtube_short">YouTube Short</string>
     <string name="music_source_no_picker">इस टीवी में सिस्टम फ़ाइल पिकर नहीं है। \'इस टीवी पर\' आज़माएँ।</string>
-    <plurals name="live_channel_count">
-        <item quantity="one">%1$d चैनल</item>
-        <item quantity="other">%1$d चैनल</item>
-    </plurals>
-    <plurals name="live_copy_count">
-        <item quantity="one">%1$d कॉपी</item>
-        <item quantity="other">%1$d कॉपी</item>
-    </plurals>
 </resources>

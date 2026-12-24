@@ -121,8 +121,6 @@
     <string name="iptv_calendar_on_now">এখন চলছে</string>
     <string name="iptv_calendar_watched_badge">✓ দেখা হয়েছে</string>
     <string name="iptv_calendar_out_at_home">বাড়িতে দেখার জন্য এসেছে</string>
-    <string name="iptv_calendar_episodes_count">%1$dটি পর্ব</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$dটি পর্ব (পুরো সিজন)</string>
     <string name="iptv_calendar_live_badge">● লাইভ</string>
     <string name="iptv_calendar_this_week">এই সপ্তাহ</string>
     <string name="iptv_calendar_next_week">পরের সপ্তাহ</string>
@@ -555,7 +553,6 @@
     <string name="iptv_player_stop_watching">দেখা বন্ধ করুন</string>
     <string name="iptv_player_back_to_live">লাইভে ফিরুন</string>
     <string name="iptv_player_go_live">লাইভে যান</string>
-    <string name="iptv_player_sleep_timer_off">স্লিপ টাইমার বন্ধ</string>
     <string name="iptv_player_sleep_timer_set">স্লিপ টাইমার: %1$d মিনিট</string>
     <string name="iptv_player_bell_on_it">এটিতে</string>
     <string name="iptv_player_screen_size_set">স্ক্রিনের সাইজ: %1$s</string>

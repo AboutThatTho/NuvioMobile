@@ -1,6 +1,6 @@
 package com.nuvio.tv.ui.screens.addon
 
-import com.nuvio.tv.mobile.pageBackground
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -75,6 +75,7 @@ import com.nuvio.tv.domain.model.Addon
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
+import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import com.nuvio.tv.ui.components.TrackingAddonConsentDialog
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -175,7 +176,7 @@ fun AddonManagerScreen(
         Box(
             modifier = Modifier
                 .fillMaxSize()
-                .pageBackground(NuvioTheme.colors.Page),
+                .pageBackground(),
             contentAlignment = Alignment.Center
         ) {
             LoadingIndicator()
@@ -410,7 +411,7 @@ fun AddonManagerScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .pageBackground(NuvioTheme.colors.Page)
+            .pageBackground()
     ) {
         TvReorderList(
             items = addonRows,
@@ -423,7 +424,7 @@ fun AddonManagerScreen(
             onCancelMove = viewModel::cancelAddonMove,
             modifier = Modifier
                 .fillMaxSize()
-                .focusRestorer(deleteRestoreFallback ?: surfaceFocusRequester),
+                .focusRestorer(deleteRestoreFallback ?: surfaceFocusRequester).settingsArrowRoom(addonOrderScrollState),
             scrollState = addonOrderScrollState,
             contentPadding = PaddingValues(horizontal = 36.dp, vertical = 28.dp),
             header = {
@@ -555,7 +556,7 @@ fun AddonManagerScreen(
                                         containerColor = NuvioTheme.colors.BackgroundCard,
                                         contentColor = NuvioTheme.colors.TextPrimary,
                                         focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                        focusedContentColor = NuvioTheme.colors.Primary
+                                        focusedContentColor = NuvioTheme.colors.FocusContent
                                     ),
                                     shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
                                 ) {

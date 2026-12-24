@@ -1,6 +1,7 @@
 package com.nuvio.tv.youtube
 
 import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -28,7 +29,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.material.icons.Icons
@@ -225,7 +225,7 @@ internal fun NuTubeChannelHeader(
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
-            Box(Modifier.size(avatarSize).clip(CircleShape).background(NuvioTheme.colors.BackgroundCard)) {
+            Box(Modifier.size(avatarSize).skinCard(CircleShape, NuvioTheme.colors.BackgroundCard)) {
                 if (channel.avatar != null) {
                     AsyncImage(
                         model = channel.avatar,

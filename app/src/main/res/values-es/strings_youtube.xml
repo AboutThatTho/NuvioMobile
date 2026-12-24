@@ -200,8 +200,6 @@
     <string name="nutube_settings_removes_the_account_from_this_device">"Desvincula esta cuenta solo en esta TV"</string>
     <string name="nutube_settings_thumbnail_previews">"Vista previa al resaltar"</string>
     <string name="nutube_settings_play_a_preview_when_you_pause_on_a">"Se reproduce un clip corto en la tarjeta en la que te detienes"</string>
-    <string name="nutube_settings_thumbnail_previews_play_with_sound">"Sonido de la vista previa"</string>
-    <string name="nutube_settings_off_plays_previews_muted">"Las vistas previas no tienen sonido a menos que actives esto"</string>
     <string name="nutube_settings_automatically_select_subtitles">"Subtítulos activados por defecto"</string>
     <string name="nutube_settings_start_nutube_videos_with_your_preferred_subtitles_when">"Activa los subtítulos en tu idioma siempre que el vídeo los tenga"</string>
     <string name="nutube_settings_content_region">"País de los vídeos"</string>
@@ -220,7 +218,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Una imagen tomada del propio vídeo"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtra lo que muestra la página de nuTube. El historial nunca se filtra."</string>
     <string name="nutube_settings_hide_shorts">"Ocultar Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Clips verticales de menos de un minuto"</string>
+    <string name="nutube_settings_short_vertical_videos">"Clips verticales de menos de un minuto. La búsqueda sigue teniendo una fila para ellos"</string>
+    <string name="nutube_preview_with_sound">"Con sonido"</string>
+    <string name="nutube_preview_no_sound">"Sin sonido"</string>
     <string name="nutube_settings_hide_watched_videos">"Ocultar lo que ya has visto"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Omite los vídeos que casi has terminado, aquí o en tu cuenta"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Ocultar vídeos que aún no han empezado"</string>

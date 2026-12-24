@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.plugin
 
+import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -63,7 +64,6 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Switch
-import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import androidx.compose.ui.res.stringResource
@@ -125,14 +125,7 @@ internal fun PluginStreamGroupingCard(
 
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.lg))
 
-            Switch(
-                checked = groupStreamsByRepository,
-                onCheckedChange = null,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = NuvioTheme.colors.Secondary,
-                    checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
-                )
-            )
+            NuvioSwitch(groupStreamsByRepository)
         }
     }
 }
@@ -191,14 +184,7 @@ internal fun PluginsEnabledCard(
 
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.lg))
 
-            Switch(
-                checked = pluginsEnabled,
-                onCheckedChange = null,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = NuvioTheme.colors.Secondary,
-                    checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
-                )
-            )
+            NuvioSwitch(pluginsEnabled)
         }
     }
 }

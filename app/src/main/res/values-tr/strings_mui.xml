@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Kanalı yeniden adlandır</string>
     <string name="mui_channel_number">Kanal numarası</string>
     <string name="mui_category_options">Kategori seçenekleri</string>
-    <string name="mui_this_channel_isn_t_playing">Bu kanal yayında değil</string>
-    <string name="mui_press_up_or_down_for_another_channel">Başka kanal için Yukarı veya Aşağı\'ya basın</string>
-    <string name="mui_languages">Diller</string>
-    <string name="mui_audio_tracks">Ses parçaları</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Sporlarım\'ı oluşturmak için takım ve lig takip edin</string>
     <string name="mui_their_games_results_and_tables_show_up">Maçları, sonuçları ve puan durumları burada görünür.</string>
     <string name="mui_replays_and_highlights">Tekrarlar ve özetler</string>

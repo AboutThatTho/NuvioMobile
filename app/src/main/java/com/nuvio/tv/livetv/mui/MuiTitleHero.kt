@@ -48,12 +48,12 @@ internal fun MuiTitleHero(
             // Darker at the bottom and on the left, where the text sits.
             Box(
                 Modifier.fillMaxSize().background(
-                    Brush.verticalGradient(0f to Mui.Card.copy(alpha = 0.1f), 0.5f to Mui.Card.copy(alpha = 0.6f), 1f to Mui.Card)
+                    Brush.verticalGradient(0f to Mui.CardSolid.copy(alpha = 0.1f), 0.5f to Mui.CardSolid.copy(alpha = 0.6f), 1f to Mui.CardSolid)
                 )
             )
             Box(
                 Modifier.fillMaxSize().background(
-                    Brush.horizontalGradient(0f to Mui.Card.copy(alpha = 0.85f), 0.6f to Mui.Card.copy(alpha = 0.25f), 1f to Mui.Card.copy(alpha = 0f))
+                    Brush.horizontalGradient(0f to Mui.CardSolid.copy(alpha = 0.85f), 0.6f to Mui.CardSolid.copy(alpha = 0.25f), 1f to Mui.CardSolid.copy(alpha = 0f))
                 )
             )
         }

@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="live_category_favorite">Agregar a categorías favoritas</string>
-    <string name="live_reload_video">Recargar video</string>
-    <string name="live_channel_hidden">Oculto. Recupéralo en Administrar visibilidad.</string>
 </resources>

@@ -1,9 +1,8 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,7 +57,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -72,6 +70,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import coil3.compose.AsyncImage
+import com.nuvio.tv.ui.components.fittedCardWidth
 
 /**
  * Keys for the feed's rows and cards.
@@ -124,7 +123,7 @@ internal fun Content(
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     // Cards follow Home's wide cards (Settings > Layout poster size); a phone fits two.
-    val cardWidth = rememberNuTubeCardWidth(pageStartInset + pageEndInset, inRow = state.rows.isNotEmpty())
+    val usualCardWidth = rememberNuTubeCardWidth(pageStartInset + pageEndInset, inRow = state.rows.isNotEmpty())
     var needsInitialFocus by remember { mutableStateOf(true) }
     // The row whose cards last held focus. Re-running the vertical animate-scroll for every
     // horizontal focus move made the whole feed bounce while browsing a row.
@@ -270,9 +269,9 @@ internal fun Content(
           val prefetchContext = LocalContext.current
           val prefetchDensity = LocalDensity.current
           val latestRows = rememberUpdatedState(state.rows)
-          LaunchedEffect(rowsState, cardWidth) {
+          LaunchedEffect(rowsState, usualCardWidth) {
               val loader = coil3.SingletonImageLoader.get(prefetchContext)
-              val widthPx = with(prefetchDensity) { cardWidth.roundToPx() }.coerceAtLeast(1)
+              val widthPx = with(prefetchDensity) { usualCardWidth.roundToPx() }.coerceAtLeast(1)
               val perRow = (prefetchContext.resources.displayMetrics.widthPixels / widthPx + 1).coerceIn(1, 10)
               snapshotFlow { rowsState.layoutInfo.visibleItemsInfo.lastOrNull()?.index ?: -1 }
                   .distinctUntilChanged()
@@ -319,7 +318,7 @@ internal fun Content(
                             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
                         ) {
                             itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
-                                ItemCard(v, viewModel, Modifier.width(cardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
+                                ItemCard(v, viewModel, Modifier.width(usualCardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
                                     nav.focused(rowIndex, i)
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on
@@ -380,6 +379,7 @@ internal fun Content(
             FeedGridBack(gridNav, state, gridState, firstCardFocus, firstGridCardIndex)
             val gridKeys = remember(state.grid) { uniqueKeys(state.grid.map(::itemKey)) }
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+            val cardWidth = fittedCardWidth(maxWidth - FOCUS_ROOM * 2, usualCardWidth, CARD_GAP)
             val gridColumnCount = nuTubeGridColumns(maxWidth - FOCUS_ROOM * 2, cardWidth)
             LazyVerticalGrid(
                 state = gridState,
@@ -436,7 +436,7 @@ private fun ChannelsSplit(
             firstFocus?.let { runCatching { it.requestFocus() } }
         }
     }
-    Row(Modifier.fillMaxSize(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+    Row(Modifier.fillMaxSize().padding(start = CARD_EDGE), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
         LazyColumn(state = channelListState, modifier = Modifier.width(300.dp).fillMaxHeight(), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             itemsIndexed(state.grid) { i, channel ->
                 var focused by remember { mutableStateOf(false) }
@@ -458,8 +458,7 @@ private fun ChannelsSplit(
                         .then(if (i == 0 && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
                         .then(if (i == 0 && upFocus != null) Modifier.focusProperties { up = upFocus } else Modifier)
                         .then(if (isCurrent) Modifier.focusRequester(currentChannelFocus) else Modifier)
-                        .clip(RoundedCornerShape(10.dp))
-                        .border(if (focused) com.nuvio.tv.ui.theme.NuvioTheme.focusRing.border(com.nuvio.tv.ui.theme.NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(10.dp))
+                        .nuvioRowLook(focused, RoundedCornerShape(10.dp), if (isCurrent) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
                         .onFocusChanged {
                             focused = it.isFocused
                             if (it.isFocused) {
@@ -493,7 +492,6 @@ private fun ChannelsSplit(
                         }
                         .spokenChosen(isCurrent)
                         .clickable(role = Role.Button) { viewModel.openSubscribedChannel(channel) }
-                        .background(if (isCurrent) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
                         .padding(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -528,8 +526,9 @@ private fun ChannelsSplit(
                     (info.visibleItemsInfo.lastOrNull()?.index ?: 0) >= info.totalItemsCount - 6
                 }.collect { nearEnd -> if (nearEnd) viewModel.previewMore() }
             }
-            val previewCardWidth = rememberNuTubeCardWidth(0.dp)
+            val usualPreviewWidth = rememberNuTubeCardWidth(0.dp)
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxSize()) {
+            val previewCardWidth = fittedCardWidth(maxWidth - FOCUS_ROOM * 2, usualPreviewWidth, CARD_GAP)
             val previewColumns = nuTubeGridColumns(maxWidth - FOCUS_ROOM * 2, previewCardWidth)
             LazyVerticalGrid(
                 state = gridState,

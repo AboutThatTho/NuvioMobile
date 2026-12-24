@@ -2,12 +2,13 @@
 
 package com.nuvio.tv.livetv.home
 
+import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusRestorer
@@ -40,7 +41,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
@@ -67,6 +67,7 @@ import com.nuvio.tv.livetv.ui.LiveTvViewModel
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.minutesLeftLabel
 import com.nuvio.tv.livetv.ui.spokenPlaying
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.screens.home.centredUnderHero
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -215,7 +216,7 @@ private fun ChannelsRow(
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         HomeRowScroll(style.startPadding) {
         LazyRow(
-            modifier = Modifier.centredUnderHero(listState).keepFocusIn(right = true),
+            modifier = Modifier.centredUnderHero(listState).rowEdgeFade(listState, style.startPadding).keepFocusIn(right = true),
             state = listState,
             contentPadding = PaddingValues(start = style.startPadding, end = maxOf(style.startPadding, 24.dp), top = 4.dp, bottom = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(style.cardSpacing)
@@ -264,17 +265,8 @@ private fun ChannelsRow(
 
 /** A focusable card frame: the theme's highlight ring and a small lift when highlighted. */
 @Composable
-private fun Modifier.homeCardFrame(focused: Boolean, corner: Dp, background: Color): Modifier {
-    val shape = RoundedCornerShape(corner)
-    return this
-        .graphicsLayer { val s = if (focused) 1.04f else 1f; scaleX = s; scaleY = s }
-        .clip(shape)
-        .background(background)
-        .then(
-            if (focused) Modifier.border(2.dp, NuvioTheme.focusRing.brush(), shape)
-            else Modifier.border(1.dp, LiveLook.Tint.copy(alpha = 0.16f), shape)
-        )
-}
+private fun Modifier.homeCardFrame(focused: Boolean, corner: Dp, background: Color): Modifier =
+    nuvioTileLook(focused, RoundedCornerShape(corner), background, BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.16f)))
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -479,7 +471,7 @@ private fun SportsRow(
         val scope = androidx.compose.runtime.rememberCoroutineScope()
         HomeRowScroll(style.startPadding) {
         LazyRow(
-            modifier = Modifier.centredUnderHero(listState).keepFocusIn(right = true),
+            modifier = Modifier.centredUnderHero(listState).rowEdgeFade(listState, style.startPadding).keepFocusIn(right = true),
             state = listState,
             contentPadding = PaddingValues(start = style.startPadding, end = maxOf(style.startPadding, 24.dp), top = 4.dp, bottom = 4.dp),
             horizontalArrangement = Arrangement.spacedBy(style.cardSpacing)

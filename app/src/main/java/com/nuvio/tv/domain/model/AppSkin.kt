@@ -3,7 +3,8 @@ package com.nuvio.tv.domain.model
 /** A theme: how menus, buttons and panels are drawn. The colour theme ([AppTheme]) is picked separately. */
 enum class AppSkin {
     CLASSIC,
-    GLASS;
+    GLASS,
+    MATERIAL;
 
     companion object {
         /** The theme saved as [name]; Classic for none, or one this version doesn't have. */

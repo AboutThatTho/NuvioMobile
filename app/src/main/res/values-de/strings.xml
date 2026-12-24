@@ -377,7 +377,6 @@
     <string name="settings_account">Konto</string>
     <string name="settings_profiles">Profile</string>
     <string name="settings_layout">Layout</string>
-    <string name="settings_integration">Integrationen &amp; Tracking</string>
     <string name="settings_playback">Wiedergabe</string>
 <string name="settings_advanced">Erweitert</string>
 <string name="settings_advanced_subtitle">Netzwerkgeschwindigkeit testen</string>
@@ -2167,7 +2166,7 @@
     <string name="appearance_launcher_artwork">"Launcher-Grafik"</string>
     <string name="appearance_launcher_artwork_subtitle">"Wähle, wie Nuvio auf dem TV-Startbildschirm erscheint"</string>
     <string name="ambient_mode_title">"Ambient-Modus"</string>
-    <string name="ambient_mode_subtitle">"Zeigt Bilder aus deinen Katalogen, wenn der Fernseher ruht"</string>
+    <string name="ambient_mode_subtitle">Zeigt Bilder aus deinen Katalogen oder deine eigenen Fotos, wenn der Fernseher ruht</string>
     <string name="ambient_mode_enabled_subtitle">"Füllt den Bildschirm mit Hintergründen, wenn eine Zeit lang keine Taste gedrückt wird"</string>
     <string name="ambient_mode_timeout">"Start nach"</string>
     <string name="ambient_mode_timeout_subtitle">"Wartezeit, bis der Ambient-Modus startet"</string>
@@ -2232,7 +2231,6 @@
     <string name="settings_content_discovery_plugins_subtitle">"Repositorys und Stream-Anbieter verwalten"</string>
     <string name="settings_tracking_title">"Tracking"</string>
     <string name="settings_tracking_description">"Verbinde Tracking-Dienste und wähle, welcher Bibliothek und „Weiter ansehen“ speist."</string>
-    <string name="tracking_accounts_title">"Konten"</string>
     <string name="tracking_accounts_subtitle">"Tracking-Dienste verbinden und verwalten"</string>
     <string name="tracking_sources_title">"Quellen"</string>
     <string name="tracking_sources_subtitle">"Wähle, woher Nuvio Bibliothek und Fortschritt liest. Die Wiedergabe scrobbelt an jeden verbundenen Dienst."</string>
@@ -3440,4 +3438,5 @@
     <string name="profile_pin_unlock_action">Entsperren</string>
     <string name="subtitle_on">An</string>
     <string name="livetv_guide_filter_unknown_help">Aktiviere in den Senderfiltern „Unbekannte Sprachen einschließen“, um Feeds ohne Sprachangabe anzuzeigen.</string>
+    <string name="settings_integrations_subtitle">Deine Tracking-Konten und die Dienste, mit denen Nuvio arbeitet</string>
 </resources>

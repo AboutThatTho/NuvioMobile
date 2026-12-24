@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
+import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
@@ -379,7 +380,7 @@ internal fun SubtitleDelayOverlay(
                     } else {
                         Color.White.copy(alpha = 0.11f)
                     },
-                    focusedContainerColor = Color.White.copy(alpha = 0.22f)
+                    focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.22f))
                 ),
                 shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
             ) {
@@ -416,7 +417,7 @@ internal fun SubtitleDelayOverlay(
                     } else {
                         Color.White.copy(alpha = 0.11f)
                     },
-                    focusedContainerColor = Color.White.copy(alpha = 0.22f)
+                    focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.22f))
                 ),
                 shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
             ) {

@@ -2,19 +2,16 @@
 
 package com.nuvio.tv.ui.discover
 
-import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.NuvioButtonSurface
 import androidx.annotation.StringRes
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
@@ -29,9 +26,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.LocalContentColor
@@ -39,7 +33,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.DiscoverRating
-import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @StringRes
@@ -75,25 +68,7 @@ fun DiscoverRateChip(
     focusRequester: FocusRequester? = null
 ) {
     val requester = if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier
-    val secondary = NuvioTheme.colors.Secondary
-    val shape = RoundedCornerShape(NuvioTheme.radii.full)
-    Button(
-        onClick = onClick,
-        modifier = modifier.then(requester),
-        shape = ButtonDefaults.shape(shape),
-        scale = ButtonDefaults.scale(focusedScale = 1f),
-        colors = ButtonDefaults.colors(
-            containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.TextPrimary,
-            contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.Background
-        ),
-        border = ButtonDefaults.border(
-            border = if (selected) Border(androidx.compose.foundation.BorderStroke(1.dp, secondary), shape = shape) else Border.None,
-            focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
-        ),
-        contentPadding = PaddingValues(horizontal = 16.dp, vertical = 10.dp)
-    ) { ChipContent(rating, 18.dp, MaterialTheme.typography.labelLarge) }
+    NuvioButtonSurface(onClick, modifier.then(requester), selected = selected, lift = false) { ChipContent(rating, 18.dp, MaterialTheme.typography.labelLarge) }
 }
 
 @Composable
