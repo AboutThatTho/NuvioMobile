@@ -555,9 +555,9 @@
     <string name="ambient_mode_album_all">Όλες οι φωτογραφίες</string>
     <string name="ambient_mode_album_missing">Δεν βρέθηκε</string>
     <string name="side_menu_line_above_nutube">Γραμμή πάνω από το nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Η λεπτή γραμμή πάνω από το nuTube στο πλευρικό μενού. Όταν είναι απενεργοποιημένη, οι σελίδες είναι λίγο πιο κοντά.</string>
+    <string name="side_menu_line_above_nutube_desc">"Η λεπτή γραμμή πάνω από το nuTube στο πλευρικό μενού."</string>
     <string name="side_menu_logo">Λογότυπο</string>
-    <string name="side_menu_logo_desc">Το λογότυπο του Nuvio Launcher στην κορυφή του πλευρικού μενού, στο χρώμα που επιλέχθηκε για το εικονίδιο της εφαρμογής. Όταν είναι απενεργοποιημένο, οι σελίδες γεμίζουν το μενού.</string>
+    <string name="side_menu_logo_desc">"Το λογότυπο του Nuvio Launcher στην κορυφή του πλευρικού μενού, στο χρώμα που επιλέχθηκε για το εικονίδιο της εφαρμογής."</string>
     <string name="launcher_settings_interface_size">Μέγεθος περιβάλλοντος</string>
     <string name="launcher_settings_interface_size_desc">Πόσο μεγάλα είναι όλα στην Αρχική. Με μικρότερο χωράνε περισσότερα στην οθόνη. Τα μεγέθη που ορίσατε για πλακίδια εφαρμογών και αφίσες ισχύουν.</string>
     <string name="launcher_settings_text_size">Μέγεθος κειμένου</string>

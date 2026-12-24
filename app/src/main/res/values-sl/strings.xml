@@ -2377,7 +2377,6 @@
     <string name="autoplay_next_episode_fallback_sub">"Če skupine za zaporedno gledanje ni, samodejno izbere prvi razpoložljivi vir. Če je izklopljeno, prikaže izbiro virov."</string>
     <string name="autoplay_reuse_binge_group">"Ponovno uporabi skupino za zaporedno gledanje"</string>
     <string name="autoplay_reuse_binge_group_sub">"Zapomni si in ponovno uporabi zadnjo skupino med sejami (Nadaljuj z ogledom, Podrobnosti itd.)."</string>
-    <string name="layout_section_sidebar">"Stranska vrstica in krmarjenje"</string>
     <string name="layout_section_card_depth_desc">"Sij roba in lesk na slikovnih karticah."</string>
     <string name="layout_section_custom_poster_desc">"Uporabi grafike iz zunanje storitve za plakate."</string>
     <string name="layout_hide_calendar">"Skrij koledar"</string>

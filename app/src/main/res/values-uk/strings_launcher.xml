@@ -561,9 +561,9 @@
     <string name="ambient_mode_album_all">Усі фото</string>
     <string name="ambient_mode_album_missing">Не знайдено</string>
     <string name="side_menu_line_above_nutube">Лінія над nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Тонка лінія над nuTube в бічному меню. Якщо вимкнено, сторінки розташовані трохи щільніше.</string>
+    <string name="side_menu_line_above_nutube_desc">"Тонка лінія над nuTube в бічному меню."</string>
     <string name="side_menu_logo">Логотип</string>
-    <string name="side_menu_logo_desc">Логотип Nuvio Launcher угорі бічного меню в кольорі, вибраному для значка застосунку. Якщо вимкнено, сторінки заповнюють меню.</string>
+    <string name="side_menu_logo_desc">"Логотип Nuvio Launcher угорі бічного меню в кольорі, вибраному для значка застосунку."</string>
     <string name="launcher_settings_interface_size">Розмір інтерфейсу</string>
     <string name="launcher_settings_interface_size_desc">Розмір усього на Головній. Менший вміщує більше на екрані. Розміри плиток застосунків і постерів усе одно враховуються.</string>
     <string name="launcher_settings_text_size">Розмір тексту</string>

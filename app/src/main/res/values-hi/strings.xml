@@ -1559,7 +1559,6 @@
     <string name="autoplay_next_episode_fallback_sub">"बिंज ग्रुप न मिले तो पहली उपलब्ध स्ट्रीम अपने-आप चुनें। बंद होने पर इसके बजाय स्ट्रीम पिकर दिखता है।"</string>
     <string name="autoplay_reuse_binge_group">"बिंज ग्रुप दोबारा इस्तेमाल करें"</string>
     <string name="autoplay_reuse_binge_group_sub">"पिछला बिंज ग्रुप याद रखें और अलग सत्रों में दोबारा इस्तेमाल करें (देखना जारी रखें, विवरण आदि)।"</string>
-    <string name="layout_section_sidebar">"साइडबार और नेविगेशन"</string>
     <string name="layout_section_card_depth_desc">"इमेज कार्ड पर किनारे की रोशनी और चमक।"</string>
     <string name="layout_section_custom_poster_desc">"बाहरी पोस्टर सेवा का आर्टवर्क इस्तेमाल करें।"</string>
     <string name="layout_hide_calendar">"कैलेंडर छिपाएँ"</string>

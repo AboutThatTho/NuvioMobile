@@ -2,7 +2,7 @@
 
 A theme decides how menus, buttons, panels and highlights are drawn. It never moves, renames or removes anything.
 There are three: **Classic** (the look the app always had), **Glass** (dark, neutral see-through panels with a soft
-rim, after Apple TV's side menu) and **Material** (solid tones of the accent, bold headings, after m3-home). Settings › Appearance & Themes picks one for the launcher and one for Settings, apart from each
+rim, after Apple TV's side menu) and **Material** (solid tones of the accent, bolder headings, after m3-home). Settings › Appearance & Themes picks one for the launcher and one for Settings, apart from each
 other. Both are kept per profile (`launcher_skin`, `settings_skin` in `ThemeDataStore`).
 
 In the code a theme is a **skin** (`AppSkin`, `NuvioSkin`), because `AppTheme` is already the accent colour. The two

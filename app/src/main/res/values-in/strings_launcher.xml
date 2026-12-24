@@ -552,9 +552,9 @@
     <string name="ambient_mode_album_all">Semua Foto</string>
     <string name="ambient_mode_album_missing">Tidak Ditemukan</string>
     <string name="side_menu_line_above_nutube">Garis di Atas nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Garis tipis di atas nuTube pada menu samping. Jika mati, halaman-halaman sedikit lebih rapat.</string>
+    <string name="side_menu_line_above_nutube_desc">"Garis tipis di atas nuTube pada menu samping."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Logo Nuvio Launcher di bagian atas menu samping, dengan warna yang dipilih untuk ikon aplikasi. Jika mati, halaman mengisi menu.</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Launcher di bagian atas menu samping, dengan warna yang dipilih untuk ikon aplikasi."</string>
     <string name="launcher_settings_interface_size">Ukuran Antarmuka</string>
     <string name="launcher_settings_interface_size_desc">Seberapa besar semua elemen di Beranda. Lebih kecil memuat lebih banyak di layar. Ukuran ubin aplikasi dan poster tetap berlaku.</string>
     <string name="launcher_settings_text_size">Ukuran Teks</string>

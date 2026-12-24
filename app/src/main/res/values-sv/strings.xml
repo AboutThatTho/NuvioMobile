@@ -653,7 +653,6 @@
     <string name="layout_hero_catalogs_sub">Välj en eller flera kataloger för karusellinnehåll.</string>
     <string name="layout_section_content">Innehåll på startsidan</string>
     <string name="layout_section_content_desc">Välj vad som visas på startsidan och i Sök.</string>
-    <string name="layout_section_sidebar">Sidopanel och navigering</string>
     <string name="layout_section_card_depth_desc">Kantljus och glans på bildkort.</string>
     <string name="layout_section_custom_poster_desc">Använd bilder från en extern omslagstjänst.</string>
     <string name="layout_collapse_sidebar">Fäll ihop sidofält</string>

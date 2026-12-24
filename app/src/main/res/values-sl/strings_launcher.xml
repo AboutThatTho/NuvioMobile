@@ -561,9 +561,9 @@
     <string name="ambient_mode_album_all">Vse fotografije</string>
     <string name="ambient_mode_album_missing">Ni najdeno</string>
     <string name="side_menu_line_above_nutube">Ločnica nad nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Tanka črta nad nuTube v stranskem meniju. Ko je izklopljena, so strani nekoliko bližje skupaj.</string>
+    <string name="side_menu_line_above_nutube_desc">"Tanka črta nad nuTube v stranskem meniju."</string>
     <string name="side_menu_logo">Logotip</string>
-    <string name="side_menu_logo_desc">Logotip Nuvio Launcher na vrhu stranskega menija v barvi, izbrani za ikono aplikacije. Ko je izklopljen, strani zapolnijo meni.</string>
+    <string name="side_menu_logo_desc">"Logotip Nuvio Launcher na vrhu stranskega menija v barvi, izbrani za ikono aplikacije."</string>
     <string name="launcher_settings_interface_size">Velikost vmesnika</string>
     <string name="launcher_settings_interface_size_desc">Kako veliko je vse na strani Domov. Manjše pomeni več na zaslonu. Velikosti ploščic aplikacij in plakatov še vedno veljajo.</string>
     <string name="launcher_settings_text_size">Velikost besedila</string>
