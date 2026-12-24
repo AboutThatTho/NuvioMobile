@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import androidx.compose.ui.semantics.selected
@@ -255,7 +256,7 @@ internal fun DiscoverTabs(
         LazyRow(
             state = list,
             modifier = Modifier.fillMaxWidth().tabStripEdgeFade(list).discoverRowBounds(down = down).focusRestorer(landing),
-            contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = room),
+            contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = room, bottom = room),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             itemsIndexed(items, key = { _, item -> item.key }) { index, item ->
@@ -282,14 +283,16 @@ internal fun DiscoverTabs(
 @Composable
 internal fun DiscoverStrip(tileHeight: Dp, up: FocusRequester, first: FocusRequester?, whole: LazyListState? = null, tiles: LazyListScope.() -> Unit) {
     CompositionLocalProvider(LocalBringIntoViewSpec provides if (whole != null) DiscoverNoBringIntoView else NuvioScrollDefaults.smoothScrollSpec) {
+        val list = whole ?: rememberLazyListState()
         LazyRow(
-            state = whole ?: rememberLazyListState(),
+            state = list,
             modifier = Modifier
                 .fillMaxWidth()
                 .height(tileHeight + NuvioTheme.spacing.sm)
+                .rowEdgeFade(list, DiscoverFocusRoom)
                 .discoverRowBounds(up = up)
                 .then(first?.let { Modifier.focusRestorer(it) } ?: Modifier),
-            contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = NuvioTheme.spacing.xs),
+            contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xs),
             horizontalArrangement = Arrangement.spacedBy(if (whole != null) NuvioTheme.spacing.xl else NuvioTheme.spacing.md),
             content = tiles
         )

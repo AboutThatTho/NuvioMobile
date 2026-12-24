@@ -4,7 +4,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -40,30 +39,30 @@ fun NuvioPageTop(
     Column(modifier.fillMaxWidth(), verticalArrangement = gap) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
             leading?.invoke()
-            Column(Modifier.weight(1f, fill = upright || beside == null)) {
-                Text(
-                    text = title,
-                    style = (if (upright) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge)
-                        .copy(textDirection = title.contentTextDirection()),
-                    color = NuvioTheme.colors.TextPrimary,
-                    maxLines = if (upright) 2 else 1,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.spokenHeading()
-                )
-                if (!subtitle.isNullOrBlank()) Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.bodyMedium.copy(textDirection = subtitle.contentTextDirection()),
-                    color = NuvioTheme.colors.TextSecondary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.padding(top = NuvioTheme.spacing.xxs)
-                )
+            // The title and what is beside it share the room the buttons leave, so the buttons stay at the edge.
+            Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {
+                Column(Modifier.weight(1f, fill = upright || beside == null)) {
+                    Text(
+                        text = title,
+                        style = (if (upright) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.headlineLarge)
+                            .copy(textDirection = title.contentTextDirection()),
+                        color = NuvioTheme.colors.TextPrimary,
+                        maxLines = if (upright) 2 else 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.spokenHeading()
+                    )
+                    if (!subtitle.isNullOrBlank()) Text(
+                        text = subtitle,
+                        style = MaterialTheme.typography.bodyMedium.copy(textDirection = subtitle.contentTextDirection()),
+                        color = NuvioTheme.colors.TextSecondary,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.padding(top = NuvioTheme.spacing.xxs)
+                    )
+                }
+                if (!upright) beside?.invoke(this)
             }
-            if (!upright) {
-                beside?.invoke(this)
-                if (beside != null && actions != null) Spacer(Modifier.weight(1f))
-                actions?.invoke(this)
-            }
+            if (!upright) actions?.invoke(this)
         }
         if (upright && (beside != null || actions != null)) {
             Row(Modifier.mobileScrollX(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = gap) {

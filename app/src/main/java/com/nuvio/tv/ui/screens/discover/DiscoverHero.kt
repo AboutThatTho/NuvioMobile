@@ -91,7 +91,8 @@ internal fun DiscoverHeroBlock(
     var choosingChannel by remember(pick.key) { mutableStateOf(false) }
     LaunchedEffect(pick.key) { inLibrary = controller.isInLibrary(preview) }
     DiscoverHeroFit(NuvioTheme.spacing.sm) {
-        kind?.let { DiscoverHeroKind(it, modifier = Modifier.layoutId(HERO_KIND)) }
+        val art = pick.backdrop ?: pick.poster
+        kind?.let { DiscoverArtLabel(it, art, Modifier.layoutId(HERO_KIND).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))) }
         DiscoverHeroLogo(logo, pick.name, if (compact) LOGO_SMALL else LOGO_TALL)
         Text(discoverMetaLine(shown), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1)
         val reasonPlace = Modifier.layoutId(HERO_REASON).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.44f))
@@ -104,10 +105,7 @@ internal fun DiscoverHeroBlock(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = reasonPlace
-        ) else {
-            val accent by rememberHeroAccent((pick.backdrop ?: pick.poster)?.let { sizedHomeArtworkUrl(it, DISCOVER_BACKDROP_WIDTH) })
-            HeroArtLabel(discoverWhyLabel(shown), { accent }, reasonPlace)
-        }
+        ) else DiscoverArtLabel(discoverWhyLabel(shown), art, reasonPlace)
         pick.overview?.takeIf { it.isNotBlank() }?.let { overview ->
             Text(
                 text = overview,
@@ -198,18 +196,11 @@ internal fun DiscoverHeroActions(buttons: @Composable RowScope.() -> Unit) {
 @Composable
 internal fun DiscoverCircleIcon(icon: ImageVector) = Icon(icon, null, Modifier.size(ICON))
 
-/** The small line above a hero's name: what kind of list it comes from. */
+/** A few words over or under a name, as the home carousel labels its catalog: spaced capitals in the colour of [picture]. */
 @Composable
-internal fun DiscoverHeroKind(label: String, modifier: Modifier = Modifier) {
-    Text(
-        text = label,
-        style = MaterialTheme.typography.labelMedium,
-        fontWeight = FontWeight.SemiBold,
-        color = NuvioTheme.colors.Secondary,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = modifier.fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))
-    )
+internal fun DiscoverArtLabel(text: String, picture: String?, modifier: Modifier = Modifier) {
+    val accent by rememberHeroAccent(picture?.let { sizedHomeArtworkUrl(it, DISCOVER_BACKDROP_WIDTH) })
+    HeroArtLabel(text, { accent }, modifier)
 }
 
 internal const val DISCOVER_FOCUS_PLAY = "hero_play"

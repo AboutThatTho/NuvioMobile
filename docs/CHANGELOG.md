@@ -70,6 +70,9 @@ Everything since 1.2.6-beta.1.
 - Your Taste opens on what shapes your picks, with a title to rate always in view.
 - Your Stats, one press below Your Taste: your watch time, genres, a calendar of your month, most watched shows, decades and countries, for all time, this month or this week.
 - Leave a genre out of your picks, or let it back in, right from the genre list in Your Stats.
+- Your Stats: on a tablet every card fits on one page, held upright or sideways, and nothing in the top card is cut off on a phone.
+- Discover's rows fade out at the end instead of being cut off, and line up with the buttons above them.
+- Channels' and Your Taste's small headings match the coloured line in Home's carousel.
 - Create Your Own Channel: the choices sit right beside their category instead of across a big gap.
 - Create Your Own Channel: the show posters along the bottom are whole, not cut off at the top and bottom.
 - Create Your Own Channel: pressing Down from the last row goes to Create Channel first, and choices at the edge of the screen fade out instead of being cut.
@@ -237,6 +240,7 @@ Everything since 1.2.6-beta.1.
 - Tablets and phones: Every button in the quick settings panel takes taps, and a press and hold opens its menu. The same goes for the Notifications panel and the profile editor.
 - Tablets and phones held sideways: A menu button is always at the top left, so there's always something to tap to open the side menu.
 - Tablets and phones held sideways: Every page now makes room for the menu button in its top row, as Music and Live TV do. It used to cover nuTube's Search and touch Search's Discover button.
+- TV with Modern Sidebar on: nuTube, Discover, Library, Apps, On Demand's See All and the Classic and Grid Home layouts make room for the menu button too, so it no longer covers anything.
 - Tablets and phones held sideways: The back arrow stands beside the menu button, in line with the page's tabs, instead of under it.
 - Tablets and phones: Swiping in from the edge opens the side menu and it stays open; it used to flash and close.
 - Tablets: Settings at the bottom of the side menu is no longer under the tablet's own taskbar, where it couldn't be tapped.

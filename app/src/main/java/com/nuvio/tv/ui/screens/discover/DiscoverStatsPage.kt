@@ -24,7 +24,10 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -58,6 +61,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
@@ -76,8 +80,7 @@ import com.nuvio.tv.core.discover.DiscoverStatsTitle
 import com.nuvio.tv.core.discover.DiscoverTasteBar
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.domain.model.DiscoverRating
-import com.nuvio.tv.mobile.mobilePageScroll
-import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.components.NUVIO_SUB_TAB_HEIGHT
 import com.nuvio.tv.ui.components.NuvioSubTab
 import com.nuvio.tv.ui.components.NuvioTabSurface
@@ -99,6 +102,7 @@ private const val SEE_MORE_KEY = "see_more"
 private const val OTHER_GENRES = "else"
 private const val DAYS = 7
 private const val COUNTRIES = 3
+private const val SHOWS = 4
 private const val DECADE_SLOTS = 6
 private const val SOFTER_BAR = .55f
 private const val PICTURE_WIDTH = 342
@@ -108,10 +112,17 @@ private val GENRE_BAR = 42.dp
 private val GENRE_PERCENT = 38.dp
 private val GENRE_ROW = 25.dp
 private val SHOW_PICTURE = 56.dp
+private val SHOW_PICTURE_LARGE = 96.dp
 private val STRIP = 14.dp
 private val SPLIT = 8.dp
 private val SPLIT_NARROWEST = 150.dp
+private val SPLIT_NARROWEST_PAIRS = 220.dp
 private val CALENDAR = 236.dp
+private val CALENDAR_LARGE = 340.dp
+private val PAIRS_NARROWEST = 540.dp
+private val PAIRS_SHORTEST = 720.dp
+private val TV_SHORTEST = 500.dp
+private val ROOMY = 600.dp
 private val PHONE_CALENDAR = 300.dp
 private val PHONE_PANEL = 210.dp
 private val PHONE_CARD = 170.dp
@@ -158,64 +169,90 @@ internal fun DiscoverStatsPage(
         wanted.firstOrNull { it in requesters && entry(it).requestFocusAfterFrames() }
     }
 
-    val phone = com.nuvio.tv.mobile.rememberIsCompact()
-    Column(Modifier.fillMaxSize().mobilePageScroll(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        StatsHeader(span, focus, onSpan, onBack)
-        if (stats == null) return@Column
-        if (stats.titles == 0) {
-            Box(if (phone) Modifier.fillMaxWidth().height(PHONE_CARD) else Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.discover_stats_none), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary)
-            }
-            return@Column
+    val compact = com.nuvio.tv.mobile.rememberIsCompact()
+    val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        // Wide enough for two cards beside each other: every card fits on the one page. A phone upright stacks them.
+        val phone = compact && maxWidth < PAIRS_NARROWEST
+        val pairs = compact && !phone
+        // A tablet sideways is taller than a TV: what is small there grows into it.
+        val roomy = !compact && maxHeight >= ROOMY
+        val shortest = if (pairs) PAIRS_SHORTEST else TV_SHORTEST
+        val room = when {
+            phone -> Modifier.fillMaxSize().verticalScroll(rememberScrollState())
+            touch && maxHeight < shortest -> Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).height(shortest)
+            else -> Modifier.fillMaxSize()
         }
-        StatsTotals(state, stats, focus, onThumbs)
-        val dna: @Composable (Modifier) -> Unit = { modifier ->
-            StatsCard(R.string.discover_stats_dna, modifier, R.string.discover_stats_dna_sub) {
-                GenreStrip(genres)
-                val list: @Composable (Modifier) -> Unit = { room ->
-                    GenreList(genres, shown, room, phone, up = entry(SPAN_KEY + span.name), focus = focus, onChoose = { chosen = it.key() }, onPress = {
-                        chosen = it.key()
-                        if (it.genre != null && !phone) entry(SEE_MORE_KEY).tryRequestFocus()
-                    })
+        Column(room, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            StatsHeader(span, focus, onSpan, onBack)
+            if (stats == null) return@Column
+            if (stats.titles == 0) {
+                Box(if (phone) Modifier.fillMaxWidth().height(PHONE_CARD) else Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+                    Text(stringResource(R.string.discover_stats_none), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextSecondary)
                 }
-                val panel: @Composable (Modifier) -> Unit = { room ->
-                    if (shown != null) GenrePanel(
-                        shown, room,
-                        leftOut = shown.genre in state.profile.settings.leaveOutGenres,
-                        back = entry(shown.key()),
-                        seeMore = focus(SEE_MORE_KEY),
-                        onSeeMore = onSeeMore,
-                        onLeaveOut = onLeaveOut
-                    )
-                }
-                if (phone) {
-                    list(Modifier.fillMaxWidth())
-                    panel(Modifier.fillMaxWidth().height(PHONE_PANEL))
-                } else Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-                    list(Modifier.width(GENRE_LIST).fillMaxHeight())
-                    panel(Modifier.weight(1f).fillMaxHeight())
+                return@Column
+            }
+            StatsTotals(state, stats, compact, focus, onThumbs)
+            val dna: @Composable (Modifier) -> Unit = { modifier ->
+                StatsCard(R.string.discover_stats_dna, modifier, R.string.discover_stats_dna_sub) {
+                    GenreStrip(genres)
+                    val list: @Composable (Modifier) -> Unit = { room ->
+                        GenreList(genres, shown, room, phone, if (touch) GENRE_ROW * 1.5f else GENRE_ROW, up = entry(SPAN_KEY + span.name), focus = focus, onChoose = { chosen = it.key() }, onPress = {
+                            chosen = it.key()
+                            if (it.genre != null && !phone) entry(SEE_MORE_KEY).tryRequestFocus()
+                        })
+                    }
+                    val panel: @Composable (Modifier) -> Unit = { room ->
+                        if (shown != null) GenrePanel(
+                            shown, room,
+                            leftOut = shown.genre in state.profile.settings.leaveOutGenres,
+                            back = entry(shown.key()),
+                            seeMore = focus(SEE_MORE_KEY),
+                            onSeeMore = onSeeMore,
+                            onLeaveOut = onLeaveOut
+                        )
+                    }
+                    if (phone) {
+                        list(Modifier.fillMaxWidth())
+                        panel(Modifier.fillMaxWidth().height(PHONE_PANEL))
+                    } else Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+                        list(Modifier.width(GENRE_LIST).fillMaxHeight())
+                        panel(Modifier.weight(1f).fillMaxHeight())
+                    }
                 }
             }
-        }
-        val rhythm: @Composable (Modifier) -> Unit = { modifier -> stats.month?.let { MonthCard(it, modifier) } }
-        val most: @Composable (Modifier) -> Unit = { modifier -> StatsCard(R.string.discover_stats_most, modifier) { MostWatched(stats.mostWatched) } }
-        val decades: @Composable (Modifier) -> Unit = { modifier -> StatsCard(R.string.discover_taste_decades, modifier) { DecadeBars(stats.decades) } }
-        val from: @Composable (Modifier) -> Unit = { modifier -> StatsCard(R.string.discover_taste_from, modifier) { CountryBars(stats.countries.take(COUNTRIES)) } }
-        if (phone) {
-            val whole = Modifier.fillMaxWidth()
-            dna(whole)
-            rhythm(whole.height(PHONE_CALENDAR))
-            listOf(most, decades, from).forEach { it(whole.height(PHONE_CARD)) }
-        } else {
-            val across = Arrangement.spacedBy(NuvioTheme.spacing.md)
-            Row(Modifier.weight(MIDDLE_SHARE), horizontalArrangement = across) {
-                dna(Modifier.weight(1f).fillMaxHeight())
-                rhythm(Modifier.width(CALENDAR).fillMaxHeight())
-            }
-            Row(Modifier.weight(1f), horizontalArrangement = across) {
-                most(Modifier.weight(1.6f).fillMaxHeight())
-                decades(Modifier.weight(1.15f).fillMaxHeight())
-                from(Modifier.weight(.95f).fillMaxHeight())
+            val rhythm: @Composable (Modifier) -> Unit = { modifier -> stats.month?.let { MonthCard(it, modifier) } }
+            val most: @Composable (Modifier) -> Unit = { modifier -> StatsCard(R.string.discover_stats_most, modifier) { MostWatched(stats.mostWatched, across = if (pairs) 1 else 2, picture = if (pairs || roomy) SHOW_PICTURE_LARGE else SHOW_PICTURE) } }
+            val decades: @Composable (Modifier) -> Unit = { modifier -> StatsCard(R.string.discover_taste_decades, modifier) { DecadeBars(stats.decades) } }
+            val from: @Composable (Modifier) -> Unit = { modifier -> StatsCard(R.string.discover_taste_from, modifier) { CountryBars(stats.countries.take(COUNTRIES), spread = pairs || roomy) } }
+            if (phone) {
+                val whole = Modifier.fillMaxWidth()
+                dna(whole)
+                rhythm(whole.height(PHONE_CALENDAR))
+                listOf(most, decades).forEach { it(whole.height(PHONE_CARD)) }
+                from(whole)
+            } else if (pairs) {
+                val across = Arrangement.spacedBy(NuvioTheme.spacing.md)
+                dna(Modifier.weight(1.2f).fillMaxWidth())
+                Row(Modifier.weight(1.15f), horizontalArrangement = across) {
+                    rhythm(Modifier.weight(1f).fillMaxHeight())
+                    most(Modifier.weight(1f).fillMaxHeight())
+                }
+                Row(Modifier.weight(.75f), horizontalArrangement = across) {
+                    decades(Modifier.weight(1f).fillMaxHeight())
+                    from(Modifier.weight(1f).fillMaxHeight())
+                }
+            } else {
+                val across = Arrangement.spacedBy(NuvioTheme.spacing.md)
+                Row(Modifier.weight(MIDDLE_SHARE), horizontalArrangement = across) {
+                    dna(Modifier.weight(1f).fillMaxHeight())
+                    rhythm(Modifier.width(if (roomy) CALENDAR_LARGE else CALENDAR).fillMaxHeight())
+                }
+                Row(Modifier.weight(1f), horizontalArrangement = across) {
+                    most(Modifier.weight(1.6f).fillMaxHeight())
+                    decades(Modifier.weight(1.15f).fillMaxHeight())
+                    from(Modifier.weight(.95f).fillMaxHeight())
+                }
             }
         }
     }
@@ -226,7 +263,7 @@ internal fun DiscoverStatsPage(
 private fun StatsHeader(span: DiscoverStatsSpan, focus: (String) -> Modifier, onSpan: (DiscoverStatsSpan) -> Unit, onBack: () -> Unit) {
     NuvioPageTop(
         stringResource(R.string.discover_stats_title),
-        Modifier.onKeyEvent {
+        Modifier.besideMenuPill(NuvioTheme.spacing.lg).onKeyEvent {
             if (it.type != KeyEventType.KeyDown || it.key != Key.DirectionUp) return@onKeyEvent false
             // A held Up stops here, as a held Down does on the bar that opens this page.
             if (it.nativeKeyEvent.repeatCount == 0) onBack()
@@ -278,27 +315,40 @@ private fun StatsCard(title: String, modifier: Modifier, sub: String?, body: @Co
     }
 }
 
+/** The counts and the thumbs: on one line, or the thumbs under the counts on a [compact] page. */
 @Composable
-private fun StatsTotals(state: DiscoverTasteState, stats: DiscoverStats, focus: (String) -> Modifier, onThumbs: () -> Unit) {
+private fun StatsTotals(state: DiscoverTasteState, stats: DiscoverStats, compact: Boolean, focus: (String) -> Modifier, onThumbs: () -> Unit) {
     val locale = locale()
     val number = remember(locale) { NumberFormat.getIntegerInstance(locale) }
-    val phone = com.nuvio.tv.mobile.rememberIsCompact()
-    Row(
-        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(NuvioTheme.radii.lg), NuvioTheme.colors.BackgroundCard).mobileScrollX().padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Total(aboutTime(stats.minutes, locale), stringResource(R.string.discover_stats_time))
-        Total(number.format(stats.titles), stringResource(R.string.discover_taste_titles))
-        Total(number.format(stats.episodes), stringResource(R.string.trakt_stat_episodes))
-        if (stats.minutes > 0 && phone) KindSplit(stats, Modifier.width(GENRE_LIST))
-        // Left out where long names around it leave no room for its two.
-        if (!phone) BoxWithConstraints(Modifier.weight(1f)) { if (stats.minutes > 0 && maxWidth >= SPLIT_NARROWEST) KindSplit(stats, Modifier.fillMaxWidth()) }
-        if (state.profile.settings.ratingsEnabled) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-            ThumbTile(DiscoverRating.LOVE, state.loved, R.string.discover_taste_stat_loved, focus, onThumbs)
-            ThumbTile(DiscoverRating.LIKE, state.liked, R.string.discover_taste_stat_liked, focus, onThumbs)
-            ThumbTile(DiscoverRating.NOT_FOR_ME, state.notForMe, R.string.discover_taste_stat_no, focus, onThumbs)
+    val rated = state.profile.settings.ratingsEnabled
+    val thumbs: @Composable (Modifier, @Composable RowScope.() -> Modifier) -> Unit = { modifier, tile ->
+        Row(modifier, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            ThumbTile(DiscoverRating.LOVE, state.loved, R.string.discover_taste_stat_loved, tile(), compact, focus, onThumbs)
+            ThumbTile(DiscoverRating.LIKE, state.liked, R.string.discover_taste_stat_liked, tile(), compact, focus, onThumbs)
+            ThumbTile(DiscoverRating.NOT_FOR_ME, state.notForMe, R.string.discover_taste_stat_no, tile(), compact, focus, onThumbs)
         }
+    }
+    Column(
+        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(NuvioTheme.radii.lg), NuvioTheme.colors.BackgroundCard)
+            .padding(horizontal = if (compact) NuvioTheme.spacing.md else NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
+        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+    ) {
+        BoxWithConstraints {
+            // An upright phone has no room beside the counts: the bar goes under them.
+            val under = compact && maxWidth < PAIRS_NARROWEST - NuvioTheme.spacing.xl * 2
+            Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically) {
+                    Total(aboutTime(stats.minutes, locale), stringResource(R.string.discover_stats_time))
+                    Total(number.format(stats.titles), stringResource(R.string.discover_taste_titles))
+                    Total(number.format(stats.episodes), stringResource(R.string.trakt_stat_episodes))
+                    // Left out where long names around it leave no room for its two.
+                    if (!under) BoxWithConstraints(Modifier.weight(1f)) { if (stats.minutes > 0 && maxWidth >= if (compact) SPLIT_NARROWEST_PAIRS else SPLIT_NARROWEST) KindSplit(stats, Modifier.fillMaxWidth()) }
+                    if (rated && !compact) thumbs(Modifier) { Modifier }
+                }
+                if (under && stats.minutes > 0) KindSplit(stats, Modifier.fillMaxWidth())
+            }
+        }
+        if (rated && compact) thumbs(Modifier.fillMaxWidth()) { Modifier.weight(1f) }
     }
 }
 
@@ -350,25 +400,33 @@ private fun percentFormat(): NumberFormat {
     return remember(locale) { NumberFormat.getPercentInstance(locale) }
 }
 
-/** How often one thumb was given. Opens Your Thumbs once there is one. */
+/** How often one thumb was given, its name [under] the count or beside it. Opens Your Thumbs once there is one. */
 @Composable
-private fun ThumbTile(rating: DiscoverRating, count: Int, @StringRes label: Int, focus: (String) -> Modifier, onClick: () -> Unit) {
+private fun ThumbTile(rating: DiscoverRating, count: Int, @StringRes label: Int, modifier: Modifier, under: Boolean, focus: (String) -> Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(NuvioTheme.radii.md)
     val inside: @Composable () -> Unit = {
-        Row(Modifier.padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.sm), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs), verticalAlignment = Alignment.CenterVertically) {
+        val counted: @Composable () -> Unit = {
             DiscoverRatingIcon(rating, NuvioTheme.spacing.lg)
             Text(count.toString(), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold, maxLines = 1)
-            Text(stringResource(label), style = MaterialTheme.typography.labelMedium, maxLines = 1)
+        }
+        val name: @Composable () -> Unit = { Text(stringResource(label), style = MaterialTheme.typography.labelMedium, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+        val gap = Arrangement.spacedBy(NuvioTheme.spacing.xs)
+        if (under) Column(Modifier.fillMaxWidth().padding(horizontal = NuvioTheme.spacing.xs, vertical = NuvioTheme.spacing.sm), horizontalAlignment = Alignment.CenterHorizontally) {
+            Row(horizontalArrangement = gap, verticalAlignment = Alignment.CenterVertically) { counted() }
+            name()
+        } else Row(Modifier.padding(NuvioTheme.spacing.sm), horizontalArrangement = gap, verticalAlignment = Alignment.CenterVertically) {
+            counted()
+            name()
         }
     }
     val rest = NuvioTheme.colors.TextPrimary.copy(alpha = .07f)
     if (count == 0) {
         androidx.compose.runtime.CompositionLocalProvider(androidx.tv.material3.LocalContentColor provides NuvioTheme.colors.TextSecondary) {
-            Box(Modifier.background(rest, shape)) { inside() }
+            Box(modifier.background(rest, shape)) { inside() }
         }
     } else Card(
         onClick = onClick,
-        modifier = focus(THUMB_KEY + rating.name),
+        modifier = modifier.then(focus(THUMB_KEY + rating.name)),
         shape = CardDefaults.shape(shape),
         scale = CardDefaults.scale(focusedScale = 1f),
         colors = discoverCardColors(rest, NuvioTheme.colors.TextPrimary),
@@ -393,6 +451,7 @@ private fun GenreList(
     shown: DiscoverStatsGenre?,
     modifier: Modifier,
     phone: Boolean,
+    rowHeight: Dp,
     up: FocusRequester,
     focus: (String) -> Modifier,
     onChoose: (DiscoverStatsGenre) -> Unit,
@@ -406,7 +465,7 @@ private fun GenreList(
             Card(
                 onClick = { onPress(genre) },
                 // Never taller than a seventh, so two genres don't stretch over the whole card.
-                modifier = (if (phone) Modifier.height(GENRE_ROW * 1.5f) else Modifier.weight(1f, fill = false).height(GENRE_ROW))
+                modifier = (if (phone) Modifier.height(rowHeight) else Modifier.weight(1f, fill = false).height(rowHeight))
                     .fillMaxWidth()
                     .then(if (index == 0) Modifier.focusProperties { this.up = up } else Modifier)
                     .onFocusChanged {
@@ -463,7 +522,7 @@ private fun GenrePanel(
                 style = MaterialTheme.typography.labelMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.alignByBaseline()
             )
         }
-        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), verticalAlignment = Alignment.CenterVertically) {
             genre.examples.forEach { Picture(it.poster, it.name, Modifier.weight(1f, fill = false).aspectRatio(2f / 3f)) }
             repeat(DISCOVER_STATS_GENRE_TITLES - genre.examples.size) { Spacer(Modifier.weight(1f)) }
         }
@@ -544,23 +603,23 @@ private fun RowScope.Day(date: LocalDate, month: DiscoverStatsMonth, most: Int) 
     )
 }
 
-/** The shows with the most episodes seen, two by two. */
+/** The shows with the most episodes seen, [across] of them on a line. */
 @Composable
-private fun MostWatched(shows: List<DiscoverStatsTitle>) {
+private fun MostWatched(shows: List<DiscoverStatsTitle>, across: Int, picture: Dp) {
     val gap = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     Column(Modifier.fillMaxSize(), verticalArrangement = gap) {
-        shows.chunked(2).let { it + List(2 - it.size) { emptyList() } }.forEach { pair ->
+        shows.chunked(across).let { it + List(SHOWS / across - it.size) { emptyList() } }.forEach { pair ->
             Row(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
                 pair.forEach { show ->
                     Row(Modifier.weight(1f).fillMaxHeight(), horizontalArrangement = gap, verticalAlignment = Alignment.CenterVertically) {
-                        Picture(show.backdrop ?: show.poster, null, Modifier.width(SHOW_PICTURE).aspectRatio(16f / 9f))
+                        Picture(show.backdrop ?: show.poster, null, Modifier.widthIn(max = picture).aspectRatio(16f / 9f))
                         Column(Modifier.weight(1f)) {
                             Text(show.name, style = MaterialTheme.typography.labelMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 2, overflow = TextOverflow.Ellipsis)
                             Text(pluralStringResource(R.plurals.iptv_recui_episodes, show.episodes, show.episodes), style = MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         }
                     }
                 }
-                repeat(2 - pair.size) { Spacer(Modifier.weight(1f)) }
+                repeat(across - pair.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
@@ -603,8 +662,8 @@ private fun DecadeBars(decades: List<DiscoverTasteBar>) {
 }
 
 @Composable
-private fun CountryBars(countries: List<DiscoverTasteBar>) {
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+private fun CountryBars(countries: List<DiscoverTasteBar>, spread: Boolean) {
+    Column(Modifier.fillMaxSize(), verticalArrangement = if (spread) Arrangement.SpaceEvenly else Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         val most = countries.maxOfOrNull { it.share }?.coerceAtLeast(.01f) ?: 1f
         countries.forEachIndexed { index, country ->
             Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)) {

@@ -227,7 +227,11 @@ internal fun DiscoverReadyHero(
     val mix = tile.mix
     val saved = mix.id in state.savedIds
     DiscoverHeroFit(NuvioTheme.spacing.sm) {
-        DiscoverHeroKind(stringResource(R.string.discover_premix_kind) + " • " + readySeason(mix), Modifier.layoutId(HERO_KIND))
+        DiscoverArtLabel(
+            stringResource(R.string.discover_premix_kind) + " • " + readySeason(mix),
+            tile.art,
+            Modifier.layoutId(HERO_KIND).fillMaxWidth(com.nuvio.tv.mobile.discoverWidth(.5f))
+        )
         Text(
             text = readyMixName(mix),
             style = MaterialTheme.typography.headlineLarge,
