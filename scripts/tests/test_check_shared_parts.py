@@ -16,7 +16,7 @@ fun MyButton(focused: Boolean) {
 
 class SharedParts(unittest.TestCase):
     def test_a_home_made_button_corner_font_and_ring_are_refused(self):
-        self.assertEqual({"highlights": 1, "buttons": 1, "corners": 1, "fonts": 1, "sizes": 0, "keysonly": 0}, counts(BY_HAND))
+        self.assertEqual({"highlights": 1, "buttons": 1, "corners": 1, "fonts": 1, "dates": 0, "sizes": 0, "keysonly": 0}, counts(BY_HAND))
         self.assertEqual(1, len(grown({"New.kt": counts(BY_HAND)}, {}, KINDS)))
 
     def test_the_shared_parts_are_fine(self):
@@ -29,6 +29,10 @@ class SharedParts(unittest.TestCase):
         self.assertEqual(1, counts("MuiPill(text, false, Modifier.size(width = 90.dp, height = 40.dp), onClick = {})")["sizes"])
         self.assertEqual(0, counts('NuvioTab("Saved", true, {})\nBox(Modifier.height(40.dp))')["sizes"])
         self.assertEqual(0, counts("NuvioTab(name, on, {}, Modifier.fillMaxWidth().weight(1f))")["sizes"])
+
+    def test_a_date_in_one_regions_order_is_refused(self):
+        self.assertEqual(1, counts('SimpleDateFormat("EEE d MMM", locale)')["dates"])
+        self.assertEqual(0, counts('SimpleDateFormat(datePattern("EEEdMMM"), locale)')["dates"])
 
     def test_something_only_a_remote_can_use_is_refused(self):
         keys = "Box(Modifier.onKeyEvent { ok(it) }.focusable()) { Text(name) }"

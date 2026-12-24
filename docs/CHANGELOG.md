@@ -37,6 +37,7 @@ Everything since 1.2.6-beta.1.
 - Side Menu: You can show the new launcher logo at the top of the side menu, in your app icon's color (off to start with, so the pages fill the menu).
 - Side Menu: The line above nuTube can be turned off.
 - Glass and Material themes: the side menu floats clear of the screen edge, with more breathing room between it and the page.
+- Dates are written the way your region writes them ("Dec 24" in the US, "24 Dec" in the UK), on every page.
 - Going up to a page's tabs always lands on the tab you are on.
 - Closing the side menu on Live TV, Sports, Library, Apps, Discover, Search, Music, Calendar, Recordings and Downloads goes back to what you had highlighted.
 
@@ -101,6 +102,10 @@ Everything since 1.2.6-beta.1.
 - A Home row can mix any sports and leagues you choose.
 - A 45-second Score Delay choice.
 - Calendar shows your teams' games on cards in their team colors.
+- Calendar: Upcoming, Recently aired, Airing today and Following are the main tabs now, with one button under them for what's listed (All, Shows, Movies, Live TV or Games) and Agenda, Week and Month beside it.
+- Recordings asks before it stops a recording or a series.
+- Recordings: the Scheduled tab's rows look like the other tabs', and Left on the first day opens the side menu.
+- Recordings: "Recording now" and a show's next recording follow the 24-hour clock setting.
 
 ### nuTube
 
@@ -145,6 +150,7 @@ Everything since 1.2.6-beta.1.
 - Fixed green borders on 4K video with the libmpv player on the Google TV Streamer.
 - The Dolby Vision Profile 7 to 8.1 converter is back.
 - Better On Demand matching, including Fix Match.
+- On Demand: Tidy View's cards follow the card size and corners you choose for the page.
 
 ### Quick Settings
 

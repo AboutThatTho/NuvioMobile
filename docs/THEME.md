@@ -236,6 +236,9 @@ picked in a page, a shared tab or button given a height or size of its own, and 
 names the file and the shared part to use. After moving a page to the shared parts, lower it with `--update`. `scripts/` is
 ignored by git: add a new script with `git add -f`.
 
+**Dates** with a day and a month use `datePattern("EEEdMMM")` (`ui/util/RegionalDate.kt`), never a typed-in "d MMM": it
+puts them in the order of the user's region.
+
 Translations do not follow the English by themselves. After adding or rewording a text, and after a merge, run
 `python scripts/check_translations.py`: it names every text a language was left behind on.
 

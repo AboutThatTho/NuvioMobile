@@ -91,7 +91,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 303 in 181 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 303 in 180 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -100,7 +100,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SidebarPageMenu.kt`
 - `livetv/calendar/`
   - `CalendarLiveMenu.kt` ×4
-  - `CalendarScreen.kt` ×2
+  - `CalendarScreen.kt` ×3
 - `livetv/home/`
   - `HomeRowDialogs.kt` ×2
 - `livetv/mui/`
@@ -124,7 +124,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MuiProviderTitle.kt`
   - `OnDemandHomeScreen.kt` ×2
   - `OnDemandPlay.kt`
-  - `OnDemandProviderDialog.kt`
   - `PlaylistDownloadActions.kt`
   - `PlaylistDownloadFolderPicker.kt`
   - `PlaylistDownloadsScreen.kt` ×5
@@ -522,7 +521,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 104 in 54 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 106 in 55 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -554,6 +553,7 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `MuiTidyPage.kt` ×5
 - `livetv/record/`
   - `MuiRecordings.kt` ×7
+  - `RecordingsSchedule.kt` ×2
 - `livetv/ui/`
   - `LiveTvOverlayMode.kt`
 - `mobile/`

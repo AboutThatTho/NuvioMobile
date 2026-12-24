@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Stops new home-made parts (docs/THEME.md, "Shared parts"): pages use the shared ones, which follow the theme.
 
-Six things are counted in each Kotlin file of the app and of Music:
+Seven things are counted in each Kotlin file of the app and of Music:
   highlights  a highlight drawn by hand (skinControlRing, skinFocusFill, focusRing.border/brush) instead of nuvioRowLook,
               nuvioTileLook, nuvioFieldLook or a shared part that has one;
   buttons     a TV button, card or surface used as it comes (Button(...), Card(...), Surface(...)) instead of
               NuvioActionButton, NuvioRoundButton, NuvioTab, NuvioTile or NuvioMenuRow;
   corners     a corner typed in (RoundedCornerShape(12.dp)) instead of the theme's (NuvioTheme.radii, shapes, pageCorner);
   fonts       a font picked in a page (fontFamily = ...) instead of MaterialTheme.typography's;
+  dates       a day and a month typed in one region's order ("EEE d MMM") instead of datePattern("EEEdMMM");
   sizes       a shared tab or button given a height or size by the page (NuvioTab(..., Modifier.height(40.dp))): they
               have the theme's own;
   keysonly    something the remote can stand on (.focusable()) with no tap for a finger near it: it needs mobileTap,
@@ -36,7 +37,10 @@ PATTERNS = {
     "corners": re.compile(r"\bRoundedCornerShape\s*\([^()]*?\b\d+(?:\.\d+)?f?\.dp"),
     "fonts": re.compile(r"\bfontFamily\s*=(?!=)"),
 }
-KINDS = (*PATTERNS, "sizes", "keysonly")
+KINDS = (*PATTERNS, "dates", "sizes", "keysonly")
+
+# In the text itself: the code has its strings blanked out. A line that is a comment doesn't count.
+DATE = re.compile(r"(?m)^(?!\s*(?://|/?\*)).*?\"[^\"\n]*\b(?:d MMMM?|MMMM? d)\b[^\"\n]*\"")
 
 PART = re.compile(r"(?<![\w.])(?:NuvioTab|NuvioSubTab|NuvioActionButton|NuvioRoundButton|NuvioButtonSurface|MuiTab|MuiSubTab|MuiTopRound|MuiPill|MuiRoundButton)\s*\(")
 SIZED = re.compile(r"\.\s*(?:height|size|requiredHeight|requiredSize)\s*\(\s*(?:width\s*=\s*[^,()]+,\s*)?(?:height\s*=\s*)?\d")
@@ -76,6 +80,7 @@ def counts(text):
     code = without_comments(text)
     n = {}
     found = {kind: [m.start() for m in pattern.finditer(code)] for kind, pattern in PATTERNS.items()}
+    found["dates"] = [m.end() for m in DATE.finditer(text)]
     found["sizes"], found["keysonly"] = sized_parts(code), keys_only(code)
     for kind in KINDS:
         at = (lines[code.count("\n", 0, i)] for i in found[kind])
@@ -97,8 +102,8 @@ if __name__ == "__main__":
         print("New home-made parts in these files (docs/THEME.md, \"Shared parts\"):")
         print("\n".join(found))
         print("Use nuvioRowLook / nuvioTileLook for a highlight; NuvioActionButton, NuvioRoundButton, NuvioTab, NuvioTile or "
-              "NuvioMenuRow for\na button; NuvioTheme.radii, NuvioTheme.shapes or pageCorner() for a corner; MaterialTheme.typography for a font;\n"
+              "NuvioMenuRow for\na button; NuvioTheme.radii, NuvioTheme.shapes or pageCorner() for a corner; MaterialTheme.typography for a font; datePattern() for a date;\n"
               "no height or size on a shared tab or button; mobileTap or clickable on anything the remote can stand on.\n"
               "Meant on purpose: mark the line \"// theme-check: ok: <why>\". After moving a page over: --update.")
         sys.exit(1)
-    print("No new home-made highlights, buttons, corners, fonts or sizes, and nothing new a finger can't use.")
+    print("No new home-made highlights, buttons, corners, fonts, dates or sizes, and nothing new a finger can't use.")
