@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -64,7 +65,7 @@ import com.nuvio.tv.ui.components.NuvioColorDot
 import com.nuvio.tv.ui.components.skinShape
 
 private val StyleCardWidth = 220.dp
-private val StyleCardHeight = 102.dp
+private val StyleCardHeight = 114.dp
 private val StyleCardGap = NuvioTheme.spacing.md
 private val StyleGridWidth = (StyleCardWidth * 3) + (StyleCardGap * 2)
 
@@ -106,7 +107,7 @@ internal fun SubtitleStyleSidePanel(
     Column(
         modifier = modifier
             .width(760.dp)
-            .height(330.dp)
+            .heightIn(min = 330.dp) // Taller while HDR adds a third card: at one height Outline was cut off
             .skinPanel(RoundedCornerShape(bottomStart = NuvioTheme.radii.xxl, bottomEnd = NuvioTheme.radii.xxl), fill = Color(0xFF101010), border = null, kind = SkinPanelKind.OVER_VIDEO)
             .padding(start = NuvioTheme.spacing.lg, end = NuvioTheme.spacing.lg, top = 22.dp, bottom = 10.dp)
     ) {
@@ -390,7 +391,7 @@ private fun SubtitleStyleSection(
             modifier = Modifier
                 .fillMaxWidth()
                 .align(if (centerContent) Alignment.CenterStart else Alignment.TopStart)
-                .padding(top = 14.dp),
+                .padding(top = 20.dp), // Clear of the title, highlighted too
             contentAlignment = if (centerContent) Alignment.CenterStart else Alignment.TopStart
         ) {
             content()
