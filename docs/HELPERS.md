@@ -165,6 +165,8 @@ to change a line, change the KDoc.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
   - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture ([anchor], its place on the screen in pixel...
+- `NuvioPageTop.kt`
+  - `NuvioPageTop()`: The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the page's icon), the name with [subtitle] un...
 - `NuvioParts.kt`
   - `NuvioSwitch()`: An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch).
   - `NuvioGroupHeading()`: The small heading over a group of rows in a panel, a dialog or Settings.
@@ -181,7 +183,7 @@ to change a line, change the KDoc.
   - `NuvioTabLook()`: A [NuvioTab] that is only drawn, for a strip whose focus is moved by its page (the Sports game panel): the same colours, shape, size and lift as the TV butto...
   - `NUVIO_TAB_LIFT_ROOM`: Room a strip of tabs leaves at its ends so a focused tab (10% bigger) isn't cut off by a scrolling row: put it in the row's content padding, not outside the...
   - `NUVIO_TAB_ROUND`: How tall a page's main tabs and round buttons are, on every page (the redesigned ones' `MuiTopBarHeight` comes from it): the TV button's own height.
-  - `nuvioLift()`: How much a focused button [width] wide grows: 10%, less for a long one ([NUVIO_LIFT_MOST]).
+  - `nuvioLift()`: How much a focused button [width] wide grows: [most] (the theme's, 10%), less for a long one ([NUVIO_LIFT_MOST]).
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's; [compact] sets them closer, for compact tabs.
   - `NuvioSubTab()`: A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's Songs / Videos): [NuvioTab]'s look and fo...
   - `NUVIO_SUB_TAB_HEIGHT`: How tall a second-row tab is, on every page.
@@ -189,6 +191,12 @@ to change a line, change the KDoc.
   - `skinTabInk()`: Text and icon of the tab you are on.
   - `skinTabBorder()`: Edge of a tab at rest: the accent's round the one you are on where the theme outlines it.
   - `NuvioTabDefaults`
+- `NuvioTile.kt`
+  - `nuvioTileLift()`: How much a highlighted tile [width] wide grows; [most] is the theme's (`SkinParts.tileLift`).
+  - `nuvioTileRing()`: The ring round a highlighted tile, for a card that draws its own border (LightweightCard).
+  - `nuvioTileLook()`: How a tile looks: clipped to [shape] and filled with [fill] (none for a picture), with [edge] round it at rest, and the highlight while [focused].
+  - `NuvioTile()`: A tile that takes the remote (OK, hold OK) and the finger (tap, press and hold) itself.
+  - `outsideOutline()`: [shape]'s outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric.
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
 - `PageCards.kt`
@@ -277,6 +285,8 @@ to change a line, change the KDoc.
   - `skinRestFill()`: Fill of a resting button or tile drawn in see-through white: the theme's raised surface, or [classic].
   - `skinFocusFill()`: Fill of a highlighted button, row or tile whose own look only gains a ring: the theme's highlight, or [classic].
   - `skinControlRing()`: Edge of a highlighted button, row or tile: the theme's bright ring, or the accent ring.
+  - `skinShape()`: The theme's corner [corner] as a shape; round ends where it is `radii.full`.
+  - `skinControlShape()`: The shape of a button or a tab.
   - `skinNavFill()`: Fill of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic].
   - `skinNavContent()`: Text and icon of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic].
   - `LocalPageUnderMenu`: How far the side menu's pill floats over the start of this page: pages paint under it (docs/THEMES.md).
@@ -456,10 +466,6 @@ to change a line, change the KDoc.
   - `NuvioMediaTokens`
   - `NuvioLayout`
   - `NuvioMedia`
-- `MaterialTones.kt`
-  - `hue()`: 0 to 360.
-  - `isGrey()`: White, black, or too grey to have a hue worth using.
-  - `MaterialTones`: The dark Material scheme of one [hue].
 - `MotionFocusTokens.kt`
   - `NuvioMotionDurations`
   - `NuvioMotionEasings`
@@ -473,7 +479,14 @@ to change a line, change the KDoc.
   - `SkinPanel`: What a floating panel (dialog, menu, drawer, side menu) is made of; null in a [NuvioSkin] = the plain card.
   - `SkinNavEntry`: Fill and ink of a highlighted entry whose text changes colour with it (menus, the side menu).
   - `SkinPageColors`: The redesigned Live TV pages' greys ([com.nuvio.tv.livetv.mui.Mui]).
+  - `SkinParts`: Corners, rings and growth of the shared parts (ui/components/Nuvio*.kt).
   - `NuvioSkin`: One theme, worked out for one colour theme.
+  - `SkinFont`: A font a theme can put on its headings, by name: the ones in the app.
+  - `SkinPaletteSpec`: The colours a theme puts in place of the colour theme's; null keeps its own.
+  - `SkinPanelSpec`: [SkinPanel] as values.
+  - `SkinNavSpec`
+  - `SkinPagesSpec`
+  - `SkinSpec`: A theme as plain values.
   - `NuvioSkins`
 - `PrimitiveTokens.kt`
   - `NuvioPrimitives`
@@ -494,6 +507,14 @@ to change a line, change the KDoc.
   - `NuvioSettingsSizes`
   - `NuvioSizeTokens`
   - `NuvioSizes`
+- `SkinTone.kt`
+  - `SkinTone`: One colour of a theme.
+  - `SkinPaint`: A colour, or several running into each other: from the top down, or from corner to corner ([diagonal]).
+  - `SkinPageLight`: The page's background, lit in places: how much of [light] is mixed in, from corner to corner.
+  - `SkinToneMixer`: Works out a theme's [SkinTone]s for one accent.
+  - `readable()`
+  - `hue()`: 0 to 360.
+  - `isGrey()`: White, black, or too grey to have a hue worth using.
 - `SpacingTokens.kt`
   - `NuvioScreenSpacing`
   - `NuvioRailSpacing`
@@ -522,6 +543,7 @@ to change a line, change the KDoc.
   - `LocalNuvioFocusRingStyle`
   - `NuvioTheme()`
   - `SettingsTheme()`: Settings pages and everything that opens from them use the theme picked for Settings (docs/THEMES.md).
+  - `SkinPreview()`: [content] in the theme [spec] with the accent in use, whatever theme is on: for the sample page.
   - `NuvioTheme`
 - `ThemeColors.kt`
   - `ThemeColorPalette`
