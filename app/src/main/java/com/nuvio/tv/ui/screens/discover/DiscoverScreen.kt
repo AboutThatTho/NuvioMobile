@@ -284,7 +284,8 @@ fun DiscoverScreen(
                 .padding(
                     start = com.nuvio.tv.mobile.discoverEdge() - FOCUS_ROOM,
                     end = com.nuvio.tv.mobile.discoverEdge() - FOCUS_ROOM,
-                    top = NuvioTheme.spacing.md
+                    // The tabs stand as high as Music's and Live TV's.
+                    top = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.md else NuvioTheme.spacing.lg + NuvioTheme.spacing.xs
                 )
         ) {
         val phone = com.nuvio.tv.mobile.rememberIsCompact()
