@@ -430,7 +430,7 @@
     <string name="launcher_settings_hidden_tiles">Ukryte kafelki</string>
     <string name="launcher_settings_hidden_tiles_desc">Kafelki ukryte z szybkich ustawień. Przytrzymaj tam OK na kafelku, aby go przenieść lub ukryć.</string>
     <string name="launcher_settings_hidden_tiles_hint">Wybierz, aby znów pokazać</string>
-    <string name="launcher_settings_gear_pins_desc">Umieść strony Nuvio i ulubione kanały u góry szybkich ustawień, obok przypiętych aplikacji.</string>
+    <string name="launcher_settings_gear_pins_desc">Umieść strony Nuvio u góry szybkich ustawień, obok przypiętych aplikacji.</string>
     <string name="home_top_bar_now_playing">Teraz odtwarzane i wyniki</string>
     <string name="home_top_bar_vpn">Plakietka VPN</string>
     <string name="home_top_bar_profile_settings">Profil i ustawienia</string>

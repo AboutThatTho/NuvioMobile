@@ -424,7 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Skjulte felter</string>
     <string name="launcher_settings_hidden_tiles_desc">Felter, du har skjult fra Hurtige indstillinger. Hold OK på et felt der for at flytte eller skjule det.</string>
     <string name="launcher_settings_hidden_tiles_hint">Vælg et for at vise det igen</string>
-    <string name="launcher_settings_gear_pins_desc">Sæt sider fra Nuvio og dine favoritkanaler øverst i Hurtige indstillinger, ved siden af dine fastgjorte apps.</string>
+    <string name="launcher_settings_gear_pins_desc">Sæt sider fra Nuvio øverst i Hurtige indstillinger, ved siden af dine fastgjorte apps.</string>
     <string name="home_top_bar_now_playing">Afspiller nu og resultater</string>
     <string name="home_top_bar_vpn">VPN-mærke</string>
     <string name="home_top_bar_profile_settings">Profil og indstillinger</string>

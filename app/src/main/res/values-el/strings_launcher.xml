@@ -424,7 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Κρυφά πλακίδια</string>
     <string name="launcher_settings_hidden_tiles_desc">Πλακίδια που κρύψατε από τις Γρήγορες ρυθμίσεις. Κρατήστε πατημένο το OK σε ένα πλακίδιο για μετακίνηση ή απόκρυψη.</string>
     <string name="launcher_settings_hidden_tiles_hint">Επιλέξτε ένα για να εμφανιστεί ξανά</string>
-    <string name="launcher_settings_gear_pins_desc">Βάλτε σελίδες του Nuvio και τα αγαπημένα σας κανάλια στην κορυφή των Γρήγορων ρυθμίσεων, δίπλα στις καρφιτσωμένες εφαρμογές.</string>
+    <string name="launcher_settings_gear_pins_desc">Βάλτε σελίδες του Nuvio στην κορυφή των Γρήγορων ρυθμίσεων, δίπλα στις καρφιτσωμένες εφαρμογές.</string>
     <string name="home_top_bar_now_playing">Τώρα παίζει και σκορ</string>
     <string name="home_top_bar_vpn">Σήμα VPN</string>
     <string name="home_top_bar_profile_settings">Προφίλ και ρυθμίσεις</string>

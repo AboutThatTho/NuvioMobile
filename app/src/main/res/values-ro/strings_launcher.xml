@@ -427,7 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Dale ascunse</string>
     <string name="launcher_settings_hidden_tiles_desc">Dale ascunse din setările rapide. Ține apăsat OK pe o dală acolo pentru a o muta sau ascunde.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selectează una pentru a o afișa din nou</string>
-    <string name="launcher_settings_gear_pins_desc">Pune pagini Nuvio și canalele tale favorite în partea de sus a setărilor rapide, lângă aplicațiile fixate.</string>
+    <string name="launcher_settings_gear_pins_desc">Pune pagini Nuvio în partea de sus a setărilor rapide, lângă aplicațiile fixate.</string>
     <string name="home_top_bar_now_playing">Se redă acum și scoruri</string>
     <string name="home_top_bar_vpn">Insignă VPN</string>
     <string name="home_top_bar_profile_settings">Profil și setări</string>

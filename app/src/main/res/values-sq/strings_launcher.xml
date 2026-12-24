@@ -424,7 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Pllakat e fshehura</string>
     <string name="launcher_settings_hidden_tiles_desc">Pllakat që fshehe nga cilësimet e shpejta. Mbaj OK te një pllakë atje për ta lëvizur ose fshehur.</string>
     <string name="launcher_settings_hidden_tiles_hint">Zgjidh një për ta shfaqur sërish</string>
-    <string name="launcher_settings_gear_pins_desc">Vendos faqe të Nuvio dhe kanalet e tua të preferuara në krye të cilësimeve të shpejta, pranë aplikacioneve të fiksuara.</string>
+    <string name="launcher_settings_gear_pins_desc">Vendos faqe të Nuvio në krye të cilësimeve të shpejta, pranë aplikacioneve të fiksuara.</string>
     <string name="home_top_bar_now_playing">Po luhet dhe rezultatet</string>
     <string name="home_top_bar_vpn">Shenja VPN</string>
     <string name="home_top_bar_profile_settings">Profili dhe cilësimet</string>

@@ -430,7 +430,7 @@
     <string name="launcher_settings_hidden_tiles">Skryté dlaždice</string>
     <string name="launcher_settings_hidden_tiles_desc">Dlaždice skryté z rychlého nastavení. Podržením OK na dlaždici ji tam přesunete nebo skryjete.</string>
     <string name="launcher_settings_hidden_tiles_hint">Vyberte, kterou znovu zobrazit</string>
-    <string name="launcher_settings_gear_pins_desc">Umístěte stránky Nuvio a oblíbené kanály nahoru do rychlého nastavení, vedle připnutých aplikací.</string>
+    <string name="launcher_settings_gear_pins_desc">Umístěte stránky Nuvio nahoru do rychlého nastavení, vedle připnutých aplikací.</string>
     <string name="home_top_bar_now_playing">Právě hraje a skóre</string>
     <string name="home_top_bar_vpn">Odznak VPN</string>
     <string name="home_top_bar_profile_settings">Profil a nastavení</string>

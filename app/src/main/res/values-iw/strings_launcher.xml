@@ -430,7 +430,7 @@
     <string name="launcher_settings_hidden_tiles">אריחים מוסתרים</string>
     <string name="launcher_settings_hidden_tiles_desc">אריחים שהסתרתם מההגדרות המהירות. לחיצה ארוכה על OK על אריח שם מאפשרת להזיז או להסתיר.</string>
     <string name="launcher_settings_hidden_tiles_hint">בחרו אחד כדי להציג אותו שוב</string>
-    <string name="launcher_settings_gear_pins_desc">אפשר לשים דפים של Nuvio ואת הערוצים המועדפים בראש ההגדרות המהירות, ליד האפליקציות הנעוצות.</string>
+    <string name="launcher_settings_gear_pins_desc">אפשר לשים דפים של Nuvio בראש ההגדרות המהירות, ליד האפליקציות הנעוצות.</string>
     <string name="home_top_bar_now_playing">מתנגן עכשיו ותוצאות</string>
     <string name="home_top_bar_vpn">תג VPN</string>
     <string name="home_top_bar_profile_settings">פרופיל והגדרות</string>

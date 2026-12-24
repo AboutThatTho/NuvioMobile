@@ -378,7 +378,7 @@
     <string name="launcher_settings_hidden_tiles">Hidden Tiles</string>
     <string name="launcher_settings_hidden_tiles_desc">Tiles you\'ve hidden from Quick Settings. Hold OK on a tile there to move or hide it.</string>
     <string name="launcher_settings_hidden_tiles_hint">Select one to show it again</string>
-    <string name="launcher_settings_gear_pins_desc">Put pages of Nuvio and your favorite channels at the top of Quick Settings, beside your pinned apps.</string>
+    <string name="launcher_settings_gear_pins_desc">Put pages of Nuvio at the top of Quick Settings, beside your pinned apps.</string>
     <string name="home_top_bar_now_playing">Now Playing &amp; Scores</string>
     <string name="home_top_bar_vpn">VPN Badge</string>
     <string name="home_top_bar_profile_settings">Profile &amp; Settings</string>

@@ -427,7 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Mosaicos ocultos</string>
     <string name="launcher_settings_hidden_tiles_desc">Mosaicos que ocultou das definições rápidas. Mantenha OK num mosaico para o mover ou ocultar.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selecione um para o voltar a mostrar</string>
-    <string name="launcher_settings_gear_pins_desc">Coloque páginas do Nuvio e os seus canais favoritos no topo das definições rápidas, ao lado das apps fixadas.</string>
+    <string name="launcher_settings_gear_pins_desc">Coloque páginas do Nuvio no topo das definições rápidas, ao lado das apps fixadas.</string>
     <string name="home_top_bar_now_playing">A reproduzir e resultados</string>
     <string name="home_top_bar_vpn">Selo de VPN</string>
     <string name="home_top_bar_profile_settings">Perfil e definições</string>

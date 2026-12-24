@@ -430,7 +430,7 @@
     <string name="launcher_settings_hidden_tiles">Скрытые плитки</string>
     <string name="launcher_settings_hidden_tiles_desc">Плитки, скрытые в быстрых настройках. Удерживайте OK на плитке, чтобы переместить или скрыть её.</string>
     <string name="launcher_settings_hidden_tiles_hint">Выберите, чтобы вернуть</string>
-    <string name="launcher_settings_gear_pins_desc">Разместите страницы Nuvio и любимые каналы вверху быстрых настроек, рядом с закреплёнными приложениями.</string>
+    <string name="launcher_settings_gear_pins_desc">Разместите страницы Nuvio вверху быстрых настроек, рядом с закреплёнными приложениями.</string>
     <string name="home_top_bar_now_playing">Сейчас играет и счёт</string>
     <string name="home_top_bar_vpn">Значок VPN</string>
     <string name="home_top_bar_profile_settings">Профиль и настройки</string>

@@ -436,7 +436,7 @@
     <string name="launcher_settings_hidden_tiles">المربعات المخفية</string>
     <string name="launcher_settings_hidden_tiles_desc">المربعات التي أخفيتها من الإعدادات السريعة. اضغط مطولًا على OK فوق مربع هناك لنقله أو إخفائه.</string>
     <string name="launcher_settings_hidden_tiles_hint">اختر واحدًا لإظهاره مجددًا</string>
-    <string name="launcher_settings_gear_pins_desc">ضع صفحات Nuvio وقنواتك المفضلة أعلى الإعدادات السريعة، بجانب تطبيقاتك المثبتة.</string>
+    <string name="launcher_settings_gear_pins_desc">ضع صفحات Nuvio أعلى الإعدادات السريعة، بجانب تطبيقاتك المثبتة.</string>
     <string name="home_top_bar_now_playing">قيد التشغيل والنتائج</string>
     <string name="home_top_bar_vpn">شارة VPN</string>
     <string name="home_top_bar_profile_settings">الملف الشخصي والإعدادات</string>

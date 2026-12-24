@@ -31,12 +31,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -74,7 +72,7 @@ internal fun rememberMenuApps(packages: List<String>): List<MenuApp> {
     }.value
 }
 
-/** What's pinned to the panel: apps, and radio stations, Nuvio's pages and TV channels as if they were apps. */
+/** What's pinned to the panel: apps, and radio stations and Nuvio's pages as if they were apps. */
 @Composable
 internal fun rememberGearPins(ids: List<String>): List<MenuApp> {
     val context = LocalContext.current
@@ -93,7 +91,6 @@ private suspend fun loadGearPins(context: Context, ids: List<String>): List<Menu
         val pin = when {
             page != null -> if (page in pages) MenuApp(id, page.label(context), null, glyph = false) else null
             station != null -> MenuApp(id, station.name, null, glyph = false, picture = RadioLogos.logoFor(station))
-            ChannelGearPins.isChannel(id) -> ChannelGearPins.pin(context, id)
             else -> launcherApps(context).menuApp(id)
         }
         if (pin == null) lastPins.remove(id) else lastPins[id] = pin
@@ -113,10 +110,9 @@ internal fun WarmGearPins() {
 
 private const val WARM_AFTER_MS = 4_000L
 
-/** Opens a pin: the app, page or channel, or the station starts playing. False when the app can't be opened. */
+/** Opens a pin: the app or page, or the station starts playing. False when the app can't be opened. */
 internal fun openGearPin(context: Context, id: String): Boolean {
     GearPage.of(id)?.let { openGearPage(context, it); return true }
-    if (ChannelGearPins.isChannel(id)) { ChannelGearPins.open(context, id); return true }
     val station = RadioGearPins.station(context, id) ?: return launcherApps(context).launch(id)
     RadioPlayback.play(context, listOf(station), 0)
     return true
@@ -235,12 +231,6 @@ internal fun MenuAppIcon(app: MenuApp, size: Dp) {
     GearPage.of(app.packageName)?.let { page ->
         val painter = page.iconRes?.let { rememberRawSvgPainter(it, size) } ?: rememberVectorPainter(page.icon!!)
         Icon(painter, contentDescription = app.label, tint = LocalContentColor.current, modifier = Modifier.size(size))
-        return
-    }
-    if (ChannelGearPins.isChannel(app.packageName)) {
-        var failed by remember(app.picture) { mutableStateOf(app.picture.isNullOrBlank()) }
-        if (failed) Icon(Icons.Default.LiveTv, contentDescription = app.label, tint = LocalContentColor.current, modifier = Modifier.size(size))
-        else coil3.compose.AsyncImage(app.picture, contentDescription = app.label, modifier = Modifier.size(size), onError = { failed = true })
         return
     }
     if (app.picture != null) {

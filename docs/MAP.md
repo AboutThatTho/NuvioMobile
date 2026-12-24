@@ -722,7 +722,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GearApps.kt`: RECENT_APPS_SHOWN, rememberMenuApps(), rememberGearPins(), WarmGearPins(), openGearPin(), isGearPanelOverApp(), rememberRecentApps(), RecentAppsLine(), GearTile(), GEAR_PINS_PER_ROW, +2
 - `GearNowPlayingTile.kt`: rememberGearNowPlaying(), NowPlayingBarSize, GearNowPlayingTile(), NowPlayingBar(), PANEL_CORNER
 - `GearPanelActivity.kt`: GearPanelActivity
-- `GearPinPages.kt`: GearPage, GearPinsEntryPoint, gearPinsEntryPoint(), ChannelGearPins, openGearPage()
+- `GearPinPages.kt`: GearPage, GearPinsEntryPoint, openGearPage()
 - `GearSleepTimer.kt`: sleepTimerTileValue(), GearSleepTimerMenu()
 - `HeroLanding.kt`: HeroPeek, LocalHeroPeek, LocalCentredRowPeek, centredUnderHero(), HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
 - `HeroLandingActions.kt`: HeroButton, HeroTitleActions, rememberHeroTitleActions(), HeroButtons, HeroLandingButtons(), heroRateMotion()
@@ -1652,6 +1652,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicListenBrainzTest.kt`: MusicListenBrainzTest
 - `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest
 - `MusicPagesTest.kt`: MusicPagesTest
+- `MusicRadioHeartTest.kt`: MusicRadioHeartTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest

@@ -427,7 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Riquadri nascosti</string>
     <string name="launcher_settings_hidden_tiles_desc">Riquadri nascosti dalle impostazioni rapide. Tieni premuto OK su un riquadro per spostarlo o nasconderlo.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selezionane uno per mostrarlo di nuovo</string>
-    <string name="launcher_settings_gear_pins_desc">Metti le pagine di Nuvio e i tuoi canali preferiti in alto nelle impostazioni rapide, accanto alle app fissate.</string>
+    <string name="launcher_settings_gear_pins_desc">Metti le pagine di Nuvio in alto nelle impostazioni rapide, accanto alle app fissate.</string>
     <string name="home_top_bar_now_playing">In riproduzione e risultati</string>
     <string name="home_top_bar_vpn">Badge VPN</string>
     <string name="home_top_bar_profile_settings">Profilo e impostazioni</string>

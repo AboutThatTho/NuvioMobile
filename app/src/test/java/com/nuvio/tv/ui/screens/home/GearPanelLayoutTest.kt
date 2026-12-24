@@ -23,7 +23,6 @@ import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.launcher.LauncherEntryPoint
 import com.nuvio.tv.launcher.NowPlayingControl
 import com.nuvio.tv.launcher.NowPlayingControls
-import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
 import com.nuvio.tv.ui.components.AppMoveState
 import com.nuvio.tv.ui.screens.settings.GearPinsDialog
@@ -90,20 +89,15 @@ class GearPanelLayoutTest {
     fun `pinned apps over two lines`() = check { Column(Modifier.width(392.dp).padding(16.dp)) { GearPinsRow(apps(8), null, {}, {}) } }
 
     @Test
-    fun `pinned pages, and a channel without a logo`() = check {
+    fun `pinned pages`() = check {
         val pages = GearPage.entries.map { MenuApp(it.pinId, it.label(context), null, false) }
-        Column(Modifier.width(392.dp).padding(16.dp)) { GearPinsRow(pages + MenuApp("channel:1", "News", null, false, picture = ""), null, {}, {}) }
+        Column(Modifier.width(392.dp).padding(16.dp)) { GearPinsRow(pages, null, {}, {}) }
     }
 
     @Test
-    fun `the pages and channels that can be pinned`() = check {
-        GearPinsDialog(GearPage.entries, listOf(channel("1"), channel("2")), listOf(GearPage.MUSIC.pinId), { _, _ -> }, { _, _ -> }, {})
+    fun `the pages that can be pinned`() = check {
+        GearPinsDialog(GearPage.entries, listOf(GearPage.MUSIC.pinId), { _, _ -> }, {})
     }
-
-    private fun channel(key: String) = LiveChannel(
-        key = key, sourceId = "list", sourceName = "List", name = "A Channel With A Rather Long Name $key", tvgId = null, tvgName = null, logo = null,
-        groupId = "News", group = "News", number = 1, url = "http://example.com/$key"
-    )
 
     @Test
     fun `the last used apps`() = check { Column(Modifier.width(392.dp).padding(20.dp)) { RecentAppsLine(apps(6), Modifier, {}, {}) } }

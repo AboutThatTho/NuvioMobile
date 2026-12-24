@@ -424,7 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Gizli kutucuklar</string>
     <string name="launcher_settings_hidden_tiles_desc">Hızlı Ayarlar\'dan gizlediğiniz kutucuklar. Taşımak veya gizlemek için oradaki bir kutucukta OK\'i basılı tutun.</string>
     <string name="launcher_settings_hidden_tiles_hint">Tekrar göstermek için birini seçin</string>
-    <string name="launcher_settings_gear_pins_desc">Nuvio sayfalarını ve favori kanallarınızı Hızlı Ayarlar\'ın üstüne, sabitlenen uygulamaların yanına koyun.</string>
+    <string name="launcher_settings_gear_pins_desc">Nuvio sayfalarını Hızlı Ayarlar\'ın üstüne, sabitlenen uygulamaların yanına koyun.</string>
     <string name="home_top_bar_now_playing">Şimdi oynatılan ve skorlar</string>
     <string name="home_top_bar_vpn">VPN rozeti</string>
     <string name="home_top_bar_profile_settings">Profil ve ayarlar</string>

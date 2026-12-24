@@ -421,7 +421,7 @@
     <string name="launcher_settings_hidden_tiles">已隱藏的磚塊</string>
     <string name="launcher_settings_hidden_tiles_desc">你從快速設定隱藏的磚塊。在那裡長按 OK 可移動或隱藏磚塊。</string>
     <string name="launcher_settings_hidden_tiles_hint">選取一項即可重新顯示</string>
-    <string name="launcher_settings_gear_pins_desc">將 Nuvio 頁面和您收藏的頻道放在快速設定頂部，與釘選的應用程式並排。</string>
+    <string name="launcher_settings_gear_pins_desc">將 Nuvio 頁面放在快速設定頂部，與釘選的應用程式並排。</string>
     <string name="home_top_bar_now_playing">正在播放與比分</string>
     <string name="home_top_bar_vpn">VPN 標示</string>
     <string name="home_top_bar_profile_settings">個人檔案與設定</string>

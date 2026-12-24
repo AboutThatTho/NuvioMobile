@@ -421,7 +421,7 @@
     <string name="launcher_settings_hidden_tiles">Ubin Tersembunyi</string>
     <string name="launcher_settings_hidden_tiles_desc">Ubin yang Anda sembunyikan dari Setelan Cepat. Tahan OK pada ubin di sana untuk memindah atau menyembunyikan.</string>
     <string name="launcher_settings_hidden_tiles_hint">Pilih salah satu untuk menampilkannya lagi</string>
-    <string name="launcher_settings_gear_pins_desc">Taruh halaman Nuvio dan saluran favorit Anda di bagian atas Setelan Cepat, di samping aplikasi yang disematkan.</string>
+    <string name="launcher_settings_gear_pins_desc">Taruh halaman Nuvio di bagian atas Setelan Cepat, di samping aplikasi yang disematkan.</string>
     <string name="home_top_bar_now_playing">Sedang Diputar &amp; Skor</string>
     <string name="home_top_bar_vpn">Lencana VPN</string>
     <string name="home_top_bar_profile_settings">Profil &amp; Pengaturan</string>

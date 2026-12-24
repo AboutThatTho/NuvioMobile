@@ -424,7 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Verborgen tegels</string>
     <string name="launcher_settings_hidden_tiles_desc">Tegels die je via Snelle instellingen hebt verborgen. Houd daar OK op een tegel ingedrukt om te verplaatsen of verbergen.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selecteer er een om weer te tonen</string>
-    <string name="launcher_settings_gear_pins_desc">Zet pagina\'s van Nuvio en je favoriete zenders bovenaan in Snelle instellingen, naast je vastgezette apps.</string>
+    <string name="launcher_settings_gear_pins_desc">Zet pagina\'s van Nuvio bovenaan in Snelle instellingen, naast je vastgezette apps.</string>
     <string name="home_top_bar_now_playing">Nu te zien en uitslagen</string>
     <string name="home_top_bar_vpn">VPN-badge</string>
     <string name="home_top_bar_profile_settings">Profiel en instellingen</string>

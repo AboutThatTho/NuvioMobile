@@ -2,7 +2,6 @@ package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.material.icons.Icons
@@ -21,25 +20,19 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
-import com.nuvio.tv.ui.screens.home.ChannelGearPins
 import com.nuvio.tv.ui.screens.home.GearPage
 import com.nuvio.tv.ui.screens.home.HomeGearPins
-import com.nuvio.tv.ui.screens.home.gearPinsEntryPoint
 import com.nuvio.tv.ui.theme.NuvioTheme
-import kotlinx.coroutines.flow.combine
 
-/** Settings → Launcher → Quick Settings Bar: the pages of Nuvio and favorite channels among the gear panel's pins. */
+/** Settings → Launcher → Quick Settings Bar: the pages of Nuvio among the gear panel's pins. */
 @Composable
 internal fun GearPinsSettingsRow() {
     val context = LocalContext.current
     val pins by remember { HomeGearPins.flow(context) }.collectAsState()
-    val pinned = pins.orEmpty().count { GearPage.of(it) != null || ChannelGearPins.isChannel(it) }
+    val pinned = pins.orEmpty().count { GearPage.of(it) != null }
     var open by remember { mutableStateOf(false) }
     PageRow(
         label = stringResource(R.string.app_action_pin_to_gear_panel),
@@ -50,30 +43,20 @@ internal fun GearPinsSettingsRow() {
     )
     if (!open) return
     val pages by produceState(emptyList<GearPage>()) { value = GearPage.available(context) }
-    val channels by produceState(emptyList<LiveChannel>()) {
-        val entry = gearPinsEntryPoint(context)
-        entry.liveTvRepository().ensureLoaded()
-        combine(entry.channelStore().displayChannels, entry.liveTvPreferences().userState, entry.liveTvPreferences().settings, ChannelGearPins::favorites)
-            .collect { value = it }
-    }
     if (pages.isNotEmpty()) GearPinsDialog(
         pages = pages,
-        channels = channels,
         pinned = pins.orEmpty(),
         onPage = { page, pin -> HomeGearPins.setPinned(context, page.pinId, pin) },
-        onChannel = { channel, pin -> ChannelGearPins.setPinned(context, channel, pin) },
         onDismiss = { open = false }
     )
 }
 
-/** Switches for the pages and favorite channels that can be pinned to the gear panel. */
+/** Switches for the pages that can be pinned to the gear panel. */
 @Composable
 internal fun GearPinsDialog(
     pages: List<GearPage>,
-    channels: List<LiveChannel>,
     pinned: List<String>,
     onPage: (GearPage, Boolean) -> Unit,
-    onChannel: (LiveChannel, Boolean) -> Unit,
     onDismiss: () -> Unit
 ) {
     val context = LocalContext.current
@@ -95,18 +78,6 @@ internal fun GearPinsDialog(
                     onToggle = { onPage(page, !on) },
                     modifier = if (index == 0) Modifier.focusRequester(focus) else Modifier
                 )
-            }
-            if (channels.isNotEmpty()) item(key = "channels") {
-                Text(
-                    text = stringResource(R.string.home_rows_favorites_title),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = NuvioTheme.colors.TextTertiary,
-                    modifier = Modifier.padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm)
-                )
-            }
-            itemsIndexed(channels, key = { _, channel -> ChannelGearPins.idOf(channel) }) { _, channel ->
-                val on = ChannelGearPins.idOf(channel) in pinned
-                SettingsToggleRow(title = channel.name, subtitle = null, checked = on, onToggle = { onChannel(channel, !on) })
             }
         }
     }

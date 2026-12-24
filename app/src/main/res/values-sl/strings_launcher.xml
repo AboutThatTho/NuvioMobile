@@ -430,7 +430,7 @@
     <string name="launcher_settings_hidden_tiles">Skrite ploščice</string>
     <string name="launcher_settings_hidden_tiles_desc">Ploščice, skrite v hitrih nastavitvah. Na ploščici pridržite OK, da jo premaknete ali skrijete.</string>
     <string name="launcher_settings_hidden_tiles_hint">Izberite, da jo znova prikažete</string>
-    <string name="launcher_settings_gear_pins_desc">Postavite strani Nuvio in priljubljene kanale na vrh hitrih nastavitev, poleg pripetih aplikacij.</string>
+    <string name="launcher_settings_gear_pins_desc">Postavite strani Nuvio na vrh hitrih nastavitev, poleg pripetih aplikacij.</string>
     <string name="home_top_bar_now_playing">Zdaj se predvaja in rezultati</string>
     <string name="home_top_bar_vpn">Značka VPN</string>
     <string name="home_top_bar_profile_settings">Profil in nastavitve</string>

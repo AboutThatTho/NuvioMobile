@@ -427,7 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Blocos ocultos</string>
     <string name="launcher_settings_hidden_tiles_desc">Blocos que você ocultou das configurações rápidas. Segure OK num bloco para mover ou ocultar.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selecione um para mostrá-lo de novo</string>
-    <string name="launcher_settings_gear_pins_desc">Coloque páginas do Nuvio e seus canais favoritos no topo das configurações rápidas, ao lado dos apps fixados.</string>
+    <string name="launcher_settings_gear_pins_desc">Coloque páginas do Nuvio no topo das configurações rápidas, ao lado dos apps fixados.</string>
     <string name="home_top_bar_now_playing">Tocando agora e placares</string>
     <string name="home_top_bar_vpn">Selo de VPN</string>
     <string name="home_top_bar_profile_settings">Perfil e configurações</string>
