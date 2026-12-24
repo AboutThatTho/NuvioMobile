@@ -36,4 +36,10 @@ class MusicVideoSessionTest {
         assertNull(musicVideoTarget(state(0, RepeatMode.ALL, size = 1), 1))
         assertNull(musicVideoTarget(state(-1), 1))
     }
+
+    @Test fun aVideoLeftWhileItLoadsKeepsTheSongsPlace() {
+        assertEquals(70_000L, musicVideoPlace(70_000L, 0L, played = false))
+        assertEquals(71_000L, musicVideoPlace(70_000L, 71_000L, played = false))
+        assertEquals(0L, musicVideoPlace(70_000L, 0L, played = true)) // Wound back to its start
+    }
 }
