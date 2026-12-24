@@ -196,6 +196,9 @@ to change a line, change the KDoc.
   - `NuvioColorDot()`: A colour to pick, as a dot of it.
   - `skinAccentFocusFill()`: Fill and ink of a highlighted button that Classic fills with the accent: a theme with a highlight of its own uses that.
   - `skinAccentFocusInk()`
+- `NuvioRowParts.kt`
+  - `NuvioRowButton()`: A button in a row, with the row's corners.
+  - `NuvioSwitchButton()`: A switch that is highlighted on its own, in a row with more buttons.
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
 - `NuvioSettingsDrop.kt`

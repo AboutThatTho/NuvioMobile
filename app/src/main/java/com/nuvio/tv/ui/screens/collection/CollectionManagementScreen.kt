@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.ui.components.skinTabFill
+import com.nuvio.tv.ui.components.skinTabInk
 import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.components.NuvioActionButton
 import android.os.Build
@@ -505,6 +507,8 @@ internal fun ImportContent(
                     }
                     val tabModifier = Modifier.focusRequester(modeFocusRequesters.getValue(mode))
                     val isSelected = mode == importMode
+                    // Classic keeps its light tab; the other themes use theirs.
+                    val ownTab = NuvioTheme.skin.controlFocusRing != null
                     Button(
                         onClick = { onModeChange(mode) },
                         modifier = tabModifier.semantics {
@@ -513,10 +517,10 @@ internal fun ImportContent(
                         },
                         colors = if (isSelected) {
                             ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.Primary,
-                                contentColor = NuvioTheme.colors.Background,
-                                focusedContainerColor = NuvioTheme.colors.Primary,
-                                focusedContentColor = NuvioTheme.colors.Background
+                                containerColor = if (ownTab) skinTabFill() else NuvioTheme.colors.Primary,
+                                contentColor = if (ownTab) skinTabInk() else NuvioTheme.colors.Background,
+                                focusedContainerColor = if (ownTab) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.Primary,
+                                focusedContentColor = if (ownTab) NuvioTheme.colors.FocusContent else NuvioTheme.colors.Background
                             )
                         } else {
                             ButtonDefaults.colors(

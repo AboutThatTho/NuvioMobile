@@ -411,7 +411,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 129 in 66 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 124 in 64 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -431,7 +431,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `RefreshFilterChip.kt`
   - `RewatchPromptOverlay.kt` ×2
   - `SourceStatusFilterChip.kt` ×2
-  - `TrackingAddonConsentDialog.kt` ×4
+  - `TrackingAddonConsentDialog.kt` ×2
 - `ui/screens/`
   - `ExperienceModeSelectionScreen.kt`
   - `LayoutSelectionScreen.kt` ×3
@@ -440,12 +440,10 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `InputField.kt` ×2
 - `ui/screens/addon/`
   - `AddonManagerCards.kt` ×2
-  - `AddonManagerDialogs.kt` ×2
   - `AddonManagerScreen.kt` ×2
   - `CatalogOrderScreen.kt`
 - `ui/screens/collection/`
   - `CollectionEditorControls.kt` ×2
-  - `CollectionEditorGenreEmojiPickers.kt`
   - `CollectionManagementScreen.kt`
 - `ui/screens/detail/`
   - `CommentsSection.kt`
@@ -665,7 +663,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 137 in 63 files.
+Other values of the theme (`NuvioTheme.skin`). 138 in 64 files.
 
 - `./`
   - `MainActivity.kt`
@@ -699,6 +697,8 @@ Other values of the theme (`NuvioTheme.skin`). 137 in 63 files.
   - `NuvioTile.kt` ×7
 - `ui/navigation/`
   - `PageBesideMenu.kt`
+- `ui/screens/collection/`
+  - `CollectionManagementScreen.kt`
 - `ui/screens/detail/`
   - `CastSection.kt`
   - `DiscoverRateAction.kt`

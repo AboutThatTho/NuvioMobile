@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.components
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -12,6 +13,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
@@ -51,9 +53,11 @@ fun NuvioRowButton(
     /** False: Classic draws no ring round it; the other themes do. */
     classicRing: Boolean = true,
     lift: Boolean = true,
+    /** The row's corners; a button that stands on its own in a dialog takes `skinControlShape()`. */
+    shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner),
+    contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
     content: @Composable RowScope.() -> Unit
 ) {
-    val shape = skinShape(NuvioTheme.skin.parts.rowCorner)
     var width by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
     val ring = if (classicRing || NuvioTheme.skin.controlFocusRing != null) {
@@ -85,6 +89,7 @@ fun NuvioRowButton(
             focusedDisabledBorder = tvReorderDisabledFocusBorder(shape)
         ),
         shape = ButtonDefaults.shape(shape),
+        contentPadding = contentPadding,
         scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width) else 1f),
         content = content
     )
