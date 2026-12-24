@@ -15,7 +15,13 @@ import com.nuvio.tv.livetv.mui.MuiMenu
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.RadioStationMenu
 import com.nuvio.tv.youtube.NuTubeSheetRow
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Hold OK on a song, station, album, artist or playlist outside Music's own pages (Home's rows, the radio lists): the
@@ -53,6 +59,20 @@ internal object MusicItemMenu {
     }
 
     fun close() { target.value = null }
+
+    /** Open in Music on a Home song: [play]s its row from there unless it's already playing, and opens Music's Now Playing. */
+    internal fun openInMusic(song: Song, play: () -> Unit) {
+        if (InAppMusic.state.value.song?.videoId != song.videoId) play()
+        NowPlaying.openMusic()
+        scope.launch {
+            // Music may still have to open before it plays: Now Playing has nothing to show until then.
+            withTimeoutOrNull(PLAY_WAIT_MS) { InAppMusic.state.first { it.song?.videoId == song.videoId } } ?: return@launch
+            MusicLaunch.openNowPlaying()
+        }
+    }
+
+    private const val PLAY_WAIT_MS = 10_000L
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 }
 
 /** Draws [MusicItemMenu] when it's open; put once at the app's root. */
@@ -70,7 +90,7 @@ internal fun MusicItemMenuHost() {
     val fromHome = MusicItemMenu.fromHome
     val openMusic: (() -> Unit)? = if (fromHome) ({ NowPlaying.openMusic() }) else null
     when (current) {
-        is MusicItemMenu.Target.ForSong -> MusicSongMenu(current.song, current.play, MusicItemMenu::close, onOpenMusic = openMusic)
+        is MusicItemMenu.Target.ForSong -> MusicSongMenu(current.song, current.play, MusicItemMenu::close, onOpenMusic = if (fromHome) ({ MusicItemMenu.openInMusic(current.song, current.play) }) else null)
         is MusicItemMenu.Target.ForStation -> RadioStationMenu(current.station, current.play, MusicItemMenu::close, fromHome)
         is MusicItemMenu.Target.ForPin -> MusicCollectionMenu(
             title = current.pin.title,

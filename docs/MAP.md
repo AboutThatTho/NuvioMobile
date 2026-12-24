@@ -1166,6 +1166,7 @@ shared helpers: `docs/HELPERS.md`.
 - `EarlierMediaTest.kt`: EarlierMediaTest
 - `NowPlayingAfterVideoTest.kt`: NowPlayingAfterVideoTest
 - `NowPlayingLikeTest.kt`: NowPlayingLikeTest
+- `NowPlayingOpenTest.kt`: NowPlayingOpenTest
 - `SleepTimerTest.kt`: SleepTimerTest
 
 ## app/src/test/java/com/nuvio/tv/core/performance
