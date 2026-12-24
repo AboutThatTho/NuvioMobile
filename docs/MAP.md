@@ -604,6 +604,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioOverlay.kt`: NUVIO_OVERLAY_HEIGHT, overlayShape(), overlayEdge(), NuvioOverlayButton()
 - `NuvioPageTop.kt`: NuvioPageTop()
 - `NuvioParts.kt`: NuvioSwitch(), NuvioGroupHeading(), NuvioMessage(), nuvioFieldLook(), nuvioRowLook(), LocalNuvioDensity, NuvioSectionHeading()
+- `NuvioPlayerParts.kt`: PlayerCardRing, NuvioPlayerCard(), NuvioStepButton(), NuvioColorDot(), skinAccentFocusFill(), skinAccentFocusInk()
 - `NuvioSettingsDrop.kt`: SettingsButtonPlace, rememberSettingsButton(), NuvioSettingsDropDown(), endCircle()
 - `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, nuvioLift(), NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_HEIGHT, skinTabFill(), +3
 - `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioPosterRing(), nuvioPosterLift(), nuvioCardGlow(), nuvioTileLook(), NuvioTile(), NuvioRowCard(), outsideOutline()
@@ -1356,6 +1357,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
+- `PlayerPanelsThemeTest.kt`: PlayerPanelsThemeTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
 
@@ -3145,7 +3147,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MemberBrandWordmark.kt`: MemberBadgeGradientAngleDegrees, MemberBadgeGradientWidthMultiplier, MemberBadgeSweepHalfDurationMs, MemberBadgeStyle, badgeStyle(), MemberBrandWordmark(), rememberMemberBadgeGradientBrush()
 - `MonochromePosterPlaceholder.kt`: MonochromePosterPlaceholder()
 - `NuvioDialog.kt`: NuvioDialog()
-- `NuvioPlayerParts.kt`: PlayerCardRing, NuvioPlayerCard(), NuvioStepButton(), NuvioColorDot(), skinAccentFocusFill(), skinAccentFocusInk()
 - `NuvioScrollDefaults.kt`: NuvioScrollDefaults
 - `P2pConsentDialog.kt`: P2pConsentDialog()
 - `PlaceholderShimmer.kt`: rememberPlaceholderShimmerOffsetState(), placeholderCardShimmer()
