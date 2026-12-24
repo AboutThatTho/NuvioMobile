@@ -558,6 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">Тънката линия над nuTube в страничното меню. Когато е изключена, страниците са малко по-близо една до друга.</string>
     <string name="side_menu_logo">Лого</string>
     <string name="side_menu_logo_desc">Логото на Nuvio Launcher най-горе в страничното меню, в цвета, избран за иконата на приложението. Когато е изключено, страниците запълват менюто.</string>
+    <string name="side_menu_clock_box">Рамка около часа и времето</string>
+    <string name="side_menu_clock_box_desc">Показва часа и времето заедно на началния екран в рамка като на страничното меню.</string>
     <string name="launcher_settings_interface_size">Размер на интерфейса</string>
     <string name="launcher_settings_interface_size_desc">Колко голямо е всичко в Начало. По-малкият размер побира повече на екрана. Вашите размери на плочките на приложенията и плакатите пак важат.</string>
     <string name="launcher_settings_text_size">Размер на текста</string>
@@ -655,6 +657,8 @@
     <string name="radio_settings_in_library_sub">Радио колекциите ви се показват сред плейлистите</string>
     <string name="radio_scrobble_title">Изпращане на песните от радиото към Last.fm</string>
     <string name="radio_scrobble_sub">Песните, за които станцията съобщава, че ги излъчва, се броят за слушани в акаунта ви в Last.fm</string>
+    <string name="music_artist_background">Снимка на изпълнителя като фон</string>
+    <string name="music_artist_background_desc">Снимката на изпълнителя запълва фона, докато звучи песен, и при радио, когато станцията посочва песента</string>
     <string name="side_menu_radio_sub">Раздел „Радио“ от „Музика“ като отделна страница в менюто</string>
     <string name="music_pin">Закачане</string>
     <string name="music_pinned">Закачено</string>

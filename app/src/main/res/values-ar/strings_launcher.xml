@@ -570,6 +570,8 @@
     <string name="side_menu_line_above_nutube_desc">الخط الرفيع فوق nuTube في القائمة الجانبية. عند إيقافه، تتقارب الصفحات قليلًا.</string>
     <string name="side_menu_logo">الشعار</string>
     <string name="side_menu_logo_desc">شعار Nuvio Launcher أعلى القائمة الجانبية، باللون المختار لأيقونة التطبيق. عند إيقافه، تملأ الصفحات القائمة.</string>
+    <string name="side_menu_clock_box">إطار حول الوقت والطقس</string>
+    <string name="side_menu_clock_box_desc">يعرض الوقت والطقس معًا في الصفحة الرئيسية داخل إطار مثل القائمة الجانبية.</string>
     <string name="launcher_settings_interface_size">حجم الواجهة</string>
     <string name="launcher_settings_interface_size_desc">حجم كل ما في الرئيسية. الحجم الأصغر يتيح عرض المزيد على الشاشة. تظل أحجام مربعات التطبيقات والملصقات التي اخترتها سارية.</string>
     <string name="launcher_settings_text_size">حجم النص</string>
@@ -667,6 +669,8 @@
     <string name="radio_settings_in_library_sub">تظهر مجموعات الراديو بين قوائم التشغيل</string>
     <string name="radio_scrobble_title">إرسال أغاني الراديو إلى Last.fm</string>
     <string name="radio_scrobble_sub">الأغاني التي تقول المحطة إنها تشغّلها تُحتسب مُشغَّلة في حسابك على Last.fm</string>
+    <string name="music_artist_background">صورة الفنان في الخلفية</string>
+    <string name="music_artist_background_desc">تملأ صورة الفنان الخلفية أثناء تشغيل الأغنية، وفي الراديو أيضًا عندما تذكر المحطة اسم الأغنية</string>
     <string name="side_menu_radio_sub">تبويب الراديو من الموسيقى كصفحة مستقلة في القائمة</string>
     <string name="music_pin">تثبيت</string>
     <string name="music_pinned">مثبّت</string>

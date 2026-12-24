@@ -558,6 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">De dunne lijn boven nuTube in het zijmenu. Als dit uit staat, staan de pagina\'s iets dichter bij elkaar.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Het logo van Nuvio Launcher boven aan het zijmenu, in de kleur die voor het app-pictogram is gekozen. Als dit uit staat, vullen de pagina\'s het menu.</string>
+    <string name="side_menu_clock_box">Kader om de tijd en het weer</string>
+    <string name="side_menu_clock_box_desc">Toont de tijd en het weer op Home samen in een kader zoals dat van het zijmenu.</string>
     <string name="launcher_settings_interface_size">Interfacegrootte</string>
     <string name="launcher_settings_interface_size_desc">Hoe groot alles op Home is. Kleiner past meer op het scherm. Je formaten voor app-tegels en posters blijven gelden.</string>
     <string name="launcher_settings_text_size">Tekstgrootte</string>
@@ -655,6 +657,8 @@
     <string name="radio_settings_in_library_sub">Je radiocollecties staan tussen je afspeellijsten</string>
     <string name="radio_scrobble_title">Radionummers naar Last.fm sturen</string>
     <string name="radio_scrobble_sub">Nummers die een zender als nu spelend doorgeeft, tellen als afgespeeld in je Last.fm-account</string>
+    <string name="music_artist_background">Artiestfoto als achtergrond</string>
+    <string name="music_artist_background_desc">De foto van de artiest vult de achtergrond terwijl een nummer speelt, ook bij radio als de zender het nummer doorgeeft</string>
     <string name="side_menu_radio_sub">Het tabblad Radio van Muziek als eigen pagina in het menu</string>
     <string name="music_pin">Vastzetten</string>
     <string name="music_pinned">Vastgezet</string>

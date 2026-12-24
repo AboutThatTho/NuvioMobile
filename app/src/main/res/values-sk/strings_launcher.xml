@@ -564,6 +564,8 @@
     <string name="side_menu_line_above_nutube_desc">Tenká čiara nad nuTube v bočnom menu. Keď je vypnutá, stránky sú o niečo bližšie pri sebe.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Logo Nuvio Launcher v hornej časti bočného menu, vo farbe zvolenej pre ikonu aplikácie. Keď je vypnuté, stránky vyplnia menu.</string>
+    <string name="side_menu_clock_box">Rámček okolo času a počasia</string>
+    <string name="side_menu_clock_box_desc">Zobrazí čas a počasie na domovskej stránke spolu v rámčeku, aký má bočné menu.</string>
     <string name="launcher_settings_interface_size">Veľkosť rozhrania</string>
     <string name="launcher_settings_interface_size_desc">Aké veľké je všetko na Domov. Menšie znamená viac na obrazovke. Veľkosti dlaždíc aplikácií a plagátov stále platia.</string>
     <string name="launcher_settings_text_size">Veľkosť textu</string>
@@ -661,6 +663,8 @@
     <string name="radio_settings_in_library_sub">Vaše kolekcie rádií sa zobrazujú medzi playlistmi</string>
     <string name="radio_scrobble_title">Posielať skladby z rádia do Last.fm</string>
     <string name="radio_scrobble_sub">Skladby, ktoré stanica uvádza ako hrané, sa počítajú ako prehrané vo vašom účte Last.fm</string>
+    <string name="music_artist_background">Obrázok interpreta na pozadí</string>
+    <string name="music_artist_background_desc">Obrázok interpreta vyplní pozadie, keď hrá skladba, aj pri rádiu, ak stanica skladbu uvádza</string>
     <string name="side_menu_radio_sub">Karta Rádio z Hudby ako samostatná stránka v menu</string>
     <string name="music_pin">Pripnúť</string>
     <string name="music_pinned">Pripnuté</string>

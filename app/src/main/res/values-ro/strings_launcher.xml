@@ -561,6 +561,8 @@
     <string name="side_menu_line_above_nutube_desc">Linia subțire de deasupra nuTube din meniul lateral. Când e oprită, paginile stau puțin mai aproape.</string>
     <string name="side_menu_logo">Siglă</string>
     <string name="side_menu_logo_desc">Sigla Nuvio Launcher din partea de sus a meniului lateral, în culoarea aleasă pentru pictograma aplicației. Când e oprită, paginile umplu meniul.</string>
+    <string name="side_menu_clock_box">Casetă în jurul orei și al vremii</string>
+    <string name="side_menu_clock_box_desc">Afișează ora și vremea împreună pe ecranul principal, într-o casetă ca a meniului lateral.</string>
     <string name="launcher_settings_interface_size">Dimensiunea interfeței</string>
     <string name="launcher_settings_interface_size_desc">Cât de mare este totul în Acasă. Mai mic înseamnă mai mult pe ecran. Dimensiunile pentru pictogramele aplicațiilor și postere rămân valabile.</string>
     <string name="launcher_settings_text_size">Dimensiunea textului</string>
@@ -658,6 +660,8 @@
     <string name="radio_settings_in_library_sub">Colecțiile tale radio apar printre playlisturi</string>
     <string name="radio_scrobble_title">Trimite melodiile de la radio la Last.fm</string>
     <string name="radio_scrobble_sub">Melodiile pe care un post le anunță ca redate se contorizează în contul tău Last.fm</string>
+    <string name="music_artist_background">Imaginea artistului pe fundal</string>
+    <string name="music_artist_background_desc">Imaginea artistului umple fundalul cât timp se redă o melodie, și la radio când postul anunță melodia</string>
     <string name="side_menu_radio_sub">Fila Radio din Muzică, ca pagină proprie în meniu</string>
     <string name="music_pin">Fixează</string>
     <string name="music_pinned">Fixat</string>

@@ -558,6 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">Den tynne linjen over nuTube i sidemenyen. Når den er av, står sidene litt tettere.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Nuvio Launcher-logoen øverst i sidemenyen, i fargen som er valgt for appikonet. Når den er av, fyller sidene menyen.</string>
+    <string name="side_menu_clock_box">Boks rundt klokken og været</string>
+    <string name="side_menu_clock_box_desc">Viser klokken og været samlet på Hjem i en boks som sidemenyens.</string>
     <string name="launcher_settings_interface_size">Grensesnittstørrelse</string>
     <string name="launcher_settings_interface_size_desc">Hvor stort alt på Hjem er. Mindre gir plass til mer på skjermen. Størrelsene på appfliser og plakater gjelder fortsatt.</string>
     <string name="launcher_settings_text_size">Tekststørrelse</string>
@@ -655,6 +657,8 @@
     <string name="radio_settings_in_library_sub">Radiosamlingene dine vises mellom spillelistene</string>
     <string name="radio_scrobble_title">Send radiosanger til Last.fm</string>
     <string name="radio_scrobble_sub">Sanger en stasjon oppgir at den spiller, telles som avspilt på Last.fm-kontoen din</string>
+    <string name="music_artist_background">Artistbilde som bakgrunn</string>
+    <string name="music_artist_background_desc">Bildet av artisten fyller bakgrunnen mens en sang spilles, også på radio når stasjonen oppgir sangen</string>
     <string name="side_menu_radio_sub">Radio-fanen i Musikk som egen side i menyen</string>
     <string name="music_pin">Fest</string>
     <string name="music_pinned">Festet</string>

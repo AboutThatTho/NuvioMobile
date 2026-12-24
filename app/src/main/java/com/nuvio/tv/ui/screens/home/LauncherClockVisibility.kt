@@ -37,7 +37,10 @@ internal object LauncherClockVisibility {
         PROFILE_AS_SETTINGS("info_bar_separate_profile"),
 
         /** The profile's own button in Home's top bar, while it is apart from the settings button. */
-        HOME_PROFILE("info_bar_hide_profile")
+        HOME_PROFILE("info_bar_hide_profile"),
+
+        /** The time and weather together in a box like the side menu's (Settings → Sidebar). Off until switched on. */
+        CLOCK_BOX("info_bar_hide_clock_box", hiddenByStock = true)
     }
 
     private const val PREFS = "launcher_clock"

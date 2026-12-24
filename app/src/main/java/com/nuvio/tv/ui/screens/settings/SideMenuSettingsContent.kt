@@ -34,6 +34,8 @@ import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.touchHint
+import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
+import com.nuvio.tv.ui.screens.home.rememberHiddenClockSpots
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
@@ -268,6 +270,14 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                         subtitle = stringResource(R.string.side_menu_logo_desc),
                         checked = logoShown,
                         onToggle = { com.nuvio.tv.launcher.LauncherMenuLogo.setShown(menuContext, !logoShown) }
+                    )
+                    val clockBox = LauncherClockVisibility.Spot.CLOCK_BOX
+                    val clockBoxed = clockBox !in rememberHiddenClockSpots()
+                    SettingsToggleRow(
+                        title = stringResource(R.string.side_menu_clock_box),
+                        subtitle = stringResource(R.string.side_menu_clock_box_desc),
+                        checked = clockBoxed,
+                        onToggle = { LauncherClockVisibility.setShown(context, clockBox, !clockBoxed) }
                     )
                     SettingsToggleRow(
                         title = stringResource(R.string.iptv_side_menu_shrink_the_menu_to_fit),

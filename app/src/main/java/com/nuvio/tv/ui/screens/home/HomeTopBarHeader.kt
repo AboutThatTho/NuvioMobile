@@ -38,6 +38,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Notifications
@@ -71,6 +72,9 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
+import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.datePattern
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -175,13 +179,17 @@ fun HomeTopBarHeader(
 
         val hidden = rememberHiddenClockSpots()
         val profileAsSettings = LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS !in hidden
-        val shown = rememberHomeTopBarOrder().filter { it.hiddenBy !in hidden && (it != HomeTopBarItem.PROFILE || !profileAsSettings) }
+        val boxed = LauncherClockVisibility.Spot.CLOCK_BOX !in hidden
+        val chosen = rememberHomeTopBarOrder().filter { it.hiddenBy !in hidden && (it != HomeTopBarItem.PROFILE || !profileAsSettings) }
+        // In a box the weather moves in with the time, where the time is.
+        val weatherInClock = boxed && HomeTopBarItem.CLOCK in chosen && HomeTopBarItem.WEATHER in chosen
+        val shown = if (weatherInClock) chosen - HomeTopBarItem.WEATHER else chosen
         // The ones showing nothing now (nothing playing, no VPN, no weather yet): the gap is measured to the piece before them.
         val empty = remember { androidx.compose.runtime.mutableStateMapOf<HomeTopBarItem, Boolean>() }
         shown.forEachIndexed { i, item ->
             androidx.compose.runtime.key(item) {
                 val before = shown.take(i).lastOrNull { empty[it] != true }
-                Box(Modifier.gapBeforeUnlessEmpty(barGap(before, item)).onSizeChanged { empty[item] = it.width == 0 }) {
+                Box(Modifier.gapBeforeUnlessEmpty(if (boxed) BAR_GAP else barGap(before, item)).onSizeChanged { empty[item] = it.width == 0 }) {
                     when (item) {
                         // What Spotify (or any other app) is playing, and your teams' score (HomeSportsCard).
                         HomeTopBarItem.NOW_PLAYING -> HomeTopBarPlayingSlot()
@@ -268,17 +276,36 @@ fun HomeTopBarHeader(
                                 }
                             }
                         }
-                        HomeTopBarItem.CLOCK -> HomeTopBarClock()
-                        HomeTopBarItem.WEATHER -> HomeTopBarWeather()
+                        HomeTopBarItem.CLOCK -> if (boxed) ClockWeatherBox {
+                            val weatherFirst = chosen.indexOf(HomeTopBarItem.WEATHER) < chosen.indexOf(HomeTopBarItem.CLOCK)
+                            if (weatherInClock && weatherFirst) HomeTopBarWeather()
+                            HomeTopBarClock()
+                            if (weatherInClock && !weatherFirst) HomeTopBarWeather()
+                        } else HomeTopBarClock()
+                        HomeTopBarItem.WEATHER -> if (boxed) {
+                            // No empty box before the first reading.
+                            if (HomeWeather.now.collectAsState().value != null) ClockWeatherBox { HomeTopBarWeather() }
+                        } else HomeTopBarWeather()
                     }
                 }
             }
         }
 
         // Ambient Mode shows the weather this bar fetches, so it keeps fetching for it when Home's own is off.
-        if (HomeTopBarItem.WEATHER in shown || LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden) HomeWeatherRefresher()
+        if (HomeTopBarItem.WEATHER in chosen || LauncherClockVisibility.Spot.AMBIENT_WEATHER !in hidden) HomeWeatherRefresher()
     }
 }
+
+/** The time and weather in one box, drawn as the side menu is and as high as the bar's buttons. */
+@Composable
+private fun ClockWeatherBox(content: @Composable () -> Unit) = Row(
+    Modifier
+        .height(NUVIO_OVERLAY_HEIGHT)
+        .skinPanel(RoundedCornerShape(NuvioComponents.tokens.sidebar.panelRadius), kind = SkinPanelKind.RESTING)
+        .padding(horizontal = NuvioTheme.spacing.md),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(BAR_GAP)
+) { content() }
 
 /** The settings button and the profile's own. */
 @Composable

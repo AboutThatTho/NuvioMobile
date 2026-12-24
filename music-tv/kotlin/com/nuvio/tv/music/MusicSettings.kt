@@ -54,6 +54,7 @@ class MusicSettingsStore internal constructor(private val profile: Int, private 
     private val KEY_DOWNLOAD_QUALITY = "download_quality"
     private val KEY_WIFI_ONLY_DOWNLOADS = "wifi_only_downloads"
     private val KEY_PREFER_ADDON_SOURCES = "prefer_addon_sources"
+    private val KEY_ARTIST_BACKGROUND = "artist_background"
 
     private var app: Context? = null
 
@@ -88,6 +89,10 @@ class MusicSettingsStore internal constructor(private val profile: Int, private 
     /** Look for a matching addon recording before playing a YouTube track. */
     private val _preferAddonSources = MutableStateFlow(false)
     val preferAddonSources: StateFlow<Boolean> = _preferAddonSources.asStateFlow()
+
+    /** The artist's picture behind Now Playing, for songs and radio. */
+    private val _artistBackground = MutableStateFlow(true)
+    val artistBackground: StateFlow<Boolean> = _artistBackground.asStateFlow()
 
     @Synchronized
     fun init(context: Context) {
@@ -127,6 +132,7 @@ class MusicSettingsStore internal constructor(private val profile: Int, private 
         }.getOrDefault(MusicAudioQuality.HIGH)
         _wifiOnlyDownloads.value = store(KEY_WIFI_ONLY_DOWNLOADS).getBoolean(KEY_WIFI_ONLY_DOWNLOADS, true)
         _preferAddonSources.value = store(KEY_PREFER_ADDON_SOURCES).getBoolean(KEY_PREFER_ADDON_SOURCES, false)
+        _artistBackground.value = store(KEY_ARTIST_BACKGROUND).getBoolean(KEY_ARTIST_BACKGROUND, true)
     }
 
     fun setAudioQuality(value: MusicAudioQuality) {
@@ -176,6 +182,10 @@ class MusicSettingsStore internal constructor(private val profile: Int, private 
         edit(KEY_PREFER_ADDON_SOURCES) { putBoolean(KEY_PREFER_ADDON_SOURCES, value) }
     }
 
+    fun setArtistBackground(value: Boolean) {
+        _artistBackground.value = value
+        edit(KEY_ARTIST_BACKGROUND) { putBoolean(KEY_ARTIST_BACKGROUND, value) }
+    }
 
     private inline fun edit(key: String, block: SharedPreferences.Editor.() -> Unit) {
         if (app == null || lifetime?.isActive == false) return

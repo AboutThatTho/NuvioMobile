@@ -558,6 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">Vija e hollë mbi nuTube në menunë anësore. Kur është çaktivizuar, faqet rrinë pak më afër.</string>
     <string name="side_menu_logo">Logoja</string>
     <string name="side_menu_logo_desc">Logoja e Nuvio Launcher në krye të menusë anësore, me ngjyrën e zgjedhur për ikonën e aplikacionit. Kur është çaktivizuar, faqet e mbushin menunë.</string>
+    <string name="side_menu_clock_box">Kuti rreth orës dhe motit</string>
+    <string name="side_menu_clock_box_desc">Shfaq orën dhe motin bashkë në Kreu, në një kuti si ajo e menysë anësore.</string>
     <string name="launcher_settings_interface_size">Madhësia e ndërfaqes</string>
     <string name="launcher_settings_interface_size_desc">Sa e madhe është gjithçka në Faqen kryesore. Më e vogël nxë më shumë në ekran. Madhësitë e pllakave të aplikacioneve dhe posterave vazhdojnë të vlejnë.</string>
     <string name="launcher_settings_text_size">Madhësia e tekstit</string>
@@ -655,6 +657,8 @@
     <string name="radio_settings_in_library_sub">Koleksionet e radios shfaqen mes listave të tua</string>
     <string name="radio_scrobble_title">Dërgo këngët e radios te Last.fm</string>
     <string name="radio_scrobble_sub">Këngët që një stacion thotë se po luan numërohen si të luajtura në llogarinë tënde Last.fm</string>
+    <string name="music_artist_background">Fotoja e artistit në sfond</string>
+    <string name="music_artist_background_desc">Fotoja e artistit mbush sfondin ndërsa luhet një këngë, edhe në radio kur stacioni tregon këngën</string>
     <string name="side_menu_radio_sub">Skeda Radio e Muzikës si faqe më vete në meny</string>
     <string name="music_pin">Fikso</string>
     <string name="music_pinned">E fiksuar</string>

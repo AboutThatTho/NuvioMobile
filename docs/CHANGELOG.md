@@ -170,6 +170,7 @@ Everything since 1.2.6-beta.1.
 - Any playlist, including Liked Songs and YouTube playlists, can be a Home row, shuffled anew each time the app starts if you like.
 - Hold OK on a song, album, artist or playlist to like it, add it to a playlist or pin it.
 - Songs and stations without a picture get a colored music note tile instead of a grey icon, also on the Now Playing card, in Downloads, Navidrome and Listening Party.
+- The player shows a big picture of the artist behind the song and lyrics, for music and for radio when the station names the song. Turn it off in Music settings with Artist Picture Background.
 
 ### Playback
 
@@ -194,6 +195,7 @@ Everything since 1.2.6-beta.1.
 - Watch Party is in Quick Settings now instead of in Settings: join with a code, see and invite members, change host settings, leave or end it.
 - Pin apps and radio stations to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
 - Pages of Nuvio (like Music, Live TV or Library) and your favorite channels can be in that row too: Settings > Launcher > Quick Settings Bar > Pin to Quick Settings.
+- An option to show Home's time and weather together in a box like the side menu's (Settings > Sidebar). Off by default.
 - Audio Output in Quick Settings opens the TV's list of outputs on Android 16 too, instead of Display & Sound.
 
 ### Profiles and settings

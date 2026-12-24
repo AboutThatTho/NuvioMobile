@@ -555,6 +555,8 @@
     <string name="side_menu_line_above_nutube_desc">側邊選單中 nuTube 上方的細線。關閉後，各頁面排得更緊一些。</string>
     <string name="side_menu_logo">標誌</string>
     <string name="side_menu_logo_desc">側邊選單頂端的 Nuvio Launcher 標誌，顏色與所選應用程式圖示相同。關閉後，各頁面填滿選單。</string>
+    <string name="side_menu_clock_box">時間與天氣外框</string>
+    <string name="side_menu_clock_box_desc">在首頁將時間與天氣一起顯示在與側邊選單相同樣式的框中。</string>
     <string name="launcher_settings_interface_size">介面大小</string>
     <string name="launcher_settings_interface_size_desc">首頁上所有內容的大小。越小，畫面能顯示的越多。您設定的應用程式圖塊和海報大小仍然有效。</string>
     <string name="launcher_settings_text_size">文字大小</string>
@@ -652,6 +654,8 @@
     <string name="radio_settings_in_library_sub">您的電台收藏會顯示在播放清單之間</string>
     <string name="radio_scrobble_title">將廣播歌曲傳送到 Last.fm</string>
     <string name="radio_scrobble_sub">電台回報正在播放的歌曲會記為您 Last.fm 帳戶的播放紀錄</string>
+    <string name="music_artist_background">藝人圖片背景</string>
+    <string name="music_artist_background_desc">播放歌曲時以藝人圖片填滿背景，電台提供歌曲資訊時收聽廣播也會顯示</string>
     <string name="side_menu_radio_sub">將「音樂」的「廣播」分頁作為選單中的獨立頁面</string>
     <string name="music_pin">釘選</string>
     <string name="music_pinned">已釘選</string>

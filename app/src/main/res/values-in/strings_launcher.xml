@@ -555,6 +555,8 @@
     <string name="side_menu_line_above_nutube_desc">Garis tipis di atas nuTube pada menu samping. Jika mati, halaman-halaman sedikit lebih rapat.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Logo Nuvio Launcher di bagian atas menu samping, dengan warna yang dipilih untuk ikon aplikasi. Jika mati, halaman mengisi menu.</string>
+    <string name="side_menu_clock_box">Kotak di Sekitar Waktu dan Cuaca</string>
+    <string name="side_menu_clock_box_desc">Menampilkan waktu dan cuaca bersama di Beranda dalam kotak seperti menu samping.</string>
     <string name="launcher_settings_interface_size">Ukuran Antarmuka</string>
     <string name="launcher_settings_interface_size_desc">Seberapa besar semua elemen di Beranda. Lebih kecil memuat lebih banyak di layar. Ukuran ubin aplikasi dan poster tetap berlaku.</string>
     <string name="launcher_settings_text_size">Ukuran Teks</string>
@@ -652,6 +654,8 @@
     <string name="radio_settings_in_library_sub">Koleksi radio Anda muncul di antara playlist</string>
     <string name="radio_scrobble_title">Kirim Lagu Radio ke Last.fm</string>
     <string name="radio_scrobble_sub">Lagu yang disebut stasiun sedang diputar dihitung sebagai diputar di akun Last.fm Anda</string>
+    <string name="music_artist_background">Gambar Artis sebagai Latar Belakang</string>
+    <string name="music_artist_background_desc">Gambar artis memenuhi latar belakang saat lagu diputar, juga di radio jika stasiun menyebutkan lagunya</string>
     <string name="side_menu_radio_sub">Tab Radio pada Musik sebagai halaman tersendiri di menu</string>
     <string name="music_pin">Sematkan</string>
     <string name="music_pinned">Disematkan</string>

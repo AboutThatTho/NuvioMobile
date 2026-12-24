@@ -561,6 +561,8 @@
     <string name="side_menu_line_above_nutube_desc">La línea fina encima de nuTube en el menú lateral. Si se desactiva, las páginas quedan un poco más juntas.</string>
     <string name="side_menu_logo">Logotipo</string>
     <string name="side_menu_logo_desc">El logotipo de Nuvio Launcher en la parte superior del menú lateral, en el color elegido para el icono de la app. Si se desactiva, las páginas llenan el menú.</string>
+    <string name="side_menu_clock_box">Recuadro para la hora y el tiempo</string>
+    <string name="side_menu_clock_box_desc">Muestra la hora y el tiempo juntos en Inicio, en un recuadro como el del menú lateral.</string>
     <string name="launcher_settings_interface_size">Tamaño de la interfaz</string>
     <string name="launcher_settings_interface_size_desc">El tamaño de todo en Inicio. Más pequeño permite ver más en pantalla. Se siguen respetando los tamaños de tus mosaicos de apps y pósteres.</string>
     <string name="launcher_settings_text_size">Tamaño del texto</string>
@@ -658,6 +660,8 @@
     <string name="radio_settings_in_library_sub">Tus colecciones de radio aparecen entre tus listas</string>
     <string name="radio_scrobble_title">Enviar canciones de la radio a Last.fm</string>
     <string name="radio_scrobble_sub">Las canciones que una emisora dice que está emitiendo cuentan como escuchadas en tu cuenta de Last.fm</string>
+    <string name="music_artist_background">Imagen del artista de fondo</string>
+    <string name="music_artist_background_desc">La imagen del artista llena el fondo mientras suena una canción, también en la radio cuando la emisora indica la canción</string>
     <string name="side_menu_radio_sub">La pestaña Radio de Música como página propia en el menú</string>
     <string name="music_pin">Fijar</string>
     <string name="music_pinned">Fijado</string>

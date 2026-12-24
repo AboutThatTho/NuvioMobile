@@ -555,6 +555,8 @@
     <string name="side_menu_line_above_nutube_desc">Đường kẻ mảnh phía trên nuTube trong menu bên. Khi tắt, các trang nằm sát nhau hơn một chút.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Logo Nuvio Launcher ở đầu menu bên, theo màu đã chọn cho biểu tượng ứng dụng. Khi tắt, các trang lấp đầy menu.</string>
+    <string name="side_menu_clock_box">Khung quanh giờ và thời tiết</string>
+    <string name="side_menu_clock_box_desc">Hiện giờ và thời tiết cùng nhau trên Trang chủ, trong một khung giống menu bên.</string>
     <string name="launcher_settings_interface_size">Kích thước giao diện</string>
     <string name="launcher_settings_interface_size_desc">Độ lớn của mọi thứ trên Trang chủ. Nhỏ hơn thì màn hình chứa được nhiều hơn. Kích thước ô ứng dụng và áp phích bạn chọn vẫn được áp dụng.</string>
     <string name="launcher_settings_text_size">Cỡ chữ</string>
@@ -652,6 +654,8 @@
     <string name="radio_settings_in_library_sub">Các bộ sưu tập radio hiển thị giữa các danh sách phát</string>
     <string name="radio_scrobble_title">Gửi bài hát radio đến Last.fm</string>
     <string name="radio_scrobble_sub">Bài hát mà đài cho biết đang phát được tính là đã nghe trên tài khoản Last.fm của bạn</string>
+    <string name="music_artist_background">Ảnh nghệ sĩ làm nền</string>
+    <string name="music_artist_background_desc">Ảnh nghệ sĩ phủ kín nền khi bài hát đang phát, cả trên radio khi đài cho biết tên bài hát</string>
     <string name="side_menu_radio_sub">Tab Radio của Âm nhạc thành một trang riêng trong menu</string>
     <string name="music_pin">Ghim</string>
     <string name="music_pinned">Đã ghim</string>

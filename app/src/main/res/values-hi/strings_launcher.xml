@@ -558,6 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">साइड मेनू में nuTube के ऊपर की पतली लाइन। बंद होने पर पेज थोड़े पास-पास रहते हैं।</string>
     <string name="side_menu_logo">लोगो</string>
     <string name="side_menu_logo_desc">साइड मेनू में सबसे ऊपर Nuvio Launcher का लोगो, ऐप आइकन के लिए चुने रंग में। बंद होने पर पेज पूरा मेनू भर लेते हैं।</string>
+    <string name="side_menu_clock_box">समय और मौसम के चारों ओर बॉक्स</string>
+    <string name="side_menu_clock_box_desc">होम पर समय और मौसम को साइड मेन्यू जैसे एक बॉक्स में साथ दिखाता है।</string>
     <string name="launcher_settings_interface_size">इंटरफ़ेस का आकार</string>
     <string name="launcher_settings_interface_size_desc">होम पर सब कुछ कितना बड़ा हो। छोटा रखने पर स्क्रीन पर ज़्यादा दिखता है। ऐप टाइल और पोस्टर के आपके चुने आकार भी लागू रहते हैं।</string>
     <string name="launcher_settings_text_size">टेक्स्ट का आकार</string>
@@ -655,6 +657,8 @@
     <string name="radio_settings_in_library_sub">आपके रेडियो कलेक्शन आपकी प्लेलिस्ट के बीच दिखते हैं</string>
     <string name="radio_scrobble_title">रेडियो के गाने Last.fm पर भेजें</string>
     <string name="radio_scrobble_sub">स्टेशन जिन गानों को चलता हुआ बताता है, वे आपके Last.fm खाते में सुने गए गिने जाते हैं</string>
+    <string name="music_artist_background">पृष्ठभूमि में कलाकार की तस्वीर</string>
+    <string name="music_artist_background_desc">गाना चलते समय कलाकार की तस्वीर पूरी पृष्ठभूमि में दिखती है, रेडियो पर भी जब स्टेशन गाने का नाम बताता है</string>
     <string name="side_menu_radio_sub">म्यूज़िक का रेडियो टैब मेनू में अलग पेज के रूप में</string>
     <string name="music_pin">पिन करें</string>
     <string name="music_pinned">पिन किया</string>

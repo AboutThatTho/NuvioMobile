@@ -558,6 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">Die dünne Linie über nuTube im Seitenmenü. Wenn aus, rücken die Seiten etwas näher zusammen.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Das Nuvio-Launcher-Logo oben im Seitenmenü, in der für das App-Symbol gewählten Farbe. Wenn aus, füllen die Seiten das Menü.</string>
+    <string name="side_menu_clock_box">Kasten um Uhrzeit und Wetter</string>
+    <string name="side_menu_clock_box_desc">Zeigt Uhrzeit und Wetter auf der Startseite zusammen in einem Kasten wie dem des Seitenmenüs.</string>
     <string name="launcher_settings_interface_size">Größe der Oberfläche</string>
     <string name="launcher_settings_interface_size_desc">Wie groß alles auf der Startseite ist. Kleiner passt mehr auf den Bildschirm. Deine Größen für App-Kacheln und Poster gelten weiterhin.</string>
     <string name="launcher_settings_text_size">Textgröße</string>
@@ -655,6 +657,8 @@
     <string name="radio_settings_in_library_sub">Deine Radiosammlungen erscheinen zwischen deinen Playlists</string>
     <string name="radio_scrobble_title">Radiotitel an Last.fm senden</string>
     <string name="radio_scrobble_sub">Titel, die ein Sender als laufend meldet, zählen in deinem Last.fm-Konto als gehört</string>
+    <string name="music_artist_background">Künstlerbild als Hintergrund</string>
+    <string name="music_artist_background_desc">Das Bild des Künstlers füllt den Hintergrund, während ein Titel läuft, auch beim Radio, wenn der Sender den Titel nennt</string>
     <string name="side_menu_radio_sub">Der Radio-Tab von Musik als eigene Seite im Menü</string>
     <string name="music_pin">Anpinnen</string>
     <string name="music_pinned">Angepinnt</string>
