@@ -20,6 +20,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -540,4 +541,31 @@ class DiscoverPagesTest {
         settle(10)
         compose.assertNothingCutOff { settle() }
     }
+
+    /** Every card of Your Stats on a tablet's one page, with nothing to scroll to. */
+    private fun statsFitTablet() {
+        com.nuvio.tv.mobile.MobileMode.touchscreen = true
+        try {
+            showTaste()
+            compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
+            settle(10)
+            compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange)).assertCountEquals(0)
+            val page = compose.onAllNodes(isRoot()).onLast().getUnclippedBoundsInRoot()
+            listOf("Taste DNA", "December Rhythm", "Most Watched", "Decades", "From", "Canada", "Not For You").forEach {
+                val at = compose.onNodeWithText(it).getUnclippedBoundsInRoot()
+                assertTrue("$it at $at", at.bottom <= page.bottom && at.right <= page.right)
+            }
+        } finally {
+            com.nuvio.tv.mobile.MobileMode.touchscreen = null
+            com.nuvio.tv.mobile.MobileMode.phoneDevice = false
+        }
+    }
+
+    @Test
+    @Config(qualifiers = "sw800dp-w800dp-h1130dp-port-xhdpi")
+    fun `Your Stats fits on one page on a tablet held upright`() = statsFitTablet()
+
+    @Test
+    @Config(qualifiers = "sw800dp-w1280dp-h720dp-land-xhdpi")
+    fun `Your Stats fits on one page on a tablet held sideways`() = statsFitTablet()
 }

@@ -7,6 +7,7 @@ One plain line per change, added in the commit that makes it. This is the source
 Everything since 1.2.6-beta.1.
 
 ### First setup
+- Your Stats: on a tablet every card fits on one page, held upright or sideways, and nothing in the top card is cut off on a phone.
 
 - A cleaner first screen with just the QR code and two buttons under it: "Everything Nuvio. Right at Home."
 - The checklist is gone from the start. If your phone connects and the TV's debugging setting is off, the TV shows you where to turn it on.
