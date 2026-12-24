@@ -62,7 +62,7 @@ internal data class OwnMenu(
 }
 
 /**
- * Settings › Menu Bar › "Same Menu as the Launcher", off (phones only): the profile in use has its own menu on this
+ * Settings › Sidebar › "Sync Sidebar With TV", off (phones only): the profile in use has its own menu on this
  * phone. It lies over the synced settings and is never synced itself. The launcher's menu keeps arriving underneath,
  * untouched, so switching back on only drops this copy. No copy for a profile: it follows the launcher.
  */

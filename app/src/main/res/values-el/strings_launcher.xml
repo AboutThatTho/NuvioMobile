@@ -146,10 +146,10 @@
     <string name="preflight_ready_body">"Σαρώστε τον κωδικό με το κινητό και θα κάνει τα υπόλοιπα."</string>
     <string name="preflight_ready_body_fire">"Σαρώστε τον κωδικό με το κινητό. Όταν η τηλεόραση δείξει αίτημα σύνδεσης και μετά άδεια εντοπισμού σφαλμάτων, πατήστε Κάτω και μετά OK σε καθένα."</string>
     <string name="setup_flow_welcome_heading">"Ας το ρυθμίσουμε"</string>
-    <string name="setup_home_body">"Το Android θα σας ζητήσει να επιλέξετε εφαρμογή αρχικής οθόνης. Επιλέξτε Nuvio TV Launcher και μετά Ορισμός ως προεπιλογής."</string>
+    <string name="setup_home_body">"Το Android θα σας ζητήσει να επιλέξετε εφαρμογή αρχικής οθόνης. Επιλέξτε Nuvio Launcher και μετά Ορισμός ως προεπιλογής."</string>
     <string name="setup_home_title">"Κάντε το Nuvio εφαρμογή αρχικής"</string>
     <string name="setup_notifications_body">"Επιτρέπει στο Nuvio να δείχνει τις ειδοποιήσεις της τηλεόρασης στο καμπανάκι της Αρχικής."</string>
-    <string name="setup_notifications_hint">"Στη λίστα που ανοίγει, ενεργοποιήστε το Nuvio TV Launcher και πατήστε Πίσω."</string>
+    <string name="setup_notifications_hint">"Στη λίστα που ανοίγει, ενεργοποιήστε το Nuvio Launcher και πατήστε Πίσω."</string>
     <string name="setup_notifications_title">"Εμφάνιση ειδοποιήσεων της τηλεόρασης"</string>
     <string name="setup_override_blocked">"Το Android μπλοκάρει αυτόν τον διακόπτη για εφαρμογές εκτός Play Store και αυτή η τηλεόραση δεν έχει μενού για να το επιτρέψετε."</string>
     <string name="setup_override_body">"Το Google TV ανοίγει πρώτα τη δική του αρχική οθόνη. Η παράκαμψη του κουμπιού Home αφήνει το Nuvio να πάρει τη θέση της."</string>

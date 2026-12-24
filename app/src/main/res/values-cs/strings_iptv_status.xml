@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"Uložit mé nastavení"</string>
     <string name="iptv_setup_sync_not_now">"Teď ne"</string>
     <string name="iptv_setup_sync_saved_title">"Máte uložené nastavení Live TV"</string>
-    <string name="iptv_setup_sync_saved_body">"Tato TV má také vlastní nastavení. Sloučení zachová playlisty a průvodce z obou. Použití uloženého nastavení nahradí to, co je na této TV."</string>
+    <string name="iptv_setup_sync_saved_body">"Toto zařízení má také vlastní nastavení. Sloučení zachová playlisty a průvodce z obou. Použití uloženého nastavení nahradí to, co je na tomto zařízení."</string>
     <string name="iptv_setup_sync_combine">"Sloučit obojí"</string>
     <string name="iptv_setup_sync_use_saved">"Použít uložené nastavení"</string>
     <string name="iptv_live_notice_switched_backup">%1$s teď nefunguje. Přepnuto na %2$s z %3$s.</string>

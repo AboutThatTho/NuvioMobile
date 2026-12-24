@@ -33,10 +33,10 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.qr.QrCodeGenerator
+import com.nuvio.tv.core.util.readAppLogoBytes
 import com.nuvio.tv.core.vpn.VpnPhoneServer
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.theme.brandWordmarkResource
 import kotlinx.coroutines.delay
 
 /**
@@ -52,7 +52,6 @@ internal fun VpnPhoneDialog(onDismiss: () -> Unit, onProfile: (ByteArray, String
     var handle by remember { mutableStateOf<VpnPhoneServer.Handle?>(null) }
     var noNetwork by remember { mutableStateOf(false) }
     var received by remember { mutableStateOf(false) }
-    val logoRes = NuvioTheme.currentTheme.brandWordmarkResource
     val accentArgb = NuvioTheme.colors.Secondary.toArgb()
     val tvName = remember(context) {
         runCatching { android.provider.Settings.Global.getString(context.contentResolver, "device_name") }
@@ -60,16 +59,14 @@ internal fun VpnPhoneDialog(onDismiss: () -> Unit, onProfile: (ByteArray, String
             ?: context.getString(R.string.iptv_settings_your_tv)
     }
     val phoneTexts = remember(context, tvName) { VpnPhoneServer.Texts.from(context.resources, tvName) }
-    val logoBytes = remember(context, logoRes) {
-        runCatching { context.resources.openRawResource(logoRes).use { it.readBytes() } }.getOrNull()
-    }
+    val logoBytes = remember(context) { lazy { context.applicationContext.readAppLogoBytes() } }
     val currentOnProfile by rememberUpdatedState(onProfile)
     DisposableEffect(phoneTexts, logoBytes, accentArgb) {
         val main = Handler(Looper.getMainLooper())
         val h = VpnPhoneServer.start(
             texts = phoneTexts,
             accent = String.format(java.util.Locale.US, "#%06X", accentArgb and 0xFFFFFF),
-            logo = { logoBytes },
+            logo = { logoBytes.value },
             onProfile = { bytes, name ->
                 main.post {
                     received = true

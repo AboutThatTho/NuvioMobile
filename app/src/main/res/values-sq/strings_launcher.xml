@@ -144,10 +144,10 @@
     <string name="preflight_ready_body">"Skano kodin me telefon dhe ai bën pjesën tjetër."</string>
     <string name="preflight_ready_body_fire">"Skano kodin me telefon. Kur televizori të tregojë një kërkesë lidhjeje dhe pastaj lejimin e korrigjimit, shtyp Poshtë, pastaj OK për secilën."</string>
     <string name="setup_flow_welcome_heading">"Le ta konfigurojmë"</string>
-    <string name="setup_home_body">"Android do të të kërkojë të zgjedhësh aplikacionin e ekranit kryesor. Zgjidh Nuvio TV Launcher, pastaj Cakto si parazgjedhje."</string>
+    <string name="setup_home_body">"Android do të të kërkojë të zgjedhësh aplikacionin e ekranit kryesor. Zgjidh Nuvio Launcher, pastaj Cakto si parazgjedhje."</string>
     <string name="setup_home_title">"Bëje Nuvio aplikacionin e ekranit kryesor"</string>
     <string name="setup_notifications_body">"Lejon që Nuvio të shfaqë njoftimet e televizorit nën zilen te Faqja kryesore."</string>
-    <string name="setup_notifications_hint">"Në listën që hapet, aktivizo Nuvio TV Launcher, pastaj shtyp Kthehu."</string>
+    <string name="setup_notifications_hint">"Në listën që hapet, aktivizo Nuvio Launcher, pastaj shtyp Kthehu."</string>
     <string name="setup_notifications_title">"Shfaq njoftimet e televizorit"</string>
     <string name="setup_override_blocked">"Android e bllokon këtë çelës për aplikacionet që nuk janë instaluar nga Play Store dhe ky televizor nuk ka menu për ta lejuar."</string>
     <string name="setup_override_body">"Google TV hap së pari ekranin e vet kryesor. Marrja e butonit Home e lejon Nuvio ta zëvendësojë."</string>

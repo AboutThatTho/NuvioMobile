@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/readme/0-banner.png" alt="Nuvio TV Launcher: Everything Nuvio. Right at Home." width="880" />
+<img src="assets/readme/0-banner.png" alt="Nuvio Launcher: Everything Nuvio. Right at Home." width="880" />
 
 Smart streaming, Live TV, Sports, YouTube and Music plus all your apps, in one place from the moment your TV wakes up. For Google TV, Android TV and Fire TV.
 
@@ -13,11 +13,11 @@ Smart streaming, Live TV, Sports, YouTube and Music plus all your apps, in one p
 
 [Install](#install) · [What you get](#what-you-get) · [Guides](#guides) · [Releases](https://github.com/Br0ck25/NuvioTVLauncher/releases/latest) · [Betas](https://github.com/Br0ck25/NuvioTVLauncher/releases) · [Report a bug](#reporting-bugs-and-requesting-features) · [Support](#support-the-project)
 
-<img src="assets/readme/1-home.jpg" alt="Nuvio TV Launcher: Home with Continue Watching, your apps, Now Playing, clock and weather" width="880" />
+<img src="assets/readme/1-home.jpg" alt="Nuvio Launcher: Home with Continue Watching, your apps, Now Playing, clock and weather" width="880" />
 
 </div>
 
-Nuvio TV Launcher is an Android TV home screen built on [Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV), with the best of [Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One) and features inspired by [Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork)  on top. Simply scan the QR code, sign into your Nuvio account and let Launcher set itself up as your new home screen. It installs next to the official Nuvio app, so you can try it without giving anything up.
+Nuvio Launcher is an Android TV home screen built on [Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV), with the best of [Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One) and features inspired by [Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork)  on top. Simply scan the QR code, sign into your Nuvio account and let Launcher set itself up as your new home screen. It installs next to the official Nuvio app, so you can try it without giving anything up.
 
 It's a media player. It doesn't host, provide or link to any content, and it ships with no channels, playlists or sources. Use sources you own or are allowed to access. It uses Trakt but is not endorsed or certified by Trakt (see the [privacy page](PRIVACY.md)).
 
@@ -35,7 +35,7 @@ It's a media player. It doesn't host, provide or link to any content, and it shi
    | Not sure (works everywhere) | `universal` |
 
 3. Install it with a file manager or **Downloader** (by AFTVnews), allowing installs from unknown sources when asked.
-4. Open **Nuvio TV Launcher**. A short setup makes it your Home screen. Installing doesn't do that by itself.
+4. Open **Nuvio Launcher**. A short setup makes it your Home screen. Installing doesn't do that by itself.
 
 **With Downloader, no computer needed:** install **Downloader** by AFTVnews on your TV, enter the code **`2057622`** and select **Go**. It always downloads the newest stable release.
 
@@ -109,13 +109,13 @@ Please search [existing issues](https://github.com/Br0ck25/NuvioTVLauncher/issue
 
 ## Support the project
 
-Nuvio TV Launcher: [Ko-fi](https://ko-fi.com/nuviotvlauncher). The app it is built on, Nuvio + IPTV, is made by homelessbrian: [Nuvio + IPTV on Ko-fi](https://ko-fi.com/homelessbrian).
+Nuvio Launcher: [Ko-fi](https://ko-fi.com/nuviotvlauncher). The app it is built on, Nuvio + IPTV, is made by homelessbrian: [Nuvio + IPTV on Ko-fi](https://ko-fi.com/homelessbrian).
 
 ## Credits
 
 Built on **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by homelessbrian, which is built on **[Nuvio](https://github.com/NuvioMedia/NuvioTV)** by the NuvioMedia team. Music comes from **[Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One)** by zoga2o3, the launcher's base until 1.2.5. Live TV, Sports and sync come from Nuvio + IPTV. Smart source picking (Play best, finding the best source as you open a title) and the compatibility check were developed with inspiration from **[Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork)** by ysosrs123. Everyone else who made this possible is in **[Credits](guide/credits.md)**.
 
-Nuvio TV Launcher is an unofficial fork and is not affiliated with or endorsed by Nuvio + IPTV (homelessbrian), Nuvio One, Nuvio Arc, NuvioMedia, SmartTube, SponsorBlock, DeArrow, TiviMate, Google or YouTube.
+Nuvio Launcher is an unofficial fork and is not affiliated with or endorsed by Nuvio + IPTV (homelessbrian), Nuvio One, Nuvio Arc, NuvioMedia, SmartTube, SponsorBlock, DeArrow, TiviMate, Google or YouTube.
 
 ## Legal
 

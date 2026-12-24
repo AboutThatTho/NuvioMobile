@@ -577,7 +577,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +10
-- `MobileWelcome.kt`: MobileWelcome()
+- `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuCard.kt`: SameMenuCard()
 
@@ -668,6 +668,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverRateAction.kt`: DiscoverDetailRating()
 - `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
 - `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
+- `HeroActionLook.kt`: heroActionFocusFill(), heroActionFocusInk(), heroActionRing()
 - `MetaDetailsBackdrop.kt`: PeopleSectionTab, PeopleTabItem, PlaybackHandoffBackdrop(), fadeBelowHero(), BackdropLayer(), PeopleSectionTabs()
 - `MetaDetailsContent.kt`: MetaDetailsContent()
 - `MetaDetailsReturnFocus.kt`: resolveEpisode(), DetailReturnEpisodeFocusRequest, resolveDetailReturnEpisodeFocusTarget(), SeasonEpisodes, resolveVisibleEpisodeRestoreId(), resolveReturnFocusSeason(), isLastEpisodeOfSeason(), hasLaterAvailableSeason(), shouldWaitForReturnFocusSeasonAdvance(), ReturnFocusStep, +3
@@ -725,7 +726,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GearNowPlayingTile.kt`: rememberGearNowPlaying(), NowPlayingBarSize, GearNowPlayingTile(), NowPlayingBar(), PANEL_CORNER
 - `GearPanelActivity.kt`: GearPanelActivity
 - `GearSleepTimer.kt`: sleepTimerTileValue(), GearSleepTimerMenu()
-- `HeroLanding.kt`: HeroPeek, LocalHeroPeek, LocalCentredRowPeek, centredUnderHero(), HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
+- `HeroLanding.kt`: PEEK_BOTTOM_MARGIN, HeroPeek, LocalHeroPeek, LocalCentredRowPeek, centredUnderHero(), HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), +1
 - `HeroLandingActions.kt`: HeroButton, HeroTitleActions, rememberHeroTitleActions(), HeroButtons, HeroLandingButtons(), heroRateMotion()
 - `HeroLandingArt.kt`: heroPictureRequest(), HeroLandingArt(), rememberHeroAccent(), heroDriftAt(), inverseSmoothStep(), HeroDriftPace
 - `HeroLandingShade.kt`: HERO_FADE_WIDTH, HERO_FADE_HEIGHT, HERO_GLOW_WIDTH, HERO_GLOW_HEIGHT, HERO_COLOR_SAMPLE_WIDTH, smoothStep(), heroFadePixels(), modernHeroShadePixels(), bakeModernHeroShade(), heroGlowPixels(), +5
@@ -995,7 +996,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/util
 
-- `AccessibilitySemantics.kt`: spokenHeading(), spokenButton(), quietTap(), spokenChosen(), spokenActions(), spokenMore(), spokenMoving(), spokenSlider(), spokenSliderTarget(), rememberSpokenPosition()
+- `AccessibilitySemantics.kt`: spokenHeading(), spokenButton(), quietTap(), tapBehind(), spokenChosen(), spokenActions(), spokenMore(), spokenMoving(), spokenSlider(), spokenSliderTarget(), +1
 - `HeldLeftModifier.kt`: stopHeldLeft()
 - `RegionalDate.kt`: datePattern(), dateRange()
 - `SafePinning.kt`: SafePinnableContainer, SafePinning()
@@ -1276,6 +1277,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
+- `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
 
@@ -2553,7 +2555,6 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/branding
 
 - `IptvIconActivities.kt`: IptvIconDefault, IptvIconArcticBlue, IptvIconEmerald, IptvIconRoseGold, IptvIconCopper, IptvIconGraphite
-- `LiveTvBranding.kt`: LiveTvBranding
 
 ## tv/livetv/calendar
 
@@ -3080,6 +3081,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
+
+## tv/mobile
+
+- `MobileHeroSwipe.kt`: rememberTouchHome(), mobileHeroSwipe(), heroScrolledPx()
+- `MobileMenuPill.kt`: rememberMenuPillAlways(), menuLook(), besideSystemButtons(), systemButtonsHeight()
+- `MobileSetupSync.kt`: MobileSetupSync()
 
 ## tv/settings/sharing
 
@@ -3749,7 +3756,6 @@ shared helpers: `docs/HELPERS.md`.
 - `StrokeElevationEffectTokens.kt`: NuvioStrokeTokens, NuvioElevationTokens, NuvioEffectTokens, NuvioStrokes, NuvioElevations, NuvioEffects
 - `SupporterThemeColors.kt`: SupporterThemeColors
 - `Theme.kt`: NuvioExtendedColors, LocalNuvioColors, LocalAppColors, AppColors(), LocalNuvioExtendedColors, LocalNuvioTextStyles, LocalAppTheme, LocalThemePalette, LocalSettingsUiStyle, LocalNuvioFocusRingStyle, +4
-- `ThemeBranding.kt`: brandWordmarkResource
 - `ThemeColors.kt`: ThemeColorPalette, ThemeColors
 - `Type.kt`: DMSansFamily, InterFamily, OpenSansFamily, RobotoFlexFamily, withHeadings(), getFontFamily(), NuvioTextStyleTokens, buildNuvioTypography(), NuvioTypography, buildNuvioTextStyles(), +1
 

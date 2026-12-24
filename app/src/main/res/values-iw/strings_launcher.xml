@@ -149,10 +149,10 @@
     <string name="preflight_ready_body">"סרקו את הקוד בטלפון והוא יעשה את השאר."</string>
     <string name="preflight_ready_body_fire">"סרקו את הקוד בטלפון. כשהטלוויזיה תציג בקשת חיבור ואז אישור ניפוי באגים, לחצו בכל אחת למטה ואז OK."</string>
     <string name="setup_flow_welcome_heading">"בואו נגדיר"</string>
-    <string name="setup_home_body">"Android יבקש לבחור אפליקציית מסך בית. בחרו Nuvio TV Launcher ואז הגדרה כברירת מחדל."</string>
+    <string name="setup_home_body">"Android יבקש לבחור אפליקציית מסך בית. בחרו Nuvio Launcher ואז הגדרה כברירת מחדל."</string>
     <string name="setup_home_title">"הפכו את Nuvio לאפליקציית מסך הבית"</string>
     <string name="setup_notifications_body">"מאפשר ל-Nuvio להציג את התראות הטלוויזיה מתחת לפעמון במסך הבית."</string>
-    <string name="setup_notifications_hint">"ברשימה שנפתחת, הפעילו את Nuvio TV Launcher ולחצו חזרה."</string>
+    <string name="setup_notifications_hint">"ברשימה שנפתחת, הפעילו את Nuvio Launcher ולחצו חזרה."</string>
     <string name="setup_notifications_title">"הצגת התראות הטלוויזיה"</string>
     <string name="setup_override_blocked">"Android חוסם את המתג הזה לאפליקציות שלא הותקנו מחנות Play, ובטלוויזיה הזו אין תפריט שמאפשר אותו."</string>
     <string name="setup_override_body">"Google TV פותח קודם את מסך הבית שלו. עקיפת לחצן Home מאפשרת ל-Nuvio לתפוס את מקומו."</string>

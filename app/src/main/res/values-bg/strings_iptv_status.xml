@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">Запази настройката ми</string>
     <string name="iptv_setup_sync_not_now">Не сега</string>
     <string name="iptv_setup_sync_saved_title">Имате запазена настройка за Nuvio</string>
-    <string name="iptv_setup_sync_saved_body">Този телевизор също има своя настройка. Комбинирането пази плейлистите и програмите и от двете. Използването на запазената настройка заменя това, което е на този телевизор.</string>
+    <string name="iptv_setup_sync_saved_body">Това устройство също има своя настройка. Комбинирането пази плейлистите и програмите и от двете. Използването на запазената настройка заменя това, което е на това устройство.</string>
     <string name="iptv_setup_sync_combine">Комбинирай двете</string>
     <string name="iptv_setup_sync_use_saved">Използвай запазената настройка</string>
     <string name="iptv_live_notice_switched_backup">%1$s не работи в момента. Превключено към %2$s от %3$s.</string>

@@ -785,11 +785,10 @@
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">"After changing channel or pressing OK"</string>
     <string name="iptv_side_menu_menu_features">"Sidebar"</string>
     <string name="iptv_side_menu_what_s_in_the_app_its_order_in">"What's in the app, its order in the side menu, and the page it opens on. A page that's off is off everywhere."</string>
-    <string name="phone_same_menu">"Same Menu as the Launcher"</string>
-    <string name="phone_same_menu_on">"Changing the menu or the opening page here or on your TV changes both. Turn off to give this phone its own."</string>
-    <string name="phone_same_menu_off">"This phone has its own menu and opening page. Turn on to go back to the launcher's."</string>
+    <string name="phone_same_menu">"Sync Sidebar With TV"</string>
+    <string name="phone_same_menu_on">"This device and your TV share the same pages, order and opening page, so a change on one shows on both. Turn off to choose different ones here."</string>
+    <string name="phone_same_menu_off">"This device has its own pages, order and opening page. Turn on to match your TV."</string>
     <string name="phone_own_menu_bar">"The first five pages below are the bar at the bottom."</string>
-    <string name="phone_menu_title">"Menu &amp; Opening Page"</string>
     <string name="phone_menu_about">"The pages in the app, their order, and the page it opens on. A page that's off is off everywhere."</string>
     <string name="phone_menu_pages_hint">"Tap a page to turn it on or off. The arrows move it up or down."</string>
     <string name="phone_menu_start_hint">"The app opens on this page the next time it starts."</string>
@@ -1048,9 +1047,6 @@
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
     <string name="iptv_vpn_login_saved"> · Login saved</string>
     <string name="iptv_vpn_login_needed"> · Login needed</string>
-    <string name="iptv_icon_show_iptv">Show "+ IPTV" on the icon</string>
-    <string name="iptv_icon_on">On: the Nuvio + IPTV icon and banner in your chosen color</string>
-    <string name="iptv_icon_off">Off: Nuvio\'s original icons, in your chosen color</string>
     <string name="iptv_xtream_backup_hosts">Backup servers (optional, comma-separated)</string>
     <string name="iptv_xtream_backup_hosts_error">Enter up to five HTTP or HTTPS server addresses without logins or query parameters.</string>
     <string name="iptv_multiview_make_primary">Make primary</string>

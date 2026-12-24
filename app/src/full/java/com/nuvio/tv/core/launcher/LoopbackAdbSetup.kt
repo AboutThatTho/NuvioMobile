@@ -446,7 +446,7 @@ private class KeyStoreAdbConnectionManager(context: Context) : AbsAdbConnectionM
 
     override fun getPrivateKey(): PrivateKey = privateKey
     override fun getCertificate(): Certificate = certificate
-    override fun getDeviceName(): String = "Nuvio TV"
+    override fun getDeviceName(): String = "Nuvio Launcher"
 
     private fun generate(): Pair<PrivateKey, Certificate> {
         val pair = KeyPairGenerator.getInstance("RSA").apply { initialize(2048, SecureRandom()) }.generateKeyPair()

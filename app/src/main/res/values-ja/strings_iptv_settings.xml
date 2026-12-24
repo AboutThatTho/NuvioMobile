@@ -780,11 +780,10 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">どのプレイリストのグループでも可。自分のグループも含みます</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">チャンネル変更後またはOKを押した後</string>
     <string name="iptv_side_menu_menu_features">"サイドバー"</string>
-    <string name="phone_same_menu">"ランチャーと同じメニュー"</string>
-    <string name="phone_same_menu_on">"ここまたはテレビでメニューや最初に開くページを変えると、両方が変わります。オフにすると、このスマホ専用にできます。"</string>
-    <string name="phone_same_menu_off">"このスマホ専用のメニューと最初に開くページを使っています。オンにすると、ランチャーの設定に戻ります。"</string>
+    <string name="phone_same_menu">"サイドバーをテレビと同期"</string>
+    <string name="phone_same_menu_on">"このデバイスとテレビは、ページ、並び順、最初に開くページが同じになり、片方で変えると両方に反映されます。オフにすると、ここだけ別のものを選べます。"</string>
+    <string name="phone_same_menu_off">"このデバイス専用のページ、並び順、最初に開くページを使っています。オンにすると、テレビと同じになります。"</string>
     <string name="phone_own_menu_bar">"下の最初の5ページが画面下のバーに表示されます。"</string>
-    <string name="phone_menu_title">"メニューと起動時のページ"</string>
     <string name="phone_menu_about">"アプリのページ、その並び順、起動時に開くページです。オフにしたページはどこにも表示されません。"</string>
     <string name="phone_menu_pages_hint">"ページをタップしてオン/オフを切り替えます。矢印で上下に移動します。"</string>
     <string name="phone_menu_start_hint">"次回の起動時に、アプリはこのページで開きます。"</string>
@@ -1024,9 +1023,6 @@
     <string name="iptv_sharing_copy_summary">%1$s。%2$s</string>
     <string name="iptv_vpn_login_saved"> · ログイン済み</string>
     <string name="iptv_vpn_login_needed"> · ログインが必要</string>
-    <string name="iptv_icon_show_iptv">アイコンに「+ IPTV」を表示</string>
-    <string name="iptv_icon_on">オン：選んだ色でNuvio + IPTVのアイコンとバナー</string>
-    <string name="iptv_icon_off">オフ：選んだ色でNuvioの元のアイコン</string>
     <string name="iptv_xtream_backup_hosts">バックアップサーバー（任意、カンマ区切り）</string>
     <string name="iptv_xtream_backup_hosts_error">ログイン情報やクエリパラメータを含まない HTTP または HTTPS のサーバーアドレスを最大5つまで入力してください。</string>
     <string name="iptv_settings_xtream_lineup_title">チャンネルラインナップ</string>

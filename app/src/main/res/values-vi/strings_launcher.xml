@@ -147,10 +147,10 @@
     <string name="preflight_ready_body">"Quét mã bằng điện thoại, phần còn lại điện thoại sẽ lo."</string>
     <string name="preflight_ready_body_fire">"Quét mã bằng điện thoại. Khi TV hiện yêu cầu kết nối rồi cho phép gỡ lỗi, nhấn Xuống rồi OK ở mỗi lần."</string>
     <string name="setup_flow_welcome_heading">"Cùng thiết lập nào"</string>
-    <string name="setup_home_body">"Android sẽ yêu cầu bạn chọn ứng dụng màn hình chính. Chọn Nuvio TV Launcher, rồi Đặt làm mặc định."</string>
+    <string name="setup_home_body">"Android sẽ yêu cầu bạn chọn ứng dụng màn hình chính. Chọn Nuvio Launcher, rồi Đặt làm mặc định."</string>
     <string name="setup_home_title">"Đặt Nuvio làm ứng dụng màn hình chính"</string>
     <string name="setup_notifications_body">"Cho phép Nuvio hiện thông báo của TV dưới biểu tượng chuông trên Trang chủ."</string>
-    <string name="setup_notifications_hint">"Trong danh sách mở ra, bật Nuvio TV Launcher rồi nhấn Quay lại."</string>
+    <string name="setup_notifications_hint">"Trong danh sách mở ra, bật Nuvio Launcher rồi nhấn Quay lại."</string>
     <string name="setup_notifications_title">"Hiện thông báo của TV"</string>
     <string name="setup_override_blocked">"Android chặn công tắc này với ứng dụng không cài từ Play Store, và TV này không có menu để cho phép."</string>
     <string name="setup_override_body">"Google TV mở màn hình chính của riêng nó trước. Ghi đè nút Home cho phép Nuvio thay thế."</string>

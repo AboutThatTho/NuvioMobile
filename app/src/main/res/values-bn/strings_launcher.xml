@@ -145,10 +145,10 @@
     <string name="preflight_ready_body">"ফোন দিয়ে কোড স্ক্যান করুন, বাকিটা ফোনই করবে।"</string>
     <string name="preflight_ready_body_fire">"ফোন দিয়ে কোড স্ক্যান করুন। টিভিতে সংযোগের অনুরোধ ও পরে ডিবাগিংয়ের অনুমতি এলে প্রতিবার নিচে, তারপর OK চাপুন।"</string>
     <string name="setup_flow_welcome_heading">"চলুন সেট আপ করি"</string>
-    <string name="setup_home_body">"Android আপনাকে হোম অ্যাপ বাছতে বলবে। Nuvio TV Launcher বাছুন, তারপর ডিফল্ট হিসেবে সেট করুন।"</string>
+    <string name="setup_home_body">"Android আপনাকে হোম অ্যাপ বাছতে বলবে। Nuvio Launcher বাছুন, তারপর ডিফল্ট হিসেবে সেট করুন।"</string>
     <string name="setup_home_title">"Nuvio-কে আপনার হোম অ্যাপ বানান"</string>
     <string name="setup_notifications_body">"এতে Nuvio হোম স্ক্রিনের বেলের নিচে টিভির নোটিফিকেশন দেখাতে পারে।"</string>
-    <string name="setup_notifications_hint">"যে তালিকা খোলে তাতে Nuvio TV Launcher চালু করুন, তারপর পিছনে চাপুন।"</string>
+    <string name="setup_notifications_hint">"যে তালিকা খোলে তাতে Nuvio Launcher চালু করুন, তারপর পিছনে চাপুন।"</string>
     <string name="setup_notifications_title">"টিভির নোটিফিকেশন দেখান"</string>
     <string name="setup_override_blocked">"Play Store থেকে ইনস্টল না করা অ্যাপের জন্য Android এই সুইচ আটকে রাখে, আর এই টিভিতে তা অনুমতি দেওয়ার মেনু নেই।"</string>
     <string name="setup_override_body">"Google TV আগে নিজের হোম স্ক্রিন খোলে। হোম বোতাম ওভাররাইড দিয়ে Nuvio তার জায়গা নিতে পারে।"</string>

@@ -92,6 +92,7 @@ internal fun SearchInputField(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, NuvioTheme.spacing.lg))
+            .padding(start = if (com.nuvio.tv.mobile.rememberMenuPillAlways()) NuvioTheme.spacing.sm else NuvioTheme.spacing.none) // Clear of the menu's pill
             .focusGroup(),
         verticalAlignment = Alignment.CenterVertically
     ) {

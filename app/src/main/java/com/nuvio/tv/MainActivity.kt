@@ -952,8 +952,8 @@ open class MainActivity : ComponentActivity() {
                             }
                         )
                     } else {
-                    val sidebarCollapsed = mainUiPrefs.sidebarCollapsed
-                    val modernSidebarEnabled = mainUiPrefs.modernSidebarEnabled
+                    val (modernSidebarEnabled, sidebarCollapsed) = // A phone or tablet held sideways always has the pill
+                        com.nuvio.tv.mobile.menuLook(mainUiPrefs.modernSidebarEnabled, mainUiPrefs.sidebarCollapsed)
                     val modernSidebarBlurEnabled =
                         mainUiPrefs.modernSidebarBlurPref && NuvioTheme.skin.panel == null && // Glass: no live blur
                             android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S
@@ -1443,7 +1443,7 @@ open class MainActivity : ComponentActivity() {
                             screensaverShowing = screensaverShowing,
                             onIdle = handleSwitchProfile
                         )
-                        Box(modifier = Modifier.fillMaxSize().hiddenWhileTurning()) {
+                        Box(modifier = Modifier.fillMaxSize().hiddenWhileTurning().then(com.nuvio.tv.mobile.besideSystemButtons())) {
                             CompositionLocalProvider(
                                 LocalMediaAccess provides rememberMediaAccess(activeProfileId, actualRoute, navController),
                                 LocalNavViewModelStoreOwner provides navViewModelStoreOwner, com.nuvio.tv.mobile.LocalPhonePages provides com.nuvio.tv.mobile.rememberPhonePages(),

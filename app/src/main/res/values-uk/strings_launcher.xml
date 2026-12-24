@@ -146,10 +146,10 @@
     <string name="preflight_ready_body">"Відскануйте код телефоном, і він зробить решту."</string>
     <string name="preflight_ready_body_fire">"Відскануйте код телефоном. Коли телевізор покаже запит на підключення, а потім дозвіл на налагодження, щоразу натискайте Вниз, а потім OK."</string>
     <string name="setup_flow_welcome_heading">"Налаштуймо"</string>
-    <string name="setup_home_body">"Android запропонує вибрати головний застосунок. Виберіть Nuvio TV Launcher, а потім «Зробити стандартним»."</string>
+    <string name="setup_home_body">"Android запропонує вибрати головний застосунок. Виберіть Nuvio Launcher, а потім «Зробити стандартним»."</string>
     <string name="setup_home_title">"Зробіть Nuvio головним застосунком"</string>
     <string name="setup_notifications_body">"Дозволяє Nuvio показувати сповіщення телевізора під дзвіночком на Головній."</string>
-    <string name="setup_notifications_hint">"У списку, що відкриється, увімкніть Nuvio TV Launcher і натисніть Назад."</string>
+    <string name="setup_notifications_hint">"У списку, що відкриється, увімкніть Nuvio Launcher і натисніть Назад."</string>
     <string name="setup_notifications_title">"Показувати сповіщення телевізора"</string>
     <string name="setup_override_blocked">"Android блокує цей перемикач для застосунків не з Play Store, а на цьому телевізорі немає меню, щоб дозволити."</string>
     <string name="setup_override_body">"Google TV спершу відкриває власний головний екран. Перехоплення кнопки «Додому» дає змогу Nuvio замінити його."</string>

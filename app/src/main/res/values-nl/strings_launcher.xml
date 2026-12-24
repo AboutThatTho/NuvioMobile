@@ -150,10 +150,10 @@
     <string name="preflight_ready_body">"Scan de code met je telefoon, die doet de rest."</string>
     <string name="preflight_ready_body_fire">"Scan de code met je telefoon. Als de tv een verbindingsverzoek en daarna Foutopsporing toestaan toont, druk dan telkens op Omlaag en dan op OK."</string>
     <string name="setup_flow_welcome_heading">"Aan de slag"</string>
-    <string name="setup_home_body">"Android vraagt je een Home-app te kiezen. Kies Nuvio TV Launcher en dan Als standaard instellen."</string>
+    <string name="setup_home_body">"Android vraagt je een Home-app te kiezen. Kies Nuvio Launcher en dan Als standaard instellen."</string>
     <string name="setup_home_title">"Maak van Nuvio je Home-app"</string>
     <string name="setup_notifications_body">"Hiermee kan Nuvio de meldingen van je tv tonen onder de bel op Home."</string>
-    <string name="setup_notifications_hint">"Zet in de lijst die opent Nuvio TV Launcher aan en druk dan op Terug."</string>
+    <string name="setup_notifications_hint">"Zet in de lijst die opent Nuvio Launcher aan en druk dan op Terug."</string>
     <string name="setup_notifications_title">"De meldingen van je tv tonen"</string>
     <string name="setup_override_blocked">"Android blokkeert deze schakelaar voor apps die niet uit de Play Store komen, en deze tv heeft geen menu om dat toe te staan."</string>
     <string name="setup_override_body">"Google TV opent eerst zijn eigen startscherm. Met de overname van de Home-knop kan Nuvio dat overnemen."</string>

@@ -458,10 +458,11 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_hero_description_auto_scroll, R.string.layout_hero_description_auto_scroll_sub)
     }
     if (!essentialMode) group(SettingsCategory.SIDE_MENU, label = string(R.string.layout_section_sidebar)) {
-            row(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
+            val touch = com.nuvio.tv.mobile.MobileMode.phoneDevice // As LayoutSidebarSection
+            if (!touch) row(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
             row(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
-            row(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
-            row(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
+            if (!touch) row(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
+            if (!touch) row(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
     }
     if (!essentialMode) layout(LayoutSection.CONTINUE_WATCHING) {
             row(R.string.layout_cw_enabled, R.string.layout_cw_enabled_sub)

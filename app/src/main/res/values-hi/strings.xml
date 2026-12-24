@@ -1,5 +1,4 @@
 <resources>
-    <string name="app_name">Nuvio</string>
     <string name="type_movie">फ़िल्म</string>
     <string name="type_series">सीरीज़</string>
     <string name="type_unknown">अज्ञात</string>
@@ -1111,7 +1110,7 @@
     <string name="about_licenses_attributions">"लाइसेंस और श्रेय"</string>
     <string name="licenses_attributions_title">"लाइसेंस और श्रेय"</string>
     <string name="about_licenses_attributions_subtitle">"डेटा स्रोत, आभार और Android लाइसेंस"</string>
-    <string name="licenses_attributions_subtitle">"Nuvio TV में इस्तेमाल होने वाले डेटा प्रदाता, सेवा श्रेय और Android प्लेबैक लाइसेंस।"</string>
+    <string name="licenses_attributions_subtitle">"Nuvio Launcher में इस्तेमाल होने वाले डेटा प्रदाता, सेवा श्रेय और Android प्लेबैक लाइसेंस।"</string>
     <string name="licenses_attributions_section_app">"ऐप लाइसेंस"</string>
     <string name="licenses_attributions_section_data">"डेटा और सेवाएँ"</string>
     <string name="licenses_attributions_section_playback">"ANDROID प्लेबैक लाइसेंस"</string>
@@ -2487,7 +2486,7 @@
     <string name="cd_trailer_controls">"ट्रेलर कंट्रोल"</string>
     <string name="cd_seek_bar">"सीक बार"</string>
     <string name="cd_unlink">"अनलिंक करें"</string>
-    <string name="cd_nuvio_logo">"NuvioTV"</string>
+    <string name="cd_nuvio_logo">"Nuvio Launcher"</string>
     <string name="cd_trakt_logo">"Trakt लोगो"</string>
     <string name="cd_trakt_qr">"Trakt सक्रियण QR"</string>
     <string name="cd_imdb">"IMDb"</string>
@@ -2497,7 +2496,6 @@
     <string name="cd_expand">"%1$s फैलाएँ"</string>
     <string name="cd_collapse">"%1$s समेटें"</string>
     <string name="cd_qr_login">"QR लॉगिन कोड"</string>
-    <string name="cd_nuvio">"Nuvio"</string>
     <string name="debug_generate_description">"डिबग से बना %1$s आइटम #%2$d"</string>
     <string name="debug_generate_result_failed">"विफल: %1$s"</string>
     <string name="debug_generate_library_result_added">"लाइब्रेरी में %1$d आइटम जोड़े गए"</string>
@@ -2783,7 +2781,7 @@
     <string name="autoplay_regex_preset_dolby_atmos_dts">"Dolby Atmos / DTS"</string>
     <string name="autoplay_regex_preset_no_cam_ts">"CAM/TS नहीं"</string>
     <string name="autoplay_regex_preset_no_remux_hdr">"REMUX/HDR नहीं"</string>
-    <string name="playback_player_internal_desc">"NuvioTV का अपना प्लेयर इस्तेमाल करें"</string>
+    <string name="playback_player_internal_desc">"Nuvio Launcher का अपना प्लेयर इस्तेमाल करें"</string>
     <string name="player_torrent_peer_info">"%1$d सीड · %2$d पीयर"</string>
     <string name="player_torrent_buffered_status">"%1$s बफ़र · %2$s · %3$s"</string>
     <string name="player_torrent_status">"%1$s · %2$s"</string>

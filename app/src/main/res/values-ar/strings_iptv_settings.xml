@@ -785,11 +785,10 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">أي مجموعة من أي قائمة تشغيل، بما فيها مجموعاتك</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">بعد تغيير القناة أو الضغط على OK</string>
     <string name="iptv_side_menu_menu_features">"الشريط الجانبي"</string>
-    <string name="phone_same_menu">"نفس قائمة المشغّل"</string>
-    <string name="phone_same_menu_on">"تغيير القائمة أو صفحة البدء هنا أو على التلفاز يغيّرهما معًا. أوقفه ليكون لهذا الهاتف إعداده الخاص."</string>
-    <string name="phone_same_menu_off">"لهذا الهاتف قائمته وصفحة بدء خاصة به. شغّله للعودة إلى إعداد المشغّل."</string>
+    <string name="phone_same_menu">"مزامنة الشريط الجانبي مع التلفاز"</string>
+    <string name="phone_same_menu_on">"يتشارك هذا الجهاز والتلفاز الصفحات نفسها وترتيبها وصفحة البدء، فأي تغيير في أحدهما يظهر في الآخر. أوقفه لاختيار إعدادات مختلفة هنا."</string>
+    <string name="phone_same_menu_off">"لهذا الجهاز صفحاته وترتيبها وصفحة بدء خاصة به. شغّله ليطابق التلفاز."</string>
     <string name="phone_own_menu_bar">"أول خمس صفحات أدناه هي الشريط السفلي."</string>
-    <string name="phone_menu_title">"القائمة وصفحة البدء"</string>
     <string name="phone_menu_about">"صفحات التطبيق وترتيبها والصفحة التي يفتح عليها. الصفحة المتوقفة تكون متوقفة في كل مكان."</string>
     <string name="phone_menu_pages_hint">"انقر على صفحة لتشغيلها أو إيقافها. الأسهم تنقلها إلى أعلى أو أسفل."</string>
     <string name="phone_menu_start_hint">"يفتح التطبيق على هذه الصفحة عند تشغيله في المرة التالية."</string>
@@ -1029,9 +1028,6 @@
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
     <string name="iptv_vpn_login_saved"> · تم حفظ تسجيل الدخول</string>
     <string name="iptv_vpn_login_needed"> · تسجيل الدخول مطلوب</string>
-    <string name="iptv_icon_show_iptv">إظهار «+ IPTV» على الأيقونة</string>
-    <string name="iptv_icon_on">مفعّل: أيقونة ولافتة Nuvio + IPTV بلونك المختار</string>
-    <string name="iptv_icon_off">متوقف: أيقونات Nuvio الأصلية، بلونك المختار</string>
     <string name="iptv_xtream_backup_hosts">خوادم احتياطية (اختياري، مفصولة بفواصل)</string>
     <string name="iptv_xtream_backup_hosts_error">أدخل حتى خمسة عناوين خوادم HTTP أو HTTPS بدون بيانات دخول أو معلمات استعلام.</string>
     <string name="iptv_settings_xtream_lineup_title">قائمة القنوات</string>

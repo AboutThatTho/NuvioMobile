@@ -140,10 +140,10 @@
     <string name="preflight_ready_body">"Skann koden med telefonen, så gjør den resten."</string>
     <string name="preflight_ready_body_fire">"Skann koden med telefonen. Når TV-en viser en tilkoblingsforespørsel og deretter Tillat feilsøking, trykker du Ned og deretter OK hver gang."</string>
     <string name="setup_flow_welcome_heading">"La oss sette det opp"</string>
-    <string name="setup_home_body">"Android ber deg velge en startskjermapp. Velg Nuvio TV Launcher og deretter Angi som standard."</string>
+    <string name="setup_home_body">"Android ber deg velge en startskjermapp. Velg Nuvio Launcher og deretter Angi som standard."</string>
     <string name="setup_home_title">"Gjør Nuvio til startskjermappen din"</string>
     <string name="setup_notifications_body">"Lar Nuvio vise TV-ens varsler under bjellen på Hjem."</string>
-    <string name="setup_notifications_hint">"Slå på Nuvio TV Launcher i listen som åpnes, og trykk Tilbake."</string>
+    <string name="setup_notifications_hint">"Slå på Nuvio Launcher i listen som åpnes, og trykk Tilbake."</string>
     <string name="setup_notifications_title">"Vis TV-ens varsler"</string>
     <string name="setup_override_blocked">"Android blokkerer denne bryteren for apper som ikke er installert fra Play Butikk, og denne TV-en har ingen meny for å tillate det."</string>
     <string name="setup_override_body">"Google TV åpner sin egen startskjerm først. Overtakelse av Hjem-knappen lar Nuvio ta over."</string>

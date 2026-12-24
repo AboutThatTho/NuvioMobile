@@ -780,11 +780,10 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Grup apa pun dari playlist mana pun, termasuk buatanmu</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Setelah ganti channel atau menekan OK</string>
     <string name="iptv_side_menu_menu_features">"Bilah Samping"</string>
-    <string name="phone_same_menu">"Menu Sama dengan Launcher"</string>
-    <string name="phone_same_menu_on">"Mengubah menu atau halaman pembuka di sini atau di TV akan mengubah keduanya. Matikan agar ponsel ini punya sendiri."</string>
-    <string name="phone_same_menu_off">"Ponsel ini punya menu dan halaman pembuka sendiri. Nyalakan untuk kembali memakai milik launcher."</string>
+    <string name="phone_same_menu">"Sinkronkan Bilah Samping dengan TV"</string>
+    <string name="phone_same_menu_on">"Perangkat ini dan TV Anda memakai halaman, urutan, dan halaman pembuka yang sama, jadi perubahan di satu perangkat muncul di keduanya. Matikan untuk memilih yang berbeda di sini."</string>
+    <string name="phone_same_menu_off">"Perangkat ini punya halaman, urutan, dan halaman pembuka sendiri. Nyalakan agar sama dengan TV."</string>
     <string name="phone_own_menu_bar">"Lima halaman pertama di bawah menjadi bilah di bagian bawah."</string>
-    <string name="phone_menu_title">"Menu &amp; Halaman Pembuka"</string>
     <string name="phone_menu_about">"Halaman di aplikasi, urutannya, dan halaman yang pertama dibuka. Halaman yang nonaktif akan nonaktif di mana saja."</string>
     <string name="phone_menu_pages_hint">"Ketuk halaman untuk mengaktifkan atau menonaktifkannya. Panah memindahkannya ke atas atau ke bawah."</string>
     <string name="phone_menu_start_hint">"Aplikasi akan terbuka di halaman ini saat dimulai berikutnya."</string>
@@ -1024,9 +1023,6 @@
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
     <string name="iptv_vpn_login_saved"> · Login tersimpan</string>
     <string name="iptv_vpn_login_needed"> · Login diperlukan</string>
-    <string name="iptv_icon_show_iptv">Tampilkan \"+ IPTV\" di ikon</string>
-    <string name="iptv_icon_on">Aktif: ikon dan banner Nuvio + IPTV dalam warna pilihanmu</string>
-    <string name="iptv_icon_off">Mati: ikon asli Nuvio, dalam warna pilihanmu</string>
     <string name="iptv_xtream_backup_hosts">Server cadangan (opsional, dipisahkan koma)</string>
     <string name="iptv_xtream_backup_hosts_error">Masukkan hingga lima alamat server HTTP atau HTTPS tanpa login atau parameter kueri.</string>
     <string name="iptv_settings_xtream_lineup_title">Daftar saluran</string>

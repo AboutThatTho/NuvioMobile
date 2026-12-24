@@ -23,6 +23,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.setProgress
 import androidx.compose.ui.semantics.stateDescription
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.MobileMode
+import com.nuvio.tv.mobile.MobileTouch
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlin.math.sign
@@ -46,8 +48,19 @@ fun Modifier.spokenButton(label: String, onPress: () -> Unit): Modifier = clearA
  * A dialog's dim background, or the panel on it, taking a finger's tap. `clickable` there made TalkBack read the
  * whole panel out as one button; this takes the same taps and focus without being something it stops on.
  */
-fun Modifier.quietTap(onTap: () -> Unit = {}): Modifier =
-    pointerInput(onTap) { detectTapGestures { onTap() } }.focusable()
+fun Modifier.quietTap(onTap: () -> Unit = {}): Modifier = tapBehind(onTap).focusable()
+
+/**
+ * A tap on what lies behind a panel's buttons ([quietTap] without the focus). On a phone or tablet the TV button under
+ * the finger comes first, for a tap and for a press and hold: it has no touch of its own, and this took it away.
+ */
+fun Modifier.tapBehind(onTap: () -> Unit = {}): Modifier = pointerInput(onTap) {
+    val byTouch = MobileMode.phoneDevice
+    detectTapGestures(
+        onLongPress = if (byTouch) ({ MobileTouch.longPress() }) else null,
+        onTap = { if (!byTouch || !MobileTouch.tap()) onTap() }
+    )
+}
 
 /** The chosen one of a list, for a row or card that shows it only with a colour or a tick. The others say nothing extra. */
 fun Modifier.spokenChosen(chosen: Boolean): Modifier = if (chosen) semantics { selected = true } else this

@@ -147,10 +147,10 @@
     <string name="preflight_ready_body">"Naskenujte kód telefonem a ten udělá zbytek."</string>
     <string name="preflight_ready_body_fire">"Naskenujte kód telefonem. Když TV zobrazí žádost o připojení a pak Povolit ladění, stiskněte pokaždé Dolů a pak OK."</string>
     <string name="setup_flow_welcome_heading">"Pojďme to nastavit"</string>
-    <string name="setup_home_body">"Android vás požádá o výběr domovské aplikace. Vyberte Nuvio TV Launcher a pak Nastavit jako výchozí."</string>
+    <string name="setup_home_body">"Android vás požádá o výběr domovské aplikace. Vyberte Nuvio Launcher a pak Nastavit jako výchozí."</string>
     <string name="setup_home_title">"Nastavte Nuvio jako domovskou aplikaci"</string>
     <string name="setup_notifications_body">"Nuvio pak zobrazí oznámení vaší TV pod zvonkem na domovské stránce."</string>
-    <string name="setup_notifications_hint">"V seznamu, který se otevře, zapněte Nuvio TV Launcher a stiskněte Zpět."</string>
+    <string name="setup_notifications_hint">"V seznamu, který se otevře, zapněte Nuvio Launcher a stiskněte Zpět."</string>
     <string name="setup_notifications_title">"Zobrazit oznámení TV"</string>
     <string name="setup_override_blocked">"Android tento přepínač blokuje u aplikací, které nejsou z Obchodu Play, a tato TV nemá nabídku, kde by se to dalo povolit."</string>
     <string name="setup_override_body">"Google TV nejdřív otevře vlastní domovskou obrazovku. Převzetí tlačítka Domů ji nahradí Nuviem."</string>

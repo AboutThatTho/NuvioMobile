@@ -600,7 +600,7 @@ internal fun ModernSidebarScaffold(
             if (
                 !sidebarCollapsed &&
                 sidebarShowCollapsedPill &&
-                selectedDrawerRoute != Screen.Search.route
+                (selectedDrawerRoute != Screen.Search.route || com.nuvio.tv.mobile.rememberMenuPillAlways())
             ) {
                 // On a sideways phone the picture touched the title: closer to the edge there
                 val pillStart = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
@@ -609,7 +609,8 @@ internal fun ModernSidebarScaffold(
                     iconRes = selectedDrawerItem.iconRes,
                     // The Guide page shows as "Live TV" in the pill.
                     icon = if (selectedDrawerItem.route == Screen.LiveTv.route) Icons.Default.LiveTv else selectedDrawerItem.icon,
-                    iconOnly = isFloatingPillIconOnly && !keepFloatingPillExpanded,
+                    iconOnly = (isFloatingPillIconOnly && !keepFloatingPillExpanded) ||
+                        selectedDrawerRoute == Screen.Search.route, // Its name would lie over the search box
                     blurEnabled = modernSidebarBlurEnabled,
                     hazeState = if (modernSidebarBlurEnabled) sidebarHazeState else null,
                     modifier = Modifier

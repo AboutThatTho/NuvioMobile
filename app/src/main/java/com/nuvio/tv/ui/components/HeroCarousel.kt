@@ -75,6 +75,7 @@ import coil3.request.ImageRequest
 import coil3.request.colorSpace
 import coil3.request.crossfade
 import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.mobile.mobileHeroSwipe
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.formatHeroRuntime
 import com.nuvio.tv.ui.util.LocalRecompositionHighlighterEnabled
@@ -156,6 +157,7 @@ fun HeroCarousel(
 
     Box(
         modifier = modifier
+            .mobileHeroSwipe { forward -> activeIndex = Math.floorMod(safeActiveIndex + if (forward) 1 else -1, items.size) }
             .then(
                 if (fullWidth != Dp.Unspecified)
                     Modifier.requiredWidth(fullWidth)

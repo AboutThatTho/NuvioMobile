@@ -187,6 +187,7 @@ Everything since 1.2.6-beta.1.
 
 ### Profiles and settings
 
+- nuTube's name in the Settings list is drawn like it is in the side menu.
 - Lock Add Profile, or a profile's Settings, with the main profile's PIN.
 - Return to Profile Picker on Standby (off by default).
 - Settings are reorganized, with clearer names, and each page's settings button opens a small panel.
@@ -226,3 +227,6 @@ Everything since 1.2.6-beta.1.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
 - The settings menus on Music, Sports, Recordings, Downloads, Calendar, Search and On Demand are shorter and open right at the button, like nuTube's.
 - The temperature beside Home's clock is easier to read over bright pictures.
+- After you sign in, Setup Sync's page now shows even if you skipped the launcher setup. If you were already signed in without syncing, it shows once the next time you open the app.
+- The app is now called "Nuvio Launcher" everywhere, in every language, with a new app icon, TV banner and logo in all six icon colors.
+- Backups now save in Downloads › Nuvio Launcher. Backups you made before still show up under Restore.

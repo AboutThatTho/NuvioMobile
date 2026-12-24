@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.sidebarLabelInline
+import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
@@ -314,13 +316,7 @@ internal fun SettingsBrandPanel(
 
         Spacer(modifier = Modifier.height(26.dp))
 
-        BrandWordmark(
-            contentDescription = stringResource(R.string.cd_nuvio_logo),
-            modifier = Modifier
-                .fillMaxWidth(0.9f)
-                .height(72.dp),
-            contentScale = ContentScale.Fit
-        )
+        BrandWordmark(Modifier.widthIn(max = 224.dp).fillMaxWidth(0.9f))
 
         Spacer(modifier = Modifier.height(14.dp))
 
@@ -513,8 +509,9 @@ internal fun SettingsRailButton(
                     }
 
                     FocusMarqueeText(
-                        text = title,
+                        text = sidebarLabelText(title), // nuTube's "nu" as in the side menu
                         focused = isFocused,
+                        inlineContent = sidebarLabelInline(contentColor),
                         modifier = Modifier.clearAndSetSemantics {},
                         style = MaterialTheme.typography.titleSmall.copy(
                             fontWeight = if (isSelected || isFocused) FontWeight.SemiBold else FontWeight.Medium
@@ -628,7 +625,8 @@ internal fun SettingsTopBarTab(
                 Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
             }
             Text(
-                text = title,
+                text = sidebarLabelText(title), // nuTube's "nu" as in the side menu
+                inlineContent = sidebarLabelInline(contentColor),
                 style = MaterialTheme.typography.titleSmall.copy(
                     fontWeight = if (showSelected || isFocused) FontWeight.SemiBold else FontWeight.Medium
                 ),

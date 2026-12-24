@@ -146,10 +146,10 @@
     <string name="preflight_ready_body">"用手机扫描二维码，剩下的由手机完成。"</string>
     <string name="preflight_ready_body_fire">"用手机扫描二维码。当电视先后显示连接请求和“允许调试”时，每次都按下键，再按 OK。"</string>
     <string name="setup_flow_welcome_heading">"开始设置"</string>
-    <string name="setup_home_body">"Android 会让你选择主屏幕应用。选择 Nuvio TV Launcher，然后设为默认。"</string>
+    <string name="setup_home_body">"Android 会让你选择主屏幕应用。选择 Nuvio Launcher，然后设为默认。"</string>
     <string name="setup_home_title">"将 Nuvio 设为主屏幕应用"</string>
     <string name="setup_notifications_body">"让 Nuvio 在首页的铃铛下显示电视的通知。"</string>
-    <string name="setup_notifications_hint">"在打开的列表中打开 Nuvio TV Launcher，然后按返回。"</string>
+    <string name="setup_notifications_hint">"在打开的列表中打开 Nuvio Launcher，然后按返回。"</string>
     <string name="setup_notifications_title">"显示电视的通知"</string>
     <string name="setup_override_blocked">"Android 会对非 Play 商店安装的应用禁用此开关，而此电视没有允许它的菜单。"</string>
     <string name="setup_override_body">"Google TV 会先打开自己的主屏幕。主页键接管可让 Nuvio 取而代之。"</string>

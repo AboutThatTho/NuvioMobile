@@ -287,11 +287,7 @@ private fun AuthQrBrandPanel(
         horizontalAlignment = Alignment.Start,
         verticalArrangement = Arrangement.Center
     ) {
-        BrandWordmark(
-            contentDescription = stringResource(R.string.cd_nuvio),
-            modifier = Modifier.height(60.dp),
-            contentScale = ContentScale.Fit
-        )
+        BrandWordmark(Modifier.height(60.dp))
         Spacer(modifier = Modifier.height(32.dp))
         Text(
             text = stringResource(R.string.auth_qr_tagline),

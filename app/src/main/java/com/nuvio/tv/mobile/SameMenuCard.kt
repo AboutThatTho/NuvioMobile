@@ -13,7 +13,7 @@ import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 
 /**
- * Settings › Menu Bar on a phone: whether this profile's menu and opening page are the launcher's ([PhoneOwnMenu]).
+ * Settings › Sidebar on a phone: whether this profile's menu and opening page are the launcher's ([PhoneOwnMenu]).
  * Switched off, the phone's own menu starts as what it shows now.
  */
 @Composable
@@ -24,8 +24,11 @@ internal fun SameMenuCard(s: LiveTvSettings, sports: Boolean, discover: Discover
     SettingsGroupCard {
         SettingsToggleRow(
             title = stringResource(R.string.phone_same_menu),
-            subtitle = if (same) stringResource(R.string.phone_same_menu_on)
-                else stringResource(R.string.phone_same_menu_off) + " " + stringResource(R.string.phone_own_menu_bar),
+            subtitle = when {
+                same -> stringResource(R.string.phone_same_menu_on)
+                rememberIsMobileView() -> stringResource(R.string.phone_same_menu_off) + " " + stringResource(R.string.phone_own_menu_bar)
+                else -> stringResource(R.string.phone_same_menu_off) // Held sideways it has the sidebar, no bar at the bottom
+            },
             checked = same,
             onToggle = {
                 if (same) PhoneOwnMenu.start(

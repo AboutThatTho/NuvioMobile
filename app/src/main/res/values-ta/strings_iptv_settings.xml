@@ -778,11 +778,10 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">எந்தப் பிளேலிஸ்ட்டிலிருந்தும் எந்தக் குழுவும், உங்களுடையதும் கூட</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">சேனல் மாற்றிய பிறகு அல்லது OK அழுத்திய பிறகு</string>
     <string name="iptv_side_menu_menu_features">"பக்கப்பட்டி"</string>
-    <string name="phone_same_menu">"லாஞ்சரில் உள்ள அதே மெனு"</string>
-    <string name="phone_same_menu_on">"இங்கோ டிவியிலோ மெனு அல்லது தொடக்கப் பக்கத்தை மாற்றினால் இரண்டும் மாறும். இந்த ஃபோனுக்குத் தனியாக வைக்க அணைக்கவும்."</string>
-    <string name="phone_same_menu_off">"இந்த ஃபோனுக்குத் தனி மெனுவும் தொடக்கப் பக்கமும் உள்ளன. லாஞ்சரில் உள்ளதற்குத் திரும்ப இயக்கவும்."</string>
+    <string name="phone_same_menu">"பக்கப்பட்டியை டிவியுடன் ஒத்திசை"</string>
+    <string name="phone_same_menu_on">"இந்தச் சாதனமும் உங்கள் டிவியும் ஒரே பக்கங்கள், வரிசை, தொடக்கப் பக்கத்தைப் பகிர்கின்றன; ஒன்றில் மாற்றினால் இரண்டிலும் மாறும். இங்கே வேறு தேர்வுசெய்ய அணைக்கவும்."</string>
+    <string name="phone_same_menu_off">"இந்தச் சாதனத்திற்குச் சொந்தப் பக்கங்கள், வரிசை, தொடக்கப் பக்கம் உள்ளன. டிவியைப் போலவே இருக்க இயக்கவும்."</string>
     <string name="phone_own_menu_bar">"கீழுள்ள முதல் ஐந்து பக்கங்கள் அடிப்பட்டியில் இருக்கும்."</string>
-    <string name="phone_menu_title">"மெனு மற்றும் தொடக்கப் பக்கம்"</string>
     <string name="phone_menu_about">"ஆப்பில் உள்ள பக்கங்கள், அவற்றின் வரிசை, ஆப் திறக்கும் பக்கம். முடக்கப்பட்ட பக்கம் எல்லா இடங்களிலும் முடக்கப்பட்டிருக்கும்."</string>
     <string name="phone_menu_pages_hint">"ஒரு பக்கத்தை இயக்க அல்லது முடக்க அதைத் தட்டவும். அம்புகள் அதை மேலே அல்லது கீழே நகர்த்தும்."</string>
     <string name="phone_menu_start_hint">"அடுத்த முறை தொடங்கும்போது ஆப் இந்தப் பக்கத்தில் திறக்கும்."</string>
@@ -1022,9 +1021,6 @@
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
     <string name="iptv_vpn_login_saved"> · உள்நுழைவு சேமிக்கப்பட்டது</string>
     <string name="iptv_vpn_login_needed"> · உள்நுழைவு தேவை</string>
-    <string name="iptv_icon_show_iptv">ஐகானில் \"+ IPTV\" எனக் காட்டவும்</string>
-    <string name="iptv_icon_on">இயக்கம்: உங்கள் தேர்ந்தெடுத்த நிறத்தில் Nuvio + IPTV ஐகான் மற்றும் பேனர்</string>
-    <string name="iptv_icon_off">முடக்கம்: உங்கள் தேர்ந்தெடுத்த நிறத்தில் Nuvio-வின் அசல் ஐகான்கள்</string>
     <string name="iptv_xtream_backup_hosts">காப்பு சேவையகங்கள் (விருப்பத்தேர்வு, காற்புள்ளியால் பிரிக்கப்பட்டது)</string>
     <string name="iptv_xtream_backup_hosts_error">உள்நுழைவு அல்லது வினவல் அளவுருக்கள் இல்லாமல் ஐந்து HTTP அல்லது HTTPS சேவையக முகவரிகள் வரை உள்ளிடவும்.</string>
     <string name="iptv_settings_xtream_lineup_title">சேனல் பட்டியல்</string>

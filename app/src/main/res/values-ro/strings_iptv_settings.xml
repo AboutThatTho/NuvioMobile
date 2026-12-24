@@ -779,11 +779,10 @@
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Orice grup din orice listă de redare, inclusiv al tău</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">După schimbarea canalului sau apăsarea OK</string>
     <string name="iptv_side_menu_menu_features">"Bară laterală"</string>
-    <string name="phone_same_menu">"Același meniu ca în launcher"</string>
-    <string name="phone_same_menu_on">"Dacă schimbi meniul sau pagina de pornire aici ori pe televizor, se schimbă ambele. Dezactivează pentru ca acest telefon să le aibă pe ale lui."</string>
-    <string name="phone_same_menu_off">"Acest telefon are propriul meniu și propria pagină de pornire. Activează pentru a reveni la cele din launcher."</string>
+    <string name="phone_same_menu">"Sincronizează bara laterală cu televizorul"</string>
+    <string name="phone_same_menu_on">"Acest dispozitiv și televizorul au aceleași pagini, aceeași ordine și aceeași pagină de pornire, așa că o schimbare pe unul apare pe ambele. Dezactivează pentru a alege altele aici."</string>
+    <string name="phone_same_menu_off">"Acest dispozitiv are propriile pagini, ordine și pagină de pornire. Activează pentru a fi ca pe televizor."</string>
     <string name="phone_own_menu_bar">"Primele cinci pagini de mai jos formează bara de jos."</string>
-    <string name="phone_menu_title">"Meniu și pagina de start"</string>
     <string name="phone_menu_about">"Paginile din aplicație, ordinea lor și pagina la care se deschide. O pagină dezactivată este dezactivată peste tot."</string>
     <string name="phone_menu_pages_hint">"Atinge o pagină pentru a o activa sau dezactiva. Săgețile o mută în sus sau în jos."</string>
     <string name="phone_menu_start_hint">"Aplicația se va deschide la această pagină la următoarea pornire."</string>
@@ -1023,9 +1022,6 @@
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
     <string name="iptv_vpn_login_saved"> · Autentificare salvată</string>
     <string name="iptv_vpn_login_needed"> · Autentificare necesară</string>
-    <string name="iptv_icon_show_iptv">Afișează „+ IPTV” pe pictogramă</string>
-    <string name="iptv_icon_on">Activat: pictograma și bannerul Nuvio + IPTV în culoarea aleasă de tine</string>
-    <string name="iptv_icon_off">Dezactivat: pictogramele originale Nuvio, în culoarea aleasă de tine</string>
     <string name="iptv_xtream_backup_hosts">Servere de rezervă (opțional, separate prin virgulă)</string>
     <string name="iptv_xtream_backup_hosts_error">Introdu până la cinci adrese de server HTTP sau HTTPS fără date de autentificare sau parametri de interogare.</string>
     <string name="iptv_settings_xtream_lineup_title">Listă de canale</string>
