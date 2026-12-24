@@ -46,8 +46,8 @@
     <string name="app_background_default">"Bruk standardbakgrunn"</string>
     <string name="app_action_hide_from_home">"Skjul fra Hjem"</string>
     <string name="app_action_hide_from_page">"Skjul fra Apper-siden"</string>
-    <string name="app_action_pin_to_menu">"Fest appen i menyen"</string>
-    <string name="app_action_unpin_from_menu">"Løsne appen fra menyen"</string>
+    <string name="app_action_pin_to_sidebar">"Fest til sidefeltet"</string>
+    <string name="app_action_unpin_from_sidebar">"Løsne fra sidefeltet"</string>
     <string name="launcher_app_open_failed">"Den appen kan ikke åpnes"</string>
     <string name="app_action_info">"Appdetaljer (avinstaller)"</string>
     <string name="app_action_move">"Flytt"</string>

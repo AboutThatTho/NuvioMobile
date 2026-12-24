@@ -1294,6 +1294,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/components
 
 - `CardFitTest.kt`: CardFitTest
+- `InstalledAppMenuTest.kt`: InstalledAppMenuTest
 - `NuvioButtonsTest.kt`: NuvioButtonsTest
 - `NuvioMenuRowTest.kt`: NuvioMenuRowTest
 - `NuvioPartsTest.kt`: NuvioPartsTest
@@ -3116,7 +3117,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/components
 
-- `AutoResizeText.kt`: AutoResizeText()
+- `AutoResizeText.kt`: AutoResizeText(), WholeWordText()
 - `AutoScrollingText.kt`: FixedMotionDurationScale, AutoScrollingText()
 - `AvatarPickerGrid.kt`: AvatarPickerGrid()
 - `BackgroundTrailerLayer.kt`: BackgroundTrailerLayer(), BackgroundTrailerRequestEffect()

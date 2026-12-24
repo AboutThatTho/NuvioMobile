@@ -51,8 +51,8 @@
     <string name="app_background_default">"Uporabi privzeto ozadje"</string>
     <string name="app_action_hide_from_home">"Skrij s strani Domov"</string>
     <string name="app_action_hide_from_page">"Skrij s strani Aplikacije"</string>
-    <string name="app_action_pin_to_menu">"Pripni v meni"</string>
-    <string name="app_action_unpin_from_menu">"Odpni iz menija"</string>
+    <string name="app_action_pin_to_sidebar">"Pripni v stransko vrstico"</string>
+    <string name="app_action_unpin_from_sidebar">"Odpni iz stranske vrstice"</string>
     <string name="launcher_app_open_failed">"Te aplikacije ni mogoče odpreti"</string>
     <string name="app_action_info">"O aplikaciji (odstranitev)"</string>
     <string name="app_action_move">"Premakni"</string>

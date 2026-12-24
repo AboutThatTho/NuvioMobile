@@ -194,6 +194,9 @@ Everything since 1.2.6-beta.1.
 - The last 6 apps you used are at the top of the panel's Apps drawer.
 - A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
 - Watch Party is in Quick Settings now instead of in Settings: join with a code, see and invite members, change host settings, leave or end it.
+- Holding an app opens a shorter menu, with only what fits where you held it: Hide takes it off that place, Change Background shows only on Home, and Pin to Quick Settings only in Quick Settings. Open is gone, since pressing the app opens it.
+- "Pin App to Menu" is now called "Pin to Sidebar", in every language.
+- Long app names in Quick Settings' Apps list no longer break in the middle of a word.
 - Pin apps and radio stations to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
 
 ### Profiles and settings

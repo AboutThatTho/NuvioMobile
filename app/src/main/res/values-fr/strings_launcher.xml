@@ -54,8 +54,8 @@
     <string name="app_background_default">"Utiliser l\'arrière-plan par défaut"</string>
     <string name="app_action_hide_from_home">"Masquer de l\'accueil"</string>
     <string name="app_action_hide_from_page">"Masquer de la page Applis"</string>
-    <string name="app_action_pin_to_menu">"Épingler l\'appli au menu"</string>
-    <string name="app_action_unpin_from_menu">"Détacher l\'appli du menu"</string>
+    <string name="app_action_pin_to_sidebar">"Épingler à la barre latérale"</string>
+    <string name="app_action_unpin_from_sidebar">"Détacher de la barre latérale"</string>
     <string name="launcher_app_open_failed">"Cette appli ne peut pas être ouverte"</string>
     <string name="app_action_info">"Détails de l\'appli (désinstaller)"</string>
     <string name="app_action_move">"Déplacer"</string>

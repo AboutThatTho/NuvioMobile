@@ -56,8 +56,8 @@
     <string name="app_background_default">"Varsayılan arka planı kullan"</string>
     <string name="app_action_hide_from_home">"Ana Sayfadan Gizle"</string>
     <string name="app_action_hide_from_page">"Uygulamalar Sayfasından Gizle"</string>
-    <string name="app_action_pin_to_menu">"Uygulamayı Menüye Sabitle"</string>
-    <string name="app_action_unpin_from_menu">"Uygulamayı Menüden Kaldır"</string>
+    <string name="app_action_pin_to_sidebar">"Kenar Çubuğuna Sabitle"</string>
+    <string name="app_action_unpin_from_sidebar">"Kenar Çubuğundan Kaldır"</string>
     <string name="launcher_app_open_failed">"O uygulama açılamıyor"</string>
     <string name="app_action_info">"Uygulama Ayrıntıları (Kaldır)"</string>
     <string name="app_action_move">"Taşı"</string>

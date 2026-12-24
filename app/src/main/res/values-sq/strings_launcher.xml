@@ -50,8 +50,8 @@
     <string name="app_background_default">"Përdor sfondin e parazgjedhur"</string>
     <string name="app_action_hide_from_home">"Fshih nga Faqja kryesore"</string>
     <string name="app_action_hide_from_page">"Fshih nga faqja e aplikacioneve"</string>
-    <string name="app_action_pin_to_menu">"Fikso në menu"</string>
-    <string name="app_action_unpin_from_menu">"Hiq nga menuja"</string>
+    <string name="app_action_pin_to_sidebar">"Fikso në shiritin anësor"</string>
+    <string name="app_action_unpin_from_sidebar">"Hiq nga shiriti anësor"</string>
     <string name="launcher_app_open_failed">"Ai aplikacion nuk mund të hapet"</string>
     <string name="app_action_info">"Detajet e aplikacionit (çinstalo)"</string>
     <string name="app_action_move">"Zhvendos"</string>

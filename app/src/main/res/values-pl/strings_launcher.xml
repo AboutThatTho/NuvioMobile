@@ -55,8 +55,8 @@
     <string name="app_background_default">"Użyj domyślnego tła"</string>
     <string name="app_action_hide_from_home">"Ukryj na ekranie głównym"</string>
     <string name="app_action_hide_from_page">"Ukryj na stronie Aplikacje"</string>
-    <string name="app_action_pin_to_menu">"Przypnij aplikację do menu"</string>
-    <string name="app_action_unpin_from_menu">"Odepnij aplikację od menu"</string>
+    <string name="app_action_pin_to_sidebar">"Przypnij do paska bocznego"</string>
+    <string name="app_action_unpin_from_sidebar">"Odepnij od paska bocznego"</string>
     <string name="launcher_app_open_failed">"Nie można otworzyć tej aplikacji"</string>
     <string name="app_action_info">"Informacje o aplikacji (odinstaluj)"</string>
     <string name="app_action_move">"Przesuń"</string>

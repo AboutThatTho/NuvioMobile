@@ -17,6 +17,7 @@ to change a line, change the KDoc.
   - `clampedStep()`: Steps [index] by [delta] but never past either end, so a long step near the edge still moves.
 - `AutoResizeText.kt`
   - `AutoResizeText()`: Single-line text that shrinks its font size to fit the available width instead of truncating with an ellipsis.
+  - `WholeWordText()`: Text over a few lines that shrinks a little when a word is too long for its line, instead of breaking it in two ("Authenticato-r"); a longer word yet is cut...
 - `AutoScrollingText.kt`
   - `FixedMotionDurationScale`
   - `AutoScrollingText()`: Text clamped to [maxLines].
@@ -103,7 +104,7 @@ to change a line, change the KDoc.
 - `ImdbRatingSourceLabel.kt`
   - `ImdbRatingSourceLabel()`
 - `InstalledAppActionsDialog.kt`
-  - `InstalledAppActionsDialog()`: Long-press on an app: open it, move it (the Apps page and the Home row share one order; "Move" picks the app up and the D-pad carries it, like Projectivy), o...
+  - `InstalledAppActionsDialog()`: Long-press on an app (a plain press opens it): move it (the Apps page and the Home row share one order; "Move" picks the app up and the D-pad carries it, lik...
   - `appMenuButtonColors()`: The colours of those buttons, for the other dialogs of the Apps menus.
 - `InstalledAppCard.kt`
   - `InstalledAppCard()`: One app: its banner (or icon) with the name under it.

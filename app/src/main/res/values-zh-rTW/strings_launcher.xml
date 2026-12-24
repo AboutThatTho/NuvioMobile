@@ -52,8 +52,8 @@
     <string name="app_background_default">"使用預設背景"</string>
     <string name="app_action_hide_from_home">"從首頁隱藏"</string>
     <string name="app_action_hide_from_page">"從應用程式頁面隱藏"</string>
-    <string name="app_action_pin_to_menu">"將應用程式釘選到選單"</string>
-    <string name="app_action_unpin_from_menu">"從選單取消釘選應用程式"</string>
+    <string name="app_action_pin_to_sidebar">"釘選到側邊欄"</string>
+    <string name="app_action_unpin_from_sidebar">"從側邊欄取消釘選"</string>
     <string name="launcher_app_open_failed">"無法開啟該應用程式"</string>
     <string name="app_action_info">"應用程式詳情（解除安裝）"</string>
     <string name="app_action_move">"移動"</string>

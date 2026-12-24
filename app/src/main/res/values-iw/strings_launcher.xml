@@ -55,8 +55,8 @@
     <string name="app_background_default">"שימוש ברקע ברירת המחדל"</string>
     <string name="app_action_hide_from_home">"הסתרה ממסך הבית"</string>
     <string name="app_action_hide_from_page">"הסתרה מעמוד האפליקציות"</string>
-    <string name="app_action_pin_to_menu">"הצמדת האפליקציה לתפריט"</string>
-    <string name="app_action_unpin_from_menu">"ביטול הצמדת האפליקציה לתפריט"</string>
+    <string name="app_action_pin_to_sidebar">"הצמדה לסרגל הצד"</string>
+    <string name="app_action_unpin_from_sidebar">"ביטול ההצמדה לסרגל הצד"</string>
     <string name="launcher_app_open_failed">"לא ניתן לפתוח את האפליקציה הזו"</string>
     <string name="app_action_info">"פרטי האפליקציה (הסרת התקנה)"</string>
     <string name="app_action_move">"העברה"</string>

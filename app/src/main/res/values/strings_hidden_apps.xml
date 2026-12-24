@@ -11,5 +11,5 @@
     <string name="hidden_apps_show_home">Show on the Home row</string>
     <string name="hidden_apps_show_page">Show on the Apps page</string>
     <string name="hidden_apps_show_gear">Show in Quick Settings</string>
-    <string name="app_action_hide_from_gear">Hide From Quick Settings</string>
+    <string name="app_action_hide_from_gear">Hide from Quick Settings</string>
 </resources>
