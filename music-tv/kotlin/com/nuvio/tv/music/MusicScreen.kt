@@ -18,7 +18,6 @@ import com.nuvio.tv.livetv.modern.ModernPrefs
 import com.nuvio.tv.livetv.mui.MuiTopClock
 import com.nuvio.tv.livetv.mui.muiTopBarInset
 import com.nuvio.tv.livetv.mui.MuiChrome
-
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -82,7 +81,6 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.tv.material3.LocalTextStyle
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseType
-import com.music.bitchord.data.YtMusicRepository
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.KnownText
@@ -107,9 +105,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.youtube.NuTubeSearchSuggestions
 import com.nuvio.tv.youtube.NuTubeSearchState
 import com.nuvio.tv.youtube.NuTubeSearchBox
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 /** One density scale for the whole Music section. */
 private const val MUSIC_UI_SCALE = 0.88f

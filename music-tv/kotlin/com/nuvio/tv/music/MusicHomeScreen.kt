@@ -7,72 +7,59 @@
 package com.nuvio.tv.music
 
 
-import androidx.compose.foundation.layout.BoxWithConstraints
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.filled.Favorite
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.snapshotFlow
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalDensity
-import kotlinx.coroutines.launch
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
-import androidx.compose.ui.res.stringResource
 import com.music.bitchord.data.model.HomeShelf
+import com.music.bitchord.data.model.MoodGenre
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.runtime.collectAsState
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.radio.RadioLibrary
 import com.nuvio.tv.radio.RadioMusicHomeRow
 import com.nuvio.tv.radio.prepareRadio
-import androidx.compose.runtime.DisposableEffect
-import com.music.bitchord.data.model.MoodGenre
-import com.nuvio.tv.mobile.rememberIsPhoneDevice
-import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.ui.components.listTopFade
-import com.nuvio.tv.ui.util.spokenHeading
+import kotlinx.coroutines.launch
 
 @Composable
 internal fun MusicHomeScreen(
@@ -244,172 +231,172 @@ private fun MusicHomeFeed(
     }
 
     BoxWithConstraints(modifier.fillMaxSize()) {
-    val heroPx = with(density) { maxOf(constraints.maxHeight - firstRowPx - FEED_TOP.roundToPx() - FEED_BOTTOM.roundToPx(), HERO_MIN_HEIGHT.roundToPx()) }
-    LazyColumn(
-        state = listState,
-        modifier = Modifier.fillMaxSize().listTopFade(listState).onPreviewKeyEvent { feedUsed = true; false },
-        contentPadding = PaddingValues(top = FEED_TOP, bottom = FEED_BOTTOM),
-        verticalArrangement = Arrangement.spacedBy(18.dp)
-    ) {
-        if (heroPicks.isNotEmpty()) {
-            item(key = "hero") {
-                MusicHero(
-                    picks = heroPicks,
-                    state = hero,
-                    heightPx = heroPx,
-                    onFocused = { scope.launch { listState.animateScrollToItem(0) } },
-                    // A card that carries a playlist/mix id opens as that full queue;
-                    // [onShelfItemClick] also plays a plain track card directly.
-                    onPlay = { onShelfItemClick(it.shelf, it.index) },
-                    onDetails = { onHeroDetails(it.item) }
-                )
-            }
-        }
-        val curation = state.curation
-        rows.forEach { row ->
-            when (row) {
-                MusicHomeRow.PINS -> if (pins.isNotEmpty()) {
-                    item(key = "your-music") { MusicPinsRow(pins, onOpenPin) }
-                }
-                MusicHomeRow.RADIO -> if (hasStations) {
-                    item(key = "radio-stations") { RadioMusicHomeRow(onPlayed = {}) }
-                }
-                MusicHomeRow.MOODS -> if (moods.isNotEmpty()) {
-                    item(key = "moods") { MusicMoodRow(moods, onMoodClick, onShowAllMoods) }
-                }
-                MusicHomeRow.QUICK_PICKS -> if (curation.quickPicks.isNotEmpty()) {
-                    item(key = "curated-quick") {
-                        MusicTallCardRow(
-                            title = stringResource(R.string.music_home_quick_picks),
-                            subtitle = stringResource(R.string.music_home_quick_picks_sub),
-                            items = curation.quickPicks.map { it.toCuratedShelfItem() },
-                            onClick = { onPlayCurated(curation.quickPicks, it) }
-                        )
-                    }
-                }
-                MusicHomeRow.DAILY_MIXES -> if (curation.dailyMixes.isNotEmpty()) {
-                    item(key = "curated-mixes") {
-                        MusicCuratedMixesRow(
-                            title = stringResource(R.string.music_home_daily_mixes),
-                            subtitle = stringResource(R.string.music_home_daily_mixes_sub),
-                            mixes = curation.dailyMixes, onOpen = onOpenMix
-                        )
-                    }
-                }
-                MusicHomeRow.JUMP_BACK -> if (jumpBackSongs.isNotEmpty()) {
-                    item(key = "curated-recents") {
-                        MusicCompactGrid(
-                            title = stringResource(R.string.music_home_jump_back),
-                            subtitle = null,
-                            items = jumpBackSongs.map { it.toCuratedShelfItem() },
-                            onClick = { onPlayCurated(jumpBackSongs, it) }
-                        )
-                    }
-                }
-                MusicHomeRow.ON_REPEAT -> if (curation.onRepeat.isNotEmpty()) {
-                    item(key = "curated-repeat") {
-                        MusicCuratedSongsRow(
-                            title = stringResource(R.string.music_home_on_repeat),
-                            subtitle = stringResource(R.string.music_home_on_repeat_sub),
-                            songs = curation.onRepeat,
-                            onPlay = onPlayCurated
-                        )
-                    }
-                }
-                MusicHomeRow.BECAUSE -> curation.because.forEachIndexed { index, feed ->
-                    item(key = "curated-because-$index") {
-                        MusicCuratedSongsRow(
-                            title = knownText(feed.title),
-                            songs = feed.tracks,
-                            onPlay = onPlayCurated
-                        )
-                    }
-                }
-                MusicHomeRow.FORGOTTEN -> if (curation.forgotten.isNotEmpty()) {
-                    item(key = "curated-forgotten") {
-                        MusicCuratedSongsRow(
-                            title = stringResource(R.string.music_home_forgotten),
-                            subtitle = stringResource(R.string.music_home_forgotten_sub),
-                            songs = curation.forgotten,
-                            onPlay = onPlayCurated
-                        )
-                    }
-                }
-                MusicHomeRow.GEMINI_TRACKS -> if (geminiPicks.tracks.isNotEmpty()) {
-                    item(key = "gemini-tracks") {
-                        MusicCuratedSongsRow(
-                            title = stringResource(R.string.music_gemini_picks_title),
-                            subtitle = stringResource(R.string.music_gemini_picks_subtitle),
-                            songs = geminiPicks.tracks,
-                            onPlay = onPlayCurated
-                        )
-                    }
-                }
-                MusicHomeRow.GEMINI_ALBUMS -> if (geminiPicks.albums.isNotEmpty()) {
-                    item(key = "gemini-albums") {
-                        MusicCuratedMixesRow(
-                            title = stringResource(R.string.music_gemini_albums_title), subtitle = null,
-                            mixes = geminiPicks.albums, onOpen = onOpenMix
-                        )
-                    }
-                }
-                MusicHomeRow.PLAYLISTS -> if (hasPlaylists) {
-                    item(key = "curated-playlists") {
-                        MusicPlaylistsRow(likedCount, onOpenLiked, likedFocus, localPlaylists, onOpenLocalPlaylist, accountPlaylists, onOpenAccountPlaylist)
-                    }
-                }
-            }
-        }
-        if (geminiGenerating) {
-            item(key = "gemini-building") {
-                Text(
-                    text = stringResource(R.string.music_gemini_generating),
-                    color = MusicPalette.textSecondary,
-                    fontSize = MusicType.Tiny,
-                    modifier = Modifier.padding(horizontal = 26.dp)
-                )
-            }
-        }
-        if (state.curationLoading) {
-            item(key = "curated-building") {
-                Text(
-                    text = stringResource(R.string.music_home_building),
-                    color = MusicPalette.textSecondary,
-                    fontSize = MusicType.Tiny,
-                    modifier = Modifier.padding(horizontal = 26.dp)
-                )
-            }
-        }
-        if (state.shelves.isNotEmpty()) {
-            item(key = "yt-header") {
-                Text(
-                    text = stringResource(R.string.music_home_from_youtube),
-                    color = MusicPalette.textMuted,
-                    fontSize = MusicType.Tiny,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = MusicType.LabelSpacing,
-                    modifier = Modifier.padding(horizontal = 26.dp, vertical = 2.dp)
-                )
-            }
-        }
-        itemsIndexed(
-            items = state.shelves,
-            key = { index, shelf -> "${shelf.title}#$index" }
-        ) { _, shelf ->
-            MusicLayoutShelf(shelf) { index -> onShelfItemClick(shelf, index) }
-        }
-        if (state.loadingMore) {
-            item(key = "loading-more") {
-                Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
-                    androidx.compose.material3.CircularProgressIndicator(
-                        color = MusicPalette.accent,
-                        strokeWidth = 2.dp,
-                        modifier = Modifier.size(26.dp)
+        val heroPx = with(density) { maxOf(constraints.maxHeight - firstRowPx - FEED_TOP.roundToPx() - FEED_BOTTOM.roundToPx(), HERO_MIN_HEIGHT.roundToPx()) }
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxSize().listTopFade(listState).onPreviewKeyEvent { feedUsed = true; false },
+            contentPadding = PaddingValues(top = FEED_TOP, bottom = FEED_BOTTOM),
+            verticalArrangement = Arrangement.spacedBy(18.dp)
+        ) {
+            if (heroPicks.isNotEmpty()) {
+                item(key = "hero") {
+                    MusicHero(
+                        picks = heroPicks,
+                        state = hero,
+                        heightPx = heroPx,
+                        onFocused = { scope.launch { listState.animateScrollToItem(0) } },
+                        // A card that carries a playlist/mix id opens as that full queue;
+                        // [onShelfItemClick] also plays a plain track card directly.
+                        onPlay = { onShelfItemClick(it.shelf, it.index) },
+                        onDetails = { onHeroDetails(it.item) }
                     )
                 }
             }
+            val curation = state.curation
+            rows.forEach { row ->
+                when (row) {
+                    MusicHomeRow.PINS -> if (pins.isNotEmpty()) {
+                        item(key = "your-music") { MusicPinsRow(pins, onOpenPin) }
+                    }
+                    MusicHomeRow.RADIO -> if (hasStations) {
+                        item(key = "radio-stations") { RadioMusicHomeRow(onPlayed = {}) }
+                    }
+                    MusicHomeRow.MOODS -> if (moods.isNotEmpty()) {
+                        item(key = "moods") { MusicMoodRow(moods, onMoodClick, onShowAllMoods) }
+                    }
+                    MusicHomeRow.QUICK_PICKS -> if (curation.quickPicks.isNotEmpty()) {
+                        item(key = "curated-quick") {
+                            MusicTallCardRow(
+                                title = stringResource(R.string.music_home_quick_picks),
+                                subtitle = stringResource(R.string.music_home_quick_picks_sub),
+                                items = curation.quickPicks.map { it.toCuratedShelfItem() },
+                                onClick = { onPlayCurated(curation.quickPicks, it) }
+                            )
+                        }
+                    }
+                    MusicHomeRow.DAILY_MIXES -> if (curation.dailyMixes.isNotEmpty()) {
+                        item(key = "curated-mixes") {
+                            MusicCuratedMixesRow(
+                                title = stringResource(R.string.music_home_daily_mixes),
+                                subtitle = stringResource(R.string.music_home_daily_mixes_sub),
+                                mixes = curation.dailyMixes, onOpen = onOpenMix
+                            )
+                        }
+                    }
+                    MusicHomeRow.JUMP_BACK -> if (jumpBackSongs.isNotEmpty()) {
+                        item(key = "curated-recents") {
+                            MusicCompactGrid(
+                                title = stringResource(R.string.music_home_jump_back),
+                                subtitle = null,
+                                items = jumpBackSongs.map { it.toCuratedShelfItem() },
+                                onClick = { onPlayCurated(jumpBackSongs, it) }
+                            )
+                        }
+                    }
+                    MusicHomeRow.ON_REPEAT -> if (curation.onRepeat.isNotEmpty()) {
+                        item(key = "curated-repeat") {
+                            MusicCuratedSongsRow(
+                                title = stringResource(R.string.music_home_on_repeat),
+                                subtitle = stringResource(R.string.music_home_on_repeat_sub),
+                                songs = curation.onRepeat,
+                                onPlay = onPlayCurated
+                            )
+                        }
+                    }
+                    MusicHomeRow.BECAUSE -> curation.because.forEachIndexed { index, feed ->
+                        item(key = "curated-because-$index") {
+                            MusicCuratedSongsRow(
+                                title = knownText(feed.title),
+                                songs = feed.tracks,
+                                onPlay = onPlayCurated
+                            )
+                        }
+                    }
+                    MusicHomeRow.FORGOTTEN -> if (curation.forgotten.isNotEmpty()) {
+                        item(key = "curated-forgotten") {
+                            MusicCuratedSongsRow(
+                                title = stringResource(R.string.music_home_forgotten),
+                                subtitle = stringResource(R.string.music_home_forgotten_sub),
+                                songs = curation.forgotten,
+                                onPlay = onPlayCurated
+                            )
+                        }
+                    }
+                    MusicHomeRow.GEMINI_TRACKS -> if (geminiPicks.tracks.isNotEmpty()) {
+                        item(key = "gemini-tracks") {
+                            MusicCuratedSongsRow(
+                                title = stringResource(R.string.music_gemini_picks_title),
+                                subtitle = stringResource(R.string.music_gemini_picks_subtitle),
+                                songs = geminiPicks.tracks,
+                                onPlay = onPlayCurated
+                            )
+                        }
+                    }
+                    MusicHomeRow.GEMINI_ALBUMS -> if (geminiPicks.albums.isNotEmpty()) {
+                        item(key = "gemini-albums") {
+                            MusicCuratedMixesRow(
+                                title = stringResource(R.string.music_gemini_albums_title), subtitle = null,
+                                mixes = geminiPicks.albums, onOpen = onOpenMix
+                            )
+                        }
+                    }
+                    MusicHomeRow.PLAYLISTS -> if (hasPlaylists) {
+                        item(key = "curated-playlists") {
+                            MusicPlaylistsRow(likedCount, onOpenLiked, likedFocus, localPlaylists, onOpenLocalPlaylist, accountPlaylists, onOpenAccountPlaylist)
+                        }
+                    }
+                }
+            }
+            if (geminiGenerating) {
+                item(key = "gemini-building") {
+                    Text(
+                        text = stringResource(R.string.music_gemini_generating),
+                        color = MusicPalette.textSecondary,
+                        fontSize = MusicType.Tiny,
+                        modifier = Modifier.padding(horizontal = 26.dp)
+                    )
+                }
+            }
+            if (state.curationLoading) {
+                item(key = "curated-building") {
+                    Text(
+                        text = stringResource(R.string.music_home_building),
+                        color = MusicPalette.textSecondary,
+                        fontSize = MusicType.Tiny,
+                        modifier = Modifier.padding(horizontal = 26.dp)
+                    )
+                }
+            }
+            if (state.shelves.isNotEmpty()) {
+                item(key = "yt-header") {
+                    Text(
+                        text = stringResource(R.string.music_home_from_youtube),
+                        color = MusicPalette.textMuted,
+                        fontSize = MusicType.Tiny,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = MusicType.LabelSpacing,
+                        modifier = Modifier.padding(horizontal = 26.dp, vertical = 2.dp)
+                    )
+                }
+            }
+            itemsIndexed(
+                items = state.shelves,
+                key = { index, shelf -> "${shelf.title}#$index" }
+            ) { _, shelf ->
+                MusicLayoutShelf(shelf) { index -> onShelfItemClick(shelf, index) }
+            }
+            if (state.loadingMore) {
+                item(key = "loading-more") {
+                    Box(Modifier.fillMaxWidth().padding(24.dp), contentAlignment = Alignment.Center) {
+                        androidx.compose.material3.CircularProgressIndicator(
+                            color = MusicPalette.accent,
+                            strokeWidth = 2.dp,
+                            modifier = Modifier.size(26.dp)
+                        )
+                    }
+                }
+            }
         }
-    }
     }
 }
 

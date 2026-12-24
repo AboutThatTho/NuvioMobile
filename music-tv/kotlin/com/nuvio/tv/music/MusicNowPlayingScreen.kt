@@ -6,7 +6,6 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.ui.components.pageBackground
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -69,10 +68,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.positionOnScreen
-import androidx.compose.ui.unit.toSize
-import com.nuvio.tv.ui.components.MenuBar
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -83,6 +78,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -90,6 +87,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.tv.material3.Text
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.Song
@@ -104,6 +102,8 @@ import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.rememberRadioLiked
+import com.nuvio.tv.ui.components.MenuBar
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -526,7 +526,11 @@ internal fun MusicNowPlayingScreen(
                                     NowPlayingTab.LYRICS -> LyricsPanel(
                                         state = lyricsState,
                                         positionMs = state.positionMs,
-                                        size = if (sizes.scrolls) LyricsSize.SMALL else LyricsSize.SIDE,
+                                        size = when {
+                                            sizes.scrolls -> LyricsSize.SMALL
+                                            sizes.below -> LyricsSize.FULL // A tablet on its side has the room.
+                                            else -> LyricsSize.SIDE
+                                        },
                                         modifier = Modifier.fillMaxSize()
                                     )
                                     NowPlayingTab.QUEUE -> QueuePanel(state = state, playFocus = playFocus)

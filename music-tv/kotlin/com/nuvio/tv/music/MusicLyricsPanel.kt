@@ -67,7 +67,7 @@ import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.roundToInt
 
-/** How large lyrics are: under the player on a phone, beside it, or over the whole screen. */
+/** How large lyrics are: under the player on a phone, beside it, or over the whole screen (and beside it on a tablet). */
 internal enum class LyricsSize(val sung: TextUnit, val untimed: TextUnit, val gap: Dp) {
     SMALL(MusicType.Headline, MusicType.Title, 12.dp),
     SIDE(MusicType.Display, MusicType.Large, 22.dp),
@@ -323,6 +323,7 @@ private fun DrawScope.drawSweep(text: TextLayoutResult, chars: Float, lit: Color
         } else {
             Brush.horizontalGradient(listOf(lit, unlit), startX = left + reach - soft, endX = left + reach)
         }
-        clipRect(top = text.getLineTop(row), bottom = text.getLineBottom(row)) { drawText(text, brush) }
+        // Its own alpha, or it takes the one of the text laid out, which is transparent.
+        clipRect(top = text.getLineTop(row), bottom = text.getLineBottom(row)) { drawText(text, brush, alpha = 1f) }
     }
 }
