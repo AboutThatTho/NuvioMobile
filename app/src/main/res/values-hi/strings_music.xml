@@ -193,7 +193,6 @@
     <string name="music_p2_open_the_address_in_a">"उसी Wi-Fi या ईथरनेट नेटवर्क पर ब्राउज़र में पता खोलें।"</string>
     <string name="music_p2_pause_all">"सब रोकें"</string>
     <string name="music_p2_play_a_track_to_see">"लिरिक्स देखने के लिए कोई ट्रैक चलाएँ।"</string>
-    <string name="music_p2_playing_from_nuvio_music">"NUVIO MUSIC से चल रहा"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"आपके YouTube Music अकाउंट की प्लेलिस्ट यहाँ दिखेंगी।"</string>
     <string name="music_p2_plug_in_a_usb_drive">"ऑडियो फ़ाइलों वाली USB ड्राइव लगाएँ, फिर स्कैन दबाएँ।"</string>
     <string name="music_p2_preparing">"तैयार हो रहा है…"</string>
@@ -448,7 +447,6 @@
     <string name="music_share_repeat_all">"सब दोहराएँ"</string>
     <string name="music_share_download">"डाउनलोड"</string>
     <string name="music_share_volume">"वॉल्यूम"</string>
-    <string name="music_discover_empty">"कुछ गाने चलाएँ और लाइक करें, फिर साप्ताहिक मिक्स, नई रिलीज़ और मिलते कलाकारों के लिए लौटें।"</string>
     <string name="music_home_building">"आपके चलाए और लाइक किए के आधार पर सुझाव बन रहे हैं…"</string>
     <string name="music_home_from_youtube">"YOUTUBE MUSIC से"</string>
     <string name="music_integrations_spotify_connected">"Spotify जुड़ गया।"</string>
@@ -518,7 +516,6 @@
     <string name="music_youtube_music_busy">"YouTube Music व्यस्त है; 20 सेकंड रुक रहे हैं।"</string>
     <string name="music_youtube_music_limited">"YouTube Music अभी अनुरोध सीमित कर रहा है। कुछ मिनट रुकें, फिर दोबारा सिंक करें। पहले जोड़े ट्रैक सुरक्षित हैं।"</string>
     <string name="music_spotify_syncing">"Spotify सिंक हो रहा है…"</string>
-    <string name="music_library_playlist_label">"प्लेलिस्ट"</string>
     <string name="music_optional">"वैकल्पिक"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%3$d में से %2$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %3$d में से %2$d…"</string>

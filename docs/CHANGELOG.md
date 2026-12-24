@@ -40,6 +40,13 @@ One plain line per change, added in the commit that makes it. This is the source
 - Music: Discover shows your Discover Weekly and daily mixes as big tiles in their cover's color.
 - Music: Search is now first in the top bar and works just like nuTube's: it opens into a box, with your recent searches, suggestions and voice search.
 - Music: Show All on the Find Your Mood row opens every mood and genre.
+- Music: Album, playlist and artist pages are new: a big cover or the artist's photo with its colors behind the page, Play and Shuffle up top, and songs in columns.
+- Music: Liked Songs, Downloaded and History open on the same kind of page as a playlist.
+- Music: Now Playing is laid out again: the song and its buttons on the left, with lyrics, Up Next or song info filling the right side.
+- Music: Lyrics are larger and keep the line being sung in the middle.
+- Music: Party fits on one screen: the code to join and what's playing side by side, with requests and the queue under them.
+- Music: You can send what you play to ListenBrainz, or to your own server that works like it, under Integrations.
+- Music: The first time you open Music it offers to connect YouTube Music or Spotify.
 - Music: Home has bigger Quick Picks cards in their cover's color, songs in a compact two-column list, and a Find Your Mood row.
 - Music: Coming back from a music video finds the tab, album or playlist you had open.
 - Music: Row names on Music pages are in Title Case, such as Quick Picks.

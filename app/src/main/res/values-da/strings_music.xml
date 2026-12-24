@@ -193,7 +193,6 @@
     <string name="music_p2_open_the_address_in_a">"Åbn adressen i en browser på samme wi-fi- eller Ethernet-netværk."</string>
     <string name="music_p2_pause_all">"Sæt alle på pause"</string>
     <string name="music_p2_play_a_track_to_see">"Afspil et nummer for at se sangteksten."</string>
-    <string name="music_p2_playing_from_nuvio_music">"AFSPILLES FRA NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Playlister fra din YouTube Music-konto vises her."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Sæt et USB-drev med lydfiler i, og tryk på Scan."</string>
     <string name="music_p2_popular">"Populære"</string>
@@ -448,7 +447,6 @@
     <string name="music_share_repeat_all">"Gentag alle"</string>
     <string name="music_share_download">"Download"</string>
     <string name="music_share_volume">"Lydstyrke"</string>
-    <string name="music_discover_empty">"Afspil og like et par sange, og kom så tilbage for et ugentligt mix, nye udgivelser og beslægtede kunstnere."</string>
     <string name="music_home_building">"Sammensætter forslag ud fra det, du hører og liker…"</string>
     <string name="music_home_from_youtube">"FRA YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify tilknyttet."</string>
@@ -518,7 +516,6 @@
     <string name="music_youtube_music_busy">"YouTube Music har travlt; venter 20 sekunder."</string>
     <string name="music_youtube_music_limited">"YouTube Music begrænser midlertidigt forespørgsler. Vent et par minutter, og synkroniser igen. De numre, der allerede er tilføjet, er sikre."</string>
     <string name="music_spotify_syncing">"Synkroniserer Spotify…"</string>
-    <string name="music_library_playlist_label">"PLAYLISTE"</string>
     <string name="music_optional">"valgfrit"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d af %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d af %3$d…"</string>

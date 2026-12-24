@@ -4,9 +4,9 @@
     <string name="music_lib_albums">Albums</string>
     <string name="music_lib_artists">Artists</string>
     <string name="music_lib_playlist">Playlist</string>
-    <string name="music_lib_recent">Recent activity</string>
+    <string name="music_lib_recent">Recent Activity</string>
     <string name="music_lib_az">A–Z</string>
-    <string name="music_lib_most">Most played</string>
+    <string name="music_lib_most">Most Played</string>
     <string name="music_lib_show_list">Show as list</string>
     <string name="music_lib_show_grid">Show as grid</string>
     <string name="music_lib_liked_where">YouTube Music + this TV</string>
@@ -21,8 +21,12 @@
     <string name="music_lib_this_tv">This TV</string>
     <string name="music_lib_download_all">Download all</string>
     <string name="music_lib_search">Search in this list</string>
+    <string name="music_stat_plays">Songs Played</string>
+    <string name="music_stat_artists">Artists Heard</string>
+    <string name="music_stat_top_artist">Top Artist</string>
+    <string name="music_stat_top_song">Top Song</string>
     <string name="music_lib_sort">Sort</string>
-    <string name="music_lib_sort_added">Recently added</string>
+    <string name="music_lib_sort_added">Recently Added</string>
     <string name="music_lib_sort_title">Title A–Z</string>
     <string name="music_lib_sort_artist">Artist A–Z</string>
     <string name="music_lib_sorted_by">Sorted by %s</string>

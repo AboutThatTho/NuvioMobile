@@ -188,7 +188,6 @@
     <string name="music_p2_open_the_address_in_a">"Отворете адреса в браузър в същата Wi-Fi или Ethernet мрежа."</string>
     <string name="music_p2_pause_all">"Пауза на всички"</string>
     <string name="music_p2_play_a_track_to_see">"Пуснете песен, за да видите текста ѝ."</string>
-    <string name="music_p2_playing_from_nuvio_music">"ЗВУЧИ ОТ NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Тук ще се появят плейлистите от профила ви в YouTube Music."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Включете USB памет с аудиофайлове и натиснете „Сканиране“."</string>
     <string name="music_p2_popular">"Популярни"</string>
@@ -448,7 +447,6 @@
     <string name="music_share_repeat_all">"Повтаряне на всички"</string>
     <string name="music_share_volume">"Сила на звука"</string>
     <string name="music_account_current">"Текущ"</string>
-    <string name="music_discover_empty">"Пуснете и харесайте няколко песни, после се върнете за седмичен микс, нови издания и сродни изпълнители."</string>
     <string name="music_home_building">"Съставяме предложения от това, което слушате и харесвате…"</string>
     <string name="music_home_from_youtube">"ОТ YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify е свързан."</string>
@@ -518,7 +516,6 @@
     <string name="music_youtube_music_busy">"YouTube Music е зает; изчакване 20 секунди."</string>
     <string name="music_youtube_music_limited">"YouTube Music временно ограничава заявките. Изчакайте няколко минути и синхронизирайте отново. Вече добавените песни са запазени."</string>
     <string name="music_spotify_syncing">"Синхронизиране на Spotify…"</string>
-    <string name="music_library_playlist_label">"ПЛЕЙЛИСТ"</string>
     <string name="music_optional">"по избор"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d от %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d от %3$d…"</string>

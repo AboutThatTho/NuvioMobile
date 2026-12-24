@@ -193,7 +193,6 @@
     <string name="music_p2_open_the_address_in_a">"在同一個 Wi-Fi 或乙太網路的瀏覽器中開啟此位址。"</string>
     <string name="music_p2_pause_all">"全部暫停"</string>
     <string name="music_p2_play_a_track_to_see">"播放曲目即可查看歌詞。"</string>
-    <string name="music_p2_playing_from_nuvio_music">"正在從 NUVIO 音樂播放"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"你 YouTube Music 帳戶中的播放清單會顯示在這裡。"</string>
     <string name="music_p2_plug_in_a_usb_drive">"插入含有音訊檔案的隨身碟，然後按「掃描」。"</string>
     <string name="music_p2_popular">"熱門"</string>
@@ -446,7 +445,6 @@
     <string name="music_share_repeat_one">"單曲循環"</string>
     <string name="music_share_repeat_all">"清單循環"</string>
     <string name="music_share_volume">"音量"</string>
-    <string name="music_discover_empty">"播放並喜歡幾首歌後再回來，即可取得每週合輯、新發行和相關藝人。"</string>
     <string name="music_home_building">"正在依你的播放和喜好建立精選…"</string>
     <string name="music_home_from_youtube">"來自 YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify 已連接。"</string>
@@ -516,7 +514,6 @@
     <string name="music_youtube_music_busy">"YouTube Music 忙碌中；等待 20 秒。"</string>
     <string name="music_youtube_music_limited">"YouTube Music 暫時限制了請求。請等幾分鐘後再次同步。已加入的曲目不受影響。"</string>
     <string name="music_spotify_syncing">"正在同步 Spotify…"</string>
-    <string name="music_library_playlist_label">"播放清單"</string>
     <string name="music_optional">"選填"</string>
     <string name="music_spotify_playlist_progress">"%1$s（%2$d/%3$d）…"</string>
     <string name="music_spotify_track_progress">"%1$s：%2$d/%3$d…"</string>

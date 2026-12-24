@@ -195,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"Atidarykite adresą naršyklėje, būdami tame pačiame Wi-Fi arba Ethernet tinkle."</string>
     <string name="music_p2_pause_all">"Pristabdyti visus"</string>
     <string name="music_p2_play_a_track_to_see">"Paleiskite kūrinį, kad matytumėte jo žodžius."</string>
-    <string name="music_p2_playing_from_nuvio_music">"GROJAMA IŠ NUVIO MUZIKOS"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Čia bus rodomi grojaraščiai iš jūsų „YouTube Music“ paskyros."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Prijunkite USB atmintinę su garso failais ir paspauskite „Nuskaityti“."</string>
     <string name="music_p2_popular">"Populiaru"</string>
@@ -452,7 +451,6 @@
     <string name="music_share_repeat_one">"Kartoti vieną"</string>
     <string name="music_share_repeat_all">"Kartoti viską"</string>
     <string name="music_share_volume">"Garsumas"</string>
-    <string name="music_discover_empty">"Paklausykite ir pažymėkite kelias dainas, o vėliau grįžkite – lauks savaitės rinkinys, naujienos ir panašūs atlikėjai."</string>
     <string name="music_home_building">"Sudaromi pasiūlymai pagal tai, ką klausote ir mėgstate…"</string>
     <string name="music_home_from_youtube">"IŠ „YOUTUBE MUSIC“"</string>
     <string name="music_integrations_spotify_connected">"Spotify prijungta."</string>
@@ -522,7 +520,6 @@
     <string name="music_youtube_music_busy">"„YouTube Music“ užimta; laukiama 20 sekundžių."</string>
     <string name="music_youtube_music_limited">"„YouTube Music“ laikinai riboja užklausas. Palaukite kelias minutes ir sinchronizuokite dar kartą. Jau pridėti kūriniai nedings."</string>
     <string name="music_spotify_syncing">"Sinchronizuojama Spotify…"</string>
-    <string name="music_library_playlist_label">"GROJARAŠTIS"</string>
     <string name="music_optional">"neprivaloma"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d iš %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d iš %3$d…"</string>

@@ -7,6 +7,9 @@
 package com.nuvio.tv.music
 
 
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -18,7 +21,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -61,7 +63,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.widthIn
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.rememberIsMobileView
-import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.ui.draw.clip
@@ -197,7 +198,7 @@ private fun PartyStartContent(
                 PartyStep("3", stringResource(R.string.music_party_step_add), stringResource(R.string.music_party_step_add_help), width)
             }
             if (upright) Column(verticalArrangement = Arrangement.spacedBy(12.dp)) { steps(Modifier.fillMaxWidth()) }
-            else Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) { steps(Modifier.weight(1f)) }
+            else Row(Modifier.height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(12.dp)) { steps(Modifier.weight(1f).fillMaxHeight()) }
             Spacer(Modifier.height(28.dp))
             MusicButton(
                 icon = Icons.Default.Groups,
@@ -232,66 +233,55 @@ private fun PartyActiveContent(
     } else {
         playback.queue.drop(playback.index + 1)
     }
-    val upright = rememberIsMobileView()
-    val side: @Composable () -> Unit = {
-        Column {
-            PartyQrCard(url = party.url)
-            Spacer(Modifier.height(8.dp))
-            PartyStatusCard(
-                locked = party.locked,
-                additions = party.additions,
-                urlMissing = party.url == null
-            )
-            Spacer(Modifier.height(8.dp))
-            MusicButton(
-                icon = Icons.Default.FactCheck,
-                label = if (party.requireApproval) stringResource(R.string.music_party_approval_on)
-                else stringResource(R.string.music_party_approval_off),
-                modifier = Modifier.fillMaxWidth(),
-                onClick = onToggleApproval
-            )
-            Spacer(Modifier.height(7.dp))
-            MusicButton(
-                icon = Icons.Default.StopCircle,
-                label = stringResource(R.string.music_party_end),
-                modifier = Modifier.fillMaxWidth(),
-                onClick = onEnd
-            )
-        }
-    }
     val head: @Composable () -> Unit = {
         Column {
-            PartyNowPlaying(
-                song = now,
-                isPlaying = playback.isPlaying,
-                positionMs = playback.positionMs,
-                durationMs = playback.durationMs,
-                addedBy = now?.videoId?.let { MusicPartyManager.addedBy(it) }
+            MusicPair(
+                gap = 16.dp,
+                vertical = Alignment.CenterVertically,
+                first = { width -> PartyJoinCard(party, width) },
+                second = { width ->
+                    PartyNowPlaying(
+                        song = now,
+                        isPlaying = playback.isPlaying,
+                        positionMs = playback.positionMs,
+                        durationMs = playback.durationMs,
+                        addedBy = now?.videoId?.let { MusicPartyManager.addedBy(it) },
+                        // Beside the join card, as tall as it.
+                        modifier = if (rememberIsMobileView()) width else width.heightIn(min = 160.dp)
+                    )
+                }
             )
-            Spacer(Modifier.height(12.dp))
-            val controls: @Composable (Modifier) -> Unit = { width ->
+            Spacer(Modifier.height(14.dp))
+            MusicActions {
                 MusicButton(
                     icon = if (party.locked) Icons.Default.LockOpen else Icons.Default.Lock,
                     label = if (party.locked) stringResource(R.string.music_party_unlock)
                     else stringResource(R.string.music_party_lock),
-                    modifier = width.focusRequester(controlsFocus),
+                    modifier = Modifier.focusRequester(controlsFocus),
                     onClick = onLock
+                )
+                MusicButton(
+                    icon = Icons.Default.FactCheck,
+                    label = if (party.requireApproval) stringResource(R.string.music_party_approval_on)
+                    else stringResource(R.string.music_party_approval_off),
+                    onClick = onToggleApproval
                 )
                 MusicButton(
                     icon = Icons.Default.SkipNext,
                     label = stringResource(R.string.music_party_skip),
-                    modifier = width,
                     onClick = onSkip
                 )
                 MusicButton(
                     icon = Icons.Default.DeleteSweep,
                     label = stringResource(R.string.music_party_clear_up_next),
-                    modifier = width,
                     onClick = onClearUpNext
                 )
+                MusicButton(
+                    icon = Icons.Default.StopCircle,
+                    label = stringResource(R.string.music_party_end),
+                    onClick = onEnd
+                )
             }
-            if (upright) MusicActions { controls(Modifier) }
-            else Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) { controls(Modifier.weight(1f)) }
             Spacer(Modifier.height(14.dp))
             if (party.pending.isNotEmpty()) {
                 Row(
@@ -403,89 +393,60 @@ private fun PartyActiveContent(
                 }
             )
     }
-    // A phone has room for one column, either way up: the queue scrolls away with what is above it.
-    if (rememberIsPhoneDevice()) {
-        LazyColumn(
-            Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-            item { head() }
-            if (upNext.isEmpty()) item { empty(Modifier.fillMaxWidth().padding(vertical = 20.dp)) }
-            itemsIndexed(upNext, key = { index, song -> "${song.videoId}#$index" }) { index, song -> queueRow(index, song) }
-            item { side() }
-        }
-        return
-    }
-    Row(
+    LazyColumn(
         Modifier.fillMaxSize(),
-        horizontalArrangement = Arrangement.spacedBy(26.dp)
+        contentPadding = PaddingValues(bottom = 20.dp),
+        verticalArrangement = Arrangement.spacedBy(6.dp)
     ) {
-        Box(Modifier.width(360.dp)) { side() }
-        Column(Modifier.weight(1f).fillMaxHeight()) {
-            head()
-            if (upNext.isEmpty()) empty(Modifier.fillMaxWidth().weight(1f))
-            else LazyColumn(
-                modifier = Modifier.fillMaxWidth().weight(1f),
-                contentPadding = PaddingValues(bottom = 20.dp),
-                verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                itemsIndexed(upNext, key = { index, song -> "${song.videoId}#$index" }) { index, song -> queueRow(index, song) }
-            }
-        }
+        item { head() }
+        if (upNext.isEmpty()) item { empty(Modifier.fillMaxWidth().padding(vertical = 20.dp)) }
+        itemsIndexed(upNext, key = { index, song -> "${song.videoId}#$index" }) { index, song -> queueRow(index, song) }
     }
 }
 
+/** How guests join: the QR code, the address under it in words, and whether the party is open. */
 @Composable
-private fun PartyQrCard(url: String?) {
-    val bitmap = rememberMusicQr(url)
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .musicPanel(18.dp)
-            .padding(12.dp),
-        horizontalAlignment = Alignment.CenterHorizontally
+private fun PartyJoinCard(party: MusicPartyState, modifier: Modifier) {
+    val bitmap = rememberMusicQr(party.url)
+    Row(
+        modifier.musicPanel(16.dp).padding(14.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         Box(
-            Modifier
-                .size(198.dp)
-                .clip(RoundedCornerShape(16.dp))
-                .background(MusicLook.QrPaper)
-                .padding(12.dp),
+            Modifier.size(132.dp).clip(RoundedCornerShape(12.dp)).background(MusicLook.QrPaper).padding(9.dp),
             contentAlignment = Alignment.Center
         ) {
-            if (bitmap != null) {
-                Image(
-                    bitmap = bitmap,
-                    contentDescription = stringResource(R.string.music_party_qr),
-                    contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize()
-                )
-            } else {
-                Icon(
-                    Icons.Default.QrCode2,
-                    contentDescription = null,
-                    tint = MusicPalette.background,
-                    modifier = Modifier.size(92.dp)
-                )
-            }
+            if (bitmap != null) Image(
+                bitmap = bitmap,
+                contentDescription = stringResource(R.string.music_party_qr),
+                contentScale = ContentScale.Fit,
+                modifier = Modifier.fillMaxSize()
+            ) else Icon(
+                Icons.Default.QrCode2,
+                contentDescription = null,
+                tint = MusicPalette.background,
+                modifier = Modifier.size(64.dp)
+            )
         }
-        Spacer(Modifier.height(10.dp))
-        Text(
-            text = stringResource(R.string.music_party_scan_join),
-            color = MusicPalette.text,
-            fontSize = MusicType.Title,
-            fontWeight = FontWeight.Bold
-        )
-        Spacer(Modifier.height(4.dp))
-        Text(
-            text = url ?: stringResource(R.string.music_party_connect_wifi),
-            color = if (url == null) MusicPalette.error else MusicPalette.textMuted,
-            fontSize = MusicType.Tiny,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis,
-            textAlign = androidx.compose.ui.text.style.TextAlign.Center
-        )
+        Column(Modifier.weight(1f)) {
+            Text(
+                text = stringResource(R.string.music_party_scan_join),
+                color = MusicPalette.text,
+                fontSize = MusicType.Title,
+                fontWeight = FontWeight.Bold
+            )
+            Spacer(Modifier.height(4.dp))
+            Text(
+                text = party.url ?: stringResource(R.string.music_party_connect_wifi),
+                color = if (party.url == null) MusicPalette.error else MusicPalette.textMuted,
+                fontSize = MusicType.Small,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+            )
+            Spacer(Modifier.height(10.dp))
+            PartyStatusCard(locked = party.locked, additions = party.additions, urlMissing = party.url == null)
+        }
     }
 }
 
@@ -537,10 +498,11 @@ private fun PartyNowPlaying(
     isPlaying: Boolean,
     positionMs: Long,
     durationMs: Long,
-    addedBy: String?
+    addedBy: String?,
+    modifier: Modifier = Modifier
 ) {
     Row(
-        Modifier
+        modifier
             .fillMaxWidth()
             .musicPanel(16.dp)
             .padding(14.dp),

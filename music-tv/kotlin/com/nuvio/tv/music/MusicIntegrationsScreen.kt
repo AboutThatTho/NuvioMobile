@@ -262,6 +262,8 @@ internal fun MusicIntegrationsScreen(
                     }
                 }
 
+                MusicListenBrainzCard(onLinkWithPhone = { phoneTarget = MusicPhoneTarget.LISTENBRAINZ })
+
                 MusicServiceCard(
                     icon = Icons.Default.Cloud,
                     tint = MusicPalette.accent,

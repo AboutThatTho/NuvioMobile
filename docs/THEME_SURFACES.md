@@ -91,7 +91,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 309 in 181 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 312 in 183 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -300,7 +300,9 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `UpdateDialogs.kt` ×3
 - `music/`
   - `MusicEmbyScreen.kt`
+  - `MusicFirstRun.kt`
   - `MusicItemMenu.kt`
+  - `MusicLibraryPage.kt` ×2
   - `MusicNowPlayingScreen.kt`
   - `MusicPhoneLinkPanel.kt`
   - `MusicSettingsScreen.kt`
@@ -403,7 +405,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 225 in 98 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 224 in 97 files.
 
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -521,7 +523,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 - `music/`
   - `MusicComponents.kt`
   - `MusicControls.kt` ×3
-  - `MusicSearchScreen.kt`
   - `MusicSpotifyCard.kt`
 
 ## Cards

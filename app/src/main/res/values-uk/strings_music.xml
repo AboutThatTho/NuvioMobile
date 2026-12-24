@@ -195,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"Відкрийте адресу в браузері в тій самій мережі Wi-Fi чи Ethernet."</string>
     <string name="music_p2_pause_all">"Призупинити все"</string>
     <string name="music_p2_play_a_track_to_see">"Увімкніть трек, щоб побачити текст."</string>
-    <string name="music_p2_playing_from_nuvio_music">"ГРАЄ З NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Тут з’являться плейлисти з вашого YouTube Music."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Під’єднайте USB з аудіофайлами та натисніть «Сканувати»."</string>
     <string name="music_p2_preparing">"Підготовка…"</string>
@@ -452,7 +451,6 @@
     <string name="music_share_repeat_one">"Повторювати одну"</string>
     <string name="music_share_repeat_all">"Повторювати все"</string>
     <string name="music_share_volume">"Гучність"</string>
-    <string name="music_discover_empty">"Послухайте й вподобайте кілька пісень, а потім повертайтеся по тижневий мікс, новинки та схожих виконавців."</string>
     <string name="music_home_building">"Складаємо добірку з того, що ви слухаєте й вподобали…"</string>
     <string name="music_home_from_youtube">"З YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify підключено."</string>
@@ -522,7 +520,6 @@
     <string name="music_youtube_music_busy">"YouTube Music зайнятий; чекаємо 20 секунд."</string>
     <string name="music_youtube_music_limited">"YouTube Music тимчасово обмежує запити. Зачекайте кілька хвилин і синхронізуйте знову. Додані треки збережені."</string>
     <string name="music_spotify_syncing">"Синхронізація Spotify…"</string>
-    <string name="music_library_playlist_label">"ПЛЕЙЛИСТ"</string>
     <string name="music_optional">"необов’язково"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d з %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d з %3$d…"</string>

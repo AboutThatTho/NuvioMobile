@@ -196,7 +196,6 @@
     <string name="music_p2_open_the_address_in_a">"একই Wi-Fi বা Ethernet নেটওয়ার্কের কোনো ব্রাউজারে ঠিকানাটি খুলুন।"</string>
     <string name="music_p2_pause_all">"সব থামান"</string>
     <string name="music_p2_play_a_track_to_see">"লিরিক্স দেখতে কোনো ট্র্যাক চালান।"</string>
-    <string name="music_p2_playing_from_nuvio_music">"NUVIO MUSIC থেকে বাজছে"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"আপনার YouTube Music অ্যাকাউন্টের প্লেলিস্ট এখানে দেখা যাবে।"</string>
     <string name="music_p2_plug_in_a_usb_drive">"অডিও ফাইলসহ একটি USB ড্রাইভ লাগিয়ে স্ক্যান চাপুন।"</string>
     <string name="music_p2_preparing">"প্রস্তুত হচ্ছে…"</string>
@@ -448,7 +447,6 @@
     <string name="music_share_repeat_one">"একটি পুনরাবৃত্তি"</string>
     <string name="music_share_repeat_all">"সব পুনরাবৃত্তি"</string>
     <string name="music_share_volume">"ভলিউম"</string>
-    <string name="music_discover_empty">"কয়েকটি গান চালান ও লাইক করুন, তারপর সাপ্তাহিক মিক্স, নতুন রিলিজ ও সম্পর্কিত শিল্পীর জন্য ফিরে আসুন।"</string>
     <string name="music_home_building">"আপনার শোনা ও পছন্দ থেকে বাছাই তৈরি হচ্ছে…"</string>
     <string name="music_home_from_youtube">"YOUTUBE MUSIC থেকে"</string>
     <string name="music_integrations_spotify_connected">"Spotify সংযুক্ত।"</string>
@@ -518,7 +516,6 @@
     <string name="music_youtube_music_busy">"YouTube Music ব্যস্ত; 20 সেকেন্ড অপেক্ষা।"</string>
     <string name="music_youtube_music_limited">"YouTube Music সাময়িকভাবে অনুরোধ সীমিত করছে। কয়েক মিনিট পর আবার সিঙ্ক করুন। যোগ করা ট্র্যাকগুলো নিরাপদ।"</string>
     <string name="music_spotify_syncing">"Spotify সিঙ্ক হচ্ছে…"</string>
-    <string name="music_library_playlist_label">"প্লেলিস্ট"</string>
     <string name="music_optional">"ঐচ্ছিক"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%3$d-এর %2$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %3$d-এর %2$d…"</string>

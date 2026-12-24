@@ -126,7 +126,6 @@
     <string name="music_p2_pause">Pauze</string>
     <string name="music_p2_pause_all">Pauzeer alles</string>
     <string name="music_p2_play_a_track_to_see">Speel een nummer af om de songtekst te zien.</string>
-    <string name="music_p2_playing_from_nuvio_music">SPELEN VAN NUVIO-MUZIEK</string>
     <string name="music_p2_playing_from_this_device">SPELEN VANAF DIT APPARAAT</string>
     <string name="music_p2_playlists_from_your_youtube_music">Afspeellijsten van uw YouTube Music-account verschijnen hier.</string>
     <string name="music_p2_plug_in_a_usb_drive">Sluit een USB-station met audiobestanden aan en druk vervolgens op Scannen.</string>
@@ -386,7 +385,6 @@
     <string name="music_share_download">"Downloaden"</string>
     <string name="music_share_volume">"Volume"</string>
     <string name="music_account_current">"Huidig"</string>
-    <string name="music_discover_empty">"Speel en like een paar nummers, en kom dan terug voor een wekelijkse mix, nieuwe releases en gerelateerde artiesten."</string>
     <string name="music_home_building">"Je keuze maken op basis van wat je speelt en leuk vindt..."</string>
     <string name="music_home_from_youtube">"VAN YOUTUBE-MUZIEK"</string>
     <string name="music_integrations_signed_in_as">"Aangemeld als %1$s."</string>
@@ -453,7 +451,6 @@
     <string name="music_navidrome_playlist_failed">"Kan die afspeellijst niet laden."</string>
     <string name="music_navidrome_connect_failed">"Kon geen verbinding maken."</string>
     <string name="music_account_fallback">"Rekening"</string>
-    <string name="music_library_playlist_label">"AFSPEELLIJST"</string>
     <string name="music_optional">"optioneel"</string>
     <plurals name="music_share_track_count">
         <item quantity="one">"%1$d nummer"</item>

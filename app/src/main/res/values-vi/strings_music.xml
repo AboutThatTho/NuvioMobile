@@ -194,7 +194,6 @@
     <string name="music_p2_open_the_address_in_a">"Mở địa chỉ này bằng trình duyệt trên cùng mạng Wi-Fi hoặc Ethernet."</string>
     <string name="music_p2_pause_all">"Tạm dừng tất cả"</string>
     <string name="music_p2_play_a_track_to_see">"Phát một bài để xem lời."</string>
-    <string name="music_p2_playing_from_nuvio_music">"ĐANG PHÁT TỪ NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Danh sách phát từ tài khoản YouTube Music của bạn sẽ hiện ở đây."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Cắm ổ USB có tệp âm thanh rồi nhấn Quét."</string>
     <string name="music_p2_preparing">"Đang chuẩn bị…"</string>
@@ -446,7 +445,6 @@
     <string name="music_share_repeat_one">"Lặp một bài"</string>
     <string name="music_share_repeat_all">"Lặp tất cả"</string>
     <string name="music_share_volume">"Âm lượng"</string>
-    <string name="music_discover_empty">"Hãy nghe và thích vài bài, rồi quay lại để nhận tuyển tập tuần, bản mới phát hành và nghệ sĩ liên quan."</string>
     <string name="music_home_building">"Đang tạo gợi ý từ những gì bạn nghe và thích…"</string>
     <string name="music_home_from_youtube">"TỪ YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Đã kết nối Spotify."</string>
@@ -516,7 +514,6 @@
     <string name="music_youtube_music_busy">"YouTube Music đang bận; chờ 20 giây."</string>
     <string name="music_youtube_music_limited">"YouTube Music đang tạm giới hạn yêu cầu. Hãy đợi vài phút rồi đồng bộ lại. Các bài đã thêm vẫn an toàn."</string>
     <string name="music_spotify_syncing">"Đang đồng bộ Spotify…"</string>
-    <string name="music_library_playlist_label">"DANH SÁCH PHÁT"</string>
     <string name="music_optional">"không bắt buộc"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d/%3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d/%3$d…"</string>

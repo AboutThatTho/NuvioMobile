@@ -122,7 +122,6 @@
     <string name="music_p2_pause">Pausa</string>
     <string name="music_p2_pause_all">Pausar tudo</string>
     <string name="music_p2_play_a_track_to_see">Reproduza uma faixa para ver sua letra.</string>
-    <string name="music_p2_playing_from_nuvio_music">"A REPRODUZIR DE NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">As listas de reprodução da sua conta YouTube Music aparecerão aqui.</string>
     <string name="music_p2_plug_in_a_usb_drive">"Ligue uma unidade USB com ficheiros de áudio e prima Procurar."</string>
     <string name="music_p2_popular">Popular</string>
@@ -386,7 +385,6 @@
     <string name="music_share_download">"Transferir"</string>
     <string name="music_share_volume">"Volume"</string>
     <string name="music_account_current">"Atual"</string>
-    <string name="music_discover_empty">"Ouça e goste de algumas músicas e volte para ver uma mistura semanal, novos lançamentos e artistas relacionados."</string>
     <string name="music_home_building">"A criar as suas escolhas a partir do que ouve e gosta…"</string>
     <string name="music_home_from_youtube">"DO YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify ligado."</string>
@@ -466,7 +464,6 @@
     <string name="music_youtube_music_limited">"O YouTube Music está a limitar temporariamente os pedidos. Aguarde alguns minutos e sincronize novamente. As faixas já adicionadas estão seguras."</string>
     <string name="music_account_fallback">"Conta"</string>
     <string name="music_spotify_syncing">"A sincronizar o Spotify…"</string>
-    <string name="music_library_playlist_label">"PLAYLIST"</string>
     <string name="music_optional">"opcional"</string>
     <plurals name="music_share_track_count">
         <item quantity="one">"%1$d faixa"</item>

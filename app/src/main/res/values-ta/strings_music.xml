@@ -195,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"அதே Wi-Fi அல்லது Ethernet நெட்வொர்க்கில் உள்ள உலாவியில் முகவரியைத் திறக்கவும்."</string>
     <string name="music_p2_pause_all">"எல்லாம் நிறுத்து"</string>
     <string name="music_p2_play_a_track_to_see">"பாடல்வரிகளைக் காண ஒரு பாடலை இயக்கவும்."</string>
-    <string name="music_p2_playing_from_nuvio_music">"NUVIO MUSIC இல் இருந்து ஒலிக்கிறது"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"உங்கள் YouTube Music கணக்கின் பிளேலிஸ்ட்கள் இங்கே தோன்றும்."</string>
     <string name="music_p2_plug_in_a_usb_drive">"ஒலிக் கோப்புகளுள்ள USB டிரைவைச் செருகி, ஸ்கேன் அழுத்தவும்."</string>
     <string name="music_p2_preparing">"தயாராகிறது…"</string>
@@ -448,7 +447,6 @@
     <string name="music_share_repeat_one">"ஒன்று மீண்டும்"</string>
     <string name="music_share_repeat_all">"அனைத்தும் மீண்டும்"</string>
     <string name="music_share_volume">"ஒலியளவு"</string>
-    <string name="music_discover_empty">"சில பாடல்களைக் கேட்டு விரும்புங்கள்; பிறகு வாராந்திரக் கலவை, புதிய வெளியீடுகள், தொடர்புடைய கலைஞர்களுக்காகத் திரும்புங்கள்."</string>
     <string name="music_home_building">"நீங்கள் கேட்பது, விரும்புவதிலிருந்து தேர்வுகளைத் தொகுக்கிறது…"</string>
     <string name="music_home_from_youtube">"YOUTUBE MUSIC இல் இருந்து"</string>
     <string name="music_integrations_spotify_connected">"Spotify இணைந்தது."</string>
@@ -518,7 +516,6 @@
     <string name="music_youtube_music_busy">"YouTube Music பரபரப்பாக உள்ளது; 20 வினாடி காத்திருக்கிறது."</string>
     <string name="music_youtube_music_limited">"YouTube Music கோரிக்கைகளைத் தற்காலிகமாக வரம்பிடுகிறது. சில நிமிடங்கள் கழித்து மீண்டும் ஒத்திசைக்கவும். ஏற்கனவே சேர்த்த பாடல்கள் பாதுகாப்பாக உள்ளன."</string>
     <string name="music_spotify_syncing">"Spotify ஒத்திசைக்கிறது…"</string>
-    <string name="music_library_playlist_label">"பிளேலிஸ்ட்"</string>
     <string name="music_optional">"விருப்பத்தேர்வு"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%3$d இல் %2$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %3$d இல் %2$d…"</string>

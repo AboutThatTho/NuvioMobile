@@ -194,7 +194,6 @@
     <string name="music_p2_open_the_address_in_a">"Naslov odprite v brskalniku v istem omrežju Wi-Fi ali Ethernet."</string>
     <string name="music_p2_pause_all">"Ustavi vse"</string>
     <string name="music_p2_play_a_track_to_see">"Predvajajte skladbo za prikaz besedila."</string>
-    <string name="music_p2_playing_from_nuvio_music">"PREDVAJA SE IZ NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Tukaj se prikažejo seznami iz vašega računa YouTube Music."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Priključite pogon USB z zvočnimi datotekami in pritisnite Preglej."</string>
     <string name="music_p2_popular">"Priljubljeno"</string>
@@ -452,7 +451,6 @@
     <string name="music_share_repeat_one">"Ponavljaj eno"</string>
     <string name="music_share_repeat_all">"Ponavljaj vse"</string>
     <string name="music_share_volume">"Glasnost"</string>
-    <string name="music_discover_empty">"Predvajajte in všečkajte nekaj pesmi, nato se vrnite po tedenski miks, novosti in sorodne izvajalce."</string>
     <string name="music_home_building">"Sestavljanje izbora iz tega, kar poslušate in vam je všeč …"</string>
     <string name="music_home_from_youtube">"IZ YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify je povezan."</string>
@@ -522,7 +520,6 @@
     <string name="music_youtube_music_busy">"YouTube Music je zaseden; čakamo 20 sekund."</string>
     <string name="music_youtube_music_limited">"YouTube Music začasno omejuje zahteve. Počakajte nekaj minut in znova sinhronizirajte. Že dodane skladbe so varne."</string>
     <string name="music_spotify_syncing">"Sinhroniziranje Spotify …"</string>
-    <string name="music_library_playlist_label">"SEZNAM"</string>
     <string name="music_optional">"izbirno"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d od %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d od %3$d…"</string>

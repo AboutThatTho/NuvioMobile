@@ -92,15 +92,21 @@ private val HERO_HEIGHT = 194.dp
 /** The hero's picture goes from the top of the screen, behind the tabs, to just under the hero. */
 private val BACKDROP_HEIGHT = 300.dp
 
-/** The hero's picture at the right, from the very top of the screen, fading into the page on the left and below, as a nuTube channel's does. */
+/** The hero's picture, from the very top of the screen. */
 @Composable
 internal fun MusicHeroBackdrop(state: MusicHeroState) {
     val alpha by animateFloatAsState(if (state.inView && state.pick != null) 1f else 0f, tween(220))
+    MusicPhotoBackdrop(state.pick?.item?.thumbnailUrl, Modifier.graphicsLayer { this.alpha = alpha })
+}
+
+/** A picture at the right, fading into the page on the left and below, as a nuTube channel's does. */
+@Composable
+internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier) {
     val page = NuvioTheme.colors.Background
     val upright = rememberIsMobileView()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Box(Modifier.fillMaxWidth().height(BACKDROP_HEIGHT).graphicsLayer { this.alpha = alpha }) {
-        Crossfade(state.pick?.item?.thumbnailUrl, animationSpec = tween(300)) { url ->
+    Box(modifier.fillMaxWidth().height(BACKDROP_HEIGHT)) {
+        Crossfade(picture, animationSpec = tween(300)) { url ->
             Box(Modifier.fillMaxSize()) {
                 AsyncImage(
                     model = url?.artworkAt(1080),

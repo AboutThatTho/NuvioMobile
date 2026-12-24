@@ -41,6 +41,7 @@ data class LastFmConfig(
     val enabled: Boolean = false
 ) {
     val configured: Boolean get() = sessionKey.isNotBlank()
+    val sends: Boolean get() = configured && enabled
 
     /** False when this build was compiled without Last.fm API credentials. */
     val available: Boolean
@@ -84,6 +85,7 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
     fun init(context: Context) {
         val app = context.applicationContext
         RadioScrobble.init(app)
+        library.musicListenBrainz.init(app)
         val store = MusicSecurePreferences.open(app, SECURE_PREFS)
         prefs = store
         val username = store.getString(KEY_USERNAME, "").orEmpty()
@@ -183,7 +185,7 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
         scope.launch {
             MusicPlayer.state.collect { state ->
                 val config = _config.value
-                if (!config.enabled || !config.configured) return@collect
+                if (!config.sends && !library.musicListenBrainz.config.value.sends) return@collect
                 // Radio sends its songs itself (RadioScrobble), when that is on.
                 val song = state.song?.takeUnless(RadioStation::isRadio) ?: return@collect
                 if (song.videoId != lastSongId) {
@@ -201,7 +203,8 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
                 if (state.isPlaying && announcedId != song.videoId) {
                     announcedId = song.videoId
                     scrobbledId = null
-                    updateNowPlaying(config, song)
+                    if (config.sends) updateNowPlaying(config, song)
+                    library.musicListenBrainz.nowPlaying(song)
                 }
                 if (scrobbledId == song.videoId || !state.isPlaying) return@collect
                 val duration = state.durationMs
@@ -209,7 +212,8 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
                 val threshold = min(duration / 2L, 4 * 60_000L)
                 if (state.positionMs >= threshold) {
                     scrobbledId = song.videoId
-                    scrobble(config, song, duration)
+                    if (config.sends) scrobble(config, song, duration)
+                    library.musicListenBrainz.listened(song, (System.currentTimeMillis() - state.positionMs) / 1000L, duration)
                 }
             }
         }
@@ -246,13 +250,15 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
     /** A song a radio station says is on air now (RadioScrobble checks it's worth sending). */
     internal fun radioNowPlaying(artist: String, title: String) {
         val config = _config.value
-        if (config.enabled && config.configured) updateNowPlaying(config, Song(videoId = "", title = title, artist = artist, thumbnailUrl = null))
+        if (config.enabled && config.configured) updateNowPlaying(config, radioSong(artist, title))
+        library.musicListenBrainz.nowPlaying(radioSong(artist, title))
     }
 
     /** A song a radio station named, heard from [startedAtSec] for [durationMs]. */
     internal fun radioScrobble(artist: String, title: String, startedAtSec: Long, durationMs: Long) {
+        library.musicListenBrainz.listened(radioSong(artist, title), startedAtSec, durationMs)
         val config = _config.value
-        if (!config.enabled || !config.configured) return
+        if (!config.sends) return
         post(linkedMapOf(
             "method" to "track.scrobble",
             "api_key" to BuildConfig.LASTFM_API_KEY,
@@ -263,6 +269,8 @@ class MusicScrobblerStore internal constructor(private val library: MusicRuntime
             "duration" to (durationMs / 1000L).coerceAtLeast(1L).toString()
         ))
     }
+
+    private fun radioSong(artist: String, title: String) = Song(videoId = "", title = title, artist = artist, thumbnailUrl = null)
 
     private fun post(params: Map<String, String>) {
         val secret = BuildConfig.LASTFM_SECRET

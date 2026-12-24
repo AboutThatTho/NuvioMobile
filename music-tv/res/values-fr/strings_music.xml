@@ -126,7 +126,6 @@
     <string name="music_p2_pause">Pause</string>
     <string name="music_p2_pause_all">Tout mettre en pause</string>
     <string name="music_p2_play_a_track_to_see">Jouez un morceau pour voir ses paroles.</string>
-    <string name="music_p2_playing_from_nuvio_music">LECTURE À PARTIR DE NUVIO MUSIC</string>
     <string name="music_p2_playing_from_this_device">JOUER À PARTIR DE CET APPAREIL</string>
     <string name="music_p2_playlists_from_your_youtube_music">Les playlists de votre compte YouTube Music apparaîtront ici.</string>
     <string name="music_p2_plug_in_a_usb_drive">Branchez un lecteur USB avec des fichiers audio, puis appuyez sur Scan.</string>
@@ -386,7 +385,6 @@
     <string name="music_share_download">"Télécharger"</string>
     <string name="music_share_volume">"Volume"</string>
     <string name="music_account_current">"Actuel"</string>
-    <string name="music_discover_empty">"Jouez et aimez quelques chansons, puis revenez pour un mix hebdomadaire, des nouveautés et des artistes associés."</string>
     <string name="music_home_building">"Construisez vos choix à partir de ce que vous jouez et aimez…"</string>
     <string name="music_home_from_youtube">"DE LA MUSIQUE YOUTUBE"</string>
     <string name="music_integrations_signed_in_as">"Connectez-vous en tant que %1$s."</string>
@@ -453,7 +451,6 @@
     <string name="music_navidrome_playlist_failed">"Impossible de charger cette playlist."</string>
     <string name="music_navidrome_connect_failed">"Connexion impossible."</string>
     <string name="music_account_fallback">"Compte"</string>
-    <string name="music_library_playlist_label">"LISTE DE LECTURE"</string>
     <string name="music_optional">"facultatif"</string>
     <plurals name="music_share_track_count">
         <item quantity="one">"%1$d piste"</item>

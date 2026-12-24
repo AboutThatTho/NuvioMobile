@@ -195,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"同じWi-Fiまたは有線ネットワークのブラウザでアドレスを開いてください。"</string>
     <string name="music_p2_pause_all">"すべて一時停止"</string>
     <string name="music_p2_play_a_track_to_see">"曲を再生すると歌詞が表示されます。"</string>
-    <string name="music_p2_playing_from_nuvio_music">"NUVIO MUSIC から再生中"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"YouTube Music アカウントのプレイリストがここに表示されます。"</string>
     <string name="music_p2_plug_in_a_usb_drive">"音声ファイルが入ったUSBドライブを接続して、「スキャン」を押してください。"</string>
     <string name="music_p2_preparing">"準備中…"</string>
@@ -446,7 +445,6 @@
     <string name="music_share_repeat_one">"1曲リピート"</string>
     <string name="music_share_repeat_all">"全曲リピート"</string>
     <string name="music_share_volume">"音量"</string>
-    <string name="music_discover_empty">"何曲か再生して高評価すると、週間ミックス、新着リリース、関連アーティストが表示されます。"</string>
     <string name="music_home_building">"再生と高評価をもとにおすすめを作成中…"</string>
     <string name="music_home_from_youtube">"YouTube Music から"</string>
     <string name="music_integrations_spotify_connected">"Spotify を接続しました。"</string>
@@ -516,7 +514,6 @@
     <string name="music_youtube_music_busy">"YouTube Music が混雑しています。20秒待っています。"</string>
     <string name="music_youtube_music_limited">"YouTube Music が一時的にリクエストを制限しています。数分待ってからもう一度同期してください。追加済みの曲は保持されます。"</string>
     <string name="music_spotify_syncing">"Spotify を同期中…"</string>
-    <string name="music_library_playlist_label">"プレイリスト"</string>
     <string name="music_optional">"任意"</string>
     <string name="music_spotify_playlist_progress">"%1$s（%3$d件中%2$d件目）…"</string>
     <string name="music_spotify_track_progress">"%1$s: %3$d件中%2$d件目…"</string>

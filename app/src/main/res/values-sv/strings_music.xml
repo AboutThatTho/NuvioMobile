@@ -192,7 +192,6 @@
     <string name="music_p2_open_the_address_in_a">"Öppna adressen i en webbläsare på samma wifi- eller Ethernet-nätverk."</string>
     <string name="music_p2_pause_all">"Pausa alla"</string>
     <string name="music_p2_play_a_track_to_see">"Spela ett spår för att se låttexten."</string>
-    <string name="music_p2_playing_from_nuvio_music">"SPELAS FRÅN NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Spellistor från ditt YouTube Music-konto visas här."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Anslut en USB-enhet med ljudfiler och tryck på Skanna."</string>
     <string name="music_p2_popular">"Populärt"</string>
@@ -448,7 +447,6 @@
     <string name="music_share_repeat_all">"Upprepa alla"</string>
     <string name="music_share_download">"Ladda ner"</string>
     <string name="music_share_volume">"Volym"</string>
-    <string name="music_discover_empty">"Spela och gilla några låtar och kom sedan tillbaka för en veckomix, nya släpp och liknande artister."</string>
     <string name="music_home_building">"Bygger dina val utifrån det du spelar och gillar…"</string>
     <string name="music_home_from_youtube">"FRÅN YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify anslutet."</string>
@@ -518,7 +516,6 @@
     <string name="music_youtube_music_busy">"YouTube Music är upptaget; väntar 20 sekunder."</string>
     <string name="music_youtube_music_limited">"YouTube Music begränsar tillfälligt förfrågningarna. Vänta några minuter och synka igen. Spåren som redan lagts till finns kvar."</string>
     <string name="music_spotify_syncing">"Synkar Spotify…"</string>
-    <string name="music_library_playlist_label">"SPELLISTA"</string>
     <string name="music_optional">"valfritt"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d av %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d av %3$d…"</string>

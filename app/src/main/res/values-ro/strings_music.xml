@@ -195,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"Deschide adresa într-un browser din aceeași rețea Wi-Fi sau Ethernet."</string>
     <string name="music_p2_pause_all">"Pauză la toate"</string>
     <string name="music_p2_play_a_track_to_see">"Redă o piesă ca să-i vezi versurile."</string>
-    <string name="music_p2_playing_from_nuvio_music">"SE REDĂ DIN NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Playlisturile din contul tău YouTube Music vor apărea aici."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Conectează o unitate USB cu fișiere audio, apoi apasă Scanează."</string>
     <string name="music_p2_preparing">"Se pregătește…"</string>
@@ -450,7 +449,6 @@
     <string name="music_share_repeat_one">"Repetă una"</string>
     <string name="music_share_repeat_all">"Repetă tot"</string>
     <string name="music_share_volume">"Volum"</string>
-    <string name="music_discover_empty">"Redă și apreciază câteva melodii, apoi revino pentru un mix săptămânal, lansări noi și artiști asemănători."</string>
     <string name="music_home_building">"Se pregătesc alegerile din ce asculți și apreciezi…"</string>
     <string name="music_home_from_youtube">"DE PE YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify conectat."</string>
@@ -520,7 +518,6 @@
     <string name="music_youtube_music_busy">"YouTube Music e ocupat; se așteaptă 20 de secunde."</string>
     <string name="music_youtube_music_limited">"YouTube Music limitează temporar cererile. Așteaptă câteva minute, apoi sincronizează din nou. Piesele deja adăugate sunt în siguranță."</string>
     <string name="music_spotify_syncing">"Se sincronizează Spotify…"</string>
-    <string name="music_library_playlist_label">"PLAYLIST"</string>
     <string name="music_optional">"opțional"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d din %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d din %3$d…"</string>

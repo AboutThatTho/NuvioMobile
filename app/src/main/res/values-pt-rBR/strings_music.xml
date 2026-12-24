@@ -177,7 +177,6 @@
     <string name="music_p2_open_first">"Abrir primeiro"</string>
     <string name="music_p2_pause_all">"Pausar tudo"</string>
     <string name="music_p2_play_a_track_to_see">"Reproduza uma faixa para ver sua letra."</string>
-    <string name="music_p2_playing_from_nuvio_music">"TOCANDO DO NUVIO MUSIC"</string>
     <string name="music_p2_preparing">"Preparando…"</string>
     <string name="music_p2_previous">"Anterior"</string>
     <string name="music_p2_radio">"Rádio"</string>
@@ -435,7 +434,6 @@
     <string name="music_spotify_library_sync_failed">"A biblioteca do Spotify não pôde ser sincronizada."</string>
     <string name="music_youtube_music_busy">"O YouTube Music está ocupado; aguardando 20 segundos."</string>
     <string name="music_spotify_syncing">"Sincronizando Spotify…"</string>
-    <string name="music_library_playlist_label">"PLAYLIST"</string>
     <string name="music_optional">"opcional"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d de %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d de %3$d…"</string>
@@ -512,7 +510,6 @@
         <item quantity="many">"%1$d faixas"</item>
         <item quantity="other">"%1$d faixas"</item>
     </plurals>
-    <string name="music_discover_empty">"Ouça e curta algumas músicas e depois volte para ver um mix semanal, lançamentos e artistas parecidos."</string>
     <string name="music_home_building">"Montando suas escolhas pelo que você ouve e curte…"</string>
     <string name="music_search_no_match">"Nada corresponde a \"%1$s\". Tente outra grafia."</string>
     <string name="music_link_expired">"O link do celular expirou. Mostre um novo QR code."</string>

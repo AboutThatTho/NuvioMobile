@@ -192,7 +192,6 @@
     <string name="music_p2_open_the_address_in_a">"Hape adresën në një shfletues në të njëjtin rrjet Wi-Fi ose Ethernet."</string>
     <string name="music_p2_pause_all">"Ndalo të gjitha"</string>
     <string name="music_p2_play_a_track_to_see">"Luaj një këngë për të parë tekstin."</string>
-    <string name="music_p2_playing_from_nuvio_music">"PO LUHET NGA NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Këtu do të shfaqen listat nga llogaria jote YouTube Music."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Lidh një USB me skedarë audio, pastaj shtyp Skano."</string>
     <string name="music_p2_popular">"Popullore"</string>
@@ -448,7 +447,6 @@
     <string name="music_share_repeat_one">"Përsërit një"</string>
     <string name="music_share_repeat_all">"Përsërit të gjitha"</string>
     <string name="music_share_volume">"Volumi"</string>
-    <string name="music_discover_empty">"Luaj dhe pëlqe disa këngë, pastaj kthehu për miksin javor, publikime të reja dhe artistë të ngjashëm."</string>
     <string name="music_home_building">"Po përgatiten zgjedhjet nga ajo që dëgjon dhe pëlqen…"</string>
     <string name="music_home_from_youtube">"NGA YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify u lidh."</string>
@@ -518,7 +516,6 @@
     <string name="music_youtube_music_busy">"YouTube Music është i zënë; po pritet 20 sekonda."</string>
     <string name="music_youtube_music_limited">"YouTube Music po kufizon përkohësisht kërkesat. Prit disa minuta, pastaj sinkronizo përsëri. Këngët e shtuara tashmë janë të sigurta."</string>
     <string name="music_spotify_syncing">"Po sinkronizohet Spotify…"</string>
-    <string name="music_library_playlist_label">"LISTË"</string>
     <string name="music_optional">"opsionale"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d nga %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d nga %3$d…"</string>

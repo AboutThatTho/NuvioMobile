@@ -196,7 +196,6 @@
     <string name="music_p2_open_the_address_in_a">"Otvorte adresu v prehliadači v rovnakej Wi-Fi alebo káblovej sieti."</string>
     <string name="music_p2_pause_all">"Pozastaviť všetko"</string>
     <string name="music_p2_play_a_track_to_see">"Spustite skladbu a zobrazí sa jej text."</string>
-    <string name="music_p2_playing_from_nuvio_music">"PREHRÁVA SA Z NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Tu sa zobrazia playlisty z vášho účtu YouTube Music."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Pripojte USB disk so zvukovými súbormi a stlačte Prehľadať."</string>
     <string name="music_p2_preparing">"Pripravuje sa…"</string>
@@ -452,7 +451,6 @@
     <string name="music_share_repeat_one">"Opakovať jednu"</string>
     <string name="music_share_repeat_all">"Opakovať všetko"</string>
     <string name="music_share_volume">"Hlasitosť"</string>
-    <string name="music_discover_empty">"Prehrajte a označte si pár skladieb, potom sa vráťte po týždenný mix, novinky a podobných interpretov."</string>
     <string name="music_home_building">"Zostavuje sa výber z toho, čo počúvate a máte radi…"</string>
     <string name="music_home_from_youtube">"Z YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify pripojené."</string>
@@ -522,7 +520,6 @@
     <string name="music_youtube_music_busy">"YouTube Music je zaneprázdnený; čaká sa 20 sekúnd."</string>
     <string name="music_youtube_music_limited">"YouTube Music dočasne obmedzuje požiadavky. Počkajte niekoľko minút a synchronizujte znova. Už pridané skladby sú v bezpečí."</string>
     <string name="music_spotify_syncing">"Synchronizuje sa Spotify…"</string>
-    <string name="music_library_playlist_label">"PLAYLIST"</string>
     <string name="music_optional">"voliteľné"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d z %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d z %3$d…"</string>

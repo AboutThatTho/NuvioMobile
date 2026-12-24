@@ -195,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"פתחו את הכתובת בדפדפן באותה רשת Wi-Fi או Ethernet."</string>
     <string name="music_p2_pause_all">"השהיית הכול"</string>
     <string name="music_p2_play_a_track_to_see">"נגנו רצועה כדי לראות את מילות השיר."</string>
-    <string name="music_p2_playing_from_nuvio_music">"מתנגן מ-NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"רשימות ההשמעה מחשבון YouTube Music שלך יופיעו כאן."</string>
     <string name="music_p2_plug_in_a_usb_drive">"חברו כונן USB עם קובצי שמע ולחצו על סריקה."</string>
     <string name="music_p2_popular">"פופולרי"</string>
@@ -452,7 +451,6 @@
     <string name="music_share_repeat_all">"חזרה על הכול"</string>
     <string name="music_share_volume">"עוצמת קול"</string>
     <string name="music_account_current">"נוכחי"</string>
-    <string name="music_discover_empty">"נגנו וסמנו בלייק כמה שירים, ואז חזרו למיקס שבועי, ליציאות חדשות ולאמנים קשורים."</string>
     <string name="music_home_building">"בונה את הבחירות לפי מה שאתם משמיעים ואוהבים…"</string>
     <string name="music_home_from_youtube">"מ-YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify מחובר."</string>
@@ -522,7 +520,6 @@
     <string name="music_youtube_music_busy">"YouTube Music עמוס; ממתין 20 שניות."</string>
     <string name="music_youtube_music_limited">"YouTube Music מגביל זמנית את הבקשות. המתינו כמה דקות וסנכרנו שוב. הרצועות שכבר נוספו שמורות."</string>
     <string name="music_spotify_syncing">"מסנכרן את Spotify…"</string>
-    <string name="music_library_playlist_label">"רשימת השמעה"</string>
     <string name="music_optional">"לא חובה"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d מתוך %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d מתוך %3$d…"</string>

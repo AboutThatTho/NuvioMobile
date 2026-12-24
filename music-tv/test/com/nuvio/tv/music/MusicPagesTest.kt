@@ -1,5 +1,6 @@
 package com.nuvio.tv.music
 
+import android.content.Context
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
@@ -10,6 +11,8 @@ import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
+import androidx.test.core.app.ApplicationProvider
+import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.MoodGenre
 import com.music.bitchord.data.model.MoodGenreSection
@@ -20,7 +23,14 @@ import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.AccountScope
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.After
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -29,7 +39,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 
-/** Every button, card and tile of Music's Home, New, Discover and mood pages is in full view when highlighted. */
+/** Every button, card and tile of Music's Home, New, Discover, mood, album, artist, playlist pages and the ListenBrainz card is in full view when highlighted. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = LayoutTestApp::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -55,6 +65,15 @@ class MusicPagesTest {
         releaseRadar = (1..6).map { MusicRelease("Release $it", "Artist $it", 2026, null, "MPRE$it", null) },
         fansAlsoLike = (1..6).map { MusicRelatedArtist("Artist $it", "UC$it", null) }
     )
+
+    /** These pages read Music's own library and downloads. */
+    @Before fun openMusic() {
+        val opening = CoroutineScope(Dispatchers.Main).launch { MusicRuntime.attach(1, AccountScope.MUSIC) {} }
+        repeat(100) { if (opening.isActive) { Thread.sleep(20); ShadowLooper.idleMainLooper() } }
+        assertTrue(opening.isCompleted)
+    }
+
+    @After fun closeMusic() { MusicRuntime.current?.close(ApplicationProvider.getApplicationContext()) }
 
     private fun check(content: @Composable () -> Unit) {
         asTelevision()
@@ -90,6 +109,22 @@ class MusicPagesTest {
     @Test fun new() = check { MusicNewScreen(MusicExploreState(loading = false, releases = listOf(albums), charts = listOf(tracks)), { _, _ -> }, {}) }
     @Test fun discover() = check { MusicDiscoverScreen(curation, false, {}, {}, {}) }
     @Test fun moods() = check { MusicMoodBrowser(listOf(MoodGenreSection("Moods", moods), MoodGenreSection("Genres", moods)), {}) }
+
+    private val songs = (1..5).map { song(it).copy(albumName = "Album $it", durationText = "3:0$it") }
+    private fun detail(type: BrowseType): Unit = check {
+        MusicDetailScreen(MusicDetailState(open = true, title = long, subtitle = "Artist 1", type = type, songs = songs, sections = listOf(albums)), {}, {}, {}, {}, { _, _ -> }, {})
+    }
+
+    @Test fun `an album`(): Unit = detail(BrowseType.ALBUM)
+    @Test fun `an artist`(): Unit = detail(BrowseType.ARTIST)
+    @Test fun `a playlist`(): Unit = check { MusicLocalPlaylistScreen(StoredPlaylist("p", long, songs.map { it.toStored() }), {}, {}, {}, {}) }
+
+    @Test fun `the ListenBrainz card`() {
+        // Its own file needs Android's key store, which there is none of here.
+        val prefs = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("listenbrainz", Context.MODE_PRIVATE)
+        MusicListenBrainz.javaClass.getDeclaredField("prefs").apply { isAccessible = true }.set(MusicListenBrainz, prefs)
+        check { MusicListenBrainzCard {} }
+    }
 
     @Test
     fun `the hero takes its picks from the first shelves in turn, each once`() {

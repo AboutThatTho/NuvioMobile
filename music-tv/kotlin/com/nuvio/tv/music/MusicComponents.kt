@@ -495,6 +495,8 @@ internal fun MusicTrackRow(
     showArtwork: Boolean = true,
     /** Small marks before the length (Library's song list: downloaded tick, YT/TV badge). */
     trailing: (@Composable RowScope.() -> Unit)? = null,
+    /** Artist and album in columns of their own instead of under the song's name ([MusicTrackColumnNames]). */
+    columns: MusicTrackColumns? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu (Play, Download, Save songs to).
@@ -540,7 +542,7 @@ internal fun MusicTrackRow(
                 iconSize = 18.dp
             )
         }
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(if (columns != null) TRACK_TITLE_WEIGHT else 1f)) {
             Text(
                 text = song.title,
                 color = if (isCurrent) MusicPalette.accent else MusicPalette.text,
@@ -549,8 +551,8 @@ internal fun MusicTrackRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(Modifier.height(2.dp))
-            Text(
+            if (columns == null) Spacer(Modifier.height(2.dp))
+            if (columns == null) Text(
                 text = buildString {
                     append(song.artist)
                     if (!song.albumName.isNullOrBlank() && song.albumName != song.title) {
@@ -564,17 +566,28 @@ internal fun MusicTrackRow(
                 overflow = TextOverflow.Ellipsis
             )
         }
-        trailing?.invoke(this)
-        song.durationText?.takeIf { it.isNotBlank() }?.let { duration ->
-            Text(
-                text = duration,
-                color = MusicPalette.textMuted,
-                fontSize = MusicType.Small
-            )
+        if (columns?.artist == true) MusicTrackCell(song.artist, Modifier.weight(1f))
+        if (columns?.album == true) MusicTrackCell(song.albumName.orEmpty(), Modifier.weight(1f))
+        val end: @Composable RowScope.() -> Unit = {
+            trailing?.invoke(this)
+            song.durationText?.takeIf { it.isNotBlank() }?.let { duration ->
+                Text(
+                    text = duration,
+                    color = MusicPalette.textMuted,
+                    fontSize = MusicType.Small
+                )
+            }
         }
+        // As wide in every row, so the columns stay in line whatever the length and marks are.
+        if (columns == null) end()
+        else Row(Modifier.width(TRACK_END_WIDTH), Arrangement.spacedBy(10.dp, Alignment.End), Alignment.CenterVertically, end)
     }
     if (menu) MusicSongMenu(song, onPlay = onClick, onClose = { menu = false })
 }
+
+@Composable
+private fun MusicTrackCell(text: String, modifier: Modifier) =
+    Text(text = text, color = MusicPalette.textSecondary, fontSize = MusicType.Body, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier)
 
 /** Tells a held OK from a press: [onKey] fires [onHold] after a moment and swallows that OK's release. */
 internal class MusicHold {

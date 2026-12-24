@@ -1089,6 +1089,10 @@ class MusicViewModel @Inject constructor(
         if (detail.songs.isEmpty()) return
         MusicPlayer.playQueue(detail.songs, startIndex)
     }
+
+    /** Plays the whole detail page in a random order. */
+    fun shuffleDetail() = MusicPlayer.playQueue(_state.value.detail.songs.shuffled())
+
     private fun persistFeedCache() {
         val state = _state.value
         viewModelScope.launch(Dispatchers.IO) {

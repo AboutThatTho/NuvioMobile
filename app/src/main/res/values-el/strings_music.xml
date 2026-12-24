@@ -195,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"Ανοίξτε τη διεύθυνση σε πρόγραμμα περιήγησης στο ίδιο δίκτυο Wi-Fi ή Ethernet."</string>
     <string name="music_p2_pause_all">"Παύση όλων"</string>
     <string name="music_p2_play_a_track_to_see">"Παίξτε ένα κομμάτι για να δείτε τους στίχους."</string>
-    <string name="music_p2_playing_from_nuvio_music">"ΑΝΑΠΑΡΑΓΩΓΗ ΑΠΟ NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Οι λίστες του λογαριασμού σας YouTube Music θα εμφανίζονται εδώ."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Συνδέστε μονάδα USB με αρχεία ήχου και πατήστε Σάρωση."</string>
     <string name="music_p2_popular">"Δημοφιλή"</string>
@@ -448,7 +447,6 @@
     <string name="music_share_repeat_one">"Επανάληψη ενός"</string>
     <string name="music_share_repeat_all">"Επανάληψη όλων"</string>
     <string name="music_share_volume">"Ένταση"</string>
-    <string name="music_discover_empty">"Ακούστε και σημειώστε μερικά τραγούδια και επιστρέψτε για εβδομαδιαία μείξη, νέες κυκλοφορίες και συγγενείς καλλιτέχνες."</string>
     <string name="music_home_building">"Δημιουργία προτάσεων από όσα ακούτε και σας αρέσουν…"</string>
     <string name="music_home_from_youtube">"ΑΠΟ ΤΟ YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Το Spotify συνδέθηκε."</string>
@@ -518,7 +516,6 @@
     <string name="music_youtube_music_busy">"Το YouTube Music είναι απασχολημένο· αναμονή 20 δευτερολέπτων."</string>
     <string name="music_youtube_music_limited">"Το YouTube Music περιορίζει προσωρινά τα αιτήματα. Περιμένετε μερικά λεπτά και συγχρονίστε ξανά. Όσα κομμάτια προστέθηκαν είναι ασφαλή."</string>
     <string name="music_spotify_syncing">"Συγχρονισμός Spotify…"</string>
-    <string name="music_library_playlist_label">"ΛΙΣΤΑ"</string>
     <string name="music_optional">"προαιρετικό"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d από %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d από %3$d…"</string>

@@ -195,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"Nyisd meg a címet egy böngészőben, azonos Wi-Fi- vagy Ethernet-hálózaton."</string>
     <string name="music_p2_pause_all">"Összes szüneteltetése"</string>
     <string name="music_p2_play_a_track_to_see">"Játssz le egy számot a dalszövegéhez."</string>
-    <string name="music_p2_playing_from_nuvio_music">"LEJÁTSZÁS A NUVIO MUSICBÓL"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"A YouTube Music-fiókod lejátszási listái itt jelennek meg."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Csatlakoztass hangfájlokat tartalmazó USB-meghajtót, majd nyomd meg a Keresést."</string>
     <string name="music_p2_preparing">"Előkészítés…"</string>
@@ -448,7 +447,6 @@
     <string name="music_share_repeat_one">"Egy ismétlése"</string>
     <string name="music_share_repeat_all">"Összes ismétlése"</string>
     <string name="music_share_volume">"Hangerő"</string>
-    <string name="music_discover_empty">"Hallgass és kedvelj pár számot, aztán gyere vissza heti mixért, új megjelenésekért és rokon előadókért."</string>
     <string name="music_home_building">"Válogatás készül abból, amit hallgatsz és kedvelsz…"</string>
     <string name="music_home_from_youtube">"A YOUTUBE MUSICRÓL"</string>
     <string name="music_integrations_spotify_connected">"Spotify csatlakoztatva."</string>
@@ -518,7 +516,6 @@
     <string name="music_youtube_music_busy">"A YouTube Music foglalt; 20 másodperc várakozás."</string>
     <string name="music_youtube_music_limited">"A YouTube Music átmenetileg korlátozza a kéréseket. Várj pár percet, majd szinkronizálj újra. A már hozzáadott számok megmaradnak."</string>
     <string name="music_spotify_syncing">"Spotify szinkronizálása…"</string>
-    <string name="music_library_playlist_label">"LEJÁTSZÁSI LISTA"</string>
     <string name="music_optional">"nem kötelező"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d / %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d / %3$d…"</string>

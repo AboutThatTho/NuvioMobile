@@ -143,6 +143,7 @@ fun MusicScreen(
     var lastAccountKey by rememberSaveable { mutableStateOf<String?>(null) }
     var openPlaylistId by rememberSaveable { mutableStateOf<String?>(null) }
     val hero = remember { MusicHeroState() }
+    val pageArt = remember { MusicPageArt() }
     val topNavFocus = remember { FocusRequester() }
     // The box in the top bar is nuTube's own. Down from the top bar lands on the picked filter while results are showing.
     val search = remember { NuTubeSearchState() }
@@ -198,6 +199,18 @@ fun MusicScreen(
             lastAccountKey = key
             viewModel.reloadForAccount()
         }
+    }
+
+    // The first time, with nothing in Music yet: offer to connect an account.
+    var showWelcome by remember { mutableStateOf(false) }
+    LaunchedEffect(account.checked, account.signedIn) {
+        if (!account.checked || MusicFirstRun.seen(context)) return@LaunchedEffect
+        if (account.signedIn || recents.isNotEmpty() || playlists.isNotEmpty() || liked.isNotEmpty()) MusicFirstRun.markSeen(context)
+        else showWelcome = true
+    }
+    val connectSpotify = rememberSpotifySignIn {
+        MusicSpotifyWebSync.sync(context)
+        showIntegrations = true
     }
 
     fun play(items: List<Song>, index: Int) {
@@ -350,6 +363,7 @@ fun MusicScreen(
     MusicTextTheme {
       Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
         MusicHeroBackdrop(hero)
+        MusicPageBackdrop(pageArt)
         Column(Modifier.fillMaxSize()) {
             MusicTopNavigation(
                 selectedTab = state.tab,
@@ -459,6 +473,11 @@ fun MusicScreen(
                             viewModel.playDetail(index)
                             showNowPlaying = true
                         },
+                        onShuffle = {
+                            viewModel.shuffleDetail()
+                            showNowPlaying = true
+                        },
+                        pageArt = pageArt,
                         onRetry = {
                             val detail = state.detail
                             viewModel.openDetail(
@@ -556,6 +575,8 @@ fun MusicScreen(
                             onPlay = { index ->
                                 play(openPlaylist.songs.map { it.toSong() }, index)
                             },
+                            onShuffle = { play(openPlaylist.songs.map { it.toSong() }.shuffled(), 0) },
+                            pageArt = pageArt,
                             onDelete = {
                                 MusicLibrary.deletePlaylist(openPlaylist.id)
                                 openPlaylistId = null
@@ -588,6 +609,7 @@ fun MusicScreen(
                         onOpenArtist = { song -> viewModel.openArtist(song) },
                         onOpenLocal = { selectTab(MusicTab.LOCAL) },
                         onPlay = { songs, index -> play(songs, index) },
+                        pageArt = pageArt,
                     )
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }
@@ -625,6 +647,25 @@ fun MusicScreen(
             }
         }
       }
+    }
+
+    if (showWelcome) MusicTextTheme {
+        val close = {
+            showWelcome = false
+            MusicFirstRun.markSeen(context)
+        }
+        MusicWelcome(
+            onYouTube = {
+                close()
+                accountViewModel.startSignIn()
+                showAccount = true
+            },
+            onSpotify = {
+                close()
+                connectSpotify()
+            },
+            onSkip = close
+        )
     }
 
     if (showNowPlaying) {

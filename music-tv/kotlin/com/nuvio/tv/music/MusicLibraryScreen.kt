@@ -6,113 +6,76 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.ui.components.listTopFade
-import com.nuvio.tv.ui.util.tryRequestFocus
-
+import com.nuvio.tv.youtube.focusSoon
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
-import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.listTopFade
 
-
+/** A playlist kept on this TV. */
 @Composable
 internal fun MusicLocalPlaylistScreen(
     playlist: StoredPlaylist,
     onBack: () -> Unit,
     onPlay: (Int) -> Unit,
+    onShuffle: () -> Unit,
     onDelete: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    pageArt: MusicPageArt = remember { MusicPageArt() }
 ) {
-    val playback by MusicPlayer.state.collectAsState()
+    val playing by rememberPlayingSong()
     val songs = remember(playlist.songs) { playlist.songs.map { it.toSong() } }
-    val firstFocus = remember { FocusRequester() }
+    val columns = rememberTrackColumns(songs)
+    val playFocus = remember { FocusRequester() }
+    val backFocus = remember { FocusRequester() }
+    val (tint, onArt) = rememberArtTint(songs.firstNotNullOfOrNull { it.thumbnailUrl })
+    val listState = rememberLazyListState()
+    pageArt.Show(photo = null, tint = tint, list = listState)
 
     LaunchedEffect(playlist.id) {
-        withFrameNanos { }
-        firstFocus.tryRequestFocus()
+        focusSoon(if (songs.isEmpty()) backFocus else playFocus)
     }
 
-    val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize().listTopFade(listState),
-        contentPadding = PaddingValues(top = 20.dp, bottom = 24.dp),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
+        contentPadding = PaddingValues(top = 8.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item(key = "local-playlist-header") {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    MusicBackButton(onBack)
-                    Spacer(Modifier.size(14.dp))
-                    Text(
-                        text = stringResource(R.string.music_library_playlist_label),
-                        color = MusicPalette.textSecondary,
-                        fontSize = MusicType.Small,
-                        fontWeight = FontWeight.Bold
-                    )
+            MusicCollectionHeader(
+                kind = stringResource(R.string.music_screen_playlist),
+                title = playlist.name,
+                line = pluralStringResource(R.plurals.music_track_count, songs.size, songs.size),
+                description = "",
+                glow = tint,
+                onBack = onBack,
+                backFocus = backFocus,
+                cover = { size -> MusicCollectionCover(size, playlist.name, url = null, mixed = songs, onArtColor = onArt) }
+            ) {
+                if (songs.isNotEmpty()) {
+                    MusicPlayButtons(playFocus, onPlay = { onPlay(0) }, onShuffle = onShuffle)
+                    MusicDownloadAllButton(songs)
                 }
-                Spacer(Modifier.height(16.dp))
-                Text(
-                    text = playlist.name,
-                    color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
-                    fontSize = MusicType.Display,
-                    lineHeight = MusicType.HeadingLine,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(Modifier.height(4.dp))
-                Text(
-                    text = pluralStringResource(R.plurals.music_track_count, songs.size, songs.size),
-                    color = MusicPalette.textMuted,
-                    fontSize = MusicType.Body
-                )
-                Spacer(Modifier.height(18.dp))
-                MusicActions {
-                    MusicButton(
-                        icon = Icons.Default.PlayArrow,
-                        label = stringResource(R.string.music_action_play),
-                        modifier = Modifier.focusRequester(firstFocus),
-                        onClick = { if (songs.isNotEmpty()) onPlay(0) }
-                    )
-                    MusicButton(
-                        icon = Icons.Default.Delete,
-                        label = stringResource(R.string.music_p2_delete_playlist),
-                        onClick = onDelete
-                    )
-                }
-                Spacer(Modifier.height(12.dp))
+                MusicRoundButton(Icons.Default.Delete, stringResource(R.string.music_p2_delete_playlist), named = true, onClick = onDelete)
             }
         }
         if (songs.isEmpty()) {
@@ -124,6 +87,7 @@ internal fun MusicLocalPlaylistScreen(
                 )
             }
         } else {
+            if (columns != null) item(key = "local-playlist-columns") { MusicTrackColumnNames(columns, Modifier.padding(horizontal = 26.dp)) }
             itemsIndexed(
                 items = songs,
                 key = { index, song -> "${song.videoId}#$index" }
@@ -131,9 +95,10 @@ internal fun MusicLocalPlaylistScreen(
                 MusicTrackRow(
                     song = song,
                     index = index,
-                    isCurrent = playback.song?.videoId == song.videoId,
-                    isPlaying = playback.isPlaying && playback.song?.videoId == song.videoId,
+                    isCurrent = playing.videoId == song.videoId,
+                    isPlaying = playing.running && playing.videoId == song.videoId,
                     onClick = { onPlay(index) },
+                    columns = columns,
                     modifier = Modifier.padding(horizontal = 26.dp)
                 )
             }

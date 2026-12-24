@@ -189,7 +189,6 @@
     <string name="music_p2_open_the_address_in_a">"Buka alamat ini di browser pada jaringan Wi-Fi atau Ethernet yang sama."</string>
     <string name="music_p2_pause_all">"Jeda semua"</string>
     <string name="music_p2_play_a_track_to_see">"Putar lagu untuk melihat liriknya."</string>
-    <string name="music_p2_playing_from_nuvio_music">"DIPUTAR DARI MUSIK NUVIO"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Playlist dari akun YouTube Music Anda akan muncul di sini."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Colokkan drive USB berisi file audio, lalu tekan Pindai."</string>
     <string name="music_p2_preparing">"Menyiapkan…"</string>
@@ -446,7 +445,6 @@
     <string name="music_share_repeat_one">"Ulangi satu"</string>
     <string name="music_share_repeat_all">"Ulangi semua"</string>
     <string name="music_share_volume">"Volume"</string>
-    <string name="music_discover_empty">"Putar dan sukai beberapa lagu, lalu kembali untuk campuran mingguan, rilis baru, dan artis terkait."</string>
     <string name="music_home_building">"Menyusun pilihan dari yang Anda putar dan sukai…"</string>
     <string name="music_home_from_youtube">"DARI YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify terhubung."</string>
@@ -516,7 +514,6 @@
     <string name="music_youtube_music_busy">"YouTube Music sibuk; menunggu 20 detik."</string>
     <string name="music_youtube_music_limited">"YouTube Music sementara membatasi permintaan. Tunggu beberapa menit lalu sinkronkan lagi. Lagu yang sudah ditambahkan aman."</string>
     <string name="music_spotify_syncing">"Menyinkronkan Spotify…"</string>
-    <string name="music_library_playlist_label">"PLAYLIST"</string>
     <string name="music_optional">"opsional"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d dari %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d dari %3$d…"</string>
