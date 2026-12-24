@@ -108,12 +108,11 @@
 1 2 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/ExperienceModeSelectionScreen.kt
 3 2 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/LayoutSelectionScreen.kt
 0 3 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/account/AccountScreen.kt
-1 2 2 0 0 0 1 app/src/main/java/com/nuvio/tv/ui/screens/account/AccountSettingsContent.kt
-0 2 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/account/AccountSignOutConfirmationDialog.kt
+0 1 2 0 0 0 1 app/src/main/java/com/nuvio/tv/ui/screens/account/AccountSettingsContent.kt
 0 3 7 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/account/AuthQrSignInScreen.kt
 0 1 1 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/account/AuthSignInScreen.kt
 2 1 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/account/InputField.kt
-0 7 2 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/account/ServerConnectionDialogs.kt
+0 1 2 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/account/ServerConnectionDialogs.kt
 0 2 1 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/account/SyncCodeClaimScreen.kt
 0 2 1 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/account/SyncCodeGenerateScreen.kt
 0 0 1 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/account/WatchStatsDialog.kt
@@ -180,7 +179,6 @@
 1 0 2 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileSelectionGrid.kt
 1 0 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileSelectionPin.kt
 0 0 2 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileSelectionScreen.kt
-0 1 1 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/profile/ProfileSettingsCopyDialogs.kt
 0 3 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/search/SearchInputField.kt
 0 2 0 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/search/SearchRecent.kt
 2 4 3 0 0 0 0 app/src/main/java/com/nuvio/tv/ui/screens/settings/AnimeSkipSettingsScreen.kt

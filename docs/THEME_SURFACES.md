@@ -414,7 +414,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 124 in 64 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 123 in 63 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -439,7 +439,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `ExperienceModeSelectionScreen.kt`
   - `LayoutSelectionScreen.kt` ×3
 - `ui/screens/account/`
-  - `AccountSettingsContent.kt`
   - `InputField.kt` ×2
 - `ui/screens/addon/`
   - `AddonManagerCards.kt` ×2
