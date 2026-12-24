@@ -89,7 +89,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 303 in 180 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 302 in 179 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -198,7 +198,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `HomeMixMenu.kt` ×2
   - `HomePosterOptionsDialog.kt`
   - `HomeQuickSettings.kt` ×2
-  - `HomeScreen.kt`
   - `HomeTvInputs.kt`
   - `SetupCompileCover.kt`
 - `ui/screens/library/`
@@ -409,7 +408,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 196 in 85 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 193 in 85 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -419,6 +418,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `SportsTables.kt`
 - `ui/components/`
   - `AppIconChoiceDialog.kt`
+  - `NuvioOverlay.kt`
   - `NuvioParts.kt` ×3
   - `P2pConsentDialog.kt` ×3
   - `ProfileEditorTabs.kt`
@@ -462,7 +462,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `GearNowPlayingTile.kt`
   - `HeroLandingActions.kt`
   - `HomeNowPlayingCard.kt`
-  - `HomeTopBarHeader.kt` ×4
   - `NotificationsDrawer.kt` ×3
 - `ui/screens/library/`
   - `LibraryCloud.kt` ×3
@@ -674,7 +673,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 60 in 32 files.
+Other values of the theme (`NuvioTheme.skin`). 83 in 39 files.
 
 - `./`
   - `MainActivity.kt`
@@ -698,21 +697,28 @@ Other values of the theme (`NuvioTheme.skin`). 60 in 32 files.
   - `NuvioButtons.kt` ×2
   - `NuvioDialog.kt`
   - `NuvioMenu.kt`
+  - `NuvioOverlay.kt` ×6
   - `NuvioParts.kt` ×3
   - `NuvioTabs.kt` ×6
-  - `NuvioTile.kt` ×4
+  - `NuvioTile.kt` ×5
 - `ui/navigation/`
   - `PageBesideMenu.kt`
 - `ui/screens/home/`
+  - `GearNowPlayingTile.kt` ×4
+  - `HomeNowPlayingCard.kt`
+  - `HomeScreen.kt`
   - `HomeSettingsDrawer.kt` ×2
-  - `HomeTopBarHeader.kt` ×4
+  - `HomeSportsCard.kt` ×5
+  - `HomeTopBarHeader.kt` ×2
+  - `HomeTopBarPlayingSlot.kt`
+  - `HomeVpnChip.kt`
   - `NotificationsDrawer.kt`
 - `ui/screens/settings/`
   - `SettingsDesignSystem.kt` ×5
   - `SettingsScreen.kt` ×2
   - `ThemePickerSettings.kt`
   - `ThemeSamplePage.kt`
-  - `TopBarEditor.kt`
+  - `TopBarEditor.kt` ×6
 - `ui/theme/`
   - `NuvioButtonColors.kt` ×2
 - `music/`
