@@ -43,7 +43,6 @@
     <string name="nutube_home_picked_sub">YouTube only personalises Home once you\'re signed in. Live, Music and Gaming work without it.</string>
     <string name="nutube_nothing_here">Nothing to show</string>
     <string name="nutube_nothing_here_sub">YouTube sent back an empty page. It usually works on a second try.</string>
-    <string name="nutube_choose_channel">Pick a channel to see its latest videos</string>
     <string name="nutube_waiting_approval">Waiting for approval…</string>
     <string name="nutube_recent_searches">Your recent searches</string>
     <string name="nutube_suggestions">Suggestions</string>

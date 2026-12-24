@@ -181,7 +181,6 @@
     <string name="nutube_home_picked_sub">"YouTubeのホームはサインインするとパーソナライズされます。ライブ、音楽、ゲームはサインインなしで使えます。"</string>
     <string name="nutube_nothing_here">"表示する項目がありません"</string>
     <string name="nutube_nothing_here_sub">"YouTubeから空のページが返されました。もう一度試すと通常は表示されます。"</string>
-    <string name="nutube_choose_channel">"チャンネルを選ぶと最新の動画が表示されます"</string>
     <string name="nutube_waiting_approval">"承認を待っています…"</string>
     <string name="nutube_recent_searches">"最近の検索"</string>
     <string name="nutube_suggestions">"検索候補"</string>

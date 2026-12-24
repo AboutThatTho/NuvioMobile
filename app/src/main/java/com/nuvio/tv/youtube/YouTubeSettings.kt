@@ -20,6 +20,8 @@ object YouTubeSettings {
     private const val KEY_KEEP_ON_BACK = "keep_playing_on_back"
     private const val KEY_HIDE_SHORTS = "hide_shorts"
     private const val KEY_HIDDEN_WORDS = "hidden_keywords"
+    /** The name of the tab Subscriptions took over from. Always among the hidden ones once those are saved again. */
+    private const val CHANNELS_TAB = "CHANNELS"
     private const val KEY_HIDDEN_CHANNELS = "hidden_channels"
     private const val KEY_LAST_TAB = "last_tab"
     private const val KEY_TAB_ORDER = "tab_order"
@@ -162,10 +164,13 @@ object YouTubeSettings {
 
     /** Names of the tabs you've turned off on the YouTube page. */
     fun hiddenTabs(context: Context): Set<String> =
-        prefs(context).getStringSet(KEY_HIDDEN_TABS, null)?.toSet() ?: emptySet()
+        prefs(context).getStringSet(KEY_HIDDEN_TABS, null)?.toSet().orEmpty().let {
+            // Saved while there was a Channels tab, which was still on: Subscriptions has the channels now, so it shows.
+            if (CHANNELS_TAB in it) it else it - YtTab.SUBSCRIPTIONS.name
+        }
 
     fun setTabVisible(context: Context, tab: YtTab, visible: Boolean) {
-        val next = hiddenTabs(context).toMutableSet().apply { if (visible) remove(tab.name) else add(tab.name) }
+        val next = hiddenTabs(context).toMutableSet().apply { if (visible) remove(tab.name) else add(tab.name); add(CHANNELS_TAB) }
         prefs(context).edit().putStringSet(KEY_HIDDEN_TABS, next).apply()
     }
 
@@ -192,7 +197,7 @@ object YouTubeSettings {
     fun lastTab(context: Context): YtTab {
         val visible = visibleTabs(context)
         if (!rememberLastTab(context)) return visible.first()
-        val saved = prefs(context).getString(KEY_LAST_TAB, null)
+        val saved = prefs(context).getString(KEY_LAST_TAB, null).let { if (it == CHANNELS_TAB) YtTab.SUBSCRIPTIONS.name else it }
         return visible.firstOrNull { it.name == saved } ?: visible.first()
     }
 

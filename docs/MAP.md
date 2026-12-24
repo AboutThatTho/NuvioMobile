@@ -1280,6 +1280,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/mobile
 
+- `MenuPillRoomTest.kt`: MenuPillRoomTest
 - `MobileGuidePanelTest.kt`: MobileGuidePanelTest
 - `MobileNoHighlightTest.kt`: MobileNoHighlightTest
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
@@ -1392,6 +1393,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `NothingCutOff.kt`: asTelevision(), assertNothingCutOff(), assertTapsFit()
 - `NothingCutOffTest.kt`: NothingCutOffTest
+- `TabletPill.kt`: TabletPill
 
 ## app/src/test/java/com/nuvio/tv/ui/theme
 

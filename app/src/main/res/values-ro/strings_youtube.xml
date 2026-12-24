@@ -181,7 +181,6 @@
     <string name="nutube_home_picked_sub">"YouTube personalizează pagina Acasă doar după conectare. Live, Muzică și Gaming funcționează și fără."</string>
     <string name="nutube_nothing_here">"Nimic de afișat"</string>
     <string name="nutube_nothing_here_sub">"YouTube a trimis înapoi o pagină goală. De obicei merge la a doua încercare."</string>
-    <string name="nutube_choose_channel">"Alege un canal ca să-i vezi cele mai noi videoclipuri"</string>
     <string name="nutube_recent_searches">"Căutările tale recente"</string>
     <string name="nutube_suggestions">"Sugestii"</string>
     <string name="nutube_clear_search_history">"Uită căutările recente"</string>

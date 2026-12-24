@@ -183,7 +183,6 @@
     <string name="nutube_home_picked_sub">"登入後 YouTube 才會個人化首頁。直播、音樂和遊戲不需帳戶。"</string>
     <string name="nutube_nothing_here">"沒有可顯示的內容"</string>
     <string name="nutube_nothing_here_sub">"YouTube 傳回了空白頁面。通常再試一次就好。"</string>
-    <string name="nutube_choose_channel">"選擇頻道以查看其最新影片"</string>
     <string name="nutube_recent_searches">"你最近的搜尋"</string>
     <string name="nutube_suggestions">"建議"</string>
     <string name="nutube_clear_search_history">"清除最近搜尋"</string>

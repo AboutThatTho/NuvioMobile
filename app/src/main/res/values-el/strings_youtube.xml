@@ -182,7 +182,6 @@
     <string name="nutube_home_picked_sub">"Το YouTube εξατομικεύει την Αρχική μόνο αφού συνδεθείτε. Ζωντανά, Μουσική και Gaming λειτουργούν και χωρίς σύνδεση."</string>
     <string name="nutube_nothing_here">"Τίποτα προς εμφάνιση"</string>
     <string name="nutube_nothing_here_sub">"Το YouTube έστειλε κενή σελίδα. Συνήθως δουλεύει με δεύτερη προσπάθεια."</string>
-    <string name="nutube_choose_channel">"Επιλέξτε κανάλι για να δείτε τα νέα βίντεο"</string>
     <string name="nutube_recent_searches">"Οι πρόσφατες αναζητήσεις σας"</string>
     <string name="nutube_suggestions">"Προτάσεις"</string>
     <string name="nutube_clear_search_history">"Διαγραφή πρόσφατων αναζητήσεων"</string>

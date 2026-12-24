@@ -192,7 +192,6 @@
     <string name="nutube_home_picked_sub">"YouTube साइन इन करने पर ही होम को निजी बनाता है। लाइव, संगीत और गेमिंग उसके बिना चलते हैं।"</string>
     <string name="nutube_nothing_here">"दिखाने को कुछ नहीं"</string>
     <string name="nutube_nothing_here_sub">"YouTube ने ख़ाली पेज भेजा। आम तौर पर दूसरी कोशिश में चल जाता है।"</string>
-    <string name="nutube_choose_channel">"नए वीडियो देखने के लिए कोई चैनल चुनें"</string>
     <string name="nutube_recent_searches">"आपकी हाल की खोजें"</string>
     <string name="nutube_suggestions">"सुझाव"</string>
     <string name="nutube_clear_search_history">"हाल की खोजें भूल जाएँ"</string>

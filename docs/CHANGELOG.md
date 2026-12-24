@@ -133,6 +133,7 @@ Everything since 1.2.6-beta.1.
 - Pressing Down from the search microphone goes to the first video on the page.
 - The search microphone shimmers while it listens, even when it hears nothing.
 - Liking or disliking a video no longer flashes a yellow message under the comments.
+- The Channels tab is gone, because Subscriptions does all it did: your channels are listed down the left, moving through them shows each one's videos, and OK opens its page.
 
 ### Music
 

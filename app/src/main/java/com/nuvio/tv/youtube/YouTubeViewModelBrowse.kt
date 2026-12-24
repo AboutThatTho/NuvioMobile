@@ -68,7 +68,6 @@ fun YouTubeViewModel.selectTab(tab: YtTab) {
             YtTab.SPORTS -> rows(content.sportsObserve.blockingFirst())
             YtTab.SUBSCRIPTIONS -> subscriptionsFeed()
             YtTab.SHORTS -> grid(content.shortsObserve.blockingFirst())
-            YtTab.CHANNELS -> grid(content.subscribedChannelsObserve.blockingFirst())
             YtTab.HISTORY -> grid(content.historyObserve.blockingFirst())
             YtTab.PLAYLISTS -> grid(content.playlistsObserve.blockingFirst())
         }

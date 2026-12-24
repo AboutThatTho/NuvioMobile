@@ -36,7 +36,6 @@
     <string name="nutube_home_picked_sub">YouTube solo personaliza Inicio cuando inicias sesión. En directo, Música y Juegos funcionan sin ella.</string>
     <string name="nutube_nothing_here">Nada aquí todavía</string>
     <string name="nutube_nothing_here_sub">YouTube ha devuelto una página vacía. Suele funcionar al segundo intento.</string>
-    <string name="nutube_choose_channel">Elige un canal y pulsa OK para ver sus vídeos.</string>
     <string name="nutube_waiting_approval">Esperando que lo apruebes...</string>
     <string name="nutube_recent_searches">Búsquedas recientes</string>
     <string name="nutube_suggestions">Sugerencias</string>

@@ -192,7 +192,6 @@
     <string name="nutube_home_picked_sub">"உள்நுழைந்த பின்பே YouTube முகப்பைத் தனிப்பயனாக்கும். Live, Music, Gaming அது இன்றியும் செயல்படும்."</string>
     <string name="nutube_nothing_here">"காட்ட எதுவும் இல்லை"</string>
     <string name="nutube_nothing_here_sub">"YouTube வெற்றுப் பக்கத்தை அனுப்பியது. பொதுவாக இரண்டாம் முயற்சியில் வேலை செய்யும்."</string>
-    <string name="nutube_choose_channel">"சமீபத்திய வீடியோக்களைக் காண ஒரு சேனலைத் தேர்ந்தெடுக்கவும்"</string>
     <string name="nutube_recent_searches">"உங்கள் சமீபத்திய தேடல்கள்"</string>
     <string name="nutube_suggestions">"பரிந்துரைகள்"</string>
     <string name="nutube_clear_search_history">"சமீபத்திய தேடல்களை மற"</string>

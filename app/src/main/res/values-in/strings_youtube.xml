@@ -182,7 +182,6 @@
     <string name="nutube_home_picked_sub">"YouTube hanya mempersonalisasi Beranda setelah Anda masuk. Live, Musik, dan Gaming berfungsi tanpanya."</string>
     <string name="nutube_nothing_here">"Tidak ada yang ditampilkan"</string>
     <string name="nutube_nothing_here_sub">"YouTube mengirim halaman kosong. Biasanya berhasil pada percobaan kedua."</string>
-    <string name="nutube_choose_channel">"Pilih saluran untuk melihat video terbarunya"</string>
     <string name="nutube_recent_searches">"Pencarian terbaru Anda"</string>
     <string name="nutube_suggestions">"Saran"</string>
     <string name="nutube_clear_search_history">"Lupakan pencarian terbaru"</string>
