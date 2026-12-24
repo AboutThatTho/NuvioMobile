@@ -141,6 +141,8 @@ Everything since 1.2.6-beta.1.
 - Liked Songs, Downloaded and History open on the same kind of page as a playlist.
 - Now Playing is laid out again: the song and its buttons on the left, with lyrics, Up Next or song info filling the right side. On a tablet held sideways, the song and its buttons run along the bottom.
 - Now Playing's buttons above and below the seek bar are plain white and the same size, and its Lyrics, Up Next and Info tabs are bigger and level with the top of the album cover.
+- Now Playing's background is a soft, frosted blur of the album art, in the art's own colors.
+- Lyrics that don't follow the song fade out at the bottom instead of ending on half a line, and the artist's name lines up with the song title.
 - Now Playing's other buttons are see-through like the ones on Home's carousel, so they take on the song's color.
 - Music's new texts (the New page, welcome page, ListenBrainz and listening stats) are translated into all 38 languages.
 - Lyrics follow the song: the line being sung is large and bold in the middle and lights up as it goes, with two lines before it and two after it softly out of focus.
