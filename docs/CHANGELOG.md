@@ -184,6 +184,7 @@ Everything since 1.2.6-beta.1.
 - Send a VPN file to the TV from your phone.
 - Hold the Home button to open Quick Settings anywhere, also during a movie or over apps like Netflix. Change it or turn it off in the Button Mapper.
 - When you open the panel outside Home, it shows what's playing. Now Playing has a new look, the same on Home.
+- Pinned apps are in place as soon as the panel opens, so its tiles no longer move down.
 - Pick the buttons Now Playing has (previous, play, next, favorite) in Settings > Launcher > Now Playing. Previous is off to start with.
 - The last 6 apps you used are at the top of the panel's Apps drawer.
 - A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
