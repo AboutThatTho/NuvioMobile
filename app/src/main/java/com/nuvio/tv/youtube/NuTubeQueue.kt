@@ -1,7 +1,13 @@
 package com.nuvio.tv.youtube
 
 import android.widget.Toast
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -9,7 +15,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusProperties
+import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -17,9 +27,13 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -67,6 +81,51 @@ internal fun rememberNuTubeQueue(): List<YtItem> {
     remember { NuTubeQueue.after("") } // Lets another profile's queue go
     val items by NuTubeQueue.items.collectAsState()
     return items
+}
+
+/** [page] with the queue as its first row, on nuTube's Home while something is queued; and that row, or null. */
+internal fun withQueue(page: YtUiState, queued: List<YtItem>, title: String): Pair<YtUiState, YtRow?> {
+    if (queued.isEmpty() || page.tab != YtTab.HOME || page.subTitle != null || page.rows.isEmpty()) return page to null
+    val row = YtRow(title, queued)
+    return page.copy(rows = listOf(row) + page.rows) to row
+}
+
+@Composable
+internal fun rememberWithQueue(page: YtUiState): Pair<YtUiState, YtRow?> {
+    val queued = rememberNuTubeQueue()
+    val title = stringResource(R.string.iptv_od_queue)
+    return remember(page, queued, title) { withQueue(page, queued, title) }
+}
+
+/** Over the queue's cards: its name and Play Queue, which Up from a card reaches. */
+@Composable
+internal fun NuTubeQueueTitle(focus: FocusRequester, up: FocusRequester?, down: FocusRequester, onPlay: () -> Unit) {
+    Row(
+        Modifier.padding(start = CARD_EDGE, bottom = NuvioTheme.spacing.xs),
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+    ) {
+        Text(stringResource(R.string.iptv_od_queue), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
+        NuvioActionButton(
+            stringResource(R.string.nutube_queue_play), onPlay,
+            Modifier.focusRequester(focus).focusProperties {
+                if (up != null) this.up = up
+                this.down = down
+                right = FocusRequester.Cancel
+            },
+            icon = Icons.Default.PlayArrow
+        )
+    }
+}
+
+/** A card taken out of the queue took the highlight with it: on to the queue's first card, or the page's. */
+@Composable
+internal fun KeepQueueFocus(row: YtRow?, nav: FeedNavigation, firstCard: FocusRequester?) {
+    val size = row?.items?.size ?: 0
+    val before = remember(nav) { intArrayOf(size) }
+    LaunchedEffect(size) {
+        if (size < before[0] && nav.row == 0) focusSoon(firstCard)
+        before[0] = size
+    }
 }
 
 /** The queue's rows in a video's menu. */

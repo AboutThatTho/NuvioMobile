@@ -4,5 +4,6 @@
     <string name="nutube_queue_add">Thêm vào hàng đợi</string>
     <string name="nutube_queue_remove">Xóa khỏi hàng đợi</string>
     <string name="nutube_queue_added">Đã thêm vào hàng đợi</string>
+    <string name="nutube_queue_play">Phát hàng đợi</string>
     <string name="nutube_share">Chia sẻ</string>
 </resources>

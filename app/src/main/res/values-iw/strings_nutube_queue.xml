@@ -4,5 +4,6 @@
     <string name="nutube_queue_add">הוספה לתור</string>
     <string name="nutube_queue_remove">הסרה מהתור</string>
     <string name="nutube_queue_added">נוסף לתור</string>
+    <string name="nutube_queue_play">הפעלת התור</string>
     <string name="nutube_share">שיתוף</string>
 </resources>

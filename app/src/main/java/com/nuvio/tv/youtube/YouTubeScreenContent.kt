@@ -101,7 +101,7 @@ private fun uniqueKeys(keys: List<String>): List<String> {
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
 @Composable
 internal fun Content(
-    state: YtUiState,
+    page: YtUiState,
     account: YouTubeAccountState,
     viewModel: YouTubeViewModel,
     onPlay: (YtItem) -> Unit,
@@ -121,6 +121,7 @@ internal fun Content(
      */
     header: (@Composable () -> Unit)? = null
 ) {
+    val (state, queueRow) = rememberWithQueue(page)
     val context = androidx.compose.ui.platform.LocalContext.current
     // Cards follow Home's wide cards (Settings > Layout poster size); a phone fits two.
     val usualCardWidth = rememberNuTubeCardWidth(pageStartInset + pageEndInset, inRow = state.rows.isNotEmpty())
@@ -245,8 +246,11 @@ internal fun Content(
               }
               needsInitialFocus = false
           }
+          KeepQueueFocus(queueRow, nav, firstCardFocus)
+          // The queue's row left while it had the focus: the page scrolls to its rows again.
+          LaunchedEffect(queueRow == null) { if (queueRow == null && header == null) headerRowFocused.value = false }
           LaunchedEffect(headerRowFocused.value) {
-              if (header != null && headerRowFocused.value && rowsState.canScrollBackward) rowsState.animateScrollToItem(0)
+              if ((header != null || queueRow != null) && headerRowFocused.value && rowsState.canScrollBackward) rowsState.animateScrollToItem(0)
           }
           LaunchedEffect(feedScrollToTopTick) {
               if (feedScrollToTopTick > 0) {
@@ -298,9 +302,13 @@ internal fun Content(
                 LaunchedEffect(needsInitialFocus, targetRow, targetRowVideo) {
                     if (needsInitialFocus && rowIndex == targetRow && targetRowVideo >= 0) rowState.scrollToItem(targetRowVideo)
                 }
-                Column(if (header != null && rowIndex == 0) Modifier.onFocusChanged { headerRowFocused.value = it.hasFocus } else Modifier) {
+                val isQueue = row === queueRow
+                val playQueueFocus = remember { FocusRequester() }
+                Column(if ((header != null || isQueue) && rowIndex == 0) Modifier.onFocusChanged { headerRowFocused.value = it.hasFocus } else Modifier) {
                     if (rowIndex == 0) header?.invoke()
-                    if (row.title.isNotBlank()) {
+                    if (isQueue) NuTubeQueueTitle(playQueueFocus, tabsFocus, nav.rowStart(rowKey)) {
+                        viewModel.openCard(row.items.first(), row.items, onPlay)
+                    } else if (row.title.isNotBlank()) {
                         Text(
                             nuTubeTitleCase(row.title),
                             style = androidx.tv.material3.MaterialTheme.typography.titleMedium,
@@ -318,7 +326,7 @@ internal fun Content(
                             horizontalArrangement = Arrangement.spacedBy(CARD_GAP)
                         ) {
                             itemsIndexed(row.items, key = { _, v -> itemKey(v) }) { i, v ->
-                                ItemCard(v, viewModel, Modifier.width(usualCardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
+                                ItemCard(v, viewModel, Modifier.width(usualCardWidth).then(if (i == 0) Modifier.focusRequester(nav.rowStart(rowKey)) else Modifier), requestInitialFocus = (canRequestInitialFocus && !headerFirst && rowIndex == targetRow && i == targetRowVideo) || itemKey(v) == refocusKey, upFocusRequester = if (isQueue) playQueueFocus else if (rowIndex == 0) tabsFocus else null, externalFocusRequester = if (rowIndex == firstRowIndex && i == 0) firstCardFocus else null, onInitialFocus = { needsInitialFocus = false; viewModel.refocusDone() }, stopRight = i == row.items.size - 1, onFocused = {
                                     nav.focused(rowIndex, i)
                                     viewModel.prefetch(v)
                                     // Bring the row the user just entered to the top once, not on
@@ -327,8 +335,8 @@ internal fun Content(
                                         lastFocusedRow = rowIndex
                                         onFeedRowFocused(rowIndex)
                                     }
-                                    if (row.canLoadMore && i >= row.items.size - 4) viewModel.loadMoreRow(rowIndex)
-                                }, onLongClick = { viewModel.openMenu(v, rowTitle = row.title.takeIf { state.tab == YtTab.HOME && state.subTitle == null && it.isNotBlank() }) }) {
+                                    if (row.canLoadMore && i >= row.items.size - 4) viewModel.loadMoreRow(if (queueRow != null) rowIndex - 1 else rowIndex)
+                                }, onLongClick = { viewModel.openMenu(v, rowTitle = row.title.takeIf { !isQueue && state.tab == YtTab.HOME && state.subTitle == null && it.isNotBlank() }) }) {
                                     viewModel.openCard(v, row.items, onPlay)
                                 }
                             }

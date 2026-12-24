@@ -37,4 +37,15 @@ class NuTubeQueueTest {
         assertFalse(NuTubeQueue.canHold(video("a", live = true)))
         assertFalse(NuTubeQueue.canHold(video("a", short = true)))
     }
+
+    @Test fun `the queue is the first row of nuTube's Home, and of nothing else`() {
+        val home = YtUiState(rows = listOf(YtRow("Recommended", listOf(video("x")))))
+        val (page, row) = withQueue(home, listOf(video("a"), video("b")), "Queue")
+        assertEquals(listOf("Queue", "Recommended"), page.rows.map { it.title })
+        assertEquals(listOf("a", "b"), row?.items?.map { it.videoId })
+        assertNull(withQueue(home, emptyList(), "Queue").second)
+        for (other in listOf(home.copy(tab = YtTab.MUSIC), home.copy(subTitle = "A channel"), home.copy(rows = emptyList()))) {
+            assertEquals(other to null, withQueue(other, listOf(video("a")), "Queue"))
+        }
+    }
 }

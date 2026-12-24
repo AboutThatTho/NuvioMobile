@@ -4,5 +4,6 @@
     <string name="nutube_queue_add">Add to Queue</string>
     <string name="nutube_queue_remove">Remove from Queue</string>
     <string name="nutube_queue_added">Added to the queue</string>
+    <string name="nutube_queue_play">Play Queue</string>
     <string name="nutube_share">Share</string>
 </resources>

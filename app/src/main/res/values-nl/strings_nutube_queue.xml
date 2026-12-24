@@ -4,5 +4,6 @@
     <string name="nutube_queue_add">Toevoegen aan wachtrij</string>
     <string name="nutube_queue_remove">Verwijderen uit wachtrij</string>
     <string name="nutube_queue_added">Toegevoegd aan de wachtrij</string>
+    <string name="nutube_queue_play">Wachtrij afspelen</string>
     <string name="nutube_share">Delen</string>
 </resources>

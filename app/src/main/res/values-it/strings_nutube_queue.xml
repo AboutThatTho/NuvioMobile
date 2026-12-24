@@ -4,5 +4,6 @@
     <string name="nutube_queue_add">Aggiungi alla coda</string>
     <string name="nutube_queue_remove">Rimuovi dalla coda</string>
     <string name="nutube_queue_added">Aggiunto alla coda</string>
+    <string name="nutube_queue_play">Riproduci la coda</string>
     <string name="nutube_share">Condividi</string>
 </resources>

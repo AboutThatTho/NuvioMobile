@@ -4,5 +4,6 @@
     <string name="nutube_queue_add">Añadir a la cola</string>
     <string name="nutube_queue_remove">Quitar de la cola</string>
     <string name="nutube_queue_added">Añadido a la cola</string>
+    <string name="nutube_queue_play">Reproducir la cola</string>
     <string name="nutube_share">Compartir</string>
 </resources>

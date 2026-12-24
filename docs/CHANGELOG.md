@@ -124,7 +124,7 @@ Everything since 1.2.6-beta.1.
 - Not Interested always takes the video away.
 - The player's row of buttons is shorter: More Actions slides out Video Quality, Chapters and Related, Download, Play the Next Video and Hide This Channel.
 - Previous and Next only show when you're playing from a playlist, and follow its order. Next also shows when there are videos in your queue.
-- A play queue: hold OK on a video for Play Next or Add to Queue. The queue plays before anything else, and you can see it above the related videos.
+- A play queue: hold OK on a video for Play Next or Add to Queue. The queue plays before anything else. It is the first row on nuTube's Home, with a Play Queue button, and shows above the related videos in the player.
 - Hold OK while a video plays to watch at 2x speed, and let go to return to normal.
 - Picking a related video no longer loads forever when the video you were watching was opened from Home.
 - A Description button in the player. Press OK on a time in the description to jump there.

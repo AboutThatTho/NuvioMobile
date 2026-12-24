@@ -4,5 +4,6 @@
     <string name="nutube_queue_add">Adaugă în coadă</string>
     <string name="nutube_queue_remove">Elimină din coadă</string>
     <string name="nutube_queue_added">Adăugat în coadă</string>
+    <string name="nutube_queue_play">Redă coada</string>
     <string name="nutube_share">Distribuie</string>
 </resources>

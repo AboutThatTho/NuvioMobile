@@ -4,5 +4,6 @@
     <string name="nutube_queue_add">Adicionar à fila</string>
     <string name="nutube_queue_remove">Remover da fila</string>
     <string name="nutube_queue_added">Adicionado à fila</string>
+    <string name="nutube_queue_play">Reproduzir a fila</string>
     <string name="nutube_share">Compartilhar</string>
 </resources>

@@ -4,5 +4,6 @@
     <string name="nutube_queue_add">कतार में जोड़ें</string>
     <string name="nutube_queue_remove">कतार से हटाएं</string>
     <string name="nutube_queue_added">कतार में जोड़ा गया</string>
+    <string name="nutube_queue_play">कतार चलाएं</string>
     <string name="nutube_share">शेयर करें</string>
 </resources>
