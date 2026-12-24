@@ -657,7 +657,7 @@
     <string name="iptv_sports_follow">Follow</string>
     <string name="iptv_sports_exclude_a_title">Exclude a title</string>
     <string name="iptv_sports_edit_excluded_title">Edit excluded title</string>
-    <string name="iptv_sports_exclude_title_hint">Programme title or phrase</string>
+    <string name="iptv_sports_exclude_title_hint">Program title or phrase</string>
     <string name="iptv_sports_excluded_guide_titles">Excluded guide titles</string>
     <string name="iptv_sports_excluded_guide_titles_hint">Hide Sports Hub listings whose guide title contains one of these phrases.</string>
     <string name="iptv_sports_add_a_title">Add a title…</string>
@@ -777,7 +777,7 @@
     <string name="iptv_rec_problem_stalker_dropped">The Stalker stream connection dropped</string>
     <string name="iptv_rec_problem_connection_dropped">The connection dropped (%1$s)</string>
     <string name="iptv_rec_problem_reconnected">; it reconnected where it could</string>
-    <string name="iptv_rec_problem_archive_incomplete">The portal archive download ended before the whole programme was saved.</string>
+    <string name="iptv_rec_problem_archive_incomplete">The portal archive download ended before the whole program was saved.</string>
     <string name="iptv_rec_problem_nothing_recorded">Nothing could be recorded from this channel</string>
     <string name="iptv_rec_problem_stream_unreadable">This channel\'s stream couldn\'t be read</string>
     <string name="iptv_rec_problem_encrypted">This channel is encrypted and can\'t be recorded</string>
@@ -1247,7 +1247,7 @@
 <string name="iptv_stalker_err_auth_failed">The Stalker portal rejected the account credentials.</string>
 <string name="iptv_stalker_err_unsupported">This Stalker portal does not support the requested operation.</string>
 <string name="iptv_stalker_err_ambiguous_files">This movie contains multiple provider files. Selecting or combining these files is not supported yet.</string>
-<string name="iptv_stalker_err_pagination">The portal did not return a complete, consistent catalogue.</string>
+<string name="iptv_stalker_err_pagination">The portal did not return a complete, consistent catalog.</string>
 <string name="iptv_stalker_err_too_large">The portal response exceeds the safe import limit.</string>
 <string name="iptv_stalker_err_stale_session">The Stalker source changed while the request was running.</string>
 <string name="iptv_stalker_err_link_unavailable">The provider did not return a playable stream link.</string>
