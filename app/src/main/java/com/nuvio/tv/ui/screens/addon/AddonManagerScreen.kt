@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.skinRestFill
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
@@ -65,7 +68,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
@@ -439,7 +441,7 @@ fun AddonManagerScreen(
             if (viewModel.isReadOnly) {
                     Card(
                         modifier = Modifier.fillMaxWidth(),
-                        colors = CardDefaults.cardColors(containerColor = Color(0xFF1A3A5C)),
+                        colors = CardDefaults.cardColors(containerColor = skinRestFill(Color(0xFF1A3A5C))),
                         shape = RoundedCornerShape(NuvioTheme.radii.md)
                     ) {
                         Text(
@@ -541,7 +543,7 @@ fun AddonManagerScreen(
                                     }
                                 }
 
-                                Button(
+                                NuvioRowButton(
                                     onClick = {
                                         viewModel.installAddon()
                                         isEditing = false
@@ -552,13 +554,8 @@ fun AddonManagerScreen(
                                     modifier = Modifier
                                         .focusRequester(installButtonFocusRequester)
                                         .semantics { role = Role.Button },
-                                    colors = ButtonDefaults.colors(
-                                        containerColor = NuvioTheme.colors.BackgroundCard,
-                                        contentColor = NuvioTheme.colors.TextPrimary,
-                                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                        focusedContentColor = NuvioTheme.colors.FocusContent
-                                    ),
-                                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                                    ink = NuvioTheme.colors.TextPrimary,
+                                    classicRing = false
                                 ) {
                                     Text(text = if (uiState.isInstalling) stringResource(R.string.addon_installing) else stringResource(R.string.addon_install_btn))
                                 }
@@ -744,15 +741,14 @@ fun AddonManagerScreen(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.End)
                 ) {
-                    Button(
+                    NuvioActionButton(
+                        text = stringResource(R.string.addon_delete_no),
                         onClick = dismissDeleteDialog,
                         modifier = Modifier
                             .focusRequester(deleteDialogFocusRequester)
-                            .semantics { role = Role.Button }
-                    ) {
-                        Text(stringResource(R.string.addon_delete_no))
-                    }
-                    Button(
+                    )
+                    NuvioActionButton(
+                        text = stringResource(R.string.addon_delete_yes),
                         onClick = {
                             val currentAddons = uiState.installedAddons
                             val deletedIndex = currentAddons.indexOfFirst { it.baseUrl == addonUrl }
@@ -764,11 +760,8 @@ fun AddonManagerScreen(
                             )
                             viewModel.removeAddon(addonUrl)
                             addonUrlPendingDeletion = null
-                        },
-                        modifier = Modifier.semantics { role = Role.Button }
-                    ) {
-                        Text(stringResource(R.string.addon_delete_yes))
-                    }
+                        }
+                    )
                 }
             }
         }

@@ -2,7 +2,8 @@
 
 package com.nuvio.tv.ui.screens.addon
 
-import com.nuvio.tv.ui.components.NuvioSwitch
+import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.NuvioSwitchButton
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioMotion
@@ -48,30 +49,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
-import androidx.tv.material3.Switch
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.TvReorderList
-import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.screens.settings.SettingsVerticalScrollIndicators
 import com.nuvio.tv.ui.screens.settings.settingsArrowRoom
 import androidx.compose.ui.res.stringResource
@@ -333,36 +323,15 @@ private fun CatalogOrderHeader(
                 color = NuvioTheme.colors.TextSecondary,
             )
         }
-        Surface(
-            onClick = {
+        NuvioSwitchButton(
+            on = followAddonsOrder,
+            onToggle = {
                 if (movingKey == null) {
                     onToggleFollowAddons(!followAddonsOrder)
                 }
             },
-            modifier = Modifier.semantics {
-                role = Role.Switch
-                toggleableState = if (followAddonsOrder) ToggleableState.On else ToggleableState.Off
-            },
-            colors = ClickableSurfaceDefaults.colors(
-                containerColor = Color.Transparent,
-                focusedContainerColor = NuvioTheme.colors.FocusBackground
-            ),
-            border = ClickableSurfaceDefaults.border(
-                focusedBorder = Border(
-                    border = skinControlRing(NuvioTheme.spacing.xxs),
-                    shape = RoundedCornerShape(NuvioTheme.radii.md)
-                )
-            ),
-            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
-        ) {
-            Box(
-                modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                contentAlignment = Alignment.Center
-            ) {
-                NuvioSwitch(followAddonsOrder, enabled = movingKey == null)
-            }
-        }
+            enabled = movingKey == null
+        )
     }
     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
     extras()
@@ -493,22 +462,9 @@ private fun CatalogOrderCard(
             ) {
                 // A Live TV or Sports row's options.
                 if (onEdit != null) {
-                    Button(
+                    NuvioRowButton(
                         onClick = onEdit,
-                        enabled = actionsEnabled && !isMoving,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextSecondary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.FocusContent
-                        ),
-                        border = ButtonDefaults.border(
-                            focusedBorder = Border(
-                                border = skinControlRing(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            )
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                        enabled = actionsEnabled && !isMoving
                     ) {
                         Icon(imageVector = Icons.Default.Edit, contentDescription = null)
                         Spacer(modifier = Modifier.width(NuvioTheme.spacing.xs))
@@ -518,53 +474,17 @@ private fun CatalogOrderCard(
                 val toggleLabel = stringResource(
                     if (item.isDisabled) R.string.catalog_order_enable else R.string.catalog_order_disable
                 )
-                Surface(
-                    onClick = {
+                NuvioSwitchButton(
+                    on = !item.isDisabled,
+                    onToggle = {
                         if (actionsEnabled && !isMoving) onToggleEnabled()
                     },
-                    modifier = Modifier.semantics {
-                        role = Role.Switch
-                        contentDescription = toggleLabel
-                        toggleableState = if (item.isDisabled) ToggleableState.Off else ToggleableState.On
-                    },
-                    colors = ClickableSurfaceDefaults.colors(
-                        containerColor = Color.Transparent,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    border = ClickableSurfaceDefaults.border(
-                        focusedBorder = Border(
-                            border = skinControlRing(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        )
-                    ),
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
-                ) {
-                    Box(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        NuvioSwitch(!item.isDisabled)
-                    }
-                }
+                    label = toggleLabel
+                )
                 if (item.isPinnedToTop) {
-                    Button(
+                    NuvioRowButton(
                         onClick = onPinnedMoveAttempt,
-                        enabled = actionsEnabled,
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.BackgroundCard,
-                            contentColor = NuvioTheme.colors.TextSecondary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.FocusContent
-                        ),
-                        border = ButtonDefaults.border(
-                            focusedBorder = Border(
-                                border = skinControlRing(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            ),
-                            focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                        enabled = actionsEnabled
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Lock,
@@ -572,32 +492,10 @@ private fun CatalogOrderCard(
                         )
                     }
                 } else {
-                    Button(
+                    NuvioRowButton(
                         onClick = if (isMoving) onConfirmMove else onStartMove,
                         enabled = isMoving || (item.canMove && actionsEnabled),
-                        colors = if (isMoving) {
-                            ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.Secondary,
-                                contentColor = NuvioTheme.colors.OnSecondary,
-                                focusedContainerColor = NuvioTheme.colors.SecondaryVariant,
-                                focusedContentColor = NuvioTheme.colors.OnSecondary,
-                            )
-                        } else {
-                            ButtonDefaults.colors(
-                                containerColor = NuvioTheme.colors.BackgroundCard,
-                                contentColor = NuvioTheme.colors.TextSecondary,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.FocusContent
-                            )
-                        },
-                        border = ButtonDefaults.border(
-                            focusedBorder = Border(
-                                border = skinControlRing(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            ),
-                            focusedDisabledBorder = tvReorderDisabledFocusBorder(RoundedCornerShape(NuvioTheme.radii.md))
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                        strong = isMoving
                     ) {
                         Icon(
                             imageVector = Icons.Default.Reorder,

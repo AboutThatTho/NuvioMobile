@@ -121,6 +121,8 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
 - `MuiFocusBox(row = true)`: a list row on the redesigned pages, with the look of `nuvioRowLook`. Keep the row's own fill
   clear while it has the highlight. `nuvioRowLook(edge)` draws a line round a row that looks like a card.
 - `NuvioMenuRow`: a line of a menu or a choosing list: its name, what it is set to, a tick when it is the one picked.
+- `NuvioRowButton` and `NuvioSwitchButton` (`NuvioRowParts.kt`): the small buttons at the end of a row (move, edit, delete, a choice of a few)
+  and a switch that is highlighted on its own, in the lists of add-ons, catalogs, collections and folders. The row itself is a `NuvioRowCard`.
 - `NuvioPlayerCard` (`NuvioPlayerParts.kt`): a row, card or button over a film, in the player's panels and pop-ups. `selected` is the one in
   use, in the accent. `NuvioStepButton` is a plus or minus beside a value, `NuvioColorDot` a colour to pick. `ring` only says what Classic
   draws round a highlighted one; every other theme draws its own.

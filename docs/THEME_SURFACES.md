@@ -411,7 +411,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 160 in 70 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 129 in 66 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -423,7 +423,8 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `AppIconChoiceDialog.kt`
   - `NuvioOverlay.kt`
   - `NuvioParts.kt` ×3
-  - `NuvioPlayerParts.kt` ×2
+  - `NuvioPlayerParts.kt` ×3
+  - `NuvioRowParts.kt` ×2
   - `NuvioTile.kt`
   - `P2pConsentDialog.kt` ×3
   - `ProfileEditorTabs.kt`
@@ -438,19 +439,14 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `AccountSettingsContent.kt`
   - `InputField.kt` ×2
 - `ui/screens/addon/`
-  - `AddonManagerCards.kt` ×5
+  - `AddonManagerCards.kt` ×2
   - `AddonManagerDialogs.kt` ×2
-  - `AddonManagerEntryCards.kt` ×2
   - `AddonManagerScreen.kt` ×2
-  - `CatalogOrderScreen.kt` ×6
+  - `CatalogOrderScreen.kt`
 - `ui/screens/collection/`
-  - `CollectionEditorCatalogPicker.kt`
   - `CollectionEditorControls.kt` ×2
-  - `CollectionEditorFolderContent.kt` ×11
-  - `CollectionEditorGenreEmojiPickers.kt` ×2
-  - `CollectionEditorScreen.kt` ×7
-  - `CollectionEditorTmdbPicker.kt`
-  - `CollectionManagementScreen.kt` ×4
+  - `CollectionEditorGenreEmojiPickers.kt`
+  - `CollectionManagementScreen.kt`
 - `ui/screens/detail/`
   - `CommentsSection.kt`
   - `HeroActionLook.kt`
@@ -585,9 +581,10 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
 
 ## Control edges
 
-Light edge of a small control at rest (`skinControlBorder`). 3 in 3 files.
+Light edge of a small control at rest (`skinControlBorder`). 4 in 4 files.
 
 - `ui/components/`
+  - `NuvioRowParts.kt`
   - `NuvioTabs.kt`
   - `NuvioTile.kt`
 - `music/`
@@ -668,7 +665,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 134 in 62 files.
+Other values of the theme (`NuvioTheme.skin`). 137 in 63 files.
 
 - `./`
   - `MainActivity.kt`
@@ -697,6 +694,7 @@ Other values of the theme (`NuvioTheme.skin`). 134 in 62 files.
   - `NuvioOverlay.kt` ×6
   - `NuvioParts.kt` ×3
   - `NuvioPlayerParts.kt` ×3
+  - `NuvioRowParts.kt` ×3
   - `NuvioTabs.kt` ×6
   - `NuvioTile.kt` ×7
 - `ui/navigation/`
