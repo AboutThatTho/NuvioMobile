@@ -190,8 +190,6 @@ ${tabButtons}
     height: 40px;
     width: auto;
     margin-bottom: 0.5rem;
-    filter: brightness(0) invert(1);
-    opacity: 0.9;
   }
   .header p {
     font-size: 0.875rem;
@@ -1137,7 +1135,7 @@ ${LiveRowsWebPage.css()}
 <body>
 <div class="page">
   <div class="header">
-    <img src="/logo.png" alt="NuvioTV" class="header-logo">
+    <img src="/logo.png" alt="Nuvio Launcher" class="header-logo">
     <p>$pageSubtitle</p>
   </div>
 

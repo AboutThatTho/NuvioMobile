@@ -412,7 +412,7 @@
     <string name="about_licenses_attributions">Лицензи и посочване на авторството</string>
     <string name="about_licenses_attributions_subtitle">Източници на данни, благодарности и лицензи за Android</string>
     <string name="licenses_attributions_title">Лицензи и посочване на авторството</string>
-    <string name="licenses_attributions_subtitle">Доставчици на данни, кредити за услуги и лицензи за възпроизвеждане на Android, използвани от Nuvio TV.</string>
+    <string name="licenses_attributions_subtitle">Доставчици на данни, кредити за услуги и лицензи за възпроизвеждане на Android, използвани от Nuvio Launcher.</string>
     <string name="licenses_attributions_section_app">ЛИЦЕНЗ ЗА ПРИЛОЖЕНИЕ</string>
     <string name="licenses_attributions_section_data">ДАННИ И УСЛУГИ</string>
     <string name="licenses_attributions_section_playback">ЛИЦЕНЗИ ЗА ВЪЗПРОИЗВЕЖДАНЕ НА ANDROID</string>
@@ -2217,7 +2217,7 @@
     <string name="cd_trailer_controls">Управление на трейлъра</string>
     <string name="cd_seek_bar">Лента за търсене</string>
     <string name="cd_unlink">Прекратяване на връзката</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Лого на Trakt</string>
     <string name="cd_trakt_qr">QR код за активиране на Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2228,7 +2228,6 @@
     <string name="cd_expand">Разгъване на %1$s</string>
     <string name="cd_collapse">Свиване на %1$s</string>
     <string name="cd_qr_login">QR код за вход</string>
-    <string name="cd_nuvio">Nuvio</string>
     <string name="debug_signin_success">Влизането е осъществено успешно</string>
     <string name="debug_generate_description">Генериран от грешки %1$s елемент #%2$d</string>
     <string name="debug_generate_result_failed">Неуспешно: %1$s</string>
@@ -2544,7 +2543,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Без CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Без REMUX/HDR</string>
     <!-- Playback settings sections --> 
-    <string name="playback_player_internal_desc">Използване на вградения плейър на NuvioTV</string>
+    <string name="playback_player_internal_desc">Използване на вградения плейър на Nuvio Launcher</string>
     <!-- Player runtime: torrent overlay + tracks --> 
     <string name="player_torrent_peer_info">%1$d начални точки · %2$d пиъри</string>
     <string name="player_torrent_buffered_status">%1$s буфериран · %2$s · %3$s</string>

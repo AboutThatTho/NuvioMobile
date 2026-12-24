@@ -224,3 +224,8 @@ Everything since 1.2.6-beta.1.
 - Create Your Own Channel: the line of text under the title is gone, so the top of the page has room to breathe.
 - Create Your Own Channel: the "Kind" row is now called "Genre", in every language.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
+- The app is now called "Nuvio Launcher" everywhere, in every language, including the name under its icon. Test builds are called "Nuvio Launcher Test".
+- New app icon on phones and tablets: the Nuvio logo with "Launcher" under it, filling the whole icon, in all six icon colors.
+- New TV banner with the new logo, in all six icon colors.
+- The new logo replaces the old one in About, on the sign-in screen and on every page your phone opens, in the color you picked for the app icon.
+- Backups now save in Downloads › Nuvio Launcher. Backups you made before still show up under Restore.

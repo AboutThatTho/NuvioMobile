@@ -430,7 +430,7 @@
     <string name="about_licenses_attributions">Licencek és köszönetnyilvánítások</string>
     <string name="about_licenses_attributions_subtitle">Adatforrások, köszönetnyilvánítások és Android licencek</string>
     <string name="licenses_attributions_title">Licencek és köszönetnyilvánítások</string>
-    <string name="licenses_attributions_subtitle">A Nuvio TV által használt adatszolgáltatók, szolgáltatási köszönetnyilvánítások és Android lejátszási licencek.</string>
+    <string name="licenses_attributions_subtitle">A Nuvio Launcher által használt adatszolgáltatók, szolgáltatási köszönetnyilvánítások és Android lejátszási licencek.</string>
     <string name="licenses_attributions_section_app">ALKALMAZÁSLICENC</string>
     <string name="licenses_attributions_section_data">ADATOK ÉS SZOLGÁLTATÁSOK</string>
     <string name="licenses_attributions_section_playback">ANDROID LEJÁTSZÁSI LICENCEK</string>
@@ -2427,7 +2427,7 @@
     <string name="cd_trailer_controls">Előzetes vezérlői</string>
     <string name="cd_seek_bar">Lejátszási pozíció csúszkája</string>
     <string name="cd_unlink">Leválasztás</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Trakt logó</string>
     <string name="cd_trakt_qr">Trakt aktivációs QR-kód</string>
     <string name="cd_imdb">IMDb</string>
@@ -2438,7 +2438,6 @@
     <string name="cd_expand">Kibontás: %1$s</string>
     <string name="cd_collapse">Összecsukás: %1$s</string>
     <string name="cd_qr_login">QR-kódos bejelentkezés</string>
-    <string name="cd_nuvio">Nuvio</string>
     <string name="debug_signin_success">Sikeres bejelentkezés</string>
     <string name="debug_generate_description">Debug-generált %1$s elem #%2$d</string>
     <string name="debug_generate_result_failed">Sikertelen: %1$s</string>
@@ -2765,7 +2764,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">CAM/TS kizárása</string>
     <string name="autoplay_regex_preset_no_remux_hdr">REMUX/HDR kizárása</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">A NuvioTV beépített lejátszójának használata</string>
+    <string name="playback_player_internal_desc">A Nuvio Launcher beépített lejátszójának használata</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeder · %2$d peer</string>
     <string name="player_torrent_buffered_status">%1$s pufferelve · %2$s · %3$s</string>

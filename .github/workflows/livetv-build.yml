@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       test_build:
-        description: "Test build: installs next to your real app as \"Nuvio + IPTV Test\""
+        description: "Test build: installs next to your real app as \"Nuvio Launcher Test\""
         required: false
         type: boolean
         default: false
@@ -135,7 +135,7 @@ jobs:
       - name: Name the test build
         if: ${{ inputs.test_build }}
         run: |
-          # "Nuvio + IPTV" -> "Nuvio + IPTV Test" in every language, so the two apps are easy to
+          # "Nuvio Launcher" -> "Nuvio Launcher Test" in every language, so the two apps are easy to
           # tell apart on the home screen.
           for f in app/src/full/res/values*/livetv_app_name.xml; do
             sed -i 's#>\([^<]*\)</string>#>\1 Test</string>#' "$f"

@@ -144,10 +144,10 @@
     <string name="preflight_ready_body">"Leia o código com o telemóvel e ele faz o resto."</string>
     <string name="preflight_ready_body_fire">"Leia o código com o telemóvel. Quando a TV mostrar um pedido de ligação e depois Permitir depuração, prima Baixo e depois OK em cada um."</string>
     <string name="setup_flow_welcome_heading">"Vamos configurar"</string>
-    <string name="setup_home_body">"O Android vai pedir-lhe que escolha uma app de Início. Escolha Nuvio TV Launcher e depois Definir como predefinida."</string>
+    <string name="setup_home_body">"O Android vai pedir-lhe que escolha uma app de Início. Escolha Nuvio Launcher e depois Definir como predefinida."</string>
     <string name="setup_home_title">"Faça do Nuvio a sua app de Início"</string>
     <string name="setup_notifications_body">"Permite que o Nuvio mostre as notificações da TV no sino do ecrã Início."</string>
-    <string name="setup_notifications_hint">"Na lista que abrir, ligue Nuvio TV Launcher e prima Voltar."</string>
+    <string name="setup_notifications_hint">"Na lista que abrir, ligue Nuvio Launcher e prima Voltar."</string>
     <string name="setup_notifications_title">"Mostrar as notificações da TV"</string>
     <string name="setup_override_blocked">"O Android bloqueia esta opção para apps que não foram instaladas da Play Store, e esta TV não tem um menu para a permitir."</string>
     <string name="setup_override_body">"O Google TV abre primeiro o seu próprio ecrã inicial. A substituição do botão Início permite que o Nuvio assuma o lugar."</string>

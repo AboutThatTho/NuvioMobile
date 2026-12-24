@@ -144,10 +144,10 @@
     <string name="preflight_ready_body">"Сканирайте кода с телефона си и той ще свърши останалото."</string>
     <string name="preflight_ready_body_fire">"Сканирайте кода с телефона си. Когато телевизорът покаже заявка за свързване, а после разрешение за отстраняване на грешки, всеки път натиснете Надолу, после OK."</string>
     <string name="setup_flow_welcome_heading">"Да го настроим"</string>
-    <string name="setup_home_body">"Android ще ви помоли да изберете приложение за начален екран. Изберете Nuvio TV Launcher, после „Задаване по подразбиране“."</string>
+    <string name="setup_home_body">"Android ще ви помоли да изберете приложение за начален екран. Изберете Nuvio Launcher, после „Задаване по подразбиране“."</string>
     <string name="setup_home_title">"Направете Nuvio приложение за начален екран"</string>
     <string name="setup_notifications_body">"Позволява на Nuvio да показва известията на телевизора под звънеца в Начало."</string>
-    <string name="setup_notifications_hint">"В отворения списък включете Nuvio TV Launcher и натиснете Назад."</string>
+    <string name="setup_notifications_hint">"В отворения списък включете Nuvio Launcher и натиснете Назад."</string>
     <string name="setup_notifications_title">"Показване на известията на телевизора"</string>
     <string name="setup_override_blocked">"Android блокира този превключвател за приложения, които не са от Play Store, а този телевизор няма меню, за да го разреши."</string>
     <string name="setup_override_body">"Google TV първо отваря собствения си начален екран. Поемането на бутона „Начало“ позволява на Nuvio да го замени."</string>

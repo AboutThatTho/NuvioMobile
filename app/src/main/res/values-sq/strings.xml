@@ -346,7 +346,7 @@
     <string name="about_licenses_attributions">Licencat dhe atributet</string>
     <string name="about_licenses_attributions_subtitle">Burimet e të dhënave, falënderimet dhe licencat Android</string>
     <string name="licenses_attributions_title">Licencat dhe atributet</string>
-    <string name="licenses_attributions_subtitle">Ofruesit e të dhënave, kreditet e shërbimeve dhe licencat e riprodhimit Android të përdorura nga Nuvio TV.</string>
+    <string name="licenses_attributions_subtitle">Ofruesit e të dhënave, kreditet e shërbimeve dhe licencat e riprodhimit Android të përdorura nga Nuvio Launcher.</string>
     <string name="licenses_attributions_section_app">LICENCA E APLIKACIONIT</string>
     <string name="licenses_attributions_section_data">TË DHËNAT DHE SHËRBIMET</string>
     <string name="licenses_attributions_section_playback">LICENCAT E RIPRODHIMIT ANDROID</string>
@@ -1887,7 +1887,7 @@
     <string name="cd_preview">Pamje paraprake</string>
     <string name="cd_test">Testo</string>
     <string name="cd_unlink">Shkëput</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logoja e Trakt</string>
     <string name="cd_trakt_qr">QR-ja e aktivizimit Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -1898,7 +1898,6 @@
     <string name="cd_expand">Zgjero %1$s</string>
     <string name="cd_collapse">Palos %1$s</string>
     <string name="cd_qr_login">Kodi i hyrjes QR</string>
-    <string name="cd_nuvio">Nuvio</string>
     <string name="debug_signin_success">U kyçët me sukses</string>
     <string name="debug_generate_description">Artikulli %1$s #%2$d i gjeneruar për debug</string>
     <string name="debug_generate_result_failed">Dështoi: %1$s</string>
@@ -2213,7 +2212,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Pa CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Pa REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Përdor luajtësin e integruar të NuvioTV</string>
+    <string name="playback_player_internal_desc">Përdor luajtësin e integruar të Nuvio Launcher</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seed · %2$d peer</string>
     <string name="player_torrent_buffered_status">%1$s në buffer · %2$s · %3$s</string>

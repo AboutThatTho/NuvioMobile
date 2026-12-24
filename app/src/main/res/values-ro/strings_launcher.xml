@@ -145,10 +145,10 @@
     <string name="preflight_ready_body">"Scanează codul cu telefonul și el face restul."</string>
     <string name="preflight_ready_body_fire">"Scanează codul cu telefonul. Când TV-ul arată o cerere de conectare și apoi permiterea depanării, apasă Jos, apoi OK la fiecare."</string>
     <string name="setup_flow_welcome_heading">"Hai să configurăm"</string>
-    <string name="setup_home_body">"Android îți va cere să alegi o aplicație pentru ecranul principal. Alege Nuvio TV Launcher, apoi Setează ca implicit."</string>
+    <string name="setup_home_body">"Android îți va cere să alegi o aplicație pentru ecranul principal. Alege Nuvio Launcher, apoi Setează ca implicit."</string>
     <string name="setup_home_title">"Fă din Nuvio aplicația principală"</string>
     <string name="setup_notifications_body">"Permite Nuvio să arate notificările TV-ului sub clopoțelul din ecranul principal."</string>
-    <string name="setup_notifications_hint">"În lista care se deschide, activează Nuvio TV Launcher, apoi apasă Înapoi."</string>
+    <string name="setup_notifications_hint">"În lista care se deschide, activează Nuvio Launcher, apoi apasă Înapoi."</string>
     <string name="setup_notifications_title">"Afișează notificările TV-ului"</string>
     <string name="setup_override_blocked">"Android blochează acest comutator pentru aplicațiile care nu vin din Magazin Play, iar acest TV nu are un meniu ca să-l permită."</string>
     <string name="setup_override_body">"Google TV își deschide mai întâi propriul ecran principal. Preluarea butonului Home îi permite lui Nuvio să-i ia locul."</string>

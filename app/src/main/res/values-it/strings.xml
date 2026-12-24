@@ -378,7 +378,7 @@
     <string name="about_licenses_attributions">Licenze e attribuzioni</string>
     <string name="about_licenses_attributions_subtitle">Sorgenti dati, ringraziamenti e licenze Android</string>
     <string name="licenses_attributions_title">Licenze e attribuzioni</string>
-    <string name="licenses_attributions_subtitle">Fornitori di dati, crediti dei servizi e licenze di riproduzione Android utilizzate da Nuvio TV.</string>
+    <string name="licenses_attributions_subtitle">Fornitori di dati, crediti dei servizi e licenze di riproduzione Android utilizzate da Nuvio Launcher.</string>
     <string name="licenses_attributions_section_app">LICENZA APP</string>
     <string name="licenses_attributions_section_data">DATI E SERVIZI</string>
     <string name="licenses_attributions_section_playback">LICENZE DI RIPRODUZIONE ANDROID</string>
@@ -2048,7 +2048,7 @@
     <string name="cd_preview">Anteprima</string>
     <string name="cd_test">Test</string>
     <string name="cd_unlink">Scollega</string>
-    <string name="cd_nuvio_logo">NuvioTV</string>
+    <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR attivazione Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2059,7 +2059,6 @@
     <string name="cd_expand">Espandi %1$s</string>
     <string name="cd_collapse">Riduci %1$s</string>
     <string name="cd_qr_login">Codice QR login</string>
-    <string name="cd_nuvio">Nuvio</string>
     <string name="debug_signin_success">Accesso eseguito correttamente</string>
     <string name="debug_generate_description">Debug-generato %1$s elemento #%2$d</string>
     <string name="debug_generate_result_failed">Fallito: %1$s</string>
@@ -2374,7 +2373,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">No CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">No REMUX/HDR</string>
     <!-- Playback settings sections -->
-<string name="playback_player_internal_desc">Usa il lettore integrato di NuvioTV</string>
+<string name="playback_player_internal_desc">Usa il lettore integrato di Nuvio Launcher</string>
     <!-- Player runtime: torrent overlay + tracks -->
 <string name="player_torrent_peer_info">%1$d seed · %2$d peer</string>
     <string name="player_torrent_buffered_status">%1$s bufferizzati · %2$s · %3$s</string>

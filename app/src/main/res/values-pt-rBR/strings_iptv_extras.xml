@@ -364,7 +364,7 @@
     <string name="iptv_sports_win_end">FIM</string>
     <string name="iptv_player_captions_none_seen">%1$s (nenhum visto ainda)</string>
     <string name="iptv_multiview_press_ok">Aperte OK</string>
-    <string name="iptv_crash_page_title">Relatório de falha do Nuvio TV Launcher</string>
+    <string name="iptv_crash_page_title">Relatório de falha do Nuvio Launcher</string>
     <string name="iptv_sports_win_label">VITÓRIA</string>
     <string name="iptv_sports_win_chance_short">%1$d%% de vitória</string>
     <string name="iptv_sports_starting">Começando</string>

@@ -1,4 +1,4 @@
-# Nuvio TV Launcher
+# Nuvio Launcher
 
 Android TV launcher built on a hard fork of NuvioPlusIPTV (itself a fork of NuvioTV), with nuTube, our YouTube app on SmartTube's engine. Kotlin, Compose for TV, Hilt.
 These rules apply to everyone who changes the code, people and AI tools alike (`AGENTS.md` points here).

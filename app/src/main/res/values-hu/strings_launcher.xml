@@ -146,10 +146,10 @@
     <string name="preflight_ready_body">"Olvasd be a kódot a telefonoddal, a többit elintézi."</string>
     <string name="preflight_ready_body_fire">"Olvasd be a kódot a telefonoddal. Amikor a TV csatlakozási kérést, majd hibakeresési engedélyt mutat, mindegyiknél nyomd meg a Le, majd az OK gombot."</string>
     <string name="setup_flow_welcome_heading">"Állítsuk be"</string>
-    <string name="setup_home_body">"Az Android megkér, hogy válassz kezdőképernyő-alkalmazást. Válaszd a Nuvio TV Launchert, majd a Beállítás alapértelmezettként lehetőséget."</string>
+    <string name="setup_home_body">"Az Android megkér, hogy válassz kezdőképernyő-alkalmazást. Válaszd a Nuvio Launchert, majd a Beállítás alapértelmezettként lehetőséget."</string>
     <string name="setup_home_title">"Legyen a Nuvio a kezdőalkalmazásod"</string>
     <string name="setup_notifications_body">"A Nuvio így a TV értesítéseit a Kezdőlap csengője alatt mutathatja."</string>
-    <string name="setup_notifications_hint">"A megnyíló listában kapcsold be a Nuvio TV Launchert, majd nyomd meg a Vissza gombot."</string>
+    <string name="setup_notifications_hint">"A megnyíló listában kapcsold be a Nuvio Launchert, majd nyomd meg a Vissza gombot."</string>
     <string name="setup_notifications_title">"A TV értesítéseinek megjelenítése"</string>
     <string name="setup_override_blocked">"Az Android letiltja ezt a kapcsolót a nem a Play Áruházból telepített alkalmazásoknál, és ezen a TV-n nincs menü az engedélyezéséhez."</string>
     <string name="setup_override_body">"A Google TV előbb a saját kezdőképernyőjét nyitja meg. A Home gomb felülbírálásával a Nuvio átveheti a helyét."</string>

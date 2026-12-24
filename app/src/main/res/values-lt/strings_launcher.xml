@@ -143,10 +143,10 @@
     <string name="preflight_ready_body">"Nuskaitykite kodą telefonu, o visa kita jis atliks pats."</string>
     <string name="preflight_ready_body_fire">"Nuskaitykite kodą telefonu. Kai TV parodys prisijungimo užklausą, o paskui leidimą derinti, kaskart paspauskite žemyn, tada OK."</string>
     <string name="setup_flow_welcome_heading">"Nustatykime"</string>
-    <string name="setup_home_body">"Android paprašys pasirinkti pradžios programą. Pasirinkite Nuvio TV Launcher, tada „Nustatyti kaip numatytąją“."</string>
+    <string name="setup_home_body">"Android paprašys pasirinkti pradžios programą. Pasirinkite Nuvio Launcher, tada „Nustatyti kaip numatytąją“."</string>
     <string name="setup_home_title">"Padarykite Nuvio pradžios programa"</string>
     <string name="setup_notifications_body">"Leidžia Nuvio rodyti TV pranešimus po varpeliu Pagrindiniame ekrane."</string>
-    <string name="setup_notifications_hint">"Atsidariusiame sąraše įjunkite Nuvio TV Launcher, tada paspauskite Atgal."</string>
+    <string name="setup_notifications_hint">"Atsidariusiame sąraše įjunkite Nuvio Launcher, tada paspauskite Atgal."</string>
     <string name="setup_notifications_title">"Rodyti TV pranešimus"</string>
     <string name="setup_override_blocked">"Android blokuoja šį jungiklį programoms, įdiegtoms ne iš Play Store, o šis TV neturi meniu, kuriame tai būtų galima leisti."</string>
     <string name="setup_override_body">"Google TV pirmiausia atidaro savo pradžios ekraną. Pradžios mygtuko perėmimas leidžia Nuvio jį pakeisti."</string>

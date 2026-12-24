@@ -1241,7 +1241,7 @@
     <string name="about_licenses_attributions">"Lisenser og kreditering"</string>
     <string name="licenses_attributions_title">"Lisenser og kreditering"</string>
     <string name="about_licenses_attributions_subtitle">"Datakilder, anerkjennelser og Android-lisenser"</string>
-    <string name="licenses_attributions_subtitle">"Dataleverandører, kreditering av tjenester og lisenser for Android-avspilling som Nuvio TV bruker."</string>
+    <string name="licenses_attributions_subtitle">"Dataleverandører, kreditering av tjenester og lisenser for Android-avspilling som Nuvio Launcher bruker."</string>
     <string name="licenses_attributions_section_app">"APPLISENS"</string>
     <string name="licenses_attributions_section_data">"DATA OG TJENESTER"</string>
     <string name="licenses_attributions_section_playback">"LISENSER FOR ANDROID-AVSPILLING"</string>
@@ -2549,7 +2549,7 @@
     <string name="cd_trailer_controls">"Trailerkontroller"</string>
     <string name="cd_seek_bar">"Søkelinje"</string>
     <string name="cd_unlink">"Koble fra"</string>
-    <string name="cd_nuvio_logo">"NuvioTV"</string>
+    <string name="cd_nuvio_logo">"Nuvio Launcher"</string>
     <string name="cd_trakt_logo">"Trakt-logo"</string>
     <string name="cd_trakt_qr">"QR for Trakt-aktivering"</string>
     <string name="cd_imdb">"IMDb"</string>
@@ -2559,7 +2559,6 @@
     <string name="cd_expand">"Utvid %1$s"</string>
     <string name="cd_collapse">"Skjul %1$s"</string>
     <string name="cd_qr_login">"QR-kode for innlogging"</string>
-    <string name="cd_nuvio">"Nuvio"</string>
     <string name="debug_generate_description">"Feilsøkingsgenerert %1$s-element nr. %2$d"</string>
     <string name="debug_generate_result_failed">"Mislyktes: %1$s"</string>
     <string name="debug_generate_library_result_added">"La til %1$d elementer i biblioteket"</string>
@@ -2846,7 +2845,7 @@
     <string name="autoplay_regex_preset_dolby_atmos_dts">"Dolby Atmos / DTS"</string>
     <string name="autoplay_regex_preset_no_cam_ts">"Uten CAM/TS"</string>
     <string name="autoplay_regex_preset_no_remux_hdr">"Uten REMUX/HDR"</string>
-    <string name="playback_player_internal_desc">"Bruk NuvioTVs innebygde spiller"</string>
+    <string name="playback_player_internal_desc">"Bruk Nuvio Launchers innebygde spiller"</string>
     <string name="player_torrent_peer_info">"%1$d delere · %2$d noder"</string>
     <string name="player_torrent_buffered_status">"%1$s bufret · %2$s · %3$s"</string>
     <string name="player_torrent_status">"%1$s · %2$s"</string>
