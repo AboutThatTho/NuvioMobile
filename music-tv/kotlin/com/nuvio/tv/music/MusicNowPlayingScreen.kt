@@ -68,6 +68,11 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
+import androidx.compose.ui.unit.toSize
+import com.nuvio.tv.ui.components.MenuBar
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -116,6 +121,8 @@ internal fun MusicNowPlayingScreen(
     panels: NowPlayingPanels,
     onClose: () -> Unit,
     onOpenSettings: () -> Unit,
+    /** Quick settings while they are open, given the top buttons they close round. */
+    settings: (@Composable (MenuBar) -> Unit)?,
     onOpenMusicVideo: (Song, Long) -> Unit,
     onOpenArtist: (Song) -> Unit,
     onOpenAlbum: (Song) -> Unit,
@@ -202,6 +209,58 @@ internal fun MusicNowPlayingScreen(
         }
     }
 
+    // The top right buttons, drawn again in the quick settings panel, which closes round them.
+    val topButtons: @Composable () -> Unit = {
+        MusicNuvioSize { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            if (song != null && song.localUri.isNullOrBlank()) {
+                MusicRoundButton(
+                    icon = when {
+                        downloaded -> Icons.Default.DownloadDone
+                        downloadActive || downloadStarting -> Icons.Default.Close
+                        downloadEntry?.status == MusicDownloadStatus.FAILED ->
+                            Icons.Default.Refresh
+                        else -> Icons.Default.Download
+                    },
+                    label = when {
+                        downloaded -> stringResource(R.string.music_p2_downloaded)
+                        downloadActive || downloadStarting -> stringResource(R.string.music_p2_cancel_download)
+                        downloadEntry?.status == MusicDownloadStatus.FAILED ->
+                            stringResource(R.string.music_p2_retry_download)
+                        else -> stringResource(R.string.music_p2_download_this_track)
+                    },
+                    active = downloaded,
+                    progress = downloadProgress,
+                    onClick = {
+                        when {
+                            downloaded -> Unit
+                            downloadActive || downloadStarting ->
+                                MusicDownloads.cancel(song.videoId)
+                            downloadEntry?.status == MusicDownloadStatus.FAILED ->
+                                MusicDownloads.retry(downloadEntry)
+                            else -> MusicDownloads.download(song)
+                        }
+                    }
+                )
+            }
+            if (station == null) MusicRoundButton(
+                icon = if (panels.lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
+                label = if (panels.lyricsExpanded) stringResource(R.string.music_p2_exit_canvas) else stringResource(R.string.music_p2_canvas_lyrics),
+                active = panels.lyricsExpanded,
+                onClick = {
+                    panels.lyricsExpanded = !panels.lyricsExpanded
+                    if (panels.lyricsExpanded) nowTab = NowPlayingTab.LYRICS
+                }
+            )
+            MusicRoundButton(
+                icon = Icons.Default.Settings,
+                label = stringResource(R.string.music_settings_screen_title),
+                onClick = onOpenSettings
+            )
+        } }
+    }
+    var topButtonsAt by remember { mutableStateOf(Rect.Zero) }
+    settings?.invoke(MenuBar(topButtonsAt, topButtons))
+
     Box(modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         if (station != null) RadioNowPlayingBackdrop(station) else NowPlayingBackdrop(tint)
 
@@ -237,52 +296,7 @@ internal fun MusicNowPlayingScreen(
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.weight(1f))
-                if (song != null && song.localUri.isNullOrBlank()) {
-                    MusicRoundButton(
-                        icon = when {
-                            downloaded -> Icons.Default.DownloadDone
-                            downloadActive || downloadStarting -> Icons.Default.Close
-                            downloadEntry?.status == MusicDownloadStatus.FAILED ->
-                                Icons.Default.Refresh
-                            else -> Icons.Default.Download
-                        },
-                        label = when {
-                            downloaded -> stringResource(R.string.music_p2_downloaded)
-                            downloadActive || downloadStarting -> stringResource(R.string.music_p2_cancel_download)
-                            downloadEntry?.status == MusicDownloadStatus.FAILED ->
-                                stringResource(R.string.music_p2_retry_download)
-                            else -> stringResource(R.string.music_p2_download_this_track)
-                        },
-                        active = downloaded,
-                        progress = downloadProgress,
-                        onClick = {
-                            when {
-                                downloaded -> Unit
-                                downloadActive || downloadStarting ->
-                                    MusicDownloads.cancel(song.videoId)
-                                downloadEntry?.status == MusicDownloadStatus.FAILED ->
-                                    MusicDownloads.retry(downloadEntry)
-                                else -> MusicDownloads.download(song)
-                            }
-                        }
-                    )
-                    Spacer(Modifier.width(8.dp))
-                }
-                if (station == null) MusicRoundButton(
-                    icon = if (panels.lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
-                    label = if (panels.lyricsExpanded) stringResource(R.string.music_p2_exit_canvas) else stringResource(R.string.music_p2_canvas_lyrics),
-                    active = panels.lyricsExpanded,
-                    onClick = {
-                        panels.lyricsExpanded = !panels.lyricsExpanded
-                        if (panels.lyricsExpanded) nowTab = NowPlayingTab.LYRICS
-                    }
-                )
-                Spacer(Modifier.width(8.dp))
-                MusicRoundButton(
-                    icon = Icons.Default.Settings,
-                    label = stringResource(R.string.music_settings_screen_title),
-                    onClick = onOpenSettings
-                )
+                Box(Modifier.onGloballyPositioned { topButtonsAt = Rect(it.positionOnScreen(), it.size.toSize()) }) { topButtons() }
             }
 
             Spacer(Modifier.height(10.dp))
@@ -305,7 +319,7 @@ internal fun MusicNowPlayingScreen(
                         ) {
                             // With a big Interface size the artwork shrinks to fit the height instead of
                             // being cut off; at normal sizes it stays as it is.
-                            val art = (if (constraints.hasBoundedHeight) minOf(sizes.art, maxHeight - 12.dp) else sizes.art).coerceAtLeast(140.dp)
+                            val art = (if (constraints.hasBoundedHeight) minOf(sizes.art, maxHeight - 12.dp, maxWidth / 1.07f) else sizes.art).coerceAtLeast(140.dp)
                             val f = art / 300.dp
                             Box(
                                 Modifier.size(art),

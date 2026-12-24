@@ -122,7 +122,6 @@
     <string name="music_account_sign_out_youtube">"Keluar dari YouTube Music"</string>
     <string name="music_account_qr">"Kode QR untuk masuk"</string>
     <string name="music_settings_screen_title">"Pengaturan musik"</string>
-    <string name="music_settings_subtitle">"Pemutaran, suara, unduhan, dan timer"</string>
     <string name="music_settings_hint">"KIRI / KANAN UNTUK MENGUBAH"</string>
     <string name="music_settings_audio_quality">"Kualitas Audio"</string>
     <string name="music_settings_autoplay">"Putar Otomatis"</string>

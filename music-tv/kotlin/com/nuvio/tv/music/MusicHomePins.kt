@@ -39,6 +39,9 @@ internal data class MusicHomePin(
 ) {
     val key: String get() = "$kind:$id"
 
+    /** It has a page of its songs to open, unlike a song or a station. */
+    val hasPage: Boolean get() = kind != KIND_SONG && kind != KIND_STATION
+
     /** The station a [KIND_STATION] pin stands for. */
     val station: RadioStation? get() = streamUrl?.takeIf { kind == KIND_STATION }?.let { RadioStation(id, title, it, imageUrl) }
 

@@ -43,7 +43,6 @@
     <string name="music_account_qr">QR-Code zur Anmeldung</string>
     <string name="music_settings_title">Einstellungen</string>
     <string name="music_settings_screen_title">Musik-Einstellungen</string>
-    <string name="music_settings_subtitle">Wiedergabe, Ton, Downloads und Timer</string>
     <string name="music_settings_hint">MIT LINKS / RECHTS ÄNDERN</string>
     <string name="music_settings_audio_quality">Audioqualität</string>
     <string name="music_settings_autoplay">Automatische Wiedergabe</string>

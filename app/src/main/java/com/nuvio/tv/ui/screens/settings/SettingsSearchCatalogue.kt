@@ -307,6 +307,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.dls_drive, R.string.dls_drive_hint)
     }
     group(SettingsCategory.MUSIC) {
+        row(R.string.music_integrations_title, R.string.music_integrations_subtitle)
         row(R.string.media_keep_video_playing, R.string.media_keep_video_playing_hint)
         row(R.string.music_settings_audio_quality)
         row(R.string.music_settings_autoplay, R.string.music_settings_detail_radio)
@@ -318,7 +319,6 @@ internal fun settingsSearchCatalogue(
         row(R.string.radio_scrobble_title, R.string.radio_scrobble_sub)
         row(R.string.music_settings_pin_library, R.string.music_settings_pin_library_detail)
         row(R.string.music_settings_sleep_timer, R.string.sleep_timer_desc)
-        row(R.string.music_integrations_title, R.string.music_integrations_subtitle)
     }
     group(SettingsCategory.SIDE_MENU) {
         if (com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.phone_same_menu, R.string.phone_same_menu_on)

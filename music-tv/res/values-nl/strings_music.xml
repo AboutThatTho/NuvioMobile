@@ -43,7 +43,6 @@
     <string name="music_account_qr">QR-code om in te loggen</string>
     <string name="music_settings_title">Instellingen</string>
     <string name="music_settings_screen_title">Muziekinstellingen</string>
-    <string name="music_settings_subtitle">Afspelen, geluid, downloads en timers</string>
     <string name="music_settings_hint">LINKS / RECHTS OM TE WIJZIGEN</string>
     <string name="music_settings_audio_quality">Audiokwaliteit</string>
     <string name="music_settings_autoplay">Automatisch afspelen</string>

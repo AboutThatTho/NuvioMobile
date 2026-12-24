@@ -64,7 +64,8 @@ Menu rules:
 - A page's settings button always opens a small panel over the page: the few choices people change most, then
   **All Settings** (`AllSettingsRow`), which opens Settings at that page's section. New pages use `settingsPanel`
   (`ui/screens/settings/PageSettingsPanels.kt`); never send the button straight to Settings.
-  Where a round picture opens it (nuTube's profile), it drops down round that picture: `NuvioMenuDropDown`.
+  Where a round picture opens it (nuTube's profile), it drops down round that picture: `NuvioMenuDropDown`. Music's ⚙ drops
+  down round its whole row of buttons: the same menu, given the row (`MenuBar`).
 - More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
 - Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).
   Don't copy it into a new row. `NuvioMenuRow` takes phone taps itself (`mobileTap`).

@@ -337,6 +337,8 @@ internal fun MusicCard(
     modifier: Modifier = Modifier,
     /** Hold OK, for a card with a menu of its own (a radio station); null: the song, album or playlist's. */
     onHold: (() -> Unit)? = null,
+    /** Drawn at the card's size in place of a cover (Liked Songs). */
+    picture: (@Composable (Dp) -> Unit)? = null,
     onClick: () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -365,7 +367,7 @@ internal fun MusicCard(
                 // "below" it, so Down jumped along the row instead of to the next row.
                 .nuvioTileLook(focused, artShape)
         ) {
-            MusicArtwork(
+            if (picture != null) Box(Modifier.clip(artShape)) { picture(cover) } else MusicArtwork(
                 url = item.thumbnailUrl,
                 name = item.title,
                 modifier = Modifier.fillMaxSize(),

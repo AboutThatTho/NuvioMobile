@@ -7,6 +7,16 @@
 package com.nuvio.tv.music
 
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalDensity
+import kotlinx.coroutines.launch
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -82,13 +92,18 @@ internal fun MusicHomeScreen(
     geminiGenerating: Boolean = false,
     homeRows: MusicHomeRowConfig = MusicHomeRowConfig(),
     onPlayCurated: (List<Song>, Int) -> Unit = { _, _ -> },
-    onPlayMix: (MusicCuratedMix) -> Unit = {},
+    onOpenMix: (MusicCuratedMix) -> Unit = {},
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit = {},
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit = {},
+    /** How many songs are liked, on this TV and in the account. */
+    likedCount: Int = 0,
+    onOpenLiked: () -> Unit = {},
+    likedFocus: FocusRequester = remember { FocusRequester() },
+    onOpenPin: (MusicHomePin) -> Unit = {},
     modifier: Modifier = Modifier
 ) {
     val hasPersonal = !state.curation.isEmpty || recentSongs.isNotEmpty() ||
-        localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty() || !geminiPicks.isEmpty
+        localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty() || likedCount > 0 || !geminiPicks.isEmpty
     when {
         state.loading && state.shelves.isEmpty() && !hasPersonal ->
             MusicLoading(modifier.fillMaxSize())
@@ -116,9 +131,13 @@ internal fun MusicHomeScreen(
             geminiGenerating = geminiGenerating,
             homeRows = homeRows,
             onPlayCurated = onPlayCurated,
-            onPlayMix = onPlayMix,
+            onOpenMix = onOpenMix,
             onOpenLocalPlaylist = onOpenLocalPlaylist,
             onOpenAccountPlaylist = onOpenAccountPlaylist,
+            likedCount = likedCount,
+            onOpenLiked = onOpenLiked,
+            likedFocus = likedFocus,
+            onOpenPin = onOpenPin,
             modifier = modifier
         )
     }
@@ -126,6 +145,12 @@ internal fun MusicHomeScreen(
 
 /** Scrolled this far, the hero's picture has faded away. */
 private const val HERO_LEAVES_AT_PX = 80
+
+private val FEED_TOP = 6.dp
+private val FEED_BOTTOM = 18.dp
+
+/** The feed's lines of text, which aren't rows. */
+private val LABEL_KEYS = setOf("gemini-building", "curated-building", "yt-header")
 
 @Composable
 private fun MusicHomeFeed(
@@ -144,9 +169,13 @@ private fun MusicHomeFeed(
     geminiGenerating: Boolean,
     homeRows: MusicHomeRowConfig,
     onPlayCurated: (List<Song>, Int) -> Unit,
-    onPlayMix: (MusicCuratedMix) -> Unit,
+    onOpenMix: (MusicCuratedMix) -> Unit,
     onOpenLocalPlaylist: (StoredPlaylist) -> Unit,
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit,
+    likedCount: Int,
+    onOpenLiked: () -> Unit,
+    likedFocus: FocusRequester,
+    onOpenPin: (MusicHomePin) -> Unit,
     modifier: Modifier = Modifier
 ) {
     val listState = rememberLazyListState()
@@ -179,6 +208,7 @@ private fun MusicHomeFeed(
     val stationFavorites by RadioLibrary.favorites.collectAsState()
     val stationRecents by RadioLibrary.recents.collectAsState()
     val hasStations = stationFavorites.isNotEmpty() || stationRecents.isNotEmpty()
+    val hasPlaylists = likedCount > 0 || localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty()
     val jumpBackSongs = recentSongs.filterNot { it.videoId in curatedIds }
 
     // The feed fills in over a few moments: Jump back in can arrive before the hero, Quick picks and the daily
@@ -192,7 +222,7 @@ private fun MusicHomeFeed(
             MusicHomeRow.QUICK_PICKS -> state.curation.quickPicks.isNotEmpty()
             MusicHomeRow.DAILY_MIXES -> state.curation.dailyMixes.isNotEmpty()
             MusicHomeRow.JUMP_BACK -> jumpBackSongs.isNotEmpty()
-            MusicHomeRow.PLAYLISTS -> localPlaylists.isNotEmpty()
+            MusicHomeRow.PLAYLISTS -> hasPlaylists
             else -> false
         }
     }
@@ -200,10 +230,25 @@ private fun MusicHomeFeed(
         if (!feedUsed && listState.firstVisibleItemIndex + listState.firstVisibleItemScrollOffset > 0) listState.scrollToItem(0)
     }
 
+    // The hero takes what the first row leaves of the screen, so that row is all that shows under it, as on Nuvio's Home.
+    val scope = rememberCoroutineScope()
+    val cover = rememberMusicCoverSize()
+    val density = LocalDensity.current
+    var firstRowPx by remember { mutableIntStateOf(with(density) { (cover + 104.dp).roundToPx() }) }
+    LaunchedEffect(listState) {
+        snapshotFlow {
+            val shown = listState.layoutInfo.visibleItemsInfo
+            val top = shown.firstOrNull { it.key == "hero" } ?: return@snapshotFlow null
+            shown.firstOrNull { it.index > 0 && it.key !in LABEL_KEYS }?.let { it.offset + it.size - top.offset - top.size }
+        }.collect { if (it != null) firstRowPx = it }
+    }
+
+    BoxWithConstraints(modifier.fillMaxSize()) {
+    val heroPx = with(density) { maxOf(constraints.maxHeight - firstRowPx - FEED_TOP.roundToPx() - FEED_BOTTOM.roundToPx(), HERO_MIN_HEIGHT.roundToPx()) }
     LazyColumn(
         state = listState,
-        modifier = modifier.fillMaxSize().listTopFade(listState).onPreviewKeyEvent { feedUsed = true; false },
-        contentPadding = PaddingValues(top = 6.dp, bottom = 18.dp),
+        modifier = Modifier.fillMaxSize().listTopFade(listState).onPreviewKeyEvent { feedUsed = true; false },
+        contentPadding = PaddingValues(top = FEED_TOP, bottom = FEED_BOTTOM),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
         if (heroPicks.isNotEmpty()) {
@@ -211,6 +256,8 @@ private fun MusicHomeFeed(
                 MusicHero(
                     picks = heroPicks,
                     state = hero,
+                    heightPx = heroPx,
+                    onFocused = { scope.launch { listState.animateScrollToItem(0) } },
                     // A card that carries a playlist/mix id opens as that full queue;
                     // [onShelfItemClick] also plays a plain track card directly.
                     onPlay = { onShelfItemClick(it.shelf, it.index) },
@@ -222,7 +269,7 @@ private fun MusicHomeFeed(
         rows.forEach { row ->
             when (row) {
                 MusicHomeRow.PINS -> if (pins.isNotEmpty()) {
-                    item(key = "your-music") { MusicPinsRow(pins) }
+                    item(key = "your-music") { MusicPinsRow(pins, onOpenPin) }
                 }
                 MusicHomeRow.RADIO -> if (hasStations) {
                     item(key = "radio-stations") { RadioMusicHomeRow(onPlayed = {}) }
@@ -245,7 +292,7 @@ private fun MusicHomeFeed(
                         MusicCuratedMixesRow(
                             title = stringResource(R.string.music_home_daily_mixes),
                             subtitle = stringResource(R.string.music_home_daily_mixes_sub),
-                            mixes = curation.dailyMixes, onPlay = onPlayMix
+                            mixes = curation.dailyMixes, onOpen = onOpenMix
                         )
                     }
                 }
@@ -302,24 +349,13 @@ private fun MusicHomeFeed(
                     item(key = "gemini-albums") {
                         MusicCuratedMixesRow(
                             title = stringResource(R.string.music_gemini_albums_title), subtitle = null,
-                            mixes = geminiPicks.albums, onPlay = onPlayMix
+                            mixes = geminiPicks.albums, onOpen = onOpenMix
                         )
                     }
                 }
-                MusicHomeRow.PLAYLISTS -> if (localPlaylists.isNotEmpty()) {
+                MusicHomeRow.PLAYLISTS -> if (hasPlaylists) {
                     item(key = "curated-playlists") {
-                        MusicCuratedPlaylistsRow(
-                            playlists = localPlaylists,
-                            onOpen = onOpenLocalPlaylist
-                        )
-                    }
-                }
-                MusicHomeRow.ACCOUNT_PLAYLISTS -> if (accountPlaylists.isNotEmpty()) {
-                    item(key = "curated-account-playlists") {
-                        MusicCuratedAccountPlaylistsRow(
-                            playlists = accountPlaylists,
-                            onOpen = onOpenAccountPlaylist
-                        )
+                        MusicPlaylistsRow(likedCount, onOpenLiked, likedFocus, localPlaylists, onOpenLocalPlaylist, accountPlaylists, onOpenAccountPlaylist)
                     }
                 }
             }
@@ -374,18 +410,19 @@ private fun MusicHomeFeed(
             }
         }
     }
+    }
 }
 
-/** Your Music: what you pinned, newest first. OK plays it, hold OK opens its menu. */
+/** Your Music: what you pinned, newest first. OK plays a song or station and opens anything with a page; hold OK opens its menu. */
 @Composable
-private fun MusicPinsRow(pins: List<MusicHomePin>) {
+private fun MusicPinsRow(pins: List<MusicHomePin>, onOpenPin: (MusicHomePin) -> Unit) {
     val context = LocalContext.current
     MusicShelfRow(
         shelf = HomeShelf(
             title = stringResource(R.string.home_rows_music_pins_title),
             items = pins.map { ShelfItem(title = it.title, subtitle = it.subtitle, thumbnailUrl = it.imageUrl, videoId = it.key, browseId = null) }
         ),
-        onItemClick = { _, index -> pins.getOrNull(index)?.let { MusicHomePins.play(context, it) } },
+        onItemClick = { _, index -> pins.getOrNull(index)?.let { if (it.hasPage) onOpenPin(it) else MusicHomePins.play(context, it) } },
         onItemHold = { _, index ->
             pins.getOrNull(index)?.let { pin -> MusicItemMenu.openPin(pin, fromHome = false) { MusicHomePins.play(context, pin) } }
         }
@@ -423,7 +460,7 @@ private fun MusicCuratedMixesRow(
     title: String,
     subtitle: String?,
     mixes: List<MusicCuratedMix>,
-    onPlay: (MusicCuratedMix) -> Unit
+    onOpen: (MusicCuratedMix) -> Unit
 ) {
     if (mixes.isEmpty()) return
     Column(Modifier.fillMaxWidth()) {
@@ -442,69 +479,60 @@ private fun MusicCuratedMixesRow(
                         browseId = mix.id,
                         isVideo = false
                     ),
-                    onClick = { onPlay(mix) }
+                    onClick = { onOpen(mix) }
                 )
             }
         }
     }
 }
 
+/** Your Playlists: Liked Songs in the look of its own page, then the playlists on this TV and the account's. */
 @Composable
-private fun MusicCuratedPlaylistsRow(
+private fun MusicPlaylistsRow(
+    likedCount: Int,
+    onOpenLiked: () -> Unit,
+    likedFocus: FocusRequester,
     playlists: List<StoredPlaylist>,
-    onOpen: (StoredPlaylist) -> Unit
+    onOpen: (StoredPlaylist) -> Unit,
+    accountPlaylists: List<MusicAccountPlaylist>,
+    onOpenAccount: (MusicAccountPlaylist) -> Unit
 ) {
-    if (playlists.isEmpty()) return
     Column(Modifier.fillMaxWidth()) {
         MusicSectionHeader(title = stringResource(R.string.music_home_your_playlists))
         Spacer(Modifier.height(10.dp))
         MusicCardRow { first ->
-            itemsIndexed(playlists, key = { _, playlist -> playlist.id }) { cardIndex, playlist ->
+            item(key = "liked") {
+                val name = stringResource(R.string.music_p2_liked_songs)
                 MusicCard(
-                    modifier = if (cardIndex == 0) first else Modifier,
+                    modifier = first.focusRequester(likedFocus),
+                    item = ShelfItem(name, pluralStringResource(R.plurals.music_song_count, likedCount, likedCount), null, videoId = null, browseId = null),
+                    picture = { size -> MusicCollectionCover(size, name, url = null, icon = Icons.Default.Favorite) },
+                    onHold = onOpenLiked,
+                    onClick = onOpenLiked
+                )
+            }
+            items(playlists, key = { "tv:${it.id}" }) { playlist ->
+                MusicCard(
                     item = ShelfItem(
                         title = playlist.name,
-                        subtitle = pluralStringResource(
-                            R.plurals.music_song_count,
-                            playlist.songs.size,
-                            playlist.songs.size
-                        ),
+                        subtitle = pluralStringResource(R.plurals.music_song_count, playlist.songs.size, playlist.songs.size),
                         thumbnailUrl = playlist.songs.firstOrNull()?.thumbnailUrl,
                         videoId = null,
-                        browseId = playlist.id,
-                        isVideo = false
+                        browseId = playlist.id
                     ),
                     onClick = { onOpen(playlist) }
                 )
             }
-        }
-    }
-}
-
-@Composable
-private fun MusicCuratedAccountPlaylistsRow(
-    playlists: List<MusicAccountPlaylist>,
-    onOpen: (MusicAccountPlaylist) -> Unit
-) {
-    if (playlists.isEmpty()) return
-    Column(Modifier.fillMaxWidth()) {
-        MusicSectionHeader(title = stringResource(R.string.music_home_from_account))
-        Spacer(Modifier.height(10.dp))
-        MusicCardRow { first ->
-            itemsIndexed(playlists, key = { _, playlist -> playlist.id }) { cardIndex, playlist ->
+            items(accountPlaylists, key = { "account:${it.id}" }) { playlist ->
                 MusicCard(
-                    modifier = if (cardIndex == 0) first else Modifier,
                     item = ShelfItem(
                         title = playlist.title,
-                        subtitle = playlist.count?.let { count ->
-                            pluralStringResource(R.plurals.music_song_count, count, count)
-                        } ?: stringResource(R.string.music_screen_playlist),
+                        subtitle = playlist.count?.let { pluralStringResource(R.plurals.music_song_count, it, it) } ?: stringResource(R.string.music_screen_playlist),
                         thumbnailUrl = playlist.thumbnailUrl,
                         videoId = null,
-                        browseId = "account:playlist:${playlist.id}",
-                        isVideo = false
+                        browseId = "account:playlist:${playlist.id}"
                     ),
-                    onClick = { onOpen(playlist) }
+                    onClick = { onOpenAccount(playlist) }
                 )
             }
         }

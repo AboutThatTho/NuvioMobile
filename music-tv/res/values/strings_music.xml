@@ -45,7 +45,6 @@
     <string name="music_account_sign_out_youtube">Sign out of YouTube Music</string>
     <string name="music_account_qr">QR code to sign in</string>
     <string name="music_settings_screen_title">Music settings</string>
-    <string name="music_settings_subtitle">Playback, sound, downloads and timers</string>
     <string name="music_settings_hint">LEFT / RIGHT TO CHANGE</string>
     <string name="music_settings_audio_quality">Audio quality</string>
     <string name="music_settings_autoplay">Autoplay</string>

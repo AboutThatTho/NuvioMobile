@@ -42,6 +42,24 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
             title = stringResource(R.string.media_music_enabled),
             subtitle = stringResource(R.string.media_music_hint)
         )
+        val access = LocalMediaAccess.current
+        // The first row takes the highlight; Integrations is there once the profile's session has arrived.
+        val session = access?.music
+        val initialFocus = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+        if (session != null) {
+            // Last.fm, music sources and your own server, like the Music page's ⚙. They open on the Music page.
+            SettingsGroupCard {
+                SettingsActionRow(
+                    title = stringResource(R.string.music_integrations_title),
+                    subtitle = stringResource(R.string.music_integrations_subtitle),
+                    modifier = initialFocus,
+                    onClick = {
+                        com.nuvio.tv.music.MusicLaunch.openIntegrations()
+                        access?.openMusic?.invoke()
+                    }
+                )
+            }
+        }
         SettingsGroupCard {
             SettingsToggleRow(
                 title = stringResource(R.string.media_keep_video_playing),
@@ -51,12 +69,11 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                     keepVideo = !keepVideo
                     YouTubeSettings.setKeepPlayingOnBack(context, keepVideo)
                 },
-                modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+                modifier = if (session == null) initialFocus else Modifier
             )
         }
         // The switch can update before the profile session arrives. Opening Settings
         // must not start the Music account, player or library.
-        val session = LocalMediaAccess.current?.music
         if (session != null) {
             val open by MusicRuntime.open.collectAsStateWithLifecycle()
             val online = open?.takeIf { it.profile == session.profile }
@@ -64,8 +81,7 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                 com.nuvio.tv.music.MusicSettingsBody(
                     profile = session.profile,
                     runtime = online,
-                    first = null,
-                    choice = { title, detail, options, selected, onSelect, _ ->
+                    choice = { title, detail, options, selected, onSelect ->
                         SettingsActionRow(
                             title = title,
                             subtitle = detail,
@@ -80,18 +96,6 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                 )
             }
             // Where downloaded songs are saved: Settings › Playback › Downloads.
-            // Last.fm, music sources and your own server, like the Music page's ⚙. They open on the Music page.
-            val access = LocalMediaAccess.current
-            SettingsGroupCard(title = stringResource(R.string.music_integrations_title)) {
-                SettingsActionRow(
-                    title = stringResource(R.string.music_integrations_title),
-                    subtitle = stringResource(R.string.music_integrations_subtitle),
-                    onClick = {
-                        com.nuvio.tv.music.MusicLaunch.openIntegrations()
-                        access?.openMusic?.invoke()
-                    }
-                )
-            }
         }
     }
 }

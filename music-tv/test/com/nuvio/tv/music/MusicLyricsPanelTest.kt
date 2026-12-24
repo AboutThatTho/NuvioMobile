@@ -28,41 +28,46 @@ import org.robolectric.annotation.GraphicsMode
 class MusicLyricsPanelTest {
     @get:Rule val compose = createComposeRule()
 
+    private fun lines(vararg text: String, from: Long = 0L) = text.mapIndexed { index, line -> LyricLine(from + index * 1_000L, line) }
+
+    private fun bounds(line: Int) = compose.onNodeWithText("Line number $line").getUnclippedBoundsInRoot()
+
     @Test
-    fun `the last line stays at the top as the song moves on`() {
+    fun `the line in focus stays in the middle with two on each side`() {
         val words = List(12) { "Line number $it" }.toTypedArray()
-        var position by mutableLongStateOf(5_000L)
-        val state = MusicLyricsViewModel.State.Ready(MusicLyricsRepository.Lyrics("LRCLIB", lines(*words)))
+        var position by mutableLongStateOf(0L)
+        val state = MusicLyricsViewModel.State.Ready(MusicLyricsRepository.Lyrics("LRCLIB", lines(*words, from = 5_000L)))
         compose.setContent { NuvioTheme { Box(Modifier.size(460.dp, 430.dp)) { LyricsPanel(state, position, LyricsSize.SIDE) } } }
-        fun assertTop(line: Int) {
+        fun assertFocus(line: Int) {
             compose.waitForIdle()
-            fun top(n: Int) = compose.onNodeWithText("Line number $n").getUnclippedBoundsInRoot().top
-            assertTrue("line $line is at ${top(line)}", top(line) in 0.dp..10.dp)
-            assertTrue(top(line + 1) > top(line))
+            val middle = bounds(line).let { (it.top + it.bottom) / 2 }
+            assertTrue("line $line is at $middle", middle in 210.dp..220.dp)
+            for (other in words.indices) {
+                val node = compose.onNodeWithText("Line number $other")
+                if (other in line - 2..line + 2) bounds(other).let { assertTrue("line $other: $it", it.top >= 0.dp && it.bottom <= 430.dp) }
+                else node.assertDoesNotExist()
+            }
         }
-        assertTop(4)
-        position = 6_000L
-        assertTop(5)
-        position = 11_000L
-        compose.waitForIdle()
-        assertTrue(compose.onNodeWithText("Line number 10").getUnclippedBoundsInRoot().top < 10.dp)
-    }
-
-    private fun lines(vararg text: String) = text.mapIndexed { index, line -> LyricLine(index * 1_000L, line) }
-
-    @Test
-    fun `lines are counted from the one being sung`() {
-        assertEquals(listOf(-2, -1, 0, 1, 2), lyricSteps(lines("a", "b", "c", "d", "e"), 2))
+        assertFocus(0) // before the singing starts
+        position = 9_000L
+        assertFocus(4)
+        position = 10_000L
+        assertFocus(5)
+        position = 99_000L
+        assertFocus(11)
     }
 
     @Test
-    fun `an instrumental stretch is passed over`() {
-        assertEquals(listOf(-1, null, 0, null, 1), lyricSteps(lines("a", "", "b", "", "c"), 2))
+    fun `the line coming up is in focus before the singing and during an instrumental stretch`() {
+        val song = lines("", "a", "b", "", "c", "")
+        assertEquals(listOf(0, 0, 1, 2, 2, 2), song.map { lyricInFocus(song, it.timeMs) })
+        assertEquals(0, lyricInFocus(lines("a", "b", from = 9_000L), 0L))
+        assertEquals(listOf("a", "b", "c"), readLines(song).map { it.text })
     }
 
     @Test
-    fun `during an instrumental stretch the last line and the next ones stay`() {
-        assertEquals(listOf(-2, -1, null, 1, 2), lyricSteps(lines("a", "b", "", "c", "d"), 2))
-        assertEquals(listOf(null, 1, 2), lyricSteps(lines("", "a", "b"), 0))
+    fun `long lines make the lyrics smaller instead of leaving some out`() {
+        assertEquals(1f, lyricFit({ s -> List(5) { 40f * s } }, gap = 20f, room = 400f))
+        assertEquals(0.8f, lyricFit({ s -> List(5) { 80f * s } }, gap = 20f, room = 400f))
     }
 }

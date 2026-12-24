@@ -121,7 +121,6 @@
     <string name="music_account_sign_out_youtube">"Изход от YouTube Music"</string>
     <string name="music_account_qr">"QR код за вход"</string>
     <string name="music_settings_screen_title">"Настройки на музиката"</string>
-    <string name="music_settings_subtitle">"Възпроизвеждане, звук, изтегляния и таймери"</string>
     <string name="music_settings_hint">"НАЛЯВО / НАДЯСНО ЗА ПРОМЯНА"</string>
     <string name="music_settings_audio_quality">"Качество на звука"</string>
     <string name="music_settings_autoplay">"Авто пускане"</string>

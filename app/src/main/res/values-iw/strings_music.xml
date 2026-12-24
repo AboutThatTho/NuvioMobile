@@ -128,7 +128,6 @@
     <string name="music_account_sign_out_youtube">"התנתקות מ-YouTube Music"</string>
     <string name="music_account_qr">"קוד QR להתחברות"</string>
     <string name="music_settings_screen_title">"הגדרות מוזיקה"</string>
-    <string name="music_settings_subtitle">"ניגון, צליל, הורדות וטיימרים"</string>
     <string name="music_settings_hint">"שמאלה / ימינה לשינוי"</string>
     <string name="music_settings_audio_quality">"איכות שמע"</string>
     <string name="music_settings_autoplay">"ניגון אוטומטי"</string>

@@ -125,7 +125,6 @@
     <string name="music_account_sign_out_youtube">"Dil nga YouTube Music"</string>
     <string name="music_account_qr">"Kodi QR për hyrje"</string>
     <string name="music_settings_screen_title">"Cilësimet e muzikës"</string>
-    <string name="music_settings_subtitle">"Luajtja, zëri, shkarkimet dhe kohëmatësit"</string>
     <string name="music_settings_hint">"MAJTAS / DJATHTAS PËR TË NDRYSHUAR"</string>
     <string name="music_settings_audio_quality">"Cilësia e audios"</string>
     <string name="music_settings_autoplay">"Luajtje automatike"</string>

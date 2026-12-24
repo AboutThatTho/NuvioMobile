@@ -88,50 +88,62 @@ internal class MusicHeroState {
     var inView by mutableStateOf(true)
 }
 
-private val HERO_HEIGHT = 194.dp
-/** The hero's picture goes from the top of the screen, behind the tabs, to just under the hero. */
+/** The least the hero takes, where the first row leaves it little room. */
+internal val HERO_MIN_HEIGHT = 194.dp
+/** An artist's photo goes from the top of the screen, behind the tabs, to just under the name. */
 private val BACKDROP_HEIGHT = 300.dp
 
-/** The hero's picture, from the very top of the screen. */
+/** The hero's picture, behind the whole of Home's first screen as on Nuvio's Home. */
 @Composable
 internal fun MusicHeroBackdrop(state: MusicHeroState) {
     val alpha by animateFloatAsState(if (state.inView && state.pick != null) 1f else 0f, tween(220))
-    MusicPhotoBackdrop(state.pick?.item?.thumbnailUrl, Modifier.graphicsLayer { this.alpha = alpha })
+    MusicPhotoBackdrop(state.pick?.item?.thumbnailUrl, Modifier.graphicsLayer { this.alpha = alpha }, whole = true)
 }
 
-/** A picture at the right, fading into the page on the left and below, as a nuTube channel's does. */
+/** A picture at the right, fading into the page on the left and below, as a nuTube channel's does. [whole]: down the whole screen. */
 @Composable
-internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier) {
+internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier, whole: Boolean = false) {
     val page = NuvioTheme.colors.Background
     val upright = rememberIsMobileView()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Box(modifier.fillMaxWidth().height(BACKDROP_HEIGHT)) {
+    Box(if (whole) modifier.fillMaxSize() else modifier.fillMaxWidth().height(BACKDROP_HEIGHT)) {
         Crossfade(picture, animationSpec = tween(300)) { url ->
             Box(Modifier.fillMaxSize()) {
                 AsyncImage(
                     model = url?.artworkAt(1080),
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
-                    modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(if (upright) 1f else 0.68f).fillMaxHeight()
+                    modifier = Modifier.align(Alignment.TopEnd).fillMaxWidth(if (upright) 1f else if (whole) 0.76f else 0.68f).fillMaxHeight()
                 )
             }
         }
         val across = if (upright) listOf(0f to page.copy(alpha = 0.6f), 1f to page.copy(alpha = 0.3f))
+        else if (whole) listOf(0f to page, 0.24f to page, 0.5f to page.copy(alpha = 0.55f), 0.85f to Color.Transparent, 1f to Color.Transparent)
         else listOf(0f to page, 0.32f to page, 0.55f to page.copy(alpha = 0.55f), 1f to Color.Transparent)
         val stops = if (rtl) across.map { (at, colour) -> 1f - at to colour }.reversed() else across
         Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(*stops.toTypedArray())))
         // Dark enough at the top for the tabs and the clock, whatever the cover.
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0f to page.copy(alpha = 0.7f), 0.3f to Color.Transparent, 0.5f to Color.Transparent, 1f to page)))
+        val down = if (whole) listOf(0f to page.copy(alpha = 0.7f), 0.2f to Color.Transparent, 0.4f to Color.Transparent, 0.72f to page.copy(alpha = 0.85f), 1f to page)
+        else listOf(0f to page.copy(alpha = 0.7f), 0.3f to Color.Transparent, 0.5f to Color.Transparent, 1f to page)
+        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(*down.toTypedArray())))
     }
 }
 
 /**
  * The top of Music's Home: a few picks from the shelves, one at a time over their own picture ([MusicHeroBackdrop]).
  * They change by themselves while the hero isn't highlighted; Left from the first button and Right from the last go
- * through them.
+ * through them. [heightPx]: what the first row leaves it, so that row is all that shows under it. [onFocused]: the
+ * highlight came to its buttons.
  */
 @Composable
-internal fun MusicHero(picks: List<MusicHeroPick>, state: MusicHeroState, onPlay: (MusicHeroPick) -> Unit, onDetails: (MusicHeroPick) -> Unit) {
+internal fun MusicHero(
+    picks: List<MusicHeroPick>,
+    state: MusicHeroState,
+    heightPx: Int,
+    onFocused: () -> Unit,
+    onPlay: (MusicHeroPick) -> Unit,
+    onDetails: (MusicHeroPick) -> Unit
+) {
     var index by remember { mutableIntStateOf(0) }
     val at = resolveHeroActiveIndex(index, picks.size)
     val pick = picks.getOrNull(at) ?: return
@@ -161,21 +173,24 @@ internal fun MusicHero(picks: List<MusicHeroPick>, state: MusicHeroState, onPlay
     val grow = ModernPrefs.sizeFactor.coerceAtLeast(1f)
     CompositionLocalProvider(LocalDensity provides Density(outer.density / grow, outer.fontScale)) {
         val item = pick.item
+        val from = pick.shelf.title.withoutMusicServiceBrand().ifBlank { stringResource(R.string.music_p2_featured) }
         val upright = rememberIsMobileView()
         Column(
             Modifier
                 .fillMaxWidth()
-                .height(HERO_HEIGHT)
+                .height(with(LocalDensity.current) { heightPx.toDp() })
                 .padding(horizontal = 26.dp)
-                .onFocusChanged { focused = it.hasFocus },
+                .onFocusChanged {
+                    if (it.hasFocus && !focused) onFocused()
+                    focused = it.hasFocus
+                },
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.Bottom)
         ) {
             Column(
                 Modifier.fillMaxWidth(if (upright) 1f else 0.52f),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
-                val from = pick.shelf.title.withoutMusicServiceBrand()
-                MusicTag(from.ifBlank { stringResource(R.string.music_p2_featured) }, color = MusicPalette.accent)
+                if (upright) MusicTag(from, color = MusicPalette.accent)
                 Text(
                     text = item.title,
                     color = MusicPalette.text,
@@ -198,7 +213,7 @@ internal fun MusicHero(picks: List<MusicHeroPick>, state: MusicHeroState, onPlay
             Box(Modifier.fillMaxWidth().padding(top = NuvioTheme.spacing.xs), contentAlignment = Alignment.CenterStart) {
                 // Without a song of its own the first button opens the album or playlist already.
                 val details = item.browseId != null && item.videoId != null
-                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalAlignment = Alignment.CenterVertically) {
                     MusicButton(
                         icon = if (item.videoId != null) Icons.Default.PlayArrow else Icons.Default.ChevronRight,
                         label = stringResource(if (item.videoId != null) R.string.music_action_play else R.string.music_p2_open),
@@ -211,8 +226,21 @@ internal fun MusicHero(picks: List<MusicHeroPick>, state: MusicHeroState, onPlay
                         onClick = { onDetails(pick) },
                         modifier = Modifier.flips(first = false, last = true)
                     )
+                    // Beside the buttons, as on Nuvio's Home: the row this pick is from, over the dots.
+                    if (!upright) Column(Modifier.padding(start = NuvioTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+                        Text(
+                            text = from.uppercase(),
+                            color = MusicPalette.accent,
+                            fontSize = MusicType.Small,
+                            letterSpacing = MusicType.LabelSpacing,
+                            fontWeight = FontWeight.Bold,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                        if (picks.size > 1) HeroDots(picks.size, at)
+                    }
                 }
-                if (picks.size > 1) HeroDots(picks.size, at, Modifier.align(if (upright) Alignment.CenterEnd else Alignment.Center))
+                if (upright && picks.size > 1) HeroDots(picks.size, at, Modifier.align(Alignment.CenterEnd))
             }
         }
     }
