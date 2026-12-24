@@ -2,6 +2,7 @@ package com.nuvio.tv.livetv.model
 
 import com.nuvio.stalker.StalkerConfig
 import com.nuvio.stalker.StalkerStreamRef
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.flow.update
 
 /**
@@ -500,7 +501,7 @@ data class PlaylistAccount(
         }
     ): String? {
         val days = daysLeft(now) ?: return null
-        val date = java.text.SimpleDateFormat("d MMM yyyy", locale).format(java.util.Date(expiresAtMs))
+        val date = java.text.SimpleDateFormat(datePattern("dMMMy", locale), locale).format(java.util.Date(expiresAtMs))
         return "$date (${remainingLabel(days, expiresAtMs <= now)})"
     }
 }

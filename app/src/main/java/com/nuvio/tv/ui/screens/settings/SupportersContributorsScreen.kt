@@ -89,6 +89,7 @@ import com.nuvio.tv.data.repository.SupporterMember
 import com.nuvio.tv.domain.model.MemberTier
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.util.datePattern
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -1350,7 +1351,7 @@ private fun supporterTierLabel(tier: MemberTier): String = stringResource(
 private fun formatSupporterDate(rawDate: String?): String? {
     if (rawDate.isNullOrBlank()) return null
     return runCatching {
-        val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.getDefault())
+        val formatter = DateTimeFormatter.ofPattern(datePattern("MMMdy"), Locale.getDefault())
         Instant.parse(rawDate)
             .atZone(ZoneId.systemDefault())
             .format(formatter)

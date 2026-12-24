@@ -75,6 +75,7 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTextField
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
@@ -437,9 +438,9 @@ internal fun SportsHub(
             0 -> sportsText(R.string.sportsui_no_games_today, name)
             1 -> sportsText(R.string.sportsui_no_games_tomorrow, name)
             -1 -> sportsText(R.string.sportsui_no_games_yesterday, name)
-            else -> sportsText(R.string.sportsui_no_games_on_date, name, SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(viewModel.repo.dayStart(day) + 12 * 3_600_000L)))
+            else -> sportsText(R.string.sportsui_no_games_on_date, name, SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(viewModel.repo.dayStart(day) + 12 * 3_600_000L)))
         }
-        val nextWord = SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date(viewModel.repo.dayStart(next) + 12 * 3_600_000L))
+        val nextWord = SimpleDateFormat(datePattern("EEEEdMMMM"), Locale.getDefault()).format(Date(viewModel.repo.dayStart(next) + 12 * 3_600_000L))
         whenWord to sportsText(R.string.sportsui_next_match_day, nextWord)
     }
     val leagueEmpty: String? = pickedLeague?.let { context.getString(R.string.iptv_sports_no_games_this_week, it.name) }

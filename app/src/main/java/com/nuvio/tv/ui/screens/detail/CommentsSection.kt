@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.util.datePattern
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
@@ -1108,7 +1109,7 @@ private fun formatCommentTimestamp(createdAt: String?, updatedAt: String?): Stri
         }
     }.getOrNull() ?: return null
 
-    val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.getDefault())
+    val formatter = DateTimeFormatter.ofPattern(datePattern("MMMdy"), Locale.getDefault())
     return formatter.format(instant.atZone(ZoneId.systemDefault()))
 }
 

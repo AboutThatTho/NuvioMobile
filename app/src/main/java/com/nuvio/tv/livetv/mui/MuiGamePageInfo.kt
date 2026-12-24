@@ -41,6 +41,7 @@ import com.nuvio.tv.livetv.sports.SportsCatalog
 import com.nuvio.tv.livetv.sports.SportsEvent
 import com.nuvio.tv.livetv.sports.cornerStatus
 import com.nuvio.tv.livetv.ui.formatClock
+import com.nuvio.tv.ui.util.datePattern
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -54,7 +55,7 @@ internal fun LazyListScope.infoTab(ev: SportsEvent, x: GameExtras?, use24h: Bool
         val us = SportsCatalog.regionOf(settings) == "US"
         val rows = buildList {
             if (ev.hasTime) add((if (sport == Sport.FOOTBALL) stringResource(R.string.msp_kickoff) else stringResource(R.string.msp_starts)) to
-                (SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(ev.startMs)) + " · " + formatClock(ev.startMs, use24h)))
+                (SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(ev.startMs)) + " · " + formatClock(ev.startMs, use24h)))
             if (x != null) {
                 listOfNotNull(x.venue, x.city).joinToString(", ").ifBlank { null }?.let { add(stringResource(R.string.msp_stadium) to it) }
                 x.referee?.let { add(stringResource(R.string.msp_referee) to it) }

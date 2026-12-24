@@ -69,6 +69,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -890,7 +891,7 @@ private fun CardGame(ev: SportsEvent, team: TeamInfo, hide: Boolean, now: Long, 
         val whenText = when (ev.state) {
             GameState.LIVE -> displayStatus(context, ev).orEmpty()
             GameState.PRE -> dayWord(context, ev.startMs, now) + " " + startLabel(context, ev, use24h)
-            else -> SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(ev.startMs))
+            else -> SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(ev.startMs))
         }
         LiveText("  ·  $whenText", color = SportsLook.Dim, size = SportsType.Small, modifier = Modifier.weight(1f))
         if (!hide && us?.score != null && them?.score != null && (ev.state == GameState.POST || ev.state == GameState.LIVE)) {
@@ -999,7 +1000,7 @@ private fun gameLine(ev: SportsEvent, team: TeamInfo, hide: Boolean, now: Long, 
     val whenText = when (ev.state) {
         GameState.LIVE -> stringResource(R.string.home_hero_live) + " " + displayStatus(context, ev).orEmpty()
         GameState.PRE -> dayWord(context, ev.startMs, now) + " " + startLabel(context, ev, use24h)
-        else -> SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(ev.startMs))
+        else -> SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(ev.startMs))
     }
     val score = if (!hide && us?.score != null && them?.score != null && ev.state != GameState.PRE) "  ${us.score}–${them.score}" else ""
     return "$vs · $whenText$score"

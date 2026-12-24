@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -79,7 +80,7 @@ internal fun MuiArchiveSheet(
     val cannot = stringResource(R.string.mui7_cannot_replay)
     val now by vm.now.collectAsState()
     val zone = ZoneId.systemDefault()
-    val dayLong = remember { java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault()) }
+    val dayLong = remember { java.text.SimpleDateFormat(datePattern("EEEdMMM"), java.util.Locale.getDefault()) }
     val dayShort = remember { java.text.SimpleDateFormat("EEE d", java.util.Locale.getDefault()) }
     val todayKey = archiveDay(now, zone)
     val yesterdayKey = todayKey.minusDays(1)

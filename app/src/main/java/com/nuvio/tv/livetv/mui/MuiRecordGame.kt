@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.ui.res.stringResource
@@ -84,11 +85,11 @@ internal fun MuiRecordGameDialog(
             list.forEachIndexed { i, m ->
                 val on = i == picked
                 MuiFocusBox(
-                    Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), row = true,
+                    Modifier.fillMaxWidth(), shape = RoundedCornerShape(NuvioTheme.radii.xl), row = true,
                     requester = if (i == 0) first else null, onClick = { picked = i },
                 ) { focused ->
                     Row(
-                        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(16.dp), if (focused) Color.Transparent else Mui.Raised.faded(0.6f))
+                        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(NuvioTheme.radii.xl), if (focused) Color.Transparent else Mui.Raised.faded(0.6f))
                             .padding(horizontal = 14.dp, vertical = 9.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

@@ -91,6 +91,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
+import com.nuvio.tv.ui.util.datePattern
 import java.text.SimpleDateFormat
 import java.time.Instant
 import java.time.LocalDate
@@ -1119,7 +1120,7 @@ private fun MuiBrowse(
     }
     if (tab == 0) PrefetchLogos(channelState, remember(ui.channels) { ui.channels.map { it.logo } })
     val clock = remember(now / 60_000L, use24h) {
-        SimpleDateFormat(if (use24h) "EEE d MMM · HH:mm" else "EEE d MMM · h:mm a", Locale.getDefault()).format(Date(now))
+        SimpleDateFormat(datePattern("EEEdMMM") + (if (use24h) " · HH:mm" else " · h:mm a"), Locale.getDefault()).format(Date(now))
     }
     val zone = ZoneId.systemDefault()
     val today = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()

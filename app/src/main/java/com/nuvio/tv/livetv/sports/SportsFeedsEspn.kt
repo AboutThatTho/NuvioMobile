@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.util.datePattern
 import org.json.JSONArray
 import org.json.JSONObject
 import java.text.SimpleDateFormat
@@ -277,7 +278,7 @@ internal fun SportsFeeds.Companion.parseEvent(league: League, ev: JSONObject): S
             broadcasts = broadcasts.toList(),
             espnId = espnId,
             endMs = end,
-            note = if (multiDay && end != null) "Until " + SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(java.util.Date(end)) else null,
+            note = if (multiDay && end != null) "Until " + SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(java.util.Date(end)) else null,
             noteCode = if (multiDay && end != null) "until" else null,
             standings = runCatching {
                 when {

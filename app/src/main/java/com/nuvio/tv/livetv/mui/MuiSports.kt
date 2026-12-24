@@ -23,6 +23,7 @@ import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.util.datePattern
 import com.nuvio.tv.ui.util.dpadVerticalFastScroll
 import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import androidx.activity.compose.BackHandler
@@ -1071,7 +1072,7 @@ private fun Sections(
         val gi = groups.indexOfFirst { g -> g.second.any { it.id == id } }
         if (gi >= 0) listState.scrollToItem(gi + headerCount)
     }
-    val dateFmt = remember { SimpleDateFormat("EEEE d MMMM", Locale.getDefault()) }
+    val dateFmt = remember { SimpleDateFormat(datePattern("EEEEdMMMM"), Locale.getDefault()) }
     val dates = rememberCardDates(now)
     // Board 35: the games on the left, the panel for the highlighted game on the right, and the hint line under both.
     Column(Modifier.fillMaxSize()) {
@@ -1202,7 +1203,7 @@ internal class SportsCardDates(now: Long, zone: TimeZone, locale: Locale) {
         add(Calendar.DAY_OF_MONTH, 1)
         start until timeInMillis
     }
-    private val format = SimpleDateFormat("EEE d MMM", locale).apply { timeZone = zone }
+    private val format = SimpleDateFormat(datePattern("EEEdMMM", locale), locale).apply { timeZone = zone }
 
     fun label(start: Long, always: Boolean): String? =
         if (always || start !in today) format.format(Date(start)) else null

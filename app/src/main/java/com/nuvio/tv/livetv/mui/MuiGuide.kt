@@ -58,6 +58,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.withFrameNanos
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
@@ -2125,7 +2126,7 @@ private fun dayOrWord(startMs: Long, now: Long, word: String): String {
     val zone = ZoneId.systemDefault()
     val d = Instant.ofEpochMilli(startMs).atZone(zone).toLocalDate()
     if (d == Instant.ofEpochMilli(now).atZone(zone).toLocalDate()) return word
-    return java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault()).format(java.util.Date(startMs))
+    return java.text.SimpleDateFormat(datePattern("EEEdMMM"), java.util.Locale.getDefault()).format(java.util.Date(startMs))
 }
 
 /**

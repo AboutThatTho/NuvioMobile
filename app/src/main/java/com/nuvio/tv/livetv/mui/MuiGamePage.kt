@@ -137,6 +137,7 @@ import com.nuvio.tv.livetv.sports.probe.sportsGameChannelRows
 import com.nuvio.tv.livetv.sports.probe.sportsRowQuality
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.screens.settings.BackupOrderDialog
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import java.text.SimpleDateFormat
@@ -749,7 +750,7 @@ private fun ReminderLine(ev: SportsEvent, remindMinutes: Int, use24h: Boolean) {
     }
     val clock = formatClock(at, use24h)
     val whenText = if (sameDay) stringResource(R.string.mui8_today_at, clock)
-        else stringResource(R.string.mui8_day_at, remember(at) { SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(at)) }, clock)
+        else stringResource(R.string.mui8_day_at, remember(at) { SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(at)) }, clock)
     MuiText(
         if (lead > 0) stringResource(R.string.mui8_remind_when, whenText, lead) else stringResource(R.string.mui8_remind_at_start, whenText),
         size = 15, color = Mui.Dim, modifier = Modifier.padding(top = 8.dp, start = 6.dp),
