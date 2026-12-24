@@ -47,8 +47,8 @@
     <string name="app_background_default">"डिफ़ॉल्ट बैकग्राउंड इस्तेमाल करें"</string>
     <string name="app_action_hide_from_home">"होम से छिपाएँ"</string>
     <string name="app_action_hide_from_page">"ऐप्स पेज से छिपाएँ"</string>
-    <string name="app_action_pin_to_menu">"ऐप को मेनू में पिन करें"</string>
-    <string name="app_action_unpin_from_menu">"ऐप को मेनू से अनपिन करें"</string>
+    <string name="app_action_pin_to_sidebar">"साइडबार में पिन करें"</string>
+    <string name="app_action_unpin_from_sidebar">"साइडबार से अनपिन करें"</string>
     <string name="launcher_app_open_failed">"वह ऐप खोला नहीं जा सकता"</string>
     <string name="app_action_info">"ऐप विवरण (अनइंस्टॉल)"</string>
     <string name="app_action_move">"खिसकाएँ"</string>

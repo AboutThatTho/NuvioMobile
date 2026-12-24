@@ -792,10 +792,12 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/player
 
 - `BluetoothAudioTrackBufferSizing.kt`: BluetoothAudioTrackBufferSizing
+- `ConnectionStats.kt`: ConnectionStats
 - `DeadLinkOverlay.kt`: DeadLinkOverlay()
 - `LosslessAudioTrackDefault.kt`: LosslessAudioTrackDefault, applyLosslessAudioDefaultIfUnset()
 - `MpvWideFrameDirectFix.kt`: MpvWideFrameDirectFix
 - `NuTubeFake403.kt`: NuTubeFake403
+- `ParallelConnectionMeter.kt`: ParallelConnectionMeter
 - `ParallelRangeChunks.kt`: scheduleChunks(), ensureChunkScheduled(), downloadChunk(), downloadChunkOnce(), downloadChunkWithStallRestart(), downloadChunkWithRateLimitBackoff(), rateLimitWaitMs(), sleepInterruptibly(), prestartChunk0()
 - `ParallelRangeInFlight.kt`: materialisePendingContinuation(), releaseInFlightBuffer(), escalateReaderBlockedChunk(), awaitServeFromInFlight()
 - `ParallelRangeReads.kt`: readIntoChunk(), parseContentRangeTotal(), readBootstrapChunk(), acquireBuffer(), releaseBuffer(), resetLocalReadState()
@@ -1001,6 +1003,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AccessibilitySemantics.kt`: spokenHeading(), spokenButton(), quietTap(), tapBehind(), spokenChosen(), spokenActions(), spokenMore(), spokenMoving(), spokenSlider(), spokenSliderTarget(), +1
 - `HeldLeftModifier.kt`: stopHeldLeft()
+- `IgnoreHeldSelect.kt`: ignoreHeldSelect()
 - `RegionalDate.kt`: datePattern(), dateRange()
 - `SafePinning.kt`: SafePinnableContainer, SafePinning()
 - `TryRequestFocus.kt`: tryRequestFocus()
@@ -1250,6 +1253,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiSearchTabsLayoutTest.kt`: MuiSearchTabsLayoutTest
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
 - `MuiSportsBarTest.kt`: MuiSportsBarTest
+- `PageMenusTest.kt`: PageMenusTest, CopiesTestApp, PageMenusGermanTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
@@ -1296,6 +1300,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `CardFitTest.kt`: CardFitTest
 - `DropDownMenusTest.kt`: DropDownMenusTest, picture()
+- `InstalledAppMenuTest.kt`: InstalledAppMenuTest
 - `NuvioButtonsTest.kt`: NuvioButtonsTest
 - `NuvioMenuRowTest.kt`: NuvioMenuRowTest
 - `NuvioPartsTest.kt`: NuvioPartsTest
@@ -1356,6 +1361,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 
 - `BluetoothAudioTrackBufferSizingTest.kt`: BluetoothAudioTrackBufferSizingTest
+- `ConnectionStatsTest.kt`: ConnectionStatsTest
 - `PlayerNuTubeActionsTest.kt`: PlayerNuTubeActionsTest
 - `VideoZoomPolicyTest.kt`: VideoZoomPolicyTest
 - `VpnPassThroughRule.kt`: VpnPassThroughRule
@@ -1381,6 +1387,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/testing
 
+- `MenuPage.kt`: MenuPage
 - `NothingCutOff.kt`: asTelevision(), assertNothingCutOff(), assertTapsFit()
 - `NothingCutOffTest.kt`: NothingCutOffTest
 - `TabletPill.kt`: TabletPill
@@ -1393,6 +1400,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/util
 
+- `IgnoreHeldSelectTest.kt`: IgnoreHeldSelectTest
 - `RegionalDateTest.kt`: RegionalDateTest
 - `SafePinningTest.kt`: SafePinningTest
 - `SpokenSliderTargetTest.kt`: SpokenSliderTargetTest
@@ -1656,6 +1664,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicListenBrainzTest.kt`: MusicListenBrainzTest
 - `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest
+- `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest
 - `MusicPagesTest.kt`: MusicPagesTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
@@ -2765,7 +2774,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
 - `OnDemandDatabase.kt`: VodKind, FL_SURE, FL_GUESS, DUP_KEY, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
 - `OnDemandHome.kt`: VodHomeState, VodGroupEntry, VodHomeIds, OnDemandHomeSettings, settingsOnly()
-- `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
+- `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), PlaylistPicker(), OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
 - `OnDemandLanguages.kt`: OnDemandLanguages
 - `OnDemandPlay.kt`: OnDemandPlay, OnDemandVersionPicker(), VodTwins
 - `OnDemandProviderDialog.kt`: ProviderDetailDialog()
@@ -3118,7 +3127,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/components
 
-- `AutoResizeText.kt`: AutoResizeText()
+- `AutoResizeText.kt`: AutoResizeText(), WholeWordText()
 - `AutoScrollingText.kt`: FixedMotionDurationScale, AutoScrollingText()
 - `AvatarPickerGrid.kt`: AvatarPickerGrid()
 - `BackgroundTrailerLayer.kt`: BackgroundTrailerLayer(), BackgroundTrailerRequestEffect()
@@ -3431,7 +3440,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerContentEndPolicy.kt`: ContentEndSegmentTypes, contentEndPercent(), CONTENT_END_TOLERANCE_SECONDS, contentEndWithTolerance(), currentContentEndPercent()
 - `PlayerControlFocus.kt`: PlayerControlFocus, controlsVisible()
 - `PlayerControlsBrightness.kt`: playerControlsBrightness()
-- `PlayerDebugStatsOverlay.kt`: DebugStatSeverity, DebugStat, PlayerSnapshot, PlayerDebugStatsOverlay()
+- `PlayerDebugStatsOverlay.kt`: DebugStatSeverity, DebugStat, PlayerSnapshot, PlayerDebugStatsOverlay(), DebugStatsPanel()
 - `PlayerDisplayModeUtils.kt`: PlayerDisplayModeUtils
 - `PlayerFirstFrameCodecRecoveryPolicy.kt`: PlayerFirstFrameCodecRecoveryPolicy
 - `PlayerFirstFrameWatchdogPolicy.kt`: PlayerFirstFrameWatchdogPolicy

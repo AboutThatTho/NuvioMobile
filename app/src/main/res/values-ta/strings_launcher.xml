@@ -52,8 +52,8 @@
     <string name="app_background_default">"இயல்புப் பின்னணியைப் பயன்படுத்து"</string>
     <string name="app_action_hide_from_home">"முகப்பிலிருந்து மறை"</string>
     <string name="app_action_hide_from_page">"ஆப்ஸ் பக்கத்திலிருந்து மறை"</string>
-    <string name="app_action_pin_to_menu">"ஆப்பை மெனுவில் பின் செய்"</string>
-    <string name="app_action_unpin_from_menu">"ஆப்பை மெனுவிலிருந்து நீக்கு"</string>
+    <string name="app_action_pin_to_sidebar">"பக்கப்பட்டியில் பின் செய்"</string>
+    <string name="app_action_unpin_from_sidebar">"பக்கப்பட்டியிலிருந்து நீக்கு"</string>
     <string name="launcher_app_open_failed">"அந்த ஆப்பைத் திறக்க முடியாது"</string>
     <string name="app_action_info">"ஆப் விவரங்கள் (நிறுவல் நீக்கம்)"</string>
     <string name="app_action_move">"நகர்த்து"</string>

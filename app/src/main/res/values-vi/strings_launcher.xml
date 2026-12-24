@@ -53,8 +53,8 @@
     <string name="app_background_default">"Dùng hình nền mặc định"</string>
     <string name="app_action_hide_from_home">"Ẩn khỏi Trang chủ"</string>
     <string name="app_action_hide_from_page">"Ẩn khỏi trang ứng dụng"</string>
-    <string name="app_action_pin_to_menu">"Ghim ứng dụng vào menu"</string>
-    <string name="app_action_unpin_from_menu">"Bỏ ghim ứng dụng khỏi menu"</string>
+    <string name="app_action_pin_to_sidebar">"Ghim vào thanh bên"</string>
+    <string name="app_action_unpin_from_sidebar">"Bỏ ghim khỏi thanh bên"</string>
     <string name="launcher_app_open_failed">"Không mở được ứng dụng đó"</string>
     <string name="app_action_info">"Chi tiết ứng dụng (gỡ cài đặt)"</string>
     <string name="app_action_move">"Di chuyển"</string>

@@ -51,8 +51,8 @@
     <string name="app_background_default">"Koristi zadanu pozadinu"</string>
     <string name="app_action_hide_from_home">"Sakrij s Početne"</string>
     <string name="app_action_hide_from_page">"Sakrij sa stranice aplikacija"</string>
-    <string name="app_action_pin_to_menu">"Prikvači aplikaciju na izbornik"</string>
-    <string name="app_action_unpin_from_menu">"Otkvači aplikaciju s izbornika"</string>
+    <string name="app_action_pin_to_sidebar">"Prikvači na bočnu traku"</string>
+    <string name="app_action_unpin_from_sidebar">"Otkvači s bočne trake"</string>
     <string name="launcher_app_open_failed">"Tu aplikaciju nije moguće otvoriti"</string>
     <string name="app_action_info">"Detalji aplikacije (deinstaliraj)"</string>
     <string name="app_action_move">"Premjesti"</string>

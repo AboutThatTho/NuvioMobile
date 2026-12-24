@@ -42,8 +42,8 @@
     <string name="app_background_default">"Usar fundo padrão"</string>
     <string name="app_action_hide_from_home">"Ocultar do Início"</string>
     <string name="app_action_hide_from_page">"Ocultar da página de apps"</string>
-    <string name="app_action_pin_to_menu">"Fixar app no menu"</string>
-    <string name="app_action_unpin_from_menu">"Desafixar app do menu"</string>
+    <string name="app_action_pin_to_sidebar">"Fixar na barra lateral"</string>
+    <string name="app_action_unpin_from_sidebar">"Desafixar da barra lateral"</string>
     <string name="launcher_app_open_failed">"Não foi possível abrir esse app"</string>
     <string name="app_action_info">"Detalhes do app (desinstalar)"</string>
     <string name="app_action_move">"Mover"</string>

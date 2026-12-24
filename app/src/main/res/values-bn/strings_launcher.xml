@@ -51,8 +51,8 @@
     <string name="app_background_default">"ডিফল্ট ব্যাকগ্রাউন্ড ব্যবহার করুন"</string>
     <string name="app_action_hide_from_home">"হোম থেকে লুকান"</string>
     <string name="app_action_hide_from_page">"অ্যাপ পেজ থেকে লুকান"</string>
-    <string name="app_action_pin_to_menu">"অ্যাপ মেনুতে পিন করুন"</string>
-    <string name="app_action_unpin_from_menu">"অ্যাপ মেনু থেকে আনপিন করুন"</string>
+    <string name="app_action_pin_to_sidebar">"সাইডবারে পিন করুন"</string>
+    <string name="app_action_unpin_from_sidebar">"সাইডবার থেকে আনপিন করুন"</string>
     <string name="launcher_app_open_failed">"সেই অ্যাপ খোলা যাচ্ছে না"</string>
     <string name="app_action_info">"অ্যাপের বিবরণ (আনইনস্টল)"</string>
     <string name="app_action_move">"সরান"</string>

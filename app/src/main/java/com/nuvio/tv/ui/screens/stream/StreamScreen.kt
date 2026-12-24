@@ -31,6 +31,7 @@ import com.nuvio.tv.livetv.ondemand.rememberPlaylistDownloadAction
 import com.nuvio.tv.ui.components.P2pConsentDialog
 import com.nuvio.tv.ui.components.RewatchPromptOverlay
 import com.nuvio.tv.ui.screens.player.LoadingOverlay
+import com.nuvio.tv.ui.util.ignoreHeldSelect
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import kotlinx.coroutines.delay as coroutineDelay
@@ -365,7 +366,7 @@ fun StreamScreen(
     val showOverlay = uiState.showDirectAutoPlayOverlay || uiState.externalPlayerOverlayVisible
 
     Box(
-        modifier = Modifier.fillMaxSize()
+        modifier = Modifier.fillMaxSize().ignoreHeldSelect() // Holding Play opens this page
     ) {
         // Full screen backdrop
         StreamBackdrop(

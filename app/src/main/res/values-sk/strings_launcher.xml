@@ -52,8 +52,8 @@
     <string name="app_background_default">"Použiť predvolené pozadie"</string>
     <string name="app_action_hide_from_home">"Skryť z Domov"</string>
     <string name="app_action_hide_from_page">"Skryť zo stránky aplikácií"</string>
-    <string name="app_action_pin_to_menu">"Pripnúť aplikáciu do menu"</string>
-    <string name="app_action_unpin_from_menu">"Odopnúť aplikáciu z menu"</string>
+    <string name="app_action_pin_to_sidebar">"Pripnúť na bočný panel"</string>
+    <string name="app_action_unpin_from_sidebar">"Odopnúť z bočného panela"</string>
     <string name="launcher_app_open_failed">"Túto aplikáciu sa nedá otvoriť"</string>
     <string name="app_action_info">"Podrobnosti aplikácie (odinštalovať)"</string>
     <string name="app_action_move">"Presunúť"</string>

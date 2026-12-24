@@ -53,8 +53,8 @@
     <string name="app_background_default">"Стандартный фон"</string>
     <string name="app_action_hide_from_home">"Скрыть с главной"</string>
     <string name="app_action_hide_from_page">"Скрыть со страницы приложений"</string>
-    <string name="app_action_pin_to_menu">"Закрепить приложение в меню"</string>
-    <string name="app_action_unpin_from_menu">"Открепить приложение от меню"</string>
+    <string name="app_action_pin_to_sidebar">"Закрепить на боковой панели"</string>
+    <string name="app_action_unpin_from_sidebar">"Открепить от боковой панели"</string>
     <string name="launcher_app_open_failed">"Не удалось открыть это приложение"</string>
     <string name="app_action_info">"О приложении (удаление)"</string>
     <string name="app_action_move">"Переместить"</string>

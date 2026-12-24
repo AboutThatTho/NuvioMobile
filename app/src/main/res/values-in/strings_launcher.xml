@@ -50,8 +50,8 @@
     <string name="app_background_default">"Gunakan latar bawaan"</string>
     <string name="app_action_hide_from_home">"Sembunyikan dari Beranda"</string>
     <string name="app_action_hide_from_page">"Sembunyikan dari Halaman Aplikasi"</string>
-    <string name="app_action_pin_to_menu">"Sematkan Aplikasi ke Menu"</string>
-    <string name="app_action_unpin_from_menu">"Lepas Aplikasi dari Menu"</string>
+    <string name="app_action_pin_to_sidebar">"Sematkan ke Bilah Samping"</string>
+    <string name="app_action_unpin_from_sidebar">"Lepas dari Bilah Samping"</string>
     <string name="launcher_app_open_failed">"Aplikasi itu tidak dapat dibuka"</string>
     <string name="app_action_info">"Detail Aplikasi (Copot)"</string>
     <string name="app_action_move">"Pindahkan"</string>

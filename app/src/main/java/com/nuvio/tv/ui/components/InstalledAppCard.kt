@@ -181,12 +181,11 @@ fun InstalledAppCard(
                                 Image(bitmap = it.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                             }
                         }
-                        Text(
+                        WholeWordText(
                             text = app.label,
                             style = MaterialTheme.typography.titleSmall,
                             color = NuvioTheme.colors.TextPrimary,
                             maxLines = 2, // A long name wraps onto a second line (the settings panel's small pills) before it is cut
-                            overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f).padding(end = if (showHiddenBadges) 0.dp else 10.dp)
                         )
                         // Inside the pill, after the name: over its corner they sat on the focus ring.

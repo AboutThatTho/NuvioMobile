@@ -53,8 +53,8 @@
     <string name="app_background_default">"Použít výchozí pozadí"</string>
     <string name="app_action_hide_from_home">"Skrýt z domovské stránky"</string>
     <string name="app_action_hide_from_page">"Skrýt ze stránky aplikací"</string>
-    <string name="app_action_pin_to_menu">"Připnout aplikaci do nabídky"</string>
-    <string name="app_action_unpin_from_menu">"Odepnout aplikaci z nabídky"</string>
+    <string name="app_action_pin_to_sidebar">"Připnout na boční panel"</string>
+    <string name="app_action_unpin_from_sidebar">"Odepnout z bočního panelu"</string>
     <string name="launcher_app_open_failed">"Tuto aplikaci nelze otevřít"</string>
     <string name="app_action_info">"Podrobnosti aplikace (odinstalovat)"</string>
     <string name="app_action_move">"Přesunout"</string>
