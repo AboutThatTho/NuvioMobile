@@ -244,3 +244,5 @@ Everything since 1.2.6-beta.1.
 - Backups now save in Downloads › Nuvio Launcher. Backups you made before still show up under Restore.
 - The settings menus on Music, Sports, Recordings, Downloads, Calendar, Search and On Demand are shorter and open right at the button, like nuTube's.
 - The temperature beside Home's clock is easier to read over bright pictures.
+- Music's phone pages (linking a service, Navidrome and Party) show the Nuvio Launcher logo and name; no page says "Nuvio One" anymore.
+- Emby and Navidrome now list the TV's Music as Nuvio Launcher instead of NuvioOne.

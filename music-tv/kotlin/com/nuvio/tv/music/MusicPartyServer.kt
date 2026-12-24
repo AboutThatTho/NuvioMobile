@@ -192,9 +192,7 @@ private class MusicPartyServer(
         const val SKIP_VOTES_NEEDED = 2
     }
 
-    private val pageHtml: String by lazy {
-        context.assets.open("party/index.html").bufferedReader().use { it.readText() }
-    }
+    private val pageHtml: String by lazy { musicPhonePage(context, "party/index.html") }
 
     /** Search results the guest page is allowed to add, so the client cannot invent metadata. */
     private val foundSongs = Collections.synchronizedMap(
