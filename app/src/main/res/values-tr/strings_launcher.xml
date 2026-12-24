@@ -575,6 +575,8 @@
     <string name="now_playing_control_favorite">Favori</string>
     <string name="launcher_settings_resume_after_video">Videodan sonra müziğe devam et</string>
     <string name="launcher_settings_resume_after_video_desc">Bir videonun kestiği müzik veya radyo, videodan çıktığınızda kendiliğinden yeniden çalar; Spotify ve diğer uygulamalarda da. Kapalıyken, siz oynat\'a basana kadar Şimdi Çalıyor\'da bekler.</string>
+    <string name="launcher_settings_earlier_hours">Müziği Şimdi Çalıyor\'da tutma süresi</string>
+    <string name="launcher_settings_earlier_hours_desc">Bir videonun kestiği müziğin, kesildiği andan itibaren ne kadar tutulacağı. Daha uzun bir videodan sonra artık geri gelmez.</string>
     <string name="app_action_pin_to_gear_panel">Hızlı Ayarlar\'a sabitle</string>
     <string name="app_action_unpin_from_gear_panel">Hızlı Ayarlar\'dan kaldır</string>
     <string name="gear_panel_recent_apps">Son uygulamalar</string>

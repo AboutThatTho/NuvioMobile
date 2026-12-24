@@ -581,6 +581,8 @@
     <string name="now_playing_control_favorite">Obľúbené</string>
     <string name="launcher_settings_resume_after_video">Po videu pokračovať v hudbe</string>
     <string name="launcher_settings_resume_after_video_desc">Hudba alebo rádio prerušené videom sa po odchode z videa samy spustia, aj v Spotify a iných aplikáciách. Keď je vypnuté, čakajú v Práve hrá, kým nestlačíte prehrávanie.</string>
+    <string name="launcher_settings_earlier_hours">Ponechať hudbu v Práve hrá počas</string>
+    <string name="launcher_settings_earlier_hours_desc">Ako dlho sa uchová hudba prerušená videom, počítané od okamihu prerušenia. Po dlhšom videu sa už nevráti.</string>
     <string name="app_action_pin_to_gear_panel">Pripnúť do rýchlych nastavení</string>
     <string name="app_action_unpin_from_gear_panel">Odopnúť z rýchlych nastavení</string>
     <string name="gear_panel_recent_apps">Nedávne aplikácie</string>

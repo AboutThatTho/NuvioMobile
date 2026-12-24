@@ -578,6 +578,8 @@
     <string name="now_playing_control_favorite">Favorit</string>
     <string name="launcher_settings_resume_after_video">Continuă muzica după un videoclip</string>
     <string name="launcher_settings_resume_after_video_desc">Muzica sau radioul întrerupte de un videoclip repornesc singure când ieși din videoclip, și în Spotify și alte aplicații. Când e oprită, așteaptă în Se redă acum până apeși redare.</string>
+    <string name="launcher_settings_earlier_hours">Păstrează muzica în Se redă acum timp de</string>
+    <string name="launcher_settings_earlier_hours_desc">Cât timp se păstrează muzica întreruptă de un videoclip, socotit din momentul întreruperii. După un videoclip mai lung nu mai revine.</string>
     <string name="app_action_pin_to_gear_panel">Fixează în setările rapide</string>
     <string name="app_action_unpin_from_gear_panel">Anulează fixarea din setările rapide</string>
     <string name="gear_panel_recent_apps">Aplicații recente</string>

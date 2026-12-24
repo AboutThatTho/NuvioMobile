@@ -722,6 +722,8 @@
     <string name="now_playing_control_favorite">Favorite</string>
     <string name="launcher_settings_resume_after_video">Continue Music After a Video</string>
     <string name="launcher_settings_resume_after_video_desc">Music or radio that a video interrupted plays again by itself when you leave the video, in Spotify and other apps too. When off, it waits on Now Playing until you press play.</string>
+    <string name="launcher_settings_earlier_hours">Keep Music on Now Playing For</string>
+    <string name="launcher_settings_earlier_hours_desc">How long music that a video interrupted is kept, counted from the moment it was interrupted. After a longer video it no longer comes back.</string>
     <string name="app_action_pin_to_gear_panel">Pin to Quick Settings</string>
     <string name="app_action_unpin_from_gear_panel">Unpin From Quick Settings</string>
     <string name="gear_panel_recent_apps">Recent Apps</string>

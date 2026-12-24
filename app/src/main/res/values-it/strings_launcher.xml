@@ -578,6 +578,8 @@
     <string name="now_playing_control_favorite">Preferito</string>
     <string name="launcher_settings_resume_after_video">Riprendi la musica dopo un video</string>
     <string name="launcher_settings_resume_after_video_desc">La musica o la radio interrotta da un video riparte da sola quando esci dal video, anche in Spotify e altre app. Se disattivato, resta in In riproduzione finché premi play.</string>
+    <string name="launcher_settings_earlier_hours">Mantieni la musica in In riproduzione per</string>
+    <string name="launcher_settings_earlier_hours_desc">Per quanto tempo si conserva la musica interrotta da un video, a partire dall\'interruzione. Dopo un video più lungo non torna più.</string>
     <string name="app_action_pin_to_gear_panel">Fissa nelle impostazioni rapide</string>
     <string name="app_action_unpin_from_gear_panel">Rimuovi dalle impostazioni rapide</string>
     <string name="gear_panel_recent_apps">App recenti</string>

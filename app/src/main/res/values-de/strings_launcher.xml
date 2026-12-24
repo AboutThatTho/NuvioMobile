@@ -575,6 +575,8 @@
     <string name="now_playing_control_favorite">Favorit</string>
     <string name="launcher_settings_resume_after_video">Musik nach einem Video fortsetzen</string>
     <string name="launcher_settings_resume_after_video_desc">Von einem Video unterbrochene Musik oder Radio läuft beim Verlassen des Videos von selbst weiter, auch in Spotify und anderen Apps. Wenn aus, wartet sie unter „Jetzt läuft“, bis du auf Wiedergabe drückst.</string>
+    <string name="launcher_settings_earlier_hours">Musik unter „Jetzt läuft“ behalten für</string>
+    <string name="launcher_settings_earlier_hours_desc">Wie lange von einem Video unterbrochene Musik behalten wird, gerechnet ab der Unterbrechung. Nach einem längeren Video kommt sie nicht zurück.</string>
     <string name="app_action_pin_to_gear_panel">An Schnelleinstellungen anpinnen</string>
     <string name="app_action_unpin_from_gear_panel">Von Schnelleinstellungen lösen</string>
     <string name="gear_panel_recent_apps">Zuletzt verwendete Apps</string>

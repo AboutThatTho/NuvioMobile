@@ -52,6 +52,7 @@ Everything since 1.2.6-beta.1.
 - Small app tiles are back, and the VPN badge can be hidden.
 - Make Home bigger or smaller with two new sliders, Interface Size and Text Size (75 to 110%).
 - Music or radio that a video interrupted comes back on the Now Playing card when you leave the video. Press play to go on, or let it continue by itself with a new setting. Works with Spotify and other apps too, and after Live TV.
+- Choose how long that music is kept: 1, 2, 4 or 8 hours (Settings > Launcher > Now Playing > Keep Music on Now Playing For).
 - The Now Playing card has a heart that adds the song to your Liked Songs.
 - OK on the Now Playing card opens Music's player for a song or radio station, instead of the Music or Radio page.
 - Open in Music (hold OK on a song on Home) plays the song in its row and opens Music's player.

@@ -486,6 +486,8 @@
     <string name="now_playing_control_favorite">Favorito</string>
     <string name="launcher_settings_resume_after_video">Continuar la música después de un video</string>
     <string name="launcher_settings_resume_after_video_desc">La música o la radio que un video interrumpió vuelve a sonar sola al salir del video, también en Spotify y otras apps. Si se desactiva, espera en Reproduciendo ahora hasta que presiones reproducir.</string>
+    <string name="launcher_settings_earlier_hours">Conservar la música en Reproduciendo ahora</string>
+    <string name="launcher_settings_earlier_hours_desc">Cuánto tiempo se conserva la música que un video interrumpió, contado desde que se interrumpió. Después de un video más largo ya no vuelve.</string>
     <string name="app_action_pin_to_gear_panel">Fijar en configuración rápida</string>
     <string name="app_action_unpin_from_gear_panel">Quitar de configuración rápida</string>
     <string name="gear_panel_recent_apps">Apps recientes</string>

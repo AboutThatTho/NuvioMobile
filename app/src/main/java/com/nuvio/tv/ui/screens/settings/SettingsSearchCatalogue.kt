@@ -233,6 +233,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.launcher_settings_wallpaper, R.string.launcher_settings_wallpaper_desc)
         row(R.string.launcher_settings_now_playing_card, R.string.launcher_settings_now_playing_card_desc)
         row(R.string.launcher_settings_resume_after_video, R.string.launcher_settings_resume_after_video_desc)
+        row(R.string.launcher_settings_earlier_hours, R.string.launcher_settings_earlier_hours_desc)
         row(R.string.launcher_settings_now_playing_controls, R.string.launcher_settings_now_playing_controls_desc)
         row(R.string.launcher_settings_sports_scores, R.string.launcher_settings_sports_scores_desc)
         row(R.string.launcher_settings_playing_dots, R.string.launcher_settings_playing_dots_desc)

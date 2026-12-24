@@ -572,6 +572,8 @@
     <string name="now_playing_control_favorite">Yêu thích</string>
     <string name="launcher_settings_resume_after_video">Tiếp tục nhạc sau video</string>
     <string name="launcher_settings_resume_after_video_desc">Nhạc hoặc radio bị video làm gián đoạn sẽ tự phát lại khi bạn thoát video, cả trong Spotify và các ứng dụng khác. Khi tắt, nội dung chờ ở Đang phát cho đến khi bạn nhấn phát.</string>
+    <string name="launcher_settings_earlier_hours">Giữ nhạc ở Đang phát trong</string>
+    <string name="launcher_settings_earlier_hours_desc">Nhạc bị video làm gián đoạn được giữ bao lâu, tính từ lúc bị gián đoạn. Sau một video dài hơn, nhạc sẽ không trở lại nữa.</string>
     <string name="app_action_pin_to_gear_panel">Ghim vào Cài đặt nhanh</string>
     <string name="app_action_unpin_from_gear_panel">Bỏ ghim khỏi Cài đặt nhanh</string>
     <string name="gear_panel_recent_apps">Ứng dụng gần đây</string>

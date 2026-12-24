@@ -572,6 +572,8 @@
     <string name="now_playing_control_favorite">お気に入り</string>
     <string name="launcher_settings_resume_after_video">動画の後に音楽を再開</string>
     <string name="launcher_settings_resume_after_video_desc">動画で中断された音楽やラジオは、動画を閉じると自動で再開します（Spotifyなどのアプリも対象）。オフの場合は、再生を押すまで「再生中」で待機します。</string>
+    <string name="launcher_settings_earlier_hours">「再生中」に音楽を残す時間</string>
+    <string name="launcher_settings_earlier_hours_desc">動画で中断された音楽を残しておく時間です（中断した時点から数えます）。それより長い動画の後は戻りません。</string>
     <string name="app_action_pin_to_gear_panel">クイック設定にピン留め</string>
     <string name="app_action_unpin_from_gear_panel">クイック設定からピン留めを外す</string>
     <string name="gear_panel_recent_apps">最近使ったアプリ</string>

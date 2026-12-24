@@ -578,6 +578,8 @@
     <string name="now_playing_control_favorite">Omiljeno</string>
     <string name="launcher_settings_resume_after_video">Nastavi glazbu nakon videa</string>
     <string name="launcher_settings_resume_after_video_desc">Glazba ili radio koje je video prekinuo ponovno se sami pokreću kad napustiš video, i u Spotifyju i drugim aplikacijama. Kad je isključeno, čeka u Sada svira dok ne pritisneš reprodukciju.</string>
+    <string name="launcher_settings_earlier_hours">Zadrži glazbu u Sada svira</string>
+    <string name="launcher_settings_earlier_hours_desc">Koliko se dugo čuva glazba koju je video prekinuo, računajući od trenutka prekida. Nakon duljeg videa više se ne vraća.</string>
     <string name="app_action_pin_to_gear_panel">Prikvači u brze postavke</string>
     <string name="app_action_unpin_from_gear_panel">Otkvači iz brzih postavki</string>
     <string name="gear_panel_recent_apps">Nedavne aplikacije</string>

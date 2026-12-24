@@ -581,6 +581,8 @@
     <string name="now_playing_control_favorite">Избранное</string>
     <string name="launcher_settings_resume_after_video">Продолжать музыку после видео</string>
     <string name="launcher_settings_resume_after_video_desc">Музыка или радио, прерванные видео, сами снова заиграют, когда вы выйдете из видео, в том числе в Spotify и других приложениях. Если выключено, они ждут в «Сейчас играет», пока вы не нажмёте воспроизведение.</string>
+    <string name="launcher_settings_earlier_hours">Хранить музыку в «Сейчас играет»</string>
+    <string name="launcher_settings_earlier_hours_desc">Сколько хранится музыка, прерванная видео, считая с момента прерывания. После более длинного видео она уже не возвращается.</string>
     <string name="app_action_pin_to_gear_panel">Закрепить в быстрых настройках</string>
     <string name="app_action_unpin_from_gear_panel">Открепить от быстрых настроек</string>
     <string name="gear_panel_recent_apps">Недавние приложения</string>

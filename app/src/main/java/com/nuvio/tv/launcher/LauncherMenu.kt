@@ -54,12 +54,18 @@ object LauncherNowPlayingSettings {
     private const val KEY_CARD = "card_on_home"
     private const val KEY_DOTS = "playing_dots"
     private const val KEY_RESUME = "resume_after_video"
+    private const val KEY_EARLIER_HOURS = "earlier_hours"
+    private const val DEFAULT_EARLIER_HOURS = 4
+
+    /** The choices for [earlierHours]. */
+    val EARLIER_HOURS = listOf(1, 2, 4, 8)
 
     @Volatile private var loaded = false
     private val _inMenu = MutableStateFlow(true)
     private val _card = MutableStateFlow(true)
     private val _dots = MutableStateFlow(true)
     private val _resume = MutableStateFlow(false)
+    private val _earlierHours = MutableStateFlow(DEFAULT_EARLIER_HOURS)
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -72,6 +78,7 @@ object LauncherNowPlayingSettings {
             _card.value = p.getBoolean(KEY_CARD, true)
             _dots.value = p.getBoolean(KEY_DOTS, true)
             _resume.value = p.getBoolean(KEY_RESUME, false)
+            _earlierHours.value = p.getInt(KEY_EARLIER_HOURS, DEFAULT_EARLIER_HOURS)
             loaded = true
         }
     }
@@ -93,6 +100,13 @@ object LauncherNowPlayingSettings {
 
     fun setResumeAfterVideo(context: Context, on: Boolean) {
         load(context); _resume.value = on; prefs(context).edit().putBoolean(KEY_RESUME, on).apply()
+    }
+
+    /** How many hours audio that a video interrupted can still be carried on from the card. */
+    fun earlierHours(context: Context): StateFlow<Int> { load(context); return _earlierHours.asStateFlow() }
+
+    fun setEarlierHours(context: Context, hours: Int) {
+        load(context); _earlierHours.value = hours; prefs(context).edit().putInt(KEY_EARLIER_HOURS, hours).apply()
     }
 
     fun setPlayingDots(context: Context, on: Boolean) {

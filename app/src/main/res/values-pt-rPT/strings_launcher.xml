@@ -578,6 +578,8 @@
     <string name="now_playing_control_favorite">Favorito</string>
     <string name="launcher_settings_resume_after_video">Continuar a música após um vídeo</string>
     <string name="launcher_settings_resume_after_video_desc">A música ou rádio interrompida por um vídeo volta a tocar sozinha quando sai do vídeo, também no Spotify e noutras apps. Quando desligado, fica à espera em A tocar agora até premir reproduzir.</string>
+    <string name="launcher_settings_earlier_hours">Manter a música em A tocar agora durante</string>
+    <string name="launcher_settings_earlier_hours_desc">Quanto tempo se mantém a música interrompida por um vídeo, a contar do momento da interrupção. Depois de um vídeo mais longo, já não volta.</string>
     <string name="app_action_pin_to_gear_panel">Fixar nas definições rápidas</string>
     <string name="app_action_unpin_from_gear_panel">Desafixar das definições rápidas</string>
     <string name="gear_panel_recent_apps">Apps recentes</string>

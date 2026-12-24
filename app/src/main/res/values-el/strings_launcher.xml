@@ -575,6 +575,8 @@
     <string name="now_playing_control_favorite">Αγαπημένο</string>
     <string name="launcher_settings_resume_after_video">Συνέχιση της μουσικής μετά από βίντεο</string>
     <string name="launcher_settings_resume_after_video_desc">Η μουσική ή το ραδιόφωνο που διέκοψε ένα βίντεο ξαναπαίζει από μόνο του όταν βγείτε από το βίντεο, και στο Spotify και σε άλλες εφαρμογές. Όταν είναι απενεργοποιημένο, περιμένει στο «Παίζει τώρα» μέχρι να πατήσετε αναπαραγωγή.</string>
+    <string name="launcher_settings_earlier_hours">Διατήρηση μουσικής στο «Παίζει τώρα» για</string>
+    <string name="launcher_settings_earlier_hours_desc">Πόση ώρα διατηρείται η μουσική που διέκοψε ένα βίντεο, από τη στιγμή της διακοπής. Μετά από μεγαλύτερο βίντεο δεν επιστρέφει.</string>
     <string name="app_action_pin_to_gear_panel">Καρφίτσωμα στις Γρήγορες ρυθμίσεις</string>
     <string name="app_action_unpin_from_gear_panel">Ξεκαρφίτσωμα από τις Γρήγορες ρυθμίσεις</string>
     <string name="gear_panel_recent_apps">Πρόσφατες εφαρμογές</string>

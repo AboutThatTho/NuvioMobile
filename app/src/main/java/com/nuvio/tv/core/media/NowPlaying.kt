@@ -122,13 +122,11 @@ object NowPlaying {
      * background (Nuvio's own, or another app's heard while Nuvio is on screen, not a video watched in that app),
      * stays while paused so it can be resumed, and goes after [PAUSED_KEEP_MS] paused, or at once when something
      * else starts: a film, show, Live TV or nuTube video in Nuvio, or a video in another app. After that video it is
-     * back, paused, until [EARLIER_KEEP_MS] after it was interrupted.
+     * back, paused, for as long after it was interrupted as Settings says (Keep Music on Now Playing For).
      */
     private val _card = MutableStateFlow<NowPlayingInfo?>(null)
     val card: StateFlow<NowPlayingInfo?> get() = _card
     private const val PAUSED_KEEP_MS = 10 * 60_000L
-    /** How long audio a video interrupted can still be carried on from the card. */
-    private const val EARLIER_KEEP_MS = 4 * 3_600_000L
     /** Source/package the card is following, or null. */
     private var followed: String? = null
     private var pausedExpiry: Job? = null
@@ -238,8 +236,10 @@ object NowPlaying {
         _card.value = now?.takeIf { key != null && key == followed }
     }
 
-    private fun earlierLeftMs(): Long =
-        tracker.interruptedAt + EARLIER_KEEP_MS - android.os.SystemClock.elapsedRealtime()
+    private fun earlierLeftMs(): Long {
+        val hours = appContext?.let { com.nuvio.tv.launcher.LauncherNowPlayingSettings.earlierHours(it).value } ?: return 0L
+        return tracker.interruptedAt + hours * 3_600_000L - android.os.SystemClock.elapsedRealtime()
+    }
 
     private fun expireAfter(ms: Long) {
         pausedExpiry = mainScope.launch {

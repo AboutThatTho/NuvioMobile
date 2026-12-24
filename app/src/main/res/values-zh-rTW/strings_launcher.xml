@@ -572,6 +572,8 @@
     <string name="now_playing_control_favorite">收藏</string>
     <string name="launcher_settings_resume_after_video">影片結束後繼續播放音樂</string>
     <string name="launcher_settings_resume_after_video_desc">被影片打斷的音樂或廣播會在您離開影片後自動繼續播放，Spotify 和其他應用程式也一樣。關閉後，它會停在「正在播放」中，等您按下播放。</string>
+    <string name="launcher_settings_earlier_hours">「正在播放」中保留音樂的時間</string>
+    <string name="launcher_settings_earlier_hours_desc">被影片打斷的音樂保留多久，從被打斷時算起。影片更長時，音樂不會再回來。</string>
     <string name="app_action_pin_to_gear_panel">釘選到快速設定</string>
     <string name="app_action_unpin_from_gear_panel">從快速設定取消釘選</string>
     <string name="gear_panel_recent_apps">最近使用的應用程式</string>

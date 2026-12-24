@@ -575,6 +575,8 @@
     <string name="now_playing_control_favorite">पसंदीदा</string>
     <string name="launcher_settings_resume_after_video">वीडियो के बाद संगीत जारी रखें</string>
     <string name="launcher_settings_resume_after_video_desc">वीडियो की वजह से रुका संगीत या रेडियो, वीडियो से बाहर आने पर अपने-आप फिर चलता है, Spotify और दूसरे ऐप में भी। बंद होने पर वह अभी चल रहा है में तब तक रुका रहता है जब तक आप चलाएँ न दबाएँ।</string>
+    <string name="launcher_settings_earlier_hours">अभी चल रहा है में संगीत रखने का समय</string>
+    <string name="launcher_settings_earlier_hours_desc">वीडियो की वजह से रुका संगीत कितनी देर रखा जाए, रुकने के समय से गिनकर। इससे लंबे वीडियो के बाद वह वापस नहीं आता।</string>
     <string name="app_action_pin_to_gear_panel">क्विक सेटिंग्स में पिन करें</string>
     <string name="app_action_unpin_from_gear_panel">क्विक सेटिंग्स से अनपिन करें</string>
     <string name="gear_panel_recent_apps">हाल के ऐप</string>

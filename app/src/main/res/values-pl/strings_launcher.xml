@@ -581,6 +581,8 @@
     <string name="now_playing_control_favorite">Ulubione</string>
     <string name="launcher_settings_resume_after_video">Wznawiaj muzykę po filmie</string>
     <string name="launcher_settings_resume_after_video_desc">Muzyka lub radio przerwane przez film zaczynają grać same po wyjściu z filmu, także w Spotify i innych aplikacjach. Po wyłączeniu czekają w Teraz odtwarzane, aż naciśniesz odtwarzanie.</string>
+    <string name="launcher_settings_earlier_hours">Zachowaj muzykę w Teraz odtwarzane przez</string>
+    <string name="launcher_settings_earlier_hours_desc">Jak długo zachowywana jest muzyka przerwana przez film, licząc od chwili przerwania. Po dłuższym filmie już nie wraca.</string>
     <string name="app_action_pin_to_gear_panel">Przypnij do szybkich ustawień</string>
     <string name="app_action_unpin_from_gear_panel">Odepnij od szybkich ustawień</string>
     <string name="gear_panel_recent_apps">Ostatnie aplikacje</string>

@@ -575,6 +575,8 @@
     <string name="now_playing_control_favorite">I preferuar</string>
     <string name="launcher_settings_resume_after_video">Vazhdo muzikën pas videos</string>
     <string name="launcher_settings_resume_after_video_desc">Muzika ose radioja që ndërpritet nga një video luhet sërish vetë kur del nga videoja, edhe në Spotify dhe aplikacione të tjera. Kur është çaktivizuar, pret te Po luhet tani derisa të shtypësh luaj.</string>
+    <string name="launcher_settings_earlier_hours">Mbaje muzikën te Po luhet tani për</string>
+    <string name="launcher_settings_earlier_hours_desc">Sa gjatë mbahet muzika që ndërpreu një video, e llogaritur nga çasti i ndërprerjes. Pas një videoje më të gjatë nuk kthehet më.</string>
     <string name="app_action_pin_to_gear_panel">Fikso te cilësimet e shpejta</string>
     <string name="app_action_unpin_from_gear_panel">Hiq nga cilësimet e shpejta</string>
     <string name="gear_panel_recent_apps">Aplikacionet e fundit</string>

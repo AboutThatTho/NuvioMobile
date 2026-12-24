@@ -581,6 +581,8 @@
     <string name="now_playing_control_favorite">Обране</string>
     <string name="launcher_settings_resume_after_video">Продовжувати музику після відео</string>
     <string name="launcher_settings_resume_after_video_desc">Музика чи радіо, перервані відео, самі відтворюються знову, коли ви виходите з відео, також у Spotify та інших застосунках. Якщо вимкнено, вони чекають у «Зараз відтворюється», доки ви не натиснете відтворення.</string>
+    <string name="launcher_settings_earlier_hours">Зберігати музику в «Зараз відтворюється»</string>
+    <string name="launcher_settings_earlier_hours_desc">Скільки зберігається музика, перервана відео, рахуючи з моменту переривання. Після довшого відео вона вже не повертається.</string>
     <string name="app_action_pin_to_gear_panel">Закріпити у швидких налаштуваннях</string>
     <string name="app_action_unpin_from_gear_panel">Відкріпити від швидких налаштувань</string>
     <string name="gear_panel_recent_apps">Нещодавні застосунки</string>

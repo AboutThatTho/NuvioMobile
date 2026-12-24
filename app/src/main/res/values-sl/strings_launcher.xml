@@ -581,6 +581,8 @@
     <string name="now_playing_control_favorite">Priljubljeno</string>
     <string name="launcher_settings_resume_after_video">Nadaljuj glasbo po videu</string>
     <string name="launcher_settings_resume_after_video_desc">Glasba ali radio, ki ju prekine video, se po izhodu iz videa sama spet predvajata, tudi v Spotifyju in drugih aplikacijah. Ko je izklopljeno, počakata v Zdaj se predvaja, dokler ne pritisnete predvajanja.</string>
+    <string name="launcher_settings_earlier_hours">Obdrži glasbo v Zdaj se predvaja</string>
+    <string name="launcher_settings_earlier_hours_desc">Kako dolgo se ohrani glasba, ki jo prekine video, šteto od trenutka prekinitve. Po daljšem videu se ne vrne več.</string>
     <string name="app_action_pin_to_gear_panel">Pripni v hitre nastavitve</string>
     <string name="app_action_unpin_from_gear_panel">Odpni iz hitrih nastavitev</string>
     <string name="gear_panel_recent_apps">Nedavne aplikacije</string>

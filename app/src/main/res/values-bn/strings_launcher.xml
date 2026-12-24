@@ -575,6 +575,8 @@
     <string name="now_playing_control_favorite">পছন্দের</string>
     <string name="launcher_settings_resume_after_video">ভিডিওর পরে মিউজিক চালিয়ে যান</string>
     <string name="launcher_settings_resume_after_video_desc">ভিডিওর কারণে থেমে যাওয়া মিউজিক বা রেডিও ভিডিও থেকে বেরোলে নিজেই আবার চলে, Spotify ও অন্য অ্যাপেও। বন্ধ থাকলে আপনি চালান না চাপা পর্যন্ত তা এখন চলছে-তে অপেক্ষা করে।</string>
+    <string name="launcher_settings_earlier_hours">এখন চলছে-তে মিউজিক রাখার সময়</string>
+    <string name="launcher_settings_earlier_hours_desc">ভিডিওর কারণে থেমে যাওয়া মিউজিক কতক্ষণ রাখা হবে, থামার মুহূর্ত থেকে গোনা। এর চেয়ে লম্বা ভিডিওর পরে তা আর ফিরে আসে না।</string>
     <string name="app_action_pin_to_gear_panel">কুইক সেটিংসে পিন করুন</string>
     <string name="app_action_unpin_from_gear_panel">কুইক সেটিংস থেকে আনপিন করুন</string>
     <string name="gear_panel_recent_apps">সাম্প্রতিক অ্যাপ</string>

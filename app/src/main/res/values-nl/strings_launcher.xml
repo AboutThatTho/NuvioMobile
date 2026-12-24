@@ -575,6 +575,8 @@
     <string name="now_playing_control_favorite">Favoriet</string>
     <string name="launcher_settings_resume_after_video">Muziek hervatten na een video</string>
     <string name="launcher_settings_resume_after_video_desc">Muziek of radio die door een video is onderbroken, speelt vanzelf weer af als je de video verlaat, ook in Spotify en andere apps. Als dit uit staat, wacht het bij Speelt nu tot je op afspelen drukt.</string>
+    <string name="launcher_settings_earlier_hours">Muziek bewaren bij Speelt nu</string>
+    <string name="launcher_settings_earlier_hours_desc">Hoelang muziek die door een video is onderbroken bewaard blijft, geteld vanaf de onderbreking. Na een langere video komt die niet meer terug.</string>
     <string name="app_action_pin_to_gear_panel">Vastzetten in Snelle instellingen</string>
     <string name="app_action_unpin_from_gear_panel">Losmaken uit Snelle instellingen</string>
     <string name="gear_panel_recent_apps">Recente apps</string>

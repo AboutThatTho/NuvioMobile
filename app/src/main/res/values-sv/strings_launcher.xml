@@ -575,6 +575,8 @@
     <string name="now_playing_control_favorite">Favorit</string>
     <string name="launcher_settings_resume_after_video">Fortsätt musiken efter en video</string>
     <string name="launcher_settings_resume_after_video_desc">Musik eller radio som avbröts av en video börjar spela igen av sig själv när du lämnar videon, även i Spotify och andra appar. När det är av väntar den under Spelas nu tills du trycker på spela.</string>
+    <string name="launcher_settings_earlier_hours">Behåll musik under Spelas nu i</string>
+    <string name="launcher_settings_earlier_hours_desc">Hur länge musik som avbröts av en video behålls, räknat från avbrottet. Efter en längre video kommer den inte tillbaka.</string>
     <string name="app_action_pin_to_gear_panel">Fäst i snabbinställningarna</string>
     <string name="app_action_unpin_from_gear_panel">Lossa från snabbinställningarna</string>
     <string name="gear_panel_recent_apps">Senaste appar</string>

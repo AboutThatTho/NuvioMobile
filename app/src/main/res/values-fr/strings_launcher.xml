@@ -578,6 +578,8 @@
     <string name="now_playing_control_favorite">Favori</string>
     <string name="launcher_settings_resume_after_video">Reprendre la musique après une vidéo</string>
     <string name="launcher_settings_resume_after_video_desc">La musique ou la radio interrompue par une vidéo reprend seule quand vous quittez la vidéo, y compris dans Spotify et d\'autres applis. Si désactivé, elle attend dans Lecture en cours jusqu\'à ce que vous appuyiez sur lecture.</string>
+    <string name="launcher_settings_earlier_hours">Garder la musique dans Lecture en cours pendant</string>
+    <string name="launcher_settings_earlier_hours_desc">Durée pendant laquelle la musique interrompue par une vidéo est gardée, à partir de l\'interruption. Après une vidéo plus longue, elle ne revient plus.</string>
     <string name="app_action_pin_to_gear_panel">Épingler aux réglages rapides</string>
     <string name="app_action_unpin_from_gear_panel">Détacher des réglages rapides</string>
     <string name="gear_panel_recent_apps">Applis récentes</string>
