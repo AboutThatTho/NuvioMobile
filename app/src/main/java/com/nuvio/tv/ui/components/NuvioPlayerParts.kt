@@ -18,9 +18,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
@@ -45,7 +46,7 @@ enum class PlayerCardRing { THEME, STOCK, NONE }
 /**
  * A row, a card or a button in the player. [selected]: the one in use, in the accent (its text takes `OnSecondary`).
  * [focusFill] is what Classic fills the highlighted one with; the other themes use their highlight, or [themeFocusFill]
- * for one that is filled with the accent.
+ * for one that is filled with the accent. [lift] is the most it grows; a wide one grows less, so it never covers its neighbour.
  */
 @Composable
 fun NuvioPlayerCard(
@@ -63,11 +64,15 @@ fun NuvioPlayerCard(
     content: @Composable ColumnScope.() -> Unit
 ) {
     val rest = if (edge == null) Border.None else Border(edge, shape = shape)
+    var width by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
     val classic = NuvioTheme.skin.controlFocusRing == null
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = modifier.mobileTap(onClick = onClick, onLongPress = onLongClick),
+        modifier = modifier
+            .onSizeChanged { width = with(density) { it.width.toDp() } }
+            .mobileTap(onClick = onClick, onLongPress = onLongClick),
         shape = CardDefaults.shape(shape),
         colors = CardDefaults.colors(
             containerColor = if (selected) NuvioTheme.colors.Secondary else fill,
@@ -81,7 +86,7 @@ fun NuvioPlayerCard(
                 focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs, filled = selected), shape = shape)
             )
         },
-        scale = CardDefaults.scale(focusedScale = lift, pressedScale = 1f),
+        scale = CardDefaults.scale(focusedScale = if (lift > 1f) nuvioLift(width, lift) else 1f, pressedScale = 1f),
         content = content
     )
 }
@@ -130,7 +135,7 @@ fun NuvioColorDot(
         modifier = modifier
             .size(size)
             .mobileTap(onClick = onClick)
-            .clearAndSetSemantics {
+            .semantics {
                 contentDescription = spoken
                 role = Role.RadioButton
                 this.selected = selected
