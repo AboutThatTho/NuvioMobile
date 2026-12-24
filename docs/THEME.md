@@ -231,7 +231,8 @@ Run it before committing a UI change: `python scripts/check_hardcoded.py`.
 
 **Home-made parts** are checked the same way by `python scripts/check_shared_parts.py`, over the whole app with Music and
 Nuvio's own screens: a highlight drawn by hand, a TV `Button`, `Card` or `Surface` used as it comes, a corner typed in, a font
-picked in a page. The counts of today are `scripts/shared_parts_baseline.txt` and only go down; a new file gets none. It
+picked in a page, a shared tab or button given a height or size of its own, and anything the remote can stand on
+(`.focusable()`) that a finger can't use. The counts of today are `scripts/shared_parts_baseline.txt` and only go down; a new file gets none. It
 names the file and the shared part to use. After moving a page to the shared parts, lower it with `--update`. `scripts/` is
 ignored by git: add a new script with `git add -f`.
 

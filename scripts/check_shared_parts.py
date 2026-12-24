@@ -1,13 +1,17 @@
 #!/usr/bin/env python3
 """Stops new home-made parts (docs/THEME.md, "Shared parts"): pages use the shared ones, which follow the theme.
 
-Four things are counted in each Kotlin file of the app and of Music:
+Six things are counted in each Kotlin file of the app and of Music:
   highlights  a highlight drawn by hand (skinControlRing, skinFocusFill, focusRing.border/brush) instead of nuvioRowLook,
               nuvioTileLook, nuvioFieldLook or a shared part that has one;
   buttons     a TV button, card or surface used as it comes (Button(...), Card(...), Surface(...)) instead of
               NuvioActionButton, NuvioRoundButton, NuvioTab, NuvioTile or NuvioMenuRow;
   corners     a corner typed in (RoundedCornerShape(12.dp)) instead of the theme's (NuvioTheme.radii, shapes, pageCorner);
-  fonts       a font picked in a page (fontFamily = ...) instead of MaterialTheme.typography's.
+  fonts       a font picked in a page (fontFamily = ...) instead of MaterialTheme.typography's;
+  sizes       a shared tab or button given a height or size by the page (NuvioTab(..., Modifier.height(40.dp))): they
+              have the theme's own;
+  keysonly    something the remote can stand on (.focusable()) with no tap for a finger near it: it needs mobileTap,
+              clickable or an accessibility click (a plain TV button is fine, the phone presses it: MobileTouch).
 
 Today's counts are the baseline (scripts/shared_parts_baseline.txt) and may only go down: the check fails when a file has
 more of any than its baseline, or a new file has any. After moving a page over, run --update to lower it.
@@ -32,7 +36,36 @@ PATTERNS = {
     "corners": re.compile(r"\bRoundedCornerShape\s*\([^()]*?\b\d+(?:\.\d+)?f?\.dp"),
     "fonts": re.compile(r"\bfontFamily\s*=(?!=)"),
 }
-KINDS = tuple(PATTERNS)
+KINDS = (*PATTERNS, "sizes", "keysonly")
+
+PART = re.compile(r"(?<![\w.])(?:NuvioTab|NuvioSubTab|NuvioActionButton|NuvioRoundButton|NuvioButtonSurface|MuiTab|MuiSubTab|MuiTopRound|MuiPill|MuiRoundButton)\s*\(")
+SIZED = re.compile(r"\.\s*(?:height|size|requiredHeight|requiredSize)\s*\(\s*(?:width\s*=\s*[^,()]+,\s*)?(?:height\s*=\s*)?\d")
+FOCUSABLE = re.compile(r"\.\s*focusable\s*\(")
+TOUCH = re.compile(r"\b(?:mobile(?:\w*Tap\w*|Scrub|ReorderDrag)|spokenTap|spokenSlider|verticalScroll|pointerInput|clickable|combinedClickable|accessibilityClick|onClick)\b")
+NEAR = 30  # lines either way: one part's modifiers and its content
+
+
+def arguments(code, start):
+    """The text between the bracket that opens at [start] - 1 and the one that closes it."""
+    depth = 1
+    for i in range(start, len(code)):
+        depth += {"(": 1, ")": -1}.get(code[i], 0)
+        if depth == 0:
+            return code[start:i]
+    return code[start:]
+
+
+def sized_parts(code):
+    """Where a shared tab or button is called with a size of the page's own."""
+    return [m.start() for m in PART.finditer(code) if SIZED.search(arguments(code, m.end()))]
+
+
+def keys_only(code):
+    """Where something takes the remote's highlight and nothing near it takes a finger."""
+    lines = code.splitlines()
+    at = [m.start() for m in FOCUSABLE.finditer(code)]
+    rows = [(a, code.count("\n", 0, a)) for a in at]
+    return [a for a, row in rows if not TOUCH.search("\n".join(lines[max(0, row - NEAR):row + NEAR + 1]))]
 
 
 def counts(text):
@@ -42,8 +75,10 @@ def counts(text):
         return dict.fromkeys(KINDS, 0)
     code = without_comments(text)
     n = {}
-    for kind, pattern in PATTERNS.items():
-        at = (lines[code.count("\n", 0, m.start())] for m in pattern.finditer(code))
+    found = {kind: [m.start() for m in pattern.finditer(code)] for kind, pattern in PATTERNS.items()}
+    found["sizes"], found["keysonly"] = sized_parts(code), keys_only(code)
+    for kind in KINDS:
+        at = (lines[code.count("\n", 0, i)] for i in found[kind])
         n[kind] = sum(1 for l in at if LINE_OK not in l and not l.startswith("import "))
     return n
 
@@ -55,14 +90,15 @@ def current():
 if __name__ == "__main__":
     now = current()
     if "--update" in sys.argv:
-        write_counts(BASELINE, KINDS, now, "Highlights, buttons, corners and fonts drawn by hand", "check_shared_parts.py")
+        write_counts(BASELINE, KINDS, now, "Highlights, buttons, corners, fonts and sizes set by hand, and parts only a remote can use,", "check_shared_parts.py")
         sys.exit(0)
     found = grown(now, read_counts(BASELINE, KINDS), KINDS)
     if found:
         print("New home-made parts in these files (docs/THEME.md, \"Shared parts\"):")
         print("\n".join(found))
         print("Use nuvioRowLook / nuvioTileLook for a highlight; NuvioActionButton, NuvioRoundButton, NuvioTab, NuvioTile or "
-              "NuvioMenuRow for\na button; NuvioTheme.radii, NuvioTheme.shapes or pageCorner() for a corner; MaterialTheme.typography for a font.\n"
+              "NuvioMenuRow for\na button; NuvioTheme.radii, NuvioTheme.shapes or pageCorner() for a corner; MaterialTheme.typography for a font;\n"
+              "no height or size on a shared tab or button; mobileTap or clickable on anything the remote can stand on.\n"
               "Meant on purpose: mark the line \"// theme-check: ok: <why>\". After moving a page over: --update.")
         sys.exit(1)
-    print("No new home-made highlights, buttons, corners or fonts.")
+    print("No new home-made highlights, buttons, corners, fonts or sizes, and nothing new a finger can't use.")

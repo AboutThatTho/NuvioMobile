@@ -16,13 +16,25 @@ fun MyButton(focused: Boolean) {
 
 class SharedParts(unittest.TestCase):
     def test_a_home_made_button_corner_font_and_ring_are_refused(self):
-        self.assertEqual({"highlights": 1, "buttons": 1, "corners": 1, "fonts": 1}, counts(BY_HAND))
+        self.assertEqual({"highlights": 1, "buttons": 1, "corners": 1, "fonts": 1, "sizes": 0, "keysonly": 0}, counts(BY_HAND))
         self.assertEqual(1, len(grown({"New.kt": counts(BY_HAND)}, {}, KINDS)))
 
     def test_the_shared_parts_are_fine(self):
         code = 'NuvioActionButton("x", {})\nBox(Modifier.nuvioRowLook(true, RoundedCornerShape(NuvioTheme.radii.md)))\nfun Card(a: Int) = 1'
         self.assertEqual(0, counts(code)["buttons"] - 1)  # "fun Card(" reads as one: a page has no part of that name
         self.assertEqual((0, 0, 0), tuple(counts(code)[k] for k in ("highlights", "corners", "fonts")))
+
+    def test_a_tab_or_button_with_a_size_of_its_own_is_refused(self):
+        self.assertEqual(1, counts('NuvioTab("Saved", true, {},\n    modifier = Modifier.padding(4.dp).height(40.dp))')["sizes"])
+        self.assertEqual(1, counts("MuiPill(text, false, Modifier.size(width = 90.dp, height = 40.dp), onClick = {})")["sizes"])
+        self.assertEqual(0, counts('NuvioTab("Saved", true, {})\nBox(Modifier.height(40.dp))')["sizes"])
+        self.assertEqual(0, counts("NuvioTab(name, on, {}, Modifier.fillMaxWidth().weight(1f))")["sizes"])
+
+    def test_something_only_a_remote_can_use_is_refused(self):
+        keys = "Box(Modifier.onKeyEvent { ok(it) }.focusable()) { Text(name) }"
+        self.assertEqual(1, counts(keys)["keysonly"])
+        self.assertEqual(0, counts(keys.replace(".focusable()", ".mobileTap(open).focusable()"))["keysonly"])
+        self.assertEqual(0, counts("Box(Modifier.clickable(onClick = open))")["keysonly"])
 
     def test_comments_and_marked_lines_are_left_out(self):
         self.assertFalse(any(counts("// Button(onClick)\nCard(onClick = x) // theme-check: ok: a sample").values()))
