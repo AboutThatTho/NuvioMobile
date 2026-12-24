@@ -415,6 +415,9 @@ to change a line, change the KDoc.
   - `LocalRecompositionHighlighterEnabled`
   - `recompositionHighlighter()`: A [Modifier] that draws a border around elements that are recomposing.
   - `RecompositionHighlighterFlag`
+- `RegionalDate.kt`
+  - `datePattern()`: The pattern for a date written the way [locale]'s region writes it: "EEEdMMM" is "Thu, Dec 24" in the US and "Thu 24 Dec" in the UK.
+  - `dateRange()`: "December 21 – 27", or "Dec 28 – Jan 3" across two months: from [start] to [end], as the region writes it.
 - `RtlKeyUtils.kt`
   - `RtlKeyUtils`
 - `SafePinning.kt`

@@ -468,7 +468,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/record
 
 - `RecordingsCards.kt`: SectionTitle(), EmptyNote(), ArtThumb(), ProgressLine(), PillButton()
-- `RecordingsDialogs.kt`: RecordingActionDialog(), RecordingInfoDialog(), savedOnLabel()
+- `RecordingsDialogs.kt`: ACTION_TICK, RecordingActionDialog(), RecordingInfoDialog(), savedOnLabel()
 - `RecordingsLabels.kt`: dateLabel(), shortDayLabel(), dayOffset(), durationLabel(), sizeLabel(), repeatTime(), ModernWrap()
 - `RecordingsSchedule.kt`: ScheduledByDay()
 - `RecordingsTabs.kt`: posterKey(), PosterThumb()
@@ -990,6 +990,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AccessibilitySemantics.kt`: spokenHeading(), spokenButton(), quietTap(), spokenChosen(), spokenActions(), spokenMore(), spokenMoving(), spokenSlider(), spokenSliderTarget(), rememberSpokenPosition()
 - `HeldLeftModifier.kt`: stopHeldLeft()
+- `RegionalDate.kt`: datePattern(), dateRange()
 - `SafePinning.kt`: SafePinnableContainer, SafePinning()
 - `TryRequestFocus.kt`: tryRequestFocus()
 
@@ -1209,6 +1210,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `KotlinReflection.kt`: declaredKotlinMethod()
 
+## app/src/test/java/com/nuvio/tv/livetv/calendar
+
+- `MuiCalendarPageTest.kt`: MuiCalendarPageTest
+
 ## app/src/test/java/com/nuvio/tv/livetv/data
 
 - `LiveTvPrivatePlaylistsTest.kt`: LiveTvPrivatePlaylistsTest
@@ -1233,6 +1238,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
+- `MuiTidyCardsTest.kt`: MuiTidyCardsTest
 - `OnDemandSourceMatchTest.kt`: OnDemandSourceMatchTest
 - `OnDemandVisibilityTest.kt`: OnDemandVisibilityTest
 - `VodTitleKeysTest.kt`: VodTitleKeysTest
@@ -1356,6 +1362,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/util
 
+- `RegionalDateTest.kt`: RegionalDateTest
 - `SafePinningTest.kt`: SafePinningTest
 - `SpokenSliderTargetTest.kt`: SpokenSliderTargetTest
 
