@@ -163,7 +163,7 @@
     <string name="home_rows_add_hint">Επιλέξτε τι δείχνει η σειρά.</string>
     <string name="home_rows_pick_sports_all_detail">Αγώνες που παίζονται τώρα και έχουν κανάλι, μετά αγώνες που ξεκινούν σύντομα. Όταν δεν παίζεται τίποτα, οι επόμενοι αγώνες. Οι ίδιες κάρτες με τη σελίδα Sports.</string>
     <string name="home_rows_vod_continue_hint">Οι ταινίες και τα επεισόδια από τον πάροχό σας που ξεκινήσατε και δεν τελειώσατε, με το πιο πρόσφατα παρακολουθημένο πρώτο. Το OK συνεχίζει από εκεί που σταματήσατε</string>
-    <string name="home_rows_limit_all">\"Όλα\"</string>
+    <string name="home_rows_limit_all">"Όλα"</string>
     <string name="home_rows_sports_live_title">Ζωντανά τώρα στα Αθλήματα</string>
     <string name="home_rows_started_at">Ξεκίνησε %1$s</string>
 </resources>

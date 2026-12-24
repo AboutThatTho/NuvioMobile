@@ -61,7 +61,7 @@
     <string name="iptv_recui_delete_all_title">\"%1$s\"-এর সব মুছে ফেলবেন?</string>
     <string name="iptv_recui_delete_all_detail">এতে সব %1$dটি পর্ব মুছে যাবে। এটি আর ফেরানো যাবে না।</string>
     <string name="iptv_recui_delete_all">সব মুছুন</string>
-    <string name="iptv_recui_delete_title">\"\\\"%1$s\\\" মুছবেন?\"</string>
+    <string name="iptv_recui_delete_title">"\"%1$s\" মুছবেন?"</string>
     <string name="iptv_recui_delete_recording_detail">এটি এখনও রেকর্ড হচ্ছে। এতে এটি থামবে এবং যা রেকর্ড হয়েছে তা মুছে যাবে।</string>
     <string name="iptv_recui_cant_undo">এটি আর ফেরানো যাবে না।</string>
     <string name="iptv_recui_today_date">আজ · %1$s</string>

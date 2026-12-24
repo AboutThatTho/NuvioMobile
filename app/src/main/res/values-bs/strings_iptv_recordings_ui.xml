@@ -60,7 +60,7 @@
     <string name="iptv_recui_delete_all_title">Izbrisati sve iz \"%1$s\"?</string>
     <string name="iptv_recui_delete_all_detail">Ovo briše svih %1$d epizoda. Ne može se poništiti.</string>
     <string name="iptv_recui_delete_all">Izbriši sve</string>
-    <string name="iptv_recui_delete_title">\"Izbrisati \\\"%1$s\\\"?\"</string>
+    <string name="iptv_recui_delete_title">"Izbrisati \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Još uvijek snima. Ovo ga zaustavlja i briše ono što je snimljeno.</string>
     <string name="iptv_recui_cant_undo">Ovo se ne može poništiti.</string>
     <string name="iptv_recui_today_date">Danas · %1$s</string>

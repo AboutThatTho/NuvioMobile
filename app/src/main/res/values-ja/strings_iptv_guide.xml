@@ -143,7 +143,7 @@
     <string name="iptv_guide_cancel_reminder">リマインダーをキャンセル</string>
     <string name="iptv_guide_catch_up">キャッチアップ</string>
     <string name="iptv_guide_change_logo_menu">ロゴを変更…</string>
-    <string name="iptv_guide_channel_title">「%1$d  %2$s」</string>
+    <string name="iptv_guide_channel_title">"%1$d  %2$s"</string>
     <string name="iptv_guide_clear_recent">最近視聴したものをクリア</string>
     <string name="iptv_guide_copied_channels_one">%1$dチャンネルを%2$sへコピーしました</string>
     <string name="iptv_guide_copied_channels_other">%1$dチャンネルを%2$sへコピーしました</string>
@@ -219,7 +219,7 @@
     <string name="iptv_guide_logo_from_phone">スマートフォンからのロゴ</string>
     <string name="iptv_guide_logo_libraries">ロゴライブラリ</string>
     <string name="iptv_guide_logo_phone_prompt">ロゴのウェブアドレス（.png、.jpg、.svgなどで終わる画像リンク）を貼り付け、「テレビへ送信」をタップしてください。</string>
-    <string name="iptv_guide_logo_phone_steps">1. スマートフォンをこのテレビと同じWi-Fiに接続します。\\n2. スマートフォンのカメラでコードをスキャンします。\\n3. ロゴのウェブアドレスを貼り付け、「テレビへ送信」をタップします。</string>
+    <string name="iptv_guide_logo_phone_steps">1. スマートフォンをこのテレビと同じWi-Fiに接続します。\n2. スマートフォンのカメラでコードをスキャンします。\n3. ロゴのウェブアドレスを貼り付け、「テレビへ送信」をタップします。</string>
     <string name="iptv_guide_logo_sources_hint">「ロゴを変更」で表示される取得元です。リストに表示したくないものはオフにしてください。</string>
     <string name="iptv_guide_looking_in_libraries">ロゴライブラリとTMDBを検索中…</string>
     <string name="iptv_guide_manage_visibility_menu">表示を管理…</string>

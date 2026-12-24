@@ -2,13 +2,10 @@
 
 package com.nuvio.tv.ui.screens.discover
 
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.layout.heightIn
-import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.components.NuvioChoice
+import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
@@ -39,22 +36,11 @@ internal fun discoverWhoLabel(joined: Int, family: Boolean): DiscoverWhoLabel = 
 }
 
 @Composable
-internal fun DiscoverLengthDropDown(answers: DiscoverAnswers, onChoose: (DiscoverTime) -> Unit, onDismiss: () -> Unit) {
-    val first = remember { FocusRequester() }
-    DiscoverDropDown(onDismiss) {
-        Column(Modifier.heightIn(max = DiscoverDropDownTallest).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-            DiscoverTime.choicesFor(answers.watch).forEach { time ->
-                DiscoverOptionRow(
-                    label = stringResource(time.labelRes),
-                    on = answers.time == time,
-                    onClick = { onChoose(time) },
-                    modifier = if (answers.time == time) Modifier.focusRequester(first) else Modifier
-                )
-            }
-        }
-    }
-    LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
-}
+internal fun DiscoverLengthMenu(answers: DiscoverAnswers, onChoose: (DiscoverTime) -> Unit, onDismiss: () -> Unit) = NuvioChoiceMenu(
+    title = stringResource(R.string.discover_group_length),
+    choices = DiscoverTime.choicesFor(answers.watch).map { NuvioChoice(it, stringResource(it.labelRes)) },
+    selected = answers.time, onPick = onChoose, onDismiss = onDismiss
+)
 
 @Composable
 internal fun DiscoverWhoDialog(
@@ -66,27 +52,25 @@ internal fun DiscoverWhoDialog(
     onDismiss: () -> Unit
 ) {
     val first = remember { FocusRequester() }
-    NuvioDialog(onDismiss = onDismiss, title = stringResource(R.string.discover_q_who), subtitle = stringResource(R.string.discover_who_hint)) {
-        Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-            profiles.sortedBy { it.id != activeId }.forEachIndexed { index, profile ->
-                val own = profile.id == activeId
-                DiscoverOptionRow(
-                    label = profile.name,
-                    on = own || profile.id in state.others,
-                    onClick = { if (!own) viewModel.pressProfile(profile) },
-                    modifier = if (index == 0) Modifier.focusRequester(first) else Modifier,
-                    note = if (own) stringResource(R.string.discover_who_you) else null,
-                    leading = { ProfileAvatarCircle(profile.name, profile.avatarColorHex, size = NuvioTheme.spacing.xxl, avatarImageUrl = pictures[profile.id]) }
-                )
-            }
+    NuvioMenuDialog(title = stringResource(R.string.discover_q_who), subtitle = stringResource(R.string.discover_who_hint), onDismiss = onDismiss) {
+        profiles.sortedBy { it.id != activeId }.forEachIndexed { index, profile ->
+            val own = profile.id == activeId
             DiscoverOptionRow(
-                label = stringResource(R.string.discover_family_night),
-                on = state.answers.family || state.kids,
-                onClick = viewModel::pressFamily,
-                note = stringResource(R.string.discover_family_suitable),
-                leading = { Icon(Icons.Default.Groups, null, Modifier.size(NuvioTheme.spacing.xxl)) }
+                label = profile.name,
+                on = own || profile.id in state.others,
+                onClick = { if (!own) viewModel.pressProfile(profile) },
+                modifier = if (index == 0) Modifier.focusRequester(first) else Modifier,
+                note = if (own) stringResource(R.string.discover_who_you) else null,
+                leading = { ProfileAvatarCircle(profile.name, profile.avatarColorHex, size = NuvioTheme.spacing.xxl, avatarImageUrl = pictures[profile.id]) }
             )
         }
+        DiscoverOptionRow(
+            label = stringResource(R.string.discover_family_night),
+            on = state.answers.family || state.kids,
+            onClick = viewModel::pressFamily,
+            note = stringResource(R.string.discover_family_suitable),
+            leading = { Icon(Icons.Default.Groups, null, Modifier.size(NuvioTheme.spacing.xxl)) }
+        )
     }
     LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
 }

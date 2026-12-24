@@ -48,8 +48,8 @@
     <string name="app_background_default">"Standardhintergrund verwenden"</string>
     <string name="app_action_hide_from_home">"Von der Startseite ausblenden"</string>
     <string name="app_action_hide_from_page">"Von der Apps-Seite ausblenden"</string>
-    <string name="app_action_pin_to_menu">"App ans Menü anpinnen"</string>
-    <string name="app_action_unpin_from_menu">"App vom Menü lösen"</string>
+    <string name="app_action_pin_to_sidebar">"An Seitenleiste anpinnen"</string>
+    <string name="app_action_unpin_from_sidebar">"Von Seitenleiste lösen"</string>
     <string name="launcher_app_open_failed">"Diese App lässt sich nicht öffnen"</string>
     <string name="app_action_info">"App-Details (Deinstallieren)"</string>
     <string name="app_action_move">"Verschieben"</string>

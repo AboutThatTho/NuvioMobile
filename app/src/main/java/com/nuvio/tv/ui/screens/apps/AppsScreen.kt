@@ -185,7 +185,6 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
         if (index < 0) actionsFor = null else com.nuvio.tv.ui.components.InstalledAppActionsDialog(
             app = app,
             canMove = apps.size > 1,
-            onOpen = { viewModel.launch(app) },
             onMove = {
                 move.pickUp(app.packageName)
                 Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), Toast.LENGTH_SHORT).show()

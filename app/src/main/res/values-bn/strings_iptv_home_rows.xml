@@ -65,7 +65,7 @@
     <string name="home_rows_sort_ending">সবার আগে শেষ হচ্ছে</string>
     <string name="home_rows_option_next">এরপর কী আছে দেখান</string>
     <string name="home_rows_option_hide_empty">গাইড নেই এমন চ্যানেল লুকান</string>
-    <string name="home_rows_option_hide_empty_hint">\\\"কোনো তথ্য নেই\\\" দেখানো চ্যানেলগুলো বাদ দেয়</string>
+    <string name="home_rows_option_hide_empty_hint">\"কোনো তথ্য নেই\" দেখানো চ্যানেলগুলো বাদ দেয়</string>
     <string name="home_rows_option_ok">OK চাপলে</string>
     <string name="home_rows_option_ok_full">ফুলস্ক্রিনে প্লে করে</string>
     <string name="home_rows_option_ok_guide">গাইড খোলে</string>
@@ -163,7 +163,7 @@
     <string name="home_rows_add_hint">সারিটি কী দেখাবে বেছে নিন।</string>
     <string name="home_rows_pick_sports_all_detail">এখন চলমান যেসব গেমের চ্যানেল আছে, তারপর শুরু হতে যাওয়া গেমগুলো। কিছুই না চললে, আসন্ন পরবর্তী গেমগুলো। স্পোর্টস পেজের মতোই কার্ডগুলো।</string>
     <string name="home_rows_vod_continue_hint">আপনার প্রোভাইডারের যেসব মুভি ও পর্ব আপনি শুরু করেছেন কিন্তু শেষ করেননি, শেষ দেখা আগে। OK চাপলে যেখানে ছেড়েছিলেন সেখান থেকে শুরু হয়</string>
-    <string name="home_rows_limit_all">\"সব\"</string>
+    <string name="home_rows_limit_all">"সব"</string>
     <string name="home_rows_sports_live_title">স্পোর্টসে এখন লাইভ</string>
     <string name="home_rows_started_at">শুরু হয়েছে %1$s</string>
 </resources>

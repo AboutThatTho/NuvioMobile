@@ -209,7 +209,7 @@
     <string name="sportsui_league_standings">%1$s tabela</string>
     <string name="sportsui_league_table" formatted="true">Tabela: %1$s</string>
     <string name="sportsui_leagues_found">%1$d pronađeno</string>
-    <string name="sportsui_leagues_hidden">„%1$d skriveno“</string>
+    <string name="sportsui_leagues_hidden">"%1$d skriveno"</string>
     <string name="sportsui_leagues_on_of">%1$d od %2$d uključeno</string>
     <string name="sportsui_lineups">Sastavi</string>
     <string name="sportsui_lineups_caps">SASTAVI</string>
@@ -367,12 +367,12 @@
     <string name="sportsui_recording_set">Snimanje zakazano</string>
     <string name="sportsui_referee">Sudija: %1$s</string>
     <string name="sportsui_region_au">Australija i Novi Zeland</string>
-    <string name="sportsui_region_australia_short">„Australija“</string>
-    <string name="sportsui_region_ca">„Kanada“</string>
+    <string name="sportsui_region_australia_short">"Australija"</string>
+    <string name="sportsui_region_ca">"Kanada"</string>
     <string name="sportsui_region_english">Engleski</string>
     <string name="sportsui_region_english_long">Engleski (UK, SAD, Irska, Kanada, Australija)</string>
     <string name="sportsui_region_explainer">Prikazuje samo kanale tog regiona za svaku utakmicu (praktično za komentar na vašem jeziku). Podsetnici i Gledaj sada ih takođe prvo koriste. Ostali su na jedan klik.</string>
-    <string name="sportsui_region_ie">„Irska“</string>
+    <string name="sportsui_region_ie">"Irska"</string>
     <string name="sportsui_region_uk">Ujedinjeno Kraljevstvo</string>
     <string name="sportsui_region_us">Sjedinjene Američke Države</string>
     <string name="sportsui_region_usa_short">SAD</string>

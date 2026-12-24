@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.calendar.keepFocusIn
@@ -143,12 +144,13 @@ internal fun MuiProviderTitle(
                         }
                         if (isMovie && versions.size > 1) {
                             val v = versions[picked.coerceIn(0, versions.lastIndex)]
-                            MuiPill(
-                                text = "$playFrom  ${v.label}" + (if (v.detail.isNotBlank()) " · ${v.detail}" else "") +
-                                    "   ·   " + stringResource(R.string.mui_od_copies, versions.size),
-                                selected = false, small = true,
-                                onClick = { copiesOpen = true },
-                            )
+                            MenuButton({ copiesOpen = true }) { place, open ->
+                                MuiPill(
+                                    text = "$playFrom  ${v.label}" + (if (v.detail.isNotBlank()) " · ${v.detail}" else "") +
+                                        "   ·   " + stringResource(R.string.mui_od_copies, versions.size),
+                                    selected = false, modifier = place, small = true, onClick = open,
+                                )
+                            }
                         }
                     }
                     if (!isMovie) {

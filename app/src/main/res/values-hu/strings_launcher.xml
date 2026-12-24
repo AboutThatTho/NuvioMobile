@@ -52,8 +52,8 @@
     <string name="app_background_default">"Alap háttér használata"</string>
     <string name="app_action_hide_from_home">"Elrejtés a Kezdőlapról"</string>
     <string name="app_action_hide_from_page">"Elrejtés az Alkalmazások oldalról"</string>
-    <string name="app_action_pin_to_menu">"Alkalmazás kitűzése a menübe"</string>
-    <string name="app_action_unpin_from_menu">"Alkalmazás levétele a menüből"</string>
+    <string name="app_action_pin_to_sidebar">"Kitűzés az oldalsávra"</string>
+    <string name="app_action_unpin_from_sidebar">"Levétel az oldalsávról"</string>
     <string name="launcher_app_open_failed">"Ez az alkalmazás nem nyitható meg"</string>
     <string name="app_action_info">"Alkalmazás adatai (eltávolítás)"</string>
     <string name="app_action_move">"Áthelyezés"</string>

@@ -66,7 +66,7 @@
     <string name="home_rows_sort_ending">Najskorije završava</string>
     <string name="home_rows_option_next">Prikažite šta je sledeće</string>
     <string name="home_rows_option_hide_empty">Sakrijte kanale bez vodiča</string>
-    <string name="home_rows_option_hide_empty_hint">Izostavlja kanale koji prikazuju \\\"Nema informacija\\\"</string>
+    <string name="home_rows_option_hide_empty_hint">Izostavlja kanale koji prikazuju \"Nema informacija\"</string>
     <string name="home_rows_option_ok">Pritisak na OK</string>
     <string name="home_rows_option_ok_full">Reprodukuje preko celog ekrana</string>
     <string name="home_rows_option_ok_guide">Otvara vodič</string>
@@ -164,7 +164,7 @@
     <string name="home_rows_add_hint">Izaberite šta red prikazuje.</string>
     <string name="home_rows_pick_sports_all_detail">Utakmice koje su upravo na programu i imaju kanal, zatim utakmice koje uskoro počinju. Kada ništa nije na programu, sledeće utakmice koje dolaze. Iste kartice kao na stranici Sport.</string>
     <string name="home_rows_vod_continue_hint">Filmovi i epizode od Vašeg provajdera koje ste započeli i niste završili, poslednje gledani prvo. OK nastavlja gde ste stali</string>
-    <string name="home_rows_limit_all">\"Sve\"</string>
+    <string name="home_rows_limit_all">"Sve"</string>
     <string name="home_rows_sports_live_title">Sada uživo u Sportu</string>
     <string name="home_rows_started_at">Počelo %1$s</string>
 </resources>

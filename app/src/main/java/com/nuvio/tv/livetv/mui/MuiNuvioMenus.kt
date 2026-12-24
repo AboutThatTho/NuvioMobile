@@ -1,14 +1,14 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.LONG_MENU
+import com.nuvio.tv.ui.components.NuvioLongMenu
 import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
@@ -101,13 +101,10 @@ internal class MuiItem(
     val onClick: () -> Unit = {},
 )
 
-/** More rows than this are only built as they scroll into view. */
-private const val LONG_LIST = 30
-
 /** A menu that opens with the highlight past this row starts scrolled to it, so the row is never cut off at the bottom. */
 private const val FAR_DOWN = 4
 
-/** A menu of the redesigned screens, drawn as Nuvio's long-press menu ([NuvioMenuDialog]). */
+/** A menu of the redesigned screens, drawn as Nuvio's menu ([NuvioMenuDialog]); it drops down from the MenuButton that opened it. */
 @Composable
 internal fun MuiMenu(
     title: String,
@@ -133,7 +130,7 @@ internal fun MuiMenu(
         ?: items.indexOfFirst { !it.header }.coerceAtLeast(0)
     // Decided once: a menu whose list grows while it is open must not change its window.
     val listed = remember {
-        wide || top != null || header != null || items.size > LONG_LIST || startAt > FAR_DOWN || items.any { it.logo != null || it.flag != null }
+        wide || top != null || header != null || items.size > LONG_MENU || startAt > FAR_DOWN || items.any { it.logo != null || it.flag != null }
     }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (startAt - 3).coerceAtLeast(0))
     LaunchedEffect(items.any { !it.header }, focusKey) {
@@ -179,17 +176,13 @@ internal fun MuiMenu(
         }
         return
     }
-    NuvioDialog(onDismiss = onClose, title = title, subtitle = subtitle, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
-        if (top != null) DesignBody(top)
-        if (header != null) DesignBody(header)
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.weight(1f, fill = false).then(sideKeys),
-            // Room for the focused button, which grows a little.
-            contentPadding = PaddingValues(vertical = NuvioTheme.spacing.sm, horizontal = NuvioTheme.spacing.sm),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-        ) { itemsIndexed(items) { i, item -> row(i, item) } }
-    }
+    NuvioLongMenu(
+        title, onClose, listState, subtitle, width = if (wide) 560.dp else 460.dp, modifier = sideKeys,
+        header = {
+            if (top != null) DesignBody(top)
+            if (header != null) DesignBody(header)
+        },
+    ) { itemsIndexed(items) { i, item -> row(i, item) } }
 }
 
 /** A pop-up of the redesigned screens in Nuvio's dialog: its title, a line under it, and [body]. */

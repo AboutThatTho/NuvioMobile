@@ -51,8 +51,8 @@
     <string name="app_background_default">"デフォルトの背景を使う"</string>
     <string name="app_action_hide_from_home">"ホームで非表示"</string>
     <string name="app_action_hide_from_page">"アプリページで非表示"</string>
-    <string name="app_action_pin_to_menu">"アプリをメニューに固定"</string>
-    <string name="app_action_unpin_from_menu">"アプリの固定を解除"</string>
+    <string name="app_action_pin_to_sidebar">"サイドバーに固定"</string>
+    <string name="app_action_unpin_from_sidebar">"サイドバーから固定を解除"</string>
     <string name="launcher_app_open_failed">"そのアプリを開けません"</string>
     <string name="app_action_info">"アプリの詳細(アンインストール)"</string>
     <string name="app_action_move">"移動"</string>

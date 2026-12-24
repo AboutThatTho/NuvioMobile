@@ -66,7 +66,7 @@
     <string name="home_rows_sort_ending">Termina mais cedo</string>
     <string name="home_rows_option_next">Mostrar o que vem a seguir</string>
     <string name="home_rows_option_hide_empty">Ocultar canais sem guia</string>
-    <string name="home_rows_option_hide_empty_hint">Exclui canais que mostram \\\"Sem informações\\\"</string>
+    <string name="home_rows_option_hide_empty_hint">Exclui canais que mostram \"Sem informações\"</string>
     <string name="home_rows_option_ok">Premir OK</string>
     <string name="home_rows_option_ok_full">Reproduz em ecrã inteiro</string>
     <string name="home_rows_option_ok_guide">Abre o guia</string>
@@ -164,7 +164,7 @@
     <string name="home_rows_add_hint">Escolha o que a linha mostra.</string>
     <string name="home_rows_pick_sports_all_detail">Jogos a passar agora que têm um canal, depois jogos prestes a começar. Quando nada está a passar, os próximos jogos. Os mesmos cartões da página Sports.</string>
     <string name="home_rows_vod_continue_hint">Os filmes e episódios do seu fornecedor que começou e ainda não terminou, vistos por último primeiro. OK retoma onde ficou</string>
-    <string name="home_rows_limit_all">\"Tudo\"</string>
+    <string name="home_rows_limit_all">"Tudo"</string>
     <string name="home_rows_sports_live_title">Em direto agora em Desporto</string>
     <string name="home_rows_started_at">Começou %1$s</string>
 </resources>

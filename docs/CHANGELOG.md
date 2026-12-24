@@ -18,6 +18,7 @@ Everything since 1.2.6-beta.1.
 - Two new themes beside Classic: Glass, and Material, which is made of shades of your accent color.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
+- Menus that open from a button (sort, filters, length, country and more) drop down from it in one shape, like nuTube's settings menu.
 - Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
 - Menus and the lists they open are all the same width, so the window no longer changes size as you go through them.
 - Library and a movie or show's page follow the theme you picked: their buttons, cards, tabs and lists.
@@ -77,9 +78,8 @@ Everything since 1.2.6-beta.1.
 - Your Taste opens on what shapes your picks, with a title to rate always in view.
 - Your Stats, one press below Your Taste: your watch time, genres, a calendar of your month, most watched shows, decades and countries, for all time, this month or this week.
 - Leave a genre out of your picks, or let it back in, right from the genre list in Your Stats.
-- Your Stats: on a tablet every card fits on one page, held upright or sideways, and nothing in the top card is cut off on a phone.
 - Discover's rows fade out at the end instead of being cut off, and line up with the buttons above them.
-- Channels' and Your Taste's small headings match the coloured line in Home's carousel.
+- Channels' and Your Taste's small headings match the colored line in Home's carousel.
 - Create Your Own Channel: the choices sit right beside their category instead of across a big gap.
 - Create Your Own Channel: the show posters along the bottom are whole, not cut off at the top and bottom.
 - Create Your Own Channel: pressing Down from the last row goes to Create Channel first, and choices at the edge of the screen fade out instead of being cut.
@@ -154,7 +154,7 @@ Everything since 1.2.6-beta.1.
 - Show All on the Find Your Mood row opens every mood and genre.
 - Album, playlist and artist pages are new: a big cover or the artist's photo with its colors behind the page, Play and Shuffle up top, and songs in columns.
 - Liked Songs, Downloaded and History open on the same kind of page as a playlist.
-- Now Playing is laid out again: the song and its buttons on the left, with lyrics, Up Next or song info filling the right side. On a tablet held sideways, the song and its buttons run along the bottom.
+- Now Playing is laid out again: the song and its buttons on the left, with lyrics, Up Next or song info filling the right side.
 - Now Playing's buttons above and below the seek bar are plain white and the same size, and its Lyrics, Up Next and Info tabs are bigger and level with the top of the album cover.
 - Now Playing's background is a soft, frosted blur of the album art, in the art's own colors.
 - Lyrics that don't follow the song fade out at the bottom instead of ending on half a line, and the artist's name lines up with the song title.
@@ -195,6 +195,8 @@ Everything since 1.2.6-beta.1.
 - The Dolby Vision Profile 7 to 8.1 converter is back.
 - Better On Demand matching, including Fix Match.
 - On Demand: Tidy View's cards follow the card size and corners you choose for the page.
+- Playback stats show how many parallel connections are in use, and the speed and total data of each one.
+- Holding OK on a title's Play button goes straight to its sources, while a press starts playing (with auto-play on). A half-watched title also offers Start from Beginning.
 
 ### Quick Settings
 
@@ -207,14 +209,17 @@ Everything since 1.2.6-beta.1.
 - The last 6 apps you used are at the top of the panel's Apps drawer.
 - A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
 - Watch Party is in Quick Settings now instead of in Settings: join with a code, see and invite members, change host settings, leave or end it.
+- Holding an app opens a shorter menu, with only what fits where you held it: Hide takes it off that place, Change Background shows only on Home, and Pin to Quick Settings only in Quick Settings. Open is gone, since pressing the app opens it.
+- "Pin App to Menu" is now called "Pin to Sidebar", in every language.
+- Long app names in Quick Settings' Apps list no longer break in the middle of a word.
 - Pin apps and radio stations to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
 
 ### Profiles and settings
 
 - nuTube's name in the Settings list is drawn like it is in the side menu.
-- On phones and tablets, the Sidebar page in Settings is called Sidebar, as on TV, and Sync Sidebar With TV says plainly what it does.
 - Settings › Sidebar is tidied into three groups (Pages, what the app starts on, and Look) with shorter descriptions, and Put Back the Usual Order is now Reset Order at the end of the page list.
 - The Sidebar, Launcher and Calendar settings pages fade out at the top and bottom, with an arrow when there is more to see.
+- In languages other than English, about 5,600 texts no longer show stray quote marks or backslashes.
 - Lock Add Profile, or a profile's Settings, with the main profile's PIN.
 - Return to Profile Picker on Standby (off by default).
 - Settings are reorganized, with clearer names, and each page's settings button opens a small panel.
@@ -250,29 +255,16 @@ Everything since 1.2.6-beta.1.
 - Home opens Nuvio again when the TV turns its own launcher back on by itself, for example after a restart.
 - Go Back to the TV's Own Launcher now works when that launcher was turned off or removed, and Nuvio stops taking Home over afterwards.
 - The option to turn the TV's own launcher back on stays in Settings after you've removed that launcher.
-- Phones and tablets no longer get the TV's Home screen setup. They open on a matching welcome screen where you sign in to Nuvio or skip it, with no QR code.
-- Tablets now respond to touch when held sideways too, the same as phones.
-- Tablets and phones: Every button in the quick settings panel takes taps, and a press and hold opens its menu. The same goes for the Notifications panel and the profile editor.
-- Tablets and phones held sideways: A menu button is always at the top left, so there's always something to tap to open the side menu.
-- Tablets and phones held sideways: Every page now makes room for the menu button in its top row, as Music and Live TV do. It used to cover nuTube's Search and touch Search's Discover button.
 - TV with Modern Sidebar on: nuTube, Discover, Library, Apps, On Demand's See All and the Classic and Grid Home layouts make room for the menu button too, so it no longer covers anything.
-- Tablets and phones held sideways: The back arrow stands beside the menu button, in line with the page's tabs, instead of under it.
-- Tablets and phones: Swiping in from the edge opens the side menu and it stays open; it used to flash and close.
-- Tablets: Settings at the bottom of the side menu is no longer under the tablet's own taskbar, where it couldn't be tapped.
-- Tablets and phones: Home scrolls as one page, with the hero moving away with the rows, and the clock and buttons at the top step aside.
-- Tablets and phones: Swipe the hero left or right for the next or previous title. Its Play, Library and Rate buttons take taps, and it moves on by itself.
 - Create Your Own Channel: the line of text under the title is gone, so the top of the page has room to breathe.
 - Create Your Own Channel: the "Kind" row is now called "Genre", in every language.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
-- Setup Sync's page now shows after you sign in even if you skip the launcher setup, and on phones and tablets. If you were already signed in without syncing, it shows once the next time you open the app.
-- The app is now called "Nuvio Launcher" everywhere, in every language, including the name under its icon. Test builds are called "Nuvio Launcher Test".
-- New app icon on phones and tablets: the Nuvio logo with "Launcher" under it, filling the whole icon, in all six icon colors.
-- New TV banner with the new logo, in all six icon colors.
-- The new logo replaces the old one in About, on the sign-in screen and on every page your phone opens, in the color you picked for the app icon.
+- After you sign in, Setup Sync's page now shows even if you skipped the launcher setup. If you were already signed in without syncing, it shows once the next time you open the app.
+- The app is now called "Nuvio Launcher" everywhere, in every language, with a new app icon, TV banner and logo in all six icon colors.
 - Backups now save in Downloads › Nuvio Launcher. Backups you made before still show up under Restore.
 - The settings menus on Music, Sports, Recordings, Downloads, Calendar, Search and On Demand are shorter and open right at the button, like nuTube's.
 - The temperature beside Home's clock is easier to read over bright pictures.
-- Music's phone pages (linking a service, Navidrome and Party) show the Nuvio Launcher logo and name; no page says "Nuvio One" anymore.
-- Emby and Navidrome now list the TV's Music as Nuvio Launcher instead of NuvioOne.
+- The pages Music opens from a QR code (linking a service, Navidrome and Party) show the Nuvio Launcher logo and name.
+- Emby and Navidrome now list the TV's Music as Nuvio Launcher.
 - The project's front page on GitHub is tidier: the remote control guide now sits with the other guides, and the notes for developers are in the docs folder.
-- The main button on the phone and tablet welcome and sync pages is easy to read in every color theme. A sync error now shows its number, so we can tell what went wrong.
+- A sync error now shows its number, so we can tell what went wrong.

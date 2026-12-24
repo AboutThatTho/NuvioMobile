@@ -52,8 +52,8 @@
     <string name="app_background_default">"使用默认背景"</string>
     <string name="app_action_hide_from_home">"从首页隐藏"</string>
     <string name="app_action_hide_from_page">"从应用页面隐藏"</string>
-    <string name="app_action_pin_to_menu">"将应用固定到菜单"</string>
-    <string name="app_action_unpin_from_menu">"从菜单取消固定应用"</string>
+    <string name="app_action_pin_to_sidebar">"固定到侧边栏"</string>
+    <string name="app_action_unpin_from_sidebar">"从侧边栏取消固定"</string>
     <string name="launcher_app_open_failed">"无法打开该应用"</string>
     <string name="app_action_info">"应用详情（卸载）"</string>
     <string name="app_action_move">"移动"</string>

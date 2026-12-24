@@ -57,8 +57,8 @@
     <string name="app_background_default">"استخدام الخلفية الافتراضية"</string>
     <string name="app_action_hide_from_home">"إخفاء من الرئيسية"</string>
     <string name="app_action_hide_from_page">"إخفاء من صفحة التطبيقات"</string>
-    <string name="app_action_pin_to_menu">"تثبيت التطبيق في القائمة"</string>
-    <string name="app_action_unpin_from_menu">"إلغاء تثبيت التطبيق من القائمة"</string>
+    <string name="app_action_pin_to_sidebar">"تثبيت في الشريط الجانبي"</string>
+    <string name="app_action_unpin_from_sidebar">"إلغاء التثبيت من الشريط الجانبي"</string>
     <string name="launcher_app_open_failed">"لا يمكن فتح هذا التطبيق"</string>
     <string name="app_action_info">"تفاصيل التطبيق (إلغاء التثبيت)"</string>
     <string name="app_action_move">"نقل"</string>

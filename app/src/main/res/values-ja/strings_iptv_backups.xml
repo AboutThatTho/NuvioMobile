@@ -17,7 +17,7 @@
     <string name="livetv_backups_record_series">シリーズ録画</string>
     <string name="livetv_backups_watching">視聴中</string>
     <string name="livetv_backups_now">現在：%1$s</string>
-    <string name="livetv_backups_channel_title">「%1$d  %2$s」</string>
+    <string name="livetv_backups_channel_title">"%1$d  %2$s"</string>
     <string name="livetv_backups_switch_to_copy">このコピーに切り替える</string>
     <string name="livetv_backups_this_show">この番組</string>
     <string name="livetv_backups_record_new_episodes">新しいエピソードのみ録画</string>

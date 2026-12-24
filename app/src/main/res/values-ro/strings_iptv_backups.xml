@@ -17,7 +17,7 @@
     <string name="livetv_backups_record_series">Înregistrează serialul</string>
     <string name="livetv_backups_watching">În vizionare</string>
     <string name="livetv_backups_now">Acum: %1$s</string>
-    <string name="livetv_backups_channel_title">„%1$d  %2$s”</string>
+    <string name="livetv_backups_channel_title">"%1$d  %2$s"</string>
     <string name="livetv_backups_switch_to_copy">Comută la această copie</string>
     <string name="livetv_backups_this_show">Această emisiune</string>
     <string name="livetv_backups_record_new_episodes">Înregistrează doar episoadele noi</string>

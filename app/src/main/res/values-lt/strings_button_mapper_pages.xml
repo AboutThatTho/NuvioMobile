@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="button_mapper_x_sec_pages">"„Puslapiai“"</string>
+    <string name="button_mapper_x_sec_pages">"Puslapiai"</string>
     <string name="button_mapper_page_discover">"Atrasti"</string>
     <string name="button_mapper_page_music">"Muzika"</string>
     <string name="button_mapper_page_calendar">"Kalendorius"</string>

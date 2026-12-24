@@ -128,7 +128,7 @@
     <string name="iptv_settings_channel_name_cleanup">"Почистване на имената на каналите"</string>
     <string name="iptv_settings_words_to_take_off_the_start_or_end">"Думи, които да се премахват от началото или края на имената на каналите, като USA, 24/7 или FHD, разделени със запетаи"</string>
     <string name="iptv_settings_also_clean_group_names">"Почистване и на имената на групите"</string>
-    <string name="iptv_settings_take_the_same_words_off_group_names_too">\"Премахва същите думи и от имената на групите, като \\\"| NL | Sports\\\"\"</string>
+    <string name="iptv_settings_take_the_same_words_off_group_names_too">"Премахва същите думи и от имената на групите, като \"| NL | Sports\""</string>
     <string name="iptv_settings_add_common_prefixes_suffixes">"Добавяне на често срещани префикси и суфикси"</string>
     <string name="iptv_settings_fills_in_1_s">"Попълва: %1$s"</string>
     <string name="iptv_settings_hidden_your_groups">"Скрити и ваши групи"</string>
@@ -278,8 +278,8 @@
     <string name="iptv_settings_show_times_in_the_guide">"Показване на времената в програмния водач"</string>
     <string name="iptv_settings_each_show_s_start_and_end_time_under">"Началното и крайното време на всяко предаване под заглавието му (редовете стават малко по-високи)"</string>
     <string name="iptv_settings_show_episode_numbers">"Показване на номерата на епизодите"</string>
-    <string name="iptv_settings_episode_numbers_like_s2_e5_after_show_titles">\"Номера на епизоди като \\\"S2 E5\\\" след заглавията на предаванията, в програмния водач, информацията за предаването и плейъра\"</string>
-    <string name="iptv_settings_show_the_now_line">\"Показване на линията \\\"Сега\\\"\"</string>
+    <string name="iptv_settings_episode_numbers_like_s2_e5_after_show_titles">"Номера на епизоди като \"S2 E5\" след заглавията на предаванията, в програмния водач, информацията за предаването и плейъра"</string>
+    <string name="iptv_settings_show_the_now_line">"Показване на линията \"Сега\""</string>
     <string name="iptv_settings_the_line_that_marks_the_current_time_across">"Линията, която отбелязва текущото време в програмния водач"</string>
     <string name="iptv_settings_quality_badges">"Значки за качество"</string>
     <string name="iptv_settings_4k_fhd_hd_or_sd_next_to_channels">"4K, FHD, HD или SD до каналите, които сте гледали"</string>
@@ -619,7 +619,7 @@
     <string name="iptv_settings_playlist_1_s">"Плейлист „%1$s“"</string>
     <string name="iptv_settings_added_1_s_it_s_loading_on_your">"Добавено %1$s. Сега се зарежда на вашия телевизор. Можете да добавите още."</string>
     <string name="iptv_settings_connect_this_tv_to_your_home_wi_fi">"Свържете този телевизор с домашния си Wi-Fi или мрежа, за да добавяте плейлисти от телефона си."</string>
-    <string name="iptv_settings_1_put_your_phone_on_the_same_wi">"1. Свържете телефона си със същия Wi-Fi като този телевизор.\\n2. Сканирайте кода с камерата на телефона си.\\n3. Поставете връзката към плейлиста, Xtream входа, Stalker портала или EPG връзката и докоснете „Изпрати към телевизора“."</string>
+    <string name="iptv_settings_1_put_your_phone_on_the_same_wi">"1. Свържете телефона си със същия Wi-Fi като този телевизор.\n2. Сканирайте кода с камерата на телефона си.\n3. Поставете връзката към плейлиста, Xtream входа, Stalker портала или EPG връзката и докоснете „Изпрати към телевизора“."</string>
     <string name="iptv_settings_waiting_for_your_phone_you_can_add_more">"Изчакване на телефона ви… можете да добавите повече от един."</string>
     <string name="iptv_settings_done">"Готово"</string>
     <string name="iptv_settings_add_stalker_ministra_portal_2">"Добавяне на Stalker / Ministra портал"</string>
@@ -641,7 +641,7 @@
     <string name="iptv_settings_adds_the_provider_s_live_channels_to_the">"Добавя живите канали на доставчика към ТВ водача"</string>
     <string name="iptv_settings_adds_the_provider_s_movies_and_series_to">"Добавя филмите и сериалите на доставчика към On Demand и към списъка с потоци на Nuvio"</string>
     <string name="iptv_settings_this_tv_s_live_tv_setup_playlists_guides">"Настройката на Live TV на този телевизор (плейлисти, водачи, любими и настройки) се заменя с копието във вашия Google Drive."</string>
-    <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\\n\\nПроверка кога е запазено…"</string>
+    <string name="iptv_settings_1_s_checking_when_it_was_saved">"%1$s\n\nПроверка кога е запазено…"</string>
     <string name="iptv_settings_less_than_an_hour_ago">"преди по-малко от час"</string>
     <string name="iptv_settings_this_tv">"този телевизор"</string>
     <string name="iptv_settings_saved_1_s_on_2_s_3_s">"Запазено %1$s на %2$s (%3$s)."</string>
@@ -792,7 +792,7 @@
     <string name="iptv_side_menu_line_above_live_tv">Линия над Live TV</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">Свивай менюто, за да се побере</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Когато има повече страници, отколкото се побират на екрана, менюто става малко по-малко."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Върни обичайния ред"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Нулиране на реда"</string>
     <string name="iptv_side_menu_discover">Открийте</string>
     <string name="iptv_side_menu_on_home">В Начало</string>
     <string name="iptv_side_menu_the_calendar">Календарът</string>
@@ -852,11 +852,11 @@
     <string name="iptv_side_menu_when_your_shows_new_episodes_and_your_movies">"Кога излизат новите епизоди на сериалите и филмите ви (сериали с включен звънец, Библиотеката ви и това, което гледате)"</string>
     <string name="iptv_side_menu_ok_on_an_episode_that_s_in_your">"OK върху епизод, който е във водача на Live TV, отваря опциите му за Live TV (гледане, запис, напомняне) или страницата на сериала"</string>
     <string name="iptv_dvr_status_checking">Проверка за реклами…</string>
-    <string name="iptv_settings_picture_sound_pausing_and_recording">\"Картина, звук, пауза и запис\"</string>
-    <string name="iptv_settings_how_many_channels_the_row_shows">\"Колко канала показва редът\"</string>
-    <string name="iptv_settings_all">\"Всички\"</string>
-    <string name="iptv_settings_1_s_can_t_be_used">\"%1$s · Не може да се използва\"</string>
-    <string name="iptv_settings_number_of_channels">\"Брой канали\"</string>
+    <string name="iptv_settings_picture_sound_pausing_and_recording">"Картина, звук, пауза и запис"</string>
+    <string name="iptv_settings_how_many_channels_the_row_shows">"Колко канала показва редът"</string>
+    <string name="iptv_settings_all">"Всички"</string>
+    <string name="iptv_settings_1_s_can_t_be_used">"%1$s · Не може да се използва"</string>
+    <string name="iptv_settings_number_of_channels">"Брой канали"</string>
     <string name="iptv_settings_guide_display">Показване на програмата</string>
     <string name="iptv_settings_guide_display_changes_as_you_go">Програмата се променя, докато вървите</string>
     <string name="iptv_settings_guide_display_info_panel">Информационен панел</string>
@@ -919,7 +919,7 @@
     <string name="iptv_settings_pick_another_page_first">Първо изберете друга страница в Отваряй приложението на</string>
     <string name="iptv_settings_search_subtitle">Търсене на филми, предавания, канали и On Demand</string>
     <string name="iptv_settings_library_subtitle">Вашите запазени филми и предавания</string>
-    <string name="iptv_settings_discover_subtitle">"Разглеждане по жанр, мрежа и още"</string>
+    <string name="iptv_settings_discover_subtitle">"Подбрано по вашия вкус, Миксове и разглеждане по жанр."</string>
     <string name="iptv_settings_in_the_menu">В менюто</string>
     <string name="iptv_settings_inside_search">Вътре в Търсене</string>
     <string name="iptv_settings_off">Изкл.</string>
