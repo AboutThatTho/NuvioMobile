@@ -159,7 +159,6 @@
     <string name="music_p2_duration">"Varighed"</string>
     <string name="music_p2_exit_canvas">"Luk canvas"</string>
     <string name="music_p2_featured">"Udvalgte"</string>
-    <string name="music_p2_find_a_song_an_album">"Find en sang, et album, en kunstner eller en playliste."</string>
     <string name="music_p2_finding_the_tv_s_network">"Finder tv\'ets netværksadresse…"</string>
     <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive tilknyttet"</string>
@@ -212,8 +211,6 @@
     <string name="music_p2_scan_the_device_and_any">"Scan først enheden og tilsluttede USB-drev."</string>
     <string name="music_p2_scanning">"Scanner…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Scanner enheden og tilsluttede drev…"</string>
-    <string name="music_p2_search_music">"Søg efter musik"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Søg efter sange, albums, kunstnere og playlister"</string>
     <string name="music_p2_share">"Del"</string>
     <string name="music_p2_share_over_network">"Del over netværket"</string>
     <string name="music_p2_share_page_qr_code">"QR-kode til delingssiden"</string>
@@ -582,4 +579,7 @@
     <string name="music_spotify_sync_added">Tilføjede %1$s synes godt om-numre og %2$s playlistenumre fra %3$s Spotify-playlister.</string>
     <string name="music_mix_because">Fordi du lyttede til %1$s</string>
     <string name="music_mix_daily">Dagligt mix %1$s</string>
+    <string name="music_tab_discover">"Opdag"</string>
+    <string name="music_discover_learning">"Udforsk lærer dig stadig at kende"</string>
+    <string name="music_discover_subtitle">"Musik, der er ny for dig, valgt ud fra det, du elsker"</string>
 </resources>

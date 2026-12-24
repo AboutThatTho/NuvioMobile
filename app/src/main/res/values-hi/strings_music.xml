@@ -159,7 +159,6 @@
     <string name="music_p2_duration">"अवधि"</string>
     <string name="music_p2_exit_canvas">"कैनवस से निकलें"</string>
     <string name="music_p2_featured">"विशेष"</string>
-    <string name="music_p2_find_a_song_an_album">"कोई गाना, एल्बम, कलाकार या प्लेलिस्ट खोजें।"</string>
     <string name="music_p2_finding_the_tv_s_network">"टीवी का नेटवर्क पता खोज रहे हैं…"</string>
     <string name="music_p2_format">"फ़ॉर्मैट"</string>
     <string name="music_p2_google_drive_connected">"Google Drive जुड़ा है"</string>
@@ -211,8 +210,6 @@
     <string name="music_p2_scan_the_device_and_any">"पहले डिवाइस और जुड़ी USB ड्राइव स्कैन करें।"</string>
     <string name="music_p2_scanning">"स्कैन हो रहा है…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"डिवाइस और जुड़ी ड्राइव स्कैन हो रही हैं…"</string>
-    <string name="music_p2_search_music">"संगीत खोजें"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"गाने, एल्बम, कलाकार और प्लेलिस्ट खोजें"</string>
     <string name="music_p2_share">"साझा करें"</string>
     <string name="music_p2_share_over_network">"नेटवर्क पर साझा करें"</string>
     <string name="music_p2_share_page_qr_code">"शेयर पेज QR कोड"</string>
@@ -582,4 +579,7 @@
     <string name="music_spotify_sync_added">पसंदीदा गाने: %1$s, प्लेलिस्ट ट्रैक: %2$s जोड़े गए (Spotify प्लेलिस्ट: %3$s)।</string>
     <string name="music_mix_because">क्योंकि आपने %1$s सुना</string>
     <string name="music_mix_daily">डेली मिक्स %1$s</string>
+    <string name="music_tab_discover">"डिस्कवर"</string>
+    <string name="music_discover_learning">"डिस्कवर अभी सीख रहा है"</string>
+    <string name="music_discover_subtitle">"आपके लिए नया संगीत, आपकी पसंद से चुना हुआ"</string>
 </resources>

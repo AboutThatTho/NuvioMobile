@@ -191,8 +191,6 @@
     <string name="music_p2_scan_again">"Buscar novamente"</string>
     <string name="music_p2_scanning">"Buscando…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Verificando o dispositivo e as unidades conectadas…"</string>
-    <string name="music_p2_search_music">"Buscar músicas"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Busque músicas, álbuns, artistas e playlists"</string>
     <string name="music_p2_share">"Compartilhar"</string>
     <string name="music_p2_share_over_network">"Compartilhar pela rede"</string>
     <string name="music_p2_share_page_qr_code">"QR code da página de compartilhamento"</string>
@@ -444,7 +442,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Permita o acesso ao armazenamento acima para compartilhar músicas locais."</string>
     <string name="music_p2_choose_download_on_an_album">"Escolha Baixar em um álbum, playlist ou faixa para ouvir offline."</string>
     <string name="music_p2_create_a_playlist_then_add">"Crie uma playlist e depois adicione músicas em Tocando agora."</string>
-    <string name="music_p2_find_a_song_an_album">"Encontre uma música, um álbum, um artista ou uma playlist."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Gerencie downloads, repita os que falharam e libere espaço na tela Downloads."</string>
     <string name="music_p2_music_on_this_tv_usb">"Músicas nesta TV, em unidades USB e no compartilhamento de rede."</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"O Nuvio precisa de permissão para ler arquivos de música neste aparelho e em unidades USB."</string>
@@ -584,4 +581,7 @@
     <string name="music_spotify_sync_added">%1$s músicas curtidas e %2$s faixas de %3$s playlists do Spotify foram adicionadas.</string>
     <string name="music_mix_because">Porque você ouviu %1$s</string>
     <string name="music_mix_daily">Mix diário %1$s</string>
+    <string name="music_tab_discover">"Descobrir"</string>
+    <string name="music_discover_learning">"O Descobertas ainda está aprendendo"</string>
+    <string name="music_discover_subtitle">"Músicas novas para você, escolhidas pelo que você ama"</string>
 </resources>

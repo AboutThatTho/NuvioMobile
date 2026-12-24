@@ -3,9 +3,9 @@
     <string name="music_tab_home">Home</string>
     <string name="music_tab_new">New</string>
     <string name="music_new_subtitle">New albums, singles and what\'s climbing the charts</string>
-    <string name="music_tab_mixes">Mixes</string>
-    <string name="music_mixes_subtitle">Mixes and new finds, made from what you play</string>
-    <string name="music_mixes_empty">No Mixes Yet</string>
+    <string name="music_tab_discover">Discover</string>
+    <string name="music_discover_learning">"Discover is still learning"</string>
+    <string name="music_discover_subtitle">"Music that's new to you, picked from what you love"</string>
     <string name="music_home_find_mood">Find Your Mood</string>
     <string name="music_tab_library">Library</string>
     <string name="music_tab_local">Local</string>
@@ -89,7 +89,6 @@
     <string name="music_p2_duration">Duration</string>
     <string name="music_p2_exit_canvas">Exit canvas</string>
     <string name="music_p2_featured">Featured</string>
-    <string name="music_p2_find_a_song_an_album">Find a song, an album, an artist or a playlist.</string>
     <string name="music_p2_finding_the_tv_s_network">Finding the TV\'s network address…</string>
     <string name="music_p2_format">Format</string>
     <string name="music_p2_google_drive_connected">Google Drive connected</string>
@@ -150,8 +149,6 @@
     <string name="music_p2_scan_the_device_and_any">Scan the device and any connected USB drive first.</string>
     <string name="music_p2_scanning">Scanning…</string>
     <string name="music_p2_scanning_the_device_and_connected">Scanning the device and connected drives…</string>
-    <string name="music_p2_search_music">Search music</string>
-    <string name="music_p2_search_songs_albums_artists_and">Search songs, albums, artists and playlists</string>
     <string name="music_p2_share">Share</string>
     <string name="music_p2_share_over_network">Share over network</string>
     <string name="music_p2_share_page_qr_code">Share page QR code</string>

@@ -37,8 +37,9 @@ One plain line per change, added in the commit that makes it. This is the source
 - Music: The top of Music's Home is now full width, with several picks to flip through over their own picture, like the Home carousel and nuTube's channel pages.
 - Music: Open a song's music video and it plays in the nuTube player, from the moment the song was at. Previous and next go through your music queue, and Back returns to the song where the video got to. The separate music video player is gone.
 - Music: Explore is now New: new albums and singles, then the charts.
-- Music: Discover is now Mixes: your Discover Weekly and daily mixes as big tiles in their cover's color.
-- Music: The Search tab shows moods and genres to browse until you type something.
+- Music: Discover shows your Discover Weekly and daily mixes as big tiles in their cover's color.
+- Music: Search is now first in the top bar and works just like nuTube's: it opens into a box, with your recent searches, suggestions and voice search.
+- Music: Show All on the Find Your Mood row opens every mood and genre.
 - Music: Home has bigger Quick Picks cards in their cover's color, songs in a compact two-column list, and a Find Your Mood row.
 - Music: Coming back from a music video finds the tab, album or playlist you had open.
 - Music: Row names on Music pages are in Title Case, such as Quick Picks.

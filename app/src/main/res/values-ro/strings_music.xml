@@ -160,7 +160,6 @@
     <string name="music_p2_duration">"Durată"</string>
     <string name="music_p2_exit_canvas">"Ieși din Canvas"</string>
     <string name="music_p2_featured">"Recomandate"</string>
-    <string name="music_p2_find_a_song_an_album">"Găsește o melodie, un album, un artist sau un playlist."</string>
     <string name="music_p2_finding_the_tv_s_network">"Se caută adresa de rețea a televizorului…"</string>
     <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive conectat"</string>
@@ -213,8 +212,6 @@
     <string name="music_p2_scan_the_device_and_any">"Scanează mai întâi dispozitivul și orice unitate USB conectată."</string>
     <string name="music_p2_scanning">"Se scanează…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Se scanează dispozitivul și unitățile conectate…"</string>
-    <string name="music_p2_search_music">"Caută muzică"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Caută melodii, albume, artiști și playlisturi"</string>
     <string name="music_p2_share">"Partajează"</string>
     <string name="music_p2_share_over_network">"Partajează în rețea"</string>
     <string name="music_p2_share_page_qr_code">"Cod QR al paginii de partajare"</string>
@@ -584,4 +581,7 @@
     <string name="music_spotify_sync_added">S-au adăugat %1$s piese apreciate și %2$s piese din %3$s playlisturi Spotify.</string>
     <string name="music_mix_because">Pentru că ați ascultat %1$s</string>
     <string name="music_mix_daily">Mix zilnic %1$s</string>
+    <string name="music_tab_discover">"Descoperă"</string>
+    <string name="music_discover_learning">"Descoperă încă învață"</string>
+    <string name="music_discover_subtitle">"Muzică nouă pentru tine, aleasă după ce îți place"</string>
 </resources>

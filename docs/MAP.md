@@ -997,6 +997,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
 - `NuTubeSearch.java`
+- `NuTubeSearchBox.kt`: NuTubeSearchState, NuTubeSearchBox(), NuTubeSearchSuggestions()
 - `NuTubeSeekPictures.kt`: NuTubeSeekPictures
 - `NuTubeSheet.kt`: NuTubeSheet(), NuTubeSheetRow()
 - `NuTubeSponsorChoices.kt`: NuTubeSponsorChoices, subscriberCountOnly()
@@ -1532,7 +1533,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicLinks.kt`: MusicLinks, searchMusic()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
 - `MusicMatchKeys.kt`: MusicMatchKeys
-- `MusicMixesScreen.kt`: MusicMixesScreen()
 - `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodRow(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNewScreen.kt`: MusicNewScreen()
 - `MusicNoteTile.kt`: MusicNoteTile
@@ -1582,6 +1582,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicLibraryLikedDedupeTest.kt`: MusicLibraryLikedDedupeTest
 - `MusicPagesTest.kt`: MusicPagesTest
+- `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
 

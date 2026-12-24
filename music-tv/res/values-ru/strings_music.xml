@@ -87,7 +87,6 @@
     <string name="music_p2_duration">Продолжительность</string>
     <string name="music_p2_exit_canvas">Выйти из холста</string>
     <string name="music_p2_featured">Рекомендуемое</string>
-    <string name="music_p2_find_a_song_an_album">Найдите песню, альбом, исполнителя или плейлист.</string>
     <string name="music_p2_finding_the_tv_s_network">Поиск сетевого адреса TV…</string>
     <string name="music_p2_format">Формат</string>
     <string name="music_p2_google_drive_connected">Google Drive подключён</string>
@@ -149,8 +148,6 @@
     <string name="music_p2_scan_the_device_and_any">Сначала просканируйте устройство и любой подключенный диск USB.</string>
     <string name="music_p2_scanning">Сканирование…</string>
     <string name="music_p2_scanning_the_device_and_connected">Сканирование устройства и подключенных дисков…</string>
-    <string name="music_p2_search_music">Поиск музыки</string>
-    <string name="music_p2_search_songs_albums_artists_and">Поиск песен, альбомов, исполнителей и плейлистов</string>
     <string name="music_p2_share">Поделиться</string>
     <string name="music_p2_share_over_network">Поделиться по сети</string>
     <string name="music_p2_share_page_qr_code">Поделиться страницей QR код</string>
@@ -556,4 +553,7 @@
     <string name="music_integrations_import_failed">"Не удалось импортировать плейлист."</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d из %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d из %3$d…"</string>
+    <string name="music_tab_discover">Навигатор</string>
+    <string name="music_discover_learning">"Discover все еще учится"</string>
+    <string name="music_discover_subtitle">"Новая для вас музыка, выбранная из того, что вам нравится."</string>
 </resources>

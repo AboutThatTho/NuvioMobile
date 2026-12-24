@@ -161,7 +161,6 @@
     <string name="music_p2_duration">"সময়কাল"</string>
     <string name="music_p2_exit_canvas">"ক্যানভাস থেকে বেরোন"</string>
     <string name="music_p2_featured">"বিশেষ"</string>
-    <string name="music_p2_find_a_song_an_album">"কোনো গান, অ্যালবাম, শিল্পী বা প্লেলিস্ট খুঁজুন।"</string>
     <string name="music_p2_finding_the_tv_s_network">"টিভির নেটওয়ার্ক ঠিকানা খোঁজা হচ্ছে…"</string>
     <string name="music_p2_format">"ফরম্যাট"</string>
     <string name="music_p2_google_drive_connected">"Google Drive সংযুক্ত"</string>
@@ -214,8 +213,6 @@
     <string name="music_p2_scan_the_device_and_any">"আগে ডিভাইস ও সংযুক্ত USB ড্রাইভ স্ক্যান করুন।"</string>
     <string name="music_p2_scanning">"স্ক্যান হচ্ছে…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"ডিভাইস ও সংযুক্ত ড্রাইভ স্ক্যান হচ্ছে…"</string>
-    <string name="music_p2_search_music">"গান সার্চ করুন"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"গান, অ্যালবাম, শিল্পী ও প্লেলিস্ট সার্চ করুন"</string>
     <string name="music_p2_share">"শেয়ার"</string>
     <string name="music_p2_share_over_network">"নেটওয়ার্কে শেয়ার"</string>
     <string name="music_p2_share_page_qr_code">"শেয়ার পেজের QR কোড"</string>
@@ -582,4 +579,7 @@
     <string name="music_spotify_sync_added">পছন্দের গান: %1$s, প্লেলিস্ট ট্র্যাক: %2$s যোগ হয়েছে (Spotify প্লেলিস্ট: %3$s)।</string>
     <string name="music_mix_because">আপনি %1$s শুনেছেন বলে</string>
     <string name="music_mix_daily">ডেইলি মিক্স %1$s</string>
+    <string name="music_tab_discover">"ডিসকভার"</string>
+    <string name="music_discover_learning">"ডিসকভার এখনও শিখছে"</string>
+    <string name="music_discover_subtitle">"আপনার পছন্দ থেকে বাছা, আপনার জন্য নতুন গান"</string>
 </resources>

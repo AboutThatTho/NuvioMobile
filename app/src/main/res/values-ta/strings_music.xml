@@ -161,7 +161,6 @@
     <string name="music_p2_duration">"கால அளவு"</string>
     <string name="music_p2_exit_canvas">"canvas ஐ மூடு"</string>
     <string name="music_p2_featured">"சிறப்பு"</string>
-    <string name="music_p2_find_a_song_an_album">"ஒரு பாடல், ஆல்பம், கலைஞர் அல்லது பிளேலிஸ்ட்டைத் தேடவும்."</string>
     <string name="music_p2_finding_the_tv_s_network">"TV இன் நெட்வொர்க் முகவரியைத் தேடுகிறது…"</string>
     <string name="music_p2_format">"வடிவம்"</string>
     <string name="music_p2_google_drive_connected">"Google Drive இணைந்தது"</string>
@@ -213,8 +212,6 @@
     <string name="music_p2_scan_the_device_and_any">"முதலில் சாதனத்தையும் இணைத்த USB டிரைவையும் ஸ்கேன் செய்யவும்."</string>
     <string name="music_p2_scanning">"ஸ்கேன் செய்கிறது…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"சாதனத்தையும் இணைத்த டிரைவ்களையும் ஸ்கேன் செய்கிறது…"</string>
-    <string name="music_p2_search_music">"இசை தேடு"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"பாடல்கள், ஆல்பங்கள், கலைஞர்கள், பிளேலிஸ்ட்கள் தேடு"</string>
     <string name="music_p2_share">"பகிர்"</string>
     <string name="music_p2_share_over_network">"நெட்வொர்க்கில் பகிர்"</string>
     <string name="music_p2_share_page_qr_code">"பகிர்வுப் பக்க QR குறியீடு"</string>
@@ -582,4 +579,7 @@
     <string name="music_spotify_sync_added">விரும்பிய பாடல்கள்: %1$s, பிளேலிஸ்ட் பாடல்கள்: %2$s சேர்க்கப்பட்டன (Spotify பிளேலிஸ்ட்கள்: %3$s).</string>
     <string name="music_mix_because">நீங்கள் %1$s கேட்டதால்</string>
     <string name="music_mix_daily">டெய்லி மிக்ஸ் %1$s</string>
+    <string name="music_tab_discover">"கண்டறிதல்"</string>
+    <string name="music_discover_learning">"கண்டறிதல் இன்னும் கற்றுக்கொண்டிருக்கிறது"</string>
+    <string name="music_discover_subtitle">"நீங்கள் விரும்புவதிலிருந்து தேர்ந்த, உங்களுக்குப் புதிய இசை"</string>
 </resources>

@@ -157,7 +157,6 @@
     <string name="music_p2_duration">"Längd"</string>
     <string name="music_p2_exit_canvas">"Stäng Canvas"</string>
     <string name="music_p2_featured">"Utvalt"</string>
-    <string name="music_p2_find_a_song_an_album">"Hitta en låt, ett album, en artist eller en spellista."</string>
     <string name="music_p2_finding_the_tv_s_network">"Letar efter TV:ns nätverksadress…"</string>
     <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive anslutet"</string>
@@ -211,8 +210,6 @@
     <string name="music_p2_scan_the_device_and_any">"Skanna först enheten och eventuella anslutna USB-enheter."</string>
     <string name="music_p2_scanning">"Skannar…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Skannar enheten och anslutna enheter…"</string>
-    <string name="music_p2_search_music">"Sök musik"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Sök låtar, album, artister och spellistor"</string>
     <string name="music_p2_share">"Dela"</string>
     <string name="music_p2_share_over_network">"Dela via nätverket"</string>
     <string name="music_p2_share_page_qr_code">"QR-kod för delningssidan"</string>
@@ -582,4 +579,7 @@
     <string name="music_spotify_sync_added">Lade till %1$s gillade låtar och %2$s spellistelåtar från %3$s Spotify-spellistor.</string>
     <string name="music_mix_because">Eftersom du lyssnade på %1$s</string>
     <string name="music_mix_daily">Daglig mix %1$s</string>
+    <string name="music_tab_discover">"Utforska"</string>
+    <string name="music_discover_learning">"Upptäck lär sig fortfarande"</string>
+    <string name="music_discover_subtitle">"Musik som är ny för dig, vald utifrån det du älskar"</string>
 </resources>

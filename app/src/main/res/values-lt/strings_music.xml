@@ -160,7 +160,6 @@
     <string name="music_p2_duration">"Trukmė"</string>
     <string name="music_p2_exit_canvas">"Išeiti iš Canvas"</string>
     <string name="music_p2_featured">"Rekomenduojama"</string>
-    <string name="music_p2_find_a_song_an_album">"Raskite dainą, albumą, atlikėją ar grojaraštį."</string>
     <string name="music_p2_finding_the_tv_s_network">"Ieškoma televizoriaus tinklo adreso…"</string>
     <string name="music_p2_format">"Formatas"</string>
     <string name="music_p2_google_drive_connected">"Google diskas prijungtas"</string>
@@ -214,8 +213,6 @@
     <string name="music_p2_scan_the_device_and_any">"Pirmiausia nuskaitykite įrenginį ir prijungtas USB atmintines."</string>
     <string name="music_p2_scanning">"Nuskaitoma…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Nuskaitomas įrenginys ir prijungti diskai…"</string>
-    <string name="music_p2_search_music">"Ieškoti muzikos"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Ieškoti dainų, albumų, atlikėjų ir grojaraščių"</string>
     <string name="music_p2_share">"Bendrinti"</string>
     <string name="music_p2_share_over_network">"Bendrinti tinkle"</string>
     <string name="music_p2_share_page_qr_code">"Bendrinimo puslapio QR kodas"</string>
@@ -586,4 +583,7 @@
     <string name="music_spotify_sync_added">Pridėta mėgstamų dainų: %1$s, grojaraščių kūrinių: %2$s („Spotify“ grojaraščių: %3$s).</string>
     <string name="music_mix_because">Nes klausėtės %1$s</string>
     <string name="music_mix_daily">Dienos miksas %1$s</string>
+    <string name="music_tab_discover">"Atrasti"</string>
+    <string name="music_discover_learning">"Atradimai dar mokosi"</string>
+    <string name="music_discover_subtitle">"Jums nauja muzika, atrinkta pagal tai, ką mėgstate"</string>
 </resources>

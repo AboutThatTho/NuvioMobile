@@ -12,6 +12,7 @@ NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a 
 - Larger tiles are in `MusicTiles.kt`: tall cards and mix tiles in their cover's own colour (`MusicArtColors.kt`), the
   two-column song list (`MusicLayoutShelf` picks it for songs) and the tab's name (`MusicTabTitle`).
 - Home's hero (`MusicHero.kt`) shows picks from the first shelves; its picture is drawn behind the tabs by `MusicScreen`.
+- Search is nuTube's box (`youtube/NuTubeSearchBox.kt`) at the start of the top bar; `MusicSearchScreen.kt` is only the results. Before a search, `MusicTab.SEARCH` shows the moods.
 - Music videos play in nuTube's player, never one of Music's own: `MusicVideoSession.kt` keeps the queue, the starting
   point and the way back to the song. The player's side is in `NuvioNavPlayerRoute.kt` and `NuTubeBackgroundPlayerHooks`.
 - Phones: every page works by touch, upright and sideways (`MusicPageHeader`, `MusicPair`, `MusicTextAndActions` and

@@ -29,7 +29,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 
-/** Every button, card and tile of Music's Home, New, Mixes and mood pages is in full view when highlighted. */
+/** Every button, card and tile of Music's Home, New, Discover and mood pages is in full view when highlighted. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = LayoutTestApp::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -88,7 +88,7 @@ class MusicPagesTest {
     }
 
     @Test fun new() = check { MusicNewScreen(MusicExploreState(loading = false, releases = listOf(albums), charts = listOf(tracks)), { _, _ -> }, {}) }
-    @Test fun mixes() = check { MusicMixesScreen(curation, false, {}, {}, {}) }
+    @Test fun discover() = check { MusicDiscoverScreen(curation, false, {}, {}, {}) }
     @Test fun moods() = check { MusicMoodBrowser(listOf(MoodGenreSection("Moods", moods), MoodGenreSection("Genres", moods)), {}) }
 
     @Test

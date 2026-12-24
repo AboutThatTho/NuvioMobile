@@ -160,7 +160,6 @@
     <string name="music_p2_duration">"Trajanje"</string>
     <string name="music_p2_exit_canvas">"Zapri platno"</string>
     <string name="music_p2_featured">"Izpostavljeno"</string>
-    <string name="music_p2_find_a_song_an_album">"Poiščite pesem, album, izvajalca ali seznam."</string>
     <string name="music_p2_finding_the_tv_s_network">"Iskanje omrežnega naslova televizorja …"</string>
     <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive je povezan"</string>
@@ -213,8 +212,6 @@
     <string name="music_p2_scan_the_device_and_any">"Najprej preglejte napravo in priključene pogone USB."</string>
     <string name="music_p2_scanning">"Pregledovanje …"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Pregledovanje naprave in priključenih pogonov …"</string>
-    <string name="music_p2_search_music">"Išči glasbo"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Išči pesmi, albume, izvajalce in sezname"</string>
     <string name="music_p2_share">"Deli"</string>
     <string name="music_p2_share_over_network">"Deli prek omrežja"</string>
     <string name="music_p2_share_page_qr_code">"Koda QR strani za deljenje"</string>
@@ -586,4 +583,7 @@
     <string name="music_spotify_sync_added">Dodane všečkane skladbe: %1$s, skladbe s seznamov: %2$s (seznami Spotify: %3$s).</string>
     <string name="music_mix_because">Ker ste poslušali %1$s</string>
     <string name="music_mix_daily">Dnevni miks %1$s</string>
+    <string name="music_tab_discover">"Odkrij"</string>
+    <string name="music_discover_learning">"Odkrivaj se še uči"</string>
+    <string name="music_discover_subtitle">"Za vas nova glasba, izbrana po tem, kar imate radi"</string>
 </resources>

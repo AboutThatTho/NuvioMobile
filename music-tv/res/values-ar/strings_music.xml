@@ -87,7 +87,6 @@
     <string name="music_p2_duration">مدة</string>
     <string name="music_p2_exit_canvas">الخروج من القماش</string>
     <string name="music_p2_featured">مميز</string>
-    <string name="music_p2_find_a_song_an_album">ابحث عن أغنية أو ألبوم أو فنان أو قائمة تشغيل.</string>
     <string name="music_p2_finding_the_tv_s_network">جارٍ البحث عن عنوان شبكة TV\...</string>
     <string name="music_p2_format">شكل</string>
     <string name="music_p2_google_drive_connected">Google Drive متصل</string>
@@ -149,8 +148,6 @@
     <string name="music_p2_scan_the_device_and_any">قم بمسح الجهاز وأي محرك أقراص متصل USB أولاً.</string>
     <string name="music_p2_scanning">مسح…</string>
     <string name="music_p2_scanning_the_device_and_connected">جارٍ فحص الجهاز ومحركات الأقراص المتصلة…</string>
-    <string name="music_p2_search_music">ابحث عن الموسيقى</string>
-    <string name="music_p2_search_songs_albums_artists_and">بحث الأغاني والألبومات والفنانين وقوائم التشغيل</string>
     <string name="music_p2_share">مشاركة</string>
     <string name="music_p2_share_over_network">المشاركة عبر الشبكة</string>
     <string name="music_p2_share_page_qr_code">مشاركة كود الصفحة QR</string>
@@ -552,4 +549,7 @@
     <string name="music_integrations_import_failed">"تعذّر استيراد قائمة التشغيل."</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d من %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d من %3$d…"</string>
+    <string name="music_tab_discover">استكشاف</string>
+    <string name="music_discover_learning">"اكتشف لا يزال يتعلم"</string>
+    <string name="music_discover_subtitle">"موسيقى جديدة بالنسبة لك، منتقاة مما تحب"</string>
 </resources>

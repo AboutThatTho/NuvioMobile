@@ -87,7 +87,6 @@
     <string name="music_p2_duration">Duur</string>
     <string name="music_p2_exit_canvas">Verlaat het canvas</string>
     <string name="music_p2_featured">Uitgelicht</string>
-    <string name="music_p2_find_a_song_an_album">Zoek een nummer, een album, een artiest of een afspeellijst.</string>
     <string name="music_p2_finding_the_tv_s_network">Het netwerkadres van de TV vinden...</string>
     <string name="music_p2_format">Formaat</string>
     <string name="music_p2_google_drive_connected">Google Drive verbonden</string>
@@ -149,8 +148,6 @@
     <string name="music_p2_scan_the_device_and_any">Scan eerst het apparaat en eventuele aangesloten USB-schijven.</string>
     <string name="music_p2_scanning">Scannen…</string>
     <string name="music_p2_scanning_the_device_and_connected">Het apparaat en de aangesloten schijven scannen...</string>
-    <string name="music_p2_search_music">Muziek zoeken</string>
-    <string name="music_p2_search_songs_albums_artists_and">Zoek naar nummers, albums, artiesten en afspeellijsten</string>
     <string name="music_p2_share">Delen</string>
     <string name="music_p2_share_over_network">Deel via netwerk</string>
     <string name="music_p2_share_page_qr_code">Deel pagina QR code</string>
@@ -552,4 +549,7 @@
     <string name="music_integrations_import_failed">"De afspeellijst kon niet worden geïmporteerd."</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d van %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d van %3$d…"</string>
+    <string name="music_tab_discover">Ontdekken</string>
+    <string name="music_discover_learning">"Ontdekken is nog steeds leren"</string>
+    <string name="music_discover_subtitle">"Muziek die nieuw voor je is, gekozen uit waar je van houdt"</string>
 </resources>

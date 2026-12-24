@@ -160,7 +160,6 @@
     <string name="music_p2_duration">"Időtartam"</string>
     <string name="music_p2_exit_canvas">"Kilépés a canvasból"</string>
     <string name="music_p2_featured">"Kiemelt"</string>
-    <string name="music_p2_find_a_song_an_album">"Keress számot, albumot, előadót vagy lejátszási listát."</string>
     <string name="music_p2_finding_the_tv_s_network">"A TV hálózati címének keresése…"</string>
     <string name="music_p2_format">"Formátum"</string>
     <string name="music_p2_google_drive_connected">"Google Drive csatlakoztatva"</string>
@@ -213,8 +212,6 @@
     <string name="music_p2_scan_the_device_and_any">"Előbb vizsgáld át az eszközt és a csatlakoztatott USB-meghajtókat."</string>
     <string name="music_p2_scanning">"Keresés…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Az eszköz és a csatlakoztatott meghajtók átvizsgálása…"</string>
-    <string name="music_p2_search_music">"Zene keresése"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Keress számokat, albumokat, előadókat és listákat"</string>
     <string name="music_p2_share">"Megosztás"</string>
     <string name="music_p2_share_over_network">"Megosztás hálózaton"</string>
     <string name="music_p2_share_page_qr_code">"A megosztási oldal QR-kódja"</string>
@@ -582,4 +579,7 @@
     <string name="music_spotify_sync_added">Hozzáadva: %1$s kedvelt dal és %2$s lejátszásilista-szám %3$s Spotify-listából.</string>
     <string name="music_mix_because">Mert ezt hallgattad: %1$s</string>
     <string name="music_mix_daily">Napi mix %1$s</string>
+    <string name="music_tab_discover">"Felfedezés"</string>
+    <string name="music_discover_learning">"A Felfedezés még tanul"</string>
+    <string name="music_discover_subtitle">"Neked új zenék, a kedvenceid alapján"</string>
 </resources>

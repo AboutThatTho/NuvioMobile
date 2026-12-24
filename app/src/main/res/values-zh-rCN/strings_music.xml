@@ -158,7 +158,6 @@
     <string name="music_p2_duration">"时长"</string>
     <string name="music_p2_exit_canvas">"退出画布"</string>
     <string name="music_p2_featured">"精选"</string>
-    <string name="music_p2_find_a_song_an_album">"查找歌曲、专辑、歌手或播放列表。"</string>
     <string name="music_p2_finding_the_tv_s_network">"正在查找电视的网络地址…"</string>
     <string name="music_p2_format">"格式"</string>
     <string name="music_p2_google_drive_connected">"Google 云端硬盘已连接"</string>
@@ -212,8 +211,6 @@
     <string name="music_p2_scan_the_device_and_any">"请先扫描设备和已连接的 U 盘。"</string>
     <string name="music_p2_scanning">"正在扫描…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"正在扫描设备和已连接的磁盘…"</string>
-    <string name="music_p2_search_music">"搜索音乐"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"搜索歌曲、专辑、歌手和播放列表"</string>
     <string name="music_p2_share">"分享"</string>
     <string name="music_p2_share_over_network">"通过网络共享"</string>
     <string name="music_p2_share_page_qr_code">"共享页面二维码"</string>
@@ -580,4 +577,7 @@
     <string name="music_spotify_sync_added">已添加 %1$s 首喜欢的歌曲和 %2$s 首歌单曲目（来自 %3$s 个 Spotify 歌单）。</string>
     <string name="music_mix_because">因为你听过 %1$s</string>
     <string name="music_mix_daily">每日合辑 %1$s</string>
+    <string name="music_tab_discover">"发现"</string>
+    <string name="music_discover_learning">"“发现”仍在了解你的喜好"</string>
+    <string name="music_discover_subtitle">"根据你的喜好挑选的新音乐"</string>
 </resources>

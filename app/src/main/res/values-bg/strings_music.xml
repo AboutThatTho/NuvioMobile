@@ -153,7 +153,6 @@
     <string name="music_p2_duration">"Времетраене"</string>
     <string name="music_p2_exit_canvas">"Изход от Canvas"</string>
     <string name="music_p2_featured">"Препоръчани"</string>
-    <string name="music_p2_find_a_song_an_album">"Намерете песен, албум, изпълнител или плейлист."</string>
     <string name="music_p2_finding_the_tv_s_network">"Търсене на мрежовия адрес на телевизора…"</string>
     <string name="music_p2_format">"Формат"</string>
     <string name="music_p2_google_drive_connected">"Google Drive е свързан"</string>
@@ -207,8 +206,6 @@
     <string name="music_p2_scan_the_device_and_any">"Първо сканирайте устройството и свързаните USB памети."</string>
     <string name="music_p2_scanning">"Сканиране…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Сканиране на устройството и свързаните памети…"</string>
-    <string name="music_p2_search_music">"Търсене на музика"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Търсене на песни, албуми, изпълнители и плейлисти"</string>
     <string name="music_p2_share">"Споделяне"</string>
     <string name="music_p2_share_over_network">"Споделяне по мрежата"</string>
     <string name="music_p2_share_page_qr_code">"QR код на страницата за споделяне"</string>
@@ -582,4 +579,7 @@
     <string name="music_spotify_sync_added">Добавени харесани песни: %1$s, песни от плейлисти: %2$s (плейлисти в Spotify: %3$s).</string>
     <string name="music_mix_because">Защото слушахте %1$s</string>
     <string name="music_mix_daily">Дневен микс %1$s</string>
+    <string name="music_tab_discover">"Открийте"</string>
+    <string name="music_discover_learning">"„Откриване“ още се учи"</string>
+    <string name="music_discover_subtitle">"Нова за вас музика, подбрана по вкуса ви"</string>
 </resources>

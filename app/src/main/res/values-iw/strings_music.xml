@@ -161,7 +161,6 @@
     <string name="music_p2_duration">"משך"</string>
     <string name="music_p2_exit_canvas">"יציאה מ-Canvas"</string>
     <string name="music_p2_featured">"מומלצים"</string>
-    <string name="music_p2_find_a_song_an_album">"מצאו שיר, אלבום, אמן או רשימת השמעה."</string>
     <string name="music_p2_finding_the_tv_s_network">"מאתר את כתובת הרשת של הטלוויזיה…"</string>
     <string name="music_p2_format">"פורמט"</string>
     <string name="music_p2_google_drive_connected">"Google Drive מחובר"</string>
@@ -214,8 +213,6 @@
     <string name="music_p2_scan_the_device_and_any">"סרקו תחילה את המכשיר וכל כונן USB מחובר."</string>
     <string name="music_p2_scanning">"סורק…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"סורק את המכשיר ואת הכוננים המחוברים…"</string>
-    <string name="music_p2_search_music">"חיפוש מוזיקה"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"חיפוש שירים, אלבומים, אמנים ורשימות השמעה"</string>
     <string name="music_p2_share">"שיתוף"</string>
     <string name="music_p2_share_over_network">"שיתוף ברשת"</string>
     <string name="music_p2_share_page_qr_code">"קוד QR לעמוד השיתוף"</string>
@@ -586,4 +583,7 @@
     <string name="music_spotify_sync_added">נוספו שירים שאהבת: %1$s, רצועות מפלייליסטים: %2$s (פלייליסטים של Spotify: ‏%3$s).</string>
     <string name="music_mix_because">כי האזנת ל-%1$s</string>
     <string name="music_mix_daily">מיקס יומי %1$s</string>
+    <string name="music_tab_discover">"גילוי"</string>
+    <string name="music_discover_learning">"״גילוי״ עדיין לומד"</string>
+    <string name="music_discover_subtitle">"מוזיקה חדשה לך, שנבחרה לפי מה שאתם אוהבים"</string>
 </resources>

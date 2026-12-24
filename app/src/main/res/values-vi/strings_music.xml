@@ -159,7 +159,6 @@
     <string name="music_p2_duration">"Thời lượng"</string>
     <string name="music_p2_exit_canvas">"Thoát canvas"</string>
     <string name="music_p2_featured">"Nổi bật"</string>
-    <string name="music_p2_find_a_song_an_album">"Tìm bài hát, album, nghệ sĩ hoặc danh sách phát."</string>
     <string name="music_p2_finding_the_tv_s_network">"Đang tìm địa chỉ mạng của TV…"</string>
     <string name="music_p2_format">"Định dạng"</string>
     <string name="music_p2_google_drive_connected">"Đã kết nối Google Drive"</string>
@@ -212,8 +211,6 @@
     <string name="music_p2_scan_the_device_and_any">"Hãy quét thiết bị và ổ USB đang kết nối trước."</string>
     <string name="music_p2_scanning">"Đang quét…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Đang quét thiết bị và các ổ đang kết nối…"</string>
-    <string name="music_p2_search_music">"Tìm nhạc"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Tìm bài hát, album, nghệ sĩ và danh sách phát"</string>
     <string name="music_p2_share">"Chia sẻ"</string>
     <string name="music_p2_share_over_network">"Chia sẻ qua mạng"</string>
     <string name="music_p2_share_page_qr_code">"Mã QR trang chia sẻ"</string>
@@ -580,4 +577,7 @@
     <string name="music_spotify_sync_added">Đã thêm %1$s bài yêu thích và %2$s bài từ %3$s danh sách phát Spotify.</string>
     <string name="music_mix_because">Vì bạn đã nghe %1$s</string>
     <string name="music_mix_daily">Mix hằng ngày %1$s</string>
+    <string name="music_tab_discover">"Khám phá"</string>
+    <string name="music_discover_learning">"Khám phá vẫn đang tìm hiểu gu của bạn"</string>
+    <string name="music_discover_subtitle">"Nhạc mới với bạn, chọn từ những gì bạn yêu thích"</string>
 </resources>

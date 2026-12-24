@@ -160,7 +160,6 @@
     <string name="music_p2_duration">"Διάρκεια"</string>
     <string name="music_p2_exit_canvas">"Έξοδος από canvas"</string>
     <string name="music_p2_featured">"Προτεινόμενα"</string>
-    <string name="music_p2_find_a_song_an_album">"Βρείτε τραγούδι, άλμπουμ, καλλιτέχνη ή λίστα."</string>
     <string name="music_p2_finding_the_tv_s_network">"Εύρεση της διεύθυνσης δικτύου της TV…"</string>
     <string name="music_p2_format">"Μορφή"</string>
     <string name="music_p2_google_drive_connected">"Το Google Drive συνδέθηκε"</string>
@@ -214,8 +213,6 @@
     <string name="music_p2_scan_the_device_and_any">"Σαρώστε πρώτα τη συσκευή και τις συνδεδεμένες μονάδες USB."</string>
     <string name="music_p2_scanning">"Σάρωση…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Σάρωση της συσκευής και των συνδεδεμένων μονάδων…"</string>
-    <string name="music_p2_search_music">"Αναζήτηση μουσικής"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Αναζήτηση τραγουδιών, άλμπουμ, καλλιτεχνών και λιστών"</string>
     <string name="music_p2_share">"Κοινή χρήση"</string>
     <string name="music_p2_share_over_network">"Κοινή χρήση στο δίκτυο"</string>
     <string name="music_p2_share_page_qr_code">"Κωδικός QR σελίδας κοινής χρήσης"</string>
@@ -582,4 +579,7 @@
     <string name="music_spotify_sync_added">Προστέθηκαν %1$s αγαπημένα τραγούδια και %2$s κομμάτια από %3$s λίστες του Spotify.</string>
     <string name="music_mix_because">Επειδή ακούσατε %1$s</string>
     <string name="music_mix_daily">Ημερήσιο μιξ %1$s</string>
+    <string name="music_tab_discover">"Ανακάλυψη"</string>
+    <string name="music_discover_learning">"Η Ανακάλυψη μαθαίνει ακόμη"</string>
+    <string name="music_discover_subtitle">"Νέα για εσάς μουσική, με βάση όσα αγαπάτε"</string>
 </resources>

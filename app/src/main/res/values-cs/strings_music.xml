@@ -159,7 +159,6 @@
     <string name="music_p2_duration">"Délka"</string>
     <string name="music_p2_exit_canvas">"Zavřít plátno"</string>
     <string name="music_p2_featured">"Doporučené"</string>
-    <string name="music_p2_find_a_song_an_album">"Najděte skladbu, album, interpreta nebo playlist."</string>
     <string name="music_p2_finding_the_tv_s_network">"Zjišťuje se síťová adresa televize…"</string>
     <string name="music_p2_format">"Formát"</string>
     <string name="music_p2_google_drive_connected">"Google Disk připojen"</string>
@@ -211,8 +210,6 @@
     <string name="music_p2_scan_the_device_and_any">"Nejdřív prohledejte zařízení a připojené USB disky."</string>
     <string name="music_p2_scanning">"Prohledávání…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Prohledávání zařízení a připojených disků…"</string>
-    <string name="music_p2_search_music">"Hledat hudbu"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Hledat skladby, alba, interprety a playlisty"</string>
     <string name="music_p2_share">"Sdílet"</string>
     <string name="music_p2_share_over_network">"Sdílet po síti"</string>
     <string name="music_p2_share_page_qr_code">"QR kód stránky sdílení"</string>
@@ -586,4 +583,7 @@
     <string name="music_spotify_sync_added">Přidáno oblíbených skladeb: %1$s, skladeb z playlistů: %2$s (playlisty Spotify: %3$s).</string>
     <string name="music_mix_because">Protože jste poslouchali %1$s</string>
     <string name="music_mix_daily">Denní mix %1$s</string>
+    <string name="music_tab_discover">"Objevovat"</string>
+    <string name="music_discover_learning">"Objevovat se stále učí"</string>
+    <string name="music_discover_subtitle">"Pro vás nová hudba vybraná podle toho, co máte rádi"</string>
 </resources>

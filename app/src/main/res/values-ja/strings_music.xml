@@ -160,7 +160,6 @@
     <string name="music_p2_duration">"再生時間"</string>
     <string name="music_p2_exit_canvas">"Canvas を終了"</string>
     <string name="music_p2_featured">"注目"</string>
-    <string name="music_p2_find_a_song_an_album">"曲、アルバム、アーティスト、プレイリストを探せます。"</string>
     <string name="music_p2_finding_the_tv_s_network">"TVのネットワークアドレスを確認中…"</string>
     <string name="music_p2_format">"形式"</string>
     <string name="music_p2_google_drive_connected">"Google ドライブに接続しました"</string>
@@ -213,8 +212,6 @@
     <string name="music_p2_scan_the_device_and_any">"先に本体と接続中のUSBドライブをスキャンしてください。"</string>
     <string name="music_p2_scanning">"スキャン中…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"本体と接続中のドライブをスキャン中…"</string>
-    <string name="music_p2_search_music">"音楽を検索"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"曲、アルバム、アーティスト、プレイリストを検索"</string>
     <string name="music_p2_share">"共有"</string>
     <string name="music_p2_share_over_network">"ネットワークで共有"</string>
     <string name="music_p2_share_page_qr_code">"共有ページのQRコード"</string>
@@ -580,4 +577,7 @@
     <string name="music_spotify_sync_added">お気に入りの曲%1$s件とプレイリストの曲%2$s件を、%3$s件のSpotifyプレイリストから追加しました。</string>
     <string name="music_mix_because">%1$sを聴いたあなたに</string>
     <string name="music_mix_daily">デイリーミックス %1$s</string>
+    <string name="music_tab_discover">"ディスカバー"</string>
+    <string name="music_discover_learning">"ディスカバーは学習中です"</string>
+    <string name="music_discover_subtitle">"お気に入りをもとに選んだ、初めて出会う音楽"</string>
 </resources>

@@ -83,7 +83,6 @@
     <string name="music_p2_duration">Duração</string>
     <string name="music_p2_exit_canvas">"Sair do canvas"</string>
     <string name="music_p2_featured">Destaque</string>
-    <string name="music_p2_find_a_song_an_album">Encontre uma música, um álbum, um artista ou uma lista de reprodução.</string>
     <string name="music_p2_finding_the_tv_s_network">"A procurar o endereço de rede da TV…"</string>
     <string name="music_p2_format">"Formato"</string>
     <string name="music_p2_google_drive_connected">Google Drive ligado</string>
@@ -144,8 +143,6 @@
     <string name="music_p2_scan_the_device_and_any">"Procure primeiro no dispositivo e em qualquer unidade USB ligada."</string>
     <string name="music_p2_scanning">"A procurar…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"A procurar no dispositivo e nas unidades ligadas…"</string>
-    <string name="music_p2_search_music">Pesquisar música</string>
-    <string name="music_p2_search_songs_albums_artists_and">Pesquise músicas, álbuns, artistas e playlists</string>
     <string name="music_p2_share">Partilhar</string>
     <string name="music_p2_share_over_network">"Partilhar pela rede"</string>
     <string name="music_p2_share_page_qr_code">"Código QR da página de partilha"</string>
@@ -570,4 +567,7 @@
     <string name="music_integrations_import_failed">"Não foi possível importar a playlist."</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d de %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d de %3$d…"</string>
+    <string name="music_tab_discover">Descobrir</string>
+    <string name="music_discover_learning">"Descobrir ainda está a aprender"</string>
+    <string name="music_discover_subtitle">"Música nova para si, escolhida a partir do que adora"</string>
 </resources>

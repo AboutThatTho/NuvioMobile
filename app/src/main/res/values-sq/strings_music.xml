@@ -157,7 +157,6 @@
     <string name="music_p2_duration">"Kohëzgjatja"</string>
     <string name="music_p2_exit_canvas">"Dil nga Canvas"</string>
     <string name="music_p2_featured">"Të veçuara"</string>
-    <string name="music_p2_find_a_song_an_album">"Gjej një këngë, album, artist ose listë."</string>
     <string name="music_p2_finding_the_tv_s_network">"Po gjendet adresa e rrjetit të televizorit…"</string>
     <string name="music_p2_format">"Formati"</string>
     <string name="music_p2_google_drive_connected">"Google Drive u lidh"</string>
@@ -211,8 +210,6 @@
     <string name="music_p2_scan_the_device_and_any">"Skano më parë pajisjen dhe çdo USB të lidhur."</string>
     <string name="music_p2_scanning">"Po skanohet…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Po skanohen pajisja dhe disqet e lidhura…"</string>
-    <string name="music_p2_search_music">"Kërko muzikë"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Kërko këngë, albume, artistë dhe lista"</string>
     <string name="music_p2_share">"Ndaj"</string>
     <string name="music_p2_share_over_network">"Ndaj në rrjet"</string>
     <string name="music_p2_share_page_qr_code">"Kodi QR i faqes së ndarjes"</string>
@@ -582,4 +579,7 @@
     <string name="music_spotify_sync_added">U shtuan %1$s këngë të pëlqyera dhe %2$s këngë playlistash nga %3$s playlista Spotify.</string>
     <string name="music_mix_because">Sepse dëgjove %1$s</string>
     <string name="music_mix_daily">Miksi ditor %1$s</string>
+    <string name="music_tab_discover">"Zbulo"</string>
+    <string name="music_discover_learning">"Zbulo po mëson ende"</string>
+    <string name="music_discover_subtitle">"Muzikë e re për ty, zgjedhur nga ajo që të pëlqen"</string>
 </resources>

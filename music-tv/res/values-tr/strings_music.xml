@@ -87,7 +87,6 @@
     <string name="music_p2_duration">Süre</string>
     <string name="music_p2_exit_canvas">Tuvalden çık</string>
     <string name="music_p2_featured">Öne çıkan</string>
-    <string name="music_p2_find_a_song_an_album">Bir şarkı, albüm, sanatçı veya çalma listesi bulun.</string>
     <string name="music_p2_finding_the_tv_s_network">TV\'nin ağ adresi bulunuyor…</string>
     <string name="music_p2_format">Biçim</string>
     <string name="music_p2_google_drive_connected">Google Drive bağlandı</string>
@@ -149,8 +148,6 @@
     <string name="music_p2_scan_the_device_and_any">Önce cihazı ve bağlı herhangi bir USB sürücüyü tarayın.</string>
     <string name="music_p2_scanning">Tarama…</string>
     <string name="music_p2_scanning_the_device_and_connected">Cihaz ve bağlı sürücüler taranıyor…</string>
-    <string name="music_p2_search_music">Müzik ara</string>
-    <string name="music_p2_search_songs_albums_artists_and">Şarkıları, albümleri, sanatçıları ve çalma listelerini arayın</string>
     <string name="music_p2_share">Paylaş</string>
     <string name="music_p2_share_over_network">Ağ üzerinden paylaş</string>
     <string name="music_p2_share_page_qr_code">Sayfayı paylaş QR kodu</string>
@@ -552,4 +549,7 @@
     <string name="music_integrations_import_failed">"Oynatma listesi içe aktarılamadı."</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d/%3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d/%3$d…"</string>
+    <string name="music_tab_discover">Keşfet</string>
+    <string name="music_discover_learning">"Keşfet hâlâ öğreniyor"</string>
+    <string name="music_discover_subtitle">"Sevdiklerinizden seçilmiş, sizin için yeni olan müzik"</string>
 </resources>

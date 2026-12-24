@@ -16,9 +16,9 @@ import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.listTopFade
 
-/** The Mixes tab: your mixes as large tiles, then new releases by artists you play and artists close to them ([MusicCurator]). */
+/** The Discover tab: your mixes as large tiles, then new releases by artists you play and artists close to them ([MusicCurator]). */
 @Composable
-internal fun MusicMixesScreen(
+internal fun MusicDiscoverScreen(
     curation: MusicCuration,
     loading: Boolean,
     onPlayMix: (MusicCuratedMix) -> Unit,
@@ -32,8 +32,8 @@ internal fun MusicMixesScreen(
     when {
         mixes.isEmpty() && curation.releaseRadar.isEmpty() && curation.fansAlsoLike.isEmpty() ->
             if (loading) MusicLoading(modifier.fillMaxSize()) else MusicEmptyState(
-                title = stringResource(R.string.music_mixes_empty),
-                message = stringResource(R.string.music_discover_empty),
+                title = stringResource(R.string.music_discover_learning),
+                message = stringResource(R.string.music_discover_subtitle),
                 modifier = modifier
             )
         else -> LazyColumn(
@@ -42,7 +42,7 @@ internal fun MusicMixesScreen(
             contentPadding = PaddingValues(top = 22.dp, bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(22.dp)
         ) {
-            item(key = "mixes-title") { MusicTabTitle(stringResource(R.string.music_tab_mixes), stringResource(R.string.music_mixes_subtitle)) }
+            item(key = "discover-title") { MusicTabTitle(stringResource(R.string.music_tab_discover), stringResource(R.string.music_discover_subtitle)) }
             if (mixes.isNotEmpty()) item(key = "mixes") {
                 MusicTileGrid(mixes, columns, gap = 14) { _, mix, width ->
                     MusicMixTile(
