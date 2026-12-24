@@ -306,7 +306,7 @@ private class MusicRowReader(private val context: Context, private val music: Mu
         if (!account.isSignedIn()) return emptyList()
         return account.playlistSongs(playlistId).getOrNull().orEmpty().ifEmpty {
             // A private playlist may only open once the account's playlists have been listed.
-            account.library()
+            account.playlists()
             account.playlistSongs(playlistId).getOrNull().orEmpty()
         }
     }
@@ -315,7 +315,7 @@ private class MusicRowReader(private val context: Context, private val music: Mu
     private fun playlistCards(): List<SavedCard> {
         music.musicAccountRepository.init(context)
         if (!music.musicAccountRepository.isSignedIn()) return emptyList()
-        return music.musicAccountRepository.library().getOrNull()?.playlists.orEmpty().map { p ->
+        return music.musicAccountRepository.playlists().getOrNull().orEmpty().map { p ->
             squareCard(context, SavedHomeIds.musicPlaylist(p.id), p.title, p.thumbnailUrl.artworkAt(COVER_PX), null)
         }
     }
