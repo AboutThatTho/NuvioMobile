@@ -645,6 +645,8 @@
     <string name="radio_settings_country_last">最後に使用した国</string>
     <string name="radio_scrobble_title">ラジオの曲をLast.fmに送信</string>
     <string name="radio_scrobble_sub">放送局が再生中と伝える曲を、Last.fmアカウントの再生として記録します</string>
+    <string name="music_artist_background">アーティスト画像を背景に表示</string>
+    <string name="music_artist_background_desc">曲の再生中、アーティストの画像を背景全体に表示します。ラジオでも放送局が曲名を伝えている場合に表示します</string>
     <string name="side_menu_radio_sub">「音楽」のラジオタブをメニューの独立したページにする</string>
     <string name="music_pin">ピン留め</string>
     <string name="music_pinned">ピン留め済み</string>

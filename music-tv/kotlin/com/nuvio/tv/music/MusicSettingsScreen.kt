@@ -162,6 +162,7 @@ internal fun MusicSettingsBody(
     val playbackSpeed by settings.playbackSpeed.collectAsState()
     val fadeSeconds by settings.fadeSeconds.collectAsState()
     val equalizerPreset by settings.equalizerPreset.collectAsState()
+    val artistBackground by settings.artistBackground.collectAsState()
     val equalizerAvailable = runtime?.musicEqualizer?.available?.collectAsState()?.value == true
 
     Column {
@@ -196,6 +197,11 @@ internal fun MusicSettingsBody(
                 stringResource(R.string.music_settings_skip_silence), stringResource(R.string.music_settings_detail_skip_silence),
                 listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (skipSilence) 1 else 0,
                 { player()?.setSkipSilence(it == 1) ?: settings.setSkipSilence(it == 1) }, null
+            )
+            choice(
+                stringResource(R.string.music_artist_background), stringResource(R.string.music_artist_background_desc),
+                listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (artistBackground) 1 else 0,
+                { settings.setArtistBackground(it == 1) }, null
             )
         }
 

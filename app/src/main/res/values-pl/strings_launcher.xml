@@ -654,6 +654,8 @@
     <string name="radio_settings_country_last">Ostatnio używany</string>
     <string name="radio_scrobble_title">Wysyłaj utwory z radia do Last.fm</string>
     <string name="radio_scrobble_sub">Utwory, które stacja podaje jako grane, liczą się jako odsłuchane na Twoim koncie Last.fm</string>
+    <string name="music_artist_background">Zdjęcie wykonawcy w tle</string>
+    <string name="music_artist_background_desc">Zdjęcie wykonawcy wypełnia tło podczas odtwarzania utworu, także w radiu, gdy stacja podaje utwór</string>
     <string name="side_menu_radio_sub">Karta Radio z Muzyki jako osobna strona w menu</string>
     <string name="music_pin">Przypnij</string>
     <string name="music_pinned">Przypięte</string>

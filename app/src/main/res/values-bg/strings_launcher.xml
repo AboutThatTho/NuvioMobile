@@ -648,6 +648,8 @@
     <string name="radio_settings_country_last">Последно използваната</string>
     <string name="radio_scrobble_title">Изпращане на песните от радиото към Last.fm</string>
     <string name="radio_scrobble_sub">Песните, за които станцията съобщава, че ги излъчва, се броят за слушани в акаунта ви в Last.fm</string>
+    <string name="music_artist_background">Снимка на изпълнителя като фон</string>
+    <string name="music_artist_background_desc">Снимката на изпълнителя запълва фона, докато звучи песен, и при радио, когато станцията посочва песента</string>
     <string name="side_menu_radio_sub">Раздел „Радио“ от „Музика“ като отделна страница в менюто</string>
     <string name="music_pin">Закачане</string>
     <string name="music_pinned">Закачено</string>

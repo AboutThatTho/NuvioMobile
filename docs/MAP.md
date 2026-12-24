@@ -1559,7 +1559,8 @@ shared helpers: `docs/HELPERS.md`.
 - `GeminiKeyStore.kt`: GeminiKeyStore
 - `InAppMusic.kt`: InAppMusic
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
-- `MusicBackdrop.kt`: MusicBackdrop
+- `MusicArtistBackdrop.kt`: MusicArtistBackdrop(), artistNames()
+- `MusicBackdrop.kt`: MusicBackdrop, knownArtistId
 - `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), MusicPlayButtons(), MusicDownloadAllButton(), PlayingSong, rememberPlayingSong(), MusicTrackColumns, +4
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
 - `MusicEmby.kt`: EmbyMusicConfig, EmbyAlbum, MusicEmbyStore

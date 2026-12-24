@@ -164,6 +164,7 @@ Everything since 1.2.6-beta.1.
 - Any playlist, including Liked Songs and YouTube playlists, can be a Home row, shuffled anew each time the app starts if you like.
 - Hold OK on a song, album, artist or playlist to like it, add it to a playlist or pin it.
 - Songs and stations without a picture get a colored music note tile instead of a grey icon.
+- The player shows a big picture of the artist behind the song and lyrics, for music and for radio when the station names the song. Turn it off in Music settings with Artist Picture Background.
 
 ### Playback
 

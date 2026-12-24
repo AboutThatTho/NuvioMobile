@@ -648,6 +648,8 @@
     <string name="radio_settings_country_last">Laatst gebruikt</string>
     <string name="radio_scrobble_title">Radionummers naar Last.fm sturen</string>
     <string name="radio_scrobble_sub">Nummers die een zender als nu spelend doorgeeft, tellen als afgespeeld in je Last.fm-account</string>
+    <string name="music_artist_background">Artiestfoto als achtergrond</string>
+    <string name="music_artist_background_desc">De foto van de artiest vult de achtergrond terwijl een nummer speelt, ook bij radio als de zender het nummer doorgeeft</string>
     <string name="side_menu_radio_sub">Het tabblad Radio van Muziek als eigen pagina in het menu</string>
     <string name="music_pin">Vastzetten</string>
     <string name="music_pinned">Vastgezet</string>

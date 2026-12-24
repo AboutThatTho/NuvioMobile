@@ -651,6 +651,8 @@
     <string name="radio_settings_country_last">Ultima folosită</string>
     <string name="radio_scrobble_title">Trimite melodiile de la radio la Last.fm</string>
     <string name="radio_scrobble_sub">Melodiile pe care un post le anunță ca redate se contorizează în contul tău Last.fm</string>
+    <string name="music_artist_background">Imaginea artistului pe fundal</string>
+    <string name="music_artist_background_desc">Imaginea artistului umple fundalul cât timp se redă o melodie, și la radio când postul anunță melodia</string>
     <string name="side_menu_radio_sub">Fila Radio din Muzică, ca pagină proprie în meniu</string>
     <string name="music_pin">Fixează</string>
     <string name="music_pinned">Fixat</string>

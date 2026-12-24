@@ -654,6 +654,8 @@
     <string name="radio_settings_country_last">Naposledy použitá</string>
     <string name="radio_scrobble_title">Posielať skladby z rádia do Last.fm</string>
     <string name="radio_scrobble_sub">Skladby, ktoré stanica uvádza ako hrané, sa počítajú ako prehrané vo vašom účte Last.fm</string>
+    <string name="music_artist_background">Obrázok interpreta na pozadí</string>
+    <string name="music_artist_background_desc">Obrázok interpreta vyplní pozadie, keď hrá skladba, aj pri rádiu, ak stanica skladbu uvádza</string>
     <string name="side_menu_radio_sub">Karta Rádio z Hudby ako samostatná stránka v menu</string>
     <string name="music_pin">Pripnúť</string>
     <string name="music_pinned">Pripnuté</string>

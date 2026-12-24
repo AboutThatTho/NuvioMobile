@@ -645,6 +645,8 @@
     <string name="radio_settings_country_last">上次使用的</string>
     <string name="radio_scrobble_title">将广播歌曲发送到 Last.fm</string>
     <string name="radio_scrobble_sub">电台报告正在播放的歌曲会记为您 Last.fm 账户的播放记录</string>
+    <string name="music_artist_background">歌手图片背景</string>
+    <string name="music_artist_background_desc">播放歌曲时以歌手图片填满背景，电台提供歌曲信息时收听电台也会显示</string>
     <string name="side_menu_radio_sub">将“音乐”的“广播”标签页作为菜单中的独立页面</string>
     <string name="music_pin">固定</string>
     <string name="music_pinned">已固定</string>

@@ -648,6 +648,8 @@
     <string name="radio_settings_country_last">Zuletzt verwendetes</string>
     <string name="radio_scrobble_title">Radiotitel an Last.fm senden</string>
     <string name="radio_scrobble_sub">Titel, die ein Sender als laufend meldet, zählen in deinem Last.fm-Konto als gehört</string>
+    <string name="music_artist_background">Künstlerbild als Hintergrund</string>
+    <string name="music_artist_background_desc">Das Bild des Künstlers füllt den Hintergrund, während ein Titel läuft, auch beim Radio, wenn der Sender den Titel nennt</string>
     <string name="side_menu_radio_sub">Der Radio-Tab von Musik als eigene Seite im Menü</string>
     <string name="music_pin">Anpinnen</string>
     <string name="music_pinned">Angepinnt</string>

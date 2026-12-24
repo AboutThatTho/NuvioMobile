@@ -13,6 +13,7 @@ import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
 import com.music.bitchord.data.YtMusicRepository
+import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.model.artworkAt
 import java.io.File
 import java.util.concurrent.ConcurrentHashMap
@@ -146,3 +147,8 @@ internal object MusicBackdrop {
         return Rect(left, top, left + w, top + h)
     }
 }
+
+/** The artist's page on YouTube Music, when the song's row said it. */
+internal val Song.knownArtistId: String?
+    get() = artistId?.takeIf { it.isNotBlank() }
+        ?: artists.firstOrNull { it.name.equals(artist.trim(), ignoreCase = true) }?.browseId?.takeIf { it.isNotBlank() }

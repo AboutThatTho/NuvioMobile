@@ -651,6 +651,8 @@
     <string name="radio_settings_country_last">L\'ultimo usato</string>
     <string name="radio_scrobble_title">Invia i brani della radio a Last.fm</string>
     <string name="radio_scrobble_sub">I brani che una stazione dichiara di trasmettere contano come ascoltati nel tuo account Last.fm</string>
+    <string name="music_artist_background">Immagine dell\'artista come sfondo</string>
+    <string name="music_artist_background_desc">L\'immagine dell\'artista riempie lo sfondo durante la riproduzione di un brano, anche alla radio quando la stazione indica il brano</string>
     <string name="side_menu_radio_sub">La scheda Radio di Musica come pagina a sé nel menu</string>
     <string name="music_pin">Fissa</string>
     <string name="music_pinned">Fissato</string>

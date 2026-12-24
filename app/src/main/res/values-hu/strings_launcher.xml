@@ -648,6 +648,8 @@
     <string name="radio_settings_country_last">A legutóbb használt</string>
     <string name="radio_scrobble_title">Rádiódalok küldése a Last.fm-re</string>
     <string name="radio_scrobble_sub">Az állomás által jelzett dalok lejátszottnak számítanak a Last.fm-fiókodban</string>
+    <string name="music_artist_background">Előadó képe a háttérben</string>
+    <string name="music_artist_background_desc">Az előadó képe kitölti a hátteret, amíg egy dal szól, rádiónál is, ha az állomás megadja a dalt</string>
     <string name="side_menu_radio_sub">A Zene Rádió lapja saját oldalként a menüben</string>
     <string name="music_pin">Kitűzés</string>
     <string name="music_pinned">Kitűzve</string>

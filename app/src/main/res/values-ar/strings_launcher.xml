@@ -660,6 +660,8 @@
     <string name="radio_settings_country_last">آخر بلد مستخدم</string>
     <string name="radio_scrobble_title">إرسال أغاني الراديو إلى Last.fm</string>
     <string name="radio_scrobble_sub">الأغاني التي تقول المحطة إنها تشغّلها تُحتسب مُشغَّلة في حسابك على Last.fm</string>
+    <string name="music_artist_background">صورة الفنان في الخلفية</string>
+    <string name="music_artist_background_desc">تملأ صورة الفنان الخلفية أثناء تشغيل الأغنية، وفي الراديو أيضًا عندما تذكر المحطة اسم الأغنية</string>
     <string name="side_menu_radio_sub">تبويب الراديو من الموسيقى كصفحة مستقلة في القائمة</string>
     <string name="music_pin">تثبيت</string>
     <string name="music_pinned">مثبّت</string>

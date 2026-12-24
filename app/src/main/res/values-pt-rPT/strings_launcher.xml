@@ -651,6 +651,8 @@
     <string name="radio_settings_country_last">O último utilizado</string>
     <string name="radio_scrobble_title">Enviar músicas da rádio para o Last.fm</string>
     <string name="radio_scrobble_sub">As músicas que uma estação indica estar a tocar contam como ouvidas na sua conta Last.fm</string>
+    <string name="music_artist_background">Imagem do artista como fundo</string>
+    <string name="music_artist_background_desc">A imagem do artista preenche o fundo enquanto uma música toca, também na rádio quando a estação indica a música</string>
     <string name="side_menu_radio_sub">O separador Rádio de Música como página própria no menu</string>
     <string name="music_pin">Fixar</string>
     <string name="music_pinned">Fixado</string>

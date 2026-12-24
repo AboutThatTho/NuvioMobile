@@ -36,6 +36,7 @@ internal object MediaSharing {
         field(MUSIC, "fade_seconds", "Track transition", "Audio and playback", "i"),
         field(MUSIC, "equalizer_preset", "Equalizer", "Audio and playback", "str", performance = true),
         field(MUSIC, "prefer_addon_sources", "Prefer add-on sources", "Audio and playback", "b"),
+        field(MUSIC, "artist_background", "Artist picture background", "Audio and playback", "b"),
         field(MUSIC, "download_quality", "Download quality", "Downloads", "str"),
         field(MUSIC, "wifi_only_downloads", "Wi-Fi only", "Downloads", "b"),
     )

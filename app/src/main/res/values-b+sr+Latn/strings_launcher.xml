@@ -651,6 +651,8 @@
     <string name="radio_settings_country_last">Poslednja korišćena</string>
     <string name="radio_scrobble_title">Šalji pesme sa radija na Last.fm</string>
     <string name="radio_scrobble_sub">Pesme za koje stanica navede da ih pušta računaju se kao preslušane na tvom Last.fm nalogu</string>
+    <string name="music_artist_background">Slika izvođača u pozadini</string>
+    <string name="music_artist_background_desc">Slika izvođača ispunjava pozadinu dok pesma svira, i na radiju kada stanica navede pesmu</string>
     <string name="side_menu_radio_sub">Kartica Radio iz Muzike kao zasebna stranica u meniju</string>
     <string name="music_pin">Zakači</string>
     <string name="music_pinned">Zakačeno</string>
