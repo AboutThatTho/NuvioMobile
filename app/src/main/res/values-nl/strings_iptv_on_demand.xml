@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Details laden…</string>
     <string name="iptv_od_choose_version">Kies een versie</string>
     <string name="iptv_od_play">Afspelen</string>
-    <string name="iptv_od_play_version">Afspelen · %1$s</string>
     <string name="iptv_od_season">Seizoen %1$d</string>
     <string name="iptv_od_no_episodes">De aanbieder heeft geen afleveringen vermeld.</string>
     <string name="iptv_od_download">Downloaden</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Opslaan in %1$s</string>
     <string name="iptv_od_saving_to_free">Opslaan in %1$s · %2$s vrij</string>
     <string name="iptv_od_choose_dl_folder">Downloadmap kiezen</string>
-    <string name="iptv_od_change_folder">Map wijzigen</string>
     <string name="iptv_od_no_downloads">Nog geen downloads</string>
     <string name="iptv_od_no_downloads_folder">Kies een downloadmap en download dan films en afleveringen uit On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Films en afleveringen die je uit On Demand downloadt, verschijnen hier.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Wachtrij</string>
     <string name="iptv_od_no_movies">Nog geen films opgeslagen.</string>
     <string name="iptv_od_no_episodes_saved">Nog geen afleveringen gedownload.</string>
-    <string name="iptv_od_queue_empty">Niets in de wachtrij. Downloads die wachten of niet klaar zijn, verschijnen hier.</string>
     <string name="iptv_od_remove_all_of">Alles van %1$s verwijderen?</string>
     <string name="iptv_od_episode_count">Afleveringen: %1$d</string>
     <string name="iptv_od_episodes_with_files">Afleveringen: %1$d, met hun opgeslagen bestanden</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Opgeslagen · %1$s</string>
     <string name="iptv_od_download_failed">Download mislukt</string>
     <string name="iptv_od_progress">%1$s van %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Aflevering</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK om opnieuw te proberen</string>
     <string name="iptv_od_waiting">Wacht</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">Serie</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">De downloadmap kon niet worden geopend.</string>
-    <string name="iptv_od_download_badge">"DL"</string>
     <string name="iptv_od_adding_genres">"Genres toevoegen… nog %1$s te gaan"</string>
     <string name="iptv_od_find_in">Zoeken in On Demand</string>
     <string name="iptv_od_find_none">Niets gevonden. Probeer een kortere naam of de naam die je aanbieder gebruikt.</string>

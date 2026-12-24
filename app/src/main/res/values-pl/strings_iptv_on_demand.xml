@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Wczytywanie szczegółów…</string>
     <string name="iptv_od_choose_version">Wybierz wersję</string>
     <string name="iptv_od_play">Odtwórz</string>
-    <string name="iptv_od_play_version">Odtwórz · %1$s</string>
     <string name="iptv_od_season">Sezon %1$d</string>
     <string name="iptv_od_no_episodes">Dostawca nie podał żadnych odcinków.</string>
     <string name="iptv_od_download">Pobierz</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Zapisywanie w %1$s</string>
     <string name="iptv_od_saving_to_free">Zapisywanie w %1$s · wolne: %2$s</string>
     <string name="iptv_od_choose_dl_folder">Wybierz folder pobierania</string>
-    <string name="iptv_od_change_folder">Zmień folder</string>
     <string name="iptv_od_no_downloads">Brak pobranych</string>
     <string name="iptv_od_no_downloads_folder">Wybierz folder pobierania, a potem pobieraj filmy i odcinki z On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Tu pojawią się filmy i odcinki pobrane z On Demand.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Kolejka</string>
     <string name="iptv_od_no_movies">Brak zapisanych filmów.</string>
     <string name="iptv_od_no_episodes_saved">Brak pobranych odcinków.</string>
-    <string name="iptv_od_queue_empty">Nic nie czeka. Tu pojawią się pobrania oczekujące lub nieukończone.</string>
     <string name="iptv_od_remove_all_of">Usunąć wszystko z %1$s?</string>
     <string name="iptv_od_episode_count">Odcinki: %1$d</string>
     <string name="iptv_od_episodes_with_files">Odcinki: %1$d, z zapisanymi plikami</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Zapisano · %1$s</string>
     <string name="iptv_od_download_failed">Pobieranie nie powiodło się</string>
     <string name="iptv_od_progress">%1$s z %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Odcinek</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK, aby ponowić</string>
     <string name="iptv_od_waiting">Czeka</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">"Seriale"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Nie udało się otworzyć folderu pobierania.</string>
-    <string name="iptv_od_download_badge">"POB"</string>
     <string name="iptv_od_adding_genres">"Dodawanie gatunków… zostało %1$s"</string>
     <string name="iptv_od_find_in">Znajdź w On Demand</string>
     <string name="iptv_od_find_none">Nic nie znaleziono. Spróbuj krótszej nazwy lub tej, której używa Twój dostawca.</string>

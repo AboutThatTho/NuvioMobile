@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">விவரங்கள் ஏற்றப்படுகின்றன…</string>
     <string name="iptv_od_choose_version">ஒரு பதிப்பைத் தேர்ந்தெடுக்கவும்</string>
     <string name="iptv_od_play">இயக்கு</string>
-    <string name="iptv_od_play_version">இயக்கு · %1$s</string>
     <string name="iptv_od_season">சீசன் %1$d</string>
     <string name="iptv_od_no_episodes">வழங்குநர் எந்த எபிசோடையும் பட்டியலிடவில்லை.</string>
     <string name="iptv_od_download">பதிவிறக்கு</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">%1$s-இல் சேமிக்கிறது</string>
     <string name="iptv_od_saving_to_free">%1$s-இல் சேமிக்கிறது · %2$s காலி</string>
     <string name="iptv_od_choose_dl_folder">பதிவிறக்கக் கோப்புறையைத் தேர்ந்தெடு</string>
-    <string name="iptv_od_change_folder">கோப்புறையை மாற்று</string>
     <string name="iptv_od_no_downloads">இன்னும் பதிவிறக்கங்கள் இல்லை</string>
     <string name="iptv_od_no_downloads_folder">ஒரு பதிவிறக்கக் கோப்புறையைத் தேர்ந்தெடுத்து, On Demand-இலிருந்து திரைப்படங்களையும் எபிசோடுகளையும் பதிவிறக்கவும்.</string>
     <string name="iptv_od_no_downloads_hint">On Demand-இலிருந்து நீங்கள் பதிவிறக்கும் திரைப்படங்களும் எபிசோடுகளும் இங்கே தோன்றும்.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">வரிசை</string>
     <string name="iptv_od_no_movies">இன்னும் சேமித்த திரைப்படங்கள் இல்லை.</string>
     <string name="iptv_od_no_episodes_saved">இன்னும் பதிவிறக்கிய எபிசோடுகள் இல்லை.</string>
-    <string name="iptv_od_queue_empty">எதுவும் காத்திருக்கவில்லை. காத்திருக்கும் அல்லது முடியாத பதிவிறக்கங்கள் இங்கே தோன்றும்.</string>
     <string name="iptv_od_remove_all_of">%1$s-இல் உள்ள அனைத்தையும் அகற்றவா?</string>
     <string name="iptv_od_episode_count">எபிசோடுகள்: %1$d</string>
     <string name="iptv_od_episodes_with_files">எபிசோடுகள்: %1$d, சேமித்த கோப்புகளுடன்</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">சேமிக்கப்பட்டது · %1$s</string>
     <string name="iptv_od_download_failed">பதிவிறக்கம் தோல்வியடைந்தது</string>
     <string name="iptv_od_progress">%2$s-இல் %1$s · %3$d%%</string>
-    <string name="iptv_od_episode">எபிசோடு</string>
     <string name="iptv_od_movie">திரைப்படம்</string>
     <string name="iptv_od_ok_retry">மீண்டும் முயல OK</string>
     <string name="iptv_od_waiting">காத்திருக்கிறது</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">தொடர்</string>
     <string name="iptv_on_demand_kind_movie">திரைப்படம்</string>
     <string name="iptv_od_dl_folder_failed">பதிவிறக்கக் கோப்புறையைத் திறக்க முடியவில்லை.</string>
-    <string name="iptv_od_download_badge">"பதிவி."</string>
     <string name="iptv_od_adding_genres">"வகைகளைச் சேர்க்கிறது… மீதம் %1$s"</string>
     <string name="iptv_od_find_in">On Demand-இல் தேடு</string>
     <string name="iptv_od_find_none">எதுவும் கிடைக்கவில்லை. சிறிய பெயரையோ உங்கள் வழங்குநர் பயன்படுத்தும் பெயரையோ முயலவும்.</string>

@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Memuat detail…</string>
     <string name="iptv_od_choose_version">Pilih versi</string>
     <string name="iptv_od_play">Putar</string>
-    <string name="iptv_od_play_version">Putar · %1$s</string>
     <string name="iptv_od_season">Musim %1$d</string>
     <string name="iptv_od_no_episodes">Penyedia tidak mencantumkan episode apa pun.</string>
     <string name="iptv_od_download">Unduh</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Menyimpan ke %1$s</string>
     <string name="iptv_od_saving_to_free">Menyimpan ke %1$s · %2$s kosong</string>
     <string name="iptv_od_choose_dl_folder">Pilih Folder Unduhan</string>
-    <string name="iptv_od_change_folder">Ganti Folder</string>
     <string name="iptv_od_no_downloads">Belum ada unduhan</string>
     <string name="iptv_od_no_downloads_folder">Pilih folder unduhan, lalu unduh film dan episode dari On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Film dan episode yang Anda unduh dari On Demand muncul di sini.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Antrean</string>
     <string name="iptv_od_no_movies">Belum ada film yang disimpan.</string>
     <string name="iptv_od_no_episodes_saved">Belum ada episode yang diunduh.</string>
-    <string name="iptv_od_queue_empty">Tidak ada yang menunggu. Unduhan yang menunggu atau belum selesai muncul di sini.</string>
     <string name="iptv_od_remove_all_of">Hapus semua dari %1$s?</string>
     <string name="iptv_od_episode_count">Episode: %1$d</string>
     <string name="iptv_od_episodes_with_files">Episode: %1$d, beserta file yang disimpan</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Tersimpan · %1$s</string>
     <string name="iptv_od_download_failed">Unduhan gagal</string>
     <string name="iptv_od_progress">%1$s dari %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Episode</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK untuk mencoba lagi</string>
     <string name="iptv_od_waiting">Menunggu</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">"Serial"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Folder unduhan tidak bisa dibuka.</string>
-    <string name="iptv_od_download_badge">"UNDUH"</string>
     <string name="iptv_od_adding_genres">"Menambahkan genre… tersisa %1$s"</string>
     <string name="iptv_od_find_in">Cari di On Demand</string>
     <string name="iptv_od_find_none">Tidak ada yang ditemukan. Coba nama yang lebih pendek atau nama yang dipakai penyedia Anda.</string>

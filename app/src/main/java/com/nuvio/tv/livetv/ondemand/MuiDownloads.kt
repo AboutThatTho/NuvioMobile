@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -75,7 +76,6 @@ import com.nuvio.tv.livetv.mui.MuiTitleHero
 import com.nuvio.tv.livetv.record.MuiTitleRow
 import com.nuvio.tv.livetv.record.RecordingStorage
 import java.util.Locale
-import com.nuvio.tv.livetv.mui.MuiTopBarGap
 import com.nuvio.tv.livetv.mui.MuiTab
 import com.nuvio.tv.livetv.mui.muiTopBarRow
 
@@ -113,27 +113,21 @@ internal fun MuiDownloadsHeader(
     onSettings: () -> Unit,
 ) {
     MuiTopLine(tabs = {
-        Row(
-            Modifier.focusProperties { enter = { tabReqs[tab] } }.focusGroup(),
-            horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // Tabs always show their names.
-            listOf(
-                stringResource(R.string.mui_dl_all) to MUI_DL_ALL,
-                stringResource(R.string.iptv_od_movies) to MUI_DL_MOVIES,
-                stringResource(R.string.iptv_od_series) to MUI_DL_SERIES,
-            ).let { if (showVideos) it + (stringResource(R.string.nutube_dl_videos) to MUI_DL_VIDEOS) else it }
-            .let { if (showMusic) it + (stringResource(R.string.dl_music_tab) to MUI_DL_MUSIC) else it }
-            .forEach { (text, index) ->
-                MuiTab(
-                    text,
-                    selected = tab == index,
-                    requester = tabReqs[index],
-                    onFocusChange = { if (it && tab != index) onTab(index) },
-                    onClick = { onTab(index) },
-                )
-            }
+        // Tabs always show their names.
+        listOf(
+            stringResource(R.string.mui_dl_all) to MUI_DL_ALL,
+            stringResource(R.string.iptv_od_movies) to MUI_DL_MOVIES,
+            stringResource(R.string.iptv_od_series) to MUI_DL_SERIES,
+        ).let { if (showVideos) it + (stringResource(R.string.nutube_dl_videos) to MUI_DL_VIDEOS) else it }
+        .let { if (showMusic) it + (stringResource(R.string.dl_music_tab) to MUI_DL_MUSIC) else it }
+        .forEach { (text, index) ->
+            MuiTab(
+                text,
+                selected = tab == index,
+                requester = tabReqs[index],
+                onFocusChange = { if (it && tab != index) onTab(index) },
+                onClick = { onTab(index) },
+            )
         }
     }, buttons = {
         if (savingText != null && !com.nuvio.tv.mobile.rememberIsMobileView()) MuiText(savingText, size = 14, color = Mui.Dim)
@@ -159,7 +153,7 @@ internal fun MuiDownloadingNow(entry: VodDownload, onCancel: () -> Unit, onMenu:
     val progress = if (entry.total > 0) stringResource(R.string.iptv_od_progress, RecordingStorage.sizeLabel(context, entry.bytes), RecordingStorage.sizeLabel(context, entry.total), entry.percent())
         else RecordingStorage.sizeLabel(context, entry.bytes)
     Row(
-        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Card).padding(horizontal = 16.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(NuvioTheme.radii.lg), Mui.Card).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -382,7 +376,7 @@ internal fun MuiDownloadsTab(
         val buttonReq = remember(shown.key) { FocusRequester() }
         val showName = if (shown is DlShow) shown.s.name else (shown as DlMovie).d.shown().show
         Column(
-            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(20.dp), Mui.Card)
+            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(NuvioTheme.radii.xxl), Mui.Card)
                 .focusProperties {
                     enter = { (lastEpisodeId?.let { episodeReqs[it] } ?: episodeReqs.values.firstOrNull()) ?: buttonReq }
                     // Left out of the card: back to the show you were on.
@@ -557,7 +551,7 @@ private fun MuiDownloadMovieCard(
     val active = d.status == VodDownloadStatus.QUEUED || d.status == VodDownloadStatus.DOWNLOADING
     val firstReq = remember(d.id) { FocusRequester() }
     Column(
-        modifier.skinCard(RoundedCornerShape(20.dp), Mui.Card)
+        modifier.skinCard(RoundedCornerShape(NuvioTheme.radii.xxl), Mui.Card)
             .focusProperties { enter = { firstReq } }
             .focusGroup()
             .onPreviewKeyEvent { e ->
@@ -648,7 +642,7 @@ private fun MuiDownloadVideoCard(
     val resume = complete && !offline && watched in 1..94
     val firstReq = remember(d.id) { FocusRequester() }
     Column(
-        modifier.skinCard(RoundedCornerShape(20.dp), Mui.Card)
+        modifier.skinCard(RoundedCornerShape(NuvioTheme.radii.xxl), Mui.Card)
             .focusProperties { enter = { firstReq } }
             .focusGroup()
             .onPreviewKeyEvent { e ->

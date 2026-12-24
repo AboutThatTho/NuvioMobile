@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">विवरण लोड हो रहा है…</string>
     <string name="iptv_od_choose_version">कोई संस्करण चुनें</string>
     <string name="iptv_od_play">चलाएँ</string>
-    <string name="iptv_od_play_version">चलाएँ · %1$s</string>
     <string name="iptv_od_season">सीज़न %1$d</string>
     <string name="iptv_od_no_episodes">प्रदाता ने कोई एपिसोड नहीं बताया।</string>
     <string name="iptv_od_download">डाउनलोड करें</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">%1$s में सहेजा जा रहा है</string>
     <string name="iptv_od_saving_to_free">%1$s में सहेजा जा रहा है · %2$s खाली</string>
     <string name="iptv_od_choose_dl_folder">डाउनलोड फ़ोल्डर चुनें</string>
-    <string name="iptv_od_change_folder">फ़ोल्डर बदलें</string>
     <string name="iptv_od_no_downloads">अभी कोई डाउनलोड नहीं</string>
     <string name="iptv_od_no_downloads_folder">डाउनलोड फ़ोल्डर चुनें, फिर On Demand से फ़िल्में और एपिसोड डाउनलोड करें।</string>
     <string name="iptv_od_no_downloads_hint">On Demand से डाउनलोड की गई फ़िल्में और एपिसोड यहाँ दिखते हैं।</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">कतार</string>
     <string name="iptv_od_no_movies">अभी कोई फ़िल्म सहेजी नहीं गई।</string>
     <string name="iptv_od_no_episodes_saved">अभी कोई एपिसोड डाउनलोड नहीं हुआ।</string>
-    <string name="iptv_od_queue_empty">कुछ भी इंतज़ार में नहीं है। इंतज़ार वाले या अधूरे डाउनलोड यहाँ दिखते हैं।</string>
     <string name="iptv_od_remove_all_of">%1$s का सब कुछ हटाएँ?</string>
     <string name="iptv_od_episode_count">एपिसोड: %1$d</string>
     <string name="iptv_od_episodes_with_files">एपिसोड: %1$d, उनकी सहेजी गई फ़ाइलों के साथ</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">सहेजा गया · %1$s</string>
     <string name="iptv_od_download_failed">डाउनलोड विफल</string>
     <string name="iptv_od_progress">%2$s में से %1$s · %3$d%%</string>
-    <string name="iptv_od_episode">एपिसोड</string>
     <string name="iptv_od_movie">फ़िल्म</string>
     <string name="iptv_od_ok_retry">फिर से कोशिश के लिए OK</string>
     <string name="iptv_od_waiting">इंतज़ार में</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">सीरीज़</string>
     <string name="iptv_on_demand_kind_movie">फ़िल्म</string>
     <string name="iptv_od_dl_folder_failed">डाउनलोड फ़ोल्डर खुल नहीं सका।</string>
-    <string name="iptv_od_download_badge">"डाउन."</string>
     <string name="iptv_od_adding_genres">"शैलियाँ जोड़ी जा रही हैं… %1$s बाकी"</string>
     <string name="iptv_od_find_in">On Demand में खोजें</string>
     <string name="iptv_od_find_none">कुछ नहीं मिला। छोटा नाम या आपके प्रोवाइडर वाला नाम आज़माएँ।</string>
