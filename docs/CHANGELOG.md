@@ -56,6 +56,7 @@ Everything since 1.2.6-beta.1.
 - New rows for Home: any playlist, Your Music (what you pinned in Music), and your favorite, recent, popular and collected radio stations.
 - Music and radio tiles are the same size as app tiles, with sharper covers and the artist's picture faded in on the right, away from the text.
 - Hold OK on a song, album or station on Home for its options, without opening Music.
+- Home's Notifications panel looks like the quick settings panel, and shows times in your 12 or 24-hour setting.
 - Hold OK on an app to pin it to Quick Settings.
 - Reorder Home Catalogs now also has the Live TV row, row names and Collections, so everything about Home rows is on one page.
 - Music and radio rows no longer say "Movie" behind their name.

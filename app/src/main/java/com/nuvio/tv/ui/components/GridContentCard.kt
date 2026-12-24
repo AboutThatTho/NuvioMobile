@@ -180,11 +180,8 @@ fun GridContentCard(
                 },
             shape = cardShape,
             containerColor = androidx.compose.ui.graphics.Color.Transparent,
-            focusedBorder = if (com.nuvio.tv.mobile.rememberIsMobileView()) Border.None else Border( // No focus ring on a phone
-                border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
-                shape = cardShape
-            ),
-            focusedScale = posterCardStyle.focusedScale
+            focusedBorder = if (com.nuvio.tv.mobile.rememberIsMobileView()) Border.None else nuvioPosterRing(posterCardStyle, cardShape), // No focus ring on a phone
+            focusedScale = nuvioPosterLift(posterCardStyle)
         ) {
             Box(
                 modifier = Modifier

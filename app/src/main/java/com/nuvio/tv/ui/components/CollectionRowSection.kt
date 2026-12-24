@@ -60,9 +60,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -272,14 +269,14 @@ private fun FolderCard(
     val activeImageUrl = collectionFolderCardImageUrl(folder, isFocused)
     val coverRequest = rememberCollectionFolderCover(activeImageUrl)
     val loadedCover = remember(activeImageUrl) { mutableStateOf<Image?>(null) }
-    val cardGlow = rememberArtworkBackedCardGlow(
+    val cardGlow = rememberArtworkBackedFocusGlow(
         cover = loadedCover.value,
         isFocused = isFocused,
         fallbackSeed = "${collection.title}:${folder.title}:${folder.coverEmoji.orEmpty()}",
         enabled = collection.focusGlowEnabled
     )
 
-    Card(
+    NuvioTile(
         onClick = onClick,
         onLongClick = onLongClick,
         modifier = modifier
@@ -290,19 +287,8 @@ private fun FolderCard(
                 isFocused = it.isFocused
                 if (it.isFocused) onFocused()
             },
-        shape = CardDefaults.shape(shape = shape),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.BackgroundCard
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
-                shape = shape
-            )
-        ),
-        scale = CardDefaults.scale(focusedScale = posterCardStyle.focusedScale),
-        glow = cardGlow
+        shape = shape,
+        ownGlow = cardGlow.takeIf { collection.focusGlowEnabled }
     ) {
         Box(
             modifier = Modifier

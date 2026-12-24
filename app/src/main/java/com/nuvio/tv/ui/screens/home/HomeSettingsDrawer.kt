@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.foundation.layout.BoxScope
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -121,19 +122,7 @@ fun HomeSettingsDrawer(
                 }
                 .quietTap(onDismiss)
         ) {
-            Surface(
-                modifier = Modifier
-                    .align(Alignment.CenterEnd)
-                    .fillMaxHeight()
-                    // Narrow enough that the tiles hug their labels ("Launcher settings" on one line or two).
-                    .width(440.dp)
-                    .padding(24.dp)
-                    .skinPanel(RoundedCornerShape(NuvioTheme.skin.drawerCorner), fill = NuvioTheme.colors.BackgroundElevated)
-                    .quietTap(),
-                // Drawn by skinPanel: Nuvio's dialog surface (docs/THEME.md), or the theme's glass.
-                shape = androidx.compose.ui.graphics.RectangleShape,
-                colors = SurfaceDefaults.colors(containerColor = Color.Transparent)
-            ) {
+            HomeSidePanel {
                 when (mode) {
                     // Laid out like Google TV's quick settings (see HomeQuickSettings.kt).
                     DrawerMode.MENU -> HomeQuickSettingsPanel(
@@ -228,6 +217,23 @@ fun HomeSettingsDrawer(
         }
     }
 }
+
+/** The panel at Home's right side: quick settings, and the bell's notifications. */
+@Composable
+internal fun BoxScope.HomeSidePanel(content: @Composable BoxScope.() -> Unit) = Surface(
+    modifier = Modifier
+        .align(Alignment.CenterEnd)
+        .fillMaxHeight()
+        // Narrow enough that the tiles hug their labels ("Launcher settings" on one line or two).
+        .width(440.dp)
+        .padding(24.dp)
+        .skinPanel(RoundedCornerShape(NuvioTheme.skin.drawerCorner), fill = NuvioTheme.colors.BackgroundElevated)
+        .quietTap(),
+    // Drawn by skinPanel: Nuvio's dialog surface (docs/THEME.md), or the theme's glass.
+    shape = androidx.compose.ui.graphics.RectangleShape,
+    colors = SurfaceDefaults.colors(containerColor = Color.Transparent),
+    content = content
+)
 
 @Composable
 private fun DrawerAppsHeading(textRes: Int, modifier: Modifier = Modifier) = Text(

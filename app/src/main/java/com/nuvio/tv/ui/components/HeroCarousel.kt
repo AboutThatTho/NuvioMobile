@@ -237,7 +237,7 @@ fun HeroCarousel(
 internal fun HeroDots(count: Int, active: Int, modifier: Modifier = Modifier) {
     val focusRingBrush = NuvioTheme.focusRing.brush()
     val dotColorInactive = remember { Color.White.copy(alpha = 0.3f) }
-    val dotShape = remember { RoundedCornerShape(3.dp) }
+    val dotShape = NuvioTheme.shapes.chip
     Row(modifier, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         repeat(count) { index ->
             val isActive = index == active
