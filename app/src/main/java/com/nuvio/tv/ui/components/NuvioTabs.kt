@@ -110,9 +110,10 @@ fun NuvioTabSurface(
                 this.selected = selected
             },
         colors = if (restColor != null) NuvioTabDefaults.colors(selected, restColor) else NuvioTabDefaults.colors(selected),
-        border = ButtonDefaults.border(border = skinTabBorder(selected, androidx.compose.foundation.shape.CircleShape)),
+        shape = ButtonDefaults.shape(skinControlShape()),
+        border = ButtonDefaults.border(border = skinTabBorder(selected, skinControlShape())),
         contentPadding = contentPadding ?: ButtonDefaults.ContentPadding,
-        scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width) else 1f),
+        scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width, NuvioTheme.skin.parts.buttonLift) else 1f),
         content = content
     )
 }
@@ -125,6 +126,8 @@ fun NuvioTabSurface(
 @Composable
 fun NuvioTabLook(text: String, selected: Boolean, focused: Boolean, modifier: Modifier = Modifier) {
     val lift by androidx.compose.animation.core.animateFloatAsState(if (focused) 1f else 0f, label = "tabScale") // theme-check: ok: animation label, not shown
+    val shape = skinControlShape()
+    val most = NuvioTheme.skin.parts.buttonLift
     Text(
         text,
         maxLines = 1,
@@ -133,7 +136,7 @@ fun NuvioTabLook(text: String, selected: Boolean, focused: Boolean, modifier: Mo
         color = if (focused) NuvioButtonColors.focusedContent else if (selected) skinTabInk() else NuvioTheme.colors.TextPrimary,
         modifier = modifier
             .graphicsLayer {
-                val lifted = 1f + (nuvioLift(size.width.toDp()) - 1f) * lift
+                val lifted = 1f + (nuvioLift(size.width.toDp(), most) - 1f) * lift
                 scaleX = lifted
                 scaleY = lifted
             }
@@ -143,9 +146,9 @@ fun NuvioTabLook(text: String, selected: Boolean, focused: Boolean, modifier: Mo
                     selected -> skinTabFill()
                     else -> NuvioTheme.colors.BackgroundCard
                 },
-                androidx.compose.foundation.shape.CircleShape
+                shape
             )
-            .then(if (selected && !focused && NuvioTheme.skin.outlinedTabs) Modifier.border(NuvioTheme.spacing.hairline, NuvioTheme.colors.FocusRing, androidx.compose.foundation.shape.CircleShape) else Modifier)
+            .then(if (selected && !focused && NuvioTheme.skin.outlinedTabs) Modifier.border(NuvioTheme.spacing.hairline, NuvioTheme.colors.FocusRing, shape) else Modifier)
             .padding(ButtonDefaults.ContentPadding)
     )
 }
@@ -162,15 +165,15 @@ val NUVIO_TAB_LIFT_ROOM = 12.dp
  */
 val NUVIO_TAB_ROUND = 40.dp
 
-/** The TV button's lift when focused (ButtonDefaults.scale). */
+/** The TV button's lift when focused (ButtonDefaults.scale), and Classic's `SkinParts.buttonLift`. */
 private const val FOCUSED_SCALE = 1.1f
 
 /** The most a focused button grows past each side, so a long name never reaches the button beside it (they stand 8 dp apart or more). */
 private val NUVIO_LIFT_MOST = 5.dp
 
-/** How much a focused button [width] wide grows: 10%, less for a long one ([NUVIO_LIFT_MOST]). Buttons side by side use this, never a plain 1.1. */
-fun nuvioLift(width: Dp): Float =
-    if (width > 0.dp) minOf(FOCUSED_SCALE, 1f + NUVIO_LIFT_MOST * 2 / width) else FOCUSED_SCALE
+/** How much a focused button [width] wide grows: [most] (the theme's, 10%), less for a long one ([NUVIO_LIFT_MOST]). Buttons side by side use this, never a plain 1.1. */
+fun nuvioLift(width: Dp, most: Float = FOCUSED_SCALE): Float =
+    if (width > 0.dp) minOf(most, 1f + NUVIO_LIFT_MOST * 2 / width) else most
 
 /** A strip of [NuvioTab]s, spaced like Library's; [compact] sets them closer, for compact tabs. */
 @Composable
@@ -225,6 +228,7 @@ object NuvioTabDefaults {
             containerColor = if (selected) skinTabFill() else rest,
             contentColor = if (selected) skinTabInk() else NuvioTheme.colors.TextPrimary,
             focusedContainerColor = NuvioButtonColors.focusedContainer,
-            focusedContentColor = NuvioButtonColors.focusedContent
+            focusedContentColor = NuvioButtonColors.focusedContent,
+            disabledContainerColor = NuvioTheme.colors.DisabledContainer
         )
 }

@@ -87,6 +87,9 @@ private val LocalPlainTypography = staticCompositionLocalOf { NuvioTypography }
 /** What [SettingsTheme] switches to; null outside [NuvioTheme]. */
 private val LocalSettingsSkinColors = staticCompositionLocalOf<SkinColors?> { null }
 
+/** The colour theme before a theme draws it, for [SkinPreview]. */
+private val LocalPlainPalette = staticCompositionLocalOf { ThemeColors.White }
+
 @Composable
 fun NuvioTheme(
     appTheme: AppTheme = AppTheme.WHITE,
@@ -110,6 +113,7 @@ fun NuvioTheme(
 
     CompositionLocalProvider(
         LocalSettingsSkinColors provides settingsColors,
+        LocalPlainPalette provides palette,
         LocalAppTheme provides appTheme,
         LocalSettingsUiStyle provides settingsUiStyle,
         LocalPlainTypography provides typography
@@ -127,6 +131,14 @@ fun NuvioTheme(
 fun SettingsTheme(content: @Composable () -> Unit) {
     val colors = LocalSettingsSkinColors.current
     if (colors == null) content() else ProvideSkinColors(colors, content)
+}
+
+/** [content] in the theme [spec] with the accent in use, whatever theme is on: for the sample page. Pure Black is left out. */
+@Composable
+internal fun SkinPreview(id: AppSkin, spec: SkinSpec = NuvioSkins.spec(id), content: @Composable () -> Unit) {
+    val palette = LocalPlainPalette.current
+    val colors = remember(palette, id, spec) { SkinColors(palette, amoledMode = false, amoledSurfacesMode = false, NuvioSkins.resolve(id, spec, palette)) }
+    ProvideSkinColors(colors, content)
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)

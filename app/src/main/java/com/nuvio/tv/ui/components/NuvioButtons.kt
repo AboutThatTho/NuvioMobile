@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -161,8 +160,9 @@ fun NuvioButtonSurface(
                 if (selected) this.selected = true
             },
         colors = nuvioButtonColors(selected, primary),
-        border = ButtonDefaults.border(border = if (primary) Border.None else skinTabBorder(selected, CircleShape)),
-        scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width) else 1f),
+        shape = ButtonDefaults.shape(skinControlShape()),
+        border = ButtonDefaults.border(border = if (primary) Border.None else skinTabBorder(selected, skinControlShape())),
+        scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width, NuvioTheme.skin.parts.buttonLift) else 1f),
         contentPadding = contentPadding,
         content = content
     )
@@ -183,7 +183,8 @@ internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = fal
         else -> NuvioButtonColors.content
     },
     focusedContainerColor = NuvioButtonColors.focusedContainer,
-    focusedContentColor = NuvioButtonColors.focusedContent
+    focusedContentColor = NuvioButtonColors.focusedContent,
+    disabledContainerColor = NuvioTheme.colors.DisabledContainer
 )
 
 /**
@@ -216,16 +217,17 @@ fun NuvioButtonLook(
         selected -> skinTabInk()
         else -> NuvioButtonColors.content
     }
+    val most = NuvioTheme.skin.parts.buttonLift
     val iconSize = (height * ICON_SHARE).coerceAtMost(NUVIO_ROUND_ICON)
     Row(
         modifier
             .then(if (text == null) Modifier.size(height) else Modifier.height(height))
             .graphicsLayer {
-                val lift = if (focused) nuvioLift(size.width.toDp()) else 1f
+                val lift = if (focused) nuvioLift(size.width.toDp(), most) else 1f
                 scaleX = lift
                 scaleY = lift
             }
-            .background(fill, CircleShape)
+            .background(fill, skinControlShape())
             .then(if (text == null) Modifier else Modifier.padding(horizontal = height * SIDE_SHARE)),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically

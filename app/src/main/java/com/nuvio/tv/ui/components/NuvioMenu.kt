@@ -147,12 +147,14 @@ fun NuvioMenuRow(
         modifier = modifier.fillMaxWidth()
             .onSizeChanged { width = with(density) { it.width.toDp() } }
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
-        scale = ButtonDefaults.scale(focusedScale = minOf(focusedScale, menuRowLift(width))),
+        shape = ButtonDefaults.shape(skinControlShape()),
+        scale = ButtonDefaults.scale(focusedScale = minOf(focusedScale, NuvioTheme.skin.parts.buttonLift, menuRowLift(width))),
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             contentColor = NuvioTheme.colors.TextPrimary,
             focusedContainerColor = NuvioButtonColors.focusedContainer,
-            focusedContentColor = NuvioButtonColors.focusedContent
+            focusedContentColor = NuvioButtonColors.focusedContent,
+            disabledContainerColor = NuvioTheme.colors.DisabledContainer
         )
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

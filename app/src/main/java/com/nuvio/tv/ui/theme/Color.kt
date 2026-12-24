@@ -163,7 +163,7 @@ class NuvioColorScheme(
     val BorderMuted = Border.faded(Border.alpha * 0.58f)
 
     /** What a whole page is painted with: `Modifier.pageBackground(NuvioTheme.colors.Page)`. */
-    val Page: Brush = skin.page(Background, Secondary, SecondaryVariant)
+    val Page: Brush = skin.page(Background)
 
     val Scrim = NuvioPrimitives.black.copy(alpha = 0.62f)
     val ImageScrim = NuvioPrimitives.black.copy(alpha = 0.58f)
