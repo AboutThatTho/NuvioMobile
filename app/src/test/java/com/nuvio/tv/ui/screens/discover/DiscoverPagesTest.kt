@@ -563,30 +563,27 @@ class DiscoverPagesTest {
         compose.assertNothingCutOff { settle() }
     }
 
-    /** Every card of Your Stats on a tablet's one page, with nothing to scroll to. */
-    private fun statsFitTablet() {
-        com.nuvio.tv.mobile.MobileMode.touchscreen = true
-        try {
-            showTaste()
-            compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
-            settle(10)
-            compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange)).assertCountEquals(0)
-            val page = compose.onAllNodes(isRoot()).onLast().getUnclippedBoundsInRoot()
-            listOf("Taste DNA", "December Rhythm", "Most Watched", "Decades", "From", "Canada", "Not For You").forEach {
-                val at = compose.onNodeWithText(it).getUnclippedBoundsInRoot()
-                assertTrue("$it at $at", at.bottom <= page.bottom && at.right <= page.right)
-            }
-        } finally {
-            com.nuvio.tv.mobile.MobileMode.touchscreen = null
-            com.nuvio.tv.mobile.MobileMode.phoneDevice = false
+    /** Every card of Your Stats on a tablet's one page, with nothing to scroll to and nothing under the menu's pill. */
+    private fun statsFitTablet(top: String?) {
+        tablet.touch()
+        onTablet = top != null
+        showTaste()
+        compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+        compose.onAllNodes(androidx.compose.ui.test.SemanticsMatcher.keyIsDefined(androidx.compose.ui.semantics.SemanticsProperties.VerticalScrollAxisRange)).assertCountEquals(0)
+        val page = compose.onAllNodes(isRoot()).onLast().getUnclippedBoundsInRoot()
+        listOf("Taste DNA", "December Rhythm", "Most Watched", "Decades", "From", "Canada", "Not For You").forEach {
+            val at = compose.onNodeWithText(it).getUnclippedBoundsInRoot()
+            assertTrue("$it at $at", at.bottom <= page.bottom && at.right <= page.right)
         }
+        if (top != null) tablet.assertClear(compose, "stats", top)
     }
 
     @Test
     @Config(qualifiers = "sw800dp-w800dp-h1130dp-port-xhdpi")
-    fun `Your Stats fits on one page on a tablet held upright`() = statsFitTablet()
+    fun `Your Stats fits on one page on a tablet held upright`() = statsFitTablet(top = null)
 
     @Test
     @Config(qualifiers = "sw800dp-w1280dp-h720dp-land-xhdpi")
-    fun `Your Stats fits on one page on a tablet held sideways`() = statsFitTablet()
+    fun `Your Stats fits on one page on a tablet held sideways`() = statsFitTablet(top = "All Time")
 }
