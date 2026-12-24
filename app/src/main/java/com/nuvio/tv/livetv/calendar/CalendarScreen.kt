@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.util.datePattern
 import java.time.format.DateTimeFormatter
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -13,7 +14,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -146,9 +146,6 @@ fun CalendarScreen(
             onFocused = { k -> lastCard = k; focusedCard[0] = k }
         )
     }
-    // The header's buttons: Right at the end of the filters goes to List / Week / Month (or
-    // Refresh), and Down from those comes back to the end of the filters.
-    val viewFocus = remember { FocusRequester() }
     // What the highlight was on when this screen opened (null: a fresh start).
     val restoreKey = remember { lastCard }
     var options by remember { mutableStateOf<CalendarEntry?>(null) }
@@ -322,25 +319,28 @@ fun CalendarScreen(
             val mine = tab == CalTab.UPCOMING || tab == CalTab.RECENT
             // Same as Live TV's top-bar clock: the day and date, then the time.
             val clock = remember(now / 60_000L, use24h) {
-                java.text.SimpleDateFormat(if (use24h) "EEE d MMM · HH:mm" else "EEE d MMM · h:mm a", java.util.Locale.getDefault()).format(java.util.Date(now))
+                java.text.SimpleDateFormat(datePattern("EEEdMMM") + (if (use24h) " · HH:mm" else " · h:mm a"), java.util.Locale.getDefault()).format(java.util.Date(now))
             }
             val note = when {
                 state.loading -> state.progress?.let { (a, b) -> stringResource(R.string.iptv_calendar_looking_up_progress, a, b) } ?: stringResource(R.string.iptv_calendar_looking_up)
                 tab == CalTab.FOLLOWING -> stringResource(R.string.iptv_calendar_followed_count, following.size, following.count { it.bell })
                 else -> null
             }
-            fun toggleKind(k: CalKind) { kind = if (kind == k) CalKind.ALL else k }
+            var filtering by remember { mutableStateOf(false) }
+            val everything = stringResource(R.string.iptv_cx_all)
             val filters = when (tab) {
                 CalTab.UPCOMING, CalTab.RECENT -> buildList {
-                    add(MuiCalFilter(stringResource(R.string.trakt_stat_shows), kind == CalKind.SHOWS) { toggleKind(CalKind.SHOWS) })
-                    add(MuiCalFilter(stringResource(R.string.type_movies), kind == CalKind.MOVIES) { toggleKind(CalKind.MOVIES) })
-                    add(MuiCalFilter(stringResource(R.string.mui_live_tv), kind == CalKind.ON_TV) { toggleKind(CalKind.ON_TV) })
-                    if (kind == CalKind.SPORTS || all.any { it.kind == CalendarKind.GAME }) add(MuiCalFilter(stringResource(R.string.iptv_player_games), kind == CalKind.SPORTS) { toggleKind(CalKind.SPORTS) })
+                    add(MuiCalFilter(everything, kind == CalKind.ALL) { kind = CalKind.ALL })
+                    add(MuiCalFilter(stringResource(R.string.trakt_stat_shows), kind == CalKind.SHOWS) { kind = CalKind.SHOWS })
+                    add(MuiCalFilter(stringResource(R.string.type_movies), kind == CalKind.MOVIES) { kind = CalKind.MOVIES })
+                    add(MuiCalFilter(stringResource(R.string.mui_live_tv), kind == CalKind.ON_TV) { kind = CalKind.ON_TV })
+                    if (kind == CalKind.SPORTS || all.any { it.kind == CalendarKind.GAME }) add(MuiCalFilter(stringResource(R.string.iptv_player_games), kind == CalKind.SPORTS) { kind = CalKind.SPORTS })
                 }
                 CalTab.AIRING -> listOf(
-                    MuiCalFilter(stringResource(R.string.iptv_calendar_prime_time), airFilter == AirFilter.PRIME) { airFilter = if (airFilter == AirFilter.PRIME) AirFilter.ALL else AirFilter.PRIME },
-                    MuiCalFilter(stringResource(R.string.collections_editor_emoji_category_streaming), airFilter == AirFilter.STREAMING) { airFilter = if (airFilter == AirFilter.STREAMING) AirFilter.ALL else AirFilter.STREAMING },
-                    MuiCalFilter(stringResource(R.string.iptv_calendar_following), airFilter == AirFilter.FOLLOWING) { airFilter = if (airFilter == AirFilter.FOLLOWING) AirFilter.ALL else AirFilter.FOLLOWING },
+                    MuiCalFilter(everything, airFilter == AirFilter.ALL) { airFilter = AirFilter.ALL },
+                    MuiCalFilter(stringResource(R.string.iptv_calendar_prime_time), airFilter == AirFilter.PRIME) { airFilter = AirFilter.PRIME },
+                    MuiCalFilter(stringResource(R.string.collections_editor_emoji_category_streaming), airFilter == AirFilter.STREAMING) { airFilter = AirFilter.STREAMING },
+                    MuiCalFilter(stringResource(R.string.iptv_calendar_following), airFilter == AirFilter.FOLLOWING) { airFilter = AirFilter.FOLLOWING },
                 )
                 else -> emptyList()
             }
@@ -357,8 +357,8 @@ fun CalendarScreen(
                 MuiCalendarChrome(
                     viewsShown = mine, view = view,
                     onView = { v -> viewModel.setView(v); if (v != "LIST") tab = CalTab.UPCOMING },
-                    filters = filters, tabs = tabItems, clock = clock, note = note,
-                    onSettings = { gear = true }, viewFocus = viewFocus,
+                    filter = filters.firstOrNull { it.selected }?.label, onFilter = { filtering = true }, tabs = tabItems, clock = clock, note = note,
+                    onSettings = { gear = true },
                 ) {
                     Box(
                         Modifier.fillMaxSize().onFocusChanged { inContent = it.hasFocus }
@@ -475,10 +475,16 @@ fun CalendarScreen(
                         onClose = closeGear,
                     )
                 }
+                if (filtering) com.nuvio.tv.livetv.mui.MuiMenu(
+                    title = stringResource(R.string.usenet_filters),
+                    items = filters.map { f -> com.nuvio.tv.livetv.mui.MuiItem(f.label, selected = f.selected) { filtering = false; f.onClick() } },
+                    focusIndex = filters.indexOfFirst { it.selected }.coerceAtLeast(0),
+                    onClose = { filtering = false },
+                )
                 dayDrawer?.let { (d, list) ->
                     com.nuvio.tv.livetv.mui.MuiMenu(
                         title = dayWord(context, d, today),
-                        subtitle = d.format(DateTimeFormatter.ofPattern("EEEE d MMMM")),
+                        subtitle = d.format(DateTimeFormatter.ofPattern(datePattern("EEEEdMMMM"))),
                         items = list.map { e ->
                             com.nuvio.tv.livetv.mui.MuiItem(e.title, hint = entryLine(e, use24h, context)) { dayDrawer = null; openIt(e) }
                         },
