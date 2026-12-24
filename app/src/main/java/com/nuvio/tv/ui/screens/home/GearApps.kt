@@ -32,6 +32,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
@@ -53,6 +54,7 @@ import com.nuvio.tv.core.apps.MenuApp
 import com.nuvio.tv.core.apps.RecentApps
 import com.nuvio.tv.launcher.launcherApps
 import com.nuvio.tv.ui.theme.NuvioButtonColors
+import kotlinx.coroutines.delay
 
 /** Recent Apps is one line. */
 internal const val RECENT_APPS_SHOWN = 6
@@ -71,13 +73,32 @@ internal fun rememberMenuApps(packages: List<String>): List<MenuApp> {
 @Composable
 internal fun rememberGearPins(ids: List<String>): List<MenuApp> {
     val context = LocalContext.current
-    return produceState(initialValue = emptyList(), ids) {
-        RadioLogos.init(context)
-        value = ids.mapNotNull { id ->
-            RadioGearPins.station(context, id)?.let { MenuApp(id, it.name, null, glyph = false, picture = RadioLogos.logoFor(it)) } ?: launcherApps(context).menuApp(id)
-        }
-    }.value
+    return produceState(initialValue = ids.mapNotNull(lastPins::get), ids) { value = loadGearPins(context, ids) }.value
 }
+
+/** The pins as last read, so the panel opens with them in place instead of its tiles moving down once they're read again. */
+private val lastPins = mutableMapOf<String, MenuApp>()
+
+private suspend fun loadGearPins(context: Context, ids: List<String>): List<MenuApp> {
+    RadioLogos.init(context)
+    return ids.mapNotNull { id ->
+        val pin = RadioGearPins.station(context, id)?.let { MenuApp(id, it.name, null, glyph = false, picture = RadioLogos.logoFor(it)) } ?: launcherApps(context).menuApp(id)
+        if (pin == null) lastPins.remove(id) else lastPins[id] = pin
+        pin
+    }
+}
+
+/** Reads the pins once Home has settled, so they're also in place the first time the panel opens. */
+@Composable
+internal fun WarmGearPins() {
+    val context = LocalContext.current
+    LaunchedEffect(Unit) {
+        delay(WARM_AFTER_MS)
+        loadGearPins(context, HomeGearPins.get(context))
+    }
+}
+
+private const val WARM_AFTER_MS = 4_000L
 
 /** Opens a pin: the app, or the station starts playing. False when the app can't be opened. */
 internal fun openGearPin(context: Context, id: String): Boolean {
