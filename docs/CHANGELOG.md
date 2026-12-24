@@ -19,6 +19,8 @@ Everything since 1.2.6-beta.1.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
 - Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
+- Menus and the lists they open are all the same width, so the window no longer changes size as you go through them.
+- Library and a movie or show's page follow the theme you picked: their buttons, cards, tabs and lists.
 - Highlighted rows in lists look the same on every page, including Live TV's groups and channels.
 - Page titles are the same size and in the same place on Music, Discover and On Demand's pages.
 - Titles in dialogs, player panels and setup pages use the font picked in Settings; some were drawn in Android's own.

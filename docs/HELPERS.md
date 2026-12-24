@@ -169,6 +169,7 @@ to change a line, change the KDoc.
   - `NuvioDialog()`
 - `NuvioMenu.kt`
   - `NuvioMenuDialog()`: A long-press menu.
+  - `NuvioMenuWidth`: How wide every menu and pick list is, so going from one into the next never makes the window jump.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
@@ -217,6 +218,7 @@ to change a line, change the KDoc.
   - `nuvioCardGlow()`: The theme's glow round a highlighted card that draws its own border; none in a theme without it.
   - `nuvioTileLook()`: How a tile looks: clipped to [shape] and filled with [fill] (none for a picture), with [edge] round it at rest, and the highlight while [focused].
   - `NuvioTile()`: A tile that takes the remote (OK, hold OK) and the finger (tap, press and hold) itself.
+  - `NuvioRowCard()`: A row of a list, or a card of text, drawn as a card: a line round it at rest, and the theme's highlight and ring.
   - `outsideOutline()`: [shape]'s outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric.
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
