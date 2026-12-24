@@ -1,4 +1,4 @@
-// Launcher layer's Gradle settings, applied from the end of build.gradle.kts (see LAUNCHER_RULES.md).
+// Launcher layer's Gradle settings, applied from the end of build.gradle.kts (see docs/LAUNCHER_RULES.md).
 // Nuvio One's build.gradle.kts keeps its own values; this script overrides what the launcher changes,
 // so a Nuvio One update to build.gradle.kts rarely conflicts with us.
 //
@@ -90,7 +90,7 @@ android.buildTypes.configureEach { buildType ->
     android.sourceSets.maybeCreate(buildType.name).manifest.srcFile("src/launcher/AndroidManifest.xml")
 }
 
-// ---- APK size (see "APK size" in LAUNCHER_RULES.md). CI fails the build if any of these come back. ----
+// ---- APK size (see "APK size" in docs/LAUNCHER_RULES.md). CI fails the build if any of these come back. ----
 def launcherTestAbi = (project.findProperty("livetvTestAbi") as String)?.trim()
 def jniLibs = android.packaging.jniLibs
 // TV boxes are ARM: no x86 copies, even in the all-in-one APK. Kept only for an x86_64 (emulator) test APK.

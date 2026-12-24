@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# APK size guard (see "APK size" in LAUNCHER_RULES.md). Usage: scripts/check-apk-size.sh <apk>...
+# APK size guard (see "APK size" in docs/LAUNCHER_RULES.md). Usage: scripts/check-apk-size.sh <apk>...
 # Fails if something we deliberately leave out is back in an APK, if translations are back in resources.arsc
 # (app/language-packs.gradle), if the Dolby Vision converter is missing, or if the all-in-one APK grows past MAX_MB;
 # warns when it passes WARN_MB.

@@ -13,7 +13,7 @@
 [![Support on Ko-fi](https://img.shields.io/badge/support-Ko--fi-FF5E5B?style=for-the-badge&logo=ko-fi&logoColor=white)](https://ko-fi.com/nuviotvlauncher)
 [![Based on Nuvio One](https://img.shields.io/badge/based%20on-Nuvio%20One-8A2BE2?style=for-the-badge)](https://github.com/zoga2o3-ops/Nuvio-One)
 
-[Download](#installation) · [Setup](#getting-started) · [Home screen](#use-it-as-your-home-screen) · [Live TV](#live-tv-features) · [Sports](#sports-hub) · [Calendar](#calendar) · [nuTube](#nutube-youtube-built-in) · [Music](#music) · [Sync](#your-setup-everywhere) · [Remote controls](../../CONTROLS.md) · [FAQ](#faq) · [Report a bug](#reporting-bugs-and-requesting-features) · [Support](#support-the-project)
+[Download](#installation) · [Setup](#getting-started) · [Home screen](#use-it-as-your-home-screen) · [Live TV](#live-tv-features) · [Sports](#sports-hub) · [Calendar](#calendar) · [nuTube](#nutube-youtube-built-in) · [Music](#music) · [Sync](#your-setup-everywhere) · [Remote controls](../controls.md) · [FAQ](#faq) · [Report a bug](#reporting-bugs-and-requesting-features) · [Support](#support-the-project)
 
 </div>
 
@@ -485,7 +485,7 @@ The launcher follows Nuvio One here, so profiles work the same way as in Nuvio O
 
 ## Remote controls
 
-Every button for the guide, full screen, Sports, the Calendar, On Demand and Recordings: see **[CONTROLS.md](../../CONTROLS.md)**.
+Every button for the guide, full screen, Sports, the Calendar, On Demand and Recordings: see **[controls.md](../controls.md)**.
 
 ---
 

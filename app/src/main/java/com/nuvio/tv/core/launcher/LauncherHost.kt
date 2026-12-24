@@ -28,7 +28,7 @@ internal interface LauncherHostEntryPoint {
 /**
  * Everything the launcher needs from the activity, kept out of `MainActivity.kt` so that file stays
  * close to Nuvio One's and merges cleanly. `MainActivity` owns one of these and forwards its lifecycle
- * and key callbacks; see `LAUNCHER_RULES.md`.
+ * and key callbacks; see `docs/LAUNCHER_RULES.md`.
  *
  * Holds: Home key and Apps key handling, the Home/Apps/mapped-route requests Navigation observes, the
  * Home role offer, and the Button Mapper's foreground hooks.

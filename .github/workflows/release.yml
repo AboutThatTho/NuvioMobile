@@ -222,7 +222,7 @@ jobs:
           done
           ls -la out
 
-      # Refuses to publish if x86, VLC or the bundled speech engine came back (see LAUNCHER_RULES.md).
+      # Refuses to publish if x86, VLC or the bundled speech engine came back (see docs/LAUNCHER_RULES.md).
       - name: APK size guard
         run: bash scripts/check-apk-size.sh out/*.apk
 
