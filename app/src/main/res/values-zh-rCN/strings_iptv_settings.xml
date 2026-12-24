@@ -785,6 +785,10 @@
     <string name="phone_same_menu_on">"在这里或电视上更改菜单或启动页面，两边都会改变。关闭后，此手机可使用自己的设置。"</string>
     <string name="phone_same_menu_off">"此手机使用自己的菜单和启动页面。开启即可恢复为桌面的设置。"</string>
     <string name="phone_own_menu_bar">"下面的前五个页面会显示在底部栏。"</string>
+    <string name="phone_menu_title">"菜单与启动页面"</string>
+    <string name="phone_menu_about">"应用中的页面、它们的顺序以及打开时显示的页面。关闭的页面在任何地方都不会显示。"</string>
+    <string name="phone_menu_pages_hint">"点按页面即可开启或关闭。箭头可上下移动。"</string>
+    <string name="phone_menu_start_hint">"下次启动时，应用会打开此页面。"</string>
     <string name="iptv_side_menu_when_the_app_starts">应用启动时</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">应用会直接打开此页面；按返回会照常打开菜单。下次启动应用时生效。</string>
     <string name="iptv_side_menu_pages">页面</string>

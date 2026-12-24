@@ -43,6 +43,7 @@ import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.touchHint
 import com.nuvio.tv.livetv.ui.liveCellColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.EntryPointAccessors
@@ -197,8 +198,8 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     val first = initialFocusRequester ?: remember { FocusRequester() }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
-            title = stringResource(R.string.iptv_side_menu_menu_features),
-            subtitle = stringResource(R.string.iptv_side_menu_what_s_in_the_app_its_order_in)
+            title = stringResource(touchHint(R.string.iptv_side_menu_menu_features, R.string.phone_menu_title)),
+            subtitle = stringResource(touchHint(R.string.iptv_side_menu_what_s_in_the_app_its_order_in, R.string.phone_menu_about))
         )
         LazyColumn(
             state = rememberSettingsSearchListState(),
@@ -213,7 +214,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                 SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_when_the_app_starts)) {
                     SettingsActionRow(
                         title = stringResource(R.string.iptv_settings_open_the_app_on),
-                        subtitle = stringResource(R.string.iptv_side_menu_the_app_opens_straight_on_this_page_back),
+                        subtitle = stringResource(touchHint(R.string.iptv_side_menu_the_app_opens_straight_on_this_page_back, R.string.phone_menu_start_hint)),
                         value = startLabel,
                         onClick = { dialog = "start" },
                         modifier = Modifier.focusRequester(first)
@@ -228,30 +229,25 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                 }
             }
             item(key = "pages") {
-                SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_pages), subtitle = stringResource(R.string.iptv_side_menu_ok_turns_a_page_on_or_off_the)) {
+                SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_pages), subtitle = stringResource(touchHint(R.string.iptv_side_menu_ok_turns_a_page_on_or_off_the, R.string.phone_menu_pages_hint))) {
                     order.forEachIndexed { index, id ->
                         val r = rowFor(id)
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (r.value != null) {
-                                SettingsActionRow(
-                                    title = r.title,
-                                    subtitle = r.subtitle,
-                                    value = r.value,
-                                    onClick = r.onClick,
-                                    modifier = Modifier.weight(1f)
-                                )
-                            } else {
-                                SettingsToggleRow(
-                                    title = r.title,
-                                    subtitle = r.subtitle,
-                                    checked = r.on,
-                                    onToggle = r.onClick,
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
+                        val page: @Composable (Modifier) -> Unit = { room ->
+                            if (r.value != null) SettingsActionRow(title = r.title, subtitle = r.subtitle, value = r.value, onClick = r.onClick, modifier = room)
+                            else SettingsToggleRow(title = r.title, subtitle = r.subtitle, checked = r.on, onToggle = r.onClick, modifier = room)
+                        }
+                        val arrows: @Composable () -> Unit = {
                             if (com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) com.nuvio.tv.launcher.MenuNameButton(id, pinnedPages) // Launcher
                             ArrowButton(up = true, enabled = index > 0) { move(id, -1) }
                             ArrowButton(up = false, enabled = index < order.lastIndex) { move(id, 1) }
+                        }
+                        // Upright, a phone has no room for the arrows beside the page's name: they stand under it.
+                        if (upright) Column {
+                            page(Modifier.fillMaxWidth())
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) { arrows() }
+                        } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            page(Modifier.weight(1f))
+                            arrows()
                         }
                     }
                     SettingsToggleRow(
@@ -270,7 +266,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                         checked = s.sideMenuLine,
                         onToggle = { update { it.copy(sideMenuLine = !it.sideMenuLine) } }
                     )
-                    SettingsToggleRow(
+                    if (!phone) SettingsToggleRow( // The phone's menu has neither this line nor the logo
                         title = stringResource(R.string.side_menu_line_above_nutube),
                         subtitle = stringResource(R.string.side_menu_line_above_nutube_desc),
                         checked = s.sideMenuNuTubeLine,
@@ -278,7 +274,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                     )
                     val menuContext = androidx.compose.ui.platform.LocalContext.current
                     val logoShown by com.nuvio.tv.launcher.rememberMenuLogoShown()
-                    SettingsToggleRow(
+                    if (!phone) SettingsToggleRow(
                         title = stringResource(R.string.side_menu_logo),
                         subtitle = stringResource(R.string.side_menu_logo_desc),
                         checked = logoShown,

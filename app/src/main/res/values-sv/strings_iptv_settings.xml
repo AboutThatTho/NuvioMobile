@@ -783,6 +783,10 @@
     <string name="phone_same_menu_on">"Ändrar du menyn eller startsidan här eller på tv:n ändras båda. Stäng av för att ge den här telefonen en egen."</string>
     <string name="phone_same_menu_off">"Den här telefonen har en egen meny och startsida. Slå på för att gå tillbaka till launcherns."</string>
     <string name="phone_own_menu_bar">"De första fem sidorna nedan är raden längst ner."</string>
+    <string name="phone_menu_title">"Meny och startsida"</string>
+    <string name="phone_menu_about">"Sidorna i appen, deras ordning och sidan den öppnas på. En sida som är av är av överallt."</string>
+    <string name="phone_menu_pages_hint">"Tryck på en sida för att slå på eller av den. Pilarna flyttar den uppåt eller nedåt."</string>
+    <string name="phone_menu_start_hint">"Appen öppnas på den här sidan nästa gång den startas."</string>
     <string name="iptv_side_menu_when_the_app_starts">"När appen startar"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Appen öppnas direkt på den här sidan; Tillbaka öppnar menyn som vanligt. Gäller från nästa gång appen startar."</string>
     <string name="iptv_side_menu_pages">"Sidor"</string>
