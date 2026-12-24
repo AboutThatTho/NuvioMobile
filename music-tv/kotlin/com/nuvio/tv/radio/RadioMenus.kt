@@ -49,7 +49,10 @@ internal fun RadioStationMenu(station: RadioStation, onPlay: () -> Unit, onClose
         )
         NuTubeSheetRow(stringResource(R.string.radio_collection_add), onClick = { collections = true })
         if (song != null) {
-            NuTubeSheetRow(stringResource(R.string.music_menu_on_air_like), onClick = { onClose(); RadioSongLike.likeOnAir(context, song) })
+            NuTubeSheetRow(
+                stringResource(if (rememberRadioLiked(song)) R.string.music_menu_unlike else R.string.music_menu_on_air_like),
+                onClick = { onClose(); RadioSongLike.toggleOnAir(context, song) }
+            )
             NuTubeSheetRow(stringResource(R.string.music_menu_on_air_to_playlist), onClick = { picking = true })
         }
         MusicPinRow(MusicHomePin.of(station), onClose)
