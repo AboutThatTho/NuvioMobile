@@ -163,7 +163,7 @@
     <string name="home_rows_add_hint">Velg hva raden viser.</string>
     <string name="home_rows_pick_sports_all_detail">Kamper som går akkurat nå og har en kanal, deretter kamper som snart starter. Når ingenting går, de neste kommende kampene. De samme kortene som på Sport-siden.</string>
     <string name="home_rows_vod_continue_hint">Filmene og episodene fra leverandøren din som du har begynt på og ikke fullført, sist sett først. OK fortsetter der du slapp</string>
-    <string name="home_rows_limit_all">\"Alle\"</string>
+    <string name="home_rows_limit_all">"Alle"</string>
     <string name="home_rows_sports_live_title">Direkte nå i Sports</string>
     <string name="home_rows_started_at">Startet %1$s</string>
 </resources>

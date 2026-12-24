@@ -17,7 +17,7 @@
     <string name="livetv_backups_record_series">Įrašyti serialą</string>
     <string name="livetv_backups_watching">Žiūrima</string>
     <string name="livetv_backups_now">Dabar: %1$s</string>
-    <string name="livetv_backups_channel_title">„%1$d  %2$s“</string>
+    <string name="livetv_backups_channel_title">"%1$d  %2$s"</string>
     <string name="livetv_backups_switch_to_copy">Perjungti į šią kopiją</string>
     <string name="livetv_backups_this_show">Ši laida</string>
     <string name="livetv_backups_record_new_episodes">Įrašyti tik naujas serijas</string>

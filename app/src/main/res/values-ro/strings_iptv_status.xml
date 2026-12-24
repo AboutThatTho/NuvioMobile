@@ -35,8 +35,8 @@
     <string name="iptv_status_drive_unreachable">"Nu s-a putut ajunge la Google Drive (%1$s)."</string>
     <string name="iptv_status_drive_access_removed">"Accesul la Google Drive a fost eliminat. Conectează-te din nou ca să continui sincronizarea."</string>
     <string name="iptv_status_google_detail">" Google spune: %1$s"</string>
-    <string name="iptv_status_google_invalid_client">\"Google nu recunoaște clientul de conectare al acestei versiuni. Verifică dacă ID-ul de client și secretul sunt corecte și dacă tipul său este \\\"TVs and Limited Input devices\\\".%1$s\"</string>
-    <string name="iptv_status_google_unauthorized_client">\"Acest client de conectare nu are voie să folosească conectarea TV. Creează unul de tip \\\"TVs and Limited Input devices\\\".%1$s\"</string>
+    <string name="iptv_status_google_invalid_client">"Google nu recunoaște clientul de conectare al acestei versiuni. Verifică dacă ID-ul de client și secretul sunt corecte și dacă tipul său este \"TVs and Limited Input devices\".%1$s"</string>
+    <string name="iptv_status_google_unauthorized_client">"Acest client de conectare nu are voie să folosească conectarea TV. Creează unul de tip \"TVs and Limited Input devices\".%1$s"</string>
     <string name="iptv_status_google_invalid_scope">"Google a refuzat permisiunea Drive pentru această aplicație.%1$s"</string>
     <string name="iptv_status_google_org_internal">"Această aplicație este limitată la o singură organizație. Setează publicul la Extern în Google Cloud.%1$s"</string>
     <string name="iptv_status_google_rate_limited">"Prea multe încercări. Așteaptă un minut și încearcă din nou."</string>

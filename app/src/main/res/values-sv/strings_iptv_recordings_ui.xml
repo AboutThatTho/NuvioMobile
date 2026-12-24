@@ -59,7 +59,7 @@
     <string name="iptv_recui_delete_all_title">Radera alla \"%1$s\"?</string>
     <string name="iptv_recui_delete_all_detail">Detta raderar alla %1$d avsnitt. Det går inte att ångra.</string>
     <string name="iptv_recui_delete_all">Radera alla</string>
-    <string name="iptv_recui_delete_title">\"Radera \\\"%1$s\\\"?\"</string>
+    <string name="iptv_recui_delete_title">"Radera \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Den spelar fortfarande in. Detta stoppar den och raderar det som spelats in.</string>
     <string name="iptv_recui_cant_undo">Det går inte att ångra.</string>
     <string name="iptv_recui_today_date">Idag · %1$s</string>

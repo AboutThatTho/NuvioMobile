@@ -165,7 +165,7 @@
     <string name="home_rows_add_hint">Izberite, kaj vrstica prikazuje.</string>
     <string name="home_rows_pick_sports_all_detail">Tekme, ki so trenutno na sporedu in imajo kanal, nato tekme, ki se bodo kmalu začele. Ko ni ničesar na sporedu, naslednje prihajajoče tekme. Iste kartice kot na strani Šport.</string>
     <string name="home_rows_vod_continue_hint">Filmi in epizode vašega ponudnika, ki ste jih začeli in še niste končali, nazadnje gledano najprej. OK nadaljuje tam, kjer ste končali</string>
-    <string name="home_rows_limit_all">\"Vse\"</string>
+    <string name="home_rows_limit_all">"Vse"</string>
     <string name="home_rows_sports_live_title">V živo zdaj v Športu</string>
     <string name="home_rows_started_at">Začelo se je %1$s</string>
 </resources>
