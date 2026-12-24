@@ -163,6 +163,10 @@ to change a line, change the KDoc.
   - `NUVIO_ROUND_ICON`: The icon in a round button.
   - `NuvioButtonSurface()`: What both buttons are drawn on.
   - `LocalButtonRest`: A resting button's fill where the usual one is too close to what is behind it (a Sports pop-up); null: the usual one.
+  - `LocalGlassButtons`: True on a page with a colour of its own (Now Playing): buttons and tabs at rest are glass that lets it through, like the Home hero's.
+  - `GLASS_BUTTON_ALPHA`: How much white a glass button lays over the page.
+  - `GLASS_SELECTED_ALPHA`: The same for a button that is on, or the tab you are on.
+  - `buttonRest()`: The fill of a button or tab at rest: glass where the page asks for it ([LocalGlassButtons]), otherwise [usual].
   - `nuvioButtonColors()`: A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere.
   - `NuvioButtonLook()`: The button drawn only, for a bar whose page moves the highlight itself (the players' bars): it takes no focus and no press; the caller adds those.
 - `NuvioDialog.kt`
@@ -267,7 +271,7 @@ to change a line, change the KDoc.
   - `ROW_FADE`: How long a row's fade is at most: a card to be read whole stays this far from an edge with more behind it.
   - `rowEdgeFade()`: A row's cards fade out where they run past its edges instead of being cut off, on each side that has more.
   - `listTopFade()`: The same fade for a grid.
-  - `listEdgeFade()`: A short list that may just miss fitting (the side menu's pages): fades out at both ends while there is more there.
+  - `listEdgeFade()`: The same for a long text or list with nothing else at its foot (lyrics): its last line fades out instead of being cut in half.
   - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.
   - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
   - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.

@@ -171,6 +171,20 @@ fun NuvioButtonSurface(
 /** A resting button's fill where the usual one is too close to what is behind it (a Sports pop-up); null: the usual one. */
 internal val LocalButtonRest = androidx.compose.runtime.compositionLocalOf<androidx.compose.ui.graphics.Color?> { null }
 
+/** True on a page with a colour of its own (Now Playing): buttons and tabs at rest are glass that lets it through, like the Home hero's. */
+internal val LocalGlassButtons = androidx.compose.runtime.compositionLocalOf { false }
+
+/** How much white a glass button lays over the page. */
+internal const val GLASS_BUTTON_ALPHA = 0.16f
+
+/** The same for a button that is on, or the tab you are on. */
+internal const val GLASS_SELECTED_ALPHA = 0.34f
+
+/** The fill of a button or tab at rest: glass where the page asks for it ([LocalGlassButtons]), otherwise [usual]. */
+@Composable
+internal fun buttonRest(usual: androidx.compose.ui.graphics.Color): androidx.compose.ui.graphics.Color =
+    if (LocalGlassButtons.current) NuvioTheme.colors.TextPrimary.copy(alpha = GLASS_BUTTON_ALPHA) else usual
+
 /** A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere. */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -178,7 +192,7 @@ internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = fal
     containerColor = when {
         primary -> NuvioTheme.colors.Secondary
         selected -> skinTabFill()
-        else -> LocalButtonRest.current ?: NuvioButtonColors.container
+        else -> LocalButtonRest.current ?: buttonRest(NuvioButtonColors.container)
     },
     contentColor = when {
         primary -> NuvioTheme.colors.OnSecondary
@@ -212,7 +226,7 @@ fun NuvioButtonLook(
         focused -> NuvioButtonColors.focusedContainer
         primary -> NuvioTheme.colors.Secondary
         selected -> skinTabFill()
-        else -> LocalButtonRest.current ?: NuvioButtonColors.container
+        else -> LocalButtonRest.current ?: buttonRest(NuvioButtonColors.container)
     }
     val ink = when {
         focused -> NuvioButtonColors.focusedContent

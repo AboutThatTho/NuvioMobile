@@ -134,13 +134,16 @@ Everything since 1.2.6-beta.1.
 - Explore is now New: new albums and singles, then the charts. It opens from a card on Discover, right after Discover Weekly.
 - Opening a mix or a pinned playlist shows its songs first. Nothing plays until you pick a song or press Play.
 - Music's quick settings open as one shape around the buttons at the top, like nuTube's, and Integrations is now first there and in Settings.
-- Discover shows your Discover Weekly and daily mixes as big tiles in their cover's color.
+- Discover shows your Discover Weekly and four daily mixes as big tiles in their cover's color.
 - Search is now first in the top bar and works just like nuTube's: it opens into a box, with your recent searches, suggestions and voice search.
 - Show All on the Find Your Mood row opens every mood and genre.
 - Album, playlist and artist pages are new: a big cover or the artist's photo with its colors behind the page, Play and Shuffle up top, and songs in columns.
 - Liked Songs, Downloaded and History open on the same kind of page as a playlist.
 - Now Playing is laid out again: the song and its buttons on the left, with lyrics, Up Next or song info filling the right side. On a tablet held sideways, the song and its buttons run along the bottom.
-- All of Now Playing's buttons are plain white and the same size, and its Lyrics, Up Next and Info tabs are bigger and level with the top of the album cover.
+- Now Playing's buttons above and below the seek bar are plain white and the same size, and its Lyrics, Up Next and Info tabs are bigger and level with the top of the album cover.
+- Now Playing's background is a soft, frosted blur of the album art, in the art's own colors.
+- Lyrics that don't follow the song fade out at the bottom instead of ending on half a line, and the artist's name lines up with the song title.
+- Now Playing's other buttons are see-through like the ones on Home's carousel, so they take on the song's color.
 - Music's new texts (the New page, welcome page, ListenBrainz and listening stats) are translated into all 38 languages.
 - Lyrics follow the song: the line being sung is large and bold in the middle and lights up as it goes, with two lines before it and two after it softly out of focus.
 - Party fits on one screen: the code to join and what's playing side by side, with requests and the queue under them.

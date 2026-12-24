@@ -1,12 +1,15 @@
 package com.nuvio.tv.music
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -33,7 +36,7 @@ private const val TABLET_HEIGHT_DP = 600
 internal fun rememberNowPlayingSizes(): NowPlayingSizes = when {
     rememberIsMobileView() -> NowPlayingSizes(art = 260.dp, sidePadding = 20.dp, panel = 300.dp, scrolls = true)
     rememberIsPhoneDevice() && LocalConfiguration.current.screenHeightDp >= TABLET_HEIGHT_DP ->
-        NowPlayingSizes(art = 520.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false, below = true)
+        NowPlayingSizes(art = 440.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false, below = true)
     rememberIsCompact() -> NowPlayingSizes(art = 220.dp, sidePadding = 32.dp, panel = 280.dp, scrolls = true)
     else -> NowPlayingSizes(art = 300.dp, sidePadding = 40.dp, panel = 160.dp, scrolls = false)
 }
@@ -70,9 +73,13 @@ internal fun NowPlayingHalves(
             }
         }
         sizes.below -> Column(modifier, verticalArrangement = Arrangement.spacedBy(20.dp)) {
-            Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(48.dp)) {
-                artwork(Modifier.weight(0.4f).fillMaxHeight())
-                panel(Modifier.weight(0.6f).fillMaxHeight())
+            BoxWithConstraints(Modifier.weight(1f).fillMaxWidth()) {
+                // The artwork sits midway between the top bar and the song, and the lyrics' tabs start level with it.
+                val top = ((maxHeight - sizes.art) / 2).coerceAtLeast(0.dp)
+                Row(Modifier.fillMaxSize().padding(top = top), horizontalArrangement = Arrangement.spacedBy(48.dp)) {
+                    artwork(Modifier.weight(0.4f).fillMaxHeight())
+                    panel(Modifier.weight(0.6f).fillMaxHeight())
+                }
             }
             details(Modifier.fillMaxWidth())
         }
