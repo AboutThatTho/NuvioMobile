@@ -254,7 +254,6 @@
     <string name="sportsui_live_now">अभी लाइव</string>
     <string name="sportsui_live_now_title">अभी लाइव</string>
     <string name="sportsui_live_table">लाइव तालिका</string>
-    <string name="sportsui_loading_details">गेम का विवरण लोड हो रहा है…</string>
     <string name="sportsui_looking_channel">%1$s के लिए चैनल ढूँढ रहे हैं…</string>
     <string name="sportsui_looking_channels">आपके चैनल देख रहे हैं…</string>
     <string name="sportsui_looking_replays">रिप्ले और हाइलाइट्स ढूँढ रहे हैं…</string>
@@ -317,7 +316,6 @@
     <string name="sportsui_nothing_coming_up">अभी कुछ नहीं आ रहा।</string>
     <string name="sportsui_nothing_day">इस दिन कुछ नहीं है।</string>
     <string name="sportsui_nothing_in_sport">%1$s में अभी कुछ नहीं आ रहा।</string>
-    <string name="sportsui_nothing_more">इस गेम के बारे में अभी और कुछ नहीं है।</string>
     <string name="sportsui_nothing_now">अभी कुछ नहीं चल रहा।</string>
     <string name="sportsui_nothing_teams_day">इस दिन आपकी टीमों का कुछ नहीं है।</string>
     <string name="sportsui_nothing_yet">अभी कुछ नहीं है: नीचे से टीम चुनें।</string>
@@ -489,7 +487,6 @@
     <string name="sportsui_tables_none">आपकी किसी लीग की तालिका नहीं है (कप, गोल्फ़, टेनिस और फ़ाइट में नहीं होती)।</string>
     <string name="sportsui_tables_show_scores_bar">तालिकाएँ देखने के लिए स्पोर्ट्स बार में स्कोर दिखाएँ चुनें।</string>
     <string name="sportsui_tables_show_scores_hub">Sports Hub पर वापस जाएँ और तालिकाएँ देखने के लिए स्कोर दिखाएँ चुनें।</string>
-    <string name="sportsui_tabs_hint">◀ ▶ टैब · वापस: बंद करें</string>
     <string name="sportsui_team_stats">टीम आँकड़े</string>
     <string name="sportsui_teams">टीमें</string>
     <string name="sportsui_teams_failed">इस लीग की टीमें नहीं मिल सकीं। थोड़ी देर में फिर कोशिश करें।</string>

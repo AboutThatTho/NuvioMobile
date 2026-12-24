@@ -142,11 +142,11 @@ internal fun modernOptionLabel(context: Context, value: String): String = when (
 
 /** A colour or alpha change: [ms] long as before; with Modern on and Motion "Off", instant. */
 internal fun <T> modernFade(ms: Int): AnimationSpec<T> =
-    if (ModernLook.on && !ModernPrefs.animationsOn) snap() else tween(ms)
+    if (!ModernPrefs.animationsOn) snap() else tween(ms)
 
 /** Something that moves or resizes: [ms] long as before; with Modern on, only in "Smooth". */
 internal fun <T> modernMove(ms: Int): AnimationSpec<T> =
-    if (ModernLook.on && !ModernPrefs.scaleOn) snap() else tween(ms)
+    if (!ModernPrefs.scaleOn) snap() else tween(ms)
 
 /**
  * How the full screen info bar comes in. Modern off: [default] (the bar as it always was).
@@ -154,27 +154,13 @@ internal fun <T> modernMove(ms: Int): AnimationSpec<T> =
  * "Panel" and "Full width" appear and disappear instantly.
  */
 internal fun modernBarEnter(default: EnterTransition): EnterTransition = when {
-    !ModernLook.on -> default
     ModernPrefs.fullBar == "fade" && ModernPrefs.animationsOn -> fadeIn(tween(160))
     else -> EnterTransition.None
 }
 
 internal fun modernBarExit(default: ExitTransition): ExitTransition = when {
-    !ModernLook.on -> default
     ModernPrefs.fullBar == "fade" && ModernPrefs.animationsOn -> fadeOut(tween(160))
     else -> ExitTransition.None
-}
-
-/** The surface behind the full screen info bar for each Modern style. */
-internal fun Modifier.modernBar(style: String): Modifier = when (style) {
-    // A bar across the whole bottom edge.
-    "full" -> this.background(ModernLook.PanelDark)
-    // No card: the picture simply darkens towards the bottom (one gradient, cheap to draw).
-    "fade" -> this.background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6000000))))
-    // A floating rounded panel.
-    else -> this
-        .background(ModernLook.PanelDark, RoundedCornerShape(26.dp))
-        .border(1.dp, ModernLook.Divider, RoundedCornerShape(26.dp))
 }
 
 // ------------------------------------------------------------------ rows, tags
@@ -299,7 +285,7 @@ internal fun modernFlagCode(title: String): String? = synchronized(flagCache) {
 
 /** The code to draw a flag for on this category, or null (Modern off, flags off, or a global/special group). */
 internal fun modernGroupFlag(title: String, special: Boolean): String? {
-    if (!ModernLook.on || !ModernPrefs.flags || special) return null
+    if (!ModernPrefs.flags || special) return null
     return modernFlagCode(title)
 }
 

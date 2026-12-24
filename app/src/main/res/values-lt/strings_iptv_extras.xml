@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">SĄRAŠAI · OK įjungia arba išjungia, rodyklės perkelia</string>
     <string name="iptv_gear_add_playlist_group_row">+  Pridėti grojaraščio grupę…</string>
     <string name="iptv_gear_add_playlist_group_hint">Bet kuri grupė iš bet kurio grojaraščio, taip pat ir jūsų</string>
-    <string name="iptv_gear_info_bar_stays_hint">Pakeitus kanalą arba paspaudus OK</string>
     <string name="iptv_calendar_on_channel">%1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Kol kas nieko nepaskelbta</string>
     <string name="iptv_calendar_recording_gone">Šio įrašo daugiau nėra</string>
@@ -603,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Tiesioginė lentelė: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Tiesioginė lentelė</string>
     <string name="iptv_sports_ok_game_info">OK · Rungtynių informacija</string>
-    <string name="iptv_multiview_sports_kicker">SPORTAS</string>
     <string name="iptv_multiview_streams">Srautai</string>
     <string name="iptv_multiview_all_panes">Visi langai</string>
     <string name="iptv_multiview_full_screen">Visas ekranas</string>

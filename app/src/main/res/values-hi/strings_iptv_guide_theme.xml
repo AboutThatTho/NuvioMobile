@@ -16,12 +16,6 @@
     <string name="iptv_gt_from_time">"%1$s से"</string>
     <string name="iptv_gt_live_time">"लाइव %1$s"</string>
     <string name="iptv_gt_behind_live">"लाइव से %1$s पीछे"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ आगे-पीछे · OK चलाएँ/रोकें"</string>
-    <string name="iptv_gt_seek_hint">"▲ आगे-पीछे करने के लिए ऊपर"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d मैच"</item>
-        <item quantity="other">"%1$d मैच"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"BACK"</string>
     <string name="iptv_gt_key_switch_list">"सूची बदलें"</string>
     <string name="iptv_gt_key_pick_list">"सूची चुनें"</string>

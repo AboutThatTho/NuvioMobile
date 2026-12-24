@@ -31,7 +31,6 @@
     <string name="iptv_multiview_no_matching_channels">Brak pasujących kanałów.</string>
     <string name="iptv_multiview_folded">Zwinięte</string>
     <string name="iptv_multiview_open">Otwarte</string>
-    <string name="iptv_multiview_no_program_info">Brak informacji o programie</string>
     <string name="iptv_multiview_playing_here">Odtwarzane tutaj</string>
     <string name="iptv_multiview_pane">Okno %1$d</string>
     <string name="iptv_multiview_current">BIEŻĄCY</string>
@@ -46,7 +45,6 @@
     <string name="iptv_multiview_layout_three_wide_top_hint">1 szeroki na górze, 2 na dole</string>
     <string name="iptv_multiview_layout_three_big_left_hint">1 duży po lewej, 2 po prawej</string>
     <string name="iptv_multiview_layout_four_wide_top_hint">1 szeroki na górze, 3 na dole</string>
-    <string name="iptv_multiview_multiview_2">"Multiwidok"</string>
     <string name="iptv_multiview_stream_unavailable">Strumień niedostępny</string>
     <string name="iptv_multiview_loading">"Ładowanie…"</string>
     <string name="iptv_multiview_channel">"Kanał"</string>

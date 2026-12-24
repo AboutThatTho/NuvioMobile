@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">СПИСКИ · OK включает или выключает, стрелки перемещают</string>
     <string name="iptv_gear_add_playlist_group_row">+  Добавить группу плейлиста…</string>
     <string name="iptv_gear_add_playlist_group_hint">Любая группа из любого плейлиста, включая ваши</string>
-    <string name="iptv_gear_info_bar_stays_hint">После смены канала или нажатия OK</string>
     <string name="iptv_calendar_on_channel">%1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Пока ничего не объявлено</string>
     <string name="iptv_calendar_recording_gone">Этой записи больше нет</string>
@@ -603,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Живая таблица: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Живая таблица</string>
     <string name="iptv_sports_ok_game_info">OK · Информация об игре</string>
-    <string name="iptv_multiview_sports_kicker">СПОРТ</string>
     <string name="iptv_multiview_streams">Потоки</string>
     <string name="iptv_multiview_all_panes">Все панели</string>
     <string name="iptv_multiview_full_screen">Во весь экран</string>

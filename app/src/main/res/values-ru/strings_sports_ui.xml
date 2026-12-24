@@ -261,7 +261,6 @@
     <string name="sportsui_live_now">СЕЙЧАС ИДЁТ</string>
     <string name="sportsui_live_now_title">Сейчас в эфире</string>
     <string name="sportsui_live_table">Таблица онлайн</string>
-    <string name="sportsui_loading_details">Загружаю подробности игры…</string>
     <string name="sportsui_looking_channel">Ищу канал для %1$s…</string>
     <string name="sportsui_looking_channels">Просматриваю ваши каналы…</string>
     <string name="sportsui_looking_replays">Ищу повторы и обзоры…</string>
@@ -324,7 +323,6 @@
     <string name="sportsui_nothing_coming_up">Пока ничего не ожидается.</string>
     <string name="sportsui_nothing_day">В этот день ничего нет.</string>
     <string name="sportsui_nothing_in_sport">В %1$s пока ничего не ожидается.</string>
-    <string name="sportsui_nothing_more">Об этой игре пока больше ничего нет.</string>
     <string name="sportsui_nothing_now">Сейчас ничего не идёт.</string>
     <string name="sportsui_nothing_teams_day">В этот день от ваших команд ничего нет.</string>
     <string name="sportsui_nothing_yet">Пока пусто: выберите команду ниже.</string>
@@ -490,7 +488,6 @@
     <string name="sportsui_tables_none">Ни у одной из ваших лиг нет таблицы (у кубков, гольфа, тенниса и боёв её нет).</string>
     <string name="sportsui_tables_show_scores_bar">Выберите «Показывать счёт» на панели «Спорт», чтобы увидеть таблицы.</string>
     <string name="sportsui_tables_show_scores_hub">Вернитесь в «Спорт-хаб» и выберите «Показывать счёт», чтобы увидеть таблицы.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ вкладки · Назад: закрыть</string>
     <string name="sportsui_team_stats">СТАТИСТИКА КОМАНД</string>
     <string name="sportsui_teams">Команды</string>
     <string name="sportsui_teams_failed">Не удалось получить команды этой лиги. Попробуйте чуть позже.</string>

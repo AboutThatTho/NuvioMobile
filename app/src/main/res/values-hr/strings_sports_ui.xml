@@ -265,7 +265,6 @@
     <string name="sportsui_live_now">UŽIVO SADA</string>
     <string name="sportsui_live_now_title">Uživo sada</string>
     <string name="sportsui_live_table">Tablica uživo</string>
-    <string name="sportsui_loading_details">Učitavanje podataka o utakmici…</string>
     <string name="sportsui_looking_channel">Tražim kanal za %1$s…</string>
     <string name="sportsui_looking_channels">Pregledavam tvoje kanale…</string>
     <string name="sportsui_looking_replays">Tražim reprize i najbolje trenutke…</string>
@@ -326,7 +325,6 @@
     <string name="sportsui_nothing_coming_up">Još ništa nadolazeće.</string>
     <string name="sportsui_nothing_day">Tog dana nema ničega.</string>
     <string name="sportsui_nothing_in_sport">U %1$s još ništa nadolazeće.</string>
-    <string name="sportsui_nothing_more">Još nema više o ovoj utakmici.</string>
     <string name="sportsui_nothing_now">Trenutačno nema ničega.</string>
     <string name="sportsui_nothing_teams_day">Tog dana ništa od tvojih momčadi.</string>
     <string name="sportsui_nothing_yet">Još ništa: odaberi momčad ispod.</string>
@@ -484,7 +482,6 @@
     <string name="sportsui_tables_none">Nijedna tvoja liga nema tablicu (kupovi, golf, tenis i borbe nemaju).</string>
     <string name="sportsui_tables_show_scores_bar">Odaberi Prikaži rezultate na traci Sport da vidiš tablice.</string>
     <string name="sportsui_tables_show_scores_hub">Vrati se na Sportsko čvorište i odaberi Prikaži rezultate da vidiš tablice.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ kartice · Natrag: zatvori</string>
     <string name="sportsui_team_stats">STATISTIKA MOMČADI</string>
     <string name="sportsui_teams">Timovi</string>
     <string name="sportsui_teams_failed">Momčadi ove lige nisu se mogle dohvatiti. Pokušaj ponovno za malo.</string>

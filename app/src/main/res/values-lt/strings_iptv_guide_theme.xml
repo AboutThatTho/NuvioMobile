@@ -18,14 +18,6 @@
     <string name="iptv_gt_from_time">"Nuo %1$s"</string>
     <string name="iptv_gt_live_time">"Tiesiogiai %1$s"</string>
     <string name="iptv_gt_behind_live">"Atsilieka %1$s"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ sukti · OK leisti/pristabdyti"</string>
-    <string name="iptv_gt_seek_hint">"▲ Aukštyn – sukti"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d rungtynės"</item>
-        <item quantity="few">"%1$d rungtynės"</item>
-        <item quantity="many">"%1$d rungtynių"</item>
-        <item quantity="other">"%1$d rungtynių"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"ATGAL"</string>
     <string name="iptv_gt_key_switch_list">"keisti sąrašą"</string>
     <string name="iptv_gt_key_pick_list">"rinktis sąrašą"</string>

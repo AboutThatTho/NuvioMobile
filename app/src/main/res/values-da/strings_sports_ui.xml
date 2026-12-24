@@ -254,7 +254,6 @@
     <string name="sportsui_live_now">LIVE NU</string>
     <string name="sportsui_live_now_title">Live nu</string>
     <string name="sportsui_live_table">Livetabel</string>
-    <string name="sportsui_loading_details">Indlæser kampens detaljer…</string>
     <string name="sportsui_looking_channel">Leder efter en kanal til %1$s…</string>
     <string name="sportsui_looking_channels">Gennemgår dine kanaler…</string>
     <string name="sportsui_looking_replays">Leder efter genudsendelser og højdepunkter…</string>
@@ -317,7 +316,6 @@
     <string name="sportsui_nothing_coming_up">Intet på vej endnu.</string>
     <string name="sportsui_nothing_day">Intet denne dag.</string>
     <string name="sportsui_nothing_in_sport">Intet på vej i %1$s endnu.</string>
-    <string name="sportsui_nothing_more">Intet mere om denne kamp endnu.</string>
     <string name="sportsui_nothing_now">Intet på lige nu.</string>
     <string name="sportsui_nothing_teams_day">Intet fra dine hold denne dag.</string>
     <string name="sportsui_nothing_yet">Intet endnu: vælg et hold nedenfor.</string>
@@ -467,7 +465,6 @@
     <string name="sportsui_tables_none">Ingen af dine ligaer har en tabel (pokaler, golf, tennis og kampe har ikke).</string>
     <string name="sportsui_tables_show_scores_bar">Vælg Vis resultater i sportsbjælken for at se tabeller.</string>
     <string name="sportsui_tables_show_scores_hub">Gå tilbage til Sportshubben, og vælg Vis resultater for at se tabeller.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ faner · Tilbage: luk</string>
     <string name="sportsui_team_stats">HOLDSTATISTIK</string>
     <string name="sportsui_teams">Hold</string>
     <string name="sportsui_teams_failed">Kunne ikke hente denne ligas hold. Prøv igen om lidt.</string>

@@ -16,12 +16,6 @@
     <string name="iptv_gt_from_time">"От %1$s"</string>
     <string name="iptv_gt_live_time">"На живо %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s зад ефира"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ превъртане · OK пускане/пауза"</string>
-    <string name="iptv_gt_seek_hint">"▲ Нагоре за превъртане"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d мач"</item>
-        <item quantity="other">"%1$d мача"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"НАЗАД"</string>
     <string name="iptv_gt_key_switch_list">"смяна на списъка"</string>
     <string name="iptv_gt_key_pick_list">"избор на списък"</string>

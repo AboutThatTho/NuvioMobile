@@ -17,13 +17,6 @@
     <string name="iptv_gt_from_time">"De %1$s"</string>
     <string name="iptv_gt_live_time">"Ao vivo %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s atrás do ao vivo"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ buscar · OK reproduzir/pausar"</string>
-    <string name="iptv_gt_seek_hint">"▲ Para cima para buscar"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d jogo"</item>
-        <item quantity="many">"%1$d jogos"</item>
-        <item quantity="other">"%1$d jogos"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"VOLTAR"</string>
     <string name="iptv_gt_key_switch_list">"trocar de lista"</string>
     <string name="iptv_gt_key_pick_list">"escolher uma lista"</string>

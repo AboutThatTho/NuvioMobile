@@ -256,7 +256,6 @@
     <string name="sportsui_live_now">இப்போது நேரலை</string>
     <string name="sportsui_live_now_title">இப்போது நேரலை</string>
     <string name="sportsui_live_table">நேரலை புள்ளிப் பட்டியல்</string>
-    <string name="sportsui_loading_details">விளையாட்டின் விவரங்களை ஏற்றுகிறது…</string>
     <string name="sportsui_looking_channel">%1$s-க்கான சேனலைத் தேடுகிறது…</string>
     <string name="sportsui_looking_channels">உங்கள் சேனல்களைப் பார்க்கிறது…</string>
     <string name="sportsui_looking_replays">மறு ஒளிபரப்புகள் மற்றும் முக்கியக் காட்சிகளைத் தேடுகிறது…</string>
@@ -319,7 +318,6 @@
     <string name="sportsui_nothing_coming_up">இன்னும் எதுவும் வரவில்லை.</string>
     <string name="sportsui_nothing_day">இந்த நாளில் எதுவும் இல்லை.</string>
     <string name="sportsui_nothing_in_sport">%1$s-இல் இன்னும் எதுவும் வரவில்லை.</string>
-    <string name="sportsui_nothing_more">இந்த விளையாட்டைப் பற்றி இன்னும் எதுவும் இல்லை.</string>
     <string name="sportsui_nothing_now">இப்போது எதுவும் ஒளிபரப்பில் இல்லை.</string>
     <string name="sportsui_nothing_teams_day">இந்த நாளில் உங்கள் அணிகளிடமிருந்து எதுவும் இல்லை.</string>
     <string name="sportsui_nothing_yet">இன்னும் எதுவும் இல்லை: கீழே ஒரு அணியைத் தேர்ந்தெடுக்கவும்.</string>
@@ -487,7 +485,6 @@
     <string name="sportsui_tables_none">உங்கள் லீக்குகள் எதற்கும் அட்டவணை இல்லை (கோப்பைகள், கோல்ஃப், டென்னிஸ் மற்றும் சண்டைகளுக்கு இல்லை).</string>
     <string name="sportsui_tables_show_scores_bar">அட்டவணைகளைப் பார்க்க விளையாட்டுப் பட்டையில் மதிப்பெண்களைக் காட்டு என்பதைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="sportsui_tables_show_scores_hub">விளையாட்டு மையத்திற்குத் திரும்பி, அட்டவணைகளைப் பார்க்க மதிப்பெண்களைக் காட்டு என்பதைத் தேர்ந்தெடுக்கவும்.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ தாவல்கள் · Back: மூடவும்</string>
     <string name="sportsui_team_stats">அணி புள்ளிவிவரங்கள்</string>
     <string name="sportsui_teams">அணிகள்</string>
     <string name="sportsui_teams_failed">இந்த லீக்கின் அணிகளைப் பெற முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.</string>

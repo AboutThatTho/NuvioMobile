@@ -6,7 +6,6 @@
     <string name="iptv_mx_view_label">Chế độ xem: %1$s</string>
     <string name="iptv_mx_show_more">Hiện thêm %1$d</string>
     <string name="iptv_mx_ch_line">KÊNH: %1$s</string>
-    <string name="iptv_mx_tag_playing">ĐANG PHÁT</string>
     <string name="iptv_mx_watching">Đang xem</string>
     <string name="iptv_mx_channels">"Kênh"</string>
     <string name="iptv_mx_a11y_playing">Đang phát</string>

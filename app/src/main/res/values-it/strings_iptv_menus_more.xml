@@ -6,7 +6,6 @@
     <string name="iptv_mx_view_label">Vista: %1$s</string>
     <string name="iptv_mx_show_more">Mostra altri %1$d</string>
     <string name="iptv_mx_ch_line">CAN: %1$s</string>
-    <string name="iptv_mx_tag_playing">IN RIPRODUZIONE</string>
     <string name="iptv_mx_watching">In visione</string>
     <string name="iptv_mx_channels">"Canali"</string>
     <string name="iptv_mx_a11y_playing">Riproducendo</string>

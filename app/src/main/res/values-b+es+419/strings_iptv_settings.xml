@@ -64,7 +64,6 @@
     <string name="iptv_gear_settings">Configuración</string>
     <string name="iptv_gear_reset_to_default">Restablecer los valores predeterminados</string>
     <string name="iptv_gear_bar_darkness">Oscuridad de la barra</string>
-    <string name="iptv_gear_info_bar_stays_for">La barra se muestra</string>
     <string name="iptv_side_menu_discover">Descubrir</string>
     <string name="iptv_guide_gear_background_color">Color de fondo</string>
     <string name="iptv_guide_gear_all_live_tv_settings">Toda la configuración de TV en vivo</string>

@@ -106,17 +106,17 @@ internal object SportsLook {
     // Translucent and a shade lighter (not flat near-black), so cards read as glass over the
     // hub's own background, matching the full-screen player's bar and gear panel. Alpha alone
     // barely shows against a background this close in tone, so the edge is bumped up too.
-    val Card get() = if (ModernLook.on) ModernLook.Card else Color(0xAD1E212C)
-    val CardRaised get() = if (ModernLook.on) ModernLook.CardRaised else Color(0xB8282C3A)
-    val Border get() = if (ModernLook.on) ModernLook.Divider else Color.White.copy(alpha = 0.20f)
-    val Divider get() = if (ModernLook.on) ModernLook.Divider else Color.White.copy(alpha = 0.08f)
-    val Dim get() = if (ModernLook.on) ModernLook.TextTertiary else Color(0xFF8B90A0)
-    val Faint get() = if (ModernLook.on) ModernLook.TextDisabled else Color(0xFF5D6170)
+    val Card get() = ModernLook.Card
+    val CardRaised get() = ModernLook.CardRaised
+    val Border get() = ModernLook.Divider
+    val Divider get() = ModernLook.Divider
+    val Dim get() = ModernLook.TextTertiary
+    val Faint get() = ModernLook.TextDisabled
     val Live = Color(0xFFE53935)
     val Flash = Color(0xFFFFD54A)
-    val Ink get() = if (ModernLook.on) ModernLook.Background else Color(0xFF0B0C10)
-    val Shape get() = RoundedCornerShape(if (ModernLook.on) 18.dp else 14.dp)
-    val SmallShape get() = RoundedCornerShape(if (ModernLook.on) 14.dp else 10.dp)
+    val Ink get() = ModernLook.Background
+    val Shape get() = RoundedCornerShape(18.dp)
+    val SmallShape get() = RoundedCornerShape(14.dp)
     // Named colours for text and badges (docs/THEME.md).
     val Soft = NuvioColors.TextSecondary
     val Gold = NuvioColors.Rating
@@ -181,7 +181,7 @@ internal fun Modifier.sportsFrame(
     focused, RoundedCornerShape(radius),
     fill = if (chosen) lerp(background, NuvioTheme.colors.Secondary, 0.26f) else background,
     edge = if (playing) androidx.compose.foundation.BorderStroke(2.dp, accent) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border),
-    lift = !ModernLook.on || ModernPrefs.scaleOn
+    lift = ModernPrefs.scaleOn
 )
 
 // ------------------------------------------------------------------ logos and marks
@@ -251,8 +251,7 @@ internal fun TeamLogo(team: TeamInfo?, size: Dp) {
                 Modifier.size(size * 0.86f)
                     .background(
                         Brush.radialGradient(
-                            if (ModernLook.on) listOf(Color.Black.copy(alpha = 0.25f), Color.Black.copy(alpha = 0f))
-                            else listOf(Color.White.copy(alpha = 0.16f), Color.Transparent)
+                            listOf(Color.Black.copy(alpha = 0.25f), Color.Black.copy(alpha = 0f))
                         ),
                         CircleShape
                     )
@@ -373,7 +372,7 @@ internal fun TeamBand(
     Row(
         modifier
             .fillMaxWidth()
-            .then(if (ModernLook.on && !ModernPrefs.cardGradient) Modifier else Modifier.background(Brush.horizontalGradient(0f to c.copy(alpha = 0.92f), 0.7f to c.copy(alpha = 0.28f), 1f to c.copy(alpha = 0.05f))))
+            .then(if (!ModernPrefs.cardGradient) Modifier else Modifier.background(Brush.horizontalGradient(0f to c.copy(alpha = 0.92f), 0.7f to c.copy(alpha = 0.28f), 1f to c.copy(alpha = 0.05f))))
             .padding(start = 9.dp, end = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -508,7 +507,7 @@ internal fun GameCard(
     val premium = sides.size != 2 && eventLook(ev, league).premium
     // Modern Interface: a game between two sides is the design's match card (same focus, click and
     // long press as below; events without two sides keep the band layout, restyled by SportsLook).
-    if (ModernLook.on && sides.size == 2) {
+    if (sides.size == 2) {
         Box(
             modifier
                 .fillMaxWidth()

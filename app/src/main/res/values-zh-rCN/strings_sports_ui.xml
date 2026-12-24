@@ -259,7 +259,6 @@
     <string name="sportsui_live_now">正在直播</string>
     <string name="sportsui_live_now_title">正在直播</string>
     <string name="sportsui_live_table">实时积分榜</string>
-    <string name="sportsui_loading_details">正在加载比赛详情…</string>
     <string name="sportsui_looking_channel">正在为 %1$s 查找频道…</string>
     <string name="sportsui_looking_channels">正在查找你的频道…</string>
     <string name="sportsui_looking_replays">正在查找回放与集锦…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">暂无即将开始的比赛。</string>
     <string name="sportsui_nothing_day">当天没有比赛。</string>
     <string name="sportsui_nothing_in_sport">%1$s 暂无即将开始的比赛。</string>
-    <string name="sportsui_nothing_more">关于本场比赛暂无更多信息。</string>
     <string name="sportsui_nothing_now">现在没有比赛。</string>
     <string name="sportsui_nothing_teams_day">当天没有你关注的球队的比赛。</string>
     <string name="sportsui_nothing_yet">还没有内容：请在下方选择一支球队。</string>
@@ -490,7 +488,6 @@
     <string name="sportsui_tables_none">你的联赛中没有积分榜（杯赛、高尔夫、网球和格斗没有）。</string>
     <string name="sportsui_tables_show_scores_bar">请在体育栏中选择“显示比分”以查看积分榜。</string>
     <string name="sportsui_tables_show_scores_hub">请返回体育中心并选择“显示比分”以查看积分榜。</string>
-    <string name="sportsui_tabs_hint">◀ ▶ 切换标签 · 返回：关闭</string>
     <string name="sportsui_team_stats">球队数据</string>
     <string name="sportsui_teams">球队</string>
     <string name="sportsui_teams_failed">无法获取该联赛的球队。请稍后再试。</string>

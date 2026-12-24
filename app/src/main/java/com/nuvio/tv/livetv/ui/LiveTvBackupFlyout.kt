@@ -1,6 +1,5 @@
 package com.nuvio.tv.livetv.ui
 
-import com.nuvio.tv.livetv.model.effectiveGuideSize
 import androidx.compose.foundation.background
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -78,16 +77,9 @@ internal fun LiveTvBackupFlyout(
     /** The Modern look's "Edit order" pill opens Channel Order; null leaves the pill out. */
     onEditOrder: (() -> Unit)? = null
 ) {
-    val sizeSettings by viewModel.settings.collectAsStateWithLifecycle()
-    val (textScale, rowScale) = if (ModernLook.on) 1f to 1f else when (sizeSettings.effectiveGuideSize) {
-        "COMPACT" -> 0.93f to 0.85f
-        "LARGE" -> 1.2f to 1.2f
-        "XLARGE" -> 1.4f to 1.4f
-        else -> 1f to 1f
-    }
     androidx.compose.runtime.CompositionLocalProvider(
-        LocalOverlayScale provides textScale,
-        LocalOverlayRowScale provides rowScale
+        LocalOverlayScale provides 1f,
+        LocalOverlayRowScale provides 1f
     ) {
         BackupFlyoutContent(viewModel, channels, gameTitle, gameChannels, playingKey, onPick, onClose, modifier, onLongPress, menuOpen, gameGuide, onEditOrder)
     }

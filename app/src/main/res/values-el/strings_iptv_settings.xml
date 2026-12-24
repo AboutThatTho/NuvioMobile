@@ -776,7 +776,6 @@
     <string name="iptv_gear_lists_ok_turns_one_on_or_off_the">LISTS · Το OK ενεργοποιεί ή απενεργοποιεί, τα βέλη το μετακινούν</string>
     <string name="iptv_gear_add_a_playlist_group_button">+  Προσθήκη ομάδας λίστας αναπαραγωγής…</string>
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Οποιαδήποτε ομάδα από οποιαδήποτε λίστα αναπαραγωγής, και δική σας</string>
-    <string name="iptv_gear_info_bar_stays_for">Η μπάρα πληροφοριών παραμένει για</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Μετά την αλλαγή καναλιού ή το πάτημα του OK</string>
     <string name="iptv_side_menu_menu_features">"Πλευρική μπάρα"</string>
     <string name="phone_same_menu">"Ίδιο μενού με τον launcher"</string>

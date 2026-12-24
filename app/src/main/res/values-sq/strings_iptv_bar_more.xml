@@ -15,9 +15,6 @@
     <string name="iptv_bar_quick_tab_hint">Skeda nën shirit (▼ e hap)</string>
     <string name="iptv_bar_bell">Zilja</string>
     <string name="iptv_bar_bell_hint">Ndiq emisionin, ose vëre filmin në Kalendarin tuaj</string>
-    <string name="iptv_bar_tag_live">● DIREKT</string>
-    <string name="iptv_bar_tag_paused">DIREKT NË PAUZË</string>
-    <string name="iptv_bar_up_next_heading">TJETRA</string>
     <string name="iptv_bar_mv_back_all">Prapa: të gjitha panelet</string>
     <string name="iptv_bar_mv_hold_full">Mbani shtypur OK: ekran i plotë</string>
     <string name="iptv_bar_mv_pick_game_again">OK: zgjidhni një ndeshje tjetër</string>

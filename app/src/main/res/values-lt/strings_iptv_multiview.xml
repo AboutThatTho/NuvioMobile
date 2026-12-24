@@ -8,7 +8,6 @@
     <string name="iptv_multiview_no_available_channels_add_a_playlist_in_live">Pasiekiamų kanalų nėra. Pridėkite grojaraštį Live TV nustatymuose.</string>
     <string name="iptv_multiview_layout">Išdėstymas</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: pritaikyti · Atgal: uždaryti</string>
-    <string name="iptv_multiview_multiview_2">Kelių vaizdų režimas</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Atkūrimas pristabdytas. Pasirinkite langą, kad bandytumėte garsą dar kartą.</string>
     <string name="iptv_multiview_reconnecting">Jungiamasi iš naujo…</string>
     <string name="iptv_multiview_sound">GARSAS</string>
@@ -32,7 +31,6 @@
     <string name="iptv_multiview_no_matching_channels">Atitinkančių kanalų nėra.</string>
     <string name="iptv_multiview_folded">Sulankstyta</string>
     <string name="iptv_multiview_open">Atidaryta</string>
-    <string name="iptv_multiview_no_program_info">Programos informacijos nėra</string>
     <string name="iptv_multiview_playing_here">Leidžiama čia</string>
     <string name="iptv_multiview_pane">Langas %1$d</string>
     <string name="iptv_multiview_current">DABARTINIS</string>

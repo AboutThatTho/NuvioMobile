@@ -18,14 +18,6 @@
     <string name="iptv_gt_from_time">"З %1$s"</string>
     <string name="iptv_gt_live_time">"Наживо %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s позаду ефіру"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ перемотка · OK пуск/пауза"</string>
-    <string name="iptv_gt_seek_hint">"▲ Вгору для перемотки"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d матч"</item>
-        <item quantity="few">"%1$d матчі"</item>
-        <item quantity="many">"%1$d матчів"</item>
-        <item quantity="other">"%1$d матчу"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"НАЗАД"</string>
     <string name="iptv_gt_key_switch_list">"інший список"</string>
     <string name="iptv_gt_key_pick_list">"вибрати список"</string>

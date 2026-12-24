@@ -8,7 +8,6 @@
     <string name="iptv_multiview_no_available_channels_add_a_playlist_in_live">Não há canais disponíveis. Adicione uma lista de reprodução nas definições de Live TV.</string>
     <string name="iptv_multiview_layout">Disposição</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: aplicar · Voltar: fechar</string>
-    <string name="iptv_multiview_multiview_2">Multivista</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Reprodução em pausa. Selecione um painel para tentar o som novamente.</string>
     <string name="iptv_multiview_reconnecting">A ligar novamente…</string>
     <string name="iptv_multiview_sound">SOM</string>
@@ -32,7 +31,6 @@
     <string name="iptv_multiview_no_matching_channels">Não há canais correspondentes.</string>
     <string name="iptv_multiview_folded">Recolhido</string>
     <string name="iptv_multiview_open">Aberta</string>
-    <string name="iptv_multiview_no_program_info">Sem informação do programa</string>
     <string name="iptv_multiview_playing_here">A reproduzir aqui</string>
     <string name="iptv_multiview_pane">Painel %1$d</string>
     <string name="iptv_multiview_current">ATUAL</string>

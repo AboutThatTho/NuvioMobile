@@ -266,7 +266,6 @@
     <string name="sportsui_live_now">ΖΩΝΤΑΝΑ ΤΩΡΑ</string>
     <string name="sportsui_live_now_title">Ζωντανά τώρα</string>
     <string name="sportsui_live_table">Ζωντανή βαθμολογία</string>
-    <string name="sportsui_loading_details">Φόρτωση των λεπτομερειών του αγώνα…</string>
     <string name="sportsui_looking_channel">Αναζήτηση καναλιού για το %1$s…</string>
     <string name="sportsui_looking_channels">Αναζήτηση στα κανάλια σας…</string>
     <string name="sportsui_looking_replays">Αναζήτηση επαναλήψεων και στιγμιότυπων…</string>
@@ -327,7 +326,6 @@
     <string name="sportsui_nothing_coming_up">Τίποτα προσεχώς ακόμα.</string>
     <string name="sportsui_nothing_day">Τίποτα αυτή την ημέρα.</string>
     <string name="sportsui_nothing_in_sport">Τίποτα προσεχώς στο %1$s ακόμα.</string>
-    <string name="sportsui_nothing_more">Τίποτα περισσότερο για αυτόν τον αγώνα ακόμα.</string>
     <string name="sportsui_nothing_now">Τίποτα αυτή τη στιγμή.</string>
     <string name="sportsui_nothing_teams_day">Τίποτα από τις ομάδες σας αυτή την ημέρα.</string>
     <string name="sportsui_nothing_yet">Τίποτα ακόμα: διαλέξτε μια ομάδα παρακάτω.</string>
@@ -490,7 +488,6 @@
     <string name="sportsui_tables_none">Καμία από τις λίγκες σας δεν έχει πίνακα (τα κύπελλα, το γκολφ, το τένις και οι μάχες δεν έχουν).</string>
     <string name="sportsui_tables_show_scores_bar">Επιλέξτε Εμφάνιση σκορ στη μπάρα Αθλημάτων για να δείτε πίνακες.</string>
     <string name="sportsui_tables_show_scores_hub">Επιστρέψτε στο Sports Hub και επιλέξτε Εμφάνιση σκορ για να δείτε πίνακες.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ καρτέλες · Back: κλείσιμο</string>
     <string name="sportsui_team_stats">ΣΤΑΤΙΣΤΙΚΑ ΟΜΑΔΩΝ</string>
     <string name="sportsui_teams">Ομάδες</string>
     <string name="sportsui_teams_failed">Δεν ήταν δυνατή η λήψη των ομάδων αυτής της λίγκας. Δοκιμάστε ξανά σε λίγο.</string>

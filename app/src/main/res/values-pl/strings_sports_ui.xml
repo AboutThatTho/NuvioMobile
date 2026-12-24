@@ -251,7 +251,6 @@
     <string name="sportsui_live_table">Tabela na żywo</string>
     <string name="sportsui_live_table_row">Tabela na żywo: %1$s</string>
     <string name="sportsui_live_word">Na żywo</string>
-    <string name="sportsui_loading_details">Wczytuję szczegóły meczu…</string>
     <string name="sportsui_looking_channel">Szukam kanału dla: %1$s…</string>
     <string name="sportsui_looking_channels">Przeszukuję Twoje kanały…</string>
     <string name="sportsui_looking_replays">Szukam powtórek i skrótów…</string>
@@ -323,7 +322,6 @@
     <string name="sportsui_nothing_coming_up">Brak nadchodzących meczów.</string>
     <string name="sportsui_nothing_day">Brak wydarzeń tego dnia.</string>
     <string name="sportsui_nothing_in_sport">Brak nadchodzących meczów: %1$s.</string>
-    <string name="sportsui_nothing_more">Na razie nic więcej o tym meczu.</string>
     <string name="sportsui_nothing_now">Teraz nic nie jest transmitowane.</string>
     <string name="sportsui_nothing_teams_day">Brak meczów Twoich drużyn tego dnia.</string>
     <string name="sportsui_nothing_yet">Na razie nic: wybierz drużynę poniżej.</string>
@@ -521,7 +519,6 @@
     <string name="sportsui_tables_none">Żadna z Twoich lig nie ma tabeli (puchary, golf, tenis i walki jej nie mają).</string>
     <string name="sportsui_tables_show_scores_bar">Wybierz „Pokaż wyniki” na pasku Sport, aby zobaczyć tabele.</string>
     <string name="sportsui_tables_show_scores_hub">Wróć do Centrum sportu i wybierz „Pokaż wyniki”, aby zobaczyć tabele.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ karty · Wstecz: zamknij</string>
     <string name="sportsui_team_stats">STATYSTYKI DRUŻYN</string>
     <string name="sportsui_teams">Drużyny</string>
     <string name="sportsui_teams_failed">Nie udało się pobrać drużyn tej ligi. Spróbuj ponownie za jakiś czas.</string>

@@ -6,7 +6,6 @@
     <string name="iptv_mx_view_label">Rodinys: %1$s</string>
     <string name="iptv_mx_show_more">Rodyti dar %1$d</string>
     <string name="iptv_mx_ch_line">KAN.: %1$s</string>
-    <string name="iptv_mx_tag_playing">LEIDŽIAMA</string>
     <string name="iptv_mx_watching">Žiūrima</string>
     <string name="iptv_mx_channels">Kanalai</string>
     <string name="iptv_mx_a11y_playing">Atkuriama</string>

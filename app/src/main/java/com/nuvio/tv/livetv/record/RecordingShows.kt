@@ -236,7 +236,6 @@ internal fun RecordedShowPage(
             }
             .focusGroup()
     ) {
-        com.nuvio.tv.livetv.ui.ThemeGlow(backdrop, Modifier.fillMaxWidth().height(260.dp))
         // A phone held upright: one page to scroll, the show and its buttons over the episodes.
         val upright = com.nuvio.tv.mobile.rememberIsMobileView()
         val side: @Composable () -> Unit = {

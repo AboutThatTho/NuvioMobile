@@ -17,13 +17,6 @@
     <string name="iptv_gt_from_time">"De la %1$s"</string>
     <string name="iptv_gt_live_time">"Live %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s în urma transmisiei"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ derulare · OK redare/pauză"</string>
-    <string name="iptv_gt_seek_hint">"▲ Sus pentru derulare"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d meci"</item>
-        <item quantity="few">"%1$d meciuri"</item>
-        <item quantity="other">"%1$d de meciuri"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"ÎNAPOI"</string>
     <string name="iptv_gt_key_switch_list">"schimbă lista"</string>
     <string name="iptv_gt_key_pick_list">"alege o listă"</string>

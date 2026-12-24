@@ -250,7 +250,6 @@
     <string name="sportsui_live_now">"AO VIVO AGORA"</string>
     <string name="sportsui_live_now_title">"Ao vivo agora"</string>
     <string name="sportsui_live_table">"Tabela ao vivo"</string>
-    <string name="sportsui_loading_details">"Carregando os detalhes do jogo…"</string>
     <string name="sportsui_looking_channel">"Procurando um canal para %1$s…"</string>
     <string name="sportsui_looking_channels">"Procurando nos seus canais…"</string>
     <string name="sportsui_looking_replays">"Procurando replays e melhores momentos…"</string>
@@ -295,7 +294,6 @@
     <string name="sportsui_nothing_coming_up">"Nada previsto ainda."</string>
     <string name="sportsui_nothing_day">"Nada neste dia."</string>
     <string name="sportsui_nothing_in_sport">"Nada previsto em %1$s ainda."</string>
-    <string name="sportsui_nothing_more">"Nada mais sobre este jogo ainda."</string>
     <string name="sportsui_nothing_now">"Nada no ar agora."</string>
     <string name="sportsui_nothing_teams_day">"Nada dos seus times neste dia."</string>
     <string name="sportsui_nothing_yet">"Nada ainda: escolha um time abaixo."</string>
@@ -437,7 +435,6 @@
     <string name="sportsui_table">"Classificação"</string>
     <string name="sportsui_table_caps">"TABELA"</string>
     <string name="sportsui_tables">"Tabelas"</string>
-    <string name="sportsui_tabs_hint">"◀ ▶ abas · Voltar: fechar"</string>
     <string name="sportsui_team_stats">"ESTATÍSTICAS DO TIME"</string>
     <string name="sportsui_teams">"Times"</string>
     <string name="sportsui_teams_followed">"%1$d seguidos"</string>

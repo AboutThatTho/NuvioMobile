@@ -267,7 +267,7 @@ internal fun GearPanel(
                 }
                 Spacer(Modifier.height(6.dp))
                 Column(
-                    if (modern) Modifier else (if (ModernLook.on) Modifier else Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())),
+                    Modifier,
                     verticalArrangement = Arrangement.spacedBy(2.dp)
                 ) {
                     var firstSet = false
@@ -685,35 +685,26 @@ private fun SubtitleAdjustmentRow(
             },
         onClick = null
     ) { focused ->
-        if (ModernLook.on) {
-            // Modern Interface (board 29): the value on a slider under its name.
-            Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    LiveText(label, size = rowSp, weight = FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
-                    LiveText(
-                        if (focused || rememberIsPhoneDevice()) "◀  $valueLabel  ▶" else valueLabel,
-                        size = rowSp, weight = FontWeight.Bold, color = gearText(focused),
-                        modifier = Modifier.mobileStepTap { change(value + it * step) }.clearAndSetSemantics { }
-                    )
-                }
-                Spacer(Modifier.height(6.dp))
-                val frac = ((value - range.first).toFloat() / (range.last - range.first).coerceAtLeast(1)).coerceIn(0f, 1f)
-                androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().height(12.dp).clearAndSetSemantics { }) {
-                    Box(Modifier.align(Alignment.CenterStart).fillMaxWidth().height(4.dp).background(LiveLook.Tint.copy(alpha = 0.16f), RoundedCornerShape(2.dp)))
-                    Box(Modifier.align(Alignment.CenterStart).width(maxWidth * frac).height(4.dp).background(NuvioTheme.colors.Secondary, RoundedCornerShape(2.dp)))
-                    Box(
-                        Modifier.align(Alignment.CenterStart).padding(start = (maxWidth - 12.dp) * frac).size(12.dp)
-                            .background(Color.White, CircleShape)
-                    )
-                }
+        // Modern Interface (board 29): the value on a slider under its name.
+        Column(Modifier.weight(1f)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                LiveText(label, size = rowSp, weight = FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
+                LiveText(
+                    if (focused || rememberIsPhoneDevice()) "◀  $valueLabel  ▶" else valueLabel,
+                    size = rowSp, weight = FontWeight.Bold, color = gearText(focused),
+                    modifier = Modifier.mobileStepTap { change(value + it * step) }.clearAndSetSemantics { }
+                )
             }
-        } else {
-            LiveText(label, size = rowSp, weight = FontWeight.Medium, color = gearText(focused), modifier = Modifier.weight(1f))
-            LiveText(
-                if (focused || rememberIsPhoneDevice()) "◀  $valueLabel  ▶" else valueLabel,
-                size = rowSp, weight = FontWeight.Bold, color = gearText(focused),
-                modifier = Modifier.mobileStepTap { change(value + it * step) }.clearAndSetSemantics { }
-            )
+            Spacer(Modifier.height(6.dp))
+            val frac = ((value - range.first).toFloat() / (range.last - range.first).coerceAtLeast(1)).coerceIn(0f, 1f)
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.fillMaxWidth().height(12.dp).clearAndSetSemantics { }) {
+                Box(Modifier.align(Alignment.CenterStart).fillMaxWidth().height(4.dp).background(LiveLook.Tint.copy(alpha = 0.16f), RoundedCornerShape(2.dp)))
+                Box(Modifier.align(Alignment.CenterStart).width(maxWidth * frac).height(4.dp).background(NuvioTheme.colors.Secondary, RoundedCornerShape(2.dp)))
+                Box(
+                    Modifier.align(Alignment.CenterStart).padding(start = (maxWidth - 12.dp) * frac).size(12.dp)
+                        .background(Color.White, CircleShape)
+                )
+            }
         }
     }
 }
@@ -761,9 +752,6 @@ internal fun quickChannelsLabel(s: com.nuvio.tv.livetv.model.LiveTvSettings): St
     return if (n == 1) stringResource(R.string.iptv_settings_1_list) else stringResource(R.string.iptv_settings_1_s_lists, n)
 }
 
-/** How long the info bar stays up; OK on the gear panel's row steps through these. */
-private val INFO_BAR_SECONDS = listOf(3, 5, 8, 10, 15)
-
 /**
  * The gear panel's Quick Channels page (the row under the play bar), with the same choices as
  * Settings: on or off, which list it opens on, its lists (on/off and their order) and adding
@@ -783,11 +771,7 @@ private fun QuickChannelsPages(
     fun save(newLists: List<PanelRowList>) = onUpdate { PanelRowLists.withLists(it, newLists) }
 
     if (adding) {
-        if (ModernLook.on) ModernPageTitle(stringResource(R.string.iptv_gear_add_playlist_group), stringResource(R.string.iptv_gear_ticked_in_row))
-        else Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
-            LiveText(stringResource(R.string.iptv_gear_page_title, stringResource(R.string.iptv_gear_add_playlist_group)), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-            LiveText(stringResource(R.string.iptv_gear_ticked_in_row), size = LiveType.Small, color = LiveLook.Tint.copy(alpha = 0.55f))
-        }
+        ModernPageTitle(stringResource(R.string.iptv_gear_add_playlist_group), stringResource(R.string.iptv_gear_ticked_in_row))
         Spacer(Modifier.height(6.dp))
         if (groups.isEmpty()) {
             GearRow(Modifier.fillMaxWidth().focusRequester(first), onClick = {}) { focused ->
@@ -797,7 +781,7 @@ private fun QuickChannelsPages(
         }
         val chosen = lists.map { it.id }.toSet()
         Column(
-            (if (ModernLook.on) Modifier else Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())),
+            Modifier,
             verticalArrangement = Arrangement.spacedBy(2.dp)
         ) {
             var lastHeading: String? = null
@@ -832,15 +816,11 @@ private fun QuickChannelsPages(
 
     val names = remember(groups) { groups.associateBy { it.id } }
     val shown = PanelRowLists.shown(settings)
-    if (ModernLook.on) ModernPageTitle(stringResource(R.string.iptv_gear_quick_channels), stringResource(R.string.iptv_gear_changes_show_right_away))
-    else Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
-        LiveText(stringResource(R.string.iptv_gear_page_title, stringResource(R.string.iptv_gear_quick_channels)), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-        LiveText(stringResource(R.string.iptv_gear_changes_show_right_away), size = LiveType.Small, color = LiveLook.OnImage.copy(alpha = 0.55f))
-    }
+    ModernPageTitle(stringResource(R.string.iptv_gear_quick_channels), stringResource(R.string.iptv_gear_changes_show_right_away))
     Spacer(Modifier.height(6.dp))
     // Everything under the title scrolls, so a long list never pushes the panel off the top.
     Column(
-        (if (ModernLook.on) Modifier else Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())),
+        Modifier,
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         GearRow(Modifier.fillMaxWidth().focusRequester(first), onClick = { onUpdate { PanelRowLists.setShown(it, !PanelRowLists.shown(it)) } }) { focused ->
@@ -894,22 +874,6 @@ private fun QuickChannelsPages(
             }
             LiveText("›", size = LiveType.Title, color = gearText(focused, dim = true))
         }
-        // On the Modern main page already (board 55 leaves it out).
-        if (!ModernLook.on) GearRow(
-            Modifier.fillMaxWidth(),
-            onClick = {
-                onUpdate {
-                    val i = INFO_BAR_SECONDS.indexOf(it.infoBannerSeconds)
-                    it.copy(infoBannerSeconds = INFO_BAR_SECONDS[(i + 1) % INFO_BAR_SECONDS.size])
-                }
-            }
-        ) { focused ->
-            Column(Modifier.weight(1f)) {
-                LiveText(stringResource(R.string.iptv_gear_info_bar_stays_for), size = rowSp, weight = if (focused) FontWeight.Bold else FontWeight.Medium, color = gearText(focused))
-                LiveText(stringResource(R.string.iptv_gear_info_bar_stays_hint), size = hintSp, color = gearText(focused, dim = true))
-            }
-            LiveText(pluralStringResource(R.plurals.iptv_settings_seconds, settings.infoBannerSeconds, settings.infoBannerSeconds), size = rowSp, weight = FontWeight.Medium, color = gearText(focused))
-        }
     }
 }
 
@@ -920,11 +884,10 @@ private fun GearArrow(icon: ImageVector, desc: String, enabled: Boolean, onClick
     var focused by remember { mutableStateOf(false) }
     Box(
         Modifier
-            .size(if (ModernLook.on) 40.dp else 34.dp)
+            .size(40.dp)
             .clip(RoundedCornerShape(10.dp))
             .then(
-                if (ModernLook.on) Modifier.muiRowFocus(focused, RoundedCornerShape(12.dp), LiveLook.Tint.copy(alpha = 0.06f))
-                else Modifier.background(if (focused) Color.White else Color.Transparent)
+                Modifier.muiRowFocus(focused, RoundedCornerShape(12.dp), LiveLook.Tint.copy(alpha = 0.06f))
             )
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = { if (enabled) onClick() }),
@@ -933,7 +896,7 @@ private fun GearArrow(icon: ImageVector, desc: String, enabled: Boolean, onClick
         Icon(
             imageVector = icon,
             contentDescription = desc,
-            tint = (if (focused && !ModernLook.on) Color(0xFF111111) else Color.White).copy(alpha = if (enabled) 1f else 0.3f),
+            tint = Color.White.copy(alpha = if (enabled) 1f else 0.3f),
             modifier = Modifier.size(20.dp)
         )
     }
@@ -963,10 +926,7 @@ private fun BackupOrderPage(
     val qualities = bo.qualities(settings)
     val playlistTag = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_playlist_tag)
     val addonTag = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_addon_tag)
-    if (ModernLook.on) ModernPageTitle(stringResource(R.string.iptv_backup_order_title), stringResource(R.string.iptv_backup_order_gear_hint))
-    else Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)) {
-        LiveText(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_gear_page_title, androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_backup_order_title)), size = LiveType.Body, weight = FontWeight.Bold, modifier = Modifier.weight(1f))
-    }
+    ModernPageTitle(stringResource(R.string.iptv_backup_order_title), stringResource(R.string.iptv_backup_order_gear_hint))
     Spacer(Modifier.height(6.dp))
     @Composable
     fun heading(text: String) = LiveText(
@@ -992,7 +952,7 @@ private fun BackupOrderPage(
         return l.toMutableList().apply { add(j, removeAt(i)) }
     }
     Column(
-        (if (ModernLook.on) Modifier else Modifier.heightIn(max = 300.dp).verticalScroll(rememberScrollState())),
+        Modifier,
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
         GearRow(Modifier.fillMaxWidth().focusRequester(first), onClick = {
@@ -1056,8 +1016,8 @@ private fun ZoomLine(label: String, value: String, firstModifier: Modifier, onMi
 }
 
 /** Text sizes of the panel's rows and their hint lines: larger in the Modern look (boards 53–55). */
-private val rowSp: androidx.compose.ui.unit.TextUnit get() = if (ModernLook.on) 15.sp else 13.sp
-private val hintSp: androidx.compose.ui.unit.TextUnit get() = if (ModernLook.on) 12.sp else 10.sp
+private val rowSp: androidx.compose.ui.unit.TextUnit get() = 15.sp
+private val hintSp: androidx.compose.ui.unit.TextUnit get() = 12.sp
 
 /** A page's heading inside More in the Modern look (boards 54, 55): ‹ and its name, then one line under it. */
 @Composable

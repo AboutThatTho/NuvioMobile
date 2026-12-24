@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">МУЛТИИЗГЛЕД</string>
     <string name="iptv_multiview_layout">Оформление</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: приложи · Назад: затвори</string>
-    <string name="iptv_multiview_multiview_2">Мултиизглед</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Възпроизвеждането е на пауза. Изберете панел, за да опитате звука отново.</string>
     <string name="iptv_multiview_reconnecting">Повторно свързване…</string>
     <string name="iptv_multiview_sound">ЗВУК</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">Няма съвпадащи канали.</string>
     <string name="iptv_multiview_folded">Свито</string>
     <string name="iptv_multiview_open">Отвори</string>
-    <string name="iptv_multiview_no_program_info">Няма информация за програмата</string>
     <string name="iptv_multiview_playing_here">Възпроизвежда се тук</string>
     <string name="iptv_multiview_pane">Панел %1$d</string>
     <string name="iptv_multiview_current">ТЕКУЩ</string>

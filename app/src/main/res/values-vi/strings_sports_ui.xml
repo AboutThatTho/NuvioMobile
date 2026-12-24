@@ -266,7 +266,6 @@
     <string name="sportsui_live_now">ĐANG DIỄN RA</string>
     <string name="sportsui_live_now_title">Đang trực tiếp</string>
     <string name="sportsui_live_table">BXH trực tiếp</string>
-    <string name="sportsui_loading_details">Đang tải chi tiết trận đấu…</string>
     <string name="sportsui_looking_channel">Đang tìm kênh cho %1$s…</string>
     <string name="sportsui_looking_channels">Đang xem qua các kênh của bạn…</string>
     <string name="sportsui_looking_replays">Đang tìm bản phát lại và điểm nhấn…</string>
@@ -327,7 +326,6 @@
     <string name="sportsui_nothing_coming_up">Chưa có gì sắp tới.</string>
     <string name="sportsui_nothing_day">Không có gì trong ngày này.</string>
     <string name="sportsui_nothing_in_sport">Chưa có gì sắp tới trong %1$s.</string>
-    <string name="sportsui_nothing_more">Chưa có thêm thông tin về trận này.</string>
     <string name="sportsui_nothing_now">Không có gì đang diễn ra.</string>
     <string name="sportsui_nothing_teams_day">Không có gì từ các đội của bạn trong ngày này.</string>
     <string name="sportsui_nothing_yet">Chưa có gì: chọn một đội bên dưới.</string>
@@ -487,7 +485,6 @@
     <string name="sportsui_tables_none">Không giải nào của bạn có bảng (cúp, golf, quần vợt và võ thuật thì không).</string>
     <string name="sportsui_tables_show_scores_bar">Chọn Hiện tỉ số trong thanh Thể thao để xem bảng.</string>
     <string name="sportsui_tables_show_scores_hub">Quay lại Thể thao và chọn Hiện tỉ số để xem bảng.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ chuyển tab · Quay lại: đóng</string>
     <string name="sportsui_team_stats">THỐNG KÊ ĐỘI</string>
     <string name="sportsui_teams">Đội</string>
     <string name="sportsui_teams_failed">Không thể tải đội của giải này. Hãy thử lại sau một lúc.</string>

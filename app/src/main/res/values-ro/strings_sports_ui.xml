@@ -258,7 +258,6 @@
     <string name="sportsui_live_now">ACUM ÎN DIRECT</string>
     <string name="sportsui_live_now_title">Acum în direct</string>
     <string name="sportsui_live_table">Clasament live</string>
-    <string name="sportsui_loading_details">Se încarcă detaliile meciului…</string>
     <string name="sportsui_looking_channel">Se caută un canal pentru %1$s…</string>
     <string name="sportsui_looking_channels">Se caută prin canalele tale…</string>
     <string name="sportsui_looking_replays">Se caută reluări și rezumate…</string>
@@ -320,7 +319,6 @@
     <string name="sportsui_nothing_coming_up">Nimic în curând încă.</string>
     <string name="sportsui_nothing_day">Nimic în această zi.</string>
     <string name="sportsui_nothing_in_sport">Nimic în curând în %1$s încă.</string>
-    <string name="sportsui_nothing_more">Nimic mai mult despre acest meci încă.</string>
     <string name="sportsui_nothing_now">Nimic acum.</string>
     <string name="sportsui_nothing_teams_day">Nimic de la echipele tale în această zi.</string>
     <string name="sportsui_nothing_yet">Nimic încă: alege o echipă de mai jos.</string>
@@ -473,7 +471,6 @@
     <string name="sportsui_tables_none">Nicio ligă de-ale tale nu are clasament (cupele, golful, tenisul și luptele n-au).</string>
     <string name="sportsui_tables_show_scores_bar">Alege Afișează scoruri în bara Sport pentru a vedea clasamentele.</string>
     <string name="sportsui_tables_show_scores_hub">Revino la Hubul Sport și alege Afișează scoruri pentru a vedea clasamentele.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ file · Înapoi: închide</string>
     <string name="sportsui_team_stats">STATISTICI ECHIPE</string>
     <string name="sportsui_teams">Echipe</string>
     <string name="sportsui_teams_failed">Nu s-au putut obține echipele acestei ligi. Încearcă din nou peste puțin timp.</string>

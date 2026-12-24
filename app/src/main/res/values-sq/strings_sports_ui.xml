@@ -259,7 +259,6 @@
     <string name="sportsui_live_now">DIREKT TANI</string>
     <string name="sportsui_live_now_title">Direkt tani</string>
     <string name="sportsui_live_table">Tabela direkte</string>
-    <string name="sportsui_loading_details">Po ngarkohen detajet e ndeshjes…</string>
     <string name="sportsui_looking_channel">Po kërkoj një kanal për %1$s…</string>
     <string name="sportsui_looking_channels">Po kërkoj nëpër kanalet tuaja…</string>
     <string name="sportsui_looking_replays">Po kërkoj përsëritje dhe momente…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">Ende asgjë në vazhdim.</string>
     <string name="sportsui_nothing_day">Asgjë këtë ditë.</string>
     <string name="sportsui_nothing_in_sport">Ende asgjë në vazhdim te %1$s.</string>
-    <string name="sportsui_nothing_more">Asgjë më shumë për këtë ndeshje ende.</string>
     <string name="sportsui_nothing_now">Asgjë tani.</string>
     <string name="sportsui_nothing_teams_day">Asgjë nga skuadrat tuaja këtë ditë.</string>
     <string name="sportsui_nothing_yet">Asgjë ende: zgjidhni një skuadër më poshtë.</string>
@@ -485,7 +483,6 @@
     <string name="sportsui_tables_none">Asnjë nga ligat tuaja nuk ka tabelë (kupat, golfi, tenisi dhe luftimet nuk kanë).</string>
     <string name="sportsui_tables_show_scores_bar">Zgjidhni Shfaq rezultatet në shiritin e Sporteve për të parë tabelat.</string>
     <string name="sportsui_tables_show_scores_hub">Kthehuni te Qendra e Sporteve dhe zgjidhni Shfaq rezultatet për të parë tabelat.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ skedat · Prapa: mbyll</string>
     <string name="sportsui_team_stats">STATISTIKAT E SKUADRËS</string>
     <string name="sportsui_teams">Skuadrat</string>
     <string name="sportsui_teams_failed">Skuadrat e kësaj lige nuk u morën dot. Provoni sërish pas pak.</string>

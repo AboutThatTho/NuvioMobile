@@ -106,7 +106,6 @@ internal class MuiSearchModel(
 /** The Modern Interface search state, or null with the classic look (then search works exactly as before). */
 @Composable
 internal fun rememberMuiSearch(): MuiSearchModel? {
-    if (!com.nuvio.tv.livetv.ui.ModernLook.on) return null
     val context = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember {
         dagger.hilt.android.EntryPointAccessors.fromApplication(

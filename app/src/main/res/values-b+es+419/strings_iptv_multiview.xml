@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="iptv_multiview_layout">Diseño</string>
-    <string name="iptv_multiview_multiview_2">Multivista</string>
     <string name="iptv_multiview_all_channels">Todos los canales</string>
     <string name="iptv_multiview_title_search">Búsqueda</string>
     <string name="iptv_multiview_title_game">Partido</string>
@@ -48,7 +47,6 @@
     <string name="iptv_multiview_view_in_sports_hub">"Ver en el centro de Deportes"</string>
     <string name="iptv_multiview_no_matching_channels">"No hay canales que coincidan."</string>
     <string name="iptv_multiview_folded">"Plegado"</string>
-    <string name="iptv_multiview_no_program_info">"Sin información del programa"</string>
     <string name="iptv_multiview_playing_here">"Reproduciéndose aquí"</string>
     <string name="iptv_multiview_pane">"Panel %1$d"</string>
     <string name="iptv_multiview_current">"ACTUAL"</string>

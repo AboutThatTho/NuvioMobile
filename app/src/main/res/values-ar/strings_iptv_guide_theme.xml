@@ -20,16 +20,6 @@
     <string name="iptv_gt_from_time">"من %1$s"</string>
     <string name="iptv_gt_live_time">"مباشر %1$s"</string>
     <string name="iptv_gt_behind_live">"متأخر %1$s عن المباشر"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ تقديم وترجيع · OK تشغيل/إيقاف مؤقت"</string>
-    <string name="iptv_gt_seek_hint">"▲ لأعلى للتقديم والترجيع"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="zero">"%1$d مباراة"</item>
-        <item quantity="one">"مباراة واحدة"</item>
-        <item quantity="two">"مباراتان"</item>
-        <item quantity="few">"%1$d مباريات"</item>
-        <item quantity="many">"%1$d مباراة"</item>
-        <item quantity="other">"%1$d مباراة"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"رجوع"</string>
     <string name="iptv_gt_key_switch_list">"تبديل القائمة"</string>
     <string name="iptv_gt_key_pick_list">"اختيار قائمة"</string>

@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 87 in 60 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 83 in 58 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -21,13 +21,12 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `livetv/multiview/`
   - `MultiviewDesign.kt`
   - `MultiviewPicker.kt` ×2
-  - `MultiviewScreen.kt` ×2
+  - `MultiviewScreen.kt`
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
   - `OnDemandHomeScreen.kt`
 - `livetv/sports/`
   - `SportsDesign.kt`
-  - `SportsGamePanel.kt`
   - `SportsGameStrip.kt`
 - `livetv/ui/`
   - `GuideGearPanel.kt`
@@ -38,9 +37,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvGuideLogoPanel.kt`
   - `LiveTvGuidePhoneList.kt`
   - `LiveTvGuideScreen.kt` ×7
-  - `LiveTvLoadingHost.kt` ×3
+  - `LiveTvLoadingHost.kt` ×2
   - `LiveTvOverlayMode.kt` ×5
-  - `LiveTvPlayerPanel.kt`
   - `LiveTvPlayerScreen.kt` ×3
 - `mobile/`
   - `MobileCameras.kt`
@@ -411,14 +409,13 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 198 in 86 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 196 in 85 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
 - `livetv/sports/`
-  - `SportsHubPanel.kt` ×2
   - `SportsTables.kt`
 - `ui/components/`
   - `AppIconChoiceDialog.kt`

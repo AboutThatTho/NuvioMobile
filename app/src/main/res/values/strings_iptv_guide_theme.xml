@@ -33,14 +33,8 @@
     <string name="iptv_gt_from_time">From %1$s</string>
     <string name="iptv_gt_live_time">Live %1$s</string>
     <string name="iptv_gt_behind_live">%1$s behind live</string>
-    <string name="iptv_gt_seek_hint_grabbed">◀ ▶ seek · OK play/pause</string>
-    <string name="iptv_gt_seek_hint">▲ Up to seek</string>
 
     <!-- The play bar's row of channels or games: how many, and what the remote's buttons do. -->
-    <plurals name="iptv_gt_games">
-        <item quantity="one">%1$d game</item>
-        <item quantity="other">%1$d games</item>
-    </plurals>
     <string name="iptv_gt_key_back">BACK</string>
     <string name="iptv_gt_key_switch_list">switch list</string>
     <string name="iptv_gt_key_pick_list">pick a list</string>

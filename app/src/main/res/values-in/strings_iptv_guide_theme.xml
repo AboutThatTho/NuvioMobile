@@ -15,11 +15,6 @@
     <string name="iptv_gt_from_time">"Dari %1$s"</string>
     <string name="iptv_gt_live_time">"Langsung %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s di belakang siaran langsung"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ geser · OK putar/jeda"</string>
-    <string name="iptv_gt_seek_hint">"▲ Atas untuk menggeser"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="other">"%1$d pertandingan"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"KEMBALI"</string>
     <string name="iptv_gt_key_switch_list">"ganti daftar"</string>
     <string name="iptv_gt_key_pick_list">"pilih daftar"</string>

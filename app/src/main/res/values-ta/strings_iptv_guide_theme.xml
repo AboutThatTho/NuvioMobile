@@ -16,12 +16,6 @@
     <string name="iptv_gt_from_time">"%1$s முதல்"</string>
     <string name="iptv_gt_live_time">"நேரலை %1$s"</string>
     <string name="iptv_gt_behind_live">"நேரலைக்குப் பின் %1$s"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ தேடு · OK இயக்கு/நிறுத்து"</string>
-    <string name="iptv_gt_seek_hint">"▲ தேட மேலே"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d ஆட்டம்"</item>
-        <item quantity="other">"%1$d ஆட்டங்கள்"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"பின்"</string>
     <string name="iptv_gt_key_switch_list">"பட்டியல் மாற்று"</string>
     <string name="iptv_gt_key_pick_list">"பட்டியல் தேர்"</string>

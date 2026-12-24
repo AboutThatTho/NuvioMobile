@@ -259,7 +259,6 @@
     <string name="sportsui_live_now">НА ЖИВО СЕГА</string>
     <string name="sportsui_live_now_title">На живо сега</string>
     <string name="sportsui_live_table">Класиране на живо</string>
-    <string name="sportsui_loading_details">Зареждам подробностите за мача…</string>
     <string name="sportsui_looking_channel">Търся канал за %1$s…</string>
     <string name="sportsui_looking_channels">Преглеждам каналите ви…</string>
     <string name="sportsui_looking_replays">Търся повторения и акценти…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">Още нищо предстоящо.</string>
     <string name="sportsui_nothing_day">Нищо в този ден.</string>
     <string name="sportsui_nothing_in_sport">Още нищо предстоящо в %1$s.</string>
-    <string name="sportsui_nothing_more">Още нищо повече за този мач.</string>
     <string name="sportsui_nothing_now">В момента нищо не се излъчва.</string>
     <string name="sportsui_nothing_teams_day">Нищо от вашите отбори в този ден.</string>
     <string name="sportsui_nothing_yet">Още нищо: изберете отбор по-долу.</string>
@@ -490,7 +488,6 @@
     <string name="sportsui_tables_none">Никоя от лигите ви няма таблица (купите, голфът, тенисът и боевете нямат).</string>
     <string name="sportsui_tables_show_scores_bar">Изберете Покажи резултати в лентата Спорт, за да видите таблици.</string>
     <string name="sportsui_tables_show_scores_hub">Върнете се в Спортния център и изберете Покажи резултати, за да видите таблици.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ раздели · Назад: затвори</string>
     <string name="sportsui_team_stats">СТАТИСТИКА НА ОТБОРИТЕ</string>
     <string name="sportsui_teams">Отбори</string>
     <string name="sportsui_teams_failed">Отборите на тази лига не можаха да се заредят. Опитайте отново след малко.</string>

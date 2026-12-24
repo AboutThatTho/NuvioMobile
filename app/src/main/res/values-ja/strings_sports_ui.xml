@@ -259,7 +259,6 @@
     <string name="sportsui_live_now">放送中</string>
     <string name="sportsui_live_now_title">ライブ中</string>
     <string name="sportsui_live_table">リアルタイム順位表</string>
-    <string name="sportsui_loading_details">試合の詳細を読み込んでいます…</string>
     <string name="sportsui_looking_channel">%1$sのチャンネルを探しています…</string>
     <string name="sportsui_looking_channels">チャンネルを確認しています…</string>
     <string name="sportsui_looking_replays">リプレイとハイライトを探しています…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">まだ予定がありません。</string>
     <string name="sportsui_nothing_day">この日は何もありません。</string>
     <string name="sportsui_nothing_in_sport">%1$sではまだ予定がありません。</string>
-    <string name="sportsui_nothing_more">この試合について、まだ詳しい情報はありません。</string>
     <string name="sportsui_nothing_now">今放送中のものはありません。</string>
     <string name="sportsui_nothing_teams_day">この日はあなたのチームの試合はありません。</string>
     <string name="sportsui_nothing_yet">まだありません：下でチームを選んでください。</string>
@@ -490,7 +488,6 @@
     <string name="sportsui_tables_none">順位表のあるリーグがありません（カップ、ゴルフ、テニス、格闘技にはありません）。</string>
     <string name="sportsui_tables_show_scores_bar">順位表を見るには、スポーツバーで「スコアを表示」を選んでください。</string>
     <string name="sportsui_tables_show_scores_hub">スポーツハブに戻り、「スコアを表示」を選ぶと順位表が見られます。</string>
-    <string name="sportsui_tabs_hint">◀ ▶ タブ・戻る：閉じる</string>
     <string name="sportsui_team_stats">チーム成績</string>
     <string name="sportsui_teams">チーム</string>
     <string name="sportsui_teams_failed">このリーグのチームを取得できませんでした。しばらくしてからもう一度試してください。</string>

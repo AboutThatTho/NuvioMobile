@@ -16,12 +16,6 @@
     <string name="iptv_gt_from_time">"Από %1$s"</string>
     <string name="iptv_gt_live_time">"Ζωντανά %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s πίσω από το ζωντανό"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ αναζήτηση · OK αναπαραγωγή/παύση"</string>
-    <string name="iptv_gt_seek_hint">"▲ Πάνω για αναζήτηση"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d αγώνας"</item>
-        <item quantity="other">"%1$d αγώνες"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"ΠΙΣΩ"</string>
     <string name="iptv_gt_key_switch_list">"αλλαγή λίστας"</string>
     <string name="iptv_gt_key_pick_list">"επιλογή λίστας"</string>

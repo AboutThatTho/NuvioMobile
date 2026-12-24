@@ -18,14 +18,6 @@
     <string name="iptv_gt_from_time">"מ-%1$s"</string>
     <string name="iptv_gt_live_time">"שידור חי %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s מאחורי השידור החי"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ דילוג · OK ניגון/השהיה"</string>
-    <string name="iptv_gt_seek_hint">"▲ למעלה לדילוג"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"משחק %1$d"</item>
-        <item quantity="two">"%1$d משחקים"</item>
-        <item quantity="many">"%1$d משחקים"</item>
-        <item quantity="other">"%1$d משחקים"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"חזרה"</string>
     <string name="iptv_gt_key_switch_list">"החלפת רשימה"</string>
     <string name="iptv_gt_key_pick_list">"בחירת רשימה"</string>

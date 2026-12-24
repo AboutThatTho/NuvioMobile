@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">सूचियाँ · OK से चालू/बंद करें, तीर से हिलाएँ</string>
     <string name="iptv_gear_add_playlist_group_row">+  प्लेलिस्ट ग्रुप जोड़ें…</string>
     <string name="iptv_gear_add_playlist_group_hint">किसी भी प्लेलिस्ट का कोई भी ग्रुप, आपका अपना भी</string>
-    <string name="iptv_gear_info_bar_stays_hint">चैनल बदलने या OK दबाने के बाद</string>
     <string name="iptv_calendar_on_channel">%1$s पर · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">अभी कुछ घोषित नहीं हुआ</string>
     <string name="iptv_calendar_recording_gone">वह रिकॉर्डिंग अब नहीं है</string>
@@ -603,7 +602,6 @@
     <string name="iptv_sports_live_table_line">लाइव तालिका: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · लाइव तालिका</string>
     <string name="iptv_sports_ok_game_info">OK · गेम की जानकारी</string>
-    <string name="iptv_multiview_sports_kicker">स्पोर्ट्स</string>
     <string name="iptv_multiview_streams">स्ट्रीम</string>
     <string name="iptv_multiview_all_panes">सभी पैन</string>
     <string name="iptv_multiview_full_screen">पूरी स्क्रीन</string>

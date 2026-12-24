@@ -8,7 +8,6 @@
     <string name="iptv_multiview_no_available_channels_add_a_playlist_in_live">Nessun canale disponibile. Aggiungi una playlist nelle impostazioni Live TV.</string>
     <string name="iptv_multiview_layout">Aspetto</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: applica · Indietro: chiudi</string>
-    <string name="iptv_multiview_multiview_2">Multivista</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Riproduzione in pausa. Seleziona un riquadro per riprovare l\'audio.</string>
     <string name="iptv_multiview_reconnecting">Riconnessione in corso…</string>
     <string name="iptv_multiview_sound">AUDIO</string>
@@ -31,7 +30,6 @@
     <string name="iptv_multiview_no_matching_channels">Nessun canale corrispondente.</string>
     <string name="iptv_multiview_folded">Ridotto</string>
     <string name="iptv_multiview_open">Aperto</string>
-    <string name="iptv_multiview_no_program_info">Nessuna informazione sul programma</string>
     <string name="iptv_multiview_playing_here">In riproduzione qui</string>
     <string name="iptv_multiview_pane">Riquadro %1$d</string>
     <string name="iptv_multiview_current">CORRENTE</string>

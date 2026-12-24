@@ -259,7 +259,6 @@
     <string name="sportsui_live_now">এখন লাইভ</string>
     <string name="sportsui_live_now_title">এখন লাইভ</string>
     <string name="sportsui_live_table">লাইভ পয়েন্ট তালিকা</string>
-    <string name="sportsui_loading_details">খেলার বিস্তারিত লোড হচ্ছে…</string>
     <string name="sportsui_looking_channel">%1$s-এর জন্য চ্যানেল খোঁজা হচ্ছে…</string>
     <string name="sportsui_looking_channels">আপনার চ্যানেলগুলো দেখা হচ্ছে…</string>
     <string name="sportsui_looking_replays">রিপ্লে ও হাইলাইটস খোঁজা হচ্ছে…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">এখনও কিছু আসছে না।</string>
     <string name="sportsui_nothing_day">এই দিনে কিছু নেই।</string>
     <string name="sportsui_nothing_in_sport">%1$s-এ এখনও কিছু আসছে না।</string>
-    <string name="sportsui_nothing_more">এই খেলা নিয়ে এখনও আর কিছু নেই।</string>
     <string name="sportsui_nothing_now">এখন কিছু চলছে না।</string>
     <string name="sportsui_nothing_teams_day">এই দিনে আপনার টিমগুলোর কিছু নেই।</string>
     <string name="sportsui_nothing_yet">এখনও কিছু নেই: নিচে একটি টিম বেছে নিন।</string>
@@ -489,7 +487,6 @@
     <string name="sportsui_tables_none">আপনার কোনো লিগের টেবিল নেই (কাপ, গলফ, টেনিস ও ফাইটের নেই)।</string>
     <string name="sportsui_tables_show_scores_bar">টেবিল দেখতে স্পোর্টস বারে স্কোর দেখান বেছে নিন।</string>
     <string name="sportsui_tables_show_scores_hub">স্পোর্টস হাবে ফিরে টেবিল দেখতে স্কোর দেখান বেছে নিন।</string>
-    <string name="sportsui_tabs_hint">◀ ▶ ট্যাব · Back: বন্ধ করুন</string>
     <string name="sportsui_team_stats">টিমের পরিসংখ্যান</string>
     <string name="sportsui_teams">দল</string>
     <string name="sportsui_teams_failed">এই লিগের টিম আনা যায়নি। একটু পরে আবার চেষ্টা করুন।</string>

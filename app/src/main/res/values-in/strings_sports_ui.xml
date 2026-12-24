@@ -255,7 +255,6 @@
     <string name="sportsui_live_now">LIVE SEKARANG</string>
     <string name="sportsui_live_now_title">Live Sekarang</string>
     <string name="sportsui_live_table">Klasemen langsung</string>
-    <string name="sportsui_loading_details">Memuat detail pertandingan…</string>
     <string name="sportsui_looking_channel">Mencari channel untuk %1$s…</string>
     <string name="sportsui_looking_channels">Mencari di channel-mu…</string>
     <string name="sportsui_looking_replays">Mencari tayangan ulang dan highlight…</string>
@@ -318,7 +317,6 @@
     <string name="sportsui_nothing_coming_up">Belum ada yang akan tayang.</string>
     <string name="sportsui_nothing_day">Tidak ada acara hari ini.</string>
     <string name="sportsui_nothing_in_sport">Belum ada yang akan tayang di %1$s.</string>
-    <string name="sportsui_nothing_more">Belum ada info lain tentang pertandingan ini.</string>
     <string name="sportsui_nothing_now">Tidak ada yang tayang saat ini.</string>
     <string name="sportsui_nothing_teams_day">Tidak ada pertandingan timmu hari ini.</string>
     <string name="sportsui_nothing_yet">Belum ada: pilih tim di bawah.</string>
@@ -478,7 +476,6 @@
     <string name="sportsui_tables_none">Tidak ada ligamu yang punya klasemen (piala, golf, tenis, dan tarung tidak punya).</string>
     <string name="sportsui_tables_show_scores_bar">Pilih Tampilkan Skor di bar Olahraga untuk melihat klasemen.</string>
     <string name="sportsui_tables_show_scores_hub">Kembali ke Sports Hub lalu pilih Tampilkan Skor untuk melihat klasemen.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ tab · Kembali: tutup</string>
     <string name="sportsui_team_stats">STATISTIK TIM</string>
     <string name="sportsui_teams">Tim</string>
     <string name="sportsui_teams_failed">Tim liga ini gagal dimuat. Coba lagi sebentar lagi.</string>

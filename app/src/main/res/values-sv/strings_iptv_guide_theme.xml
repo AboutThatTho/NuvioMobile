@@ -16,12 +16,6 @@
     <string name="iptv_gt_from_time">"Från %1$s"</string>
     <string name="iptv_gt_live_time">"Direkt %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s efter direktsändningen"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ spola · OK spela/pausa"</string>
-    <string name="iptv_gt_seek_hint">"▲ Upp för att spola"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d match"</item>
-        <item quantity="other">"%1$d matcher"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"BAKÅT"</string>
     <string name="iptv_gt_key_switch_list">"byt lista"</string>
     <string name="iptv_gt_key_pick_list">"välj en lista"</string>
