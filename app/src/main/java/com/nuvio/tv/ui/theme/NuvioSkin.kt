@@ -54,6 +54,8 @@ data class SkinParts(
     /** Rows of a list. */
     val rowCorner: Dp = NuvioRadii.tokens.md,
     val fieldCorner: Dp = NuvioRadii.tokens.md,
+    /** Buttons and cards over artwork (Home's top bar). */
+    val overlayCorner: Dp = 10.dp,
     /** Dialogs and menus. */
     val dialogCorner: Dp = NuvioRadii.tokens.xl,
     /** The ring round a highlighted tile. */
@@ -91,6 +93,10 @@ class NuvioSkin(
     val navIcon: Color? = null,
     /** Buttons over artwork (the top bar's). */
     val overlayButton: Color = Color.Black.copy(alpha = 0.35f),
+    /** Their icons and text (the clock's too), the line round them, and a button set into one (Now Playing's controls). */
+    val overlayInk: Color = Color.White,
+    val overlayEdge: Color = Color.White.copy(alpha = 0.12f),
+    val overlayRaised: Color = Color.White.copy(alpha = 0.08f),
     /** Light edge on tabs and small buttons; null: none. */
     val controlRim: Color? = null,
     /** The ring on a highlighted button or row, which also lights up in the highlight colour; null: the accent ring only. */
@@ -171,6 +177,9 @@ data class SkinSpec(
     val sideMenuPill: Boolean = false,
     val navIcon: SkinTone? = null,
     val overlayButton: SkinTone = SkinTone.Fixed(Color.Black.copy(alpha = 0.35f)),
+    val overlayInk: SkinTone = SkinTone.Fixed(Color.White),
+    val overlayEdge: SkinTone = SkinTone.Fixed(Color.White.copy(alpha = 0.12f)),
+    val overlayRaised: SkinTone = SkinTone.Fixed(Color.White.copy(alpha = 0.08f)),
     val controlRim: SkinTone? = null,
     val controlFocusRing: SkinTone? = null,
     val pages: SkinPagesSpec? = null,
@@ -218,6 +227,9 @@ object NuvioSkins {
             sideMenuPill = spec.sideMenuPill,
             navIcon = spec.navIcon?.color(),
             overlayButton = spec.overlayButton.color(),
+            overlayInk = spec.overlayInk.color(),
+            overlayEdge = spec.overlayEdge.color(),
+            overlayRaised = spec.overlayRaised.color(),
             controlRim = spec.controlRim?.color(),
             controlFocusRing = spec.controlFocusRing?.color(),
             pages = spec.pages?.run { SkinPageColors(card.color(), raised.color(), focus.color(), line.color(), track.color()) },

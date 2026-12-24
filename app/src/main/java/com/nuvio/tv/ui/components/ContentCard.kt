@@ -57,7 +57,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.ui.util.contentTextDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
-import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -389,11 +388,8 @@ fun ContentCard(
                 ),
             shape = cardShape,
             containerColor = Color.Transparent,
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
-                shape = cardShape
-            ),
-            focusedScale = posterCardStyle.focusedScale
+            focusedBorder = nuvioPosterRing(posterCardStyle, cardShape),
+            focusedScale = nuvioPosterLift(posterCardStyle)
         ) {
             Box(
                 modifier = Modifier
@@ -703,7 +699,7 @@ fun ContentCard(
                                             NuvioTheme.spacing.hairline,
                                             NuvioTheme.extendedColors.textSecondary.copy(alpha = 0.55f)
                                         ),
-                                        shape = RoundedCornerShape(4.dp)
+                                        shape = RoundedCornerShape(NuvioTheme.radii.xs)
                                     )
                                     .padding(horizontal = NuvioTheme.spacing.sm, vertical = 2.dp),
                                 contentAlignment = Alignment.Center

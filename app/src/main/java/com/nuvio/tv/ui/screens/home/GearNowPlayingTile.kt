@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.overlayEdge
+import com.nuvio.tv.ui.components.overlayShape
+import com.nuvio.tv.ui.components.NUVIO_OVERLAY_HEIGHT
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -72,9 +75,9 @@ internal fun rememberGearNowPlaying(): NowPlayingInfo? {
 }
 
 /** The measures of a [NowPlayingBar]: the gear panel's, and the smaller one that fits Home's top bar. */
-internal enum class NowPlayingBarSize(val height: Dp, val corner: Dp, val art: Dp, val button: Dp, val icon: Dp, val gap: Dp, val side: Dp) {
-    PANEL(64.dp, 18.dp, 40.dp, 38.dp, 20.dp, 6.dp, 12.dp),
-    TOP_BAR(36.dp, 10.dp, 26.dp, 26.dp, 16.dp, 4.dp, 6.dp)
+internal enum class NowPlayingBarSize(val height: Dp, val art: Dp, val button: Dp, val icon: Dp, val gap: Dp, val side: Dp) {
+    PANEL(64.dp, 40.dp, 38.dp, 20.dp, 6.dp, 12.dp),
+    TOP_BAR(NUVIO_OVERLAY_HEIGHT, 26.dp, 26.dp, 16.dp, 4.dp, 6.dp)
 }
 
 /** The gear panel's Now Playing, over its pins and tiles. */
@@ -85,7 +88,7 @@ internal fun GearNowPlayingTile(now: NowPlayingInfo, onOpen: () -> Unit) =
 /**
  * What's playing, on Home and in the gear panel: the song (OK opens its player), then the controls picked in
  * Settings > Launcher > Now Playing. The highlight is only on the part it is on. Home's floats over the artwork, so it is
- * see-through ([HomeBarGlass]) with the top bar's own highlight; the panel's looks like the panel's tiles.
+ * see-through (the theme's overlay values) with the top bar's own highlight; the panel's looks like the panel's tiles.
  */
 @Composable
 internal fun NowPlayingBar(
@@ -97,8 +100,8 @@ internal fun NowPlayingBar(
     onLongClick: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
-    val shape = RoundedCornerShape(size.corner)
     val panel = size == NowPlayingBarSize.PANEL
+    val shape = if (panel) RoundedCornerShape(PANEL_CORNER) else overlayShape()
     val controls by remember { NowPlayingControls.shown(context) }.collectAsStateWithLifecycle()
     val heart = if (NowPlayingControl.FAVORITE in controls) rememberNowPlayingHeart(now) else null
     val previous = NowPlayingControl.PREVIOUS in controls && now.canSkipPrevious
@@ -107,8 +110,8 @@ internal fun NowPlayingBar(
     Row(
         modifier
             .height(size.height)
-            .background(if (panel) NuvioButtonColors.container else HomeBarGlass.fill, shape)
-            .then(if (panel) Modifier else Modifier.border(HomeBarGlass.outline, shape))
+            .background(if (panel) NuvioButtonColors.container else NuvioTheme.skin.overlayButton, shape)
+            .then(if (panel) Modifier else Modifier.border(overlayEdge(), shape))
             .padding(end = if (previous || play || next || heart != null) size.gap + NuvioTheme.spacing.xxs else 0.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(size.gap)
@@ -166,15 +169,18 @@ internal fun NowPlayingBar(
     }
 }
 
+/** The gear panel's bars: this and the pins. */
+internal val PANEL_CORNER = 18.dp
+
 /** Two lines of text have to fit Home's low top bar. */
 private const val TIGHT_LINE = 1.2f
 
 @Composable
 private fun barColors(panel: Boolean, container: Color) = CardDefaults.colors(
     containerColor = container,
-    contentColor = if (panel) NuvioButtonColors.content else HomeBarGlass.content,
+    contentColor = if (panel) NuvioButtonColors.content else NuvioTheme.skin.overlayInk,
     focusedContainerColor = if (panel) NuvioButtonColors.focusedContainer else NuvioTheme.colors.FocusBackground,
-    focusedContentColor = if (panel) NuvioButtonColors.focusedContent else HomeBarGlass.content
+    focusedContentColor = if (panel) NuvioButtonColors.focusedContent else NuvioTheme.skin.overlayInk
 )
 
 @Composable
@@ -188,7 +194,7 @@ private fun ControlButton(size: NowPlayingBarSize, icon: ImageVector, label: Int
         onClick = onClick,
         shape = CardDefaults.shape(CircleShape),
         // A shade lighter than the bar, so each button shows on it.
-        colors = barColors(panel, if (panel) NuvioButtonColors.content.copy(alpha = 0.12f) else HomeBarGlass.button),
+        colors = barColors(panel, if (panel) NuvioButtonColors.content.copy(alpha = 0.12f) else NuvioTheme.skin.overlayRaised),
         border = CardDefaults.border(focusedBorder = barFocus(panel, CircleShape)),
         scale = CardDefaults.scale(focusedScale = 1.05f)
     ) {

@@ -710,10 +710,7 @@ fun ContinueWatchingCard(
         focusedBorder = if (textBelowArtwork || com.nuvio.tv.mobile.rememberIsMobileView()) { // Nothing is highlighted on a phone
             Border.None
         } else {
-            Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = cwCardShape
-            )
+            nuvioTileRing(cwCardShape)
         }
     ) {
         if (isWideStyle) {
@@ -779,7 +776,7 @@ fun ContinueWatchingCard(
                     .then(
                         if (textBelowArtwork && isFocused && !com.nuvio.tv.mobile.rememberIsMobileView()) {
                             Modifier.border(
-                                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                                border = nuvioTileRing(cwClipShape).border,
                                 shape = cwClipShape
                             )
                         } else {
@@ -889,7 +886,7 @@ fun ContinueWatchingCard(
                             .then(
                                 if (isPosterStyle) {
                                     Modifier
-                                        .clip(RoundedCornerShape(999.dp))
+                                        .clip(RoundedCornerShape(NuvioTheme.radii.full))
                                         .background(NuvioTheme.colors.Background.copy(alpha = 0.7f))
                                         .padding(NuvioTheme.spacing.xxs)
                                 } else {
@@ -900,14 +897,14 @@ fun ContinueWatchingCard(
                         Box(
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .clip(RoundedCornerShape(1.5.dp))
+                                .clip(RoundedCornerShape(NuvioTheme.radii.full))
                                 .height(3.dp)
                                 .background(Color.Black.copy(alpha = 0.3f))
                         ) {
                             Box(
                                 modifier = Modifier
                                     .fillMaxWidth(progressFraction)
-                                    .clip(RoundedCornerShape(1.5.dp))
+                                    .clip(RoundedCornerShape(NuvioTheme.radii.full))
                                     .height(3.dp)
                                     .background(NuvioTheme.colors.Secondary)
                             )
@@ -1093,14 +1090,14 @@ private fun WideCardContent(
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(1.5.dp))
+                        .clip(RoundedCornerShape(NuvioTheme.radii.full))
                         .height(3.dp)
                         .background(Color.Black.copy(alpha = 0.3f))
                 ) {
                     Box(
                         modifier = Modifier
                             .fillMaxWidth(progressFraction)
-                            .clip(RoundedCornerShape(1.5.dp))
+                            .clip(RoundedCornerShape(NuvioTheme.radii.full))
                             .height(3.dp)
                             .background(NuvioTheme.colors.Secondary)
                     )

@@ -43,6 +43,7 @@ object NuvioPrimitives {
     val rose300 = Color(0xFFEC407A)
     val rating = Color(0xFFFFD700)
     val error = Color(0xFFCF6679)
+    val errorContainer = Color(0xFF5A1C1C) // theme-check: ok: the palette itself
     val warning = Color(0xFFFFB74D)
     val success = Color(0xFF4CAF50)
     val info = Color(0xFF29B6F6)

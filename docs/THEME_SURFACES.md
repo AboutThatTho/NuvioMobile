@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 83 in 58 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 81 in 57 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -57,7 +57,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverDropDown.kt`
 - `ui/screens/home/`
   - `HomeSettingsDrawer.kt`
-  - `NotificationsDrawer.kt` ×2
 - `ui/screens/library/`
   - `LibraryListDialogs.kt`
 - `ui/screens/party/`
@@ -198,8 +197,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `HomeMixMenu.kt` ×2
   - `HomePosterOptionsDialog.kt`
   - `HomeQuickSettings.kt` ×2
-  - `HomeScreen.kt`
   - `HomeTvInputs.kt`
+  - `NotificationsDrawer.kt`
   - `SetupCompileCover.kt`
 - `ui/screens/library/`
   - `LibraryCloud.kt`
@@ -413,7 +412,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 195 in 84 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 189 in 83 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -423,6 +422,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `SportsTables.kt`
 - `ui/components/`
   - `AppIconChoiceDialog.kt`
+  - `NuvioOverlay.kt`
   - `NuvioParts.kt` ×3
   - `P2pConsentDialog.kt` ×3
   - `ProfileEditorTabs.kt`
@@ -466,8 +466,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `GearNowPlayingTile.kt`
   - `HeroLandingActions.kt`
   - `HomeNowPlayingCard.kt`
-  - `HomeTopBarHeader.kt` ×4
-  - `NotificationsDrawer.kt` ×3
 - `ui/screens/library/`
   - `LibraryCloud.kt` ×3
   - `LibrarySelectors.kt`
@@ -610,15 +608,13 @@ Light edge of a small control at rest (`skinControlBorder`). 2 in 2 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 34 in 10 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 30 in 9 files.
 
 - `./`
   - `MainSidebarLegacy.kt` ×3
   - `ModernSidebarBlurPanel.kt` ×3
 - `ui/screens/account/`
   - `AuthQrSignInScreen.kt` ×8
-- `ui/screens/home/`
-  - `NotificationsDrawer.kt` ×4
 - `ui/screens/party/`
   - `PartyCode.kt` ×2
 - `ui/screens/player/`
@@ -677,7 +673,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 61 in 32 files.
+Other values of the theme (`NuvioTheme.skin`). 84 in 39 files.
 
 - `./`
   - `MainActivity.kt`
@@ -701,21 +697,28 @@ Other values of the theme (`NuvioTheme.skin`). 61 in 32 files.
   - `NuvioButtons.kt` ×2
   - `NuvioDialog.kt`
   - `NuvioMenu.kt`
+  - `NuvioOverlay.kt` ×6
   - `NuvioParts.kt` ×3
   - `NuvioTabs.kt` ×6
-  - `NuvioTile.kt` ×4
+  - `NuvioTile.kt` ×5
 - `ui/navigation/`
   - `PageBesideMenu.kt`
 - `ui/screens/home/`
+  - `GearNowPlayingTile.kt` ×4
+  - `HomeNowPlayingCard.kt`
+  - `HomeScreen.kt`
   - `HomeSettingsDrawer.kt` ×2
-  - `HomeTopBarHeader.kt` ×4
+  - `HomeSportsCard.kt` ×5
+  - `HomeTopBarHeader.kt` ×2
+  - `HomeTopBarPlayingSlot.kt`
+  - `HomeVpnChip.kt`
   - `NotificationsDrawer.kt`
 - `ui/screens/settings/`
   - `SettingsDesignSystem.kt` ×5
   - `SettingsScreen.kt` ×2
   - `ThemePickerSettings.kt`
   - `ThemeSamplePage.kt`
-  - `TopBarEditor.kt`
+  - `TopBarEditor.kt` ×6
 - `ui/theme/`
   - `NuvioButtonColors.kt` ×2
 - `music/`

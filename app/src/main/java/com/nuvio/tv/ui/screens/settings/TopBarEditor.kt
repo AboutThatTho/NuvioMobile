@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.overlayEdge
+import com.nuvio.tv.ui.components.overlayShape
+import com.nuvio.tv.ui.components.NUVIO_OVERLAY_HEIGHT
 import com.nuvio.tv.ui.screens.home.HomeProfile
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -286,10 +289,10 @@ private fun PieceSlot(chosen: Boolean, focused: Boolean, grabbed: Boolean, hidde
 private fun Piece(piece: HomeTopBarItem, vpnOn: Boolean, together: Boolean) {
     when (piece) {
         HomeTopBarItem.NOW_PLAYING -> PieceButton {
-            Icon(Icons.Default.MusicNote, contentDescription = null, tint = PieceInk, modifier = Modifier.size(16.dp))
-            Text(stringResource(R.string.launcher_settings_section_now_playing), style = MaterialTheme.typography.labelMedium, color = PieceInk, maxLines = 1)
-            Icon(Icons.Default.Pause, contentDescription = null, tint = PieceInk, modifier = Modifier.size(16.dp))
-            Icon(Icons.Default.SkipNext, contentDescription = null, tint = PieceInk, modifier = Modifier.size(16.dp))
+            Icon(Icons.Default.MusicNote, contentDescription = null, tint = NuvioTheme.skin.overlayInk, modifier = Modifier.size(16.dp))
+            Text(stringResource(R.string.launcher_settings_section_now_playing), style = MaterialTheme.typography.labelMedium, color = NuvioTheme.skin.overlayInk, maxLines = 1)
+            Icon(Icons.Default.Pause, contentDescription = null, tint = NuvioTheme.skin.overlayInk, modifier = Modifier.size(16.dp))
+            Icon(Icons.Default.SkipNext, contentDescription = null, tint = NuvioTheme.skin.overlayInk, modifier = Modifier.size(16.dp))
         }
         HomeTopBarItem.VPN -> HomeVpnBadge(vpnOn)
         HomeTopBarItem.TV_INPUTS -> PieceIcon(Icons.Default.Tv)
@@ -305,27 +308,25 @@ private fun Piece(piece: HomeTopBarItem, vpnOn: Boolean, together: Boolean) {
 }
 
 @Composable
-private fun PiecePicture(profile: HomeProfile) = Box(Modifier.border(NuvioTheme.spacing.hairline, PieceInk.copy(alpha = 0.12f), CircleShape)) {
+private fun PiecePicture(profile: HomeProfile) = Box(Modifier.border(overlayEdge(), CircleShape)) {
     ProfileAvatarCircle(profile.name, profile.colorHex, size = PIECE_HEIGHT, avatarImageUrl = profile.avatarImageUrl, imageCrossfade = false)
 }
 
 @Composable
-private fun PieceIcon(icon: ImageVector) = PieceButton { Icon(icon, contentDescription = null, tint = PieceInk, modifier = Modifier.size(18.dp)) }
+private fun PieceIcon(icon: ImageVector) = PieceButton { Icon(icon, contentDescription = null, tint = NuvioTheme.skin.overlayInk, modifier = Modifier.size(18.dp)) }
 
 @Composable
 private fun PieceButton(content: @Composable () -> Unit) {
-    val shape = RoundedCornerShape(10.dp)
+    val shape = overlayShape()
     Row(
         Modifier
             .height(PIECE_HEIGHT)
             .background(NuvioTheme.skin.overlayButton, shape)
-            .border(NuvioTheme.spacing.hairline, PieceInk.copy(alpha = 0.12f), shape)
+            .border(overlayEdge(), shape)
             .padding(horizontal = 9.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) { content() }
 }
 
-private val PIECE_HEIGHT = 36.dp
-/** The bar is drawn over artwork: white in every theme (HomeTopBarHeader). */
-private val PieceInk = Color.White // theme-check: ok: as the real bar
+private val PIECE_HEIGHT = NUVIO_OVERLAY_HEIGHT
