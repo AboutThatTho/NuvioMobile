@@ -92,16 +92,17 @@ internal fun MobileWelcome(
 
     BoxWithConstraints(Modifier.fillMaxSize().promoGlowBackground().safeDrawingPadding()) {
         val beside = maxWidth >= 640.dp && maxWidth > maxHeight
+        val brandRoom = if (beside) maxWidth - 80.dp - 32.dp - CARD_WIDTH else minOf(maxWidth - 48.dp, 420.dp)
         if (beside) Row(
             Modifier.fillMaxSize().padding(horizontal = 40.dp),
             horizontalArrangement = Arrangement.spacedBy(32.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Box(Modifier.weight(1f)) { Brand(this@BoxWithConstraints.maxWidth - 80.dp - 32.dp - CARD_WIDTH) }
+            Box(Modifier.weight(1f)) { Brand(brandRoom) }
             Scrolling(Modifier.width(CARD_WIDTH)) { card() }
         } else Scrolling(Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
             Column(Modifier.widthIn(max = 420.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                Brand(minOf(maxWidth - 48.dp, 420.dp))
+                Brand(brandRoom)
                 Spacer(Modifier.height(16.dp))
                 card()
             }
