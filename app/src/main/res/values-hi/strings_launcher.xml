@@ -559,6 +559,8 @@
     <string name="side_menu_logo_desc">साइड मेनू में सबसे ऊपर Nuvio Launcher का लोगो, ऐप आइकन के लिए चुने रंग में। बंद होने पर पेज पूरा मेनू भर लेते हैं।</string>
     <string name="side_menu_clock_box">समय और मौसम के चारों ओर बॉक्स</string>
     <string name="side_menu_clock_box_desc">होम पर समय और मौसम को साइड मेन्यू जैसे एक बॉक्स में साथ दिखाता है।</string>
+    <string name="settings_section_tabs">सेक्शन टैब के रूप में दिखाएँ</string>
+    <string name="settings_section_tabs_desc">लाइव टीवी की तरह पेज के सेक्शन ऊपर टैब की पंक्ति में रहते हैं।</string>
     <string name="launcher_settings_interface_size">इंटरफ़ेस का आकार</string>
     <string name="launcher_settings_interface_size_desc">होम पर सब कुछ कितना बड़ा हो। छोटा रखने पर स्क्रीन पर ज़्यादा दिखता है। ऐप टाइल और पोस्टर के आपके चुने आकार भी लागू रहते हैं।</string>
     <string name="launcher_settings_text_size">टेक्स्ट का आकार</string>

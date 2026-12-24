@@ -124,7 +124,16 @@ fun SportsSettingsContent(
     val shownCount = SportsCatalog.leagues.count { SportsCatalog.shown(it, s) }
     val links = s.networkChannels.size + s.teamChannels.size + s.leagueChannels.size + s.eventChannels.size
     val fixes = links + s.blocked.size
-
+    val tabs = rememberSettingsTabs(
+        listOf(
+            "teams" to stringResource(R.string.sportsui_settings_your_teams),
+            "watching" to stringResource(R.string.sportsui_settings_watching),
+            "reminders" to stringResource(R.string.sportsui_settings_reminders),
+            "channels" to stringResource(R.string.sportsui_channels),
+            "replays" to stringResource(R.string.sportsui_settings_replays_highlights),
+        )
+    )
+    val listState = rememberSettingsSearchListState()
 
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -134,8 +143,9 @@ fun SportsSettingsContent(
             title = stringResource(R.string.sportsui_sports),
             subtitle = stringResource(R.string.sportsui_settings_scores_and_schedules_and_which_of_your_channels)
         )
+        SettingsTabRow(tabs, initialFocusRequester, listState)
         LazyColumn(
-            state = rememberSettingsSearchListState(),
+            state = listState,
             modifier = Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -150,7 +160,7 @@ fun SportsSettingsContent(
                     )
                 }
             }
-            item(key = "teams") {
+            if (tabs.shows("teams")) item(key = "teams") {
                 SettingsGroupCard(title = stringResource(R.string.sportsui_settings_your_teams)) {
                     val names = (f.teams.map { it.name } + f.pins.mapNotNull { SportsCatalog.league(it)?.name } + f.words.map { "\"$it\"" })
                     SettingsActionRow(
@@ -160,7 +170,7 @@ fun SportsSettingsContent(
                         value = if (names.isEmpty()) null else names.size.toString(),
                         leadingIcon = Icons.Default.Star,
                         onClick = onOpenTeams,
-                        modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+                        modifier = tabs.firstRow(initialFocusRequester)?.let { Modifier.focusRequester(it) } ?: Modifier
                     )
                     SettingsActionRow(
                         title = stringResource(R.string.sportsui_arrange_my_sports),
@@ -177,7 +187,7 @@ fun SportsSettingsContent(
                     )
                 }
             }
-            item(key = "watching") {
+            if (tabs.shows("watching")) item(key = "watching") {
                 SettingsGroupCard(title = stringResource(R.string.sportsui_settings_watching)) {
                     SettingsToggleRow(
                         stringResource(R.string.sportsui_sx_t_hide_scores),
@@ -272,7 +282,7 @@ fun SportsSettingsContent(
                     ChannelChecksSetting(viewModel.repo)
                 }
             }
-            item(key = "reminders") {
+            if (tabs.shows("reminders")) item(key = "reminders") {
                 SettingsGroupCard(title = stringResource(R.string.sportsui_settings_reminders)) {
                     SettingsToggleRow(
                         stringResource(R.string.sportsui_sx_t_remind_me_about_my_teams),
@@ -301,7 +311,7 @@ fun SportsSettingsContent(
                     )
                 }
             }
-            item(key = "channels") {
+            if (tabs.shows("channels")) item(key = "channels") {
                 SettingsGroupCard(title = stringResource(R.string.sportsui_channels)) {
                     // The same Channel Order as Live TV settings (Backups, Quick Channels and game pages).
                     SettingsActionRow(
@@ -348,7 +358,7 @@ fun SportsSettingsContent(
                     )
                 }
             }
-            item(key = "replays") {
+            if (tabs.shows("replays")) item(key = "replays") {
                 SettingsGroupCard(title = stringResource(R.string.sportsui_settings_replays_highlights)) {
                     SettingsToggleRow(
                         stringResource(R.string.sportsui_sx_t_show_highlights),

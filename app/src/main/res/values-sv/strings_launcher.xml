@@ -559,6 +559,8 @@
     <string name="side_menu_logo_desc">Nuvio Launcher-logotypen överst i sidomenyn, i färgen som valts för appikonen. När den är av fyller sidorna menyn.</string>
     <string name="side_menu_clock_box">Ruta runt klockan och vädret</string>
     <string name="side_menu_clock_box_desc">Visar klockan och vädret tillsammans på Hem i en ruta som sidomenyns.</string>
+    <string name="settings_section_tabs">Visa avsnitt som flikar</string>
+    <string name="settings_section_tabs_desc">En sidas avsnitt visas i en rad flikar högst upp, som i Live-TV.</string>
     <string name="launcher_settings_interface_size">Gränssnittsstorlek</string>
     <string name="launcher_settings_interface_size_desc">Hur stort allt på Hem är. Mindre ger plats för mer på skärmen. Dina storlekar för apprutor och affischer gäller fortfarande.</string>
     <string name="launcher_settings_text_size">Textstorlek</string>

@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -13,9 +14,10 @@ import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performKeyInput
-import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.test.pressKey
+import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import com.nuvio.tv.launcher.SettingsCategoryLaunch
@@ -39,7 +41,10 @@ class SettingsScreenTest {
     @After fun reset() {
         SettingsCategoryLaunch.pending.value = null
         SettingsCategoryLaunch.pendingSection = null
+        tabs(false)
     }
+
+    private fun tabs(on: Boolean) = SettingsTabsOption.set(ApplicationProvider.getApplicationContext(), on)
 
     private fun open(at: SettingsCategory, harness: SettingsScreenHarness = SettingsScreenHarness(), section: PlaybackSection? = null) {
         SettingsCategoryLaunch.pendingSection = section
@@ -163,6 +168,63 @@ class SettingsScreenTest {
 
     @Test fun `nothing in Downloads is cut off`() {
         open(SettingsCategory.PLAYBACK, section = PlaybackSection.DOWNLOADS)
+        nothingCutOff()
+    }
+
+    private fun focused(name: String) = compose.onNode(isFocused()).assert(hasText(name))
+
+    @Test fun `with tabs a page opens on its first tab and moving along them changes the page`() {
+        tabs(true)
+        open(SettingsCategory.APPEARANCE)
+        focused("Accent Color")
+        compose.onNode(hasText("Show Sections as Tabs")).assertDoesNotExist()
+        repeat(2) { press(Key.DirectionRight) }
+        focused("Settings Style")
+        compose.onNode(hasText("Show Sections as Tabs")).assertExists()
+        compose.onNode(hasContentDescription("Ocean")).assertDoesNotExist()
+        press(Key.DirectionDown)
+        press(Key.DirectionUp)
+        focused("Settings Style") // Back up on the tab you're on
+    }
+
+    @Test fun `with tabs a folded section is open and has no heading of its own`() {
+        tabs(true)
+        open(SettingsCategory.PLAYBACK, section = PlaybackSection.DOWNLOADS)
+        focused("Downloads")
+        press(Key.DirectionDown)
+        focused("Movies & TV")
+    }
+
+    @Test fun `with tabs Integrations comes back to the service that was opened`() {
+        tabs(true)
+        open(SettingsCategory.INTEGRATION)
+        focused("Tracking")
+        repeat(2) { press(Key.DirectionRight) }
+        repeat(10) { press(Key.DirectionDown) }
+        compose.onNode(isFocused()).assert(hasText("Playback Webhooks", ignoreCase = true))
+        press(Key.DirectionCenter)
+        back()
+        compose.onNode(isFocused()).assert(hasText("Playback Webhooks", ignoreCase = true))
+    }
+
+    @Test fun `switching tabs on keeps the highlight on the switch`() {
+        open(SettingsCategory.APPEARANCE)
+        compose.onNode(hasText("Show Sections as Tabs")).performSemanticsAction(SemanticsActions.RequestFocus)
+        compose.waitForIdle()
+        press(Key.DirectionCenter)
+        focused("Show Sections as Tabs")
+        compose.onNode(hasText("Ambient Mode") and hasClickAction()).assertExists()
+    }
+
+    @Test fun `nothing is cut off with tabs`() {
+        tabs(true)
+        open(SettingsCategory.APPEARANCE)
+        nothingCutOff()
+    }
+
+    @Test fun `nothing in Playback is cut off with tabs`() {
+        tabs(true)
+        open(SettingsCategory.PLAYBACK)
         nothingCutOff()
     }
 }

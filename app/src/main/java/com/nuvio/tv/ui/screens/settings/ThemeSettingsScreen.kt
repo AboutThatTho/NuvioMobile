@@ -160,6 +160,16 @@ fun ThemeSettingsContent(
         }
     }
 
+    val tabs = rememberSettingsTabs(
+        listOf(
+            "color" to stringResource(R.string.appearance_color_theme),
+            "launcher" to stringResource(R.string.appearance_launcher_theme),
+            "style" to stringResource(R.string.appearance_settings_style),
+            "artwork" to stringResource(R.string.appearance_launcher_artwork),
+            "ambient" to stringResource(R.string.ambient_mode_title),
+            "font" to stringResource(R.string.appearance_font_and_language),
+        )
+    )
     val themeScrollState = rememberScrollState()
     val themeRowState = rememberLazyListState()
     var initialTheme by remember { mutableStateOf<AppTheme?>(null) }
@@ -183,8 +193,9 @@ fun ThemeSettingsContent(
                 title = stringResource(R.string.appearance_title),
                 subtitle = stringResource(R.string.appearance_subtitle)
             )
+            SettingsTabRow(tabs, initialFocusRequester)
 
-            SettingsGroupCard(
+            if (tabs.shows("color")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_color_theme),
                 subtitle = stringResource(R.string.appearance_color_theme_subtitle)
@@ -218,7 +229,7 @@ fun ThemeSettingsContent(
                                 modifier = if (
                                     uiState.themesLoaded &&
                                     theme == initialTheme &&
-                                    initialFocusRequester != null
+                                    initialFocusRequester != null && !tabs.on
                                 ) {
                                     Modifier.focusRequester(initialFocusRequester)
                                 } else {
@@ -260,7 +271,7 @@ fun ThemeSettingsContent(
                 }
             }
 
-            SettingsGroupCard(
+            if (tabs.shows("launcher")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_launcher_theme),
                 subtitle = stringResource(R.string.appearance_launcher_theme_subtitle)
@@ -273,7 +284,7 @@ fun ThemeSettingsContent(
             }
 
             val phone = com.nuvio.tv.mobile.rememberIsMobileView() // A phone has one settings style, so only the theme
-            SettingsGroupCard(
+            if (tabs.shows("style")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(if (phone) R.string.appearance_settings_theme else R.string.appearance_settings_style),
                 subtitle = stringResource(if (phone) R.string.appearance_settings_theme_subtitle else R.string.appearance_settings_style_subtitle)
@@ -313,9 +324,21 @@ fun ThemeSettingsContent(
                     selected = uiState.settingsSkin,
                     onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsSkin(it)) }
                 )
+                if (!phone) {
+                    val sectionTabs by remember(context) { SettingsTabsOption.on(context) }.collectAsStateWithLifecycle()
+                    SettingsToggleRow(
+                        title = stringResource(R.string.settings_section_tabs),
+                        subtitle = stringResource(R.string.settings_section_tabs_desc),
+                        checked = sectionTabs,
+                        onToggle = {
+                            tabs.select("style") // The page this switch is on turns into tabs too: stay beside it
+                            SettingsTabsOption.set(context, !sectionTabs)
+                        }
+                    )
+                }
             }
 
-            SettingsGroupCard(
+            if (tabs.shows("artwork")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_launcher_artwork),
                 subtitle = stringResource(R.string.appearance_launcher_artwork_subtitle)
@@ -332,9 +355,9 @@ fun ThemeSettingsContent(
                 )
             }
 
-            AmbientModeSettingsCard()
+            if (tabs.shows("ambient")) AmbientModeSettingsCard()
 
-            SettingsGroupCard(
+            if (tabs.shows("font")) SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_font_and_language),
                 subtitle = stringResource(R.string.appearance_font_and_language_subtitle)

@@ -48,6 +48,13 @@ fun EssentialPlaybackSettingsContent(
     val settings = playerSettings
 
     val listState = rememberSettingsSearchListState()
+    val tabs = rememberSettingsTabs(
+        listOf(
+            "basics" to stringResource(R.string.essential_playback_basics),
+            "subtitles_audio" to stringResource(R.string.essential_subtitles_and_audio),
+            PlaybackSection.DOWNLOADS.name to stringResource(R.string.dls_title)
+        )
+    )
 
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
@@ -61,7 +68,8 @@ fun EssentialPlaybackSettingsContent(
                     subtitle = stringResource(R.string.essential_playback_header_subtitle)
                 )
             }
-            item(key = "playback_basics") {
+            if (tabs.on) item(key = "tabs") { SettingsTabRow(tabs, initialFocusRequester) }
+            if (tabs.shows("basics")) item(key = "playback_basics") {
                 SettingsGroupCard(modifier = Modifier.fillMaxWidth(), title = stringResource(R.string.essential_playback_basics)) {
                     SettingsActionRow(
                         title = stringResource(R.string.essential_stream_selection),
@@ -83,11 +91,7 @@ fun EssentialPlaybackSettingsContent(
                             coroutineScope.launch { viewModel.setStreamAutoPlayMode(next) }
                         },
                         enabled = settings != null,
-                        modifier = if (initialFocusRequester != null) {
-                            Modifier.focusRequester(initialFocusRequester)
-                        } else {
-                            Modifier
-                        }
+                        modifier = tabs.firstRow(initialFocusRequester)?.let { Modifier.focusRequester(it) } ?: Modifier
                     )
                     SettingsToggleRow(
                         title = stringResource(R.string.essential_autoplay_next_episode),
@@ -129,7 +133,7 @@ fun EssentialPlaybackSettingsContent(
                     )
                 }
             }
-            item(key = "subtitles_audio") {
+            if (tabs.shows("subtitles_audio")) item(key = "subtitles_audio") {
                 SettingsGroupCard(modifier = Modifier.fillMaxWidth(), title = stringResource(R.string.essential_subtitles_and_audio)) {
                     SettingsActionRow(
                         title = stringResource(R.string.essential_subtitle_language),
@@ -164,12 +168,12 @@ fun EssentialPlaybackSettingsContent(
                     )
                 }
             }
-            item(key = "downloads") {
+            if (tabs.shows(PlaybackSection.DOWNLOADS.name)) item(key = "downloads") {
                 SettingsCollapsibleSection(
                     title = stringResource(R.string.dls_title),
                     description = stringResource(R.string.dls_subtitle),
                     icon = Icons.Default.Download,
-                    expanded = downloadsOpen,
+                    expanded = tabs.on || downloadsOpen,
                     onToggle = { downloadsOpen = !downloadsOpen }
                 ) { DownloadsSettingsSection() }
             }

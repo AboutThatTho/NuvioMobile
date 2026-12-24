@@ -41,7 +41,9 @@ internal fun PlaybackSettingsSections(
     val jump = LocalSettingsSearchJump.current
     var expandedSections by rememberSaveable(jump?.destination?.section) { mutableStateOf(listOfNotNull(jump?.destination?.section)) }
     val listState = rememberSettingsSearchListState()
+    val tabs = rememberSettingsTabs(sections.map { it.name to stringResource(it.title) })
 
+    SettingsTabRow(tabs, initialFocusRequester, listState)
     Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = listState,
@@ -49,8 +51,8 @@ internal fun PlaybackSettingsSections(
             contentPadding = PaddingValues(top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xxl),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            items(items = sections, key = { it.name }) { section ->
-                val expanded = section.name in expandedSections
+            items(items = sections.filter { tabs.shows(it.name) }, key = { it.name }) { section ->
+                val expanded = tabs.on || section.name in expandedSections
                 SettingsCollapsibleSection(
                     title = stringResource(section.title),
                     description = stringResource(section.description),

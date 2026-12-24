@@ -1616,6 +1616,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `RadioActionBar.kt`: RadioActionBar()
 - `RadioBrowserApi.kt`: RadioCategory, RadioBrowserApi
+- `RadioCollectionPage.kt`: RadioCollectionPage()
 - `RadioCollections.kt`: RadioCollection, RadioCollections
 - `RadioGearPins.kt`: RadioGearPins
 - `RadioGlow.kt`: RadioGlow

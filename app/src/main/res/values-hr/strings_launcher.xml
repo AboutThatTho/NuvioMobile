@@ -562,6 +562,8 @@
     <string name="side_menu_logo_desc">Logotip Nuvio Launchera na vrhu bočnog izbornika, u boji odabranoj za ikonu aplikacije. Kad je isključen, stranice ispunjavaju izbornik.</string>
     <string name="side_menu_clock_box">Okvir oko sata i vremenske prognoze</string>
     <string name="side_menu_clock_box_desc">Prikazuje sat i vremensku prognozu zajedno na početnoj stranici, u okviru poput bočnog izbornika.</string>
+    <string name="settings_section_tabs">Prikaži odjeljke kao kartice</string>
+    <string name="settings_section_tabs_desc">Odjeljci stranice stoje u redu kartica na vrhu, kao u TV uživo.</string>
     <string name="launcher_settings_interface_size">Veličina sučelja</string>
     <string name="launcher_settings_interface_size_desc">Koliko je sve na Početnoj veliko. Manje znači više sadržaja na zaslonu. Veličine pločica aplikacija i postera i dalje vrijede.</string>
     <string name="launcher_settings_text_size">Veličina teksta</string>

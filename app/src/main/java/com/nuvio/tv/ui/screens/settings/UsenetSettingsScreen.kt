@@ -67,7 +67,10 @@ internal fun UsenetSettingsContent(
             if (sources.loaded && sources.configuration.indexers.isEmpty()) add(UsenetSettingsSection.INDEXERS.name)
         })
     }
-    val expanded = UsenetSettingsSection.entries.filterTo(mutableSetOf()) { it.name in expandedNames }
+    val tabs = rememberSettingsTabs(UsenetSettingsSection.entries.map { it.name to stringResource(it.title) })
+    val expanded = UsenetSettingsSection.entries.filterTo(mutableSetOf()) { if (tabs.on) tabs.shows(it.name) else it.name in expandedNames }
+    val ownFirst = remember { FocusRequester() }
+    val firstRow = tabs.firstRow(initialFocusRequester) ?: ownFirst
     // The entry focus is requested once; before the sources load it lands on the playback header.
     val startedUnloaded = remember { !sources.loaded }
     var entryFocusPending by remember { mutableStateOf(startedUnloaded) }
@@ -88,7 +91,9 @@ internal fun UsenetSettingsContent(
                     subtitle = stringResource(R.string.settings_usenet_subtitle)
                 )
             }
-            item(key = "usenet_sources") {
+            if (tabs.on) item(key = "tabs") { SettingsTabRow(tabs, initialFocusRequester) }
+            // The switch and phone setup stay above each of the three source tabs.
+            if (!tabs.on || expanded.any { it <= UsenetSettingsSection.SEARCH }) item(key = "usenet_sources") {
                 key(sources.profileId) {
                     if (sources.loaded) UsenetSourcesCard(sources.configuration,
                         update = { sourcesViewModel.update(it, sources.profileId) },
@@ -100,7 +105,7 @@ internal fun UsenetSettingsContent(
                         indexerStatuses = indexerStatuses,
                         globalSearchAgent = uiState.usenet.searchAgent,
                         globalDownloadAgent = uiState.usenet.downloadAgent,
-                        initialFocusRequester = initialFocusRequester,
+                        initialFocusRequester = firstRow,
                         expanded = expanded,
                         onToggleSection = toggle,
                         takeEntryFocus = { entryFocusPending.also { entryFocusPending = false } && playbackHasFocus })
@@ -112,17 +117,17 @@ internal fun UsenetSettingsContent(
                     }
                 }
             }
-            item(key = "usenet_settings") {
+            if (tabs.shows(UsenetSettingsSection.PLAYBACK.name)) item(key = "usenet_settings") {
                 UsenetSettingsCard(
                     configuration = uiState.usenet,
                     update = { viewModel.onEvent(AdvancedSettingsEvent.SetUsenet(it)) },
                     expanded = UsenetSettingsSection.PLAYBACK in expanded,
                     onToggle = { toggle(UsenetSettingsSection.PLAYBACK) },
-                    initialFocusRequester = if (sources.loaded) null else initialFocusRequester,
+                    initialFocusRequester = if (sources.loaded) null else firstRow,
                     modifier = Modifier.onFocusChanged { playbackHasFocus = it.hasFocus }
                 )
             }
-            item(key = "usenet_diagnostics") {
+            if (!tabs.on) item(key = "usenet_diagnostics") {
                 // Only the header: the reports stay separate lazy items so the remote can reach each one.
                 val open = UsenetSettingsSection.DIAGNOSTICS in expanded
                 val section = UsenetSettingsSection.DIAGNOSTICS

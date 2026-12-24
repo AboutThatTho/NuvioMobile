@@ -14,6 +14,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -24,6 +25,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.R
 import com.nuvio.tv.core.build.AppFeaturePolicy
 import com.nuvio.tv.domain.model.ExperienceMode
+import com.nuvio.tv.mobile.rememberIsMobileView
 import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.OndemandVideo
 
@@ -61,7 +63,11 @@ internal fun SettingsDetailPane(
     onNavigateToWatchParty: () -> Unit,
     onNavigateToSportsTeams: () -> Unit = {}
 ) {
-    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump) {
+    val context = LocalContext.current
+    val tabsOn by remember(context) { SettingsTabsOption.on(context) }.collectAsStateWithLifecycle()
+    // A search result that doesn't say which section it is in opens on the whole page, where its row can be found.
+    val tabbed = tabsOn && !rememberIsMobileView() && (searchJump == null || searchJump.destination.section != null)
+    CompositionLocalProvider(LocalSettingsSearchJump provides searchJump, LocalSettingsTabbed provides tabbed) {
     when (selectedCategory) {
         SettingsCategory.SEARCH -> searchPane()
         SettingsCategory.VPN -> VpnSettingsContent(

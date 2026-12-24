@@ -129,6 +129,15 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     // Shield and Google TV ignore the Home role: asking for it only bounces the user out to the TV's own launcher.
     val roleIgnored = remember { com.nuvio.tv.core.launcher.DebuggingStatus.homeRoleIgnored(context) }
 
+    val tabs = rememberSettingsTabs(
+        listOf(
+            "home" to stringResource(R.string.launcher_settings_home_button),
+            "apps" to stringResource(R.string.launcher_settings_section_apps),
+            "playing" to stringResource(R.string.launcher_settings_section_now_playing),
+            "clock" to stringResource(R.string.launcher_settings_section_clock_weather),
+            "troubleshooting" to stringResource(R.string.launcher_settings_troubleshooting),
+        )
+    )
     // The same frame as Nuvio's other settings pages: header, then one card holding the sections.
     Column(
         modifier = Modifier.fillMaxSize(),
@@ -138,6 +147,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             title = stringResource(R.string.settings_default_launcher),
             subtitle = stringResource(R.string.launcher_settings_subtitle)
         )
+        SettingsTabRow(tabs, initialFocusRequester)
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
         Column(
             modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp),
@@ -145,7 +155,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         ) {
         @Composable
         fun Section(key: String, title: Int, description: Int, icon: ImageVector, content: @Composable () -> Unit) {
-            val expanded = key in openSections
+            val expanded = if (tabs.on) tabs.shows(key) else key in openSections
             SettingsCollapsibleSection(
                 title = stringResource(title),
                 description = stringResource(description),
@@ -156,7 +166,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         }
 
         // One row: what Home does now, and selecting it (re)runs the setup that makes Home open Nuvio.
-        PageRow(
+        if (tabs.shows("home")) PageRow(
             label = stringResource(R.string.launcher_settings_home_button),
             icon = Icons.Default.Home,
             value = stringResource(if (homeWorks) R.string.launcher_settings_home_works else R.string.launcher_settings_home_not_set),
@@ -169,7 +179,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             chevron = true,
             // The whole first-run setup again, from its first screen.
             onClick = { LauncherSetupWizardPrefs.openFromStart(context) },
-            modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+            modifier = tabs.firstRow(initialFocusRequester)?.let { Modifier.focusRequester(it) } ?: Modifier
         )
 
         Section("apps", R.string.launcher_settings_section_apps, R.string.launcher_settings_section_apps_desc, Icons.Default.Apps) {

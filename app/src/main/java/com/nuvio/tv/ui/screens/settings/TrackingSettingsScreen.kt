@@ -82,7 +82,8 @@ fun TrackingSettingsContent(
     val trackingState by trackingViewModel.uiState.collectAsStateWithLifecycle()
     val rewatchUpgradeRequested by trackingViewModel.rewatchUpgradeRequested.collectAsStateWithLifecycle()
     val ownTraktFocusRequester = remember { FocusRequester() }
-    val traktFocusRequester = initialFocusRequester ?: ownTraktFocusRequester
+    val tabbed = LocalSettingsTabbed.current // The row of tabs takes the focus coming in
+    val traktFocusRequester = initialFocusRequester.takeUnless { tabbed } ?: ownTraktFocusRequester
     val simklFocusRequester = remember { FocusRequester() }
     val mdbListFocusRequester = remember { FocusRequester() }
     val libraryFocusRequester = remember { FocusRequester() }
@@ -196,6 +197,7 @@ fun TrackingSettingsContent(
     }
 
     TrackingSettingsOverview(
+        tabsFocusRequester = initialFocusRequester,
         traktState = traktState,
         simklState = simklState,
         mdbListState = mdbListState,
@@ -572,14 +574,26 @@ internal fun TrackingSettingsOverview(
     ratingsFocusRequester: FocusRequester? = null,
     onRatingsClick: () -> Unit = {},
     openAtIntegrations: Boolean = false,
-    integrationItems: (LazyListScope.() -> Unit)? = null
+    integrationItems: (LazyListScope.() -> Unit)? = null,
+    tabsFocusRequester: FocusRequester? = null
 ) {
     val mdbListConnected = mdbListState.isConnected
     val simklConnected = simklState.mode == SimklConnectionMode.CONNECTED
     val traktConnected = traktState.mode == TraktConnectionMode.CONNECTED
     // The cards above the integrations' one: tracking, sources, and one for each connected service's own settings.
     val trackingCards = 2 + listOf(traktConnected, simklConnected, mdbListConnected).count { it }
-    val listState = rememberSettingsSearchListState(if (openAtIntegrations) trackingCards else 0)
+    val tabs = rememberSettingsTabs(
+        listOfNotNull(
+            "accounts" to stringResource(R.string.settings_tracking_title),
+            "sources" to stringResource(R.string.tracking_sources_title),
+            if (traktConnected) "trakt" to stringResource(R.string.tracking_trakt_features_title) else null,
+            if (simklConnected) "simkl" to stringResource(R.string.tracking_simkl_features_title) else null,
+            if (mdbListConnected) "mdblist" to stringResource(R.string.tracking_mdblist_features_title) else null,
+            if (integrationItems != null) "integrations" to stringResource(R.string.settings_integrations_section) else null
+        ),
+        start = if (openAtIntegrations) "integrations" else null
+    )
+    val listState = rememberSettingsSearchListState(if (openAtIntegrations && !tabs.on) trackingCards else 0)
     val traktPresentation = traktConnectionPresentation(traktState)
     val simklPresentation = simklConnectionPresentation(simklState)
     val mdbListPresentation = mdbListConnectionPresentation(mdbListState)
@@ -593,6 +607,7 @@ internal fun TrackingSettingsOverview(
             title = stringResource(if (integrationItems != null) R.string.settings_integrations_section else R.string.settings_tracking_title),
             subtitle = stringResource(if (integrationItems != null) R.string.settings_integrations_subtitle else R.string.settings_tracking_description)
         )
+        SettingsTabRow(tabs, tabsFocusRequester, listState)
         Box(modifier = Modifier.weight(1f)) {
             LazyColumn(
                 state = listState,
@@ -602,7 +617,7 @@ internal fun TrackingSettingsOverview(
                 contentPadding = PaddingValues(bottom = NuvioTheme.spacing.md),
                 verticalArrangement = Arrangement.spacedBy(14.dp)
             ) {
-                item(key = "tracking_accounts") {
+                if (tabs.shows("accounts")) item(key = "tracking_accounts") {
                     SettingsGroupCard(
                         title = stringResource(R.string.settings_tracking_title),
                         subtitle = stringResource(R.string.tracking_accounts_subtitle)
@@ -645,7 +660,7 @@ internal fun TrackingSettingsOverview(
                         )
                     }
                 }
-                item(key = "tracking_sources") {
+                if (tabs.shows("sources")) item(key = "tracking_sources") {
                     SettingsGroupCard(
                         title = stringResource(R.string.tracking_sources_title),
                         subtitle = stringResource(R.string.tracking_sources_subtitle)
@@ -695,7 +710,7 @@ internal fun TrackingSettingsOverview(
                         }
                     }
                 }
-                if (traktConnected) {
+                if (traktConnected && tabs.shows("trakt")) {
                     item(key = "tracking_trakt_features") {
                         SettingsGroupCard(
                             title = stringResource(R.string.tracking_trakt_features_title),
@@ -728,7 +743,7 @@ internal fun TrackingSettingsOverview(
                         }
                     }
                 }
-                if (simklConnected) {
+                if (simklConnected && tabs.shows("simkl")) {
                     item(key = "tracking_simkl_features") {
                         SettingsGroupCard(
                             title = stringResource(R.string.tracking_simkl_features_title),
@@ -773,7 +788,7 @@ internal fun TrackingSettingsOverview(
                         }
                     }
                 }
-                if (mdbListConnected) {
+                if (mdbListConnected && tabs.shows("mdblist")) {
                     item(key = "tracking_mdblist_features") {
                         SettingsGroupCard(
                             title = stringResource(R.string.tracking_mdblist_features_title),
@@ -806,7 +821,7 @@ internal fun TrackingSettingsOverview(
                         }
                     }
                 }
-                integrationItems?.invoke(this)
+                if (tabs.shows("integrations")) integrationItems?.invoke(this)
             }
             SettingsVerticalScrollIndicators(state = listState)
         }

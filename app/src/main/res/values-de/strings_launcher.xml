@@ -559,6 +559,8 @@
     <string name="side_menu_logo_desc">Das Nuvio-Launcher-Logo oben im Seitenmenü, in der für das App-Symbol gewählten Farbe. Wenn aus, füllen die Seiten das Menü.</string>
     <string name="side_menu_clock_box">Kasten um Uhrzeit und Wetter</string>
     <string name="side_menu_clock_box_desc">Zeigt Uhrzeit und Wetter auf der Startseite zusammen in einem Kasten wie dem des Seitenmenüs.</string>
+    <string name="settings_section_tabs">Abschnitte als Tabs anzeigen</string>
+    <string name="settings_section_tabs_desc">Die Abschnitte einer Seite stehen oben in einer Reihe von Tabs, wie bei Live-TV.</string>
     <string name="launcher_settings_interface_size">Größe der Oberfläche</string>
     <string name="launcher_settings_interface_size_desc">Wie groß alles auf der Startseite ist. Kleiner passt mehr auf den Bildschirm. Deine Größen für App-Kacheln und Poster gelten weiterhin.</string>
     <string name="launcher_settings_text_size">Textgröße</string>

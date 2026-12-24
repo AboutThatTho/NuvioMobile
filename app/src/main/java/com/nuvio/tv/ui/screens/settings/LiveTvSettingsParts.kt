@@ -2,10 +2,9 @@ package com.nuvio.tv.ui.screens.settings
 
 import android.content.Context
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.foundation.focusGroup
-import androidx.compose.foundation.horizontalScroll
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -23,7 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.key.onPreviewKeyEvent
@@ -62,36 +60,8 @@ private val LIVE_TABS = listOf(LiveTvPage.MAIN, LiveTvPage.GUIDE, LiveTvPage.PLA
 
 /** The row of tabs across the top of Live TV settings; moving onto one shows it. */
 @Composable
-@OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
-internal fun LiveTabRow(selected: LiveTvPage, first: FocusRequester?, onSelect: (LiveTvPage) -> Unit) {
-    val context = LocalContext.current
-    // Coming up from the page below lands on the tab you're on, not whichever one is nearest.
-    // Only the tab you're on can take focus from outside the row; once focus is in the row, all can.
-    var rowHasFocus by remember { mutableStateOf(false) }
-    androidx.compose.foundation.layout.Row(
-        Modifier.fillMaxWidth()
-            .horizontalScroll(androidx.compose.foundation.rememberScrollState())
-            .onFocusChanged { rowHasFocus = it.hasFocus }
-            .focusGroup()
-            // Room for a focused tab to lift without being cut off by the scrolling row.
-            .padding(com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM / 2),
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-    ) {
-        LIVE_TABS.forEach { tab ->
-            val on = tab == selected
-            // Nuvio's tab (ui/components/NuvioTabs.kt); moving onto one shows it.
-            com.nuvio.tv.ui.components.NuvioTab(
-                text = context.getString(tab.tab),
-                selected = on,
-                onClick = { onSelect(tab) },
-                modifier = Modifier
-                    .then(if (on && first != null) Modifier.focusRequester(first) else Modifier)
-                    .focusProperties { canFocus = on || rowHasFocus }
-                    .onFocusChanged { if (it.isFocused) onSelect(tab) }
-            )
-        }
-    }
-}
+internal fun LiveTabRow(selected: LiveTvPage, first: FocusRequester?, onSelect: (LiveTvPage) -> Unit) =
+    SettingsTabStrip(LIVE_TABS.map { it to stringResource(it.tab) }, selected, first, onSelect)
 
 /** On the sub-tabs the sections sit open (there are only a few per tab), not folded. */
 internal val LocalLiveFlat = androidx.compose.runtime.compositionLocalOf { false }

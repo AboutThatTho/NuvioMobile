@@ -556,6 +556,8 @@
     <string name="side_menu_logo_desc">Logo Nuvio Launcher di bagian atas menu samping, dengan warna yang dipilih untuk ikon aplikasi. Jika mati, halaman mengisi menu.</string>
     <string name="side_menu_clock_box">Kotak di Sekitar Waktu dan Cuaca</string>
     <string name="side_menu_clock_box_desc">Menampilkan waktu dan cuaca bersama di Beranda dalam kotak seperti menu samping.</string>
+    <string name="settings_section_tabs">Tampilkan Bagian sebagai Tab</string>
+    <string name="settings_section_tabs_desc">Bagian halaman berada di baris tab di atas, seperti di TV Langsung.</string>
     <string name="launcher_settings_interface_size">Ukuran Antarmuka</string>
     <string name="launcher_settings_interface_size_desc">Seberapa besar semua elemen di Beranda. Lebih kecil memuat lebih banyak di layar. Ukuran ubin aplikasi dan poster tetap berlaku.</string>
     <string name="launcher_settings_text_size">Ukuran Teks</string>

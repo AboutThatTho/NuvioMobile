@@ -105,6 +105,15 @@ internal fun DiscoverSettingsContent(
     // Kept above the Thumbs page so Back returns to the same place with focus on the row it came from.
     val listState = rememberSettingsSearchListState()
     val thumbsRow = remember { FocusRequester() }
+    val tabs = rememberSettingsTabs(
+        listOf(
+            "start" to stringResource(R.string.discover_your_taste),
+            "home" to stringResource(R.string.discover_settings_on_home),
+            "tune" to stringResource(R.string.discover_settings_tune),
+            "question" to stringResource(R.string.discover_question_title),
+            "ratings" to stringResource(R.string.discover_settings_ratings),
+        )
+    )
     var thumbsShown by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(showThumbs) {
         if (showThumbs) thumbsShown = true
@@ -148,13 +157,14 @@ internal fun DiscoverSettingsContent(
             }
             return@LazyColumn
         }
-        item(key = "start") {
+        if (tabs.on) item(key = "tabs") { SettingsTabRow(tabs, initialFocusRequester) }
+        if (tabs.shows("start")) item(key = "start") {
             SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
                 SettingsActionRow(
                     title = stringResource(R.string.discover_your_taste),
                     subtitle = stringResource(R.string.discover_your_taste_sub),
                     onClick = onOpenTaste,
-                    modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+                    modifier = tabs.firstRow(initialFocusRequester)?.let { Modifier.focusRequester(it) } ?: Modifier
                 )
                 SettingsActionRow(
                     title = stringResource(R.string.discover_picks_quick_title),
@@ -176,7 +186,7 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        item(key = "home") {
+        if (tabs.shows("home")) item(key = "home") {
             SettingsGroupCard(title = stringResource(R.string.discover_settings_on_home)) {
                 SettingsToggleRow(
                     title = stringResource(R.string.discover_row_picked),
@@ -216,7 +226,7 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        item(key = "tune") {
+        if (tabs.shows("tune")) item(key = "tune") {
             SettingsGroupCard(title = stringResource(R.string.discover_settings_tune)) {
                 SettingsActionRow(
                     title = stringResource(R.string.discover_leave_out),
@@ -235,7 +245,7 @@ internal fun DiscoverSettingsContent(
                 )
             }
         }
-        item(key = "question") {
+        if (tabs.shows("question")) item(key = "question") {
             SettingsGroupCard(title = stringResource(R.string.discover_question_title)) {
                 SettingsActionRow(
                     title = stringResource(if (askHasKey) R.string.discover_question_settings_change else R.string.discover_question_settings_add),
@@ -246,7 +256,7 @@ internal fun DiscoverSettingsContent(
                 if (askHasKey) DiscoverAiLimitRow(askAccess.spend)
             }
         }
-        item(key = "ratings") {
+        if (tabs.shows("ratings")) item(key = "ratings") {
             SettingsGroupCard(title = stringResource(R.string.discover_settings_ratings)) {
                 SettingsToggleRow(
                     title = stringResource(R.string.discover_ratings_enabled),

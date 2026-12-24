@@ -565,6 +565,8 @@
     <string name="side_menu_logo_desc">Logo Nuvio Launcher v hornej časti bočného menu, vo farbe zvolenej pre ikonu aplikácie. Keď je vypnuté, stránky vyplnia menu.</string>
     <string name="side_menu_clock_box">Rámček okolo času a počasia</string>
     <string name="side_menu_clock_box_desc">Zobrazí čas a počasie na domovskej stránke spolu v rámčeku, aký má bočné menu.</string>
+    <string name="settings_section_tabs">Zobraziť sekcie ako karty</string>
+    <string name="settings_section_tabs_desc">Sekcie stránky sú v rade kariet hore, ako v Živej TV.</string>
     <string name="launcher_settings_interface_size">Veľkosť rozhrania</string>
     <string name="launcher_settings_interface_size_desc">Aké veľké je všetko na Domov. Menšie znamená viac na obrazovke. Veľkosti dlaždíc aplikácií a plagátov stále platia.</string>
     <string name="launcher_settings_text_size">Veľkosť textu</string>

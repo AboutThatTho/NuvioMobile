@@ -57,11 +57,14 @@ internal fun SettingsCollapsibleSection(
     onFocused: () -> Unit = {},
     content: @Composable ColumnScope.() -> Unit
 ) {
+    // Shown as a tab, the section has its name in the row of tabs above.
+    val tabbed = LocalSettingsTabbed.current
+    if (tabbed && !expanded) return
     Column(
         modifier = modifier.fillMaxWidth(),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
     ) {
-        SettingsActionRow(
+        if (!tabbed) SettingsActionRow(
             title = title,
             subtitle = description,
             value = stringResource(if (expanded) R.string.layout_open else R.string.layout_closed),

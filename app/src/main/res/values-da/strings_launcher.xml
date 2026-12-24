@@ -559,6 +559,8 @@
     <string name="side_menu_logo_desc">Nuvio Launcher-logoet øverst i sidemenuen, i den farve der er valgt til appikonet. Når slået fra, fylder siderne menuen ud.</string>
     <string name="side_menu_clock_box">Boks om klokken og vejret</string>
     <string name="side_menu_clock_box_desc">Viser klokken og vejret samlet på Hjem i en boks som sidemenuens.</string>
+    <string name="settings_section_tabs">Vis sektioner som faner</string>
+    <string name="settings_section_tabs_desc">En sides sektioner vises som en række faner øverst, som i Live TV.</string>
     <string name="launcher_settings_interface_size">Størrelse på brugerflade</string>
     <string name="launcher_settings_interface_size_desc">Hvor stort alt på Hjem er. Mindre giver plads til mere på skærmen. Dine størrelser på appfelter og plakater gælder stadig.</string>
     <string name="launcher_settings_text_size">Tekststørrelse</string>

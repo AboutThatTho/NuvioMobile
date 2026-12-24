@@ -559,6 +559,8 @@
     <string name="side_menu_logo_desc">Το λογότυπο του Nuvio Launcher στην κορυφή του πλευρικού μενού, στο χρώμα που επιλέχθηκε για το εικονίδιο της εφαρμογής. Όταν είναι απενεργοποιημένο, οι σελίδες γεμίζουν το μενού.</string>
     <string name="side_menu_clock_box">Πλαίσιο γύρω από την ώρα και τον καιρό</string>
     <string name="side_menu_clock_box_desc">Δείχνει την ώρα και τον καιρό μαζί στην Αρχική, σε πλαίσιο όπως του πλευρικού μενού.</string>
+    <string name="settings_section_tabs">Εμφάνιση ενοτήτων ως καρτέλες</string>
+    <string name="settings_section_tabs_desc">Οι ενότητες μιας σελίδας βρίσκονται σε μια σειρά καρτελών στο επάνω μέρος, όπως στη Ζωντανή TV.</string>
     <string name="launcher_settings_interface_size">Μέγεθος περιβάλλοντος</string>
     <string name="launcher_settings_interface_size_desc">Πόσο μεγάλα είναι όλα στην Αρχική. Με μικρότερο χωράνε περισσότερα στην οθόνη. Τα μεγέθη που ορίσατε για πλακίδια εφαρμογών και αφίσες ισχύουν.</string>
     <string name="launcher_settings_text_size">Μέγεθος κειμένου</string>

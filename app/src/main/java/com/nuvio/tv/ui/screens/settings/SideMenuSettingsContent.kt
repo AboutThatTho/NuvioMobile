@@ -186,14 +186,26 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     }
     val startLabel = if (startRoute == null) stringResource(R.string.nav_home) else startChoices.firstOrNull { it.first == s.openOn }?.second ?: stringResource(R.string.nav_home)
 
-    val first = initialFocusRequester ?: remember { FocusRequester() }
+    val showSidebar = !essentialMode && !upright
+    val tabs = rememberSettingsTabs(
+        listOfNotNull(
+            "start" to stringResource(R.string.iptv_side_menu_when_the_app_starts),
+            if (showSidebar) "sidebar" to stringResource(R.string.layout_section_sidebar) else null,
+            "pages" to stringResource(R.string.iptv_side_menu_pages),
+            if (!upright) "look" to stringResource(R.string.iptv_settings_how_the_menu_looks) else null
+        )
+    )
+    val listState = rememberSettingsSearchListState()
+    val ownFirst = remember { FocusRequester() }
+    val first = tabs.firstRow(initialFocusRequester) ?: ownFirst
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
             title = stringResource(touchHint(R.string.iptv_side_menu_menu_features, R.string.phone_menu_title)),
             subtitle = stringResource(touchHint(R.string.iptv_side_menu_what_s_in_the_app_its_order_in, R.string.phone_menu_about))
         )
+        SettingsTabRow(tabs, initialFocusRequester, listState)
         LazyColumn(
-            state = rememberSettingsSearchListState(),
+            state = listState,
             modifier = Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -201,7 +213,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
             if (phone) item(key = "same") {
                 com.nuvio.tv.mobile.SameMenuCard(s, sportsSettings.showInSidebar, discover, pinnedPages.pinned)
             }
-            item(key = "start") {
+            if (tabs.shows("start")) item(key = "start") {
                 SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_when_the_app_starts)) {
                     SettingsActionRow(
                         title = stringResource(R.string.iptv_settings_open_the_app_on),
@@ -212,14 +224,14 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                     )
                 }
             }
-            if (!essentialMode && !upright) item(key = "sidebar") {
+            if (showSidebar && tabs.shows("sidebar")) item(key = "sidebar") {
                 val layoutSettings: LayoutSettingsViewModel = hiltViewModel()
                 val layoutState by layoutSettings.uiState.collectAsStateWithLifecycle()
                 SettingsGroupCard(title = stringResource(R.string.layout_section_sidebar)) {
                     LayoutSidebarSection(layoutState, layoutSettings::onEvent)
                 }
             }
-            item(key = "pages") {
+            if (tabs.shows("pages")) item(key = "pages") {
                 SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_pages), subtitle = stringResource(touchHint(R.string.iptv_side_menu_ok_turns_a_page_on_or_off_the, R.string.phone_menu_pages_hint))) {
                     order.forEachIndexed { index, id ->
                         val r = rowFor(id)
@@ -249,7 +261,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                     )
                 }
             }
-            if (!upright) item(key = "look") { // A phone held upright has the bar at the bottom, not the sidebar
+            if (!upright && tabs.shows("look")) item(key = "look") { // A phone held upright has the bar at the bottom, not the sidebar
                 SettingsGroupCard(title = stringResource(R.string.iptv_settings_how_the_menu_looks)) {
                     SettingsToggleRow(
                         title = stringResource(R.string.iptv_settings_line_above_live_tv),
@@ -287,7 +299,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                     )
                 }
             }
-            item(key = "reset") {
+            if (tabs.shows("pages")) item(key = "reset") {
                 SettingsGroupCard {
                     SettingsActionRow(
                         title = stringResource(R.string.iptv_side_menu_put_back_the_usual_order),
@@ -402,19 +414,29 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
         "BE" to R.string.iptv_settings_country_be, "SE" to R.string.iptv_settings_country_se, "NO" to R.string.iptv_settings_country_no, "DK" to R.string.iptv_settings_country_dk, "FI" to R.string.iptv_settings_country_fi, "BR" to R.string.iptv_settings_country_br,
         "MX" to R.string.iptv_settings_country_mx, "AR" to R.string.iptv_settings_country_ar, "IN" to R.string.iptv_settings_india, "JP" to R.string.iptv_settings_country_jp, "KR" to R.string.iptv_settings_country_kr, "ZA" to R.string.iptv_settings_country_za
     )
-    val first = initialFocusRequester ?: remember { FocusRequester() }
+    val tabs = rememberSettingsTabs(
+        listOf(
+            "home" to stringResource(R.string.iptv_side_menu_on_home),
+            "page" to stringResource(R.string.iptv_side_menu_the_calendar),
+            "data" to stringResource(R.string.iptv_side_menu_your_shows),
+        )
+    )
+    val listState = rememberSettingsSearchListState()
+    val ownFirst = remember { FocusRequester() }
+    val first = tabs.firstRow(initialFocusRequester) ?: ownFirst
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
             title = stringResource(R.string.iptv_settings_sync_calendar),
             subtitle = stringResource(R.string.iptv_side_menu_when_your_shows_new_episodes_and_your_movies)
         )
+        SettingsTabRow(tabs, initialFocusRequester, listState)
         LazyColumn(
-            state = rememberSettingsSearchListState(),
+            state = listState,
             modifier = Modifier.fillMaxWidth().weight(1f),
             contentPadding = PaddingValues(bottom = 18.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            item(key = "home") {
+            if (tabs.shows("home")) item(key = "home") {
                 SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_on_home)) {
                     SettingsToggleRow(
                         stringResource(R.string.iptv_settings_new_episode_cards),
@@ -431,7 +453,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     )
                 }
             }
-            item(key = "page") {
+            if (tabs.shows("page")) item(key = "page") {
                 SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_the_calendar)) {
                     SettingsToggleRow(
                         stringResource(R.string.iptv_settings_games_for_teams_you_follow),
@@ -486,7 +508,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     )
                 }
             }
-            item(key = "data") {
+            if (tabs.shows("data")) item(key = "data") {
                 SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_your_shows)) {
                     SettingsActionRow(
                         title = stringResource(R.string.iptv_settings_look_up_all_shows_again),

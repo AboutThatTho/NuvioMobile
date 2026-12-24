@@ -87,6 +87,7 @@ internal class SettingsScreenHarness(
             every { appIconState } returns MutableStateFlow(AppIconSettingsState())
             every { consumeStyleFocusRestore() } returns false
         })
+        put(mockk<TvSetupViewModel>(relaxed = true) { every { state } returns MutableStateFlow(TvSetupViewModel.State()) })
         put(mockk<AmbientModeSettingsViewModel>(relaxed = true) { every { uiState } returns MutableStateFlow(AmbientModeSettingsUiState()) })
         put(mockk<PlaybackSettingsViewModel>(relaxed = true) {
             every { playerSettings } returns flowOf(PlayerSettings())

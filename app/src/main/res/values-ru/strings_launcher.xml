@@ -565,6 +565,8 @@
     <string name="side_menu_logo_desc">Логотип Nuvio Launcher вверху бокового меню в цвете, выбранном для значка приложения. Если выключено, страницы заполняют всё меню.</string>
     <string name="side_menu_clock_box">Рамка вокруг времени и погоды</string>
     <string name="side_menu_clock_box_desc">Показывает время и погоду на главной вместе, в рамке как у бокового меню.</string>
+    <string name="settings_section_tabs">Показывать разделы вкладками</string>
+    <string name="settings_section_tabs_desc">Разделы страницы расположены в ряд вкладок вверху, как в Прямом эфире.</string>
     <string name="launcher_settings_interface_size">Размер интерфейса</string>
     <string name="launcher_settings_interface_size_desc">Размер всего на главной. Чем меньше, тем больше помещается на экране. Размеры плиток приложений и постеров по-прежнему учитываются.</string>
     <string name="launcher_settings_text_size">Размер текста</string>

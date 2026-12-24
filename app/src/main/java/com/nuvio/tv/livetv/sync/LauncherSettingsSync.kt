@@ -42,6 +42,7 @@ internal object LauncherSettingsSync {
         Store("launcher_profile_idle"),
         Store("launcher_menu_names"),
         Store("launcher_menu_logo"),
+        Store("launcher_settings_tabs"),
         Store("launcher_home_size"),
         Store("youtube_settings", local = setOf("last_tab")),
         Store("launcher_pip"),
@@ -196,6 +197,7 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.launcher.LauncherNowPlayingSettings.reload(context)
         com.nuvio.tv.launcher.LauncherMenuNames.reload(context)
         com.nuvio.tv.launcher.LauncherMenuLogo.reload(context)
+        com.nuvio.tv.ui.screens.settings.SettingsTabsOption.reload(context)
         com.nuvio.tv.ui.screens.home.HomeSize.reload(context)
         com.nuvio.tv.ui.screens.home.HomeSportsScores.reload(context)
         com.nuvio.tv.ui.screens.profile.ProfileIdleStore.reload(context)

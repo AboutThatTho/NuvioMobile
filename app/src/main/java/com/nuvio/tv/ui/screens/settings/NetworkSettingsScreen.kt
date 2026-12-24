@@ -406,6 +406,19 @@ fun AdvancedSettingsContent(
         }
     }
 
+    val showDvMode = dvPlayerSettings.internalPlayerEngine == InternalPlayerEngine.EXOPLAYER ||
+        dvPlayerSettings.internalPlayerEngine == InternalPlayerEngine.AUTO
+    val tabs = rememberSettingsTabs(
+        listOfNotNull(
+            "experience_mode_settings" to stringResource(R.string.experience_mode_group_title),
+            "performance_settings" to stringResource(R.string.advanced_section_performance),
+            "startup_settings" to stringResource(R.string.advanced_section_startup),
+            "playback_issue_reports" to stringResource(R.string.advanced_section_diagnostics),
+            "network_tests" to stringResource(R.string.advanced_section_network_tests),
+            "clear_cw_cache" to stringResource(R.string.advanced_section_cache),
+            if (showDvMode) "dv_conversion_mode" to stringResource(R.string.advanced_section_dv_diagnostics) else null
+        )
+    )
     val networkListState = rememberLazyListState()
     var showExperienceModeConfirmation by remember { mutableStateOf(false) }
     var showSentryDialog by remember { mutableStateOf(false) }
@@ -436,7 +449,9 @@ fun AdvancedSettingsContent(
             }
         }
 
-        item(key = "experience_mode_settings") {
+        if (tabs.on) item(key = "tabs") { SettingsTabRow(tabs, initialFocusRequester) }
+
+        if (tabs.shows("experience_mode_settings")) item(key = "experience_mode_settings") {
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.experience_mode_group_title)
@@ -446,16 +461,12 @@ fun AdvancedSettingsContent(
                     subtitle = stringResource(R.string.experience_mode_switch_to_essential_subtitle),
                     value = stringResource(R.string.experience_mode_advanced),
                     onClick = { showExperienceModeConfirmation = true },
-                    modifier = if (initialFocusRequester != null) {
-                        Modifier.focusRequester(initialFocusRequester)
-                    } else {
-                        Modifier
-                    }
+                    modifier = tabs.firstRow(initialFocusRequester)?.let { Modifier.focusRequester(it) } ?: Modifier
                 )
             }
         }
 
-        item(key = "performance_settings") {
+        if (tabs.shows("performance_settings")) item(key = "performance_settings") {
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.advanced_section_performance)
@@ -512,7 +523,7 @@ fun AdvancedSettingsContent(
             }
         }
 
-        item(key = "startup_settings") {
+        if (tabs.shows("startup_settings")) item(key = "startup_settings") {
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.advanced_section_startup)
@@ -549,7 +560,7 @@ fun AdvancedSettingsContent(
             }
         }
 
-        item(key = "playback_issue_reports") {
+        if (tabs.shows("playback_issue_reports")) item(key = "playback_issue_reports") {
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.advanced_section_diagnostics)
@@ -587,7 +598,7 @@ fun AdvancedSettingsContent(
             }
         }
 
-        item(key = "network_tests") {
+        if (tabs.shows("network_tests")) item(key = "network_tests") {
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.advanced_section_network_tests)
@@ -642,7 +653,7 @@ fun AdvancedSettingsContent(
             }
         }
 
-        if (testState != NetworkTestState.Idle) {
+        if (tabs.shows("network_tests") && testState != NetworkTestState.Idle) {
             item(key = "speed_results") {
                 SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
                     Column(
@@ -693,7 +704,7 @@ fun AdvancedSettingsContent(
             }
         }
 
-        if (streamTestState != "Idle") {
+        if (tabs.shows("network_tests") && streamTestState != "Idle") {
             item(key = "stream_speed_results") {
                 SettingsGroupCard(modifier = Modifier.fillMaxWidth()) {
                     Column(
@@ -763,7 +774,7 @@ fun AdvancedSettingsContent(
             }
         }
 
-        item(key = "clear_cw_cache") {
+        if (tabs.shows("clear_cw_cache")) item(key = "clear_cw_cache") {
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.advanced_section_cache)
@@ -796,8 +807,7 @@ fun AdvancedSettingsContent(
             }
         }
 
-        if (dvPlayerSettings.internalPlayerEngine == InternalPlayerEngine.EXOPLAYER ||
-            dvPlayerSettings.internalPlayerEngine == InternalPlayerEngine.AUTO) {
+        if (showDvMode && tabs.shows("dv_conversion_mode")) {
             item(key = "dv_conversion_mode") {
                 val overrideEnabled = dvPlayerSettings.dv7HandlingMode == Dv7HandlingMode.DV81_LIBDOVI
                 var showModeDialog by remember { mutableStateOf(false) }

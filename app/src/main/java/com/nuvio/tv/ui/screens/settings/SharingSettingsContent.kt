@@ -37,6 +37,7 @@ internal object SharingSections {
     const val SYNC = "sync"
     const val BACKUPS = "backups"
     const val CHOICES = "choices"
+    const val ACCOUNT = "account"
 }
 
 private enum class SharingView { MAIN, COPY, REVIEW }
@@ -77,7 +78,18 @@ internal fun SharingSettingsContent(
     val jump = LocalSettingsSearchJump.current
 
     var view by remember { mutableStateOf(SharingView.MAIN) }
-    var open by remember(jump) { mutableStateOf(setOfNotNull(jump?.destination?.section)) }
+    var opened by remember(jump) { mutableStateOf(setOfNotNull(jump?.destination?.section)) }
+    val tabs = rememberSettingsTabs(
+        listOfNotNull(
+            SharingSections.PROFILES to stringResource(R.string.sharing_section_profiles),
+            SharingSections.SYNC to stringResource(R.string.sharing_group_sync),
+            SharingSections.BACKUPS to stringResource(R.string.sharing_section_backups),
+            SharingSections.CHOICES to stringResource(R.string.sharing_section_choices),
+            if (accountItems != null) SharingSections.ACCOUNT to stringResource(R.string.settings_account) else null
+        )
+    )
+    val open = if (tabs.on) setOf(tabs.selected) else opened
+    fun openSection(key: String) { opened = opened + key; tabs.select(key) }
     var openCategories by remember { mutableStateOf(setOf<SharingCategory>()) }
     var copyCategories by remember { mutableStateOf(setOf<SharingCategory>()) }
     var field by remember { mutableStateOf<SharingField?>(null) }
@@ -105,11 +117,11 @@ internal fun SharingSettingsContent(
         SharingLaunch.pending.value = null
         field = null; preview = null
         if (mode == SharingLaunch.Mode.COPY && primary) {
-            open = open + SharingSections.PROFILES
+            openSection(SharingSections.PROFILES)
             startCopy(SharingLaunch.copyTarget)
         } else {
             view = SharingView.MAIN
-            open = open + SharingSections.SYNC
+            openSection(SharingSections.SYNC)
         }
         SharingLaunch.copyTarget = null
     }
@@ -146,7 +158,7 @@ internal fun SharingSettingsContent(
     fun withLogins(go: () -> Unit) {
         if (com.nuvio.tv.livetv.parental.ParentalControls.loginsLocked(liveSettings)) { pinWrong = false; dialog = SyncDialog.LoginPin(go) } else go()
     }
-    fun toggle(key: String) { open = if (key in open) open - key else open + key }
+    fun toggle(key: String) { opened = if (key in opened) opened - key else opened + key }
     fun lastSynced(ms: Long) = context.getString(R.string.iptv_settings_last_synced_at, DateFormat.getTimeInstance(DateFormat.SHORT, context.settingsLocale).format(Date(ms)))
     fun mixedOr(values: Set<String>, empty: String) = when (values.size) {
         0 -> empty
@@ -188,6 +200,7 @@ internal fun SharingSettingsContent(
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(title = title, subtitle = stringResource(if (view == SharingView.MAIN) R.string.sharing_page_subtitle else R.string.sharing_copy_subtitle))
         val listState = rememberSettingsSearchListState()
+        if (view == SharingView.MAIN) SettingsTabRow(tabs, initialFocusRequester, listState)
         LazyColumn(Modifier.weight(1f), state = listState, contentPadding = PaddingValues(bottom = 18.dp), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
             message?.let { m -> item(key = "message") {
                 SettingsActionRow(context.getString(SharingMessages.of(m)), context.getString(R.string.sharing_dismiss), onClick = vm::clearMessage)
@@ -233,7 +246,7 @@ internal fun SharingSettingsContent(
                 }
                 SharingView.MAIN -> {
                     // ------------------------------------------------ Profiles
-                    sectionHeader(SharingSections.PROFILES, context.getString(R.string.sharing_section_profiles), context.getString(R.string.sharing_section_profiles_summary),
+                    if (!tabs.on) sectionHeader(SharingSections.PROFILES, context.getString(R.string.sharing_section_profiles), context.getString(R.string.sharing_section_profiles_summary),
                         Icons.Default.People, open, initialFocusRequester ?: sectionRequester(SharingSections.PROFILES), ::toggle)
                     if (SharingSections.PROFILES in open) {
                         if (primary) item(key = "manage") {
@@ -250,7 +263,7 @@ internal fun SharingSettingsContent(
                         }
                     }
                     // ------------------------------------------------ Sync to your other devices
-                    sectionHeader(SharingSections.SYNC, context.getString(R.string.sharing_group_sync), syncStatus, Icons.Default.Sync, open, sectionRequester(SharingSections.SYNC), ::toggle)
+                    if (!tabs.on) sectionHeader(SharingSections.SYNC, context.getString(R.string.sharing_group_sync), syncStatus, Icons.Default.Sync, open, sectionRequester(SharingSections.SYNC), ::toggle)
                     if (SharingSections.SYNC in open) {
                         if (cloud.available) {
                             when {
@@ -340,7 +353,7 @@ internal fun SharingSettingsContent(
                         }
                     }
                     // ------------------------------------------------ Backups
-                    sectionHeader(SharingSections.BACKUPS, context.getString(R.string.sharing_section_backups), backupMessage ?: context.getString(R.string.iptv_backup_file_summary),
+                    if (!tabs.on) sectionHeader(SharingSections.BACKUPS, context.getString(R.string.sharing_section_backups), backupMessage ?: context.getString(R.string.iptv_backup_file_summary),
                         Icons.Default.Backup, open, sectionRequester(SharingSections.BACKUPS), ::toggle)
                     if (SharingSections.BACKUPS in open) {
                         item(key = "backup_about") { SettingsNote(context.getString(R.string.iptv_backup_file_description), indent) }
@@ -362,7 +375,7 @@ internal fun SharingSettingsContent(
                         }
                     }
                     // ------------------------------------------------ Choices for each setting
-                    sectionHeader(SharingSections.CHOICES, context.getString(R.string.sharing_section_choices), context.getString(R.string.sharing_section_choices_summary),
+                    if (!tabs.on) sectionHeader(SharingSections.CHOICES, context.getString(R.string.sharing_section_choices), context.getString(R.string.sharing_section_choices_summary),
                         Icons.Default.Tune, open, sectionRequester(SharingSections.CHOICES), ::toggle)
                     if (SharingSections.CHOICES in open) {
                         SharingOrder.categories.forEach { c ->
@@ -392,8 +405,8 @@ internal fun SharingSettingsContent(
                         }
                     }
                     // ------------------------------------------------ The Nuvio account
-                    if (accountItems != null) {
-                        item(key = "account_label") { SettingsSectionLabel(context.getString(R.string.settings_account)) }
+                    if (accountItems != null && tabs.shows(SharingSections.ACCOUNT)) {
+                        if (!tabs.on) item(key = "account_label") { SettingsSectionLabel(context.getString(R.string.settings_account)) }
                         accountItems()
                     }
                 }

@@ -85,6 +85,13 @@ internal fun ButtonMapperSettingsContent(
         }
     }
 
+    val tabs = rememberSettingsTabs(
+        listOf(
+            "mapper" to stringResource(R.string.button_mapper_title),
+            "configured" to stringResource(R.string.button_mapper_configured_remote_buttons),
+            "maintenance" to stringResource(R.string.button_mapper_maintenance),
+        )
+    )
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -96,8 +103,10 @@ internal fun ButtonMapperSettingsContent(
             subtitle = stringResource(R.string.settings_remote_buttons_subtitle)
         )
 
+        SettingsTabRow(tabs, initialFocusRequester)
+
         // Master Controls & Global Capability Card
-        SettingsGroupCard(
+        if (tabs.shows("mapper")) SettingsGroupCard(
             title = stringResource(R.string.button_mapper_title),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -106,11 +115,7 @@ internal fun ButtonMapperSettingsContent(
                 subtitle = stringResource(R.string.button_mapper_master_subtitle),
                 checked = persistedState.masterEnabled,
                 onToggle = { viewModel.setMasterEnabled(!persistedState.masterEnabled) },
-                modifier = if (initialFocusRequester != null) {
-                    Modifier.focusRequester(initialFocusRequester)
-                } else {
-                    Modifier
-                }
+                modifier = tabs.firstRow(initialFocusRequester)?.let { Modifier.focusRequester(it) } ?: Modifier
             )
 
             SettingsToggleRow(
@@ -156,7 +161,7 @@ internal fun ButtonMapperSettingsContent(
         }
 
         // Configured Remote Buttons Card
-        SettingsGroupCard(
+        if (tabs.shows("configured")) SettingsGroupCard(
             title = stringResource(R.string.button_mapper_configured_remote_buttons),
             modifier = Modifier.fillMaxWidth()
         ) {
@@ -221,7 +226,7 @@ internal fun ButtonMapperSettingsContent(
         }
 
         // Reset & Maintenance Card
-        SettingsGroupCard(
+        if (tabs.shows("maintenance")) SettingsGroupCard(
             title = stringResource(R.string.button_mapper_maintenance),
             modifier = Modifier.fillMaxWidth()
         ) {

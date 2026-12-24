@@ -706,6 +706,8 @@
     <string name="side_menu_logo_desc">The Nuvio Launcher logo at the top of the side menu, in the color picked for the app icon. When off, the pages fill the menu.</string>
     <string name="side_menu_clock_box">Box Around the Time and Weather</string>
     <string name="side_menu_clock_box_desc">Shows the time and weather on Home together in a box like the side menu\'s.</string>
+    <string name="settings_section_tabs">Show Sections as Tabs</string>
+    <string name="settings_section_tabs_desc">A page\'s sections sit in a row of tabs along the top, as in Live TV.</string>
     <string name="launcher_settings_interface_size">Interface Size</string>
     <string name="launcher_settings_interface_size_desc">How big everything on Home is. Smaller fits more on screen. Your app tile and poster sizes still count.</string>
     <string name="launcher_settings_text_size">Text Size</string>

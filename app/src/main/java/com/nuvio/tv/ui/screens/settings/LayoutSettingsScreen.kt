@@ -72,10 +72,11 @@ fun LayoutSettingsContent(
     var expandedSections by rememberSaveable(essentialMode, jump?.destination?.section) {
         mutableStateOf(listOfNotNull(jump?.destination?.section ?: LayoutSection.HOME_LAYOUT.name.takeIf { essentialMode }))
     }
+    val tabs = rememberSettingsTabs(sections.map { it.name to stringResource(it.title) })
     // The Home Content row that opened another screen: focus goes back to it, not to the first section.
     var returnRow by rememberSaveable { mutableStateOf<String?>(null) }
     var leaving by remember { mutableStateOf(false) } // Not kept, so it is false again on the way back
-    val returnFocus = returnRow?.takeIf { LayoutSection.HOME_CONTENT.name in expandedSections }?.let { initialFocusRequester }
+    val returnFocus = returnRow?.takeIf { if (tabs.on) tabs.shows(LayoutSection.HOME_CONTENT.name) else LayoutSection.HOME_CONTENT.name in expandedSections }?.let { initialFocusRequester }
     val homeRows: @Composable () -> Unit = {
         @Composable
         fun HomeRow(key: String, title: Int, subtitle: Int, icon: ImageVector, open: () -> Unit) = SettingsActionRow(
@@ -119,6 +120,7 @@ fun LayoutSettingsContent(
         ) {
             SettingsGroupCard(modifier = Modifier.fillMaxSize()) {
                 val listState = rememberSettingsSearchListState()
+                SettingsTabRow(tabs, initialFocusRequester.takeIf { returnFocus == null }, listState)
                 Box(modifier = Modifier.fillMaxSize()) {
                     LazyColumn(
                         state = listState,
@@ -126,8 +128,8 @@ fun LayoutSettingsContent(
                         contentPadding = PaddingValues(bottom = 18.dp),
                         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                     ) {
-                        items(items = sections, key = { it.name }) { section ->
-                            val expanded = section.name in expandedSections
+                        items(items = sections.filter { tabs.shows(it.name) }, key = { it.name }) { section ->
+                            val expanded = tabs.on || section.name in expandedSections
                             SettingsCollapsibleSection(
                                 title = stringResource(section.title),
                                 description = stringResource(section.description),

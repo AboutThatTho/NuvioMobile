@@ -559,6 +559,8 @@
     <string name="side_menu_logo_desc">সাইড মেনুর উপরে Nuvio Launcher-এর লোগো, অ্যাপ আইকনের জন্য বাছা রঙে। বন্ধ থাকলে পেজগুলো মেনু ভরে রাখে।</string>
     <string name="side_menu_clock_box">সময় ও আবহাওয়ার চারপাশে বক্স</string>
     <string name="side_menu_clock_box_desc">হোমে সময় ও আবহাওয়া একসঙ্গে সাইড মেনুর মতো একটি বক্সে দেখায়।</string>
+    <string name="settings_section_tabs">বিভাগগুলো ট্যাব হিসেবে দেখান</string>
+    <string name="settings_section_tabs_desc">লাইভ টিভির মতো পৃষ্ঠার বিভাগগুলো উপরে ট্যাবের সারিতে থাকে।</string>
     <string name="launcher_settings_interface_size">ইন্টারফেসের আকার</string>
     <string name="launcher_settings_interface_size_desc">হোমের সবকিছু কত বড় হবে। ছোট করলে স্ক্রিনে বেশি ধরে। অ্যাপ টাইল ও পোস্টারের জন্য আপনার বাছা আকারও কার্যকর থাকে।</string>
     <string name="launcher_settings_text_size">লেখার আকার</string>

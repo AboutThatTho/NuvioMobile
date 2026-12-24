@@ -197,6 +197,7 @@ Everything since 1.2.6-beta.1.
 
 ### Profiles and settings
 
+- An option to show the sections of a settings page as a row of tabs, as Live TV does (Settings > Appearance > Show Sections as Tabs). Off by default.
 - Lock Add Profile, or a profile's Settings, with the main profile's PIN.
 - Return to Profile Picker on Standby (off by default).
 - Settings are reorganized, with clearer names, and each page's settings button opens a small panel.

@@ -18,6 +18,8 @@ import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
 import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
+import com.nuvio.tv.ui.screens.settings.SettingsTabRow
+import com.nuvio.tv.ui.screens.settings.rememberSettingsTabs
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -25,6 +27,17 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  */
 @Composable
 fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) {
+    // Keyed by their titles, which is what the shared list of options hands over.
+    val tabs = rememberSettingsTabs(
+        listOf(
+            stringResource(R.string.music_mx_h_playback),
+            stringResource(R.string.music_mx_h_sound),
+            stringResource(R.string.radio_nav_label),
+            stringResource(R.string.music_mx_h_home),
+            stringResource(R.string.music_mx_h_timer),
+            stringResource(R.string.music_integrations_title)
+        ).map { it to it }
+    )
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -33,6 +46,7 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
             title = stringResource(R.string.media_music_enabled),
             subtitle = stringResource(R.string.media_music_hint)
         )
+        SettingsTabRow(tabs, initialFocusRequester)
         // Opening Settings must not start the Music account, player or library.
         val session = LocalMediaAccess.current?.music
         if (session != null) {
@@ -42,7 +56,7 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                 com.nuvio.tv.music.MusicSettingsBody(
                     profile = session.profile,
                     runtime = online,
-                    first = initialFocusRequester,
+                    first = tabs.firstRow(initialFocusRequester),
                     choice = { title, detail, options, selected, onSelect, focus ->
                         SettingsActionRow(
                             title = title,
@@ -55,13 +69,13 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                     action = { title, detail, value, modifier, onClick ->
                         SettingsActionRow(title = title, subtitle = detail, value = value, onClick = onClick, modifier = modifier)
                     },
-                    group = { title, content -> SettingsGroupCard(title = title, content = content) },
+                    group = { title, content -> if (tabs.shows(title)) SettingsGroupCard(title = title, content = content) },
                 )
             }
             // Where downloaded songs are saved: Settings › Playback › Downloads.
             // Last.fm, music sources and your own server, like the Music page's ⚙. They open on the Music page.
             val access = LocalMediaAccess.current
-            SettingsGroupCard(title = stringResource(R.string.music_integrations_title)) {
+            if (tabs.shows(stringResource(R.string.music_integrations_title))) SettingsGroupCard(title = stringResource(R.string.music_integrations_title)) {
                 SettingsActionRow(
                     title = stringResource(R.string.music_integrations_title),
                     subtitle = stringResource(R.string.music_integrations_subtitle),

@@ -75,7 +75,14 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
     // The top row (the connection card) takes the focus when the pane opens, and is where focus lands
     // if the row a dialog came from is gone.
     val ownTopRequester = remember { FocusRequester() }
-    val topRequester = initialFocusRequester ?: ownTopRequester
+    val tabs = rememberSettingsTabs(
+        listOf(
+            "import" to stringResource(VpnR.string.vpn_import_title),
+            "protection" to stringResource(VpnR.string.vpn_scope_title),
+            "profiles" to stringResource(VpnR.string.vpn_saved_profiles_title),
+        )
+    )
+    val topRequester = tabs.firstRow(initialFocusRequester) ?: ownTopRequester
     val modeRequester = remember { FocusRequester() }
     val applyRequester = remember { FocusRequester() }
     val phoneRequester = remember { FocusRequester() }
@@ -161,6 +168,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
             subtitle = if (busy) stringResource(R.string.iptv_backup_saving) else stringResource(VpnR.string.vpn_profiles_description)
         )
         val listState = rememberSettingsSearchListState()
+        SettingsTabRow(tabs, initialFocusRequester, listState)
         LazyColumn(
             state = listState,
             // Fork: the notes under the last row can be scrolled into view.
@@ -183,7 +191,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     }
                 }
             }
-            item(key = "import") {
+            if (tabs.shows("import")) item(key = "import") {
                 SettingsGroupCard(title = stringResource(VpnR.string.vpn_import_title)) {
                     SettingsActionRow(
                         title = stringResource(VpnR.string.vpn_wireguard_title),
@@ -218,7 +226,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     SettingsNote(text = stringResource(VpnR.string.vpn_connection_limits))
                 }
             }
-            item(key = "protection") {
+            if (tabs.shows("protection")) item(key = "protection") {
                 SettingsGroupCard(title = stringResource(VpnR.string.vpn_scope_title)) {
                     SettingsActionRow(
                         title = stringResource(VpnR.string.vpn_scope_title),
@@ -249,7 +257,7 @@ fun VpnSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     VpnIptvOutsideRow(enabled = current?.loaded == true) // Fork: Live TV outside the VPN
                 }
             }
-            item(key = "profiles") {
+            if (tabs.shows("profiles")) item(key = "profiles") {
                 SettingsGroupCard(title = stringResource(VpnR.string.vpn_saved_profiles_title)) {
                     val profiles = current?.profiles.orEmpty()
                     // The result of what was just done here (login saved, profile chosen or removed) shows where it happened.

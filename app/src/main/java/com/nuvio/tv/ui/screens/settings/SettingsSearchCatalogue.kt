@@ -208,6 +208,7 @@ internal fun settingsSearchCatalogue(
     }
     group(SettingsCategory.APPEARANCE) {
         row(R.string.appearance_settings_style, R.string.appearance_settings_style_subtitle)
+        row(R.string.settings_section_tabs, R.string.settings_section_tabs_desc)
         row(R.string.appearance_launcher_theme, R.string.appearance_launcher_theme_subtitle)
         row(R.string.appearance_settings_theme, R.string.appearance_settings_theme_subtitle)
         row(R.string.appearance_amoled_mode, R.string.appearance_amoled_mode_subtitle)

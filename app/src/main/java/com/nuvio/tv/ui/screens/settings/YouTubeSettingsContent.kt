@@ -90,6 +90,18 @@ internal fun YouTubeSettingsContent(
     var cardSize by remember { mutableStateOf(YouTubeSettings.cardSizeDp(context)) }
     var pickingCardSize by remember { mutableStateOf(false) }
 
+    val tabs = rememberSettingsTabs(
+        listOf(
+            "account" to stringResource(R.string.nutube_settings_account),
+            "playback" to stringResource(R.string.nutube_settings_playback),
+            "sponsorblock" to stringResource(R.string.nutube_settings_sponsorblock),
+            "nutube" to stringResource(R.string.nutube_settings_header),
+            "tabs" to stringResource(R.string.nutube_settings_tabs),
+            "feeds" to stringResource(R.string.nutube_settings_feeds),
+            "hidden" to stringResource(R.string.nutube_settings_hidden_words_and_channels),
+            "dearrow" to stringResource(R.string.nutube_settings_dearrow),
+        )
+    )
     val scrollState = rememberScrollState()
     val scrollScope = androidx.compose.runtime.rememberCoroutineScope()
     Column(
@@ -101,9 +113,11 @@ internal fun YouTubeSettingsContent(
             subtitle = stringResource(R.string.nutube_settings_sign_in_to_see_your_subscriptions_and_watch)
         )
 
+        SettingsTabRow(tabs, initialFocusRequester)
+
         // The header and the signed-in account row can't take focus, so a move onto any row of the first card scrolls
         // back to the top to show them (the card fits the screen).
-        SettingsGroupCard(
+        if (tabs.shows("account")) SettingsGroupCard(
             title = stringResource(R.string.nutube_settings_account),
             modifier = Modifier
                 .onFocusEvent { if (it.hasFocus) scrollScope.launch { scrollState.animateScrollTo(0) } }
@@ -114,7 +128,7 @@ internal fun YouTubeSettingsContent(
                     false
                 }
         ) {
-            val first = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
+            val first = tabs.firstRow(initialFocusRequester)?.let { Modifier.focusRequester(it) } ?: Modifier
             when {
                 state.code != null -> {
                     Text(
@@ -161,7 +175,7 @@ internal fun YouTubeSettingsContent(
             }
         }
 
-        SettingsGroupCard(title = stringResource(R.string.nutube_settings_playback)) {
+        if (tabs.shows("playback")) SettingsGroupCard(title = stringResource(R.string.nutube_settings_playback)) {
             SettingsActionRow(
                 title = stringResource(R.string.nutube_settings_thumbnail_previews),
                 subtitle = stringResource(R.string.nutube_settings_play_a_preview_when_you_pause_on_a),
@@ -284,7 +298,7 @@ internal fun YouTubeSettingsContent(
             )
         }
 
-        SettingsGroupCard(
+        if (tabs.shows("sponsorblock")) SettingsGroupCard(
             title = stringResource(R.string.nutube_settings_sponsorblock),
             subtitle = stringResource(R.string.nutube_settings_skips_parts_of_videos_that_viewers_have_marked)
         ) {
@@ -319,7 +333,7 @@ internal fun YouTubeSettingsContent(
             }
         }
 
-        SettingsGroupCard(title = stringResource(R.string.nutube_settings_header)) {
+        if (tabs.shows("nutube")) SettingsGroupCard(title = stringResource(R.string.nutube_settings_header)) {
             SettingsToggleRow(
                 title = stringResource(R.string.youtube_settings_continue_watching_on_home),
                 subtitle = stringResource(R.string.youtube_settings_continue_watching_on_home_desc),
@@ -337,7 +351,7 @@ internal fun YouTubeSettingsContent(
             )
         }
 
-        SettingsGroupCard(
+        if (tabs.shows("tabs")) SettingsGroupCard(
             title = stringResource(R.string.nutube_settings_tabs),
             subtitle = stringResource(R.string.nutube_settings_choose_which_tabs_show_along_the_top_of)
         ) {
@@ -378,7 +392,7 @@ internal fun YouTubeSettingsContent(
             )
         }
 
-        SettingsGroupCard(
+        if (tabs.shows("feeds")) SettingsGroupCard(
             title = stringResource(R.string.nutube_settings_feeds),
             subtitle = stringResource(R.string.nutube_settings_leave_things_out_of_the_nutube_page_history)
         ) {
@@ -412,7 +426,7 @@ internal fun YouTubeSettingsContent(
             )
         }
 
-        SettingsGroupCard(
+        if (tabs.shows("hidden")) SettingsGroupCard(
             title = stringResource(R.string.nutube_settings_hidden_words_and_channels),
             subtitle = stringResource(R.string.nutube_settings_videos_with_these_words_in_the_title_or)
         ) {
@@ -490,7 +504,7 @@ internal fun YouTubeSettingsContent(
             }
         }
 
-        SettingsGroupCard(
+        if (tabs.shows("dearrow")) SettingsGroupCard(
             title = stringResource(R.string.nutube_settings_dearrow),
             subtitle = stringResource(R.string.nutube_settings_community_written_titles_and_thumbnails_in_place_of)
         ) {
