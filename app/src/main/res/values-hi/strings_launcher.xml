@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">होम पर सब कुछ कितना बड़ा हो। छोटा रखने पर स्क्रीन पर ज़्यादा दिखता है। ऐप टाइल और पोस्टर के आपके चुने आकार भी लागू रहते हैं।</string>
     <string name="launcher_settings_text_size">टेक्स्ट का आकार</string>
     <string name="launcher_settings_text_size_desc">सिर्फ़ होम का टेक्स्ट, इंटरफ़ेस के आकार के अलावा।</string>
+    <string name="layout_row_position">चुनी गई पंक्ति की जगह</string>
+    <string name="layout_row_position_sub" formatted="false">चुनी गई पंक्ति स्क्रीन पर कितनी नीचे रहे। 0% सामान्य जगह है। 100% पर तस्वीरें बस समा जाती हैं; उनके नीचे के नाम शायद न दिखें।</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Live TV रो</string>
     <string name="settings_home_live_row_show">Live TV रो दिखाएँ</string>

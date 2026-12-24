@@ -571,6 +571,8 @@
     <string name="launcher_settings_interface_size_desc">כמה גדול כל מה שבמסך הבית. קטן יותר מכניס יותר למסך. גודלי אריחי האפליקציות והפוסטרים עדיין תקפים.</string>
     <string name="launcher_settings_text_size">גודל הטקסט</string>
     <string name="launcher_settings_text_size_desc">רק הטקסט במסך הבית, בנוסף לגודל הממשק.</string>
+    <string name="layout_row_position">מיקום השורה הנבחרת</string>
+    <string name="layout_row_position_sub" formatted="false">כמה נמוך במסך נמצאת השורה הנבחרת. 0% הוא המקום הרגיל. ב-100% התמונות נכנסות בדיוק; ייתכן שהשמות שמתחתן לא ייראו.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">שורת Live TV</string>
     <string name="settings_home_live_row_show">הצגת שורת Live TV</string>

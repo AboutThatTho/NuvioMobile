@@ -738,6 +738,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
 - `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), audioOutputPickerIntent(), activeAudioOutputName()
 - `HomeQuickTiles.kt`: HomeQuickTile, HomeQuickTiles, rememberHomeQuickTiles()
+- `HomeRowPosition.kt`: homeRowsHeight(), rememberHomeRowsHeight()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer(), HomeSidePanel()
 - `HomeShortRows.kt`: HomeShortRows
 - `HomeSize.kt`: HomeSize, HomeSizeScope()
@@ -1332,6 +1333,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroLandingTest.kt`: HeroLandingTest
 - `HomeMusicTilesLayoutTest.kt`: HomeMusicTilesLayoutTest
 - `HomeQuickTilesTest.kt`: HomeQuickTilesTest
+- `HomeRowPositionTest.kt`: HomeRowPositionTest
 - `HomeRowTilesTest.kt`: HomeRowTilesTest
 - `HomeShortRowsTest.kt`: HomeShortRowsTest
 - `HomeSizeTest.kt`: HomeSizeTest

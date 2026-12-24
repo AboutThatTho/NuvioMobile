@@ -577,6 +577,8 @@
     <string name="launcher_settings_interface_size_desc">حجم كل ما في الرئيسية. الحجم الأصغر يتيح عرض المزيد على الشاشة. تظل أحجام مربعات التطبيقات والملصقات التي اخترتها سارية.</string>
     <string name="launcher_settings_text_size">حجم النص</string>
     <string name="launcher_settings_text_size_desc">النص في الرئيسية فقط، إضافةً إلى حجم الواجهة.</string>
+    <string name="layout_row_position">موضع الصف المحدد</string>
+    <string name="layout_row_position_sub" formatted="false">مدى انخفاض الصف المحدد على الشاشة. 0% هو المكان المعتاد. عند 100% تتسع الشاشة لصوره بالكاد، وقد لا تظهر الأسماء أسفلها.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">صف Live TV</string>
     <string name="settings_home_live_row_show">إظهار صف Live TV</string>

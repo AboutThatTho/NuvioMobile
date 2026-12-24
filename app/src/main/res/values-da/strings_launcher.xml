@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">Hvor stort alt på Hjem er. Mindre giver plads til mere på skærmen. Dine størrelser på appfelter og plakater gælder stadig.</string>
     <string name="launcher_settings_text_size">Tekststørrelse</string>
     <string name="launcher_settings_text_size_desc">Kun teksten på Hjem, oven i størrelsen på brugerfladen.</string>
+    <string name="layout_row_position">Den valgte rækkes placering</string>
+    <string name="layout_row_position_sub" formatted="false">Hvor langt nede på skærmen den valgte række sidder. 0% er den sædvanlige plads. Ved 100% er der lige plads til billederne; navne under dem kan falde udenfor.</string>
     <string name="launcher_settings_percent">%1$d %%</string>
     <string name="settings_home_live_row">Live TV-række</string>
     <string name="settings_home_live_row_show">Vis Live TV-rækken</string>

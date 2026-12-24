@@ -571,6 +571,8 @@
     <string name="launcher_settings_interface_size_desc">Kokio dydžio viskas pradžios ekrane. Mažesnis leidžia sutalpinti daugiau. Programų plytelių ir plakatų dydžiai vis tiek galioja.</string>
     <string name="launcher_settings_text_size">Teksto dydis</string>
     <string name="launcher_settings_text_size_desc">Tik tekstas pradžios ekrane, papildomai prie sąsajos dydžio.</string>
+    <string name="layout_row_position">Pasirinktos eilutės vieta</string>
+    <string name="layout_row_position_sub" formatted="false">Kaip žemai ekrane yra pasirinkta eilutė. 0% yra įprasta vieta. Ties 100% paveikslėliai vos telpa; pavadinimai po jais gali netilpti.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Live TV eilutė</string>
     <string name="settings_home_live_row_show">Rodyti Live TV eilutę</string>

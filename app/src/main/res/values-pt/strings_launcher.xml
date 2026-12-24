@@ -568,6 +568,8 @@
     <string name="launcher_settings_interface_size_desc">O tamanho de tudo no Início. Menor cabe mais na tela. Os tamanhos dos blocos de apps e pôsteres continuam valendo.</string>
     <string name="launcher_settings_text_size">Tamanho do texto</string>
     <string name="launcher_settings_text_size_desc">Somente o texto do Início, além do tamanho da interface.</string>
+    <string name="layout_row_position">Posição da linha selecionada</string>
+    <string name="layout_row_position_sub" formatted="false">Quão baixo na tela fica a linha selecionada. 0% é o lugar habitual. Em 100%, as imagens cabem por pouco; os nomes abaixo delas podem não aparecer.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Fileira Live TV</string>
     <string name="settings_home_live_row_show">Mostrar a fileira Live TV</string>

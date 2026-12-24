@@ -562,6 +562,8 @@
     <string name="launcher_settings_interface_size_desc">Độ lớn của mọi thứ trên Trang chủ. Nhỏ hơn thì màn hình chứa được nhiều hơn. Kích thước ô ứng dụng và áp phích bạn chọn vẫn được áp dụng.</string>
     <string name="launcher_settings_text_size">Cỡ chữ</string>
     <string name="launcher_settings_text_size_desc">Chỉ chữ trên Trang chủ, cộng thêm vào kích thước giao diện.</string>
+    <string name="layout_row_position">Vị trí hàng đang chọn</string>
+    <string name="layout_row_position_sub" formatted="false">Hàng đang chọn nằm thấp đến đâu trên màn hình. 0% là vị trí thông thường. Ở 100%, hình ảnh vừa khít; tên bên dưới có thể không hiện.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Hàng Live TV</string>
     <string name="settings_home_live_row_show">Hiện hàng Live TV</string>

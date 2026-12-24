@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">Sa e madhe është gjithçka në Faqen kryesore. Më e vogël nxë më shumë në ekran. Madhësitë e pllakave të aplikacioneve dhe posterave vazhdojnë të vlejnë.</string>
     <string name="launcher_settings_text_size">Madhësia e tekstit</string>
     <string name="launcher_settings_text_size_desc">Vetëm teksti në Faqen kryesore, përveç madhësisë së ndërfaqes.</string>
+    <string name="layout_row_position">Pozicioni i rreshtit të zgjedhur</string>
+    <string name="layout_row_position_sub" formatted="false">Sa poshtë në ekran qëndron rreshti i zgjedhur. 0% është vendi i zakonshëm. Në 100% figurat mezi zënë vend; emrat poshtë tyre mund të mos duken.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Rreshti Live TV</string>
     <string name="settings_home_live_row_show">Shfaq rreshtin Live TV</string>

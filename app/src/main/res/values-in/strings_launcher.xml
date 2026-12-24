@@ -562,6 +562,8 @@
     <string name="launcher_settings_interface_size_desc">Seberapa besar semua elemen di Beranda. Lebih kecil memuat lebih banyak di layar. Ukuran ubin aplikasi dan poster tetap berlaku.</string>
     <string name="launcher_settings_text_size">Ukuran Teks</string>
     <string name="launcher_settings_text_size_desc">Hanya teks di Beranda, sebagai tambahan dari Ukuran Antarmuka.</string>
+    <string name="layout_row_position">Posisi Baris Terpilih</string>
+    <string name="layout_row_position_sub" formatted="false">Seberapa rendah baris terpilih di layar. 0% adalah tempat biasanya. Pada 100%, gambarnya pas di layar; nama di bawahnya mungkin tidak muat.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Baris Live TV</string>
     <string name="settings_home_live_row_show">Tampilkan Baris Live TV</string>

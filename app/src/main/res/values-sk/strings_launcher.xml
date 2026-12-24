@@ -571,6 +571,8 @@
     <string name="launcher_settings_interface_size_desc">Aké veľké je všetko na Domov. Menšie znamená viac na obrazovke. Veľkosti dlaždíc aplikácií a plagátov stále platia.</string>
     <string name="launcher_settings_text_size">Veľkosť textu</string>
     <string name="launcher_settings_text_size_desc">Iba text na Domov, navyše k veľkosti rozhrania.</string>
+    <string name="layout_row_position">Pozícia vybraného radu</string>
+    <string name="layout_row_position_sub" formatted="false">Ako nízko na obrazovke je vybraný rad. 0% je zvyčajné miesto. Pri 100% sa obrázky práve zmestia; názvy pod nimi sa zmestiť nemusia.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Riadok Live TV</string>
     <string name="settings_home_live_row_show">Zobraziť riadok Live TV</string>

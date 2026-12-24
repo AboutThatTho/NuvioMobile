@@ -449,6 +449,7 @@ internal fun settingsSearchCatalogue(
     if (!essentialMode) layout(LayoutSection.HOME_LAYOUT) {
             row(R.string.launcher_settings_interface_size, R.string.launcher_settings_interface_size_desc)
             row(R.string.launcher_settings_text_size, R.string.launcher_settings_text_size_desc)
+            row(R.string.layout_row_position, R.string.layout_row_position_sub)
             row(R.string.layout_fullscreen_hero_backdrop, R.string.layout_fullscreen_hero_backdrop_sub)
             row(R.string.layout_classic_focus_gradient, R.string.layout_classic_focus_gradient_sub)
             row(R.string.layout_show_hero, R.string.layout_show_hero_sub)

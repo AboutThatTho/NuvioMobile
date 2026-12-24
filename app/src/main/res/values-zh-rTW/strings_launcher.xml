@@ -562,6 +562,8 @@
     <string name="launcher_settings_interface_size_desc">首頁上所有內容的大小。越小，畫面能顯示的越多。您設定的應用程式圖塊和海報大小仍然有效。</string>
     <string name="launcher_settings_text_size">文字大小</string>
     <string name="launcher_settings_text_size_desc">僅調整首頁文字，在介面大小之上疊加。</string>
+    <string name="layout_row_position">所選列的位置</string>
+    <string name="layout_row_position_sub" formatted="false">所選列在螢幕上的高低。0% 為平時的位置。100% 時圖片剛好完整顯示，下方的名稱可能顯示不下。</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Live TV 列</string>
     <string name="settings_home_live_row_show">顯示 Live TV 列</string>

@@ -571,6 +571,8 @@
     <string name="launcher_settings_interface_size_desc">Kako veliko je vse na strani Domov. Manjše pomeni več na zaslonu. Velikosti ploščic aplikacij in plakatov še vedno veljajo.</string>
     <string name="launcher_settings_text_size">Velikost besedila</string>
     <string name="launcher_settings_text_size_desc">Samo besedilo na strani Domov, poleg velikosti vmesnika.</string>
+    <string name="layout_row_position">Položaj izbrane vrstice</string>
+    <string name="layout_row_position_sub" formatted="false">Kako nizko na zaslonu je izbrana vrstica. 0% je običajno mesto. Pri 100% se slike ravno še prilegajo; imena pod njimi morda ne.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Vrstica Live TV</string>
     <string name="settings_home_live_row_show">Prikaži vrstico Live TV</string>

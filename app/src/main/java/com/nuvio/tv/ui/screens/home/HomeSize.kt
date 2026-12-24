@@ -20,8 +20,9 @@ import kotlinx.coroutines.flow.MutableStateFlow
 /**
  * Settings → Layout → Home Layout, Interface Size and Text Size: how big everything on Home is, and its text on top of that, in percent.
  * The Apps row's and posters' own card sizes still apply; this scales the result.
+ * And Selected Row Position: how far down Modern Home's selected row sits (HomeRowPosition.kt), 0 being its usual place.
  */
-internal data class HomeSize(val interfacePercent: Int = 100, val textPercent: Int = 100) {
+internal data class HomeSize(val interfacePercent: Int = 100, val textPercent: Int = 100, val rowPositionPercent: Int = 0) {
 
     /** The density Home draws with. Text stays within the largest size the app's layouts hold. */
     fun density(base: Density) = Density(
@@ -33,8 +34,11 @@ internal data class HomeSize(val interfacePercent: Int = 100, val textPercent: I
     fun screenDp(dp: Int): Int = ceil(dp * 100.0 / interfacePercent).toInt()
 
     companion object {
-        /** The steps of both sliders. */
+        /** The steps of the two size sliders. */
         val OPTIONS = listOf(75, 80, 90, 100, 110)
+
+        /** The steps of Selected Row Position. */
+        val ROW_POSITIONS = listOf(0, 25, 50, 75, 100)
 
         /** The step for a saved size, which may be from before these steps; halfway goes to the one nearer 100%. */
         fun nearestOption(percent: Int): Int = OPTIONS.minWith(compareBy({ abs(it - percent) }, { abs(it - 100) }))
@@ -42,6 +46,7 @@ internal data class HomeSize(val interfacePercent: Int = 100, val textPercent: I
         private const val PREFS = "launcher_home_size"
         private const val KEY_INTERFACE = "interface_percent"
         private const val KEY_TEXT = "text_percent"
+        private const val KEY_ROW_POSITION = "row_position_percent"
         private val _size = MutableStateFlow<HomeSize?>(null)
 
         private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -49,12 +54,14 @@ internal data class HomeSize(val interfacePercent: Int = 100, val textPercent: I
         fun get(context: Context): HomeSize = _size.value ?: prefs(context).let {
             HomeSize(
                 interfacePercent = nearestOption(it.getInt(KEY_INTERFACE, 100)),
-                textPercent = nearestOption(it.getInt(KEY_TEXT, 100))
+                textPercent = nearestOption(it.getInt(KEY_TEXT, 100)),
+                rowPositionPercent = it.getInt(KEY_ROW_POSITION, 0).coerceIn(0, 100)
             )
         }.also { _size.value = it }
 
         fun set(context: Context, size: HomeSize) {
-            prefs(context).edit().putInt(KEY_INTERFACE, size.interfacePercent).putInt(KEY_TEXT, size.textPercent).apply()
+            prefs(context).edit().putInt(KEY_INTERFACE, size.interfacePercent).putInt(KEY_TEXT, size.textPercent)
+                .putInt(KEY_ROW_POSITION, size.rowPositionPercent).apply()
             _size.value = size
         }
 

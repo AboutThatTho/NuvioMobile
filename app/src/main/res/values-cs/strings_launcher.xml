@@ -571,6 +571,8 @@
     <string name="launcher_settings_interface_size_desc">Jak velké je vše na domovské stránce. Menší velikost zobrazí na obrazovce víc. Vaše velikosti dlaždic aplikací a plakátů platí dál.</string>
     <string name="launcher_settings_text_size">Velikost textu</string>
     <string name="launcher_settings_text_size_desc">Jen text na domovské stránce, navíc k velikosti rozhraní.</string>
+    <string name="layout_row_position">Pozice vybrané řady</string>
+    <string name="layout_row_position_sub" formatted="false">Jak nízko na obrazovce je vybraná řada. 0% je obvyklé místo. Při 100% se obrázky právě vejdou; názvy pod nimi se vejít nemusí.</string>
     <string name="launcher_settings_percent">%1$d %%</string>
     <string name="settings_home_live_row">Řada Live TV</string>
     <string name="settings_home_live_row_show">Zobrazit řadu Live TV</string>

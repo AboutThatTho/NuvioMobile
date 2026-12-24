@@ -1101,7 +1101,6 @@ fun ModernHomeContent(
 
             val localDensity = LocalDensity.current
             val rowsViewportHeightFraction = com.nuvio.tv.mobile.mobileHomeRowsFraction(if (useLandscapePosters) 0.49f else 0.52f) // Phone pushes the rows down to show the hero
-            val rowsViewportHeight = remember(screenHeight, rowsViewportHeightFraction) { screenHeight * rowsViewportHeightFraction }
             val rowTitleLineHeight = MaterialTheme.typography.titleMedium.lineHeight
             val rowTitleHeight = remember(rowTitleLineHeight, localDensity) {
                 with(localDensity) {
@@ -1109,6 +1108,15 @@ fun ModernHomeContent(
                         .getOrDefault(NuvioTheme.spacing.xl)
                 }
             }
+            val rowsViewportHeight = rememberHomeRowsHeight(
+                usual = screenHeight * rowsViewportHeightFraction,
+                rows = carouselRows.list,
+                titleHeight = rowTitleHeight + MODERN_ROW_TITLE_GAP + NuvioTheme.spacing.xxs,
+                portraitCardHeight = portraitCatalogCardHeight,
+                landscapeCardHeight = landscapeCatalogCardHeight,
+                landscapePosters = useLandscapePosters,
+                watchingCardHeight = continueWatchingCardHeight
+            )
             val heroBackdropHeight = remember(screenHeight, rowsViewportHeight, rowTitleHeight) { (screenHeight - rowsViewportHeight + rowTitleHeight + MODERN_ROW_TITLE_GAP).coerceAtMost(screenHeight) }
             val verticalRowBringIntoViewSpec = remember(localDensity, defaultBringIntoViewSpec, rowTitleHeight) {
                 val topInsetPx = with(localDensity) { (rowTitleHeight + MODERN_ROW_TITLE_GAP + NuvioTheme.spacing.xxs).toPx() } // Room for the whole title above the card

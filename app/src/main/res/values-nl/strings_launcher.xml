@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">Hoe groot alles op Home is. Kleiner past meer op het scherm. Je formaten voor app-tegels en posters blijven gelden.</string>
     <string name="launcher_settings_text_size">Tekstgrootte</string>
     <string name="launcher_settings_text_size_desc">Alleen de tekst op Home, bovenop de interfacegrootte.</string>
+    <string name="layout_row_position">Positie van de geselecteerde rij</string>
+    <string name="layout_row_position_sub" formatted="false">Hoe laag de geselecteerde rij op het scherm staat. 0% is de gewone plek. Bij 100% passen de afbeeldingen precies; namen eronder mogelijk niet.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Live TV-rij</string>
     <string name="settings_home_live_row_show">Live TV-rij tonen</string>

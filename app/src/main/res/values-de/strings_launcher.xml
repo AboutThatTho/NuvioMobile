@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">Wie groß alles auf der Startseite ist. Kleiner passt mehr auf den Bildschirm. Deine Größen für App-Kacheln und Poster gelten weiterhin.</string>
     <string name="launcher_settings_text_size">Textgröße</string>
     <string name="launcher_settings_text_size_desc">Nur der Text auf der Startseite, zusätzlich zur Größe der Oberfläche.</string>
+    <string name="layout_row_position">Position der ausgewählten Reihe</string>
+    <string name="layout_row_position_sub" formatted="false">Wie weit unten auf dem Bildschirm die ausgewählte Reihe sitzt. 0% ist der übliche Platz. Bei 100% passen die Bilder gerade noch; Namen darunter eventuell nicht.</string>
     <string name="launcher_settings_percent">%1$d %%</string>
     <string name="settings_home_live_row">Live TV-Reihe</string>
     <string name="settings_home_live_row_show">Live TV-Reihe anzeigen</string>

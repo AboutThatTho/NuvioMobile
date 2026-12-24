@@ -568,6 +568,8 @@
     <string name="launcher_settings_interface_size_desc">Cât de mare este totul în Acasă. Mai mic înseamnă mai mult pe ecran. Dimensiunile pentru pictogramele aplicațiilor și postere rămân valabile.</string>
     <string name="launcher_settings_text_size">Dimensiunea textului</string>
     <string name="launcher_settings_text_size_desc">Doar textul din Acasă, pe lângă dimensiunea interfeței.</string>
+    <string name="layout_row_position">Poziția rândului selectat</string>
+    <string name="layout_row_position_sub" formatted="false">Cât de jos pe ecran stă rândul selectat. 0% este locul obișnuit. La 100% imaginile încap la limită; numele de sub ele s-ar putea să nu încapă.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Rândul TV în direct</string>
     <string name="settings_home_live_row_show">Afișează rândul TV în direct</string>

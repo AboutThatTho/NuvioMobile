@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">Πόσο μεγάλα είναι όλα στην Αρχική. Με μικρότερο χωράνε περισσότερα στην οθόνη. Τα μεγέθη που ορίσατε για πλακίδια εφαρμογών και αφίσες ισχύουν.</string>
     <string name="launcher_settings_text_size">Μέγεθος κειμένου</string>
     <string name="launcher_settings_text_size_desc">Μόνο το κείμενο στην Αρχική, επιπλέον του μεγέθους περιβάλλοντος.</string>
+    <string name="layout_row_position">Θέση επιλεγμένης σειράς</string>
+    <string name="layout_row_position_sub" formatted="false">Πόσο χαμηλά στην οθόνη βρίσκεται η επιλεγμένη σειρά. Το 0% είναι η συνηθισμένη θέση. Στο 100% οι εικόνες μόλις που χωράνε· τα ονόματα από κάτω ίσως όχι.</string>
     <string name="launcher_settings_percent">%1$d %%</string>
     <string name="settings_home_live_row">Σειρά Live TV</string>
     <string name="settings_home_live_row_show">Εμφάνιση της σειράς Live TV</string>

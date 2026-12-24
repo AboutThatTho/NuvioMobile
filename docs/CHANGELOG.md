@@ -51,6 +51,7 @@ Everything since 1.2.6-beta.1.
 - Hidden apps have a Settings page to bring them back.
 - Small app tiles are back, and the VPN badge can be hidden.
 - Make Home bigger or smaller with two new sliders, Interface Size and Text Size (75 to 110%).
+- Choose how low the selected row sits on Modern Home with a new slider, Selected Row Position (Settings > Layout > Home Layout).
 - Music or radio that a video interrupted comes back on the Now Playing card when you leave the video. Press play to go on, or let it continue by itself with a new setting. Works with Spotify and other apps too, and after Live TV.
 - The Now Playing card has a heart that adds the song to your Liked Songs.
 - OK on the Now Playing card opens Music's player for a song or radio station, instead of the Music or Radio page.

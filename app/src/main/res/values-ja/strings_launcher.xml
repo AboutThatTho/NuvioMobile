@@ -562,6 +562,8 @@
     <string name="launcher_settings_interface_size_desc">ホーム画面全体の大きさです。小さくするほど多く表示できます。アプリタイルとポスターのサイズ設定も引き続き反映されます。</string>
     <string name="launcher_settings_text_size">文字サイズ</string>
     <string name="launcher_settings_text_size_desc">ホームの文字のみを、表示サイズに加えて調整します。</string>
+    <string name="layout_row_position">選択中の行の位置</string>
+    <string name="layout_row_position_sub" formatted="false">選択中の行を画面のどのくらい下に表示するかを調整します。0%は通常の位置です。100%では画像がちょうど収まり、下の名前は表示されないことがあります。</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Live TV 行</string>
     <string name="settings_home_live_row_show">Live TV 行を表示</string>

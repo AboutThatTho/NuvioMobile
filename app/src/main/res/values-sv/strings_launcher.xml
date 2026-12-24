@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">Hur stort allt på Hem är. Mindre ger plats för mer på skärmen. Dina storlekar för apprutor och affischer gäller fortfarande.</string>
     <string name="launcher_settings_text_size">Textstorlek</string>
     <string name="launcher_settings_text_size_desc">Bara texten på Hem, utöver gränssnittsstorleken.</string>
+    <string name="layout_row_position">Den valda radens placering</string>
+    <string name="layout_row_position_sub" formatted="false">Hur långt ner på skärmen den valda raden sitter. 0% är den vanliga platsen. Vid 100% får bilderna precis plats; namn under dem kanske inte får det.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Live TV-raden</string>
     <string name="settings_home_live_row_show">Visa Live TV-raden</string>

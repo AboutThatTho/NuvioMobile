@@ -562,6 +562,8 @@
     <string name="launcher_settings_interface_size_desc">首页上所有内容的大小。越小，屏幕能显示的越多。您设置的应用磁贴和海报大小仍然有效。</string>
     <string name="launcher_settings_text_size">文字大小</string>
     <string name="launcher_settings_text_size_desc">仅调整首页文字，在界面大小的基础上叠加。</string>
+    <string name="layout_row_position">所选行的位置</string>
+    <string name="layout_row_position_sub" formatted="false">所选行在屏幕上的高低。0% 为平时的位置。100% 时图片刚好完整显示，下方的名称可能显示不下。</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Live TV 行</string>
     <string name="settings_home_live_row_show">显示 Live TV 行</string>

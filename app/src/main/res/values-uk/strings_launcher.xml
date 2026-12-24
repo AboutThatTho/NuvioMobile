@@ -571,6 +571,8 @@
     <string name="launcher_settings_interface_size_desc">Розмір усього на Головній. Менший вміщує більше на екрані. Розміри плиток застосунків і постерів усе одно враховуються.</string>
     <string name="launcher_settings_text_size">Розмір тексту</string>
     <string name="launcher_settings_text_size_desc">Лише текст на Головній, додатково до розміру інтерфейсу.</string>
+    <string name="layout_row_position">Положення вибраного ряду</string>
+    <string name="layout_row_position_sub" formatted="false">Наскільки низько на екрані розташований вибраний ряд. 0% — звичне місце. При 100% зображення ледь вміщуються; назви під ними можуть не вміститися.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Ряд Live TV</string>
     <string name="settings_home_live_row_show">Показувати ряд Live TV</string>

@@ -476,6 +476,8 @@
     <string name="launcher_settings_interface_size_desc">El tamaño de todo en Inicio. Más pequeño permite ver más en pantalla. Se siguen respetando los tamaños de tus mosaicos de apps y pósters.</string>
     <string name="launcher_settings_text_size">Tamaño del texto</string>
     <string name="launcher_settings_text_size_desc">Solo el texto de Inicio, además del tamaño de la interfaz.</string>
+    <string name="layout_row_position">Posición de la fila seleccionada</string>
+    <string name="layout_row_position_sub" formatted="false">Qué tan abajo en la pantalla queda la fila seleccionada. 0% es el lugar habitual. Con 100% las imágenes caben justo; los nombres debajo pueden no verse.</string>
     <string name="launcher_settings_percent">%1$d %%</string>
     <string name="settings_home_live_row">Fila de Live TV</string>
     <string name="settings_home_live_row_show">Mostrar la fila de Live TV</string>

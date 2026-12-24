@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">Mekkora legyen minden a Kezdőlapon. A kisebb méretnél több fér a képernyőre. Az alkalmazáscsempék és poszterek mérete továbbra is érvényes.</string>
     <string name="launcher_settings_text_size">Szövegméret</string>
     <string name="launcher_settings_text_size_desc">Csak a Kezdőlap szövege, a felület méretén felül.</string>
+    <string name="layout_row_position">A kijelölt sor helye</string>
+    <string name="layout_row_position_sub" formatted="false">Milyen alacsonyan van a kijelölt sor a képernyőn. A 0% a megszokott hely. 100%-nál a képek éppen elférnek; az alattuk lévő nevek nem biztos.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Live TV sor</string>
     <string name="settings_home_live_row_show">Live TV sor megjelenítése</string>

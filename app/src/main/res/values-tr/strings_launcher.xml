@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">Ana Sayfadaki her şeyin büyüklüğü. Küçük boyut ekrana daha çok şey sığdırır. Uygulama kutusu ve poster boyutlarınız yine geçerlidir.</string>
     <string name="launcher_settings_text_size">Metin boyutu</string>
     <string name="launcher_settings_text_size_desc">Arayüz boyutuna ek olarak yalnızca Ana Sayfadaki metinler.</string>
+    <string name="layout_row_position">Seçili Satırın Konumu</string>
+    <string name="layout_row_position_sub" formatted="false">Seçili satırın ekranda ne kadar aşağıda duracağı. %0 her zamanki yeridir. %100\'de görseller ancak sığar; altlarındaki adlar sığmayabilir.</string>
     <string name="launcher_settings_percent">%%%1$d</string>
     <string name="settings_home_live_row">Live TV satırı</string>
     <string name="settings_home_live_row_show">Live TV satırını göster</string>

@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">Колко голямо е всичко в Начало. По-малкият размер побира повече на екрана. Вашите размери на плочките на приложенията и плакатите пак важат.</string>
     <string name="launcher_settings_text_size">Размер на текста</string>
     <string name="launcher_settings_text_size_desc">Само текстът в Начало, в допълнение към размера на интерфейса.</string>
+    <string name="layout_row_position">Позиция на избрания ред</string>
+    <string name="layout_row_position_sub" formatted="false">Колко ниско на екрана стои избраният ред. 0% е обичайното място. При 100% картинките се побират точно; имената под тях може да не се виждат.</string>
     <string name="launcher_settings_percent">%1$d %%</string>
     <string name="settings_home_live_row">Ред Live TV</string>
     <string name="settings_home_live_row_show">Показване на реда Live TV</string>

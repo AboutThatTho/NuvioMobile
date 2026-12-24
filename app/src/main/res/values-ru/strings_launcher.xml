@@ -571,6 +571,8 @@
     <string name="launcher_settings_interface_size_desc">Размер всего на главной. Чем меньше, тем больше помещается на экране. Размеры плиток приложений и постеров по-прежнему учитываются.</string>
     <string name="launcher_settings_text_size">Размер текста</string>
     <string name="launcher_settings_text_size_desc">Только текст на главной, в дополнение к размеру интерфейса.</string>
+    <string name="layout_row_position">Положение выбранного ряда</string>
+    <string name="layout_row_position_sub" formatted="false">Насколько низко на экране находится выбранный ряд. 0% — обычное место. При 100% картинки едва помещаются; названия под ними могут не поместиться.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Ряд Live TV</string>
     <string name="settings_home_live_row_show">Показывать ряд Live TV</string>

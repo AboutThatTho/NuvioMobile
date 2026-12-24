@@ -79,7 +79,7 @@ internal fun LayoutHomeLayoutSection(
     }
 
     // The phone has its own layout, which isn't scaled.
-    if (!com.nuvio.tv.mobile.rememberIsMobileView()) HomeSizeRows()
+    if (!com.nuvio.tv.mobile.rememberIsMobileView()) HomeSizeRows(rowPosition = uiState.selectedLayout == HomeLayout.MODERN)
 
     if (uiState.selectedLayout == HomeLayout.MODERN) {
         SettingsToggleRow(
@@ -178,9 +178,9 @@ internal fun LayoutRowNamesSection(uiState: LayoutSettingsUiState, onEvent: (Lay
     )
 }
 
-/** How big Home and its text are. */
+/** How big Home and its text are, and how low its selected row sits ([rowPosition]: Modern Home only). */
 @Composable
-private fun HomeSizeRows() {
+private fun HomeSizeRows(rowPosition: Boolean) {
     val context = LocalContext.current
     val size = HomeSize.remembered()
     SliderSettingsItem(
@@ -198,6 +198,14 @@ private fun HomeSizeRows() {
         selected = size.textPercent,
         valueText = stringResource(R.string.launcher_settings_percent, size.textPercent),
         onValueChange = { HomeSize.set(context, size.copy(textPercent = it)) }
+    )
+    if (rowPosition) SliderSettingsItem(
+        title = stringResource(R.string.layout_row_position),
+        subtitle = stringResource(R.string.layout_row_position_sub),
+        values = HomeSize.ROW_POSITIONS,
+        selected = size.rowPositionPercent,
+        valueText = stringResource(R.string.launcher_settings_percent, size.rowPositionPercent),
+        onValueChange = { HomeSize.set(context, size.copy(rowPositionPercent = it)) }
     )
 }
 

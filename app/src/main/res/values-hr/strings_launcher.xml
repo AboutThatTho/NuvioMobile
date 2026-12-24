@@ -568,6 +568,8 @@
     <string name="launcher_settings_interface_size_desc">Koliko je sve na Početnoj veliko. Manje znači više sadržaja na zaslonu. Veličine pločica aplikacija i postera i dalje vrijede.</string>
     <string name="launcher_settings_text_size">Veličina teksta</string>
     <string name="launcher_settings_text_size_desc">Samo tekst na Početnoj, povrh veličine sučelja.</string>
+    <string name="layout_row_position">Položaj odabranog retka</string>
+    <string name="layout_row_position_sub" formatted="false">Koliko nisko na zaslonu stoji odabrani redak. 0% je uobičajeno mjesto. Na 100% slike taman stanu; nazivi ispod njih možda neće stati.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Red Live TV</string>
     <string name="settings_home_live_row_show">Prikaži red Live TV</string>

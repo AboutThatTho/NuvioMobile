@@ -568,6 +568,8 @@
     <string name="launcher_settings_interface_size_desc">Quanto è grande tutto nella Home. Più piccolo fa stare più cose sullo schermo. Le dimensioni di riquadri app e poster valgono comunque.</string>
     <string name="launcher_settings_text_size">Dimensione testo</string>
     <string name="launcher_settings_text_size_desc">Solo il testo della Home, in aggiunta alla dimensione dell\'interfaccia.</string>
+    <string name="layout_row_position">Posizione della riga selezionata</string>
+    <string name="layout_row_position_sub" formatted="false">Quanto in basso sullo schermo si trova la riga selezionata. 0% è il posto abituale. Al 100% le immagini ci stanno appena; i nomi sotto potrebbero non vedersi.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Riga Live TV</string>
     <string name="settings_home_live_row_show">Mostra la riga Live TV</string>

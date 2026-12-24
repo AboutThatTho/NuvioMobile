@@ -568,6 +568,8 @@
     <string name="launcher_settings_interface_size_desc">La taille de tout ce qui est sur l\'accueil. Plus petit, l\'écran en affiche davantage. Vos tailles de tuiles d\'applis et d\'affiches comptent toujours.</string>
     <string name="launcher_settings_text_size">Taille du texte</string>
     <string name="launcher_settings_text_size_desc">Seulement le texte de l\'accueil, en plus de la taille de l\'interface.</string>
+    <string name="layout_row_position">Position de la rangée sélectionnée</string>
+    <string name="layout_row_position_sub" formatted="false">À quel point la rangée sélectionnée est basse sur l\'écran. 0% est la place habituelle. À 100%, les images tiennent tout juste ; les noms en dessous peuvent ne plus être visibles.</string>
     <string name="launcher_settings_percent">%1$d %%</string>
     <string name="settings_home_live_row">Rangée Live TV</string>
     <string name="settings_home_live_row_show">Afficher la rangée Live TV</string>

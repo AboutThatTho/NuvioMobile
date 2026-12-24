@@ -712,6 +712,8 @@
     <string name="launcher_settings_interface_size_desc">How big everything on Home is. Smaller fits more on screen. Your app tile and poster sizes still count.</string>
     <string name="launcher_settings_text_size">Text Size</string>
     <string name="launcher_settings_text_size_desc">Only the text on Home, on top of Interface Size.</string>
+    <string name="layout_row_position">Selected Row Position</string>
+    <string name="layout_row_position_sub" formatted="false">How far down the screen the selected row sits. 0% is the usual place. At 100% its pictures just fit; names under them may not.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Live TV Row</string>
     <string name="settings_home_live_row_show">Show the Live TV Row</string>

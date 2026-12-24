@@ -565,6 +565,8 @@
     <string name="launcher_settings_interface_size_desc">முகப்பில் உள்ள அனைத்தும் எவ்வளவு பெரியது. சிறியதாக இருந்தால் திரையில் அதிகம் பொருந்தும். உங்கள் ஆப் டைல் மற்றும் போஸ்டர் அளவுகளும் பொருந்தும்.</string>
     <string name="launcher_settings_text_size">எழுத்து அளவு</string>
     <string name="launcher_settings_text_size_desc">முகப்பில் உள்ள எழுத்துகள் மட்டும், இடைமுக அளவுக்கு மேலாக.</string>
+    <string name="layout_row_position">தேர்ந்தெடுத்த வரிசையின் இடம்</string>
+    <string name="layout_row_position_sub" formatted="false">தேர்ந்தெடுத்த வரிசை திரையில் எவ்வளவு கீழே இருக்கும். 0% வழக்கமான இடம். 100% இல் படங்கள் சரியாகப் பொருந்தும்; அவற்றின் கீழுள்ள பெயர்கள் தெரியாமல் போகலாம்.</string>
     <string name="launcher_settings_percent">%1$d%%</string>
     <string name="settings_home_live_row">Live TV வரிசை</string>
     <string name="settings_home_live_row_show">Live TV வரிசையைக் காட்டு</string>
