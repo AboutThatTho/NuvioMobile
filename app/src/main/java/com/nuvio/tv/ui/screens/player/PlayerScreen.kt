@@ -1600,8 +1600,7 @@ fun PlayerScreen(
             !uiState.showSubtitleOverlay &&
             !uiState.showSubtitleStylePanel &&
             !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog) && !uiState.showZoomDialog &&
-            !uiState.showYouTubePanel && // Fork: the clock lay on its first card
-            !uiState.showMoreDialog &&
+            !uiState.showMoreDialog && !uiState.showYouTubePanel && // Fork: the clock lay on its first card
             !uiState.showDisplayModeInfo &&
             !postPlayRecommendationState.isVisible
 

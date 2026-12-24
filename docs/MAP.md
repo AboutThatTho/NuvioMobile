@@ -1416,6 +1416,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubePlaylistTest.kt`: NuTubePlaylistTest
 - `NuTubeQueueTest.kt`: NuTubeQueueTest
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
+- `NuTubeStartTest.kt`: NuTubeStartTest
 - `NuTubeStartupBufferPolicyTest.kt`: NuTubeStartupBufferPolicyTest
 - `NuTubeStreamRefreshTest.kt`: NuTubeStreamRefreshTest
 - `NuTubeTimesTest.kt`: NuTubeTimesTest
