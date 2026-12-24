@@ -1032,7 +1032,6 @@
     <string name="layout_hero_catalogs_sub">Sélectionner un ou plusieurs catalogues pour le contenu du hero.</string>
     <string name="layout_section_content">Contenu de l’accueil</string>
     <string name="layout_section_content_desc">Contrôler ce qui apparaît dans l’accueil et la recherche.</string>
-    <string name="layout_section_sidebar">Barre latérale et navigation</string>
     <string name="layout_section_card_depth_desc">Reflet de bordure et brillance sur les cartes d’image</string>
     <string name="layout_section_custom_poster_desc">Utiliser les visuels d’un service d’affiches externe.</string>
     <string name="layout_collapse_sidebar">Réduire la barre latérale</string>

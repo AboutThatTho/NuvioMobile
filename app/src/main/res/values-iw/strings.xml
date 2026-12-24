@@ -1053,7 +1053,6 @@
     <string name="layout_hero_catalogs_sub">בחירת קטלוג אחד או יותר לתוכן הבאנר הראשי.</string>
     <string name="layout_section_content">תוכן הבית</string>
     <string name="layout_section_content_desc">שליטה במה שמופיע בבית ובחיפוש.</string>
-    <string name="layout_section_sidebar">סרגל צד וניווט</string>
     <string name="layout_section_card_depth_desc">אור קצה וברק על כרטיסי תמונה.</string>
     <string name="layout_section_custom_poster_desc">שימוש בעיצוב גרפי משירות פוסטרים חיצוני.</string>
     <string name="layout_collapse_sidebar">כיווץ סרגל צד</string>

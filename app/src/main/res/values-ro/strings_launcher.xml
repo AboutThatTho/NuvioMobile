@@ -558,9 +558,9 @@
     <string name="ambient_mode_album_all">Toate fotografiile</string>
     <string name="ambient_mode_album_missing">Negăsit</string>
     <string name="side_menu_line_above_nutube">Linie deasupra nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Linia subțire de deasupra nuTube din meniul lateral. Când e oprită, paginile stau puțin mai aproape.</string>
+    <string name="side_menu_line_above_nutube_desc">"Linia subțire de deasupra nuTube din meniul lateral."</string>
     <string name="side_menu_logo">Siglă</string>
-    <string name="side_menu_logo_desc">Sigla Nuvio Launcher din partea de sus a meniului lateral, în culoarea aleasă pentru pictograma aplicației. Când e oprită, paginile umplu meniul.</string>
+    <string name="side_menu_logo_desc">"Sigla Nuvio Launcher din partea de sus a meniului lateral, în culoarea aleasă pentru pictograma aplicației."</string>
     <string name="launcher_settings_interface_size">Dimensiunea interfeței</string>
     <string name="launcher_settings_interface_size_desc">Cât de mare este totul în Acasă. Mai mic înseamnă mai mult pe ecran. Dimensiunile pentru pictogramele aplicațiilor și postere rămân valabile.</string>
     <string name="launcher_settings_text_size">Dimensiunea textului</string>

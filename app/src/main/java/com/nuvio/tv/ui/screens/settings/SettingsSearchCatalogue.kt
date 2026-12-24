@@ -320,13 +320,28 @@ internal fun settingsSearchCatalogue(
         row(R.string.music_settings_pin_library, R.string.music_settings_pin_library_detail)
         row(R.string.music_settings_sleep_timer, R.string.sleep_timer_desc)
     }
-    group(SettingsCategory.SIDE_MENU) {
-        if (com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.phone_same_menu, R.string.phone_same_menu_on)
-        row("Open the App On", "The app opens straight on this page; Back opens the menu as usual. Takes effect the next time the app starts.")
-        row("Line Above Live TV", "The thin line between Nuvio's pages and the Live TV pages. Off: the pages sit a little closer together.")
-        row(R.string.side_menu_line_above_nutube, R.string.side_menu_line_above_nutube_desc)
-        row(R.string.side_menu_logo, R.string.side_menu_logo_desc)
-        row("Shrink the Menu to Fit", "When there are more pages than fit on screen, the menu gets a little smaller so everything shows without scrolling. Off: the menu scrolls.")
+    // Sidebar's rows also answer to what they were called before (never shown: a result shows its breadcrumb).
+    group(SettingsCategory.SIDE_MENU, label = string(R.string.iptv_side_menu_pages)) {
+        row(string(R.string.iptv_side_menu_put_back_the_usual_order), "Put Back the Usual Order of the Menu")
+    }
+    val phone = com.nuvio.tv.mobile.MobileMode.phoneDevice
+    group(SettingsCategory.SIDE_MENU, label = string(if (phone) R.string.side_menu_startup_sync else R.string.iptv_side_menu_when_the_app_starts)) {
+        row(string(R.string.iptv_settings_open_the_app_on), string(R.string.phone_menu_start_hint) + " When the App Starts, opening page")
+        if (phone) row(string(R.string.phone_same_menu), string(R.string.phone_same_menu_on) + " Same Menu as the Launcher")
+    }
+    group(SettingsCategory.SIDE_MENU, label = string(R.string.iptv_settings_look)) {
+        val before = " How the Menu Looks, Sidebar & Navigation"
+        fun look(title: Int, description: Int) = row(string(title), string(description) + before)
+        if (!essentialMode) { // As LayoutSidebarSection
+            if (!phone) look(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
+            look(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
+            if (!phone) look(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
+            if (!phone) look(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
+        }
+        look(R.string.iptv_settings_line_above_live_tv, R.string.iptv_settings_line_above_live_tv_subtitle)
+        if (!phone) look(R.string.side_menu_line_above_nutube, R.string.side_menu_line_above_nutube_desc)
+        if (!phone) look(R.string.side_menu_logo, R.string.side_menu_logo_desc)
+        look(R.string.iptv_side_menu_shrink_the_menu_to_fit, R.string.iptv_side_menu_when_there_are_more_pages_than_fit_on)
     }
     group(SettingsCategory.CALENDAR) {
         row("New Episode Cards", "A card in Continue Watching when a new episode of a show whose bell you rang is out. OK finds its sources.")
@@ -456,13 +471,6 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_hide_unreleased, R.string.layout_hide_unreleased_sub)
             row(R.string.layout_overall_ratings)
             row(R.string.layout_hero_description_auto_scroll, R.string.layout_hero_description_auto_scroll_sub)
-    }
-    if (!essentialMode) group(SettingsCategory.SIDE_MENU, label = string(R.string.layout_section_sidebar)) {
-            val touch = com.nuvio.tv.mobile.MobileMode.phoneDevice // As LayoutSidebarSection
-            if (!touch) row(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
-            row(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
-            if (!touch) row(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
-            if (!touch) row(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
     }
     if (!essentialMode) layout(LayoutSection.CONTINUE_WATCHING) {
             row(R.string.layout_cw_enabled, R.string.layout_cw_enabled_sub)

@@ -561,9 +561,9 @@
     <string name="ambient_mode_album_all">Všetky fotky</string>
     <string name="ambient_mode_album_missing">Nenájdené</string>
     <string name="side_menu_line_above_nutube">Čiara nad nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Tenká čiara nad nuTube v bočnom menu. Keď je vypnutá, stránky sú o niečo bližšie pri sebe.</string>
+    <string name="side_menu_line_above_nutube_desc">"Tenká čiara nad nuTube v bočnom menu."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Logo Nuvio Launcher v hornej časti bočného menu, vo farbe zvolenej pre ikonu aplikácie. Keď je vypnuté, stránky vyplnia menu.</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Launcher v hornej časti bočného menu, vo farbe zvolenej pre ikonu aplikácie."</string>
     <string name="launcher_settings_interface_size">Veľkosť rozhrania</string>
     <string name="launcher_settings_interface_size_desc">Aké veľké je všetko na Domov. Menšie znamená viac na obrazovke. Veľkosti dlaždíc aplikácií a plagátov stále platia.</string>
     <string name="launcher_settings_text_size">Veľkosť textu</string>

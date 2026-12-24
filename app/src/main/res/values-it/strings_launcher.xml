@@ -558,9 +558,9 @@
     <string name="ambient_mode_album_all">Tutte le foto</string>
     <string name="ambient_mode_album_missing">Non trovata</string>
     <string name="side_menu_line_above_nutube">Linea sopra nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">La linea sottile sopra nuTube nel menu laterale. Se disattivata, le pagine sono un po\' più vicine.</string>
+    <string name="side_menu_line_above_nutube_desc">"La linea sottile sopra nuTube nel menu laterale."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Il logo di Nuvio Launcher in cima al menu laterale, nel colore scelto per l\'icona dell\'app. Se disattivato, le pagine riempiono il menu.</string>
+    <string name="side_menu_logo_desc">"Il logo di Nuvio Launcher in cima al menu laterale, nel colore scelto per l\'icona dell\'app."</string>
     <string name="launcher_settings_interface_size">Dimensione interfaccia</string>
     <string name="launcher_settings_interface_size_desc">Quanto è grande tutto nella Home. Più piccolo fa stare più cose sullo schermo. Le dimensioni di riquadri app e poster valgono comunque.</string>
     <string name="launcher_settings_text_size">Dimensione testo</string>

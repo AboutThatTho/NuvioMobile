@@ -555,9 +555,9 @@
     <string name="ambient_mode_album_all">Alle fotos</string>
     <string name="ambient_mode_album_missing">Ikke fundet</string>
     <string name="side_menu_line_above_nutube">Linje over nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Den tynde linje over nuTube i sidemenuen. Når slået fra, står siderne lidt tættere.</string>
+    <string name="side_menu_line_above_nutube_desc">"Den tynde linje over nuTube i sidemenuen."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Nuvio Launcher-logoet øverst i sidemenuen, i den farve der er valgt til appikonet. Når slået fra, fylder siderne menuen ud.</string>
+    <string name="side_menu_logo_desc">"Nuvio Launcher-logoet øverst i sidemenuen, i den farve der er valgt til appikonet."</string>
     <string name="launcher_settings_interface_size">Størrelse på brugerflade</string>
     <string name="launcher_settings_interface_size_desc">Hvor stort alt på Hjem er. Mindre giver plads til mere på skærmen. Dine størrelser på appfelter og plakater gælder stadig.</string>
     <string name="launcher_settings_text_size">Tekststørrelse</string>

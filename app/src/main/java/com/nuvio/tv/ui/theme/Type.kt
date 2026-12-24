@@ -21,19 +21,11 @@ val InterFamily = variableFontFamily(R.font.inter_variable)
 val OpenSansFamily = variableFontFamily(R.font.opensans_variable)
 
 /**
- * Headings of the Material theme: Roboto Flex, wide and heavy as in Material 3 Expressive. Latin letters only (131 KB);
- * other scripts fall back to the system's font. OFL 1.1, from m3-home.
+ * Headings of the Material theme: Roboto Flex at its normal width and the weight a heading asks for, but never
+ * lighter than medium: this cut is hairline thin below that. Latin letters only (131 KB); other scripts fall back to the
+ * system's font. OFL 1.1, from m3-home.
  */
-@OptIn(ExperimentalTextApi::class)
-internal val RobotoFlexFamily = FontFamily(
-    // The weight a heading asks for, and how heavy and wide it is drawn.
-    listOf(FontWeight.Medium to 700, FontWeight.SemiBold to 800, FontWeight.Bold to 900).map { (asked, drawn) ->
-        Font(
-            R.font.roboto_flex_m3, asked,
-            variationSettings = FontVariation.Settings(FontVariation.weight(drawn), FontVariation.width(if (drawn == 700) 112f else 130f))
-        )
-    }
-)
+internal val RobotoFlexFamily = variableFontFamily(R.font.roboto_flex_m3, lightest = FontWeight.Medium)
 
 /** These styles with [family] on the large titles and headings; running text keeps its own. */
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -52,11 +44,11 @@ internal fun Typography.withHeadings(family: FontFamily): Typography = copy(
  * by weight alone, every weight drew as the file's default (regular), so no text in the app was ever bold.
  */
 @OptIn(ExperimentalTextApi::class)
-private fun variableFontFamily(resId: Int): FontFamily = FontFamily(
+private fun variableFontFamily(resId: Int, lightest: FontWeight = FontWeight.Light): FontFamily = FontFamily(
     listOf(
         FontWeight.Light, FontWeight.Normal, FontWeight.Medium, FontWeight.SemiBold,
         FontWeight.Bold, FontWeight.ExtraBold, FontWeight.Black
-    ).map { w ->
+    ).filter { it >= lightest }.map { w ->
         Font(resId, w, variationSettings = FontVariation.Settings(FontVariation.weight(w.weight)))
     }
 )

@@ -561,9 +561,9 @@
     <string name="ambient_mode_album_all">Visos nuotraukos</string>
     <string name="ambient_mode_album_missing">Nerasta</string>
     <string name="side_menu_line_above_nutube">Linija virš nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Plona linija virš nuTube šoniniame meniu. Kai išjungta, puslapiai išdėstomi šiek tiek arčiau.</string>
+    <string name="side_menu_line_above_nutube_desc">"Plona linija virš nuTube šoniniame meniu."</string>
     <string name="side_menu_logo">Logotipas</string>
-    <string name="side_menu_logo_desc">Nuvio Launcher logotipas šoninio meniu viršuje, programos piktogramai pasirinkta spalva. Kai išjungta, puslapiai užpildo meniu.</string>
+    <string name="side_menu_logo_desc">"Nuvio Launcher logotipas šoninio meniu viršuje, programos piktogramai pasirinkta spalva."</string>
     <string name="launcher_settings_interface_size">Sąsajos dydis</string>
     <string name="launcher_settings_interface_size_desc">Kokio dydžio viskas pradžios ekrane. Mažesnis leidžia sutalpinti daugiau. Programų plytelių ir plakatų dydžiai vis tiek galioja.</string>
     <string name="launcher_settings_text_size">Teksto dydis</string>

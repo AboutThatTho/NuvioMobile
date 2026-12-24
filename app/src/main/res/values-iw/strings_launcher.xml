@@ -561,9 +561,9 @@
     <string name="ambient_mode_album_all">כל התמונות</string>
     <string name="ambient_mode_album_missing">לא נמצא</string>
     <string name="side_menu_line_above_nutube">קו מעל nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">הקו הדק מעל nuTube בתפריט הצד. כשכבוי, הדפים קרובים מעט יותר זה לזה.</string>
+    <string name="side_menu_line_above_nutube_desc">"הקו הדק מעל nuTube בתפריט הצד."</string>
     <string name="side_menu_logo">לוגו</string>
-    <string name="side_menu_logo_desc">הלוגו של Nuvio Launcher בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה. כשכבוי, הדפים ממלאים את התפריט.</string>
+    <string name="side_menu_logo_desc">"הלוגו של Nuvio Launcher בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה."</string>
     <string name="launcher_settings_interface_size">גודל הממשק</string>
     <string name="launcher_settings_interface_size_desc">כמה גדול כל מה שבמסך הבית. קטן יותר מכניס יותר למסך. גודלי אריחי האפליקציות והפוסטרים עדיין תקפים.</string>
     <string name="launcher_settings_text_size">גודל הטקסט</string>

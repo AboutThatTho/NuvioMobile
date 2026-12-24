@@ -40,6 +40,7 @@ Everything since 1.2.6-beta.1.
 - Dates are written the way your region writes them ("Dec 24" in the US, "24 Dec" in the UK), on every page.
 - Going up to a page's tabs always lands on the tab you are on.
 - Closing the side menu on Live TV, Sports, Library, Apps, Discover, Search, Music, Calendar, Recordings and Downloads goes back to what you had highlighted.
+- Large titles in the Material theme are drawn in a cleaner, normal-width Roboto instead of the extra-wide heavy one.
 
 ### Home
 
@@ -204,6 +205,8 @@ Everything since 1.2.6-beta.1.
 
 - nuTube's name in the Settings list is drawn like it is in the side menu.
 - On phones and tablets, the Sidebar page in Settings is called Sidebar, as on TV, and Sync Sidebar With TV says plainly what it does.
+- Settings › Sidebar is tidied into three groups (Pages, what the app starts on, and Look) with shorter descriptions, and Put Back the Usual Order is now Reset Order at the end of the page list.
+- The Sidebar, Launcher and Calendar settings pages fade out at the top and bottom, with an arrow when there is more to see.
 - Lock Add Profile, or a profile's Settings, with the main profile's PIN.
 - Return to Profile Picker on Standby (off by default).
 - Settings are reorganized, with clearer names, and each page's settings button opens a small panel.

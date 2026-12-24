@@ -2854,7 +2854,6 @@
     <string name="autoplay_post_play_recommendations_sub">"Shfaq rekomandime afër fundit të filmave dhe serialeve."</string>
     <string name="autoplay_post_play_movie_threshold">"Koha e rekomandimeve për filma"</string>
     <string name="autoplay_post_play_movie_threshold_sub">"Zgjidh kur shfaqen rekomandimet për filma. Episodet ndjekin cilësimin e pragut të episodit tjetër."</string>
-    <string name="layout_section_sidebar">"Shiriti anësor dhe navigimi"</string>
     <string name="layout_section_card_depth_desc">"Dritë anash dhe shkëlqim në kartat me figura."</string>
     <string name="layout_section_custom_poster_desc">"Përdor figura nga një shërbim i jashtëm posterash."</string>
     <string name="layout_hide_calendar">"Fshih kalendarin"</string>

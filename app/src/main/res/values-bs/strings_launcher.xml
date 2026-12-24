@@ -558,9 +558,9 @@
     <string name="ambient_mode_album_all">Sve fotografije</string>
     <string name="ambient_mode_album_missing">Nije pronađeno</string>
     <string name="side_menu_line_above_nutube">Linija iznad nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Tanka linija iznad nuTube u bočnom meniju. Kada je isključena, stranice su malo bliže jedna drugoj.</string>
+    <string name="side_menu_line_above_nutube_desc">"Tanka linija iznad nuTube u bočnom meniju."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Logo Nuvio Launchera na vrhu bočnog menija, u boji odabranoj za ikonu aplikacije. Kada je isključen, stranice popunjavaju meni.</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Launchera na vrhu bočnog menija, u boji odabranoj za ikonu aplikacije."</string>
     <string name="launcher_settings_interface_size">Veličina sučelja</string>
     <string name="launcher_settings_interface_size_desc">Koliko je sve na Početnoj veliko. Manje znači više sadržaja na ekranu. Tvoje veličine pločica aplikacija i postera i dalje vrijede.</string>
     <string name="launcher_settings_text_size">Veličina teksta</string>

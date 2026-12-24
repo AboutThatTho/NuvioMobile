@@ -555,9 +555,9 @@
     <string name="ambient_mode_album_all">எல்லா புகைப்படங்களும்</string>
     <string name="ambient_mode_album_missing">காணவில்லை</string>
     <string name="side_menu_line_above_nutube">nuTube-க்கு மேலே கோடு</string>
-    <string name="side_menu_line_above_nutube_desc">பக்க மெனுவில் nuTube-க்கு மேலுள்ள மெல்லிய கோடு. முடக்கினால் பக்கங்கள் சற்று நெருக்கமாக இருக்கும்.</string>
+    <string name="side_menu_line_above_nutube_desc">"பக்க மெனுவில் nuTube-க்கு மேலுள்ள மெல்லிய கோடு."</string>
     <string name="side_menu_logo">லோகோ</string>
-    <string name="side_menu_logo_desc">பக்க மெனுவின் மேலே, ஆப் ஐகானுக்குத் தேர்ந்தெடுத்த நிறத்தில் உள்ள Nuvio Launcher லோகோ. முடக்கினால் பக்கங்கள் மெனுவை நிரப்பும்.</string>
+    <string name="side_menu_logo_desc">"பக்க மெனுவின் மேலே, ஆப் ஐகானுக்குத் தேர்ந்தெடுத்த நிறத்தில் உள்ள Nuvio Launcher லோகோ."</string>
     <string name="launcher_settings_interface_size">இடைமுக அளவு</string>
     <string name="launcher_settings_interface_size_desc">முகப்பில் உள்ள அனைத்தும் எவ்வளவு பெரியது. சிறியதாக இருந்தால் திரையில் அதிகம் பொருந்தும். உங்கள் ஆப் டைல் மற்றும் போஸ்டர் அளவுகளும் பொருந்தும்.</string>
     <string name="launcher_settings_text_size">எழுத்து அளவு</string>

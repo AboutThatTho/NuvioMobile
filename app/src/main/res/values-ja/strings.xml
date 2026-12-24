@@ -1054,7 +1054,6 @@
     <string name="layout_hero_catalogs_sub">ヒーローに表示するカタログを1つ以上選択</string>
     <string name="layout_section_content">ホームコンテンツ</string>
     <string name="layout_section_content_desc">ホームと検索に表示するものを制御</string>
-    <string name="layout_section_sidebar">サイドバー &amp; ナビゲーション</string>
     <string name="layout_section_card_depth_desc">画像カードのエッジライトと光沢。</string>
     <string name="layout_section_custom_poster_desc">外部ポスターサービスからアートワークを使用。</string>
     <string name="layout_collapse_sidebar">サイドバーを折りたたむ</string>

@@ -558,9 +558,9 @@
     <string name="ambient_mode_album_all">Todas as fotos</string>
     <string name="ambient_mode_album_missing">Não encontrado</string>
     <string name="side_menu_line_above_nutube">Linha acima do nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">A linha fina acima do nuTube no menu lateral. Quando desligada, as páginas ficam um pouco mais juntas.</string>
+    <string name="side_menu_line_above_nutube_desc">"A linha fina acima do nuTube no menu lateral."</string>
     <string name="side_menu_logo">Logótipo</string>
-    <string name="side_menu_logo_desc">O logótipo do Nuvio Launcher no topo do menu lateral, na cor escolhida para o ícone da app. Quando desligado, as páginas preenchem o menu.</string>
+    <string name="side_menu_logo_desc">"O logótipo do Nuvio Launcher no topo do menu lateral, na cor escolhida para o ícone da app."</string>
     <string name="launcher_settings_interface_size">Tamanho da interface</string>
     <string name="launcher_settings_interface_size_desc">O tamanho de tudo no Início. Mais pequeno cabe mais no ecrã. Os tamanhos dos mosaicos de apps e dos pósteres continuam a aplicar-se.</string>
     <string name="launcher_settings_text_size">Tamanho do texto</string>

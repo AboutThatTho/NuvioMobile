@@ -1008,7 +1008,6 @@
     <string name="layout_hero_catalogs_sub">Selectează unul sau mai multe cataloage pentru secțiunea principală.</string>
     <string name="layout_section_content">Conținut Acasă</string>
     <string name="layout_section_content_desc">Controlează ce apare pe Acasă și în Căutare.</string>
-    <string name="layout_section_sidebar">Bară laterală și navigare</string>
     <string name="layout_section_card_depth_desc">Lumină de contur și luciu pe cardurile cu imagini.</string>
     <string name="layout_section_custom_poster_desc">Folosește grafică de la un serviciu extern de postere.</string>
     <string name="layout_collapse_sidebar">Restrânge bara laterală</string>
