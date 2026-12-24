@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">Miniaturi 4K dezactivate în setări</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Miniaturile de căutare sunt întrerupte pentru a menține redarea fluidă (memorie redusă)</string>
     <string name="iptv_thumbs_msg_youtube">Nicio miniatură pentru videoclipuri YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Cheie API Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Arată imagini gata făcute de la seekr.tv când există, inclusiv pentru torrente. Ai nevoie de propria cheie gratuită de la seekr.tv. Seekr vede ce titluri redai</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr nu a acceptat această cheie sau nu poate fi contactat</string>
 </resources>

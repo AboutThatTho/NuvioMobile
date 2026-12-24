@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">सेटिंग्स में 4K थंबनेल बंद हैं</string>
     <string name="iptv_thumbs_notice_paused_low_memory">प्लेबैक सुचारू रखने के लिए खोज थंबनेल रुके हुए हैं (कम मेमोरी)</string>
     <string name="iptv_thumbs_msg_youtube">YouTube वीडियो के लिए कोई थंबनेल नहीं है</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API Key</string>
+    <string name="iptv_thumbs_seekr_key_desc">उपलब्ध होने पर seekr.tv से तैयार तस्वीरें दिखाता है, टोरेंट के लिए भी। seekr.tv से आपकी अपनी मुफ़्त कुंजी चाहिए। Seekr देख सकता है कि आप कौन से शीर्षक चलाते हैं</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr ने यह कुंजी स्वीकार नहीं की, या उससे संपर्क नहीं हो सका</string>
 </resources>

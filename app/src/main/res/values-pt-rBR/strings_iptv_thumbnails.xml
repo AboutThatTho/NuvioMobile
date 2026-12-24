@@ -40,4 +40,7 @@
     <string name="iptv_thumbs_msg_one_decoder">"Sem miniaturas: esta TV precisa do único decodificador de vídeo para o vídeo"</string>
     <string name="iptv_thumbs_msg_4k_off">Miniaturas 4K desligadas nas configurações</string>
     <string name="iptv_thumbs_msg_youtube">Sem miniaturas para vídeos do YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Chave API Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Mostra imagens prontas do seekr.tv quando houver, inclusive para torrents. Precisa da sua própria chave gratuita do seekr.tv. O Seekr vê quais títulos você reproduz</string>
+    <string name="iptv_thumbs_seekr_key_refused">O Seekr não aceitou esta chave ou está inacessível</string>
 </resources>

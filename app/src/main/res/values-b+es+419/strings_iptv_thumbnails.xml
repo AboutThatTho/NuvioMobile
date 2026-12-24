@@ -38,4 +38,7 @@
     <string name="iptv_thumbs_msg_open_failed">"No se pudo abrir este video para las miniaturas"</string>
     <string name="iptv_thumbs_msg_catchup_stream">"No hay miniaturas para este stream de catch-up"</string>
     <string name="iptv_thumbs_msg_one_decoder">"Sin miniaturas: este televisor necesita su único decodificador de video para el video"</string>
+    <string name="iptv_thumbs_seekr_key">Clave API de Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Muestra imágenes ya preparadas de seekr.tv cuando las tiene, también para torrents. Necesitas tu propia clave gratuita de seekr.tv. Seekr ve qué títulos reproduces</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr no aceptó esta clave o no se pudo conectar</string>
 </resources>

@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">সেটিংসে 4K থাম্বনেইল বন্ধ</string>
     <string name="iptv_thumbs_notice_paused_low_memory">প্লেব্যাক মসৃণ রাখতে সিক থাম্বনেইল বিরতিতে আছে (মেমোরি কম)</string>
     <string name="iptv_thumbs_msg_youtube">YouTube ভিডিওর কোনো থাম্বনেইল নেই</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API কি</string>
+    <string name="iptv_thumbs_seekr_key_desc">থাকলে seekr.tv থেকে তৈরি ছবি দেখায়, টরেন্টের জন্যও। seekr.tv থেকে আপনার নিজের বিনামূল্যের কি লাগবে। আপনি কোন শিরোনাম চালান তা Seekr দেখতে পায়</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr এই কি গ্রহণ করেনি, অথবা সংযোগ করা যায়নি</string>
 </resources>

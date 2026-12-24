@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">Thumbnail 4K mati di pengaturan</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Thumbnail pencarian dijeda agar pemutaran tetap lancar (memori rendah)</string>
     <string name="iptv_thumbs_msg_youtube">Tidak ada thumbnail untuk video YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Kunci API Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Menampilkan gambar siap pakai dari seekr.tv jika tersedia, termasuk untuk torrent. Perlu kunci gratis Anda sendiri dari seekr.tv. Seekr melihat judul yang Anda putar</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr tidak menerima kunci ini, atau tidak dapat dihubungi</string>
 </resources>

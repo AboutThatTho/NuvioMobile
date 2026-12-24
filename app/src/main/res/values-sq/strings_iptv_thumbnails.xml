@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">Miniaturat 4K fikur te cilësimet</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Miniaturat e kërkimit u ndalën për ta mbajtur luajtjen të qetë (memorie e ulët)</string>
     <string name="iptv_thumbs_msg_youtube">Nuk ka miniatura për videot e YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Çelësi API i Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Shfaq pamje të gatshme nga seekr.tv kur ka, edhe për torrentët. Duhet çelësi yt falas nga seekr.tv. Seekr sheh cilët tituj luan</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr nuk e pranoi këtë çelës ose nuk mund të arrihet</string>
 </resources>

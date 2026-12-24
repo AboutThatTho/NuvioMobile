@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">Οι μικρογραφίες 4K είναι απενεργοποιημένες στις ρυθμίσεις</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Οι μικρογραφίες αναζήτησης τέθηκαν σε παύση για ομαλή αναπαραγωγή (χαμηλή μνήμη)</string>
     <string name="iptv_thumbs_msg_youtube">Δεν υπάρχουν μικρογραφίες για βίντεο YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Κλειδί API Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Δείχνει έτοιμες εικόνες από το seekr.tv όπου υπάρχουν, και για torrent. Χρειάζεται το δικό σας δωρεάν κλειδί από το seekr.tv. Το Seekr βλέπει ποιους τίτλους παίζετε</string>
+    <string name="iptv_thumbs_seekr_key_refused">Το Seekr δεν δέχτηκε αυτό το κλειδί ή δεν είναι διαθέσιμο</string>
 </resources>

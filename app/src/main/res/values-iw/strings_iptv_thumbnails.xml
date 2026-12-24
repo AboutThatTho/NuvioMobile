@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">תמונות ממוזערות 4K כבויות בהגדרות</string>
     <string name="iptv_thumbs_notice_paused_low_memory">תמונות ממוזערות לחיפוש מושהות כדי לשמור על הפעלה חלקה (זיכרון נמוך)</string>
     <string name="iptv_thumbs_msg_youtube">אין תמונות ממוזערות לסרטוני YouTube</string>
+    <string name="iptv_thumbs_seekr_key">מפתח API של Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">מציג תמונות מוכנות מ-seekr.tv כשיש, גם לטורנטים. נדרש מפתח חינמי משלך מ-seekr.tv. Seekr רואה אילו כותרים מופעלים</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr לא קיבל את המפתח הזה, או שלא ניתן להתחבר אליו</string>
 </resources>

@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">4K-Thumbnails in den Einstellungen aus</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Such-Thumbnails pausiert, damit die Wiedergabe flüssig bleibt (wenig Speicher)</string>
     <string name="iptv_thumbs_msg_youtube">Keine Thumbnails für YouTube-Videos</string>
+    <string name="iptv_thumbs_seekr_key">Seekr-API-Schlüssel</string>
+    <string name="iptv_thumbs_seekr_key_desc">Zeigt fertige Bilder von seekr.tv, wenn es welche gibt, auch bei Torrents. Dafür brauchst du deinen eigenen kostenlosen Schlüssel von seekr.tv. Seekr sieht, welche Titel du abspielst</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr hat diesen Schlüssel nicht akzeptiert oder ist nicht erreichbar</string>
 </resources>

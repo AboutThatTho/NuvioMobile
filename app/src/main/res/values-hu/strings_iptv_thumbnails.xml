@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">A 4K miniatűrök ki vannak kapcsolva a beállításokban</string>
     <string name="iptv_thumbs_notice_paused_low_memory">A keresési miniatűrök szüneteltetve a gördülékeny lejátszás érdekében (kevés memória)</string>
     <string name="iptv_thumbs_msg_youtube">Nincsenek miniatűrök a YouTube videókhoz</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API-kulcs</string>
+    <string name="iptv_thumbs_seekr_key_desc">Kész képeket mutat a seekr.tv oldalról, ha vannak, torrentekhez is. Saját ingyenes kulcs kell a seekr.tv oldalról. A Seekr látja, mely címeket játszod le</string>
+    <string name="iptv_thumbs_seekr_key_refused">A Seekr nem fogadta el ezt a kulcsot, vagy nem érhető el</string>
 </resources>

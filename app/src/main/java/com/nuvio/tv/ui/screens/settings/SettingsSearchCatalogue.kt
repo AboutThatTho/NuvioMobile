@@ -396,6 +396,7 @@ internal fun settingsSearchCatalogue(
         }
         playback(PlaybackSection.SEEK_THUMBNAILS) {
             row(R.string.iptv_thumbs_title, R.string.iptv_thumbs_subtitle)
+            row(R.string.iptv_thumbs_seekr_key, R.string.iptv_thumbs_seekr_key_desc)
             row(R.string.iptv_thumbs_include_4k, R.string.iptv_thumbs_include_4k_desc)
             row(R.string.iptv_thumbs_when_to_make)
             row(R.string.iptv_thumbs_storage_limit, R.string.iptv_thumbs_storage_limit_desc)

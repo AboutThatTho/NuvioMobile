@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">4K-miniatyrer av i inställningarna</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Sökminiatyrer pausade för att hålla uppspelningen smidig (lite minne)</string>
     <string name="iptv_thumbs_msg_youtube">Inga miniatyrer för YouTube-videor</string>
+    <string name="iptv_thumbs_seekr_key">API-nyckel för Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Visar färdiga bilder från seekr.tv när de finns, även för torrents. Kräver din egen kostnadsfria nyckel från seekr.tv. Seekr ser vilka titlar du spelar</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr godtog inte nyckeln eller kunde inte nås</string>
 </resources>

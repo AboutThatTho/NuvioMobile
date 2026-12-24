@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">அமைப்புகளில் 4K சிறுபடங்கள் முடக்கப்பட்டுள்ளன</string>
     <string name="iptv_thumbs_notice_paused_low_memory">இயக்கம் சீராக இருக்க தேடல் சிறுபடங்கள் இடைநிறுத்தப்பட்டன (குறைந்த நினைவகம்)</string>
     <string name="iptv_thumbs_msg_youtube">YouTube வீடியோக்களுக்கு சிறுபடங்கள் இல்லை</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API விசை</string>
+    <string name="iptv_thumbs_seekr_key_desc">seekr.tv இல் தயாராக உள்ள படங்களைக் காட்டும், டொரண்டுகளுக்கும். seekr.tv இலிருந்து உங்கள் சொந்த இலவச விசை தேவை. நீங்கள் இயக்கும் தலைப்புகளை Seekr பார்க்கும்</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr இந்த விசையை ஏற்கவில்லை, அல்லது அதை அணுக முடியவில்லை</string>
 </resources>

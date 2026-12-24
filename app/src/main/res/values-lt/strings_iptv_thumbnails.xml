@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">4K miniatiūros išjungtos nustatymuose</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Paieškos miniatiūros pristabdytos, kad atkūrimas būtų sklandus (mažai atminties)</string>
     <string name="iptv_thumbs_msg_youtube">„YouTube“ vaizdo įrašams miniatiūrų nėra</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API raktas</string>
+    <string name="iptv_thumbs_seekr_key_desc">Rodo paruoštus vaizdus iš seekr.tv, kai jų yra, taip pat ir torrentams. Reikia jūsų nemokamo rakto iš seekr.tv. Seekr mato, kokius kūrinius leidžiate</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr nepriėmė šio rakto arba yra nepasiekiamas</string>
 </resources>
