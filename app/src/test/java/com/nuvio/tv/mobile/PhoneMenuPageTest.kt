@@ -64,7 +64,7 @@ class MenuPageTestApp : Application(), GeneratedComponentManager<Any> {
     override fun generatedComponent(): Any = component
 }
 
-/** Settings' Sidebar page is "Menu & Opening Page" on a phone, worded for touch, with room for the pages' names. */
+/** Settings' Sidebar page on a phone, worded for touch, with room for the pages' names. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], application = MenuPageTestApp::class, qualifiers = "w411dp-h891dp-port-xhdpi")
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -83,11 +83,10 @@ class PhoneMenuPageTest {
     }
 
     @Test
-    fun `an upright phone gets its own title and the choice to follow the launcher first`() {
+    fun `an upright phone gets the choice to follow the launcher first`() {
         show()
-        compose.onNodeWithText(text(R.string.phone_menu_title)).assertExists()
+        compose.onNodeWithText(text(R.string.iptv_side_menu_menu_features)).assertExists()
         compose.onNodeWithText(text(R.string.phone_same_menu)).assertExists()
-        assertEquals(0, compose.onAllNodesWithText(text(R.string.iptv_side_menu_menu_features)).fetchSemanticsNodes().size)
         var part = 0
         compose.assertTapsFit {
             if (++part > 2) return@assertTapsFit false // The start page, the pages, the usual order

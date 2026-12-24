@@ -77,7 +77,7 @@ to change a line, change the KDoc.
   - `buildErrorStateAnnotatedMessage()`
 - `FocusMarqueeText.kt`
   - `MarqueeIterations`
-  - `FocusMarqueeText()`: Single-line text that scrolls (marquees) horizontally while [focused] if the content overflows, and otherwise ellipsizes.
+  - `FocusMarqueeText()`: The same for a text with pictures in it, [inlineContent].
 - `FocusScrollingText.kt`
   - `DefaultFocusScrollStartDelayMillis`
   - `focusScrollDurationMillis()`
