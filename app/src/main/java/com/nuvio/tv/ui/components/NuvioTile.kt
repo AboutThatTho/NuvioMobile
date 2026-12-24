@@ -150,6 +150,38 @@ fun NuvioTile(
     )
 }
 
+/**
+ * A row of a list, or a card of text, drawn as a card: a line round it at rest, and the theme's highlight and ring. The
+ * whole row lights up; [focusFill] is for a card whose Classic look only gains the ring. [lift]: it also grows, as a tile does.
+ */
+@Composable
+fun NuvioRowCard(
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner),
+    fill: Color = NuvioTheme.colors.BackgroundCard,
+    focusFill: Color = NuvioTheme.colors.FocusBackground,
+    edge: BorderStroke? = null,
+    lift: Boolean = false,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    var width by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
+    val phone = rememberIsPhoneDevice()
+    val rest = if (edge == null) skinControlBorder(shape) else Border(edge, shape = shape)
+    Card(
+        onClick = onClick,
+        modifier = modifier
+            .onSizeChanged { width = with(density) { it.width.toDp() } }
+            .mobileTap(onClick = onClick),
+        shape = CardDefaults.shape(shape),
+        colors = CardDefaults.colors(containerColor = fill, focusedContainerColor = if (phone) fill else focusFill),
+        border = CardDefaults.border(border = rest, focusedBorder = if (phone) rest else Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)),
+        scale = CardDefaults.scale(focusedScale = if (lift && !phone) nuvioTileLift(width, NuvioTheme.skin.parts.tileLift) else 1f),
+        content = content
+    )
+}
+
 private fun growRound(r: RoundRect, by: Float): RoundRect {
     fun g(c: CornerRadius) = CornerRadius(c.x + by, c.y + by)
     return RoundRect(r.left - by, r.top - by, r.right + by, r.bottom + by, g(r.topLeftCornerRadius), g(r.topRightCornerRadius), g(r.bottomRightCornerRadius), g(r.bottomLeftCornerRadius))

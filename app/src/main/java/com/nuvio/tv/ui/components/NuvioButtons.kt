@@ -51,7 +51,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
  * A button with a name. [selected]: it is on, or the choice in use (a tab's look). [primary]: the main action of a
- * pop-up, in the accent colour. [lift] false keeps a focused button its own size, where growing would cover or cut something.
+ * pop-up, in the accent colour. [danger]: it deletes something, in dark red. [lift] false keeps a focused button its own size, where growing would cover or cut something.
  */
 @Composable
 fun NuvioActionButton(
@@ -69,9 +69,10 @@ fun NuvioActionButton(
     leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
     /** For the name only (a progress line under it). */
-    textModifier: Modifier = Modifier
+    textModifier: Modifier = Modifier,
+    danger: Boolean = false
 ) = NuvioButtonSurface(
-    onClick, modifier, selected, primary, enabled, lift, onLongClick,
+    onClick, modifier, selected, primary, enabled, lift, onLongClick, danger = danger,
     contentPadding = when {
         compact -> PaddingValues(horizontal = NuvioTheme.spacing.md)
         icon != null -> ButtonDefaults.ButtonWithIconContentPadding
@@ -144,6 +145,7 @@ fun NuvioButtonSurface(
     lift: Boolean = true,
     onLongClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = ButtonDefaults.ContentPadding,
+    danger: Boolean = false,
     content: @Composable RowScope.() -> Unit
 ) {
     var width by remember { mutableStateOf(0.dp) }
@@ -159,7 +161,7 @@ fun NuvioButtonSurface(
                 role = Role.Button
                 if (selected) this.selected = true
             },
-        colors = nuvioButtonColors(selected, primary),
+        colors = nuvioButtonColors(selected, primary, danger),
         shape = ButtonDefaults.shape(skinControlShape()),
         border = ButtonDefaults.border(border = if (primary) Border.None else skinTabBorder(selected, skinControlShape())),
         scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width, NuvioTheme.skin.parts.buttonLift) else 1f),
@@ -174,8 +176,9 @@ internal val LocalButtonRest = androidx.compose.runtime.compositionLocalOf<andro
 /** A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere. */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
-internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = false): ButtonColors = ButtonDefaults.colors(
+internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = false, danger: Boolean = false): ButtonColors = ButtonDefaults.colors(
     containerColor = when {
+        danger -> NuvioTheme.colors.DangerContainer
         primary -> NuvioTheme.colors.Secondary
         selected -> skinTabFill()
         else -> LocalButtonRest.current ?: NuvioButtonColors.container

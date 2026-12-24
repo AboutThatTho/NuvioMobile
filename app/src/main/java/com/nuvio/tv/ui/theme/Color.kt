@@ -149,6 +149,10 @@ class NuvioColorScheme(
     val Error = NuvioPrimitives.error
     /** Behind a warning (Home's "you were signed out"). */
     val ErrorContainer = NuvioPrimitives.errorContainer
+    /** A button that deletes, at rest. */
+    val DangerContainer = NuvioPrimitives.dangerContainer
+    /** An error's text in a dialog. */
+    val ErrorSoft = NuvioPrimitives.errorSoft
     val Warning = NuvioPrimitives.warning
     val Success = NuvioPrimitives.success
     val Info = NuvioPrimitives.info
@@ -304,6 +308,10 @@ object NuvioColors {
     val Error = NuvioPrimitives.error
     /** Behind a warning (Home's "you were signed out"). */
     val ErrorContainer = NuvioPrimitives.errorContainer
+    /** A button that deletes, at rest. */
+    val DangerContainer = NuvioPrimitives.dangerContainer
+    /** An error's text in a dialog. */
+    val ErrorSoft = NuvioPrimitives.errorSoft
     val Success = NuvioPrimitives.success
     val Warning = NuvioPrimitives.warning
     val Info = NuvioPrimitives.info
