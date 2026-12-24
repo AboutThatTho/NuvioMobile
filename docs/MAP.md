@@ -1314,6 +1314,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverPickerViewModelTest.kt`: DiscoverPickerViewModelTest
 - `DiscoverReadyTilesTest.kt`: DiscoverReadyTilesTest
 - `DiscoverRowTurnTest.kt`: DiscoverRowTurnTest
+- `DiscoverWhoDialogTest.kt`: DiscoverWhoDialogTest
 - `TasteRowSaverTest.kt`: TasteRowSaverTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover/ask

@@ -473,9 +473,11 @@ internal fun DiscoverOptionRow(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     note: String? = null,
+    enabled: Boolean = true,
     leading: (@Composable () -> Unit)? = null
 ) = NuvioMenuRow(
     label, onClick, modifier.semantics { selected = on },
     value = listOfNotNull(note, "\u2713".takeIf { on }).joinToString("  ").ifBlank { null },
+    enabled = enabled,
     leading = leading
 )
