@@ -173,7 +173,7 @@
     <string name="launcher_tool_restore_desc">"Hjem åpner igjen launcheren TV-en kom med. Gjør dette før du avinstallerer Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Slå av TV-ens egen launcher"</string>
     <string name="launcher_tool_uninstall_stock">"Fjern TV-ens egen launcher"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Som å slå den av, men den forblir av etter omstart (en Chromecast slår den på igjen). Mer risikabelt av samme grunn."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Som å slå den av, men den forblir av etter en omstart (en Chromecast slår den på igjen)."</string>
     <string name="launcher_tool_enable_stock">"Slå på TV-ens egen launcher igjen"</string>
     <string name="launcher_tool_enable_stock_desc">"Angrer begge delene ovenfor. Bruk dette hvis Hjem viser en svart skjerm."</string>
     <string name="launcher_tool_needs_pairing">"Disse verktøyene krever at telefonoppsettet har kjørt én gang på denne TV-en. Velg Hjem-knapp ovenfor, sett opp med telefonen og prøv igjen."</string>
@@ -658,4 +658,21 @@
     <string name="radio_favorite">Favoritt</string>
     <string name="radio_favorited">I favoritter</string>
     <string name="radio_stations">Radiostasjoner</string>
+    <string name="launcher_tool_stock_off_desc">"Da kan Hjem bare åpne Nuvio. Googles oppsettsapp slås av samtidig, fordi den ellers ville tatt over Hjem. Hvis Hjem ikke ender på Nuvio, slås alt på igjen."</string>
+    <string name="launcher_tool_stock_off_confirm">"Vil du slå av TV-ens egen launcher og Googles oppsettsapp? Casting og Google Home kan slutte å virke til du slår dem på igjen i Innstillinger → Launcher → Verktøy for Hjem-knappen."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Vil du fjerne TV-ens egen launcher og Googles oppsettsapp for denne brukeren? Casting og Google Home kan slutte å virke til du slår dem på igjen i Innstillinger → Launcher → Verktøy for Hjem-knappen."</string>
+    <string name="launcher_tool_stock_off">"Ferdig. Hjem åpner Nuvio, og TV-ens egen launcher er av. Start TV-en på nytt én gang for å sjekke at Nuvio kommer opp."</string>
+    <string name="launcher_tool_stock_wifi">"Ikke utført, fordi TV-en ville mistet Wi-Fi. Nettverket ble lagret under det første oppsettet og tilhører Googles oppsettsapp. Glem Wi-Fi-nettverket i TV-ens innstillinger, koble til på nytt, og prøv så igjen."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Ikke utført. TV-en oppga ikke om Wi-Fi-nettverket tilhører Googles oppsettsapp, og hvis den slås av, kan TV-en miste Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"TV-en gjorde ikke Nuvio til Hjem-app, så dens egen launcher ble slått på igjen."</string>
+    <string name="launcher_tool_stock_on">"TV-ens egen launcher er på."</string>
+    <string name="launcher_tool_no_other_launcher">"Fant ingen annen launcher på denne TV-en."</string>
+    <string name="home_problem_lost_title">"Hjem åpner ikke lenger Nuvio"</string>
+    <string name="home_problem_lost_body">"Oppdateringen tilbakestilte TV-ens Hjem-knapp. Det tar omtrent to minutter å sette den opp igjen."</string>
+    <string name="home_problem_fix_phone">"Sett opp med telefonen"</string>
+    <string name="home_problem_fix_tv">"Sett opp på denne TV-en"</string>
+    <string name="home_problem_not_now">"Ikke nå"</string>
+    <string name="home_problem_setup_off">"Slå av Googles oppsettsapp"</string>
+    <string name="home_problem_setup_title">"En omstart kan gi svart skjerm"</string>
+    <string name="home_problem_setup_body">"TV-ens egen launcher er av, og Googles oppsettsskjerm har tatt over plassen på Hjem-knappen. Slå av den også, så åpner Hjem Nuvio."</string>
 </resources>

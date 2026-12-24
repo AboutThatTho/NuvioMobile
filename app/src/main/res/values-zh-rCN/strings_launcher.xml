@@ -179,7 +179,7 @@
     <string name="launcher_tool_restore_desc">"主页键会重新打开电视原装的启动器。请在卸载 Nuvio 之前执行此操作。"</string>
     <string name="launcher_tool_disable_stock">"关闭电视自带的启动器"</string>
     <string name="launcher_tool_uninstall_stock">"移除电视自带的启动器"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"类似于关闭，但重启后仍保持关闭（Chromecast 会重新打开它）。出于同样原因，风险更高。"</string>
+    <string name="launcher_tool_uninstall_stock_desc">"与关闭相同，但重启后仍保持关闭（Chromecast 会重新开启它）。"</string>
     <string name="launcher_tool_enable_stock">"重新打开电视自带的启动器"</string>
     <string name="launcher_tool_enable_stock_desc">"撤销以上两项。如果主屏幕出现黑屏，请使用此项。"</string>
     <string name="launcher_tool_needs_pairing">"这些工具需要先在此电视上完成一次手机设置。请选择上方的“主页键”，用手机完成设置，然后重试。"</string>
@@ -655,4 +655,21 @@
     <string name="radio_favorite">收藏</string>
     <string name="radio_favorited">已收藏</string>
     <string name="radio_stations">广播电台</string>
+    <string name="launcher_tool_stock_off_desc">"之后主页键只能打开 Nuvio。Google 的设置应用会一并关闭，因为它会占用主页键。如果最后主页键没有打开 Nuvio，一切都会重新开启。"</string>
+    <string name="launcher_tool_stock_off_confirm">"要关闭电视自带的启动器和 Google 的设置应用吗？在您通过“设置 → 启动器 → 主页键工具”重新开启之前，投放和 Google Home 可能无法使用。"</string>
+    <string name="launcher_tool_stock_remove_confirm">"要为此用户移除电视自带的启动器和 Google 的设置应用吗？在您通过“设置 → 启动器 → 主页键工具”重新开启之前，投放和 Google Home 可能无法使用。"</string>
+    <string name="launcher_tool_stock_off">"完成。主页键会打开 Nuvio，电视自带的启动器已关闭。请重启一次电视，确认 Nuvio 能正常出现。"</string>
+    <string name="launcher_tool_stock_wifi">"未执行，因为这会让电视断开 Wi-Fi。该 Wi-Fi 是在电视首次设置时保存的，归 Google 的设置应用所有。请在电视的设置中忘记该 Wi-Fi 网络并重新连接，然后再试一次。"</string>
+    <string name="launcher_tool_stock_wifi_unknown">"未执行。电视没有说明其 Wi-Fi 是否归 Google 的设置应用所有，关闭该应用可能会让电视断开 Wi-Fi。"</string>
+    <string name="launcher_tool_stock_undone">"电视没有把 Nuvio 设为主页应用，因此已重新开启自带的启动器。"</string>
+    <string name="launcher_tool_stock_on">"电视自带的启动器已开启。"</string>
+    <string name="launcher_tool_no_other_launcher">"在这台电视上没有找到其他启动器。"</string>
+    <string name="home_problem_lost_title">"主页键不再打开 Nuvio"</string>
+    <string name="home_problem_lost_body">"更新重置了电视的主页键。重新设置大约需要两分钟。"</string>
+    <string name="home_problem_fix_phone">"用手机设置"</string>
+    <string name="home_problem_fix_tv">"在这台电视上设置"</string>
+    <string name="home_problem_not_now">"暂时不要"</string>
+    <string name="home_problem_setup_off">"关闭 Google 的设置应用"</string>
+    <string name="home_problem_setup_title">"重启后可能会出现黑屏"</string>
+    <string name="home_problem_setup_body">"电视自带的启动器已关闭，Google 的设置界面占用了主页键。把它也关闭后，主页键就会打开 Nuvio。"</string>
 </resources>

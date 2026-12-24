@@ -176,7 +176,7 @@
     <string name="launcher_tool_restore_desc">"Home öppnar startappen som följde med TV:n igen. Gör det innan du avinstallerar Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Stäng av TV:ns egen startapp"</string>
     <string name="launcher_tool_uninstall_stock">"Ta bort TV:ns egen startapp"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Som att stänga av den, men den förblir av efter omstart (en Chromecast slår på den igen). Mer riskabelt av samma skäl."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Som att stänga av den, men den förblir avstängd efter en omstart (en Chromecast slår på den igen)."</string>
     <string name="launcher_tool_enable_stock">"Slå på TV:ns egen startapp igen"</string>
     <string name="launcher_tool_enable_stock_desc">"Ångrar båda ovan. Använd det om Home visar en svart skärm."</string>
     <string name="launcher_tool_needs_pairing">"Verktygen kräver att telefoninställningen har körts en gång på TV:n. Välj Home-knappen ovan, ställ in med telefonen och försök igen."</string>
@@ -658,4 +658,21 @@
     <string name="radio_favorite">Favorit</string>
     <string name="radio_favorited">Favoritmarkerad</string>
     <string name="radio_stations">Radiostationer</string>
+    <string name="launcher_tool_stock_off_desc">"Då kan Home bara öppna Nuvio. Googles konfigurationsapp stängs av samtidigt, eftersom den annars skulle ta över Home. Om Home inte öppnar Nuvio till slut slås allt på igen."</string>
+    <string name="launcher_tool_stock_off_confirm">"Vill du stänga av TV:ns egen startapp och Googles konfigurationsapp? Castning och Google Home kan sluta fungera tills du slår på dem igen i Inställningar → Startapp → Verktyg för Home-knappen."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Vill du ta bort TV:ns egen startapp och Googles konfigurationsapp för den här användaren? Castning och Google Home kan sluta fungera tills du slår på dem igen i Inställningar → Startapp → Verktyg för Home-knappen."</string>
+    <string name="launcher_tool_stock_off">"Klart. Home öppnar Nuvio och TV:ns egen startapp är avstängd. Starta om TV:n en gång för att kontrollera att Nuvio visas."</string>
+    <string name="launcher_tool_stock_wifi">"Inte utfört, eftersom TV:n skulle tappa Wi-Fi. Nätverket sparades vid TV:ns första konfiguration och tillhör Googles konfigurationsapp. Glöm Wi-Fi-nätverket i TV:ns inställningar, anslut igen och försök sedan på nytt."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Inte utfört. TV:n angav inte om dess Wi-Fi tillhör Googles konfigurationsapp, och om den stängs av kan TV:n tappa Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"TV:n gjorde inte Nuvio till sin Home-app, så dess egen startapp slogs på igen."</string>
+    <string name="launcher_tool_stock_on">"TV:ns egen startapp är på."</string>
+    <string name="launcher_tool_no_other_launcher">"Ingen annan startapp hittades på den här TV:n."</string>
+    <string name="home_problem_lost_title">"Home öppnar inte längre Nuvio"</string>
+    <string name="home_problem_lost_body">"Uppdateringen återställde TV:ns Home-knapp. Det tar ungefär två minuter att ställa in den igen."</string>
+    <string name="home_problem_fix_phone">"Ställ in med telefonen"</string>
+    <string name="home_problem_fix_tv">"Ställ in på den här TV:n"</string>
+    <string name="home_problem_not_now">"Inte nu"</string>
+    <string name="home_problem_setup_off">"Stäng av Googles konfigurationsapp"</string>
+    <string name="home_problem_setup_title">"En omstart kan ge svart skärm"</string>
+    <string name="home_problem_setup_body">"TV:ns egen startapp är avstängd och Googles konfigurationsskärm har tagit dess plats på Home-knappen. Stäng av den också, så öppnar Home Nuvio."</string>
 </resources>

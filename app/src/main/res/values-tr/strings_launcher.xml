@@ -183,7 +183,7 @@
     <string name="launcher_tool_restore_desc">"Home yeniden TV ile gelen launcher\'ı açar. Nuvio\'yu kaldırmadan önce bunu yap."</string>
     <string name="launcher_tool_disable_stock">"TV\'nin Kendi Launcher\'ını Kapat"</string>
     <string name="launcher_tool_uninstall_stock">"TV\'nin Kendi Launcher\'ını Kaldır"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Kapatmak gibidir ama yeniden başlatınca da öyle kalır (Chromecast yeniden açar). Aynı nedenle daha risklidir."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Kapatmak gibidir, ancak yeniden başlatınca da kapalı kalır (Chromecast onu yeniden açar)."</string>
     <string name="launcher_tool_enable_stock">"TV\'nin Kendi Launcher\'ını Yeniden Aç"</string>
     <string name="launcher_tool_enable_stock_desc">"Yukarıdakilerin ikisini de geri alır. Home siyah ekran gösteriyorsa bunu kullan."</string>
     <string name="launcher_tool_needs_pairing">"Bu araçlar için telefonla kurulumun bu TV\'de bir kez yapılmış olması gerekir. Yukarıdan Home Tuşu\'nu seç, telefonunla kur ve yeniden dene."</string>
@@ -658,4 +658,21 @@
     <string name="radio_favorite">Favorile</string>
     <string name="radio_favorited">Favoride</string>
     <string name="radio_stations">Radyo istasyonları</string>
+    <string name="launcher_tool_stock_off_desc">"Home artık yalnızca Nuvio\'yu açabilir. Google\'ın kurulum uygulaması da kapatılır, çünkü Home tuşunu ele geçirirdi. Home sonunda Nuvio\'yu açmazsa her şey yeniden açılır."</string>
+    <string name="launcher_tool_stock_off_confirm">"TV\'nin kendi launcher\'ı ve Google\'ın kurulum uygulaması kapatılsın mı? Ayarlar → Launcher → Home Tuşu Araçları bölümünden yeniden açana kadar yayınlama ve Google Home çalışmayabilir."</string>
+    <string name="launcher_tool_stock_remove_confirm">"TV\'nin kendi launcher\'ı ve Google\'ın kurulum uygulaması bu kullanıcı için kaldırılsın mı? Ayarlar → Launcher → Home Tuşu Araçları bölümünden yeniden açana kadar yayınlama ve Google Home çalışmayabilir."</string>
+    <string name="launcher_tool_stock_off">"Tamam. Home Nuvio\'yu açıyor ve TV\'nin kendi launcher\'ı kapalı. Nuvio\'nun geldiğini görmek için TV\'yi bir kez yeniden başlat."</string>
+    <string name="launcher_tool_stock_wifi">"Yapılmadı, çünkü TV\'nin Wi-Fi bağlantısı kesilirdi. Bu ağ TV\'nin ilk kurulumunda kaydedildi ve Google\'ın kurulum uygulamasına ait. TV\'nin ayarlarında Wi-Fi ağını unut, yeniden bağlan ve sonra tekrar dene."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Yapılmadı. TV, Wi-Fi ağının Google\'ın kurulum uygulamasına ait olup olmadığını bildirmedi ve onu kapatmak Wi-Fi bağlantısını kesebilir."</string>
+    <string name="launcher_tool_stock_undone">"Bu TV Nuvio\'yu Home uygulaması yapmadı, bu yüzden kendi launcher\'ı yeniden açıldı."</string>
+    <string name="launcher_tool_stock_on">"TV\'nin kendi launcher\'ı açık."</string>
+    <string name="launcher_tool_no_other_launcher">"Bu TV\'de başka launcher bulunamadı."</string>
+    <string name="home_problem_lost_title">"Home Artık Nuvio\'yu Açmıyor"</string>
+    <string name="home_problem_lost_body">"Güncelleme TV\'nin Home tuşunu sıfırladı. Yeniden ayarlamak yaklaşık iki dakika sürer."</string>
+    <string name="home_problem_fix_phone">"Telefonla Kur"</string>
+    <string name="home_problem_fix_tv">"Bu TV\'de Kur"</string>
+    <string name="home_problem_not_now">"Şimdi Değil"</string>
+    <string name="home_problem_setup_off">"Google\'ın Kurulum Uygulamasını Kapat"</string>
+    <string name="home_problem_setup_title">"Yeniden Başlatınca Siyah Ekran Görünebilir"</string>
+    <string name="home_problem_setup_body">"TV\'nin kendi launcher\'ı kapalı ve Home tuşunda onun yerini Google\'ın kurulum ekranı aldı. Onu da kapat, Home Nuvio\'yu açsın."</string>
 </resources>

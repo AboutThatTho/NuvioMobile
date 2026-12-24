@@ -178,7 +178,7 @@
     <string name="launcher_tool_restore_desc">"Home će opet otvarati pokretač s kojim je TV došao. Napravi to prije deinstalacije Nuvija."</string>
     <string name="launcher_tool_disable_stock">"Isključi pokretač TV-a"</string>
     <string name="launcher_tool_uninstall_stock">"Ukloni pokretač TV-a"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Kao isključivanje, ali ostaje isključen i nakon ponovnog pokretanja (Chromecast ga opet uključi). Rizičnije iz istog razloga."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Kao isključivanje, ali ostaje isključen i nakon ponovnog pokretanja (Chromecast ga ponovno uključuje)."</string>
     <string name="launcher_tool_enable_stock">"Ponovno uključi pokretač TV-a"</string>
     <string name="launcher_tool_enable_stock_desc">"Poništava oba gornja postupka. Koristi ako Home prikazuje crni zaslon."</string>
     <string name="launcher_tool_needs_pairing">"Ovi alati traže da je postavljanje mobitelom jednom obavljeno na ovom TV-u. Odaberi Tipka Home iznad, postavi mobitelom i pokušaj ponovno."</string>
@@ -661,4 +661,21 @@
     <string name="radio_favorite">Omiljeno</string>
     <string name="radio_favorited">U omiljenima</string>
     <string name="radio_stations">Radijske postaje</string>
+    <string name="launcher_tool_stock_off_desc">"Home tada može otvoriti samo Nuvio. Uz to se isključuje i Googleova aplikacija za postavljanje jer bi preuzela tipku Home. Ako Home na kraju ne otvara Nuvio, sve se ponovno uključuje."</string>
+    <string name="launcher_tool_stock_off_confirm">"Isključiti pokretač TV-a i Googleovu aplikaciju za postavljanje? Emitiranje i Google Home možda neće raditi dok ih ponovno ne uključiš u Postavke → Pokretač → Alati za tipku Home."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Ukloniti pokretač TV-a i Googleovu aplikaciju za postavljanje za ovog korisnika? Emitiranje i Google Home možda neće raditi dok ih ponovno ne uključiš u Postavke → Pokretač → Alati za tipku Home."</string>
+    <string name="launcher_tool_stock_off">"Gotovo. Home otvara Nuvio, a pokretač TV-a je isključen. Jednom ponovno pokreni TV da provjeriš pojavljuje li se Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Nije učinjeno jer bi TV ostao bez Wi-Fi veze. Mreža je spremljena pri prvom postavljanju TV-a i pripada Googleovoj aplikaciji za postavljanje. U postavkama TV-a zaboravi Wi-Fi mrežu i ponovno se poveži, pa pokušaj opet."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Nije učinjeno. TV nije rekao pripada li njegov Wi-Fi Googleovoj aplikaciji za postavljanje, a njezino isključivanje moglo bi prekinuti Wi-Fi vezu."</string>
+    <string name="launcher_tool_stock_undone">"TV nije postavio Nuvio kao početnu aplikaciju, pa je njegov pokretač ponovno uključen."</string>
+    <string name="launcher_tool_stock_on">"Pokretač TV-a je uključen."</string>
+    <string name="launcher_tool_no_other_launcher">"Na ovom TV-u nije pronađen drugi pokretač."</string>
+    <string name="home_problem_lost_title">"Home više ne otvara Nuvio"</string>
+    <string name="home_problem_lost_body">"Ažuriranje je poništilo tipku Home na TV-u. Ponovno postavljanje traje oko dvije minute."</string>
+    <string name="home_problem_fix_phone">"Postavi pomoću mobitela"</string>
+    <string name="home_problem_fix_tv">"Postavi na ovom TV-u"</string>
+    <string name="home_problem_not_now">"Ne sada"</string>
+    <string name="home_problem_setup_off">"Isključi Googleovu aplikaciju za postavljanje"</string>
+    <string name="home_problem_setup_title">"Nakon ponovnog pokretanja može se pojaviti crni zaslon"</string>
+    <string name="home_problem_setup_body">"Pokretač TV-a je isključen, a Googleov zaslon za postavljanje zauzeo je njegovo mjesto na tipki Home. Isključi i njega, pa će Home otvarati Nuvio."</string>
 </resources>

@@ -179,7 +179,7 @@
     <string name="launcher_tool_restore_desc">"主畫面鍵會重新開啟電視原本的啟動器。請在解除安裝 Nuvio 之前執行此操作。"</string>
     <string name="launcher_tool_disable_stock">"關閉電視內建的啟動器"</string>
     <string name="launcher_tool_uninstall_stock">"移除電視內建的啟動器"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"類似於關閉，但重新啟動後仍保持關閉（Chromecast 會重新開啟它）。基於同樣原因，風險更高。"</string>
+    <string name="launcher_tool_uninstall_stock_desc">"與關閉相同，但重新啟動後仍保持關閉（Chromecast 會重新開啟它）。"</string>
     <string name="launcher_tool_enable_stock">"重新開啟電視內建的啟動器"</string>
     <string name="launcher_tool_enable_stock_desc">"復原以上兩項。如果主畫面出現黑屏，請使用此項。"</string>
     <string name="launcher_tool_needs_pairing">"這些工具需要先在此電視上完成一次手機設定。請選取上方的「主畫面鍵」，用手機完成設定，然後重試。"</string>
@@ -655,4 +655,21 @@
     <string name="radio_favorite">收藏</string>
     <string name="radio_favorited">已收藏</string>
     <string name="radio_stations">廣播電台</string>
+    <string name="launcher_tool_stock_off_desc">"之後主畫面鍵只能開啟 Nuvio。Google 的設定應用程式會一併關閉，因為它會佔用主畫面鍵。如果最後主畫面鍵沒有開啟 Nuvio，一切都會重新開啟。"</string>
+    <string name="launcher_tool_stock_off_confirm">"要關閉電視內建的啟動器和 Google 的設定應用程式嗎？在您透過「設定 → 啟動器 → 主畫面鍵工具」重新開啟之前，投放和 Google Home 可能無法使用。"</string>
+    <string name="launcher_tool_stock_remove_confirm">"要為此使用者移除電視內建的啟動器和 Google 的設定應用程式嗎？在您透過「設定 → 啟動器 → 主畫面鍵工具」重新開啟之前，投放和 Google Home 可能無法使用。"</string>
+    <string name="launcher_tool_stock_off">"完成。主畫面鍵會開啟 Nuvio，電視內建的啟動器已關閉。請重新啟動電視一次，確認 Nuvio 會出現。"</string>
+    <string name="launcher_tool_stock_wifi">"未執行，因為這會讓電視中斷 Wi-Fi 連線。這個 Wi-Fi 是在電視首次設定時儲存的，屬於 Google 的設定應用程式。請在電視的設定中清除該 Wi-Fi 網路並重新連線，然後再試一次。"</string>
+    <string name="launcher_tool_stock_wifi_unknown">"未執行。電視沒有說明其 Wi-Fi 是否屬於 Google 的設定應用程式，關閉該應用程式可能會讓電視中斷 Wi-Fi 連線。"</string>
+    <string name="launcher_tool_stock_undone">"電視沒有將 Nuvio 設為主畫面應用程式，因此已重新開啟內建的啟動器。"</string>
+    <string name="launcher_tool_stock_on">"電視內建的啟動器已開啟。"</string>
+    <string name="launcher_tool_no_other_launcher">"在這台電視上找不到其他啟動器。"</string>
+    <string name="home_problem_lost_title">"主畫面鍵不再開啟 Nuvio"</string>
+    <string name="home_problem_lost_body">"更新重設了電視的主畫面鍵。重新設定大約需要兩分鐘。"</string>
+    <string name="home_problem_fix_phone">"用手機設定"</string>
+    <string name="home_problem_fix_tv">"在這台電視上設定"</string>
+    <string name="home_problem_not_now">"暫時不要"</string>
+    <string name="home_problem_setup_off">"關閉 Google 的設定應用程式"</string>
+    <string name="home_problem_setup_title">"重新啟動後可能會出現黑畫面"</string>
+    <string name="home_problem_setup_body">"電視內建的啟動器已關閉，Google 的設定畫面佔用了主畫面鍵。把它也關閉後，主畫面鍵就會開啟 Nuvio。"</string>
 </resources>

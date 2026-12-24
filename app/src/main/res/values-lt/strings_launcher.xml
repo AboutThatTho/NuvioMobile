@@ -176,7 +176,7 @@
     <string name="launcher_tool_restore_desc">"Pradžios mygtukas vėl atidarys paleidiklį, su kuriuo buvo TV. Atlikite tai prieš pašalindami Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Išjungti TV paleidiklį"</string>
     <string name="launcher_tool_uninstall_stock">"Pašalinti TV paleidiklį"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Panašu į išjungimą, bet lieka išjungta ir paleidus iš naujo (Chromecast vėl jį įjungia). Dėl to paties rizikingiau."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Tas pats kaip išjungimas, bet lieka išjungtas ir paleidus iš naujo („Chromecast“ jį vėl įjungia)."</string>
     <string name="launcher_tool_enable_stock">"Vėl įjungti TV paleidiklį"</string>
     <string name="launcher_tool_enable_stock_desc">"Atšaukia abu aukščiau nurodytus veiksmus. Naudokite, jei pradžios mygtukas rodo juodą ekraną."</string>
     <string name="launcher_tool_needs_pairing">"Šiems įrankiams reikia, kad šiame TV kartą būtų atliktas nustatymas telefonu. Aukščiau pasirinkite „Pradžios mygtukas“, nustatykite telefonu ir bandykite dar kartą."</string>
@@ -664,4 +664,21 @@
     <string name="radio_favorite">Mėgstamas</string>
     <string name="radio_favorited">Mėgstamuose</string>
     <string name="radio_stations">Radijo stotys</string>
+    <string name="launcher_tool_stock_off_desc">"Tada pradžios mygtukas gali atidaryti tik Nuvio. Kartu išjungiama ir „Google“ sąrankos programa, nes ji perimtų mygtuką. Jei pradžios mygtukas galiausiai neatidaro Nuvio, viskas vėl įjungiama."</string>
+    <string name="launcher_tool_stock_off_confirm">"Išjungti TV paleidiklį ir „Google“ sąrankos programą? Perdavimas ir „Google Home“ gali neveikti, kol jų vėl neįjungsite čia: Nustatymai → Paleidiklis → Pradžios mygtuko įrankiai."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Pašalinti TV paleidiklį ir „Google“ sąrankos programą šiam naudotojui? Perdavimas ir „Google Home“ gali neveikti, kol jų vėl neįjungsite čia: Nustatymai → Paleidiklis → Pradžios mygtuko įrankiai."</string>
+    <string name="launcher_tool_stock_off">"Atlikta. Pradžios mygtukas atidaro Nuvio, o TV paleidiklis išjungtas. Vieną kartą paleiskite TV iš naujo ir patikrinkite, ar pasirodo Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Neatlikta, nes TV netektų „Wi-Fi“ ryšio. Tinklas buvo išsaugotas per pirmąją TV sąranką ir priklauso „Google“ sąrankos programai. TV nustatymuose pamirškite „Wi-Fi“ tinklą, prisijunkite iš naujo ir bandykite dar kartą."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Neatlikta. TV nenurodė, ar jo „Wi-Fi“ priklauso „Google“ sąrankos programai, o ją išjungus TV gali netekti „Wi-Fi“ ryšio."</string>
+    <string name="launcher_tool_stock_undone">"TV nenustatė Nuvio kaip pradžios programos, todėl jo paleidiklis vėl įjungtas."</string>
+    <string name="launcher_tool_stock_on">"TV paleidiklis įjungtas."</string>
+    <string name="launcher_tool_no_other_launcher">"Šiame TV nerasta kito paleidiklio."</string>
+    <string name="home_problem_lost_title">"Pradžios mygtukas nebeatidaro Nuvio"</string>
+    <string name="home_problem_lost_body">"Naujinimas iš naujo nustatė TV pradžios mygtuką. Sąranka iš naujo trunka apie dvi minutes."</string>
+    <string name="home_problem_fix_phone">"Nustatyti telefonu"</string>
+    <string name="home_problem_fix_tv">"Nustatyti šiame TV"</string>
+    <string name="home_problem_not_now">"Ne dabar"</string>
+    <string name="home_problem_setup_off">"Išjungti „Google“ sąrankos programą"</string>
+    <string name="home_problem_setup_title">"Paleidus iš naujo gali pasirodyti juodas ekranas"</string>
+    <string name="home_problem_setup_body">"TV paleidiklis išjungtas, o jo vietą ant pradžios mygtuko užėmė „Google“ sąrankos ekranas. Išjunkite ir jį, tada pradžios mygtukas atidarys Nuvio."</string>
 </resources>

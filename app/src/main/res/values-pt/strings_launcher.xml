@@ -169,7 +169,7 @@
     <string name="launcher_tool_restore_desc">"Home volta a abrir o launcher que veio com a TV. Faça isso antes de desinstalar o Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Desativar o launcher da TV"</string>
     <string name="launcher_tool_uninstall_stock">"Remover o launcher da TV"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"É como desativar, mas continua desativado após reiniciar (um Chromecast reativa). Mais arriscado pelo mesmo motivo."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Como desativar, mas continua desativado depois de reiniciar (um Chromecast o ativa de novo)."</string>
     <string name="launcher_tool_enable_stock">"Reativar o launcher da TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Desfaz as duas opções acima. Use se Home mostrar uma tela preta."</string>
     <string name="launcher_tool_needs_pairing">"Estas ferramentas precisam que a configuração pelo celular tenha sido feita uma vez nesta TV. Selecione Botão Home acima, configure com o celular e tente de novo."</string>
@@ -661,4 +661,21 @@
     <string name="radio_favorite">Favorito</string>
     <string name="radio_favorited">Favoritado</string>
     <string name="radio_stations">Emissoras de rádio</string>
+    <string name="launcher_tool_stock_off_desc">"O Home então só pode abrir o Nuvio. O app de configuração do Google é desativado junto, porque ele assumiria o Home. Se no fim o Home não abrir o Nuvio, tudo é ativado de novo."</string>
+    <string name="launcher_tool_stock_off_confirm">"Desativar o launcher da TV e o app de configuração do Google? A transmissão e o Google Home podem parar de funcionar até você ativá-los de novo em Definições → Launcher → Ferramentas do botão Home."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Remover o launcher da TV e o app de configuração do Google para este usuário? A transmissão e o Google Home podem parar de funcionar até você ativá-los de novo em Definições → Launcher → Ferramentas do botão Home."</string>
+    <string name="launcher_tool_stock_off">"Pronto. O Home abre o Nuvio, e o launcher da TV está desativado. Reinicie a TV uma vez para conferir se o Nuvio aparece."</string>
+    <string name="launcher_tool_stock_wifi">"Não foi feito, porque a TV ficaria sem Wi-Fi. A rede foi salva na primeira configuração da TV e pertence ao app de configuração do Google. Nas configurações da TV, esqueça a rede Wi-Fi, conecte-se de novo e tente outra vez."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Não foi feito. A TV não informou se o Wi-Fi pertence ao app de configuração do Google, e desativá-lo poderia deixar a TV sem Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"A TV não aceitou o Nuvio como app do Home, então o launcher dela foi ativado de novo."</string>
+    <string name="launcher_tool_stock_on">"O launcher da TV está ativado."</string>
+    <string name="launcher_tool_no_other_launcher">"Nenhum outro launcher foi encontrado nesta TV."</string>
+    <string name="home_problem_lost_title">"O Home parou de abrir o Nuvio"</string>
+    <string name="home_problem_lost_body">"A atualização redefiniu o botão Home da TV. Configurar de novo leva cerca de dois minutos."</string>
+    <string name="home_problem_fix_phone">"Configurar com o celular"</string>
+    <string name="home_problem_fix_tv">"Configurar nesta TV"</string>
+    <string name="home_problem_not_now">"Agora não"</string>
+    <string name="home_problem_setup_off">"Desativar o app de configuração do Google"</string>
+    <string name="home_problem_setup_title">"Reiniciar pode mostrar uma tela preta"</string>
+    <string name="home_problem_setup_body">"O launcher da TV está desativado, e a tela de configuração do Google tomou o lugar dele no botão Home. Desative-a também, e o Home abrirá o Nuvio."</string>
 </resources>

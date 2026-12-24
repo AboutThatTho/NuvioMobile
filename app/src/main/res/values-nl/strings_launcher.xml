@@ -183,7 +183,7 @@
     <string name="launcher_tool_restore_desc">"Home opent weer de launcher die bij je tv hoorde. Doe dit voordat je Nuvio verwijdert."</string>
     <string name="launcher_tool_disable_stock">"De eigen launcher van de tv uitzetten"</string>
     <string name="launcher_tool_uninstall_stock">"De eigen launcher van de tv verwijderen"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Net als uitzetten, maar het blijft zo na een herstart (een Chromecast zet hem weer aan). Om dezelfde reden riskanter."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Zoals uitzetten, maar hij blijft ook na opnieuw opstarten uit (een Chromecast zet hem weer aan)."</string>
     <string name="launcher_tool_enable_stock">"De eigen launcher van de tv weer aanzetten"</string>
     <string name="launcher_tool_enable_stock_desc">"Maakt beide bovenstaande opties ongedaan. Gebruik dit als Home een zwart scherm toont."</string>
     <string name="launcher_tool_needs_pairing">"Voor deze hulpmiddelen moet het instellen met de telefoon één keer op deze tv zijn gedaan. Selecteer hierboven Home-knop, stel in met je telefoon en probeer het opnieuw."</string>
@@ -658,4 +658,21 @@
     <string name="radio_favorite">Favoriet</string>
     <string name="radio_favorited">In favorieten</string>
     <string name="radio_stations">Radiozenders</string>
+    <string name="launcher_tool_stock_off_desc">"Home kan dan alleen nog Nuvio openen. De installatie-app van Google gaat ook uit, omdat die Home anders zou overnemen. Als Home uiteindelijk niet Nuvio opent, wordt alles weer aangezet."</string>
+    <string name="launcher_tool_stock_off_confirm">"De eigen launcher van de tv en de installatie-app van Google uitzetten? Casten en Google Home werken misschien niet meer tot je ze weer aanzet via Instellingen → Launcher → Hulpmiddelen voor de Home-knop."</string>
+    <string name="launcher_tool_stock_remove_confirm">"De eigen launcher van de tv en de installatie-app van Google verwijderen voor deze gebruiker? Casten en Google Home werken misschien niet meer tot je ze weer aanzet via Instellingen → Launcher → Hulpmiddelen voor de Home-knop."</string>
+    <string name="launcher_tool_stock_off">"Klaar. Home opent Nuvio en de eigen launcher van de tv staat uit. Start de tv één keer opnieuw op om te controleren of Nuvio verschijnt."</string>
+    <string name="launcher_tool_stock_wifi">"Niet gedaan, want de tv zou zijn wifi kwijtraken. Het netwerk is opgeslagen toen de tv voor het eerst werd ingesteld en hoort bij de installatie-app van Google. Vergeet het wifinetwerk in de instellingen van de tv, maak opnieuw verbinding en probeer het dan nog eens."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Niet gedaan. De tv gaf niet aan of zijn wifi bij de installatie-app van Google hoort, en als die uitgaat kan de tv zijn wifi kwijtraken."</string>
+    <string name="launcher_tool_stock_undone">"De tv heeft Nuvio niet als Home-app ingesteld, dus zijn eigen launcher is weer aangezet."</string>
+    <string name="launcher_tool_stock_on">"De eigen launcher van de tv staat aan."</string>
+    <string name="launcher_tool_no_other_launcher">"Geen andere launcher gevonden op deze tv."</string>
+    <string name="home_problem_lost_title">"Home opent Nuvio niet meer"</string>
+    <string name="home_problem_lost_body">"De update heeft de Home-knop van je tv teruggezet. Opnieuw instellen duurt ongeveer twee minuten."</string>
+    <string name="home_problem_fix_phone">"Instellen met je telefoon"</string>
+    <string name="home_problem_fix_tv">"Instellen op deze tv"</string>
+    <string name="home_problem_not_now">"Niet nu"</string>
+    <string name="home_problem_setup_off">"De installatie-app van Google uitzetten"</string>
+    <string name="home_problem_setup_title">"Na opnieuw opstarten kan het scherm zwart blijven"</string>
+    <string name="home_problem_setup_body">"De eigen launcher van je tv staat uit en het installatiescherm van Google heeft zijn plek op de Home-knop ingenomen. Zet dat ook uit, dan opent Home Nuvio."</string>
 </resources>

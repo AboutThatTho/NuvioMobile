@@ -180,7 +180,7 @@
     <string name="launcher_tool_restore_desc">"Tlačítko Domů znovu otevře launcher, se kterým se TV prodává. Udělejte to před odinstalací Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Vypnout vlastní launcher TV"</string>
     <string name="launcher_tool_uninstall_stock">"Odebrat vlastní launcher TV"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Jako vypnutí, ale zůstane vypnutý i po restartu (Chromecast ho znovu zapne). Ze stejného důvodu riskantnější."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Jako vypnutí, ale zůstane vypnutý i po restartu (Chromecast ho znovu zapne)."</string>
     <string name="launcher_tool_enable_stock">"Znovu zapnout vlastní launcher TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Vrátí obojí výše. Použijte to, pokud tlačítko Domů ukáže černou obrazovku."</string>
     <string name="launcher_tool_needs_pairing">"Tyto nástroje potřebují, aby na této TV jednou proběhlo nastavení telefonem. Vyberte výše Tlačítko Domů, nastavte ho telefonem a zkuste to znovu."</string>
@@ -664,4 +664,21 @@
     <string name="radio_favorite">Oblíbit</string>
     <string name="radio_favorited">V oblíbených</string>
     <string name="radio_stations">Rádiové stanice</string>
+    <string name="launcher_tool_stock_off_desc">"Tlačítko Domů pak může otevřít jen Nuvio. Spolu s launcherem se vypne i aplikace Google pro nastavení, protože by tlačítko převzala. Pokud Domů nakonec neotevře Nuvio, všechno se zase zapne."</string>
+    <string name="launcher_tool_stock_off_confirm">"Vypnout vlastní launcher TV a aplikaci Google pro nastavení? Odesílání obsahu a Google Home nemusí fungovat, dokud je znovu nezapnete v Nastavení → Launcher → Nástroje tlačítka Domů."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Odebrat vlastní launcher TV a aplikaci Google pro nastavení pro tohoto uživatele? Odesílání obsahu a Google Home nemusí fungovat, dokud je znovu nezapnete v Nastavení → Launcher → Nástroje tlačítka Domů."</string>
+    <string name="launcher_tool_stock_off">"Hotovo. Domů otevírá Nuvio a vlastní launcher TV je vypnutý. Jednou TV restartujte a ověřte, že se Nuvio objeví."</string>
+    <string name="launcher_tool_stock_wifi">"Neprovedeno, protože by TV přišla o Wi-Fi. Síť se uložila při prvním nastavení TV a patří aplikaci Google pro nastavení. V nastavení TV síť Wi-Fi zapomeňte, znovu se k ní připojte a pak to zkuste znovu."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Neprovedeno. TV nesdělila, zda její Wi-Fi patří aplikaci Google pro nastavení, a její vypnutí by mohlo TV odpojit od Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"TV nenastavila Nuvio jako domovskou aplikaci, a proto byl její vlastní launcher znovu zapnut."</string>
+    <string name="launcher_tool_stock_on">"Vlastní launcher TV je zapnutý."</string>
+    <string name="launcher_tool_no_other_launcher">"Na této TV nebyl nalezen žádný jiný launcher."</string>
+    <string name="home_problem_lost_title">"Domů přestalo otevírat Nuvio"</string>
+    <string name="home_problem_lost_body">"Aktualizace resetovala tlačítko Domů na vaší TV. Nové nastavení trvá asi dvě minuty."</string>
+    <string name="home_problem_fix_phone">"Nastavit pomocí telefonu"</string>
+    <string name="home_problem_fix_tv">"Nastavit na této TV"</string>
+    <string name="home_problem_not_now">"Teď ne"</string>
+    <string name="home_problem_setup_off">"Vypnout aplikaci Google pro nastavení"</string>
+    <string name="home_problem_setup_title">"Po restartu se může objevit černá obrazovka"</string>
+    <string name="home_problem_setup_body">"Vlastní launcher TV je vypnutý a jeho místo na tlačítku Domů zabrala obrazovka nastavení Google. Vypněte i ji a Domů bude otevírat Nuvio."</string>
 </resources>

@@ -178,7 +178,7 @@
     <string name="launcher_tool_restore_desc">"Home va deschide din nou lansatorul cu care a venit TV-ul. Fă asta înainte de a dezinstala Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Oprește lansatorul TV-ului"</string>
     <string name="launcher_tool_uninstall_stock">"Elimină lansatorul TV-ului"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"La fel ca oprirea, dar rămâne oprit și după repornire (un Chromecast îl pornește la loc). Mai riscant, din același motiv."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"La fel ca oprirea, dar rămâne oprit și după repornire (un Chromecast îl pornește din nou)."</string>
     <string name="launcher_tool_enable_stock">"Repornește lansatorul TV-ului"</string>
     <string name="launcher_tool_enable_stock_desc">"Anulează ambele opțiuni de mai sus. Folosește dacă Home arată un ecran negru."</string>
     <string name="launcher_tool_needs_pairing">"Pentru aceste unelte, configurarea cu telefonul trebuie făcută o dată pe acest TV. Selectează Butonul Home mai sus, configurează cu telefonul, apoi încearcă din nou."</string>
@@ -661,4 +661,21 @@
     <string name="radio_favorite">Favorit</string>
     <string name="radio_favorited">La favorite</string>
     <string name="radio_stations">Posturi de radio</string>
+    <string name="launcher_tool_stock_off_desc">"Home poate deschide atunci doar Nuvio. Odată cu el se oprește și aplicația de configurare Google, pentru că ar prelua butonul Home. Dacă la final Home nu deschide Nuvio, totul este repornit."</string>
+    <string name="launcher_tool_stock_off_confirm">"Oprești lansatorul TV-ului și aplicația de configurare Google? Proiectarea și Google Home pot să nu mai funcționeze până le repornești din Setări → Lansator → Unelte pentru butonul Home."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Elimini lansatorul TV-ului și aplicația de configurare Google pentru acest utilizator? Proiectarea și Google Home pot să nu mai funcționeze până le repornești din Setări → Lansator → Unelte pentru butonul Home."</string>
+    <string name="launcher_tool_stock_off">"Gata. Home deschide Nuvio, iar lansatorul TV-ului este oprit. Repornește TV-ul o dată ca să verifici că apare Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Nu s-a făcut, pentru că TV-ul ar fi rămas fără Wi-Fi. Rețeaua a fost salvată la prima configurare a TV-ului și aparține aplicației de configurare Google. În setările TV-ului, uită rețeaua Wi-Fi, conectează-te din nou, apoi încearcă iar."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Nu s-a făcut. TV-ul nu a spus dacă rețeaua Wi-Fi aparține aplicației de configurare Google, iar oprirea ei ar putea lăsa TV-ul fără Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"TV-ul nu a setat Nuvio ca aplicație Home, așa că lansatorul lui a fost repornit."</string>
+    <string name="launcher_tool_stock_on">"Lansatorul TV-ului este pornit."</string>
+    <string name="launcher_tool_no_other_launcher">"Nu s-a găsit alt lansator pe acest TV."</string>
+    <string name="home_problem_lost_title">"Home nu mai deschide Nuvio"</string>
+    <string name="home_problem_lost_body">"Actualizarea a resetat butonul Home al TV-ului. Configurarea din nou durează cam două minute."</string>
+    <string name="home_problem_fix_phone">"Configurează cu telefonul"</string>
+    <string name="home_problem_fix_tv">"Configurează pe acest TV"</string>
+    <string name="home_problem_not_now">"Nu acum"</string>
+    <string name="home_problem_setup_off">"Oprește aplicația de configurare Google"</string>
+    <string name="home_problem_setup_title">"O repornire ar putea afișa un ecran negru"</string>
+    <string name="home_problem_setup_body">"Lansatorul TV-ului este oprit, iar ecranul de configurare Google i-a luat locul pe butonul Home. Oprește-l și pe acesta, iar Home va deschide Nuvio."</string>
 </resources>
