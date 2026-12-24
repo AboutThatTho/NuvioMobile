@@ -181,6 +181,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GearPanelRequest.kt`: GearPanelTarget, GearPanelRequest
 - `HomeCapabilityPolicy.kt`: HomeMechanism, NativeHomeRestriction, HomeCapabilityPolicy, HomeFallbackPolicy
 - `HomeForegroundDelivery.kt`: HomeForegroundDelivery
+- `HomeKeeper.kt`: HomeKeeper
 - `HomeKeyGesture.kt`: HomeKeyPress, HomeKeyGesture
 - `HomeOverridePolicy.kt`: HomeOverrideEntryPoint, HomeOverridePolicy
 - `LauncherAccessibilityService.kt`: LauncherAccessibilityService
@@ -206,6 +207,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
 - `StartPageReturn.kt`: StartPageReturn
 - `StartupTiming.kt`: StartupTiming
+- `StockLauncherSwitch.kt`: StockLauncherSwitch
 - `WakeFocusRescue.kt`: WakeFocusRescue
 - `WakeHomeRecovery.kt`: WakeHomeRecovery
 
@@ -923,7 +925,7 @@ shared helpers: `docs/HELPERS.md`.
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
 - `IconPackSettingsSection.kt`: IconPackSettingsUiState, IconPackSettingsViewModel
 - `LauncherClockWeatherSettings.kt`: LauncherClockWeatherSettings()
-- `LauncherDeviceTools.kt`: LauncherDeviceTools()
+- `LauncherDeviceTools.kt`: LauncherDeviceTools(), runDeviceTool()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
 - `LiveTvPrivatePlaylistsSettings.kt`: PrivatePlaylistsRow()
 - `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
@@ -953,6 +955,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/setup
 
+- `HomeProblemDialog.kt`: HomeProblemDialog()
 - `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
 - `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage(), PROMO_TEXT
@@ -1146,12 +1149,14 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeFallbackPolicyTest.kt`: HomeFallbackPolicyTest
 - `HomeForegroundDeliveryTest.kt`: HomeForegroundDeliveryTest
 - `HomeHoldOverOtherAppTest.kt`: HomeHoldOverOtherAppTest
+- `HomeKeeperTest.kt`: HomeKeeperTest
 - `HomeKeyGestureTest.kt`: HomeKeyGestureTest
 - `LauncherCapabilitiesTest.kt`: LauncherCapabilitiesTest
 - `LauncherHomeRequestTest.kt`: LauncherHomeRequestTest
 - `LauncherManifestTest.kt`: LauncherManifestTest
 - `LauncherSetupCommandsTest.kt`: LauncherSetupCommandsTest, AppOrderTest, AppCustomisationTest
 - `LauncherSetupTest.kt`: LauncherSetupTest
+- `StockLauncherSwitchTest.kt`: StockLauncherSwitchTest
 
 ## app/src/test/java/com/nuvio/tv/core/media
 
@@ -1349,6 +1354,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/setup
 
+- `HomeProblemDialogTest.kt`: HomeProblemDialogTest
 - `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
 
 ## app/src/test/java/com/nuvio/tv/ui/testing

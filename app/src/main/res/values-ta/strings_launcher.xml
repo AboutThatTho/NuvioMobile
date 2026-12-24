@@ -178,11 +178,8 @@
     <string name="launcher_tool_restore">"டிவியின் சொந்த லாஞ்சருக்குத் திரும்பு"</string>
     <string name="launcher_tool_restore_desc">"முகப்பு மீண்டும் டிவியுடன் வந்த லாஞ்சரைத் திறக்கும். Nuvio-ஐ நிறுவல் நீக்கும் முன் இதைச் செய்யவும்."</string>
     <string name="launcher_tool_disable_stock">"டிவியின் சொந்த லாஞ்சரை முடக்கு"</string>
-    <string name="launcher_tool_disable_stock_desc">"அதன் பின் முகப்பு Nuvio-ஐ மட்டுமே திறக்கும். முகப்பில் கருப்புத் திரை வந்தால், இதை இங்கே மீண்டும் இயக்கவும்."</string>
-    <string name="launcher_tool_disable_stock_confirm">"டிவியின் சொந்த லாஞ்சரை முடக்கவா? முகப்பில் கருப்புத் திரை வந்தால், அமைப்புகள் → லாஞ்சர் → சிக்கல் தீர்வு பகுதியில் மீண்டும் இயக்கவும்."</string>
     <string name="launcher_tool_uninstall_stock">"டிவியின் சொந்த லாஞ்சரை அகற்று"</string>
     <string name="launcher_tool_uninstall_stock_desc">"முடக்குவது போன்றதே, ஆனால் மறுதொடக்கத்திற்குப் பிறகும் முடங்கியிருக்கும் (Chromecast மீண்டும் இயக்கிவிடும்). அதே காரணத்தால் ஆபத்து அதிகம்."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"இந்தப் பயனருக்கு டிவியின் சொந்த லாஞ்சரை அகற்றவா? முகப்பில் கருப்புத் திரை வந்தால், அமைப்புகள் → லாஞ்சர் → சிக்கல் தீர்வு பகுதியில் மீண்டும் இயக்கவும்."</string>
     <string name="launcher_tool_enable_stock">"டிவியின் சொந்த லாஞ்சரை மீண்டும் இயக்கு"</string>
     <string name="launcher_tool_enable_stock_desc">"மேலுள்ள இரண்டையும் திரும்பப் பெறும். முகப்பில் கருப்புத் திரை வந்தால் பயன்படுத்தவும்."</string>
     <string name="launcher_tool_needs_pairing">"இந்தக் கருவிகளுக்கு, இந்த டிவியில் மொபைல் வழி அமைப்பு ஒருமுறை நடந்திருக்க வேண்டும். மேலே \"முகப்பு பொத்தான்\" தேர்ந்து, மொபைலால் அமைத்து, மீண்டும் முயலவும்."</string>

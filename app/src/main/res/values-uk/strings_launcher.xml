@@ -178,11 +178,8 @@
     <string name="launcher_tool_restore">"Повернутися до лаунчера телевізора"</string>
     <string name="launcher_tool_restore_desc">"«Додому» знову відкриватиме лаунчер, з яким постачався телевізор. Зробіть це перед видаленням Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Вимкнути лаунчер телевізора"</string>
-    <string name="launcher_tool_disable_stock_desc">"Тоді «Додому» зможе відкрити лише Nuvio. Якщо колись з\'явиться чорний екран, увімкніть лаунчер тут знову."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Вимкнути лаунчер телевізора? Якщо «Додому» покаже чорний екран, увімкніть його знову: Налаштування → Лаунчер → Усунення несправностей."</string>
     <string name="launcher_tool_uninstall_stock">"Вилучити лаунчер телевізора"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Як вимкнення, але діє й після перезапуску (Chromecast вмикає його знову). Ризикованіше з тієї ж причини."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Вилучити лаунчер телевізора для цього користувача? Якщо «Додому» покаже чорний екран, увімкніть його знову: Налаштування → Лаунчер → Усунення несправностей."</string>
     <string name="launcher_tool_enable_stock">"Знову ввімкнути лаунчер телевізора"</string>
     <string name="launcher_tool_enable_stock_desc">"Скасовує обидві дії вище. Скористайтеся, якщо «Додому» показує чорний екран."</string>
     <string name="launcher_tool_needs_pairing">"Для цих інструментів потрібно хоча б раз виконати налаштування з телефона на цьому телевізорі. Виберіть вище кнопку «Додому», налаштуйте з телефона та спробуйте знову."</string>

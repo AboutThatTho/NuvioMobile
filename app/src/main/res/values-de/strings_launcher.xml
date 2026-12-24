@@ -174,11 +174,8 @@
     <string name="launcher_tool_restore">"Zurück zum eigenen Launcher des Fernsehers"</string>
     <string name="launcher_tool_restore_desc">"Home öffnet wieder den mitgelieferten Launcher. Mach das, bevor du Nuvio deinstallierst."</string>
     <string name="launcher_tool_disable_stock">"Eigenen Launcher des Fernsehers ausschalten"</string>
-    <string name="launcher_tool_disable_stock_desc">"Home kann dann nur noch Nuvio öffnen. Falls Home einmal einen schwarzen Bildschirm zeigt, schalte ihn hier wieder ein."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Eigenen Launcher des Fernsehers ausschalten? Falls Home einmal einen schwarzen Bildschirm zeigt, schalte ihn unter Einstellungen → Launcher → Fehlerbehebung wieder ein."</string>
     <string name="launcher_tool_uninstall_stock">"Eigenen Launcher des Fernsehers entfernen"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Wie das Ausschalten, bleibt aber nach einem Neustart so (ein Chromecast schaltet ihn wieder ein). Aus demselben Grund riskanter."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Eigenen Launcher des Fernsehers für diesen Nutzer entfernen? Falls Home einmal einen schwarzen Bildschirm zeigt, schalte ihn unter Einstellungen → Launcher → Fehlerbehebung wieder ein."</string>
     <string name="launcher_tool_enable_stock">"Eigenen Launcher des Fernsehers wieder einschalten"</string>
     <string name="launcher_tool_enable_stock_desc">"Macht beides rückgängig. Verwende das, wenn Home einen schwarzen Bildschirm zeigt."</string>
     <string name="launcher_tool_needs_pairing">"Für diese Werkzeuge muss die Einrichtung per Handy an diesem Fernseher einmal gelaufen sein. Wähle oben Home-Taste, richte sie mit dem Handy ein und versuche es erneut."</string>

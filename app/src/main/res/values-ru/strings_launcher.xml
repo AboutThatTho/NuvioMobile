@@ -179,11 +179,8 @@
     <string name="launcher_tool_restore">"Вернуться к лаунчеру телевизора"</string>
     <string name="launcher_tool_restore_desc">"«Домой» снова откроет лаунчер, который был на телевизоре. Сделайте это перед удалением Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Выключить лаунчер телевизора"</string>
-    <string name="launcher_tool_disable_stock_desc">"Тогда «Домой» сможет открыть только Nuvio. Если появится чёрный экран, включите его снова здесь."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Выключить лаунчер телевизора? Если по кнопке «Домой» появится чёрный экран, включите его снова: Настройки → Лаунчер → Устранение неполадок."</string>
     <string name="launcher_tool_uninstall_stock">"Удалить лаунчер телевизора"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Как выключение, но сохраняется после перезагрузки (Chromecast включает его обратно). По той же причине рискованнее."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Удалить лаунчер телевизора для этого пользователя? Если по кнопке «Домой» появится чёрный экран, включите его снова: Настройки → Лаунчер → Устранение неполадок."</string>
     <string name="launcher_tool_enable_stock">"Включить лаунчер телевизора обратно"</string>
     <string name="launcher_tool_enable_stock_desc">"Отменяет оба действия выше. Используйте, если по кнопке «Домой» появляется чёрный экран."</string>
     <string name="launcher_tool_needs_pairing">"Для этих инструментов нужно один раз пройти настройку с телефона на этом телевизоре. Выберите «Кнопка „Домой“» выше, настройте с телефона и попробуйте снова."</string>

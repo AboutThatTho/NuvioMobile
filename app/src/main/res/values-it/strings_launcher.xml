@@ -179,11 +179,8 @@
     <string name="launcher_tool_restore">"Torna al launcher originale della TV"</string>
     <string name="launcher_tool_restore_desc">"Home apre di nuovo il launcher fornito con la TV. Fallo prima di disinstallare Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Disattiva il launcher originale della TV"</string>
-    <string name="launcher_tool_disable_stock_desc">"Così Home può aprire solo Nuvio. Se Home mostra una schermata nera, riattivalo qui."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Disattivare il launcher originale della TV? Se Home mostra una schermata nera, riattivalo in Impostazioni → Launcher → Risoluzione dei problemi."</string>
     <string name="launcher_tool_uninstall_stock">"Rimuovi il launcher originale della TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Come disattivarlo, ma resta così dopo un riavvio (un Chromecast lo riattiva). Più rischioso per lo stesso motivo."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Rimuovere il launcher originale della TV per questo utente? Se Home mostra una schermata nera, riattivalo in Impostazioni → Launcher → Risoluzione dei problemi."</string>
     <string name="launcher_tool_enable_stock">"Riattiva il launcher originale della TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Annulla entrambe le opzioni sopra. Usalo se Home mostra una schermata nera."</string>
     <string name="launcher_tool_needs_pairing">"Questi strumenti richiedono che la configurazione dal telefono sia stata eseguita una volta su questa TV. Seleziona Tasto Home qui sopra, configura con il telefono e riprova."</string>

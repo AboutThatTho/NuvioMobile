@@ -62,7 +62,7 @@ class LauncherAccessibilityService : AccessibilityService() {
             if (fireCover == null) wake = WakeHomeRecovery(this) { launchHome(SystemClock.uptimeMillis()) }.also { it.attach() }
             LauncherSetup.observeNativeHome(this, LauncherSetup.isDefaultHome(this))
             operational.value = true
-            LauncherSetup.noteOverrideWasOn(this)
+            HomeKeeper.note(this)
             openAfterBoot()
             // With this launcher as the Home app (and no mapped button needing it) this service only costs frame time.
             HomeOverridePolicy.switchOffIfUnneeded(this)
@@ -80,7 +80,8 @@ class LauncherAccessibilityService : AccessibilityService() {
      * shortly after boot, as a default launcher would be.
      */
     private fun openAfterBoot() {
-        if (SystemClock.elapsedRealtime() > BOOT_WINDOW_MS) return
+        // A TV stuck on Google's setup screen restarts Android without a power cycle, so its uptime says nothing.
+        if (SystemClock.elapsedRealtime() > BOOT_WINDOW_MS && !HomeKeeper.setupScreenIsHome(this)) return
         if (LauncherSetup.isDefaultHome(this) || !LauncherSetup.accessibilityFallbackAllowed(this)) return
         Handler(Looper.getMainLooper()).postDelayed({
             fireCover?.onWindow(FireTvHomeCover.AMAZON_LAUNCHER) ?: launchHome(SystemClock.uptimeMillis())
@@ -250,7 +251,7 @@ class LauncherAccessibilityService : AccessibilityService() {
         // Fast path: a known stock launcher's window. Start Nuvio straight away, with no further
         // package-manager scans, so the takeover is not delayed by anything else.
         // Google's setup recovery screen is not a launcher to take over from: it closes itself at once.
-        if (pkg == "com.google.android.tungsten.setupwraith" || pkg == "com.google.android.setupwraith") return
+        if (pkg in DeviceCommands.SETUP_FALLBACKS) return
         if (pkg in KNOWN_STOCK_LAUNCHERS) {
             val now = SystemClock.uptimeMillis()
             if (delivery.acceptLauncherWindow(now)) {

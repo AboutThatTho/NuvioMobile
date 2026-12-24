@@ -173,11 +173,8 @@
     <string name="launcher_tool_restore">"टीवी के अपने लॉन्चर पर वापस जाएँ"</string>
     <string name="launcher_tool_restore_desc">"होम फिर से वही लॉन्चर खोलेगा जो टीवी के साथ आया था। Nuvio अनइंस्टॉल करने से पहले यह करें।"</string>
     <string name="launcher_tool_disable_stock">"टीवी का अपना लॉन्चर बंद करें"</string>
-    <string name="launcher_tool_disable_stock_desc">"तब होम के पास खोलने के लिए सिर्फ़ Nuvio होगा। अगर होम पर कभी काली स्क्रीन दिखे, तो इसे यहाँ फिर से चालू करें।"</string>
-    <string name="launcher_tool_disable_stock_confirm">"टीवी का अपना लॉन्चर बंद करें? अगर होम पर कभी काली स्क्रीन दिखे, तो इसे सेटिंग्स → लॉन्चर → समस्या निवारण से फिर चालू करें।"</string>
     <string name="launcher_tool_uninstall_stock">"टीवी का अपना लॉन्चर हटाएँ"</string>
     <string name="launcher_tool_uninstall_stock_desc">"बंद करने जैसा ही, पर रीस्टार्ट के बाद भी बंद रहता है (Chromecast इसे फिर चालू कर देता है)। इसी वजह से ज़्यादा जोखिम भरा।"</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"इस यूज़र के लिए टीवी का अपना लॉन्चर हटाएँ? अगर होम पर कभी काली स्क्रीन दिखे, तो इसे सेटिंग्स → लॉन्चर → समस्या निवारण से फिर चालू करें।"</string>
     <string name="launcher_tool_enable_stock">"टीवी का अपना लॉन्चर फिर चालू करें"</string>
     <string name="launcher_tool_enable_stock_desc">"ऊपर की दोनों चीज़ें पलट देता है। होम पर काली स्क्रीन दिखे तो इसे इस्तेमाल करें।"</string>
     <string name="launcher_tool_needs_pairing">"इन टूल के लिए इस टीवी पर फ़ोन वाला सेटअप एक बार चला होना चाहिए। ऊपर होम बटन चुनें, फ़ोन से सेटअप करें, फिर कोशिश करें।"</string>

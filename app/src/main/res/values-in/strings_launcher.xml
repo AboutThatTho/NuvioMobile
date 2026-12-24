@@ -176,11 +176,8 @@
     <string name="launcher_tool_restore">"Kembali ke Launcher Bawaan TV"</string>
     <string name="launcher_tool_restore_desc">"Beranda membuka lagi launcher bawaan TV Anda. Lakukan ini sebelum mencopot Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Matikan Launcher Bawaan TV"</string>
-    <string name="launcher_tool_disable_stock_desc">"Beranda lalu hanya bisa membuka Nuvio. Jika Beranda menampilkan layar hitam, nyalakan kembali di sini."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Matikan launcher bawaan TV? Jika Beranda menampilkan layar hitam, nyalakan kembali dari Pengaturan → Launcher → Pemecahan Masalah."</string>
     <string name="launcher_tool_uninstall_stock">"Hapus Launcher Bawaan TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Seperti mematikannya, tetapi tetap mati setelah dimulai ulang (Chromecast menyalakannya lagi). Lebih berisiko karena alasan yang sama."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Hapus launcher bawaan TV untuk pengguna ini? Jika Beranda menampilkan layar hitam, nyalakan kembali dari Pengaturan → Launcher → Pemecahan Masalah."</string>
     <string name="launcher_tool_enable_stock">"Nyalakan Kembali Launcher Bawaan TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Membatalkan kedua hal di atas. Gunakan jika Beranda menampilkan layar hitam."</string>
     <string name="launcher_tool_needs_pairing">"Alat ini memerlukan penyiapan ponsel yang pernah dijalankan di TV ini. Pilih Tombol Beranda di atas, siapkan dengan ponsel, lalu coba lagi."</string>

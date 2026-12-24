@@ -180,11 +180,8 @@
     <string name="launcher_tool_restore">"Revenir au launcher d\'origine de la TV"</string>
     <string name="launcher_tool_restore_desc">"Accueil ouvre de nouveau le launcher fourni avec votre TV. À faire avant de désinstaller Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Désactiver le launcher d\'origine de la TV"</string>
-    <string name="launcher_tool_disable_stock_desc">"Accueil ne peut alors ouvrir que Nuvio. En cas d\'écran noir, réactivez-le ici."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Désactiver le launcher d\'origine de la TV ? Si Accueil affiche un écran noir, réactivez-le dans Paramètres → Launcher → Dépannage."</string>
     <string name="launcher_tool_uninstall_stock">"Supprimer le launcher d\'origine de la TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Comme le désactiver, mais cela persiste après un redémarrage (un Chromecast le réactive). Plus risqué pour la même raison."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Supprimer le launcher d\'origine de la TV pour cet utilisateur ? Si Accueil affiche un écran noir, réactivez-le dans Paramètres → Launcher → Dépannage."</string>
     <string name="launcher_tool_enable_stock">"Réactiver le launcher d\'origine de la TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Annule les deux options ci-dessus. À utiliser si Accueil affiche un écran noir."</string>
     <string name="launcher_tool_needs_pairing">"Ces outils nécessitent que la configuration par téléphone ait été faite une fois sur cette TV. Sélectionnez Bouton Accueil ci-dessus, configurez avec votre téléphone, puis réessayez."</string>
