@@ -719,9 +719,10 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
-- `GearApps.kt`: RECENT_APPS_SHOWN, rememberMenuApps(), rememberGearPins(), openGearPin(), isGearPanelOverApp(), rememberRecentApps(), RecentAppsLine(), GearTile(), GEAR_PINS_PER_ROW, GearPinsRow(), +1
+- `GearApps.kt`: RECENT_APPS_SHOWN, rememberMenuApps(), rememberGearPins(), WarmGearPins(), openGearPin(), isGearPanelOverApp(), rememberRecentApps(), RecentAppsLine(), GearTile(), GEAR_PINS_PER_ROW, +2
 - `GearNowPlayingTile.kt`: rememberGearNowPlaying(), NowPlayingBarSize, GearNowPlayingTile(), NowPlayingBar(), PANEL_CORNER
 - `GearPanelActivity.kt`: GearPanelActivity
+- `GearPinPages.kt`: GearPage, GearPinsEntryPoint, gearPinsEntryPoint(), ChannelGearPins, openGearPage()
 - `GearSleepTimer.kt`: sleepTimerTileValue(), GearSleepTimerMenu()
 - `HeroLanding.kt`: HeroPeek, LocalHeroPeek, LocalCentredRowPeek, centredUnderHero(), HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
 - `HeroLandingActions.kt`: HeroButton, HeroTitleActions, rememberHeroTitleActions(), HeroButtons, HeroLandingButtons(), heroRateMotion()
@@ -922,6 +923,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), PageRow(), PageChoice()
 - `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverThumbsPage()
+- `GearPinsSettings.kt`: GearPinsSettingsRow(), GearPinsDialog()
 - `HiddenAppsSettings.kt`: HiddenAppsSettingsRow()
 - `HomeRowDialogsMore.kt`: RowNamesDialog(), LiveTvHomeRowDialog()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
@@ -1326,6 +1328,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
 - `GearPanelLayoutTest.kt`: LayoutTestApp, GearPanelLayoutTest
+- `GearPinPagesTest.kt`: GearPinPagesTest
 - `HeroCentredRowTest.kt`: HeroCentredRowTest
 - `HeroDiscoverLineTest.kt`: HeroDiscoverLineTest
 - `HeroLandingKeysTest.kt`: HeroLandingKeysTest
@@ -1567,7 +1570,6 @@ shared helpers: `docs/HELPERS.md`.
 - `GeminiKeyStore.kt`: GeminiKeyStore
 - `InAppMusic.kt`: InAppMusic
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
-- `MusicArtistBackdrop.kt`: MusicArtistBackdrop(), artistNames()
 - `MusicBackdrop.kt`: MusicBackdrop, knownArtistId
 - `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), MusicPlayButtons(), MusicDownloadAllButton(), PlayingSong, rememberPlayingSong(), MusicTrackColumns, +4
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
@@ -1640,7 +1642,6 @@ shared helpers: `docs/HELPERS.md`.
 
 ## music-tv/test/com/nuvio/tv/music
 
-- `MusicArtistBackdropTest.kt`: MusicArtistBackdropTest
 - `MusicEmbyTest.kt`: MusicEmbyTest
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest

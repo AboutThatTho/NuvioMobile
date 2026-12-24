@@ -607,7 +607,8 @@ private fun AlbumDetailContent(
             modifier = Modifier.size(84.dp),
             cornerRadius = 12.dp,
             iconSize = 28.dp,
-            artworkPx = 480
+            artworkPx = 480,
+            name = detail.album.name
         )
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
@@ -686,7 +687,8 @@ private fun PlaylistDetailContent(
             modifier = Modifier.size(84.dp),
             cornerRadius = 12.dp,
             iconSize = 28.dp,
-            artworkPx = 480
+            artworkPx = 480,
+            name = detail.playlist.name
         )
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
@@ -804,7 +806,8 @@ internal fun NavidromeBrowseRow(
             modifier = Modifier.size(48.dp),
             cornerRadius = 8.dp,
             iconSize = 20.dp,
-            artworkPx = 480
+            artworkPx = 480,
+            name = title
         )
         Column(Modifier.weight(1f)) {
             Text(

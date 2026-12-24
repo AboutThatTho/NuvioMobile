@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"Installierte Apps werden geladen…"</string>
     <string name="button_mapper_x_no_apps_match">"Keine installierte App passt zu \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"Die Home-Belegung wurde entfernt. Auswählen, um die Standardbelegung der Home-Taste wiederherzustellen."</string>
-    <string name="button_mapper_x_home_defaults">"Einfach: zum Anfang der Startseite • Doppelt: Profil wechseln • Lang: nicht belegt"</string>
+    <string name="button_mapper_x_home_defaults">"Einfach: zum Anfang der Startseite • Doppelt: Profil wechseln • Lang: Schnelleinstellungen öffnen"</string>
     <string name="button_mapper_x_mapper_disabled">"Tastenbelegung aus"</string>
     <string name="button_mapper_x_factory_default">"Werkseinstellung"</string>
     <string name="button_mapper_x_single_double_long">"Einfach: %1$s • Doppelt: %2$s • Lang: %3$s"</string>

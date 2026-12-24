@@ -427,6 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Dale ascunse</string>
     <string name="launcher_settings_hidden_tiles_desc">Dale ascunse din setările rapide. Ține apăsat OK pe o dală acolo pentru a o muta sau ascunde.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selectează una pentru a o afișa din nou</string>
+    <string name="launcher_settings_gear_pins_desc">Pune pagini Nuvio și canalele tale favorite în partea de sus a setărilor rapide, lângă aplicațiile fixate.</string>
     <string name="home_top_bar_now_playing">Se redă acum și scoruri</string>
     <string name="home_top_bar_vpn">Insignă VPN</string>
     <string name="home_top_bar_profile_settings">Profil și setări</string>
@@ -584,6 +585,8 @@
     <string name="now_playing_control_favorite">Favorit</string>
     <string name="launcher_settings_resume_after_video">Continuă muzica după un videoclip</string>
     <string name="launcher_settings_resume_after_video_desc">Muzica sau radioul întrerupte de un videoclip repornesc singure când ieși din videoclip, și în Spotify și alte aplicații. Când e oprită, așteaptă în Se redă acum până apeși redare.</string>
+    <string name="launcher_settings_earlier_hours">Păstrează muzica în Se redă acum timp de</string>
+    <string name="launcher_settings_earlier_hours_desc">Cât timp se păstrează muzica întreruptă de un videoclip, socotit din momentul întreruperii. După un videoclip mai lung nu mai revine.</string>
     <string name="app_action_pin_to_gear_panel">Fixează în setările rapide</string>
     <string name="app_action_unpin_from_gear_panel">Anulează fixarea din setările rapide</string>
     <string name="gear_panel_recent_apps">Aplicații recente</string>

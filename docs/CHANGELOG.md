@@ -53,6 +53,7 @@ Everything since 1.2.6-beta.1.
 - Make Home bigger or smaller with two new sliders, Interface Size and Text Size (75 to 110%).
 - Choose how low the selected row sits on Modern Home with a new slider, Selected Row Position (Settings > Layout > Home Layout).
 - Music or radio that a video interrupted comes back on the Now Playing card when you leave the video. Press play to go on, or let it continue by itself with a new setting. Works with Spotify and other apps too, and after Live TV.
+- Choose how long that music is kept: 1, 2, 4 or 8 hours (Settings > Launcher > Now Playing > Keep Music on Now Playing For).
 - The Now Playing card has a heart that adds the song to your Liked Songs.
 - OK on the Now Playing card opens Music's player for a song or radio station, instead of the Music or Radio page.
 - Open in Music (hold OK on a song on Home) plays the song in its row and opens Music's player.
@@ -169,7 +170,7 @@ Everything since 1.2.6-beta.1.
 - Your Music: a row on Home and in Music with the songs, artists, albums, playlists and stations you pin.
 - Any playlist, including Liked Songs and YouTube playlists, can be a Home row, shuffled anew each time the app starts if you like.
 - Hold OK on a song, album, artist or playlist to like it, add it to a playlist or pin it.
-- Songs and stations without a picture get a colored music note tile instead of a grey icon.
+- Songs and stations without a picture get a colored music note tile instead of a grey icon, also on the Now Playing card, in Downloads, Navidrome and Listening Party.
 - The player shows a big picture of the artist behind the song and lyrics, for music and for radio when the station names the song. Turn it off in Music settings with Artist Picture Background.
 
 ### Playback
@@ -188,11 +189,13 @@ Everything since 1.2.6-beta.1.
 - Send a VPN file to the TV from your phone.
 - Hold the Home button to open Quick Settings anywhere, also during a movie or over apps like Netflix. Change it or turn it off in the Button Mapper.
 - When you open the panel outside Home, it shows what's playing. Now Playing has a new look, the same on Home.
+- Pinned apps are in place as soon as the panel opens, so its tiles no longer move down.
 - Pick the buttons Now Playing has (previous, play, next, favorite) in Settings > Launcher > Now Playing. Previous is off to start with.
 - The last 6 apps you used are at the top of the panel's Apps drawer.
 - A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
 - Watch Party is in Quick Settings now instead of in Settings: join with a code, see and invite members, change host settings, leave or end it.
 - Pin apps and radio stations to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
+- Pages of Nuvio (like Music, Live TV or Library) and your favorite channels can be in that row too: Settings > Launcher > Quick Settings Bar > Pin to Quick Settings.
 - An option to show Home's time and weather together in a box like the side menu's (Settings > Sidebar). Off by default.
 - Audio Output in Quick Settings opens the TV's list of outputs on Android 16 too, instead of Display & Sound.
 
@@ -226,6 +229,8 @@ Everything since 1.2.6-beta.1.
 - The side menu no longer opens without a highlight, ignoring the remote, when Left and Right are pressed quickly.
 - Smooth Volume Buttons is on by default.
 - Button Mapper can open recent apps, and a normal Back press works when a long or double press is mapped.
+- Button Mapper says what holding the Home button does by default: it opens Quick Settings.
+- Going up from the first button in Debrid & Cloud also shows the top of the page again.
 - Links that open Music, Live TV, nuTube or a search from other apps.
 - Updated to Nuvio 1.2.0-beta.9.
 - Turning off the TV's own launcher no longer risks a black screen: Google's setup app, which was taking over Home, is turned off with it, and if Home doesn't end up on Nuvio everything is turned back on.

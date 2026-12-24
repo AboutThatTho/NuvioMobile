@@ -421,6 +421,7 @@
     <string name="launcher_settings_hidden_tiles">已隐藏的磁贴</string>
     <string name="launcher_settings_hidden_tiles_desc">你从快捷设置中隐藏的磁贴。在那里长按 OK 可移动或隐藏磁贴。</string>
     <string name="launcher_settings_hidden_tiles_hint">选择一项即可重新显示</string>
+    <string name="launcher_settings_gear_pins_desc">将 Nuvio 页面和您收藏的频道放在快捷设置顶部，与固定的应用并排。</string>
     <string name="home_top_bar_now_playing">正在播放和比分</string>
     <string name="home_top_bar_vpn">VPN 标识</string>
     <string name="home_top_bar_profile_settings">个人资料和设置</string>
@@ -578,6 +579,8 @@
     <string name="now_playing_control_favorite">收藏</string>
     <string name="launcher_settings_resume_after_video">视频结束后继续播放音乐</string>
     <string name="launcher_settings_resume_after_video_desc">被视频打断的音乐或电台会在您退出视频后自动继续播放，Spotify 和其他应用也一样。关闭后，它会停在“正在播放”中，等您按播放。</string>
+    <string name="launcher_settings_earlier_hours">“正在播放”中保留音乐的时长</string>
+    <string name="launcher_settings_earlier_hours_desc">被视频打断的音乐保留多久，从被打断时算起。视频更长时，音乐不会再回来。</string>
     <string name="app_action_pin_to_gear_panel">固定到快捷设置</string>
     <string name="app_action_unpin_from_gear_panel">从快捷设置中取消固定</string>
     <string name="gear_panel_recent_apps">最近使用的应用</string>

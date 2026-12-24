@@ -430,6 +430,7 @@
     <string name="launcher_settings_hidden_tiles">Paslėptos plytelės</string>
     <string name="launcher_settings_hidden_tiles_desc">Plytelės, paslėptos iš sparčiųjų nustatymų. Laikykite OK ant plytelės, kad ją perkeltumėte ar paslėptumėte.</string>
     <string name="launcher_settings_hidden_tiles_hint">Pasirinkite, kad vėl rodytų</string>
+    <string name="launcher_settings_gear_pins_desc">Įdėkite „Nuvio“ puslapius ir mėgstamus kanalus sparčiųjų nustatymų viršuje, šalia prisegtų programų.</string>
     <string name="home_top_bar_now_playing">Dabar leidžiama ir rezultatai</string>
     <string name="home_top_bar_vpn">VPN ženklelis</string>
     <string name="home_top_bar_profile_settings">Profilis ir nustatymai</string>
@@ -587,6 +588,8 @@
     <string name="now_playing_control_favorite">Mėgstamas</string>
     <string name="launcher_settings_resume_after_video">Tęsti muziką po vaizdo įrašo</string>
     <string name="launcher_settings_resume_after_video_desc">Vaizdo įrašo pertraukta muzika ar radijas vėl pradeda groti patys, kai išeinate iš vaizdo įrašo, taip pat ir Spotify bei kitose programose. Kai išjungta, laukia skiltyje „Dabar leidžiama“, kol paspausite leisti.</string>
+    <string name="launcher_settings_earlier_hours">Laikyti muziką skiltyje „Dabar leidžiama“</string>
+    <string name="launcher_settings_earlier_hours_desc">Kiek laiko saugoma vaizdo įrašo pertraukta muzika, skaičiuojant nuo pertraukimo. Po ilgesnio vaizdo įrašo ji nebegrįžta.</string>
     <string name="app_action_pin_to_gear_panel">Prisegti prie sparčiųjų nustatymų</string>
     <string name="app_action_unpin_from_gear_panel">Atsegti nuo sparčiųjų nustatymų</string>
     <string name="gear_panel_recent_apps">Naujausios programos</string>

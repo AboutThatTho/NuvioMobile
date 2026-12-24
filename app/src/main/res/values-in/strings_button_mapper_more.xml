@@ -49,7 +49,7 @@
     <string name="button_mapper_x_loading_apps">"Memuat aplikasi terpasang…"</string>
     <string name="button_mapper_x_no_apps_match">"Tidak ada aplikasi terpasang yang cocok dengan \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"Pemetaan tombol Beranda dihapus. Pilih untuk memulihkan penetapan bawaannya."</string>
-    <string name="button_mapper_x_home_defaults">"Sekali: Ke Atas Beranda • Dua kali: Pengalih Profil • Lama: Tidak Ditetapkan"</string>
+    <string name="button_mapper_x_home_defaults">"Sekali: Ke Atas Beranda • Dua kali: Pengalih Profil • Lama: Buka Setelan Cepat"</string>
     <string name="button_mapper_x_mapper_disabled">"Pemetaan Dinonaktifkan"</string>
     <string name="button_mapper_x_factory_default">"Setelan Pabrik"</string>
     <string name="button_mapper_x_single_double_long">"Sekali: %1$s • Dua kali: %2$s • Lama: %3$s"</string>

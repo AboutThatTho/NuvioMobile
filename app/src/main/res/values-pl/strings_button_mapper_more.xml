@@ -52,7 +52,7 @@
     <string name="button_mapper_x_loading_apps">"Wczytywanie zainstalowanych aplikacji…"</string>
     <string name="button_mapper_x_no_apps_match">"Żadna zainstalowana aplikacja nie pasuje do „%1$s”."</string>
     <string name="button_mapper_x_home_removed">"Usunięto przypisanie przycisku Home. Wybierz, aby przywrócić jego domyślne działanie."</string>
-    <string name="button_mapper_x_home_defaults">"Raz: początek ekranu głównego • Dwa razy: przełączanie profili • Długo: nieprzypisane"</string>
+    <string name="button_mapper_x_home_defaults">"Raz: początek ekranu głównego • Dwa razy: przełączanie profili • Długo: otwórz szybkie ustawienia"</string>
     <string name="button_mapper_x_mapper_disabled">"Przypisanie wyłączone"</string>
     <string name="button_mapper_x_factory_default">"Ustawienie fabryczne"</string>
     <string name="button_mapper_x_single_double_long">"Raz: %1$s • Dwa razy: %2$s • Długo: %3$s"</string>

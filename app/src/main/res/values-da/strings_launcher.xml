@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Skjulte felter</string>
     <string name="launcher_settings_hidden_tiles_desc">Felter, du har skjult fra Hurtige indstillinger. Hold OK på et felt der for at flytte eller skjule det.</string>
     <string name="launcher_settings_hidden_tiles_hint">Vælg et for at vise det igen</string>
+    <string name="launcher_settings_gear_pins_desc">Sæt sider fra Nuvio og dine favoritkanaler øverst i Hurtige indstillinger, ved siden af dine fastgjorte apps.</string>
     <string name="home_top_bar_now_playing">Afspiller nu og resultater</string>
     <string name="home_top_bar_vpn">VPN-mærke</string>
     <string name="home_top_bar_profile_settings">Profil og indstillinger</string>
@@ -581,6 +582,8 @@
     <string name="now_playing_control_favorite">Favorit</string>
     <string name="launcher_settings_resume_after_video">Fortsæt musik efter en video</string>
     <string name="launcher_settings_resume_after_video_desc">Musik eller radio, som en video afbrød, starter selv igen, når du forlader videoen, også i Spotify og andre apps. Når slået fra, venter den i Afspilles nu, til du trykker på afspil.</string>
+    <string name="launcher_settings_earlier_hours">Behold musik i Afspilles nu i</string>
+    <string name="launcher_settings_earlier_hours_desc">Hvor længe musik, som en video afbrød, beholdes, regnet fra den blev afbrudt. Efter en længere video kommer den ikke tilbage.</string>
     <string name="app_action_pin_to_gear_panel">Fastgør til Hurtige indstillinger</string>
     <string name="app_action_unpin_from_gear_panel">Frigør fra Hurtige indstillinger</string>
     <string name="gear_panel_recent_apps">Seneste apps</string>

@@ -427,6 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Blocos ocultos</string>
     <string name="launcher_settings_hidden_tiles_desc">Blocos que você ocultou das configurações rápidas. Segure OK num bloco para mover ou ocultar.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selecione um para mostrá-lo de novo</string>
+    <string name="launcher_settings_gear_pins_desc">Coloque páginas do Nuvio e seus canais favoritos no topo das configurações rápidas, ao lado dos apps fixados.</string>
     <string name="home_top_bar_now_playing">Tocando agora e placares</string>
     <string name="home_top_bar_vpn">Selo de VPN</string>
     <string name="home_top_bar_profile_settings">Perfil e configurações</string>
@@ -584,6 +585,8 @@
     <string name="now_playing_control_favorite">Favorito</string>
     <string name="launcher_settings_resume_after_video">Continuar a música após um vídeo</string>
     <string name="launcher_settings_resume_after_video_desc">Música ou rádio interrompida por um vídeo volta a tocar sozinha quando você sai do vídeo, no Spotify e em outros apps também. Quando desativado, ela espera em Tocando agora até você apertar play.</string>
+    <string name="launcher_settings_earlier_hours">Manter a música em Tocando agora por</string>
+    <string name="launcher_settings_earlier_hours_desc">Por quanto tempo a música interrompida por um vídeo é mantida, contando do momento da interrupção. Depois de um vídeo mais longo, ela não volta mais.</string>
     <string name="app_action_pin_to_gear_panel">Fixar nas configurações rápidas</string>
     <string name="app_action_unpin_from_gear_panel">Desafixar das configurações rápidas</string>
     <string name="gear_panel_recent_apps">Apps recentes</string>

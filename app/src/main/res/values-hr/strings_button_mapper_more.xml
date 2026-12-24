@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"Učitavam instalirane aplikacije…"</string>
     <string name="button_mapper_x_no_apps_match">"Nijedna instalirana aplikacija ne odgovara „%1$s“."</string>
     <string name="button_mapper_x_home_removed">"Mapiranje tipke Home je uklonjeno. Odaberi za vraćanje zadanih dodjela tipke Home."</string>
-    <string name="button_mapper_x_home_defaults">"Jednom: Na vrh Početne • Dvaput: Promjena profila • Dugo: Nije dodijeljeno"</string>
+    <string name="button_mapper_x_home_defaults">"Jednom: Na vrh Početne • Dvaput: Promjena profila • Dugo: Otvori brze postavke"</string>
     <string name="button_mapper_x_mapper_disabled">"Mapiranje isključeno"</string>
     <string name="button_mapper_x_factory_default">"Tvornički zadano"</string>
     <string name="button_mapper_x_single_double_long">"Jednom: %1$s • Dvaput: %2$s • Dugo: %3$s"</string>

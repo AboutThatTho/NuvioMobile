@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"Se încarcă aplicațiile instalate…"</string>
     <string name="button_mapper_x_no_apps_match">"Nicio aplicație instalată nu se potrivește cu „%1$s”."</string>
     <string name="button_mapper_x_home_removed">"Maparea butonului Home a fost eliminată. Selectează pentru a reveni la atribuirile implicite."</string>
-    <string name="button_mapper_x_home_defaults">"O apăsare: Sus în Acasă • Două: Schimbare profil • Lungă: Neatribuit"</string>
+    <string name="button_mapper_x_home_defaults">"O apăsare: Sus în Acasă • Două: Schimbare profil • Lungă: Deschide setările rapide"</string>
     <string name="button_mapper_x_mapper_disabled">"Mapare dezactivată"</string>
     <string name="button_mapper_x_factory_default">"Setare din fabrică"</string>
     <string name="button_mapper_x_single_double_long">"O apăsare: %1$s • Două: %2$s • Lungă: %3$s"</string>

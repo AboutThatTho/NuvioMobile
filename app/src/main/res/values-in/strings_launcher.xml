@@ -421,6 +421,7 @@
     <string name="launcher_settings_hidden_tiles">Ubin Tersembunyi</string>
     <string name="launcher_settings_hidden_tiles_desc">Ubin yang Anda sembunyikan dari Setelan Cepat. Tahan OK pada ubin di sana untuk memindah atau menyembunyikan.</string>
     <string name="launcher_settings_hidden_tiles_hint">Pilih salah satu untuk menampilkannya lagi</string>
+    <string name="launcher_settings_gear_pins_desc">Taruh halaman Nuvio dan saluran favorit Anda di bagian atas Setelan Cepat, di samping aplikasi yang disematkan.</string>
     <string name="home_top_bar_now_playing">Sedang Diputar &amp; Skor</string>
     <string name="home_top_bar_vpn">Lencana VPN</string>
     <string name="home_top_bar_profile_settings">Profil &amp; Pengaturan</string>
@@ -578,6 +579,8 @@
     <string name="now_playing_control_favorite">Favorit</string>
     <string name="launcher_settings_resume_after_video">Lanjutkan Musik Setelah Video</string>
     <string name="launcher_settings_resume_after_video_desc">Musik atau radio yang terputus oleh video diputar lagi otomatis saat Anda keluar dari video, di Spotify dan aplikasi lain juga. Jika mati, menunggu di Sedang Diputar sampai Anda menekan putar.</string>
+    <string name="launcher_settings_earlier_hours">Simpan Musik di Sedang Diputar Selama</string>
+    <string name="launcher_settings_earlier_hours_desc">Berapa lama musik yang terputus oleh video disimpan, dihitung sejak terputus. Setelah video yang lebih lama, musik tidak kembali lagi.</string>
     <string name="app_action_pin_to_gear_panel">Sematkan ke Setelan Cepat</string>
     <string name="app_action_unpin_from_gear_panel">Lepas dari Setelan Cepat</string>
     <string name="gear_panel_recent_apps">Aplikasi Terbaru</string>

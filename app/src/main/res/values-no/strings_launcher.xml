@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Skjulte fliser</string>
     <string name="launcher_settings_hidden_tiles_desc">Fliser du har skjult fra hurtiginnstillingene. Hold OK på en flis der for å flytte eller skjule den.</string>
     <string name="launcher_settings_hidden_tiles_hint">Velg en for å vise den igjen</string>
+    <string name="launcher_settings_gear_pins_desc">Legg sider fra Nuvio og favorittkanalene dine øverst i hurtiginnstillingene, ved siden av de festede appene.</string>
     <string name="home_top_bar_now_playing">Spilles nå og resultater</string>
     <string name="home_top_bar_vpn">VPN-merke</string>
     <string name="home_top_bar_profile_settings">Profil og innstillinger</string>
@@ -581,6 +582,8 @@
     <string name="now_playing_control_favorite">Favoritt</string>
     <string name="launcher_settings_resume_after_video">Fortsett musikken etter en video</string>
     <string name="launcher_settings_resume_after_video_desc">Musikk eller radio som en video avbrøt, starter igjen av seg selv når du går ut av videoen, også i Spotify og andre apper. Når det er av, venter den i Spilles nå til du trykker spill av.</string>
+    <string name="launcher_settings_earlier_hours">Behold musikk i Spilles nå i</string>
+    <string name="launcher_settings_earlier_hours_desc">Hvor lenge musikk som en video avbrøt, beholdes, regnet fra den ble avbrutt. Etter en lengre video kommer den ikke tilbake.</string>
     <string name="app_action_pin_to_gear_panel">Fest til hurtiginnstillingene</string>
     <string name="app_action_unpin_from_gear_panel">Løsne fra hurtiginnstillingene</string>
     <string name="gear_panel_recent_apps">Nylige apper</string>

@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Pllakat e fshehura</string>
     <string name="launcher_settings_hidden_tiles_desc">Pllakat që fshehe nga cilësimet e shpejta. Mbaj OK te një pllakë atje për ta lëvizur ose fshehur.</string>
     <string name="launcher_settings_hidden_tiles_hint">Zgjidh një për ta shfaqur sërish</string>
+    <string name="launcher_settings_gear_pins_desc">Vendos faqe të Nuvio dhe kanalet e tua të preferuara në krye të cilësimeve të shpejta, pranë aplikacioneve të fiksuara.</string>
     <string name="home_top_bar_now_playing">Po luhet dhe rezultatet</string>
     <string name="home_top_bar_vpn">Shenja VPN</string>
     <string name="home_top_bar_profile_settings">Profili dhe cilësimet</string>
@@ -581,6 +582,8 @@
     <string name="now_playing_control_favorite">I preferuar</string>
     <string name="launcher_settings_resume_after_video">Vazhdo muzikën pas videos</string>
     <string name="launcher_settings_resume_after_video_desc">Muzika ose radioja që ndërpritet nga një video luhet sërish vetë kur del nga videoja, edhe në Spotify dhe aplikacione të tjera. Kur është çaktivizuar, pret te Po luhet tani derisa të shtypësh luaj.</string>
+    <string name="launcher_settings_earlier_hours">Mbaje muzikën te Po luhet tani për</string>
+    <string name="launcher_settings_earlier_hours_desc">Sa gjatë mbahet muzika që ndërpreu një video, e llogaritur nga çasti i ndërprerjes. Pas një videoje më të gjatë nuk kthehet më.</string>
     <string name="app_action_pin_to_gear_panel">Fikso te cilësimet e shpejta</string>
     <string name="app_action_unpin_from_gear_panel">Hiq nga cilësimet e shpejta</string>
     <string name="gear_panel_recent_apps">Aplikacionet e fundit</string>

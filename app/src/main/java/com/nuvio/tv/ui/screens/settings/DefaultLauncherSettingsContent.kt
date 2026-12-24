@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SportsScore
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Title
@@ -118,6 +119,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
     val navigationSounds by remember { com.nuvio.tv.core.launcher.NavigationSounds.enabled(context) }.collectAsState()
     val nowPlayingCard by remember { LauncherNowPlayingSettings.cardOnHome(context) }.collectAsState()
     val resumeAfterVideo by remember { LauncherNowPlayingSettings.resumeAfterVideo(context) }.collectAsState()
+    val earlierHours by remember { LauncherNowPlayingSettings.earlierHours(context) }.collectAsState()
     val cardControls by remember { NowPlayingControls.shown(context) }.collectAsState()
     var showControlsDialog by remember { mutableStateOf(false) }
     if (showControlsDialog) NowPlayingControlsDialog(onDismiss = { showControlsDialog = false })
@@ -299,6 +301,15 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             description = stringResource(R.string.launcher_settings_resume_after_video_desc),
             checked = resumeAfterVideo,
             onToggle = { LauncherNowPlayingSettings.setResumeAfterVideo(context, !resumeAfterVideo) }
+        )
+        PageChoice(
+            label = stringResource(R.string.launcher_settings_earlier_hours),
+            icon = Icons.Default.Schedule,
+            description = stringResource(R.string.launcher_settings_earlier_hours_desc),
+            options = LauncherNowPlayingSettings.EARLIER_HOURS,
+            selected = earlierHours,
+            optionLabel = { hoursLabel(context, it) },
+            onSelect = { LauncherNowPlayingSettings.setEarlierHours(context, it) }
         )
         PageRow(
             label = stringResource(R.string.launcher_settings_now_playing_controls),

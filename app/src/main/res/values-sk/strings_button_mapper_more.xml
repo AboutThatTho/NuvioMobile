@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"Načítavajú sa nainštalované aplikácie…"</string>
     <string name="button_mapper_x_no_apps_match">"Hľadaniu „%1$s“ nezodpovedá žiadna nainštalovaná aplikácia."</string>
     <string name="button_mapper_x_home_removed">"Mapovanie tlačidla Home bolo odstránené. Výberom obnovíte jeho predvolené priradenia."</string>
-    <string name="button_mapper_x_home_defaults">"Stlačenie: Hore na Domov • Dvakrát: Prepínač profilov • Podržanie: Nepriradené"</string>
+    <string name="button_mapper_x_home_defaults">"Stlačenie: Hore na Domov • Dvakrát: Prepínač profilov • Podržanie: Otvoriť rýchle nastavenia"</string>
     <string name="button_mapper_x_mapper_disabled">"Mapovanie vypnuté"</string>
     <string name="button_mapper_x_factory_default">"Výrobné nastavenie"</string>
     <string name="button_mapper_x_single_double_long">"Stlačenie: %1$s • Dvakrát: %2$s • Podržanie: %3$s"</string>

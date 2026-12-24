@@ -427,6 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Skrivene pločice</string>
     <string name="launcher_settings_hidden_tiles_desc">Pločice sakrivene iz brzih postavki. Drži OK na pločici za pomicanje ili skrivanje.</string>
     <string name="launcher_settings_hidden_tiles_hint">Odaberi jednu za ponovni prikaz</string>
+    <string name="launcher_settings_gear_pins_desc">Stavi Nuvio stranice i omiljene kanale na vrh brzih postavki, pored zakačenih aplikacija.</string>
     <string name="home_top_bar_now_playing">Sada svira i rezultati</string>
     <string name="home_top_bar_vpn">Oznaka VPN-a</string>
     <string name="home_top_bar_profile_settings">Profil i postavke</string>
@@ -584,6 +585,8 @@
     <string name="now_playing_control_favorite">Omiljeno</string>
     <string name="launcher_settings_resume_after_video">Nastavi muziku nakon videa</string>
     <string name="launcher_settings_resume_after_video_desc">Muzika ili radio koje je video prekinuo sami se ponovo puste kad izađeš iz videa, i u Spotifyju i drugim aplikacijama. Kada je isključeno, čeka u Sada svira dok ne pritisneš reprodukciju.</string>
+    <string name="launcher_settings_earlier_hours">Zadrži muziku u Sada svira</string>
+    <string name="launcher_settings_earlier_hours_desc">Koliko dugo se čuva muzika koju je video prekinuo, računajući od trenutka prekida. Nakon dužeg videa se više ne vraća.</string>
     <string name="app_action_pin_to_gear_panel">Zakači u brze postavke</string>
     <string name="app_action_unpin_from_gear_panel">Otkači iz brzih postavki</string>
     <string name="gear_panel_recent_apps">Nedavne aplikacije</string>

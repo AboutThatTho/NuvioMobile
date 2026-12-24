@@ -52,7 +52,7 @@
     <string name="button_mapper_x_loading_apps">"جارٍ تحميل التطبيقات المثبّتة…"</string>
     <string name="button_mapper_x_no_apps_match">"لا يوجد تطبيق مثبّت يطابق \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"أُزيل تعيين زر Home. اختر هذا لاستعادة التعيينات الافتراضية."</string>
-    <string name="button_mapper_x_home_defaults">"ضغطة: أعلى الرئيسية • ضغطتان: تبديل الملف الشخصي • مطوّلة: غير معيّن"</string>
+    <string name="button_mapper_x_home_defaults">"ضغطة: أعلى الرئيسية • ضغطتان: تبديل الملف الشخصي • مطوّلة: فتح الإعدادات السريعة"</string>
     <string name="button_mapper_x_mapper_disabled">"مخصّص الأزرار معطّل"</string>
     <string name="button_mapper_x_factory_default">"إعداد المصنع"</string>
     <string name="button_mapper_x_single_double_long">"ضغطة: %1$s • ضغطتان: %2$s • مطوّلة: %3$s"</string>

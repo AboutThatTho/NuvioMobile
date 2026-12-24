@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Скрити плочки</string>
     <string name="launcher_settings_hidden_tiles_desc">Плочки, скрити от бързите настройки. Задръжте OK върху плочка там, за да я преместите или скриете.</string>
     <string name="launcher_settings_hidden_tiles_hint">Изберете, за да се покаже отново</string>
+    <string name="launcher_settings_gear_pins_desc">Поставете страници на Nuvio и любимите си канали най-горе в бързите настройки, до закачените приложения.</string>
     <string name="home_top_bar_now_playing">Сега се пуска и резултати</string>
     <string name="home_top_bar_vpn">Значка VPN</string>
     <string name="home_top_bar_profile_settings">Профил и настройки</string>
@@ -581,6 +582,8 @@
     <string name="now_playing_control_favorite">Любима</string>
     <string name="launcher_settings_resume_after_video">Продължаване на музиката след видео</string>
     <string name="launcher_settings_resume_after_video_desc">Музика или радио, прекъснати от видео, тръгват отново сами, когато излезете от видеото, и в Spotify и други приложения. Когато е изключено, изчакват в „Сега се възпроизвежда“, докато натиснете пускане.</string>
+    <string name="launcher_settings_earlier_hours">Пазене на музиката в „Сега се възпроизвежда“</string>
+    <string name="launcher_settings_earlier_hours_desc">Колко дълго се пази музиката, прекъсната от видео, считано от момента на прекъсването. След по-дълго видео тя вече не се връща.</string>
     <string name="app_action_pin_to_gear_panel">Закачане в бързите настройки</string>
     <string name="app_action_unpin_from_gear_panel">Откачане от бързите настройки</string>
     <string name="gear_panel_recent_apps">Скорошни приложения</string>

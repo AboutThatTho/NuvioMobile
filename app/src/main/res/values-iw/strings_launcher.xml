@@ -430,6 +430,7 @@
     <string name="launcher_settings_hidden_tiles">אריחים מוסתרים</string>
     <string name="launcher_settings_hidden_tiles_desc">אריחים שהסתרתם מההגדרות המהירות. לחיצה ארוכה על OK על אריח שם מאפשרת להזיז או להסתיר.</string>
     <string name="launcher_settings_hidden_tiles_hint">בחרו אחד כדי להציג אותו שוב</string>
+    <string name="launcher_settings_gear_pins_desc">אפשר לשים דפים של Nuvio ואת הערוצים המועדפים בראש ההגדרות המהירות, ליד האפליקציות הנעוצות.</string>
     <string name="home_top_bar_now_playing">מתנגן עכשיו ותוצאות</string>
     <string name="home_top_bar_vpn">תג VPN</string>
     <string name="home_top_bar_profile_settings">פרופיל והגדרות</string>
@@ -587,6 +588,8 @@
     <string name="now_playing_control_favorite">מועדף</string>
     <string name="launcher_settings_resume_after_video">המשך מוזיקה אחרי סרטון</string>
     <string name="launcher_settings_resume_after_video_desc">מוזיקה או רדיו שסרטון קטע מתנגנים שוב מעצמם כשיוצאים מהסרטון, גם ב-Spotify ובאפליקציות אחרות. כשכבוי, הם מחכים ב׳מתנגן כעת׳ עד שלוחצים על ניגון.</string>
+    <string name="launcher_settings_earlier_hours">שמירת מוזיקה ב׳מתנגן כעת׳ למשך</string>
+    <string name="launcher_settings_earlier_hours_desc">כמה זמן נשמרת מוזיקה שסרטון קטע, מרגע הקטיעה. אחרי סרטון ארוך יותר היא כבר לא חוזרת.</string>
     <string name="app_action_pin_to_gear_panel">נעיצה בהגדרות המהירות</string>
     <string name="app_action_unpin_from_gear_panel">ביטול הנעיצה מההגדרות המהירות</string>
     <string name="gear_panel_recent_apps">אפליקציות אחרונות</string>

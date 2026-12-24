@@ -78,6 +78,7 @@ class NowPlayingAfterVideoTest {
     @After
     fun stop() {
         LauncherNowPlayingSettings.setResumeAfterVideo(app, false)
+        LauncherNowPlayingSettings.setEarlierHours(app, 4)
         NowPlaying.stop()
         idle(Duration.ofHours(9))
     }
@@ -179,6 +180,17 @@ class NowPlayingAfterVideoTest {
         idle(Duration.ofMinutes(119))
         assertEquals("Song", NowPlaying.card.value?.title)
         idle(Duration.ofMinutes(2))
+        assertNull(NowPlaying.card.value)
+    }
+
+    @Test
+    fun `off - set to eight hours, the song is still there after six`() {
+        LauncherNowPlayingSettings.setEarlierHours(app, 8)
+        active(spotify)
+        filmInNuvio(minutes = 300)
+        idle(Duration.ofHours(1))
+        assertEquals("Song", NowPlaying.card.value?.title)
+        idle(Duration.ofHours(2))
         assertNull(NowPlaying.card.value)
     }
 

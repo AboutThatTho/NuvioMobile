@@ -427,6 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Mosaicos ocultos</string>
     <string name="launcher_settings_hidden_tiles_desc">Mosaicos que has ocultado de los ajustes rápidos. Mantén OK sobre un mosaico para moverlo u ocultarlo.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selecciona uno para volver a mostrarlo</string>
+    <string name="launcher_settings_gear_pins_desc">Pon páginas de Nuvio y tus canales favoritos arriba en los ajustes rápidos, junto a tus apps fijadas.</string>
     <string name="home_top_bar_now_playing">En reproducción y resultados</string>
     <string name="home_top_bar_vpn">Indicador de VPN</string>
     <string name="home_top_bar_profile_settings">Perfil y ajustes</string>
@@ -584,6 +585,8 @@
     <string name="now_playing_control_favorite">Favorito</string>
     <string name="launcher_settings_resume_after_video">Seguir la música después de un vídeo</string>
     <string name="launcher_settings_resume_after_video_desc">La música o la radio que interrumpió un vídeo vuelve a sonar sola al salir del vídeo, también en Spotify y otras apps. Si se desactiva, espera en Reproduciendo ahora hasta que pulses reproducir.</string>
+    <string name="launcher_settings_earlier_hours">Conservar la música en Reproduciendo ahora</string>
+    <string name="launcher_settings_earlier_hours_desc">Cuánto tiempo se conserva la música que interrumpió un vídeo, contado desde que se interrumpió. Tras un vídeo más largo ya no vuelve.</string>
     <string name="app_action_pin_to_gear_panel">Fijar en ajustes rápidos</string>
     <string name="app_action_unpin_from_gear_panel">Quitar de ajustes rápidos</string>
     <string name="gear_panel_recent_apps">Apps recientes</string>

@@ -424,6 +424,7 @@
     <string name="launcher_settings_hidden_tiles">Rejtett csempék</string>
     <string name="launcher_settings_hidden_tiles_desc">A Gyorsbeállításokból elrejtett csempék. Tartsd nyomva az OK-t egy csempén a mozgatáshoz vagy elrejtéshez.</string>
     <string name="launcher_settings_hidden_tiles_hint">Válassz egyet az újbóli megjelenítéshez</string>
+    <string name="launcher_settings_gear_pins_desc">Tedd a Nuvio oldalait és a kedvenc csatornáidat a Gyorsbeállítások tetejére, a kitűzött alkalmazások mellé.</string>
     <string name="home_top_bar_now_playing">Most játszott és eredmények</string>
     <string name="home_top_bar_vpn">VPN-jelvény</string>
     <string name="home_top_bar_profile_settings">Profil és beállítások</string>
@@ -581,6 +582,8 @@
     <string name="now_playing_control_favorite">Kedvenc</string>
     <string name="launcher_settings_resume_after_video">Zene folytatása videó után</string>
     <string name="launcher_settings_resume_after_video_desc">A videó által megszakított zene vagy rádió magától újraindul, amikor kilépsz a videóból, a Spotifyban és más alkalmazásokban is. Kikapcsolva a Most játszott résznél vár, amíg el nem indítod.</string>
+    <string name="launcher_settings_earlier_hours">Zene megtartása a Most játszott résznél</string>
+    <string name="launcher_settings_earlier_hours_desc">Meddig marad meg a videó által megszakított zene, a megszakítástól számítva. Hosszabb videó után már nem tér vissza.</string>
     <string name="app_action_pin_to_gear_panel">Kitűzés a Gyorsbeállításokba</string>
     <string name="app_action_unpin_from_gear_panel">Levétel a Gyorsbeállításokból</string>
     <string name="gear_panel_recent_apps">Legutóbbi alkalmazások</string>

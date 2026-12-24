@@ -427,6 +427,7 @@
     <string name="launcher_settings_hidden_tiles">Riquadri nascosti</string>
     <string name="launcher_settings_hidden_tiles_desc">Riquadri nascosti dalle impostazioni rapide. Tieni premuto OK su un riquadro per spostarlo o nasconderlo.</string>
     <string name="launcher_settings_hidden_tiles_hint">Selezionane uno per mostrarlo di nuovo</string>
+    <string name="launcher_settings_gear_pins_desc">Metti le pagine di Nuvio e i tuoi canali preferiti in alto nelle impostazioni rapide, accanto alle app fissate.</string>
     <string name="home_top_bar_now_playing">In riproduzione e risultati</string>
     <string name="home_top_bar_vpn">Badge VPN</string>
     <string name="home_top_bar_profile_settings">Profilo e impostazioni</string>
@@ -584,6 +585,8 @@
     <string name="now_playing_control_favorite">Preferito</string>
     <string name="launcher_settings_resume_after_video">Riprendi la musica dopo un video</string>
     <string name="launcher_settings_resume_after_video_desc">La musica o la radio interrotta da un video riparte da sola quando esci dal video, anche in Spotify e altre app. Se disattivato, resta in In riproduzione finché premi play.</string>
+    <string name="launcher_settings_earlier_hours">Mantieni la musica in In riproduzione per</string>
+    <string name="launcher_settings_earlier_hours_desc">Per quanto tempo si conserva la musica interrotta da un video, a partire dall\'interruzione. Dopo un video più lungo non torna più.</string>
     <string name="app_action_pin_to_gear_panel">Fissa nelle impostazioni rapide</string>
     <string name="app_action_unpin_from_gear_panel">Rimuovi dalle impostazioni rapide</string>
     <string name="gear_panel_recent_apps">App recenti</string>

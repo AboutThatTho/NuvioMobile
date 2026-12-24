@@ -52,7 +52,7 @@
     <string name="button_mapper_x_loading_apps">"Đang tải ứng dụng đã cài…"</string>
     <string name="button_mapper_x_no_apps_match">"Không có ứng dụng nào khớp với \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"Đã xóa gán của nút Home. Chọn để khôi phục gán mặc định."</string>
-    <string name="button_mapper_x_home_defaults">"Nhấn một lần: Lên đầu Trang chủ • Hai lần: Chuyển hồ sơ • Giữ: Chưa gán"</string>
+    <string name="button_mapper_x_home_defaults">"Nhấn một lần: Lên đầu Trang chủ • Hai lần: Chuyển hồ sơ • Giữ: Mở Cài đặt nhanh"</string>
     <string name="button_mapper_x_mapper_disabled">"Đã tắt gán nút"</string>
     <string name="button_mapper_x_factory_default">"Mặc định gốc"</string>
     <string name="button_mapper_x_single_double_long">"Nhấn một lần: %1$s • Hai lần: %2$s • Giữ: %3$s"</string>

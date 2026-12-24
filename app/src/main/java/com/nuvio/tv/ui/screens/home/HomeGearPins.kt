@@ -7,7 +7,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 
 /**
- * Apps and radio stations pinned to the gear panel, in their order in the row over its tiles (hold OK on an app). They are the panel's own:
+ * Apps, radio stations, pages of Nuvio and TV channels pinned to the gear panel, in their order in the row over its tiles (hold OK on
+ * an app, or Settings → Launcher → Quick Settings Bar). They are the panel's own:
  * the side menu has its pins. Stored with [HomeQuickTiles] so Settings Sync carries them to the other TVs.
  */
 internal object HomeGearPins {

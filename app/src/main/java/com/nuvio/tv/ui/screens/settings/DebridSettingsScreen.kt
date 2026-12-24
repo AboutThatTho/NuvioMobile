@@ -14,18 +14,28 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -44,6 +54,7 @@ import com.nuvio.tv.domain.model.DebridStreamQuality
 import com.nuvio.tv.domain.model.DebridStreamResolution
 import com.nuvio.tv.domain.model.DebridStreamVisualTag
 import com.nuvio.tv.ui.screens.addon.QrCodeOverlay
+import kotlinx.coroutines.launch
 
 @Composable
 fun DebridSettingsContent(
@@ -97,7 +108,7 @@ fun DebridSettingsContent(
                 Box(modifier = Modifier.fillMaxSize()) {
                     LazyColumn(
                         state = state,
-                        modifier = Modifier.fillMaxSize().settingsArrowRoom(state),
+                        modifier = Modifier.fillMaxSize().settingsArrowRoom(state).scrollToTopOnUp(state),
                         contentPadding = PaddingValues(bottom = NuvioTheme.spacing.sm),
                         verticalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
@@ -738,4 +749,17 @@ internal enum class DebridStreamPicker {
     EXCLUDED_LANGUAGES,
     REQUIRED_RELEASE_GROUPS,
     EXCLUDED_RELEASE_GROUPS
+}
+
+/** Up with no selectable row above (they're greyed out without an account) scrolls [state] back to its top. */
+@Composable
+private fun Modifier.scrollToTopOnUp(state: LazyListState): Modifier {
+    val focusManager = LocalFocusManager.current
+    val scope = rememberCoroutineScope()
+    var listHasFocus by remember { mutableStateOf(false) }
+    return onFocusChanged { listHasFocus = it.hasFocus }.onKeyEvent { event ->
+        if (event.key != Key.DirectionUp || event.type != KeyEventType.KeyDown || !state.canScrollBackward) return@onKeyEvent false
+        if (!focusManager.moveFocus(FocusDirection.Up) || !listHasFocus) scope.launch { state.animateScrollToItem(0) }
+        true
+    }
 }
