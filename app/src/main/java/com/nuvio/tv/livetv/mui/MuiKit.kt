@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.PageHighlight
 import com.nuvio.tv.ui.components.outsideOutline
 import com.nuvio.tv.ui.components.LocalNuvioDensity
 import androidx.compose.ui.graphics.compositeOver
@@ -79,6 +80,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import com.nuvio.tv.ui.components.selectedTabFocus
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -139,6 +141,7 @@ internal data class MuiThemeColors(
     val background: Color = Color.Black,
     val card: Color = Color.Black,
     val raised: Color = Color.Black,
+    val variant: Color = Color.Black,
     val focus: Color = Color.Black,
     val line: Color = Color.Black,
     val ring: Color = Color.White,
@@ -209,6 +212,9 @@ internal object Mui {
     val CardSolid: Color get() = Card.compositeOver(Bg)
     val Panel: Color get() = Card
     val Raised: Color get() = skinned?.raised ?: tinted(nuvio.raised, Color(0xFF1E1E23), 0.13f)
+
+    /** A button at rest on a panel of [Card]'s own colour (Sports' game page): [Raised] is too close to it to be seen. */
+    val OnPanel: Color get() = skinned?.raised ?: tinted(nuvio.variant, Color(0xFF2A2A30), 0.18f)
 
     private fun tinted(plain: Color, dark: Color, k: Float): Color {
         val t = tint ?: return plain
@@ -811,6 +817,7 @@ internal fun MuiFocusBox(
                 if (focused != it.isFocused) {
                     focused = it.isFocused
                     if (it.isFocused) MuiFocusMemory.last = own
+                    if (it.isFocused) PageHighlight.on = own else if (PageHighlight.on === own) PageHighlight.on = null
                     if (it.isFocused) MuiSound.take()?.let { fx -> view.playSoundEffect(fx) }
                     focusChange(it.isFocused)
                 }
@@ -916,7 +923,7 @@ internal fun MuiSubTab(
     off: Color = Mui.Card,
     onClick: () -> Unit,
 ) = MuiPill(
-    text, selected, modifier, requester, onFocusChange = onFocusChange, onLong = onLong, onClick = onClick,
+    text, selected, modifier.selectedTabFocus(selected), requester, onFocusChange = onFocusChange, onLong = onLong, onClick = onClick,
     small = true, off = off,
 )
 
@@ -1226,6 +1233,32 @@ internal fun MuiRowScroll(start: Dp = 28.dp, content: @Composable () -> Unit) {
 }
 
 /**
+ * A page that stays still while the highlight moves over what is already in view, and scrolls just enough (with some
+ * room to spare) once it leaves it. The app's own rule slides the highlighted part to a fixed height on the screen
+ * whenever there is enough below it, so a page of tabs jumped on the long ones only.
+ */
+@Suppress("DEPRECATION", "OVERRIDE_DEPRECATION")
+@Composable
+internal fun MuiStillScroll(content: @Composable () -> Unit) {
+    val spec = remember {
+        object : BringIntoViewSpec {
+            override val scrollAnimationSpec: AnimationSpec<Float>
+                get() = muiScrollSpec()
+
+            override fun calculateScrollDistance(offset: Float, size: Float, containerSize: Float): Float {
+                val room = (containerSize * 0.15f).coerceAtMost(((containerSize - size) / 2f).coerceAtLeast(0f))
+                return when {
+                    offset < room -> offset - room
+                    offset + size > containerSize - room -> offset + size - (containerSize - room)
+                    else -> 0f
+                }
+            }
+        }
+    }
+    CompositionLocalProvider(LocalBringIntoViewSpec provides spec, content = content)
+}
+
+/**
  * The glide used whenever the cursor moves a list. A short LINEAR tween: when a key is held, every
  * repeat starts a new glide, and ease-in/ease-out curves (or the default spring) stop and start again
  * at every row, which is what made scrolling stutter. Linear glides join up into one steady motion.
@@ -1341,7 +1374,7 @@ internal fun MuiTab(
     onClick: () -> Unit,
 ) {
     MuiFocusBox(
-        modifier, shape = com.nuvio.tv.ui.components.skinControlShape(), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onFocusChange = onFocusChange,
+        modifier.selectedTabFocus(selected), shape = com.nuvio.tv.ui.components.skinControlShape(), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onFocusChange = onFocusChange,
         onLong = onLong, onClick = onClick,
     ) { focused ->
         Row(
@@ -1412,6 +1445,8 @@ internal fun MuiActionRound(
     small: Boolean = true,
     /** On (Recording set, Following…): filled with the theme colour, like a selected pill. */
     selected: Boolean = false,
+    /** Its fill at rest: a lighter one where the button stands on a card's own colour (Sports' game page). */
+    off: Color = Mui.Card,
     onLong: (() -> Unit)? = null,
     onClick: () -> Unit,
 ) {
@@ -1421,7 +1456,7 @@ internal fun MuiActionRound(
     ) { focused ->
         val fg = muiButtonText(focused, selected)
         Row(
-            Modifier.height(size).widthIn(min = size).muiButton(focused, selected, Mui.Card)
+            Modifier.height(size).widthIn(min = size).muiButton(focused, selected, off)
                 .padding(horizontal = if (focused) 16.dp else 0.dp),
             verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.Center,
         ) {

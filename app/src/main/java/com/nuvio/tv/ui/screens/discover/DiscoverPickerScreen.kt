@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioTile
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
@@ -130,7 +131,7 @@ private fun DiscoverGroupItem(label: String, selected: Boolean, onFocused: () ->
     val secondary = NuvioTheme.colors.Secondary
     Card(
         onClick = onFocused,
-        modifier = modifier
+        modifier = modifier.knownToMenu()
             .then(if (across) Modifier.fillMaxWidth() else Modifier)
             .onFocusChanged { if (it.isFocused) onFocused() },
         shape = CardDefaults.shape(shape),

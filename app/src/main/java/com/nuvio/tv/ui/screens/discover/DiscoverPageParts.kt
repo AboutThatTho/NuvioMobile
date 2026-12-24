@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import androidx.compose.ui.semantics.selected
 import com.nuvio.tv.ui.components.NuvioTile
@@ -192,7 +193,7 @@ internal fun DiscoverCircle(
     ) {
         Card(
             onClick = { if (enabled) onClick() },
-            modifier = modifier
+            modifier = modifier.knownToMenu()
                 .size(size)
                 .onFocusChanged { focused = it.isFocused }
                 .semantics {

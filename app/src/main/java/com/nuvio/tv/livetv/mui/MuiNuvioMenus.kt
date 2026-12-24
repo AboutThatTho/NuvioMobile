@@ -104,6 +104,9 @@ internal class MuiItem(
 /** More rows than this are only built as they scroll into view. */
 private const val LONG_LIST = 30
 
+/** A menu that opens with the highlight past this row starts scrolled to it, so the row is never cut off at the bottom. */
+private const val FAR_DOWN = 4
+
 /** A menu of the redesigned screens, drawn as Nuvio's long-press menu ([NuvioMenuDialog]). */
 @Composable
 internal fun MuiMenu(
@@ -130,7 +133,7 @@ internal fun MuiMenu(
         ?: items.indexOfFirst { !it.header }.coerceAtLeast(0)
     // Decided once: a menu whose list grows while it is open must not change its window.
     val listed = remember {
-        wide || top != null || header != null || items.size > LONG_LIST || items.any { it.logo != null || it.flag != null }
+        wide || top != null || header != null || items.size > LONG_LIST || startAt > FAR_DOWN || items.any { it.logo != null || it.flag != null }
     }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (startAt - 3).coerceAtLeast(0))
     LaunchedEffect(items.any { !it.header }, focusKey) {

@@ -7,6 +7,7 @@
 package com.nuvio.tv.music
 
 
+import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -340,6 +341,7 @@ internal fun MusicCard(
     Column(
         modifier
             .width(if (item.isVideo) rememberMusicVideoWidth() else cover)
+            .knownToMenu()
             .onFocusChanged { focused = it.isFocused }
             .then(holdKeys)
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.apps
 
+import com.nuvio.tv.ui.components.menuReturn
 import androidx.compose.foundation.layout.Arrangement
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Box
@@ -111,6 +112,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
     Column(
         Modifier
             .fillMaxSize()
+            .menuReturn()
             .padding(top = 28.dp, start = 48.dp, end = 48.dp)
     ) {
         if (hiddenCount > 0) {

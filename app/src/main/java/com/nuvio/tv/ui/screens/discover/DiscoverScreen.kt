@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.pageBackground
@@ -257,7 +258,7 @@ fun DiscoverScreen(
         ratings.setRating(DiscoverTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie", pick.name, pick.poster), chosen)
     fun openPick(pick: DiscoverPick) = onOpenTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie")
     val onTaste = !mixesOpen && !countryOpen && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null
-    if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().pageBackground()) page@{
+    if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().pageBackground().menuReturn()) page@{
         val compact = maxHeight < COMPACT_PAGE
         // Mixes covers the whole page, so the picks backdrop under it is not drawn while it is open.
         if (!mixesOpen && !countryOpen) DiscoverBackdrop(
@@ -631,11 +632,11 @@ internal fun DiscoverTopRow(
         }
     }
     val exits = Modifier.discoverRowExit(down = down)
-    if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { words(Modifier.padding(start = FOCUS_ROOM)) }
+    com.nuvio.tv.ui.components.TabLine { if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { words(Modifier.padding(start = FOCUS_ROOM)) }
     else Row(exits.fillMaxWidth()) {
         Box(Modifier.weight(1f)) { words(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = FOCUS_ROOM)) }
         icons()
-    }
+    } }
 }
 
 /** What the page says in place of a title. */

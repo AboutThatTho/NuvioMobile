@@ -152,7 +152,7 @@ fun NuvioButtonSurface(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
-        modifier = modifier
+        modifier = modifier.knownToMenu()
             .onSizeChanged { width = with(density) { it.width.toDp() } }
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier)
             .semantics {
@@ -168,6 +168,9 @@ fun NuvioButtonSurface(
     )
 }
 
+/** A resting button's fill where the usual one is too close to what is behind it (a Sports pop-up); null: the usual one. */
+internal val LocalButtonRest = androidx.compose.runtime.compositionLocalOf<androidx.compose.ui.graphics.Color?> { null }
+
 /** A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere. */
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -175,7 +178,7 @@ internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = fal
     containerColor = when {
         primary -> NuvioTheme.colors.Secondary
         selected -> skinTabFill()
-        else -> NuvioButtonColors.container
+        else -> LocalButtonRest.current ?: NuvioButtonColors.container
     },
     contentColor = when {
         primary -> NuvioTheme.colors.OnSecondary
@@ -209,7 +212,7 @@ fun NuvioButtonLook(
         focused -> NuvioButtonColors.focusedContainer
         primary -> NuvioTheme.colors.Secondary
         selected -> skinTabFill()
-        else -> NuvioButtonColors.container
+        else -> LocalButtonRest.current ?: NuvioButtonColors.container
     }
     val ink = when {
         focused -> NuvioButtonColors.focusedContent

@@ -115,7 +115,7 @@ fun NuvioTile(
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = modifier
+        modifier = modifier.knownToMenu()
             .onSizeChanged { width = with(density) { it.width.toDp() } }
             .mobileTap(onClick = onClick, onLongPress = onLongClick),
         shape = CardDefaults.shape(shape),

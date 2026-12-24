@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioPageTop
 import androidx.compose.foundation.layout.RowScope
 import com.nuvio.tv.ui.components.NuvioTile
@@ -287,7 +288,7 @@ private fun DiscoverStatsBar(onOpen: () -> Unit, modifier: Modifier) {
     val open by rememberUpdatedState(onOpen)
     Card(
         onClick = onOpen,
-        modifier = modifier.fillMaxWidth().height(STATS_BAR).onKeyEvent {
+        modifier = modifier.knownToMenu().fillMaxWidth().height(STATS_BAR).onKeyEvent {
             if (it.type != KeyEventType.KeyDown || it.key != Key.DirectionDown) return@onKeyEvent false
             // A held Down stops here; it takes a press of its own to go on.
             if (it.nativeKeyEvent.repeatCount == 0) open()

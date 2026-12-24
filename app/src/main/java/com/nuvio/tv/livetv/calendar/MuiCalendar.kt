@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.menuReturn
 import androidx.compose.ui.graphics.Color
 import com.nuvio.tv.livetv.mui.NuvioSize
 import com.nuvio.tv.livetv.mui.MuiRoundButton
@@ -84,6 +85,7 @@ import java.time.temporal.ChronoUnit
 import com.nuvio.tv.livetv.mui.MuiTopBarClockGap
 import com.nuvio.tv.livetv.mui.MuiBarClock
 import com.nuvio.tv.livetv.mui.muiPageFrame
+import com.nuvio.tv.ui.components.TabLine
 import com.nuvio.tv.livetv.mui.MuiTopBarGap
 import com.nuvio.tv.livetv.mui.MuiTab
 import com.nuvio.tv.livetv.mui.muiTopBarRow
@@ -131,7 +133,7 @@ internal fun MuiCalendarChrome(
     viewFocus: FocusRequester,
     body: @Composable () -> Unit,
 ) {
-    Column(Modifier.fillMaxSize().muiScreenBackground().muiPageFrame()) {
+    Column(Modifier.fillMaxSize().muiScreenBackground().menuReturn().muiPageFrame()) {
         val upright = com.nuvio.tv.mobile.rememberIsMobileView()
         val views: @Composable () -> Unit = {
             if (viewsShown) {
@@ -153,13 +155,13 @@ internal fun MuiCalendarChrome(
         // A plain round ⚙, like the other round buttons; its name shows while highlighted.
         val gear: @Composable () -> Unit = { MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_cal_settings), iconOnly = true, onClick = onSettings) }
         if (upright) MobileTopLine(Modifier.height(MuiTopBarRowHeight), buttons = gear, tabs = views)
-        else Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
+        else TabLine { Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
             Row(Modifier.weight(1f).muiTabStrip(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
                 views()
             }
             gear()
             MuiBarClock(clock, Modifier.padding(start = MuiTopBarClockGap - MuiTopBarGap))
-        }
+        } }
         Spacer(Modifier.height(10.dp))
         // The tabs are one full-width group: Up from the list always comes here (never past it to a filter above), and
         // lands on the tab you are on.

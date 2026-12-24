@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.core.util.KnownText
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.material.icons.filled.Stop
@@ -231,6 +232,7 @@ fun RecordingsScreen(
         Column(
             modifier = Modifier
                 .fillMaxSize()
+                .menuReturn()
                 // While a folder is open on top, nothing underneath can take the highlight: the
                 // highlight can't move in here, and a key pressed while it's somehow in here
                 // (it's hidden under the folder) sends it back to the folder instead.

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.livetv.ui.LiveType
@@ -213,6 +214,7 @@ internal fun PlaylistDownloadsScreen(
             Modifier
                 .fillMaxSize()
                 .background(if (modern) com.nuvio.tv.livetv.mui.Mui.Bg else colors.Background)
+                .menuReturn()
                 // While a show's folder is open the page underneath can't take the highlight.
                 .focusProperties { enter = { if (openShow != null) FocusRequester.Cancel else FocusRequester.Default } }
                 .focusGroup()
