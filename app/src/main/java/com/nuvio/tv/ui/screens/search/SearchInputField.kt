@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -92,7 +93,7 @@ internal fun SearchInputField(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = com.nuvio.tv.mobile.mobileDp(NuvioTheme.spacing.xxxl, NuvioTheme.spacing.lg))
-            .padding(start = if (com.nuvio.tv.mobile.rememberMenuPillAlways()) NuvioTheme.spacing.sm else NuvioTheme.spacing.none) // Clear of the menu's pill
+            .besideMenuPill(NuvioTheme.spacing.lg)
             .focusGroup(),
         verticalAlignment = Alignment.CenterVertically
     ) {

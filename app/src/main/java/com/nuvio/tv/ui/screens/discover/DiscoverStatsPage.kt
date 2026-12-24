@@ -80,6 +80,7 @@ import com.nuvio.tv.core.discover.DiscoverStatsTitle
 import com.nuvio.tv.core.discover.DiscoverTasteBar
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.domain.model.DiscoverRating
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.components.NUVIO_SUB_TAB_HEIGHT
 import com.nuvio.tv.ui.components.NuvioSubTab
 import com.nuvio.tv.ui.components.NuvioTabSurface
@@ -262,7 +263,7 @@ internal fun DiscoverStatsPage(
 private fun StatsHeader(span: DiscoverStatsSpan, focus: (String) -> Modifier, onSpan: (DiscoverStatsSpan) -> Unit, onBack: () -> Unit) {
     NuvioPageTop(
         stringResource(R.string.discover_stats_title),
-        Modifier.onKeyEvent {
+        Modifier.besideMenuPill(NuvioTheme.spacing.lg).onKeyEvent {
             if (it.type != KeyEventType.KeyDown || it.key != Key.DirectionUp) return@onKeyEvent false
             // A held Up stops here, as a held Down does on the bar that opens this page.
             if (it.nativeKeyEvent.repeatCount == 0) onBack()

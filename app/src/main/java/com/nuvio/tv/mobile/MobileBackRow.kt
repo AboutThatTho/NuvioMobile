@@ -82,6 +82,19 @@ internal fun needsBackButton(route: String, previous: String?, start: String?): 
     return base !in menuRoutes || (previous != null && previous != start)
 }
 
+/** The side menu's pill shows on [route], opened from [previous]: on the menu's pages, but for Recordings opened from the guide. */
+internal fun pillShowsOn(route: String, previous: String?): Boolean {
+    val base = baseOf(route)
+    return (base in menuRoutes || base == "discover_mixes") && !(base == "recordings" && previous == "live_tv")
+}
+
+/** [pillShowsOn] for the page in [entry], as it was when it opened. */
+@Composable
+internal fun rememberPillShows(route: String, entry: NavBackStackEntry): Boolean {
+    val nav = LocalPhoneNav.current
+    return rememberSaveable(entry.id) { pillShowsOn(route, nav?.previousBackStackEntry?.destination?.route) }
+}
+
 /** [needsBackButton] for the page in [entry], as it was when it opened. Always false on a TV. */
 @Composable
 internal fun rememberOpenedFromPage(route: String, entry: NavBackStackEntry): Boolean {

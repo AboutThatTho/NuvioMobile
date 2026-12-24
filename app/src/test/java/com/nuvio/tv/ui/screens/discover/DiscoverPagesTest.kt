@@ -62,6 +62,7 @@ import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsState
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsViewModel
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
+import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.coEvery
@@ -89,7 +90,9 @@ import java.time.LocalDate
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 class DiscoverPagesTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule(order = 1) val compose = createComposeRule()
+    @get:Rule(order = 0) val tablet = TabletPill()
+    private var onTablet = false
 
     private fun art(name: String, w: Int, h: Int, a: Int, b: Int): String {
         val file = File.createTempFile(name, ".png")
@@ -228,6 +231,7 @@ class DiscoverPagesTest {
             NuvioTheme {
                 back = androidx.activity.compose.LocalOnBackPressedDispatcherOwner.current!!.onBackPressedDispatcher
                 CompositionLocalProvider(LocalViewModelStoreOwner provides owner) {
+                    val page = @androidx.compose.runtime.Composable {
                     DiscoverScreen(
                         onOpenTitle = { id, _ -> opened = id },
                         onOpenPicker = {},
@@ -239,9 +243,27 @@ class DiscoverPagesTest {
                         posterOptions = posters,
                         ratings = ratings
                     )
+                    }
+                    if (onTablet) tablet.Page(page) else page()
                 }
             }
         }
+        settle(10)
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun `on a tablet the tabs stand beside the menu's pill`() {
+        tablet.touch()
+        onTablet = true
+        show()
+        tablet.assertClear(compose, "discover", top = "Movies")
+        openChannels()
+        tablet.assertClear(compose, "discover-channels", top = "Movies")
+    }
+
+    private fun openChannels() {
+        compose.onNodeWithText("Channels").performSemanticsAction(SemanticsActions.OnClick)
         settle(10)
     }
 

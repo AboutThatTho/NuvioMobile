@@ -87,8 +87,8 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.discover.DiscoverRateChip
 import com.nuvio.tv.ui.discover.DiscoverRatingIcon
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
-import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.youtube.tabStripEdgeFade
 import java.util.Locale
 
 private val POSTER_TALLEST = 210.dp
@@ -152,7 +152,7 @@ internal fun DiscoverTastePage(
                 NuvioTab(stringResource(R.string.discover_taste_start_fresh), false, onStartFresh, (if (first == TASTE_FRESH_KEY) back else Modifier).then(focus(TASTE_FRESH_KEY)), lift = false)
             }
         }
-        DiscoverTasteHead(state, edge.padding(top = if (phone) NuvioTheme.spacing.none else NuvioTheme.spacing.sm), atEnd = if (phone) null else ({ tidy() }))
+        DiscoverTasteHead(state, edge.padding(top = if (phone) NuvioTheme.spacing.md else NuvioTheme.spacing.lg), atEnd = if (phone) null else ({ tidy() }))
         val row = shownRow(state, viewModel.rowShown.collectAsState().value)
         DiscoverShapingTabs(row, viewModel::showRow, focus, phone, after = entry(first).takeIf { state.thumbs > 0 }, tidy)
         // The pictures take the height that is left, whatever the size of the text around them.
@@ -251,7 +251,9 @@ private fun DiscoverShapingTabs(
     }
     if (phone) Column(verticalArrangement = gap) {
         Box(Modifier.padding(DiscoverRowRoom).padding(top = NuvioTheme.spacing.md)) { heading() }
-        Row(Modifier.fillMaxWidth().mobileScrollX().padding(DiscoverRowRoom), horizontalArrangement = gap) {
+        val scroll = rememberScrollState()
+        // clip-check: ok: its tabs keep their size when highlighted (lift = false)
+        Row(Modifier.fillMaxWidth().tabStripEdgeFade(scroll).horizontalScroll(scroll).padding(DiscoverRowRoom), horizontalArrangement = gap) {
             tabs()
             tidy()
         }

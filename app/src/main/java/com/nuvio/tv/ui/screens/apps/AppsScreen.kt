@@ -38,6 +38,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.apps.InstalledAppsViewModel
 import com.nuvio.tv.ui.components.InstalledAppCard
 import com.nuvio.tv.ui.components.fittedCardWidth
+import com.nuvio.tv.mobile.besideMenuPill
+import com.nuvio.tv.mobile.underMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /**
@@ -120,7 +122,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
                 text = androidx.compose.ui.res.pluralStringResource(R.plurals.apps_hidden_note, hiddenCount, hiddenCount),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary,
-                modifier = Modifier.padding(top = 4.dp)
+                modifier = Modifier.besideMenuPill(28.dp).padding(top = 4.dp)
             )
         }
         if (apps.isEmpty()) {
@@ -139,7 +141,7 @@ fun AppsScreen(viewModel: InstalledAppsViewModel = hiltViewModel()) {
             LazyVerticalGrid(
                 // Fixed-size cells: Adaptive stretches its columns to fill the row, so the tiles never came out the Home size.
                 columns = GridCells.FixedSize(cellWidth),
-                contentPadding = PaddingValues(top = 18.dp, bottom = 40.dp),
+                contentPadding = PaddingValues(top = if (hiddenCount > 0) 18.dp else underMenuPill(46.dp) - 28.dp, bottom = 40.dp),
                 horizontalArrangement = Arrangement.spacedBy(TILE_GAP),
                 verticalArrangement = Arrangement.spacedBy(14.dp),
                 state = gridState,
