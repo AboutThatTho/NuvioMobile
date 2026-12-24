@@ -778,13 +778,16 @@
     <string name="iptv_gear_lists_ok_turns_one_on_or_off_the">DAFTAR · OK mengaktifkan/menonaktifkan, panah memindahkannya</string>
     <string name="iptv_gear_add_a_playlist_group_button">+  Tambah grup playlist…</string>
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Grup apa pun dari playlist mana pun, termasuk buatanmu</string>
-    <string name="iptv_gear_info_bar_stays_for">Bar info tampil selama</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Setelah ganti channel atau menekan OK</string>
     <string name="iptv_side_menu_menu_features">"Bilah Samping"</string>
     <string name="phone_same_menu">"Menu Sama dengan Launcher"</string>
     <string name="phone_same_menu_on">"Mengubah menu atau halaman pembuka di sini atau di TV akan mengubah keduanya. Matikan agar ponsel ini punya sendiri."</string>
     <string name="phone_same_menu_off">"Ponsel ini punya menu dan halaman pembuka sendiri. Nyalakan untuk kembali memakai milik launcher."</string>
     <string name="phone_own_menu_bar">"Lima halaman pertama di bawah menjadi bilah di bagian bawah."</string>
+    <string name="phone_menu_title">"Menu &amp; Halaman Pembuka"</string>
+    <string name="phone_menu_about">"Halaman di aplikasi, urutannya, dan halaman yang pertama dibuka. Halaman yang nonaktif akan nonaktif di mana saja."</string>
+    <string name="phone_menu_pages_hint">"Ketuk halaman untuk mengaktifkan atau menonaktifkannya. Panah memindahkannya ke atas atau ke bawah."</string>
+    <string name="phone_menu_start_hint">"Aplikasi akan terbuka di halaman ini saat dimulai berikutnya."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Saat Aplikasi Dimulai"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Aplikasi langsung terbuka di halaman ini; Kembali membuka menu seperti biasa. Berlaku saat aplikasi dimulai berikutnya."</string>
     <string name="iptv_side_menu_pages">"Halaman"</string>

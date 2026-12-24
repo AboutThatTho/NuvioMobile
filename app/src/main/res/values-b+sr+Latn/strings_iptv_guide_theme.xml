@@ -17,13 +17,6 @@
     <string name="iptv_gt_from_time">"Od %1$s"</string>
     <string name="iptv_gt_live_time">"Uživo %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s iza uživo programa"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ premotavanje · OK pusti/pauza"</string>
-    <string name="iptv_gt_seek_hint">"▲ Gore za premotavanje"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d utakmica"</item>
-        <item quantity="few">"%1$d utakmice"</item>
-        <item quantity="other">"%1$d utakmica"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"NAZAD"</string>
     <string name="iptv_gt_key_switch_list">"promeni listu"</string>
     <string name="iptv_gt_key_pick_list">"izaberi listu"</string>

@@ -266,7 +266,6 @@
     <string name="sportsui_live_now">בשידור חי עכשיו</string>
     <string name="sportsui_live_now_title">חי עכשיו</string>
     <string name="sportsui_live_table">טבלה חיה</string>
-    <string name="sportsui_loading_details">טוען את פרטי המשחק…</string>
     <string name="sportsui_looking_channel">מחפש ערוץ ל-%1$s…</string>
     <string name="sportsui_looking_channels">מחפש בערוצים שלכם…</string>
     <string name="sportsui_looking_replays">מחפש שידורים חוזרים ותקצירים…</string>
@@ -327,7 +326,6 @@
     <string name="sportsui_nothing_coming_up">עדיין שום דבר לא צפוי.</string>
     <string name="sportsui_nothing_day">שום דבר ביום הזה.</string>
     <string name="sportsui_nothing_in_sport">עדיין שום דבר לא צפוי ב-%1$s.</string>
-    <string name="sportsui_nothing_more">עדיין אין מידע נוסף על המשחק הזה.</string>
     <string name="sportsui_nothing_now">שום דבר לא משודר כרגע.</string>
     <string name="sportsui_nothing_teams_day">שום דבר מהקבוצות שלכם ביום הזה.</string>
     <string name="sportsui_nothing_yet">עדיין אין כלום: בחרו קבוצה למטה.</string>
@@ -491,7 +489,6 @@
     <string name="sportsui_tables_none">לאף אחת מהליגות שלכם אין טבלה (גביעים, גולף, טניס וקרבות לא).</string>
     <string name="sportsui_tables_show_scores_bar">בחרו הצגת תוצאות בסרגל הספורט כדי לראות טבלאות.</string>
     <string name="sportsui_tables_show_scores_hub">חזרו למרכז הספורט ובחרו הצגת תוצאות כדי לראות טבלאות.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ לשוניות · חזרה: סגירה</string>
     <string name="sportsui_team_stats">סטטיסטיקות קבוצה</string>
     <string name="sportsui_teams">קבוצות</string>
     <string name="sportsui_teams_failed">לא ניתן היה לקבל את הקבוצות של הליגה הזו. נסו שוב בעוד קצת.</string>

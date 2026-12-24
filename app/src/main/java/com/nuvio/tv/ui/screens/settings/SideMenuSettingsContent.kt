@@ -1,12 +1,7 @@
 package com.nuvio.tv.ui.screens.settings
 
-import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import com.nuvio.tv.ui.components.NuvioRoundButton
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -14,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -26,11 +20,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -41,9 +32,8 @@ import com.nuvio.tv.livetv.calendar.SideMenuPages
 import com.nuvio.tv.domain.model.DiscoverLocation
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.record.LiveTvNotice
-import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.R
-import com.nuvio.tv.livetv.ui.liveCellColors
+import com.nuvio.tv.mobile.touchHint
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
@@ -100,7 +90,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     // What each page's row says and does.
     @Composable
     fun rowFor(id: String): PageRow = if (com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) {
-        PageRow(pinnedPages.name(id), "Pinned app. The pencil renames it in the menu.", true) { pinnedPages.unpin(id) }
+        PageRow(pinnedPages.name(id), stringResource(R.string.side_menu_pinned_sub), true) { pinnedPages.unpin(id) }
     } else when (id) {
         SideMenuPages.HOME -> {
             val off = id in hidden && startRoute != null
@@ -113,9 +103,9 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                 } else setHidden(id, !off)
             }
         }
-        SideMenuPages.SEARCH -> PageRow("Search", "Search movies, shows, channels and On Demand", id !in hidden) { setHidden(id, id !in hidden) }
-        SideMenuPages.APPS -> PageRow("Apps", "Every app on this device. The Apps row on Home is placed in Reorder Home Catalogs", id !in hidden) { setHidden(id, id !in hidden) }
-        SideMenuPages.LIBRARY -> PageRow("Library", "Your saved movies and shows", id !in hidden) { setHidden(id, id !in hidden) }
+        SideMenuPages.SEARCH -> PageRow(stringResource(R.string.nav_search), stringResource(R.string.iptv_settings_search_subtitle), id !in hidden) { setHidden(id, id !in hidden) }
+        SideMenuPages.APPS -> PageRow(stringResource(R.string.apps_title), stringResource(R.string.side_menu_apps_sub), id !in hidden) { setHidden(id, id !in hidden) }
+        SideMenuPages.LIBRARY -> PageRow(stringResource(R.string.nav_library), stringResource(R.string.iptv_settings_library_subtitle), id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.DISCOVER -> PageRow(
             stringResource(R.string.nav_discover), stringResource(R.string.iptv_settings_discover_subtitle), discover != DiscoverLocation.OFF,
             value = when (discover) { DiscoverLocation.IN_SIDEBAR -> stringResource(R.string.iptv_settings_in_the_menu); DiscoverLocation.IN_SEARCH -> stringResource(R.string.iptv_settings_inside_search); DiscoverLocation.OFF -> stringResource(R.string.iptv_settings_off) }
@@ -167,12 +157,12 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.YOUTUBE -> PageRow(
             "nuTube",
-            "The nuTube YouTube section: Home, subscriptions, search, playlists and playback",
+            stringResource(R.string.side_menu_nutube_sub),
             id !in hidden
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.MUSIC -> PageRow(
             musicLabel,
-            "YouTube Music browsing, playback, lyrics, downloads, library and party",
+            stringResource(R.string.side_menu_music_sub),
             id !in hidden
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.RADIO -> PageRow(
@@ -182,23 +172,23 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     }
 
     val startChoices = buildList {
-        add("HOME" to "Home")
+        add("HOME" to stringResource(R.string.nav_home))
         if (SideMenuPages.YOUTUBE !in hidden) add("YOUTUBE" to "nuTube")
         if (SideMenuPages.MUSIC !in hidden) add("MUSIC" to musicLabel)
-        if (s.showInSidebar) add("LIVE_TV" to "Live TV")
-        if (sportsSettings.showInSidebar) add("SPORTS" to "Sports")
-        if (s.onDemandEnabled && s.onDemandInSidebar && onDemandHas) add("ON_DEMAND" to "On Demand")
-        if (SideMenuPages.CALENDAR !in hidden) add("CALENDAR" to "Calendar")
-        if (SideMenuPages.LIBRARY !in hidden) add("LIBRARY" to "Library")
-        if (SideMenuPages.SEARCH !in hidden) add("SEARCH" to "Search")
+        if (s.showInSidebar) add("LIVE_TV" to stringResource(R.string.iptv_settings_live_tv))
+        if (sportsSettings.showInSidebar) add("SPORTS" to stringResource(R.string.iptv_settings_sports))
+        if (s.onDemandEnabled && s.onDemandInSidebar && onDemandHas) add("ON_DEMAND" to stringResource(R.string.iptv_settings_on_demand))
+        if (SideMenuPages.CALENDAR !in hidden) add("CALENDAR" to stringResource(R.string.calendar_title))
+        if (SideMenuPages.LIBRARY !in hidden) add("LIBRARY" to stringResource(R.string.nav_library))
+        if (SideMenuPages.SEARCH !in hidden) add("SEARCH" to stringResource(R.string.nav_search))
     }
     val startLabel = if (startRoute == null) stringResource(R.string.nav_home) else startChoices.firstOrNull { it.first == s.openOn }?.second ?: stringResource(R.string.nav_home)
 
     val first = initialFocusRequester ?: remember { FocusRequester() }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
-            title = stringResource(R.string.iptv_side_menu_menu_features),
-            subtitle = stringResource(R.string.iptv_side_menu_what_s_in_the_app_its_order_in)
+            title = stringResource(touchHint(R.string.iptv_side_menu_menu_features, R.string.phone_menu_title)),
+            subtitle = stringResource(touchHint(R.string.iptv_side_menu_what_s_in_the_app_its_order_in, R.string.phone_menu_about))
         )
         LazyColumn(
             state = rememberSettingsSearchListState(),
@@ -213,7 +203,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                 SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_when_the_app_starts)) {
                     SettingsActionRow(
                         title = stringResource(R.string.iptv_settings_open_the_app_on),
-                        subtitle = stringResource(R.string.iptv_side_menu_the_app_opens_straight_on_this_page_back),
+                        subtitle = stringResource(touchHint(R.string.iptv_side_menu_the_app_opens_straight_on_this_page_back, R.string.phone_menu_start_hint)),
                         value = startLabel,
                         onClick = { dialog = "start" },
                         modifier = Modifier.focusRequester(first)
@@ -228,30 +218,25 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                 }
             }
             item(key = "pages") {
-                SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_pages), subtitle = stringResource(R.string.iptv_side_menu_ok_turns_a_page_on_or_off_the)) {
+                SettingsGroupCard(title = stringResource(R.string.iptv_side_menu_pages), subtitle = stringResource(touchHint(R.string.iptv_side_menu_ok_turns_a_page_on_or_off_the, R.string.phone_menu_pages_hint))) {
                     order.forEachIndexed { index, id ->
                         val r = rowFor(id)
-                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                            if (r.value != null) {
-                                SettingsActionRow(
-                                    title = r.title,
-                                    subtitle = r.subtitle,
-                                    value = r.value,
-                                    onClick = r.onClick,
-                                    modifier = Modifier.weight(1f)
-                                )
-                            } else {
-                                SettingsToggleRow(
-                                    title = r.title,
-                                    subtitle = r.subtitle,
-                                    checked = r.on,
-                                    onToggle = r.onClick,
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
+                        val page: @Composable (Modifier) -> Unit = { room ->
+                            if (r.value != null) SettingsActionRow(title = r.title, subtitle = r.subtitle, value = r.value, onClick = r.onClick, modifier = room)
+                            else SettingsToggleRow(title = r.title, subtitle = r.subtitle, checked = r.on, onToggle = r.onClick, modifier = room)
+                        }
+                        val arrows: @Composable () -> Unit = {
                             if (com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) com.nuvio.tv.launcher.MenuNameButton(id, pinnedPages) // Launcher
                             ArrowButton(up = true, enabled = index > 0) { move(id, -1) }
                             ArrowButton(up = false, enabled = index < order.lastIndex) { move(id, 1) }
+                        }
+                        // Upright, a phone has no room for the arrows beside the page's name: they stand under it.
+                        if (upright) Column {
+                            page(Modifier.fillMaxWidth())
+                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End)) { arrows() }
+                        } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            page(Modifier.weight(1f))
+                            arrows()
                         }
                     }
                     SettingsToggleRow(
@@ -270,7 +255,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                         checked = s.sideMenuLine,
                         onToggle = { update { it.copy(sideMenuLine = !it.sideMenuLine) } }
                     )
-                    SettingsToggleRow(
+                    if (!phone) SettingsToggleRow( // The phone's menu has neither this line nor the logo
                         title = stringResource(R.string.side_menu_line_above_nutube),
                         subtitle = stringResource(R.string.side_menu_line_above_nutube_desc),
                         checked = s.sideMenuNuTubeLine,
@@ -278,7 +263,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                     )
                     val menuContext = androidx.compose.ui.platform.LocalContext.current
                     val logoShown by com.nuvio.tv.launcher.rememberMenuLogoShown()
-                    SettingsToggleRow(
+                    if (!phone) SettingsToggleRow(
                         title = stringResource(R.string.side_menu_logo),
                         subtitle = stringResource(R.string.side_menu_logo_desc),
                         checked = logoShown,
@@ -370,36 +355,22 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
+/** Moves a row [up] or down. */
 @Composable
 internal fun ArrowButton(up: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val colors = liveCellColors(focused, Color.White.copy(alpha = 0.08f))
-    val shape = RoundedCornerShape(12.dp)
-    Box(
-        Modifier
-            .size(46.dp)
-            .clip(shape)
-            .background(colors.background)
-            .border(if (focused) 2.dp else 0.dp, colors.border, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .combinedClickable(
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                enabled = enabled,
-                role = androidx.compose.ui.semantics.Role.Button,
-                onClick = onClick
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        androidx.tv.material3.Icon(
-            if (up) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
-            contentDescription = androidx.compose.ui.res.stringResource(if (up) com.nuvio.tv.R.string.iptv_settings_move_up else com.nuvio.tv.R.string.iptv_settings_move_down),
-            tint = focusedTextColor(focused).copy(alpha = if (enabled) 1f else 0.3f),
-            modifier = Modifier.size(22.dp)
-        )
-    }
+    SettingsRoundButton(
+        if (up) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
+        stringResource(if (up) com.nuvio.tv.R.string.iptv_settings_move_up else com.nuvio.tv.R.string.iptv_settings_move_down),
+        onClick, enabled = enabled,
+    )
 }
+
+/** The round button beside a row on a settings card. At rest it is lighter than the card, which has a button's usual colour. */
+@Composable
+internal fun SettingsRoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit, enabled: Boolean = true) =
+    androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.ui.components.LocalButtonRest provides NuvioTheme.colors.SurfaceVariant) {
+        NuvioRoundButton(icon, label, onClick, enabled = enabled)
+    }
 
 /** Settings → Calendar. */
 @Composable
@@ -477,7 +448,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     SettingsActionRow(
                         title = stringResource(R.string.iptv_side_menu_picking_an_episode_in_your_guide),
                         subtitle = stringResource(R.string.iptv_side_menu_ok_on_an_episode_that_s_in_your),
-                        value = if (s.calendarOkAction == "PAGE") "Show page" else "Live TV options",
+                        value = if (s.calendarOkAction == "PAGE") stringResource(R.string.iptv_calendar_show_page) else stringResource(R.string.iptv_calendar_live_tv_options),
                         onClick = { update { it.copy(calendarOkAction = if (it.calendarOkAction == "PAGE") "LIVE" else "PAGE") } }
                     )
                     var savedOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }

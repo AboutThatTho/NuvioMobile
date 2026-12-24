@@ -2,11 +2,9 @@
 
 package com.nuvio.tv.livetv.mui
 
-import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,10 +13,8 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -110,7 +106,6 @@ internal class MuiSearchModel(
 /** The Modern Interface search state, or null with the classic look (then search works exactly as before). */
 @Composable
 internal fun rememberMuiSearch(): MuiSearchModel? {
-    if (!com.nuvio.tv.livetv.ui.ModernLook.on) return null
     val context = androidx.compose.ui.platform.LocalContext.current
     val prefs = remember {
         dagger.hilt.android.EntryPointAccessors.fromApplication(
@@ -181,7 +176,7 @@ internal fun MuiSearchTabs(
             )
         }
     }
-    Row(
+    com.nuvio.tv.ui.components.TabLine { Row(
         // Upright on a phone the tabs and the gear are wider than the screen: a finger slides them.
         if (upright) modifier.fillMaxWidth().mobileRowScroll().padding(horizontal = 16.dp)
         else modifier.fillMaxWidth().padding(start = 52.dp - NUVIO_TAB_LIFT_ROOM, end = 52.dp),
@@ -195,12 +190,8 @@ internal fun MuiSearchTabs(
             horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
             verticalAlignment = Alignment.CenterVertically,
         ) { tabs() }
-        MuiFocusBox(keep, shape = CircleShape, scale = 1f, requester = gearFocus, onClick = onGear) { _ ->
-            Box(Modifier.size(MuiTopBarHeight).skinCard(CircleShape, Mui.Card), contentAlignment = Alignment.Center) {
-                Icon(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), tint = Mui.Text, modifier = Modifier.size(20.dp))
-            }
-        }
-    }
+        MuiTopRound(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), modifier = keep, requester = gearFocus, iconOnly = true, onClick = onGear)
+    } }
 }
 
 @Composable

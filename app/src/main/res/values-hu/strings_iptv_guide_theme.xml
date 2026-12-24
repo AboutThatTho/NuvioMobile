@@ -16,12 +16,6 @@
     <string name="iptv_gt_from_time">"Ettől: %1$s"</string>
     <string name="iptv_gt_live_time">"Élő %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s lemaradás az élőtől"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ tekerés · OK lejátszás/szünet"</string>
-    <string name="iptv_gt_seek_hint">"▲ Fel a tekeréshez"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d meccs"</item>
-        <item quantity="other">"%1$d meccs"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"VISSZA"</string>
     <string name="iptv_gt_key_switch_list">"listaváltás"</string>
     <string name="iptv_gt_key_pick_list">"lista választása"</string>

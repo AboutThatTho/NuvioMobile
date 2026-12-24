@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.util.dateRange
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -19,9 +21,6 @@ import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.ChevronLeft
-import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -41,6 +40,7 @@ import com.nuvio.tv.livetv.mui.Mui
 import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.util.datePattern
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
@@ -102,9 +102,8 @@ internal fun MuiWeekPhone(
     val byDay = rememberCalendarWeekDays(entries, start)
     fun show(week: LocalDate) { start = week; picked = null }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        val format = remember { DateTimeFormatter.ofPattern("d MMM") }
         Turner(
-            start.format(format) + " – " + start.plusDays(6).format(format), stringResource(R.string.iptv_calendar_this_week).takeIf { start != thisWeek },
+            dateRange(LocalContext.current, start, start.plusDays(6), short = true), stringResource(R.string.iptv_calendar_this_week).takeIf { start != thisWeek },
             onBack = { show(start.minusWeeks(1)) }, onNext = { show(start.plusWeeks(1)) }, onHome = { show(thisWeek) },
         )
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -133,7 +132,7 @@ internal fun MuiMonthPhone(
     fun show(m: YearMonth) { month = m; picked = if (m == YearMonth.from(today)) today else m.atDay(1) }
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(5.dp)) {
         Turner(
-            month.format(remember { DateTimeFormatter.ofPattern("MMMM yyyy") }), stringResource(R.string.calendar_today).takeIf { month != YearMonth.from(today) },
+            month.format(remember { DateTimeFormatter.ofPattern(datePattern("MMMMy")) }), stringResource(R.string.calendar_today).takeIf { month != YearMonth.from(today) },
             onBack = { show(month.minusMonths(1)) }, onNext = { show(month.plusMonths(1)) }, onHome = { show(YearMonth.from(today)) },
         )
         val first = month.atDay(1).with(TemporalAdjusters.previousOrSame(firstDow))
@@ -157,7 +156,7 @@ internal fun MuiMonthPhone(
 @Composable
 private fun dayGroup(day: LocalDate, byDay: Map<LocalDate, List<CalendarEntry>>, today: LocalDate): MuiCalGroup {
     val name = if (day == today) stringResource(R.string.calendar_today) else day.format(remember { DateTimeFormatter.ofPattern("EEEE") }).replaceFirstChar { it.titlecase() }
-    return MuiCalGroup(name + " · " + day.format(remember { DateTimeFormatter.ofPattern("d MMMM") }), byDay[day].orEmpty(), day == today)
+    return MuiCalGroup(name + " · " + day.format(remember { DateTimeFormatter.ofPattern(datePattern("dMMMM")) }), byDay[day].orEmpty(), day == today)
 }
 
 /** "December 2026  ‹ ›", with [home] (Today, This week) when you're somewhere else. */
@@ -166,8 +165,8 @@ private fun Turner(title: String, home: String?, onBack: () -> Unit, onNext: () 
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         MuiText(title, Modifier.weight(1f).padding(start = 2.dp), size = 17, strong = true)
         if (home != null) MuiPill(home, selected = false, small = true, onClick = onHome)
-        MuiNavButton(Icons.Default.ChevronLeft, label = stringResource(R.string.music_p2_previous), onClick = onBack)
-        MuiNavButton(Icons.Default.ChevronRight, label = stringResource(R.string.music_p2_next), onClick = onNext)
+        MuiNavButton(next = false, onClick = onBack)
+        MuiNavButton(next = true, onClick = onNext)
     }
 }
 
@@ -177,7 +176,7 @@ private fun DayName(day: LocalDate, color: Color) =
 
 @Composable
 private fun Day(day: LocalDate, busy: Boolean, today: Boolean, picked: Boolean, faded: Boolean, name: Boolean, modifier: Modifier, onClick: () -> Unit) {
-    val shape = RoundedCornerShape(12.dp)
+    val shape = RoundedCornerShape(NuvioTheme.radii.md)
     val text = when { picked -> Mui.onAccent; today -> Mui.accent; faded -> Mui.Dim.copy(alpha = 0.5f); busy -> Mui.Text; else -> Mui.Dim }
     Column(
         modifier.height(if (name) 66.dp else 46.dp)

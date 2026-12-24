@@ -255,7 +255,6 @@
     <string name="sportsui_live_now">ZDAJ V ŽIVO</string>
     <string name="sportsui_live_now_title">Zdaj v živo</string>
     <string name="sportsui_live_table">Lestvica v živo</string>
-    <string name="sportsui_loading_details">Nalaganje podrobnosti tekme …</string>
     <string name="sportsui_looking_channel">Iščem kanal za %1$s …</string>
     <string name="sportsui_looking_channels">Pregledovanje vaših kanalov …</string>
     <string name="sportsui_looking_replays">Iskanje ponovitev in povzetkov …</string>
@@ -318,7 +317,6 @@
     <string name="sportsui_nothing_coming_up">Nič še ni napovedanega.</string>
     <string name="sportsui_nothing_day">Ta dan ni ničesar.</string>
     <string name="sportsui_nothing_in_sport">V %1$s še ni ničesar napovedanega.</string>
-    <string name="sportsui_nothing_more">O tej tekmi še ni več podatkov.</string>
     <string name="sportsui_nothing_now">Trenutno ni ničesar na sporedu.</string>
     <string name="sportsui_nothing_teams_day">Ta dan ni ničesar od vaših ekip.</string>
     <string name="sportsui_nothing_yet">Nič še ni: spodaj izberite ekipo.</string>
@@ -483,7 +481,6 @@
     <string name="sportsui_tables_none">Nobena od vaših lig nima lestvice (pokali, golf, tenis in borbe je nimajo).</string>
     <string name="sportsui_tables_show_scores_bar">Izberite Prikaži rezultate v športni vrstici, da vidite lestvice.</string>
     <string name="sportsui_tables_show_scores_hub">Vrnite se na Športno središče in izberite Prikaži rezultate, da vidite lestvice.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ zavihki · Nazaj: zapri</string>
     <string name="sportsui_team_stats">STATISTIKA EKIPE</string>
     <string name="sportsui_teams">Ekipe</string>
     <string name="sportsui_teams_failed">Ekip te lige ni bilo mogoče pridobiti. Poskusite znova čez nekaj časa.</string>

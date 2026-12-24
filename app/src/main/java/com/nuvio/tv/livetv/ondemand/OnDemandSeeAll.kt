@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.livetv.ui.LiveType
@@ -11,7 +12,6 @@ import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -37,8 +37,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.components.GridContentCard
@@ -46,7 +44,6 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.fittedTo
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 /**
@@ -125,26 +122,15 @@ internal fun OnDemandSeeAll(
             .pageBackground()
             .padding(vertical = NuvioTheme.spacing.xl)
     ) {
-        androidx.compose.foundation.layout.Row(
-            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxxl),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = row?.catalogName ?: title ?: stringResource(R.string.home_rows_type_vod),
-                style = MaterialTheme.typography.headlineLarge,
-                color = NuvioTheme.colors.TextPrimary,
-                modifier = Modifier.spokenHeading()
-            )
+        NuvioPageTop(
+            row?.catalogName ?: title ?: stringResource(R.string.home_rows_type_vod),
+            Modifier.padding(horizontal = NuvioTheme.spacing.xxxl),
             // Sort: Up from the first row of posters reaches it.
-            if (headerExtra != null) {
-                Spacer(Modifier.width(NuvioTheme.spacing.lg))
-                androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { headerExtra() }
-            }
-            if (sortLabel != null) {
-                Spacer(Modifier.width(NuvioTheme.spacing.lg))
-                SortButton(sortLabel, onSort)
-            }
-        }
+            beside = if (headerExtra == null && sortLabel == null) null else ({
+                headerExtra?.invoke()
+                if (sortLabel != null) SortButton(sortLabel, onSort)
+            })
+        )
         Spacer(Modifier.height(NuvioTheme.spacing.xl))
 
         if (items.isEmpty()) {

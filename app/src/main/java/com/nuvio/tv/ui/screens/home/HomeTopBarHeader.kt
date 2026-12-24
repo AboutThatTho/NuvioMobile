@@ -74,6 +74,7 @@ import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
 import com.nuvio.tv.ui.util.tryRequestFocus
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -412,7 +413,7 @@ internal fun ScreensaverClock(modifier: Modifier = Modifier) {
             kotlinx.coroutines.delay(60_000L - now % 60_000L)
         }
     }
-    val date = remember(time) { java.text.SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(java.util.Date()) }
+    val date = remember(time) { java.text.SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(java.util.Date()) }
     val shadow = androidx.compose.ui.graphics.Shadow(Color.Black.copy(alpha = 0.5f), androidx.compose.ui.geometry.Offset(0f, 2f), 8f)
     val line = androidx.compose.ui.text.TextStyle(fontSize = 16.sp, shadow = shadow)
     val dim = Color.White.copy(alpha = 0.8f)

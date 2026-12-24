@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.NuvioPageTop
 import android.text.format.DateFormat
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
@@ -223,32 +224,32 @@ internal fun DiscoverStatsPage(
 /** The page's name, how far back it counts, and the way back. Up from here goes back too. */
 @Composable
 private fun StatsHeader(span: DiscoverStatsSpan, focus: (String) -> Modifier, onSpan: (DiscoverStatsSpan) -> Unit, onBack: () -> Unit) {
-    Row(
-        Modifier.fillMaxWidth().mobileScrollX().onKeyEvent {
+    NuvioPageTop(
+        stringResource(R.string.discover_stats_title),
+        Modifier.onKeyEvent {
             if (it.type != KeyEventType.KeyDown || it.key != Key.DirectionUp) return@onKeyEvent false
             // A held Up stops here, as a held Down does on the bar that opens this page.
             if (it.nativeKeyEvent.repeatCount == 0) onBack()
             true
         },
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(stringResource(R.string.discover_stats_title), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
-        Row(
-            Modifier.background(NuvioTheme.colors.BackgroundCard, RoundedCornerShape(NuvioTheme.radii.full)).padding(NuvioTheme.spacing.xxs),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
-        ) {
-            DiscoverStatsSpan.entries.forEach { each ->
-                NuvioSubTab(stringResource(each.label()), each == span, { onSpan(each) }, focus(SPAN_KEY + each.name), lift = false)
+        beside = {
+            Row(
+                Modifier.background(NuvioTheme.colors.BackgroundCard, RoundedCornerShape(NuvioTheme.radii.full)).padding(NuvioTheme.spacing.xxs),
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
+            ) {
+                DiscoverStatsSpan.entries.forEach { each ->
+                    NuvioSubTab(stringResource(each.label()), each == span, { onSpan(each) }, focus(SPAN_KEY + each.name), lift = false)
+                }
+            }
+        },
+        actions = {
+            NuvioTabSurface(false, onBack, focus("back").height(NUVIO_SUB_TAB_HEIGHT), lift = false, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg)) {
+                Icon(Icons.Default.KeyboardArrowUp, null, Modifier.size(NuvioTheme.spacing.lg))
+                Spacer(Modifier.width(NuvioTheme.spacing.xs))
+                Text(stringResource(R.string.discover_stats_back), style = MaterialTheme.typography.labelMedium, maxLines = 1)
             }
         }
-        Spacer(Modifier.weight(1f))
-        NuvioTabSurface(false, onBack, focus("back").height(NUVIO_SUB_TAB_HEIGHT), lift = false, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg)) {
-            Icon(Icons.Default.KeyboardArrowUp, null, Modifier.size(NuvioTheme.spacing.lg))
-            Spacer(Modifier.width(NuvioTheme.spacing.xs))
-            Text(stringResource(R.string.discover_stats_back), style = MaterialTheme.typography.labelMedium, maxLines = 1)
-        }
-    }
+    )
 }
 
 @StringRes

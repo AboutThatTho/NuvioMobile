@@ -60,7 +60,7 @@ class NuvioSkinTest {
         val red = NuvioSkins.of(AppSkin.MATERIAL, ThemeColors.Crimson).palette
         assertEquals(ThemeColors.Crimson.secondary.hue(), red.secondary.hue(), 3f)
         val white = NuvioSkins.of(AppSkin.MATERIAL, ThemeColors.White).palette
-        assertEquals(MaterialTones.DEFAULT_HUE, white.secondary.hue(), 3f)
+        assertEquals(SkinToneMixer.DEFAULT_HUE, white.secondary.hue(), 3f)
     }
 
     /** The highlight has to be seen from the sofa, and its text read, in every theme with one of its own. */

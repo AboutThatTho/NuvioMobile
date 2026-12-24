@@ -7,6 +7,7 @@
  */
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.skinCard
 import kotlin.math.roundToInt
@@ -17,9 +18,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -428,8 +427,7 @@ private fun SubsLine(entry: SubsEntry, picked: Boolean, small: Boolean, modifier
     Row(
         modifier
             .fillMaxWidth()
-            .skinCard(shape, if (!picked) Color.Transparent else if (small) colors.BackgroundElevated else colors.FocusBackground) // closed, it must not look highlighted
-            .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+            .nuvioRowLook(focused, shape, if (!picked) Color.Transparent else if (small) colors.BackgroundElevated else colors.FocusBackground) // closed, it must not look highlighted
             .onFocusChanged {
                 focused = it.isFocused
                 if (it.isFocused) {

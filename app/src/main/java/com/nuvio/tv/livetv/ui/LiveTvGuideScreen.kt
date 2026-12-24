@@ -1415,11 +1415,6 @@ private fun LiveTvGuideScreenBody(
                 }
             }
     ) {
-        // A soft glow in the theme color behind the info panel and preview (fades into the guide).
-        if (!ModernLook.on && (settings.showProgramDetails || settings.showPreview)) {
-            // Stops before the channel rows, so the guide itself keeps the theme's own colors.
-            ThemeGlow(settings.guideBackdrop, Modifier.fillMaxWidth().height(if (settings.smallHeader) 150.dp else 220.dp))
-        }
         BoxPart { // Its own part of the guide screen (see [BoxPart]).
         Column(
             modifier = Modifier
@@ -2180,14 +2175,10 @@ private fun LiveTvGuideScreenBody(
         )
         // Rounded corners for the preview. The video surface can't be clipped to a rounded
         // shape on most TVs, so its four corners are painted over in exactly what's behind
-        // them (the background and the theme glow), which looks the same.
+        // them (the background), which looks the same.
         if (!fullscreen && pb != null && rb != null && pb.width > 1f) {
             val backdropResolved = resolveBackdrop(settings.guideBackdrop)
             val above = com.nuvio.tv.mobile.LocalStatusBarRoom.current().toFloat()
-            val accent = NuvioTheme.colors.Secondary
-            val glowTop = NuvioTheme.colors.BackgroundElevated
-            val showGlow = !ModernLook.on && (settings.showProgramDetails || settings.showPreview)
-            val glowH = with(density) { (if (settings.smallHeader) 150.dp else 220.dp).toPx() }
             val gc = guideInfoGlass(settings.guideInfoBackground)
             val corner = with(density) { liveCorner().toPx() }
             val left = pb.left - rb.left
@@ -2204,7 +2195,6 @@ private fun LiveTvGuideScreenBody(
                     translate(-left, -top) {
                         translate(0f, -above) { // It starts up behind a phone's status bar (pageBackground).
                             drawGuideBackdrop(backdropResolved, rootW, rb.height + above)
-                            if (showGlow) drawThemeGlow(accent, glowTop, rootW, glowH + above, backdropResolved)
                         }
                         // The preview sits on the header's glass panel; paint that too.
                         val gb = headerGlassBounds

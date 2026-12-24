@@ -259,7 +259,6 @@
     <string name="sportsui_live_now">TIESIOGIAI DABAR</string>
     <string name="sportsui_live_now_title">Tiesiogiai dabar</string>
     <string name="sportsui_live_table">Tiesioginė lentelė</string>
-    <string name="sportsui_loading_details">Įkeliamos rungtynių detalės…</string>
     <string name="sportsui_looking_channel">Ieškoma kanalo, rodančio %1$s…</string>
     <string name="sportsui_looking_channels">Peržiūrimi jūsų kanalai…</string>
     <string name="sportsui_looking_replays">Ieškoma pakartojimų ir geriausių momentų…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">Kol kas nieko artimiausiu metu nėra.</string>
     <string name="sportsui_nothing_day">Šią dieną nieko nėra.</string>
     <string name="sportsui_nothing_in_sport">%1$s kol kas nieko artimiausiu metu nėra.</string>
-    <string name="sportsui_nothing_more">Apie šias rungtynes kol kas daugiau nieko nėra.</string>
     <string name="sportsui_nothing_now">Šiuo metu nieko nėra.</string>
     <string name="sportsui_nothing_teams_day">Šią dieną iš jūsų komandų nieko nėra.</string>
     <string name="sportsui_nothing_yet">Kol kas nieko: pasirinkite komandą žemiau.</string>
@@ -489,7 +487,6 @@
     <string name="sportsui_tables_none">Nė viena jūsų lyga neturi lentelės (taurės, golfas, tenisas ir kovos – ne).</string>
     <string name="sportsui_tables_show_scores_bar">Pasirinkite „Rodyti rezultatus“ Sporto juostoje, kad matytumėte lenteles.</string>
     <string name="sportsui_tables_show_scores_hub">Grįžkite į Sporto centrą ir pasirinkite „Rodyti rezultatus“, kad matytumėte lenteles.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ skirtukai · Atgal: uždaryti</string>
     <string name="sportsui_team_stats">KOMANDŲ STATISTIKA</string>
     <string name="sportsui_teams">Komandos</string>
     <string name="sportsui_teams_failed">Nepavyko gauti šios lygos komandų. Bandykite dar kartą po kurio laiko.</string>

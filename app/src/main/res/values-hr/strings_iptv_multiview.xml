@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">VIŠESTRUKI PRIKAZ</string>
     <string name="iptv_multiview_layout">Izgled</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: primijeni · Natrag: zatvori</string>
-    <string name="iptv_multiview_multiview_2">Višestruki prikaz</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Reprodukcija pauzirana. Odaberi okno za ponovni pokušaj zvuka.</string>
     <string name="iptv_multiview_reconnecting">Ponovno povezivanje…</string>
     <string name="iptv_multiview_sound">ZVUK</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">Nema podudarnih kanala.</string>
     <string name="iptv_multiview_folded">Sklopljeno</string>
     <string name="iptv_multiview_open">Otvoreno</string>
-    <string name="iptv_multiview_no_program_info">Nema podataka o programu</string>
     <string name="iptv_multiview_playing_here">Reproducira se ovdje</string>
     <string name="iptv_multiview_pane">Okno %1$d</string>
     <string name="iptv_multiview_current">TRENUTAČNO</string>

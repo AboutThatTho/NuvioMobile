@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Zmień nazwę kanału</string>
     <string name="mui_channel_number">Numer kanału</string>
     <string name="mui_category_options">Opcje kategorii</string>
-    <string name="mui_this_channel_isn_t_playing">Ten kanał nie nadaje</string>
-    <string name="mui_press_up_or_down_for_another_channel">Naciśnij Góra lub Dół, aby zmienić kanał</string>
-    <string name="mui_languages">Języki</string>
-    <string name="mui_audio_tracks">Ścieżki dźwiękowe</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Obserwuj drużyny i ligi, aby zbudować Mój sport</string>
     <string name="mui_their_games_results_and_tables_show_up">Tu pojawią się ich mecze, wyniki i tabele.</string>
     <string name="mui_replays_and_highlights">Powtórki i skróty</string>

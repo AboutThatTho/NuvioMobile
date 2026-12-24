@@ -1017,7 +1017,7 @@ private fun InstalledAppOptionRow(
             Box(
                 modifier = Modifier
                     .size(36.dp)
-                    .clip(RoundedCornerShape(8.dp))
+                    .clip(RoundedCornerShape(NuvioTheme.radii.sm))
                     .background(NuvioTheme.colors.Surface),
                 contentAlignment = Alignment.Center
             ) {

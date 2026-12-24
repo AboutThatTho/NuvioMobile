@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.LocalNuvioDensity
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.radio.RadioTab
@@ -411,6 +412,7 @@ fun MusicScreen(
         Column(
             Modifier
                 .fillMaxSize()
+                .menuReturn()
                 .pageBackground(NuvioTheme.colors.Page)
         ) {
             MusicTopNavigation(

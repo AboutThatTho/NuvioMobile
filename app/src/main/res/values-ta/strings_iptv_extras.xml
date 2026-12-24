@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">பட்டியல்கள் · OK ஒன்றை இயக்கும் அல்லது முடக்கும், அம்புகள் அதை நகர்த்தும்</string>
     <string name="iptv_gear_add_playlist_group_row">+  பிளேலிஸ்ட் குழுவைச் சேர்க்கவும்…</string>
     <string name="iptv_gear_add_playlist_group_hint">எந்தப் பிளேலிஸ்ட்டிலிருந்தும் எந்தக் குழுவும், உங்களுடையதும் கூட</string>
-    <string name="iptv_gear_info_bar_stays_hint">சேனல் மாற்றிய பிறகு அல்லது OK அழுத்திய பிறகு</string>
     <string name="iptv_calendar_on_channel">%1$s-இல் · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">இன்னும் எதுவும் அறிவிக்கப்படவில்லை</string>
     <string name="iptv_calendar_recording_gone">அந்தப் பதிவு இனி இல்லை</string>
@@ -553,7 +552,6 @@
     <string name="iptv_player_stop_watching">பார்ப்பதை நிறுத்தவும்</string>
     <string name="iptv_player_back_to_live">நேரலைக்குத் திரும்பவும்</string>
     <string name="iptv_player_go_live">நேரலைக்குச் செல்</string>
-    <string name="iptv_player_sleep_timer_off">உறக்க நேரம் முடக்கப்பட்டுள்ளது</string>
     <string name="iptv_player_sleep_timer_set">உறக்க நேரம்: %1$d நிமிடம்</string>
     <string name="iptv_player_bell_on_it">அதில் உள்ளது</string>
     <string name="iptv_player_screen_size_set">திரை அளவு: %1$s</string>
@@ -604,7 +602,6 @@
     <string name="iptv_sports_live_table_line">நேரலை அட்டவணை: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · நேரலை அட்டவணை</string>
     <string name="iptv_sports_ok_game_info">OK · விளையாட்டு விவரம்</string>
-    <string name="iptv_multiview_sports_kicker">விளையாட்டு</string>
     <string name="iptv_multiview_streams">ஸ்ட்ரீம்கள்</string>
     <string name="iptv_multiview_all_panes">எல்லா பலகைகளும்</string>
     <string name="iptv_multiview_full_screen">முழுத் திரை</string>

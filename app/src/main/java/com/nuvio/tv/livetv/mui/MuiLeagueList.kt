@@ -110,9 +110,9 @@ private fun LeagueRowFlag(origin: LeagueOrigin, size: androidx.compose.ui.unit.D
 @Composable
 private fun LeagueNameRow(l: League, modifier: Modifier, onLong: () -> Unit, onClick: () -> Unit) {
     val origin = remember(l.id) { leagueOrigin(l) }
-    MuiFocusBox(modifier, shape = RoundedCornerShape(16.dp), scale = 1f, onLong = onLong, onClick = onClick) { _ ->
+    MuiFocusBox(modifier, shape = RoundedCornerShape(16.dp), row = true, onLong = onLong, onClick = onClick) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(58.dp).skinCard(RoundedCornerShape(16.dp), Mui.Card).padding(horizontal = 16.dp),
+            Modifier.fillMaxWidth().height(58.dp).skinCard(RoundedCornerShape(16.dp), if (focused) androidx.compose.ui.graphics.Color.Transparent else Mui.Card).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             LeagueRowFlag(origin, 28.dp)

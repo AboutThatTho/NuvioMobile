@@ -1,9 +1,8 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -58,7 +57,6 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -460,8 +458,7 @@ private fun ChannelsSplit(
                         .then(if (i == 0 && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
                         .then(if (i == 0 && upFocus != null) Modifier.focusProperties { up = upFocus } else Modifier)
                         .then(if (isCurrent) Modifier.focusRequester(currentChannelFocus) else Modifier)
-                        .clip(RoundedCornerShape(10.dp))
-                        .border(if (focused) com.nuvio.tv.ui.theme.NuvioTheme.focusRing.border(com.nuvio.tv.ui.theme.NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(10.dp))
+                        .nuvioRowLook(focused, RoundedCornerShape(NuvioTheme.radii.md), if (isCurrent) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
                         .onFocusChanged {
                             focused = it.isFocused
                             if (it.isFocused) {
@@ -495,7 +492,6 @@ private fun ChannelsSplit(
                         }
                         .spokenChosen(isCurrent)
                         .clickable(role = Role.Button) { viewModel.openSubscribedChannel(channel) }
-                        .background(if (isCurrent) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
                         .padding(8.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {

@@ -104,7 +104,7 @@ internal fun <T : Enum<T>> OrderEditor(
                 .fillMaxWidth()
                 .heightIn(max = 340.dp)
                 .focusRequester(focus)
-                .focusable()
+                .focusable() // theme-check: ok: the list takes the keys; every row in it takes a finger
                 .semantics {
                     contentDescription = if (grabbed) "$moving. $current" else current
                     liveRegion = LiveRegionMode.Polite

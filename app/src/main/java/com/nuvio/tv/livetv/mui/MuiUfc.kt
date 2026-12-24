@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.alpha
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withPermit
 import androidx.activity.compose.BackHandler
@@ -143,7 +144,7 @@ internal fun MuiUfcPage(
     val arts = rememberArts(shown)
     val ctx = LocalContext.current
     val dayFmt = remember { SimpleDateFormat("EEE", Locale.getDefault()) }
-    val dateFmt = remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
+    val dateFmt = remember { SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()) }
     val next = upcoming.firstOrNull()
     // A trailer per upcoming event (past ones: highlights). Its video is TheSportsDB's own when it has one, else the matching
     // upload of the official UFC channel (its public feed, matched by card number or the two main-event surnames). It always
@@ -178,7 +179,7 @@ internal fun MuiUfcPage(
                         UfcPoster(art, next, Modifier.fillMaxHeight().aspectRatio(2f / 3f))
                         Spacer(Modifier.width(24.dp))
                         Column(Modifier.weight(1f)) {
-                            val whenText = dayFmt.format(Date(next.startMs)).uppercase() + (if (hasRealTime(next)) " " + formatClock(next.startMs, use24h) else "")
+                            val whenText = com.nuvio.tv.livetv.sports.dayWord(ctx, next.startMs, now).uppercase() + (if (hasRealTime(next)) " " + formatClock(next.startMs, use24h) else "")
                             MuiText(stringResource(R.string.live_next_event, whenText), size = 15, weight = FontWeight.Bold, color = Color(0xFFE6E8EC))
                             MuiText(next.title, size = if (rememberIsMobileView()) 24 else 36, strong = true, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
                             val sub = listOfNotNull(next.subtitle, next.note).filter { it.isNotBlank() }.joinToString(" · ")
@@ -328,7 +329,7 @@ internal fun MuiUfcEventPage(
     val channels = matches[ev.id].orEmpty().sortedByDescending { it.score }
     val replays = vod[ev.id].orEmpty() + vids[ev.id].orEmpty()
     val reminded = follows.reminders.any { it.eventId == ev.id }
-    val dateFmt = remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
+    val dateFmt = remember { SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()) }
     val first = remember { androidx.compose.ui.focus.FocusRequester() }
     androidx.compose.runtime.LaunchedEffect(ev.id) { runCatching { first.requestFocus() } }
     val about = ev.about?.takeIf { it.isNotBlank() }

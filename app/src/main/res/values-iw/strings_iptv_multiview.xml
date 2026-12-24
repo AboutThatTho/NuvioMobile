@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">תצוגה מרובה</string>
     <string name="iptv_multiview_layout">תצוגה</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: החלה · חזרה: סגירה</string>
-    <string name="iptv_multiview_multiview_2">ריבוי תצוגות</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">ההפעלה מושהית. בחרו חלונית כדי לנסות שוב את הצליל.</string>
     <string name="iptv_multiview_reconnecting">מתחבר מחדש…</string>
     <string name="iptv_multiview_sound">צליל</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">אין ערוצים תואמים.</string>
     <string name="iptv_multiview_folded">מקופל</string>
     <string name="iptv_multiview_open">פתוח</string>
-    <string name="iptv_multiview_no_program_info">אין מידע על התוכנית</string>
     <string name="iptv_multiview_playing_here">מתנגן כאן</string>
     <string name="iptv_multiview_pane">חלונית %1$d</string>
     <string name="iptv_multiview_current">נוכחי</string>

@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">チャンネル名を変更</string>
     <string name="mui_channel_number">チャンネル番号</string>
     <string name="mui_category_options">カテゴリの操作</string>
-    <string name="mui_this_channel_isn_t_playing">このチャンネルは放送されていません</string>
-    <string name="mui_press_up_or_down_for_another_channel">上下で別のチャンネルへ</string>
-    <string name="mui_languages">言語</string>
-    <string name="mui_audio_tracks">音声トラック</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">チームやリーグをフォローして「マイスポーツ」を作りましょう</string>
     <string name="mui_their_games_results_and_tables_show_up">試合、結果、順位表がここに表示されます。</string>
     <string name="mui_replays_and_highlights">リプレイとハイライト</string>

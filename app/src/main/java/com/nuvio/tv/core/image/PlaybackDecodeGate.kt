@@ -7,7 +7,7 @@ import kotlinx.coroutines.sync.withPermit
 
 /**
  * While a video plays (the Live TV / Sports player is open) pictures are fetched and decoded one at a time, so the stream keeps
- * the network and the decoder to itself. Off otherwise: requests run in parallel as before. Switched by MuiPlayer.
+ * the network and the decoder to itself. Off otherwise: requests run in parallel as before. Nothing switches it on at the moment.
  */
 class PlaybackDecodeGate : Interceptor {
     override suspend fun intercept(chain: Interceptor.Chain): ImageResult =

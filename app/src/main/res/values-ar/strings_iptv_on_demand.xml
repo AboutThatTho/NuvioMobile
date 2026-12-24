@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">جارٍ تحميل التفاصيل…</string>
     <string name="iptv_od_choose_version">اختر إصدارًا</string>
     <string name="iptv_od_play">تشغيل</string>
-    <string name="iptv_od_play_version">تشغيل · %1$s</string>
     <string name="iptv_od_season">الموسم %1$d</string>
     <string name="iptv_od_no_episodes">لم يذكر المزوّد أي حلقات.</string>
     <string name="iptv_od_download">تنزيل</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">الحفظ في %1$s</string>
     <string name="iptv_od_saving_to_free">الحفظ في %1$s · المساحة الحرة %2$s</string>
     <string name="iptv_od_choose_dl_folder">اختيار مجلد التنزيل</string>
-    <string name="iptv_od_change_folder">تغيير المجلد</string>
     <string name="iptv_od_no_downloads">لا توجد تنزيلات بعد</string>
     <string name="iptv_od_no_downloads_folder">اختر مجلدًا للتنزيل، ثم نزّل الأفلام والحلقات من On Demand.</string>
     <string name="iptv_od_no_downloads_hint">تظهر هنا الأفلام والحلقات التي تنزّلها من On Demand.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">قائمة الانتظار</string>
     <string name="iptv_od_no_movies">لا توجد أفلام محفوظة بعد.</string>
     <string name="iptv_od_no_episodes_saved">لا توجد حلقات منزّلة بعد.</string>
-    <string name="iptv_od_queue_empty">لا شيء في الانتظار. تظهر هنا التنزيلات المنتظرة أو غير المكتملة.</string>
     <string name="iptv_od_remove_all_of">هل تريد إزالة كل ما في %1$s؟</string>
     <string name="iptv_od_episode_count">الحلقات: %1$d</string>
     <string name="iptv_od_episodes_with_files">الحلقات: %1$d، مع ملفاتها المحفوظة</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">محفوظ · %1$s</string>
     <string name="iptv_od_download_failed">فشل التنزيل</string>
     <string name="iptv_od_progress">%1$s من %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">حلقة</string>
     <string name="iptv_od_movie">فيلم</string>
     <string name="iptv_od_ok_retry">OK لإعادة المحاولة</string>
     <string name="iptv_od_waiting">في الانتظار</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">"مسلسلات"</string>
     <string name="iptv_on_demand_kind_movie">فيلم</string>
     <string name="iptv_od_dl_folder_failed">تعذّر فتح مجلد التنزيل.</string>
-    <string name="iptv_od_download_badge">"تنزيل"</string>
     <string name="iptv_od_adding_genres">"جارٍ إضافة الأنواع… بقي %1$s"</string>
     <string name="iptv_od_find_in">البحث في On Demand</string>
     <string name="iptv_od_find_none">لم يتم العثور على شيء. جرّب اسمًا أقصر أو الاسم الذي يستخدمه مزوّدك.</string>

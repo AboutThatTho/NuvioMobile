@@ -257,7 +257,6 @@
     <string name="sportsui_live_now">PRÁVĚ ŽIVĚ</string>
     <string name="sportsui_live_now_title">Právě živě</string>
     <string name="sportsui_live_table">Živá tabulka</string>
-    <string name="sportsui_loading_details">Načítám podrobnosti o zápase…</string>
     <string name="sportsui_looking_channel">Hledám kanál pro %1$s…</string>
     <string name="sportsui_looking_channels">Procházím vaše kanály…</string>
     <string name="sportsui_looking_replays">Hledám záznamy a sestřihy…</string>
@@ -320,7 +319,6 @@
     <string name="sportsui_nothing_coming_up">Zatím nic nepřichází.</string>
     <string name="sportsui_nothing_day">V tento den nic není.</string>
     <string name="sportsui_nothing_in_sport">V %1$s zatím nic nepřichází.</string>
-    <string name="sportsui_nothing_more">Zatím nic dalšího o tomto zápase.</string>
     <string name="sportsui_nothing_now">Právě teď nic neběží.</string>
     <string name="sportsui_nothing_teams_day">V tento den nic od vašich týmů.</string>
     <string name="sportsui_nothing_yet">Zatím nic: vyberte tým níže.</string>
@@ -483,7 +481,6 @@
     <string name="sportsui_tables_none">Žádná z vašich lig nemá tabulku (poháry, golf, tenis a zápasy ji nemají).</string>
     <string name="sportsui_tables_show_scores_bar">Pro zobrazení tabulek zvolte ve sportovní liště Zobrazit skóre.</string>
     <string name="sportsui_tables_show_scores_hub">Vraťte se do Sportovního centra a pro zobrazení tabulek zvolte Zobrazit skóre.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ záložky · Zpět: zavřít</string>
     <string name="sportsui_team_stats">STATISTIKY TÝMŮ</string>
     <string name="sportsui_teams">Týmy</string>
     <string name="sportsui_teams_failed">Týmy této ligy se nepodařilo načíst. Zkuste to za chvíli znovu.</string>

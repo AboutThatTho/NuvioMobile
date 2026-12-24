@@ -18,6 +18,10 @@ Everything since 1.2.6-beta.1.
 - Two new themes beside Classic: Glass, and Material, which is made of shades of your accent color.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
+- Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
+- Highlighted rows in lists look the same on every page, including Live TV's groups and channels.
+- Page titles are the same size and in the same place on Music, Discover and On Demand's pages.
+- Titles in dialogs, player panels and setup pages use the font picked in Settings; some were drawn in Android's own.
 - Card width and corner radius can be set for each page (Settings > Layout > Poster Card).
 - Less empty space between the side menu and the page on Home, Search, Library, Apps, Discover and On Demand, so more fits on screen.
 - Grids fit one more card per row when it nearly fits, in nuTube, Library, Apps, folders, See All pages and Grid Home.
@@ -33,6 +37,9 @@ Everything since 1.2.6-beta.1.
 - Side Menu: You can show the new launcher logo at the top of the side menu, in your app icon's color (off to start with, so the pages fill the menu).
 - Side Menu: The line above nuTube can be turned off.
 - Glass and Material themes: the side menu floats clear of the screen edge, with more breathing room between it and the page.
+- Dates are written the way your region writes them ("Dec 24" in the US, "24 Dec" in the UK), on every page.
+- Going up to a page's tabs always lands on the tab you are on.
+- Closing the side menu on Live TV, Sports, Library, Apps, Discover, Search, Music, Calendar, Recordings and Downloads goes back to what you had highlighted.
 
 ### Home
 
@@ -85,9 +92,20 @@ Everything since 1.2.6-beta.1.
 
 ### Sports and Calendar
 
+- Sports has four tabs: My Sports, All Events, League Networks and Tables. Under All Events, one row has a button for the day and the sports by name instead of symbols.
+- Sports: the banner says which day a game is on, and it and the table no longer flash or change size as you move between games.
+- Sports: Back from a league's page goes back to where you opened it.
+- Sports: a game page's buttons show their names, its top stays still as you move along its tabs, and following its teams is one Follow button.
+- Sports: hiding scores is in Sports settings.
+- Sports: an add-on's message ("Please reinstall the addon") is no longer listed as a channel.
+- League Networks shows what's on at the top of the page until you play a channel.
 - A Home row can mix any sports and leagues you choose.
 - A 45-second Score Delay choice.
 - Calendar shows your teams' games on cards in their team colors.
+- Calendar: Upcoming, Recently aired, Airing today and Following are the main tabs now, with one button under them for what's listed (All, Shows, Movies, Live TV or Games) and Agenda, Week and Month beside it.
+- Recordings asks before it stops a recording or a series.
+- Recordings: the Scheduled tab's rows look like the other tabs', and Left on the first day opens the side menu.
+- Recordings: "Recording now" and a show's next recording follow the 24-hour clock setting.
 
 ### nuTube
 
@@ -132,6 +150,7 @@ Everything since 1.2.6-beta.1.
 - Fixed green borders on 4K video with the libmpv player on the Google TV Streamer.
 - The Dolby Vision Profile 7 to 8.1 converter is back.
 - Better On Demand matching, including Fix Match.
+- On Demand: Tidy View's cards follow the card size and corners you choose for the page.
 
 ### Quick Settings
 

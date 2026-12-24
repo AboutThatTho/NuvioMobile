@@ -1,26 +1,18 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.NuvioRoundButton
 import androidx.compose.foundation.lazy.LazyListState
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
@@ -30,7 +22,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -39,27 +30,17 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.components.distanceToEnd
 import com.nuvio.tv.ui.components.distanceToStart
-import com.nuvio.tv.ui.theme.NuvioTheme
 
-/** Gap between a header chip and the ring that shows the remote is on it. */
+/** Room round a header button, for its lift. */
 internal val CHIP_FOCUS_GAP = 3.dp
 
 /** How wide the tab strip's faded edges are; a focused tab is kept clear of them. */
 internal val TAB_FADE_WIDTH = 48.dp
-
-/** A focused header chip's ring: Nuvio's focus ring, in the appearance colour, a small gap outside the chip. */
-@Composable
-private fun Modifier.chipFocusRing(focused: Boolean, shape: androidx.compose.ui.graphics.Shape): Modifier =
-    border(
-        if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
-        shape
-    ).padding(CHIP_FOCUS_GAP)
 
 /**
  * A header tab, drawn as Nuvio's tab (ui/components/NuvioTabs.kt) with nuTube's focus wiring on top.
@@ -134,30 +115,25 @@ internal fun IconChip(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    var focused by remember { mutableStateOf(false) }
-    Box(
+    NuvioRoundButton(
+        icon, label, onClick,
         modifier
+            .padding(CHIP_FOCUS_GAP)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties { if (downFocusRequester != null) down = downFocusRequester }
-            .onFocusChanged { focused = it.isFocused; onFocusChange?.invoke(it.isFocused) }
-            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .chipFocusRing(focused, CircleShape)
-            .size(com.nuvio.tv.ui.components.NUVIO_TAB_ROUND)
-            .clip(CircleShape)
-            .background(CardBg),
-        contentAlignment = Alignment.Center
-    ) {
-        if (pictureUrl != null) {
-            coil3.compose.AsyncImage(
-                model = pictureUrl,
-                contentDescription = label,
-                contentScale = androidx.compose.ui.layout.ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-        } else {
-            Icon(icon, contentDescription = label, tint = NuvioTheme.colors.TextPrimary, modifier = Modifier.size(22.dp))
-        }
-    }
+            .onFocusChanged { onFocusChange?.invoke(it.isFocused) },
+        content = pictureUrl?.let { picture ->
+            {
+                // A little smaller than the button, so the highlight shows round it.
+                coil3.compose.AsyncImage(
+                    model = picture,
+                    contentDescription = label,
+                    contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+                    modifier = Modifier.size(com.nuvio.tv.ui.components.NUVIO_TAB_ROUND - CHIP_FOCUS_GAP * 2).clip(CircleShape)
+                )
+            }
+        },
+    )
 }
 
 /** Fades the tab strip's edge on each side that has more tabs beyond it, by how far it can still scroll that way. */

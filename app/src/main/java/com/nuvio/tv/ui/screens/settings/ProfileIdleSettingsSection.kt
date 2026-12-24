@@ -74,7 +74,10 @@ internal fun ProfilePickerAfterRow(modifier: Modifier = Modifier) {
 
     SettingsActionRow(
         title = stringResource(R.string.profile_idle_title),
-        subtitle = stringResource(R.string.profile_idle_subtitle),
+        subtitle = stringResource(R.string.profile_idle_subtitle).let {
+            if (com.nuvio.tv.mobile.keyHintsShown) it
+            else stringResource(R.string.touch_profile_idle_sub) + " " + com.nuvio.tv.mobile.afterFirstSentence(it)
+        },
         value = idleLabel(current),
         onClick = { showDialog = true },
         modifier = modifier

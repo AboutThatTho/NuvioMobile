@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">TÖBBNÉZET</string>
     <string name="iptv_multiview_layout">Elrendezés</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: alkalmazás · Vissza: bezárás</string>
-    <string name="iptv_multiview_multiview_2">Többképes nézet</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">A lejátszás szünetel. Válassz egy ablakot a hang újrapróbálásához.</string>
     <string name="iptv_multiview_reconnecting">Újracsatlakozás…</string>
     <string name="iptv_multiview_sound">HANG</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">Nincsenek egyező csatornák.</string>
     <string name="iptv_multiview_folded">Összecsukva</string>
     <string name="iptv_multiview_open">Nyitott</string>
-    <string name="iptv_multiview_no_program_info">Nincs műsorinformáció</string>
     <string name="iptv_multiview_playing_here">Itt megy</string>
     <string name="iptv_multiview_pane">%1$d. panel</string>
     <string name="iptv_multiview_current">AKTUÁLIS</string>

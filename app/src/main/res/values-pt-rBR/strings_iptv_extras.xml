@@ -60,7 +60,6 @@
     <string name="iptv_gear_lists_hint">LISTAS · OK liga ou desliga, as setas movem</string>
     <string name="iptv_gear_add_playlist_group_row">+  Adicionar um grupo da playlist…</string>
     <string name="iptv_gear_add_playlist_group_hint">Qualquer grupo de qualquer playlist, os seus também</string>
-    <string name="iptv_gear_info_bar_stays_hint">Depois de trocar de canal ou apertar OK</string>
     <string name="iptv_calendar_following">Seguindo</string>
     <string name="iptv_calendar_followed_count">%1$d seguidos · %2$d com o sino ligado</string>
     <string name="iptv_calendar_looking_up">Buscando seus programas…</string>
@@ -207,7 +206,6 @@
     <string name="iptv_player_stop_watching">Parar de assistir</string>
     <string name="iptv_player_back_to_live">Voltar ao vivo</string>
     <string name="iptv_player_go_live">Ir para o ao vivo</string>
-    <string name="iptv_player_sleep_timer_off">Timer de sono desligado</string>
     <string name="iptv_player_bell_on_it">Ligado</string>
     <string name="iptv_search_view_posters">Cartazes</string>
     <string name="iptv_search_view_list">Lista</string>
@@ -227,7 +225,6 @@
     <string name="iptv_sports_badge_inj">LES</string>
     <string name="iptv_sports_badge_tac">TÁT</string>
     <string name="iptv_sports_badge_score">PONTO</string>
-    <string name="iptv_multiview_sports_kicker">ESPORTES</string>
     <string name="iptv_multiview_streams">Fontes</string>
     <string name="iptv_multiview_all_panes">Todos os painéis</string>
     <string name="iptv_multiview_full_screen">Tela cheia</string>

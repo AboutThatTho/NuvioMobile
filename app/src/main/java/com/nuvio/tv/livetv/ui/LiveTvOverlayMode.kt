@@ -30,7 +30,6 @@ import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import com.nuvio.tv.livetv.model.effectiveGuideSize
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -98,18 +97,11 @@ internal fun LiveTvOverlayMode(
     onClose: () -> Unit,
     onFindInNuvio: (EpgProgram, LiveChannel) -> Unit
 ) {
-    // Interface size (Settings → Live TV → Look) sizes overlay mode through MuiScale; the old
-    // Guide Size only applies to the classic look.
-    val sizeSettings by viewModel.settings.collectAsStateWithLifecycle()
-    val (textScale, rowScale) = if (ModernLook.on) 1f to 1f else when (sizeSettings.effectiveGuideSize) {
-        "COMPACT" -> 0.93f to 0.85f
-        "LARGE" -> 1.2f to 1.2f
-        "XLARGE" -> 1.4f to 1.4f
-        else -> 1f to 1f
-    }
+    // Interface size (Settings → Live TV → Look) sizes overlay mode through MuiScale.
+    val scale = if (simpleControls) 1.2f else 1f
     androidx.compose.runtime.CompositionLocalProvider(
-        LocalOverlayScale provides if (simpleControls) textScale.coerceAtLeast(1.2f) else textScale,
-        LocalOverlayRowScale provides if (simpleControls) rowScale.coerceAtLeast(1.2f) else rowScale
+        LocalOverlayScale provides scale,
+        LocalOverlayRowScale provides scale
     ) {
         OverlayModeContent(viewModel, onClose, onFindInNuvio, autoClose = !simpleControls)
     }
@@ -844,8 +836,8 @@ private fun OverlayModeContent(
 
 // ==================================================================== panels
 
-internal val PanelDark get() = if (ModernLook.on) ModernLook.PanelDark else Color(0xE6141416)
-private val PanelMid get() = if (ModernLook.on) ModernLook.PanelMid else Color(0x99141416)
+internal val PanelDark get() = ModernLook.PanelDark
+private val PanelMid get() = ModernLook.PanelMid
 
 /**
  * Keeps the highlighted row on screen the way a normal list does: the list moves one row at a
@@ -1261,9 +1253,8 @@ private fun DatesPanel(days: List<Long>, index: Int, focused: Boolean, today: Lo
  */
 @Composable
 private fun Modifier.overlayPanel(width: androidx.compose.ui.unit.Dp, classic: Color): Modifier =
-    if (ModernLook.on) this.padding(start = 20.dp, top = 20.dp, bottom = 20.dp).width(width).fillMaxHeight().mobileTapWithin()
+    this.padding(start = 20.dp, top = 20.dp, bottom = 20.dp).width(width).fillMaxHeight().mobileTapWithin()
         .skinPanel(RoundedCornerShape(18.dp), fill = com.nuvio.tv.livetv.mui.Mui.Panel.copy(alpha = 0.92f), border = null, kind = SkinPanelKind.OVER_VIDEO)
-    else this.width(width).fillMaxHeight().background(classic)
 
 /**
  * Modern Interface: the channel card. "Playlist › Group" and the count on top, then each channel

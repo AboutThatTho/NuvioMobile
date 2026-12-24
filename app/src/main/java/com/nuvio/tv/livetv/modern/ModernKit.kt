@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.modern
 
-import com.nuvio.tv.ui.components.skinCard
+import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.ui.components.nuvioTileLook
 import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.graphics.BitmapFactory
@@ -47,7 +48,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -142,11 +142,11 @@ internal fun modernOptionLabel(context: Context, value: String): String = when (
 
 /** A colour or alpha change: [ms] long as before; with Modern on and Motion "Off", instant. */
 internal fun <T> modernFade(ms: Int): AnimationSpec<T> =
-    if (ModernLook.on && !ModernPrefs.animationsOn) snap() else tween(ms)
+    if (!ModernPrefs.animationsOn) snap() else tween(ms)
 
 /** Something that moves or resizes: [ms] long as before; with Modern on, only in "Smooth". */
 internal fun <T> modernMove(ms: Int): AnimationSpec<T> =
-    if (ModernLook.on && !ModernPrefs.scaleOn) snap() else tween(ms)
+    if (!ModernPrefs.scaleOn) snap() else tween(ms)
 
 /**
  * How the full screen info bar comes in. Modern off: [default] (the bar as it always was).
@@ -154,27 +154,13 @@ internal fun <T> modernMove(ms: Int): AnimationSpec<T> =
  * "Panel" and "Full width" appear and disappear instantly.
  */
 internal fun modernBarEnter(default: EnterTransition): EnterTransition = when {
-    !ModernLook.on -> default
     ModernPrefs.fullBar == "fade" && ModernPrefs.animationsOn -> fadeIn(tween(160))
     else -> EnterTransition.None
 }
 
 internal fun modernBarExit(default: ExitTransition): ExitTransition = when {
-    !ModernLook.on -> default
     ModernPrefs.fullBar == "fade" && ModernPrefs.animationsOn -> fadeOut(tween(160))
     else -> ExitTransition.None
-}
-
-/** The surface behind the full screen info bar for each Modern style. */
-internal fun Modifier.modernBar(style: String): Modifier = when (style) {
-    // A bar across the whole bottom edge.
-    "full" -> this.background(ModernLook.PanelDark)
-    // No card: the picture simply darkens towards the bottom (one gradient, cheap to draw).
-    "fade" -> this.background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6000000))))
-    // A floating rounded panel.
-    else -> this
-        .background(ModernLook.PanelDark, RoundedCornerShape(26.dp))
-        .border(1.dp, ModernLook.Divider, RoundedCornerShape(26.dp))
 }
 
 // ------------------------------------------------------------------ rows, tags
@@ -299,7 +285,7 @@ internal fun modernFlagCode(title: String): String? = synchronized(flagCache) {
 
 /** The code to draw a flag for on this category, or null (Modern off, flags off, or a global/special group). */
 internal fun modernGroupFlag(title: String, special: Boolean): String? {
-    if (!ModernLook.on || !ModernPrefs.flags || special) return null
+    if (!ModernPrefs.flags || special) return null
     return modernFlagCode(title)
 }
 
@@ -357,14 +343,11 @@ internal fun ModernMatchCard(
     val left = bandColor(teamColor(sides[0].team))
     val right = bandColor(teamColor(sides[1].team))
     val shape = RoundedCornerShape(18.dp)
-    val ring = NuvioTheme.colors.FocusRing
     val accent = NuvioTheme.colors.Secondary
-    val scaleOn = ModernPrefs.scaleOn
     Box(
         modifier
             .then(if (fill) Modifier.fillMaxSize() else Modifier.height(150.dp))
-            .graphicsLayer { val s = if (focused && scaleOn) 1.03f else 1f; scaleX = s; scaleY = s }
-            .skinCard(shape, ModernLook.Card)
+            .nuvioTileLook(focused, shape, ModernLook.Card, if (playing) BorderStroke(2.dp, accent) else null, lift = ModernPrefs.scaleOn)
             // The pinned-score strip (fill): the design's card, 135° from one team's colour through a dark blend to the other's.
             .then(if (fill) Modifier.matchGradient(
                 com.nuvio.tv.livetv.mui.measuredTeamColor(sides[0].team.name) ?: teamColor(sides[0].team),
@@ -388,11 +371,6 @@ internal fun ModernMatchCard(
                     )
                 }
             }
-            .then(
-                if (focused) Modifier.border(3.dp, ring, shape)
-                else if (playing) Modifier.border(2.dp, accent, shape)
-                else Modifier
-            )
     ) {
         Box(Modifier.align(Alignment.TopCenter).padding(top = if (fill) 5.dp else 10.dp)) {
             StateBadge(ev, playing = playing, use24h = use24h)

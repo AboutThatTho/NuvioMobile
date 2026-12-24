@@ -14,7 +14,19 @@
     <string name="mui_top_bar">الشريط العلوي</string>
     <string name="mui_top_bar_hint">يضيف OK زرًا إلى الشريط أو يزيله. اضغط مطولًا على OK على رياضة في الشريط لنقلها.</string>
     <string name="mui_remove_sport">إزالة الرياضة</string>
-    <string name="mui_remove_sport_hint">أزلها من الشريط العلوي. أعدها بزر الرياضات.</string>
+    <string name="sports_row_remove_hint" formatted="true">يزيلها من الصف. لإعادتها، اضغط مطولًا على “%1$s”.</string>
+    <string name="sports_match_vs" formatted="true">%1$s ضد %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s في ضيافة %2$s</string>
+    <string name="sports_no_table_for" formatted="true">لا يوجد جدول لـ %1$s</string>
+    <string name="sports_pick_day">اختر يومًا</string>
+    <string name="side_menu_apps_sub">كل التطبيقات على هذا الجهاز</string>
+    <string name="side_menu_nutube_sub">يوتيوب: الرئيسية والاشتراكات وقوائم التشغيل والبحث</string>
+    <string name="side_menu_music_sub">YouTube Music: الأغاني والكلمات والتنزيلات ومكتبتك</string>
+    <string name="side_menu_pinned_sub">تطبيق مثبّت. القلم يعيد تسميته في القائمة.</string>
+    <string name="touch_thumbs_sub">اضغط على عنوان لتغيير تقييمه أو مسحه</string>
+    <string name="touch_spoiler">اضغط لإظهار الحرق.</string>
+    <string name="touch_ambient_sub">املأ الشاشة بصور الخلفية عندما لا تُلمس لفترة</string>
+    <string name="touch_profile_idle_sub">العودة إلى اختيار الملف الشخصي عندما لا يُستخدم Nuvio لفترة.</string>
     <string name="mui_remove_from_top_bar">إزالة من الشريط العلوي</string>
     <string name="mui_unpin_league">إلغاء تثبيت %1$s</string>
     <string name="mui_stop_following_league">إلغاء متابعة %1$s</string>

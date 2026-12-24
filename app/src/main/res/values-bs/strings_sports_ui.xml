@@ -252,7 +252,6 @@
     <string name="sportsui_live_now">UŽIVO SADA</string>
     <string name="sportsui_live_now_title">Uživo sada</string>
     <string name="sportsui_live_table">Tabela uživo</string>
-    <string name="sportsui_loading_details">Učitavam detalje utakmice…</string>
     <string name="sportsui_looking_channel">Tražim kanal za %1$s…</string>
     <string name="sportsui_looking_channels">Pregledavam vaše kanale…</string>
     <string name="sportsui_looking_replays">Tražim snimke i najbolje trenutke…</string>
@@ -315,7 +314,6 @@
     <string name="sportsui_nothing_coming_up">Još ništa nadolazeće.</string>
     <string name="sportsui_nothing_day">Ništa ovog dana.</string>
     <string name="sportsui_nothing_in_sport">Još ništa nadolazeće u %1$s.</string>
-    <string name="sportsui_nothing_more">Još ništa više o ovoj utakmici.</string>
     <string name="sportsui_nothing_now">Trenutno ništa na programu.</string>
     <string name="sportsui_nothing_teams_day">Ništa od vaših timova ovog dana.</string>
     <string name="sportsui_nothing_yet">Još ništa: odaberite tim ispod.</string>
@@ -485,7 +483,6 @@
     <string name="sportsui_tables_none">Nijedna vaša liga nema tabelu (kupovi, golf, tenis i borbe nemaju).</string>
     <string name="sportsui_tables_show_scores_bar">Odaberite Prikaži rezultate u traci Sport da vidite tabele.</string>
     <string name="sportsui_tables_show_scores_hub">Vratite se u Sports Hub i odaberite Prikaži rezultate da vidite tabele.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ kartice · Nazad: zatvori</string>
     <string name="sportsui_team_stats">STATISTIKA TIMA</string>
     <string name="sportsui_teams">Timovi</string>
     <string name="sportsui_teams_failed">Timovi ove lige se nisu mogli učitati. Pokušajte ponovo za malo.</string>

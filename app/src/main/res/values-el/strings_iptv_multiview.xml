@@ -8,7 +8,6 @@
     <string name="iptv_multiview_no_available_channels_add_a_playlist_in_live">Δεν υπάρχουν διαθέσιμα κανάλια. Προσθέστε μια λίστα αναπαραγωγής στις ρυθμίσεις Live TV.</string>
     <string name="iptv_multiview_layout">Διάταξη</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: εφαρμογή · Back: κλείσιμο</string>
-    <string name="iptv_multiview_multiview_2">Πολλαπλή προβολή</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Η αναπαραγωγή είναι σε παύση. Επιλέξτε ένα παράθυρο για να δοκιμάσετε ξανά τον ήχο.</string>
     <string name="iptv_multiview_reconnecting">Επανασύνδεση…</string>
     <string name="iptv_multiview_sound">ΗΧΟΣ</string>
@@ -32,7 +31,6 @@
     <string name="iptv_multiview_no_matching_channels">Δεν υπάρχουν ταιριαστά κανάλια.</string>
     <string name="iptv_multiview_folded">Διπλωμένο</string>
     <string name="iptv_multiview_open">Ανοιχτό</string>
-    <string name="iptv_multiview_no_program_info">Δεν υπάρχουν πληροφορίες προγράμματος</string>
     <string name="iptv_multiview_playing_here">Παίζει εδώ</string>
     <string name="iptv_multiview_pane">Τμήμα %1$d</string>
     <string name="iptv_multiview_current">ΤΡΕΧΟΝ</string>

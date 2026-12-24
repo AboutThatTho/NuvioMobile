@@ -58,6 +58,7 @@ import androidx.compose.ui.layout.layout
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.withFrameNanos
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import androidx.compose.material.icons.Icons
@@ -606,7 +607,8 @@ internal fun MuiGuide(
     // visible guide. Accessibility services still get the full text of every programme.
     val accessibility = androidx.compose.ui.platform.LocalContext.current
         .getSystemService(android.view.accessibility.AccessibilityManager::class.java)
-    val exposeAll = accessibility?.isEnabled == true
+    // The launcher's own Home-button service counts as one of them, but reads nothing.
+    val exposeAll = accessibility?.isEnabled == true && !com.nuvio.tv.core.launcher.LocalAccessibilityTreeHidden.current
     val renderWindow by remember(hScroll, ppmPx, windowStart, baseStart, exposeAll, wPx, nameWPx) {
         val scroll = hScroll
         androidx.compose.runtime.derivedStateOf(androidx.compose.runtime.structuralEqualityPolicy()) {
@@ -1940,11 +1942,11 @@ private fun GuideGroupColumn(
         Box(Modifier.fillMaxWidth().height(rulerHeight), contentAlignment = Alignment.BottomStart) {
             MuiFocusBox(
                 Modifier.fillMaxWidth().padding(bottom = 6.dp).height(40.dp),
-                shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), scale = 1f, requester = searchReq,
+                shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), row = true, requester = searchReq,
                 onFocusChange = { searchFocused = it }, onClick = onSearch,
             ) { focused ->
                 Row(
-                    Modifier.fillMaxSize().clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(if (focused) Mui.Focus else Mui.Sheer).padding(horizontal = 14.dp),
+                    Modifier.fillMaxSize().clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(if (focused) Color.Transparent else Mui.Sheer).padding(horizontal = 14.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     androidx.compose.material3.Icon(Icons.Filled.Search, null, tint = if (focused) Mui.Text else Mui.Dim, modifier = Modifier.size(20.dp))
@@ -2004,7 +2006,7 @@ private fun GuideGroupTile(
 ) {
     MuiFocusBox(
         modifier.fillMaxWidth().height(ROW_H).padding(vertical = 4.dp, horizontal = 2.dp),
-        shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), scale = 1f, ring = Mui.ListFocus == null, requester = requester,
+        shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), row = true, requester = requester,
         onClick = onOk, onLong = onLong,
     ) { focused ->
         // Leaving the row for Search, the toolbar or a different group cancels the delay.
@@ -2016,26 +2018,16 @@ private fun GuideGroupTile(
         }
         val accent = Mui.accent
         val lit = focused || selected
-        val ink = if (Mui.ListFocus != null) Mui.OnButtonFocus else Mui.Text
         Row(
             Modifier.fillMaxSize().clip(com.nuvio.tv.ui.components.pageCardShape(14.dp))
-                // Like the guide's cells: the highlight is the lighter fill with an accent bar; the group on screen
-                // is tinted with the accent (theme colour = picked).
-                .background(if (focused) Mui.ListFocus ?: Mui.Focus else if (selected) accent.copy(alpha = 0.14f) else if (Mui.ListFocus != null) Color.Transparent else Mui.Sheer)
-                .drawBehind {
-                    if (focused && Mui.ListFocus == null) {
-                        drawRoundRect(
-                            accent, Offset(0f, size.height * 0.2f), Size(4.dp.toPx(), size.height * 0.6f),
-                            androidx.compose.ui.geometry.CornerRadius(2.dp.toPx(), 2.dp.toPx()),
-                        )
-                    }
-                }
+                // The highlight is the box's; the group on screen is tinted with the accent (theme colour = picked).
+                .background(if (focused) Color.Transparent else if (selected) accent.copy(alpha = 0.14f) else Mui.Sheer)
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (showIcon) {
                 Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
-                    val tint = if (focused) ink else if (lit) Mui.Text else Mui.Dim
+                    val tint = if (lit) Mui.Text else Mui.Dim
                     when (g.id) {
                         com.nuvio.tv.livetv.model.ChannelGroup.FAVORITES ->
                             androidx.compose.material3.Icon(Icons.Filled.Star, null, tint = Mui.Star, modifier = Modifier.size(22.dp))
@@ -2055,10 +2047,10 @@ private fun GuideGroupTile(
             MuiText(
                 if (g.id == com.nuvio.tv.livetv.model.ChannelGroup.RECENT) stringResource(R.string.mui_recents) else g.title,
                 size = 17, weight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
-                color = if (focused) ink else if (lit) Mui.Text else Mui.Dim, modifier = Modifier.weight(1f),
+                color = if (lit) Mui.Text else Mui.Dim, modifier = Modifier.weight(1f),
             )
             if (g.locked) androidx.compose.material3.Icon(Icons.Filled.Lock, null, tint = Mui.Dim, modifier = Modifier.padding(end = 6.dp).size(15.dp))
-            if (showCount) MuiText("${g.count}", size = 16, weight = FontWeight.SemiBold, color = if (focused && Mui.ListFocus != null) ink else Mui.Dim)
+            if (showCount) MuiText("${g.count}", size = 16, weight = FontWeight.SemiBold, color = Mui.Dim)
         }
     }
 }
@@ -2076,10 +2068,10 @@ private fun GuidePlaylistHeading(
 ) {
     MuiFocusBox(
         modifier.fillMaxWidth().height(ROW_H).padding(vertical = 4.dp, horizontal = 2.dp),
-        shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), scale = 1f, requester = requester, onClick = onOk, onLong = onLong,
+        shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), row = true, requester = requester, onClick = onOk, onLong = onLong,
     ) { focused ->
         Row(
-            Modifier.fillMaxSize().clip(com.nuvio.tv.ui.components.pageCardShape(14.dp)).background(if (focused) Mui.Focus else Color.Transparent).padding(horizontal = 14.dp),
+            Modifier.fillMaxSize().padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             androidx.compose.material3.Icon(
@@ -2134,7 +2126,7 @@ private fun dayOrWord(startMs: Long, now: Long, word: String): String {
     val zone = ZoneId.systemDefault()
     val d = Instant.ofEpochMilli(startMs).atZone(zone).toLocalDate()
     if (d == Instant.ofEpochMilli(now).atZone(zone).toLocalDate()) return word
-    return java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault()).format(java.util.Date(startMs))
+    return java.text.SimpleDateFormat(datePattern("EEEdMMM"), java.util.Locale.getDefault()).format(java.util.Date(startMs))
 }
 
 /**

@@ -16,12 +16,6 @@
     <string name="iptv_gt_from_time">"Vanaf %1$s"</string>
     <string name="iptv_gt_live_time">"Live %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s achter op live"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ spoelen · OK afspelen/pauze"</string>
-    <string name="iptv_gt_seek_hint">"▲ Omhoog om te spoelen"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d wedstrijd"</item>
-        <item quantity="other">"%1$d wedstrijden"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"TERUG"</string>
     <string name="iptv_gt_key_switch_list">"andere lijst"</string>
     <string name="iptv_gt_key_pick_list">"lijst kiezen"</string>

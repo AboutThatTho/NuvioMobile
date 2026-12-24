@@ -14,7 +14,19 @@
     <string name="mui_top_bar">上部バー</string>
     <string name="mui_top_bar_hint">OKでバーにボタンを追加・削除。バーのスポーツでOKを長押しすると移動できます。</string>
     <string name="mui_remove_sport">スポーツを削除</string>
-    <string name="mui_remove_sport_hint">上部バーから外します。スポーツボタンで戻せます。</string>
+    <string name="sports_row_remove_hint" formatted="true">この列から外します。戻すには「%1$s」を長押しします。</string>
+    <string name="sports_match_vs" formatted="true">%1$s 対 %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s @ %2$s</string>
+    <string name="sports_no_table_for" formatted="true">%1$s の順位表はありません</string>
+    <string name="sports_pick_day">日を選択</string>
+    <string name="side_menu_apps_sub">このデバイスのすべてのアプリ</string>
+    <string name="side_menu_nutube_sub">YouTube: ホーム、登録チャンネル、再生リスト、検索</string>
+    <string name="side_menu_music_sub">YouTube Music: 曲、歌詞、ダウンロード、ライブラリ</string>
+    <string name="side_menu_pinned_sub">固定したアプリ。鉛筆でメニューでの名前を変更できます。</string>
+    <string name="touch_thumbs_sub">タイトルをタップして評価を変更または消去</string>
+    <string name="touch_spoiler">タップしてネタバレを表示します。</string>
+    <string name="touch_ambient_sub">しばらく触れないと画面全体に背景画像を表示します</string>
+    <string name="touch_profile_idle_sub">Nuvio をしばらく使わないとプロフィール選択に戻ります。</string>
     <string name="mui_remove_from_top_bar">上部バーから削除</string>
     <string name="mui_unpin_league">%1$sの固定を解除</string>
     <string name="mui_stop_following_league">%1$sのフォローをやめる</string>

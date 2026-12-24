@@ -5,7 +5,6 @@
     <string name="iptv_mx_watching">Assistindo</string>
     <string name="iptv_mx_channels">Canais</string>
     <string name="iptv_mx_a11y_playing">Assistindo</string>
-    <string name="iptv_mx_tag_playing">"ASSISTINDO"</string>
     <string name="iptv_mx_tag_upcoming">"EM BREVE"</string>
     <string name="iptv_mx_view_cards">"Cartões"</string>
     <string name="iptv_mx_view_label">"Visualização: %1$s"</string>

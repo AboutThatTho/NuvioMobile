@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Po ngarkohen detajet…</string>
     <string name="iptv_od_choose_version">Zgjidh një version</string>
     <string name="iptv_od_play">Luaj</string>
-    <string name="iptv_od_play_version">Luaj · %1$s</string>
     <string name="iptv_od_season">Sezoni %1$d</string>
     <string name="iptv_od_no_episodes">Ofruesi nuk ka renditur asnjë episod.</string>
     <string name="iptv_od_download">Shkarko</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Po ruhet te %1$s</string>
     <string name="iptv_od_saving_to_free">Po ruhet te %1$s · %2$s të lira</string>
     <string name="iptv_od_choose_dl_folder">Zgjidh dosjen e shkarkimeve</string>
-    <string name="iptv_od_change_folder">Ndrysho dosjen</string>
     <string name="iptv_od_no_downloads">Ende s\'ka shkarkime</string>
     <string name="iptv_od_no_downloads_folder">Zgjidh një dosje shkarkimesh, pastaj shkarko filma dhe episode nga On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Filmat dhe episodet që shkarkon nga On Demand shfaqen këtu.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Radha</string>
     <string name="iptv_od_no_movies">Ende s\'ka filma të ruajtur.</string>
     <string name="iptv_od_no_episodes_saved">Ende s\'ka episode të shkarkuara.</string>
-    <string name="iptv_od_queue_empty">Asgjë në pritje. Shkarkimet në pritje ose të papërfunduara shfaqen këtu.</string>
     <string name="iptv_od_remove_all_of">Të hiqet gjithçka nga %1$s?</string>
     <string name="iptv_od_episode_count">Episode: %1$d</string>
     <string name="iptv_od_episodes_with_files">Episode: %1$d, me skedarët e ruajtur</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">U ruajt · %1$s</string>
     <string name="iptv_od_download_failed">Shkarkimi dështoi</string>
     <string name="iptv_od_progress">%1$s nga %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Episod</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK për të riprovuar</string>
     <string name="iptv_od_waiting">Në pritje</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">Serial</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Dosja e shkarkimeve nuk u hap dot.</string>
-    <string name="iptv_od_download_badge">"SHK"</string>
     <string name="iptv_od_adding_genres">"Po shtohen zhanret… edhe %1$s"</string>
     <string name="iptv_od_find_in">Gjej në On Demand</string>
     <string name="iptv_od_find_none">Nuk u gjet asgjë. Provo një emër më të shkurtër ose atë që përdor ofruesi yt.</string>

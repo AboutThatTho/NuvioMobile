@@ -10,11 +10,12 @@ import androidx.compose.ui.Modifier
 import com.nuvio.tv.mobile.MobileTopLine
 import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.TabLine
 
 /** The top bar of a page inside [muiPageFrame]: [tabs] at the start and [buttons] at the end; an upright phone's own line there. */
 @Composable
 internal fun MuiTopLine(tabs: @Composable () -> Unit, buttons: @Composable () -> Unit) {
-    if (rememberIsMobileView()) MobileTopLine(Modifier.height(MuiTopBarRowHeight), buttons = buttons, tabs = tabs)
+    TabLine { if (rememberIsMobileView()) MobileTopLine(Modifier.height(MuiTopBarRowHeight), buttons = buttons, tabs = tabs)
     else Row(
         Modifier.muiTopBarRow().mobileRowScroll(),
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
@@ -22,5 +23,5 @@ internal fun MuiTopLine(tabs: @Composable () -> Unit, buttons: @Composable () ->
         tabs()
         Spacer(Modifier.weight(1f))
         buttons()
-    }
+    } }
 }

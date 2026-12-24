@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.domain.model.Meta
 import com.nuvio.tv.livetv.record.LiveTvNotice
+import com.nuvio.tv.ui.util.datePattern
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.launch
 import java.time.Instant
@@ -157,7 +158,7 @@ fun CalendarNextLine(meta: Meta, onFocused: () -> Unit = {}) {
         } else {
             val d = repo.movieDates(meta.id, imdb) ?: return@LaunchedEffect
             val today = LocalDate.now()
-            fun fmt(x: LocalDate) = x.format(DateTimeFormatter.ofPattern(if (x.year == today.year) "MMM d" else "MMM d, yyyy"))
+            fun fmt(x: LocalDate) = x.format(DateTimeFormatter.ofPattern(if (x.year == today.year) datePattern("MMMd") else datePattern("MMMdy")))
             val parts = buildList {
                 d.theater?.let { add(if (it.isAfter(today)) context.getString(R.string.iptv_calendar_in_theaters_date, fmt(it)) else context.getString(R.string.iptv_calendar_was_in_theaters, fmt(it))) }
                 when {
@@ -273,7 +274,7 @@ private fun describe(context: android.content.Context, e: CalendarEntry): String
         0L -> context.getString(R.string.iptv_manual_recording_today)
         1L -> context.getString(R.string.iptv_manual_recording_tomorrow)
         in 2L..6L -> e.day.format(DateTimeFormatter.ofPattern("EEEE"))
-        else -> e.day.format(DateTimeFormatter.ofPattern(if (e.day.year == today.year) "EEE MMM d" else "EEE MMM d, yyyy"))
+        else -> e.day.format(DateTimeFormatter.ofPattern(if (e.day.year == today.year) datePattern("EEEMMMd") else datePattern("EEEMMMdy")))
     }
     val time = e.airMs?.takeIf { !e.streaming }?.let {
         DateTimeFormatter.ofPattern(com.nuvio.tv.livetv.ui.LiveClock.timePattern()).format(Instant.ofEpochMilli(it).atZone(ZoneId.systemDefault()))

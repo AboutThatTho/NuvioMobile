@@ -15,9 +15,6 @@
     <string name="iptv_bar_quick_tab_hint">La scheda sotto la barra (▼ la apre)</string>
     <string name="iptv_bar_bell">Campanella</string>
     <string name="iptv_bar_bell_hint">Segui il programma, o metti il film nel tuo Calendario</string>
-    <string name="iptv_bar_tag_live">● IN DIRETTA</string>
-    <string name="iptv_bar_tag_paused">DIRETTA IN PAUSA</string>
-    <string name="iptv_bar_up_next_heading">PROSSIMO</string>
     <string name="iptv_bar_mv_back_all">Indietro: tutti i riquadri</string>
     <string name="iptv_bar_mv_hold_full">Tieni premuto OK: tutto schermo</string>
     <string name="iptv_bar_mv_pick_game_again">OK: scegli un\'altra partita</string>

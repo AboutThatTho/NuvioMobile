@@ -1,11 +1,8 @@
 package com.nuvio.tv.livetv.sports
 
-import com.nuvio.tv.ui.components.skinFocusFill
-import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.theme.NuvioColors
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -29,11 +26,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -153,9 +148,7 @@ private fun LengthPicker(minutes: Int, onChange: (Int) -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
-            .clip(SportsLook.SmallShape)
-            .background(NuvioColors.TextPrimary.copy(alpha = 0.05f).let { if (focused) skinFocusFill(it) else it })
-            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), SportsLook.SmallShape)
+            .nuvioRowLook(focused, SportsLook.SmallShape, NuvioColors.TextPrimary.copy(alpha = 0.05f))
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e ->
                 if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false

@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Φόρτωση λεπτομερειών…</string>
     <string name="iptv_od_choose_version">Επιλέξτε έκδοση</string>
     <string name="iptv_od_play">Αναπαραγωγή</string>
-    <string name="iptv_od_play_version">Αναπαραγωγή · %1$s</string>
     <string name="iptv_od_season">Σεζόν %1$d</string>
     <string name="iptv_od_no_episodes">Ο πάροχος δεν έδωσε κανένα επεισόδιο.</string>
     <string name="iptv_od_download">Λήψη</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Αποθήκευση σε %1$s</string>
     <string name="iptv_od_saving_to_free">Αποθήκευση σε %1$s · %2$s ελεύθερα</string>
     <string name="iptv_od_choose_dl_folder">Επιλογή φακέλου λήψεων</string>
-    <string name="iptv_od_change_folder">Αλλαγή φακέλου</string>
     <string name="iptv_od_no_downloads">Δεν υπάρχουν ακόμη λήψεις</string>
     <string name="iptv_od_no_downloads_folder">Επιλέξτε φάκελο λήψεων και μετά κατεβάστε ταινίες και επεισόδια από το On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Οι ταινίες και τα επεισόδια που κατεβάζετε από το On Demand εμφανίζονται εδώ.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Ουρά</string>
     <string name="iptv_od_no_movies">Δεν έχουν αποθηκευτεί ακόμη ταινίες.</string>
     <string name="iptv_od_no_episodes_saved">Δεν έχουν ληφθεί ακόμη επεισόδια.</string>
-    <string name="iptv_od_queue_empty">Τίποτα σε αναμονή. Οι λήψεις σε αναμονή ή που δεν ολοκληρώθηκαν εμφανίζονται εδώ.</string>
     <string name="iptv_od_remove_all_of">Αφαίρεση όλων από %1$s;</string>
     <string name="iptv_od_episode_count">Επεισόδια: %1$d</string>
     <string name="iptv_od_episodes_with_files">Επεισόδια: %1$d, μαζί με τα αποθηκευμένα αρχεία</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Αποθηκεύτηκε · %1$s</string>
     <string name="iptv_od_download_failed">Η λήψη απέτυχε</string>
     <string name="iptv_od_progress">%1$s από %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Επεισόδιο</string>
     <string name="iptv_od_movie">Ταινία</string>
     <string name="iptv_od_ok_retry">OK για επανάληψη</string>
     <string name="iptv_od_waiting">Σε αναμονή</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">Σειρά</string>
     <string name="iptv_on_demand_kind_movie">Ταινία</string>
     <string name="iptv_od_dl_folder_failed">Δεν ήταν δυνατό το άνοιγμα του φακέλου λήψεων.</string>
-    <string name="iptv_od_download_badge">"ΛΗΨΗ"</string>
     <string name="iptv_od_adding_genres">"Προσθήκη ειδών… απομένουν %1$s"</string>
     <string name="iptv_od_find_in">Εύρεση στο On Demand</string>
     <string name="iptv_od_find_none">Δεν βρέθηκε τίποτα. Δοκιμάστε ένα πιο σύντομο όνομα ή αυτό που χρησιμοποιεί ο πάροχός σας.</string>

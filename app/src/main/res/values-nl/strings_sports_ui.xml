@@ -260,7 +260,6 @@
     <string name="sportsui_live_now">NU LIVE</string>
     <string name="sportsui_live_now_title">Nu live</string>
     <string name="sportsui_live_table">Live stand</string>
-    <string name="sportsui_loading_details">Details van de wedstrijd laden…</string>
     <string name="sportsui_looking_channel">Zoeken naar een zender voor %1$s…</string>
     <string name="sportsui_looking_channels">Je zenders doorzoeken…</string>
     <string name="sportsui_looking_replays">Herhalingen en hoogtepunten zoeken…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">Nog niets gepland.</string>
     <string name="sportsui_nothing_day">Niets op deze dag.</string>
     <string name="sportsui_nothing_in_sport">Nog niets gepland in %1$s.</string>
-    <string name="sportsui_nothing_more">Nog niets meer over deze wedstrijd.</string>
     <string name="sportsui_nothing_now">Niets op dit moment.</string>
     <string name="sportsui_nothing_teams_day">Niets van je teams op deze dag.</string>
     <string name="sportsui_nothing_yet">Nog niets: kies hieronder een team.</string>
@@ -474,7 +472,6 @@
     <string name="sportsui_tables_none">Geen van je competities heeft een tabel (bekers, golf, tennis en gevechten niet).</string>
     <string name="sportsui_tables_show_scores_bar">Kies Scores tonen in de sportbalk om tabellen te zien.</string>
     <string name="sportsui_tables_show_scores_hub">Ga terug naar de Sporthub en kies Scores tonen om tabellen te zien.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ tabbladen · Terug: sluiten</string>
     <string name="sportsui_team_stats">TEAMSTATISTIEKEN</string>
     <string name="sportsui_teams_failed">De teams van deze competitie konden niet worden opgehaald. Probeer het over een tijdje opnieuw.</string>
     <string name="sportsui_teams_followed">%1$d gevolgd</string>

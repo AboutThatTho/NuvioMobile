@@ -138,7 +138,7 @@ fun PictureBrowserDialog(
     NuvioDialog(
         onDismiss = onDismiss,
         title = title,
-        subtitle = stringResource(R.string.picture_browser_subtitle),
+        subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.picture_browser_subtitle)),
         width = 860.dp,
         usePlatformDefaultWidth = false,
         suppressFirstKeyUp = false

@@ -264,7 +264,6 @@
     <string name="sportsui_live_now">IN DIRETTA ORA</string>
     <string name="sportsui_live_now_title">In diretta ora</string>
     <string name="sportsui_live_table">Classifica live</string>
-    <string name="sportsui_loading_details">Carico i dettagli della partita…</string>
     <string name="sportsui_looking_channel">Cerco un canale per %1$s…</string>
     <string name="sportsui_looking_channels">Cerco tra i tuoi canali…</string>
     <string name="sportsui_looking_replays">Cerco replay e highlights…</string>
@@ -325,7 +324,6 @@
     <string name="sportsui_nothing_coming_up">Ancora niente in arrivo.</string>
     <string name="sportsui_nothing_day">Niente in questo giorno.</string>
     <string name="sportsui_nothing_in_sport">Ancora niente in arrivo in %1$s.</string>
-    <string name="sportsui_nothing_more">Ancora niente di più su questa partita.</string>
     <string name="sportsui_nothing_now">Niente in onda adesso.</string>
     <string name="sportsui_nothing_teams_day">Niente dalle tue squadre in questo giorno.</string>
     <string name="sportsui_nothing_yet">Ancora niente: scegli una squadra qui sotto.</string>
@@ -476,7 +474,6 @@
     <string name="sportsui_tables_none">Nessuna delle tue leghe ha una classifica (coppe, golf, tennis e incontri no).</string>
     <string name="sportsui_tables_show_scores_bar">Scegli Mostra punteggi nella barra Sport per vedere le classifiche.</string>
     <string name="sportsui_tables_show_scores_hub">Torna allo Sports Hub e scegli Mostra punteggi per vedere le classifiche.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ schede · Indietro: chiudi</string>
     <string name="sportsui_team_stats">STATISTICHE SQUADRA</string>
     <string name="sportsui_teams">Squadre</string>
     <string name="sportsui_teams_failed">Non è stato possibile ottenere le squadre di questa lega. Riprova tra un po\'.</string>

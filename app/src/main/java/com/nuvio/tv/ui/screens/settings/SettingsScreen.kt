@@ -103,6 +103,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import com.nuvio.tv.BuildConfig
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.touchHint
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
 import kotlinx.coroutines.Job
@@ -176,7 +177,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.ON_DEMAND -> SettingsSectionSpec(category, stringResource(R.string.iptv_settings_on_demand), Icons.Default.Movie)
     SettingsCategory.SPORTS -> SettingsSectionSpec(category, "Sports", Icons.Default.EmojiEvents)
     SettingsCategory.MUSIC -> SettingsSectionSpec(category, stringResource(R.string.media_music_enabled), Icons.Default.MusicNote)
-    SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, stringResource(R.string.iptv_side_menu_menu_features), Icons.Default.Menu)
+    SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, stringResource(touchHint(R.string.iptv_side_menu_menu_features, R.string.phone_menu_title)), Icons.Default.Menu)
     SettingsCategory.CALENDAR -> SettingsSectionSpec(category, "Calendar", Icons.Default.DateRange)
     SettingsCategory.EXPERIENCE -> SettingsSectionSpec(category, stringResource(R.string.settings_experience), Icons.Default.Tune)
 }
@@ -220,6 +221,7 @@ fun SettingsScreen(
         return
     }
 
+    com.nuvio.tv.mobile.MobileCamerasHost()
     val isEssentialMode = loadedExperienceMode == ExperienceMode.ESSENTIAL
 
     val mobileSettingsView = com.nuvio.tv.mobile.rememberIsMobileView()

@@ -14,7 +14,19 @@
     <string name="mui_top_bar">Top bar</string>
     <string name="mui_top_bar_hint">OK puts a button in the bar or takes it out. Hold OK on a sport in the bar to move it.</string>
     <string name="mui_remove_sport">Remove sport</string>
-    <string name="mui_remove_sport_hint">Take it out of the top bar. Bring it back with the Sports button.</string>
+    <string name="sports_row_remove_hint" formatted="true">Takes it out of the row. To bring it back, press and hold “%1$s”.</string>
+    <string name="sports_match_vs" formatted="true">%1$s vs %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s at %2$s</string>
+    <string name="sports_no_table_for" formatted="true">No table for %1$s</string>
+    <string name="sports_pick_day">Pick a day</string>
+    <string name="side_menu_apps_sub">Every app on this device</string>
+    <string name="side_menu_nutube_sub">YouTube: home, subscriptions, playlists and search</string>
+    <string name="side_menu_music_sub">YouTube Music: songs, lyrics, downloads and your library</string>
+    <string name="side_menu_pinned_sub">Pinned app. The pencil renames it in the menu.</string>
+    <string name="touch_thumbs_sub">Tap a title to change or clear its rating</string>
+    <string name="touch_spoiler">Tap to show the spoiler.</string>
+    <string name="touch_ambient_sub">Fill the screen with backdrops when it hasn\'t been touched for a while</string>
+    <string name="touch_profile_idle_sub">Go back to the profile picker when Nuvio hasn\'t been used for a while.</string>
     <string name="mui_remove_from_top_bar">Remove from the top bar</string>
     <string name="mui_unpin_league">Unpin %1$s</string>
     <string name="mui_stop_following_league">Stop following %1$s</string>

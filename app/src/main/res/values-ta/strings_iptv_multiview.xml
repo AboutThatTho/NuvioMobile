@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">மல்டிவியூ</string>
     <string name="iptv_multiview_layout">அமைப்பு வடிவம்</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: பயன்படுத்தவும் · Back: மூடவும்</string>
-    <string name="iptv_multiview_multiview_2">மல்டிவியூ</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">இயக்கம் இடைநிறுத்தப்பட்டது. ஒலியை மீண்டும் முயற்சிக்க ஒரு பலகையைத் தேர்ந்தெடுக்கவும்.</string>
     <string name="iptv_multiview_reconnecting">மீண்டும் இணைக்கிறது…</string>
     <string name="iptv_multiview_sound">ஒலி</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">பொருந்தும் சேனல்கள் எதுவும் இல்லை.</string>
     <string name="iptv_multiview_folded">மடிக்கப்பட்டது</string>
     <string name="iptv_multiview_open">திறந்த</string>
-    <string name="iptv_multiview_no_program_info">நிகழ்ச்சித் தகவல் இல்லை</string>
     <string name="iptv_multiview_playing_here">இங்கே இயங்குகிறது</string>
     <string name="iptv_multiview_pane">பேன் %1$d</string>
     <string name="iptv_multiview_current">தற்போதையது</string>

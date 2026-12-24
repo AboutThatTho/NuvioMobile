@@ -25,6 +25,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -79,7 +80,7 @@ internal fun MuiArchiveSheet(
     val cannot = stringResource(R.string.mui7_cannot_replay)
     val now by vm.now.collectAsState()
     val zone = ZoneId.systemDefault()
-    val dayLong = remember { java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault()) }
+    val dayLong = remember { java.text.SimpleDateFormat(datePattern("EEEdMMM"), java.util.Locale.getDefault()) }
     val dayShort = remember { java.text.SimpleDateFormat("EEE d", java.util.Locale.getDefault()) }
     val todayKey = archiveDay(now, zone)
     val yesterdayKey = todayKey.minusDays(1)
@@ -176,7 +177,7 @@ internal fun MuiArchiveSheet(
 /** One past show: its start time, title, category and length, and the replay mark. */
 @Composable
 private fun PastShowRow(p: com.nuvio.tv.livetv.model.EpgProgram, use24h: Boolean, requester: androidx.compose.ui.focus.FocusRequester?, onFocus: () -> Unit, onLong: () -> Unit, onClick: () -> Unit) {
-    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), scale = 1f, requester = requester, fill = Mui.Focus,
+    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), row = true, requester = requester,
         onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick) { focused ->
         androidx.compose.foundation.layout.Row(
             Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 14.dp),

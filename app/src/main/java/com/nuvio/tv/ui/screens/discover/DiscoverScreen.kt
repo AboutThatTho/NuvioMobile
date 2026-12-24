@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.menuReturn
+import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
@@ -44,7 +46,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusDirection
@@ -53,7 +54,6 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -85,9 +85,7 @@ import com.nuvio.tv.ui.screens.discover.ask.AskInputBar
 import com.nuvio.tv.ui.screens.discover.ask.failureText
 import com.nuvio.tv.ui.screens.settings.DiscoverThumbsPage
 import com.nuvio.tv.mobile.mobilePageScroll
-import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 
@@ -260,7 +258,7 @@ fun DiscoverScreen(
         ratings.setRating(DiscoverTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie", pick.name, pick.poster), chosen)
     fun openPick(pick: DiscoverPick) = onOpenTitle("tmdb:${pick.tmdbId}", if (pick.tv) "series" else "movie")
     val onTaste = !mixesOpen && !countryOpen && state.tab == DiscoverTab.Taste && !state.surprise && state.moreLike == null
-    if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().pageBackground()) page@{
+    if (state.pinFor == null) BoxWithConstraints(Modifier.fillMaxSize().pageBackground().menuReturn()) page@{
         val compact = maxHeight < COMPACT_PAGE
         // Mixes covers the whole page, so the picks backdrop under it is not drawn while it is open.
         if (!mixesOpen && !countryOpen) DiscoverBackdrop(
@@ -634,11 +632,11 @@ internal fun DiscoverTopRow(
         }
     }
     val exits = Modifier.discoverRowExit(down = down)
-    if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { words(Modifier.padding(start = FOCUS_ROOM)) }
+    com.nuvio.tv.ui.components.TabLine { if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { words(Modifier.padding(start = FOCUS_ROOM)) }
     else Row(exits.fillMaxWidth()) {
         Box(Modifier.weight(1f)) { words(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = FOCUS_ROOM)) }
         icons()
-    }
+    } }
 }
 
 /** What the page says in place of a title. */
@@ -708,46 +706,11 @@ internal fun DiscoverPick.toPreview() = MetaPreview(
 )
 
 @Composable
-internal fun DiscoverPageTitle(
-    subtitle: String,
-    inset: Dp = FOCUS_ROOM,
-    subtitleLines: Int = 1,
-    end: @Composable RowScope.() -> Unit = {}
-) {
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Upright, the buttons go on a line of their own
-        Column(Modifier.fillMaxWidth().padding(horizontal = inset), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-                Icon(Icons.Default.Explore, null, Modifier.size(28.dp), tint = NuvioTheme.colors.Secondary)
-                Text(
-                    text = subtitle,
-                    style = MaterialTheme.typography.titleLarge.copy(textDirection = subtitle.contentTextDirection()),
-                    color = NuvioTheme.colors.TextPrimary,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
-            Row(Modifier.mobileScrollX(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm), content = end)
-        }
-        return
-    }
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(horizontal = inset),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
-    ) {
-        Icon(Icons.Default.Explore, null, Modifier.size(28.dp), tint = NuvioTheme.colors.Secondary)
-        Text(stringResource(R.string.nav_discover), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, maxLines = 1, modifier = Modifier.alignByBaseline())
-        Text(
-            text = subtitle,
-            style = MaterialTheme.typography.titleMedium.copy(textDirection = subtitle.contentTextDirection()),
-            color = NuvioTheme.colors.TextSecondary,
-            maxLines = subtitleLines,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f).alignByBaseline()
-        )
-        end()
-    }
-}
+internal fun DiscoverPageTitle(title: String, actions: (@Composable RowScope.() -> Unit)? = null) = NuvioPageTop(
+    title,
+    leading = { Icon(Icons.Default.Explore, null, Modifier.size(28.dp), tint = NuvioTheme.colors.Secondary) },
+    actions = actions
+)
 
 /**
  * Left and Right stay inside: the end of a row is the end, wherever something else happens to sit further along.

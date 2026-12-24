@@ -251,7 +251,6 @@
     <string name="sportsui_live_table">Live table</string>
     <string name="sportsui_live_table_row">Live table: %1$s</string>
     <string name="sportsui_live_word">Live</string>
-    <string name="sportsui_loading_details">Loading the game\'s details…</string>
     <string name="sportsui_looking_channel">Looking for a channel for %1$s…</string>
     <string name="sportsui_looking_channels">Looking through your channels…</string>
     <string name="sportsui_looking_replays">Looking for replays and highlights…</string>
@@ -323,7 +322,6 @@
     <string name="sportsui_nothing_coming_up">Nothing coming up yet.</string>
     <string name="sportsui_nothing_day">Nothing on this day.</string>
     <string name="sportsui_nothing_in_sport">Nothing coming up in %1$s yet.</string>
-    <string name="sportsui_nothing_more">Nothing more about this game yet.</string>
     <string name="sportsui_nothing_now">Nothing on right now.</string>
     <string name="sportsui_nothing_teams_day">Nothing from your teams on this day.</string>
     <string name="sportsui_nothing_yet">Nothing yet: pick a team below.</string>
@@ -522,7 +520,6 @@
     <string name="sportsui_tables_none">None of your leagues has a table (cups, golf, tennis and fights don\'t).</string>
     <string name="sportsui_tables_show_scores_bar">Choose Show Scores in the Sports bar to see tables.</string>
     <string name="sportsui_tables_show_scores_hub">Return to Sports Hub and choose Show Scores to see tables.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ tabs · Back: close</string>
     <string name="sportsui_team_stats">TEAM STATS</string>
     <string name="sportsui_teams">Teams</string>
     <string name="sportsui_teams_failed">Couldn\'t get this league\'s teams. Try again in a little while.</string>

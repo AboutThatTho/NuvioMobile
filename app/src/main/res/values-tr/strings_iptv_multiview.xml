@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">ÇOKLU GÖRÜNÜM</string>
     <string name="iptv_multiview_layout">Düzen</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: uygula · Geri: kapat</string>
-    <string name="iptv_multiview_multiview_2">Çoklu görünüm</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Oynatma duraklatıldı. Sesi yeniden denemek için bir bölme seç.</string>
     <string name="iptv_multiview_reconnecting">Yeniden bağlanılıyor…</string>
     <string name="iptv_multiview_sound">SES</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">Eşleşen kanal yok.</string>
     <string name="iptv_multiview_folded">Katlandı</string>
     <string name="iptv_multiview_open">Açık</string>
-    <string name="iptv_multiview_no_program_info">Program bilgisi yok</string>
     <string name="iptv_multiview_playing_here">Burada oynatılıyor</string>
     <string name="iptv_multiview_pane">Bölme %1$d</string>
     <string name="iptv_multiview_current">MEVCUT</string>

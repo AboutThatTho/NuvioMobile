@@ -14,7 +14,19 @@
     <string name="mui_top_bar">Gornja traka</string>
     <string name="mui_top_bar_hint">OK dodaje gumb u traku ili ga uklanja. Držite OK na sportu u traci da ga premjestite.</string>
     <string name="mui_remove_sport">Ukloni sport</string>
-    <string name="mui_remove_sport_hint">Uklonite ga iz gornje trake. Vratite ga gumbom Sportovi.</string>
+    <string name="sports_row_remove_hint" formatted="true">Uklanja ga iz retka. Da ga vratite, pritisnite i držite „%1$s”.</string>
+    <string name="sports_match_vs" formatted="true">%1$s – %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s u gostima kod %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Nema tablice za %1$s</string>
+    <string name="sports_pick_day">Odaberi dan</string>
+    <string name="side_menu_apps_sub">Sve aplikacije na ovom uređaju</string>
+    <string name="side_menu_nutube_sub">YouTube: početna, pretplate, popisi i pretraživanje</string>
+    <string name="side_menu_music_sub">YouTube Music: pjesme, tekstovi, preuzimanja i vaša biblioteka</string>
+    <string name="side_menu_pinned_sub">Prikvačena aplikacija. Olovka joj mijenja ime u izborniku.</string>
+    <string name="touch_thumbs_sub">Dodirnite naslov da promijenite ili obrišete ocjenu</string>
+    <string name="touch_spoiler">Dodirnite za prikaz spojlera.</string>
+    <string name="touch_ambient_sub">Ispunjava zaslon pozadinama kad ga neko vrijeme nitko ne dodirne</string>
+    <string name="touch_profile_idle_sub">Vraća na odabir profila kad se Nuvio neko vrijeme ne koristi.</string>
     <string name="mui_remove_from_top_bar">Ukloni iz gornje trake</string>
     <string name="mui_unpin_league">Otkvači %1$s</string>
     <string name="mui_stop_following_league">Prestani pratiti %1$s</string>

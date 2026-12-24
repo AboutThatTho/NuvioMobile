@@ -48,6 +48,7 @@ import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.livetv.ui.spokenStep
 import com.nuvio.tv.mobile.mobileStepTap
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
@@ -130,7 +131,7 @@ internal fun ManualRecordingDialog(
     }.timeInMillis
 
     val timeFmt = remember(use24h) { SimpleDateFormat(if (use24h) "HH:mm" else "h:mm a", Locale.getDefault()) }
-    val dayFmt = remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
+    val dayFmt = remember { SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()) }
     @Composable
     fun dayLabel(offset: Int): String = when (offset) {
         0 -> textCtx.getString(R.string.iptv_mr_today)

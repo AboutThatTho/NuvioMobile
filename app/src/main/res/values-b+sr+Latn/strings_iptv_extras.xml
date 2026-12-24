@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">LISTE · OK uključuje ili isključuje, strelice pomeraju</string>
     <string name="iptv_gear_add_playlist_group_row">+  Dodaj grupu plejliste…</string>
     <string name="iptv_gear_add_playlist_group_hint">Bilo koja grupa iz bilo koje plejliste, i vaša</string>
-    <string name="iptv_gear_info_bar_stays_hint">Nakon promene kanala ili pritiska na OK</string>
     <string name="iptv_calendar_on_channel">Na %1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Još ništa nije najavljeno</string>
     <string name="iptv_calendar_recording_gone">Tog snimka više nema</string>
@@ -553,7 +552,6 @@
     <string name="iptv_player_stop_watching">Prekinite gledanje</string>
     <string name="iptv_player_back_to_live">Nazad na uživo</string>
     <string name="iptv_player_go_live">Idi na uživo</string>
-    <string name="iptv_player_sleep_timer_off">Tajmer za spavanje isključen</string>
     <string name="iptv_player_sleep_timer_set">Tajmer za spavanje: %1$d min</string>
     <string name="iptv_player_bell_on_it">Na njemu</string>
     <string name="iptv_player_screen_size_set">Veličina ekrana: %1$s</string>
@@ -604,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Tabela uživo: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Tabela uživo</string>
     <string name="iptv_sports_ok_game_info">OK · Info o utakmici</string>
-    <string name="iptv_multiview_sports_kicker">SPORT</string>
     <string name="iptv_multiview_streams">Strimovi</string>
     <string name="iptv_multiview_all_panes">Sva okna</string>
     <string name="iptv_multiview_full_screen">Ceo ekran</string>

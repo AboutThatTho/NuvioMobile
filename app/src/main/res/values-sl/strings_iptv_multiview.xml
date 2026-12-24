@@ -8,7 +8,6 @@
     <string name="iptv_multiview_no_available_channels_add_a_playlist_in_live">Ni razpoložljivih kanalov. Dodajte seznam predvajanja v nastavitvah Live TV.</string>
     <string name="iptv_multiview_layout">Postavitev</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: uporabi · Nazaj: zapri</string>
-    <string name="iptv_multiview_multiview_2">Večkratni pogled</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Predvajanje zaustavljeno. Izberite okno za ponovni poskus zvoka.</string>
     <string name="iptv_multiview_reconnecting">Ponovno vzpostavljanje povezave …</string>
     <string name="iptv_multiview_sound">ZVOK</string>
@@ -32,7 +31,6 @@
     <string name="iptv_multiview_no_matching_channels">Ni ujemajočih se kanalov.</string>
     <string name="iptv_multiview_folded">Zloženo</string>
     <string name="iptv_multiview_open">Razširjeno</string>
-    <string name="iptv_multiview_no_program_info">Ni podatkov o programu</string>
     <string name="iptv_multiview_playing_here">Predvaja se tukaj</string>
     <string name="iptv_multiview_pane">Okno %1$d</string>
     <string name="iptv_multiview_current">TRENUTNO</string>

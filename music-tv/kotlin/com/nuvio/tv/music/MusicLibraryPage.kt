@@ -7,6 +7,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.nuvioTileLook
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -61,8 +62,6 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
-import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.border
 import androidx.compose.ui.unit.Dp
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.mobileScrollX
@@ -361,10 +360,7 @@ private fun LibCard(item: LibItem, cover: Dp, onLong: (() -> Unit)?, onClick: ()
             MusicArtwork(
                 url = item.art,
                 name = item.title,
-                modifier = Modifier.size(cover).border(
-                    if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
-                    RoundedCornerShape(corner)
-                ),
+                modifier = Modifier.size(cover).nuvioTileLook(focused, RoundedCornerShape(corner)),
                 cornerRadius = corner, artworkPx = 480
             )
             MuiText(item.title, size = 15, strong = true)

@@ -7,7 +7,6 @@
     <string name="iptv_multiview_your_sports_games_appear_here_when_they_are">Dine sportskampe vises her, når de er live eller snart starter.</string>
     <string name="iptv_multiview_no_available_channels_add_a_playlist_in_live">Ingen tilgængelige kanaler. Tilføj en playlist i Live TV-indstillingerne.</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: anvend · Tilbage: luk</string>
-    <string name="iptv_multiview_multiview_2">Multivisning</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Afspilning sat på pause. Vælg en rude for at prøve lyden igen.</string>
     <string name="iptv_multiview_reconnecting">Genopretter forbindelse…</string>
     <string name="iptv_multiview_sound">LYD</string>
@@ -31,7 +30,6 @@
     <string name="iptv_multiview_no_matching_channels">Ingen matchende kanaler.</string>
     <string name="iptv_multiview_folded">Foldet</string>
     <string name="iptv_multiview_open">Åben</string>
-    <string name="iptv_multiview_no_program_info">Ingen programoplysninger</string>
     <string name="iptv_multiview_playing_here">Afspiller her</string>
     <string name="iptv_multiview_pane">Rude %1$d</string>
     <string name="iptv_multiview_current">AKTUEL</string>

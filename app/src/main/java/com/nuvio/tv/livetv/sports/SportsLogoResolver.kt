@@ -182,7 +182,7 @@ internal object SportsLogoResolver {
             }
         }
         if ((failedUntil[key] ?: 0L) > now) return null
-        // Background lookups wait while a video plays (see MuiPlayer): a card that is already cached is not affected.
+        // Background lookups wait while a video plays ([paused]): a card that is already cached is not affected.
         if (paused) return null
         val mine = kotlinx.coroutines.CompletableDeferred<Hit?>()
         val other = pending.putIfAbsent(key, mine)

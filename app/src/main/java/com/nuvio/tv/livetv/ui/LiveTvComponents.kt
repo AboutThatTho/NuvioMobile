@@ -1,7 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
 import com.nuvio.tv.ui.components.nuvioRowLook
-import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.components.LocalPageUnderMenu
 import com.nuvio.tv.ui.components.skinControlRing
@@ -53,7 +52,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -62,7 +60,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.collectAsState
 import kotlinx.coroutines.launch
 import androidx.compose.ui.viewinterop.AndroidView
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
@@ -73,11 +70,9 @@ import androidx.media3.common.Player
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import coil3.compose.AsyncImage
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioPrimitives
@@ -425,19 +420,13 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawGuideBackdrop(
  */
 @Composable
 internal fun guideSurface(): Color {
-    if (ModernLook.on) return ModernLook.Card
-    // The same dark, see-through glass as the info panel at the top (glassColor): the theme's
-    // background, not its lighter "elevated" grey, which read as a different, flatter material
-    // next to it. The tiles also get a soft white edge (see ProgramBlock/channel cell) — the
-    // alpha alone barely shows, the edge is what reads as "glass".
-    return GuideColors.surface(NuvioTheme.colors, LocalGuideDarkness.current)
+    return ModernLook.Card
 }
 
 /** Shows on now, and the group on screen: raised glass unless pure-black surfaces are enabled. */
 @Composable
 internal fun guideSurfaceVariant(): Color {
-    if (ModernLook.on) return ModernLook.CardRaised
-    return GuideColors.surfaceVariant(NuvioTheme.colors, LocalGuideDarkness.current)
+    return ModernLook.CardRaised
 }
 
 /** The faint edge every glass surface in the guide shares (tiles, groups, the info panel). */
@@ -566,44 +555,6 @@ internal object DeadLogos {
             if (dead.size > 5_000) dead.clear()
             dead[url] = System.currentTimeMillis()
         }
-    }
-}
-
-/**
- * A soft glow in the theme's color behind the top of a screen (instead of show artwork, which
- * isn't always right): strongest at the top right, fading out before the bottom edge. Follows
- * the theme, kept fainter for the white theme (a white glow looks like grey haze).
- */
-@Composable
-internal fun ThemeGlow(backdrop: String, modifier: Modifier = Modifier) {
-    if (ModernLook.on) return // Modern Interface: flat background, no glow
-    val style = resolveBackdrop(backdrop)
-    if (style == GuideColors.BLACK_BACKDROP) return
-    val accent = NuvioTheme.colors.Secondary
-    val top = NuvioTheme.colors.BackgroundElevated
-    Box(modifier = modifier.behindStatusBar().drawBehind { drawThemeGlow(accent, top, size.width, size.height, style) })
-}
-
-/**
- * The glow itself, for an area [w] x [h] from the top left. Also used to paint the preview's
- * rounded corners in exactly the colors behind them.
- */
-internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawThemeGlow(accent: Color, top: Color, w: Float, h: Float, backdrop: String) {
-    if (backdrop == GuideColors.BLACK_BACKDROP) return
-    val strength = if (accent.luminance() > 0.8f) 0.08f else 0.16f
-    drawRect(
-        Brush.verticalGradient(listOf(top.copy(alpha = 0.85f), Color.Transparent), startY = 0f, endY = h),
-        size = androidx.compose.ui.geometry.Size(w, h)
-    )
-    val right = Offset(w * 0.80f, h * 0.04f)
-    val r1 = h * 0.94f
-    scale(scaleX = 2.4f, scaleY = 1f, pivot = right) {
-        drawCircle(Brush.radialGradient(listOf(accent.copy(alpha = strength), Color.Transparent), center = right, radius = r1), radius = r1, center = right)
-    }
-    val left = Offset(w * 0.10f, 0f)
-    val r2 = h * 0.80f
-    scale(scaleX = 2.2f, scaleY = 1f, pivot = left) {
-        drawCircle(Brush.radialGradient(listOf(accent.copy(alpha = strength * 0.4f), Color.Transparent), center = left, radius = r2), radius = r2, center = left)
     }
 }
 
@@ -1005,37 +956,12 @@ internal interface LiveCornerEntryPoint {
     fun layoutPreferences(): com.nuvio.tv.data.local.LayoutPreferenceDataStore
 }
 
-/**
- * Nuvio's poster corner setting (Settings › Layout), followed by Live TV's tiles, posters and
- * preview so they're rounded the same as the posters on the home screen. Per profile, like
- * Nuvio's own setting.
- */
-internal object LiveCorners {
-    private val _radius = kotlinx.coroutines.flow.MutableStateFlow(12)
-    val radius: kotlinx.coroutines.flow.StateFlow<Int> = _radius
-    @Volatile private var started = false
-
-    fun start(context: android.content.Context) {
-        if (started) return
-        started = true
-        val entry = runCatching {
-            dagger.hilt.android.EntryPointAccessors.fromApplication(context.applicationContext, LiveCornerEntryPoint::class.java)
-        }.getOrNull() ?: return
-        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {
-            runCatching { entry.layoutPreferences().posterCardCornerRadiusDp.collect { _radius.value = it.coerceIn(0, 40) } }
-        }
-    }
-}
-
 /** The corner rounding for Live TV's cards and tiles (the same as Nuvio's posters). */
 @Composable
 internal fun liveCorner(): androidx.compose.ui.unit.Dp {
     com.nuvio.tv.ui.components.LocalPageCards.current?.let { return it.radius.dp }
     // Modern Interface: every guide tile gets the design's soft corners.
-    if (ModernLook.on) return 14.dp
-    val context = androidx.compose.ui.platform.LocalContext.current
-    androidx.compose.runtime.remember { LiveCorners.start(context) }
-    return LiveCorners.radius.collectAsState().value.dp
+    return 14.dp
 }
 
 /**

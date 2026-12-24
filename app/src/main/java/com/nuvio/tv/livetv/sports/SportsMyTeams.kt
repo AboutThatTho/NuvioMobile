@@ -66,6 +66,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import java.text.SimpleDateFormat
@@ -95,7 +96,7 @@ internal fun dayWord(context: Context, ms: Long, now: Long): String {
         0 -> context.getString(R.string.calendar_today)
         1 -> context.getString(R.string.calendar_tomorrow)
         -1 -> context.getString(R.string.calendar_yesterday)
-        else -> SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(ms))
+        else -> SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(ms))
     }
 }
 

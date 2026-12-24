@@ -783,13 +783,16 @@
     <string name="iptv_gear_lists_ok_turns_one_on_or_off_the">القوائم · زر OK يشغّل أحدها أو يوقفه، والأسهم تنقله</string>
     <string name="iptv_gear_add_a_playlist_group_button">+  إضافة مجموعة قائمة تشغيل…</string>
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">أي مجموعة من أي قائمة تشغيل، بما فيها مجموعاتك</string>
-    <string name="iptv_gear_info_bar_stays_for">يبقى شريط المعلومات لمدة</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">بعد تغيير القناة أو الضغط على OK</string>
     <string name="iptv_side_menu_menu_features">"الشريط الجانبي"</string>
     <string name="phone_same_menu">"نفس قائمة المشغّل"</string>
     <string name="phone_same_menu_on">"تغيير القائمة أو صفحة البدء هنا أو على التلفاز يغيّرهما معًا. أوقفه ليكون لهذا الهاتف إعداده الخاص."</string>
     <string name="phone_same_menu_off">"لهذا الهاتف قائمته وصفحة بدء خاصة به. شغّله للعودة إلى إعداد المشغّل."</string>
     <string name="phone_own_menu_bar">"أول خمس صفحات أدناه هي الشريط السفلي."</string>
+    <string name="phone_menu_title">"القائمة وصفحة البدء"</string>
+    <string name="phone_menu_about">"صفحات التطبيق وترتيبها والصفحة التي يفتح عليها. الصفحة المتوقفة تكون متوقفة في كل مكان."</string>
+    <string name="phone_menu_pages_hint">"انقر على صفحة لتشغيلها أو إيقافها. الأسهم تنقلها إلى أعلى أو أسفل."</string>
+    <string name="phone_menu_start_hint">"يفتح التطبيق على هذه الصفحة عند تشغيله في المرة التالية."</string>
     <string name="iptv_side_menu_when_the_app_starts">"عند بدء التطبيق"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"يفتح التطبيق مباشرة على هذه الصفحة؛ وزر رجوع يفتح القائمة كالمعتاد. يسري مفعوله عند بدء التطبيق في المرة التالية."</string>
     <string name="iptv_side_menu_pages">"الصفحات"</string>

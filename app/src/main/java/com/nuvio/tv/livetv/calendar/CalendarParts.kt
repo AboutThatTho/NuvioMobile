@@ -5,6 +5,7 @@ import com.nuvio.tv.R
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
+import com.nuvio.tv.ui.util.datePattern
 import java.time.LocalDate
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -21,7 +22,7 @@ internal fun dayWord(c: android.content.Context, day: LocalDate, today: LocalDat
     1L -> c.getString(R.string.iptv_calendar_day_tomorrow)
     -1L -> c.getString(R.string.iptv_calendar_day_yesterday)
     in 2L..6L -> day.format(DateTimeFormatter.ofPattern("EEEE"))
-    else -> day.format(DateTimeFormatter.ofPattern("EEE MMM d"))
+    else -> day.format(DateTimeFormatter.ofPattern(datePattern("EEEMMMd")))
 }
 
 /** Whether it has a show or movie page to open (shows TVmaze alone knows, like many news shows, don't). */

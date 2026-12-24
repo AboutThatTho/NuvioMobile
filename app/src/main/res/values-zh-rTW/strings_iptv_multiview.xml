@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">多畫面</string>
     <string name="iptv_multiview_layout">佈局</string>
     <string name="iptv_multiview_ok_apply_back_close">OK：套用 · 返回：關閉</string>
-    <string name="iptv_multiview_multiview_2">多畫面</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">播放已暫停。選擇一個視窗以重試聲音。</string>
     <string name="iptv_multiview_reconnecting">正在重新連線…</string>
     <string name="iptv_multiview_sound">聲音</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">沒有匹配的頻道。</string>
     <string name="iptv_multiview_folded">已收起</string>
     <string name="iptv_multiview_open">開啟</string>
-    <string name="iptv_multiview_no_program_info">沒有節目資訊</string>
     <string name="iptv_multiview_playing_here">正在此處播放</string>
     <string name="iptv_multiview_pane">窗格 %1$d</string>
     <string name="iptv_multiview_current">當前</string>

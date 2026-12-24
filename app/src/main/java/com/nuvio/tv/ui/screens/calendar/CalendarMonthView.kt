@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.calendar
 
+import com.nuvio.tv.ui.components.nuvioTileRing
 import com.nuvio.tv.ui.theme.faded
 import android.text.format.DateFormat
 import androidx.compose.animation.core.Animatable
@@ -55,7 +56,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -410,7 +410,7 @@ private fun RowScope.MonthCell(
         onClick = { onClick(cell) },
         shape = shape,
         containerColor = containerColor,
-        focusedBorder = Border(border = NuvioTheme.focusRing.border(2.dp), shape = shape),
+        focusedBorder = nuvioTileRing(shape),
         modifier = Modifier
             .weight(1f)
             .fillMaxHeight()

@@ -262,7 +262,6 @@
     <string name="sportsui_live_now">LIVE NU</string>
     <string name="sportsui_live_now_title">Live nu</string>
     <string name="sportsui_live_table">Livtabell</string>
-    <string name="sportsui_loading_details">Laddar matchens detaljer…</string>
     <string name="sportsui_looking_channel">Letar efter en kanal för %1$s…</string>
     <string name="sportsui_looking_channels">Går igenom dina kanaler…</string>
     <string name="sportsui_looking_replays">Letar efter repriser och höjdpunkter…</string>
@@ -323,7 +322,6 @@
     <string name="sportsui_nothing_coming_up">Inget på gång än.</string>
     <string name="sportsui_nothing_day">Inget den här dagen.</string>
     <string name="sportsui_nothing_in_sport">Inget på gång i %1$s än.</string>
-    <string name="sportsui_nothing_more">Inget mer om den här matchen än.</string>
     <string name="sportsui_nothing_now">Inget på just nu.</string>
     <string name="sportsui_nothing_teams_day">Inget från dina lag den här dagen.</string>
     <string name="sportsui_nothing_yet">Inget än: välj ett lag nedan.</string>
@@ -478,7 +476,6 @@
     <string name="sportsui_tables_none">Ingen av dina ligor har en tabell (cuper, golf, tennis och fighter har inte det).</string>
     <string name="sportsui_tables_show_scores_bar">Välj Visa resultat i sportfältet för att se tabeller.</string>
     <string name="sportsui_tables_show_scores_hub">Gå tillbaka till Sporthubben och välj Visa resultat för att se tabeller.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ flikar · Tillbaka: stäng</string>
     <string name="sportsui_team_stats">LAGSTATISTIK</string>
     <string name="sportsui_teams">Lag</string>
     <string name="sportsui_teams_failed">Kunde inte hämta den här ligans lag. Försök igen om en stund.</string>

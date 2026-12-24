@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Преименуване на канала</string>
     <string name="mui_channel_number">Номер на канала</string>
     <string name="mui_category_options">Опции за категорията</string>
-    <string name="mui_this_channel_isn_t_playing">Този канал не излъчва</string>
-    <string name="mui_press_up_or_down_for_another_channel">Натиснете Нагоре или Надолу за друг канал</string>
-    <string name="mui_languages">Езици</string>
-    <string name="mui_audio_tracks">Аудио пътечки</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Следвайте отбори и лиги, за да съставите „Моят спорт“</string>
     <string name="mui_their_games_results_and_tables_show_up">Мачовете, резултатите и класиранията им се показват тук.</string>
     <string name="mui_replays_and_highlights">Повторения и най-доброто</string>

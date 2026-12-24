@@ -59,7 +59,7 @@ fun RemoteButtonTester(onClose: () -> Unit) {
                 .fillMaxSize()
                 .background(LiveLook.Shade.copy(alpha = 0.92f))
                 .focusRequester(focus)
-                .focusable()
+                .focusable() // theme-check: ok: it tests the remote
                 .onPreviewKeyEvent { e ->
                     val k = e.nativeKeyEvent
                     val gap = if (lastTime[0] == 0L) 0L else k.eventTime - lastTime[0]

@@ -1,9 +1,9 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.livetv.ui.muiRowFocus
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.focus.FocusRequester
@@ -42,7 +42,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -91,7 +90,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 import com.nuvio.tv.livetv.mui.muiPageFrame
-import androidx.compose.ui.unit.sp
 
 /**
  * On Demand, Nuvio-home style: your provider's groups as rows, in whichever home layout Nuvio is
@@ -507,11 +505,7 @@ fun OnDemandHomeScreen(
                     )
                     val stillLoading = (state.loading || !state.tidyKnown || state.pendingKinds.isNotEmpty()) && rows.isEmpty() && collections.isEmpty()
                     if (stillLoading) MuiTidyPlaceholder()
-                    else if (rows.isEmpty() && collections.isEmpty()) Column(Modifier.fillMaxWidth().padding(top = 80.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        LiveText(stringResource(R.string.iptv_od_nothing_yet), size = 20.sp, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextPrimary)
-                        Spacer(Modifier.height(6.dp))
-                        LiveText(stringResource(R.string.iptv_od_nothing_yet_hint), size = 14.sp, color = NuvioTheme.colors.TextSecondary)
-                    }
+                    else if (rows.isEmpty() && collections.isEmpty()) com.nuvio.tv.ui.components.NuvioMessage(stringResource(R.string.iptv_od_nothing_yet), stringResource(R.string.iptv_od_nothing_yet_hint), Modifier.fillMaxSize())
                     else MuiTidyBody(
                         rows = rows.filter { it.type == wantedType },
                         // Directors are movies only: not on the Series tab.
@@ -541,14 +535,7 @@ fun OnDemandHomeScreen(
                 ) else LoadingIndicator()
             }
             rows.isEmpty() && collections.isEmpty() && seeAllUid == null && importStatus.explains() -> OnDemandImportState(importStatus) { viewModel.repository.refreshNow() }
-            rows.isEmpty() && collections.isEmpty() && seeAllUid == null -> Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.Center, horizontalAlignment = Alignment.CenterHorizontally) {
-                LiveText(stringResource(R.string.iptv_od_nothing_yet), size = LiveType.Large, weight = FontWeight.SemiBold, color = NuvioTheme.colors.TextPrimary)
-                Spacer(Modifier.height(6.dp))
-                LiveText(
-                    stringResource(R.string.iptv_od_nothing_yet_hint),
-                    size = LiveType.Body, color = NuvioTheme.colors.TextSecondary
-                )
-            }
+            rows.isEmpty() && collections.isEmpty() && seeAllUid == null -> com.nuvio.tv.ui.components.NuvioMessage(stringResource(R.string.iptv_od_nothing_yet), stringResource(R.string.iptv_od_nothing_yet_hint), Modifier.fillMaxSize())
             seeAllUid != null -> Box(Modifier.fillMaxSize().onDemandEdgeFade(NuvioTheme.colors.Background)) {
                 val seeAllRow = state.rows.firstOrNull { it.catalogId == seeAllUid }
                 LaunchedEffect(seeAllUid, seeAllRow?.items?.size) { seeAllUid?.let { viewModel.enrichSeeAll(it) } }
@@ -851,9 +838,7 @@ private fun PlaylistPicker(
         Row(
             modifier = Modifier
                 .height(40.dp)
-                .clip(shape)
-                .background(if (focused) colors.FocusBackground else LiveLook.Shade.copy(alpha = 0.45f))
-                .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
+                .nuvioRowLook(focused, shape, LiveLook.Shade.copy(alpha = 0.45f), androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)))
                 .onFocusChanged { focused = it.isFocused }
                 .clickable(role = Role.DropdownList, interactionSource = remember { MutableInteractionSource() }, indication = null) { open = true }
                 .padding(start = 18.dp, end = 12.dp),

@@ -673,7 +673,7 @@ internal fun StripGameCard(
     }
     // Modern Interface: a game between two sides is the design's match card (team-colour glow,
     // both logos, the channel along the bottom). Same focus, click and long press as below.
-    if (com.nuvio.tv.livetv.ui.ModernLook.on && sides.size == 2) {
+    if (sides.size == 2) {
         val foot = channel?.channel?.name?.let { if (otherStreams > 0) "$it  +$otherStreams" else it }
             ?: if (upcoming != null) upcoming else "No matched channel"
         Box(

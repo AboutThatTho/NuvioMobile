@@ -779,13 +779,16 @@
     <string name="iptv_gear_lists_ok_turns_one_on_or_off_the">LISTEN · OK schaltet eine ein oder aus, die Pfeile verschieben sie</string>
     <string name="iptv_gear_add_a_playlist_group_button">+  Playlist-Gruppe hinzufügen…</string>
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Jede Gruppe aus jeder Playlist, auch deine eigenen</string>
-    <string name="iptv_gear_info_bar_stays_for">Infobereich bleibt sichtbar für</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Nach Senderwechsel oder Drücken von OK</string>
     <string name="iptv_side_menu_menu_features">"Seitenleiste"</string>
     <string name="phone_same_menu">"Gleiches Menü wie im Launcher"</string>
     <string name="phone_same_menu_on">"Änderungen am Menü oder an der Startseite hier oder am TV gelten für beide. Ausschalten, damit dieses Handy eigene hat."</string>
     <string name="phone_same_menu_off">"Dieses Handy hat ein eigenes Menü und eine eigene Startseite. Einschalten, um wieder die des Launchers zu nutzen."</string>
     <string name="phone_own_menu_bar">"Die ersten fünf Seiten unten bilden die Leiste am unteren Rand."</string>
+    <string name="phone_menu_title">"Menü &amp; Startseite"</string>
+    <string name="phone_menu_about">"Die Seiten in der App, ihre Reihenfolge und die Seite, auf der sie sich öffnet. Eine ausgeschaltete Seite ist überall aus."</string>
+    <string name="phone_menu_pages_hint">"Tippe auf eine Seite, um sie ein- oder auszuschalten. Die Pfeile verschieben sie nach oben oder unten."</string>
+    <string name="phone_menu_start_hint">"Die App öffnet sich beim nächsten Start auf dieser Seite."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Wenn die App startet"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Die App öffnet sich direkt auf dieser Seite; Zurück öffnet wie gewohnt das Menü. Wirkt ab dem nächsten App-Start."</string>
     <string name="iptv_side_menu_pages">"Seiten"</string>

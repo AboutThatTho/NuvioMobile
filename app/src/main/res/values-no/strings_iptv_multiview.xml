@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">MULTIVISNING</string>
     <string name="iptv_multiview_layout">Oppsett</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: bruk · Tilbake: lukk</string>
-    <string name="iptv_multiview_multiview_2">Multivisning</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Avspilling pauset. Velg en rute for å prøve lyden igjen.</string>
     <string name="iptv_multiview_reconnecting">Kobler til på nytt…</string>
     <string name="iptv_multiview_sound">LYD</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">Ingen kanaler som passer.</string>
     <string name="iptv_multiview_folded">Sammenbrettet</string>
     <string name="iptv_multiview_open">Åpne</string>
-    <string name="iptv_multiview_no_program_info">Ingen programinformasjon</string>
     <string name="iptv_multiview_playing_here">Spilles her</string>
     <string name="iptv_multiview_pane">Rute %1$d</string>
     <string name="iptv_multiview_current">NÅVÆRENDE</string>

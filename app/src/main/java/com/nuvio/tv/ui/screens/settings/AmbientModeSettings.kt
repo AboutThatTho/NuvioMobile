@@ -47,7 +47,7 @@ internal fun AmbientModeSettingsCard(
     ) {
         SettingsToggleRow(
             title = stringResource(R.string.ambient_mode_title),
-            subtitle = stringResource(R.string.ambient_mode_enabled_subtitle),
+            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.ambient_mode_enabled_subtitle, R.string.touch_ambient_sub)),
             checked = settings.enabled,
             onToggle = { viewModel.setEnabled(!settings.enabled) }
         )

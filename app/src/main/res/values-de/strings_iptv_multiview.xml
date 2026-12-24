@@ -7,7 +7,6 @@
     <string name="iptv_multiview_your_sports_games_appear_here_when_they_are">Deine Sports-Spiele erscheinen hier, wenn sie live sind oder gleich beginnen.</string>
     <string name="iptv_multiview_no_available_channels_add_a_playlist_in_live">Keine Sender verfügbar. Füge eine Playlist in den Live TV-Einstellungen hinzu.</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: anwenden · Zurück: schließen</string>
-    <string name="iptv_multiview_multiview_2">Multi-view</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Wiedergabe pausiert. Wähle einen Bereich, um den Ton erneut zu versuchen.</string>
     <string name="iptv_multiview_reconnecting">Erneut verbinden…</string>
     <string name="iptv_multiview_sound">TON</string>
@@ -30,7 +29,6 @@
     <string name="iptv_multiview_no_matching_channels">Keine passenden Sender.</string>
     <string name="iptv_multiview_folded">Eingeklappt</string>
     <string name="iptv_multiview_open">Öffnen</string>
-    <string name="iptv_multiview_no_program_info">Keine Programminformationen</string>
     <string name="iptv_multiview_playing_here">Läuft hier</string>
     <string name="iptv_multiview_pane">Fenster %1$d</string>
     <string name="iptv_multiview_current">AKTUELL</string>

@@ -14,7 +14,19 @@
     <string name="mui_top_bar">Bara de sus</string>
     <string name="mui_top_bar_hint">OK adaugă sau scoate un buton din bară. Țineți apăsat OK pe un sport din bară pentru a-l muta.</string>
     <string name="mui_remove_sport">Elimină sportul</string>
-    <string name="mui_remove_sport_hint">Scoate-l din bara de sus. Readu-l cu butonul Sporturi.</string>
+    <string name="sports_row_remove_hint" formatted="true">Îl scoate din rând. Pentru a-l readuce, ține apăsat „%1$s”.</string>
+    <string name="sports_match_vs" formatted="true">%1$s – %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s în deplasare la %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Niciun clasament pentru %1$s</string>
+    <string name="sports_pick_day">Alege o zi</string>
+    <string name="side_menu_apps_sub">Toate aplicațiile de pe acest dispozitiv</string>
+    <string name="side_menu_nutube_sub">YouTube: acasă, abonamente, playlisturi și căutare</string>
+    <string name="side_menu_music_sub">YouTube Music: melodii, versuri, descărcări și biblioteca ta</string>
+    <string name="side_menu_pinned_sub">Aplicație fixată. Creionul o redenumește în meniu.</string>
+    <string name="touch_thumbs_sub">Atinge un titlu pentru a-i schimba sau șterge evaluarea</string>
+    <string name="touch_spoiler">Atinge pentru a afișa spoilerul.</string>
+    <string name="touch_ambient_sub">Umple ecranul cu imagini de fundal când nu a fost atins o vreme</string>
+    <string name="touch_profile_idle_sub">Revine la alegerea profilului când Nuvio nu a fost folosit o vreme.</string>
     <string name="mui_remove_from_top_bar">Scoate din bara de sus</string>
     <string name="mui_unpin_league">Anulează fixarea %1$s</string>
     <string name="mui_stop_following_league">Nu mai urmări %1$s</string>

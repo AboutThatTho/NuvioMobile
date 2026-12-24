@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.formatClock
+import com.nuvio.tv.ui.util.datePattern
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -91,7 +92,7 @@ internal fun PreGameTeamStats(t: PreGameTeam, wide: Boolean) {
     }
 }
 
-private val dayFmt = SimpleDateFormat("EEE d MMM", Locale.getDefault())
+private val dayFmt = SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault())
 private val monthFmt = SimpleDateFormat("MMM", Locale.getDefault())
 
 /** "in 1 day 16 h", "in 5 h 20", "in 12 min". */

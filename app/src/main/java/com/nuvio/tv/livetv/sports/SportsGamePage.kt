@@ -7,6 +7,7 @@ import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.datePattern
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -691,7 +692,7 @@ internal fun GamePage(
                     }
                     ev.state == GameState.PRE -> {
                         LiveText(
-                            SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date(ev.startMs)) + " · " + startLabel(noticeContext, ev, use24h),
+                            SimpleDateFormat(datePattern("EEEEdMMMM"), Locale.getDefault()).format(Date(ev.startMs)) + " · " + startLabel(noticeContext, ev, use24h),
                             size = SportsType.Body, weight = FontWeight.Bold
                         )
                         if (ev.broadcasts.isNotEmpty()) LiveText(sportsText(R.string.sportsui_on_tv, ev.broadcasts.joinToString(", ")), color = SportsLook.Dim, size = SportsType.Small)

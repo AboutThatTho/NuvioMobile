@@ -75,7 +75,7 @@ internal fun LibraryViewModeRow(
     /** Optional action pinned to the right of the tabs (used for the cloud refresh button). */
     trailing: (@Composable () -> Unit)? = null
 ) {
-    Row(
+    com.nuvio.tv.ui.components.TabLine { Row( // Fork: Up lands on the tab you are on
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
@@ -96,7 +96,7 @@ internal fun LibraryViewModeRow(
             }
         }
         trailing?.invoke()
-    }
+    } }
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)

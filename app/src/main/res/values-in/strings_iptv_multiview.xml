@@ -30,7 +30,6 @@
     <string name="iptv_multiview_no_matching_channels">Tidak ada channel yang cocok.</string>
     <string name="iptv_multiview_folded">Dilipat</string>
     <string name="iptv_multiview_open">Buka</string>
-    <string name="iptv_multiview_no_program_info">Tidak ada info acara</string>
     <string name="iptv_multiview_playing_here">Diputar di sini</string>
     <string name="iptv_multiview_pane">Panel %1$d</string>
     <string name="iptv_multiview_current">SAAT INI</string>
@@ -74,7 +73,6 @@
     <string name="iptv_multiview_error_lost">"Koneksi ke stream ini terputus. Coba lagi atau pilih saluran lain."</string>
     <string name="iptv_multiview_error_start">"TV ini tidak dapat memulai stream ini. Coba saluran lain."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
-    <string name="iptv_multiview_multiview_2">"Multiview"</string>
     <string name="iptv_multiview_playlist">"Playlist"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>

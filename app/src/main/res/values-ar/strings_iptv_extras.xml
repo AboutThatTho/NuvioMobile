@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">القوائم · زر OK يشغّل أحدها أو يوقفه، والأسهم تنقله</string>
     <string name="iptv_gear_add_playlist_group_row">+  إضافة مجموعة قائمة تشغيل…</string>
     <string name="iptv_gear_add_playlist_group_hint">أي مجموعة من أي قائمة تشغيل، بما فيها مجموعاتك</string>
-    <string name="iptv_gear_info_bar_stays_hint">بعد تغيير القناة أو الضغط على OK</string>
     <string name="iptv_calendar_on_channel">على %1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">لم يُعلن عن شيء بعد</string>
     <string name="iptv_calendar_recording_gone">هذا التسجيل لم يعد موجودًا</string>
@@ -553,7 +552,6 @@
     <string name="iptv_player_stop_watching">إيقاف المشاهدة</string>
     <string name="iptv_player_back_to_live">العودة إلى المباشر</string>
     <string name="iptv_player_go_live">إلى البث المباشر</string>
-    <string name="iptv_player_sleep_timer_off">مؤقت النوم متوقف</string>
     <string name="iptv_player_sleep_timer_set">مؤقت النوم: %1$d دقيقة</string>
     <string name="iptv_player_bell_on_it">عليه</string>
     <string name="iptv_player_screen_size_set">حجم الشاشة: %1$s</string>
@@ -604,7 +602,6 @@
     <string name="iptv_sports_live_table_line">الجدول المباشر: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · الجدول المباشر</string>
     <string name="iptv_sports_ok_game_info">OK · معلومات المباراة</string>
-    <string name="iptv_multiview_sports_kicker">الرياضة</string>
     <string name="iptv_multiview_streams">المصادر</string>
     <string name="iptv_multiview_all_panes">كل الأجزاء</string>
     <string name="iptv_multiview_full_screen">ملء الشاشة</string>

@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Nalaganje podrobnosti…</string>
     <string name="iptv_od_choose_version">Izberite različico</string>
     <string name="iptv_od_play">Predvajaj</string>
-    <string name="iptv_od_play_version">Predvajaj · %1$s</string>
     <string name="iptv_od_season">Sezona %1$d</string>
     <string name="iptv_od_no_episodes">Ponudnik ni navedel nobene epizode.</string>
     <string name="iptv_od_download">Prenesi</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Shranjevanje v %1$s</string>
     <string name="iptv_od_saving_to_free">Shranjevanje v %1$s · prosto %2$s</string>
     <string name="iptv_od_choose_dl_folder">Izberi mapo za prenose</string>
-    <string name="iptv_od_change_folder">Spremeni mapo</string>
     <string name="iptv_od_no_downloads">Še ni prenosov</string>
     <string name="iptv_od_no_downloads_folder">Izberite mapo za prenose, nato prenašajte filme in epizode iz On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Filmi in epizode, ki jih prenesete iz On Demand, so prikazani tukaj.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Čakalna vrsta</string>
     <string name="iptv_od_no_movies">Še ni shranjenih filmov.</string>
     <string name="iptv_od_no_episodes_saved">Še ni prenesenih epizod.</string>
-    <string name="iptv_od_queue_empty">Nič ne čaka. Prenosi, ki čakajo ali se niso končali, so prikazani tukaj.</string>
     <string name="iptv_od_remove_all_of">Odstranim vse iz %1$s?</string>
     <string name="iptv_od_episode_count">Epizode: %1$d</string>
     <string name="iptv_od_episodes_with_files">Epizode: %1$d, s shranjenimi datotekami</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Shranjeno · %1$s</string>
     <string name="iptv_od_download_failed">Prenos ni uspel</string>
     <string name="iptv_od_progress">%1$s od %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Epizoda</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK za ponovni poskus</string>
     <string name="iptv_od_waiting">Čaka</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">Serija</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Mape za prenose ni bilo mogoče odpreti.</string>
-    <string name="iptv_od_download_badge">"PREN"</string>
     <string name="iptv_od_adding_genres">"Dodajanje žanrov… še %1$s"</string>
     <string name="iptv_od_find_in">Najdi v On Demand</string>
     <string name="iptv_od_find_none">Nič ni bilo najdeno. Poskusite s krajšim imenom ali tistim, ki ga uporablja vaš ponudnik.</string>

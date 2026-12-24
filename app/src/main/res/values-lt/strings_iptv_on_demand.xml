@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Įkeliama informacija…</string>
     <string name="iptv_od_choose_version">Pasirinkite versiją</string>
     <string name="iptv_od_play">Leisti</string>
-    <string name="iptv_od_play_version">Leisti · %1$s</string>
     <string name="iptv_od_season">%1$d sezonas</string>
     <string name="iptv_od_no_episodes">Teikėjas nenurodė jokių serijų.</string>
     <string name="iptv_od_download">Atsisiųsti</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Išsaugoma į %1$s</string>
     <string name="iptv_od_saving_to_free">Išsaugoma į %1$s · laisva %2$s</string>
     <string name="iptv_od_choose_dl_folder">Pasirinkti atsisiuntimų aplanką</string>
-    <string name="iptv_od_change_folder">Keisti aplanką</string>
     <string name="iptv_od_no_downloads">Atsisiuntimų dar nėra</string>
     <string name="iptv_od_no_downloads_folder">Pasirinkite atsisiuntimų aplanką, tada atsisiųskite filmus ir serijas iš On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Čia rodomi filmai ir serijos, atsisiųsti iš On Demand.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Eilė</string>
     <string name="iptv_od_no_movies">Išsaugotų filmų dar nėra.</string>
     <string name="iptv_od_no_episodes_saved">Atsisiųstų serijų dar nėra.</string>
-    <string name="iptv_od_queue_empty">Niekas nelaukia. Laukiantys ar nebaigti atsisiuntimai rodomi čia.</string>
     <string name="iptv_od_remove_all_of">Pašalinti viską iš %1$s?</string>
     <string name="iptv_od_episode_count">Serijos: %1$d</string>
     <string name="iptv_od_episodes_with_files">Serijos: %1$d, su išsaugotais failais</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Išsaugota · %1$s</string>
     <string name="iptv_od_download_failed">Atsisiųsti nepavyko</string>
     <string name="iptv_od_progress">%1$s iš %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Serija</string>
     <string name="iptv_od_movie">Filmas</string>
     <string name="iptv_od_ok_retry">OK – bandyti dar kartą</string>
     <string name="iptv_od_waiting">Laukia</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">Serialas</string>
     <string name="iptv_on_demand_kind_movie">Filmas</string>
     <string name="iptv_od_dl_folder_failed">Nepavyko atidaryti atsisiuntimų aplanko.</string>
-    <string name="iptv_od_download_badge">"ATS"</string>
     <string name="iptv_od_adding_genres">"Pridedami žanrai… liko %1$s"</string>
     <string name="iptv_od_find_in">Rasti On Demand</string>
     <string name="iptv_od_find_none">Nieko nerasta. Pabandykite trumpesnį pavadinimą arba tą, kurį naudoja jūsų tiekėjas.</string>

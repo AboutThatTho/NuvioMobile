@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">LİSTELER · OK açar/kapatır, oklar taşır</string>
     <string name="iptv_gear_add_playlist_group_row">+  Çalma listesi grubu ekle…</string>
     <string name="iptv_gear_add_playlist_group_hint">Herhangi bir çalma listesinden herhangi bir grup, seninkiler de dahil</string>
-    <string name="iptv_gear_info_bar_stays_hint">Kanal değiştirdikten veya OK\'e bastıktan sonra</string>
     <string name="iptv_calendar_on_channel">%1$s kanalında · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Henüz duyurulmadı</string>
     <string name="iptv_calendar_recording_gone">Bu kayıt artık yok</string>
@@ -553,7 +552,6 @@
     <string name="iptv_player_stop_watching">İzlemeyi durdur</string>
     <string name="iptv_player_back_to_live">Canlıya dön</string>
     <string name="iptv_player_go_live">Canlıya dön</string>
-    <string name="iptv_player_sleep_timer_off">Uyku zamanlayıcısı kapalı</string>
     <string name="iptv_player_sleep_timer_set">Uyku zamanlayıcısı: %1$d dk</string>
     <string name="iptv_player_bell_on_it">Açık</string>
     <string name="iptv_player_screen_size_set">Ekran boyutu: %1$s</string>
@@ -604,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Canlı tablo: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Canlı tablo</string>
     <string name="iptv_sports_ok_game_info">OK · Maç bilgisi</string>
-    <string name="iptv_multiview_sports_kicker">SPOR</string>
     <string name="iptv_multiview_streams">Yayınlar</string>
     <string name="iptv_multiview_all_panes">Tüm bölmeler</string>
     <string name="iptv_multiview_full_screen">Tam ekran</string>

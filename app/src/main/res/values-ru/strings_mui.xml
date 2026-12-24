@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Переименовать канал</string>
     <string name="mui_channel_number">Номер канала</string>
     <string name="mui_category_options">Параметры категории</string>
-    <string name="mui_this_channel_isn_t_playing">Этот канал не вещает</string>
-    <string name="mui_press_up_or_down_for_another_channel">Нажмите «Вверх» или «Вниз» для другого канала</string>
-    <string name="mui_languages">Языки</string>
-    <string name="mui_audio_tracks">Аудиодорожки</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Отслеживайте команды и лиги, чтобы собрать «Мой спорт»</string>
     <string name="mui_their_games_results_and_tables_show_up">Здесь появятся их игры, результаты и таблицы.</string>
     <string name="mui_replays_and_highlights">Повторы и лучшие моменты</string>

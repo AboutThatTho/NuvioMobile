@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Ayrıntılar yükleniyor…</string>
     <string name="iptv_od_choose_version">Bir sürüm seçin</string>
     <string name="iptv_od_play">Oynat</string>
-    <string name="iptv_od_play_version">Oynat · %1$s</string>
     <string name="iptv_od_season">%1$d. Sezon</string>
     <string name="iptv_od_no_episodes">Sağlayıcı hiç bölüm listelemedi.</string>
     <string name="iptv_od_download">İndir</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Kaydediliyor: %1$s</string>
     <string name="iptv_od_saving_to_free">Kaydediliyor: %1$s · %2$s boş</string>
     <string name="iptv_od_choose_dl_folder">İndirme Klasörü Seç</string>
-    <string name="iptv_od_change_folder">Klasörü Değiştir</string>
     <string name="iptv_od_no_downloads">Henüz indirme yok</string>
     <string name="iptv_od_no_downloads_folder">Bir indirme klasörü seçin, ardından On Demand\'den film ve bölüm indirin.</string>
     <string name="iptv_od_no_downloads_hint">On Demand\'den indirdiğiniz filmler ve bölümler burada görünür.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Sıra</string>
     <string name="iptv_od_no_movies">Henüz kaydedilmiş film yok.</string>
     <string name="iptv_od_no_episodes_saved">Henüz indirilmiş bölüm yok.</string>
-    <string name="iptv_od_queue_empty">Bekleyen bir şey yok. Bekleyen veya bitmeyen indirmeler burada görünür.</string>
     <string name="iptv_od_remove_all_of">%1$s içindekilerin tümü kaldırılsın mı?</string>
     <string name="iptv_od_episode_count">Bölümler: %1$d</string>
     <string name="iptv_od_episodes_with_files">Bölümler: %1$d, kayıtlı dosyalarıyla birlikte</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Kaydedildi · %1$s</string>
     <string name="iptv_od_download_failed">İndirme başarısız</string>
     <string name="iptv_od_progress">%1$s / %2$s · %%%3$d</string>
-    <string name="iptv_od_episode">Bölüm</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">Yeniden denemek için OK</string>
     <string name="iptv_od_waiting">Bekliyor</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">"Diziler"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">İndirme klasörü açılamadı.</string>
-    <string name="iptv_od_download_badge">"İND"</string>
     <string name="iptv_od_adding_genres">"Türler ekleniyor… kalan: %1$s"</string>
     <string name="iptv_od_find_in">On Demand içinde bul</string>
     <string name="iptv_od_find_none">Hiçbir şey bulunamadı. Daha kısa bir ad veya sağlayıcınızın kullandığı adı deneyin.</string>

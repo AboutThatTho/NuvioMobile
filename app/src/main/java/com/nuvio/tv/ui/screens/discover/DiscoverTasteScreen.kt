@@ -2,6 +2,10 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.knownToMenu
+import com.nuvio.tv.ui.components.NuvioPageTop
+import androidx.compose.foundation.layout.RowScope
+import com.nuvio.tv.ui.components.NuvioTile
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -62,7 +66,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -146,7 +149,7 @@ internal fun DiscoverTastePage(
                 NuvioTab(stringResource(R.string.discover_taste_start_fresh), false, onStartFresh, (if (first == TASTE_FRESH_KEY) back else Modifier).then(focus(TASTE_FRESH_KEY)), lift = false)
             }
         }
-        DiscoverTasteHead(state, edge.padding(top = if (phone) NuvioTheme.spacing.none else NuvioTheme.spacing.sm)) { if (!phone) tidy() }
+        DiscoverTasteHead(state, edge.padding(top = if (phone) NuvioTheme.spacing.none else NuvioTheme.spacing.sm), atEnd = if (phone) null else ({ tidy() }))
         val row = shownRow(state, viewModel.rowShown.collectAsState().value)
         DiscoverShapingTabs(row, viewModel::showRow, focus, phone, after = entry(first).takeIf { state.thumbs > 0 }, tidy)
         // The pictures take the height that is left, whatever the size of the text around them.
@@ -193,7 +196,7 @@ private fun shownRow(state: DiscoverTasteState, chosen: TasteRowChoice?): String
     }
 
 @Composable
-private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier, atEnd: @Composable () -> Unit) {
+private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier, atEnd: (@Composable RowScope.() -> Unit)?) {
     val working = state.working
     val few = state.titlesUsed < DISCOVER_TASTE_MIN_TITLES
     val line = when {
@@ -202,14 +205,7 @@ private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier, atE
         else -> tasteSentence(state)
     }
     Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)) {
-        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                stringResource(if (few && !working) R.string.discover_taste_new else R.string.discover_your_taste),
-                style = MaterialTheme.typography.headlineLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f)
-            )
-            atEnd()
-        }
-        Text(line, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        NuvioPageTop(stringResource(if (few && !working) R.string.discover_taste_new else R.string.discover_your_taste), subtitle = line, actions = atEnd)
         if (working) DiscoverTrack(state.done.toFloat() / state.total.coerceAtLeast(1), Modifier.fillMaxWidth(.4f))
     }
 }
@@ -292,7 +288,7 @@ private fun DiscoverStatsBar(onOpen: () -> Unit, modifier: Modifier) {
     val open by rememberUpdatedState(onOpen)
     Card(
         onClick = onOpen,
-        modifier = modifier.fillMaxWidth().height(STATS_BAR).onKeyEvent {
+        modifier = modifier.knownToMenu().fillMaxWidth().height(STATS_BAR).onKeyEvent {
             if (it.type != KeyEventType.KeyDown || it.key != Key.DirectionDown) return@onKeyEvent false
             // A held Down stops here; it takes a press of its own to go on.
             if (it.nativeKeyEvent.repeatCount == 0) open()
@@ -320,16 +316,11 @@ private fun DiscoverStatsBar(onOpen: () -> Unit, modifier: Modifier) {
 @Composable
 private fun DiscoverPosterTile(title: DiscoverShapingTitle, width: Dp, onClick: () -> Unit, modifier: Modifier) {
     val shape = RoundedCornerShape(NuvioTheme.radii.md)
-    Card(
+    NuvioTile(
         onClick = onClick,
         modifier = modifier
             .size(width = width, height = width * 1.5f),
-        shape = CardDefaults.shape(shape),
-        scale = CardDefaults.scale(focusedScale = 1f),
-        colors = CardDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard, contentColor = NuvioTheme.colors.TextPrimary, focusedContainerColor = NuvioTheme.colors.BackgroundCard, focusedContentColor = NuvioTheme.colors.TextPrimary),
-        border = CardDefaults.border(
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
-        )
+        shape = shape
     ) {
         Box(Modifier.fillMaxSize()) {
             AsyncImage(
@@ -403,13 +394,11 @@ internal fun DiscoverTasteDialogs(
 private fun DiscoverFace(person: DiscoverTastePerson, size: Dp, slot: Dp, onClick: () -> Unit, modifier: Modifier) {
     val facePlaceholder = "#%06X".format(NuvioTheme.colors.BackgroundElevated.toArgb() and 0xFFFFFF)
     Column(Modifier.width(slot), horizontalAlignment = Alignment.CenterHorizontally) {
-        Card(
+        NuvioTile(
             onClick = onClick,
             modifier = modifier.size(size),
-            shape = CardDefaults.shape(CircleShape),
-            scale = CardDefaults.scale(focusedScale = 1f),
-            colors = CardDefaults.colors(containerColor = Color.Transparent, focusedContainerColor = Color.Transparent),
-            border = CardDefaults.border(focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = CircleShape))
+            shape = CircleShape,
+            fill = Color.Transparent
         ) {
             ProfileAvatarCircle(name = person.name, colorHex = facePlaceholder, size = size, avatarImageUrl = person.photo)
         }

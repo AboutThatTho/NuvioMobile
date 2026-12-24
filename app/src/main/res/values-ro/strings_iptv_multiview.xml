@@ -32,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">Niciun canal corespunzător.</string>
     <string name="iptv_multiview_folded">Pliat</string>
     <string name="iptv_multiview_open">Deschis</string>
-    <string name="iptv_multiview_no_program_info">Nicio informație despre program</string>
     <string name="iptv_multiview_playing_here">Se redă aici</string>
     <string name="iptv_multiview_pane">Panoul %1$d</string>
     <string name="iptv_multiview_current">CURENT</string>
@@ -75,7 +74,6 @@
     <string name="iptv_multiview_error_failed">"Acest stream nu a putut fi redat. Reîncearcă sau alege alt canal."</string>
     <string name="iptv_multiview_error_lost">"S-a pierdut conexiunea la acest stream. Reîncearcă sau alege alt canal."</string>
     <string name="iptv_multiview_error_start">"Acest TV nu a putut porni streamul. Încearcă alt canal."</string>
-    <string name="iptv_multiview_multiview_2">"Multiview"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
 </resources>

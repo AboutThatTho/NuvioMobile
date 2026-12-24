@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.knownToMenu
+import com.nuvio.tv.ui.components.NuvioTile
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.activity.compose.BackHandler
@@ -80,7 +82,7 @@ fun DiscoverPickerScreen(
             .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
-        DiscoverPageTitle(stringResource(R.string.discover_picker_title), inset = 0.dp)
+        DiscoverPageTitle(stringResource(R.string.discover_picker_title))
         val upright = com.nuvio.tv.mobile.rememberIsMobileView()
         if (upright) Row(Modifier.mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
             DiscoverSliceGroup.entries.filter { it.inPicker }.forEach { group ->
@@ -129,16 +131,16 @@ private fun DiscoverGroupItem(label: String, selected: Boolean, onFocused: () ->
     val secondary = NuvioTheme.colors.Secondary
     Card(
         onClick = onFocused,
-        modifier = modifier
+        modifier = modifier.knownToMenu()
             .then(if (across) Modifier.fillMaxWidth() else Modifier)
             .onFocusChanged { if (it.isFocused) onFocused() },
         shape = CardDefaults.shape(shape),
         scale = CardDefaults.scale(focusedScale = 1f),
         colors = CardDefaults.colors(
             containerColor = if (selected) secondary.copy(alpha = .2f) else Color.Transparent,
-            focusedContainerColor = secondary,
+            focusedContainerColor = NuvioTheme.colors.FocusBackground,
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.OnSecondary
+            focusedContentColor = NuvioTheme.colors.TextPrimary
         ),
         border = CardDefaults.border(
             focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
@@ -157,19 +159,12 @@ private fun DiscoverGroupItem(label: String, selected: Boolean, onFocused: () ->
 @Composable
 private fun DiscoverTile(tile: DiscoverPickerTile, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(NuvioTheme.radii.md)
-    Card(
+    NuvioTile(
         onClick = onClick,
         modifier = modifier
             .fillMaxWidth()
             .aspectRatio(16f / 9f),
-        shape = CardDefaults.shape(shape),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.BackgroundCard
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = shape)
-        )
+        shape = shape
     ) {
         Box(Modifier.fillMaxSize()) {
             if (tile.cover != null) {

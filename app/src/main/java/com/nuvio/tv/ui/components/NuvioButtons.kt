@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -153,7 +152,7 @@ fun NuvioButtonSurface(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
-        modifier = modifier
+        modifier = modifier.knownToMenu()
             .onSizeChanged { width = with(density) { it.width.toDp() } }
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier)
             .semantics {
@@ -161,12 +160,16 @@ fun NuvioButtonSurface(
                 if (selected) this.selected = true
             },
         colors = nuvioButtonColors(selected, primary),
-        border = ButtonDefaults.border(border = if (primary) Border.None else skinTabBorder(selected, CircleShape)),
-        scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width) else 1f),
+        shape = ButtonDefaults.shape(skinControlShape()),
+        border = ButtonDefaults.border(border = if (primary) Border.None else skinTabBorder(selected, skinControlShape())),
+        scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width, NuvioTheme.skin.parts.buttonLift) else 1f),
         contentPadding = contentPadding,
         content = content
     )
 }
+
+/** A resting button's fill where the usual one is too close to what is behind it (a Sports pop-up); null: the usual one. */
+internal val LocalButtonRest = androidx.compose.runtime.compositionLocalOf<androidx.compose.ui.graphics.Color?> { null }
 
 /** A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere. */
 @OptIn(ExperimentalTvMaterial3Api::class)
@@ -175,7 +178,7 @@ internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = fal
     containerColor = when {
         primary -> NuvioTheme.colors.Secondary
         selected -> skinTabFill()
-        else -> NuvioButtonColors.container
+        else -> LocalButtonRest.current ?: NuvioButtonColors.container
     },
     contentColor = when {
         primary -> NuvioTheme.colors.OnSecondary
@@ -183,7 +186,8 @@ internal fun nuvioButtonColors(selected: Boolean = false, primary: Boolean = fal
         else -> NuvioButtonColors.content
     },
     focusedContainerColor = NuvioButtonColors.focusedContainer,
-    focusedContentColor = NuvioButtonColors.focusedContent
+    focusedContentColor = NuvioButtonColors.focusedContent,
+    disabledContainerColor = NuvioTheme.colors.DisabledContainer
 )
 
 /**
@@ -208,7 +212,7 @@ fun NuvioButtonLook(
         focused -> NuvioButtonColors.focusedContainer
         primary -> NuvioTheme.colors.Secondary
         selected -> skinTabFill()
-        else -> NuvioButtonColors.container
+        else -> LocalButtonRest.current ?: NuvioButtonColors.container
     }
     val ink = when {
         focused -> NuvioButtonColors.focusedContent
@@ -216,16 +220,17 @@ fun NuvioButtonLook(
         selected -> skinTabInk()
         else -> NuvioButtonColors.content
     }
+    val most = NuvioTheme.skin.parts.buttonLift
     val iconSize = (height * ICON_SHARE).coerceAtMost(NUVIO_ROUND_ICON)
     Row(
         modifier
             .then(if (text == null) Modifier.size(height) else Modifier.height(height))
             .graphicsLayer {
-                val lift = if (focused) nuvioLift(size.width.toDp()) else 1f
+                val lift = if (focused) nuvioLift(size.width.toDp(), most) else 1f
                 scaleX = lift
                 scaleY = lift
             }
-            .background(fill, CircleShape)
+            .background(fill, skinControlShape())
             .then(if (text == null) Modifier else Modifier.padding(horizontal = height * SIDE_SHARE)),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.CenterHorizontally),
         verticalAlignment = Alignment.CenterVertically

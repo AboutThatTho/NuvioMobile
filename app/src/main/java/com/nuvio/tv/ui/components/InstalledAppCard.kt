@@ -137,7 +137,7 @@ fun InstalledAppCard(
         Card(
             onClick = onClick,
             onLongClick = onLongClick,
-            modifier = modifier
+            modifier = modifier.knownToMenu()
                 .onFocusChanged { focused = it.isFocused }
                 .fillMaxSize()
                 .then(if (isPill && pillHeight != null) Modifier.height(pillHeight) else Modifier.aspectRatio(

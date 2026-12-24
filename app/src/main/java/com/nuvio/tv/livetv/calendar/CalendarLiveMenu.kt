@@ -39,6 +39,7 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.record.LiveTvNotice
@@ -156,7 +157,7 @@ internal fun whenLabel(context: Context, ms: Long, now: Long, use24h: Boolean): 
         0L -> context.getString(R.string.iptv_calendar_when_today, clock)
         1L -> context.getString(R.string.iptv_calendar_when_tomorrow, clock)
         in 2L..6L -> day.format(java.time.format.DateTimeFormatter.ofPattern("EEE")) + " " + clock
-        else -> day.format(java.time.format.DateTimeFormatter.ofPattern("EEE MMM d")) + " " + clock
+        else -> day.format(java.time.format.DateTimeFormatter.ofPattern(datePattern("EEEMMMd"))) + " " + clock
     }
 }
 

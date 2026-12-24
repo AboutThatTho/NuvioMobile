@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Načítání podrobností…</string>
     <string name="iptv_od_choose_version">Vyberte verzi</string>
     <string name="iptv_od_play">Přehrát</string>
-    <string name="iptv_od_play_version">Přehrát · %1$s</string>
     <string name="iptv_od_season">Řada %1$d</string>
     <string name="iptv_od_no_episodes">Poskytovatel neuvedl žádné díly.</string>
     <string name="iptv_od_download">Stáhnout</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Ukládání do %1$s</string>
     <string name="iptv_od_saving_to_free">Ukládání do %1$s · volno %2$s</string>
     <string name="iptv_od_choose_dl_folder">Vybrat složku pro stahování</string>
-    <string name="iptv_od_change_folder">Změnit složku</string>
     <string name="iptv_od_no_downloads">Zatím nic staženo</string>
     <string name="iptv_od_no_downloads_folder">Vyberte složku pro stahování a pak stahujte filmy a díly z On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Zde se zobrazí filmy a díly stažené z On Demand.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Fronta</string>
     <string name="iptv_od_no_movies">Zatím žádné uložené filmy.</string>
     <string name="iptv_od_no_episodes_saved">Zatím žádné stažené díly.</string>
-    <string name="iptv_od_queue_empty">Nic nečeká. Zde se zobrazí čekající a nedokončená stahování.</string>
     <string name="iptv_od_remove_all_of">Odebrat vše z %1$s?</string>
     <string name="iptv_od_episode_count">Díly: %1$d</string>
     <string name="iptv_od_episodes_with_files">Díly: %1$d, s uloženými soubory</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Uloženo · %1$s</string>
     <string name="iptv_od_download_failed">Stahování selhalo</string>
     <string name="iptv_od_progress">%1$s z %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Díl</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK pro nový pokus</string>
     <string name="iptv_od_waiting">Čeká</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">"Seriály"</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Složku stahování se nepodařilo otevřít.</string>
-    <string name="iptv_od_download_badge">"STAŽ."</string>
     <string name="iptv_od_adding_genres">"Přidávání žánrů… zbývá %1$s"</string>
     <string name="iptv_od_find_in">Najít v On Demand</string>
     <string name="iptv_od_find_none">Nic nenalezeno. Zkuste kratší název nebo ten, který používá váš poskytovatel.</string>

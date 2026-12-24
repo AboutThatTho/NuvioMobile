@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.NuvioTypography
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.BoxScope
@@ -63,7 +64,7 @@ fun BoxScope.YouTubeChatOverlay(viewModel: YouTubePlayerViewModel, appearance: C
             .align(alignment)
             .padding(24.dp)
             .width(width)
-            .clip(RoundedCornerShape(10.dp))
+            .clip(RoundedCornerShape(NuvioTheme.radii.md))
             .background(background)
             .padding(10.dp)
     ) {

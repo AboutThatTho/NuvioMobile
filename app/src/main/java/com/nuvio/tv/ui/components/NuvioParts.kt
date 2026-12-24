@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -127,7 +126,7 @@ private val MESSAGE_WIDTH = 560.dp
 /** How a text box looks: its fill, corner and edge, and the theme's highlight while [focused]. The text's padding is the caller's. */
 @Composable
 fun Modifier.nuvioFieldLook(focused: Boolean): Modifier {
-    val shape = RoundedCornerShape(NuvioTheme.radii.md)
+    val shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
     val rest = NuvioTheme.colors.BackgroundElevated
     return clip(shape)
         .background(if (focused) skinFocusFill(rest) else rest)
@@ -136,13 +135,22 @@ fun Modifier.nuvioFieldLook(focused: Boolean): Modifier {
 
 /**
  * How a row of a list looks: [rest] behind it, and the theme's highlight and ring while [focused]. One row in a list has
- * the highlight at a time; a chosen row says so with [rest]. The height and the padding are the caller's.
+ * the highlight at a time; a chosen row says so with [rest]. [edge] is a line round it at rest, for rows drawn as cards.
+ * The height and the padding are the caller's. The redesigned pages' rows are `MuiFocusBox(row = true)`.
  */
 @Composable
-fun Modifier.nuvioRowLook(focused: Boolean, shape: Shape = RoundedCornerShape(NuvioTheme.radii.md), rest: Color = Color.Transparent): Modifier =
-    clip(shape)
+fun Modifier.nuvioRowLook(
+    focused: Boolean,
+    shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner),
+    rest: Color = Color.Transparent,
+    edge: BorderStroke? = null
+): Modifier {
+    // A row filled at rest is a card, with the theme's light edge (skinCard).
+    val rim = NuvioTheme.skin.controlRim?.takeIf { rest != Color.Transparent }?.let { BorderStroke(NuvioTheme.spacing.hairline, it) }
+    return clip(shape)
         .background(if (focused) NuvioTheme.colors.FocusBackground else rest)
-        .border(if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+        .border(if (focused) skinControlRing(NuvioTheme.spacing.xxs) else edge ?: rim ?: BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+}
 
 /** The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there. */
 val LocalNuvioDensity = compositionLocalOf<Density?> { null }

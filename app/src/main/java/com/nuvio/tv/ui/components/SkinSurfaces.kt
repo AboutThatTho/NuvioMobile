@@ -29,6 +29,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
@@ -175,6 +177,13 @@ fun skinControlRing(width: Dp, alpha: Float = 1f, filled: Boolean = false): Bord
     // Never a hairline: it has to be seen from the sofa.
     return BorderStroke(width.coerceAtLeast(NuvioTheme.spacing.xxs), (if (filled) NuvioTheme.colors.TextPrimary else ring).copy(alpha = alpha))
 }
+
+/** The theme's corner [corner] as a shape; round ends where it is `radii.full`. */
+internal fun skinShape(corner: Dp): Shape = if (corner >= NuvioTheme.radii.full) CircleShape else RoundedCornerShape(corner)
+
+/** The shape of a button or a tab. */
+@Composable
+fun skinControlShape(): Shape = skinShape(NuvioTheme.skin.parts.controlCorner)
 
 /** Fill of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic]. */
 @Composable

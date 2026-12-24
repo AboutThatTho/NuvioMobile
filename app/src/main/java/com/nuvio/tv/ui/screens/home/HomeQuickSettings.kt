@@ -448,7 +448,7 @@ private data class QuickTile(val id: HomeQuickTile, val icon: ImageVector, val v
 /** Google TV's Quick Settings layout, in Nuvio's button colours (NuvioButtonColors): white with dark text when focused. */
 @Composable
 private fun QuickSettingsTile(tile: QuickTile, moving: Boolean, onLongClick: () -> Unit, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(NuvioTheme.radii.xxl)
     Card(
         onClick = tile.onClick,
         onLongClick = onLongClick,

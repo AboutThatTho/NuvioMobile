@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">LISTAS · OK activa o desactiva, las flechas lo mueven</string>
     <string name="iptv_gear_add_playlist_group_row">+  Añadir un grupo de la lista…</string>
     <string name="iptv_gear_add_playlist_group_hint">Cualquier grupo de cualquier lista, también los tuyos</string>
-    <string name="iptv_gear_info_bar_stays_hint">Después de cambiar de canal o pulsar OK</string>
     <string name="iptv_calendar_on_channel">En %1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Aún no se ha anunciado nada</string>
     <string name="iptv_calendar_recording_gone">Esa grabación ya no está</string>
@@ -553,7 +552,6 @@
     <string name="iptv_player_stop_watching">Dejar de ver</string>
     <string name="iptv_player_back_to_live">Volver al directo</string>
     <string name="iptv_player_go_live">Ir al directo</string>
-    <string name="iptv_player_sleep_timer_off">Temporizador de apagado desactivado</string>
     <string name="iptv_player_sleep_timer_set">Temporizador de apagado: %1$d min</string>
     <string name="iptv_player_bell_on_it">Activado</string>
     <string name="iptv_player_screen_size_set">Tamaño de pantalla: %1$s</string>
@@ -604,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Tabla en directo: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Tabla en directo</string>
     <string name="iptv_sports_ok_game_info">OK · Info del partido</string>
-    <string name="iptv_multiview_sports_kicker">DEPORTES</string>
     <string name="iptv_multiview_streams">Fuentes</string>
     <string name="iptv_multiview_all_panes">Todos los paneles</string>
     <string name="iptv_multiview_full_screen">Pantalla completa</string>

@@ -40,8 +40,10 @@ internal val RobotoFlexFamily = FontFamily(
 internal fun Typography.withHeadings(family: FontFamily): Typography = copy(
     displayLarge = displayLarge.copy(fontFamily = family),
     displayMedium = displayMedium.copy(fontFamily = family),
+    displaySmall = displaySmall.copy(fontFamily = family),
     headlineLarge = headlineLarge.copy(fontFamily = family),
     headlineMedium = headlineMedium.copy(fontFamily = family),
+    headlineSmall = headlineSmall.copy(fontFamily = family),
     titleLarge = titleLarge.copy(fontFamily = family)
 )
 
@@ -98,6 +100,9 @@ fun buildNuvioTypography(fontFamily: FontFamily): Typography = Typography(
         lineHeight = 44.sp,
         letterSpacing = 0.sp
     ),
+    // Fork: left out, these two were drawn in the system's font. The TV library's size and weight are kept.
+    displaySmall = Typography().displaySmall.copy(fontFamily = fontFamily),
+    headlineSmall = Typography().headlineSmall.copy(fontFamily = fontFamily),
     headlineLarge = TextStyle(
         fontFamily = fontFamily,
         fontWeight = FontWeight.SemiBold,

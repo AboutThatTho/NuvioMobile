@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">正在載入詳細資訊…</string>
     <string name="iptv_od_choose_version">選擇版本</string>
     <string name="iptv_od_play">播放</string>
-    <string name="iptv_od_play_version">播放 · %1$s</string>
     <string name="iptv_od_season">第 %1$d 季</string>
     <string name="iptv_od_no_episodes">供應商未列出任何集數。</string>
     <string name="iptv_od_download">下載</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">儲存到 %1$s</string>
     <string name="iptv_od_saving_to_free">儲存到 %1$s · 可用 %2$s</string>
     <string name="iptv_od_choose_dl_folder">選擇下載資料夾</string>
-    <string name="iptv_od_change_folder">變更資料夾</string>
     <string name="iptv_od_no_downloads">目前沒有下載</string>
     <string name="iptv_od_no_downloads_folder">選擇下載資料夾，然後從 On Demand 下載電影和影集。</string>
     <string name="iptv_od_no_downloads_hint">從 On Demand 下載的電影和影集會顯示在這裡。</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">佇列</string>
     <string name="iptv_od_no_movies">目前沒有已儲存的電影。</string>
     <string name="iptv_od_no_episodes_saved">目前沒有已下載的集數。</string>
-    <string name="iptv_od_queue_empty">沒有等待中的項目。等待中或未完成的下載會顯示在這裡。</string>
     <string name="iptv_od_remove_all_of">要刪除 %1$s 的全部內容嗎？</string>
     <string name="iptv_od_episode_count">集數：%1$d</string>
     <string name="iptv_od_episodes_with_files">集數：%1$d，包括已儲存的檔案</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">已儲存 · %1$s</string>
     <string name="iptv_od_download_failed">下載失敗</string>
     <string name="iptv_od_progress">%1$s / %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">集</string>
     <string name="iptv_od_movie">電影</string>
     <string name="iptv_od_ok_retry">按 OK 重試</string>
     <string name="iptv_od_waiting">等待中</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">"劇集"</string>
     <string name="iptv_on_demand_kind_movie">電影</string>
     <string name="iptv_od_dl_folder_failed">無法開啟下載資料夾。</string>
-    <string name="iptv_od_download_badge">"下載"</string>
     <string name="iptv_od_adding_genres">"正在新增類型…還剩 %1$s"</string>
     <string name="iptv_od_find_in">在 On Demand 中尋找</string>
     <string name="iptv_od_find_none">找不到任何內容。請嘗試更短的名稱，或您的服務商使用的名稱。</string>
