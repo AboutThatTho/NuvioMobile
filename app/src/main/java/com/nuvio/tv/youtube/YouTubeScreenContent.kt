@@ -458,7 +458,7 @@ private fun ChannelsSplit(
                         .then(if (i == 0 && firstFocus != null) Modifier.focusRequester(firstFocus) else Modifier)
                         .then(if (i == 0 && upFocus != null) Modifier.focusProperties { up = upFocus } else Modifier)
                         .then(if (isCurrent) Modifier.focusRequester(currentChannelFocus) else Modifier)
-                        .nuvioRowLook(focused, RoundedCornerShape(10.dp), if (isCurrent) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
+                        .nuvioRowLook(focused, RoundedCornerShape(NuvioTheme.radii.md), if (isCurrent) com.nuvio.tv.ui.theme.NuvioTheme.colors.FocusBackground else CardBg)
                         .onFocusChanged {
                             focused = it.isFocused
                             if (it.isFocused) {

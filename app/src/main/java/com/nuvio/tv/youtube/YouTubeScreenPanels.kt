@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,7 +48,7 @@ internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
     Box(Modifier.fillMaxSize(), Alignment.Center) {
         Row(horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically) {
             qr?.let {
-                Image(it, contentDescription = stringResource(R.string.nutube_qr_sign_in), modifier = Modifier.size(260.dp).clip(RoundedCornerShape(12.dp)))
+                Image(it, contentDescription = stringResource(R.string.nutube_qr_sign_in), modifier = Modifier.size(260.dp).clip(RoundedCornerShape(NuvioTheme.radii.md)))
             }
             Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 Text(stringResource(R.string.nutube_sign_in_title), style = androidx.tv.material3.MaterialTheme.typography.headlineSmall, color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary, modifier = Modifier.spokenHeading())

@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import android.content.Context
 import android.os.Handler
 import android.os.Looper
@@ -175,7 +176,7 @@ fun BoxScope.SponsorSkipCard() {
         Modifier
             .align(Alignment.BottomStart)
             .padding(start = 32.dp, bottom = 110.dp)
-            .skinPanel(RoundedCornerShape(10.dp), border = null, kind = SkinPanelKind.OVER_VIDEO)
+            .skinPanel(RoundedCornerShape(NuvioTheme.radii.md), border = null, kind = SkinPanelKind.OVER_VIDEO)
             .mobileTap(onClick = { SponsorBlockUi.accept() })
             .padding(horizontal = 16.dp, vertical = 10.dp)
     ) {

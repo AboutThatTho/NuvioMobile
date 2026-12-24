@@ -471,9 +471,9 @@ internal fun ShortsPlayer(
                     .align(Alignment.CenterStart)
                     .padding(start = frameStart)
                     .size(frameWidth, frameHeight)
-                    .clip(RoundedCornerShape(12.dp))
+                    .clip(RoundedCornerShape(NuvioTheme.radii.md))
                     .background(Color.Black)
-                    .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(12.dp))
+                    .border(1.dp, Color.White.copy(alpha = 0.18f), RoundedCornerShape(NuvioTheme.radii.md))
                     .mobileSwipeVertical(onUp = { advance(previous = false) }, onDown = { advance(previous = true) })
                     .mobileTap(onClick = { onOk(ShortsSpot.VIDEO) })
             ) {

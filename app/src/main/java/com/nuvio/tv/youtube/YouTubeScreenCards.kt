@@ -252,7 +252,7 @@ internal fun ItemCard(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(6.dp)
-                        .background(if (item.isLive) YtRed else NuTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(4.dp))
+                        .background(if (item.isLive) YtRed else NuTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(NuvioTheme.radii.xs))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }

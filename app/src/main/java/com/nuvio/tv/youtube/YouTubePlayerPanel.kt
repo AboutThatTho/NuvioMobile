@@ -622,7 +622,7 @@ private fun ChannelRecommendationCard(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(6.dp)
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(NuvioTheme.radii.xs))
                     .background(NuTubeColors.Shade.copy(alpha = 0.75f))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             )
