@@ -53,7 +53,6 @@ internal object LauncherSettingsSync {
         Store("nuvio_radio", local = setOf("recents", "country", "picked_countries")),
         Store("nuvio_radio_collections"),
         Store("nuvio_radio_scrobble"),
-        Store("launcher_radio_pins"),
         Store("nuvio_music_gemini_settings", local = setOf("last_generated_at", "fingerprint")),
     )
     private val byName = stores.associateBy { it.name }

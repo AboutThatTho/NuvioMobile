@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.LibraryMusic
+import androidx.compose.material.icons.filled.LiveTv
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.RadioButtonChecked
@@ -34,7 +35,7 @@ import dagger.hilt.android.EntryPointAccessors
 import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.flow.first
 
-/** The pages of Nuvio that can be pinned to the gear panel, in the order Settings lists them: all but the Live TV guide. [id] is [SideMenuPages]'s. */
+/** The pages of Nuvio that can be pinned to the gear panel, in the order Settings lists them. [id] is [SideMenuPages]'s. */
 internal enum class GearPage(
     private val id: String,
     /** Null for nuTube, whose name isn't translated. */
@@ -46,6 +47,7 @@ internal enum class GearPage(
     NUTUBE(SideMenuPages.YOUTUBE, null, ButtonAction.OpenPage(MappablePage.NUTUBE), iconRes = R.raw.sidebar_nutube),
     MUSIC(SideMenuPages.MUSIC, R.string.music_nav_label, ButtonAction.OpenPage(MappablePage.MUSIC), Icons.Default.LibraryMusic),
     RADIO(SideMenuPages.RADIO, R.string.radio_nav_label, ButtonAction.OpenPage(MappablePage.MUSIC), Icons.Default.Radio),
+    LIVE_TV(SideMenuPages.LIVE_TV, R.string.iptv_settings_live_tv, ButtonAction.OpenTvGuide, Icons.Default.LiveTv),
     SPORTS(SideMenuPages.SPORTS, R.string.button_mapper_page_sports, ButtonAction.OpenPage(MappablePage.SPORTS), Icons.Default.EmojiEvents),
     ON_DEMAND(SideMenuPages.ON_DEMAND, R.string.button_mapper_page_on_demand, ButtonAction.OpenPage(MappablePage.ON_DEMAND), Icons.Default.VideoLibrary),
     RECORDINGS(SideMenuPages.RECORDINGS, R.string.button_mapper_page_recordings, ButtonAction.OpenPage(MappablePage.RECORDINGS), Icons.Default.RadioButtonChecked),
@@ -71,6 +73,7 @@ internal enum class GearPage(
             val hidden = SideMenuPages.hidden(settings.sideMenuHidden)
             return entries.filter { page ->
                 when (page) {
+                    LIVE_TV -> settings.showInSidebar
                     SPORTS -> sportsOn
                     ON_DEMAND -> settings.onDemandEnabled && settings.onDemandInSidebar
                     RECORDINGS -> settings.showInSidebar && settings.recordingsInSidebar

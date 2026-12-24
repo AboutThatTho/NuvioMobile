@@ -4,13 +4,6 @@ package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
-import com.nuvio.tv.music.MusicNoteTile
-import com.nuvio.tv.radio.RadioGearPins
-import com.nuvio.tv.radio.RadioLogos
-import com.nuvio.tv.radio.RadioPlayback
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.content.Context
 import android.content.ContextWrapper
@@ -72,7 +65,7 @@ internal fun rememberMenuApps(packages: List<String>): List<MenuApp> {
     }.value
 }
 
-/** What's pinned to the panel: apps, and radio stations and Nuvio's pages as if they were apps. */
+/** What's pinned to the panel: apps, and Nuvio's pages as if they were apps. */
 @Composable
 internal fun rememberGearPins(ids: List<String>): List<MenuApp> {
     val context = LocalContext.current
@@ -83,14 +76,11 @@ internal fun rememberGearPins(ids: List<String>): List<MenuApp> {
 private val lastPins = mutableMapOf<String, MenuApp>()
 
 private suspend fun loadGearPins(context: Context, ids: List<String>): List<MenuApp> {
-    RadioLogos.init(context)
     val pages = if (ids.any { GearPage.of(it) != null }) GearPage.available(context) else emptyList()
     return ids.mapNotNull { id ->
         val page = GearPage.of(id)
-        val station = RadioGearPins.station(context, id)
         val pin = when {
             page != null -> if (page in pages) MenuApp(id, page.label(context), null, glyph = false) else null
-            station != null -> MenuApp(id, station.name, null, glyph = false, picture = RadioLogos.logoFor(station))
             else -> launcherApps(context).menuApp(id)
         }
         if (pin == null) lastPins.remove(id) else lastPins[id] = pin
@@ -110,12 +100,10 @@ internal fun WarmGearPins() {
 
 private const val WARM_AFTER_MS = 4_000L
 
-/** Opens a pin: the app or page, or the station starts playing. False when the app can't be opened. */
+/** Opens a pin: the app or page. False when the app can't be opened. */
 internal fun openGearPin(context: Context, id: String): Boolean {
     GearPage.of(id)?.let { openGearPage(context, it); return true }
-    val station = RadioGearPins.station(context, id) ?: return launcherApps(context).launch(id)
-    RadioPlayback.play(context, listOf(station), 0)
-    return true
+    return launcherApps(context).launch(id)
 }
 
 /** The panel is open over another app. */
@@ -231,16 +219,6 @@ internal fun MenuAppIcon(app: MenuApp, size: Dp) {
     GearPage.of(app.packageName)?.let { page ->
         val painter = page.iconRes?.let { rememberRawSvgPainter(it, size) } ?: rememberVectorPainter(page.icon!!)
         Icon(painter, contentDescription = app.label, tint = LocalContentColor.current, modifier = Modifier.size(size))
-        return
-    }
-    if (app.picture != null) {
-        coil3.compose.AsyncImage(
-            model = app.picture,
-            contentDescription = app.label,
-            contentScale = ContentScale.Crop,
-            error = painterResource(MusicNoteTile.drawable(app.label)),
-            modifier = Modifier.size(size).clip(RoundedCornerShape(NuvioTheme.radii.xs))
-        )
         return
     }
     val icon = remember(app.icon) { app.icon?.asImageBitmap() }

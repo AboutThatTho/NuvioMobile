@@ -16,7 +16,6 @@ import com.nuvio.tv.music.MusicHomePin
 import com.nuvio.tv.music.MusicPinRow
 import com.nuvio.tv.music.MusicPlaylistPicker
 import com.nuvio.tv.ui.components.NuvioMenuRow
-import com.nuvio.tv.ui.screens.home.HomeGearPins
 import com.nuvio.tv.youtube.NuTubeSheet
 import com.nuvio.tv.youtube.NuTubeSheetRow
 
@@ -27,7 +26,6 @@ internal fun RadioStationMenu(station: RadioStation, onPlay: () -> Unit, onClose
     remember(context) { prepareRadio(context) }
     val favorites by RadioLibrary.favorites.collectAsState()
     val playback by InAppMusic.state.collectAsState()
-    val gearPins by remember(context) { HomeGearPins.flow(context) }.collectAsState()
     var picking by remember { mutableStateOf(false) }
     var collections by remember { mutableStateOf(false) }
     // The song on air, when this station is the one playing and says what is on.
@@ -56,15 +54,6 @@ internal fun RadioStationMenu(station: RadioStation, onPlay: () -> Unit, onClose
             NuTubeSheetRow(stringResource(R.string.music_menu_on_air_to_playlist), onClick = { picking = true })
         }
         MusicPinRow(MusicHomePin.of(station), onClose)
-        val gearId = RadioGearPins.idOf(station)
-        val pinned = gearId in gearPins.orEmpty()
-        NuTubeSheetRow(
-            stringResource(if (pinned) R.string.app_action_unpin_from_gear_panel else R.string.app_action_pin_to_gear_panel),
-            onClick = {
-                onClose()
-                RadioGearPins.setPinned(context, station, !pinned)
-            }
-        )
         if (fromHome) NuTubeSheetRow(stringResource(R.string.music_menu_open_in_radio), onClick = { onClose(); NowPlaying.openRadio() })
     }
 }

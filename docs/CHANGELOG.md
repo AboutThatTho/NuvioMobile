@@ -195,8 +195,8 @@ Everything since 1.2.6-beta.1.
 - The last 6 apps you used are at the top of the panel's Apps drawer.
 - A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
 - Watch Party is in Quick Settings now instead of in Settings: join with a code, see and invite members, change host settings, leave or end it.
-- Pin apps and radio stations to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
-- Pages of Nuvio (like Music or Library) can be in that row too: Settings > Launcher > Quick Settings Bar > Pin to Quick Settings.
+- Pin apps to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
+- Pages of Nuvio (like Music, Live TV or Library) can be in that row too: Settings > Launcher > Quick Settings Bar > Pin to Quick Settings.
 - An option to show Home's time and weather together in a box like the settings button's (Settings > Launcher > Quick Settings Bar). Off by default.
 - Audio Output in Quick Settings opens the TV's list of outputs on Android 16 too, instead of Display & Sound.
 

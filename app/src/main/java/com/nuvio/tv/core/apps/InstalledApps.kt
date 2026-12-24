@@ -42,9 +42,7 @@ data class MenuApp(
     val packageName: String,
     val label: String,
     val icon: Bitmap?,
-    val glyph: Boolean,
-    /** A link to the picture instead of [icon]: a radio station's logo in Quick Settings. */
-    val picture: String? = null
+    val glyph: Boolean
 )
 
 /** One app that can be opened from the launcher. */

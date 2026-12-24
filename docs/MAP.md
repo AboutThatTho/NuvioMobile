@@ -1624,7 +1624,6 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioBrowserApi.kt`: RadioCategory, RadioBrowserApi
 - `RadioCollectionPage.kt`: RadioCollectionPage()
 - `RadioCollections.kt`: RadioCollection, RadioCollections
-- `RadioGearPins.kt`: RadioGearPins
 - `RadioGlow.kt`: RadioGlow
 - `RadioLibrary.kt`: RadioLibrary
 - `RadioLists.kt`: RADIO_SEARCH_SHOWN, RADIO_SEARCH_SHOWN_ALL, rememberRadioSearch(), radioStationList(), RadioStationRow(), RadioMusicHomeRow()

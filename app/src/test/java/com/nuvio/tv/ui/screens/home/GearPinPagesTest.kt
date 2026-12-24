@@ -17,18 +17,13 @@ class GearPinPagesTest {
             sportsOn = false,
             DiscoverLocation.OFF
         )
-        val gone = setOf(GearPage.MUSIC, GearPage.RADIO, GearPage.RECORDINGS, GearPage.SPORTS, GearPage.DISCOVER)
+        val gone = setOf(GearPage.MUSIC, GearPage.RADIO, GearPage.LIVE_TV, GearPage.RECORDINGS, GearPage.SPORTS, GearPage.DISCOVER)
         assertEquals(GearPage.entries - gone, off)
     }
 
     @Test
-    fun `a pin is found again as its page, an app is not a page`() {
+    fun `a pin is found again as its page, an app, channel or station is not a page`() {
         GearPage.entries.forEach { assertEquals(it, GearPage.of(it.pinId)) }
-        assertNull(GearPage.of("com.netflix.ninja"))
-    }
-
-    @Test
-    fun `the Live TV guide is not a pin, one from before is no page`() {
-        assertNull(GearPage.of("nuvio:" + SideMenuPages.LIVE_TV))
+        listOf("com.netflix.ninja", "channel:1", "radio:1").forEach { assertNull(GearPage.of(it)) }
     }
 }
