@@ -1,0 +1,44 @@
+package com.nuvio.tv.mobile
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.size
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.tv.material3.MaterialTheme
+import androidx.tv.material3.Text
+import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.screens.setup.AllSetCheck
+import com.nuvio.tv.ui.screens.setup.promoCard
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.spokenHeading
+
+/** Setup Sync's page on a phone or tablet, in [MobileWelcome]'s look; SetupSyncPage decides what it shows. */
+@Composable
+internal fun MobileSetupSync(working: Boolean, synced: Boolean, message: String?, onRetry: () -> Unit, onDone: () -> Unit) = MobilePromoPage {
+    Column(Modifier.promoCard(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        if (working) LoadingIndicator(Modifier.size(56.dp)) else if (synced) AllSetCheck(56.dp)
+        Text(
+            stringResource(if (working) R.string.setup_sync_title else if (synced) R.string.setup_sync_done else R.string.setup_sync_not_done),
+            style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center,
+            modifier = Modifier.spokenHeading()
+        )
+        Text(
+            when {
+                working -> stringResource(R.string.iptv_settings_syncing)
+                synced -> stringResource(R.string.setup_sync_done_body)
+                else -> message ?: stringResource(R.string.iptv_status_sync_unreachable)
+            },
+            style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
+            color = if (working || synced) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Warning
+        )
+        if (synced) WideTouchButton(stringResource(R.string.setup_continue), primary = true, onClick = onDone)
+        else if (!working) WideTouchButton(stringResource(R.string.setup_sync_retry), primary = true, onClick = onRetry)
+    }
+    if (!synced) WideTouchButton(stringResource(if (working) R.string.setup_sync_background else R.string.setup_sync_later), onClick = onDone)
+}

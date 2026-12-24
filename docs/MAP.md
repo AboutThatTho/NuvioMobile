@@ -568,6 +568,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileScaffold.kt`: MobileScaffold(), routesHoldingLandscape, routesBehindStatusBar
 - `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, findRoot(), mobileSemanticTapFork()
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
+- `MobileSetupSync.kt`: MobileSetupSync()
 - `MobileSharedPages.kt`: LocalPhonePages, AppPagesSetup, rememberPhonePages(), AppPages()
 - `MobileSignIn.kt`: MobileSignIn()
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
@@ -576,7 +577,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +10
-- `MobileWelcome.kt`: MobileWelcome()
+- `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuCard.kt`: SameMenuCard()
 
@@ -1269,6 +1270,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `MobileNoHighlightTest.kt`: MobileNoHighlightTest
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
+- `MobileSetupSyncTest.kt`: MobileSetupSyncTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest

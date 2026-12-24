@@ -65,7 +65,7 @@ internal fun MobileWelcome(
     fun closeForm() { onCancelLink(); form = false }
     BackHandler(enabled = firstRun && form) { closeForm() }
 
-    val card: @Composable () -> Unit = {
+    MobilePromoPage {
         Column(Modifier.promoCard(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(
                 stringResource(R.string.mobile_welcome_title), style = MaterialTheme.typography.headlineMedium,
@@ -82,7 +82,11 @@ internal fun MobileWelcome(
         val leave: () -> Unit = if (firstRun && form) ::closeForm else onLeave
         WideTouchButton(stringResource(if (form) R.string.auth_qr_back else R.string.wizard_skip), onClick = leave)
     }
+}
 
+/** A first-run page on a phone or tablet: the logo and slogan, with [card] beside them, or under them held upright. */
+@Composable
+internal fun MobilePromoPage(card: @Composable () -> Unit) {
     BoxWithConstraints(Modifier.fillMaxSize().promoGlowBackground().safeDrawingPadding()) {
         val beside = maxWidth >= 640.dp && maxWidth > maxHeight
         val brandRoom = if (beside) maxWidth - 80.dp - 32.dp - CARD_WIDTH else minOf(maxWidth - 48.dp, 420.dp)
@@ -128,7 +132,7 @@ private fun Brand(room: Dp) {
 
 /** The app's button, as wide as its place and tall enough for a thumb; a long name takes a second line. */
 @Composable
-private fun WideTouchButton(text: String, primary: Boolean = false, onClick: () -> Unit) = NuvioButtonSurface(
+internal fun WideTouchButton(text: String, primary: Boolean = false, onClick: () -> Unit) = NuvioButtonSurface(
     onClick, Modifier.fillMaxWidth(), primary = primary, contentPadding = PaddingValues(horizontal = 24.dp, vertical = 14.dp)
 ) { Text(text, Modifier.weight(1f), textAlign = TextAlign.Center) }
 

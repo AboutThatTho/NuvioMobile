@@ -1,6 +1,9 @@
 package com.nuvio.tv.ui.screens.setup
 
 import androidx.activity.ComponentActivity
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.LaunchedEffect
@@ -10,6 +13,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -18,6 +23,8 @@ import androidx.navigation.NavHostController
 import com.nuvio.tv.core.launcher.HomeKeeper
 import com.nuvio.tv.core.launcher.LauncherHost
 import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
+import com.nuvio.tv.livetv.sync.rememberCloudSync
+import com.nuvio.tv.ui.components.brandGradientBackground
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.openParty
 import com.nuvio.tv.ui.screens.home.HomeViewModel
@@ -31,8 +38,9 @@ import com.nuvio.tv.ui.screens.home.HomeViewModel
  * The first-run setup (Home app, Home button, notifications), with Nuvio sign-in at its start when [needsSignIn]
  * ([onSignInFinished]: the caller's sign-in follow-up, which starts the account sync). When an update
  * took the Home button away and it couldn't be put back by itself, a pop-up offers to ([HomeKeeper]).
+ * Whoever is signed in without having seen Setup Sync gets its page here too ([SetupSyncGate]).
  *
- * Draws the wizard while it is needed and returns true; the caller shows nothing else then.
+ * Draws the wizard or that page while it is needed and returns true; the caller shows nothing else then.
  */
 @Composable
 fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignInFinished: () -> Unit): Boolean {
@@ -40,7 +48,7 @@ fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignI
         // A phone or tablet has no launcher setup, either way up (no Home button to take over). Mark it done, so turning
         // it sideways later does not bring the wizard up either.
         LaunchedEffect(Unit) { LauncherSetupWizardPrefs.markDone(activity) }
-        return false
+        return !needsSignIn && SetupSyncGate()
     }
     var showLauncherSetup by remember {
         mutableStateOf(!LauncherSetupWizardPrefs.isDone(activity))
@@ -73,7 +81,23 @@ fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignI
             )
         }
     }
-    return showLauncherSetup
+    return showLauncherSetup || (!needsSignIn && SetupSyncGate())
+}
+
+/**
+ * Setup Sync's page for an account that never got it: the launcher setup was skipped, or a phone or tablet has none.
+ * Decided once, before Home: a later sign-in from Settings must not take the pages away (CloudSyncHost asks there).
+ */
+@Composable
+private fun SetupSyncGate(): Boolean {
+    val sync = rememberCloudSync() ?: return false
+    var asking by remember { mutableStateOf(sync.needsAsking()) }
+    if (!asking) return false
+    LaunchedEffect(Unit) { runCatching { sync.start(duringSetup = true) } }
+    Box(Modifier.fillMaxSize().background(Color.Black).brandGradientBackground()) { // theme-check: ok: the setup's own backdrop, as in LauncherSetupWizard
+        SetupSyncPage(sync, onBack = null, onDone = { asking = false })
+    }
+    return true
 }
 
 /**

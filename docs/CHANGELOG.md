@@ -185,6 +185,8 @@ Everything since 1.2.6-beta.1.
 
 ### Profiles and settings
 
+- nuTube's name in the Settings list is drawn like it is in the side menu.
+- On phones and tablets, the Sidebar page in Settings is called Sidebar, as on TV, and Sync Sidebar With TV says plainly what it does.
 - Lock Add Profile, or a profile's Settings, with the main profile's PIN.
 - Return to Profile Picker on Standby (off by default).
 - Settings are reorganized, with clearer names, and each page's settings button opens a small panel.
@@ -224,6 +226,7 @@ Everything since 1.2.6-beta.1.
 - Create Your Own Channel: the line of text under the title is gone, so the top of the page has room to breathe.
 - Create Your Own Channel: the "Kind" row is now called "Genre", in every language.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
+- Setup Sync's page now shows after you sign in even if you skip the launcher setup, and on phones and tablets. If you were already signed in without syncing, it shows once the next time you open the app.
 - The app is now called "Nuvio Launcher" everywhere, in every language, including the name under its icon. Test builds are called "Nuvio Launcher Test".
 - New app icon on phones and tablets: the Nuvio logo with "Launcher" under it, filling the whole icon, in all six icon colors.
 - New TV banner with the new logo, in all six icon colors.

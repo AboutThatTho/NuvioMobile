@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"Spremi moje postavke"</string>
     <string name="iptv_setup_sync_not_now">"Ne sada"</string>
     <string name="iptv_setup_sync_saved_title">"Imaš spremljene postavke Live TV-a"</string>
-    <string name="iptv_setup_sync_saved_body">"Ovaj TV također ima vlastite postavke. Spajanje zadržava popise i vodiče s oba. Korištenje spremljenih postavki zamjenjuje ono što je na ovom TV-u."</string>
+    <string name="iptv_setup_sync_saved_body">"Ovaj uređaj također ima vlastite postavke. Spajanje zadržava popise i vodiče s oba. Korištenje spremljenih postavki zamjenjuje ono što je na ovom uređaju."</string>
     <string name="iptv_setup_sync_combine">"Spoji oboje"</string>
     <string name="iptv_setup_sync_use_saved">"Koristi spremljene postavke"</string>
     <string name="iptv_live_notice_switched_backup">%1$s trenutačno ne radi. Prebačeno na %2$s s %3$s.</string>

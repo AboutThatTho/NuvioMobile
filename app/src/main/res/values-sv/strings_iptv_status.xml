@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">Spara min installation</string>
     <string name="iptv_setup_sync_not_now">Inte nu</string>
     <string name="iptv_setup_sync_saved_title">Du har en sparad Nuvio-installation</string>
-    <string name="iptv_setup_sync_saved_body">Den här TV:n har också sin egen installation. Kombinera behåller spellistorna och guiderna från båda. Använd den sparade installationen ersätter det som finns på den här TV:n.</string>
+    <string name="iptv_setup_sync_saved_body">Den här enheten har också sin egen installation. Kombinera behåller spellistorna och guiderna från båda. Använd den sparade installationen ersätter det som finns på den här enheten.</string>
     <string name="iptv_setup_sync_combine">Kombinera båda</string>
     <string name="iptv_setup_sync_use_saved">Använd den sparade installationen</string>
     <string name="iptv_live_notice_switched_backup">%1$s fungerar inte just nu. Växlade till %2$s från %3$s.</string>
