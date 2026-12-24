@@ -159,7 +159,7 @@ private fun ChapterItem(
                         Icon(
                             imageVector = Icons.Default.PlayArrow,
                             contentDescription = stringResource(R.string.cd_current),
-                            tint = NuvioTheme.colors.Primary,
+                            tint = NuvioTheme.colors.Secondary,
                             modifier = Modifier.size(20.dp)
                         )
                     } else {
@@ -173,7 +173,7 @@ private fun ChapterItem(
                 Text(
                     text = chapter.title ?: stringResource(R.string.player_chapter_number, number),
                     style = MaterialTheme.typography.titleMedium,
-                    color = if (isCurrent) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary,
+                    color = if (isCurrent) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f)
@@ -202,7 +202,7 @@ private fun ChapterItem(
                             modifier = Modifier
                                 .fillMaxHeight()
                                 .fillMaxWidth(progress)
-                                .background(NuvioTheme.colors.Primary)
+                                .background(NuvioTheme.colors.Secondary)
                         )
                     }
                     Text(
