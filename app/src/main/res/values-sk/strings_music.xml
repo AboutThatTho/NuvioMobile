@@ -29,9 +29,7 @@
     <string name="music_p2_results">"Výsledky"</string>
     <string name="music_p2_retry_download">"Skúsiť stiahnuť znova"</string>
     <string name="music_p2_shuffle">"Náhodný výber"</string>
-    <string name="music_p2_source">"Zdroj"</string>
     <string name="music_p2_stop">"Zastaviť"</string>
-    <string name="music_p2_streaming">"Streamovanie"</string>
     <string name="music_p2_this_device">"Toto zariadenie"</string>
     <string name="music_p2_up_next">"Nasledujúca epizóda"</string>
     <string name="music_p2_waiting_for_approval">"Čaká sa na schválenie…"</string>
@@ -146,7 +144,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Ak chcete zdieľať miestnu hudbu, povoľte vyššie prístup k úložisku."</string>
     <string name="music_p2_artist">"Interpret"</string>
     <string name="music_p2_canvas_lyrics">"Canvas s textom"</string>
-    <string name="music_p2_catalogue_track">"Skladba z katalógu"</string>
     <string name="music_p2_choose_download_on_an_album">"Výberom Stiahnuť pri albume, playliste alebo skladbe ju uložíte na počúvanie offline."</string>
     <string name="music_p2_collection">"ZBIERKA"</string>
     <string name="music_p2_copy_to_google_drive">"Kopírovať na Google Drive"</string>
@@ -156,11 +153,9 @@
     <string name="music_p2_download_rest">"Stiahnuť zvyšok"</string>
     <string name="music_p2_download_this_track">"Stiahnuť túto skladbu"</string>
     <string name="music_p2_drive">"Disk"</string>
-    <string name="music_p2_duration">"Dĺžka"</string>
     <string name="music_p2_exit_canvas">"Ukončiť canvas"</string>
     <string name="music_p2_featured">"Odporúčané"</string>
     <string name="music_p2_finding_the_tv_s_network">"Zisťuje sa sieťová adresa TV…"</string>
-    <string name="music_p2_format">"Formát"</string>
     <string name="music_p2_google_drive_connected">"Google Drive pripojený"</string>
     <string name="music_p2_google_sign_in_qr_code">"QR kód na prihlásenie do Google"</string>
     <string name="music_p2_info">"Informácie"</string>
@@ -181,7 +176,6 @@
     <string name="music_p2_no_music_yet">"Zatiaľ žiadna hudba"</string>
     <string name="music_p2_no_results">"Žiadne výsledky"</string>
     <string name="music_p2_no_songs_yet">"Zatiaľ žiadne skladby"</string>
-    <string name="music_p2_not_liked">"Nie je v obľúbených"</string>
     <string name="music_p2_nothing_downloaded_yet">"Zatiaľ nič stiahnuté"</string>
     <string name="music_p2_nothing_to_play">"Nie je čo prehrať"</string>
     <string name="music_p2_now_playing">"PRÁVE HRÁ"</string>
@@ -215,7 +209,6 @@
     <string name="music_p2_share_page_qr_code">"QR kód stránky zdieľania"</string>
     <string name="music_p2_shuffle_on">"Náhodný výber zapnutý"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Prihlásiť sa do YouTube Music"</string>
-    <string name="music_p2_single">"Singel"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Tu sa zobrazia skladby obľúbené na YouTube Music."</string>
     <string name="music_p2_songs_you_like_will_appear">"Tu sa zobrazia skladby, ktoré sa vám páčia."</string>
     <string name="music_p2_stop_sharing">"Ukončiť zdieľanie"</string>
@@ -226,11 +219,9 @@
     <string name="music_p2_this_page_didn_t_list">"Na tejto stránke neboli žiadne skladby."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Tu sa zobrazia prehraté skladby."</string>
     <string name="music_p2_transfer_to_a_computer">"Prenos do počítača"</string>
-    <string name="music_p2_unknown_artist">"Neznámy interpret"</string>
     <string name="music_p2_upload">"Nahrať"</string>
     <string name="music_p2_upload_local_music">"Nahrať miestnu hudbu"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Nahrá miestne skladby do priečinka „Nuvio Music“ na vašom Disku."</string>
-    <string name="music_p2_video_upload">"Nahrávanie videa"</string>
     <string name="music_p2_waiting">"Čaká sa…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Čaká sa na Wi-Fi. Sťahovanie bude pokračovať v nemeranej sieti."</string>
     <string name="music_p2_working">"Pracuje sa…"</string>

@@ -29,9 +29,7 @@
     <string name="music_p2_results">"Rezultati"</string>
     <string name="music_p2_retry_download">"Ponovi preuzimanje"</string>
     <string name="music_p2_shuffle">"Nasumično"</string>
-    <string name="music_p2_source">"Izvor"</string>
     <string name="music_p2_stop">"Zaustavi"</string>
-    <string name="music_p2_streaming">"Striming"</string>
     <string name="music_p2_this_device">"Ovaj uređaj"</string>
     <string name="music_p2_up_next">"Sledeće"</string>
     <string name="music_p2_waiting_for_approval">"Čeka se odobrenje…"</string>
@@ -145,7 +143,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Gore dozvolite pristup memoriji da biste delili lokalnu muziku."</string>
     <string name="music_p2_artist">"Izvođač"</string>
     <string name="music_p2_canvas_lyrics">"Canvas tekst pesme"</string>
-    <string name="music_p2_catalogue_track">"Pesma iz kataloga"</string>
     <string name="music_p2_choose_download_on_an_album">"Izaberite Preuzmi na albumu, plejlisti ili pesmi da biste je sačuvali za oflajn slušanje."</string>
     <string name="music_p2_collection">"KOLEKCIJA"</string>
     <string name="music_p2_copy_to_google_drive">"Kopiraj na Google Drive"</string>
@@ -155,11 +152,9 @@
     <string name="music_p2_download_rest">"Preuzmi ostatak"</string>
     <string name="music_p2_download_this_track">"Preuzmi ovu pesmu"</string>
     <string name="music_p2_drive">"Disk"</string>
-    <string name="music_p2_duration">"Trajanje"</string>
     <string name="music_p2_exit_canvas">"Izađi iz canvasa"</string>
     <string name="music_p2_featured">"Izdvojeno"</string>
     <string name="music_p2_finding_the_tv_s_network">"Traži se mrežna adresa televizora…"</string>
-    <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive je povezan"</string>
     <string name="music_p2_google_sign_in_qr_code">"QR kod za Google prijavu"</string>
     <string name="music_p2_info">"Informacije"</string>
@@ -180,7 +175,6 @@
     <string name="music_p2_no_music_yet">"Još nema muzike"</string>
     <string name="music_p2_no_results">"Nema rezultata"</string>
     <string name="music_p2_no_songs_yet">"Još nema pesama"</string>
-    <string name="music_p2_not_liked">"Nije označeno sa Sviđa mi se"</string>
     <string name="music_p2_nothing_downloaded_yet">"Još ništa nije preuzeto"</string>
     <string name="music_p2_nothing_to_play">"Nema šta da se pusti"</string>
     <string name="music_p2_now_playing">"TRENUTNO SVIRA"</string>
@@ -214,7 +208,6 @@
     <string name="music_p2_share_page_qr_code">"QR kod stranice za deljenje"</string>
     <string name="music_p2_shuffle_on">"Nasumično uključeno"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Prijavi se na YouTube Music"</string>
-    <string name="music_p2_single">"Singl"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Ovde će se pojaviti pesme koje vam se sviđaju na YouTube Music."</string>
     <string name="music_p2_songs_you_like_will_appear">"Ovde će se pojaviti pesme koje vam se sviđaju."</string>
     <string name="music_p2_stop_sharing">"Prekini deljenje"</string>
@@ -225,11 +218,9 @@
     <string name="music_p2_this_page_didn_t_list">"Na ovoj stranici nije bilo nijedne pesme."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Ovde će se pojaviti pesme koje puštate."</string>
     <string name="music_p2_transfer_to_a_computer">"Prenos na računar"</string>
-    <string name="music_p2_unknown_artist">"Nepoznat izvođač"</string>
     <string name="music_p2_upload">"Otpremi"</string>
     <string name="music_p2_upload_local_music">"Otpremi lokalnu muziku"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Otprema lokalne pesme u folder „Nuvio Music“ na vašem Drive disku."</string>
-    <string name="music_p2_video_upload">"Otpremanje videa"</string>
     <string name="music_p2_waiting">"Čeka se…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Čeka se Wi-Fi. Preuzimanja se nastavljaju na mreži bez ograničenja protoka."</string>
     <string name="music_p2_working">"Radi se…"</string>

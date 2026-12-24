@@ -29,9 +29,7 @@
     <string name="music_p2_results">"Αποτελέσματα"</string>
     <string name="music_p2_retry_download">"Επανάληψη λήψης"</string>
     <string name="music_p2_shuffle">"Ανακάτεμα"</string>
-    <string name="music_p2_source">"Πηγή"</string>
     <string name="music_p2_stop">"Διακοπή"</string>
-    <string name="music_p2_streaming">"Ροές"</string>
     <string name="music_p2_this_device">"Αυτή η συσκευή"</string>
     <string name="music_p2_up_next">"Επόμενο"</string>
     <string name="music_p2_waiting_for_approval">"Αναμονή έγκρισης…"</string>
@@ -145,7 +143,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Επιτρέψτε παραπάνω την πρόσβαση στον χώρο αποθήκευσης για κοινή χρήση τοπικής μουσικής."</string>
     <string name="music_p2_artist">"Καλλιτέχνης"</string>
     <string name="music_p2_canvas_lyrics">"Στίχοι σε canvas"</string>
-    <string name="music_p2_catalogue_track">"Κομμάτι καταλόγου"</string>
     <string name="music_p2_choose_download_on_an_album">"Επιλέξτε Λήψη σε άλμπουμ, λίστα ή κομμάτι για ακρόαση εκτός σύνδεσης."</string>
     <string name="music_p2_collection">"ΣΥΛΛΟΓΗ"</string>
     <string name="music_p2_copy_to_google_drive">"Αντιγραφή στο Google Drive"</string>
@@ -155,11 +152,9 @@
     <string name="music_p2_download_rest">"Λήψη υπολοίπων"</string>
     <string name="music_p2_download_this_track">"Λήψη κομματιού"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"Διάρκεια"</string>
     <string name="music_p2_exit_canvas">"Έξοδος από canvas"</string>
     <string name="music_p2_featured">"Προτεινόμενα"</string>
     <string name="music_p2_finding_the_tv_s_network">"Εύρεση της διεύθυνσης δικτύου της TV…"</string>
-    <string name="music_p2_format">"Μορφή"</string>
     <string name="music_p2_google_drive_connected">"Το Google Drive συνδέθηκε"</string>
     <string name="music_p2_google_sign_in_qr_code">"Κωδικός QR σύνδεσης Google"</string>
     <string name="music_p2_info">"Πληροφορίες"</string>
@@ -180,7 +175,6 @@
     <string name="music_p2_no_music_yet">"Δεν υπάρχει μουσική ακόμη"</string>
     <string name="music_p2_no_results">"Κανένα αποτέλεσμα"</string>
     <string name="music_p2_no_songs_yet">"Δεν υπάρχουν τραγούδια ακόμη"</string>
-    <string name="music_p2_not_liked">"Χωρίς «Μου αρέσει»"</string>
     <string name="music_p2_nothing_downloaded_yet">"Καμία λήψη ακόμη"</string>
     <string name="music_p2_nothing_to_play">"Τίποτα προς αναπαραγωγή"</string>
     <string name="music_p2_now_playing">"ΠΑΙΖΕΙ ΤΩΡΑ"</string>
@@ -215,7 +209,6 @@
     <string name="music_p2_share_page_qr_code">"Κωδικός QR σελίδας κοινής χρήσης"</string>
     <string name="music_p2_shuffle_on">"Τυχαία σειρά ενεργή"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Σύνδεση στο YouTube Music"</string>
-    <string name="music_p2_single">"Single"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Τα τραγούδια που σας αρέσουν στο YouTube Music θα εμφανίζονται εδώ."</string>
     <string name="music_p2_songs_you_like_will_appear">"Τα τραγούδια που σας αρέσουν θα εμφανίζονται εδώ."</string>
     <string name="music_p2_stop_sharing">"Διακοπή κοινής χρήσης"</string>
@@ -226,11 +219,9 @@
     <string name="music_p2_this_page_didn_t_list">"Αυτή η σελίδα δεν εμφάνισε κομμάτια."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Τα κομμάτια που παίζετε θα εμφανίζονται εδώ."</string>
     <string name="music_p2_transfer_to_a_computer">"Μεταφορά σε υπολογιστή"</string>
-    <string name="music_p2_unknown_artist">"Άγνωστος καλλιτέχνης"</string>
     <string name="music_p2_upload">"Μεταφόρτωση"</string>
     <string name="music_p2_upload_local_music">"Μεταφόρτωση τοπικής μουσικής"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Ανεβάζει τα τοπικά κομμάτια σε φάκελο «Nuvio Music» στο δικό σας Drive."</string>
-    <string name="music_p2_video_upload">"Μεταφόρτωση βίντεο"</string>
     <string name="music_p2_waiting">"Αναμονή…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Αναμονή Wi-Fi. Οι λήψεις συνεχίζονται σε δίκτυο χωρίς ογκοχρέωση."</string>
     <string name="music_p2_working">"Σε εξέλιξη…"</string>

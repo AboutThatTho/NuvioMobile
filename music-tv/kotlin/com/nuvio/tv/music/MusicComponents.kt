@@ -478,6 +478,9 @@ internal fun MusicTrackRow(
     trailing: (@Composable RowScope.() -> Unit)? = null,
     /** Artist and album in columns of their own instead of under the song's name ([MusicTrackColumnNames]). */
     columns: MusicTrackColumns? = null,
+    /** False: no place number, so the cover comes first; a larger [cover] suits that. */
+    numbered: Boolean = true,
+    cover: Dp = 44.dp
 ) {
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu (Play, Download, Save songs to).
@@ -499,7 +502,7 @@ internal fun MusicTrackRow(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-        Box(Modifier.width(26.dp), contentAlignment = Alignment.Center) {
+        if (numbered) Box(Modifier.width(26.dp), contentAlignment = Alignment.Center) {
             if (isCurrent) {
                 Icon(
                     Icons.Default.GraphicEq,
@@ -519,7 +522,7 @@ internal fun MusicTrackRow(
             MusicArtwork(
                 url = song.thumbnailUrl,
                 name = song.title,
-                modifier = Modifier.size(44.dp),
+                modifier = Modifier.size(cover),
                 cornerRadius = 7.dp,
                 iconSize = 18.dp
             )

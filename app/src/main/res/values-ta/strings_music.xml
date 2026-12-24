@@ -30,9 +30,7 @@
     <string name="music_p2_results">"முடிவுகள்"</string>
     <string name="music_p2_retry_download">"மீண்டும் பதிவிறக்க முயல்"</string>
     <string name="music_p2_shuffle">"கலக்கி தேர்வு"</string>
-    <string name="music_p2_source">"மூலம்"</string>
     <string name="music_p2_stop">"நிறுத்து"</string>
-    <string name="music_p2_streaming">"ஸ்ட்ரீமிங்"</string>
     <string name="music_p2_this_device">"இந்தச் சாதனம்"</string>
     <string name="music_p2_up_next">"அடுத்து"</string>
     <string name="music_p2_waiting_for_approval">"அனுமதிக்காக காத்திருக்கிறது…"</string>
@@ -146,7 +144,6 @@
     <string name="music_p2_allow_storage_access_above_to">"உள்ளூர் இசையைப் பகிர, மேலே சேமிப்பக அணுகலை அனுமதிக்கவும்."</string>
     <string name="music_p2_artist">"கலைஞர்"</string>
     <string name="music_p2_canvas_lyrics">"Canvas பாடல்வரிகள்"</string>
-    <string name="music_p2_catalogue_track">"பட்டியல் பாடல்"</string>
     <string name="music_p2_choose_download_on_an_album">"ஆஃப்லைனில் வைக்க, ஆல்பம், பிளேலிஸ்ட் அல்லது பாடலில் பதிவிறக்கு என்பதைத் தேர்ந்தெடுக்கவும்."</string>
     <string name="music_p2_collection">"தொகுப்பு"</string>
     <string name="music_p2_copy_to_google_drive">"Google Drive க்கு நகலெடு"</string>
@@ -156,11 +153,9 @@
     <string name="music_p2_download_rest">"மீதியைப் பதிவிறக்கு"</string>
     <string name="music_p2_download_this_track">"இப்பாடலைப் பதிவிறக்கு"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"கால அளவு"</string>
     <string name="music_p2_exit_canvas">"canvas ஐ மூடு"</string>
     <string name="music_p2_featured">"சிறப்பு"</string>
     <string name="music_p2_finding_the_tv_s_network">"TV இன் நெட்வொர்க் முகவரியைத் தேடுகிறது…"</string>
-    <string name="music_p2_format">"வடிவம்"</string>
     <string name="music_p2_google_drive_connected">"Google Drive இணைந்தது"</string>
     <string name="music_p2_google_sign_in_qr_code">"Google உள்நுழைவு QR குறியீடு"</string>
     <string name="music_p2_info">"தகவல்"</string>
@@ -180,7 +175,6 @@
     <string name="music_p2_no_music_yet">"இன்னும் இசை இல்லை"</string>
     <string name="music_p2_no_results">"முடிவுகள் இல்லை"</string>
     <string name="music_p2_no_songs_yet">"இன்னும் பாடல்கள் இல்லை"</string>
-    <string name="music_p2_not_liked">"விரும்பவில்லை"</string>
     <string name="music_p2_nothing_downloaded_yet">"இன்னும் எதுவும் பதிவிறக்கவில்லை"</string>
     <string name="music_p2_nothing_to_play">"இயக்க எதுவும் இல்லை"</string>
     <string name="music_p2_now_playing">"இப்போது ஒலிப்பது"</string>
@@ -214,7 +208,6 @@
     <string name="music_p2_share_page_qr_code">"பகிர்வுப் பக்க QR குறியீடு"</string>
     <string name="music_p2_shuffle_on">"கலக்கல் ஆன்"</string>
     <string name="music_p2_sign_in_to_youtube_music">"YouTube Music இல் உள்நுழை"</string>
-    <string name="music_p2_single">"சிங்கிள்"</string>
     <string name="music_p2_songs_you_like_on_youtube">"YouTube Music இல் நீங்கள் விரும்பும் பாடல்கள் இங்கே தோன்றும்."</string>
     <string name="music_p2_songs_you_like_will_appear">"நீங்கள் விரும்பும் பாடல்கள் இங்கே தோன்றும்."</string>
     <string name="music_p2_stop_sharing">"பகிர்வை நிறுத்து"</string>
@@ -225,11 +218,9 @@
     <string name="music_p2_this_page_didn_t_list">"இந்தப் பக்கத்தில் பாடல்கள் எதுவும் இல்லை."</string>
     <string name="music_p2_tracks_you_play_will_appear">"நீங்கள் இயக்கும் பாடல்கள் இங்கே தோன்றும்."</string>
     <string name="music_p2_transfer_to_a_computer">"கணினிக்கு மாற்று"</string>
-    <string name="music_p2_unknown_artist">"தெரியாத கலைஞர்"</string>
     <string name="music_p2_upload">"பதிவேற்று"</string>
     <string name="music_p2_upload_local_music">"உள்ளூர் இசையைப் பதிவேற்று"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"உள்ளூர் பாடல்களை உங்கள் Drive இல் உள்ள “Nuvio Music” கோப்புறைக்குப் பதிவேற்றுகிறது."</string>
-    <string name="music_p2_video_upload">"வீடியோ பதிவேற்றம்"</string>
     <string name="music_p2_waiting">"காத்திருக்கிறது…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Wi-Fi க்குக் காத்திருக்கிறது. அளவிடப்படாத நெட்வொர்க்கில் பதிவிறக்கங்கள் தொடரும்."</string>
     <string name="music_p2_your_history">"உங்கள் வரலாறு"</string>

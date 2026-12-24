@@ -31,9 +31,7 @@
     <string name="music_p2_results">"Результати"</string>
     <string name="music_p2_retry_download">"Повторити завантаження"</string>
     <string name="music_p2_shuffle">"Перемішати"</string>
-    <string name="music_p2_source">"Джерело"</string>
     <string name="music_p2_stop">"Стоп"</string>
-    <string name="music_p2_streaming">"Стримінг"</string>
     <string name="music_p2_this_device">"Цей пристрій"</string>
     <string name="music_p2_up_next">"Далі"</string>
     <string name="music_p2_waiting_for_approval">"Очікування підтвердження…"</string>
@@ -146,7 +144,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Дозвольте вище доступ до сховища, щоб ділитися локальною музикою."</string>
     <string name="music_p2_artist">"Виконавець"</string>
     <string name="music_p2_canvas_lyrics">"Текст на полотні"</string>
-    <string name="music_p2_catalogue_track">"Трек із каталогу"</string>
     <string name="music_p2_choose_download_on_an_album">"Виберіть «Завантажити» в альбомі, плейлисті чи треку, щоб слухати офлайн."</string>
     <string name="music_p2_collection">"КОЛЕКЦІЯ"</string>
     <string name="music_p2_copy_to_google_drive">"Копіювати на Google Диск"</string>
@@ -156,11 +153,9 @@
     <string name="music_p2_download_rest">"Завантажити решту"</string>
     <string name="music_p2_download_this_track">"Завантажити цей трек"</string>
     <string name="music_p2_drive">"Диск"</string>
-    <string name="music_p2_duration">"Тривалість"</string>
     <string name="music_p2_exit_canvas">"Закрити полотно"</string>
     <string name="music_p2_featured">"Рекомендоване"</string>
     <string name="music_p2_finding_the_tv_s_network">"Пошук мережевої адреси телевізора…"</string>
-    <string name="music_p2_format">"Формат"</string>
     <string name="music_p2_google_drive_connected">"Google Диск підключено"</string>
     <string name="music_p2_google_sign_in_qr_code">"QR-код входу Google"</string>
     <string name="music_p2_info">"Інфо"</string>
@@ -180,7 +175,6 @@
     <string name="music_p2_no_music_yet">"Музики ще немає"</string>
     <string name="music_p2_no_results">"Немає результатів"</string>
     <string name="music_p2_no_songs_yet">"Пісень ще немає"</string>
-    <string name="music_p2_not_liked">"Не вподобано"</string>
     <string name="music_p2_nothing_downloaded_yet">"Ще нічого не завантажено"</string>
     <string name="music_p2_nothing_to_play">"Нема що відтворити"</string>
     <string name="music_p2_now_playing">"ЗАРАЗ ГРАЄ"</string>
@@ -214,7 +208,6 @@
     <string name="music_p2_share_page_qr_code">"QR-код сторінки спільного доступу"</string>
     <string name="music_p2_shuffle_on">"Перемішування увімкнено"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Увійти в YouTube Music"</string>
-    <string name="music_p2_single">"Сингл"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Тут з’являться пісні, які ви вподобали в YouTube Music."</string>
     <string name="music_p2_songs_you_like_will_appear">"Тут з’являться вподобані пісні."</string>
     <string name="music_p2_stop_sharing">"Зупинити доступ"</string>
@@ -225,11 +218,9 @@
     <string name="music_p2_this_page_didn_t_list">"На цій сторінці немає треків."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Тут з’являться прослухані треки."</string>
     <string name="music_p2_transfer_to_a_computer">"Передати на комп’ютер"</string>
-    <string name="music_p2_unknown_artist">"Невідомий виконавець"</string>
     <string name="music_p2_upload">"Вивантажити"</string>
     <string name="music_p2_upload_local_music">"Вивантажити локальну музику"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Вивантажує локальні треки в папку «Nuvio Music» на вашому Диску."</string>
-    <string name="music_p2_video_upload">"Вивантаження відео"</string>
     <string name="music_p2_waiting">"Очікування…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Очікування Wi-Fi. Завантаження відновляться в безлімітній мережі."</string>
     <string name="music_p2_working">"Виконується…"</string>

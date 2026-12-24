@@ -29,9 +29,7 @@
     <string name="music_p2_results">"结果"</string>
     <string name="music_p2_retry_download">"重试下载"</string>
     <string name="music_p2_shuffle">"随机"</string>
-    <string name="music_p2_source">"来源"</string>
     <string name="music_p2_stop">"停止"</string>
-    <string name="music_p2_streaming">"流媒体"</string>
     <string name="music_p2_this_device">"此设备"</string>
     <string name="music_p2_up_next">"接下来"</string>
     <string name="music_p2_waiting_for_approval">"正在等待批准…"</string>
@@ -143,7 +141,6 @@
     <string name="music_p2_allow_storage_access_above_to">"请先在上方允许访问存储，才能共享本地音乐。"</string>
     <string name="music_p2_artist">"歌手"</string>
     <string name="music_p2_canvas_lyrics">"动态画布歌词"</string>
-    <string name="music_p2_catalogue_track">"曲库曲目"</string>
     <string name="music_p2_choose_download_on_an_album">"在专辑、播放列表或曲目上选择“下载”，即可离线保存。"</string>
     <string name="music_p2_collection">"收藏"</string>
     <string name="music_p2_copy_to_google_drive">"复制到 Google 云端硬盘"</string>
@@ -153,11 +150,9 @@
     <string name="music_p2_download_rest">"下载其余"</string>
     <string name="music_p2_download_this_track">"下载此曲目"</string>
     <string name="music_p2_drive">"云端硬盘"</string>
-    <string name="music_p2_duration">"时长"</string>
     <string name="music_p2_exit_canvas">"退出画布"</string>
     <string name="music_p2_featured">"精选"</string>
     <string name="music_p2_finding_the_tv_s_network">"正在查找电视的网络地址…"</string>
-    <string name="music_p2_format">"格式"</string>
     <string name="music_p2_google_drive_connected">"Google 云端硬盘已连接"</string>
     <string name="music_p2_google_sign_in_qr_code">"Google 登录二维码"</string>
     <string name="music_p2_info">"信息"</string>
@@ -178,7 +173,6 @@
     <string name="music_p2_no_music_yet">"还没有音乐"</string>
     <string name="music_p2_no_results">"无结果"</string>
     <string name="music_p2_no_songs_yet">"还没有歌曲"</string>
-    <string name="music_p2_not_liked">"未喜欢"</string>
     <string name="music_p2_nothing_downloaded_yet">"还没有下载内容"</string>
     <string name="music_p2_nothing_to_play">"没有可播放的内容"</string>
     <string name="music_p2_now_playing">"正在播放"</string>
@@ -213,7 +207,6 @@
     <string name="music_p2_share_page_qr_code">"共享页面二维码"</string>
     <string name="music_p2_shuffle_on">"随机播放开"</string>
     <string name="music_p2_sign_in_to_youtube_music">"登录 YouTube Music"</string>
-    <string name="music_p2_single">"单曲"</string>
     <string name="music_p2_songs_you_like_on_youtube">"你在 YouTube Music 上赞过的歌曲会显示在这里。"</string>
     <string name="music_p2_songs_you_like_will_appear">"你喜欢的歌曲会显示在这里。"</string>
     <string name="music_p2_stop_sharing">"停止共享"</string>
@@ -224,11 +217,9 @@
     <string name="music_p2_this_page_didn_t_list">"此页面未列出任何曲目。"</string>
     <string name="music_p2_tracks_you_play_will_appear">"你播放的曲目会显示在这里。"</string>
     <string name="music_p2_transfer_to_a_computer">"传输到电脑"</string>
-    <string name="music_p2_unknown_artist">"未知歌手"</string>
     <string name="music_p2_upload">"上传"</string>
     <string name="music_p2_upload_local_music">"上传本地音乐"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"将本地曲目上传到你云端硬盘中的“Nuvio Music”文件夹。"</string>
-    <string name="music_p2_video_upload">"视频上传"</string>
     <string name="music_p2_waiting">"等待中…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"正在等待 Wi-Fi。连接到不按流量计费的网络后继续下载。"</string>
     <string name="music_p2_working">"处理中…"</string>

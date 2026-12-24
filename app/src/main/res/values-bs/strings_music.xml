@@ -29,7 +29,6 @@
     <string name="music_p2_results">"Rezultati"</string>
     <string name="music_p2_retry_download">"Ponovi preuzimanje"</string>
     <string name="music_p2_shuffle">"Izmiješaj"</string>
-    <string name="music_p2_source">"Izvor"</string>
     <string name="music_p2_stop">"Zaustavi"</string>
     <string name="music_p2_this_device">"Ovaj uređaj"</string>
     <string name="music_p2_up_next">"Sljedeće"</string>
@@ -94,7 +93,6 @@
     <string name="music_settings_reset_rows">"Vrati redove Početne"</string>
     <string name="music_settings_reset_rows_detail">"Vraća svaki red na uobičajeno mjesto"</string>
     <string name="music_p2_disconnect">"Prekini vezu"</string>
-    <string name="music_p2_streaming">"Streaming"</string>
     <string name="music_p2_working">"Radim…"</string>
     <string name="music_share_previous">"Prethodno"</string>
     <string name="music_tab_local">"Lokalno"</string>
@@ -146,7 +144,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Za dijeljenje lokalne muzike gore dozvoli pristup memoriji."</string>
     <string name="music_p2_artist">"Izvođač"</string>
     <string name="music_p2_canvas_lyrics">"Canvas tekst pjesme"</string>
-    <string name="music_p2_catalogue_track">"Pjesma iz kataloga"</string>
     <string name="music_p2_choose_download_on_an_album">"Za slušanje bez mreže odaberi Preuzmi na albumu, plejlisti ili pjesmi."</string>
     <string name="music_p2_collection">"ZBIRKA"</string>
     <string name="music_p2_copy_to_google_drive">"Kopiraj na Google Drive"</string>
@@ -156,11 +153,9 @@
     <string name="music_p2_download_rest">"Preuzmi ostatak"</string>
     <string name="music_p2_download_this_track">"Preuzmi ovu pjesmu"</string>
     <string name="music_p2_drive">"Disk"</string>
-    <string name="music_p2_duration">"Trajanje"</string>
     <string name="music_p2_exit_canvas">"Izađi iz canvasa"</string>
     <string name="music_p2_featured">"Izdvojeno"</string>
     <string name="music_p2_finding_the_tv_s_network">"Traži se mrežna adresa televizora…"</string>
-    <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive je povezan"</string>
     <string name="music_p2_google_sign_in_qr_code">"QR kôd za Google prijavu"</string>
     <string name="music_p2_info">"Informacije"</string>
@@ -180,7 +175,6 @@
     <string name="music_p2_no_music_yet">"Još nema muzike"</string>
     <string name="music_p2_no_results">"Nema rezultata"</string>
     <string name="music_p2_no_songs_yet">"Još nema pjesama"</string>
-    <string name="music_p2_not_liked">"Nije označeno sa Sviđa mi se"</string>
     <string name="music_p2_nothing_downloaded_yet">"Još ništa nije preuzeto"</string>
     <string name="music_p2_nothing_to_play">"Nema šta reproducirati"</string>
     <string name="music_p2_now_playing">"SADA SVIRA"</string>
@@ -215,7 +209,6 @@
     <string name="music_p2_share_page_qr_code">"QR kôd stranice za dijeljenje"</string>
     <string name="music_p2_shuffle_on">"Nasumično uključeno"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Prijavi se u YouTube Music"</string>
-    <string name="music_p2_single">"Singl"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Ovdje će se pojaviti pjesme koje ti se sviđaju na YouTube Music."</string>
     <string name="music_p2_songs_you_like_will_appear">"Ovdje će se pojaviti pjesme koje ti se sviđaju."</string>
     <string name="music_p2_stop_sharing">"Prekini dijeljenje"</string>
@@ -226,11 +219,9 @@
     <string name="music_p2_this_page_didn_t_list">"Na ovoj stranici nije bilo nijedne pjesme."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Ovdje će se pojaviti pjesme koje slušaš."</string>
     <string name="music_p2_transfer_to_a_computer">"Prijenos na računar"</string>
-    <string name="music_p2_unknown_artist">"Nepoznati izvođač"</string>
     <string name="music_p2_upload">"Prenesi"</string>
     <string name="music_p2_upload_local_music">"Prenesi lokalnu muziku"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Prenosi lokalne pjesme u folder „Nuvio Music“ na tvom Disku."</string>
-    <string name="music_p2_video_upload">"Prijenos videa"</string>
     <string name="music_p2_waiting">"Čekanje…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Čeka se Wi-Fi. Preuzimanja se nastavljaju na mreži bez ograničenja prometa."</string>
     <string name="music_p2_your_history">"TVOJA HISTORIJA"</string>

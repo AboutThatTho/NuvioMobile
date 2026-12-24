@@ -30,9 +30,7 @@
     <string name="music_p2_results">"Výsledky"</string>
     <string name="music_p2_retry_download">"Zkusit stáhnout znovu"</string>
     <string name="music_p2_shuffle">"Náhodně"</string>
-    <string name="music_p2_source">"Zdroj"</string>
     <string name="music_p2_stop">"Zastavit"</string>
-    <string name="music_p2_streaming">"Streamování"</string>
     <string name="music_p2_this_device">"Toto zařízení"</string>
     <string name="music_p2_up_next">"Další"</string>
     <string name="music_p2_waiting_for_approval">"Čekání na schválení…"</string>
@@ -144,7 +142,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Pro sdílení místní hudby povolte výše přístup k úložišti."</string>
     <string name="music_p2_artist">"Interpret"</string>
     <string name="music_p2_canvas_lyrics">"Text na plátně"</string>
-    <string name="music_p2_catalogue_track">"Skladba z katalogu"</string>
     <string name="music_p2_choose_download_on_an_album">"Volbou Stáhnout u alba, playlistu nebo skladby je budete mít offline."</string>
     <string name="music_p2_collection">"KOLEKCE"</string>
     <string name="music_p2_copy_to_google_drive">"Kopírovat na Google Disk"</string>
@@ -154,11 +151,9 @@
     <string name="music_p2_download_rest">"Stáhnout zbytek"</string>
     <string name="music_p2_download_this_track">"Stáhnout tuto skladbu"</string>
     <string name="music_p2_drive">"Disk"</string>
-    <string name="music_p2_duration">"Délka"</string>
     <string name="music_p2_exit_canvas">"Zavřít plátno"</string>
     <string name="music_p2_featured">"Doporučené"</string>
     <string name="music_p2_finding_the_tv_s_network">"Zjišťuje se síťová adresa televize…"</string>
-    <string name="music_p2_format">"Formát"</string>
     <string name="music_p2_google_drive_connected">"Google Disk připojen"</string>
     <string name="music_p2_google_sign_in_qr_code">"QR kód pro přihlášení Google"</string>
     <string name="music_p2_info">"Info"</string>
@@ -178,7 +173,6 @@
     <string name="music_p2_no_music_yet">"Zatím žádná hudba"</string>
     <string name="music_p2_no_results">"Žádné výsledky"</string>
     <string name="music_p2_no_songs_yet">"Zatím žádné skladby"</string>
-    <string name="music_p2_not_liked">"Nelíbí se"</string>
     <string name="music_p2_nothing_downloaded_yet">"Zatím nic staženo"</string>
     <string name="music_p2_nothing_to_play">"Nic k přehrání"</string>
     <string name="music_p2_now_playing">"PRÁVĚ HRAJE"</string>
@@ -212,7 +206,6 @@
     <string name="music_p2_share_page_qr_code">"QR kód stránky sdílení"</string>
     <string name="music_p2_shuffle_on">"Náhodně zapnuto"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Přihlásit se k YouTube Music"</string>
-    <string name="music_p2_single">"Singl"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Zde se zobrazí skladby, které se vám líbí na YouTube Music."</string>
     <string name="music_p2_songs_you_like_will_appear">"Zde se zobrazí skladby, které se vám líbí."</string>
     <string name="music_p2_stop_sharing">"Ukončit sdílení"</string>
@@ -223,11 +216,9 @@
     <string name="music_p2_this_page_didn_t_list">"Tato stránka neuvedla žádné skladby."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Zde se zobrazí přehrané skladby."</string>
     <string name="music_p2_transfer_to_a_computer">"Přenést do počítače"</string>
-    <string name="music_p2_unknown_artist">"Neznámý interpret"</string>
     <string name="music_p2_upload">"Nahrát"</string>
     <string name="music_p2_upload_local_music">"Nahrát místní hudbu"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Nahraje místní skladby do složky „Nuvio Music“ na vašem Disku."</string>
-    <string name="music_p2_video_upload">"Nahrání videa"</string>
     <string name="music_p2_waiting">"Čekání…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Čeká se na Wi-Fi. Stahování bude pokračovat v neměřené síti."</string>
     <string name="music_p2_working">"Pracuje se…"</string>
