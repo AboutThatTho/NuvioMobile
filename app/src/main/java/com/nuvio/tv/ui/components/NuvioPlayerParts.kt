@@ -58,16 +58,22 @@ fun NuvioPlayerCard(
     focusFill: Color = fill,
     themeFocusFill: Color = skinFocusFill(focusFill),
     selected: Boolean = false,
+    /** Highlighted by the page itself, which reads the remote's keys (the subtitle delay). */
+    lit: Boolean = false,
     edge: BorderStroke? = null,
     ring: PlayerCardRing = PlayerCardRing.THEME,
     lift: Float = 1f,
     onLongClick: (() -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
-    val rest = if (edge == null) Border.None else Border(edge, shape = shape)
     var width by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
     val classic = NuvioTheme.skin.controlFocusRing == null
+    val rest = when {
+        lit && !classic -> Border(skinControlRing(NuvioTheme.spacing.xxs, filled = selected), shape = shape)
+        edge != null -> Border(edge, shape = shape)
+        else -> Border.None
+    }
     Card(
         onClick = onClick,
         onLongClick = onLongClick,
@@ -76,7 +82,7 @@ fun NuvioPlayerCard(
             .mobileTap(onClick = onClick, onLongPress = onLongClick),
         shape = CardDefaults.shape(shape),
         colors = CardDefaults.colors(
-            containerColor = if (selected) NuvioTheme.colors.Secondary else fill,
+            containerColor = if (selected) NuvioTheme.colors.Secondary else if (lit) themeFocusFill else fill,
             focusedContainerColor = if (selected) NuvioTheme.colors.Secondary else themeFocusFill
         ),
         border = when {

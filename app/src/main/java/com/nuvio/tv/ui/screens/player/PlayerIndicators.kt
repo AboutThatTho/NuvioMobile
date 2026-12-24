@@ -370,7 +370,8 @@ internal fun SubtitleDelayOverlay(
                             onResetFocused()
                         }
                     },
-                fill = Color.White.copy(alpha = if (isResetButtonFocused) 0.22f else 0.11f),
+                fill = Color.White.copy(alpha = 0.11f),
+                lit = isResetButtonFocused,
                 focusFill = Color.White.copy(alpha = 0.22f),
                 ring = PlayerCardRing.STOCK,
                 lift = 1.1f
@@ -400,7 +401,8 @@ internal fun SubtitleDelayOverlay(
                             onSyncLineFocused()
                         }
                     },
-                fill = Color.White.copy(alpha = if (isSyncLineButtonFocused) 0.22f else 0.11f),
+                fill = Color.White.copy(alpha = 0.11f),
+                lit = isSyncLineButtonFocused,
                 focusFill = Color.White.copy(alpha = 0.22f),
                 ring = PlayerCardRing.STOCK,
                 lift = 1.1f
