@@ -31,6 +31,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.coEvery
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
+import java.util.Locale
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -136,5 +138,21 @@ class RadioLayoutTest {
     @Test
     fun `picking a country`() = check {
         RadioCountryPicker(listOf("GB", "US", "NL", "BO", "VC", "GS").map { RadioCategory(it, it, 5) }, "GB", {}, {})
+    }
+
+    @Test
+    fun `searching for a country finds it by its name here or in English`() {
+        val codes = listOf("NL", "BO", "DE")
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale("nl", "NL"))
+            assertEquals(listOf("NL"), countriesMatching(codes, "nethe"))
+            assertEquals(listOf("NL"), countriesMatching(codes, " nederl "))
+            assertEquals(listOf("DE"), countriesMatching(codes, "duits"))
+        } finally {
+            Locale.setDefault(before)
+        }
+        assertEquals(codes, countriesMatching(codes, " "))
+        assertEquals(emptyList<String>(), countriesMatching(codes, "xyz"))
     }
 }

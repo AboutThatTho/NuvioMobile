@@ -26,6 +26,7 @@ import com.music.bitchord.data.model.ShelfItem
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.MuiItem
 import com.nuvio.tv.livetv.mui.MuiMenu
+import com.nuvio.tv.livetv.mui.MuiNameDialog
 import com.nuvio.tv.music.InAppMusic
 import com.nuvio.tv.music.MusicEmptyState
 import com.nuvio.tv.music.MusicItemMenu
@@ -194,7 +195,7 @@ internal fun RadioStation.toShelfItem(logo: String) = ShelfItem(
     browseId = null
 )
 
-/** The countries with stations, with their flags: the one in use, then ones picked before, then the rest A to Z. */
+/** The countries with stations, with their flags: the one in use, then ones picked before, then the rest A to Z, with Search above them. */
 @Composable
 internal fun RadioCountryPicker(
     countries: List<RadioCategory>,
@@ -210,13 +211,42 @@ internal fun RadioCountryPicker(
         val lead = (listOfNotNull(current?.takeIf { it.isNotBlank() }) + picked).distinct()
         lead + known.filterNot { it in lead }.sortedBy { RadioLibrary.countryName(it).lowercase() }
     }
+    var query by remember { mutableStateOf("") }
+    var typing by remember { mutableStateOf(false) }
+    val shown = remember(codes, query) { countriesMatching(codes, query) }
+    if (typing) {
+        MuiNameDialog(
+            title = stringResource(R.string.radio_country_pick_title),
+            initial = query,
+            confirmLabel = stringResource(R.string.nav_search),
+            onDone = { query = it.trim(); typing = false },
+            onClose = { typing = false }
+        )
+        return
+    }
+    val search = MuiItem(stringResource(R.string.nav_search), hint = query.ifBlank { null }) { typing = true }
+    val clear = MuiItem(stringResource(R.string.cd_clear_search)) { query = "" }
+    val top = listOfNotNull(search, if (query.isBlank()) first else clear)
     MuiMenu(
         title = stringResource(R.string.radio_country_pick_title),
-        items = listOfNotNull(first) + codes.map { code ->
+        items = top + shown.map { code ->
             MuiItem(RadioLibrary.countryName(code), flag = code.lowercase(), selected = code == current) { onPick(code); onClose() }
         },
-        onClose = onClose
+        onClose = onClose,
+        // Below Search: on the country in use, or on the first one found.
+        focusIndex = if (query.isBlank()) 1 else if (shown.isEmpty()) 0 else top.size,
+        focusKey = query
     )
+}
+
+/** The [codes] whose country's name has [query] in it, in the device's language or in English; all of them without one. */
+internal fun countriesMatching(codes: List<String>, query: String): List<String> {
+    val text = query.trim()
+    if (text.isEmpty()) return codes
+    return codes.filter { code ->
+        RadioLibrary.countryName(code).contains(text, ignoreCase = true) ||
+            Locale("", code).getDisplayCountry(Locale.ENGLISH).contains(text, ignoreCase = true)
+    }
 }
 
 /** Radio Browser tags that name a country or region ("usa", "western-europe"), kept out of Genres. */
