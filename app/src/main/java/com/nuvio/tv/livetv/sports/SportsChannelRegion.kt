@@ -1,28 +1,21 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.components.NuvioChoice
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import com.nuvio.tv.ui.components.NuvioActionButton
-import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveChannel
-import com.nuvio.tv.livetv.ui.LiveText
-import kotlinx.coroutines.delay
 
 /**
  * "Channels from": which region's (or language's) channels a game's list shows.
@@ -189,27 +182,16 @@ internal fun RegionDialog(
     onDismiss: () -> Unit
 ) {
     val choices = remember(codes, current) { ChannelRegions.choicesFor(codes, current) }
-    val selected = remember { FocusRequester() }
     @Composable fun count(n: Int) = pluralStringResource(R.plurals.iptv_quick_channels_count, n, n)
-    SportsDialog(onDismiss = onDismiss, width = 520.dp) {
-        LiveText(sportsText(R.string.sportsui_channels_from), color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Bold)
-        LiveText(
-            sportsText(R.string.sportsui_region_explainer),
-            color = SportsLook.Dim, size = SportsType.Small, maxLines = 3
-        )
-        Spacer(Modifier.height(10.dp))
-        SportsMenuRow(
-            (if (current.isBlank()) "✓  " else "     ") + sportsText(R.string.sportsui_all_regions),
-            if (current.isBlank()) Modifier.focusRequester(selected) else Modifier,
-            detail = count(codes.size)
-        ) { onPick("") }
-        choices.forEach { (code, n) ->
-            SportsMenuRow(
-                (if (code == current) "✓  " else "     ") + (ChannelRegions.nameRes(code)?.let { stringResource(it) } ?: ChannelRegions.name(code)),
-                if (code == current) Modifier.focusRequester(selected) else Modifier,
-                detail = if (n == 0) sportsText(R.string.sportsui_none_for_game) else count(n)
-            ) { onPick(code) }
-        }
-    }
-    LaunchedEffect(Unit) { delay(80); runCatching { selected.requestFocus() } }
+    NuvioChoiceMenu(
+        title = sportsText(R.string.sportsui_channels_from),
+        subtitle = sportsText(R.string.sportsui_region_explainer),
+        choices = listOf(NuvioChoice("", sportsText(R.string.sportsui_all_regions), count(codes.size))) + choices.map { (code, n) ->
+            NuvioChoice(
+                code, ChannelRegions.nameRes(code)?.let { stringResource(it) } ?: ChannelRegions.name(code),
+                if (n == 0) sportsText(R.string.sportsui_none_for_game) else count(n)
+            )
+        },
+        selected = current, onPick = onPick, onDismiss = onDismiss
+    )
 }

@@ -2781,7 +2781,6 @@
     <string name="autoplay_post_play_movie_threshold_sub">"Vælg, hvornår filmanbefalinger vises. Afsnit følger indstillingen Grænse for næste afsnit."</string>
     <string name="autoplay_next_episode_fallback">"Reserve, når binge-gruppen fejler"</string>
     <string name="autoplay_next_episode_fallback_sub">"Vælg automatisk den første tilgængelige stream, hvis binge-gruppen ikke findes. Når den er slået fra, vises streamvælgeren i stedet."</string>
-    <string name="layout_section_sidebar">"Sidepanel og navigation"</string>
     <string name="layout_section_card_depth_desc">"Kantlys og glans på billedkort."</string>
     <string name="layout_section_custom_poster_desc">"Brug grafik fra en ekstern plakattjeneste."</string>
     <string name="layout_hide_calendar">"Skjul kalenderen"</string>

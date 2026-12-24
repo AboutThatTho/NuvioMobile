@@ -143,7 +143,7 @@
     <string name="iptv_guide_cancel_reminder">Avbryt påminnelse</string>
     <string name="iptv_guide_catch_up">Catch-up</string>
     <string name="iptv_guide_change_logo_menu">Endre logo …</string>
-    <string name="iptv_guide_channel_title">«%1$d  %2$s»</string>
+    <string name="iptv_guide_channel_title">"%1$d  %2$s"</string>
     <string name="iptv_guide_clear_recent">Tøm nylig sett</string>
     <string name="iptv_guide_copied_channels_one">Kopierte %1$d kanal til %2$s</string>
     <string name="iptv_guide_copied_channels_other">Kopierte %1$d kanaler til %2$s</string>
@@ -219,7 +219,7 @@
     <string name="iptv_guide_logo_from_phone">Logo fra telefonen din</string>
     <string name="iptv_guide_logo_libraries">Logobiblioteker</string>
     <string name="iptv_guide_logo_phone_prompt">Lim inn nettadressen til logoen (en bildelenke som slutter på .png, .jpg, .svg …), og trykk deretter Send til TV.</string>
-    <string name="iptv_guide_logo_phone_steps">1. Sett telefonen på samme Wi-Fi som denne TV-en.\\n2. Skann koden med telefonens kamera.\\n3. Lim inn logoens nettadresse og trykk Send til TV.</string>
+    <string name="iptv_guide_logo_phone_steps">1. Sett telefonen på samme Wi-Fi som denne TV-en.\n2. Skann koden med telefonens kamera.\n3. Lim inn logoens nettadresse og trykk Send til TV.</string>
     <string name="iptv_guide_logo_sources_hint">Hvor Endre logo leter. Slå av de du ikke vil ha i listen.</string>
     <string name="iptv_guide_looking_in_libraries">Leter i logobibliotekene og TMDB…</string>
     <string name="iptv_guide_manage_visibility_menu">Administrer synlighet …</string>

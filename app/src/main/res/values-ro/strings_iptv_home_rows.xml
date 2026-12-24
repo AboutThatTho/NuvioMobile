@@ -66,7 +66,7 @@
     <string name="home_rows_sort_ending">Se termină cel mai curând</string>
     <string name="home_rows_option_next">Afișează ce urmează</string>
     <string name="home_rows_option_hide_empty">Ascunde canalele fără ghid</string>
-    <string name="home_rows_option_hide_empty_hint">Omite canalele care arată \\\"Nicio informație\\\"</string>
+    <string name="home_rows_option_hide_empty_hint">Omite canalele care arată \"Nicio informație\"</string>
     <string name="home_rows_option_ok">Apăsarea OK</string>
     <string name="home_rows_option_ok_full">Redă pe tot ecranul</string>
     <string name="home_rows_option_ok_guide">Deschide ghidul</string>
@@ -164,7 +164,7 @@
     <string name="home_rows_add_hint">Alege ce arată rândul.</string>
     <string name="home_rows_pick_sports_all_detail">Meciurile de acum care au un canal, apoi meciurile care urmează să înceapă. Când nu e nimic, următoarele meciuri. Aceleași carduri ca pe pagina Sport.</string>
     <string name="home_rows_vod_continue_hint">Filmele și episoadele de la furnizorul tău pe care le-ai început și nu le-ai terminat, ultimele vizionate primele. OK continuă de unde ai rămas</string>
-    <string name="home_rows_limit_all">\"Toate\"</string>
+    <string name="home_rows_limit_all">"Toate"</string>
     <string name="home_rows_sports_live_title">Acum în direct în Sport</string>
     <string name="home_rows_started_at">A început %1$s</string>
 </resources>

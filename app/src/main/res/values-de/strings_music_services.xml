@@ -17,12 +17,12 @@
     <string name="music_spotify_cursor_off">"Cursor: aus"</string>
     <string name="music_spotify_loading">"Spotify wird geladen."</string>
     <string name="music_spotify_cursor_off_hint">"Cursor aus. Drücken Sie Zurück oder Abbrechen."</string>
-    <string name="music_spotify_dpad_hint">"„D-Pad bewegt den Cursor · OK klickt · Zurück blendet ihn aus“"</string>
-    <string name="music_spotify_waiting">"„Warten auf Spotify-Anmeldung.“"</string>
+    <string name="music_spotify_dpad_hint">"D-Pad bewegt den Cursor · OK klickt · Zurück blendet ihn aus"</string>
+    <string name="music_spotify_waiting">"Warten auf Spotify-Anmeldung."</string>
     <string name="music_integrations_reading_playlist">"Playlist wird gelesen…"</string>
     <string name="music_integrations_matched_tracks">"Übereinstimmende %1$d von %2$d Titeln…"</string>
     <string name="music_integrations_imported_tracks">"%1$d von %2$d Titeln wurden in „%3$s“ importiert."</string>
     <string name="music_spotify_reading_library">"Lesen Sie Ihre Spotify-Bibliothek…"</string>
-    <string name="music_youtube_music_busy">"„YouTube Music ist beschäftigt; ich warte 20 Sekunden.“"</string>
-    <string name="music_youtube_music_limited">"„YouTube Music schränkt Anfragen vorübergehend ein. Warten Sie ein paar Minuten und synchronisieren Sie dann erneut. Die bereits hinzugefügten Titel sind sicher.“"</string>
+    <string name="music_youtube_music_busy">"YouTube Music ist beschäftigt; ich warte 20 Sekunden."</string>
+    <string name="music_youtube_music_limited">"YouTube Music schränkt Anfragen vorübergehend ein. Warten Sie ein paar Minuten und synchronisieren Sie dann erneut. Die bereits hinzugefügten Titel sind sicher."</string>
 </resources>

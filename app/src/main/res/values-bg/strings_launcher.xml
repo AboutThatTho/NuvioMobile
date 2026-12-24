@@ -555,9 +555,9 @@
     <string name="ambient_mode_album_all">Всички снимки</string>
     <string name="ambient_mode_album_missing">Не е намерено</string>
     <string name="side_menu_line_above_nutube">Линия над nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Тънката линия над nuTube в страничното меню. Когато е изключена, страниците са малко по-близо една до друга.</string>
+    <string name="side_menu_line_above_nutube_desc">"Тънката линия над nuTube в страничното меню."</string>
     <string name="side_menu_logo">Лого</string>
-    <string name="side_menu_logo_desc">Логото на Nuvio Launcher най-горе в страничното меню, в цвета, избран за иконата на приложението. Когато е изключено, страниците запълват менюто.</string>
+    <string name="side_menu_logo_desc">"Логото на Nuvio Launcher най-горе в страничното меню, в цвета, избран за иконата на приложението."</string>
     <string name="launcher_settings_interface_size">Размер на интерфейса</string>
     <string name="launcher_settings_interface_size_desc">Колко голямо е всичко в Начало. По-малкият размер побира повече на екрана. Вашите размери на плочките на приложенията и плакатите пак важат.</string>
     <string name="launcher_settings_text_size">Размер на текста</string>

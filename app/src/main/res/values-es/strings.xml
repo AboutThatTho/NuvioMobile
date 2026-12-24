@@ -1036,7 +1036,6 @@
     <string name="layout_hero_catalogs_sub">Elige uno o más catálogos para el carrusel destacado.</string>
     <string name="layout_section_content">Contenido del inicio</string>
     <string name="layout_section_content_desc">Controla qué aparece en inicio y búsqueda.</string>
-    <string name="layout_section_sidebar">Barra lateral y navegación</string>
     <string name="layout_section_card_depth_desc">Luz en los bordes y brillo en las tarjetas de imagen.</string>
     <string name="layout_section_custom_poster_desc">Usa imágenes de un servicio externo de pósteres.</string>
     <string name="layout_collapse_sidebar">Colapsar barra lateral</string>

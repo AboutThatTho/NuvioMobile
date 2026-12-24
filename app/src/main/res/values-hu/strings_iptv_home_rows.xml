@@ -65,7 +65,7 @@
     <string name="home_rows_sort_ending">Leghamarabb végződő</string>
     <string name="home_rows_option_next">Következő műsor megjelenítése</string>
     <string name="home_rows_option_hide_empty">Műsorújság nélküli csatornák elrejtése</string>
-    <string name="home_rows_option_hide_empty_hint">Kihagyja a \\\"Nincs információ\\\" feliratú csatornákat</string>
+    <string name="home_rows_option_hide_empty_hint">Kihagyja a \"Nincs információ\" feliratú csatornákat</string>
     <string name="home_rows_option_ok">OK megnyomása</string>
     <string name="home_rows_option_ok_full">Teljes képernyőn játssza le</string>
     <string name="home_rows_option_ok_guide">Megnyitja a műsorújságot</string>
@@ -163,7 +163,7 @@
     <string name="home_rows_add_hint">Válaszd ki, mit mutat a sor.</string>
     <string name="home_rows_pick_sports_all_detail">A most zajló, csatornával rendelkező meccsek, majd a hamarosan kezdődők. Ha semmi nem megy, a következő meccsek. Ugyanazok a kártyák, mint a Sport oldalon.</string>
     <string name="home_rows_vod_continue_hint">A szolgáltatódtól származó filmek és epizódok, amelyeket elkezdtél, de nem fejeztél be, legutóbb nézett elöl. Az OK ott folytatja, ahol abbahagytad</string>
-    <string name="home_rows_limit_all">\"Mind\"</string>
+    <string name="home_rows_limit_all">"Mind"</string>
     <string name="home_rows_sports_live_title">Élő most a Sportban</string>
     <string name="home_rows_started_at">%1$s-kor kezdődött</string>
 </resources>

@@ -2785,7 +2785,6 @@
     <string name="autoplay_post_play_movie_threshold_sub">"Виберіть, коли з’являються рекомендації фільмів. Серії керуються порогом наступної серії."</string>
     <string name="autoplay_next_episode_fallback">"Резерв, якщо binge-група не знайдена"</string>
     <string name="autoplay_next_episode_fallback_sub">"Автоматично вибирати перший доступний потік, якщо binge-групу не знайдено. Якщо вимкнено, показується вибір потоку."</string>
-    <string name="layout_section_sidebar">"Бічна панель і навігація"</string>
     <string name="layout_section_card_depth_desc">"Світло по краях і відблиск на картках."</string>
     <string name="layout_section_custom_poster_desc">"Обкладинки із зовнішнього сервісу постерів."</string>
     <string name="layout_hide_calendar">"Сховати календар"</string>

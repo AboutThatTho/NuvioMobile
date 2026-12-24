@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="button_mapper_x_sec_pages">"„Stranice“"</string>
+    <string name="button_mapper_x_sec_pages">"Stranice"</string>
     <string name="button_mapper_page_discover">"Otkrijte"</string>
     <string name="button_mapper_page_music">"Muzika"</string>
     <string name="button_mapper_page_calendar">"Kalendar"</string>

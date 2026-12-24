@@ -143,7 +143,7 @@
     <string name="iptv_guide_cancel_reminder">Emlékeztető törlése</string>
     <string name="iptv_guide_catch_up">Visszanézés</string>
     <string name="iptv_guide_change_logo_menu">Logó módosítása…</string>
-    <string name="iptv_guide_channel_title">„%1$d  %2$s”</string>
+    <string name="iptv_guide_channel_title">"%1$d  %2$s"</string>
     <string name="iptv_guide_clear_recent">Nemrég nézett törlése</string>
     <string name="iptv_guide_copied_channels_one">%1$d csatorna másolva ide: %2$s</string>
     <string name="iptv_guide_copied_channels_other">%1$d csatorna másolva ide: %2$s</string>
@@ -219,7 +219,7 @@
     <string name="iptv_guide_logo_from_phone">Logó a telefonodról</string>
     <string name="iptv_guide_logo_libraries">Logókönyvtárak</string>
     <string name="iptv_guide_logo_phone_prompt">Illeszd be a logó webcímét (egy képhivatkozást, amely .png, .jpg, .svg… végződésű), majd koppints a Küldés a tévére lehetőségre.</string>
-    <string name="iptv_guide_logo_phone_steps">1. Tedd a telefonodat ugyanarra a Wi-Fi-re, mint ezt a tévét.\\n2. Olvasd be a kódot a telefon kamerájával.\\n3. Illeszd be a logó webcímét, és koppints a Küldés a tévére lehetőségre.</string>
+    <string name="iptv_guide_logo_phone_steps">1. Tedd a telefonodat ugyanarra a Wi-Fi-re, mint ezt a tévét.\n2. Olvasd be a kódot a telefon kamerájával.\n3. Illeszd be a logó webcímét, és koppints a Küldés a tévére lehetőségre.</string>
     <string name="iptv_guide_logo_sources_hint">A Logó módosítása itt keres. Kapcsold ki azokat, amelyeket nem akarsz a listában.</string>
     <string name="iptv_guide_looking_in_libraries">Keresés a logókönyvtárakban és a TMDB-ben…</string>
     <string name="iptv_guide_manage_visibility_menu">Láthatóság kezelése…</string>

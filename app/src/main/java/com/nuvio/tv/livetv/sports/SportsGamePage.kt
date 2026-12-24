@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -471,10 +472,9 @@ internal fun GamePage(
                                 runCatching { next.requestFocus() }
                             } else LiveTvNotice.show(recheckUnavailable)
                         }
-                        if (regionButton) RegionButton(
-                            regionChoice,
-                            Modifier.padding(end = 6.dp).focusRequester(regionFocus).focusProperties { down = first }
-                        ) { pickRegion = true }
+                        if (regionButton) Box(Modifier.padding(end = 6.dp)) { MenuButton({ pickRegion = true }) { place, open ->
+                            RegionButton(regionChoice, place.focusRequester(regionFocus).focusProperties { down = first }, open)
+                        } }
                     }
                 }
             }

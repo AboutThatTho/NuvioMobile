@@ -35,8 +35,8 @@
     <string name="iptv_status_drive_unreachable">"Δεν ήταν δυνατή η πρόσβαση στο Google Drive (%1$s)."</string>
     <string name="iptv_status_drive_access_removed">"Η πρόσβαση στο Google Drive αφαιρέθηκε. Συνδεθείτε ξανά για να συνεχίσετε τον συγχρονισμό."</string>
     <string name="iptv_status_google_detail">" Το Google λέει: %1$s"</string>
-    <string name="iptv_status_google_invalid_client">\"Η Google δεν αναγνωρίζει το πρόγραμμα-πελάτη σύνδεσης αυτής της έκδοσης. Ελέγξτε ότι το ID και το μυστικό προγράμματος-πελάτη είναι σωστά και ότι ο τύπος του είναι \"TVs and Limited Input devices\".%1$s\"</string>
-    <string name="iptv_status_google_unauthorized_client">\"Αυτό το πρόγραμμα-πελάτης σύνδεσης δεν επιτρέπεται να χρησιμοποιεί σύνδεση TV. Δημιουργήστε ένα τύπου \"TVs and Limited Input devices\".%1$s\"</string>
+    <string name="iptv_status_google_invalid_client">"Η Google δεν αναγνωρίζει το πρόγραμμα-πελάτη σύνδεσης αυτής της έκδοσης. Ελέγξτε ότι το ID και το μυστικό προγράμματος-πελάτη είναι σωστά και ότι ο τύπος του είναι \"TVs and Limited Input devices\".%1$s"</string>
+    <string name="iptv_status_google_unauthorized_client">"Αυτό το πρόγραμμα-πελάτης σύνδεσης δεν επιτρέπεται να χρησιμοποιεί σύνδεση TV. Δημιουργήστε ένα τύπου \"TVs and Limited Input devices\".%1$s"</string>
     <string name="iptv_status_google_invalid_scope">"Το Google απέρριψε την άδεια Drive για αυτή την εφαρμογή.%1$s"</string>
     <string name="iptv_status_google_org_internal">"Αυτή η εφαρμογή περιορίζεται σε έναν οργανισμό. Ορίστε το κοινό σε Εξωτερικό στο Google Cloud.%1$s"</string>
     <string name="iptv_status_google_rate_limited">"Πάρα πολλές προσπάθειες. Περιμένετε ένα λεπτό και δοκιμάστε ξανά."</string>

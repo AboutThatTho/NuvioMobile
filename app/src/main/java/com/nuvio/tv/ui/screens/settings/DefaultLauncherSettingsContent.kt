@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.settings
 
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -140,8 +141,10 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             subtitle = stringResource(R.string.launcher_settings_subtitle)
         )
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
+        val scroll = rememberScrollState()
+        Box(Modifier.fillMaxSize()) {
         Column(
-            modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(bottom = 24.dp),
+            modifier = Modifier.fillMaxSize().settingsArrowRoom(scroll).verticalScroll(scroll).padding(bottom = 24.dp),
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
         @Composable
@@ -413,6 +416,8 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
                 )
             }
         }
+        }
+        SettingsVerticalScrollIndicators(state = scroll)
         }
         }
     }

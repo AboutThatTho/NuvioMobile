@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.mobile.pageBackground
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -469,9 +470,9 @@ internal fun MuiGamePage(
                         // One button for both teams; it asks which.
                         if (two) {
                             val on = sides.any { follows.followedTeam(it.team) != null }
-                            GameAction(stringResource(if (on) R.string.iptv_sports_following else R.string.mui_follow), on,
-                                requester = if (!rowsFirst && finished) entry else null,
-                                onClick = { followMenu = true })
+                            MenuButton({ followMenu = true }) { place, open ->
+                                Box(place) { GameAction(stringResource(if (on) R.string.iptv_sports_following else R.string.mui_follow), on, if (!rowsFirst && finished) entry else null, open) }
+                            }
                         }
                         // As on the classic page: a game the scores call finished may still be on (overtime, the broadcast running on).
                         if (finished) {
@@ -888,7 +889,7 @@ internal fun GameChannelHeader(title: String, onSort: () -> Unit) {
     // The button sits at the far right. Give it the whole row as a vertical focus target.
     Row(Modifier.focusGroup(), verticalAlignment = Alignment.CenterVertically) {
         SectionHead(title, Modifier.weight(1f))
-        MuiPill(stringResource(R.string.msp_sort_recheck), false, small = true, off = Mui.OnPanel, onClick = onSort)
+        MenuButton(onSort) { place, open -> MuiPill(stringResource(R.string.msp_sort_recheck), false, place, small = true, off = Mui.OnPanel, onClick = open) }
     }
 }
 

@@ -165,7 +165,7 @@
     <string name="home_rows_add_hint">Vyberte, čo má riadok zobrazovať.</string>
     <string name="home_rows_pick_sports_all_detail">Zápasy, ktoré práve prebiehajú a majú kanál, potom zápasy, ktoré sa čoskoro začnú. Keď nič neprebieha, ďalšie nadchádzajúce zápasy. Rovnaké karty ako na stránke Šport.</string>
     <string name="home_rows_vod_continue_hint">Filmy a diely od vášho poskytovateľa, ktoré ste začali a nedokončili, naposledy sledované ako prvé. OK pokračuje tam, kde ste skončili</string>
-    <string name="home_rows_limit_all">\"Všetko\"</string>
+    <string name="home_rows_limit_all">"Všetko"</string>
     <string name="home_rows_sports_live_title">Práve naživo v Športe</string>
     <string name="home_rows_started_at">Začalo %1$s</string>
 </resources>

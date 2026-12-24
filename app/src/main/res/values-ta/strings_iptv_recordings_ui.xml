@@ -61,7 +61,7 @@
     <string name="iptv_recui_delete_all_title">\"%1$s\"-இன் அனைத்தையும் நீக்கவா?</string>
     <string name="iptv_recui_delete_all_detail">இது எல்லா %1$d அத்தியாயங்களையும் நீக்கும். இதைத் திரும்பப் பெற முடியாது.</string>
     <string name="iptv_recui_delete_all">அனைத்தையும் நீக்கு</string>
-    <string name="iptv_recui_delete_title">\"\\\"%1$s\\\"-ஐ நீக்கவா?\"</string>
+    <string name="iptv_recui_delete_title">"\"%1$s\"-ஐ நீக்கவா?"</string>
     <string name="iptv_recui_delete_recording_detail">அது இன்னும் பதிவாகிக்கொண்டிருக்கிறது. இது அதை நிறுத்தி, இதுவரை பதிவானதை நீக்கும்.</string>
     <string name="iptv_recui_cant_undo">இதைத் திரும்பப் பெற முடியாது.</string>
     <string name="iptv_recui_today_date">இன்று · %1$s</string>

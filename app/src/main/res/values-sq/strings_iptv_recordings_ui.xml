@@ -60,7 +60,7 @@
     <string name="iptv_recui_delete_all_title">Të fshihen të gjitha nga \"%1$s\"?</string>
     <string name="iptv_recui_delete_all_detail">Kjo fshin të %1$d episodet. Nuk mund të zhbëhet.</string>
     <string name="iptv_recui_delete_all">Fshi të gjitha</string>
-    <string name="iptv_recui_delete_title">\"Të fshihet \\\"%1$s\\\"?\"</string>
+    <string name="iptv_recui_delete_title">"Të fshihet \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Prapë po regjistron. Kjo e ndalon dhe fshin çfarë është regjistruar.</string>
     <string name="iptv_recui_cant_undo">Kjo nuk mund të zhbëhet.</string>
     <string name="iptv_recui_today_date">Sot · %1$s</string>

@@ -3024,7 +3024,6 @@
     <string name="playback_true_black_letterbox_sub">Ponechá pruhy okolo obrazu nevykreslené, aby zostala čierna v HDR skutočne čierna. Ponechajte vypnuté, ak sa na pruhoch zobrazuje svetlý pruh.</string>
     <string name="autoplay_preload_next_episode">Prednačítať zdroje ďalšej epizódy</string>
     <string name="autoplay_preload_next_episode_sub">Spustiť vyhľadávanie zdrojov na pozadí predtým, ako sa zobrazí tlačidlo ďalšej epizódy.</string>
-    <string name="layout_section_sidebar">Bočný panel a navigácia</string>
     <string name="layout_section_card_depth_desc">Svetlo okrajov a odlesk na kartách obrázkov.</string>
     <string name="layout_section_custom_poster_desc">Použiť plagáty z externej služby.</string>
     <string name="layout_trailer_play_in_background">Prehrať na pozadí</string>
