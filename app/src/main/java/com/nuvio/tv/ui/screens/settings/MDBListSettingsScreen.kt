@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.skinControlRing
@@ -520,6 +521,7 @@ private fun RatingOrderRow(
                     onClick = if (isMoving) onConfirmMove else onStartMove,
                     enabled = moveButtonEnabled,
                     modifier = Modifier
+                        .rowDragHandle()
                         .focusRequester(moveFocusRequester)
                         .focusProperties { canFocus = enabled }
                         .semantics { role = Role.Button },

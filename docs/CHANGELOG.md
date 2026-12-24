@@ -253,6 +253,7 @@ Everything since 1.2.6-beta.1.
 - TV with Modern Sidebar on: nuTube, Discover, Library, Apps, On Demand's See All and the Classic and Grid Home layouts make room for the menu button too, so it no longer covers anything.
 - Tablets and phones held sideways: The back arrow stands beside the menu button, in line with the page's tabs, instead of under it.
 - Tablets and phones: Swiping in from the edge opens the side menu and it stays open; it used to flash and close.
+- Tablets and phones: Hold the lines at the right of a row and drag to reorder it: Home's rows, add-ons, collections and their folders and sources, ratings and Channel Order.
 - Tablets: Settings at the bottom of the side menu is no longer under the tablet's own taskbar, where it couldn't be tapped.
 - Tablets and phones: Home scrolls as one page, with the hero moving away with the rows, and the clock and buttons at the top step aside.
 - Tablets and phones: Swipe the hero left or right for the next or previous title. Its Play, Library and Rate buttons take taps, and it moves on by itself.
