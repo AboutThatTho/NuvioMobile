@@ -101,7 +101,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     // What each page's row says and does.
     @Composable
     fun rowFor(id: String): PageRow = if (com.nuvio.tv.launcher.LauncherMenuOrder.isApp(id)) {
-        PageRow(pinnedPages.name(id), "Pinned app. The pencil renames it in the menu.", true) { pinnedPages.unpin(id) }
+        PageRow(pinnedPages.name(id), stringResource(R.string.side_menu_pinned_sub), true) { pinnedPages.unpin(id) }
     } else when (id) {
         SideMenuPages.HOME -> {
             val off = id in hidden && startRoute != null
@@ -114,9 +114,9 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
                 } else setHidden(id, !off)
             }
         }
-        SideMenuPages.SEARCH -> PageRow("Search", "Search movies, shows, channels and On Demand", id !in hidden) { setHidden(id, id !in hidden) }
-        SideMenuPages.APPS -> PageRow("Apps", "Every app on this device. The Apps row on Home is placed in Reorder Home Catalogs", id !in hidden) { setHidden(id, id !in hidden) }
-        SideMenuPages.LIBRARY -> PageRow("Library", "Your saved movies and shows", id !in hidden) { setHidden(id, id !in hidden) }
+        SideMenuPages.SEARCH -> PageRow(stringResource(R.string.nav_search), stringResource(R.string.iptv_settings_search_subtitle), id !in hidden) { setHidden(id, id !in hidden) }
+        SideMenuPages.APPS -> PageRow(stringResource(R.string.apps_title), stringResource(R.string.side_menu_apps_sub), id !in hidden) { setHidden(id, id !in hidden) }
+        SideMenuPages.LIBRARY -> PageRow(stringResource(R.string.nav_library), stringResource(R.string.iptv_settings_library_subtitle), id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.DISCOVER -> PageRow(
             stringResource(R.string.nav_discover), stringResource(R.string.iptv_settings_discover_subtitle), discover != DiscoverLocation.OFF,
             value = when (discover) { DiscoverLocation.IN_SIDEBAR -> stringResource(R.string.iptv_settings_in_the_menu); DiscoverLocation.IN_SEARCH -> stringResource(R.string.iptv_settings_inside_search); DiscoverLocation.OFF -> stringResource(R.string.iptv_settings_off) }
@@ -168,12 +168,12 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.YOUTUBE -> PageRow(
             "nuTube",
-            "The nuTube YouTube section: Home, subscriptions, search, playlists and playback",
+            stringResource(R.string.side_menu_nutube_sub),
             id !in hidden
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.MUSIC -> PageRow(
             musicLabel,
-            "YouTube Music browsing, playback, lyrics, downloads, library and party",
+            stringResource(R.string.side_menu_music_sub),
             id !in hidden
         ) { setHidden(id, id !in hidden) }
         SideMenuPages.RADIO -> PageRow(
@@ -183,15 +183,15 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     }
 
     val startChoices = buildList {
-        add("HOME" to "Home")
+        add("HOME" to stringResource(R.string.nav_home))
         if (SideMenuPages.YOUTUBE !in hidden) add("YOUTUBE" to "nuTube")
         if (SideMenuPages.MUSIC !in hidden) add("MUSIC" to musicLabel)
-        if (s.showInSidebar) add("LIVE_TV" to "Live TV")
-        if (sportsSettings.showInSidebar) add("SPORTS" to "Sports")
-        if (s.onDemandEnabled && s.onDemandInSidebar && onDemandHas) add("ON_DEMAND" to "On Demand")
-        if (SideMenuPages.CALENDAR !in hidden) add("CALENDAR" to "Calendar")
-        if (SideMenuPages.LIBRARY !in hidden) add("LIBRARY" to "Library")
-        if (SideMenuPages.SEARCH !in hidden) add("SEARCH" to "Search")
+        if (s.showInSidebar) add("LIVE_TV" to stringResource(R.string.iptv_settings_live_tv))
+        if (sportsSettings.showInSidebar) add("SPORTS" to stringResource(R.string.iptv_settings_sports))
+        if (s.onDemandEnabled && s.onDemandInSidebar && onDemandHas) add("ON_DEMAND" to stringResource(R.string.iptv_settings_on_demand))
+        if (SideMenuPages.CALENDAR !in hidden) add("CALENDAR" to stringResource(R.string.calendar_title))
+        if (SideMenuPages.LIBRARY !in hidden) add("LIBRARY" to stringResource(R.string.nav_library))
+        if (SideMenuPages.SEARCH !in hidden) add("SEARCH" to stringResource(R.string.nav_search))
     }
     val startLabel = if (startRoute == null) stringResource(R.string.nav_home) else startChoices.firstOrNull { it.first == s.openOn }?.second ?: stringResource(R.string.nav_home)
 
@@ -473,7 +473,7 @@ fun CalendarSettingsContent(initialFocusRequester: FocusRequester? = null) {
                     SettingsActionRow(
                         title = stringResource(R.string.iptv_side_menu_picking_an_episode_in_your_guide),
                         subtitle = stringResource(R.string.iptv_side_menu_ok_on_an_episode_that_s_in_your),
-                        value = if (s.calendarOkAction == "PAGE") "Show page" else "Live TV options",
+                        value = if (s.calendarOkAction == "PAGE") stringResource(R.string.iptv_calendar_show_page) else stringResource(R.string.iptv_calendar_live_tv_options),
                         onClick = { update { it.copy(calendarOkAction = if (it.calendarOkAction == "PAGE") "LIVE" else "PAGE") } }
                     )
                     var savedOpen by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }

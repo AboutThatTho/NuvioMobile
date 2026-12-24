@@ -14,7 +14,19 @@
     <string name="mui_top_bar">Bilah atas</string>
     <string name="mui_top_bar_hint">OK menambah atau menghapus tombol di bilah. Tahan OK pada olahraga di bilah untuk memindahkannya.</string>
     <string name="mui_remove_sport">Hapus olahraga</string>
-    <string name="mui_remove_sport_hint">Keluarkan dari bilah atas. Kembalikan dengan tombol Olahraga.</string>
+    <string name="sports_row_remove_hint" formatted="true">Mengeluarkannya dari baris. Untuk mengembalikannya, tekan lama “%1$s”.</string>
+    <string name="sports_match_vs" formatted="true">%1$s vs %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s di kandang %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Tidak ada klasemen untuk %1$s</string>
+    <string name="sports_pick_day">Pilih hari</string>
+    <string name="side_menu_apps_sub">Semua aplikasi di perangkat ini</string>
+    <string name="side_menu_nutube_sub">YouTube: beranda, langganan, playlist, dan pencarian</string>
+    <string name="side_menu_music_sub">YouTube Music: lagu, lirik, unduhan, dan koleksi Anda</string>
+    <string name="side_menu_pinned_sub">Aplikasi yang disematkan. Pensil mengganti namanya di menu.</string>
+    <string name="touch_thumbs_sub">Ketuk judul untuk mengubah atau menghapus penilaiannya</string>
+    <string name="touch_spoiler">Ketuk untuk menampilkan spoiler.</string>
+    <string name="touch_ambient_sub">Isi layar dengan gambar latar saat tidak disentuh beberapa lama</string>
+    <string name="touch_profile_idle_sub">Kembali ke pemilih profil saat Nuvio tidak digunakan beberapa lama.</string>
     <string name="mui_remove_from_top_bar">Hapus dari bilah atas</string>
     <string name="mui_unpin_league">Lepas sematan %1$s</string>
     <string name="mui_stop_following_league">Berhenti mengikuti %1$s</string>

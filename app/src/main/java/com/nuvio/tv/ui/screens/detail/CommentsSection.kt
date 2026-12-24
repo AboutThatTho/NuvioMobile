@@ -1036,7 +1036,7 @@ private fun CommentOverlayContent(
                 )
                 if (review.hasSpoilerContent && !isSpoilerRevealed) {
                     Text(
-                        text = stringResource(R.string.detail_comments_reveal_spoiler_hint),
+                        text = stringResource(com.nuvio.tv.mobile.touchHint(R.string.detail_comments_reveal_spoiler_hint, R.string.touch_spoiler)),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color.White.copy(alpha = 0.62f)
                     )

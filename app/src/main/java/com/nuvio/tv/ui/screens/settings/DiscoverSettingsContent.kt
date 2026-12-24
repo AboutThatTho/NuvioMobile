@@ -355,7 +355,7 @@ internal fun DiscoverThumbsPage(
     ) {
         SettingsDetailHeader(
             title = stringResource(R.string.discover_your_thumbs),
-            subtitle = stringResource(R.string.discover_your_thumbs_page_sub)
+            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.discover_your_thumbs_page_sub, R.string.touch_thumbs_sub))
         )
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(

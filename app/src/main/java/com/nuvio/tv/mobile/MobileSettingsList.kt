@@ -90,10 +90,8 @@ fun MobileSettingsList(entries: List<MobileSettingsEntry>) {
             }
         }
         item {
-            var open by androidx.compose.runtime.saveable.rememberSaveable { androidx.compose.runtime.mutableStateOf(false) }
             Spacer(Modifier.height(16.dp))
-            MobileSettingsSingleRow(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.cameras_title), Icons.Default.Videocam) { open = true }
-            if (open) MobileCamerasDialog { open = false }
+            MobileSettingsSingleRow(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.cameras_title), Icons.Default.Videocam) { MobileCameras.open = true }
         }
         MobileMode.switchProfile?.let { switch ->
             item {

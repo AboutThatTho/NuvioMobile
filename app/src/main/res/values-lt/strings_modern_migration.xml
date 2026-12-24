@@ -14,7 +14,19 @@
     <string name="mui_top_bar">Viršutinė juosta</string>
     <string name="mui_top_bar_hint">OK prideda arba pašalina mygtuką. Laikykite OK ant sporto juostoje, kad jį perkeltumėte.</string>
     <string name="mui_remove_sport">Pašalinti sportą</string>
-    <string name="mui_remove_sport_hint">Pašalinkite iš viršutinės juostos. Grąžinkite mygtuku Sportas.</string>
+    <string name="sports_row_remove_hint" formatted="true">Pašalina iš eilutės. Norėdami grąžinti, palaikykite nuspaudę „%1$s“.</string>
+    <string name="sports_match_vs" formatted="true">%1$s – %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s svečiuose pas %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Nėra lentelės: %1$s</string>
+    <string name="sports_pick_day">Pasirinkite dieną</string>
+    <string name="side_menu_apps_sub">Visos šio įrenginio programos</string>
+    <string name="side_menu_nutube_sub">YouTube: pradžia, prenumeratos, grojaraščiai ir paieška</string>
+    <string name="side_menu_music_sub">YouTube Music: dainos, žodžiai, atsisiuntimai ir jūsų biblioteka</string>
+    <string name="side_menu_pinned_sub">Prisegta programa. Pieštukas pakeičia jos pavadinimą meniu.</string>
+    <string name="touch_thumbs_sub">Bakstelėkite pavadinimą, kad pakeistumėte ar išvalytumėte įvertinimą</string>
+    <string name="touch_spoiler">Bakstelėkite, kad pamatytumėte atskleidžiamą siužetą.</string>
+    <string name="touch_ambient_sub">Užpildo ekraną fonais, kai jis kurį laiką neliečiamas</string>
+    <string name="touch_profile_idle_sub">Grįžta į profilio pasirinkimą, kai „Nuvio“ kurį laiką nenaudojama.</string>
     <string name="mui_remove_from_top_bar">Pašalinti iš viršutinės juostos</string>
     <string name="mui_unpin_league">Atsegti %1$s</string>
     <string name="mui_stop_following_league">Nebesekti %1$s</string>

@@ -265,7 +265,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         PageRow(
             label = stringResource(R.string.appearance_icon_pack_row_title),
             icon = Icons.Default.Palette,
-            description = stringResource(R.string.launcher_settings_icon_pack_desc),
+            description = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.launcher_settings_icon_pack_desc)),
             value = packName ?: stringResource(R.string.launcher_settings_none),
             chevron = true,
             onClick = {

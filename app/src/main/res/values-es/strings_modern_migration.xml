@@ -14,7 +14,19 @@
     <string name="mui_top_bar">Barra superior</string>
     <string name="mui_top_bar_hint">OK pone o quita un botón de la barra. Mantén OK en un deporte de la barra para moverlo.</string>
     <string name="mui_remove_sport">Quitar deporte</string>
-    <string name="mui_remove_sport_hint">Quítalo de la barra superior. Recupéralo con el botón Deportes.</string>
+    <string name="sports_row_remove_hint" formatted="true">Lo quita de la fila. Para recuperarlo, mantén pulsado “%1$s”.</string>
+    <string name="sports_match_vs" formatted="true">%1$s contra %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s en casa de %2$s</string>
+    <string name="sports_no_table_for" formatted="true">No hay clasificación de %1$s</string>
+    <string name="sports_pick_day">Elige un día</string>
+    <string name="side_menu_apps_sub">Todas las aplicaciones de este dispositivo</string>
+    <string name="side_menu_nutube_sub">YouTube: inicio, suscripciones, listas y búsqueda</string>
+    <string name="side_menu_music_sub">YouTube Music: canciones, letras, descargas y tu biblioteca</string>
+    <string name="side_menu_pinned_sub">Aplicación fijada. El lápiz le cambia el nombre en el menú.</string>
+    <string name="touch_thumbs_sub">Toca un título para cambiar o borrar su valoración</string>
+    <string name="touch_spoiler">Toca para mostrar el spoiler.</string>
+    <string name="touch_ambient_sub">Llena la pantalla con fondos cuando no se toca durante un rato</string>
+    <string name="touch_profile_idle_sub">Vuelve al selector de perfiles cuando Nuvio no se usa durante un rato.</string>
     <string name="mui_remove_from_top_bar">Quitar de la barra superior</string>
     <string name="mui_unpin_league">Desfijar %1$s</string>
     <string name="mui_stop_following_league">Dejar de seguir %1$s</string>

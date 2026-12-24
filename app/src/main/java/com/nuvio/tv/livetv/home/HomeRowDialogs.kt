@@ -438,7 +438,7 @@ private fun LazyListScope.mainChoices(
             Choice(
                 icon = feed.icon,
                 title = stringResource(feed.title),
-                subtitle = stringResource(feed.hint),
+                subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(feed.hint)),
                 modifier = Modifier.focusRequester(requester("nutube_${feed.source}")),
                 onFocused = { onFocused(12 + i, count) },
                 onClick = { onAdd(HomeLiveRow.nuTube(feed.source)) }
@@ -450,7 +450,7 @@ private fun LazyListScope.mainChoices(
             Choice(
                 icon = feed.icon,
                 title = stringResource(feed.title),
-                subtitle = stringResource(feed.hint),
+                subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(feed.hint)),
                 modifier = Modifier.focusRequester(requester("music_${feed.source}")),
                 onFocused = { onFocused(12 + NuTubeHomeRows.ALL.size + i, count) },
                 onClick = { onAdd(HomeLiveRow.music(feed.source)) }
@@ -461,7 +461,7 @@ private fun LazyListScope.mainChoices(
         Choice(
             icon = Icons.Default.LibraryMusic,
             title = stringResource(R.string.home_rows_pick_music_playlist),
-            subtitle = stringResource(R.string.home_rows_pick_music_playlist_hint),
+            subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.home_rows_pick_music_playlist_hint)),
             opensList = true,
             modifier = Modifier.focusRequester(requester("music_playlist")),
             onFocused = { onFocused(count, count) },

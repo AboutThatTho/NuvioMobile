@@ -14,7 +14,19 @@
     <string name="mui_top_bar">Horní lišta</string>
     <string name="mui_top_bar_hint">OK přidá tlačítko do lišty nebo ho odebere. Podržením OK na sportu v liště ho přesunete.</string>
     <string name="mui_remove_sport">Odebrat sport</string>
-    <string name="mui_remove_sport_hint">Odebere ho z horní lišty. Vrátíte ho tlačítkem Sporty.</string>
+    <string name="sports_row_remove_hint" formatted="true">Odebere ho z řady. Vrátíte ho podržením „%1$s“.</string>
+    <string name="sports_match_vs" formatted="true">%1$s – %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s na hřišti %2$s</string>
+    <string name="sports_no_table_for" formatted="true">Pro %1$s není tabulka</string>
+    <string name="sports_pick_day">Vyberte den</string>
+    <string name="side_menu_apps_sub">Všechny aplikace v tomto zařízení</string>
+    <string name="side_menu_nutube_sub">YouTube: domů, odběry, playlisty a hledání</string>
+    <string name="side_menu_music_sub">YouTube Music: skladby, texty, stažené a vaše knihovna</string>
+    <string name="side_menu_pinned_sub">Připnutá aplikace. Tužka ji v nabídce přejmenuje.</string>
+    <string name="touch_thumbs_sub">Klepnutím na titul změníte nebo smažete jeho hodnocení</string>
+    <string name="touch_spoiler">Klepnutím zobrazíte spoiler.</string>
+    <string name="touch_ambient_sub">Vyplní obrazovku pozadími, když se jí chvíli nikdo nedotkne</string>
+    <string name="touch_profile_idle_sub">Vrátí se k výběru profilu, když se Nuvio chvíli nepoužívá.</string>
     <string name="mui_remove_from_top_bar">Odebrat z horní lišty</string>
     <string name="mui_unpin_league">Odepnout %1$s</string>
     <string name="mui_stop_following_league">Přestat sledovat %1$s</string>
