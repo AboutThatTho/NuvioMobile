@@ -29,7 +29,7 @@ to change a line, change the KDoc.
   - `brandGradientBackground()`: The purple-to-black diagonal gradient the sign-in screen uses behind the Nuvio logo, so the launcher setup looks like the rest of first-run instead of a plai...
   - `promoGlowBackground()`: The launcher's promo art behind the setup's first screen: near-black violet, lit purple top left and teal bottom right.
 - `BrandWordmark.kt`
-  - `BrandWordmark()`
+  - `BrandWordmark()`: [LauncherLogo] in the colours picked under App Icon & Banner.
 - `CardDepthEffect.kt`
   - `LocalCardDepthStyle`
   - `nuvioCardDepth()`
@@ -630,7 +630,7 @@ to change a line, change the KDoc.
 - `AppLocaleContext.kt`
   - `withAppLocale()`: Resolves this context against the app's own language setting.
 - `AppLogo.kt`
-  - `readAppLogoBytes()`: Raw bytes of the app wordmark image, served to the web-config pages, or null when the resource cannot be read.
+  - `readAppLogoBytes()`: The launcher logo as a PNG for the web-config pages, or null when it can't be drawn.
 - `EpisodeReleaseDateParser.kt`
   - `parseEpisodeReleaseLocalDate()`: Converts timestamped episode releases into the viewer's local calendar date.
   - `isEpisodeReleaseAired()`: Returns whether a known release has been reached.

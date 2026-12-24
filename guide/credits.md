@@ -4,7 +4,7 @@
 
 ## Built on Nuvio + IPTV
 
-Nuvio TV Launcher is a fork of **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by homelessbrian, which is itself built on [Nuvio](https://github.com/NuvioMedia/NuvioTV). From Nuvio + IPTV this app gets the Live TV guide, Sports hub, Calendar, recordings, On Demand and sync. **nuTube** (YouTube built in) and **Music** come from [Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One) by zoga2o3, and smart source picking (Play best, finding the best source as you open a title), the compatibility check and **Scout** (picks from your taste, Mixes and Ask Scout) come from [Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork) by ysosrs123. On top of that it adds the launcher: it can be your TV's Home screen, with a phone-driven setup, an Apps row and page, remote button mapping and more.
+Nuvio Launcher is a fork of **[Nuvio + IPTV](https://github.com/homelessbrian/NuvioPlusIPTV)** by homelessbrian, which is itself built on [Nuvio](https://github.com/NuvioMedia/NuvioTV). From Nuvio + IPTV this app gets the Live TV guide, Sports hub, Calendar, recordings, On Demand and sync. **nuTube** (YouTube built in) and **Music** come from [Nuvio One](https://github.com/zoga2o3-ops/Nuvio-One) by zoga2o3, and smart source picking (Play best, finding the best source as you open a title), the compatibility check and **Scout** (picks from your taste, Mixes and Ask Scout) come from [Nuvio Arc](https://github.com/ysosrs123/NuvioTV-Fork) by ysosrs123. On top of that it adds the launcher: it can be your TV's Home screen, with a phone-driven setup, an Apps row and page, remote button mapping and more.
 
 ---
 
@@ -23,4 +23,4 @@ Nuvio TV Launcher is a fork of **[Nuvio + IPTV](https://github.com/homelessbrian
 - Sports data through Nuvio + IPTV's sports data service, from ESPN's public feed, [TheSportsDB](https://www.thesportsdb.com), [FotMob](https://www.fotmob.com) (unofficial), [WWE.com](https://www.wwe.com), [All Elite Wrestling](https://www.allelitewrestling.com), [TNA Wrestling](https://tnawrestling.com), boxing schedules and sporting-events.org. Show schedules from [TVmaze](https://www.tvmaze.com).
 - Built with Kotlin, Jetpack Compose, TV Material 3 and Media3 / ExoPlayer.
 
-Nuvio TV Launcher is an unofficial fork and is **not affiliated with or endorsed by Nuvio + IPTV (homelessbrian), Nuvio One, Nuvio Arc, NuvioMedia, SmartTube, SponsorBlock, DeArrow, TiviMate, Google or YouTube**. YouTube is a trademark of Google LLC. Please report issues here, not to those projects.
+Nuvio Launcher is an unofficial fork and is **not affiliated with or endorsed by Nuvio + IPTV (homelessbrian), Nuvio One, Nuvio Arc, NuvioMedia, SmartTube, SponsorBlock, DeArrow, TiviMate, Google or YouTube**. YouTube is a trademark of Google LLC. Please report issues here, not to those projects.

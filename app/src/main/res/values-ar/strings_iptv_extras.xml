@@ -12,7 +12,7 @@
     <string name="iptv_backup_with_phone">"النسخ الاحتياطي أو الاستعادة بالهاتف"</string>
     <string name="iptv_backup_with_phone_description">"امسح رمزًا لحفظ الملف على هاتفك أو إرسال ملف إلى التلفاز"</string>
     <string name="iptv_backup_save_on_tv">"حفظ نسخة احتياطية على هذا التلفاز"</string>
-    <string name="iptv_backup_save_on_tv_description">"تُحفظ في التنزيلات › Nuvio TV Launcher"</string>
+    <string name="iptv_backup_save_on_tv_description">"تُحفظ في التنزيلات › Nuvio Launcher"</string>
     <string name="iptv_backup_restore_on_tv">"الاستعادة من هذا التلفاز"</string>
     <string name="iptv_backup_restore_on_tv_description">"النسخ المحفوظة على هذا التلفاز، الأحدث أولًا"</string>
     <string name="iptv_backup_none_on_tv">"لا توجد نسخ احتياطية على هذا التلفاز بعد. احفظ واحدة أولًا أو استخدم هاتفك."</string>
@@ -25,11 +25,11 @@
     <string name="iptv_backup_restore_confirm_title">"استعادة هذه النسخة؟"</string>
     <string name="iptv_backup_restore_confirm_message">"حُفظت في %1$s على %2$s. ستحل محل إعداد Nuvio على هذا التلفاز. مع تشغيل Setup Sync تتغيّر أجهزتك الأخرى أيضًا."</string>
     <string name="iptv_backup_restore_confirm_button">"استعادة"</string>
-    <string name="iptv_backup_not_a_backup">"هذا ليس ملف نسخة احتياطية لـ Nuvio TV Launcher (.nptv)."</string>
+    <string name="iptv_backup_not_a_backup">"هذا ليس ملف نسخة احتياطية لـ Nuvio Launcher (.nptv)."</string>
     <string name="iptv_backup_private_note">"يحتوي ملف النسخة على بيانات دخول قوائم التشغيل. احتفظ به خاصًا."</string>
     <string name="iptv_backup_phone_steps">"1. صِل هاتفك بشبكة Wi-Fi نفسها المتصل بها هذا التلفاز.\n2. امسح الرمز بكاميرا الهاتف.\n3. احفظ النسخة أو اختر ملف نسخة لإرساله هنا."</string>
     <string name="iptv_backup_phone_check_tv">"تم الإرسال. اختر «استعادة» على التلفاز للإنهاء."</string>
-    <string name="iptv_backup_phone_title">"نسخة Nuvio TV Launcher الاحتياطية"</string>
+    <string name="iptv_backup_phone_title">"نسخة Nuvio Launcher الاحتياطية"</string>
     <string name="iptv_backup_phone_save_heading">"حفظ نسخة احتياطية"</string>
     <string name="iptv_backup_phone_save_text">"يحفظ إعداد Nuvio لهذا التلفاز على هاتفك كملف .nptv."</string>
     <string name="iptv_backup_phone_save_button">"حفظ ملف النسخة"</string>
@@ -986,9 +986,9 @@
     <string name="iptv_multiview_ok_replace_or_retry">OK لاستبدال هذا الجزء أو إعادة المحاولة</string>
     <string name="iptv_crash_title_freeze_recovered">تمت استعادة تجمّد بدء الفيلم</string>
     <string name="iptv_crash_title_slow_start">بدء الفيلم بطيء</string>
-    <string name="iptv_crash_title_stopped">توقف Nuvio TV Launcher</string>
+    <string name="iptv_crash_title_stopped">توقف Nuvio Launcher</string>
     <string name="iptv_crash_hint_send_report">لإرسال هذا التقرير: ضع هاتفك على شبكة Wi-Fi نفسها التي يستخدمها هذا التلفاز، وامسح الرمز بكاميرا هاتفك، واضغط على «نسخ التقرير المختصر» والصقه في رسالتك. لا توجد Wi-Fi؟ التقط صورة لهذه الشاشة بدلًا من ذلك. استخدم أعلى/أسفل للتمرير.</string>
-    <string name="iptv_crash_page_title">تقرير تعطل Nuvio TV Launcher</string>
+    <string name="iptv_crash_page_title">تقرير تعطل Nuvio Launcher</string>
     <string name="iptv_crash_restart_app">إعادة تشغيل التطبيق</string>
     <string name="iptv_sports_win_label">فوز</string>
     <string name="iptv_sports_win_chance_short">نسبة الفوز %1$d%%</string>

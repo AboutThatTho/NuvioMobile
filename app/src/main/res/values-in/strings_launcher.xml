@@ -144,10 +144,10 @@
     <string name="preflight_ready_body">"Pindai kode dengan ponsel, sisanya ditangani ponsel."</string>
     <string name="preflight_ready_body_fire">"Pindai kode dengan ponsel. Saat TV menampilkan permintaan koneksi lalu Izinkan proses debug, tekan Bawah, lalu OK pada masing-masing."</string>
     <string name="setup_flow_welcome_heading">"Mari kita siapkan"</string>
-    <string name="setup_home_body">"Android akan meminta Anda memilih aplikasi Beranda. Pilih Nuvio TV Launcher, lalu Setel sebagai default."</string>
+    <string name="setup_home_body">"Android akan meminta Anda memilih aplikasi Beranda. Pilih Nuvio Launcher, lalu Setel sebagai default."</string>
     <string name="setup_home_title">"Jadikan Nuvio aplikasi Beranda Anda"</string>
     <string name="setup_notifications_body">"Memungkinkan Nuvio menampilkan notifikasi TV di bawah lonceng pada layar Beranda."</string>
-    <string name="setup_notifications_hint">"Di daftar yang terbuka, nyalakan Nuvio TV Launcher, lalu tekan Kembali."</string>
+    <string name="setup_notifications_hint">"Di daftar yang terbuka, nyalakan Nuvio Launcher, lalu tekan Kembali."</string>
     <string name="setup_notifications_title">"Tampilkan notifikasi TV Anda"</string>
     <string name="setup_override_blocked">"Android memblokir tombol ini untuk aplikasi yang tidak dipasang dari Play Store, dan TV ini tidak punya menu untuk mengizinkannya."</string>
     <string name="setup_override_body">"Google TV membuka layar utamanya sendiri lebih dulu. Pengambilalihan tombol Beranda membuat Nuvio menggantikannya."</string>

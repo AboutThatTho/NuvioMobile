@@ -150,10 +150,10 @@
     <string name="preflight_ready_body">"Kodu telefonunla tara, gerisini o yapar."</string>
     <string name="preflight_ready_body_fire">"Kodu telefonunla tara. TV bir bağlantı isteği, sonra Hata ayıklamaya izin ver gösterince her birinde Aşağı, sonra OK\'e bas."</string>
     <string name="setup_flow_welcome_heading">"Hadi kuralım"</string>
-    <string name="setup_home_body">"Android bir ana ekran uygulaması seçmeni isteyecek. Nuvio TV Launcher\'ı, sonra Varsayılan olarak ayarla\'yı seç."</string>
+    <string name="setup_home_body">"Android bir ana ekran uygulaması seçmeni isteyecek. Nuvio Launcher\'ı, sonra Varsayılan olarak ayarla\'yı seç."</string>
     <string name="setup_home_title">"Nuvio\'yu ana ekran uygulaman yap"</string>
     <string name="setup_notifications_body">"Nuvio\'nun TV bildirimlerini Ana sayfadaki zilin altında göstermesini sağlar."</string>
-    <string name="setup_notifications_hint">"Açılan listede Nuvio TV Launcher\'ı aç, sonra Geri\'ye bas."</string>
+    <string name="setup_notifications_hint">"Açılan listede Nuvio Launcher\'ı aç, sonra Geri\'ye bas."</string>
     <string name="setup_notifications_title">"TV bildirimlerini göster"</string>
     <string name="setup_override_blocked">"Android bu anahtarı Play Store\'dan yüklenmeyen uygulamalar için engelliyor ve bu TV\'de izin verecek bir menü yok."</string>
     <string name="setup_override_body">"Google TV önce kendi ana ekranını açar. Home tuşunu devralma, Nuvio\'nun yerine geçmesini sağlar."</string>
