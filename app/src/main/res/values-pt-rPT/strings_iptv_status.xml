@@ -35,8 +35,8 @@
     <string name="iptv_status_drive_unreachable">"Não foi possível contactar o Google Drive (%1$s)."</string>
     <string name="iptv_status_drive_access_removed">"O acesso ao Google Drive foi removido. Ligue de novo para continuar a sincronizar."</string>
     <string name="iptv_status_google_detail">" O Google diz: %1$s"</string>
-    <string name="iptv_status_google_invalid_client">\"O Google não reconhece o cliente de início de sessão desta compilação. Verifique se o ID e o segredo do cliente estão certos e se o seu tipo é \\\"TVs and Limited Input devices\\\".%1$s\"</string>
-    <string name="iptv_status_google_unauthorized_client">\"Este cliente de início de sessão não tem permissão para usar o início de sessão de TV. Crie um do tipo \\\"TVs and Limited Input devices\\\".%1$s\"</string>
+    <string name="iptv_status_google_invalid_client">"O Google não reconhece o cliente de início de sessão desta compilação. Verifique se o ID e o segredo do cliente estão certos e se o seu tipo é \"TVs and Limited Input devices\".%1$s"</string>
+    <string name="iptv_status_google_unauthorized_client">"Este cliente de início de sessão não tem permissão para usar o início de sessão de TV. Crie um do tipo \"TVs and Limited Input devices\".%1$s"</string>
     <string name="iptv_status_google_invalid_scope">"O Google recusou a permissão do Drive para esta app.%1$s"</string>
     <string name="iptv_status_google_org_internal">"Esta app está limitada a uma organização. Defina o público como Externo no Google Cloud.%1$s"</string>
     <string name="iptv_status_google_rate_limited">"Demasiadas tentativas. Aguarde um minuto e tente de novo."</string>

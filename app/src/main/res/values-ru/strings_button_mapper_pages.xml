@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="button_mapper_x_sec_pages">"«Страницы»"</string>
+    <string name="button_mapper_x_sec_pages">"Страницы"</string>
     <string name="button_mapper_page_discover">"Навигатор"</string>
     <string name="button_mapper_page_music">"Музыка"</string>
     <string name="button_mapper_page_calendar">"Календарь"</string>

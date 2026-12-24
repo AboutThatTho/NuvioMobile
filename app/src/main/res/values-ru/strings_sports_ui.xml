@@ -248,7 +248,7 @@
     <string name="sportsui_league_standings">Таблица %1$s</string>
     <string name="sportsui_league_table" formatted="true">Таблица: %1$s</string>
     <string name="sportsui_leagues_found">Найдено: %1$d</string>
-    <string name="sportsui_leagues_hidden">«Скрыто: %1$d»</string>
+    <string name="sportsui_leagues_hidden">"Скрыто: %1$d"</string>
     <string name="sportsui_lineups">Составы</string>
     <string name="sportsui_lineups_caps">СОСТАВЫ</string>
     <string name="sportsui_listed_by_espn">%1$s по данным ESPN</string>
@@ -390,11 +390,11 @@
     <string name="sportsui_recording_set">Запись назначена</string>
     <string name="sportsui_referee">Судья: %1$s</string>
     <string name="sportsui_region_au">Австралия и Новая Зеландия</string>
-    <string name="sportsui_region_australia_short">«Австралия»</string>
-    <string name="sportsui_region_ca">«Канада»</string>
+    <string name="sportsui_region_australia_short">"Австралия"</string>
+    <string name="sportsui_region_ca">"Канада"</string>
     <string name="sportsui_region_english_long">Английский (Великобритания, США, Ирландия, Канада, Австралия)</string>
     <string name="sportsui_region_explainer">Показывает только каналы этого региона для каждой игры (удобно для комментариев на вашем языке). Напоминания и «Смотреть сейчас» тоже используют их первыми. Остальные — в один клик.</string>
-    <string name="sportsui_region_ie">«Ирландия»</string>
+    <string name="sportsui_region_ie">"Ирландия"</string>
     <string name="sportsui_region_usa_short">США</string>
     <string name="sportsui_remind_me">Напомнить</string>
     <string name="sportsui_reminder_cancelled">Напоминание отменено</string>

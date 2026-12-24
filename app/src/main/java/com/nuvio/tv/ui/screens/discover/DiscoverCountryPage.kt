@@ -1,14 +1,10 @@
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
+import com.nuvio.tv.ui.components.NuvioChoice
 import android.content.Context
 import android.text.format.DateFormat
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.runtime.Composable
@@ -18,7 +14,6 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
@@ -36,7 +31,6 @@ import com.nuvio.tv.core.discover.discoverCountryNextRows
 import com.nuvio.tv.core.discover.discoverRegionName
 import com.nuvio.tv.data.local.DiscoverStore
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
-import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
 import java.time.LocalDate
@@ -220,17 +214,15 @@ internal fun DiscoverCountryTabs(
     val shown = state.shownTab
     DiscoverTabs(
         items = state.tabs.map { DiscoverTabItem(COUNTRY_TAB_PREFIX + it.code, discoverCountryRowName(it, state.country), it == shown) } +
-            DiscoverTabItem(COUNTRY_FOCUS_CHANGE, stringResource(R.string.discover_country_change), false, Icons.Default.Public),
+            DiscoverTabItem(COUNTRY_FOCUS_CHANGE, stringResource(R.string.discover_country_change), false, Icons.Default.Public, menu = true),
         selected = entry(discoverCountryTabKey(state)),
         entry = { entry(it.key) },
         focus = focus,
         onFocused = { item -> DiscoverCountryRow.entries.firstOrNull { COUNTRY_TAB_PREFIX + it.code == item.key }?.let(onTab) },
         onClick = { if (it.key == COUNTRY_FOCUS_CHANGE) onChanging(true) },
-        down = entry(DISCOVER_FOCUS_PLAY),
-        under = {
-            if (changing && it.key == COUNTRY_FOCUS_CHANGE) DiscoverCountryDropDown(state.country, state.box, onChoose, onDismiss = { onChanging(false) })
-        }
+        down = entry(DISCOVER_FOCUS_PLAY)
     )
+    if (changing) DiscoverCountryMenu(state.country, state.box, onChoose, onDismiss = { onChanging(false) })
 }
 
 /** The tab focus lands on coming down from the top row. */
@@ -268,30 +260,14 @@ internal fun DiscoverCountryTiles(
 
 /** Which country the page shows. */
 @Composable
-private fun DiscoverCountryDropDown(country: String, box: String?, onChoose: (String) -> Unit, onDismiss: () -> Unit) {
+private fun DiscoverCountryMenu(country: String, box: String?, onChoose: (String) -> Unit, onDismiss: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val choices = remember(box, locale) { discoverCountryChoices(box, locale) }
-    val start = choices.indexOf(country).coerceAtLeast(0)
-    val first = remember { FocusRequester() }
-    DiscoverDropDown(onDismiss) {
-        LazyColumn(
-            state = rememberLazyListState((start - 1).coerceAtLeast(0)),
-            modifier = Modifier.heightIn(max = DiscoverDropDownTallest),
-            contentPadding = PaddingValues(vertical = NuvioTheme.spacing.xs),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
-        ) {
-            itemsIndexed(choices, key = { _, code -> code }) { index, code ->
-                DiscoverOptionRow(
-                    label = discoverCountryName(code),
-                    on = code == country,
-                    onClick = { onChoose(code) },
-                    note = if (code == box) stringResource(R.string.discover_country_this_tv) else null,
-                    modifier = if (index == start) Modifier.focusRequester(first) else Modifier
-                )
-            }
-        }
-    }
-    LaunchedEffect(Unit) { first.requestFocusAfterFrames() }
+    NuvioChoiceMenu(
+        title = stringResource(R.string.discover_country_choose),
+        choices = choices.map { NuvioChoice(it, discoverCountryName(it), if (it == box) stringResource(R.string.discover_country_this_tv) else null) },
+        selected = country, onPick = onChoose, onDismiss = onDismiss
+    )
 }
 
 /**

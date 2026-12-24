@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="button_mapper_x_sec_pages">"«Sider»"</string>
+    <string name="button_mapper_x_sec_pages">"Sider"</string>
     <string name="button_mapper_page_discover">"Oppdagelse"</string>
     <string name="button_mapper_page_calendar">"Kalender"</string>
     <string name="button_mapper_page_sports">"Sport"</string>

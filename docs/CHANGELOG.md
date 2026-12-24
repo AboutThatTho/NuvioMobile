@@ -18,6 +18,7 @@ Everything since 1.2.6-beta.1.
 - Two new themes beside Classic: Glass, and Material, which is made of shades of your accent color.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
+- Menus that open from a button (sort, filters, length, country and more) drop down from it in one shape, like nuTube's settings menu.
 - Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
 - Highlighted rows in lists look the same on every page, including Live TV's groups and channels.
 - Page titles are the same size and in the same place on Music, Discover and On Demand's pages.
@@ -207,6 +208,7 @@ Everything since 1.2.6-beta.1.
 - On phones and tablets, the Sidebar page in Settings is called Sidebar, as on TV, and Sync Sidebar With TV says plainly what it does.
 - Settings › Sidebar is tidied into three groups (Pages, what the app starts on, and Look) with shorter descriptions, and Put Back the Usual Order is now Reset Order at the end of the page list.
 - The Sidebar, Launcher and Calendar settings pages fade out at the top and bottom, with an arrow when there is more to see.
+- In languages other than English, about 5,600 texts no longer show stray quote marks or backslashes.
 - Lock Add Profile, or a profile's Settings, with the main profile's PIN.
 - Return to Profile Picker on Standby (off by default).
 - Settings are reorganized, with clearer names, and each page's settings button opens a small panel.

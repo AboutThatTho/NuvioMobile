@@ -35,8 +35,8 @@
     <string name="iptv_status_drive_unreachable">"Nem sikerült elérni a Google Drive-ot (%1$s)."</string>
     <string name="iptv_status_drive_access_removed">"A Google Drive-hozzáférést eltávolították. Csatlakozz újra a szinkronizálás folytatásához."</string>
     <string name="iptv_status_google_detail">" A Google azt mondja: %1$s"</string>
-    <string name="iptv_status_google_invalid_client">\"A Google nem ismeri fel ennek a buildnek a bejelentkezési kliensét. Ellenőrizd, hogy a kliensazonosító és a titok helyes-e, és hogy a típusa \\\"TVs and Limited Input devices\\\".%1$s\"</string>
-    <string name="iptv_status_google_unauthorized_client">\"Ez a bejelentkezési kliens nem használhatja a TV-bejelentkezést. Hozz létre egyet \\\"TVs and Limited Input devices\\\" típussal.%1$s\"</string>
+    <string name="iptv_status_google_invalid_client">"A Google nem ismeri fel ennek a buildnek a bejelentkezési kliensét. Ellenőrizd, hogy a kliensazonosító és a titok helyes-e, és hogy a típusa \"TVs and Limited Input devices\".%1$s"</string>
+    <string name="iptv_status_google_unauthorized_client">"Ez a bejelentkezési kliens nem használhatja a TV-bejelentkezést. Hozz létre egyet \"TVs and Limited Input devices\" típussal.%1$s"</string>
     <string name="iptv_status_google_invalid_scope">"A Google elutasította a Drive-engedélyt ehhez az alkalmazáshoz.%1$s"</string>
     <string name="iptv_status_google_org_internal">"Ez az alkalmazás egy szervezetre korlátozott. Állítsd a közönséget Külsőre a Google Cloudban.%1$s"</string>
     <string name="iptv_status_google_rate_limited">"Túl sok próbálkozás. Várj egy percet, és próbáld újra."</string>

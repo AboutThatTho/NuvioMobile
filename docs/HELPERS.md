@@ -152,6 +152,10 @@ to change a line, change the KDoc.
   - `badgeStyle()`
   - `MemberBrandWordmark()`
   - `rememberMemberBadgeGradientBrush()`
+- `MenuButton.kt`
+  - `MenuButton()`: A button that opens a menu.
+  - `MenuButtonSpot`: Where a [MenuButton] is, and how to draw it again in the top of its menu.
+  - `LocalShowsName`: True in a menu's copy of a round button that was showing its name when it was pressed.
 - `MenuReturn.kt`
   - `PageHighlight`: The button, tab, tile or row the highlight is on, when it is one of the shared parts ([knownToMenu]).
   - `knownToMenu()`: On a shared part: [menuReturn] can send the highlight back to it.
@@ -172,13 +176,22 @@ to change a line, change the KDoc.
   - `NuvioButtonLook()`: The button drawn only, for a bar whose page moves the highlight itself (the players' bars): it takes no focus and no press; the caller adds those.
 - `NuvioDialog.kt`
   - `NuvioDialog()`
+- `NuvioDropDown.kt`
+  - `NuvioChoice`: One line of a [NuvioChoiceMenu]; [note] is a short line under it.
+  - `NuvioChoiceMenu()`: A list to pick one thing from (a sort order, a filter): the one in use has the tick, and the highlight when it opens.
+  - `LONG_MENU`: A menu with more rows than this builds them only as they scroll into view ([NuvioLongMenu]).
+  - `NuvioLongMenu()`: [NuvioMenuDialog] for a long list.
+  - `DropDownFrom()`: The menu of a [MenuButton].
+  - `DropDownRows()`: The rows of a menu, as wide as the panel; they scroll when there are more than fit.
+  - `DropDownPanel()`: The one shape: a panel round [button], which stays at its place on the screen ([anchor], in pixels).
+  - `DropDownPlace`: Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it.
 - `NuvioMenu.kt`
-  - `NuvioMenuDialog()`: A long-press menu.
+  - `NuvioMenuDialog()`: A menu of actions: over the page, or dropping down from the [MenuButton] that opened it.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
   - `MenuBar`: The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel.
-  - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture ([anchor], its place on the screen in pixel...
+  - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them ([anchor], its place on the screen in pixels).
 - `NuvioOverlay.kt`
   - `NUVIO_OVERLAY_HEIGHT`: How tall they all are.
   - `overlayShape()`: Their shape; [inside]: of a part that far inside one.

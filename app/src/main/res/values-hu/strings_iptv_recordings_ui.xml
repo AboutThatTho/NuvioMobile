@@ -61,7 +61,7 @@
     <string name="iptv_recui_delete_all_title">Törlöd az összeset ebből: „%1$s”?</string>
     <string name="iptv_recui_delete_all_detail">Ez az összes %1$d részt törli. Ez nem vonható vissza.</string>
     <string name="iptv_recui_delete_all">Összes törlése</string>
-    <string name="iptv_recui_delete_title">\"Törlöd: \\\"%1$s\\\"?\"</string>
+    <string name="iptv_recui_delete_title">"Törlöd: \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Még mindig veszi. Ez leállítja, és törli a felvett részt.</string>
     <string name="iptv_recui_cant_undo">Ez nem vonható vissza.</string>
     <string name="iptv_recui_today_date">Ma · %1$s</string>

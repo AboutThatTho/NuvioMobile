@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="button_mapper_x_sec_pages">"„Stránky“"</string>
+    <string name="button_mapper_x_sec_pages">"Stránky"</string>
     <string name="button_mapper_page_discover">"Objavovať"</string>
     <string name="button_mapper_page_calendar">"Kalendár"</string>
     <string name="button_mapper_page_sports">"Športy"</string>

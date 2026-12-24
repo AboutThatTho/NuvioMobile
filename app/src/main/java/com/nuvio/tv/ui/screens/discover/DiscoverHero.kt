@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.ui.screens.home.rememberHeroAccent
 import com.nuvio.tv.ui.screens.home.heroRateMotion
@@ -126,10 +127,10 @@ internal fun DiscoverHeroBlock(
             if (ratingsOn) key(pick.key) { DiscoverHeroRate(rating, onRate, focus("hero_rate")) }
             // A channel plays episodes, so a film has nothing to add to one.
             if (DiscoverMixes.available && DiscoverMixes.canHold(preview.apiType)) {
-                Box {
-                    DiscoverCircle(stringResource(R.string.discover_mixes_add), { choosingChannel = true }, focus("hero_channel")) { DiscoverCircleIcon(Icons.Default.Shuffle) }
-                    if (choosingChannel) DiscoverAddToMixDialog(preview, onDismiss = { choosingChannel = false }, onDone = { choosingChannel = false }, dropDown = true)
+                MenuButton({ choosingChannel = true }) { place, open ->
+                    DiscoverCircle(stringResource(R.string.discover_mixes_add), open, focus("hero_channel"), place = place) { DiscoverCircleIcon(Icons.Default.Shuffle) }
                 }
+                if (choosingChannel) DiscoverAddToMixDialog(preview, onDismiss = { choosingChannel = false }, onDone = { choosingChannel = false })
             }
         }
     }

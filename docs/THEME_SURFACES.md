@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 81 in 57 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 79 in 55 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -24,7 +24,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MultiviewScreen.kt`
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
-  - `OnDemandHomeScreen.kt`
 - `livetv/sports/`
   - `SportsDesign.kt`
   - `SportsGameStrip.kt`
@@ -45,7 +44,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MobileScaffold.kt` ×2
 - `ui/components/`
   - `NuvioDialog.kt`
-  - `NuvioMenu.kt`
+  - `NuvioDropDown.kt`
   - `P2pConsentDialog.kt`
   - `RewatchPromptOverlay.kt`
   - `TrackingAddonConsentDialog.kt`
@@ -53,8 +52,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AuthSignInScreen.kt`
   - `SyncCodeClaimScreen.kt`
   - `SyncCodeGenerateScreen.kt`
-- `ui/screens/discover/`
-  - `DiscoverDropDown.kt`
 - `ui/screens/home/`
   - `HomeSettingsDrawer.kt`
 - `ui/screens/library/`
@@ -88,7 +85,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 304 in 180 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 303 in 179 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -110,7 +107,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MuiLeagueNetworks.kt`
   - `MuiLiveTv.kt` ×2
   - `MuiMenus.kt` ×5
-  - `MuiNuvioMenus.kt` ×7
+  - `MuiNuvioMenus.kt` ×6
   - `MuiProgramInfoDialog.kt`
   - `MuiRecordGame.kt`
   - `MuiScheduleRecording.kt` ×3
@@ -124,7 +121,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PlaylistDownloadFolderPicker.kt`
   - `PlaylistDownloadsScreen.kt` ×5
   - `VodFindCopy.kt`
-  - `VodSortPicker.kt`
 - `livetv/record/`
   - `ManualRecordingDialog.kt` ×4
   - `RecordingRenameDialog.kt`
@@ -133,7 +129,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvReminderHost.kt`
 - `livetv/sports/`
   - `SportsChannelDialogs.kt` ×3
-  - `SportsChannelRegion.kt`
   - `SportsGameParts.kt`
   - `SportsHost.kt` ×2
   - `SportsHub.kt`
@@ -162,6 +157,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AppIconChoiceDialog.kt`
   - `ContinueWatchingOptionsDialog.kt`
   - `InstalledAppActionsDialog.kt` ×2
+  - `NuvioDropDown.kt` ×2
   - `NuvioMenu.kt`
   - `NuvioSettingsDrop.kt`
   - `PlayManualOverrideDialog.kt`
@@ -305,7 +301,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 186 in 47 files.
+`NuvioMenuRow`. 187 in 48 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -330,6 +326,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `AppIconChoiceDialog.kt` ×5
   - `ContinueWatchingOptionsDialog.kt` ×7
   - `InstalledAppActionsDialog.kt` ×12
+  - `NuvioDropDown.kt`
   - `PlayManualOverrideDialog.kt` ×2
 - `ui/components/posteroptions/`
   - `PosterOptionsDialog.kt` ×7
