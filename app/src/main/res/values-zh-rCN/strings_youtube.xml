@@ -183,7 +183,6 @@
     <string name="nutube_home_picked_sub">"只有登录后 YouTube 才会个性化首页。直播、音乐和游戏无需账户。"</string>
     <string name="nutube_nothing_here">"没有可显示的内容"</string>
     <string name="nutube_nothing_here_sub">"YouTube 返回了空页面。通常再试一次即可。"</string>
-    <string name="nutube_choose_channel">"选择频道查看其最新视频"</string>
     <string name="nutube_recent_searches">"你最近的搜索"</string>
     <string name="nutube_suggestions">"建议"</string>
     <string name="nutube_clear_search_history">"清除最近搜索"</string>

@@ -5,9 +5,6 @@
 
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.mobile.mobileTap
-import com.nuvio.tv.ui.components.skinControlRing
-import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -34,7 +31,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.lazy.LazyRow
@@ -50,9 +46,7 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.Key
-import androidx.tv.material3.Border
 import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
@@ -75,6 +69,8 @@ import androidx.compose.runtime.withFrameNanos
 import kotlinx.coroutines.launch as coroutineLaunch
 import com.nuvio.tv.ui.components.RefreshFilterChip
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import androidx.compose.foundation.shape.CircleShape
 
 @Composable
 internal fun StreamItem(
@@ -111,10 +107,9 @@ internal fun StreamItem(
         }
     }
 
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth()
             .then(if (focusRequester != null && requestInitialFocus) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged {
                 onFocusChanged?.invoke(it.isFocused)
@@ -125,25 +120,9 @@ internal fun StreamItem(
                     onUpKey(); true
                 } else false
             } else Modifier),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundElevated,
-            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)
-        ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.md)),
-        border = CardDefaults.border(
-            border = Border(
-                border = BorderStroke(
-                    NuvioTheme.spacing.hairline,
-                    if (isCurrentStream) NuvioTheme.colors.Primary.copy(alpha = 0.65f) else Color.Transparent
-                ),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            ),
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        scale = CardDefaults.scale(focusedScale = 1.04f)
+        fill = NuvioTheme.colors.BackgroundElevated,
+        edge = BorderStroke(NuvioTheme.spacing.hairline, if (isCurrentStream) NuvioTheme.colors.Primary.copy(alpha = 0.65f) else Color.Transparent),
+        lift = 1.04f
     ) {
         Row(
             modifier = Modifier
@@ -182,7 +161,7 @@ internal fun StreamItem(
                         if (isCurrentStream) {
                             Box(
                                 modifier = Modifier
-                                    .clip(RoundedCornerShape(999.dp))
+                                    .clip(CircleShape)
                                     .background(NuvioTheme.colors.Primary.copy(alpha = 0.2f))
                                     .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)
                             ) {

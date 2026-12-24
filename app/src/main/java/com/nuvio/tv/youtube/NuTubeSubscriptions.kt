@@ -116,7 +116,7 @@ private suspend fun FocusRequester.requestSoon(): Boolean {
  * A to Z), and beside them what's picked. All shows "Most relevant", the Shorts from your channels and then everything
  * newest first; a channel shows its videos with its Shorts after the first line. The page opens on the first video,
  * with the list shrunk to the channels' pictures; it opens out while the highlight is in it (Left or Back from the
- * videos). As on the Channels page, moving down it shows each channel's videos, and OK opens the channel's page.
+ * videos). Moving down it shows each channel's videos, and OK opens the channel's page.
  */
 @Composable
 internal fun NuTubeSubscriptions(

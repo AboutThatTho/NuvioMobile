@@ -188,7 +188,7 @@ private fun Modifier.searchRowFocus(row: Int, index: Int, entry: FocusRequester,
 /** A video's length or LIVE, over its picture. */
 @Composable
 private fun CardBadge(text: String, modifier: Modifier) {
-    Box(modifier.padding(6.dp).clip(RoundedCornerShape(4.dp)).background(NuvioTheme.colors.Background.copy(alpha = 0.8f)).padding(horizontal = 5.dp, vertical = 1.dp)) {
+    Box(modifier.padding(6.dp).clip(RoundedCornerShape(NuvioTheme.radii.xs)).background(NuvioTheme.colors.Background.copy(alpha = 0.8f)).padding(horizontal = 5.dp, vertical = 1.dp)) {
         Text(text, style = MaterialTheme.typography.labelSmall, color = NuvioTheme.colors.TextPrimary)
     }
 }

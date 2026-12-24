@@ -1,7 +1,6 @@
 package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.ui.components.skinRestFill
-import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -43,8 +42,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -61,6 +58,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.contentTextDirection
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.PlayerCardRing
 
 @Composable
 fun PauseOverlay(
@@ -296,13 +295,12 @@ private fun CastChip(
     member: MetaCastMember,
     onClick: () -> Unit
 ) {
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        colors = CardDefaults.colors(
-            containerColor = skinRestFill(Color.White.copy(alpha = 0.1f)),
-            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.18f))
-        ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.md))
+        fill = skinRestFill(Color.White.copy(alpha = 0.1f)),
+        focusFill = Color.White.copy(alpha = 0.18f),
+        ring = PlayerCardRing.STOCK,
+        lift = 1.1f
     ) {
         Text(
             text = member.name,

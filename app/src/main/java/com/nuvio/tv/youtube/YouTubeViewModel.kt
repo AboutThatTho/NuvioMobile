@@ -64,6 +64,7 @@ enum class YtTab(
     val grid: Boolean = false
 ) {
     // No Trending: YouTube retired that page, and its requests are now refused.
+    // No Channels: Subscriptions lists your channels (YouTubeSettings.hiddenTabs moves people over).
     HOME("Home", R.string.nutube_tab_home),
     SUBSCRIPTIONS("Subscriptions", R.string.nutube_tab_subscriptions, needsSignIn = true, grid = true),
     HISTORY("History", R.string.nutube_tab_history, needsSignIn = true, grid = true),
@@ -73,8 +74,7 @@ enum class YtTab(
     GAMING("Gaming", R.string.nutube_tab_gaming),
     NEWS("News", R.string.nutube_tab_news),
     SPORTS("Sports", R.string.nutube_tab_sports),
-    SHORTS("Shorts", R.string.nutube_tab_shorts, grid = true),
-    CHANNELS("Channels", R.string.nutube_tab_channels, needsSignIn = true, grid = true)
+    SHORTS("Shorts", R.string.nutube_tab_shorts, grid = true)
 }
 
 /** The filter chips over search results, in the order they show. */
@@ -405,6 +405,8 @@ class YouTubeViewModel @Inject constructor(
     internal val _upNext = MutableStateFlow<YtItem?>(null)
     val upNext: StateFlow<YtItem?> = _upNext.asStateFlow()
     internal var upNextFor: String? = null
+    /** What the queue had next when that was picked (NuTubeQueue.kt). */
+    internal var upNextQueued: String? = null
 
     /** What plays next, once its stream is found: (the video on now, the one after it). Shorts load it early. */
     internal val _nextReady = MutableStateFlow<Pair<String, YtPlayable>?>(null)

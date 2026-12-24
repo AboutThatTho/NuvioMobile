@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.textBoxKeys
 
 
 /** The buttons row at the foot of a dialog. */
@@ -90,7 +91,7 @@ internal fun MuiPinDialog(
                 cursorBrush = SolidColor(Color.Transparent),
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
                 keyboardActions = KeyboardActions(onDone = { onDone(pin) }),
-                modifier = Modifier.fillMaxWidth().focusRequester(field),
+                modifier = Modifier.fillMaxWidth().focusRequester(field).textBoxKeys(),
                 decorationBox = {
                     Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
                         val slots = maxOf(4, pin.length)

@@ -14,6 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -96,7 +97,8 @@ fun NuTubeUprightFrame(enabled: Boolean, upright: Boolean, details: @Composable 
             .then(if (upright) Modifier.statusBarsPadding() else Modifier)
     ) {
         androidx.compose.runtime.CompositionLocalProvider(LocalNuTubeUpright provides upright) { content() }
-        if (upright) details()
+        // Fades away as the video is pulled down to the small window.
+        if (upright) Box(Modifier.graphicsLayer { alpha = (1f - NuTubeShrink.amount * 1.5f).coerceAtLeast(0f) }) { details() }
     }
 }
 

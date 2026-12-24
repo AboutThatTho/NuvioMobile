@@ -126,7 +126,8 @@ class MusicPagesTest {
         compose.runOnUiThread { focus.moveFocus(FocusDirection.Right) }
         settle()
         compose.onNode(isFocused()).assertTextContains("Artist 1")
-        items = (32..39).map(::track)
+        compose.runOnIdle { items = (32..39).map(::track) }
+        compose.waitForIdle()
         settle()
         compose.onNode(isFocused()).assertTextContains("Artist 33")
     }

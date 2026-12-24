@@ -913,6 +913,7 @@ fun PlayerRuntimeController.onEvent(
         // The video's page (actions, recommendations, comments, playlists).
         PlayerEvent.OnShowYouTubeRecommendations,
         PlayerEvent.OnShowYouTubeComments,
+        PlayerEvent.OnShowYouTubeDescription,
         PlayerEvent.OnShowYouTubePlaylists -> {
             val recommendations = YouTubePageScrollUi.ENABLED &&
                 event is PlayerEvent.OnShowYouTubeRecommendations
@@ -924,6 +925,7 @@ fun PlayerRuntimeController.onEvent(
                     youTubePanelStartWithRecommendations = recommendations,
                     youTubePanelStartWithComments = comments,
                     youTubePanelStartWithPlaylists = playlists,
+                    youTubePanelStartWithDescription = event is PlayerEvent.OnShowYouTubeDescription,
                     youTubeScrollFraction = if (recommendations) 1f else 0f,
                     showAudioOverlay = false,
                     showSubtitleOverlay = false,

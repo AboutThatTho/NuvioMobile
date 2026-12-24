@@ -193,7 +193,6 @@
     <string name="nutube_home_picked_sub">"YouTube tilpasser bare Hjem når du er innlogget. Direkte, Musikk og Spill virker uten."</string>
     <string name="nutube_nothing_here">"Ingenting å vise"</string>
     <string name="nutube_nothing_here_sub">"YouTube sendte tilbake en tom side. Det virker som regel på andre forsøk."</string>
-    <string name="nutube_choose_channel">"Velg en kanal for å se de nyeste videoene"</string>
     <string name="nutube_recent_searches">"Dine nylige søk"</string>
     <string name="nutube_suggestions">"Forslag"</string>
     <string name="nutube_clear_search_history">"Glem nylige søk"</string>

@@ -1,6 +1,10 @@
 package com.nuvio.tv.ui.screens.library
 
-import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
+import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
@@ -14,7 +18,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
@@ -43,11 +46,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -55,7 +54,6 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.LibraryListTab
 import com.nuvio.tv.domain.model.LibrarySourceMode
 import com.nuvio.tv.ui.components.NuvioTab
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import kotlinx.coroutines.delay
 import com.nuvio.tv.domain.model.localizedTitle
@@ -300,10 +298,9 @@ internal fun LibraryDropdownPicker(
     }
 
     Box(modifier = modifier) {
-        Card(
+        NuvioRowCard(
             onClick = { onExpandedChange(!expanded) },
             modifier = Modifier
-                .mobileTap(onClick = { onExpandedChange(!expanded) }) // A finger tap in the mobile view
                 .fillMaxWidth()
                 .then(
                     if (upFocusRequester != null) {
@@ -314,25 +311,7 @@ internal fun LibraryDropdownPicker(
                 )
                 .onSizeChanged { anchorSize = it }
                 .onFocusChanged { isFocused = it.isFocused },
-            shape = CardDefaults.shape(shape = RoundedCornerShape(14.dp)),
-            colors = CardDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                focusedContainerColor = NuvioTheme.colors.FocusBackground
-            ),
-            border = CardDefaults.border(
-                border = androidx.tv.material3.Border(
-                    border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                    shape = RoundedCornerShape(14.dp)
-                ),
-                focusedBorder = androidx.tv.material3.Border(
-                    border = skinControlRing(NuvioTheme.spacing.xxs),
-                    shape = RoundedCornerShape(14.dp)
-                )
-            ),
-            scale = CardDefaults.scale(
-                focusedScale = 1.0f,
-                pressedScale = 1.0f
-            )
+            edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border)
         ) {
             Column(
                 modifier = Modifier
@@ -375,8 +354,8 @@ internal fun LibraryDropdownPicker(
             modifier = Modifier
                 .width(with(LocalDensity.current) { anchorSize.width.toDp() })
                 .heightIn(max = 320.dp),
-            shape = RoundedCornerShape(14.dp),
-            containerColor = NuvioTheme.colors.BackgroundCard,
+            shape = skinShape(NuvioTheme.skin.parts.rowCorner),
+            containerColor = com.nuvio.tv.ui.theme.solidCardColor, // the list lies over the page: nothing may show through
             tonalElevation = NuvioTheme.spacing.none,
             shadowElevation = NuvioTheme.spacing.sm,
             border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border)
@@ -385,12 +364,12 @@ internal fun LibraryDropdownPicker(
                 val isSelected = option.value == selectedValue
                 val isOptionFocused = option.value == focusedOptionValue
                 val itemTextColor = when {
-                    isOptionFocused -> NuvioTheme.colors.OnSecondary
+                    isOptionFocused -> skinNavContent(true, NuvioTheme.colors.OnSecondary)
                     isSelected -> NuvioTheme.colors.TextPrimary
                     else -> NuvioTheme.colors.TextPrimary
                 }
                 val itemBackgroundColor = when {
-                    isOptionFocused -> NuvioTheme.colors.Secondary
+                    isOptionFocused -> skinNavFill(true, NuvioTheme.colors.Secondary)
                     isSelected -> NuvioTheme.colors.FocusBackground
                     else -> Color.Transparent
                 }
@@ -409,7 +388,7 @@ internal fun LibraryDropdownPicker(
                         .padding(horizontal = 6.dp, vertical = NuvioTheme.spacing.xxs)
                         .background(
                             color = itemBackgroundColor,
-                            shape = RoundedCornerShape(10.dp)
+                            shape = skinShape(NuvioTheme.skin.parts.rowCorner)
                         )
                         .semantics {
                             // The current option is only distinguished by a background tint,
@@ -463,27 +442,17 @@ internal fun LibraryActionsRow(
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         if (showManageLists) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.library_manage_lists),
                 onClick = onManageLists,
-                enabled = !pending && !isSyncing,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.library_manage_lists))
-            }
-        }
-        Button(
-            onClick = onRefresh,
-            enabled = !pending && !isSyncing,
-            colors = ButtonDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                contentColor = NuvioTheme.colors.TextPrimary
+                enabled = !pending && !isSyncing
             )
-        ) {
-            Text(if (isSyncing) stringResource(R.string.library_syncing_btn) else stringResource(R.string.library_sync_btn))
         }
+        NuvioActionButton(
+            text = if (isSyncing) stringResource(R.string.library_syncing_btn) else stringResource(R.string.library_sync_btn),
+            onClick = onRefresh,
+            enabled = !pending && !isSyncing
+        )
     }
 }
 
@@ -500,16 +469,12 @@ internal fun ConfirmDeleteDialog(
         subtitle = stringResource(R.string.library_delete_subtitle),
         width = 420.dp
     ) {
-        Button(
+        NuvioActionButton(
+            text = stringResource(R.string.library_list_delete),
             onClick = onConfirm,
             enabled = !pending,
             modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.colors(
-                containerColor = Color(0xFF4A2323),
-                contentColor = NuvioTheme.colors.TextPrimary
-            )
-        ) {
-            Text(stringResource(R.string.library_list_delete))
-        }
+            danger = true
+        )
     }
 }

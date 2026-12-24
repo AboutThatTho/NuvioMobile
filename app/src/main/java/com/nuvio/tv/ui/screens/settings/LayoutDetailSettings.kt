@@ -329,7 +329,6 @@ private fun StreamBadgePositionDialog(
         selectedValue = currentPlacement,
         onOptionSelected = onPlacementSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 260.dp
     )
 }
@@ -362,7 +361,6 @@ private fun EpisodeRatingsDialog(
         selectedValue = currentVisibility,
         onOptionSelected = onVisibilitySelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 340.dp
     )
 }

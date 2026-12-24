@@ -181,7 +181,6 @@
     <string name="nutube_home_picked_sub">"O YouTube só personaliza o Início depois de iniciar sessão. Em direto, Música e Jogos funcionam sem isso."</string>
     <string name="nutube_nothing_here">"Nada para mostrar"</string>
     <string name="nutube_nothing_here_sub">"O YouTube devolveu uma página vazia. Normalmente funciona à segunda tentativa."</string>
-    <string name="nutube_choose_channel">"Escolha um canal para ver os vídeos mais recentes"</string>
     <string name="nutube_recent_searches">"As suas pesquisas recentes"</string>
     <string name="nutube_suggestions">"Sugestões"</string>
     <string name="nutube_clear_search_history">"Esquecer pesquisas recentes"</string>

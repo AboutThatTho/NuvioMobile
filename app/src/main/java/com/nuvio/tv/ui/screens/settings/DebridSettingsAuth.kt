@@ -3,8 +3,6 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.livetv.ui.isPlainSentence
-import com.nuvio.tv.mobile.mobileTap
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent
@@ -18,7 +16,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -49,8 +46,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.text.style.TextDirection
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -64,6 +59,9 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun DebridDeviceAuthDialog(
@@ -355,27 +353,15 @@ internal fun DebridApiKeyDialog(
         width = 700.dp,
         suppressFirstKeyUp = false
     ) {
-        Card(
+        NuvioRowCard(
             onClick = { inputFocusRequester.requestFocus() },
-            modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }) // A finger tap in the mobile view
+            modifier = Modifier
                 .fillMaxWidth()
                 .onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
-            colors = CardDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundElevated,
-                focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)
-            ),
-            border = CardDefaults.border(
-                border = Border(
-                    border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                    shape = RoundedCornerShape(10.dp)
-                ),
-                focusedBorder = Border(
-                    border = skinControlRing(NuvioTheme.spacing.xxs),
-                    shape = RoundedCornerShape(10.dp)
-                )
-            ),
-            shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-            scale = CardDefaults.scale(focusedScale = 1f)
+            shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+            fill = NuvioTheme.colors.BackgroundElevated,
+            focusFill = skinFocusFill(NuvioTheme.colors.BackgroundElevated), // theme-check: ok: Classic gains the ring only
+            edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border)
         ) {
             Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.md)) {
                 BasicTextField(
@@ -397,7 +383,8 @@ internal fun DebridApiKeyDialog(
                                 }
                                 else -> false
                             }
-                        },
+                        }
+                        .textBoxKeys(),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(

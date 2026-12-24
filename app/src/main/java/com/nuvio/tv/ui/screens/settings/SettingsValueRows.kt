@@ -168,7 +168,7 @@ private fun SliderSettingsItemLayout(
     val isRtl = isRtlLayout()
     val shape = settingsTallRowShape()
 
-    Card(
+    Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = { },
         modifier = modifier
             .fillMaxWidth()
@@ -306,7 +306,7 @@ private fun SliderStepButton(
     val contentAlpha = if (enabled) 1f else 0.4f
     val flat = settingsRowsAreSoft()
 
-    Card(
+    Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = { if (enabled) onClick() },
         modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }).onFocusChanged { state ->
             val nowFocused = state.isFocused
@@ -324,7 +324,7 @@ private fun SliderStepButton(
         } else {
             CardDefaults.border(
                 focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), // theme-check: ok: a Settings row, drawn in the chosen Settings style
                     shape = CircleShape
                 )
             )
@@ -359,7 +359,7 @@ internal fun ColorSettingsItem(
     var isFocused by remember { mutableStateOf(false) }
     val contentAlpha = if (enabled) 1f else 0.4f
 
-    Card(
+    Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = { if (enabled) onClick() },
         modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() })
             .fillMaxWidth()

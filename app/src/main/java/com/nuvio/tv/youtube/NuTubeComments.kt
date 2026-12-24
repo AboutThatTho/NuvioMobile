@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.semantics.Role
@@ -78,7 +79,7 @@ private val THREAD_AT = PADDING + AVATAR / 2
 
 /** One comment or reply. [selected] when the remote is on it. */
 @Composable
-internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifier = Modifier) {
+internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifier = Modifier, /** Phone: a time in it was tapped. */ onTime: ((Long) -> Unit)? = null) {
     val c = row.comment
     val colors = NuvioTheme.colors
     val reply = row.place == CommentRow.Place.REPLY || row.place == CommentRow.Place.LAST_REPLY
@@ -132,7 +133,7 @@ internal fun CommentItemRow(row: CommentRow, selected: Boolean, modifier: Modifi
                     style = MaterialTheme.typography.bodySmall, color = colors.TextSecondary, maxLines = 1, overflow = TextOverflow.Ellipsis
                 )
                 Text(
-                    c.text,
+                    if (onTime == null) AnnotatedString(c.text) else withTappableTimes(c.text, colors.Secondary, onTime),
                     style = MaterialTheme.typography.bodyLarge, color = colors.TextPrimary,
                     maxLines = if (row.place == CommentRow.Place.ABOVE_REPLIES) 12 else 6, overflow = TextOverflow.Ellipsis
                 )

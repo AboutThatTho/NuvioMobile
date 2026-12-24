@@ -182,7 +182,6 @@
     <string name="nutube_home_picked_sub">"YouTube персонализира „Начало“ само след вход. „На живо“, „Музика“ и „Игри“ работят и без него."</string>
     <string name="nutube_nothing_here">"Няма какво да се покаже"</string>
     <string name="nutube_nothing_here_sub">"YouTube върна празна страница. Обикновено тръгва от втория опит."</string>
-    <string name="nutube_choose_channel">"Изберете канал, за да видите последните му видеа"</string>
     <string name="nutube_recent_searches">"Скорошните ви търсения"</string>
     <string name="nutube_suggestions">"Предложения"</string>
     <string name="nutube_clear_search_history">"Забравяне на търсенията"</string>

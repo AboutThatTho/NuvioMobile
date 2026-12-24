@@ -444,7 +444,7 @@ fun YouTubeScreen(
         }
 
         Content(
-            state = state,
+            page = state,
             account = account,
             viewModel = viewModel,
             pageStartInset = pageStartInset,

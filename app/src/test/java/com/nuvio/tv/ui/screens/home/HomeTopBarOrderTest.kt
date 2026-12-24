@@ -66,6 +66,17 @@ class HomeTopBarOrderTest {
     private val profile = HomeProfile("Christopher", "#1E88E5", null) { switched++ }
     private val stock = HomeTopBarItem.entries.toList()
 
+    /** The bar fetches the real weather, which would take the place of a test's own reading: no way out while these run. */
+    @Before fun offline() {
+        System.setProperty("https.proxyHost", "127.0.0.1")
+        System.setProperty("https.proxyPort", "1")
+    }
+
+    @After fun online() {
+        System.clearProperty("https.proxyHost")
+        System.clearProperty("https.proxyPort")
+    }
+
     @Before @After fun reset() {
         context.getSharedPreferences("launcher_clock", Context.MODE_PRIVATE).edit().clear().commit()
         context.getSharedPreferences("info_bar_carry_over", Context.MODE_PRIVATE).edit().clear().commit()

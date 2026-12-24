@@ -1,6 +1,6 @@
 package com.nuvio.tv.ui.screens.collection
 
-import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.BorderStroke
@@ -18,7 +18,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Close
@@ -33,9 +32,6 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -117,7 +113,7 @@ fun CatalogPickerContent(
                 val isAdded = alreadyAdded.any {
                     it is AddonCatalogCollectionSource && it.addonId == catalog.addonId && catalogTypesMatch(it.type, catalog.type) && it.catalogId == catalog.catalogId
                 }
-                Card(
+                NuvioRowCard(
                     onClick = { onToggle(catalog) },
                     modifier = Modifier
                         .fillMaxWidth()
@@ -128,22 +124,9 @@ fun CatalogPickerContent(
                             role = Role.Checkbox
                             toggleableState = if (isAdded) ToggleableState.On else ToggleableState.Off
                         },
-                    colors = CardDefaults.colors(
-                        containerColor = if (isAdded) NuvioTheme.colors.Secondary.copy(alpha = 0.15f) else NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    border = CardDefaults.border(
-                        border = if (isAdded) Border(
-                            border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Secondary.copy(alpha = 0.5f)),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ) else Border.None,
-                        focusedBorder = Border(
-                            border = skinControlRing(NuvioTheme.spacing.xxs),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        )
-                    ),
-                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    scale = CardDefaults.scale(focusedScale = 1.01f)
+                    fill = if (isAdded) NuvioTheme.colors.Secondary.copy(alpha = 0.15f) else NuvioTheme.colors.BackgroundCard,
+                    edge = if (isAdded) BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Secondary.copy(alpha = 0.5f)) else null,
+                    lift = true
                 ) {
                     Row(
                         modifier = Modifier

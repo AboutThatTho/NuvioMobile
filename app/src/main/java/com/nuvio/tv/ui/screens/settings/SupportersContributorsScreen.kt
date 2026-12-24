@@ -2,14 +2,12 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 
 import com.nuvio.tv.ui.components.SkinPanelKind
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -68,10 +66,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.tv.material3.Border
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -96,6 +90,10 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import com.nuvio.tv.core.util.firstGraphemeOrNull
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinControlShape
 
 private val SUPPORT_URL: String
     get() = BuildConfig.SUPPORT_URL
@@ -276,7 +274,7 @@ private fun SupportersContentPanel(
     Column(
         modifier = modifier
             .fillMaxSize()
-            .skinPanel(RoundedCornerShape(28.dp), kind = SkinPanelKind.IN_PAGE)
+            .skinPanel(RoundedCornerShape(NuvioTheme.radii.panel), kind = SkinPanelKind.IN_PAGE)
             .padding(NuvioTheme.spacing.xl),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
@@ -607,18 +605,14 @@ private fun TabErrorState(
                 color = NuvioTheme.colors.TextSecondary,
                 textAlign = TextAlign.Center
             )
-            Button(
+            NuvioRowButton(
                 onClick = onRetry,
-                modifier = Modifier.mobileTap(onClick = { onRetry() }) // A finger tap in the mobile view
+                modifier = Modifier
                     .focusRequester(retryFocusRequester)
                     .focusProperties { start = leftFocusRequester },
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.Secondary,
-                    focusedContainerColor = NuvioTheme.colors.SecondaryVariant,
-                    contentColor = NuvioTheme.colors.OnSecondary,
-                    focusedContentColor = NuvioTheme.colors.OnSecondaryVariant
-                ),
-                shape = ButtonDefaults.shape(RoundedCornerShape(50))
+                strong = true,
+                classicRing = false,
+                shape = skinControlShape()
             ) {
                 Text(text = stringResource(R.string.action_retry))
             }
@@ -636,9 +630,9 @@ private fun SupporterCard(
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = Modifier
             .fillMaxWidth()
             .focusRequester(focusRequester)
             .focusProperties {
@@ -646,22 +640,10 @@ private fun SupporterCard(
                 if (upFocusRequester != null) up = upFocusRequester
             }
             .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundCard)
-        ),
-        border = CardDefaults.border(
-            border = Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                shape = RoundedCornerShape(22.dp)
-            ),
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(22.dp)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(22.dp)),
-        scale = CardDefaults.scale(focusedScale = 1.02f, pressedScale = 1f)
+        shape = RoundedCornerShape(NuvioTheme.radii.xxl),
+        focusFill = skinFocusFill(NuvioTheme.colors.BackgroundCard), // theme-check: ok: Classic gains the ring only
+        edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
+        lift = true
     ) {
         Row(
             modifier = Modifier
@@ -724,9 +706,9 @@ private fun SponsorCard(
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = Modifier
             .fillMaxWidth()
             .focusRequester(focusRequester)
             .focusProperties {
@@ -734,22 +716,10 @@ private fun SponsorCard(
                 if (upFocusRequester != null) up = upFocusRequester
             }
             .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundCard)
-        ),
-        border = CardDefaults.border(
-            border = Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                shape = RoundedCornerShape(22.dp)
-            ),
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(22.dp)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(22.dp)),
-        scale = CardDefaults.scale(focusedScale = 1.02f, pressedScale = 1f)
+        shape = RoundedCornerShape(NuvioTheme.radii.xxl),
+        focusFill = skinFocusFill(NuvioTheme.colors.BackgroundCard), // theme-check: ok: Classic gains the ring only
+        edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
+        lift = true
     ) {
         Row(
             modifier = Modifier
@@ -793,9 +763,9 @@ private fun ContributorCard(
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = Modifier
             .fillMaxWidth()
             .focusRequester(focusRequester)
             .focusProperties {
@@ -803,22 +773,10 @@ private fun ContributorCard(
                 if (upFocusRequester != null) up = upFocusRequester
             }
             .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundCard)
-        ),
-        border = CardDefaults.border(
-            border = Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                shape = RoundedCornerShape(22.dp)
-            ),
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(22.dp)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(22.dp)),
-        scale = CardDefaults.scale(focusedScale = 1.02f, pressedScale = 1f)
+        shape = RoundedCornerShape(NuvioTheme.radii.xxl),
+        focusFill = skinFocusFill(NuvioTheme.colors.BackgroundCard), // theme-check: ok: Classic gains the ring only
+        edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
+        lift = true
     ) {
         Row(
             modifier = Modifier
@@ -954,9 +912,9 @@ private fun RowScope.SupportersTabButton(
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = Modifier
             .weight(1f)
             .heightIn(min = 54.dp)
             .focusRequester(focusRequester)
@@ -975,26 +933,10 @@ private fun RowScope.SupportersTabButton(
                 isFocused = state.isFocused
                 if (state.isFocused) onClick()
             },
-        colors = CardDefaults.colors(
-            containerColor = if (selected) NuvioTheme.colors.BackgroundCard else NuvioTheme.colors.Inset,
-            focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundCard)
-        ),
-        border = CardDefaults.border(
-            border = if (selected) {
-                Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline, alpha = 0.8f),
-                    shape = RoundedCornerShape(999.dp)
-                )
-            } else {
-                Border.None
-            },
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(999.dp)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(999.dp)),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        shape = skinControlShape(),
+        fill = if (selected) NuvioTheme.colors.BackgroundCard else NuvioTheme.colors.Inset,
+        focusFill = skinFocusFill(NuvioTheme.colors.BackgroundCard), // theme-check: ok: Classic gains the ring only
+        edge = if (selected) NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline, alpha = 0.8f) else null // theme-check: ok: the choice in use, not the highlight
     ) {
         Box(
             modifier = Modifier
@@ -1066,38 +1008,20 @@ private fun SponsorDetailsDialog(
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.sponsors_open_channel),
                 onClick = {
-                    val channelUrl = sponsor.channelUrl ?: return@Button
+                    val channelUrl = sponsor.channelUrl ?: return@NuvioActionButton
                     runCatching {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(channelUrl)))
                     }
                 },
-                enabled = sponsor.channelUrl != null,
                 modifier = Modifier.focusRequester(primaryFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.Secondary,
-                    focusedContainerColor = NuvioTheme.colors.SecondaryVariant,
-                    contentColor = NuvioTheme.colors.OnSecondary,
-                    focusedContentColor = NuvioTheme.colors.OnSecondaryVariant
-                ),
-                shape = ButtonDefaults.shape(RoundedCornerShape(50))
-            ) {
-                Text(text = stringResource(R.string.sponsors_open_channel))
-            }
+                enabled = sponsor.channelUrl != null,
+                primary = true
+            )
 
-            Button(
-                onClick = onDismiss,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    contentColor = NuvioTheme.colors.TextPrimary,
-                    focusedContentColor = NuvioTheme.colors.FocusContent
-                ),
-                shape = ButtonDefaults.shape(RoundedCornerShape(50))
-            ) {
-                Text(text = stringResource(R.string.action_close))
-            }
+            NuvioActionButton(text = stringResource(R.string.action_close), onClick = onDismiss)
         }
     }
 }
@@ -1141,36 +1065,18 @@ private fun SupporterDetailsDialog(
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.supporters_open_donations),
                 onClick = {
                     runCatching {
                         context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(SUPPORT_URL)))
                     }
                 },
                 modifier = Modifier.focusRequester(primaryFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.Secondary,
-                    focusedContainerColor = NuvioTheme.colors.SecondaryVariant,
-                    contentColor = NuvioTheme.colors.OnSecondary,
-                    focusedContentColor = NuvioTheme.colors.OnSecondaryVariant
-                ),
-                shape = ButtonDefaults.shape(RoundedCornerShape(50))
-            ) {
-                Text(text = stringResource(R.string.supporters_open_donations))
-            }
+                primary = true
+            )
 
-            Button(
-                onClick = onDismiss,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    contentColor = NuvioTheme.colors.TextPrimary,
-                    focusedContentColor = NuvioTheme.colors.FocusContent
-                ),
-                shape = ButtonDefaults.shape(RoundedCornerShape(50))
-            ) {
-                Text(text = stringResource(R.string.action_close))
-            }
+            NuvioActionButton(text = stringResource(R.string.action_close), onClick = onDismiss)
         }
     }
 }
@@ -1244,69 +1150,35 @@ private fun ContributorDetailsDialog(
                     contentDescription = stringResource(R.string.cd_contributor_qr),
                     modifier = Modifier
                         .size(188.dp)
-                        .clip(RoundedCornerShape(20.dp))
+                        .clip(RoundedCornerShape(NuvioTheme.radii.xxl))
                 )
             }
         }
 
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.contributors_open_github),
                 onClick = {
-                    val profileUrl = contributor.profileUrl ?: return@Button
+                    val profileUrl = contributor.profileUrl ?: return@NuvioActionButton
                     runCatching {
                         context.startActivity(
                             Intent(Intent.ACTION_VIEW, Uri.parse(profileUrl))
                         )
                     }
                 },
-                enabled = contributor.profileUrl != null,
                 modifier = Modifier.focusRequester(primaryFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.Secondary,
-                    focusedContainerColor = NuvioTheme.colors.SecondaryVariant,
-                    contentColor = NuvioTheme.colors.OnSecondary,
-                    focusedContentColor = NuvioTheme.colors.OnSecondaryVariant
-                ),
-                shape = ButtonDefaults.shape(RoundedCornerShape(50))
-            ) {
-                Text(text = stringResource(R.string.contributors_open_github))
-            }
+                enabled = contributor.profileUrl != null,
+                primary = true
+            )
 
             supportLink?.kofiUrl?.let {
-                Button(
-                    onClick = { showSupportQr = !showSupportQr },
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        contentColor = NuvioTheme.colors.TextPrimary,
-                        focusedContentColor = NuvioTheme.colors.FocusContent
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(50))
-                ) {
-                    Text(
-                        text = stringResource(
-                            if (showSupportQr) {
-                                R.string.contributors_hide_kofi_qr
-                            } else {
-                                R.string.contributors_show_kofi_qr
-                            }
-                        )
-                    )
-                }
+                NuvioActionButton(
+                    text = stringResource(if (showSupportQr) R.string.contributors_hide_kofi_qr else R.string.contributors_show_kofi_qr),
+                    onClick = { showSupportQr = !showSupportQr }
+                )
             }
 
-            Button(
-                onClick = onDismiss,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    contentColor = NuvioTheme.colors.TextPrimary,
-                    focusedContentColor = NuvioTheme.colors.FocusContent
-                ),
-                shape = ButtonDefaults.shape(RoundedCornerShape(50))
-            ) {
-                Text(text = stringResource(R.string.action_close))
-            }
+            NuvioActionButton(text = stringResource(R.string.action_close), onClick = onDismiss)
         }
     }
 }

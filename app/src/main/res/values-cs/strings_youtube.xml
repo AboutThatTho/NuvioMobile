@@ -180,7 +180,6 @@
     <string name="nutube_home_picked_sub">"YouTube přizpůsobí stránku Domů jen po přihlášení. Živě, Hudba a Hry fungují i bez něj."</string>
     <string name="nutube_nothing_here">"Nic k zobrazení"</string>
     <string name="nutube_nothing_here_sub">"YouTube vrátil prázdnou stránku. Na druhý pokus to obvykle funguje."</string>
-    <string name="nutube_choose_channel">"Vyberte kanál a zobrazí se jeho nejnovější videa"</string>
     <string name="nutube_recent_searches">"Vaše poslední hledání"</string>
     <string name="nutube_suggestions">"Návrhy"</string>
     <string name="nutube_clear_search_history">"Zapomenout poslední hledání"</string>

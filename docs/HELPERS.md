@@ -173,6 +173,7 @@ to change a line, change the KDoc.
   - `NuvioDialog()`
 - `NuvioMenu.kt`
   - `NuvioMenuDialog()`: A long-press menu.
+  - `NuvioMenuWidth`: How wide every menu and pick list is, so going from one into the next never makes the window jump.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
@@ -193,6 +194,16 @@ to change a line, change the KDoc.
   - `nuvioRowLook()`: How a row of a list looks: [rest] behind it, and the theme's highlight and ring while [focused].
   - `LocalNuvioDensity`: The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there.
   - `NuvioSectionHeading()`: The heading over a row or a section of a page, with an optional line under it.
+- `NuvioPlayerParts.kt`
+  - `PlayerCardRing`: What a highlighted card has round it in Classic.
+  - `NuvioPlayerCard()`: A row, a card or a button in the player.
+  - `NuvioStepButton()`: A plus or a minus beside a value in the player's panels.
+  - `NuvioColorDot()`: A colour to pick, as a dot of it.
+  - `skinAccentFocusFill()`: Fill and ink of a highlighted button that Classic fills with the accent: a theme with a highlight of its own uses that.
+  - `skinAccentFocusInk()`
+- `NuvioRowParts.kt`
+  - `NuvioRowButton()`: A button in a row, with the row's corners.
+  - `NuvioSwitchButton()`: A switch that is highlighted on its own, in a row with more buttons.
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
 - `NuvioSettingsDrop.kt`
@@ -222,6 +233,7 @@ to change a line, change the KDoc.
   - `nuvioCardGlow()`: The theme's glow round a highlighted card that draws its own border; none in a theme without it.
   - `nuvioTileLook()`: How a tile looks: clipped to [shape] and filled with [fill] (none for a picture), with [edge] round it at rest, and the highlight while [focused].
   - `NuvioTile()`: A tile that takes the remote (OK, hold OK) and the finger (tap, press and hold) itself.
+  - `NuvioRowCard()`: A row of a list, or a card of text, drawn as a card: a line round it at rest, and the theme's highlight and ring.
   - `outsideOutline()`: [shape]'s outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric.
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
@@ -453,6 +465,8 @@ to change a line, change the KDoc.
   - `StableSet`: A wrapper to make standard Sets stable.
   - `asStable()`: Extension to easily wrap a Set.
   - `StableRef`: A @Stable wrapper around a mutable reference.
+- `TextBoxKeys.kt`
+  - `textBoxKeys()`: For every text box: once the on-screen keyboard is closed, the arrows leave the box and OK opens the keyboard again.
 - `TextDirectionUtils.kt`
   - `contentTextDirection()`: Detects a string's own reading direction, independent of the app's ambient UI locale/LayoutDirection.
   - `isContentRtl()`: True if the string's own content direction (see [contentTextDirection]) is RTL.

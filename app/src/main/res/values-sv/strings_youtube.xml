@@ -182,7 +182,6 @@
     <string name="nutube_home_picked_sub">"YouTube anpassar Hem först när du är inloggad. Live, Musik och Spel fungerar utan inloggning."</string>
     <string name="nutube_nothing_here">"Inget att visa"</string>
     <string name="nutube_nothing_here_sub">"YouTube skickade tillbaka en tom sida. Det brukar fungera på andra försöket."</string>
-    <string name="nutube_choose_channel">"Välj en kanal för att se de senaste videorna"</string>
     <string name="nutube_recent_searches">"Dina senaste sökningar"</string>
     <string name="nutube_suggestions">"Förslag"</string>
     <string name="nutube_clear_search_history">"Glöm senaste sökningar"</string>

@@ -181,7 +181,6 @@
     <string name="nutube_home_picked_sub">"YouTube chỉ cá nhân hóa Trang chủ sau khi bạn đăng nhập. Trực tiếp, Âm nhạc và Trò chơi vẫn dùng được mà không cần."</string>
     <string name="nutube_nothing_here">"Không có gì để hiện"</string>
     <string name="nutube_nothing_here_sub">"YouTube trả về trang trống. Thường thử lại lần nữa là được."</string>
-    <string name="nutube_choose_channel">"Chọn một kênh để xem video mới nhất"</string>
     <string name="nutube_recent_searches">"Tìm kiếm gần đây của bạn"</string>
     <string name="nutube_suggestions">"Gợi ý"</string>
     <string name="nutube_clear_search_history">"Xóa tìm kiếm gần đây"</string>

@@ -19,7 +19,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -50,6 +49,7 @@ import com.nuvio.tv.domain.model.formatHexColor
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenSlider
 import kotlin.math.roundToInt
+import com.nuvio.tv.ui.components.skinShape
 
 private val colorSwatches = listOf(
     0xFF6B6B, 0xFFB37A, 0xFFD45C, 0x22D37C, 0x4DE3FF,
@@ -87,7 +87,7 @@ internal fun ThemeColorPicker(
         ) {
             colorSwatches.forEachIndexed { index, swatch ->
                 val swatchDescription = stringResource(R.string.cd_color_swatch, formatHexColor(swatch))
-                Card(
+                Card( // theme-check: ok: white ring: the colour being made is no highlight
                     onClick = { onColorChanged(swatch) },
                     modifier = Modifier.mobileTap(onClick = { onColorChanged(swatch) }) // A finger tap in the mobile view
                         .size(30.dp)
@@ -150,8 +150,8 @@ private fun ColorChannelSlider(
     onValueChange: (Int) -> Unit,
     step: Int = 1
 ) {
-    val shape = RoundedCornerShape(10.dp)
-    Card(
+    val shape = skinShape(NuvioTheme.skin.parts.overlayCorner)
+    Card( // theme-check: ok: white ring: the colour being made is no highlight
         onClick = {},
         modifier = Modifier.mobileTap(onClick = {}) // A finger tap in the mobile view
             .fillMaxWidth()

@@ -88,7 +88,6 @@ internal fun P2pSettingsDialogs(
                 onDismiss()
             },
             onDismiss = onDismiss,
-            width = 440.dp,
             maxHeight = 360.dp
         )
         PlaybackDialog.TORRENT_CACHE_SIZE -> SettingsSingleChoiceDialog(
@@ -107,7 +106,6 @@ internal fun P2pSettingsDialogs(
                 onDismiss()
             },
             onDismiss = onDismiss,
-            width = 420.dp,
             maxHeight = 360.dp
         )
         else -> Unit

@@ -1023,9 +1023,6 @@
     <string name="iptv_sharing_copy_summary">%1$s. %2$s</string>
     <string name="iptv_vpn_login_saved">\" · ההתחברות נשמרה\"</string>
     <string name="iptv_vpn_login_needed">\" · נדרשת התחברות\"</string>
-    <string name="iptv_icon_show_iptv">הצגת \"+ IPTV\" על הסמל</string>
-    <string name="iptv_icon_on">דולק: סמל ובאנר Nuvio + IPTV בצבע שבחרתם</string>
-    <string name="iptv_icon_off">כבוי: הסמלים המקוריים של Nuvio, בצבע שבחרתם</string>
     <string name="iptv_xtream_backup_hosts">שרתי גיבוי (אופציונלי, מופרדים בפסיקים)</string>
     <string name="iptv_xtream_backup_hosts_error">הזן עד חמש כתובות שרת HTTP או HTTPS ללא פרטי התחברות או פרמטרי שאילתה.</string>
     <string name="iptv_settings_xtream_lineup_title">רשימת ערוצים</string>

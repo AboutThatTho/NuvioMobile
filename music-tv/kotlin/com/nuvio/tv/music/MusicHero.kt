@@ -108,6 +108,7 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier,
     val page = NuvioTheme.colors.Background
     val upright = rememberIsMobileView()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
+    // The size first, then up behind the status bar, so [modifier] covers both.
     Box((if (whole) Modifier.fillMaxSize() else Modifier.fillMaxWidth().height(BACKDROP_HEIGHT)).behindStatusBar().then(modifier)) {
         Crossfade(picture, animationSpec = tween(300)) { url ->
             Box(Modifier.fillMaxSize()) {

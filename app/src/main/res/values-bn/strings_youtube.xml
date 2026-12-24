@@ -181,7 +181,6 @@
     <string name="nutube_home_picked_sub">"সাইন ইন করলে তবেই YouTube হোম ব্যক্তিগত করে। লাইভ, মিউজিক ও গেমিং অ্যাকাউন্ট ছাড়াই চলে।"</string>
     <string name="nutube_nothing_here">"দেখানোর কিছু নেই"</string>
     <string name="nutube_nothing_here_sub">"YouTube খালি পেজ পাঠিয়েছে। সাধারণত দ্বিতীয়বার চেষ্টায় কাজ হয়।"</string>
-    <string name="nutube_choose_channel">"সাম্প্রতিক ভিডিও দেখতে একটি চ্যানেল বাছুন"</string>
     <string name="nutube_recent_searches">"আপনার সাম্প্রতিক সার্চ"</string>
     <string name="nutube_suggestions">"সাজেশন"</string>
     <string name="nutube_clear_search_history">"সাম্প্রতিক সার্চ ভুলে যান"</string>

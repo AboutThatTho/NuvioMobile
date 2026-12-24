@@ -7,10 +7,8 @@ package com.nuvio.tv.ui.screens.player
 
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.SkinPanelKind
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.tryRequestFocus
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
@@ -68,8 +66,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import com.nuvio.tv.domain.model.Stream
 import com.nuvio.tv.domain.model.Video
 import com.nuvio.tv.ui.theme.NuvioPrimitives
@@ -99,6 +95,14 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.skinAccentFocusFill
+import com.nuvio.tv.ui.components.skinAccentFocusInk
+import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.components.skinControlShape
+import com.nuvio.tv.ui.components.skinTabFill
+import com.nuvio.tv.ui.components.skinTabInk
+import androidx.compose.foundation.shape.CircleShape
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -736,12 +740,12 @@ private fun EpisodesSeasonTabs(
     ) {
         itemsIndexed(seasons, key = { _, season -> season }) { index, season ->
             val isSelected = selectedSeason == season
+            val ownTab = NuvioTheme.skin.controlFocusRing != null // Classic keeps its white tab
             var isFocused by remember { mutableStateOf(false) }
 
-            Card(
+            NuvioPlayerCard(
                 onClick = { onSeasonSelected(season) },
-                modifier = Modifier.mobileTap(onClick = { onSeasonSelected(season) }) // A finger tap in the mobile view
-                    .then(if (index == focusEntryIndex) Modifier.focusRequester(selectedTabFocusRequester) else Modifier)
+                modifier = Modifier.then(if (index == focusEntryIndex) Modifier.focusRequester(selectedTabFocusRequester) else Modifier)
                     .semantics {
                         role = Role.Tab
                         this.selected = isSelected
@@ -754,27 +758,17 @@ private fun EpisodesSeasonTabs(
                         role = Role.Tab
                         this.selected = isSelected
                     },
-                shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.spacing.xl)),
-                colors = CardDefaults.colors(
-                    containerColor = if (isSelected) NuvioPrimitives.neutral100 else NuvioTheme.colors.BackgroundCard,
-                    focusedContainerColor = if (isSelected) Color.White else NuvioTheme.colors.Secondary
-                ),
-                border = CardDefaults.border(
-                    border = Border(
-                        border = BorderStroke(NuvioTheme.spacing.hairline, if (isSelected) Color.Transparent else NuvioTheme.colors.Border),
-                        shape = RoundedCornerShape(NuvioTheme.spacing.xl)
-                    ),
-                    focusedBorder = Border(
-                        border = skinControlRing(NuvioTheme.spacing.xxs, filled = isSelected),
-                        shape = RoundedCornerShape(NuvioTheme.spacing.xl)
-                    )
-                ),
-                scale = CardDefaults.scale(focusedScale = 1.0f)
+                shape = skinControlShape(),
+                fill = if (!isSelected) NuvioTheme.colors.BackgroundCard else if (ownTab) skinTabFill() else NuvioPrimitives.neutral100,
+                themeFocusFill = if (isSelected && !ownTab) Color.White else skinAccentFocusFill(),
+                edge = BorderStroke(NuvioTheme.spacing.hairline, if (isSelected) Color.Transparent else NuvioTheme.colors.Border)
             ) {
                 Text(
                     text = if (season == 0) stringResource(R.string.episodes_specials) else stringResource(R.string.episodes_season, season),
                     style = MaterialTheme.typography.labelLarge,
                     color = when {
+                        ownTab && isFocused -> skinAccentFocusInk()
+                        ownTab && isSelected -> skinTabInk()
                         isSelected -> Color.Black
                         isFocused -> NuvioTheme.colors.OnSecondary
                         else -> NuvioTheme.extendedColors.textSecondary
@@ -819,11 +813,10 @@ private fun EpisodeItem(
         }
     }
 
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
         onLongClick = onLongClick,
-        modifier = Modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
-            .fillMaxWidth()
+        modifier = Modifier.fillMaxWidth()
             .then(if (requestInitialFocus) Modifier.focusRequester(focusRequester) else Modifier)
             .onFocusChanged { isFocused = it.isFocused }
             .onPreviewKeyEvent { keyEvent ->
@@ -866,18 +859,10 @@ private fun EpisodeItem(
                 }
                 false
             },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.xl)
-            )
-        ),
-        scale = CardDefaults.scale(focusedScale = 1.01f),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.xl))
+        shape = RoundedCornerShape(NuvioTheme.radii.xl),
+        fill = NuvioTheme.colors.BackgroundCard,
+        focusFill = NuvioTheme.colors.FocusBackground,
+        lift = 1.01f
     ) {
         Row(
             modifier = Modifier
@@ -917,7 +902,7 @@ private fun EpisodeItem(
                         modifier = Modifier
                             .align(Alignment.BottomStart)
                             .padding(NuvioTheme.spacing.sm)
-                            .clip(RoundedCornerShape(6.dp))
+                            .clip(skinShape(NuvioTheme.skin.parts.badgeCorner))
                             .background(Color.Black.copy(alpha = 0.75f))
                             .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)
                     ) {
@@ -935,7 +920,7 @@ private fun EpisodeItem(
                             .align(Alignment.TopEnd)
                             .padding(6.dp)
                             .size(22.dp)
-                            .clip(RoundedCornerShape(11.dp))
+                            .clip(CircleShape)
                             .background(Color.Black.copy(alpha = 0.7f)),
                         contentAlignment = Alignment.Center
                     ) {
@@ -952,7 +937,7 @@ private fun EpisodeItem(
                             .align(Alignment.TopEnd)
                             .padding(6.dp)
                             .size(22.dp)
-                            .clip(RoundedCornerShape(11.dp))
+                            .clip(CircleShape)
                             .background(Color.Black.copy(alpha = 0.7f)),
                         contentAlignment = Alignment.Center
                     ) {

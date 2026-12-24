@@ -2,8 +2,8 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.mobile.mobileTap
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -336,23 +336,13 @@ internal fun SettingsActionButton(
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = modifier
             .fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.sm)
-            )
-        ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm)),
-        scale = CardDefaults.scale(focusedScale = 1.02f)
+        shape = RoundedCornerShape(NuvioTheme.radii.sm),
+        lift = true
     ) {
         Row(
             modifier = Modifier

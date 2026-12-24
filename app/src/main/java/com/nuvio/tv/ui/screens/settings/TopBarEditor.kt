@@ -63,8 +63,6 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -89,6 +87,7 @@ import com.nuvio.tv.ui.screens.home.rememberVpnActive
 import com.nuvio.tv.ui.screens.home.rememberVpnConfigured
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
+import com.nuvio.tv.ui.components.NuvioActionButton
 
 /**
  * Settings → Launcher → Quick Settings Bar → Arrange Your Info Bar: Home's top bar as it looks, laid out as it is, to put in
@@ -214,26 +213,19 @@ internal fun TopBarEditor(onDone: () -> Unit) {
                     LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.PROFILE_AS_SETTINGS, !together)
                 } else if (spot != null) LauncherClockVisibility.setShown(context, spot, isHidden)
             }
-            Button(
+            NuvioActionButton(
+                text = stringResource(
+                    when {
+                        splits -> if (together) R.string.top_bar_editor_separate else R.string.top_bar_editor_combine
+                        spot == null -> R.string.top_bar_editor_always
+                        isHidden -> R.string.top_bar_editor_show
+                        else -> R.string.top_bar_editor_hide
+                    }
+                ),
                 onClick = toggle,
-                enabled = spot != null || splits,
-                modifier = Modifier.mobileTap(onClick = toggle),
-                scale = ButtonDefaults.scale(focusedScale = 1.04f)
-            ) {
-                Text(
-                    stringResource(
-                        when {
-                            splits -> if (together) R.string.top_bar_editor_separate else R.string.top_bar_editor_combine
-                            spot == null -> R.string.top_bar_editor_always
-                            isHidden -> R.string.top_bar_editor_show
-                            else -> R.string.top_bar_editor_hide
-                        }
-                    )
-                )
-            }
-            Button(onClick = onDone, modifier = Modifier.mobileTap(onClick = onDone), scale = ButtonDefaults.scale(focusedScale = 1.04f)) {
-                Text(stringResource(R.string.cameras_done))
-            }
+                enabled = spot != null || splits
+            )
+            NuvioActionButton(text = stringResource(R.string.cameras_done), onClick = onDone)
         }
     }
 }
@@ -262,7 +254,7 @@ private fun PieceSlot(chosen: Boolean, focused: Boolean, grabbed: Boolean, hidde
         modifier
             .background(if (grabbed) NuvioTheme.colors.Secondary.copy(alpha = 0.45f) else Color.Transparent, shape)
             .border(
-                if (chosen) skinControlRing(NuvioTheme.spacing.xxs, alpha = if (focused) 1f else 0.4f, filled = true)
+                if (chosen) skinControlRing(NuvioTheme.spacing.xxs, alpha = if (focused) 1f else 0.4f, filled = true) // theme-check: ok: the piece the arrows are on, drawn over the bar
                 else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent),
                 shape
             )

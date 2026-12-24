@@ -134,7 +134,7 @@ private fun ConnectionStatusBadge(type: NetworkConnectionKind) {
     }
     Row(
         modifier = Modifier
-            .clip(RoundedCornerShape(999.dp))
+            .clip(RoundedCornerShape(NuvioTheme.radii.full))
             .background(color.copy(alpha = 0.12f))
             .padding(horizontal = NuvioTheme.spacing.md, vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically,

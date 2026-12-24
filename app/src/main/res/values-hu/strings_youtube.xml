@@ -182,7 +182,6 @@
     <string name="nutube_home_picked_sub">"A YouTube csak bejelentkezés után szabja rád a Kezdőlapot. Az Élő, a Zene és a Játék enélkül is működik."</string>
     <string name="nutube_nothing_here">"Nincs mit mutatni"</string>
     <string name="nutube_nothing_here_sub">"A YouTube üres oldalt küldött. Másodszorra általában sikerül."</string>
-    <string name="nutube_choose_channel">"Válassz csatornát a legújabb videóihoz"</string>
     <string name="nutube_recent_searches">"Legutóbbi kereséseid"</string>
     <string name="nutube_suggestions">"Javaslatok"</string>
     <string name="nutube_clear_search_history">"Legutóbbi keresések törlése"</string>

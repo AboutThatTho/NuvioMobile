@@ -182,7 +182,6 @@
     <string name="nutube_home_picked_sub">"YouTube персоналізує Головну лише після входу. «Наживо», «Музика» та «Ігри» працюють і без нього."</string>
     <string name="nutube_nothing_here">"Нема що показати"</string>
     <string name="nutube_nothing_here_sub">"YouTube повернув порожню сторінку. Зазвичай із другого разу виходить."</string>
-    <string name="nutube_choose_channel">"Виберіть канал, щоб побачити нові відео"</string>
     <string name="nutube_recent_searches">"Ваші недавні пошуки"</string>
     <string name="nutube_suggestions">"Пропозиції"</string>
     <string name="nutube_clear_search_history">"Забути недавні пошуки"</string>

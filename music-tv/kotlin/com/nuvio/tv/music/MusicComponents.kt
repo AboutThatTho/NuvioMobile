@@ -107,6 +107,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.ui.spokenPlaying
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlin.math.max
 import kotlinx.coroutines.launch
@@ -895,7 +896,8 @@ internal fun MusicTextField(
                             }
                             else -> false
                         }
-                    },
+                    }
+                    .textBoxKeys(),
                 decorationBox = { inner ->
                     if (value.isEmpty()) {
                         Text(

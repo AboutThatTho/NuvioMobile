@@ -37,7 +37,7 @@ import androidx.lifecycle.viewmodel.compose.LocalViewModelStoreOwner
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
+import com.nuvio.tv.mobile.mobilePage as composable // A phone's pages leave room for the bottom bar
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.navArgument
 import com.nuvio.tv.core.build.AppFeaturePolicy
@@ -390,6 +390,9 @@ internal fun NavGraphBuilder.playerDestination(
             upNextPlayerVm.playbackTimeline.first { it.duration > 0 } // The player is there by then
             upNextPlayerVm.setRepeatOne(repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE)
         }
+        // Videos queued to play next (NuTubeQueue.kt), unless Stop After This Video was pressed here.
+        val queued = com.nuvio.tv.youtube.rememberNuTubeQueue()
+        val stopHere = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         val downloadOpen = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         val chatSettingsOn = androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
         // nuTube's "Are you still watching?": what OK on it does (plays the next video), while it's up.
@@ -427,6 +430,7 @@ internal fun NavGraphBuilder.playerDestination(
             youtubeRepeat = repeat.value,
             onYouTubeLoop = if (upNextVideoId != null) ({
                 repeat.value = repeat.value.next()
+                stopHere.value = repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.STOP
                 upNextPlayerVm.setRepeatOne(repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE)
                 // Play Next and Stop After are the Autoplay setting, kept for the next video as SmartTube keeps it.
                 if (!musicVideo && repeat.value != com.nuvio.tv.youtube.NuTubeRepeat.ONE) {
@@ -460,7 +464,7 @@ internal fun NavGraphBuilder.playerDestination(
             }) else null,
             onYouTubeNext = if (musicVideo) ({
                 moveMusicVideo(1, ended = false) { toastNoVideo(playerContext, com.nuvio.tv.R.string.player_no_next_video) }
-            }) else if (upNextVideoId != null && youtubeVm?.playsFromPlaylist(upNextVideoId) == true) ({
+            }) else if (upNextVideoId != null && youtubeVm != null && (queued.any { it.videoId != upNextVideoId } || youtubeVm.playsFromPlaylist(upNextVideoId))) ({
                 youtubeVm.playNext(
                     currentVideoId = upNextVideoId,
                     onReady = { v ->
@@ -532,6 +536,7 @@ internal fun NavGraphBuilder.playerDestination(
                             onDislike = ytPlayerVm::toggleDislike,
                             onComments = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubeComments) },
                             onSave = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnShowYouTubePlaylists) },
+                            onDownload = if (ytState.info?.isLive != true) ({ downloadOpen.value = true }) else null,
                             onSeekTo = { upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(it)) },
                             onPlay = { item ->
                                 youtubeVm.start(item, ytState.related) { picked ->
@@ -565,7 +570,7 @@ internal fun NavGraphBuilder.playerDestination(
                         youtubeVm,
                         timeline,
                         isLiveStream = ytState.info?.isLive == true,
-                        looping = if (musicVideo) repeat.value != com.nuvio.tv.youtube.NuTubeRepeat.NEXT else repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE,
+                        looping = if (musicVideo) repeat.value != com.nuvio.tv.youtube.NuTubeRepeat.NEXT else stopHere.value || repeat.value == com.nuvio.tv.youtube.NuTubeRepeat.ONE,
                         musicVideo = musicVideo,
                         nextSong = if (musicVideo) MusicVideoSession.nextSong else null
                     )
@@ -635,6 +640,7 @@ internal fun NavGraphBuilder.playerDestination(
                             startWithRecommendations = playerUi.youTubePanelStartWithRecommendations,
                             startInComments = playerUi.youTubePanelStartWithComments,
                             startInPlaylists = playerUi.youTubePanelStartWithPlaylists,
+                            startInDescription = playerUi.youTubePanelStartWithDescription,
                             scrollFraction = playerUi.youTubeScrollFraction,
                             onScrollFractionChange = { fraction ->
                                 upNextPlayerVm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSetYouTubeScrollFraction(fraction))
@@ -778,7 +784,8 @@ internal fun NavGraphBuilder.playerDestination(
                     return@PlayerScreen
                 }
                 if (endedYouTubeId != null && exitReason == null && youtubeVm != null &&
-                    com.nuvio.tv.youtube.YouTubeSettings.autoplayNext(playerContext)
+                    (com.nuvio.tv.youtube.YouTubeSettings.autoplayNext(playerContext) ||
+                        (!stopHere.value && com.nuvio.tv.youtube.NuTubeQueue.after(endedYouTubeId) != null))
                 ) {
                     android.util.Log.i(
                         "YouTubeAutoplay",

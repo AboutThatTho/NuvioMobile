@@ -36,7 +36,6 @@
     <string name="nutube_home_picked_sub">nuTube bunu yalnızca oturum açtığınızda doldurur. Yukarıdaki Canlı, Müzik veya Oyun\'u deneyin veya oturum açın.</string>
     <string name="nutube_nothing_here">Henüz burada hiçbir şey yok</string>
     <string name="nutube_nothing_here_sub">nuTube bu sayfayı göndermedi. Bir an meşgul olabilir.</string>
-    <string name="nutube_choose_channel">Bir kanal seçin ve videolarını görmek için Tamam\'a basın</string>
     <string name="nutube_waiting_approval">Onaylamanızı bekliyorum…</string>
     <string name="nutube_recent_searches">Son aramalar</string>
     <string name="nutube_suggestions">Öneriler</string>

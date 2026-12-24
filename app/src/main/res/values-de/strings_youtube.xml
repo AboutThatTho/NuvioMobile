@@ -36,7 +36,6 @@
     <string name="nutube_home_picked_sub">nuTube füllt es erst aus, wenn Sie sich anmelden. Probieren Sie oben Live, Musik oder Gaming aus oder melden Sie sich an.</string>
     <string name="nutube_nothing_here">Hier ist noch nichts</string>
     <string name="nutube_nothing_here_sub">nuTube hat diese Seite nicht gesendet. Es kann für einen Moment beschäftigt sein.</string>
-    <string name="nutube_choose_channel">Wählen Sie einen Kanal und drücken Sie OK, um seine Videos anzuzeigen</string>
     <string name="nutube_waiting_approval">Ich warte darauf, dass Sie es genehmigen …</string>
     <string name="nutube_recent_searches">Aktuelle Suchanfragen</string>
     <string name="nutube_suggestions">Vorschläge</string>

@@ -109,16 +109,20 @@ fun YouTubeViewModel.cancelPreview(item: YtItem) {
  * card can show it and the switch is instant when the video ends.
  */
 fun YouTubeViewModel.prepareNext(currentVideoId: String) {
-    if (upNextFor == currentVideoId) return
+    val queued = queuedAfter(currentVideoId)?.videoId
+    if (upNextFor == currentVideoId && upNextQueued == queued) return
     upNextFor = currentVideoId
+    upNextQueued = queued
     _upNext.value = null
     viewModelScope.launch {
         val next = pickNext(currentVideoId)
-        if (upNextFor == currentVideoId) _upNext.value = next
+        if (upNextFor == currentVideoId && upNextQueued == queued) _upNext.value = next
         val ready = next?.let { lookup(it).await().getOrNull() } ?: return@launch
         if (upNextFor == currentVideoId) _nextReady.value = currentVideoId to ready.copy(isShorts = next.isShorts)
     }
 }
+/** The queue's next video after [videoId]. A Short is followed by Shorts. */
+internal fun YouTubeViewModel.queuedAfter(videoId: String): YtItem? = if (videoId in shortIds) null else NuTubeQueue.after(videoId)
 /** Whether [videoId] is playing from a playlist: the player then has Previous and Next. */
 fun YouTubeViewModel.playsFromPlaylist(videoId: String): Boolean = playlist.any { it.videoId == videoId }
 /** The playable video [step] (1 or -1) from [videoId] in the playlist it was started from. */
@@ -130,6 +134,7 @@ private fun YouTubeViewModel.inPlaylist(videoId: String, step: Int): YtItem? {
 /** The video after [currentVideoId]: in a playlist the next one, on the feeds YouTube's related pick, else the list's next. */
 internal suspend fun YouTubeViewModel.pickNext(currentVideoId: String): YtItem? {
     played += currentVideoId
+    queuedAfter(currentVideoId)?.let { return it }
     inPlaylist(currentVideoId, 1)?.let { return it }
     // After a Short comes the next one in its list, then that list's next page, then YouTube's Shorts feed.
     if (currentVideoId in shortIds) {
@@ -153,7 +158,8 @@ fun YouTubeViewModel.playNext(currentVideoId: String, onReady: (YtPlayable) -> U
     Log.i(TAG, "playNext requested after=$currentVideoId")
     return viewModelScope.launch {
         // The one the card showed, if it was picked in time.
-        val next = _upNext.value?.takeIf { upNextFor == currentVideoId } ?: pickNext(currentVideoId)
+        val queued = queuedAfter(currentVideoId)
+        val next = queued ?: _upNext.value?.takeIf { upNextFor == currentVideoId && upNextQueued == null } ?: pickNext(currentVideoId)
         if (next == null) {
             onNone()
             return@launch
@@ -163,13 +169,17 @@ fun YouTubeViewModel.playNext(currentVideoId: String, onReady: (YtPlayable) -> U
                 rememberPlayed(next)
                 onReady(asOpened(next, it))
             },
-            onFailure = { onNone() }
+            onFailure = {
+                // A queued one that can't play makes room for the one after it.
+                if (queued != null) { NuTubeQueue.remove(queued.videoId); playNext(currentVideoId, onReady, onNone) } else onNone()
+            }
         )
     }
 }
 internal fun YouTubeViewModel.rememberPlayed(item: YtItem) {
     val id = item.videoId ?: return
     history.removeAll { it.videoId == id }
+    NuTubeQueue.remove(id)
     history.addLast(item)
     while (history.size > MAX_HISTORY) history.removeFirst()
 }
@@ -233,6 +243,7 @@ fun YouTubeViewModel.start(item: YtItem, from: List<YtItem>, onOpen: (YtItem) ->
     }
     val id = item.videoId ?: return
     Log.i(TAG, "start video=$id title=${item.title}")
+    NuTubeQueue.remove(id)
     if (prefetchLookupId != id) cancelPrefetchLookup()
     seedResume(item)
     queueFrom(item, from)

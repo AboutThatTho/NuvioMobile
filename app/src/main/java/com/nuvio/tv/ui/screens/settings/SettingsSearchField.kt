@@ -60,6 +60,7 @@ import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.textBoxKeys
 
 /** The search box's width among the tabs of the top bar style. */
 internal val SettingsSearchTabWidth = 200.dp
@@ -102,12 +103,12 @@ internal fun SettingsSearchField(
     }
     val style = MaterialTheme.typography.titleSmall.copy(fontWeight = if (focused || editing) FontWeight.SemiBold else FontWeight.Medium)
     val outline = when {
-        editing || (focused && !settingsRowsAreSoft() && !inTopBar) -> skinControlRing(NuvioTheme.spacing.xxs)
+        editing || (focused && !settingsRowsAreSoft() && !inTopBar) -> skinControlRing(NuvioTheme.spacing.xxs) // theme-check: ok: a Settings row, drawn in the chosen Settings style
         focused -> null
         else -> BorderStroke(NuvioTheme.spacing.hairline, colors.Border)
     }
 
-    Card(
+    Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = {
             onEdit()
             editing = true
@@ -222,7 +223,8 @@ private fun SettingsSearchInput(
                 }
                 if (event.type == KeyEventType.KeyDown && !focusManager.moveFocus(direction)) onStop()
                 true
-            },
+            }
+            .textBoxKeys(),
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSubmit() }),

@@ -4,7 +4,6 @@ import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.util.tryRequestFocus
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.view.KeyEvent
 import androidx.compose.foundation.background
@@ -55,8 +54,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import androidx.compose.ui.zIndex
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -71,6 +68,8 @@ import java.util.Locale
 import androidx.compose.foundation.lazy.rememberLazyListState
 import kotlin.math.abs
 import kotlinx.coroutines.flow.map
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.PlayerCardRing
 
 @Composable
 internal fun LoadingIssueReportAction(
@@ -451,14 +450,14 @@ private fun DiscTitleItem(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
         modifier = modifier.fillMaxWidth().spokenChosen(isSelected),
-        colors = CardDefaults.colors(
-            containerColor = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.2f) else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm))
+        shape = RoundedCornerShape(NuvioTheme.radii.sm),
+        fill = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.2f) else NuvioTheme.colors.BackgroundCard,
+        focusFill = NuvioTheme.colors.FocusBackground,
+        ring = PlayerCardRing.STOCK,
+        lift = 1.1f
     ) {
         Row(
             modifier = Modifier
@@ -517,17 +516,15 @@ private fun SpeedItem(
 ) {
     var isFocused by remember { mutableStateOf(false) }
 
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        modifier = modifier
-            .mobileTap(onClick = onClick) // A finger tap in the mobile view
-            .fillMaxWidth()
+        modifier = modifier.fillMaxWidth()
             .onFocusChanged { isFocused = it.isFocused },
-        colors = CardDefaults.colors(
-            containerColor = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.2f) else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm))
+        shape = RoundedCornerShape(NuvioTheme.radii.sm),
+        fill = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.2f) else NuvioTheme.colors.BackgroundCard,
+        focusFill = NuvioTheme.colors.FocusBackground,
+        ring = PlayerCardRing.STOCK,
+        lift = 1.1f
     ) {
         Row(
             modifier = Modifier

@@ -2,8 +2,6 @@
 
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.ui.components.skinFocusFill
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.util.towardEnd
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioMotion
@@ -62,9 +60,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.ui.util.localizeEpisodeTitle
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
@@ -73,6 +68,8 @@ import coil3.request.crossfade
 import coil3.request.transformations
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.BlurTransformation
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.skinControlShape
 
 @Composable
 fun PostPlayOverlay(
@@ -108,24 +105,8 @@ fun PostPlayOverlay(
             mode is PostPlayMode.StillWatching -> onContinueStillWatching
             else -> ({})
         }
-        Card(
+        NuvioPlayerCard(
             onClick = onCardClick,
-            shape = CardDefaults.shape(shape = RoundedCornerShape(14.dp)),
-            colors = CardDefaults.colors(
-                containerColor = Color(0xE3191919),
-                focusedContainerColor = Color(0xE3191919),
-            ),
-            border = CardDefaults.border(
-                border = Border(
-                    border = BorderStroke(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.16f)),
-                    shape = RoundedCornerShape(14.dp),
-                ),
-                focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                    shape = RoundedCornerShape(14.dp),
-                ),
-            ),
-            scale = CardDefaults.scale(focusedScale = 1f),
             modifier = Modifier
                 .width(420.dp)
                 .focusRequester(nextEpisodeFocusRequester)
@@ -145,6 +126,10 @@ fun PostPlayOverlay(
                         Modifier
                     }
                 ),
+            shape = RoundedCornerShape(NuvioTheme.radii.lg),
+            fill = Color(0xE3191919),
+            themeFocusFill = Color(0xE3191919),
+            edge = BorderStroke(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.16f))
         ) {
             transition.AnimatedContent(
                 transitionSpec = {
@@ -357,25 +342,12 @@ private fun PostPlayPillButton(
     focusRequester: FocusRequester,
     modifier: Modifier = Modifier,
 ) {
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        shape = CardDefaults.shape(shape = CircleShape),
-        colors = CardDefaults.colors(
-            containerColor = Color.Transparent,
-            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.15f)),
-        ),
-        border = CardDefaults.border(
-            border = Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.2f)),
-                shape = CircleShape,
-            ),
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = CircleShape,
-            ),
-        ),
-        scale = CardDefaults.scale(focusedScale = 1f),
         modifier = modifier.focusRequester(focusRequester),
+        shape = skinControlShape(),
+        focusFill = Color.White.copy(alpha = 0.15f),
+        edge = BorderStroke(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.2f))
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),

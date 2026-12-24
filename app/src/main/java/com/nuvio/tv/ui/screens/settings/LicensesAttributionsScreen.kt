@@ -3,7 +3,6 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.ui.theme.faded
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -14,7 +13,6 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.RawRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -53,8 +51,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -68,6 +64,9 @@ import com.nuvio.tv.core.cloud.TorboxCloudLibraryPosterUrl
 import com.nuvio.tv.core.cloud.cloudLibraryDisplayArtworkUrl
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.SkinPanelKind
+import com.nuvio.tv.ui.components.skinPanel
 
 private const val NuvioRepositoryUrl = "https://github.com/NuvioMedia/NuvioTV"
 private const val NuvioPlusIptvRepositoryUrl = "https://github.com/homelessbrian/NuvioPlusIPTV"
@@ -165,8 +164,7 @@ private fun LicensesAttributionsDetailsPanel(
 
     Column(
         modifier = modifier
-            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.faded(0.5f), RoundedCornerShape(18.dp))
-            .background(NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.35f), RoundedCornerShape(18.dp))
+            .skinPanel(RoundedCornerShape(SettingsSecondaryCardRadius), NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.35f), NuvioTheme.colors.Border.faded(0.5f), kind = SkinPanelKind.IN_PAGE)
             .padding(20.dp)
     ) {
         Box(
@@ -252,25 +250,16 @@ private fun AttributionDetailRow(
 ) {
     val context = LocalContext.current
 
-    Card(
+    NuvioRowCard(
         onClick = {
             context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(item.url)))
         },
         modifier = modifier
             .fillMaxWidth()
             .heightIn(min = 76.dp),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Inset,
-            focusedContainerColor = skinFocusFill(NuvioTheme.colors.Inset)
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(SettingsSecondaryCardRadius)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(SettingsSecondaryCardRadius)),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        shape = RoundedCornerShape(SettingsSecondaryCardRadius),
+        fill = NuvioTheme.colors.Inset,
+        focusFill = skinFocusFill(NuvioTheme.colors.Inset) // theme-check: ok: Classic gains the ring only
     ) {
         Row(
             modifier = Modifier

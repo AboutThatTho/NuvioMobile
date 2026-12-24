@@ -34,12 +34,8 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.SkinPanelKind
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncDetails
 import com.nuvio.tv.ui.screens.player.autosync.AutoSyncStatusIndicator
@@ -50,6 +46,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
 import kotlin.math.abs
 import kotlinx.coroutines.delay
+import com.nuvio.tv.ui.components.NuvioPlayerCard
 
 @Composable
 internal fun SubtitleSyncSidePanel(
@@ -163,21 +160,13 @@ private fun SubtitleSyncActionItem(
         SubtitleSyncAction.DISABLE -> R.string.subtitle_sync_disable to R.string.subtitle_sync_disable_desc
         SubtitleSyncAction.ENABLE -> R.string.subtitle_sync_enable to R.string.subtitle_sync_enable_desc
     }
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
         modifier = modifier.fillMaxWidth(),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.xl)
-            )
-        ),
-        scale = CardDefaults.scale(focusedScale = 1.01f),
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.xl))
+        shape = RoundedCornerShape(NuvioTheme.radii.xl),
+        fill = NuvioTheme.colors.BackgroundCard,
+        focusFill = NuvioTheme.colors.FocusBackground,
+        lift = 1.01f
     ) {
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
             Text(

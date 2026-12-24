@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.nuvioCardGlow
+import com.nuvio.tv.ui.components.nuvioTileRing
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.domain.model.CardDepthSurface
@@ -66,7 +68,6 @@ import androidx.compose.ui.platform.LocalDensity
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
-import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -498,11 +499,10 @@ private fun CastMemberItem(
                 focusedContainerColor = androidx.compose.ui.graphics.Color.Transparent
             ),
             border = CardDefaults.border(
-                focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                    shape = CircleShape
-                )
-            )
+                focusedBorder = nuvioTileRing(CircleShape)
+            ),
+            scale = CardDefaults.scale(focusedScale = NuvioTheme.skin.parts.buttonLift),
+            glow = CardDefaults.glow(focusedGlow = nuvioCardGlow())
         ) {
             Box(
                 modifier = Modifier

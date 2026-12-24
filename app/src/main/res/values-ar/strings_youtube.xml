@@ -36,7 +36,6 @@
     <string name="nutube_home_picked_sub">nuTube يملأه فقط بمجرد تسجيل الدخول. جرب البث المباشر أو الموسيقى أو الألعاب أعلاه، أو قم بتسجيل الدخول.</string>
     <string name="nutube_nothing_here">لا شيء هنا بعد</string>
     <string name="nutube_nothing_here_sub">nuTube لم يرسل هذه الصفحة. يمكن أن يكون مشغولاً للحظة.</string>
-    <string name="nutube_choose_channel">اختر قناة واضغط على "موافق" لمشاهدة مقاطع الفيديو الخاصة بها</string>
     <string name="nutube_waiting_approval">في انتظار موافقتك عليه...</string>
     <string name="nutube_recent_searches">عمليات البحث الأخيرة</string>
     <string name="nutube_suggestions">اقتراحات</string>

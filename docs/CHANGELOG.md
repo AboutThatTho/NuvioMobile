@@ -19,6 +19,12 @@ Everything since 1.2.6-beta.1.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
 - Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
+- Menus and the lists they open are all the same width, so the window no longer changes size as you go through them.
+- Library and a movie or show's page follow the theme you picked: their buttons, cards, tabs and lists.
+- The video player's panels follow the theme you picked: audio, subtitles, chapters, episodes, zoom and the pop-ups.
+- Chapters: The one that's playing stands out in your accent color.
+- Add-ons, Home row order and collections follow the theme you picked.
+- Reorder Home Catalogs: "Add a row" and "Follow addons order" look like the other settings rows.
 - Highlighted rows in lists look the same on every page, including Live TV's groups and channels.
 - Page titles are the same size and in the same place on Music, Discover and On Demand's pages.
 - Titles in dialogs, player panels and setup pages use the font picked in Settings; some were drawn in Android's own.
@@ -122,12 +128,17 @@ Everything since 1.2.6-beta.1.
 - SponsorBlock can ask first for each kind of segment and can jump to the highlight, and there's an "Are you still watching?" check.
 - Not Interested always takes the video away.
 - The player's row of buttons is shorter: More Actions slides out Video Quality, Chapters and Related, Download, Play the Next Video and Hide This Channel.
-- Previous and Next only show when you're playing from a playlist, and follow its order.
+- Previous and Next only show when you're playing from a playlist, and follow its order. Next also shows when there are videos in your queue.
+- A play queue: hold OK on a video for Play Next or Add to Queue. The queue plays before anything else. It is the first row on nuTube's Home, with a Play Queue button, and shows above the related videos in the player.
+- Hold OK while a video plays to watch at 2x speed, and let go to return to normal.
+- Picking a related video no longer loads forever when the video you were watching was opened from Home.
+- A Description button in the player. Press OK on a time in the description to jump there.
 - Quick settings drop down from your profile picture.
 - Preview on Highlight is one setting: With Sound, No Sound or Off. Your current choice carries over.
 - Pressing Down from the search microphone goes to the first video on the page.
 - The search microphone shimmers while it listens, even when it hears nothing.
 - Liking or disliking a video no longer flashes a yellow message under the comments.
+- The Channels tab is gone, because Subscriptions does all it did: your channels are listed down the left, moving through them shows each one's videos, and OK opens its page.
 
 ### Music
 
@@ -218,6 +229,7 @@ Everything since 1.2.6-beta.1.
 - Settings: rows fade out before they reach the scroll arrows, so an arrow never sits on top of text.
 - Highlighted buttons in Search history, Collections, add-ons and a few Settings pages have white text instead of grey, so they are easier to read.
 - Settings: Glass panels in the Minimal and Top Bar styles are no longer washed out, so their text is readable.
+- Text boxes: With some remotes, the highlight got stuck in a text box once the on-screen keyboard was closed (a profile's name, nuTube's search). Now the arrows leave the box, and OK opens the keyboard again.
 
 ### Speed and reliability
 

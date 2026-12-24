@@ -1,7 +1,5 @@
 package com.nuvio.tv.ui.screens.settings
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -24,7 +22,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -51,6 +48,8 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenActions
 import com.nuvio.tv.youtube.YtTab
+import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.ui.components.skinControlRing
 
 /**
  * Puts a short list (nuTube's tabs) in the order you want, in Nuvio's dialog. The list handles the
@@ -156,16 +155,11 @@ internal fun <T : Enum<T>> OrderEditor(
                             onClick { press(); true }
                         }
                         .spokenActions(moveUp to { move(index, index - 1) }, moveDown to { move(index, index + 1) })
-                        .background(
-                            when {
-                                isGrabbed -> NuvioTheme.colors.Secondary
-                                isSelected -> NuvioTheme.colors.FocusBackground
-                                else -> NuvioTheme.colors.BackgroundCard
-                            }
-                        )
-                        .then(
-                            if (isSelected) Modifier.border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape)
-                            else Modifier.border(NuvioTheme.spacing.xxs, Color.Transparent, shape)
+                        .nuvioRowLook(
+                            focused = isSelected && !isGrabbed,
+                            shape = shape,
+                            rest = if (isGrabbed) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
+                            edge = if (isGrabbed) skinControlRing(NuvioTheme.spacing.xxs, filled = true) else null // theme-check: ok: the row being moved keeps its accent
                         )
                         .padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),

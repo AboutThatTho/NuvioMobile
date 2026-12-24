@@ -192,7 +192,6 @@
     <string name="nutube_home_picked_sub">"YouTube prilagodi domačo stran šele po prijavi. V živo, Glasba in Igre delujejo brez nje."</string>
     <string name="nutube_nothing_here">"Ni ničesar za prikaz"</string>
     <string name="nutube_nothing_here_sub">"YouTube je vrnil prazno stran. Običajno deluje v drugem poskusu."</string>
-    <string name="nutube_choose_channel">"Izberite kanal za ogled najnovejših videov"</string>
     <string name="nutube_recent_searches">"Vaša nedavna iskanja"</string>
     <string name="nutube_suggestions">"Predlogi"</string>
     <string name="nutube_clear_search_history">"Pozabi nedavna iskanja"</string>

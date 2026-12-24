@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.nuvioTileRing
 import com.nuvio.tv.ui.util.toAbsoluteAlignment
 import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.core.util.formatRuntimeMinutes
@@ -7,7 +8,6 @@ import android.view.KeyEvent as AndroidKeyEvent
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,7 +59,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.core.util.parseEpisodeReleaseLocalDate
-import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -277,7 +276,6 @@ internal fun EpisodeCard(
 
     val primaryColor = NuvioTheme.colors.Secondary
     val textPrimary = NuvioTheme.colors.TextPrimary
-    val focusRingBorder = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
 
     LightweightCard(
         onClick = {
@@ -337,10 +335,7 @@ internal fun EpisodeCard(
             },
         shape = shape,
         containerColor = Color.Transparent,
-        focusedBorder = Border(
-            border = focusRingBorder,
-            shape = shape
-        )
+        focusedBorder = nuvioTileRing(shape)
     ) {
         Box(
             modifier = Modifier

@@ -210,7 +210,7 @@ private fun StatsBarsCard(title: Int, bars: List<StatsBar>) = DiagnosticsSection
             Text(bar.name, style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary,
                 maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.width(170.dp))
             Spacer(Modifier.width(10.dp))
-            Box(Modifier.weight(1f).height(10.dp).clip(RoundedCornerShape(5.dp)).background(track)) {
+            Box(Modifier.weight(1f).height(10.dp).clip(RoundedCornerShape(NuvioTheme.radii.full)).background(track)) {
                 if (bar.fraction > 0f) Box(Modifier.fillMaxHeight().fillMaxWidth(bar.fraction).background(fill))
             }
             Spacer(Modifier.width(10.dp))

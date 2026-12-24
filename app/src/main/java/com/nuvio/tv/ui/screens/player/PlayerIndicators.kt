@@ -1,7 +1,5 @@
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.ui.components.skinFocusFill
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
 import kotlinx.coroutines.delay
@@ -47,8 +45,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -61,6 +57,8 @@ import android.text.format.DateFormat
 import com.nuvio.tv.ui.util.rememberRawSvgPainter
 import java.util.Date
 import java.util.Locale
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.PlayerCardRing
 
 @Composable
 private fun PlayerClockOverlay(
@@ -210,7 +208,7 @@ internal fun StreamSourceIndicator(text: String) {
         modifier = Modifier
             .background(
                 color = Color.Black.copy(alpha = 0.82f),
-                shape = RoundedCornerShape(20.dp)
+                shape = CircleShape
             )
             .padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.sm),
         verticalAlignment = Alignment.CenterVertically
@@ -232,7 +230,7 @@ internal fun PlayerEngineSwitchIndicator(
 ) {
     Column(
         modifier = Modifier
-            .skinPanel(RoundedCornerShape(20.dp), fill = Color.Black.copy(alpha = 0.86f), border = null, kind = SkinPanelKind.OVER_VIDEO)
+            .skinPanel(RoundedCornerShape(NuvioTheme.radii.xxl), fill = Color.Black.copy(alpha = 0.86f), border = null, kind = SkinPanelKind.OVER_VIDEO)
             .padding(horizontal = 22.dp, vertical = NuvioTheme.spacing.lg),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -285,7 +283,7 @@ internal fun SubtitleDelayOverlay(
 ) {
     val fraction = ((subtitleDelayMs - SUBTITLE_DELAY_MIN_MS).toFloat() /
         (SUBTITLE_DELAY_MAX_MS - SUBTITLE_DELAY_MIN_MS).toFloat()).coerceIn(0f, 1f)
-    val sliderAccent = if (isSliderFocused) Color(0xFF4AA3FF) else Color.White
+    val sliderAccent = if (isSliderFocused) NuvioTheme.skin.controlFocusRing ?: Color(0xFF4AA3FF) else Color.White
 
     Column(
         modifier = Modifier
@@ -363,26 +361,20 @@ internal fun SubtitleDelayOverlay(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Card(
+            NuvioPlayerCard(
                 onClick = onResetDelay,
-                modifier = Modifier
-                    .mobileTap(onClick = onResetDelay) // A finger tap in the mobile view
-                    .weight(1f)
+                modifier = Modifier.weight(1f)
                     .focusRequester(resetFocusRequester)
                     .onFocusChanged { focusState ->
                         if (focusState.isFocused) {
                             onResetFocused()
                         }
                     },
-                colors = CardDefaults.colors(
-                    containerColor = if (isResetButtonFocused) {
-                        Color.White.copy(alpha = 0.22f)
-                    } else {
-                        Color.White.copy(alpha = 0.11f)
-                    },
-                    focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.22f))
-                ),
-                shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                fill = Color.White.copy(alpha = 0.11f),
+                lit = isResetButtonFocused,
+                focusFill = Color.White.copy(alpha = 0.22f),
+                ring = PlayerCardRing.STOCK,
+                lift = 1.1f
             ) {
                 Box(
                     modifier = Modifier
@@ -400,26 +392,20 @@ internal fun SubtitleDelayOverlay(
                 }
             }
 
-            Card(
+            NuvioPlayerCard(
                 onClick = onOpenSyncByLine,
-                modifier = Modifier
-                    .mobileTap(onClick = onOpenSyncByLine) // A finger tap in the mobile view
-                    .weight(1f)
+                modifier = Modifier.weight(1f)
                     .focusRequester(syncLineFocusRequester)
                     .onFocusChanged { focusState ->
                         if (focusState.isFocused) {
                             onSyncLineFocused()
                         }
                     },
-                colors = CardDefaults.colors(
-                    containerColor = if (isSyncLineButtonFocused) {
-                        Color.White.copy(alpha = 0.22f)
-                    } else {
-                        Color.White.copy(alpha = 0.11f)
-                    },
-                    focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.22f))
-                ),
-                shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                fill = Color.White.copy(alpha = 0.11f),
+                lit = isSyncLineButtonFocused,
+                focusFill = Color.White.copy(alpha = 0.22f),
+                ring = PlayerCardRing.STOCK,
+                lift = 1.1f
             ) {
                 Box(
                     modifier = Modifier

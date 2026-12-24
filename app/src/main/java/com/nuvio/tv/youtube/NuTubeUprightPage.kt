@@ -1,5 +1,7 @@
 package com.nuvio.tv.youtube
 
+import android.content.Context
+import android.content.Intent
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
@@ -25,7 +27,9 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.PlaylistAdd
 import androidx.compose.material.icons.filled.AccountCircle
+import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Forum
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.Icon
@@ -42,12 +46,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import coil3.compose.AsyncImage
 import com.nuvio.tv.R
+import com.nuvio.tv.mobile.mobileHold
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
@@ -61,6 +67,8 @@ class NuTubeUprightActions(
     val onDislike: () -> Unit,
     val onComments: () -> Unit,
     val onSave: () -> Unit,
+    /** Null when the video can't be downloaded (live). */
+    val onDownload: (() -> Unit)?,
     val onSeekTo: (Long) -> Unit,
     val onPlay: (YtItem) -> Unit,
     val onOpenChannel: (channelId: String, name: String) -> Unit,
@@ -75,12 +83,15 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
     val info = state.info
     LaunchedEffect(info?.videoId) { if (info != null) actions.onLoadRelated() }
     val edge = NuvioTheme.spacing.lg
+    val queued = rememberNuTubeQueue()
+    var menuFor by remember { mutableStateOf<YtItem?>(null) }
+    menuFor?.let { NuTubeQueueMenu(it) { menuFor = null } }
     LazyColumn(
         modifier = Modifier.fillMaxSize().navigationBarsPadding(),
         contentPadding = PaddingValues(vertical = edge),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     ) {
-        item(key = "title") { TitleBlock(info, fallbackTitle, Modifier.padding(horizontal = edge)) }
+        item(key = "title") { TitleBlock(info, fallbackTitle, actions.onSeekTo, Modifier.padding(horizontal = edge)) }
         if (info != null) {
             item(key = "channel") { ChannelLine(info, actions, Modifier.padding(horizontal = edge)) }
             item(key = "actions") { ActionRow(info, actions, edge) }
@@ -88,9 +99,13 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
                 item(key = "chapters") { Chapters(info, actions.onSeekTo, edge) }
             }
         }
+        if (queued.isNotEmpty()) {
+            item(key = "queue") { Heading(stringResource(R.string.iptv_od_queue), Modifier.padding(horizontal = edge)) }
+            items(queued) { item -> RelatedLine(item, actions, { menuFor = item }, Modifier.padding(horizontal = edge)) }
+        }
         if (state.related.isNotEmpty()) {
             item(key = "related") { Heading(stringResource(R.string.nutube_related_videos), Modifier.padding(horizontal = edge)) }
-            items(state.related) { item -> RelatedLine(item, actions, Modifier.padding(horizontal = edge)) }
+            items(state.related) { item -> RelatedLine(item, actions, { menuFor = item }.takeIf { NuTubeQueue.canHold(item) }, Modifier.padding(horizontal = edge)) }
         }
         // The details couldn't be loaded: without this the page under the video was blank.
         state.message?.takeIf { info == null && !state.loading }?.let { message ->
@@ -111,7 +126,7 @@ private fun Heading(text: String, modifier: Modifier = Modifier) = NuvioSectionH
 
 /** The title, views and date, and the description, cut short until it's tapped. */
 @Composable
-private fun TitleBlock(info: YtVideoInfo?, fallbackTitle: String, modifier: Modifier) {
+private fun TitleBlock(info: YtVideoInfo?, fallbackTitle: String, onSeekTo: (Long) -> Unit, modifier: Modifier) {
     var open by remember(info?.videoId) { mutableStateOf(false) }
     Column(
         modifier.fillMaxWidth().clickable(role = Role.Button) { open = !open },
@@ -131,7 +146,7 @@ private fun TitleBlock(info: YtVideoInfo?, fallbackTitle: String, modifier: Modi
         }
         info?.description?.let {
             Text(
-                it,
+                withTappableTimes(it, NuvioTheme.colors.Secondary, onSeekTo),
                 style = MaterialTheme.typography.bodyMedium,
                 color = NuvioTheme.colors.TextSecondary,
                 maxLines = if (open) Int.MAX_VALUE else 2,
@@ -206,8 +221,18 @@ private fun ActionRow(info: YtVideoInfo, actions: NuTubeUprightActions, edge: an
             onClick = actions.onDislike,
         )
         Pill(stringResource(R.string.nutube_label_comments), actions.onComments, icon = Icons.Default.Forum)
+        val context = LocalContext.current
+        Pill(stringResource(R.string.nutube_share), { shareVideo(context, info) }, icon = Icons.Default.Share)
+        actions.onDownload?.let { Pill(stringResource(R.string.nutube_download), it, icon = Icons.Default.Download) }
         Pill(stringResource(R.string.nutube_save_to_playlist), actions.onSave, icon = Icons.AutoMirrored.Filled.PlaylistAdd)
     }
+}
+
+/** The phone's own share sheet, with the video's address. */
+private fun shareVideo(context: Context, info: YtVideoInfo) {
+    val send = Intent(Intent.ACTION_SEND).setType("text/plain")
+        .putExtra(Intent.EXTRA_SUBJECT, info.title).putExtra(Intent.EXTRA_TEXT, "https://youtu.be/${info.videoId}")
+    runCatching { context.startActivity(Intent.createChooser(send, null)) }
 }
 
 @Composable
@@ -268,10 +293,10 @@ private fun Chapters(info: YtVideoInfo, onSeekTo: (Long) -> Unit, edge: androidx
 
 /** A related video or channel: its picture on the left, what it is on the right. */
 @Composable
-private fun RelatedLine(item: YtItem, actions: NuTubeUprightActions, modifier: Modifier) {
+private fun RelatedLine(item: YtItem, actions: NuTubeUprightActions, onHold: (() -> Unit)?, modifier: Modifier) {
     val channelId = item.channelId.takeIf { item.kind == YtKind.CHANNEL }
     Row(
-        modifier.fillMaxWidth().clickable(role = Role.Button) { if (channelId != null) actions.onOpenChannel(channelId, item.title) else actions.onPlay(item) },
+        modifier.fillMaxWidth().mobileHold(onHold).clickable(role = Role.Button) { if (channelId != null) actions.onOpenChannel(channelId, item.title) else actions.onPlay(item) },
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
     ) {
         Picture(item.thumbnail, item.badge, Modifier.weight(RELATED_PICTURE))

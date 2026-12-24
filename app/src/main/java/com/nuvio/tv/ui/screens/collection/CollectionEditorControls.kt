@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioButtonSurface
 import androidx.activity.compose.BackHandler
 import com.nuvio.tv.ui.components.skinControlRing
@@ -41,7 +42,6 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.tv.material3.Border
-import androidx.tv.material3.Button
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
@@ -58,10 +58,8 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.R
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextDirection
+import com.nuvio.tv.ui.util.textBoxKeys
 
 internal suspend fun requestFocusWhenReady(
     requester: FocusRequester,
@@ -178,7 +176,8 @@ fun NuvioTextField(
                             isEditing = false
                             keyboardController?.hide()
                         }
-                    },
+                    }
+                    .textBoxKeys(),
                 singleLine = true,
                 visualTransformation = if (secret) androidx.compose.ui.text.input.PasswordVisualTransformation()
                     else androidx.compose.ui.text.input.VisualTransformation.None,
@@ -267,24 +266,20 @@ internal fun UnsavedChangesDialog(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.End)
         ) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.collections_cancel),
                 onClick = onDiscard,
                 enabled = !isSaving,
                 modifier = (if (canSave) Modifier else Modifier.focusRequester(primaryFocusRequester))
-                    .semantics { role = Role.Button }
-            ) {
-                Text(stringResource(R.string.collections_cancel))
-            }
+            )
             if (canSave) {
-                Button(
+                NuvioActionButton(
+                    text = stringResource(R.string.collections_editor_save),
                     onClick = onSave,
                     enabled = !isSaving,
                     modifier = Modifier
                         .focusRequester(primaryFocusRequester)
-                        .semantics { role = Role.Button }
-                ) {
-                    Text(stringResource(R.string.collections_editor_save))
-                }
+                )
             }
         }
     }

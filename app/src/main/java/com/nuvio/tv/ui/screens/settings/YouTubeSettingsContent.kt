@@ -22,6 +22,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.youtube.YouTubeContentRegion
 import com.nuvio.tv.youtube.YouTubeSettings
 import java.util.Locale
@@ -447,7 +448,7 @@ internal fun YouTubeSettingsContent(
                         focusedLabelColor = Color.White,
                         unfocusedLabelColor = Color.Gray
                     ),
-                    modifier = Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xs).focusRequester(wordFocus)
+                    modifier = Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xs).focusRequester(wordFocus).textBoxKeys()
                 )
             }
             hiddenWords.forEach { word ->

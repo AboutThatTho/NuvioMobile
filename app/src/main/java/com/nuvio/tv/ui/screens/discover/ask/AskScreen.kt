@@ -114,6 +114,7 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.discover.DiscoverChip
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.textBoxKeys
 
 internal val ASK_FOCUS_ROOM = 16.dp
 /** A question's card on an upright phone, where the row scrolls. */
@@ -621,7 +622,8 @@ internal fun QuestionField(value: String, onValueChange: (String) -> Unit, onSub
                     }
                     true
                 } else false
-            },
+            }
+            .textBoxKeys(),
         keyboardOptions = KeyboardOptions.Default.copy(imeAction = ImeAction.Send),
         keyboardActions = KeyboardActions(onSend = {
             onSubmit()

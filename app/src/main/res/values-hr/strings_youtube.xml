@@ -180,7 +180,6 @@
     <string name="nutube_home_picked_sub">"YouTube prilagođava Početnu tek kad se prijaviš. Uživo, Glazba i Igre rade i bez računa."</string>
     <string name="nutube_nothing_here">"Nema se što prikazati"</string>
     <string name="nutube_nothing_here_sub">"YouTube je poslao praznu stranicu. Obično uspije iz drugog pokušaja."</string>
-    <string name="nutube_choose_channel">"Odaberi kanal da vidiš najnovije videozapise"</string>
     <string name="nutube_recent_searches">"Tvoja nedavna pretraživanja"</string>
     <string name="nutube_suggestions">"Prijedlozi"</string>
     <string name="nutube_clear_search_history">"Zaboravi nedavna pretraživanja"</string>

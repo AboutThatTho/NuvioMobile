@@ -205,9 +205,9 @@ internal fun BoxScope.PipFrame(playing: Boolean, startRoom: Dp = 0.dp, picture: 
                 }
                 .fillMaxWidth(com.nuvio.tv.mobile.mobilePipFraction(PipWindow.size.fraction))
                 .aspectRatio(16f / 9f)
+                .mobilePipDrag(PipWindow.spot.column, PipWindow.spot.row, close = { PipWindow.press(PipControl.CLOSE) }, move = PipWindow::move)
                 .clip(shape)
                 .background(NuvioTheme.colors.Background)
-                .mobilePipDrag(PipWindow::move)
                 .mobileTap(onClick = { if (PipWindow.focused) PipWindow.leave() else PipWindow.focus() })
                 .then(if (focused || !com.nuvio.tv.mobile.rememberIsPhoneDevice()) Modifier else Modifier.semantics { contentDescription = windowName }.spokenTap(Role.Button) { PipWindow.focus() })
         ) {

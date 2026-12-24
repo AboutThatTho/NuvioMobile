@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.pageBackground
@@ -25,7 +26,6 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.material.icons.Icons
@@ -76,7 +76,6 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.localizedGenreLabel
 import com.nuvio.tv.ui.util.restoreGridFocus
-import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.fittedTo
@@ -667,7 +666,7 @@ fun LibraryScreen(
                 color = NuvioTheme.colors.TextPrimary,
                 modifier = Modifier
                     .padding(top = NuvioTheme.spacing.xl)
-                    .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(10.dp))
+                    .background(NuvioTheme.colors.BackgroundElevated, skinShape(NuvioTheme.skin.parts.overlayCorner))
                     .padding(horizontal = 18.dp, vertical = 10.dp)
             )
         }

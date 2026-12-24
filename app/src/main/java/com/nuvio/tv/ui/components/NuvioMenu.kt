@@ -99,7 +99,7 @@ fun NuvioMenuDialog(
         onDismiss = onDismiss,
         title = title,
         subtitle = subtitle,
-        width = Dp.Unspecified, // as wide as its longest row
+        width = NuvioMenuWidth,
         suppressFirstKeyUp = suppressFirstKeyUp
     ) {
         details?.invoke(this)
@@ -120,6 +120,12 @@ fun NuvioMenuDialog(
         )
     }
 }
+
+/**
+ * How wide every menu and pick list is, so going from one into the next never makes the window jump. A TV draws an
+ * ordinary dialog no wider than this, so a larger number would only widen those that fill the screen (Live TV's).
+ */
+val NuvioMenuWidth = 440.dp
 
 /** A small heading over a group of rows. */
 @Composable

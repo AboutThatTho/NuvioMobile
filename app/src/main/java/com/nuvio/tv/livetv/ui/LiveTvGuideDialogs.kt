@@ -52,6 +52,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun ChannelContextMenu(
@@ -516,6 +517,7 @@ internal fun LiveTextField(
                 .fillMaxWidth()
                 .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
                 .onFocusChanged { focused = it.isFocused }
+                .textBoxKeys()
         )
     }
 }

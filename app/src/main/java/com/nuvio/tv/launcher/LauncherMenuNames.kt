@@ -29,6 +29,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import com.nuvio.tv.ui.util.textBoxKeys
 
 /**
  * A pinned app's name in the side menu only (Sidebar → Pages → the pencil), so a long name such as
@@ -95,6 +96,7 @@ private fun MenuNameDialog(current: String, onSave: (String?) -> Unit, onDismiss
                 .focusRequester(field)
                 .skinCard(RoundedCornerShape(NuvioTheme.radii.md), NuvioTheme.colors.BackgroundCard)
                 .padding(14.dp)
+                .textBoxKeys()
         )
         DialogButton(stringResource(R.string.launcher_mx_save)) { onSave(text); onDismiss() }
         DialogButton(stringResource(R.string.launcher_mx_use_app_name)) { onSave(null); onDismiss() }

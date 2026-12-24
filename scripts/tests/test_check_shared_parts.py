@@ -16,7 +16,7 @@ fun MyButton(focused: Boolean) {
 
 class SharedParts(unittest.TestCase):
     def test_a_home_made_button_corner_font_and_ring_are_refused(self):
-        self.assertEqual({"highlights": 1, "buttons": 1, "corners": 1, "fonts": 1, "dates": 0, "sizes": 0, "keysonly": 0}, counts(BY_HAND))
+        self.assertEqual({"highlights": 1, "buttons": 1, "corners": 1, "fonts": 1, "dates": 0, "sizes": 0, "keysonly": 0, "textboxes": 0}, counts(BY_HAND))
         self.assertEqual(1, len(grown({"New.kt": counts(BY_HAND)}, {}, KINDS)))
 
     def test_the_shared_parts_are_fine(self):
@@ -33,6 +33,13 @@ class SharedParts(unittest.TestCase):
     def test_a_date_in_one_regions_order_is_refused(self):
         self.assertEqual(1, counts('SimpleDateFormat("EEE d MMM", locale)')["dates"])
         self.assertEqual(0, counts('SimpleDateFormat(datePattern("EEEdMMM"), locale)')["dates"])
+
+    def test_a_text_box_some_remotes_get_stuck_in_is_refused(self):
+        box = "BasicTextField(value = v, onValueChange = { v = it }, modifier = Modifier.fillMaxWidth())"
+        self.assertEqual(1, counts(box)["textboxes"])
+        self.assertEqual(1, counts(box.replace("Basic", ""))["textboxes"])
+        self.assertEqual(0, counts(box.replace("fillMaxWidth()", "fillMaxWidth().textBoxKeys()"))["textboxes"])
+        self.assertEqual(0, counts("NuvioTextField(value = v, onValueChange = { v = it })")["textboxes"])
 
     def test_something_only_a_remote_can_use_is_refused(self):
         keys = "Box(Modifier.onKeyEvent { ok(it) }.focusable()) { Text(name) }"

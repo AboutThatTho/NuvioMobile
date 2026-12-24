@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.components.NuvioRowCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
@@ -12,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
@@ -35,15 +35,12 @@ import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.UserProfile
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDialogActionButton
@@ -292,22 +289,16 @@ private fun CopyChoiceRow(
     enabled: Boolean = true,
     onClick: () -> Unit
 ) {
-    Card(
+    NuvioRowCard(
         onClick = { if (enabled) onClick() },
         modifier = modifier
             .fillMaxWidth()
-            .then(if (enabled) Modifier.mobileTap(onClick = onClick) else Modifier)
             .alpha(if (enabled) 1f else 0.4f)
             .semantics {
                 role = Role.RadioButton
                 this.selected = selected
             },
-        colors = CardDefaults.colors(
-            containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-        scale = CardDefaults.scale(focusedScale = 1f)
+        fill = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(NuvioTheme.spacing.lg),

@@ -3,7 +3,6 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.ui.components.skinCard
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import android.view.KeyEvent as AndroidKeyEvent
@@ -56,8 +55,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -75,6 +72,8 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenChosen
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.util.textBoxKeys
 
 /**
  * Dialog for adding a new remote button mapping by capturing a physical key press (or selecting
@@ -882,31 +881,13 @@ internal fun InstalledAppSelectorDialog(
                                     color = NuvioTheme.colors.TextPrimary
                                 ),
                                 cursorBrush = SolidColor(NuvioTheme.colors.FocusRing),
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth().textBoxKeys()
                             )
                         }
                     }
                 }
 
-                Card(
-                    onClick = onRefreshApps,
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    border = CardDefaults.border(
-                        border = Border(
-                            border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        ),
-                        focusedBorder = Border(
-                            border = BorderStroke(2.dp, NuvioTheme.colors.FocusRing),
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
-                        )
-                    ),
-                    shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                    scale = CardDefaults.scale(focusedScale = 1f)
-                ) {
+                NuvioRowCard(onClick = onRefreshApps, edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border)) {
                     Row(
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
                         verticalAlignment = Alignment.CenterVertically,
@@ -987,25 +968,10 @@ private fun InstalledAppOptionRow(
             }.getOrNull()
         }
     }
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }).fillMaxWidth().spokenChosen(selected),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            border = Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            ),
-            focusedBorder = Border(
-                border = BorderStroke(2.dp, NuvioTheme.colors.FocusRing),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        scale = CardDefaults.scale(focusedScale = 1f)
+        modifier = modifier.fillMaxWidth().spokenChosen(selected),
+        edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border)
     ) {
         Row(
             modifier = Modifier
@@ -1127,28 +1093,10 @@ internal fun DialogOptionCard(
     modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }).fillMaxWidth().spokenChosen(selected),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            border = Border(
-                border = BorderStroke(
-                    NuvioTheme.spacing.hairline,
-                    if (highlighted) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border
-                ),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            ),
-            focusedBorder = Border(
-                border = BorderStroke(2.dp, NuvioTheme.colors.FocusRing),
-                shape = RoundedCornerShape(NuvioTheme.radii.md)
-            )
-        ),
-        shape = CardDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-        scale = CardDefaults.scale(focusedScale = 1f)
+        modifier = modifier.fillMaxWidth().spokenChosen(selected),
+        edge = BorderStroke(NuvioTheme.spacing.hairline, if (highlighted) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border)
     ) {
         Row(
             modifier = Modifier

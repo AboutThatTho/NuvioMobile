@@ -35,7 +35,10 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.fillMaxHeight
 import com.nuvio.tv.mobile.MobilePlayerButtons
 import com.nuvio.tv.youtube.NuTubeUprightPanelRoom
+import com.nuvio.tv.youtube.NuTubeTouchHints
+import com.nuvio.tv.youtube.nuTubeBackdrop
 import com.nuvio.tv.youtube.nuTubeFullScreenDrag
+import com.nuvio.tv.youtube.nuTubeTouch
 import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.aspectRatio
@@ -566,6 +569,8 @@ fun PlayerScreen(
     val playerPanelOpen = uiState.showYouTubePanel || uiState.showAudioOverlay || uiState.showSubtitleOverlay || uiState.showSubtitleStylePanel ||
         uiState.showSubtitleDelayOverlay || uiState.showSubtitleTimingDialog || uiState.showChaptersPanel || uiState.showStreamInfoOverlay ||
         uiState.showEpisodesPanel || uiState.showSourcesPanel || uiState.showSpeedDialog || uiState.showZoomDialog || uiState.showDiscTitlesDialog
+    val nuTubeTouch = com.nuvio.tv.youtube.rememberNuTubeTouch(viewModel) // Fork: hold for 2x, tap on to skip more, pinch (NuTubeTouch.kt)
+    LaunchedEffect(uiState.showControls, playerPanelOpen) { if (uiState.showControls || playerPanelOpen) nuTubeTouch?.letGo() }
     val pipPlaying = phoneDevice && uiState.isPlaying
     val inPip = com.nuvio.tv.mobile.rememberMobilePictureInPicture(activity, pipPlaying)
     LaunchedEffect(inPip) { if (inPip && uiState.showControls) viewModel.onEvent(PlayerEvent.OnToggleControls) }
@@ -665,12 +670,19 @@ fun PlayerScreen(
     ) {
     Box(
         modifier = Modifier
+            .zIndex(if (uprightNow) 1f else 0f) // Fork: over the page under it while it shrinks to the small window
             .then(if (uprightNow && !playerPanelOpen) Modifier.fillMaxWidth().aspectRatio(16f / 9f) else Modifier.fillMaxSize()) // Fork: nuTube upright on a phone; an open panel gets the room under the video
-            .then(if (transparentLetterbox) Modifier else Modifier.background(Color.Black))
+            .then(if (transparentLetterbox) Modifier else Modifier.nuTubeBackdrop())
             .focusRequester(containerFocusRequester)
             .focusable(enabled = uiState.error == null)
-            .mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) }) // Tap shows or hides the controls, double-tap skips 10s on a phone
-            .nuTubeFullScreenDrag(enabled = uprightSetting && !playerPanelOpen, upright = uprightNow) // Fork: drag up for full screen, down to leave it
+            .then(if (nuTubeTouch != null) Modifier.nuTubeTouch(nuTubeTouch, enabled = !playerPanelOpen, sideways = !uprightNow) { viewModel.onEvent(PlayerEvent.OnToggleControls) } else Modifier)
+            .then(if (nuTubeTouch != null) Modifier else Modifier.mobilePlayerTap(onTap = { viewModel.onEvent(PlayerEvent.OnToggleControls) }, onSkip = { fwd -> viewModel.onEvent(PlayerEvent.OnSeekBy(if (fwd) 10_000L else -10_000L)) })) // Tap shows or hides the controls, double-tap skips 10s on a phone
+            .nuTubeFullScreenDrag( // Fork: drag up for full screen, down to leave it or for the small window
+                enabled = uprightSetting && !playerPanelOpen, upright = uprightNow,
+                canShrink = { onYouTubeCarryOn != null && viewModel.playbackTimeline.value.let { it.duration > 0 && !it.isLive } },
+                onDrag = { nuTubeTouch?.slowDown() },
+                onSmall = { com.nuvio.tv.youtube.NuTubeBackground.shrunk(context, uiState.isPlaying); onYouTubeCarryOn?.invoke(com.nuvio.tv.youtube.NuTubeBackground.CarryOn.WINDOW) }
+            )
             .onPreviewKeyEvent { keyEvent ->
                 if (previewKeyHook?.invoke(keyEvent) == true) return@onPreviewKeyEvent true // nuTube
                 // Pause and More/Back update the controller before Compose can
@@ -907,6 +919,8 @@ fun PlayerScreen(
 
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_UP) {
                     when (keyEvent.nativeKeyEvent.keyCode) {
+                        KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER ->
+                            if (nuTubeTouch?.okReleased { viewModel.onEvent(PlayerEvent.OnPlayPause) } == true) return@onKeyEvent true // Fork: nuTube pauses as OK is let go; held, it plays at 2x
                         KeyEvent.KEYCODE_DPAD_LEFT,
                         KeyEvent.KEYCODE_DPAD_RIGHT -> {
                             if (!uiState.showControls && !viewModel.uiState.value.showControls) {
@@ -940,7 +954,9 @@ fun PlayerScreen(
                     }
                     when (keyEvent.nativeKeyEvent.keyCode) {
                         KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER, KeyEvent.KEYCODE_NUMPAD_ENTER -> {
-                            if (!uiState.showControls) {
+                            if (!uiState.showControls && nuTubeTouch?.okPressed(repeat = keyEvent.nativeKeyEvent.repeatCount > 0) == true) {
+                                true
+                            } else if (!uiState.showControls) {
                                 controlFocus.beginConfirm(keyEvent.nativeKeyEvent.keyCode)
                                 viewModel.onEvent(PlayerEvent.OnPlayPause)
                                 true
@@ -1389,6 +1405,7 @@ fun PlayerScreen(
                 .then(playerControlsDim)
         )
 
+        if (nuTubeTouch != null && !inPip) NuTubeTouchHints(nuTubeTouch)
         if (phoneDevice && uiState.showControls && !inPip) MobilePlayerButtons( // Back, and nuTube's full screen, on a phone
             onBack = { if (playerPanelOpen) handleBackPress() else if (!com.nuvio.tv.youtube.NuTubeUpright.leaveFullScreen()) exitPlayer() },
             upright = uprightNow,
@@ -1583,7 +1600,7 @@ fun PlayerScreen(
             !uiState.showSubtitleOverlay &&
             !uiState.showSubtitleStylePanel &&
             !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog) && !uiState.showZoomDialog &&
-            !uiState.showMoreDialog &&
+            !uiState.showMoreDialog && !uiState.showYouTubePanel && // Fork: the clock lay on its first card
             !uiState.showDisplayModeInfo &&
             !postPlayRecommendationState.isVisible
 
@@ -1693,6 +1710,7 @@ fun PlayerScreen(
                     viewModel.onEvent(PlayerEvent.OnToggleAspectRatio)
                 },
                 onShowZoomDialog = { viewModel.onEvent(PlayerEvent.OnShowZoomDialog) },
+                onShowYouTubeDescription = { viewModel.onEvent(PlayerEvent.OnShowYouTubeDescription) },
                 onShowYouTubeRecommendations = { viewModel.onEvent(PlayerEvent.OnShowYouTubeRecommendations) },
                 showYouTubeButton = showYouTubeButton,
                 youtubeLive = youtubeLive,
