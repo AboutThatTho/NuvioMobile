@@ -793,7 +793,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Linie deasupra Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Micșorează meniul pentru a încăpea"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Când sunt mai multe pagini decât încap pe ecran, meniul se micșorează puțin."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Pune înapoi ordinea obișnuită"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Resetează ordinea"</string>
     <string name="iptv_side_menu_discover">Descoperă</string>
     <string name="iptv_side_menu_on_home">"Pe Acasă"</string>
     <string name="iptv_side_menu_the_calendar">"Calendarul"</string>
@@ -920,7 +920,7 @@
     <string name="iptv_settings_pick_another_page_first">"Alege mai întâi altă pagină la Deschide aplicația pe"</string>
     <string name="iptv_settings_search_subtitle">"Caută filme, emisiuni, canale și On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Filmele și emisiunile tale salvate"</string>
-    <string name="iptv_settings_discover_subtitle">"Navighează după gen, rețea și altele"</string>
+    <string name="iptv_settings_discover_subtitle">"Selecții după gusturile tale, Mixuri și răsfoire după gen."</string>
     <string name="iptv_settings_in_the_menu">"În meniu"</string>
     <string name="iptv_settings_inside_search">"În Căutare"</string>
     <string name="iptv_settings_off">"Dezactivat"</string>
