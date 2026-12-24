@@ -95,12 +95,14 @@ internal fun RadioLiveBar() {
     }
 }
 
-/** Whether the song on air on [station] is in [liked]. */
+/** Whether the song on air on [station] is in Liked Songs. */
 @Composable
-internal fun rememberRadioLiked(station: Song, liked: List<com.nuvio.tv.music.StoredSong>): Boolean {
+internal fun rememberRadioLiked(station: Song?): Boolean {
+    val library = com.nuvio.tv.music.MusicRuntime.open.collectAsState().value?.musicLibrary ?: return false
+    val liked by library.liked.collectAsState()
     val onAir by RadioSongLike.onAir.collectAsState()
-    return androidx.compose.runtime.remember(station.videoId, onAir, liked) {
-        onAir?.takeIf { it.songId == station.videoId }?.let { RadioSongLike.parse(it.text) }
-            ?.let { com.nuvio.tv.core.media.NowPlayingLike.find(liked, it) } != null
+    return androidx.compose.runtime.remember(station?.videoId, onAir, liked) {
+        onAir?.takeIf { it.songId == station?.videoId }?.let { RadioSongLike.parse(it.text) }
+            ?.let { com.nuvio.tv.core.media.NowPlayingLike.findAll(liked, it) }?.isNotEmpty() == true
     }
 }

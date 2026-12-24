@@ -17,10 +17,10 @@ class NowPlayingLikeTest {
     @Test
     fun `another app's song is found by its title and artist, not by part of its title`() {
         fun liked(title: String) =
-            NowPlayingLike.find(songs, NowPlayingLike.named(info(NowPlayingSource.EXTERNAL, title, "Artist"), null)!!)
-        assertEquals(love, liked("Love"))
-        assertEquals(loveStory, liked("Love Story"))
-        assertNull(liked("Love Me"))
+            NowPlayingLike.findAll(songs, NowPlayingLike.named(info(NowPlayingSource.EXTERNAL, title, "Artist"), null)!!)
+        assertEquals(listOf(love), liked("Love"))
+        assertEquals(listOf(loveStory), liked("Love Story"))
+        assertEquals(emptyList<StoredSong>(), liked("Love Me"))
     }
 
     @Test
@@ -35,6 +35,6 @@ class NowPlayingLikeTest {
         assertNull(NowPlayingLike.named(station, null))
         assertNull(NowPlayingLike.named(station, RadioSongLike.OnAir("radio:b", "Artist - Love")))
         val named = NowPlayingLike.named(station, RadioSongLike.OnAir("radio:a", "Artist - Love"))
-        assertEquals(love, NowPlayingLike.find(songs, named!!))
+        assertEquals(listOf(love), NowPlayingLike.findAll(songs, named!!))
     }
 }

@@ -89,11 +89,12 @@ internal fun RadioActionBar(countryCode: String, playing: RadioStation?, onPickC
         if (onAir != null) {
             BarDivider()
             BarText(onAir, stringResource(R.string.radio_on_air_label), Modifier.weight(1f, fill = false))
+            val liked = rememberRadioLiked(playback.song)
             MusicRoundButton(
-                icon = if (likeBusy) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
-                label = stringResource(R.string.radio_like_song_button),
-                active = likeBusy,
-                onClick = { RadioSongLike.likeOnAir(context, playback.song) }
+                icon = if (liked || likeBusy) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
+                label = stringResource(if (liked) R.string.music_menu_unlike else R.string.radio_like_song_button),
+                active = liked || likeBusy,
+                onClick = { RadioSongLike.toggleOnAir(context, playback.song) }
             )
             MusicRoundButton(
                 icon = Icons.Default.PlaylistAdd,

@@ -133,7 +133,7 @@ internal fun MusicNowPlayingScreen(
     // A radio station: live, so nothing to seek, shuffle or read along to, and Like is for the song on air.
     val station = song?.takeIf { RadioStation.isRadio(it) }
     val context = LocalContext.current
-    val isLiked = if (station != null) rememberRadioLiked(station, liked) else song?.videoId?.let { id -> liked.any { it.videoId == id } } == true
+    val isLiked = if (station != null) rememberRadioLiked(station) else song?.videoId?.let { id -> liked.any { it.videoId == id } } == true
     val downloadEntry = song?.videoId?.let { downloads.entry(it) }
     val downloadStarting = song?.videoId?.let { downloads.starting.containsKey(it) } == true
     val downloadActive = downloadStarting ||
@@ -389,7 +389,7 @@ internal fun MusicNowPlayingScreen(
                                     label = if (isLiked) stringResource(R.string.music_p2_liked) else stringResource(R.string.music_p2_like),
                                     modifier = Modifier.focusRequester(likeFocus),
                                     active = isLiked,
-                                    onClick = { if (station != null) RadioSongLike.likeOnAir(context, station) else song?.let(MusicLikes::toggle) }
+                                    onClick = { if (station != null) RadioSongLike.toggleOnAir(context, station) else song?.let(MusicLikes::toggle) }
                                 )
                                 MusicRoundButton(
                                     named = true,

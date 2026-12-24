@@ -9,6 +9,9 @@ import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.Song
 import com.music.bitchord.data.sources.TrackMatcher
 import com.nuvio.tv.R
+import com.nuvio.tv.core.media.NowPlayingLike
+import com.nuvio.tv.music.MusicLikes
+import com.nuvio.tv.music.MusicRuntime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -63,8 +66,24 @@ object RadioSongLike {
         return if (title.isBlank()) TrackMatcher.Target(title = artist) else TrackMatcher.Target(title = title, artist = artist)
     }
 
-    /** Likes what's on air for the playing radio [song]. Says how it went in a toast. */
-    fun likeOnAir(context: Context, song: Song?) = saveOnAir(context, song, playlistId = null)
+    /** The heart of the playing radio [song]: likes what's on air, or takes it out of Liked Songs when it is in there. */
+    fun toggleOnAir(context: Context, song: Song?) {
+        val target = onAirFor(song)?.let(::parse)
+        if (target == null || !unlike(target)) saveOnAir(context, song, playlistId = null)
+    }
+
+    /** Likes the song [target] names, or takes it out of Liked Songs when it is in there. [exact] as in [like]. */
+    fun toggle(context: Context, target: TrackMatcher.Target, exact: Boolean) {
+        if (!unlike(target)) like(context, target, exact)
+    }
+
+    /** Takes every liked version of [target] out, in the library and on the account; false when none is liked. */
+    private fun unlike(target: TrackMatcher.Target): Boolean {
+        val liked = MusicRuntime.current?.musicLibrary?.liked?.value.orEmpty()
+        val songs = NowPlayingLike.findAll(liked, target)
+        songs.forEach { MusicLikes.toggle(it.toSong()) }
+        return songs.isNotEmpty()
+    }
 
     /**
      * Adds what's on air for the playing radio [song] to the playlist [playlistId], or to Liked
@@ -85,7 +104,7 @@ object RadioSongLike {
      * Likes the song [target] names. With [exact] only when YouTube Music has that very song, not a near match.
      * Says how it went in a toast.
      */
-    fun like(context: Context, target: TrackMatcher.Target, exact: Boolean) {
+    private fun like(context: Context, target: TrackMatcher.Target, exact: Boolean) {
         val text = listOf(target.artist, target.title).filter { it.isNotBlank() }.joinToString(" - ")
         save(context.applicationContext, text, target, playlistId = null, exact = exact)
     }

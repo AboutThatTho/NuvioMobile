@@ -45,16 +45,13 @@ fun rememberNowPlayingHeart(now: NowPlayingInfo): NowPlayingHeart? {
     }
     val named = remember(now.source, now.title, now.subtitle, now.videoId, onAir) { NowPlayingLike.named(now, onAir) }
         ?: return null
-    // Keyed, so a new song never shows (or takes out) the liked song before it.
+    // Keyed, so a new song never shows the heart of the one before it.
     val liked = key(named) {
-        produceState<StoredSong?>(null, songs) {
-            value = withContext(Dispatchers.Default) { NowPlayingLike.find(songs, named) }
+        produceState(false, songs) {
+            value = withContext(Dispatchers.Default) { NowPlayingLike.findAll(songs, named).isNotEmpty() }
         }.value
     }
-    return NowPlayingHeart(liked != null) {
-        if (liked != null) MusicLikes.toggle(liked.toSong())
-        else RadioSongLike.like(context, named, exact = now.source == NowPlayingSource.EXTERNAL)
-    }
+    return NowPlayingHeart(liked) { RadioSongLike.toggle(context, named, exact = now.source == NowPlayingSource.EXTERNAL) }
 }
 
 internal object NowPlayingLike {
@@ -65,11 +62,11 @@ internal object NowPlayingLike {
         NowPlayingSource.MUSIC, NowPlayingSource.NUTUBE -> null
     }
 
-    /** The liked song [named] is: by its exact title and artist, or by what an earlier like found for it. */
-    fun find(songs: List<StoredSong>, named: TrackMatcher.Target): StoredSong? {
+    /** The liked songs [named] is: by exact title and artist (an album and a single version can both be liked), or by what an earlier like found. */
+    fun findAll(songs: List<StoredSong>, named: TrackMatcher.Target): List<StoredSong> {
         val foundId = RadioSongLike.foundId(named)
         val key = MusicMatchKeys.song(named.title, named.artist).takeIf { named.artist.isNotBlank() }
-        return songs.firstOrNull {
+        return songs.filter {
             it.videoId == foundId || (key != null && it.artist.isNotBlank() && MusicMatchKeys.song(it.title, it.artist) == key)
         }
     }
