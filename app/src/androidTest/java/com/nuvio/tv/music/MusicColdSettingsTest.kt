@@ -48,8 +48,7 @@ class MusicColdSettingsTest {
                     MusicSettingsBody(
                         profile = profile,
                         runtime = null,
-                        first = null,
-                        choice = { label, _, values, selected, select, _ ->
+                        choice = { label, _, values, selected, select ->
                             BasicText("$label ${values[selected]}", Modifier.clickable {
                                 select((selected + 1) % values.size)
                             })

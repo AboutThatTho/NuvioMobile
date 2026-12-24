@@ -43,8 +43,8 @@ import kotlinx.coroutines.flow.MutableStateFlow
  * Left/Right (or OK, or a tap) change a value, Up/Down move between rows, Back closes.
  */
 @Composable
-internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> Unit) {
-    val runtime = MusicRuntime.current ?: return
+internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> Unit) = MusicNuvioSize {
+    val runtime = MusicRuntime.current ?: return@MusicNuvioSize
     val firstFocus = remember { FocusRequester() }
     MuiReturnFocusOnClose()
     LaunchedEffect(Unit) {
@@ -52,22 +52,22 @@ internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> 
         runCatching { firstFocus.requestFocus() }
     }
     NuvioSettingsDropDown(title = stringResource(R.string.music_settings_screen_title), onDismiss = onClose) {
+        // Last.fm, music sources and your own server (Navidrome, WebDAV).
+        NuvioMenuRow(
+            stringResource(R.string.music_integrations_title), onClick = onOpenIntegrations,
+            modifier = Modifier.focusRequester(firstFocus),
+        )
         MusicSettingsBody(
             profile = runtime.profile,
             runtime = runtime,
-            first = firstFocus,
             quick = true,
-            choice = { title, _, options, selected, onSelect, requester ->
-                ChoiceRow(title, options, selected, onSelect, requester)
+            choice = { title, _, options, selected, onSelect ->
+                ChoiceRow(title, options, selected, onSelect)
             },
             action = { title, _, value, modifier, onClick ->
                 NuvioMenuRow(title, onClick = onClick, modifier = modifier, value = value)
             },
             group = { _, content -> Group(content) },
-        )
-        // Last.fm, music sources and your own server (Navidrome, WebDAV): they used to sit in the tab row.
-        NuvioMenuRow(
-            stringResource(R.string.music_integrations_title), onClick = onOpenIntegrations,
         )
         val allSettings = LocalAllSettings.current
         AllSettingsRow { onClose(); allSettings(SettingsCategory.MUSIC) }
@@ -80,7 +80,7 @@ private fun Group(content: @Composable ColumnScope.() -> Unit) =
 
 /** A choice from a short list: Left/Right, OK or a tap step through it and wrap round. */
 @Composable
-private fun ChoiceRow(title: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit, requester: FocusRequester?) {
+private fun ChoiceRow(title: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit) {
     val at = selected.coerceIn(0, (options.size - 1).coerceAtLeast(0))
     fun step(by: Int) { if (options.isNotEmpty()) onSelect((at + by + options.size) % options.size) }
     val keys = Modifier.onPreviewKeyEvent { event ->
@@ -93,8 +93,7 @@ private fun ChoiceRow(title: String, options: List<String>, selected: Int, onSel
         true
     }
     NuvioMenuRow(
-        title, onClick = { step(1) }, value = options.getOrElse(at) { "" },
-        modifier = (if (requester != null) Modifier.focusRequester(requester) else Modifier).then(keys),
+        title, onClick = { step(1) }, value = options.getOrElse(at) { "" }, modifier = keys,
     )
 }
 
@@ -130,10 +129,9 @@ internal object MusicLaunch {
 internal fun MusicSettingsBody(
     profile: Int,
     runtime: MusicRuntime?,
-    first: FocusRequester?,
     /** Only what people change most, for the panel on the Music page. */
     quick: Boolean = false,
-    choice: @Composable (String, String?, List<String>, Int, (Int) -> Unit, FocusRequester?) -> Unit,
+    choice: @Composable (String, String?, List<String>, Int, (Int) -> Unit) -> Unit,
     action: @Composable (String, String?, String?, Modifier, () -> Unit) -> Unit,
     group: @Composable (String, @Composable ColumnScope.() -> Unit) -> Unit,
 ) {
@@ -163,12 +161,12 @@ internal fun MusicSettingsBody(
                 {
                     val value = MusicAudioQuality.entries[it]
                     player()?.setAudioQuality(value) ?: settings.setAudioQuality(value)
-                }, first
+                }
             )
             choice(
                 stringResource(R.string.music_settings_autoplay), stringResource(R.string.music_settings_detail_radio),
                 listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (autoplay) 1 else 0,
-                { player()?.setAutoplay(it == 1) ?: settings.setAutoplay(it == 1) }, null
+                { player()?.setAutoplay(it == 1) ?: settings.setAutoplay(it == 1) }
             )
             choice(
                 stringResource(R.string.music_settings_track_transition), stringResource(R.string.music_settings_detail_gapless),
@@ -181,12 +179,12 @@ internal fun MusicSettingsBody(
                 {
                     val value = if (it == 0) 0 else it * 2
                     player()?.setFadeSeconds(value) ?: settings.setFadeSeconds(value)
-                }, null
+                }
             )
             if (!quick) choice(
                 stringResource(R.string.music_settings_skip_silence), stringResource(R.string.music_settings_detail_skip_silence),
                 listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (skipSilence) 1 else 0,
-                { player()?.setSkipSilence(it == 1) ?: settings.setSkipSilence(it == 1) }, null
+                { player()?.setSkipSilence(it == 1) ?: settings.setSkipSilence(it == 1) }
             )
         }
 
@@ -195,7 +193,7 @@ internal fun MusicSettingsBody(
             if (!quick) choice(
                 stringResource(R.string.music_settings_playback_speed), stringResource(R.string.music_settings_detail_lyrics_speed),
                 speeds.map(::speedLabel), speeds.indexOf(playbackSpeed).coerceAtLeast(0),
-                { player()?.setPlaybackSpeed(speeds[it]) ?: settings.setPlaybackSpeed(speeds[it]) }, null
+                { player()?.setPlaybackSpeed(speeds[it]) ?: settings.setPlaybackSpeed(speeds[it]) }
             )
             choice(
                 stringResource(R.string.music_settings_equalizer),
@@ -204,7 +202,7 @@ internal fun MusicSettingsBody(
                 {
                     val value = MusicEqualizerPreset.entries[it]
                     player()?.setEqualizerPreset(value) ?: settings.setEqualizerPreset(value)
-                }, null
+                }
             )
         }
 
@@ -224,7 +222,7 @@ internal fun MusicSettingsBody(
                 if (timerLeft != null) stringResource(R.string.sleep_timer_left, timerLeft) else stringResource(R.string.sleep_timer_desc),
                 timerOptions.map { if (it == null) stringResource(R.string.music_mx_off) else stringResource(R.string.music_mx_timer_minutes, it) },
                 timerOptions.indexOf(timer?.minutes).coerceAtLeast(0),
-                { SleepTimer.set(context, timerOptions[it]) }, null
+                { SleepTimer.set(context, timerOptions[it]) }
             )
         }
     }

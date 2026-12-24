@@ -1599,7 +1599,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicGeminiClient.kt`: GeminiSuggestion, MusicGeminiClient
 - `MusicGeminiRepository.kt`: GeminiMusicPicks, MusicGeminiRepository
 - `MusicGeminiSettings.kt`: GeminiSettings, MusicGeminiSettings
-- `MusicHero.kt`: MusicHeroPick, musicHeroPicks(), MusicHeroState, MusicHeroBackdrop(), MusicPhotoBackdrop(), MusicHero()
+- `MusicHero.kt`: MusicHeroPick, musicHeroPicks(), MusicHeroState, HERO_MIN_HEIGHT, MusicHeroBackdrop(), MusicPhotoBackdrop(), MusicHero()
 - `MusicHomePins.kt`: MusicHomePin, MusicHomePins
 - `MusicHomeRowSettings.kt`: MusicHomeRowSettings()
 - `MusicHomeRows.kt`: MusicHomeRow, MusicHomeRowConfig, MusicHomeRows
@@ -1610,7 +1610,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicListenBrainz.kt`: ListenBrainzConfig, MusicListenBrainzStore, LISTENBRAINZ_SERVER, listenBrainzServer(), listenBrainzBody()
 - `MusicListenBrainzCard.kt`: MusicListenBrainzCard()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
-- `MusicLyricsPanel.kt`: LyricsSize, lyricSteps(), LyricsPanel()
+- `MusicLyricsPanel.kt`: LyricsSize, readLines(), lyricInFocus(), lyricFit(), LyricsPanel()
 - `MusicMatchKeys.kt`: MusicMatchKeys
 - `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodRow(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNewScreen.kt`: MusicNewScreen()

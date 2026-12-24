@@ -137,17 +137,21 @@ Everything since 1.2.6-beta.1.
 ### Music
 
 - A new design, with bigger covers and a Local tab for your own files.
-- The top of Music's Home is now full width, with several picks to flip through over their own picture, like the Home carousel and nuTube's channel pages.
+- The top of Music's Home fills the screen with several picks to flip through over their own picture, like the Home carousel, with just the first row showing under it.
+- Liked Songs has its own card on Music's Home, first in the row with your playlists.
 - Open a song's music video and it plays in the nuTube player, from the moment the song was at. Previous and next go through your music queue, and Back returns to the song where the video got to. The separate music video player is gone.
-- Explore is now New: new albums and singles, then the charts.
+- Explore is now New: new albums and singles, then the charts. It opens from a card on Discover, right after Discover Weekly.
+- Opening a mix or a pinned playlist shows its songs first. Nothing plays until you pick a song or press Play.
+- Integrations is now first in Music's quick settings and in Settings › Music.
 - Discover shows your Discover Weekly and daily mixes as big tiles in their cover's color.
 - Search is now first in the top bar and works just like nuTube's: it opens into a box, with your recent searches, suggestions and voice search.
 - Show All on the Find Your Mood row opens every mood and genre.
 - Album, playlist and artist pages are new: a big cover or the artist's photo with its colors behind the page, Play and Shuffle up top, and songs in columns.
 - Liked Songs, Downloaded and History open on the same kind of page as a playlist.
 - Now Playing is laid out again: the song and its buttons on the left, with lyrics, Up Next or song info filling the right side.
-- Music's new texts (the New tab, welcome page, ListenBrainz and listening stats) are translated into all 38 languages.
-- Lyrics follow the song: the last line on top, the line being sung large and bold, and the next two lines softly out of focus below it.
+- All of Now Playing's buttons are plain white and the same size, and its Lyrics, Up Next and Info tabs are bigger and level with the top of the album cover.
+- Music's new texts (the New page, welcome page, ListenBrainz and listening stats) are translated into all 38 languages.
+- Lyrics follow the song: the line being sung is large and bold in the middle and lights up as it goes, with two lines before it and two after it softly out of focus.
 - Party fits on one screen: the code to join and what's playing side by side, with requests and the queue under them.
 - You can send what you play to ListenBrainz, or to your own server that works like it, under Integrations.
 - The first time you open Music it offers to connect YouTube Music or Spotify.

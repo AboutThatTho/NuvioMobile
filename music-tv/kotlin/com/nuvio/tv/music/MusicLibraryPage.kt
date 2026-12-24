@@ -147,22 +147,12 @@ internal fun MusicLibraryScreen(
 
     val downloaded = remember(downloads.items) { downloads.completed.map { it.song } }
     val accountIds = remember(accountLiked) { accountLiked.map { it.videoId }.toSet() }
-    val likedAll = remember(liked, accountLiked) { (liked + accountLiked).distinctBy { it.videoId } }
+    val likedAll = remember(liked, accountLiked) { allLiked(liked, accountLiked) }
 
     when (songList) {
         SongListKind.LIKED -> {
             BackHandler { songList = null }
-            SongListPage(
-                title = stringResource(R.string.music_p2_liked_songs),
-                icon = Icons.Filled.Favorite,
-                tint = MusicPalette.accent,
-                songs = likedAll,
-                isYoutube = { it.videoId in accountIds },
-                onBack = { songList = null },
-                onPlay = onPlay,
-                pageArt = pageArt,
-                modifier = modifier,
-            )
+            MusicLikedSongsScreen(liked, accountLiked, onBack = { songList = null }, onPlay, pageArt, modifier)
             return
         }
         SongListKind.HISTORY -> {
@@ -449,6 +439,33 @@ private fun StatTile(modifier: Modifier, label: String, value: String, onClick: 
             MuiText(value, size = 20, strong = true)
         }
     }
+}
+
+/** The songs liked on this TV and in the YouTube account, each once. */
+internal fun allLiked(liked: List<Song>, accountLiked: List<Song>): List<Song> = (liked + accountLiked).distinctBy { it.videoId }
+
+/** Liked Songs, opened from Library and from Home's card. */
+@Composable
+internal fun MusicLikedSongsScreen(
+    liked: List<Song>,
+    accountLiked: List<Song>,
+    onBack: () -> Unit,
+    onPlay: (List<Song>, Int) -> Unit,
+    pageArt: MusicPageArt,
+    modifier: Modifier = Modifier,
+) {
+    val accountIds = remember(accountLiked) { accountLiked.map { it.videoId }.toSet() }
+    SongListPage(
+        title = stringResource(R.string.music_p2_liked_songs),
+        icon = Icons.Filled.Favorite,
+        tint = MusicPalette.accent,
+        songs = remember(liked, accountLiked) { allLiked(liked, accountLiked) },
+        isYoutube = { it.videoId in accountIds },
+        onBack = onBack,
+        onPlay = onPlay,
+        pageArt = pageArt,
+        modifier = modifier,
+    )
 }
 
 /** One song list (Liked Songs, History), laid out like a playlist, with Search, Sort and filters by where the songs are. */

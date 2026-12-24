@@ -8,6 +8,8 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.remember
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.focus.FocusDirection
@@ -136,8 +138,9 @@ class MusicPagesTest {
         }
     }
 
-    @Test fun new() = check { MusicNewScreen(MusicExploreState(loading = false, releases = listOf(albums), charts = listOf(tracks)), { _, _ -> }, {}) }
-    @Test fun discover() = check { MusicDiscoverScreen(curation, false, {}, {}, {}) }
+    @Test fun new() = check { MusicNewScreen(MusicExploreState(loading = false, releases = listOf(albums), charts = listOf(tracks)), {}, { _, _ -> }, {}) }
+    @Test fun discover() = check { MusicDiscoverScreen(curation, false, {}, {}, {}, {}, remember { FocusRequester() }, "https://example.invalid/cover") }
+    @Test fun `discover while it is still learning`() = check { MusicDiscoverScreen(MusicCuration(), false, {}, {}, {}, {}, remember { FocusRequester() }, null) }
     @Test fun moods() = check { MusicMoodBrowser(listOf(MoodGenreSection("Moods", moods), MoodGenreSection("Genres", moods)), {}) }
 
     private val songs = (1..5).map { song(it).copy(albumName = "Album $it", durationText = "3:0$it") }
