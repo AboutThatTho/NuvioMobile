@@ -522,7 +522,7 @@ internal fun MuiGuide(
             selection
         }
         val lookupDelay = if (holdingLeft) 500L else 250L
-        GuideInfoPanel(vm, settings, panel, now, use24h, playing, previewWidth, onPreviewRect,
+        GuideInfoPanel(vm, settings, panel ?: com.nuvio.tv.mobile.playingInGuide(playing, programs, now), now, use24h, playing, previewWidth, onPreviewRect,
             showSelectionHint = channels.isNotEmpty(), lookupDelay = lookupDelay)
 
         val edgeChannel = selection?.first
@@ -1747,7 +1747,7 @@ private fun GuideInfoPanel(
         val ch = selected?.first
         val p = selected?.second
         if (details) {
-            if (BarPart.POSTER !in hid) {
+            if (BarPart.POSTER !in hid && (ch != null || com.nuvio.tv.mobile.keyHintsShown)) {
                 val poster by androidx.compose.runtime.produceState<String?>(null, ch?.key, p?.startMs, settings.showPosters, vm.matchFixes.collectAsState().value) {
                     value = null
                     if (ch == null || !settings.showPosters) return@produceState
