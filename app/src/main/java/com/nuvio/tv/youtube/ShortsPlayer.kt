@@ -590,7 +590,7 @@ internal fun ShortsPlayer(
                 Modifier.fillMaxSize()
                     .focusRequester(rootFocus)
                     .onKeyEvent { onRemote(it.nativeKeyEvent) }
-                    .focusable()
+                    .focusable() // theme-check: ok: the remote's spot; the phone swipes and has buttons
             )
 
             com.nuvio.tv.mobile.MobileBackArrow(onClose, Modifier.align(Alignment.TopStart).padding(8.dp))

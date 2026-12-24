@@ -235,7 +235,7 @@ fun BoxScope.YouTubePlayerPanel(
                             .fillMaxWidth()
                             .height(1.dp)
                             .focusRequester(upToVideo)
-                            .focusable()
+                            .focusable() // theme-check: ok: where Up goes back to the video; the phone closes the panel
                             .onFocusChanged { if (it.isFocused) onReturnToVideo() }
                     )
                     RecommendationsContent(

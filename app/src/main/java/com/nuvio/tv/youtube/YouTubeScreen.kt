@@ -488,9 +488,9 @@ fun YouTubeScreen(
                         Modifier
                             .width(searchBoxWidth)
                             .focusRequester(searchIconFocus)
-                            .clip(RoundedCornerShape(24.dp))
+                            .clip(RoundedCornerShape(com.nuvio.tv.ui.theme.NuvioTheme.radii.full))
                             .background(CardBg)
-                            .border(if (boxFocused || searchEditing) com.nuvio.tv.ui.theme.NuvioTheme.focusRing.border(com.nuvio.tv.ui.theme.NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(24.dp))
+                            .border(if (boxFocused || searchEditing) com.nuvio.tv.ui.theme.NuvioTheme.focusRing.border(com.nuvio.tv.ui.theme.NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(com.nuvio.tv.ui.theme.NuvioTheme.radii.full))
                             // Down from the box goes into the suggestions when they're showing.
                             .focusProperties {
                                 if (query.isNotEmpty()) right = clearFocus
