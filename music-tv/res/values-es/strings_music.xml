@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="music_tab_home">Inicio</string>
-    <string name="music_tab_explore">Explorar</string>
     <string name="music_tab_library">Biblioteca</string>
     <string name="music_tab_local">Local</string>
     <string name="music_tab_search">Buscar</string>
@@ -62,7 +61,6 @@
     <string name="music_p2_allow_storage_access_above_to">Permite arriba el acceso al almacenamiento para compartir música local.</string>
     <string name="music_p2_artist">Artista</string>
     <string name="music_p2_back">Atrás</string>
-    <string name="music_p2_browse">NAVEGAR</string>
     <string name="music_p2_cancel">Cancelar</string>
     <string name="music_p2_cancel_download">Cancelar descarga</string>
     <string name="music_p2_canvas_lyrics">Letra en Canvas</string>
@@ -85,7 +83,6 @@
     <string name="music_p2_duration">Duración</string>
     <string name="music_p2_exit_canvas">Salir de Canvas</string>
     <string name="music_p2_featured">Destacado</string>
-    <string name="music_p2_find_a_song_an_album">Encuentra una canción, un álbum, un artista o una lista de reproducción.</string>
     <string name="music_p2_finding_the_tv_s_network">Buscando la dirección de red del TV...</string>
     <string name="music_p2_format">Formato</string>
     <string name="music_p2_google_drive_connected">Google Drive conectado</string>
@@ -100,7 +97,6 @@
     <string name="music_p2_lyrics">Letras</string>
     <string name="music_p2_lyrics_aren_t_time_synced">La letra de esta pista no está sincronizada.</string>
     <string name="music_p2_manage_downloads_retry_failures_and">Gestiona las descargas, reintenta las fallidas y libera espacio en la pantalla Descargas.</string>
-    <string name="music_p2_moods_moments_and_genres_for">Estados de ánimo, momentos y géneros para cada sala de escucha.</string>
     <string name="music_p2_music_on_this_tv_usb">Música en este televisor, en unidades USB y en tu red compartida.</string>
     <string name="music_p2_music_playlist">Lista de reproducción de música</string>
     <string name="music_p2_music_video">Vídeo musical</string>
@@ -113,7 +109,6 @@
     <string name="music_p2_not_liked">No me gusta</string>
     <string name="music_p2_nothing_downloaded_yet">Aún no se ha descargado nada</string>
     <string name="music_p2_nothing_playing">No se está reproduciendo nada</string>
-    <string name="music_p2_nothing_to_explore">Nada que explorar</string>
     <string name="music_p2_nothing_to_play">Nada que reproducir</string>
     <string name="music_p2_now_playing">REPRODUCIENDO</string>
     <string name="music_p2_nuvio_needs_permission_to_read">Nuvio necesita permiso para leer archivos de música en este dispositivo y en las unidades USB.</string>
@@ -127,7 +122,6 @@
     <string name="music_p2_pause">Pausa</string>
     <string name="music_p2_pause_all">Pausar todo</string>
     <string name="music_p2_play_a_track_to_see">Reproduzca una pista para ver su letra.</string>
-    <string name="music_p2_playing_from_nuvio_music">REPRODUCIENDO DESDE NUVIO MUSIC</string>
     <string name="music_p2_playlists_from_your_youtube_music">Las listas de reproducción de tu cuenta YouTube Music aparecerán aquí.</string>
     <string name="music_p2_plug_in_a_usb_drive">Conecte una unidad USB con archivos de audio y luego presione Escanear.</string>
     <string name="music_p2_popular">Popular</string>
@@ -148,8 +142,6 @@
     <string name="music_p2_scan_the_device_and_any">Primero escanee el dispositivo y cualquier unidad USB conectada.</string>
     <string name="music_p2_scanning">Escaneando…</string>
     <string name="music_p2_scanning_the_device_and_connected">Escaneando el dispositivo y las unidades conectadas...</string>
-    <string name="music_p2_search_music">Buscar música</string>
-    <string name="music_p2_search_songs_albums_artists_and">Buscar canciones, álbumes, artistas y listas de reproducción.</string>
     <string name="music_p2_share">Compartir</string>
     <string name="music_p2_share_over_network">Compartir a través de la red</string>
     <string name="music_p2_share_page_qr_code">Compartir página código QR</string>
@@ -176,7 +168,6 @@
     <string name="music_p2_upload">Subir</string>
     <string name="music_p2_upload_local_music">Subir música local</string>
     <string name="music_p2_uploads_local_tracks_to_a">Carga pistas locales a una carpeta “Nuvio Music” en su propio Drive.</string>
-    <string name="music_p2_video">Video</string>
     <string name="music_p2_video_upload">Subir vídeo</string>
     <string name="music_p2_waiting">Esperando…</string>
     <string name="music_p2_waiting_for_approval">Esperando aprobación...</string>
@@ -192,9 +183,7 @@
     <string name="music_p2_download_failed_retry">Error en la descarga · elige para reintentar</string>
     <string name="music_p2_songs_you_like_heart">Las canciones que te gustan aparecerán aquí. Usa el corazón en Reproduciendo ahora.</string>
     <string name="music_p2_sign_in_to_see_liked">Inicie sesión en YouTube Music para ver las canciones y listas de reproducción que le gustan.</string>
-    <string name="music_p2_service_no_moods">El servicio de música no envió ningún estado de ánimo ni género.</string>
     <string name="music_p2_connected_as">Conectado como %1$s</string>
-    <string name="music_tab_discover">Descubrir</string>
     <string name="music_p2_playing_from_source">REPRODUCIENDO DESDE %1$s</string>
     <string name="music_sources_lossless_needed">"Omitida: esta fuente necesita salida HDMI, USB o por cable."</string>
     <string name="music_sources_none_added">"Ninguno añadido"</string>
@@ -252,7 +241,7 @@
     <string name="music_integrations_open_navidrome">"Abrir Navidrome"</string>
     <string name="music_integrations_open_webdav">"Abrir WebDAV"</string>
     <string name="music_link_with_phone">"Vincular con el teléfono"</string>
-    <string name="music_integrations_subtitle">"Last.fm, fuentes de música y tu propio servidor."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, fuentes de música y tu propio servidor."</string>
     <string name="music_settings_detail_radio">"Inicia una mezcla de radio cuando termina la cola."</string>
     <string name="music_settings_detail_skip_silence">"Salta los pasajes largos de silencio dentro de una pista."</string>
     <string name="music_account_scan_or_go">"Escanea el código con tu teléfono o ve a %1$s e introduce:"</string>
@@ -327,18 +316,6 @@
     <string name="music_party_step_add_help">"Llega a la cola compartida."</string>
     <string name="music_party_clear_up_next">"Vaciar la cola"</string>
     <string name="music_party_approval_off">"Aprobación: no"</string>
-    <string name="music_video_load_failed">"No se pudo cargar este vídeo musical."</string>
-    <string name="music_video_unavailable">"Vídeo no disponible"</string>
-    <string name="music_video_previous_track">"Pista anterior"</string>
-    <string name="music_video_back_resumes">"Atrás reanuda la canción"</string>
-    <string name="music_video_forward_10">"Avanzar 10 segundos"</string>
-    <string name="music_video_switch_audio">"Cambiar a audio"</string>
-    <string name="music_video_play_failed">"No se pudo reproducir este vídeo musical."</string>
-    <string name="music_video_back_10">"Retroceder 10 segundos"</string>
-    <string name="music_video_back_song">"Volver a la canción"</string>
-    <string name="music_video_label">"VÍDEO MUSICAL"</string>
-    <string name="music_video_next_track">"Pista siguiente"</string>
-    <string name="music_video_back_now_playing">"Volver a Reproduciendo ahora"</string>
     <string name="music_new_qr">"Nuevo QR"</string>
     <string name="music_phone_wifi_help">"Solo accesible en la misma Wi-Fi. Este enlace caduca a los cinco minutos."</string>
     <string name="music_done">"Listo"</string>
@@ -367,15 +344,11 @@
     <string name="music_home_daily_mixes_sub">"Tus artistas favoritos, mezclados con música como la de ellos."</string>
     <string name="music_home_your_playlists">"Tus listas de reproducción"</string>
     <string name="music_home_from_account">"Desde tu cuenta"</string>
-    <string name="music_discover_learning">"Descubrir aún está aprendiendo"</string>
     <string name="music_discover_weekly">"Descubrimiento semanal"</string>
-    <string name="music_discover_weekly_sub">"Tu mixtape semanal de música nueva, nueva cada semana"</string>
     <string name="music_discover_radar">"Radar de novedades"</string>
     <string name="music_discover_radar_sub">"Los últimos álbumes y sencillos de los artistas que escuchas"</string>
     <string name="music_discover_fans">"A los fans también les gusta"</string>
     <string name="music_discover_fans_sub">"Artistas parecidos a los que escuchas y que aún no has escuchado"</string>
-    <string name="music_explore_new_releases">"Nuevos lanzamientos"</string>
-    <string name="music_explore_charts">"Listas de éxitos"</string>
     <string name="music_screen_playlist">"Lista de reproducción"</string>
     <string name="music_screen_youtube_account">"Cuenta de YouTube Music"</string>
     <string name="music_navidrome_albums">"Álbumes"</string>
@@ -406,10 +379,6 @@
     <string name="music_share_download">"Descargar"</string>
     <string name="music_share_volume">"Volumen"</string>
     <string name="music_account_current">"Actual"</string>
-    <string name="music_discover_empty">"Reproduzca y dele me gusta a algunas canciones, luego regrese para escuchar una mezcla semanal, nuevos lanzamientos y artistas relacionados."</string>
-    <string name="music_discover_title">"Descubrir"</string>
-    <string name="music_discover_subtitle">"Música nueva para ti, elegida a partir de lo que te encanta"</string>
-    <string name="music_explore_loading">"Cargando novedades y listas de éxitos…"</string>
     <string name="music_home_building">"Creando tu selección a partir de lo que escuchas y te gusta…"</string>
     <string name="music_home_from_youtube">"DE YOUTUBE MUSIC"</string>
     <string name="music_integrations_signed_in_as">"Sesión iniciada como %1$s."</string>
@@ -481,7 +450,6 @@
     <string name="music_youtube_music_busy">"YouTube Music está ocupado; esperando 20 segundos."</string>
     <string name="music_youtube_music_limited">"YouTube Music está limitando temporalmente las solicitudes. Espera unos minutos y vuelve a sincronizar. Las pistas ya añadidas están a salvo."</string>
     <string name="music_account_fallback">"Cuenta"</string>
-    <string name="music_library_playlist_label">"LISTA DE REPRODUCCIÓN"</string>
     <string name="music_optional">"opcional"</string>
     <plurals name="music_share_track_count">
         <item quantity="one">"%1$d pista"</item>
@@ -582,4 +550,26 @@
     <string name="music_integrations_import_failed">"No se pudo importar la lista."</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d de %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d de %3$d…"</string>
+    <string name="music_tab_discover">Descubrir</string>
+    <string name="music_discover_learning">"Descubrir aún está aprendiendo"</string>
+    <string name="music_discover_subtitle">"Música nueva para ti, elegida a partir de lo que te encanta"</string>
+    <string name="music_tab_new">"Novedades"</string>
+    <string name="music_new_subtitle">"Nuevos álbumes, sencillos y lo que sube en las listas"</string>
+    <string name="music_home_find_mood">"Encuentra tu estado de ánimo"</string>
+    <string name="music_listenbrainz_help">"Guarda un historial de lo que escuchas en ListenBrainz o en tu propio servidor compatible."</string>
+    <string name="music_listenbrainz_token">"Token de usuario"</string>
+    <string name="music_listenbrainz_token_hint">"En la página de ajustes de ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Servidor"</string>
+    <string name="music_listenbrainz_server_help">"Deja Servidor vacío para usar ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"No se ha podido vincular ListenBrainz. Comprueba el token e inténtalo de nuevo."</string>
+    <string name="music_welcome_title">"Te damos la bienvenida a Música"</string>
+    <string name="music_welcome_subtitle">"Conecta una cuenta para ver tus propias listas y selecciones."</string>
+    <string name="music_welcome_youtube">"Conectar YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Tus listas, canciones que te gustan y recomendaciones"</string>
+    <string name="music_welcome_spotify">"Conectar Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Copia tus listas y canciones que te gustan a Música"</string>
+    <string name="music_welcome_skip">"Omitir por ahora"</string>
+    <string name="music_welcome_skip_hint">"Puedes hacer ambas cosas más tarde con los botones de cuenta y ajustes"</string>
+    <string name="music_column_song">"Canción"</string>
+    <string name="music_column_time">"Duración"</string>
 </resources>

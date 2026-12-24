@@ -37,7 +37,6 @@
     <string name="music_p2_waiting_for_approval">"Se așteaptă aprobarea…"</string>
     <string name="music_p2_downloading_pct">"Se descarcă · %1$d%%"</string>
     <string name="music_p2_connected_as">"Conectat ca %1$s"</string>
-    <string name="music_tab_discover">"Descoperă"</string>
     <string name="music_sources_on">"Pornit"</string>
     <string name="music_sources_off">"Oprit"</string>
     <string name="music_gemini_cancel">"Anulează"</string>
@@ -68,7 +67,6 @@
     <string name="music_share_play">"Redă"</string>
     <string name="music_share_download">"Descarcă"</string>
     <string name="music_account_current">"Activ"</string>
-    <string name="music_discover_title">"Descoperă"</string>
     <string name="music_search_show_all">"Arată tot"</string>
     <string name="music_navidrome_connected_as">"Conectat ca %1$s"</string>
     <string name="music_phone_connected_to">"Conectat la %1$s"</string>
@@ -99,7 +97,6 @@
     <string name="music_settings_pin_library_detail">"Ține playlisturile tale în partea de sus a paginii Acasă"</string>
     <string name="music_settings_reset_rows">"Resetează rândurile din Acasă"</string>
     <string name="music_settings_reset_rows_detail">"Pune fiecare rând la locul lui obișnuit"</string>
-    <string name="music_tab_explore">"Explorează"</string>
     <string name="music_tab_local">"Local"</string>
     <string name="music_sidebar_party">"Petrecere"</string>
     <string name="music_section_jump_back_in">"Reia de unde ai rămas"</string>
@@ -149,7 +146,6 @@
     <string name="music_p2_allow_storage_access">"Permite accesul la stocare"</string>
     <string name="music_p2_allow_storage_access_above_to">"Permite mai sus accesul la stocare pentru a partaja muzica locală."</string>
     <string name="music_p2_artist">"Artist"</string>
-    <string name="music_p2_browse">"RĂSFOIEȘTE"</string>
     <string name="music_p2_canvas_lyrics">"Versuri pe Canvas"</string>
     <string name="music_p2_catalogue_track">"Piesă din catalog"</string>
     <string name="music_p2_choose_download_on_an_album">"Alege Descarcă la un album, playlist sau piesă ca să le păstrezi offline."</string>
@@ -164,7 +160,6 @@
     <string name="music_p2_duration">"Durată"</string>
     <string name="music_p2_exit_canvas">"Ieși din Canvas"</string>
     <string name="music_p2_featured">"Recomandate"</string>
-    <string name="music_p2_find_a_song_an_album">"Găsește o melodie, un album, un artist sau un playlist."</string>
     <string name="music_p2_finding_the_tv_s_network">"Se caută adresa de rețea a televizorului…"</string>
     <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive conectat"</string>
@@ -179,7 +174,6 @@
     <string name="music_p2_lyrics">"Versuri"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Versurile acestei piese nu sunt sincronizate în timp."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Gestionează descărcările, reîncearcă eșecurile și eliberează spațiu în ecranul Descărcări."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Stări, momente și genuri pentru orice cameră de ascultare."</string>
     <string name="music_p2_music_on_this_tv_usb">"Muzica de pe acest TV, unități USB și partajarea din rețea."</string>
     <string name="music_p2_music_playlist">"Playlist de muzică"</string>
     <string name="music_p2_music_video">"Videoclip muzical"</string>
@@ -190,7 +184,6 @@
     <string name="music_p2_no_songs_yet">"Încă nu există melodii"</string>
     <string name="music_p2_not_liked">"Neapreciată"</string>
     <string name="music_p2_nothing_downloaded_yet">"Nimic descărcat încă"</string>
-    <string name="music_p2_nothing_to_explore">"Nimic de explorat"</string>
     <string name="music_p2_nothing_to_play">"Nimic de redat"</string>
     <string name="music_p2_now_playing">"SE REDĂ ACUM"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio are nevoie de permisiune pentru a citi fișierele muzicale de pe acest dispozitiv și de pe unitățile USB."</string>
@@ -202,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"Deschide adresa într-un browser din aceeași rețea Wi-Fi sau Ethernet."</string>
     <string name="music_p2_pause_all">"Pauză la toate"</string>
     <string name="music_p2_play_a_track_to_see">"Redă o piesă ca să-i vezi versurile."</string>
-    <string name="music_p2_playing_from_nuvio_music">"SE REDĂ DIN NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Playlisturile din contul tău YouTube Music vor apărea aici."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Conectează o unitate USB cu fișiere audio, apoi apasă Scanează."</string>
     <string name="music_p2_preparing">"Se pregătește…"</string>
@@ -219,8 +211,6 @@
     <string name="music_p2_scan_the_device_and_any">"Scanează mai întâi dispozitivul și orice unitate USB conectată."</string>
     <string name="music_p2_scanning">"Se scanează…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Se scanează dispozitivul și unitățile conectate…"</string>
-    <string name="music_p2_search_music">"Caută muzică"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Caută melodii, albume, artiști și playlisturi"</string>
     <string name="music_p2_share">"Partajează"</string>
     <string name="music_p2_share_over_network">"Partajează în rețea"</string>
     <string name="music_p2_share_page_qr_code">"Cod QR al paginii de partajare"</string>
@@ -242,7 +232,6 @@
     <string name="music_p2_upload">"Încarcă"</string>
     <string name="music_p2_upload_local_music">"Încarcă muzica locală"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Încarcă piesele locale într-un folder „Nuvio Music” din Drive-ul tău."</string>
-    <string name="music_p2_video">"Video"</string>
     <string name="music_p2_video_upload">"Încărcare video"</string>
     <string name="music_p2_waiting">"Se așteaptă…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Se așteaptă Wi-Fi. Descărcările se reiau pe o rețea fără limită de date."</string>
@@ -256,7 +245,6 @@
     <string name="music_p2_download_failed_retry">"Descărcare eșuată · alege pentru a reîncerca"</string>
     <string name="music_p2_songs_you_like_heart">"Melodiile pe care le apreciezi vor apărea aici. Folosește inima din Se redă acum."</string>
     <string name="music_p2_sign_in_to_see_liked">"Conectează-te la YouTube Music ca să vezi melodiile apreciate și playlisturile."</string>
-    <string name="music_p2_service_no_moods">"Serviciul de muzică nu a trimis nicio stare sau gen."</string>
     <string name="music_integrations_spotify_account">"contul tău Spotify"</string>
     <string name="music_integrations_spotify_subtitle">"Conectează-te pe acest TV sau importă un playlist public."</string>
     <string name="music_p2_playing_from_source">"SE REDĂ DIN %1$s"</string>
@@ -320,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Deschide Navidrome"</string>
     <string name="music_integrations_open_webdav">"Deschide WebDAV"</string>
     <string name="music_link_with_phone">"Asociază cu telefonul"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, import de playlisturi și serverul tău."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, import de playlisturi și serverul tău."</string>
     <string name="music_settings_detail_radio">"Pornește un mix radio când se termină coada."</string>
     <string name="music_settings_detail_skip_silence">"Sare peste pasajele lungi de liniște dintr-o piesă."</string>
     <string name="music_account_scan_or_go">"Scanează codul cu telefonul sau accesează %1$s și introdu:"</string>
@@ -388,18 +376,6 @@
     <string name="music_party_step_add_help">"Ajunge în coada comună."</string>
     <string name="music_party_clear_up_next">"Golește lista următoarelor"</string>
     <string name="music_party_approval_off">"Aprobare: oprită"</string>
-    <string name="music_video_load_failed">"Acest videoclip muzical nu a putut fi încărcat."</string>
-    <string name="music_video_unavailable">"Videoclip indisponibil"</string>
-    <string name="music_video_previous_track">"Piesa anterioară"</string>
-    <string name="music_video_back_resumes">"Înapoi reia melodia"</string>
-    <string name="music_video_forward_10">"Înainte 10 secunde"</string>
-    <string name="music_video_switch_audio">"Treci la audio"</string>
-    <string name="music_video_play_failed">"Acest videoclip muzical nu a putut fi redat."</string>
-    <string name="music_video_back_10">"Înapoi 10 secunde"</string>
-    <string name="music_video_back_song">"Înapoi la melodie"</string>
-    <string name="music_video_label">"VIDEOCLIP MUZICAL"</string>
-    <string name="music_video_next_track">"Piesa următoare"</string>
-    <string name="music_video_back_now_playing">"Înapoi la Se redă acum"</string>
     <string name="music_new_qr">"QR nou"</string>
     <string name="music_phone_wifi_help">"Accesibil doar din aceeași rețea Wi-Fi. Linkul expiră după cinci minute."</string>
     <string name="music_phone_scan_help">"Scanează codul și completează formularul pe telefon. Televizorul păstrează și el ce ai scris."</string>
@@ -422,15 +398,11 @@
     <string name="music_home_daily_mixes">"Mixurile tale zilnice"</string>
     <string name="music_home_daily_mixes_sub">"Artiștii tăi preferați, combinați cu muzică asemănătoare"</string>
     <string name="music_home_from_account">"Din contul tău"</string>
-    <string name="music_discover_learning">"Descoperă încă învață"</string>
     <string name="music_discover_weekly">"Descoperirile săptămânii"</string>
-    <string name="music_discover_weekly_sub">"Mixul tău săptămânal de muzică proaspătă, nou în fiecare săptămână"</string>
     <string name="music_discover_radar">"Radar de lansări"</string>
     <string name="music_discover_radar_sub">"Cele mai noi albume și single-uri de la artiștii pe care îi asculți"</string>
     <string name="music_discover_fans">"Fanilor le mai place"</string>
     <string name="music_discover_fans_sub">"Artiști apropiați de cei pe care îi asculți și pe care nu i-ai ascultat încă"</string>
-    <string name="music_explore_new_releases">"Lansări noi"</string>
-    <string name="music_explore_charts">"Topuri"</string>
     <string name="music_screen_youtube_account">"Cont YouTube Music"</string>
     <string name="music_navidrome_albums">"Albume"</string>
     <string name="music_party_approve">"Aprobă %1$s"</string>
@@ -475,9 +447,6 @@
     <string name="music_share_repeat_one">"Repetă una"</string>
     <string name="music_share_repeat_all">"Repetă tot"</string>
     <string name="music_share_volume">"Volum"</string>
-    <string name="music_discover_empty">"Redă și apreciază câteva melodii, apoi revino pentru un mix săptămânal, lansări noi și artiști asemănători."</string>
-    <string name="music_discover_subtitle">"Muzică nouă pentru tine, aleasă după ce îți place"</string>
-    <string name="music_explore_loading">"Se încarcă lansările noi și topurile…"</string>
     <string name="music_home_building">"Se pregătesc alegerile din ce asculți și apreciezi…"</string>
     <string name="music_home_from_youtube">"DE PE YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify conectat."</string>
@@ -547,7 +516,6 @@
     <string name="music_youtube_music_busy">"YouTube Music e ocupat; se așteaptă 20 de secunde."</string>
     <string name="music_youtube_music_limited">"YouTube Music limitează temporar cererile. Așteaptă câteva minute, apoi sincronizează din nou. Piesele deja adăugate sunt în siguranță."</string>
     <string name="music_spotify_syncing">"Se sincronizează Spotify…"</string>
-    <string name="music_library_playlist_label">"PLAYLIST"</string>
     <string name="music_optional">"opțional"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d din %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d din %3$d…"</string>
@@ -608,4 +576,26 @@
     <string name="music_spotify_sync_added">S-au adăugat %1$s piese apreciate și %2$s piese din %3$s playlisturi Spotify.</string>
     <string name="music_mix_because">Pentru că ați ascultat %1$s</string>
     <string name="music_mix_daily">Mix zilnic %1$s</string>
+    <string name="music_tab_discover">"Descoperă"</string>
+    <string name="music_discover_learning">"Descoperă încă învață"</string>
+    <string name="music_discover_subtitle">"Muzică nouă pentru tine, aleasă după ce îți place"</string>
+    <string name="music_tab_new">"Noutăți"</string>
+    <string name="music_new_subtitle">"Albume noi, single-uri și ce urcă în topuri"</string>
+    <string name="music_home_find_mood">"Găsește-ți starea de spirit"</string>
+    <string name="music_listenbrainz_help">"Păstrează un istoric a ceea ce asculți pe ListenBrainz sau pe propriul server care funcționează la fel."</string>
+    <string name="music_listenbrainz_token">"Token de utilizator"</string>
+    <string name="music_listenbrainz_token_hint">"Din pagina de setări ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Server"</string>
+    <string name="music_listenbrainz_server_help">"Lasă Server gol pentru ListenBrainz în sine."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz nu a putut fi conectat. Verifică tokenul și încearcă din nou."</string>
+    <string name="music_welcome_title">"Bun venit la Muzică"</string>
+    <string name="music_welcome_subtitle">"Conectează un cont ca să vezi playlisturile și recomandările tale."</string>
+    <string name="music_welcome_youtube">"Conectează YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Playlisturile, melodiile apreciate și recomandările tale"</string>
+    <string name="music_welcome_spotify">"Conectează Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Copiază playlisturile și melodiile apreciate în Muzică"</string>
+    <string name="music_welcome_skip">"Omite deocamdată"</string>
+    <string name="music_welcome_skip_hint">"Le poți face pe amândouă mai târziu din butoanele de cont și setări"</string>
+    <string name="music_column_song">"Melodie"</string>
+    <string name="music_column_time">"Durată"</string>
 </resources>

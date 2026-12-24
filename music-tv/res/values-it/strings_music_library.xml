@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Ricerca dei brani…</string>
     <string name="music_lib_downloading_n">Download di %d brani</string>
     <string name="music_lib_none_found">Nessun brano trovato</string>
+    <string name="music_stat_plays">"Brani riprodotti"</string>
+    <string name="music_stat_artists">"Artisti ascoltati"</string>
+    <string name="music_stat_top_artist">"Artista preferito"</string>
+    <string name="music_stat_top_song">"Brano preferito"</string>
 </resources>

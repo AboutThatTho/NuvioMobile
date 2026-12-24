@@ -88,7 +88,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 305 in 181 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 307 in 182 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -296,11 +296,12 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `UpdateDialogs.kt` ×3
 - `music/`
   - `MusicEmbyScreen.kt`
+  - `MusicFirstRun.kt`
   - `MusicItemMenu.kt`
+  - `MusicLibraryPage.kt` ×2
   - `MusicNowPlayingScreen.kt`
   - `MusicPhoneLinkPanel.kt`
   - `MusicSettingsScreen.kt`
-  - `MusicVideoPlayerScreen.kt`
 - `radio/`
   - `RadioTab.kt`
 
@@ -411,7 +412,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 190 in 84 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 189 in 83 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -514,7 +515,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `YouTubePlayerPanel.kt`
 - `music/`
   - `MusicControls.kt`
-  - `MusicSearchScreen.kt`
   - `MusicSpotifyCard.kt`
 
 ## Cards
@@ -673,7 +673,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 83 in 39 files.
+Other values of the theme (`NuvioTheme.skin`). 84 in 39 files.
 
 - `./`
   - `MainActivity.kt`
@@ -722,7 +722,7 @@ Other values of the theme (`NuvioTheme.skin`). 83 in 39 files.
 - `ui/theme/`
   - `NuvioButtonColors.kt` ×2
 - `music/`
-  - `MusicControls.kt`
+  - `MusicControls.kt` ×2
   - `MusicSpotifyCard.kt`
 
 ## Not themed, on purpose

@@ -84,6 +84,13 @@
         <input id="sp-playlist" type="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="https://open.spotify.com/playlist/...">
       </div>
 
+      <div id="listenbrainz" class="target hidden">
+        <label for="lb-token">User token</label>
+        <input id="lb-token" type="password" autocomplete="off" placeholder="From your ListenBrainz settings page">
+        <label for="lb-server">Server</label>
+        <input id="lb-server" type="url" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="optional">
+      </div>
+
       <button id="connect" type="submit">Connect</button>
     </form>
 
@@ -103,7 +110,7 @@
 <script>
 (() => {
   const target = new URLSearchParams(location.search).get('target') || 'webdav';
-  if (target !== 'webdav' && target !== 'lastfm' && target !== 'spotify') {
+  if (target !== 'webdav' && target !== 'lastfm' && target !== 'spotify' && target !== 'listenbrainz') {
     document.getElementById('form').remove();
     document.getElementById('title').textContent = 'Invalid setup link';
     document.getElementById('lead').textContent = 'Open a new link from your TV.';
@@ -119,17 +126,20 @@
   const notes = {
     webdav: 'The TV tests the folder before saving. Credentials are stored on the TV for streaming.',
     lastfm: 'Sign in with your Last.fm account. The password is sent once to Last.fm and never stored; only the session key stays on the TV.',
-    spotify: 'The playlist must be public. The first 100 songs are matched on YouTube Music.'
+    spotify: 'The playlist must be public. The first 100 songs are matched on YouTube Music.',
+    listenbrainz: 'Your token is on listenbrainz.org under Settings. Leave Server empty unless you run your own.'
   };
   const titles = {
     webdav: 'Link WebDAV',
     lastfm: 'Link Last.fm',
-    spotify: 'Copy a Spotify playlist'
+    spotify: 'Copy a Spotify playlist',
+    listenbrainz: 'Link ListenBrainz'
   };
   const leads = {
     webdav: 'Type the collection URL and credentials here instead of the TV remote.',
     lastfm: 'Type your Last.fm username and password here instead of the TV remote.',
-    spotify: 'Paste the link of a public playlist; the TV copies it into your Library.'
+    spotify: 'Paste the link of a public playlist; the TV copies it into your Library.',
+    listenbrainz: 'Paste your user token here instead of typing it with the TV remote.'
   };
   document.getElementById(target).classList.remove('hidden');
   document.getElementById('title').textContent = titles[target] || 'Link a service';
@@ -152,6 +162,8 @@
       username: document.getElementById('wd-user').value.trim(),
       password: document.getElementById('wd-pass').value,
       lastfmUsername: document.getElementById('lf-user').value.trim(),
+      token: document.getElementById('lb-token').value.trim(),
+      server: document.getElementById('lb-server').value.trim(),
       playlist: document.getElementById('sp-playlist').value.trim(),
       lastfmPassword: document.getElementById('lf-pass').value
     };

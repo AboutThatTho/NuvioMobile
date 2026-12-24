@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Vyhledávání skladeb…</string>
     <string name="music_lib_downloading_n">Stahování skladeb: %d</string>
     <string name="music_lib_none_found">Žádné skladby nenalezeny</string>
+    <string name="music_stat_plays">"Přehrané skladby"</string>
+    <string name="music_stat_artists">"Poslouchaní interpreti"</string>
+    <string name="music_stat_top_artist">"Nejposlouchanější interpret"</string>
+    <string name="music_stat_top_song">"Nejposlouchanější skladba"</string>
 </resources>

@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Buscando canciones…</string>
     <string name="music_lib_downloading_n">Descargando %d canciones</string>
     <string name="music_lib_none_found">No se encontraron canciones</string>
+    <string name="music_stat_plays">"Canciones reproducidas"</string>
+    <string name="music_stat_artists">"Artistas escuchados"</string>
+    <string name="music_stat_top_artist">"Artista principal"</string>
+    <string name="music_stat_top_song">"Canción principal"</string>
 </resources>

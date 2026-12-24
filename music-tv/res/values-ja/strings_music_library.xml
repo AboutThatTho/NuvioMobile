@@ -31,4 +31,8 @@
     <string name="music_lib_finding">曲を検索中…</string>
     <string name="music_lib_downloading_n">%d曲をダウンロード中</string>
     <string name="music_lib_none_found">曲が見つかりません</string>
+    <string name="music_stat_plays">"再生した曲"</string>
+    <string name="music_stat_artists">"聴いたアーティスト"</string>
+    <string name="music_stat_top_artist">"トップアーティスト"</string>
+    <string name="music_stat_top_song">"トップソング"</string>
 </resources>

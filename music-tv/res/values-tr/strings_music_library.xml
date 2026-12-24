@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Şarkılar aranıyor…</string>
     <string name="music_lib_downloading_n">%d şarkı indiriliyor</string>
     <string name="music_lib_none_found">Şarkı bulunamadı</string>
+    <string name="music_stat_plays">"Çalınan şarkılar"</string>
+    <string name="music_stat_artists">"Dinlenen sanatçılar"</string>
+    <string name="music_stat_top_artist">"En çok dinlenen sanatçı"</string>
+    <string name="music_stat_top_song">"En çok dinlenen şarkı"</string>
 </resources>

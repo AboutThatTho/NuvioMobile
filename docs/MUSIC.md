@@ -9,9 +9,19 @@ NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a 
 - Its look is Nuvio's (`docs/THEME.md`), not upstream's: keep that when porting. Buttons, filters, player buttons,
   highlights, page headers and panels all come from `MusicControls.kt`; colours from `MusicPalette` (`MusicLook.kt`),
   text sizes from `MusicType`. Menus and pop-ups are `MuiMenu` / `NuvioDialog`. No page draws its own button.
+- Larger tiles are in `MusicTiles.kt`: tall cards and mix tiles in their cover's own colour (`MusicArtColors.kt`), the
+  two-column song list (`MusicLayoutShelf` picks it for songs) and the tab's name (`MusicTabTitle`).
+- Home's hero (`MusicHero.kt`) shows picks from the first shelves; its picture is drawn behind the tabs by `MusicScreen`.
+- Search is nuTube's box (`youtube/NuTubeSearchBox.kt`) at the start of the top bar; `MusicSearchScreen.kt` is only the results. Before a search, `MusicTab.SEARCH` shows the moods.
+- A page about one collection (album, playlist, artist, Liked Songs, History) is built from `MusicCollectionPage.kt`; what is
+  behind it is a `MusicPageArt`, drawn behind the tabs by `MusicScreen`. Now Playing's right side is `MusicNowPlayingPanels.kt`, its lyrics
+  `MusicLyricsPanel.kt`.
+- Music videos play in nuTube's player, never one of Music's own: `MusicVideoSession.kt` keeps the queue, the starting
+  point and the way back to the song. The player's side is in `NuvioNavPlayerRoute.kt` and `NuTubeBackgroundPlayerHooks`.
 - Phones: every page works by touch, upright and sideways (`MusicPageHeader`, `MusicPair`, `MusicTextAndActions` and
   `NowPlayingHalves` stack there). A new hold-OK menu needs `mobileHold` beside its key handler.
 - Ours, not upstream's (keep them when porting): Emby / Jellyfin as a source (`MusicEmby*.kt`; song ids `emby:<id>`);
   Spotify (`MusicSpotify*.kt`, `SpotifyLoginActivity.kt`, `spotifyweb/`): sign in on Spotify's own page and copy your
   playlists and Liked Songs, or copy one public playlist by its link;
   Gemini picks (`MusicGemini*.kt`, `GeminiKeyStore.kt`): rows on Music's home, from your own key in Integrations.
+  ListenBrainz (`MusicListenBrainz*.kt`): sent beside Last.fm by `MusicScrobbler.kt`, also to a server that speaks its language.

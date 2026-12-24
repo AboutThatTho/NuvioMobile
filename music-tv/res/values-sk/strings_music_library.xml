@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Hľadajú sa skladby…</string>
     <string name="music_lib_downloading_n">Sťahujú sa skladby: %d</string>
     <string name="music_lib_none_found">Žiadne skladby sa nenašli</string>
+    <string name="music_stat_plays">"Prehrané skladby"</string>
+    <string name="music_stat_artists">"Počúvaní interpreti"</string>
+    <string name="music_stat_top_artist">"Najpočúvanejší interpret"</string>
+    <string name="music_stat_top_song">"Najpočúvanejšia skladba"</string>
 </resources>

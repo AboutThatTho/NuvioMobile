@@ -35,7 +35,6 @@
     <string name="music_p2_waiting_for_approval">"Čeka se odobrenje…"</string>
     <string name="music_p2_downloading_pct">"Preuzimanje · %1$d%%"</string>
     <string name="music_p2_connected_as">"Povezano kao %1$s"</string>
-    <string name="music_tab_discover">"Otkrij"</string>
     <string name="music_sources_on">"Uključeno"</string>
     <string name="music_sources_off">"Isključeno"</string>
     <string name="music_gemini_cancel">"Odustani"</string>
@@ -66,7 +65,6 @@
     <string name="music_share_play">"Reproduciraj"</string>
     <string name="music_share_download">"Preuzmi"</string>
     <string name="music_account_current">"Aktualna"</string>
-    <string name="music_discover_title">"Otkrij"</string>
     <string name="music_search_show_all">"Prikaži sve"</string>
     <string name="music_navidrome_connected_as">"Povezano kao %1$s"</string>
     <string name="music_phone_connected_to">"Povezano na %1$s"</string>
@@ -97,7 +95,6 @@
     <string name="music_settings_pin_library_detail">"Tvoji popisi ostaju na vrhu Početne"</string>
     <string name="music_settings_reset_rows">"Vrati retke Početne"</string>
     <string name="music_settings_reset_rows_detail">"Vraća svaki redak na uobičajeno mjesto"</string>
-    <string name="music_tab_explore">"Istraži"</string>
     <string name="music_tab_local">"Lokalno"</string>
     <string name="music_sidebar_party">"Tulum"</string>
     <string name="music_section_jump_back_in">"Vrati se slušanju"</string>
@@ -148,7 +145,6 @@
     <string name="music_p2_allow_storage_access">"Dopusti pristup pohrani"</string>
     <string name="music_p2_allow_storage_access_above_to">"Za dijeljenje lokalne glazbe gore dopusti pristup pohrani."</string>
     <string name="music_p2_artist">"Izvođač"</string>
-    <string name="music_p2_browse">"PREGLEDAJ"</string>
     <string name="music_p2_canvas_lyrics">"Canvas tekst pjesme"</string>
     <string name="music_p2_catalogue_track">"Pjesma iz kataloga"</string>
     <string name="music_p2_choose_download_on_an_album">"Za slušanje bez mreže odaberi Preuzmi na albumu, popisu ili pjesmi."</string>
@@ -163,7 +159,6 @@
     <string name="music_p2_duration">"Trajanje"</string>
     <string name="music_p2_exit_canvas">"Izađi iz canvasa"</string>
     <string name="music_p2_featured">"Izdvojeno"</string>
-    <string name="music_p2_find_a_song_an_album">"Pronađi pjesmu, album, izvođača ili popis."</string>
     <string name="music_p2_finding_the_tv_s_network">"Traži se mrežna adresa televizora…"</string>
     <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive je povezan"</string>
@@ -178,7 +173,6 @@
     <string name="music_p2_lyrics">"Tekst"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Tekst ove pjesme nije vremenski usklađen."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Upravljaj preuzimanjima, ponovi neuspjela i oslobodi prostor na zaslonu Preuzimanja."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Raspoloženja, trenuci i žanrovi za svako slušanje."</string>
     <string name="music_p2_music_on_this_tv_usb">"Glazba na ovom televizoru, USB pogonima i mrežnoj dijeljenoj mapi."</string>
     <string name="music_p2_music_playlist">"Glazbeni popis"</string>
     <string name="music_p2_music_video">"Glazbeni spot"</string>
@@ -189,7 +183,6 @@
     <string name="music_p2_no_songs_yet">"Još nema pjesama"</string>
     <string name="music_p2_not_liked">"Nije označeno sa Sviđa mi se"</string>
     <string name="music_p2_nothing_downloaded_yet">"Još ništa nije preuzeto"</string>
-    <string name="music_p2_nothing_to_explore">"Nema se što istražiti"</string>
     <string name="music_p2_nothing_to_play">"Nema se što reproducirati"</string>
     <string name="music_p2_now_playing">"SADA SVIRA"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio treba dopuštenje za čitanje glazbenih datoteka na ovom uređaju i USB pogonima."</string>
@@ -201,7 +194,6 @@
     <string name="music_p2_open_the_address_in_a">"Otvori adresu u pregledniku na istoj Wi-Fi ili Ethernet mreži."</string>
     <string name="music_p2_pause_all">"Pauziraj sve"</string>
     <string name="music_p2_play_a_track_to_see">"Pusti pjesmu da vidiš njezin tekst."</string>
-    <string name="music_p2_playing_from_nuvio_music">"SVIRA IZ NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Ovdje će se pojaviti popisi s tvog YouTube Music računa."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Priključi USB pogon sa zvučnim datotekama i pritisni Skeniraj."</string>
     <string name="music_p2_preparing">"Priprema…"</string>
@@ -218,8 +210,6 @@
     <string name="music_p2_scan_the_device_and_any">"Najprije skeniraj uređaj i priključene USB pogone."</string>
     <string name="music_p2_scanning">"Skeniranje…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Skeniraju se uređaj i priključeni pogoni…"</string>
-    <string name="music_p2_search_music">"Pretraži glazbu"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Pretraži pjesme, albume, izvođače i popise"</string>
     <string name="music_p2_share">"Podijeli"</string>
     <string name="music_p2_share_over_network">"Dijeli preko mreže"</string>
     <string name="music_p2_share_page_qr_code">"QR kod stranice za dijeljenje"</string>
@@ -240,7 +230,6 @@
     <string name="music_p2_upload">"Prenesi"</string>
     <string name="music_p2_upload_local_music">"Prenesi lokalnu glazbu"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Prenosi lokalne pjesme u mapu „Nuvio Music“ na tvom Disku."</string>
-    <string name="music_p2_video">"Video"</string>
     <string name="music_p2_video_upload">"Prijenos videozapisa"</string>
     <string name="music_p2_waiting">"Čekanje…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Čeka se Wi-Fi. Preuzimanja se nastavljaju na mreži bez ograničenja prometa."</string>
@@ -254,7 +243,6 @@
     <string name="music_p2_download_failed_retry">"Preuzimanje nije uspjelo · odaberi za ponovni pokušaj"</string>
     <string name="music_p2_songs_you_like_heart">"Ovdje će se pojaviti pjesme koje ti se sviđaju. Upotrijebi srce na zaslonu Sada svira."</string>
     <string name="music_p2_sign_in_to_see_liked">"Prijavi se u YouTube Music da vidiš pjesme koje ti se sviđaju i popise."</string>
-    <string name="music_p2_service_no_moods">"Glazbena usluga nije poslala nijedno raspoloženje ni žanr."</string>
     <string name="music_integrations_spotify_account">"tvoj Spotify račun"</string>
     <string name="music_integrations_spotify_subtitle">"Prijavi se na ovom televizoru ili uvezi javni popis."</string>
     <string name="music_p2_playing_from_source">"SVIRA IZ %1$s"</string>
@@ -318,7 +306,7 @@
     <string name="music_integrations_open_navidrome">"Otvori Navidrome"</string>
     <string name="music_integrations_open_webdav">"Otvori WebDAV"</string>
     <string name="music_link_with_phone">"Poveži mobitelom"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, uvoz popisa i vlastiti poslužitelj."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, uvoz popisa i vlastiti poslužitelj."</string>
     <string name="music_settings_detail_radio">"Pokreće radijski miks kad red čekanja završi."</string>
     <string name="music_settings_detail_skip_silence">"Preskače duge tihe dijelove unutar pjesme."</string>
     <string name="music_account_scan_or_go">"Skeniraj kod mobitelom ili otvori %1$s i upiši:"</string>
@@ -386,18 +374,6 @@
     <string name="music_party_step_add_help">"Ide u zajednički red."</string>
     <string name="music_party_clear_up_next">"Očisti red sljedećih"</string>
     <string name="music_party_approval_off">"Odobravanje: isključeno"</string>
-    <string name="music_video_load_failed">"Ovaj se glazbeni spot nije mogao učitati."</string>
-    <string name="music_video_unavailable">"Videozapis nije dostupan"</string>
-    <string name="music_video_previous_track">"Prethodna pjesma"</string>
-    <string name="music_video_back_resumes">"Tipka Natrag vraća na pjesmu"</string>
-    <string name="music_video_forward_10">"Naprijed 10 sekundi"</string>
-    <string name="music_video_switch_audio">"Prebaci na zvuk"</string>
-    <string name="music_video_play_failed">"Ovaj se glazbeni spot nije mogao reproducirati."</string>
-    <string name="music_video_back_10">"Natrag 10 sekundi"</string>
-    <string name="music_video_back_song">"Natrag na pjesmu"</string>
-    <string name="music_video_label">"GLAZBENI SPOT"</string>
-    <string name="music_video_next_track">"Sljedeća pjesma"</string>
-    <string name="music_video_back_now_playing">"Natrag na Sada svira"</string>
     <string name="music_new_qr">"Novi QR"</string>
     <string name="music_phone_wifi_help">"Dostupno samo na istoj Wi-Fi mreži. Poveznica istječe nakon pet minuta."</string>
     <string name="music_phone_scan_help">"Skeniraj kod i ispuni obrazac na mobitelu. Upisano ostaje i u obrascu na televizoru."</string>
@@ -420,15 +396,11 @@
     <string name="music_home_daily_mixes">"Tvoji dnevni miksevi"</string>
     <string name="music_home_daily_mixes_sub">"Tvoji omiljeni izvođači pomiješani sa sličnom glazbom"</string>
     <string name="music_home_from_account">"S tvog računa"</string>
-    <string name="music_discover_learning">"Otkrivanje još uči"</string>
     <string name="music_discover_weekly">"Tjedna otkrića"</string>
-    <string name="music_discover_weekly_sub">"Tvoj tjedni miks nove glazbe — svaki tjedan nov"</string>
     <string name="music_discover_radar">"Radar izdanja"</string>
     <string name="music_discover_radar_sub">"Najnoviji albumi i singlovi izvođača koje slušaš"</string>
     <string name="music_discover_fans">"Obožavatelji vole i"</string>
     <string name="music_discover_fans_sub">"Izvođači bliski onima koje slušaš, a još ih nisi čuo"</string>
-    <string name="music_explore_new_releases">"Nova izdanja"</string>
-    <string name="music_explore_charts">"Top ljestvice"</string>
     <string name="music_screen_youtube_account">"YouTube Music račun"</string>
     <string name="music_navidrome_albums">"Albumi"</string>
     <string name="music_party_approve">"Odobri %1$s"</string>
@@ -473,9 +445,6 @@
     <string name="music_share_repeat_one">"Ponavljaj jednu"</string>
     <string name="music_share_repeat_all">"Ponavljaj sve"</string>
     <string name="music_share_volume">"Glasnoća"</string>
-    <string name="music_discover_empty">"Poslušaj i označi nekoliko pjesama, pa se vrati po tjedni miks, nova izdanja i srodne izvođače."</string>
-    <string name="music_discover_subtitle">"Glazba nova za tebe, odabrana prema onome što voliš"</string>
-    <string name="music_explore_loading">"Učitavaju se nova izdanja i ljestvice…"</string>
     <string name="music_home_building">"Slaže se izbor prema onome što slušaš i voliš…"</string>
     <string name="music_home_from_youtube">"IZ YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify je povezan."</string>
@@ -545,7 +514,6 @@
     <string name="music_youtube_music_busy">"YouTube Music je zauzet; čeka se 20 sekundi."</string>
     <string name="music_youtube_music_limited">"YouTube Music privremeno ograničava zahtjeve. Pričekaj nekoliko minuta pa ponovno sinkroniziraj. Već dodane pjesme su sigurne."</string>
     <string name="music_spotify_syncing">"Sinkronizira se Spotify…"</string>
-    <string name="music_library_playlist_label">"POPIS"</string>
     <string name="music_optional">"neobavezno"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d od %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d od %3$d…"</string>
@@ -608,4 +576,26 @@
     <string name="music_spotify_sync_added">Dodane pjesme koje vam se sviđaju: %1$s, pjesme s popisa: %2$s (Spotify popisi: %3$s).</string>
     <string name="music_mix_because">Jer ste slušali %1$s</string>
     <string name="music_mix_daily">Dnevni mix %1$s</string>
+    <string name="music_tab_discover">"Otkrij"</string>
+    <string name="music_discover_learning">"Otkrivanje još uči"</string>
+    <string name="music_discover_subtitle">"Glazba nova za tebe, odabrana prema onome što voliš"</string>
+    <string name="music_tab_new">"Novo"</string>
+    <string name="music_new_subtitle">"Novi albumi, singlovi i ono što se penje na ljestvicama"</string>
+    <string name="music_home_find_mood">"Pronađi raspoloženje"</string>
+    <string name="music_listenbrainz_help">"Čuvaj povijest slušanja na ListenBrainzu ili na vlastitom poslužitelju koji radi isto."</string>
+    <string name="music_listenbrainz_token">"Korisnički token"</string>
+    <string name="music_listenbrainz_token_hint">"Sa stranice postavki ListenBrainza"</string>
+    <string name="music_listenbrainz_server">"Poslužitelj"</string>
+    <string name="music_listenbrainz_server_help">"Ostavi polje Poslužitelj prazno za sam ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Povezivanje s ListenBrainzom nije uspjelo. Provjeri token i pokušaj ponovno."</string>
+    <string name="music_welcome_title">"Dobro došli u Glazbu"</string>
+    <string name="music_welcome_subtitle">"Poveži račun da vidiš svoje popise i preporuke."</string>
+    <string name="music_welcome_youtube">"Poveži YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Tvoji popisi, omiljene pjesme i preporuke"</string>
+    <string name="music_welcome_spotify">"Poveži Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Kopira tvoje popise i omiljene pjesme u Glazbu"</string>
+    <string name="music_welcome_skip">"Preskoči zasad"</string>
+    <string name="music_welcome_skip_hint">"Oboje možeš učiniti kasnije pomoću gumba za račun i postavke"</string>
+    <string name="music_column_song">"Pjesma"</string>
+    <string name="music_column_time">"Trajanje"</string>
 </resources>

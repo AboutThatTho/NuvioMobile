@@ -21,7 +21,8 @@ enum class MusicHomeRow(@StringRes val labelRes: Int, val id: String) {
     GEMINI_ALBUMS(R.string.music_gemini_albums_title, "gemini_albums"),
     PLAYLISTS(R.string.music_home_your_playlists, "playlists"),
     ACCOUNT_PLAYLISTS(R.string.music_home_from_account, "account_playlists"),
-    RADIO(R.string.radio_music_home_row, "radio");
+    RADIO(R.string.radio_music_home_row, "radio"),
+    MOODS(R.string.music_home_find_mood, "moods");
 
     companion object {
         fun fromId(id: String): MusicHomeRow? = entries.firstOrNull { it.id == id }

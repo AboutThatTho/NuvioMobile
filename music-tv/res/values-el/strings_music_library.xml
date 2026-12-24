@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Εύρεση τραγουδιών…</string>
     <string name="music_lib_downloading_n">Λήψη %d τραγουδιών</string>
     <string name="music_lib_none_found">Δεν βρέθηκαν τραγούδια</string>
+    <string name="music_stat_plays">"Τραγούδια που παίχτηκαν"</string>
+    <string name="music_stat_artists">"Καλλιτέχνες που ακούσατε"</string>
+    <string name="music_stat_top_artist">"Κορυφαίος καλλιτέχνης"</string>
+    <string name="music_stat_top_song">"Κορυφαίο τραγούδι"</string>
 </resources>

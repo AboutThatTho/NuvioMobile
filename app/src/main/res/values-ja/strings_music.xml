@@ -35,10 +35,8 @@
     <string name="music_p2_streaming">"ストリーミング"</string>
     <string name="music_p2_this_device">"この端末"</string>
     <string name="music_p2_up_next">"次のエピソード"</string>
-    <string name="music_p2_video">"映像"</string>
     <string name="music_p2_downloading_pct">"ダウンロード中 · %1$d%%"</string>
     <string name="music_p2_connected_as">"%1$s として接続中"</string>
-    <string name="music_tab_discover">"ディスカバー"</string>
     <string name="music_sources_on">"オン"</string>
     <string name="music_sources_off">"オフ"</string>
     <string name="music_gemini_cancel">"キャンセル"</string>
@@ -69,7 +67,6 @@
     <string name="music_share_play">"再生"</string>
     <string name="music_share_download">"ダウンロード"</string>
     <string name="music_account_current">"放送中"</string>
-    <string name="music_discover_title">"ディスカバー"</string>
     <string name="music_search_show_all">"すべて表示"</string>
     <string name="music_navidrome_connected_as">"%1$s として接続中"</string>
     <string name="music_phone_connected_to">"%1$s に接続済み"</string>
@@ -100,7 +97,6 @@
     <string name="music_settings_pin_library_detail">"プレイリストをホームの一番上に置きます"</string>
     <string name="music_settings_reset_rows">"ホーム行をリセット"</string>
     <string name="music_settings_reset_rows_detail">"すべての行を通常の位置に戻します"</string>
-    <string name="music_tab_explore">"見つける"</string>
     <string name="music_tab_local">"ローカル"</string>
     <string name="music_sidebar_party">"パーティー"</string>
     <string name="music_section_jump_back_in">"続きから聴く"</string>
@@ -150,7 +146,6 @@
     <string name="music_p2_allow_storage_access">"ストレージへのアクセスを許可"</string>
     <string name="music_p2_allow_storage_access_above_to">"ローカルの音楽を共有するには、上でストレージへのアクセスを許可してください。"</string>
     <string name="music_p2_artist">"アーティスト"</string>
-    <string name="music_p2_browse">"閲覧"</string>
     <string name="music_p2_canvas_lyrics">"Canvas 歌詞"</string>
     <string name="music_p2_catalogue_track">"カタログの曲"</string>
     <string name="music_p2_choose_download_on_an_album">"アルバム、プレイリスト、曲で「ダウンロード」を選ぶと、オフラインで利用できます。"</string>
@@ -165,7 +160,6 @@
     <string name="music_p2_duration">"再生時間"</string>
     <string name="music_p2_exit_canvas">"Canvas を終了"</string>
     <string name="music_p2_featured">"注目"</string>
-    <string name="music_p2_find_a_song_an_album">"曲、アルバム、アーティスト、プレイリストを探せます。"</string>
     <string name="music_p2_finding_the_tv_s_network">"TVのネットワークアドレスを確認中…"</string>
     <string name="music_p2_format">"形式"</string>
     <string name="music_p2_google_drive_connected">"Google ドライブに接続しました"</string>
@@ -180,7 +174,6 @@
     <string name="music_p2_lyrics">"歌詞"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"この曲の歌詞は時間同期に対応していません。"</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"ダウンロードの管理、失敗の再試行、空き容量の確保はダウンロード画面で行えます。"</string>
-    <string name="music_p2_moods_moments_and_genres_for">"どんな場面にも合うムード、シーン、ジャンル。"</string>
     <string name="music_p2_music_on_this_tv_usb">"このTV、USBドライブ、ネットワーク共有の音楽。"</string>
     <string name="music_p2_music_playlist">"音楽プレイリスト"</string>
     <string name="music_p2_music_video">"ミュージックビデオ"</string>
@@ -191,7 +184,6 @@
     <string name="music_p2_no_songs_yet">"曲はまだありません"</string>
     <string name="music_p2_not_liked">"未評価"</string>
     <string name="music_p2_nothing_downloaded_yet">"ダウンロードした項目はまだありません"</string>
-    <string name="music_p2_nothing_to_explore">"表示する項目がありません"</string>
     <string name="music_p2_nothing_to_play">"再生する項目がありません"</string>
     <string name="music_p2_now_playing">"再生中"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"このデバイスとUSBドライブの音楽ファイルを読み込むには、Nuvioに権限が必要です。"</string>
@@ -203,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"同じWi-Fiまたは有線ネットワークのブラウザでアドレスを開いてください。"</string>
     <string name="music_p2_pause_all">"すべて一時停止"</string>
     <string name="music_p2_play_a_track_to_see">"曲を再生すると歌詞が表示されます。"</string>
-    <string name="music_p2_playing_from_nuvio_music">"NUVIO MUSIC から再生中"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"YouTube Music アカウントのプレイリストがここに表示されます。"</string>
     <string name="music_p2_plug_in_a_usb_drive">"音声ファイルが入ったUSBドライブを接続して、「スキャン」を押してください。"</string>
     <string name="music_p2_preparing">"準備中…"</string>
@@ -220,8 +211,6 @@
     <string name="music_p2_scan_the_device_and_any">"先に本体と接続中のUSBドライブをスキャンしてください。"</string>
     <string name="music_p2_scanning">"スキャン中…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"本体と接続中のドライブをスキャン中…"</string>
-    <string name="music_p2_search_music">"音楽を検索"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"曲、アルバム、アーティスト、プレイリストを検索"</string>
     <string name="music_p2_share">"共有"</string>
     <string name="music_p2_share_over_network">"ネットワークで共有"</string>
     <string name="music_p2_share_page_qr_code">"共有ページのQRコード"</string>
@@ -256,7 +245,6 @@
     <string name="music_p2_download_failed_retry">"ダウンロード失敗 · 選択して再試行"</string>
     <string name="music_p2_songs_you_like_heart">"高評価した曲がここに表示されます。再生中画面のハートを使ってください。"</string>
     <string name="music_p2_sign_in_to_see_liked">"高評価した曲やプレイリストを表示するには、YouTube Music にサインインしてください。"</string>
-    <string name="music_p2_service_no_moods">"音楽サービスからムードやジャンルが送られてきませんでした。"</string>
     <string name="music_integrations_spotify_account">"Spotify アカウント"</string>
     <string name="music_integrations_spotify_subtitle">"このTVでサインインするか、公開プレイリストをインポートします。"</string>
     <string name="music_p2_playing_from_source">"%1$s から再生中"</string>
@@ -320,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Navidromeを開く"</string>
     <string name="music_integrations_open_webdav">"WebDAVを開く"</string>
     <string name="music_link_with_phone">"スマホで連携"</string>
-    <string name="music_integrations_subtitle">"scrobble、プレイリストのインポート、自分のサーバー。"</string>
+    <string name="music_integrations_subtitle">"Last.fm、ListenBrainz、プレイリストのインポート、自分のサーバー。"</string>
     <string name="music_settings_detail_radio">"キューが終わるとラジオミックスを始めます。"</string>
     <string name="music_settings_detail_skip_silence">"曲中の長い無音部分をスキップします。"</string>
     <string name="music_account_scan_or_go">"スマートフォンでコードを読み取るか、%1$s を開いて次を入力してください:"</string>
@@ -388,18 +376,6 @@
     <string name="music_party_step_add_help">"共有キューに追加されます。"</string>
     <string name="music_party_clear_up_next">"次の曲を消去"</string>
     <string name="music_party_approval_off">"承認制: オフ"</string>
-    <string name="music_video_load_failed">"このミュージックビデオを読み込めませんでした。"</string>
-    <string name="music_video_unavailable">"動画を再生できません"</string>
-    <string name="music_video_previous_track">"前の曲"</string>
-    <string name="music_video_back_resumes">"戻るで曲に復帰"</string>
-    <string name="music_video_forward_10">"10秒進む"</string>
-    <string name="music_video_switch_audio">"音声に切替"</string>
-    <string name="music_video_play_failed">"このミュージックビデオを再生できませんでした。"</string>
-    <string name="music_video_back_10">"10秒戻る"</string>
-    <string name="music_video_back_song">"曲に戻る"</string>
-    <string name="music_video_label">"ミュージックビデオ"</string>
-    <string name="music_video_next_track">"次の曲"</string>
-    <string name="music_video_back_now_playing">"再生中画面に戻る"</string>
     <string name="music_new_qr">"新しいQR"</string>
     <string name="music_phone_wifi_help">"同じWi-Fiからのみアクセスできます。このリンクは5分で失効します。"</string>
     <string name="music_phone_scan_help">"コードを読み取り、スマートフォンでフォームに入力してください。TVのフォームでも入力できます。"</string>
@@ -422,15 +398,11 @@
     <string name="music_home_daily_mixes">"今日のミックス"</string>
     <string name="music_home_daily_mixes_sub">"好きなアーティストと似た音楽をブレンド"</string>
     <string name="music_home_from_account">"あなたのアカウントから"</string>
-    <string name="music_discover_learning">"ディスカバーは学習中です"</string>
     <string name="music_discover_weekly">"Discover Weekly"</string>
-    <string name="music_discover_weekly_sub">"新しい音楽の週間ミックステープ。毎週更新"</string>
     <string name="music_discover_radar">"Release Radar"</string>
     <string name="music_discover_radar_sub">"よく聴くアーティストの最新アルバムとシングル"</string>
     <string name="music_discover_fans">"ファンに人気のアーティスト"</string>
     <string name="music_discover_fans_sub">"よく聴くアーティストに近い、まだ聴いていないアーティスト"</string>
-    <string name="music_explore_new_releases">"ニューリリース"</string>
-    <string name="music_explore_charts">"チャート"</string>
     <string name="music_screen_youtube_account">"YouTube Music アカウント"</string>
     <string name="music_navidrome_albums">"アルバム"</string>
     <string name="music_party_approve">"%1$sを承認"</string>
@@ -471,9 +443,6 @@
     <string name="music_share_repeat_one">"1曲リピート"</string>
     <string name="music_share_repeat_all">"全曲リピート"</string>
     <string name="music_share_volume">"音量"</string>
-    <string name="music_discover_empty">"何曲か再生して高評価すると、週間ミックス、新着リリース、関連アーティストが表示されます。"</string>
-    <string name="music_discover_subtitle">"お気に入りをもとに選んだ、初めて出会う音楽"</string>
-    <string name="music_explore_loading">"ニューリリースとチャートを読み込み中…"</string>
     <string name="music_home_building">"再生と高評価をもとにおすすめを作成中…"</string>
     <string name="music_home_from_youtube">"YouTube Music から"</string>
     <string name="music_integrations_spotify_connected">"Spotify を接続しました。"</string>
@@ -543,7 +512,6 @@
     <string name="music_youtube_music_busy">"YouTube Music が混雑しています。20秒待っています。"</string>
     <string name="music_youtube_music_limited">"YouTube Music が一時的にリクエストを制限しています。数分待ってからもう一度同期してください。追加済みの曲は保持されます。"</string>
     <string name="music_spotify_syncing">"Spotify を同期中…"</string>
-    <string name="music_library_playlist_label">"プレイリスト"</string>
     <string name="music_optional">"任意"</string>
     <string name="music_spotify_playlist_progress">"%1$s（%3$d件中%2$d件目）…"</string>
     <string name="music_spotify_track_progress">"%1$s: %3$d件中%2$d件目…"</string>
@@ -604,4 +572,26 @@
     <string name="music_spotify_sync_added">お気に入りの曲%1$s件とプレイリストの曲%2$s件を、%3$s件のSpotifyプレイリストから追加しました。</string>
     <string name="music_mix_because">%1$sを聴いたあなたに</string>
     <string name="music_mix_daily">デイリーミックス %1$s</string>
+    <string name="music_tab_discover">"ディスカバー"</string>
+    <string name="music_discover_learning">"ディスカバーは学習中です"</string>
+    <string name="music_discover_subtitle">"お気に入りをもとに選んだ、初めて出会う音楽"</string>
+    <string name="music_tab_new">"新着"</string>
+    <string name="music_new_subtitle">"新しいアルバムとシングル、チャート急上昇の曲"</string>
+    <string name="music_home_find_mood">"気分で探す"</string>
+    <string name="music_listenbrainz_help">"再生履歴を ListenBrainz、または同じ仕組みの自分のサーバーに記録します。"</string>
+    <string name="music_listenbrainz_token">"ユーザートークン"</string>
+    <string name="music_listenbrainz_token_hint">"ListenBrainz の設定ページで確認できます"</string>
+    <string name="music_listenbrainz_server">"サーバー"</string>
+    <string name="music_listenbrainz_server_help">"ListenBrainz 本体を使う場合は、サーバーを空欄にしてください。"</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz と連携できませんでした。トークンを確認して、もう一度お試しください。"</string>
+    <string name="music_welcome_title">"ミュージックへようこそ"</string>
+    <string name="music_welcome_subtitle">"アカウントを接続すると、自分のプレイリストやおすすめが表示されます。"</string>
+    <string name="music_welcome_youtube">"YouTube Music を接続"</string>
+    <string name="music_welcome_youtube_hint">"プレイリスト、高く評価した曲、おすすめ"</string>
+    <string name="music_welcome_spotify">"Spotify を接続"</string>
+    <string name="music_welcome_spotify_hint">"プレイリストとお気に入りの曲をミュージックにコピーします"</string>
+    <string name="music_welcome_skip">"今はスキップ"</string>
+    <string name="music_welcome_skip_hint">"どちらも後からアカウントボタンと設定ボタンで行えます"</string>
+    <string name="music_column_song">"曲"</string>
+    <string name="music_column_time">"時間"</string>
 </resources>

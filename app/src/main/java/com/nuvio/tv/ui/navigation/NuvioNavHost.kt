@@ -117,6 +117,10 @@ internal fun youtubeStartRoute(videoId: String, title: String, poster: String?, 
         youtubeLive = live
     )
 
+/** Opens nuTube's player on a song's music video. */
+internal fun musicVideoRoute(video: com.music.bitchord.data.model.Song): String =
+    youtubeStartRoute(video.videoId, video.title, video.thumbnailUrl)
+
 @Composable
 fun NuvioNavHost(
     navController: NavHostController,

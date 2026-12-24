@@ -37,7 +37,6 @@
     <string name="music_p2_waiting_for_approval">"Đang chờ phê duyệt…"</string>
     <string name="music_p2_downloading_pct">"Đang tải · %1$d%%"</string>
     <string name="music_p2_connected_as">"Đã kết nối với %1$s"</string>
-    <string name="music_tab_discover">"Khám phá"</string>
     <string name="music_sources_on">"Bật"</string>
     <string name="music_sources_off">"Tắt"</string>
     <string name="music_gemini_cancel">"Hủy"</string>
@@ -67,7 +66,6 @@
     <string name="music_share_play">"Phát"</string>
     <string name="music_share_download">"Tải xuống"</string>
     <string name="music_account_current">"Đang phát sóng"</string>
-    <string name="music_discover_title">"Khám phá"</string>
     <string name="music_search_show_all">"Hiện tất cả"</string>
     <string name="music_navidrome_connected_as">"Đã kết nối với %1$s"</string>
     <string name="music_phone_connected_to">"Đã kết nối với %1$s"</string>
@@ -98,7 +96,6 @@
     <string name="music_settings_pin_library_detail">"Giữ danh sách phát của bạn ở đầu Trang chủ"</string>
     <string name="music_settings_reset_rows">"Đặt lại các hàng Trang chủ"</string>
     <string name="music_settings_reset_rows_detail">"Đưa mọi hàng về vị trí thường lệ"</string>
-    <string name="music_tab_explore">"Khám phá"</string>
     <string name="music_tab_local">"Trên máy"</string>
     <string name="music_sidebar_party">"Tiệc"</string>
     <string name="music_section_jump_back_in">"Nghe tiếp"</string>
@@ -148,7 +145,6 @@
     <string name="music_p2_allow_storage_access">"Cho phép truy cập bộ nhớ"</string>
     <string name="music_p2_allow_storage_access_above_to">"Cho phép truy cập bộ nhớ ở trên để chia sẻ nhạc trên máy."</string>
     <string name="music_p2_artist">"Nghệ sĩ"</string>
-    <string name="music_p2_browse">"DUYỆT"</string>
     <string name="music_p2_canvas_lyrics">"Lời bài hát trên canvas"</string>
     <string name="music_p2_catalogue_track">"Bài hát trong danh mục"</string>
     <string name="music_p2_choose_download_on_an_album">"Chọn Tải xuống trên album, danh sách phát hoặc bài hát để nghe ngoại tuyến."</string>
@@ -163,7 +159,6 @@
     <string name="music_p2_duration">"Thời lượng"</string>
     <string name="music_p2_exit_canvas">"Thoát canvas"</string>
     <string name="music_p2_featured">"Nổi bật"</string>
-    <string name="music_p2_find_a_song_an_album">"Tìm bài hát, album, nghệ sĩ hoặc danh sách phát."</string>
     <string name="music_p2_finding_the_tv_s_network">"Đang tìm địa chỉ mạng của TV…"</string>
     <string name="music_p2_format">"Định dạng"</string>
     <string name="music_p2_google_drive_connected">"Đã kết nối Google Drive"</string>
@@ -178,7 +173,6 @@
     <string name="music_p2_lyrics">"Lời bài hát"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Bài này không có lời chạy theo thời gian."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Quản lý nội dung tải xuống, thử lại mục lỗi và giải phóng dung lượng trong màn hình Tải xuống."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Tâm trạng, khoảnh khắc và thể loại cho mọi phòng nghe."</string>
     <string name="music_p2_music_on_this_tv_usb">"Nhạc trên TV này, ổ USB và thư mục chia sẻ qua mạng."</string>
     <string name="music_p2_music_playlist">"Danh sách phát nhạc"</string>
     <string name="music_p2_music_video">"Video ca nhạc"</string>
@@ -189,7 +183,6 @@
     <string name="music_p2_no_songs_yet">"Chưa có bài hát"</string>
     <string name="music_p2_not_liked">"Chưa thích"</string>
     <string name="music_p2_nothing_downloaded_yet">"Chưa tải gì xuống"</string>
-    <string name="music_p2_nothing_to_explore">"Không có gì để khám phá"</string>
     <string name="music_p2_nothing_to_play">"Không có gì để phát"</string>
     <string name="music_p2_now_playing">"ĐANG PHÁT"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio cần quyền để đọc tệp nhạc trên thiết bị này và trên ổ USB."</string>
@@ -201,7 +194,6 @@
     <string name="music_p2_open_the_address_in_a">"Mở địa chỉ này bằng trình duyệt trên cùng mạng Wi-Fi hoặc Ethernet."</string>
     <string name="music_p2_pause_all">"Tạm dừng tất cả"</string>
     <string name="music_p2_play_a_track_to_see">"Phát một bài để xem lời."</string>
-    <string name="music_p2_playing_from_nuvio_music">"ĐANG PHÁT TỪ NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Danh sách phát từ tài khoản YouTube Music của bạn sẽ hiện ở đây."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Cắm ổ USB có tệp âm thanh rồi nhấn Quét."</string>
     <string name="music_p2_preparing">"Đang chuẩn bị…"</string>
@@ -218,8 +210,6 @@
     <string name="music_p2_scan_the_device_and_any">"Hãy quét thiết bị và ổ USB đang kết nối trước."</string>
     <string name="music_p2_scanning">"Đang quét…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Đang quét thiết bị và các ổ đang kết nối…"</string>
-    <string name="music_p2_search_music">"Tìm nhạc"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Tìm bài hát, album, nghệ sĩ và danh sách phát"</string>
     <string name="music_p2_share">"Chia sẻ"</string>
     <string name="music_p2_share_over_network">"Chia sẻ qua mạng"</string>
     <string name="music_p2_share_page_qr_code">"Mã QR trang chia sẻ"</string>
@@ -241,7 +231,6 @@
     <string name="music_p2_upload">"Tải lên"</string>
     <string name="music_p2_upload_local_music">"Tải nhạc trên máy lên"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Tải các bài trên máy lên thư mục “Nuvio Music” trong Drive của bạn."</string>
-    <string name="music_p2_video">"Video"</string>
     <string name="music_p2_video_upload">"Tải video lên"</string>
     <string name="music_p2_waiting">"Đang chờ…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Đang chờ Wi-Fi. Việc tải sẽ tiếp tục khi có mạng không giới hạn dung lượng."</string>
@@ -255,7 +244,6 @@
     <string name="music_p2_download_failed_retry">"Tải xuống thất bại · chọn để thử lại"</string>
     <string name="music_p2_songs_you_like_heart">"Bài hát bạn thích sẽ hiện ở đây. Dùng nút trái tim ở màn hình Đang phát."</string>
     <string name="music_p2_sign_in_to_see_liked">"Đăng nhập YouTube Music để xem bài hát đã thích và danh sách phát."</string>
-    <string name="music_p2_service_no_moods">"Dịch vụ nhạc không gửi tâm trạng hay thể loại nào."</string>
     <string name="music_integrations_spotify_account">"tài khoản Spotify của bạn"</string>
     <string name="music_integrations_spotify_subtitle">"Đăng nhập trên TV này hoặc nhập một danh sách phát công khai."</string>
     <string name="music_p2_playing_from_source">"ĐANG PHÁT TỪ %1$s"</string>
@@ -319,7 +307,7 @@
     <string name="music_integrations_open_navidrome">"Mở Navidrome"</string>
     <string name="music_integrations_open_webdav">"Mở WebDAV"</string>
     <string name="music_link_with_phone">"Liên kết bằng điện thoại"</string>
-    <string name="music_integrations_subtitle">"Scrobble, nhập danh sách phát và máy chủ riêng."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, nhập danh sách phát và máy chủ riêng."</string>
     <string name="music_settings_detail_radio">"Bắt đầu radio tổng hợp khi hết hàng chờ."</string>
     <string name="music_settings_detail_skip_silence">"Bỏ qua các đoạn im lặng dài trong bài."</string>
     <string name="music_account_scan_or_go">"Quét mã bằng điện thoại, hoặc truy cập %1$s rồi nhập:"</string>
@@ -387,18 +375,6 @@
     <string name="music_party_step_add_help">"Bài sẽ vào hàng chờ chung."</string>
     <string name="music_party_clear_up_next">"Xóa các bài tiếp theo"</string>
     <string name="music_party_approval_off">"Phê duyệt: Tắt"</string>
-    <string name="music_video_load_failed">"Không tải được video ca nhạc này."</string>
-    <string name="music_video_unavailable">"Video không khả dụng"</string>
-    <string name="music_video_previous_track">"Bài trước"</string>
-    <string name="music_video_back_resumes">"Quay lại để nghe tiếp bài"</string>
-    <string name="music_video_forward_10">"Tua tới 10 giây"</string>
-    <string name="music_video_switch_audio">"Chuyển sang âm thanh"</string>
-    <string name="music_video_play_failed">"Không phát được video ca nhạc này."</string>
-    <string name="music_video_back_10">"Lùi 10 giây"</string>
-    <string name="music_video_back_song">"Về bài hát"</string>
-    <string name="music_video_label">"VIDEO CA NHẠC"</string>
-    <string name="music_video_next_track">"Bài tiếp"</string>
-    <string name="music_video_back_now_playing">"Về Đang phát"</string>
     <string name="music_new_qr">"Mã QR mới"</string>
     <string name="music_phone_wifi_help">"Chỉ truy cập được trên cùng Wi-Fi. Liên kết này hết hạn sau năm phút."</string>
     <string name="music_phone_scan_help">"Quét mã và điền biểu mẫu trên điện thoại. TV cũng giữ biểu mẫu đã nhập."</string>
@@ -421,15 +397,11 @@
     <string name="music_home_daily_mixes">"Tuyển tập hằng ngày của bạn"</string>
     <string name="music_home_daily_mixes_sub">"Nghệ sĩ bạn yêu thích, hòa cùng nhạc tương tự"</string>
     <string name="music_home_from_account">"Từ tài khoản của bạn"</string>
-    <string name="music_discover_learning">"Khám phá vẫn đang tìm hiểu gu của bạn"</string>
     <string name="music_discover_weekly">"Khám phá hằng tuần"</string>
-    <string name="music_discover_weekly_sub">"Tuyển tập nhạc mới hằng tuần — tuần nào cũng mới"</string>
     <string name="music_discover_radar">"Radar phát hành"</string>
     <string name="music_discover_radar_sub">"Album và đĩa đơn mới nhất từ nghệ sĩ bạn hay nghe"</string>
     <string name="music_discover_fans">"Người nghe cũng thích"</string>
     <string name="music_discover_fans_sub">"Nghệ sĩ gần gũi với gu của bạn mà bạn chưa nghe"</string>
-    <string name="music_explore_new_releases">"Mới phát hành"</string>
-    <string name="music_explore_charts">"Bảng xếp hạng"</string>
     <string name="music_screen_youtube_account">"Tài khoản YouTube Music"</string>
     <string name="music_navidrome_albums">"Album"</string>
     <string name="music_party_approve">"Duyệt %1$s"</string>
@@ -471,9 +443,6 @@
     <string name="music_share_repeat_one">"Lặp một bài"</string>
     <string name="music_share_repeat_all">"Lặp tất cả"</string>
     <string name="music_share_volume">"Âm lượng"</string>
-    <string name="music_discover_empty">"Hãy nghe và thích vài bài, rồi quay lại để nhận tuyển tập tuần, bản mới phát hành và nghệ sĩ liên quan."</string>
-    <string name="music_discover_subtitle">"Nhạc mới với bạn, chọn từ những gì bạn yêu thích"</string>
-    <string name="music_explore_loading">"Đang tải bản mới phát hành và bảng xếp hạng…"</string>
     <string name="music_home_building">"Đang tạo gợi ý từ những gì bạn nghe và thích…"</string>
     <string name="music_home_from_youtube">"TỪ YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Đã kết nối Spotify."</string>
@@ -543,7 +512,6 @@
     <string name="music_youtube_music_busy">"YouTube Music đang bận; chờ 20 giây."</string>
     <string name="music_youtube_music_limited">"YouTube Music đang tạm giới hạn yêu cầu. Hãy đợi vài phút rồi đồng bộ lại. Các bài đã thêm vẫn an toàn."</string>
     <string name="music_spotify_syncing">"Đang đồng bộ Spotify…"</string>
-    <string name="music_library_playlist_label">"DANH SÁCH PHÁT"</string>
     <string name="music_optional">"không bắt buộc"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d/%3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d/%3$d…"</string>
@@ -604,4 +572,26 @@
     <string name="music_spotify_sync_added">Đã thêm %1$s bài yêu thích và %2$s bài từ %3$s danh sách phát Spotify.</string>
     <string name="music_mix_because">Vì bạn đã nghe %1$s</string>
     <string name="music_mix_daily">Mix hằng ngày %1$s</string>
+    <string name="music_tab_discover">"Khám phá"</string>
+    <string name="music_discover_learning">"Khám phá vẫn đang tìm hiểu gu của bạn"</string>
+    <string name="music_discover_subtitle">"Nhạc mới với bạn, chọn từ những gì bạn yêu thích"</string>
+    <string name="music_tab_new">"Mới"</string>
+    <string name="music_new_subtitle">"Album, đĩa đơn mới và những bài đang lên bảng xếp hạng"</string>
+    <string name="music_home_find_mood">"Nhạc theo tâm trạng"</string>
+    <string name="music_listenbrainz_help">"Lưu lịch sử nghe nhạc trên ListenBrainz hoặc trên máy chủ riêng hoạt động tương tự."</string>
+    <string name="music_listenbrainz_token">"Mã người dùng"</string>
+    <string name="music_listenbrainz_token_hint">"Từ trang cài đặt ListenBrainz của bạn"</string>
+    <string name="music_listenbrainz_server">"Máy chủ"</string>
+    <string name="music_listenbrainz_server_help">"Để trống Máy chủ nếu dùng chính ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Không thể liên kết ListenBrainz. Hãy kiểm tra mã rồi thử lại."</string>
+    <string name="music_welcome_title">"Chào mừng đến với Âm nhạc"</string>
+    <string name="music_welcome_subtitle">"Kết nối tài khoản để xem danh sách phát và gợi ý của riêng bạn."</string>
+    <string name="music_welcome_youtube">"Kết nối YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Danh sách phát, bài hát đã thích và đề xuất của bạn"</string>
+    <string name="music_welcome_spotify">"Kết nối Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Sao chép danh sách phát và bài hát đã thích vào Âm nhạc"</string>
+    <string name="music_welcome_skip">"Bỏ qua lúc này"</string>
+    <string name="music_welcome_skip_hint">"Bạn có thể làm cả hai sau bằng nút tài khoản và nút cài đặt"</string>
+    <string name="music_column_song">"Bài hát"</string>
+    <string name="music_column_time">"Thời lượng"</string>
 </resources>

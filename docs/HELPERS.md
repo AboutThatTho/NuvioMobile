@@ -42,6 +42,7 @@ to change a line, change the KDoc.
 - `CollectionCardGlow.kt`
   - `rememberArtworkBackedCardGlow()`
   - `rememberArtworkBackedFocusGlow()`: The focused [Glow] of [rememberArtworkBackedCardGlow], for cards that take a plain [Glow].
+  - `artworkColor()`: A loaded picture's own colour, not too dark or light, or null when it can't be read.
 - `CollectionFolderCardMedia.kt`
   - `collectionFolderCardImageUrl()`
   - `rememberCollectionFolderCover()`
@@ -87,9 +88,11 @@ to change a line, change the KDoc.
 - `GridContinueWatchingSection.kt`
   - `GridContinueWatchingSection()`
 - `HeroCarousel.kt`
+  - `HERO_ADVANCE_MS`: How long a hero stays on one title before the next.
   - `resolveHeroActiveIndex()`
   - `resolveHeroNextIndex()`
   - `HeroCarousel()`
+  - `HeroDots()`: A hero's row of dots, one a title, the one showing longer and in the theme's colour.
   - `HeroCarouselBackdrop()`
 - `HeroMetaBadges.kt`
   - `heroAgeRatingBadgeText()`: Normalizes a raw age rating (e.g.

@@ -38,7 +38,6 @@
     <string name="music_p2_waiting_for_approval">"அனுமதிக்காக காத்திருக்கிறது…"</string>
     <string name="music_p2_downloading_pct">"பதிவிறக்குகிறது · %1$d%%"</string>
     <string name="music_p2_connected_as">"%1$s ஆக இணைக்கப்பட்டுள்ளது"</string>
-    <string name="music_tab_discover">"கண்டறிதல்"</string>
     <string name="music_sources_on">"இயக்கம்"</string>
     <string name="music_sources_off">"அணை"</string>
     <string name="music_gemini_cancel">"ரத்து செய்"</string>
@@ -66,7 +65,6 @@
     <string name="music_share_next">"அடுத்து"</string>
     <string name="music_share_download">"பதிவிறக்கு"</string>
     <string name="music_account_current">"நடப்பில்"</string>
-    <string name="music_discover_title">"கண்டறிதல்"</string>
     <string name="music_search_show_all">"அனைத்தையும் காட்டவும்"</string>
     <string name="music_navidrome_connected_as">"%1$s ஆக இணைக்கப்பட்டுள்ளது"</string>
     <string name="music_phone_connected_to">"%1$s உடன் இணைக்கப்பட்டது"</string>
@@ -97,11 +95,9 @@
     <string name="music_settings_pin_library_detail">"உங்கள் பிளேலிஸ்ட்களை முகப்பின் மேலே வைத்திருக்கும்"</string>
     <string name="music_settings_reset_rows">"முகப்பு வரிசைகளை மீட்டமை"</string>
     <string name="music_settings_reset_rows_detail">"ஒவ்வொரு வரிசையையும் வழக்கமான இடத்தில் வைக்கும்"</string>
-    <string name="music_p2_video">"வீடியோ"</string>
     <string name="music_p2_disconnect">"துண்டி"</string>
     <string name="music_p2_working">"வேலை நடக்கிறது…"</string>
     <string name="music_share_previous">"முந்தையது"</string>
-    <string name="music_tab_explore">"ஆராய்"</string>
     <string name="music_tab_local">"உள்ளூர்"</string>
     <string name="music_sidebar_party">"விருந்து"</string>
     <string name="music_section_jump_back_in">"விட்ட இடத்தில் தொடர்"</string>
@@ -151,7 +147,6 @@
     <string name="music_p2_allow_storage_access">"சேமிப்பக அணுகலை அனுமதி"</string>
     <string name="music_p2_allow_storage_access_above_to">"உள்ளூர் இசையைப் பகிர, மேலே சேமிப்பக அணுகலை அனுமதிக்கவும்."</string>
     <string name="music_p2_artist">"கலைஞர்"</string>
-    <string name="music_p2_browse">"உலாவு"</string>
     <string name="music_p2_canvas_lyrics">"Canvas பாடல்வரிகள்"</string>
     <string name="music_p2_catalogue_track">"பட்டியல் பாடல்"</string>
     <string name="music_p2_choose_download_on_an_album">"ஆஃப்லைனில் வைக்க, ஆல்பம், பிளேலிஸ்ட் அல்லது பாடலில் பதிவிறக்கு என்பதைத் தேர்ந்தெடுக்கவும்."</string>
@@ -166,7 +161,6 @@
     <string name="music_p2_duration">"கால அளவு"</string>
     <string name="music_p2_exit_canvas">"canvas ஐ மூடு"</string>
     <string name="music_p2_featured">"சிறப்பு"</string>
-    <string name="music_p2_find_a_song_an_album">"ஒரு பாடல், ஆல்பம், கலைஞர் அல்லது பிளேலிஸ்ட்டைத் தேடவும்."</string>
     <string name="music_p2_finding_the_tv_s_network">"TV இன் நெட்வொர்க் முகவரியைத் தேடுகிறது…"</string>
     <string name="music_p2_format">"வடிவம்"</string>
     <string name="music_p2_google_drive_connected">"Google Drive இணைந்தது"</string>
@@ -181,7 +175,6 @@
     <string name="music_p2_lyrics">"பாடல்வரிகள்"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"இப்பாடலின் வரிகள் நேரத்துடன் ஒத்திசைக்கப்படவில்லை."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"பதிவிறக்கங்கள் திரையில் பதிவிறக்கங்களை நிர்வகித்து, தோற்றவற்றை மீண்டும் முயன்று, இடத்தைக் காலி செய்யவும்."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"ஒவ்வொரு கேட்கும் அறைக்கும் மனநிலைகள், தருணங்கள், வகைகள்."</string>
     <string name="music_p2_music_on_this_tv_usb">"இந்த TV, USB டிரைவ்கள், நெட்வொர்க் பகிர்வில் உள்ள இசை."</string>
     <string name="music_p2_music_playlist">"இசை பிளேலிஸ்ட்"</string>
     <string name="music_p2_music_video">"இசை வீடியோ"</string>
@@ -191,7 +184,6 @@
     <string name="music_p2_no_songs_yet">"இன்னும் பாடல்கள் இல்லை"</string>
     <string name="music_p2_not_liked">"விரும்பவில்லை"</string>
     <string name="music_p2_nothing_downloaded_yet">"இன்னும் எதுவும் பதிவிறக்கவில்லை"</string>
-    <string name="music_p2_nothing_to_explore">"ஆராய எதுவும் இல்லை"</string>
     <string name="music_p2_nothing_to_play">"இயக்க எதுவும் இல்லை"</string>
     <string name="music_p2_now_playing">"இப்போது ஒலிப்பது"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"இந்தச் சாதனத்திலும் USB டிரைவ்களிலும் உள்ள இசைக் கோப்புகளைப் படிக்க Nuvio க்கு அனுமதி தேவை."</string>
@@ -203,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"அதே Wi-Fi அல்லது Ethernet நெட்வொர்க்கில் உள்ள உலாவியில் முகவரியைத் திறக்கவும்."</string>
     <string name="music_p2_pause_all">"எல்லாம் நிறுத்து"</string>
     <string name="music_p2_play_a_track_to_see">"பாடல்வரிகளைக் காண ஒரு பாடலை இயக்கவும்."</string>
-    <string name="music_p2_playing_from_nuvio_music">"NUVIO MUSIC இல் இருந்து ஒலிக்கிறது"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"உங்கள் YouTube Music கணக்கின் பிளேலிஸ்ட்கள் இங்கே தோன்றும்."</string>
     <string name="music_p2_plug_in_a_usb_drive">"ஒலிக் கோப்புகளுள்ள USB டிரைவைச் செருகி, ஸ்கேன் அழுத்தவும்."</string>
     <string name="music_p2_preparing">"தயாராகிறது…"</string>
@@ -220,8 +211,6 @@
     <string name="music_p2_scan_the_device_and_any">"முதலில் சாதனத்தையும் இணைத்த USB டிரைவையும் ஸ்கேன் செய்யவும்."</string>
     <string name="music_p2_scanning">"ஸ்கேன் செய்கிறது…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"சாதனத்தையும் இணைத்த டிரைவ்களையும் ஸ்கேன் செய்கிறது…"</string>
-    <string name="music_p2_search_music">"இசை தேடு"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"பாடல்கள், ஆல்பங்கள், கலைஞர்கள், பிளேலிஸ்ட்கள் தேடு"</string>
     <string name="music_p2_share">"பகிர்"</string>
     <string name="music_p2_share_over_network">"நெட்வொர்க்கில் பகிர்"</string>
     <string name="music_p2_share_page_qr_code">"பகிர்வுப் பக்க QR குறியீடு"</string>
@@ -254,7 +243,6 @@
     <string name="music_p2_download_failed_retry">"பதிவிறக்கம் தோல்வி · மீண்டும் முயல தேர்ந்தெடு"</string>
     <string name="music_p2_songs_you_like_heart">"நீங்கள் விரும்பும் பாடல்கள் இங்கே தோன்றும். இப்போது ஒலிப்பதில் உள்ள இதயத்தைப் பயன்படுத்தவும்."</string>
     <string name="music_p2_sign_in_to_see_liked">"விரும்பிய பாடல்களையும் பிளேலிஸ்ட்களையும் காண YouTube Music இல் உள்நுழையவும்."</string>
-    <string name="music_p2_service_no_moods">"இசைச் சேவை மனநிலைகள், வகைகள் எதையும் அனுப்பவில்லை."</string>
     <string name="music_integrations_spotify_account">"உங்கள் Spotify கணக்கு"</string>
     <string name="music_integrations_spotify_subtitle">"இந்த TV இல் உள்நுழையவும், அல்லது பொது பிளேலிஸ்ட்டை இறக்குமதி செய்யவும்."</string>
     <string name="music_p2_playing_from_source">"%1$s இல் இருந்து ஒலிக்கிறது"</string>
@@ -320,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome ஐத் திற"</string>
     <string name="music_integrations_open_webdav">"WebDAV ஐத் திற"</string>
     <string name="music_link_with_phone">"ஃபோனால் இணை"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, பிளேலிஸ்ட் இறக்குமதி, உங்கள் சேவையகம்."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, பிளேலிஸ்ட் இறக்குமதி, உங்கள் சேவையகம்."</string>
     <string name="music_settings_detail_radio">"வரிசை முடிந்ததும் ரேடியோ கலவை தொடங்கும்."</string>
     <string name="music_settings_detail_skip_silence">"பாடலுக்குள் உள்ள நீண்ட அமைதிப் பகுதிகளைத் தவிர்க்கும்."</string>
     <string name="music_account_scan_or_go">"ஃபோனால் குறியீட்டை ஸ்கேன் செய்யவும், அல்லது %1$s க்குச் சென்று உள்ளிடவும்:"</string>
@@ -390,18 +378,6 @@
     <string name="music_party_step_add_help">"அது பகிர்ந்த வரிசையில் சேரும்."</string>
     <string name="music_party_clear_up_next">"அடுத்தவற்றை அழி"</string>
     <string name="music_party_approval_off">"ஒப்புதல்: ஆஃப்"</string>
-    <string name="music_video_load_failed">"இந்த இசை வீடியோவை ஏற்ற முடியவில்லை."</string>
-    <string name="music_video_unavailable">"வீடியோ கிடைக்கவில்லை"</string>
-    <string name="music_video_previous_track">"முந்தைய பாடல்"</string>
-    <string name="music_video_back_resumes">"பின் அழுத்தினால் பாடல் தொடரும்"</string>
-    <string name="music_video_forward_10">"10 வினாடி முன்"</string>
-    <string name="music_video_switch_audio">"ஒலிக்கு மாறு"</string>
-    <string name="music_video_play_failed">"இந்த இசை வீடியோவை இயக்க முடியவில்லை."</string>
-    <string name="music_video_back_10">"10 வினாடி பின்"</string>
-    <string name="music_video_back_song">"பாடலுக்குத் திரும்பு"</string>
-    <string name="music_video_label">"இசை வீடியோ"</string>
-    <string name="music_video_next_track">"அடுத்த பாடல்"</string>
-    <string name="music_video_back_now_playing">"இப்போது ஒலிப்பதற்குத் திரும்பு"</string>
     <string name="music_new_qr">"புதிய QR"</string>
     <string name="music_phone_wifi_help">"அதே Wi-Fi இல் மட்டுமே அணுகலாம். ஐந்து நிமிடங்களில் இணைப்பு காலாவதியாகும்."</string>
     <string name="music_phone_scan_help">"குறியீட்டை ஸ்கேன் செய்து ஃபோனில் படிவத்தை நிரப்பவும். TV இலும் தட்டச்சுப் படிவம் இருக்கும்."</string>
@@ -424,15 +400,11 @@
     <string name="music_home_daily_mixes">"உங்கள் தினசரிக் கலவைகள்"</string>
     <string name="music_home_daily_mixes_sub">"உங்களுக்குப் பிடித்த கலைஞர்கள், அவர்களைப் போன்ற இசையுடன் கலந்து"</string>
     <string name="music_home_from_account">"உங்கள் கணக்கிலிருந்து"</string>
-    <string name="music_discover_learning">"கண்டறிதல் இன்னும் கற்றுக்கொண்டிருக்கிறது"</string>
     <string name="music_discover_weekly">"வாராந்திரக் கண்டுபிடிப்பு"</string>
-    <string name="music_discover_weekly_sub">"புதிய இசையின் வாராந்திரத் தொகுப்பு — ஒவ்வொரு வாரமும் புதிது"</string>
     <string name="music_discover_radar">"வெளியீட்டு ரேடார்"</string>
     <string name="music_discover_radar_sub">"நீங்கள் கேட்கும் கலைஞர்களின் சமீபத்திய ஆல்பங்கள், சிங்கிள்கள்"</string>
     <string name="music_discover_fans">"ரசிகர்கள் விரும்புபவை"</string>
     <string name="music_discover_fans_sub">"நீங்கள் கேட்பவர்களுக்கு நெருக்கமான, இன்னும் கேட்காத கலைஞர்கள்"</string>
-    <string name="music_explore_new_releases">"புதிய வெளியீடுகள்"</string>
-    <string name="music_explore_charts">"தரவரிசைகள்"</string>
     <string name="music_screen_youtube_account">"YouTube Music கணக்கு"</string>
     <string name="music_navidrome_albums">"ஆல்பங்கள்"</string>
     <string name="music_party_approve">"%1$s ஐ ஒப்புக்கொள்"</string>
@@ -473,9 +445,6 @@
     <string name="music_share_repeat_one">"ஒன்று மீண்டும்"</string>
     <string name="music_share_repeat_all">"அனைத்தும் மீண்டும்"</string>
     <string name="music_share_volume">"ஒலியளவு"</string>
-    <string name="music_discover_empty">"சில பாடல்களைக் கேட்டு விரும்புங்கள்; பிறகு வாராந்திரக் கலவை, புதிய வெளியீடுகள், தொடர்புடைய கலைஞர்களுக்காகத் திரும்புங்கள்."</string>
-    <string name="music_discover_subtitle">"நீங்கள் விரும்புவதிலிருந்து தேர்ந்த, உங்களுக்குப் புதிய இசை"</string>
-    <string name="music_explore_loading">"புதிய வெளியீடுகள், தரவரிசைகளை ஏற்றுகிறது…"</string>
     <string name="music_home_building">"நீங்கள் கேட்பது, விரும்புவதிலிருந்து தேர்வுகளைத் தொகுக்கிறது…"</string>
     <string name="music_home_from_youtube">"YOUTUBE MUSIC இல் இருந்து"</string>
     <string name="music_integrations_spotify_connected">"Spotify இணைந்தது."</string>
@@ -545,7 +514,6 @@
     <string name="music_youtube_music_busy">"YouTube Music பரபரப்பாக உள்ளது; 20 வினாடி காத்திருக்கிறது."</string>
     <string name="music_youtube_music_limited">"YouTube Music கோரிக்கைகளைத் தற்காலிகமாக வரம்பிடுகிறது. சில நிமிடங்கள் கழித்து மீண்டும் ஒத்திசைக்கவும். ஏற்கனவே சேர்த்த பாடல்கள் பாதுகாப்பாக உள்ளன."</string>
     <string name="music_spotify_syncing">"Spotify ஒத்திசைக்கிறது…"</string>
-    <string name="music_library_playlist_label">"பிளேலிஸ்ட்"</string>
     <string name="music_optional">"விருப்பத்தேர்வு"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%3$d இல் %2$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %3$d இல் %2$d…"</string>
@@ -606,4 +574,26 @@
     <string name="music_spotify_sync_added">விரும்பிய பாடல்கள்: %1$s, பிளேலிஸ்ட் பாடல்கள்: %2$s சேர்க்கப்பட்டன (Spotify பிளேலிஸ்ட்கள்: %3$s).</string>
     <string name="music_mix_because">நீங்கள் %1$s கேட்டதால்</string>
     <string name="music_mix_daily">டெய்லி மிக்ஸ் %1$s</string>
+    <string name="music_tab_discover">"கண்டறிதல்"</string>
+    <string name="music_discover_learning">"கண்டறிதல் இன்னும் கற்றுக்கொண்டிருக்கிறது"</string>
+    <string name="music_discover_subtitle">"நீங்கள் விரும்புவதிலிருந்து தேர்ந்த, உங்களுக்குப் புதிய இசை"</string>
+    <string name="music_tab_new">"புதியவை"</string>
+    <string name="music_new_subtitle">"புதிய ஆல்பங்கள், சிங்கிள்கள், தரவரிசையில் உயர்பவை"</string>
+    <string name="music_home_find_mood">"உங்கள் மனநிலைக்கேற்ப"</string>
+    <string name="music_listenbrainz_help">"நீங்கள் கேட்பவற்றின் வரலாற்றை ListenBrainz இல் அல்லது அதேபோல் இயங்கும் உங்கள் சேவையகத்தில் வைத்திருங்கள்."</string>
+    <string name="music_listenbrainz_token">"பயனர் டோக்கன்"</string>
+    <string name="music_listenbrainz_token_hint">"உங்கள் ListenBrainz அமைப்புகள் பக்கத்திலிருந்து"</string>
+    <string name="music_listenbrainz_server">"சேவையகம்"</string>
+    <string name="music_listenbrainz_server_help">"ListenBrainz ஐயே பயன்படுத்த, சேவையகம் என்பதைக் காலியாக விடவும்."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz ஐ இணைக்க முடியவில்லை. டோக்கனைச் சரிபார்த்து மீண்டும் முயலவும்."</string>
+    <string name="music_welcome_title">"இசைக்கு வரவேற்கிறோம்"</string>
+    <string name="music_welcome_subtitle">"உங்கள் சொந்த பிளேலிஸ்ட்களையும் தேர்வுகளையும் காண ஒரு கணக்கை இணைக்கவும்."</string>
+    <string name="music_welcome_youtube">"YouTube Music ஐ இணை"</string>
+    <string name="music_welcome_youtube_hint">"உங்கள் பிளேலிஸ்ட்கள், விரும்பிய பாடல்கள், பரிந்துரைகள்"</string>
+    <string name="music_welcome_spotify">"Spotify ஐ இணை"</string>
+    <string name="music_welcome_spotify_hint">"உங்கள் பிளேலிஸ்ட்களையும் விரும்பிய பாடல்களையும் இசைக்கு நகலெடுக்கும்"</string>
+    <string name="music_welcome_skip">"இப்போது தவிர்"</string>
+    <string name="music_welcome_skip_hint">"இரண்டையும் பிறகு கணக்கு, அமைப்புகள் பொத்தான்களில் செய்யலாம்"</string>
+    <string name="music_column_song">"பாடல்"</string>
+    <string name="music_column_time">"நேரம்"</string>
 </resources>

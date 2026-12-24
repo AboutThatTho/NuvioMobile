@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Po kërkohen këngë…</string>
     <string name="music_lib_downloading_n">Po shkarkohen %d këngë</string>
     <string name="music_lib_none_found">Nuk u gjet asnjë këngë</string>
+    <string name="music_stat_plays">"Këngë të luajtura"</string>
+    <string name="music_stat_artists">"Artistë të dëgjuar"</string>
+    <string name="music_stat_top_artist">"Artisti kryesor"</string>
+    <string name="music_stat_top_song">"Kënga kryesore"</string>
 </resources>

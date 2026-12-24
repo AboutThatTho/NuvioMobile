@@ -43,6 +43,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     val musicFeedCache by lazy { MusicFeedCacheStore(this) }
     val musicGemini by lazy { MusicGeminiStore(this) }
     val musicLibrary by lazy { MusicLibraryStore(this) }
+    val musicListenBrainz by lazy { MusicListenBrainzStore(this) }
     val musicListeningStore by lazy { MusicListeningStorage(this) }
     val musicLosslessOutput by lazy { MusicLosslessOutputStore(this) }
     val musicMoodCovers by lazy { MusicMoodCoversStore(this) }
@@ -72,7 +73,7 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
         MusicHomePins.init(app)
         prepareRadio(app)
         for (store in listOf("nuvio_music_queue", "nuvio_music_library", "nuvio_music_addons_secure",
-                "nuvio_music_lastfm_secure", "nuvio_music_webdav", "nuvio_music_navidrome",
+                "nuvio_music_lastfm_secure", "nuvio_music_listenbrainz_secure", "nuvio_music_webdav", "nuvio_music_navidrome",
                 "nuvio_music_drive", "nuvio_music_emby", "music_spotify_web_secure")) {
             musicSecurePreferences.open(app, store)
         }
@@ -126,6 +127,7 @@ val MusicEqualizer get() = library.musicEqualizer
 internal val MusicFeedCache get() = library.musicFeedCache
 val MusicGemini get() = library.musicGemini
 val MusicLibrary get() = library.musicLibrary
+val MusicListenBrainz get() = library.musicListenBrainz
 internal val MusicListeningStore get() = library.musicListeningStore
 val MusicLosslessOutput get() = library.musicLosslessOutput
 internal val MusicMoodCovers get() = library.musicMoodCovers

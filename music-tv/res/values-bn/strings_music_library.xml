@@ -31,4 +31,8 @@
     <string name="music_lib_finding">গান খোঁজা হচ্ছে…</string>
     <string name="music_lib_downloading_n">%dটি গান ডাউনলোড হচ্ছে</string>
     <string name="music_lib_none_found">কোনো গান পাওয়া যায়নি</string>
+    <string name="music_stat_plays">"শোনা গান"</string>
+    <string name="music_stat_artists">"শোনা শিল্পী"</string>
+    <string name="music_stat_top_artist">"সেরা শিল্পী"</string>
+    <string name="music_stat_top_song">"সেরা গান"</string>
 </resources>

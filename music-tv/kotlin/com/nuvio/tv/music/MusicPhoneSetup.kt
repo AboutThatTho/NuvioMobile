@@ -25,7 +25,8 @@ import java.util.UUID
 enum class MusicPhoneTarget(val label: String, val path: String) {
     WEBDAV("WebDAV", "webdav"),
     LASTFM("Last.fm", "lastfm"),
-    SPOTIFY("Spotify", "spotify")
+    SPOTIFY("Spotify", "spotify"),
+    LISTENBRAINZ("ListenBrainz", "listenbrainz")
 }
 
 data class MusicPhoneSetupState(
@@ -150,6 +151,14 @@ class MusicPhoneSetupStore internal constructor() {
                     }
                     handler.postDelayed({ closeServer() }, 1_500L)
                     app.withAppLocale().getString(R.string.music_phone_lastfm_signed_in, account)
+                }
+            }
+            MusicPhoneTarget.LISTENBRAINZ -> {
+                runBlocking { MusicListenBrainz.link(app, fields.optString("server"), fields.optString("token")) }.map { account ->
+                    val message = app.withAppLocale().getString(R.string.music_integrations_scrobbling_as, account)
+                    _state.update { it.copy(connected = true, message = message) }
+                    handler.postDelayed({ closeServer() }, 1_500L)
+                    message
                 }
             }
             MusicPhoneTarget.SPOTIFY -> {

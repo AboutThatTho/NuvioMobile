@@ -31,4 +31,8 @@
     <string name="music_lib_finding">正在查找歌曲…</string>
     <string name="music_lib_downloading_n">正在下载 %d 首歌曲</string>
     <string name="music_lib_none_found">未找到歌曲</string>
+    <string name="music_stat_plays">"播放的歌曲"</string>
+    <string name="music_stat_artists">"听过的歌手"</string>
+    <string name="music_stat_top_artist">"最常听的歌手"</string>
+    <string name="music_stat_top_song">"最常听的歌曲"</string>
 </resources>

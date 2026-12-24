@@ -2,7 +2,6 @@
 <!-- From Nuvio One by zoga2o3-ops and contributors. GPL-3.0-only. See MEDIA_CREDITS.md. -->
 <resources>
     <string name="music_tab_home">Ana sayfa</string>
-    <string name="music_tab_explore">Keşfet</string>
     <string name="music_tab_library">Kitaplık</string>
     <string name="music_tab_local">Yerel</string>
     <string name="music_tab_search">Ara</string>
@@ -66,7 +65,6 @@
     <string name="music_p2_allow_storage_access_above_to">Yerel müziği paylaşmak için yukarıdaki depolama erişimine izin verin.</string>
     <string name="music_p2_artist">Sanatçı</string>
     <string name="music_p2_back">Geri</string>
-    <string name="music_p2_browse">GÖZAT</string>
     <string name="music_p2_cancel">İptal</string>
     <string name="music_p2_cancel_download">İndirmeyi iptal et</string>
     <string name="music_p2_canvas_lyrics">Kanvas şarkı sözleri</string>
@@ -89,7 +87,6 @@
     <string name="music_p2_duration">Süre</string>
     <string name="music_p2_exit_canvas">Tuvalden çık</string>
     <string name="music_p2_featured">Öne çıkan</string>
-    <string name="music_p2_find_a_song_an_album">Bir şarkı, albüm, sanatçı veya çalma listesi bulun.</string>
     <string name="music_p2_finding_the_tv_s_network">TV\'nin ağ adresi bulunuyor…</string>
     <string name="music_p2_format">Biçim</string>
     <string name="music_p2_google_drive_connected">Google Drive bağlandı</string>
@@ -104,7 +101,6 @@
     <string name="music_p2_lyrics">Şarkı sözleri</string>
     <string name="music_p2_lyrics_aren_t_time_synced">Şarkı sözleri bu parça için zaman senkronizasyonuna sahip değil.</string>
     <string name="music_p2_manage_downloads_retry_failures_and">İndirilenler ekranında indirmeleri, yeniden deneme hatalarını ve boş alanı yönetin.</string>
-    <string name="music_p2_moods_moments_and_genres_for">Her dinleme odasına uygun ruh halleri, anlar ve türler.</string>
     <string name="music_p2_music_on_this_tv_usb">Bu TV, USB sürücülerdeki ve ağ paylaşımınızdaki müzik.</string>
     <string name="music_p2_music_playlist">Müzik çalma listesi</string>
     <string name="music_p2_music_video">Müzik videosu</string>
@@ -117,7 +113,6 @@
     <string name="music_p2_not_liked">Beğenmedim</string>
     <string name="music_p2_nothing_downloaded_yet">Henüz indirilen bir şey yok</string>
     <string name="music_p2_nothing_playing">Hiçbir şey oynatılmıyor</string>
-    <string name="music_p2_nothing_to_explore">Keşfedilecek bir şey yok</string>
     <string name="music_p2_nothing_to_play">Oynatılacak bir şey yok</string>
     <string name="music_p2_now_playing">ŞİMDİ ÇALIYOR</string>
     <string name="music_p2_nuvio_needs_permission_to_read">Nuvio\'nin bu cihazdaki ve USB sürücülerdeki müzik dosyalarını okumak için izne ihtiyacı var.</string>
@@ -131,7 +126,6 @@
     <string name="music_p2_pause">Duraklat</string>
     <string name="music_p2_pause_all">Tümünü duraklat</string>
     <string name="music_p2_play_a_track_to_see">Şarkı sözlerini görmek için bir parçayı çalın.</string>
-    <string name="music_p2_playing_from_nuvio_music">NUVIO MUSIC\'TEN ÇALMA</string>
     <string name="music_p2_playing_from_this_device">BU CİHAZDAN OYNATMA</string>
     <string name="music_p2_playlists_from_your_youtube_music">YouTube Music hesabınızdaki oynatma listeleri burada görünecek.</string>
     <string name="music_p2_plug_in_a_usb_drive">Ses dosyalarının bulunduğu bir USB sürücüsünü takın ve Tara\'ya basın.</string>
@@ -153,8 +147,6 @@
     <string name="music_p2_scan_the_device_and_any">Önce cihazı ve bağlı herhangi bir USB sürücüyü tarayın.</string>
     <string name="music_p2_scanning">Tarama…</string>
     <string name="music_p2_scanning_the_device_and_connected">Cihaz ve bağlı sürücüler taranıyor…</string>
-    <string name="music_p2_search_music">Müzik ara</string>
-    <string name="music_p2_search_songs_albums_artists_and">Şarkıları, albümleri, sanatçıları ve çalma listelerini arayın</string>
     <string name="music_p2_share">Paylaş</string>
     <string name="music_p2_share_over_network">Ağ üzerinden paylaş</string>
     <string name="music_p2_share_page_qr_code">Sayfayı paylaş QR kodu</string>
@@ -181,7 +173,6 @@
     <string name="music_p2_upload">Yükle</string>
     <string name="music_p2_upload_local_music">Yerel müzik yükle</string>
     <string name="music_p2_uploads_local_tracks_to_a">Yerel parçaları kendi Drive klasörünüzdeki “Nuvio Music” klasörüne yükler.</string>
-    <string name="music_p2_video">Video</string>
     <string name="music_p2_video_upload">Video yükleme</string>
     <string name="music_p2_waiting">Bekleniyor…</string>
     <string name="music_p2_waiting_for_approval">Onay bekleniyor…</string>
@@ -197,9 +188,7 @@
     <string name="music_p2_download_failed_retry">İndirme başarısız · yeniden denemek için seçin</string>
     <string name="music_p2_songs_you_like_heart">Beğendiğiniz şarkılar burada görünecek. Şu An Çalınan\'da kalbi kullanın.</string>
     <string name="music_p2_sign_in_to_see_liked">Beğendiğiniz şarkıları ve çalma listelerini görmek için YouTube Music\'de oturum açın.</string>
-    <string name="music_p2_service_no_moods">Müzik hizmeti herhangi bir ruh hali veya tür göndermedi.</string>
     <string name="music_p2_connected_as">%1$s olarak bağlandı</string>
-    <string name="music_tab_discover">Keşfet</string>
     <string name="music_p2_playing_from_source">%1$s KAYNAĞINDAN OYNATMA</string>
     <string name="music_sources_lossless_needed">"Atlandı: bu kaynak HDMI, USB veya kablolu çıkış gerektirir."</string>
     <string name="music_sources_none_added">"Hiç eklenmedi"</string>
@@ -257,7 +246,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome’u aç"</string>
     <string name="music_integrations_open_webdav">"WebDAV’ı aç"</string>
     <string name="music_link_with_phone">"Telefonla bağla"</string>
-    <string name="music_integrations_subtitle">"Last.fm, müzik kaynakları ve kendi sunucunuz."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, müzik kaynakları ve kendi sunucunuz."</string>
     <string name="music_settings_detail_radio">"Sıra bittiğinde bir radyo karışımı başlatır."</string>
     <string name="music_settings_detail_skip_silence">"Bir parçadaki uzun sessiz bölümleri atlar."</string>
     <string name="music_account_scan_or_go">"Kodu telefonunuzla tarayın veya %1$s adresine gidip şunu girin:"</string>
@@ -333,18 +322,6 @@
     <string name="music_party_step_add_help">"Paylaşılan sıraya girer."</string>
     <string name="music_party_clear_up_next">"Sırayı temizle"</string>
     <string name="music_party_approval_off">"Onay: kapalı"</string>
-    <string name="music_video_load_failed">"Bu müzik videosu yüklenemedi."</string>
-    <string name="music_video_unavailable">"Video kullanılamıyor"</string>
-    <string name="music_video_previous_track">"Önceki parça"</string>
-    <string name="music_video_back_resumes">"Geri, şarkıyı sürdürür"</string>
-    <string name="music_video_forward_10">"10 saniye ileri"</string>
-    <string name="music_video_switch_audio">"Sese geç"</string>
-    <string name="music_video_play_failed">"Bu müzik videosu oynatılamadı."</string>
-    <string name="music_video_back_10">"10 saniye geri"</string>
-    <string name="music_video_back_song">"Şarkıya dön"</string>
-    <string name="music_video_label">"MÜZİK VİDEOSU"</string>
-    <string name="music_video_next_track">"Sonraki parça"</string>
-    <string name="music_video_back_now_playing">"Şimdi Çalınan’a dön"</string>
     <string name="music_new_qr">"Yeni QR"</string>
     <string name="music_phone_wifi_help">"Yalnızca aynı Wi-Fi’de erişilebilir. Bu bağlantı beş dakika sonra sona erer."</string>
     <string name="music_done">"Bitti"</string>
@@ -373,15 +350,11 @@
     <string name="music_home_daily_mixes_sub">"En sevdiğiniz sanatçılar, onlarınki gibi müziklerle harmanlanmış"</string>
     <string name="music_home_your_playlists">"Çalma listeleriniz"</string>
     <string name="music_home_from_account">"Hesabınızdan"</string>
-    <string name="music_discover_learning">"Keşfet hâlâ öğreniyor"</string>
     <string name="music_discover_weekly">"Haftalık Keşfet"</string>
-    <string name="music_discover_weekly_sub">"Haftalık taze müzik mixtape'iniz — her hafta yeni"</string>
     <string name="music_discover_radar">"Radarı Yayınla"</string>
     <string name="music_discover_radar_sub">"Çaldığınız sanatçıların en yeni albümleri ve single'ları"</string>
     <string name="music_discover_fans">"Hayranlar da beğeniyor"</string>
     <string name="music_discover_fans_sub">"Çaldıklarınıza yakın, henüz çalmadığınız sanatçılar"</string>
-    <string name="music_explore_new_releases">"Yeni çıkanlar"</string>
-    <string name="music_explore_charts">"Grafikler"</string>
     <string name="music_screen_playlist">"Çalma listesi"</string>
     <string name="music_screen_youtube_account">"YouTube Müzik hesabı"</string>
     <string name="music_navidrome_albums">"Albümler"</string>
@@ -412,10 +385,6 @@
     <string name="music_share_download">"İndir"</string>
     <string name="music_share_volume">"Ses düzeyi"</string>
     <string name="music_account_current">"Akım"</string>
-    <string name="music_discover_empty">"Birkaç şarkıyı çalın ve beğenin, ardından haftalık miksler, yeni çıkanlar ve ilgili sanatçılar için geri gelin."</string>
-    <string name="music_discover_title">"Keşfetmek"</string>
-    <string name="music_discover_subtitle">"Sevdiklerinizden seçilmiş, sizin için yeni olan müzik"</string>
-    <string name="music_explore_loading">"Yeni çıkanlar ve grafikler yükleniyor…"</string>
     <string name="music_home_building">"Oynadığınız ve beğendiğiniz oyunlardan seçimlerinizi oluşturmak…"</string>
     <string name="music_home_from_youtube">"YOUTUBE MÜZİK'TEN"</string>
     <string name="music_integrations_signed_in_as">"%1$s olarak oturum açıldı."</string>
@@ -482,7 +451,6 @@
     <string name="music_navidrome_playlist_failed">"Bu çalma listesi yüklenemedi."</string>
     <string name="music_navidrome_connect_failed">"Bağlantı kurulamadı."</string>
     <string name="music_account_fallback">"Hesap"</string>
-    <string name="music_library_playlist_label">"OYNATMA LİSTESİ"</string>
     <string name="music_optional">"isteğe bağlı"</string>
     <plurals name="music_share_track_count">
         <item quantity="one">"%1$d parça"</item>
@@ -578,4 +546,26 @@
     <string name="music_integrations_import_failed">"Oynatma listesi içe aktarılamadı."</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d/%3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d/%3$d…"</string>
+    <string name="music_tab_discover">Keşfet</string>
+    <string name="music_discover_learning">"Keşfet hâlâ öğreniyor"</string>
+    <string name="music_discover_subtitle">"Sevdiklerinizden seçilmiş, sizin için yeni olan müzik"</string>
+    <string name="music_tab_new">"Yeni"</string>
+    <string name="music_new_subtitle">"Yeni albümler, single'lar ve listelerde yükselenler"</string>
+    <string name="music_home_find_mood">"Ruh halinizi bulun"</string>
+    <string name="music_listenbrainz_help">"Dinlediklerinizin geçmişini ListenBrainz'de veya aynı şekilde çalışan kendi sunucunuzda tutun."</string>
+    <string name="music_listenbrainz_token">"Kullanıcı jetonu"</string>
+    <string name="music_listenbrainz_token_hint">"ListenBrainz ayarlar sayfanızdan"</string>
+    <string name="music_listenbrainz_server">"Sunucu"</string>
+    <string name="music_listenbrainz_server_help">"ListenBrainz'in kendisi için Sunucu alanını boş bırakın."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz bağlanamadı. Jetonu kontrol edip tekrar deneyin."</string>
+    <string name="music_welcome_title">"Müzik'e hoş geldiniz"</string>
+    <string name="music_welcome_subtitle">"Kendi çalma listelerinizi ve önerilerinizi görmek için bir hesap bağlayın."</string>
+    <string name="music_welcome_youtube">"YouTube Music'i bağla"</string>
+    <string name="music_welcome_youtube_hint">"Çalma listeleriniz, beğendiğiniz şarkılar ve öneriler"</string>
+    <string name="music_welcome_spotify">"Spotify'ı bağla"</string>
+    <string name="music_welcome_spotify_hint">"Çalma listelerinizi ve beğendiğiniz şarkıları Müzik'e kopyalar"</string>
+    <string name="music_welcome_skip">"Şimdilik atla"</string>
+    <string name="music_welcome_skip_hint">"İkisini de daha sonra hesap ve ayarlar düğmeleriyle yapabilirsiniz"</string>
+    <string name="music_column_song">"Şarkı"</string>
+    <string name="music_column_time">"Süre"</string>
 </resources>

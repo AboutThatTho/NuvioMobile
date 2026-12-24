@@ -35,14 +35,14 @@ internal fun MusicNowPlayingPins(song: Song) {
         // A station that has played is in Recently Played, with its country and genres.
         val station = remember(id, recents) { RadioLibrary.find(id) ?: RadioStation(id, song.title, song.localUri.orEmpty(), song.thumbnailUrl) }
         val saved = favorites.any { it.id == id }
-        MusicButton(
-            compact = true, lift = false, active = saved,
+        MusicRoundButton(
+            named = true, active = saved,
             icon = if (saved) Icons.Default.Star else Icons.Default.StarBorder,
             label = stringResource(if (saved) R.string.radio_favorited else R.string.radio_favorite),
             onClick = { RadioLibrary.toggleFavorite(station) }
         )
-        MusicButton(
-            compact = true, lift = false,
+        MusicRoundButton(
+            named = true,
             icon = Icons.Default.CreateNewFolder,
             label = stringResource(R.string.radio_collections),
             onClick = { collecting = true }
@@ -51,8 +51,8 @@ internal fun MusicNowPlayingPins(song: Song) {
     }
     val pin = remember(song.videoId) { MusicHomePin.of(song) }
     val pinned = pins.any { it.key == pin.key }
-    MusicButton(
-        compact = true, lift = false, active = pinned,
+    MusicRoundButton(
+        named = true, active = pinned,
         icon = Icons.Default.PushPin,
         label = stringResource(if (pinned) R.string.music_pinned else R.string.music_pin),
         onClick = { MusicHomePins.toggle(context, pin) }
