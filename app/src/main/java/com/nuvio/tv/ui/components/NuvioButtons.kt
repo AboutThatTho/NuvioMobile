@@ -110,7 +110,7 @@ fun NuvioRoundButton(
     content: (@Composable () -> Unit)? = null
 ) {
     var focused by remember { mutableStateOf(false) }
-    val wide = named && focused
+    val wide = named && (focused || LocalShowsName.current)
     NuvioButtonSurface(
         onClick,
         modifier

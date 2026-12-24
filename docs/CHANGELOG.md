@@ -18,6 +18,7 @@ Everything since 1.2.6-beta.1.
 - Two new themes beside Classic: Glass, and Material, which is made of shades of your accent color.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
+- Menus that open from a button (sort, filters, length, country and more) drop down from it in one shape, like nuTube's settings menu.
 - Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
 - Highlighted rows in lists look the same on every page, including Live TV's groups and channels.
 - Page titles are the same size and in the same place on Music, Discover and On Demand's pages.

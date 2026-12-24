@@ -138,8 +138,8 @@ private fun MuiTidySwitch(on: Boolean, onClick: () -> Unit) {
 
 /** The playlist button's look in the Modern Interface: "Playlist  All playlists ▾". */
 @Composable
-internal fun MuiPlaylistButton(label: String, onClick: () -> Unit) {
-    MuiFocusBox(shape = RoundedCornerShape(NuvioTheme.radii.full), scale = 1f, onClick = onClick) { _ ->
+internal fun MuiPlaylistButton(label: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    MuiFocusBox(modifier, shape = RoundedCornerShape(NuvioTheme.radii.full), scale = 1f, onClick = onClick) { _ ->
         Row(
             Modifier.height(MuiTopBarHeight).skinCard(RoundedCornerShape(NuvioTheme.radii.full), Mui.Card).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,

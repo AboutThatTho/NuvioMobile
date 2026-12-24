@@ -70,6 +70,7 @@ import com.nuvio.tv.domain.model.UserProfile
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsState
 import com.nuvio.tv.ui.components.posteroptions.PosterOptionsViewModel
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
+import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -351,6 +352,7 @@ class DiscoverPagesTest {
         press(listOf(Key.DirectionLeft, Key.DirectionUp))
         named("Add to Channel").performSemanticsAction(SemanticsActions.OnClick)
         settle()
+        compose.picture("discover channel")
         press(Key.DirectionDown)
         compose.onNodeWithText("New Custom Channel").assertExists()
         press(Key.Back)
@@ -396,6 +398,7 @@ class DiscoverPagesTest {
         press(listOf(Key.DirectionUp, Key.DirectionUp, Key.DirectionRight, Key.DirectionRight))
         compose.onNodeWithText("Change Country").assertIsFocused()
         press(Key.DirectionCenter)
+        compose.picture("discover country")
         compose.onNodeWithText("Canada").performSemanticsAction(SemanticsActions.OnClick)
         settle(10)
         verify { countryModel.choose("CA") }
@@ -470,6 +473,7 @@ class DiscoverPagesTest {
         named("Any length").performSemanticsAction(SemanticsActions.RequestFocus)
         press(Key.DirectionCenter)
         compose.onNodeWithText("Any length").assertIsFocused()
+        compose.picture("discover length")
         press(Key.DirectionDown)
         compose.onNodeWithText("Short").assertIsFocused()
         press(Key.DirectionCenter)

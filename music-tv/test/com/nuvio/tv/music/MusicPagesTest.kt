@@ -9,6 +9,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
@@ -20,8 +21,10 @@ import androidx.compose.ui.platform.LocalInputModeManager
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -33,9 +36,11 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.ShelfLayout
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.music.spotifyweb.SpotifyPlaylist
+import com.nuvio.tv.ui.components.picture
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
+import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.AccountScope
 import kotlinx.coroutines.CoroutineScope
@@ -100,6 +105,7 @@ class MusicPagesTest {
 
     private fun settle() {
         compose.mainClock.autoAdvance = false
+        Snapshot.sendApplyNotifications() // A change made by the test itself, seen at once
         repeat(8) { compose.mainClock.advanceTimeBy(100); ShadowLooper.idleMainLooper() }
     }
 
@@ -165,6 +171,37 @@ class MusicPagesTest {
 
     @Test fun `home's playlists with Spotify's`() = check {
         MusicPlaylistsRow(3, {}, remember { FocusRequester() }, emptyList(), {}, listOf(MusicAccountPlaylist("a", long, null)), {}, spotify, {})
+    }
+
+    private fun librarySort(picture: String) {
+        asTelevision()
+        val songs = (1..6).map(::song)
+        compose.setContent {
+            NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { Box(Modifier.padding(top = 60.dp)) {
+                MusicLibraryScreen(
+                    liked = songs, recents = songs, playlists = (1..6).map { StoredPlaylist("p$it", "Playlist $it", songs.map { song -> song.toStored() }) }, accountName = null, accountLiked = emptyList(),
+                    accountPlaylists = emptyList(), spotifyPlaylists = emptyList(), onOpenSpotifyPlaylist = {}, accountLoading = false, onRefreshAccount = {},
+                    onOpenAccountPlaylist = {}, onCreatePlaylist = {}, onOpenPlaylist = {}, onOpenAlbum = {}, onOpenArtist = {}, onOpenLocal = {}, onPlay = { _, _ -> },
+                )
+            } } } }
+        }
+        settle()
+        compose.onNodeWithText("Recent activity", ignoreCase = true).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        compose.picture(picture)
+    }
+
+    @Test fun `the library's sort drops down from its button`() {
+        librarySort("music sort")
+        compose.onNode(isFocused() and hasText("Recent activity", substring = true, ignoreCase = true)).assertExists()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-xhdpi")
+    fun `the library's sort on a tablet`() {
+        com.nuvio.tv.mobile.MobileMode.touchscreen = true
+        try { librarySort("music sort tablet"); compose.assertTapsFit() } finally { com.nuvio.tv.mobile.MobileMode.touchscreen = null }
     }
 
     @Test fun `the library with Spotify's playlists`() = check {

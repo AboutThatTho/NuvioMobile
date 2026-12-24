@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -111,7 +112,7 @@ internal fun MuiSportsRow(
     val scroll = rememberScrollState()
     TabLine(Modifier.fillMaxWidth(), selectedTab) { Row(verticalAlignment = Alignment.CenterVertically) {
         // It stays put while the sports slide.
-        if (day != null) MuiSubTab("$day ▾", selected = false, onClick = onDay)
+        if (day != null) MenuButton(onDay) { place, open -> MuiSubTab("$day ▾", selected = false, place, onClick = open) }
         MuiCenterScroll {
         // The names fade where they run past an edge, on the side that has more.
         Box((if (day == null) Modifier.glowRoom() else Modifier).weight(1f).muiEdgeFade(start = if (scroll.canScrollBackward) 40.dp else 0.dp, end = if (scroll.canScrollForward) 56.dp else 0.dp)) {

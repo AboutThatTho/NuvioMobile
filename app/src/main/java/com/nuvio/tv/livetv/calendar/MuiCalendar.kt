@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.calendar
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.util.dateRange
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.unit.LayoutDirection
@@ -161,7 +162,7 @@ internal fun MuiCalendarChrome(
                 Modifier.fillMaxWidth().mobileScrollX(),
                 verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                if (filter != null) MuiSubTab("$filter ▾", selected = false, onClick = onFilter)
+                if (filter != null) MenuButton(onFilter) { place, open -> MuiSubTab("$filter ▾", selected = false, place, onClick = open) }
                 if (viewsShown) listOf(
                     "LIST" to stringResource(R.string.calendar_view_agenda),
                     "WEEK" to stringResource(R.string.iptv_calendar_view_week),

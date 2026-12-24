@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioMenuRow
@@ -183,11 +184,13 @@ internal fun DiscoverCircle(
     size: Dp = CIRCLE,
     on: Boolean = false,
     enabled: Boolean = true,
+    /** On the button and its name together, for the menu that opens from it. */
+    place: Modifier = Modifier,
     icon: @Composable () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
     Column(
-        modifier = Modifier.alpha(if (enabled) 1f else .45f),
+        modifier = place.alpha(if (enabled) 1f else .45f),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)
     ) {
@@ -229,10 +232,10 @@ internal fun DiscoverCircle(
 
 internal val CIRCLE = 44.dp
 
-internal data class DiscoverTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null)
+internal data class DiscoverTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null, /** Opens a menu, which drops down from it. */ val menu: Boolean = false)
 
 /**
- * The second row of tabs, under the page's main ones. [under] is for a [DiscoverDropDown] below one of them.
+ * The second row of tabs, under the page's main ones.
  * [room]: what is left above and below for the focused tab to grow into.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -246,8 +249,7 @@ internal fun DiscoverTabs(
     entry: (DiscoverTabItem) -> FocusRequester? = { null },
     whole: Boolean = false,
     down: FocusRequester? = null,
-    room: Dp = NuvioTheme.spacing.sm,
-    under: @Composable (DiscoverTabItem) -> Unit = {}
+    room: Dp = NuvioTheme.spacing.sm
 ) {
     val list = rememberLazyListState()
     val scope = rememberCoroutineScope()
@@ -260,16 +262,17 @@ internal fun DiscoverTabs(
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
             itemsIndexed(items, key = { _, item -> item.key }) { index, item ->
-                Box {
-                    DiscoverTab(item, focus(item.key), {
-                        onFocused(item)
-                        if (whole) scope.launch { list.showWhole(index) }
-                    }, {
-                        if (!com.nuvio.tv.mobile.keyHintsShown) onFocused(item) // A finger has no highlight to rest on a tab
-                        onClick(item)
-                    })
-                    under(item)
+                val focused = {
+                    onFocused(item)
+                    if (whole) scope.launch { list.showWhole(index) }
+                    Unit
                 }
+                val press = {
+                    if (!com.nuvio.tv.mobile.keyHintsShown) onFocused(item) // A finger has no highlight to rest on a tab
+                    onClick(item)
+                }
+                if (item.menu) MenuButton(press) { place, open -> DiscoverTab(item, place.then(focus(item.key)), focused, open) }
+                else DiscoverTab(item, focus(item.key), focused, press)
             }
         }
     }
