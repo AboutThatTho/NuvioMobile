@@ -708,7 +708,7 @@ private fun TrackingBrandPrimaryButton(
     enabled: Boolean,
     onClick: () -> Unit
 ) {
-    Button(
+    Button( // theme-check: ok: the service's own look
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier.mobileTap(onClick = { if (enabled) onClick() }) // A finger tap in the mobile view
@@ -761,13 +761,13 @@ private fun TrackingBrandFooterButton(
     enabled: Boolean = true,
     fillContentWidth: Boolean = false
 ) {
-    Button(
+    Button( // theme-check: ok: the service's own look
         onClick = onClick,
         enabled = enabled,
         modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }),
         colors = ButtonDefaults.colors(
             containerColor = Color.Transparent,
-            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.18f)),
+            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.18f)), // theme-check: ok: as above
             contentColor = Color.White.copy(alpha = 0.84f),
             focusedContentColor = Color.White,
             disabledContainerColor = Color.Transparent,
@@ -798,7 +798,7 @@ private fun TrackingBrandMessage(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(NuvioTheme.radii.sm))
             .background(
                 if (isError) {
                     TrackingBrandError.copy(alpha = 0.14f)
@@ -890,7 +890,7 @@ private fun TraktConnectedStatsStrip(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(RoundedCornerShape(8.dp))
+            .clip(RoundedCornerShape(NuvioTheme.radii.sm))
             .background(Color.White.copy(alpha = 0.08f))
             .padding(12.dp),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)

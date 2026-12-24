@@ -102,12 +102,12 @@ internal fun SettingsSearchField(
     }
     val style = MaterialTheme.typography.titleSmall.copy(fontWeight = if (focused || editing) FontWeight.SemiBold else FontWeight.Medium)
     val outline = when {
-        editing || (focused && !settingsRowsAreSoft() && !inTopBar) -> skinControlRing(NuvioTheme.spacing.xxs)
+        editing || (focused && !settingsRowsAreSoft() && !inTopBar) -> skinControlRing(NuvioTheme.spacing.xxs) // theme-check: ok: a Settings row, drawn in the chosen Settings style
         focused -> null
         else -> BorderStroke(NuvioTheme.spacing.hairline, colors.Border)
     }
 
-    Card(
+    Card( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = {
             onEdit()
             editing = true

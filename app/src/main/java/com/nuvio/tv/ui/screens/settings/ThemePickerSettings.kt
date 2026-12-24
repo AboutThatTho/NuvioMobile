@@ -30,16 +30,13 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppSkin
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.NuvioRowCard
 
 /** The themes to pick from, for the launcher or for Settings, side by side in a settings card. [title] finds it in Search Settings. */
 @Composable
@@ -94,11 +91,11 @@ internal fun SettingsOptionCard(
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val soft = NuvioTheme.skin.softRows
-    val cardShape = RoundedCornerShape(18.dp)
+    val cardShape = RoundedCornerShape(SettingsSecondaryCardRadius)
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = modifier
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
                 if (isFocused != nowFocused) {
@@ -109,22 +106,10 @@ internal fun SettingsOptionCard(
                 role = Role.RadioButton
                 this.selected = isSelected
             },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Inset,
-            focusedContainerColor = if (soft) settingsFocusFillColor() else NuvioTheme.colors.Inset
-        ),
-        border = CardDefaults.border(
-            border = if (isSelected) Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline),
-                shape = cardShape
-            ) else Border.None,
-            focusedBorder = if (soft) settingsSoftRing(cardShape) else Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = cardShape
-            )
-        ),
-        shape = CardDefaults.shape(cardShape),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        shape = cardShape,
+        fill = NuvioTheme.colors.Inset,
+        focusFill = if (soft) settingsFocusFillColor() else NuvioTheme.colors.Inset,
+        edge = if (isSelected) NuvioTheme.focusRing.border(NuvioTheme.spacing.hairline) else null // theme-check: ok: the choice in use, not the highlight
     ) {
         Column(
             modifier = Modifier

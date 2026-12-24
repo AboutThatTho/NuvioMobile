@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import android.app.Activity
@@ -57,9 +56,6 @@ import androidx.compose.ui.unit.dp
 import android.widget.Toast
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -76,6 +72,8 @@ import com.nuvio.tv.ui.theme.accentBrush
 import com.nuvio.tv.ui.theme.getFontFamily
 import kotlinx.coroutines.delay
 import java.util.Locale
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinFocusFill
 
 @Composable
 fun ThemeSettingsScreen(
@@ -456,12 +454,11 @@ private fun ThemeSwatchChip(
 ) {
     var isFocused by remember { mutableStateOf(false) }
     val palette = remember(theme, customColors) { ThemeColors.getColorPalette(theme, customColors) }
-    val chipShape = RoundedCornerShape(18.dp)
     val label = theme.localizedName()
 
-    Card(
+    NuvioRowCard(
         onClick = onClick,
-        modifier = modifier.mobileTap(onClick = { onClick() }) // A finger tap in the mobile view
+        modifier = modifier
             .width(96.dp)
             .onFocusChanged { state ->
                 val nowFocused = state.isFocused
@@ -469,19 +466,9 @@ private fun ThemeSwatchChip(
                     isFocused = nowFocused
                 }
             },
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.Inset,
-            focusedContainerColor = NuvioTheme.colors.Inset
-        ),
-        border = CardDefaults.border(
-            border = Border.None,
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = chipShape
-            )
-        ),
-        shape = CardDefaults.shape(chipShape),
-        scale = CardDefaults.scale(focusedScale = 1f, pressedScale = 1f)
+        shape = RoundedCornerShape(SettingsSecondaryCardRadius),
+        fill = NuvioTheme.colors.Inset,
+        focusFill = skinFocusFill(NuvioTheme.colors.Inset) // theme-check: ok: Classic gains the ring only
     ) {
         Column(
             modifier = Modifier

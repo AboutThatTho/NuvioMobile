@@ -170,7 +170,7 @@ internal fun SettingsResetButton(
 ) {
     val flat = settingsRowsAreSoft()
     val shape = if (flat) settingsRowShape() else RoundedCornerShape(SettingsPillRadius)
-    Button(
+    Button( // theme-check: ok: a Settings row, drawn in the chosen Settings style
         onClick = onClick,
         modifier = modifier.mobileTap(onClick = { onClick() }).onFocusChanged { if (it.isFocused) onFocused() },
         shape = ButtonDefaults.shape(shape = shape),
@@ -183,7 +183,7 @@ internal fun SettingsResetButton(
         } else {
             ButtonDefaults.border(
                 focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
+                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), // theme-check: ok: a Settings row, drawn in the chosen Settings style
                     shape = shape
                 )
             )
