@@ -36,14 +36,14 @@ import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 
 /**
- * Covers Home while the speed-up compile that follows an install or update runs (about a minute, every core busy):
+ * Covers Home while the speed-up compile chosen in the setup runs (about a minute, every core busy):
  * Home dimmed, a loading animation, a line saying it only takes a minute, and a button that says why. Other keys are
  * held so nothing is opened half-way; it goes by itself when the compile ends (or fails: [LauncherIdleCompile] then
  * waits for standby). The explanation stays until it is closed.
  */
 @Composable
 fun SetupCompileCover() {
-    val running by LauncherIdleCompile.running.collectAsStateWithLifecycle()
+    val running by LauncherIdleCompile.covering.collectAsStateWithLifecycle()
     var showWhy by remember { mutableStateOf(false) }
     if (running) {
         val focus = remember { FocusRequester() }
