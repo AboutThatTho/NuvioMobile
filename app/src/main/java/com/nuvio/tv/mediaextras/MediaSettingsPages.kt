@@ -8,13 +8,9 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
@@ -22,18 +18,13 @@ import com.nuvio.tv.music.MusicRuntime
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsDetailHeader
 import com.nuvio.tv.ui.screens.settings.SettingsGroupCard
-import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.youtube.YouTubeSettings
 
 /**
  * Settings › Music: every option the Music page's own gear button shows (same saved values), in Nuvio's settings look.
  */
 @Composable
 fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) {
-    val context = LocalContext.current
-    var keepVideo by remember { mutableStateOf(YouTubeSettings.keepPlayingOnBack(context)) }
-
     Column(
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
@@ -42,20 +33,7 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
             title = stringResource(R.string.media_music_enabled),
             subtitle = stringResource(R.string.media_music_hint)
         )
-        SettingsGroupCard {
-            SettingsToggleRow(
-                title = stringResource(R.string.media_keep_video_playing),
-                subtitle = stringResource(R.string.media_keep_video_playing_hint),
-                checked = keepVideo,
-                onToggle = {
-                    keepVideo = !keepVideo
-                    YouTubeSettings.setKeepPlayingOnBack(context, keepVideo)
-                },
-                modifier = if (initialFocusRequester != null) Modifier.focusRequester(initialFocusRequester) else Modifier
-            )
-        }
-        // The switch can update before the profile session arrives. Opening Settings
-        // must not start the Music account, player or library.
+        // Opening Settings must not start the Music account, player or library.
         val session = LocalMediaAccess.current?.music
         if (session != null) {
             val open by MusicRuntime.open.collectAsStateWithLifecycle()
@@ -64,13 +42,14 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                 com.nuvio.tv.music.MusicSettingsBody(
                     profile = session.profile,
                     runtime = online,
-                    first = null,
-                    choice = { title, detail, options, selected, onSelect, _ ->
+                    first = initialFocusRequester,
+                    choice = { title, detail, options, selected, onSelect, focus ->
                         SettingsActionRow(
                             title = title,
                             subtitle = detail,
                             value = options.getOrElse(selected) { "" },
-                            onClick = { if (options.isNotEmpty()) onSelect((selected + 1) % options.size) }
+                            onClick = { if (options.isNotEmpty()) onSelect((selected + 1) % options.size) },
+                            modifier = if (focus != null) Modifier.focusRequester(focus) else Modifier
                         )
                     },
                     action = { title, detail, value, modifier, onClick ->

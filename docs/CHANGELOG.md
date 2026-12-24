@@ -200,6 +200,7 @@ Everything since 1.2.6-beta.1.
 - Settings: Integrations & Tracking is now Integrations, with Tracking (it was called Accounts) at the top.
 - Settings: Downloads is now a section inside Playback that opens to show its options.
 - Settings: download settings have tidier names, such as Where Downloads Save and Song Quality.
+- Settings: Keep Videos Playing When You Back Out is on the nuTube page now, instead of Music.
 - Settings: rows fade out before they reach the scroll arrows, so an arrow never sits on top of text.
 - Highlighted buttons in Search history, Collections, add-ons and a few Settings pages have white text instead of grey, so they are easier to read.
 - Settings: Glass panels in the Minimal and Top Bar styles are no longer washed out, so their text is readable.
