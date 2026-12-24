@@ -113,31 +113,10 @@ internal fun QuickSettingsNotifications(
                 modifier = Modifier.spokenHeading()
             )
             if (hasAccess) {
-                Surface(
-                    onClick = {
-                        fadeThen(notifications.map { it.key }) { LauncherNotificationListenerService.instance?.dismissAll() }
-                        firstFocus.tryRequestFocus()
-                    },
-                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.sm)),
-                    colors = ClickableSurfaceDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioButtonColors.content,
-                        focusedContainerColor = NuvioButtonColors.focusedContainer,
-                        focusedContentColor = NuvioButtonColors.focusedContent
-                    ),
-                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-                    border = ClickableSurfaceDefaults.border(
-                        border = Border(BorderStroke(NuvioTheme.strokes.hairline, NuvioTheme.colors.Border)),
-                        focusedBorder = Border.None
-                    )
-                ) {
-                    Text(
-                        stringResource(R.string.notifications_clear_all),
-                        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
-                        color = LocalContentColor.current,
-                        modifier = Modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.xs)
-                    )
-                }
+                ClearNotificationsButton({
+                    fadeThen(notifications.map { it.key }) { LauncherNotificationListenerService.instance?.dismissAll() }
+                    firstFocus.tryRequestFocus()
+                })
             }
         }
         if (!hasAccess) {
@@ -216,8 +195,35 @@ internal fun QuickSettingsNotifications(
     }
 }
 
+/** Clears every notification: beside the heading here, and in the bell's panel ([NotificationsDrawer]). */
 @Composable
-private fun NotificationCard(
+internal fun ClearNotificationsButton(onClick: () -> Unit, modifier: Modifier = Modifier) = Surface(
+    onClick = onClick,
+    modifier = modifier,
+    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.sm)),
+    colors = ClickableSurfaceDefaults.colors(
+        containerColor = NuvioTheme.colors.BackgroundCard,
+        contentColor = NuvioButtonColors.content,
+        focusedContainerColor = NuvioButtonColors.focusedContainer,
+        focusedContentColor = NuvioButtonColors.focusedContent
+    ),
+    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
+    border = ClickableSurfaceDefaults.border(
+        border = Border(BorderStroke(NuvioTheme.strokes.hairline, NuvioTheme.colors.Border)),
+        focusedBorder = Border.None
+    )
+) {
+    Text(
+        stringResource(R.string.notifications_clear_all),
+        style = MaterialTheme.typography.bodySmall.copy(fontWeight = FontWeight.SemiBold),
+        color = LocalContentColor.current,
+        modifier = Modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.xs)
+    )
+}
+
+/** One notification, here and in the bell's panel. */
+@Composable
+internal fun NotificationCard(
     item: LauncherNotificationItem,
     bodyRequester: FocusRequester,
     onOpen: () -> Unit,

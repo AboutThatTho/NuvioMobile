@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 83 in 58 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 81 in 57 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -57,7 +57,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverDropDown.kt`
 - `ui/screens/home/`
   - `HomeSettingsDrawer.kt`
-  - `NotificationsDrawer.kt` ×2
 - `ui/screens/library/`
   - `LibraryListDialogs.kt`
 - `ui/screens/party/`
@@ -89,7 +88,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 304 in 180 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 305 in 181 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -199,6 +198,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `HomePosterOptionsDialog.kt`
   - `HomeQuickSettings.kt` ×2
   - `HomeTvInputs.kt`
+  - `NotificationsDrawer.kt`
   - `SetupCompileCover.kt`
 - `ui/screens/library/`
   - `LibraryCloud.kt`
@@ -411,7 +411,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 193 in 85 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 190 in 84 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -465,7 +465,6 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `GearNowPlayingTile.kt`
   - `HeroLandingActions.kt`
   - `HomeNowPlayingCard.kt`
-  - `NotificationsDrawer.kt` ×3
 - `ui/screens/library/`
   - `LibraryCloud.kt` ×3
   - `LibrarySelectors.kt`
@@ -609,15 +608,13 @@ Light edge of a small control at rest (`skinControlBorder`). 2 in 2 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 34 in 10 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 30 in 9 files.
 
 - `./`
   - `MainSidebarLegacy.kt` ×3
   - `ModernSidebarBlurPanel.kt` ×3
 - `ui/screens/account/`
   - `AuthQrSignInScreen.kt` ×8
-- `ui/screens/home/`
-  - `NotificationsDrawer.kt` ×4
 - `ui/screens/party/`
   - `PartyCode.kt` ×2
 - `ui/screens/player/`

@@ -731,13 +731,13 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeGearPins.kt`: HomeGearPins
 - `HomeMixMenu.kt`: HomeMixTarget, HomeMixMenuViewModel, HomeMixMenu(), homeMixMenu()
 - `HomeMusicPill.kt`: HomeMusicPill()
-- `HomeNotifications.kt`: QuickSettingsNotifications(), activateNotification(), formatPostTime()
+- `HomeNotifications.kt`: QuickSettingsNotifications(), ClearNotificationsButton(), NotificationCard(), activateNotification(), formatPostTime()
 - `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingArt(), NowPlayingCardButton()
 - `HomePlacedRows.kt`: HOME_PLACED_ROW_KEYS, isHomePlacedRowKey(), homePlacedRowKeysIn(), hiddenPlacedRowKeys()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
 - `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), activeAudioOutputName()
 - `HomeQuickTiles.kt`: HomeQuickTile, HomeQuickTiles, rememberHomeQuickTiles()
-- `HomeSettingsDrawer.kt`: HomeSettingsDrawer()
+- `HomeSettingsDrawer.kt`: HomeSettingsDrawer(), HomeSidePanel()
 - `HomeShortRows.kt`: HomeShortRows
 - `HomeSize.kt`: HomeSize, HomeSizeScope()
 - `HomeSportsCard.kt`: HomeSportsEntryPoint, HomeSportsScores, homeDismissKey(), pickHomeGames(), HomeSportsTicker, HomeGoal, HomeSportsState, rememberHomeSportsState(), HomeSportsCardBody()
@@ -768,7 +768,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernHomeCarouselCard.kt`: ModernCarouselCard()
 - `ModernHomeContentHelpers.kt`: ItemIdentitySnapshot, findRelocatedItemIndex(), ModernHeroSection(), IsolatedReadScope()
 - `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
-- `NotificationsDrawer.kt`: NotificationsDrawer()
+- `NotificationsDrawer.kt`: NotificationsDrawer(), NotificationAccessDialog(), NotificationsDrawerContent()
 - `PhoneHeroRow.kt`: rememberPhoneCatalogsLate(), pickPhoneHeroRow()
 - `SetupCompileCover.kt`: SetupCompileCover()
 
