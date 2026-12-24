@@ -11,7 +11,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.tv.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -32,8 +35,15 @@ import com.nuvio.tv.NUTUBE_LABEL
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.SearchResultCard
 import com.nuvio.tv.livetv.ui.SearchResultsRow
+import com.nuvio.tv.music.MusicItemMenu
 import com.nuvio.tv.music.MusicSearchState
 import com.nuvio.tv.music.searchMusic
+import com.nuvio.tv.radio.RADIO_SEARCH_SHOWN_ALL
+import com.nuvio.tv.radio.RadioBrowserApi
+import com.nuvio.tv.radio.RadioLogos
+import com.nuvio.tv.radio.RadioPlayback
+import com.nuvio.tv.radio.RadioStation
+import com.nuvio.tv.radio.prepareRadio
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.YouTubeViewModel
@@ -47,8 +57,8 @@ import kotlinx.coroutines.delay
 /** nuTube's and Music's part of a search. */
 internal class AppSearchResults<T>(val rows: List<T> = emptyList(), val searching: Boolean = false)
 
-/** One of Music's rows: its heading, then its songs or its albums, artists and playlists. */
-internal class MusicSearchRow(@param:StringRes val title: Int, val results: List<SearchResult>)
+/** One of Music's rows: its heading, then its songs or its albums, artists and playlists, or its radio [stations]. */
+internal class MusicSearchRow(@param:StringRes val title: Int, val results: List<SearchResult>, val stations: List<RadioStation> = emptyList())
 
 /** Typing pauses this long before nuTube and Music are asked: both go to YouTube for every search. */
 private const val PAUSE_MS = 600L
@@ -62,17 +72,30 @@ internal fun rememberNuTubeSearch(query: String, enabled: Boolean, everyKind: Bo
     return rememberAppSearch(query, everyKind) { viewModel.searchRows(query, everyKind) }
 }
 
-/** Music's matches for [query]: one mixed row, or a row for every kind when [everyKind]. */
+/**
+ * Music's matches for [query]: one mixed row, or a row for every kind when [everyKind], with the radio stations second.
+ * Stations have their own search, so they show when YouTube Music finds nothing or can't be reached.
+ */
 @Composable
 internal fun rememberMusicSearch(query: String, enabled: Boolean, everyKind: Boolean): AppSearchResults<MusicSearchRow> {
     if (!enabled) return remember { AppSearchResults() }
     val context: Context = LocalContext.current.applicationContext
-    return rememberAppSearch(query, everyKind) {
+    val music = rememberAppSearch(query, everyKind) {
         val found = searchMusic(context, query)
         if (everyKind) musicRows(found)
-        else listOf(MusicSearchRow(R.string.music_nav_label, found.take(MIXED_ROW_LIMIT)))
+        else listOf(MusicSearchRow(R.string.music_nav_label, found.take(MIXED_ROW_LIMIT))).filter { it.results.isNotEmpty() }
     }
+    val radio = rememberAppSearch(query, everyKind) {
+        prepareRadio(context)
+        runCatching { RadioBrowserApi.search(query).take(if (everyKind) RADIO_SEARCH_SHOWN_ALL else MIXED_ROW_LIMIT) }.getOrDefault(emptyList())
+    }
+    // The songs come first: stations found before them wait, so the row under the highlight doesn't change.
+    return AppSearchResults(withStations(music.rows, radio.rows.takeUnless { music.searching }.orEmpty()), music.searching || radio.searching)
 }
+
+/** [rows] with the [stations] found as the second row. */
+internal fun withStations(rows: List<MusicSearchRow>, stations: List<RadioStation>): List<MusicSearchRow> =
+    if (stations.isEmpty()) rows else rows.take(1) + MusicSearchRow(R.string.radio_stations, emptyList(), stations) + rows.drop(1)
 
 /** What [find] gives for [query]; the last search's rows stay until then. */
 @Composable
@@ -137,7 +160,10 @@ internal fun NuTubeSearchRows(
     }
 }
 
-/** Music's rows. OK plays a song and the ones after it ([onPlay]), or opens an album, artist or playlist ([onOpen]). */
+/**
+ * Music's rows. OK plays a song and the ones after it ([onPlay]), or opens an album, artist or playlist ([onOpen]). A radio
+ * station starts playing before [onStationPlayed]; hold OK on one for its menu.
+ */
 @Composable
 internal fun MusicSearchRows(
     rows: List<MusicSearchRow>,
@@ -145,12 +171,15 @@ internal fun MusicSearchRows(
     upFocusRequester: FocusRequester?,
     posterCardStyle: PosterCardStyle,
     onPlay: (List<Song>, Int) -> Unit,
-    onOpen: (BrowseItem) -> Unit
+    onOpen: (BrowseItem) -> Unit,
+    onStationPlayed: () -> Unit
 ) {
     val style = posterCardStyle.copy(width = 140.dp, height = 140.dp)
+    val context = LocalContext.current
+    val logos by RadioLogos.found.collectAsState()
     val music = stringResource(R.string.music_nav_label)
     Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
-        rows.forEachIndexed { rowIndex, row ->
+        rows.forEachIndexed { rowIndex, row -> key(row.title) {
             val songs = remember(row) { row.results.mapNotNull { it.song() } }
             val title = stringResource(row.title)
             SearchResultsRow(title = if (row.title == R.string.music_nav_label) music else "$music · $title") {
@@ -169,8 +198,25 @@ internal fun MusicSearchRows(
                         }
                     )
                 }
+                itemsIndexed(row.stations) { index, station ->
+                    LaunchedEffect(station.id) { RadioLogos.prefetch(listOf(station)) }
+                    val play = {
+                        RadioPlayback.play(context, row.stations, index)
+                        onStationPlayed()
+                    }
+                    SearchResultCard(
+                        title = station.name,
+                        lines = listOfNotNull(station.subtitle.takeIf { it.isNotBlank() }),
+                        poster = RadioLogos.logoFor(station, logos),
+                        logo = null,
+                        posterCardStyle = style,
+                        modifier = Modifier.searchRowFocus(rowIndex, index, entryFocusRequester, upFocusRequester),
+                        onLongClick = { MusicItemMenu.openStation(station, play = play) },
+                        onClick = play
+                    )
+                }
             }
-        }
+        } }
     }
 }
 

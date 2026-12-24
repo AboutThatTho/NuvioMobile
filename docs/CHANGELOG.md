@@ -81,6 +81,7 @@ Everything since 1.2.6-beta.1.
 ### Search
 
 - One search for everything, with nuTube and Music each in a tab of their own.
+- Radio stations show up in Search, next to the music results. OK plays one.
 - Music shows up in Search even if you've taken it off the side menu.
 
 ### Live TV
