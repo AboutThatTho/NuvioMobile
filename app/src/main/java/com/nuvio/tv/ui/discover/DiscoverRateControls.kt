@@ -6,9 +6,14 @@ import com.nuvio.tv.ui.components.NuvioButtonSurface
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -23,6 +28,7 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -33,6 +39,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.DiscoverRating
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 
 @StringRes
@@ -65,10 +72,27 @@ fun DiscoverRateChip(
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    focusRequester: FocusRequester? = null
+    focusRequester: FocusRequester? = null,
+    /** The thumb over the name instead of before it: a name in a third of a dialog was cut off. */
+    stacked: Boolean = false
 ) {
     val requester = if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier
-    NuvioButtonSurface(onClick, modifier.then(requester), selected = selected, lift = false) { ChipContent(rating, 18.dp, MaterialTheme.typography.labelLarge) }
+    if (stacked) NuvioButtonSurface(
+        onClick, modifier.then(requester), selected = selected, lift = false,
+        contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.sm)
+    ) {
+        Column(
+            Modifier.weight(1f).align(Alignment.CenterVertically),
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            DiscoverRatingIcon(rating, 20.dp)
+            Text(
+                stringResource(rating.labelRes()), style = MaterialTheme.typography.labelLarge, textAlign = TextAlign.Center,
+                maxLines = 2, overflow = TextOverflow.Ellipsis
+            )
+        }
+    } else NuvioButtonSurface(onClick, modifier.then(requester), selected = selected, lift = false) { ChipContent(rating, 18.dp, MaterialTheme.typography.labelLarge) }
 }
 
 @Composable
@@ -87,7 +111,7 @@ fun DiscoverRateRow(
     firstFocus: FocusRequester? = null
 ) {
     Row(
-        modifier = modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth().height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -96,7 +120,8 @@ fun DiscoverRateRow(
                 rating = rating,
                 selected = current == rating,
                 onClick = { onRate(if (current == rating) null else rating) },
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).fillMaxHeight(),
+                stacked = true,
                 focusRequester = firstFocus.takeIf { rating == (current ?: DiscoverRating.LIKE) }
             )
         }
