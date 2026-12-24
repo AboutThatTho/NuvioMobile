@@ -883,13 +883,13 @@ internal fun MusicTopNavigation(
     val tabScroll = rememberScrollState()
     val playing = playback.song != null
     // Beside the navigation pill or with a song on, the tabs can run out of room. Until every tab is in full view, the bar
-    // gives up, in turn: the song's name (its cover stays), the room in and between the tabs, and the clock.
+    // gives up, in turn: the song's name (its cover stays), the clock, and only then the tabs' size (docs/THEME.md: one size).
     var squeeze by remember(playing, LocalConfiguration.current) { mutableIntStateOf(0) }
     val coverOnly = squeeze >= 1
-    val compact = squeeze >= 2
+    val compact = squeeze >= 3
     if (!upright) LaunchedEffect(tabScroll.maxValue, playing, squeeze) {
         repeat(2) { withFrameNanos { } } // The last step is laid out before the room is judged again.
-        if (squeeze < 3 && tabScroll.maxValue in 1 until Int.MAX_VALUE) squeeze = if (playing) squeeze + 1 else maxOf(squeeze + 1, 2)
+        if (squeeze < 3 && tabScroll.maxValue in 1 until Int.MAX_VALUE) squeeze = if (playing) squeeze + 1 else maxOf(squeeze + 1, 2) // No song: its name is no step.
     }
     val tabs: @Composable (Modifier) -> Unit = { width ->
         // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
@@ -944,7 +944,7 @@ internal fun MusicTopNavigation(
             tabs(Modifier.weight(1f))
             chip()
             buttons()
-            if (squeeze < 3) MuiTopClock()
+            if (squeeze < 2) MuiTopClock()
         }
     }
 }
