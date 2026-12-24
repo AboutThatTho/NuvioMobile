@@ -371,6 +371,7 @@ to change a line, change the KDoc.
   - `spokenHeading()`: Marks a page or section title as a heading, so TalkBack can jump from one to the next.
   - `spokenButton()`: A drawn button that only answers a finger (`mobileTap`): what TalkBack calls it, in place of what is drawn in it.
   - `quietTap()`: A dialog's dim background, or the panel on it, taking a finger's tap.
+  - `tapBehind()`: A tap on what lies behind a panel's buttons ([quietTap] without the focus).
   - `spokenChosen()`: The chosen one of a list, for a row or card that shows it only with a colour or a tick.
   - `spokenActions()`: Offers what otherwise takes a press and hold, a drag or a key as named actions in TalkBack's menu.
   - `spokenMore()`: What a press and hold does, as TalkBack's "More actions".
