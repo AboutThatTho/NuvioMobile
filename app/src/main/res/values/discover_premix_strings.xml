@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">Adventures with plenty of action, for the whole family.</string>
     <string name="discover_premix_why_world">Comedies, crime and more made there, picked for you.</string>
 
-    <string name="discover_premix_own_sub">Choose a few things. Discover picks the shows.</string>
     <string name="discover_premix_own_decade">Decade</string>
-    <string name="discover_premix_own_kind">Kind</string>
+    <string name="discover_premix_own_kind">Genre</string>
     <string name="discover_premix_own_mood">Mood</string>
     <string name="discover_premix_own_from">From</string>
     <string name="discover_premix_own_blend">Blend</string>
@@ -98,5 +97,5 @@
     <string name="discover_premix_too_few">Only a few shows fit. Try another decade.</string>
     <string name="discover_premix_no_link_skipped">No links for %1$s, so Discover picked another episode.</string>
     <string name="discover_premix_no_link_stopped">No links for the last 3 episodes. Press Play to try this one, or Reshuffle.</string>
-    <string name="discover_premix_none">Nothing fits these choices. Try another decade or kind.</string>
+    <string name="discover_premix_none">Nothing fits these choices. Try another decade or genre.</string>
 </resources>

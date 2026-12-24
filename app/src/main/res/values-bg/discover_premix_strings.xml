@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">Приключения с много екшън, за цялото семейство.</string>
     <string name="discover_premix_why_world">Комедии, криминални сериали и още оттам, избрани за вас.</string>
 
-    <string name="discover_premix_own_sub">Изберете няколко неща. Сериалите ги подбира „Открийте“.</string>
     <string name="discover_premix_own_decade">Десетилетие</string>
-    <string name="discover_premix_own_kind">Вид</string>
+    <string name="discover_premix_own_kind">Жанр</string>
     <string name="discover_premix_own_mood">Настроение</string>
     <string name="discover_premix_own_from">Откъде</string>
     <string name="discover_premix_own_blend">Съвпадение</string>
@@ -98,5 +97,5 @@
     <string name="discover_premix_too_few">Подхождат само няколко сериала. Опитайте друго десетилетие.</string>
     <string name="discover_premix_no_link_skipped">Няма източници за %1$s, затова „Открийте“ избра друг епизод.</string>
     <string name="discover_premix_no_link_stopped">Няма източници за последните 3 епизода. Натиснете Възпроизвеждане, за да опитате този, или Смесване отново.</string>
-    <string name="discover_premix_none">Нищо не подхожда на тези избори. Опитайте друго десетилетие или вид.</string>
+    <string name="discover_premix_none">Нищо не подхожда на тези избори. Опитайте друго десетилетие или жанр.</string>
 </resources>

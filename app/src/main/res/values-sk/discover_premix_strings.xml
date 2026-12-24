@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">Dobrodružstvá plné akcie pre celú rodinu.</string>
     <string name="discover_premix_why_world">Komédie, krimi a ďalšie z týchto krajín, vybrané pre vás.</string>
 
-    <string name="discover_premix_own_sub">Vyberte pár vecí. Seriály vyberie „Objavovať“.</string>
     <string name="discover_premix_own_decade">Desaťročie</string>
-    <string name="discover_premix_own_kind">Druh</string>
+    <string name="discover_premix_own_kind">Žáner</string>
     <string name="discover_premix_own_mood">Nálada</string>
     <string name="discover_premix_own_from">Odkiaľ</string>
     <string name="discover_premix_own_blend">Zhoda s vkusom</string>
@@ -100,5 +99,5 @@
     <string name="discover_premix_too_few">Vyhovuje len pár seriálov. Skúste iné desaťročie.</string>
     <string name="discover_premix_no_link_skipped">Pre %1$s nie sú žiadne zdroje, preto „Objavovať“ vybral iný diel.</string>
     <string name="discover_premix_no_link_stopped">Pre posledné 3 diely nie sú žiadne zdroje. Stlačte Prehrať a skúste tento, alebo Znova zamiešať.</string>
-    <string name="discover_premix_none">Týmto voľbám nič nevyhovuje. Skúste iné desaťročie alebo druh.</string>
+    <string name="discover_premix_none">Týmto voľbám nič nevyhovuje. Skúste iné desaťročie alebo žáner.</string>
 </resources>

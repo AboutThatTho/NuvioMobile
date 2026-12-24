@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">Akciódús kalandok az egész családnak.</string>
     <string name="discover_premix_why_world">Vígjátékok, krimik és más, ott készült sorozatok, neked válogatva.</string>
 
-    <string name="discover_premix_own_sub">Válassz ki néhány dolgot. A sorozatokat „Felfedezés” választja.</string>
     <string name="discover_premix_own_decade">Évtized</string>
-    <string name="discover_premix_own_kind">Típus</string>
+    <string name="discover_premix_own_kind">Műfaj</string>
     <string name="discover_premix_own_mood">Hangulat</string>
     <string name="discover_premix_own_from">Honnan</string>
     <string name="discover_premix_own_blend">Ízlés</string>
@@ -98,5 +97,5 @@
     <string name="discover_premix_too_few">Csak kevés sorozat felel meg. Próbálj másik évtizedet.</string>
     <string name="discover_premix_no_link_skipped">Nincs forrás ehhez: %1$s, ezért a „Felfedezés” másik epizódot választott.</string>
     <string name="discover_premix_no_link_stopped">Nincs forrás az utolsó 3 epizódhoz. Próbáld ki ezt a Lejátszás gombbal, vagy válaszd az Újrakeverés lehetőséget.</string>
-    <string name="discover_premix_none">Ezekre a választásokra nincs találat. Próbálj másik évtizedet vagy típust.</string>
+    <string name="discover_premix_none">Ezekre a választásokra nincs találat. Próbálj másik évtizedet vagy műfajt.</string>
 </resources>

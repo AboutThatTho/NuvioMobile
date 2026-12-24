@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">Aventuras con mucha acción, para toda la familia.</string>
     <string name="discover_premix_why_world">Comedias, crimen y más hechos allí, elegidos para ti.</string>
 
-    <string name="discover_premix_own_sub">Elige un par de cosas. «Descubrir» escoge las series.</string>
     <string name="discover_premix_own_decade">Década</string>
-    <string name="discover_premix_own_kind">Tipo</string>
+    <string name="discover_premix_own_kind">Género</string>
     <string name="discover_premix_own_mood">Estado de ánimo</string>
     <string name="discover_premix_own_from">Origen</string>
     <string name="discover_premix_own_blend">Afinidad</string>
@@ -99,5 +98,5 @@
     <string name="discover_premix_too_few">Solo encajan unas pocas series. Prueba con otra década.</string>
     <string name="discover_premix_no_link_skipped">No hay fuentes para %1$s, así que «Descubrir» eligió otro episodio.</string>
     <string name="discover_premix_no_link_stopped">No hay fuentes para los últimos 3 episodios. Pulsa Reproducir para probar este, o Volver a mezclar.</string>
-    <string name="discover_premix_none">Nada encaja con esta selección. Prueba con otra década o tipo.</string>
+    <string name="discover_premix_none">Nada encaja con esta selección. Prueba con otra década u otro género.</string>
 </resources>

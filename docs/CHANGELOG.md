@@ -219,4 +219,6 @@ Everything since 1.2.6-beta.1.
 - Home opens Nuvio again when the TV turns its own launcher back on by itself, for example after a restart.
 - Go Back to the TV's Own Launcher now works when that launcher was turned off or removed, and Nuvio stops taking Home over afterwards.
 - The option to turn the TV's own launcher back on stays in Settings after you've removed that launcher.
+- Create Your Own Channel: the line of text under the title is gone, so the top of the page has room to breathe.
+- Create Your Own Channel: the "Kind" row is now called "Genre", in every language.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.

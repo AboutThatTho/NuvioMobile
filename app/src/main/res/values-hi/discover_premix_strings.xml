@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">भरपूर एक्शन वाले रोमांच, पूरे परिवार के लिए।</string>
     <string name="discover_premix_why_world">वहाँ के कॉमेडी, क्राइम और बहुत कुछ, आपके लिए चुने हुए।</string>
 
-    <string name="discover_premix_own_sub">कुछ चीज़ें चुनें। शो “डिस्कवर” चुनेगा।</string>
     <string name="discover_premix_own_decade">दशक</string>
-    <string name="discover_premix_own_kind">प्रकार</string>
+    <string name="discover_premix_own_kind">शैली</string>
     <string name="discover_premix_own_mood">मूड</string>
     <string name="discover_premix_own_from">कहाँ से</string>
     <string name="discover_premix_own_blend">पसंद से मेल</string>
@@ -98,5 +97,5 @@
     <string name="discover_premix_too_few">बस कुछ ही शो मेल खाते हैं। कोई और दशक आज़माएँ।</string>
     <string name="discover_premix_no_link_skipped">%1$s के लिए कोई सोर्स नहीं मिला, इसलिए “डिस्कवर” ने दूसरा एपिसोड चुना।</string>
     <string name="discover_premix_no_link_stopped">पिछले 3 एपिसोड के लिए कोई सोर्स नहीं मिला। इसे आज़माने के लिए चलाएँ चुनें, या फिर से मिलाएँ।</string>
-    <string name="discover_premix_none">इन चुनावों से कुछ भी मेल नहीं खाता। कोई और दशक या प्रकार आज़माएँ।</string>
+    <string name="discover_premix_none">इन चुनावों से कुछ भी मेल नहीं खाता। कोई और दशक या शैली आज़माएँ।</string>
 </resources>

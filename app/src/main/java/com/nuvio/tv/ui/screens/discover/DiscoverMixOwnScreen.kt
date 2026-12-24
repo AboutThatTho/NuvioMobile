@@ -267,8 +267,8 @@ fun DiscoverMixOwnScreen(
                     bottom = NuvioTheme.spacing.lg
                 )
         ) {
-            NuvioPageTop(stringResource(R.string.discover_premix_own), Modifier.padding(horizontal = DiscoverFocusRoom), stringResource(R.string.discover_premix_own_sub))
-            Spacer(Modifier.height(NuvioTheme.spacing.xs))
+            NuvioPageTop(stringResource(R.string.discover_premix_own), Modifier.padding(horizontal = DiscoverFocusRoom))
+            Spacer(Modifier.height(NuvioTheme.spacing.xl))
             lines.forEach { line ->
                 MobileTwoLines(Modifier, 0.dp, start = {
                     Text(

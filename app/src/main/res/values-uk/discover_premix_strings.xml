@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">Пригоди з купою екшену, для всієї родини.</string>
     <string name="discover_premix_why_world">Комедії, кримінал та інше, зняте там і дібране для вас.</string>
 
-    <string name="discover_premix_own_sub">Виберіть кілька параметрів. Серіали дібере «Навігатор».</string>
     <string name="discover_premix_own_decade">Десятиліття</string>
-    <string name="discover_premix_own_kind">Тип</string>
+    <string name="discover_premix_own_kind">Жанр</string>
     <string name="discover_premix_own_mood">Настрій</string>
     <string name="discover_premix_own_from">Звідки</string>
     <string name="discover_premix_own_blend">Підбір за смаком</string>
@@ -100,5 +99,5 @@
     <string name="discover_premix_too_few">Підходить лише кілька серіалів. Спробуйте інше десятиліття.</string>
     <string name="discover_premix_no_link_skipped">Немає джерел для %1$s, тому «Навігатор» обрав іншу серію.</string>
     <string name="discover_premix_no_link_stopped">Немає джерел для останніх 3 серій. Натисніть Дивитися, щоб спробувати цю, або Перемішати.</string>
-    <string name="discover_premix_none">Під ці параметри нічого не підходить. Спробуйте інше десятиліття або тип.</string>
+    <string name="discover_premix_none">Під ці параметри нічого не підходить. Спробуйте інше десятиліття або жанр.</string>
 </resources>

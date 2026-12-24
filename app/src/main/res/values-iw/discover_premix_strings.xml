@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">הרפתקאות עם הרבה אקשן, לכל המשפחה.</string>
     <string name="discover_premix_why_world">קומדיות, פשע ועוד, שנוצרו שם, נבחרו בשבילך.</string>
 
-    <string name="discover_premix_own_sub">בוחרים כמה דברים, ו-״גילוי״ בוחר את הסדרות.</string>
     <string name="discover_premix_own_decade">עשור</string>
-    <string name="discover_premix_own_kind">סוג</string>
+    <string name="discover_premix_own_kind">ז׳אנר</string>
     <string name="discover_premix_own_mood">מצב רוח</string>
     <string name="discover_premix_own_from">מקור</string>
     <string name="discover_premix_own_blend">התאמה</string>
@@ -99,5 +98,5 @@
     <string name="discover_premix_too_few">רק מעט סדרות מתאימות. כדאי לנסות עשור אחר.</string>
     <string name="discover_premix_no_link_skipped">אין מקורות עבור %1$s, ולכן ״גילוי״ בחר פרק אחר.</string>
     <string name="discover_premix_no_link_stopped">אין מקורות ל-3 הפרקים האחרונים. כדאי ללחוץ על הפעלה כדי לנסות את הפרק הזה, או על ערבוב מחדש.</string>
-    <string name="discover_premix_none">שום דבר לא מתאים לבחירות האלה. כדאי לנסות עשור או סוג אחר.</string>
+    <string name="discover_premix_none">שום דבר לא מתאים לבחירות האלה. כדאי לנסות עשור או ז׳אנר אחר.</string>
 </resources>

@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">Eventyr med masser af action for hele familien.</string>
     <string name="discover_premix_why_world">Komedier, krimier og meget mere derfra, valgt til dig.</string>
 
-    <string name="discover_premix_own_sub">Vælg et par ting. ”Opdag” vælger serierne.</string>
     <string name="discover_premix_own_decade">Årti</string>
-    <string name="discover_premix_own_kind">Type</string>
+    <string name="discover_premix_own_kind">Genre</string>
     <string name="discover_premix_own_mood">Stemning</string>
     <string name="discover_premix_own_from">Fra</string>
     <string name="discover_premix_own_blend">Tilpasning</string>
@@ -98,5 +97,5 @@
     <string name="discover_premix_too_few">Kun få serier passer. Prøv et andet årti.</string>
     <string name="discover_premix_no_link_skipped">Ingen kilder til %1$s, så ”Opdag” valgte et andet afsnit.</string>
     <string name="discover_premix_no_link_stopped">Ingen kilder til de sidste 3 afsnit. Tryk på Afspil for at prøve dette, eller Bland igen.</string>
-    <string name="discover_premix_none">Intet passer til disse valg. Prøv et andet årti eller en anden type.</string>
+    <string name="discover_premix_none">Intet passer til disse valg. Prøv et andet årti eller en anden genre.</string>
 </resources>
