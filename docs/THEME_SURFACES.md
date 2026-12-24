@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 81 in 57 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 84 in 59 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -71,9 +71,12 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SubtitleStyleSidePanel.kt`
   - `SubtitleSyncSidePanel.kt`
   - `VideoZoomDialog.kt`
+- `ui/screens/plugin/`
+  - `PluginDialogs.kt` ×2
 - `ui/screens/profile/`
   - `ProfileSelectionEditor.kt` ×2
 - `ui/screens/settings/`
+  - `LicensesAttributionsScreen.kt`
   - `SettingsDesignSystem.kt` ×2
   - `SupportersContributorsScreen.kt`
   - `ThemeSamplePage.kt`
@@ -414,7 +417,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Highlight
 
-Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 123 in 63 files.
+Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinControlRing`). 96 in 64 files.
 
 - `livetv/mui/`
   - `MuiKit.kt`
@@ -467,25 +470,26 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
   - `PostPlayRecommendationOverlay.kt` ×2
   - `StreamInfoOverlay.kt`
 - `ui/screens/plugin/`
-  - `PluginCards.kt` ×5
-  - `PluginDialogs.kt` ×5
-  - `PluginRepos.kt` ×3
+  - `PluginCards.kt`
+  - `PluginRepos.kt`
 - `ui/screens/settings/`
-  - `AnimeSkipSettingsScreen.kt` ×2
-  - `AppIconPicker.kt`
-  - `DebridSettingsAuth.kt` ×2
+  - `AnimeSkipSettingsScreen.kt`
+  - `AppIconSplashPreview.kt`
+  - `AppTileStyleDialog.kt`
+  - `DebridSettingsAuth.kt`
   - `DebridSettingsDialogs.kt`
-  - `DebugMemberTierCard.kt`
-  - `DebugSettingsScreen.kt` ×3
-  - `LayoutCardSettings.kt` ×4
-  - `LayoutHomeSettings.kt` ×2
-  - `LicensesAttributionsScreen.kt` ×2
-  - `MDBListSettingsScreen.kt` ×4
-  - `PlaybackAutoPlaySettings.kt` ×3
+  - `DiagnosticsCard.kt`
+  - `LayoutCardSettings.kt` ×2
+  - `LayoutHomeSettings.kt`
+  - `LicensesAttributionsScreen.kt`
+  - `MDBListSettingsScreen.kt` ×2
+  - `OrderEditor.kt`
+  - `PlaybackAutoPlaySettings.kt`
   - `SettingsDesignSystem.kt`
-  - `SettingsPickerDialogs.kt` ×4
+  - `SettingsPickerDialogs.kt` ×2
   - `SettingsSearchField.kt`
-  - `SupportersContributorsScreen.kt` ×8
+  - `SupportersContributorsScreen.kt` ×4
+  - `ThemeSettingsScreen.kt`
   - `TopBarEditor.kt`
   - `TrackingProviderDialogs.kt`
   - `UsenetSourcesCard.kt`
@@ -501,7 +505,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 106 in 55 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 109 in 57 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -561,6 +565,9 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `EpisodesSidePanel.kt`
   - `SubtitleSyncSidePanel.kt`
   - `VideoZoomDialog.kt`
+- `ui/screens/plugin/`
+  - `PluginCards.kt`
+  - `PluginRepos.kt` ×2
 - `ui/screens/profile/`
   - `ProfileSelectionEditor.kt` ×2
 - `ui/screens/settings/`
@@ -665,7 +672,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 138 in 64 files.
+Other values of the theme (`NuvioTheme.skin`). 160 in 78 files.
 
 - `./`
   - `MainActivity.kt`
@@ -732,12 +739,27 @@ Other values of the theme (`NuvioTheme.skin`). 138 in 64 files.
   - `SubtitleSelectionControls.kt`
   - `SubtitleStyleSidePanel.kt` ×2
   - `VideoZoomDialog.kt`
+- `ui/screens/plugin/`
+  - `PluginRepos.kt` ×2
 - `ui/screens/search/`
   - `SearchInputField.kt` ×7
   - `SearchRecent.kt` ×4
 - `ui/screens/settings/`
-  - `SettingsDesignSystem.kt` ×5
+  - `AnimeSkipSettingsScreen.kt`
+  - `CustomThemeEditor.kt` ×2
+  - `DebridSettingsAuth.kt`
+  - `DebridSettingsDialogs.kt`
+  - `DiagnosticsCard.kt`
+  - `IconPackPickerDialog.kt`
+  - `MDBListSettingsScreen.kt`
+  - `PictureBrowserDialog.kt`
+  - `PlaybackAutoPlaySettings.kt` ×3
+  - `PlaybackBufferNetworkSettings.kt` ×2
+  - `ProfileIdleSettingsSection.kt`
+  - `SettingsDesignSystem.kt` ×7
   - `SettingsScreen.kt` ×2
+  - `SubtitleFontPicker.kt` ×2
+  - `ThemeColorPicker.kt`
   - `ThemePickerSettings.kt`
   - `ThemeSamplePage.kt`
   - `TopBarEditor.kt` ×6
