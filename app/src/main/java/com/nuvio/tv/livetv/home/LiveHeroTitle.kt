@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -122,15 +123,13 @@ internal fun LiveHeroTitle(hero: LiveHero, modifier: Modifier = Modifier) {
             }
 
             if (hero.watchOn.isNotEmpty()) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Text(stringResource(R.string.home_hero_watch_on), style = type.bodyMedium, color = colors.TextSecondary)
-                    hero.watchOn.forEach { name ->
-                        Text(
-                            name, style = type.labelLarge.copy(fontWeight = FontWeight.SemiBold), color = colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
-                            modifier = Modifier.border(1.dp, colors.TextPrimary.copy(alpha = 0.22f), RoundedCornerShape(6.dp))
-                                .padding(horizontal = 9.dp, vertical = 3.dp)
-                        )
+                // One line: a channel there's no room for is left out, not squeezed down to a dot.
+                FlowRow(maxLines = 1, itemVerticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(R.string.home_hero_watch_on), style = type.bodyMedium, color = colors.TextSecondary)
+                        WatchOnChannel(hero.watchOn.first())
                     }
+                    hero.watchOn.drop(1).forEach { WatchOnChannel(it) }
                 }
             }
 
@@ -143,6 +142,16 @@ internal fun LiveHeroTitle(hero: LiveHero, modifier: Modifier = Modifier) {
             }
         }
     }
+}
+
+@Composable
+private fun WatchOnChannel(name: String) {
+    val colors = NuvioTheme.colors
+    Text(
+        name, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold), color = colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.border(1.dp, colors.TextPrimary.copy(alpha = 0.22f), RoundedCornerShape(6.dp))
+            .padding(horizontal = 9.dp, vertical = 3.dp)
+    )
 }
 
 /** The channel above the show: its logo (its name when there's none or it won't load), number and name. */
