@@ -1,7 +1,10 @@
 package com.nuvio.tv.ui.screens.home
 
+import android.content.ComponentName
 import android.content.Context
 import android.content.ContextWrapper
+import android.content.Intent
+import android.content.IntentFilter
 import android.media.tv.TvInputInfo
 import android.media.tv.TvInputManager
 import androidx.compose.foundation.layout.Box
@@ -34,6 +37,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
@@ -123,5 +127,21 @@ class HomeQuickTilesTest {
         tile("Move").performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals(HomeQuickTile.LIBRARY.name, move.carrying) }
         assertFalse(HomeQuickTile.LIBRARY in HomeQuickTiles.get(context).hidden)
+    }
+
+    @Test
+    fun audioOutputFindsTheTvsPickerWhateverItsClassIsCalled() {
+        assertNull(audioOutputPickerIntent(context))
+        // Android 14's name, then Android 16's.
+        listOf("com.android.systemui.media.dialog.tv", "com.android.systemui.tv.media").forEach { pkg ->
+            val picker = ComponentName("com.android.systemui", "$pkg.TvMediaOutputDialogActivity")
+            val packages = shadowOf(context.packageManager)
+            packages.addActivityIfNotPresent(picker)
+            packages.addIntentFilterForActivity(picker, IntentFilter("com.android.systemui.TV_MEDIA_OUTPUT_DIALOG").apply {
+                addCategory(Intent.CATEGORY_DEFAULT)
+            })
+            assertEquals(picker, audioOutputPickerIntent(context)?.resolveActivity(context.packageManager))
+            packages.removeActivity(picker)
+        }
     }
 }
