@@ -48,7 +48,6 @@
     <string name="music_integrations_username">"Ім’я користувача"</string>
     <string name="music_integrations_password">"Пароль"</string>
     <string name="music_integrations_importing">"Імпортування…"</string>
-    <string name="music_integrations_syncing">"Синхронізація…"</string>
     <string name="music_server">"Сервер"</string>
     <string name="music_refresh">"Оновлення"</string>
     <string name="music_party_unlock">"Розблокувати"</string>
@@ -243,8 +242,8 @@
     <string name="music_p2_download_failed_retry">"Помилка завантаження · виберіть, щоб повторити"</string>
     <string name="music_p2_songs_you_like_heart">"Тут з’являться вподобані пісні. Натискайте серце в «Зараз грає»."</string>
     <string name="music_p2_sign_in_to_see_liked">"Увійдіть у YouTube Music, щоб бачити вподобані пісні та плейлисти."</string>
+    <string name="music_spotify_about">"Ваші плейлисти та вподобані пісні зі Spotify просто в «Музиці»."</string>
     <string name="music_integrations_spotify_account">"ваш обліковий запис Spotify"</string>
-    <string name="music_integrations_spotify_subtitle">"Увійдіть на цьому телевізорі або імпортуйте публічний плейлист."</string>
     <string name="music_p2_playing_from_source">"ГРАЄ З %1$s"</string>
     <string name="music_sources_lossless_needed">"Пропущено: цьому джерелу потрібен HDMI, USB чи дротовий вихід."</string>
     <string name="music_sources_none_added">"Нічого не додано"</string>
@@ -281,7 +280,6 @@
     <string name="music_gemini_recents">"Нещодавно відтворені"</string>
     <string name="music_integrations_setup_webdav">"Налаштувати WebDAV"</string>
     <string name="music_integrations_add_source">"Додати джерело"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Увійти в Spotify на цьому TV"</string>
     <string name="music_integrations_lastfm_username">"Ім\'я користувача Last.fm"</string>
     <string name="music_integrations_or_import">"Або імпортуйте публічний плейлист"</string>
     <string name="music_integrations_close">"Закрити інтеграції"</string>
@@ -297,7 +295,6 @@
     <string name="music_integrations_import_failed">"Не вдалося імпортувати плейлист."</string>
     <string name="music_integrations_navidrome_help">"Під’єднайте музичний сервер Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Увійти"</string>
-    <string name="music_integrations_sync_spotify">"Синхронізувати плейлисти й вподобане"</string>
     <string name="music_integrations_turn_scrobbling_on">"Увімкнути скроблінг"</string>
     <string name="music_integrations_turn_scrobbling_off">"Вимкнути скроблінг"</string>
     <string name="music_integrations_manage_sources">"Керувати джерелами"</string>
@@ -425,10 +422,8 @@
     <string name="music_spotify_cursor_off">"Курсор: вимк."</string>
     <string name="music_spotify_loading">"Завантаження Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Курсор вимкнено. Натисніть «Назад» або «Скасувати»."</string>
-    <string name="music_spotify_checking">"Перевірка сеансу Spotify."</string>
     <string name="music_spotify_dpad_hint">"Хрестовина рухає курсор · OK натискає · «Назад» ховає"</string>
     <string name="music_spotify_waiting">"Очікування входу в Spotify."</string>
-    <string name="music_spotify_check_failed">"Перевірка Spotify не вдалася: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Завантажити все (.zip)"</string>
     <string name="music_share_footer">"Цю сторінку можуть відкрити лише пристрої в цій мережі. Щоб закрити, зупиніть доступ на TV."</string>
@@ -450,8 +445,6 @@
     <string name="music_share_volume">"Гучність"</string>
     <string name="music_home_building">"Складаємо добірку з того, що ви слухаєте й вподобали…"</string>
     <string name="music_home_from_youtube">"З YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify підключено."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify відключено."</string>
     <string name="music_integrations_signed_in_as">"Вхід виконано: %1$s."</string>
     <string name="music_integrations_signed_in_off">"Вхід виконано: %1$s, зараз вимкнено."</string>
     <string name="music_integrations_scrobbling_as">"Скроблінг як %1$s."</string>
@@ -478,7 +471,6 @@
     <string name="music_settings_content_description">"Налаштування музики"</string>
     <string name="music_spotify_reading_library">"Читання бібліотеки Spotify…"</string>
     <string name="music_player_radio_failed">"Не вдалося запустити радіо."</string>
-    <string name="music_spotify_link_first">"Спершу під’єднайте Spotify."</string>
     <string name="music_drive_cant_reach_google">"Не вдалося зв’язатися з Google. Спробуйте ще раз."</string>
     <string name="music_drive_signin_not_started">"Google не почав вхід."</string>
     <string name="music_drive_declined">"У доступі до Google Диска відмовлено."</string>
@@ -513,13 +505,9 @@
     <string name="music_navidrome_album_failed">"Не вдалося завантажити альбом."</string>
     <string name="music_navidrome_playlist_failed">"Не вдалося завантажити плейлист."</string>
     <string name="music_navidrome_connect_failed">"Не вдалося підключитися."</string>
-    <string name="music_spotify_library_sync_failed">"Не вдалося синхронізувати бібліотеку Spotify."</string>
     <string name="music_youtube_music_busy">"YouTube Music зайнятий; чекаємо 20 секунд."</string>
     <string name="music_youtube_music_limited">"YouTube Music тимчасово обмежує запити. Зачекайте кілька хвилин і синхронізуйте знову. Додані треки збережені."</string>
-    <string name="music_spotify_syncing">"Синхронізація Spotify…"</string>
     <string name="music_optional">"необов’язково"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d з %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d з %3$d…"</string>
     <string name="music_err_addon_manifest">Не вдалося прочитати маніфест адона.</string>
     <string name="music_err_addon_url">Це недійсна URL-адреса адона.</string>
     <string name="music_err_addon_bitchord">Цьому адону потрібна перевірка в застосунку BitChord, чого Nuvio не може забезпечити.</string>
@@ -574,7 +562,6 @@
     <string name="music_progress_reading_own_library">Читання вашої медіатеки Spotify…</string>
     <string name="music_progress_reading_library">Читання медіатеки %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s з %3$s)…</string>
-    <string name="music_spotify_sync_added">Додано улюблених треків: %1$s, треків із плейлистів: %2$s (плейлистів Spotify: %3$s).</string>
     <string name="music_mix_because">Бо ви слухали %1$s</string>
     <string name="music_mix_daily">Мікс дня %1$s</string>
     <string name="music_tab_discover">"Навігатор"</string>
@@ -594,7 +581,6 @@
     <string name="music_welcome_youtube">"Підключити YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Ваші плейлисти, вподобані пісні та рекомендації"</string>
     <string name="music_welcome_spotify">"Підключити Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Копіює ваші плейлисти та вподобані пісні в Музику"</string>
     <string name="music_welcome_skip">"Поки пропустити"</string>
     <string name="music_welcome_skip_hint">"І те, і те можна зробити пізніше кнопками облікового запису й налаштувань"</string>
     <string name="music_column_song">"Пісня"</string>

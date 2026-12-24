@@ -46,7 +46,6 @@
     <string name="music_integrations_username">"Nama pengguna"</string>
     <string name="music_integrations_password">"Kata sandi"</string>
     <string name="music_integrations_importing">"Mengimpor…"</string>
-    <string name="music_integrations_syncing">"Menyinkronkan…"</string>
     <string name="music_party_step_add">"Tambah"</string>
     <string name="music_party_skip">"Lewati"</string>
     <string name="music_done">"Selesai"</string>
@@ -238,8 +237,8 @@
     <string name="music_p2_download_failed_retry">"Gagal mengunduh · pilih untuk mengulang"</string>
     <string name="music_p2_songs_you_like_heart">"Lagu yang Anda sukai akan muncul di sini. Pakai tombol hati di Sedang Diputar."</string>
     <string name="music_p2_sign_in_to_see_liked">"Masuk ke YouTube Music untuk melihat lagu yang disukai dan playlist."</string>
+    <string name="music_spotify_about">"Playlist dan lagu yang Anda sukai di Spotify, langsung di Musik."</string>
     <string name="music_integrations_spotify_account">"akun Spotify Anda"</string>
-    <string name="music_integrations_spotify_subtitle">"Masuk di TV ini, atau impor playlist publik."</string>
     <string name="music_p2_playing_from_source">"DIPUTAR DARI %1$s"</string>
     <string name="music_sources_lossless_needed">"Dilewati: sumber ini memerlukan keluaran HDMI, USB, atau kabel."</string>
     <string name="music_sources_none_added">"Belum ada"</string>
@@ -276,7 +275,6 @@
     <string name="music_gemini_recents">"Baru diputar"</string>
     <string name="music_integrations_setup_webdav">"Siapkan WebDAV"</string>
     <string name="music_integrations_add_source">"Tambah sumber"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Masuk ke Spotify di TV ini"</string>
     <string name="music_integrations_lastfm_username">"Nama pengguna Last.fm"</string>
     <string name="music_integrations_or_import">"Atau impor playlist publik"</string>
     <string name="music_integrations_close">"Tutup integrasi"</string>
@@ -292,7 +290,6 @@
     <string name="music_integrations_import_failed">"Playlist tidak dapat diimpor."</string>
     <string name="music_integrations_navidrome_help">"Tautkan server musik Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Masuk"</string>
-    <string name="music_integrations_sync_spotify">"Sinkronkan playlist &amp; Lagu yang Disukai"</string>
     <string name="music_integrations_turn_scrobbling_on">"Aktifkan scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Matikan scrobbling"</string>
     <string name="music_integrations_manage_sources">"Kelola sumber"</string>
@@ -421,10 +418,8 @@
     <string name="music_spotify_cursor_off">"Kursor: nonaktif"</string>
     <string name="music_spotify_loading">"Memuat Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Kursor nonaktif. Tekan Kembali atau Batal."</string>
-    <string name="music_spotify_checking">"Memeriksa sesi Spotify."</string>
     <string name="music_spotify_dpad_hint">"D-pad menggerakkan kursor · OK mengklik · Kembali menyembunyikan"</string>
     <string name="music_spotify_waiting">"Menunggu masuk Spotify."</string>
-    <string name="music_spotify_check_failed">"Pemeriksaan Spotify gagal: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Unduh semua (.zip)"</string>
     <string name="music_share_footer">"Hanya perangkat di jaringan ini yang bisa membuka halaman ini. Hentikan berbagi dari TV untuk menutupnya."</string>
@@ -444,8 +439,6 @@
     <string name="music_share_volume">"Volume"</string>
     <string name="music_home_building">"Menyusun pilihan dari yang Anda putar dan sukai…"</string>
     <string name="music_home_from_youtube">"DARI YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify terhubung."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify terputus."</string>
     <string name="music_integrations_signed_in_as">"Masuk sebagai %1$s."</string>
     <string name="music_integrations_signed_in_off">"Masuk sebagai %1$s, saat ini nonaktif."</string>
     <string name="music_integrations_scrobbling_as">"Scrobbling sebagai %1$s."</string>
@@ -472,7 +465,6 @@
     <string name="music_settings_content_description">"Pengaturan musik"</string>
     <string name="music_spotify_reading_library">"Membaca pustaka Spotify Anda…"</string>
     <string name="music_player_radio_failed">"Tidak dapat memulai radio."</string>
-    <string name="music_spotify_link_first">"Tautkan Spotify dulu."</string>
     <string name="music_drive_cant_reach_google">"Tidak dapat menghubungi Google. Coba lagi."</string>
     <string name="music_drive_signin_not_started">"Google tidak memulai proses masuk."</string>
     <string name="music_drive_declined">"Akses Google Drive ditolak."</string>
@@ -507,13 +499,9 @@
     <string name="music_navidrome_album_failed">"Tidak dapat memuat album itu."</string>
     <string name="music_navidrome_playlist_failed">"Tidak dapat memuat playlist itu."</string>
     <string name="music_navidrome_connect_failed">"Tidak dapat terhubung."</string>
-    <string name="music_spotify_library_sync_failed">"Pustaka Spotify tidak dapat disinkronkan."</string>
     <string name="music_youtube_music_busy">"YouTube Music sibuk; menunggu 20 detik."</string>
     <string name="music_youtube_music_limited">"YouTube Music sementara membatasi permintaan. Tunggu beberapa menit lalu sinkronkan lagi. Lagu yang sudah ditambahkan aman."</string>
-    <string name="music_spotify_syncing">"Menyinkronkan Spotify…"</string>
     <string name="music_optional">"opsional"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d dari %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d dari %3$d…"</string>
     <string name="music_err_addon_manifest">Manifes addon tidak dapat dibaca.</string>
     <string name="music_err_addon_url">Itu bukan URL addon yang valid.</string>
     <string name="music_err_addon_bitchord">Addon ini memerlukan verifikasi aplikasi BitChord, yang tidak dapat disediakan Nuvio.</string>
@@ -568,7 +556,6 @@
     <string name="music_progress_reading_own_library">Membaca koleksi Spotify Anda…</string>
     <string name="music_progress_reading_library">Membaca koleksi %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s dari %3$s)…</string>
-    <string name="music_spotify_sync_added">Menambahkan %1$s lagu yang disukai dan %2$s lagu playlist dari %3$s playlist Spotify.</string>
     <string name="music_mix_because">Karena Anda mendengarkan %1$s</string>
     <string name="music_mix_daily">Mix Harian %1$s</string>
     <string name="music_tab_discover">"Temukan"</string>
@@ -588,7 +575,6 @@
     <string name="music_welcome_youtube">"Hubungkan YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Playlist, lagu yang disukai, dan rekomendasi Anda"</string>
     <string name="music_welcome_spotify">"Hubungkan Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Menyalin playlist dan lagu yang disukai ke Musik"</string>
     <string name="music_welcome_skip">"Lewati Dulu"</string>
     <string name="music_welcome_skip_hint">"Anda dapat melakukan keduanya nanti lewat tombol akun dan setelan"</string>
     <string name="music_column_song">"Lagu"</string>

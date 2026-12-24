@@ -482,6 +482,7 @@ internal fun MusicTrackRow(
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu (Play, Download, Save songs to).
     var menu by remember { mutableStateOf(false) }
+    val openMenu = { if (!song.isUnmatchedSpotify) menu = true }
     val holdScope = androidx.compose.runtime.rememberCoroutineScope()
     val hold = remember { MusicHold() }
     Row(
@@ -490,8 +491,8 @@ internal fun MusicTrackRow(
             .height(64.dp)
             .onFocusChanged { focused = it.isFocused }
             .spokenPlaying(isCurrent)
-            .onPreviewKeyEvent { e -> hold.onKey(e, holdScope) { menu = true } }
-            .mobileHold { menu = true }
+            .onPreviewKeyEvent { e -> hold.onKey(e, holdScope, openMenu) }
+            .mobileHold(openMenu)
             .clickable(role = Role.Button, onClick = onClick)
             .musicHighlight(focused, RoundedCornerShape(10.dp), if (isCurrent) MusicPalette.accentSoft else Color.Transparent)
             .padding(horizontal = 14.dp),

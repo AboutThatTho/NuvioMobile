@@ -458,6 +458,16 @@ class MusicPlayerStore internal constructor(private val library: MusicRuntime) {
         return QueueAddResult.ADDED
     }
 
+    /** Adds those of [songs] that aren't queued yet after the last one, without starting anything. */
+    fun extendQueue(songs: List<Song>) {
+        val queued = _state.value.queue.mapTo(HashSet()) { it.videoId }
+        val new = songs.filter { queued.add(it.videoId) }
+        if (new.isEmpty()) return
+        _state.update { it.copy(queue = it.queue + new) }
+        originalQueue = originalQueue + new
+        persistQueue()
+    }
+
     /** Removes an upcoming track; the playing track cannot be removed this way. */
     fun removeUpcoming(videoId: String): Boolean {
         val current = _state.value

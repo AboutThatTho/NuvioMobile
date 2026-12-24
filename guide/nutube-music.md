@@ -57,7 +57,7 @@ Music has its own page in the side menu, with top tabs, an Up Next list and plai
 
 - **Ad-free** listening.
 - **YouTube Music:** sign in for your playlists, liked songs and a personalised home. Likes sync across your devices.
-- **Spotify playlists:** paste a public playlist's link to import it.
+- **Spotify:** sign in to see your playlists and Liked Songs right in Music, kept up to date. No Premium needed: songs play from YouTube Music. You can also paste a public playlist's link to copy it.
 - **Navidrome and WebDAV:** connect your own music server and stream your collection.
 - **Local music:** play from the TV, a USB drive or a network share.
 - **Downloads and offline playback.**

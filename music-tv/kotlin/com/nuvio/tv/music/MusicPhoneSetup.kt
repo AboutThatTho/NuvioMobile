@@ -176,9 +176,7 @@ private class PhoneSetupServer(
     private val token: String,
     private val target: MusicPhoneTarget
 ) : NanoHTTPD(0) {
-    private val pageHtml: String by lazy {
-        context.assets.open("phone-setup.html").bufferedReader().use { it.readText() }
-    }
+    private val pageHtml: String by lazy { musicPhonePage(context, "phone-setup.html") }
 
     override fun serve(session: IHTTPSession): Response {
         val prefix = "/phone/$token"

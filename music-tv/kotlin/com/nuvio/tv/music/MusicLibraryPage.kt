@@ -60,6 +60,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
+import com.nuvio.tv.music.spotifyweb.SpotifyPlaylist
 import androidx.compose.ui.unit.Dp
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.mobileScrollX
@@ -99,11 +100,12 @@ private class LibItem(
     val sub: String,
     val art: String?,
     val youtube: Boolean,
+    val spotify: Boolean = false,
     /** Lower = played more recently. */
     val recency: Int,
     val plays: Int,
     val open: () -> Unit,
-    /** Album or playlist songs for hold OK's Play / Download; null = no menu. */
+    /** Album or playlist songs for hold OK's Play and Download; null: it has neither. */
     val browse: (suspend () -> List<Song>)? = null,
     val song: Song? = null,
     /** What Pin to Your Music pins from its menu. */
@@ -120,6 +122,8 @@ internal fun MusicLibraryScreen(
     accountName: String?,
     accountLiked: List<Song>,
     accountPlaylists: List<MusicAccountPlaylist>,
+    spotifyPlaylists: List<SpotifyPlaylist>,
+    onOpenSpotifyPlaylist: (SpotifyPlaylist) -> Unit,
     accountLoading: Boolean,
     onRefreshAccount: () -> Unit,
     onOpenAccountPlaylist: (MusicAccountPlaylist) -> Unit,
@@ -176,7 +180,7 @@ internal fun MusicLibraryScreen(
     val playlistLabel = stringResource(R.string.music_lib_playlist)
     val albumLabel = stringResource(R.string.music_p2_album)
     val artistLabel = stringResource(R.string.music_p2_artist)
-    val items = remember(liked, accountLiked, playlists, accountPlaylists, downloaded, recents) {
+    val items = remember(liked, accountLiked, playlists, accountPlaylists, spotifyPlaylists, downloaded, recents) {
         val recency = HashMap<String, Int>()
         recents.forEachIndexed { i, s -> recency.putIfAbsent(s.videoId, i) }
         val plays = runCatching { MusicListeningStore.topTracks(1000).associate { it.videoId to it.plays } }.getOrDefault(emptyMap())
@@ -194,6 +198,12 @@ internal fun MusicLibraryScreen(
                 youtube = true, recency = Int.MAX_VALUE - 1, plays = 0, open = { onOpenAccountPlaylist(p) },
                 browse = { musicBrowseSongs("account:playlist:" + p.id) },
                 pin = MusicHomePin.of("account:playlist:" + p.id, p.title, playlistLabel, p.thumbnailUrl))
+        }
+        spotifyPlaylists.forEach { p ->
+            val page = SPOTIFY_PAGE_PREFIX + p.id
+            list += LibItem("sp:" + p.id, LibKind.PLAYLIST, p.name, listOfNotNull(playlistLabel, p.owner).joinToString(" · "), p.imageUrl,
+                youtube = false, spotify = true, recency = Int.MAX_VALUE - 1, plays = 0, open = { onOpenSpotifyPlaylist(p) },
+                pin = MusicHomePin.of(page, p.name, p.line, p.imageUrl))
         }
         yours.filter { !it.albumId.isNullOrBlank() }.groupBy { it.albumId!! }.filter { it.value.size >= 2 }.forEach { (id, songs) ->
             val first = songs.first()
@@ -291,7 +301,7 @@ internal fun MusicLibraryScreen(
                 val song = item.song
                 val long: (() -> Unit)? = when {
                     song != null -> ({ songMenu = song })
-                    item.browse != null -> ({ menuFor = item })
+                    item.browse != null || item.pin != null -> ({ menuFor = item })
                     else -> null
                 }
                 val click: () -> Unit = if (song != null) ({
@@ -309,13 +319,12 @@ internal fun MusicLibraryScreen(
         onClose = { sorting = false },
     )
     menuFor?.let { item ->
-        val load = item.browse ?: return@let
         MusicCollectionMenu(
             title = item.title,
             subtitle = item.sub,
             onOpen = item.open,
-            onPlay = { songs -> onPlay(songs, 0) },
-            loadSongs = load,
+            onPlay = if (item.browse != null) ({ songs -> onPlay(songs, 0) }) else null,
+            loadSongs = item.browse,
             onClose = { menuFor = null },
             pin = item.pin,
         )
@@ -349,9 +358,9 @@ private fun PinCard(modifier: Modifier, icon: ImageVector, color: Color, title: 
 }
 
 @Composable
-private fun Badge(youtube: Boolean) {
+private fun Badge(youtube: Boolean, spotify: Boolean = false) {
     Box(Modifier.clip(RoundedCornerShape(4.dp)).background(MusicPalette.text.copy(alpha = 0.8f)).padding(horizontal = 5.dp, vertical = 1.dp)) {
-        MuiText(stringResource(if (youtube) R.string.music_lib_badge_yt else R.string.music_lib_badge_tv), size = 10, strong = true, color = MusicPalette.background)
+        MuiText(if (spotify) "Spotify" else stringResource(if (youtube) R.string.music_lib_badge_yt else R.string.music_lib_badge_tv), size = 10, strong = true, color = MusicPalette.background)
     }
 }
 
@@ -368,7 +377,7 @@ private fun LibCard(item: LibItem, cover: Dp, onLong: (() -> Unit)?, onClick: ()
             )
             MuiText(item.title, size = 15, strong = true)
             Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                Badge(item.youtube)
+                Badge(item.youtube, item.spotify)
                 MuiText(item.sub, size = 13, color = MusicPalette.textSecondary)
             }
         }
@@ -389,7 +398,7 @@ private fun LibRow(item: LibItem, onLong: (() -> Unit)?, onClick: () -> Unit) {
                 MuiText(item.title, size = 15, strong = true)
                 MuiText(item.sub, size = 13, color = MusicPalette.textSecondary)
             }
-            Badge(item.youtube)
+            Badge(item.youtube, item.spotify)
         }
     }
 }

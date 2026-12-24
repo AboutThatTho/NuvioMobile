@@ -117,9 +117,7 @@ private class NavidromeSetupServer(
     private val onConnected: (String) -> Unit
 ) : NanoHTTPD(0) {
 
-    private val pageHtml: String by lazy {
-        context.assets.open("navidrome-setup.html").bufferedReader().use { it.readText() }
-    }
+    private val pageHtml: String by lazy { musicPhonePage(context, "navidrome-setup.html") }
 
     override fun serve(session: IHTTPSession): Response {
         val prefix = "/navidrome/$token"

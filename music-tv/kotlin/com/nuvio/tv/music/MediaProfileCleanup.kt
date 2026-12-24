@@ -55,7 +55,7 @@ internal class MediaProfileCleanup(private val app: Context) : ProfileScopedCred
                 app.deleteSharedPreferences(file.removeSuffix(".xml"))
             }
         }
-        for (base in listOf("music_curation.json_p", "music_feed_cache.json_p", "music_account_library.json_p")) {
+        for (base in listOf("music_curation.json_p", "music_feed_cache.json_p", "music_account_library.json_p", "music_spotify.json_p", "music_spotify_songs.json_p")) {
             File(app.filesDir, base + id).delete()
         }
         MusicGeminiCache.clear(app, id)

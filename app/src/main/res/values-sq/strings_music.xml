@@ -46,7 +46,6 @@
     <string name="music_integrations_username">"Emri i përdoruesit"</string>
     <string name="music_integrations_password">"Fjalëkalimi"</string>
     <string name="music_integrations_importing">"Duke importuar…"</string>
-    <string name="music_integrations_syncing">"Po sinkronizohet…"</string>
     <string name="music_refresh">"Rifresko"</string>
     <string name="music_party_unlock">"Zhblloko"</string>
     <string name="music_party_step_add">"Shto"</string>
@@ -241,8 +240,8 @@
     <string name="music_p2_download_failed_retry">"Shkarkimi dështoi · zgjidh për të riprovuar"</string>
     <string name="music_p2_songs_you_like_heart">"Këtu do të shfaqen këngët që pëlqen. Përdor zemrën te \"Po luhet\"."</string>
     <string name="music_p2_sign_in_to_see_liked">"Hyr në YouTube Music për të parë këngët e pëlqyera dhe listat."</string>
+    <string name="music_spotify_about">"Listat dhe këngët e tua të pëlqyera në Spotify, drejtpërdrejt te Muzika."</string>
     <string name="music_integrations_spotify_account">"llogaria jote Spotify"</string>
-    <string name="music_integrations_spotify_subtitle">"Hyr në këtë televizor, ose importo një listë publike."</string>
     <string name="music_p2_playing_from_source">"PO LUHET NGA %1$s"</string>
     <string name="music_sources_lossless_needed">"U kapërcye: ky burim kërkon dalje HDMI, USB ose me kabllo."</string>
     <string name="music_sources_none_added">"Asnjë i shtuar"</string>
@@ -279,7 +278,6 @@
     <string name="music_gemini_recents">"Të luajtura së fundi"</string>
     <string name="music_integrations_setup_webdav">"Konfiguro WebDAV"</string>
     <string name="music_integrations_add_source">"Shto një burim"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Hyr në Spotify në këtë televizor"</string>
     <string name="music_integrations_lastfm_username">"Emri i përdoruesit në Last.fm"</string>
     <string name="music_integrations_or_import">"Ose importo një listë publike"</string>
     <string name="music_integrations_close">"Mbyll integrimet"</string>
@@ -295,7 +293,6 @@
     <string name="music_integrations_import_failed">"Lista nuk u importua dot."</string>
     <string name="music_integrations_navidrome_help">"Lidh një server muzike Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Hyr"</string>
-    <string name="music_integrations_sync_spotify">"Sinkronizo listat dhe këngët e pëlqyera"</string>
     <string name="music_integrations_turn_scrobbling_on">"Aktivizo scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Çaktivizo scrobbling"</string>
     <string name="music_integrations_manage_sources">"Menaxho burimet"</string>
@@ -422,10 +419,8 @@
     <string name="music_spotify_cursor_off">"Kursori: joaktiv"</string>
     <string name="music_spotify_loading">"Po ngarkohet Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Kursori joaktiv. Shtyp Kthehu ose Anulo."</string>
-    <string name="music_spotify_checking">"Po kontrollohet seanca e Spotify."</string>
     <string name="music_spotify_dpad_hint">"Shigjetat lëvizin kursorin · OK klikon · Kthehu e fsheh"</string>
     <string name="music_spotify_waiting">"Po pritet hyrja në Spotify."</string>
-    <string name="music_spotify_check_failed">"Kontrolli i Spotify dështoi: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Shkarko të gjitha (.zip)"</string>
     <string name="music_share_footer">"Vetëm pajisjet në këtë rrjet mund ta hapin këtë faqe. Ndalo ndarjen nga televizori për ta mbyllur."</string>
@@ -446,8 +441,6 @@
     <string name="music_share_volume">"Volumi"</string>
     <string name="music_home_building">"Po përgatiten zgjedhjet nga ajo që dëgjon dhe pëlqen…"</string>
     <string name="music_home_from_youtube">"NGA YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify u lidh."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify u shkëput."</string>
     <string name="music_integrations_signed_in_as">"Ke hyrë si %1$s."</string>
     <string name="music_integrations_signed_in_off">"Ke hyrë si %1$s, aktualisht joaktiv."</string>
     <string name="music_integrations_scrobbling_as">"Scrobbling si %1$s."</string>
@@ -474,7 +467,6 @@
     <string name="music_settings_content_description">"Cilësimet e muzikës"</string>
     <string name="music_spotify_reading_library">"Po lexohet biblioteka jote Spotify…"</string>
     <string name="music_player_radio_failed">"Radio nuk u nis dot."</string>
-    <string name="music_spotify_link_first">"Lidh më parë Spotify."</string>
     <string name="music_drive_cant_reach_google">"Google nuk u arrit dot. Provo përsëri."</string>
     <string name="music_drive_signin_not_started">"Google nuk e nisi hyrjen."</string>
     <string name="music_drive_declined">"Qasja në Google Drive u refuzua."</string>
@@ -509,13 +501,9 @@
     <string name="music_navidrome_album_failed">"Albumi nuk u ngarkua dot."</string>
     <string name="music_navidrome_playlist_failed">"Lista nuk u ngarkua dot."</string>
     <string name="music_navidrome_connect_failed">"Nuk u lidh dot."</string>
-    <string name="music_spotify_library_sync_failed">"Biblioteka e Spotify nuk u sinkronizua dot."</string>
     <string name="music_youtube_music_busy">"YouTube Music është i zënë; po pritet 20 sekonda."</string>
     <string name="music_youtube_music_limited">"YouTube Music po kufizon përkohësisht kërkesat. Prit disa minuta, pastaj sinkronizo përsëri. Këngët e shtuara tashmë janë të sigurta."</string>
-    <string name="music_spotify_syncing">"Po sinkronizohet Spotify…"</string>
     <string name="music_optional">"opsionale"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d nga %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d nga %3$d…"</string>
     <string name="music_err_addon_manifest">Manifesti i shtesës nuk u lexua dot.</string>
     <string name="music_err_addon_url">Kjo nuk është një URL shtese e vlefshme.</string>
     <string name="music_err_addon_bitchord">Kjo shtesë kërkon verifikim me aplikacionin BitChord, të cilin Nuvio nuk e ofron dot.</string>
@@ -570,7 +558,6 @@
     <string name="music_progress_reading_own_library">Po lexohet biblioteka jote e Spotify…</string>
     <string name="music_progress_reading_library">Po lexohet biblioteka e %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s nga %3$s)…</string>
-    <string name="music_spotify_sync_added">U shtuan %1$s këngë të pëlqyera dhe %2$s këngë playlistash nga %3$s playlista Spotify.</string>
     <string name="music_mix_because">Sepse dëgjove %1$s</string>
     <string name="music_mix_daily">Miksi ditor %1$s</string>
     <string name="music_tab_discover">"Zbulo"</string>
@@ -590,7 +577,6 @@
     <string name="music_welcome_youtube">"Lidh YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Listat, këngët e pëlqyera dhe rekomandimet e tua"</string>
     <string name="music_welcome_spotify">"Lidh Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Kopjon listat dhe këngët e pëlqyera te Muzika"</string>
     <string name="music_welcome_skip">"Kapërce tani për tani"</string>
     <string name="music_welcome_skip_hint">"Mund t'i bësh të dyja më vonë me butonat e llogarisë dhe cilësimeve"</string>
     <string name="music_column_song">"Kënga"</string>

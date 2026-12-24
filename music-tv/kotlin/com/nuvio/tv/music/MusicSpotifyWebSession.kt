@@ -38,16 +38,17 @@ class MusicSpotifyWebSessionStore internal constructor(private val library: Musi
         return prefs?.getString(KEY_COOKIE, null).orEmpty()
     }
 
-    fun save(context: Context, cookie: String, accountName: String?) {
+    /** Keeps a new sign-in; its name follows with [setName]. */
+    fun save(context: Context, cookie: String) {
         init(context)
-        val cleanCookie = cookie.trim()
-        if (cleanCookie.isBlank()) return
-        val cleanName = accountName?.trim()?.takeIf { it.isNotBlank() }
-        prefs?.edit()
-            ?.putString(KEY_COOKIE, cleanCookie)
-            ?.putString(KEY_NAME, cleanName.orEmpty())
-            ?.apply()
-        _state.value = SpotifyWebSessionState(connected = true, accountName = cleanName)
+        prefs?.edit()?.putString(KEY_COOKIE, cookie)?.remove(KEY_NAME)?.apply()
+        _state.value = SpotifyWebSessionState(connected = true)
+    }
+
+    fun setName(name: String) {
+        if (!_state.value.connected) return
+        prefs?.edit()?.putString(KEY_NAME, name)?.apply()
+        _state.value = _state.value.copy(accountName = name)
     }
 
     fun clear(context: Context) {

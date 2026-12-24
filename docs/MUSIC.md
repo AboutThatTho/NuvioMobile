@@ -23,7 +23,10 @@ NuvioPlusIPTV's Music, taken whole in the 1.2.0 port (`UPSTREAM_BASE`). It is a 
 - Phones: every page works by touch, upright and sideways (`MusicPageHeader`, `MusicPair`, `MusicTextAndActions` and
   `NowPlayingHalves` stack there). A new hold-OK menu needs `mobileHold` beside its key handler.
 - Ours, not upstream's (keep them when porting): Emby / Jellyfin as a source (`MusicEmby*.kt`; song ids `emby:<id>`);
-  Spotify (`MusicSpotify*.kt`, `SpotifyLoginActivity.kt`, `spotifyweb/`): sign in on Spotify's own page and copy your
-  playlists and Liked Songs, or copy one public playlist by its link;
+  Spotify (`MusicSpotify*.kt`, `SpotifyLoginActivity.kt`, `spotifyweb/`): sign in on Spotify's own page
+  (`SpotifyLoginActivity`), and your playlists and Liked Songs are live pages in Home and Library, not copies. `spotifyweb/`
+  is from BitChord Desktop Revived: an unseen WebView reads the web player's own token (never sign one ourselves, Spotify
+  refuses those). `MusicSpotifyMatcher` finds each song on YouTube Music and remembers it; until then a row's id is `sp:` or
+  `sp-miss:`, which nothing may play, like or download. One public playlist can still be copied by its link;
   Gemini picks (`MusicGemini*.kt`, `GeminiKeyStore.kt`): rows on Music's home, from your own key in Integrations.
   ListenBrainz (`MusicListenBrainz*.kt`): sent beside Last.fm by `MusicScrobbler.kt`, also to a server that speaks its language.

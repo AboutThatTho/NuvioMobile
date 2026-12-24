@@ -46,7 +46,6 @@
     <string name="music_integrations_username">"Όνομα χρήστη"</string>
     <string name="music_integrations_password">"Κωδικός πρόσβασης"</string>
     <string name="music_integrations_importing">"Εισαγωγή…"</string>
-    <string name="music_integrations_syncing">"Συγχρονισμός…"</string>
     <string name="music_server">"Διακομιστής"</string>
     <string name="music_connecting">"Σύνδεση…"</string>
     <string name="music_webdav_connect_button">"Σύνδεση"</string>
@@ -244,8 +243,8 @@
     <string name="music_p2_download_failed_retry">"Η λήψη απέτυχε · επιλέξτε για επανάληψη"</string>
     <string name="music_p2_songs_you_like_heart">"Τα τραγούδια που σας αρέσουν θα εμφανίζονται εδώ. Πατήστε την καρδιά στο Παίζει τώρα."</string>
     <string name="music_p2_sign_in_to_see_liked">"Συνδεθείτε στο YouTube Music για να δείτε τα τραγούδια και τις λίστες που σας αρέσουν."</string>
+    <string name="music_spotify_about">"Οι playlist και τα τραγούδια που σας αρέσουν στο Spotify, απευθείας στη Μουσική."</string>
     <string name="music_integrations_spotify_account">"τον λογαριασμό σας Spotify"</string>
-    <string name="music_integrations_spotify_subtitle">"Συνδεθείτε σε αυτή την TV ή εισαγάγετε μια δημόσια λίστα."</string>
     <string name="music_p2_playing_from_source">"ΑΝΑΠΑΡΑΓΩΓΗ ΑΠΟ %1$s"</string>
     <string name="music_sources_lossless_needed">"Παραλείφθηκε: η πηγή χρειάζεται έξοδο HDMI, USB ή ενσύρματη."</string>
     <string name="music_sources_none_added">"Δεν προστέθηκε καμία"</string>
@@ -282,7 +281,6 @@
     <string name="music_gemini_recents">"Παίχτηκαν πρόσφατα"</string>
     <string name="music_integrations_setup_webdav">"Ρύθμιση WebDAV"</string>
     <string name="music_integrations_add_source">"Προσθήκη πηγής"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Σύνδεση στο Spotify σε αυτή την TV"</string>
     <string name="music_integrations_lastfm_username">"Όνομα χρήστη Last.fm"</string>
     <string name="music_integrations_or_import">"Ή εισαγάγετε δημόσια λίστα"</string>
     <string name="music_integrations_close">"Κλείσιμο ενσωματώσεων"</string>
@@ -298,7 +296,6 @@
     <string name="music_integrations_import_failed">"Δεν ήταν δυνατή η εισαγωγή της λίστας."</string>
     <string name="music_integrations_navidrome_help">"Συνδέστε διακομιστή μουσικής Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Σύνδεση"</string>
-    <string name="music_integrations_sync_spotify">"Συγχρονισμός λιστών &amp; αγαπημένων"</string>
     <string name="music_integrations_turn_scrobbling_on">"Ενεργοποίηση scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Απενεργοποίηση scrobbling"</string>
     <string name="music_integrations_manage_sources">"Διαχείριση πηγών"</string>
@@ -422,10 +419,8 @@
     <string name="music_spotify_cursor_off">"Δείκτης: όχι"</string>
     <string name="music_spotify_loading">"Φόρτωση Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Ο δείκτης είναι ανενεργός. Πατήστε Πίσω ή Ακύρωση."</string>
-    <string name="music_spotify_checking">"Έλεγχος της συνεδρίας Spotify."</string>
     <string name="music_spotify_dpad_hint">"Τα βέλη κινούν τον δείκτη · OK για κλικ · Πίσω για απόκρυψη"</string>
     <string name="music_spotify_waiting">"Αναμονή σύνδεσης στο Spotify."</string>
-    <string name="music_spotify_check_failed">"Ο έλεγχος Spotify απέτυχε: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Λήψη όλων (.zip)"</string>
     <string name="music_share_footer">"Μόνο συσκευές σε αυτό το δίκτυο μπορούν να ανοίξουν τη σελίδα. Διακόψτε την κοινή χρήση από την TV για να κλείσει."</string>
@@ -446,8 +441,6 @@
     <string name="music_share_volume">"Ένταση"</string>
     <string name="music_home_building">"Δημιουργία προτάσεων από όσα ακούτε και σας αρέσουν…"</string>
     <string name="music_home_from_youtube">"ΑΠΟ ΤΟ YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Το Spotify συνδέθηκε."</string>
-    <string name="music_integrations_spotify_disconnected">"Το Spotify αποσυνδέθηκε."</string>
     <string name="music_integrations_signed_in_as">"Συνδεθήκατε ως %1$s."</string>
     <string name="music_integrations_signed_in_off">"Συνδεθήκατε ως %1$s, ανενεργό προς το παρόν."</string>
     <string name="music_integrations_scrobbling_as">"Scrobbling ως %1$s."</string>
@@ -474,7 +467,6 @@
     <string name="music_settings_content_description">"Ρυθμίσεις μουσικής"</string>
     <string name="music_spotify_reading_library">"Ανάγνωση της βιβλιοθήκης σας Spotify…"</string>
     <string name="music_player_radio_failed">"Δεν ήταν δυνατή η έναρξη του ραδιοφώνου."</string>
-    <string name="music_spotify_link_first">"Συνδέστε πρώτα το Spotify."</string>
     <string name="music_drive_cant_reach_google">"Δεν ήταν δυνατή η επικοινωνία με τη Google. Δοκιμάστε ξανά."</string>
     <string name="music_drive_signin_not_started">"Η Google δεν ξεκίνησε τη σύνδεση."</string>
     <string name="music_drive_declined">"Η πρόσβαση στο Google Drive απορρίφθηκε."</string>
@@ -509,13 +501,9 @@
     <string name="music_navidrome_album_failed">"Δεν ήταν δυνατή η φόρτωση του άλμπουμ."</string>
     <string name="music_navidrome_playlist_failed">"Δεν ήταν δυνατή η φόρτωση της λίστας."</string>
     <string name="music_navidrome_connect_failed">"Δεν ήταν δυνατή η σύνδεση."</string>
-    <string name="music_spotify_library_sync_failed">"Δεν ήταν δυνατός ο συγχρονισμός της βιβλιοθήκης Spotify."</string>
     <string name="music_youtube_music_busy">"Το YouTube Music είναι απασχολημένο· αναμονή 20 δευτερολέπτων."</string>
     <string name="music_youtube_music_limited">"Το YouTube Music περιορίζει προσωρινά τα αιτήματα. Περιμένετε μερικά λεπτά και συγχρονίστε ξανά. Όσα κομμάτια προστέθηκαν είναι ασφαλή."</string>
-    <string name="music_spotify_syncing">"Συγχρονισμός Spotify…"</string>
     <string name="music_optional">"προαιρετικό"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d από %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d από %3$d…"</string>
     <string name="music_err_addon_manifest">Δεν ήταν δυνατή η ανάγνωση του manifest του πρόσθετου.</string>
     <string name="music_err_addon_url">Αυτό δεν είναι έγκυρο URL πρόσθετου.</string>
     <string name="music_err_addon_bitchord">Αυτό το πρόσθετο απαιτεί επαλήθευση με την εφαρμογή BitChord, κάτι που το Nuvio δεν μπορεί να παρέχει.</string>
@@ -570,7 +558,6 @@
     <string name="music_progress_reading_own_library">Ανάγνωση της βιβλιοθήκης σας στο Spotify…</string>
     <string name="music_progress_reading_library">Ανάγνωση της βιβλιοθήκης του %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s από %3$s)…</string>
-    <string name="music_spotify_sync_added">Προστέθηκαν %1$s αγαπημένα τραγούδια και %2$s κομμάτια από %3$s λίστες του Spotify.</string>
     <string name="music_mix_because">Επειδή ακούσατε %1$s</string>
     <string name="music_mix_daily">Ημερήσιο μιξ %1$s</string>
     <string name="music_tab_discover">"Ανακάλυψη"</string>
@@ -590,7 +577,6 @@
     <string name="music_welcome_youtube">"Σύνδεση YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Οι λίστες σας, τα τραγούδια που σας αρέσουν και προτάσεις"</string>
     <string name="music_welcome_spotify">"Σύνδεση Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Αντιγράφει τις λίστες και τα τραγούδια που σας αρέσουν στη Μουσική"</string>
     <string name="music_welcome_skip">"Παράλειψη προς το παρόν"</string>
     <string name="music_welcome_skip_hint">"Μπορείτε να κάνετε και τα δύο αργότερα από τα κουμπιά λογαριασμού και ρυθμίσεων"</string>
     <string name="music_column_song">"Τραγούδι"</string>

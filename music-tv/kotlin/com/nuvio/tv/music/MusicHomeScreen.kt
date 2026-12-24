@@ -57,6 +57,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.radio.RadioLibrary
 import com.nuvio.tv.radio.RadioMusicHomeRow
+import com.nuvio.tv.music.spotifyweb.SpotifyPlaylist
 import com.nuvio.tv.radio.prepareRadio
 import com.nuvio.tv.ui.components.listTopFade
 import kotlinx.coroutines.launch
@@ -75,6 +76,8 @@ internal fun MusicHomeScreen(
     recentSongs: List<Song> = emptyList(),
     localPlaylists: List<StoredPlaylist> = emptyList(),
     accountPlaylists: List<MusicAccountPlaylist> = emptyList(),
+    spotifyPlaylists: List<SpotifyPlaylist> = emptyList(),
+    onOpenSpotifyPlaylist: (SpotifyPlaylist) -> Unit = {},
     geminiPicks: GeminiMusicPicks = GeminiMusicPicks(),
     geminiGenerating: Boolean = false,
     homeRows: MusicHomeRowConfig = MusicHomeRowConfig(),
@@ -90,7 +93,7 @@ internal fun MusicHomeScreen(
     modifier: Modifier = Modifier
 ) {
     val hasPersonal = !state.curation.isEmpty || recentSongs.isNotEmpty() ||
-        localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty() || likedCount > 0 || !geminiPicks.isEmpty
+        localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty() || spotifyPlaylists.isNotEmpty() || likedCount > 0 || !geminiPicks.isEmpty
     when {
         state.loading && state.shelves.isEmpty() && !hasPersonal ->
             MusicLoading(modifier.fillMaxSize())
@@ -114,6 +117,8 @@ internal fun MusicHomeScreen(
             recentSongs = recentSongs,
             localPlaylists = localPlaylists,
             accountPlaylists = accountPlaylists,
+            spotifyPlaylists = spotifyPlaylists,
+            onOpenSpotifyPlaylist = onOpenSpotifyPlaylist,
             geminiPicks = geminiPicks,
             geminiGenerating = geminiGenerating,
             homeRows = homeRows,
@@ -152,6 +157,8 @@ private fun MusicHomeFeed(
     recentSongs: List<Song>,
     localPlaylists: List<StoredPlaylist>,
     accountPlaylists: List<MusicAccountPlaylist>,
+    spotifyPlaylists: List<SpotifyPlaylist>,
+    onOpenSpotifyPlaylist: (SpotifyPlaylist) -> Unit,
     geminiPicks: GeminiMusicPicks,
     geminiGenerating: Boolean,
     homeRows: MusicHomeRowConfig,
@@ -195,7 +202,7 @@ private fun MusicHomeFeed(
     val stationFavorites by RadioLibrary.favorites.collectAsState()
     val stationRecents by RadioLibrary.recents.collectAsState()
     val hasStations = stationFavorites.isNotEmpty() || stationRecents.isNotEmpty()
-    val hasPlaylists = likedCount > 0 || localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty()
+    val hasPlaylists = likedCount > 0 || localPlaylists.isNotEmpty() || accountPlaylists.isNotEmpty() || spotifyPlaylists.isNotEmpty()
     val jumpBackSongs = recentSongs.filterNot { it.videoId in curatedIds }
 
     // The feed fills in over a few moments: Jump back in can arrive before the hero, Quick picks and the daily
@@ -342,7 +349,7 @@ private fun MusicHomeFeed(
                     }
                     MusicHomeRow.PLAYLISTS -> if (hasPlaylists) {
                         item(key = "curated-playlists") {
-                            MusicPlaylistsRow(likedCount, onOpenLiked, likedFocus, localPlaylists, onOpenLocalPlaylist, accountPlaylists, onOpenAccountPlaylist)
+                            MusicPlaylistsRow(likedCount, onOpenLiked, likedFocus, localPlaylists, onOpenLocalPlaylist, accountPlaylists, onOpenAccountPlaylist, spotifyPlaylists, onOpenSpotifyPlaylist)
                         }
                     }
                 }
@@ -470,16 +477,18 @@ private fun MusicCuratedMixesRow(
     }
 }
 
-/** Your Playlists: Liked Songs in the look of its own page, then the playlists on this TV and the account's. */
+/** Your Playlists: Liked Songs in the look of its own page, then the playlists on this TV, the account's and Spotify's. */
 @Composable
-private fun MusicPlaylistsRow(
+internal fun MusicPlaylistsRow(
     likedCount: Int,
     onOpenLiked: () -> Unit,
     likedFocus: FocusRequester,
     playlists: List<StoredPlaylist>,
     onOpen: (StoredPlaylist) -> Unit,
     accountPlaylists: List<MusicAccountPlaylist>,
-    onOpenAccount: (MusicAccountPlaylist) -> Unit
+    onOpenAccount: (MusicAccountPlaylist) -> Unit,
+    spotifyPlaylists: List<SpotifyPlaylist>,
+    onOpenSpotify: (SpotifyPlaylist) -> Unit
 ) {
     Column(Modifier.fillMaxWidth()) {
         MusicSectionHeader(title = stringResource(R.string.music_home_your_playlists))
@@ -517,6 +526,12 @@ private fun MusicPlaylistsRow(
                         browseId = "account:playlist:${playlist.id}"
                     ),
                     onClick = { onOpenAccount(playlist) }
+                )
+            }
+            items(spotifyPlaylists, key = { "spotify:${it.id}" }) { playlist ->
+                MusicCard(
+                    item = ShelfItem(playlist.name, playlist.line, playlist.imageUrl, videoId = null, browseId = SPOTIFY_PAGE_PREFIX + playlist.id),
+                    onClick = { onOpenSpotify(playlist) }
                 )
             }
         }
