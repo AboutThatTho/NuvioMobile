@@ -306,7 +306,7 @@
     <string name="music_integrations_open_navidrome">"打开 Navidrome"</string>
     <string name="music_integrations_open_webdav">"打开 WebDAV"</string>
     <string name="music_link_with_phone">"用手机关联"</string>
-    <string name="music_integrations_subtitle">"播放记录、播放列表导入和自有服务器。"</string>
+    <string name="music_integrations_subtitle">"Last.fm、ListenBrainz、播放列表导入和自有服务器。"</string>
     <string name="music_settings_detail_radio">"队列结束时开始电台混音。"</string>
     <string name="music_settings_detail_skip_silence">"跳过曲目中较长的静音段落。"</string>
     <string name="music_account_scan_or_go">"用手机扫描二维码，或打开 %1$s 并输入："</string>
@@ -575,4 +575,23 @@
     <string name="music_tab_discover">"发现"</string>
     <string name="music_discover_learning">"“发现”仍在了解你的喜好"</string>
     <string name="music_discover_subtitle">"根据你的喜好挑选的新音乐"</string>
+    <string name="music_tab_new">"新品"</string>
+    <string name="music_new_subtitle">"新专辑、单曲和排行榜上升歌曲"</string>
+    <string name="music_home_find_mood">"按心情找音乐"</string>
+    <string name="music_listenbrainz_help">"将播放记录保存到 ListenBrainz，或保存到兼容的自有服务器。"</string>
+    <string name="music_listenbrainz_token">"用户令牌"</string>
+    <string name="music_listenbrainz_token_hint">"来自你的 ListenBrainz 设置页面"</string>
+    <string name="music_listenbrainz_server">"服务器"</string>
+    <string name="music_listenbrainz_server_help">"如使用 ListenBrainz 官方服务，请将“服务器”留空。"</string>
+    <string name="music_listenbrainz_rejected">"无法关联 ListenBrainz。请检查令牌后重试。"</string>
+    <string name="music_welcome_title">"欢迎使用音乐"</string>
+    <string name="music_welcome_subtitle">"连接账号，查看你自己的播放列表和推荐。"</string>
+    <string name="music_welcome_youtube">"连接 YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"你的播放列表、喜欢的歌曲和推荐"</string>
+    <string name="music_welcome_spotify">"连接 Spotify"</string>
+    <string name="music_welcome_spotify_hint">"将你的播放列表和喜欢的歌曲复制到音乐"</string>
+    <string name="music_welcome_skip">"暂时跳过"</string>
+    <string name="music_welcome_skip_hint">"稍后可通过账号和设置按钮完成这两项"</string>
+    <string name="music_column_song">"歌曲"</string>
+    <string name="music_column_time">"时长"</string>
 </resources>

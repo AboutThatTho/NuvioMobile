@@ -305,7 +305,7 @@
     <string name="music_integrations_open_navidrome">"Otevřít Navidrome"</string>
     <string name="music_integrations_open_webdav">"Otevřít WebDAV"</string>
     <string name="music_link_with_phone">"Propojit s telefonem"</string>
-    <string name="music_integrations_subtitle">"Scrobblování, import playlistů a vlastní server."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, import playlistů a vlastní server."</string>
     <string name="music_settings_detail_radio">"Po skončení fronty spustí rádiový mix."</string>
     <string name="music_settings_detail_skip_silence">"Přeskakuje dlouhé tiché pasáže ve skladbě."</string>
     <string name="music_account_scan_or_go">"Naskenujte kód telefonem, nebo přejděte na %1$s a zadejte:"</string>
@@ -581,4 +581,23 @@
     <string name="music_tab_discover">"Objevovat"</string>
     <string name="music_discover_learning">"Objevovat se stále učí"</string>
     <string name="music_discover_subtitle">"Pro vás nová hudba vybraná podle toho, co máte rádi"</string>
+    <string name="music_tab_new">"Novinky"</string>
+    <string name="music_new_subtitle">"Nová alba, singly a co stoupá v žebříčcích"</string>
+    <string name="music_home_find_mood">"Najděte svou náladu"</string>
+    <string name="music_listenbrainz_help">"Uchovávejte historii poslechu na ListenBrainz nebo na vlastním serveru, který funguje stejně."</string>
+    <string name="music_listenbrainz_token">"Uživatelský token"</string>
+    <string name="music_listenbrainz_token_hint">"Ze stránky nastavení ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Server"</string>
+    <string name="music_listenbrainz_server_help">"Pro samotný ListenBrainz nechte pole Server prázdné."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz se nepodařilo propojit. Zkontrolujte token a zkuste to znovu."</string>
+    <string name="music_welcome_title">"Vítejte v Hudbě"</string>
+    <string name="music_welcome_subtitle">"Připojte účet a uvidíte vlastní playlisty a doporučení."</string>
+    <string name="music_welcome_youtube">"Připojit YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Vaše playlisty, oblíbené skladby a doporučení"</string>
+    <string name="music_welcome_spotify">"Připojit Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Zkopíruje vaše playlisty a oblíbené skladby do Hudby"</string>
+    <string name="music_welcome_skip">"Zatím přeskočit"</string>
+    <string name="music_welcome_skip_hint">"Obojí můžete udělat později pomocí tlačítek účtu a nastavení"</string>
+    <string name="music_column_song">"Skladba"</string>
+    <string name="music_column_time">"Délka"</string>
 </resources>

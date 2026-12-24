@@ -246,7 +246,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome’u aç"</string>
     <string name="music_integrations_open_webdav">"WebDAV’ı aç"</string>
     <string name="music_link_with_phone">"Telefonla bağla"</string>
-    <string name="music_integrations_subtitle">"Last.fm, müzik kaynakları ve kendi sunucunuz."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, müzik kaynakları ve kendi sunucunuz."</string>
     <string name="music_settings_detail_radio">"Sıra bittiğinde bir radyo karışımı başlatır."</string>
     <string name="music_settings_detail_skip_silence">"Bir parçadaki uzun sessiz bölümleri atlar."</string>
     <string name="music_account_scan_or_go">"Kodu telefonunuzla tarayın veya %1$s adresine gidip şunu girin:"</string>
@@ -549,4 +549,23 @@
     <string name="music_tab_discover">Keşfet</string>
     <string name="music_discover_learning">"Keşfet hâlâ öğreniyor"</string>
     <string name="music_discover_subtitle">"Sevdiklerinizden seçilmiş, sizin için yeni olan müzik"</string>
+    <string name="music_tab_new">"Yeni"</string>
+    <string name="music_new_subtitle">"Yeni albümler, single'lar ve listelerde yükselenler"</string>
+    <string name="music_home_find_mood">"Ruh halinizi bulun"</string>
+    <string name="music_listenbrainz_help">"Dinlediklerinizin geçmişini ListenBrainz'de veya aynı şekilde çalışan kendi sunucunuzda tutun."</string>
+    <string name="music_listenbrainz_token">"Kullanıcı jetonu"</string>
+    <string name="music_listenbrainz_token_hint">"ListenBrainz ayarlar sayfanızdan"</string>
+    <string name="music_listenbrainz_server">"Sunucu"</string>
+    <string name="music_listenbrainz_server_help">"ListenBrainz'in kendisi için Sunucu alanını boş bırakın."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz bağlanamadı. Jetonu kontrol edip tekrar deneyin."</string>
+    <string name="music_welcome_title">"Müzik'e hoş geldiniz"</string>
+    <string name="music_welcome_subtitle">"Kendi çalma listelerinizi ve önerilerinizi görmek için bir hesap bağlayın."</string>
+    <string name="music_welcome_youtube">"YouTube Music'i bağla"</string>
+    <string name="music_welcome_youtube_hint">"Çalma listeleriniz, beğendiğiniz şarkılar ve öneriler"</string>
+    <string name="music_welcome_spotify">"Spotify'ı bağla"</string>
+    <string name="music_welcome_spotify_hint">"Çalma listelerinizi ve beğendiğiniz şarkıları Müzik'e kopyalar"</string>
+    <string name="music_welcome_skip">"Şimdilik atla"</string>
+    <string name="music_welcome_skip_hint">"İkisini de daha sonra hesap ve ayarlar düğmeleriyle yapabilirsiniz"</string>
+    <string name="music_column_song">"Şarkı"</string>
+    <string name="music_column_time">"Süre"</string>
 </resources>

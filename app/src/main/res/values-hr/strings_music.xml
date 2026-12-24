@@ -306,7 +306,7 @@
     <string name="music_integrations_open_navidrome">"Otvori Navidrome"</string>
     <string name="music_integrations_open_webdav">"Otvori WebDAV"</string>
     <string name="music_link_with_phone">"Poveži mobitelom"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, uvoz popisa i vlastiti poslužitelj."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, uvoz popisa i vlastiti poslužitelj."</string>
     <string name="music_settings_detail_radio">"Pokreće radijski miks kad red čekanja završi."</string>
     <string name="music_settings_detail_skip_silence">"Preskače duge tihe dijelove unutar pjesme."</string>
     <string name="music_account_scan_or_go">"Skeniraj kod mobitelom ili otvori %1$s i upiši:"</string>
@@ -579,4 +579,23 @@
     <string name="music_tab_discover">"Otkrij"</string>
     <string name="music_discover_learning">"Otkrivanje još uči"</string>
     <string name="music_discover_subtitle">"Glazba nova za tebe, odabrana prema onome što voliš"</string>
+    <string name="music_tab_new">"Novo"</string>
+    <string name="music_new_subtitle">"Novi albumi, singlovi i ono što se penje na ljestvicama"</string>
+    <string name="music_home_find_mood">"Pronađi raspoloženje"</string>
+    <string name="music_listenbrainz_help">"Čuvaj povijest slušanja na ListenBrainzu ili na vlastitom poslužitelju koji radi isto."</string>
+    <string name="music_listenbrainz_token">"Korisnički token"</string>
+    <string name="music_listenbrainz_token_hint">"Sa stranice postavki ListenBrainza"</string>
+    <string name="music_listenbrainz_server">"Poslužitelj"</string>
+    <string name="music_listenbrainz_server_help">"Ostavi polje Poslužitelj prazno za sam ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Povezivanje s ListenBrainzom nije uspjelo. Provjeri token i pokušaj ponovno."</string>
+    <string name="music_welcome_title">"Dobro došli u Glazbu"</string>
+    <string name="music_welcome_subtitle">"Poveži račun da vidiš svoje popise i preporuke."</string>
+    <string name="music_welcome_youtube">"Poveži YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Tvoji popisi, omiljene pjesme i preporuke"</string>
+    <string name="music_welcome_spotify">"Poveži Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Kopira tvoje popise i omiljene pjesme u Glazbu"</string>
+    <string name="music_welcome_skip">"Preskoči zasad"</string>
+    <string name="music_welcome_skip_hint">"Oboje možeš učiniti kasnije pomoću gumba za račun i postavke"</string>
+    <string name="music_column_song">"Pjesma"</string>
+    <string name="music_column_time">"Trajanje"</string>
 </resources>

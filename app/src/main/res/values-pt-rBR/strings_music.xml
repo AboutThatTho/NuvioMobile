@@ -470,7 +470,7 @@
     <string name="music_integrations_webdav_help">"Ouça uma pasta de músicas do seu próprio servidor."</string>
     <string name="music_integrations_lastfm_privacy">"Sua senha é enviada uma vez ao Last.fm e nunca é armazenada. Só a chave de sessão fica nesta TV."</string>
     <string name="music_integrations_lastfm_unavailable">"O login do Last.fm não está configurado nesta versão."</string>
-    <string name="music_integrations_subtitle">"Scrobbling, importação de playlists e seu próprio servidor."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, importação de playlists e seu próprio servidor."</string>
     <string name="music_account_scan_or_go">"Escaneie o código com o celular, ou acesse %1$s e digite:"</string>
     <string name="music_settings_unsupported">"Não compatível com este aparelho; a escolha é lembrada."</string>
     <string name="music_account_follow_google">"Suas curtidas, playlists e a página inicial personalizada seguirão a mesma conta Google que você usa no YouTube nesta TV."</string>
@@ -579,4 +579,23 @@
     <string name="music_tab_discover">"Descobrir"</string>
     <string name="music_discover_learning">"O Descobertas ainda está aprendendo"</string>
     <string name="music_discover_subtitle">"Músicas novas para você, escolhidas pelo que você ama"</string>
+    <string name="music_tab_new">"Novidades"</string>
+    <string name="music_new_subtitle">"Novos álbuns, singles e o que está subindo nas paradas"</string>
+    <string name="music_home_find_mood">"Encontre seu clima"</string>
+    <string name="music_listenbrainz_help">"Guarde um histórico do que você ouve no ListenBrainz ou no seu próprio servidor compatível."</string>
+    <string name="music_listenbrainz_token">"Token de usuário"</string>
+    <string name="music_listenbrainz_token_hint">"Na página de configurações do ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Servidor"</string>
+    <string name="music_listenbrainz_server_help">"Deixe Servidor vazio para usar o próprio ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Não foi possível vincular o ListenBrainz. Verifique o token e tente novamente."</string>
+    <string name="music_welcome_title">"Boas-vindas à Música"</string>
+    <string name="music_welcome_subtitle">"Conecte uma conta para ver suas próprias playlists e sugestões."</string>
+    <string name="music_welcome_youtube">"Conectar YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Suas playlists, músicas curtidas e recomendações"</string>
+    <string name="music_welcome_spotify">"Conectar Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Copia suas playlists e músicas curtidas para a Música"</string>
+    <string name="music_welcome_skip">"Pular por enquanto"</string>
+    <string name="music_welcome_skip_hint">"Você pode fazer as duas coisas depois com os botões de conta e configurações"</string>
+    <string name="music_column_song">"Música"</string>
+    <string name="music_column_time">"Duração"</string>
 </resources>

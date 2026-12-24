@@ -308,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Åpne Navidrome"</string>
     <string name="music_integrations_open_webdav">"Åpne WebDAV"</string>
     <string name="music_link_with_phone">"Koble til med telefonen"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, import av spillelister og egen server."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, import av spillelister og egen server."</string>
     <string name="music_settings_detail_radio">"Starter en radiomiks når køen er slutt."</string>
     <string name="music_settings_detail_skip_silence">"Hopper over lange stille partier i et spor."</string>
     <string name="music_account_scan_or_go">"Skann koden med telefonen, eller gå til %1$s og skriv inn:"</string>
@@ -577,4 +577,23 @@
     <string name="music_tab_discover">"Oppdagelse"</string>
     <string name="music_discover_learning">"Utforsk lærer fortsatt"</string>
     <string name="music_discover_subtitle">"Musikk som er ny for deg, valgt ut fra det du elsker"</string>
+    <string name="music_tab_new">"Nytt"</string>
+    <string name="music_new_subtitle">"Nye album, singler og det som klatrer på hitlistene"</string>
+    <string name="music_home_find_mood">"Finn stemningen din"</string>
+    <string name="music_listenbrainz_help">"Ta vare på historikken over det du spiller på ListenBrainz, eller på din egen server som fungerer likt."</string>
+    <string name="music_listenbrainz_token">"Brukertoken"</string>
+    <string name="music_listenbrainz_token_hint">"Fra innstillingssiden din på ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Server"</string>
+    <string name="music_listenbrainz_server_help">"La Server stå tom for selve ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Kunne ikke koble til ListenBrainz. Sjekk tokenet og prøv igjen."</string>
+    <string name="music_welcome_title">"Velkommen til Musikk"</string>
+    <string name="music_welcome_subtitle">"Koble til en konto for å se dine egne spillelister og anbefalinger."</string>
+    <string name="music_welcome_youtube">"Koble til YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Spillelistene dine, likte sanger og anbefalinger"</string>
+    <string name="music_welcome_spotify">"Koble til Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Kopierer spillelistene og de likte sangene dine til Musikk"</string>
+    <string name="music_welcome_skip">"Hopp over nå"</string>
+    <string name="music_welcome_skip_hint">"Du kan gjøre begge deler senere med konto- og innstillingsknappene"</string>
+    <string name="music_column_song">"Sang"</string>
+    <string name="music_column_time">"Tid"</string>
 </resources>

@@ -308,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome megnyitása"</string>
     <string name="music_integrations_open_webdav">"WebDAV megnyitása"</string>
     <string name="music_link_with_phone">"Kapcsolás telefonnal"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, listaimportálás és saját szerver."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, listaimportálás és saját szerver."</string>
     <string name="music_settings_detail_radio">"Rádiós mixet indít, amikor a sor véget ér."</string>
     <string name="music_settings_detail_skip_silence">"Átugorja a hosszú néma részeket egy számon belül."</string>
     <string name="music_account_scan_or_go">"Olvasd be a kódot telefonnal, vagy nyisd meg a(z) %1$s címet, és írd be:"</string>
@@ -577,4 +577,23 @@
     <string name="music_tab_discover">"Felfedezés"</string>
     <string name="music_discover_learning">"A Felfedezés még tanul"</string>
     <string name="music_discover_subtitle">"Neked új zenék, a kedvenceid alapján"</string>
+    <string name="music_tab_new">"Újdonságok"</string>
+    <string name="music_new_subtitle">"Új albumok, kislemezek és a slágerlisták feltörekvői"</string>
+    <string name="music_home_find_mood">"Zene hangulat szerint"</string>
+    <string name="music_listenbrainz_help">"Vezess előzményeket a hallgatott zenékről a ListenBrainzen vagy egy ugyanígy működő saját szerveren."</string>
+    <string name="music_listenbrainz_token">"Felhasználói token"</string>
+    <string name="music_listenbrainz_token_hint">"A ListenBrainz beállítási oldaláról"</string>
+    <string name="music_listenbrainz_server">"Szerver"</string>
+    <string name="music_listenbrainz_server_help">"Magához a ListenBrainzhez hagyd üresen a Szerver mezőt."</string>
+    <string name="music_listenbrainz_rejected">"A ListenBrainz összekapcsolása nem sikerült. Ellenőrizd a tokent, és próbáld újra."</string>
+    <string name="music_welcome_title">"Üdvözöl a Zene"</string>
+    <string name="music_welcome_subtitle">"Csatlakoztass egy fiókot a saját listáid és ajánlásaid megtekintéséhez."</string>
+    <string name="music_welcome_youtube">"YouTube Music csatlakoztatása"</string>
+    <string name="music_welcome_youtube_hint">"Lejátszási listáid, kedvelt dalaid és ajánlásaid"</string>
+    <string name="music_welcome_spotify">"Spotify csatlakoztatása"</string>
+    <string name="music_welcome_spotify_hint">"A Zenébe másolja a lejátszási listáidat és kedvelt dalaidat"</string>
+    <string name="music_welcome_skip">"Kihagyás most"</string>
+    <string name="music_welcome_skip_hint">"Később mindkettőt megteheted a fiók és a beállítások gombjával"</string>
+    <string name="music_column_song">"Dal"</string>
+    <string name="music_column_time">"Idő"</string>
 </resources>

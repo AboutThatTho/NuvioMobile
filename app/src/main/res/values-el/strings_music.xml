@@ -308,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Άνοιγμα Navidrome"</string>
     <string name="music_integrations_open_webdav">"Άνοιγμα WebDAV"</string>
     <string name="music_link_with_phone">"Σύνδεση με τηλέφωνο"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, εισαγωγή λιστών και δικός σας διακομιστής."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, εισαγωγή λιστών και δικός σας διακομιστής."</string>
     <string name="music_settings_detail_radio">"Ξεκινά μείξη ραδιοφώνου όταν τελειώσει η ουρά."</string>
     <string name="music_settings_detail_skip_silence">"Παραλείπει μεγάλα σιωπηλά τμήματα μέσα σε ένα κομμάτι."</string>
     <string name="music_account_scan_or_go">"Σαρώστε τον κωδικό με το τηλέφωνο ή μεταβείτε στο %1$s και εισαγάγετε:"</string>
@@ -577,4 +577,23 @@
     <string name="music_tab_discover">"Ανακάλυψη"</string>
     <string name="music_discover_learning">"Η Ανακάλυψη μαθαίνει ακόμη"</string>
     <string name="music_discover_subtitle">"Νέα για εσάς μουσική, με βάση όσα αγαπάτε"</string>
+    <string name="music_tab_new">"Νέα"</string>
+    <string name="music_new_subtitle">"Νέα άλμπουμ, σινγκλ και όσα ανεβαίνουν στα τσαρτ"</string>
+    <string name="music_home_find_mood">"Βρείτε τη διάθεσή σας"</string>
+    <string name="music_listenbrainz_help">"Κρατήστε ιστορικό όσων ακούτε στο ListenBrainz ή σε δικό σας διακομιστή που λειτουργεί με τον ίδιο τρόπο."</string>
+    <string name="music_listenbrainz_token">"Διακριτικό χρήστη"</string>
+    <string name="music_listenbrainz_token_hint">"Από τη σελίδα ρυθμίσεων του ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Διακομιστής"</string>
+    <string name="music_listenbrainz_server_help">"Αφήστε το πεδίο «Διακομιστής» κενό για το ίδιο το ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Δεν ήταν δυνατή η σύνδεση του ListenBrainz. Ελέγξτε το διακριτικό και δοκιμάστε ξανά."</string>
+    <string name="music_welcome_title">"Καλώς ήρθατε στη Μουσική"</string>
+    <string name="music_welcome_subtitle">"Συνδέστε έναν λογαριασμό για να δείτε τις δικές σας λίστες και προτάσεις."</string>
+    <string name="music_welcome_youtube">"Σύνδεση YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Οι λίστες σας, τα τραγούδια που σας αρέσουν και προτάσεις"</string>
+    <string name="music_welcome_spotify">"Σύνδεση Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Αντιγράφει τις λίστες και τα τραγούδια που σας αρέσουν στη Μουσική"</string>
+    <string name="music_welcome_skip">"Παράλειψη προς το παρόν"</string>
+    <string name="music_welcome_skip_hint">"Μπορείτε να κάνετε και τα δύο αργότερα από τα κουμπιά λογαριασμού και ρυθμίσεων"</string>
+    <string name="music_column_song">"Τραγούδι"</string>
+    <string name="music_column_time">"Διάρκεια"</string>
 </resources>

@@ -306,7 +306,7 @@
     <string name="music_integrations_open_navidrome">"Öppna Navidrome"</string>
     <string name="music_integrations_open_webdav">"Öppna WebDAV"</string>
     <string name="music_link_with_phone">"Koppla med telefonen"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, import av spellistor och din egen server."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, import av spellistor och din egen server."</string>
     <string name="music_settings_detail_radio">"Startar en radiomix när kön tar slut."</string>
     <string name="music_settings_detail_skip_silence">"Hoppar över långa tysta partier i ett spår."</string>
     <string name="music_account_scan_or_go">"Skanna koden med telefonen, eller gå till %1$s och ange:"</string>
@@ -577,4 +577,23 @@
     <string name="music_tab_discover">"Utforska"</string>
     <string name="music_discover_learning">"Upptäck lär sig fortfarande"</string>
     <string name="music_discover_subtitle">"Musik som är ny för dig, vald utifrån det du älskar"</string>
+    <string name="music_tab_new">"Nytt"</string>
+    <string name="music_new_subtitle">"Nya album, singlar och det som klättrar på topplistorna"</string>
+    <string name="music_home_find_mood">"Hitta din stämning"</string>
+    <string name="music_listenbrainz_help">"Spara en historik över det du spelar på ListenBrainz, eller på en egen server som fungerar likadant."</string>
+    <string name="music_listenbrainz_token">"Användartoken"</string>
+    <string name="music_listenbrainz_token_hint">"Från din inställningssida på ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Server"</string>
+    <string name="music_listenbrainz_server_help">"Lämna Server tomt för själva ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Det gick inte att länka ListenBrainz. Kontrollera token och försök igen."</string>
+    <string name="music_welcome_title">"Välkommen till Musik"</string>
+    <string name="music_welcome_subtitle">"Anslut ett konto för att se dina egna spellistor och tips."</string>
+    <string name="music_welcome_youtube">"Anslut YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Dina spellistor, gillade låtar och rekommendationer"</string>
+    <string name="music_welcome_spotify">"Anslut Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Kopierar dina spellistor och gillade låtar till Musik"</string>
+    <string name="music_welcome_skip">"Hoppa över just nu"</string>
+    <string name="music_welcome_skip_hint">"Du kan göra båda senare med konto- och inställningsknapparna"</string>
+    <string name="music_column_song">"Låt"</string>
+    <string name="music_column_time">"Tid"</string>
 </resources>

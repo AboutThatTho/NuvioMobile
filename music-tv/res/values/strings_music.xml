@@ -81,7 +81,7 @@
     <string name="music_p2_delete_playlist">Delete Playlist</string>
     <string name="music_p2_details">Details</string>
     <string name="music_p2_disconnect">Disconnect</string>
-    <string name="music_listenbrainz">ListenBrainz</string>
+    <string name="music_listenbrainz" translatable="false">ListenBrainz</string>
     <string name="music_listenbrainz_help">Keep a history of what you play on ListenBrainz, or on your own server that works like it.</string>
     <string name="music_listenbrainz_token">User Token</string>
     <string name="music_listenbrainz_token_hint">From your ListenBrainz settings page</string>

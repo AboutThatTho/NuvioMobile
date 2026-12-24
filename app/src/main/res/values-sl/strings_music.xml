@@ -308,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Odpri Navidrome"</string>
     <string name="music_integrations_open_webdav">"Odpri WebDAV"</string>
     <string name="music_link_with_phone">"Poveži s telefonom"</string>
-    <string name="music_integrations_subtitle">"Beleženje, uvoz seznamov in vaš strežnik."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, uvoz seznamov in vaš strežnik."</string>
     <string name="music_settings_detail_radio">"Ko se čakalna vrsta konča, začne radijski miks."</string>
     <string name="music_settings_detail_skip_silence">"Preskoči dolge tihe dele skladbe."</string>
     <string name="music_account_scan_or_go">"Skenirajte kodo s telefonom ali pojdite na %1$s in vnesite:"</string>
@@ -581,4 +581,23 @@
     <string name="music_tab_discover">"Odkrij"</string>
     <string name="music_discover_learning">"Odkrivaj se še uči"</string>
     <string name="music_discover_subtitle">"Za vas nova glasba, izbrana po tem, kar imate radi"</string>
+    <string name="music_tab_new">"Novo"</string>
+    <string name="music_new_subtitle">"Novi albumi, singli in kar se vzpenja po lestvicah"</string>
+    <string name="music_home_find_mood">"Poiščite svoje razpoloženje"</string>
+    <string name="music_listenbrainz_help">"Hranite zgodovino poslušanja na ListenBrainz ali na svojem strežniku, ki deluje enako."</string>
+    <string name="music_listenbrainz_token">"Uporabniški žeton"</string>
+    <string name="music_listenbrainz_token_hint">"S strani z nastavitvami ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Strežnik"</string>
+    <string name="music_listenbrainz_server_help">"Za sam ListenBrainz pustite polje Strežnik prazno."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz ni bilo mogoče povezati. Preverite žeton in poskusite znova."</string>
+    <string name="music_welcome_title">"Dobrodošli v Glasbi"</string>
+    <string name="music_welcome_subtitle">"Povežite račun, da vidite svoje sezname in priporočila."</string>
+    <string name="music_welcome_youtube">"Poveži YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Vaši seznami, všečkane skladbe in priporočila"</string>
+    <string name="music_welcome_spotify">"Poveži Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Kopira vaše sezname in všečkane skladbe v Glasbo"</string>
+    <string name="music_welcome_skip">"Za zdaj preskoči"</string>
+    <string name="music_welcome_skip_hint">"Oboje lahko storite pozneje z gumboma za račun in nastavitve"</string>
+    <string name="music_column_song">"Skladba"</string>
+    <string name="music_column_time">"Trajanje"</string>
 </resources>

@@ -301,7 +301,7 @@
     <string name="music_integrations_open_navidrome">"Отваряне на Navidrome"</string>
     <string name="music_integrations_open_webdav">"Отваряне на WebDAV"</string>
     <string name="music_link_with_phone">"Свързване с телефон"</string>
-    <string name="music_integrations_subtitle">"Скробълване, импортиране на плейлисти и ваш собствен сървър."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, импортиране на плейлисти и ваш собствен сървър."</string>
     <string name="music_settings_detail_radio">"Пуска радио микс, когато опашката свърши."</string>
     <string name="music_settings_detail_skip_silence">"Прескача дългите тихи пасажи в песента."</string>
     <string name="music_account_scan_or_go">"Сканирайте кода с телефона или отворете %1$s и въведете:"</string>
@@ -577,4 +577,23 @@
     <string name="music_tab_discover">"Открийте"</string>
     <string name="music_discover_learning">"„Откриване“ още се учи"</string>
     <string name="music_discover_subtitle">"Нова за вас музика, подбрана по вкуса ви"</string>
+    <string name="music_tab_new">"Ново"</string>
+    <string name="music_new_subtitle">"Нови албуми, сингли и изкачващите се в класациите"</string>
+    <string name="music_home_find_mood">"Открийте настроението си"</string>
+    <string name="music_listenbrainz_help">"Пазете история на слушаното в ListenBrainz или на собствен сървър, който работи по същия начин."</string>
+    <string name="music_listenbrainz_token">"Потребителски токен"</string>
+    <string name="music_listenbrainz_token_hint">"От страницата с настройки на ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Сървър"</string>
+    <string name="music_listenbrainz_server_help">"Оставете „Сървър“ празно за самия ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz не можа да се свърже. Проверете токена и опитайте отново."</string>
+    <string name="music_welcome_title">"Добре дошли в Музика"</string>
+    <string name="music_welcome_subtitle">"Свържете профил, за да видите своите плейлисти и препоръки."</string>
+    <string name="music_welcome_youtube">"Свързване на YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Вашите плейлисти, харесани песни и препоръки"</string>
+    <string name="music_welcome_spotify">"Свързване на Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Копира вашите плейлисти и харесани песни в Музика"</string>
+    <string name="music_welcome_skip">"Пропускане засега"</string>
+    <string name="music_welcome_skip_hint">"Можете да направите и двете по-късно от бутоните за профил и настройки"</string>
+    <string name="music_column_song">"Песен"</string>
+    <string name="music_column_time">"Време"</string>
 </resources>

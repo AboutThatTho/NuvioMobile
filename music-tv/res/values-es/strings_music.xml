@@ -241,7 +241,7 @@
     <string name="music_integrations_open_navidrome">"Abrir Navidrome"</string>
     <string name="music_integrations_open_webdav">"Abrir WebDAV"</string>
     <string name="music_link_with_phone">"Vincular con el teléfono"</string>
-    <string name="music_integrations_subtitle">"Last.fm, fuentes de música y tu propio servidor."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, fuentes de música y tu propio servidor."</string>
     <string name="music_settings_detail_radio">"Inicia una mezcla de radio cuando termina la cola."</string>
     <string name="music_settings_detail_skip_silence">"Salta los pasajes largos de silencio dentro de una pista."</string>
     <string name="music_account_scan_or_go">"Escanea el código con tu teléfono o ve a %1$s e introduce:"</string>
@@ -553,4 +553,23 @@
     <string name="music_tab_discover">Descubrir</string>
     <string name="music_discover_learning">"Descubrir aún está aprendiendo"</string>
     <string name="music_discover_subtitle">"Música nueva para ti, elegida a partir de lo que te encanta"</string>
+    <string name="music_tab_new">"Novedades"</string>
+    <string name="music_new_subtitle">"Nuevos álbumes, sencillos y lo que sube en las listas"</string>
+    <string name="music_home_find_mood">"Encuentra tu estado de ánimo"</string>
+    <string name="music_listenbrainz_help">"Guarda un historial de lo que escuchas en ListenBrainz o en tu propio servidor compatible."</string>
+    <string name="music_listenbrainz_token">"Token de usuario"</string>
+    <string name="music_listenbrainz_token_hint">"En la página de ajustes de ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Servidor"</string>
+    <string name="music_listenbrainz_server_help">"Deja Servidor vacío para usar ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"No se ha podido vincular ListenBrainz. Comprueba el token e inténtalo de nuevo."</string>
+    <string name="music_welcome_title">"Te damos la bienvenida a Música"</string>
+    <string name="music_welcome_subtitle">"Conecta una cuenta para ver tus propias listas y selecciones."</string>
+    <string name="music_welcome_youtube">"Conectar YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Tus listas, canciones que te gustan y recomendaciones"</string>
+    <string name="music_welcome_spotify">"Conectar Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Copia tus listas y canciones que te gustan a Música"</string>
+    <string name="music_welcome_skip">"Omitir por ahora"</string>
+    <string name="music_welcome_skip_hint">"Puedes hacer ambas cosas más tarde con los botones de cuenta y ajustes"</string>
+    <string name="music_column_song">"Canción"</string>
+    <string name="music_column_time">"Duración"</string>
 </resources>

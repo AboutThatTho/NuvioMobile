@@ -246,7 +246,7 @@
     <string name="music_integrations_open_navidrome">"فتح Navidrome"</string>
     <string name="music_integrations_open_webdav">"فتح WebDAV"</string>
     <string name="music_link_with_phone">"الربط بالهاتف"</string>
-    <string name="music_integrations_subtitle">"Last.fm ومصادر الموسيقى وخادمك الخاص."</string>
+    <string name="music_integrations_subtitle">"Last.fm وListenBrainz ومصادر الموسيقى وخادمك الخاص."</string>
     <string name="music_settings_detail_radio">"يبدأ مزيجًا إذاعيًا عند انتهاء قائمة الانتظار."</string>
     <string name="music_settings_detail_skip_silence">"يتخطى فترات الصمت الطويلة داخل المقطع."</string>
     <string name="music_account_scan_or_go">"امسح الرمز بهاتفك، أو انتقل إلى %1$s وأدخل:"</string>
@@ -549,4 +549,23 @@
     <string name="music_tab_discover">استكشاف</string>
     <string name="music_discover_learning">"اكتشف لا يزال يتعلم"</string>
     <string name="music_discover_subtitle">"موسيقى جديدة بالنسبة لك، منتقاة مما تحب"</string>
+    <string name="music_tab_new">"جديد"</string>
+    <string name="music_new_subtitle">"ألبومات وأغانٍ منفردة جديدة وما يتصدّر القوائم"</string>
+    <string name="music_home_find_mood">"اختر مزاجك"</string>
+    <string name="music_listenbrainz_help">"احتفظ بسجل لما تشغّله على ListenBrainz أو على خادمك الخاص الذي يعمل مثله."</string>
+    <string name="music_listenbrainz_token">"رمز المستخدم"</string>
+    <string name="music_listenbrainz_token_hint">"من صفحة إعدادات ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"الخادم"</string>
+    <string name="music_listenbrainz_server_help">"اترك حقل الخادم فارغًا لاستخدام ListenBrainz نفسه."</string>
+    <string name="music_listenbrainz_rejected">"تعذّر ربط ListenBrainz. تحقّق من الرمز وحاول مرة أخرى."</string>
+    <string name="music_welcome_title">"مرحبًا بك في الموسيقى"</string>
+    <string name="music_welcome_subtitle">"اربط حسابًا لرؤية قوائم التشغيل والاختيارات الخاصة بك."</string>
+    <string name="music_welcome_youtube">"ربط YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"قوائم التشغيل والأغاني التي أعجبتك والتوصيات"</string>
+    <string name="music_welcome_spotify">"ربط Spotify"</string>
+    <string name="music_welcome_spotify_hint">"ينسخ قوائم التشغيل والأغاني التي أعجبتك إلى الموسيقى"</string>
+    <string name="music_welcome_skip">"التخطي الآن"</string>
+    <string name="music_welcome_skip_hint">"يمكنك القيام بالأمرين لاحقًا من زرّي الحساب والإعدادات"</string>
+    <string name="music_column_song">"الأغنية"</string>
+    <string name="music_column_time">"المدة"</string>
 </resources>

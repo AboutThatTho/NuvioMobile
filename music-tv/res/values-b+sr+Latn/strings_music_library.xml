@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Traženje pesama…</string>
     <string name="music_lib_downloading_n">Preuzimanje pesama: %d</string>
     <string name="music_lib_none_found">Nema pronađenih pesama</string>
+    <string name="music_stat_plays">"Puštene pesme"</string>
+    <string name="music_stat_artists">"Slušani izvođači"</string>
+    <string name="music_stat_top_artist">"Najslušaniji izvođač"</string>
+    <string name="music_stat_top_song">"Najslušanija pesma"</string>
 </resources>

@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Търсене на песни…</string>
     <string name="music_lib_downloading_n">Изтегляне на %d песни</string>
     <string name="music_lib_none_found">Няма намерени песни</string>
+    <string name="music_stat_plays">"Пуснати песни"</string>
+    <string name="music_stat_artists">"Слушани изпълнители"</string>
+    <string name="music_stat_top_artist">"Топ изпълнител"</string>
+    <string name="music_stat_top_song">"Топ песен"</string>
 </resources>

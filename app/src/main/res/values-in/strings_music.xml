@@ -302,7 +302,7 @@
     <string name="music_integrations_open_navidrome">"Buka Navidrome"</string>
     <string name="music_integrations_open_webdav">"Buka WebDAV"</string>
     <string name="music_link_with_phone">"Tautkan dengan ponsel"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, impor playlist, dan server Anda sendiri."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, impor playlist, dan server Anda sendiri."</string>
     <string name="music_settings_detail_radio">"Memulai campuran radio saat antrean habis."</string>
     <string name="music_settings_detail_skip_silence">"Melewati bagian hening yang panjang dalam lagu."</string>
     <string name="music_account_scan_or_go">"Pindai kode dengan ponsel, atau buka %1$s lalu masukkan:"</string>
@@ -575,4 +575,23 @@
     <string name="music_tab_discover">"Temukan"</string>
     <string name="music_discover_learning">"Temukan masih belajar"</string>
     <string name="music_discover_subtitle">"Musik yang baru bagi Anda, dipilih dari yang Anda sukai"</string>
+    <string name="music_tab_new">"Baru"</string>
+    <string name="music_new_subtitle">"Album dan single baru, serta yang sedang naik di tangga lagu"</string>
+    <string name="music_home_find_mood">"Temukan Suasana Hati Anda"</string>
+    <string name="music_listenbrainz_help">"Simpan riwayat yang Anda putar di ListenBrainz, atau di server Anda sendiri yang bekerja serupa."</string>
+    <string name="music_listenbrainz_token">"Token Pengguna"</string>
+    <string name="music_listenbrainz_token_hint">"Dari halaman setelan ListenBrainz Anda"</string>
+    <string name="music_listenbrainz_server">"Server"</string>
+    <string name="music_listenbrainz_server_help">"Kosongkan Server untuk memakai ListenBrainz itu sendiri."</string>
+    <string name="music_listenbrainz_rejected">"Tidak dapat menautkan ListenBrainz. Periksa token lalu coba lagi."</string>
+    <string name="music_welcome_title">"Selamat Datang di Musik"</string>
+    <string name="music_welcome_subtitle">"Hubungkan akun untuk melihat playlist dan pilihan Anda sendiri."</string>
+    <string name="music_welcome_youtube">"Hubungkan YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Playlist, lagu yang disukai, dan rekomendasi Anda"</string>
+    <string name="music_welcome_spotify">"Hubungkan Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Menyalin playlist dan lagu yang disukai ke Musik"</string>
+    <string name="music_welcome_skip">"Lewati Dulu"</string>
+    <string name="music_welcome_skip_hint">"Anda dapat melakukan keduanya nanti lewat tombol akun dan setelan"</string>
+    <string name="music_column_song">"Lagu"</string>
+    <string name="music_column_time">"Durasi"</string>
 </resources>

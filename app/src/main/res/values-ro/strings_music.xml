@@ -308,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Deschide Navidrome"</string>
     <string name="music_integrations_open_webdav">"Deschide WebDAV"</string>
     <string name="music_link_with_phone">"Asociază cu telefonul"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, import de playlisturi și serverul tău."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, import de playlisturi și serverul tău."</string>
     <string name="music_settings_detail_radio">"Pornește un mix radio când se termină coada."</string>
     <string name="music_settings_detail_skip_silence">"Sare peste pasajele lungi de liniște dintr-o piesă."</string>
     <string name="music_account_scan_or_go">"Scanează codul cu telefonul sau accesează %1$s și introdu:"</string>
@@ -579,4 +579,23 @@
     <string name="music_tab_discover">"Descoperă"</string>
     <string name="music_discover_learning">"Descoperă încă învață"</string>
     <string name="music_discover_subtitle">"Muzică nouă pentru tine, aleasă după ce îți place"</string>
+    <string name="music_tab_new">"Noutăți"</string>
+    <string name="music_new_subtitle">"Albume noi, single-uri și ce urcă în topuri"</string>
+    <string name="music_home_find_mood">"Găsește-ți starea de spirit"</string>
+    <string name="music_listenbrainz_help">"Păstrează un istoric a ceea ce asculți pe ListenBrainz sau pe propriul server care funcționează la fel."</string>
+    <string name="music_listenbrainz_token">"Token de utilizator"</string>
+    <string name="music_listenbrainz_token_hint">"Din pagina de setări ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Server"</string>
+    <string name="music_listenbrainz_server_help">"Lasă Server gol pentru ListenBrainz în sine."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz nu a putut fi conectat. Verifică tokenul și încearcă din nou."</string>
+    <string name="music_welcome_title">"Bun venit la Muzică"</string>
+    <string name="music_welcome_subtitle">"Conectează un cont ca să vezi playlisturile și recomandările tale."</string>
+    <string name="music_welcome_youtube">"Conectează YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Playlisturile, melodiile apreciate și recomandările tale"</string>
+    <string name="music_welcome_spotify">"Conectează Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Copiază playlisturile și melodiile apreciate în Muzică"</string>
+    <string name="music_welcome_skip">"Omite deocamdată"</string>
+    <string name="music_welcome_skip_hint">"Le poți face pe amândouă mai târziu din butoanele de cont și setări"</string>
+    <string name="music_column_song">"Melodie"</string>
+    <string name="music_column_time">"Durată"</string>
 </resources>

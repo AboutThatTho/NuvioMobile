@@ -308,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Navidromeを開く"</string>
     <string name="music_integrations_open_webdav">"WebDAVを開く"</string>
     <string name="music_link_with_phone">"スマホで連携"</string>
-    <string name="music_integrations_subtitle">"scrobble、プレイリストのインポート、自分のサーバー。"</string>
+    <string name="music_integrations_subtitle">"Last.fm、ListenBrainz、プレイリストのインポート、自分のサーバー。"</string>
     <string name="music_settings_detail_radio">"キューが終わるとラジオミックスを始めます。"</string>
     <string name="music_settings_detail_skip_silence">"曲中の長い無音部分をスキップします。"</string>
     <string name="music_account_scan_or_go">"スマートフォンでコードを読み取るか、%1$s を開いて次を入力してください:"</string>
@@ -575,4 +575,23 @@
     <string name="music_tab_discover">"ディスカバー"</string>
     <string name="music_discover_learning">"ディスカバーは学習中です"</string>
     <string name="music_discover_subtitle">"お気に入りをもとに選んだ、初めて出会う音楽"</string>
+    <string name="music_tab_new">"新着"</string>
+    <string name="music_new_subtitle">"新しいアルバムとシングル、チャート急上昇の曲"</string>
+    <string name="music_home_find_mood">"気分で探す"</string>
+    <string name="music_listenbrainz_help">"再生履歴を ListenBrainz、または同じ仕組みの自分のサーバーに記録します。"</string>
+    <string name="music_listenbrainz_token">"ユーザートークン"</string>
+    <string name="music_listenbrainz_token_hint">"ListenBrainz の設定ページで確認できます"</string>
+    <string name="music_listenbrainz_server">"サーバー"</string>
+    <string name="music_listenbrainz_server_help">"ListenBrainz 本体を使う場合は、サーバーを空欄にしてください。"</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz と連携できませんでした。トークンを確認して、もう一度お試しください。"</string>
+    <string name="music_welcome_title">"ミュージックへようこそ"</string>
+    <string name="music_welcome_subtitle">"アカウントを接続すると、自分のプレイリストやおすすめが表示されます。"</string>
+    <string name="music_welcome_youtube">"YouTube Music を接続"</string>
+    <string name="music_welcome_youtube_hint">"プレイリスト、高く評価した曲、おすすめ"</string>
+    <string name="music_welcome_spotify">"Spotify を接続"</string>
+    <string name="music_welcome_spotify_hint">"プレイリストとお気に入りの曲をミュージックにコピーします"</string>
+    <string name="music_welcome_skip">"今はスキップ"</string>
+    <string name="music_welcome_skip_hint">"どちらも後からアカウントボタンと設定ボタンで行えます"</string>
+    <string name="music_column_song">"曲"</string>
+    <string name="music_column_time">"時間"</string>
 </resources>

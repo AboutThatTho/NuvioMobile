@@ -307,7 +307,7 @@
     <string name="music_integrations_open_navidrome">"Mở Navidrome"</string>
     <string name="music_integrations_open_webdav">"Mở WebDAV"</string>
     <string name="music_link_with_phone">"Liên kết bằng điện thoại"</string>
-    <string name="music_integrations_subtitle">"Scrobble, nhập danh sách phát và máy chủ riêng."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, nhập danh sách phát và máy chủ riêng."</string>
     <string name="music_settings_detail_radio">"Bắt đầu radio tổng hợp khi hết hàng chờ."</string>
     <string name="music_settings_detail_skip_silence">"Bỏ qua các đoạn im lặng dài trong bài."</string>
     <string name="music_account_scan_or_go">"Quét mã bằng điện thoại, hoặc truy cập %1$s rồi nhập:"</string>
@@ -575,4 +575,23 @@
     <string name="music_tab_discover">"Khám phá"</string>
     <string name="music_discover_learning">"Khám phá vẫn đang tìm hiểu gu của bạn"</string>
     <string name="music_discover_subtitle">"Nhạc mới với bạn, chọn từ những gì bạn yêu thích"</string>
+    <string name="music_tab_new">"Mới"</string>
+    <string name="music_new_subtitle">"Album, đĩa đơn mới và những bài đang lên bảng xếp hạng"</string>
+    <string name="music_home_find_mood">"Nhạc theo tâm trạng"</string>
+    <string name="music_listenbrainz_help">"Lưu lịch sử nghe nhạc trên ListenBrainz hoặc trên máy chủ riêng hoạt động tương tự."</string>
+    <string name="music_listenbrainz_token">"Mã người dùng"</string>
+    <string name="music_listenbrainz_token_hint">"Từ trang cài đặt ListenBrainz của bạn"</string>
+    <string name="music_listenbrainz_server">"Máy chủ"</string>
+    <string name="music_listenbrainz_server_help">"Để trống Máy chủ nếu dùng chính ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Không thể liên kết ListenBrainz. Hãy kiểm tra mã rồi thử lại."</string>
+    <string name="music_welcome_title">"Chào mừng đến với Âm nhạc"</string>
+    <string name="music_welcome_subtitle">"Kết nối tài khoản để xem danh sách phát và gợi ý của riêng bạn."</string>
+    <string name="music_welcome_youtube">"Kết nối YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Danh sách phát, bài hát đã thích và đề xuất của bạn"</string>
+    <string name="music_welcome_spotify">"Kết nối Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Sao chép danh sách phát và bài hát đã thích vào Âm nhạc"</string>
+    <string name="music_welcome_skip">"Bỏ qua lúc này"</string>
+    <string name="music_welcome_skip_hint">"Bạn có thể làm cả hai sau bằng nút tài khoản và nút cài đặt"</string>
+    <string name="music_column_song">"Bài hát"</string>
+    <string name="music_column_time">"Thời lượng"</string>
 </resources>

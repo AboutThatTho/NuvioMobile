@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Dalok keresése…</string>
     <string name="music_lib_downloading_n">%d dal letöltése</string>
     <string name="music_lib_none_found">Nincs találat</string>
+    <string name="music_stat_plays">"Lejátszott dalok"</string>
+    <string name="music_stat_artists">"Hallgatott előadók"</string>
+    <string name="music_stat_top_artist">"Kedvenc előadó"</string>
+    <string name="music_stat_top_song">"Kedvenc dal"</string>
 </resources>

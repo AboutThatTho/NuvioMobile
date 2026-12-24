@@ -470,7 +470,7 @@
     <string name="music_integrations_webdav_help">"Reproduce una carpeta de música desde tu propio servidor."</string>
     <string name="music_integrations_lastfm_privacy">"Tu contraseña se envía una vez a Last.fm y nunca se guarda. Solo la clave de sesión queda en este televisor."</string>
     <string name="music_integrations_lastfm_unavailable">"El inicio de sesión de Last.fm no está configurado en esta versión."</string>
-    <string name="music_integrations_subtitle">"Scrobbling, importación de playlists y tu propio servidor."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, importación de playlists y tu propio servidor."</string>
     <string name="music_account_scan_or_go">"Escanea el código con tu teléfono o ve a %1$s e ingresa:"</string>
     <string name="music_settings_unsupported">"No compatible con este dispositivo; se recuerda la elección."</string>
     <string name="music_account_follow_google">"Tus Me gusta, playlists e Inicio personalizado seguirán la misma cuenta de Google que usas para YouTube en este televisor."</string>
@@ -579,4 +579,27 @@
     <string name="music_tab_discover">"Descubrir"</string>
     <string name="music_discover_learning">"Descubrir todavía está aprendiendo"</string>
     <string name="music_discover_subtitle">"Música nueva para ti, elegida según lo que te encanta"</string>
+    <string name="music_stat_plays">"Canciones reproducidas"</string>
+    <string name="music_stat_artists">"Artistas escuchados"</string>
+    <string name="music_stat_top_artist">"Artista principal"</string>
+    <string name="music_stat_top_song">"Canción principal"</string>
+    <string name="music_tab_new">"Novedades"</string>
+    <string name="music_new_subtitle">"Nuevos álbumes, sencillos y lo que sube en las listas"</string>
+    <string name="music_home_find_mood">"Encuentra tu estado de ánimo"</string>
+    <string name="music_listenbrainz_help">"Guarda un historial de lo que escuchas en ListenBrainz o en tu propio servidor compatible."</string>
+    <string name="music_listenbrainz_token">"Token de usuario"</string>
+    <string name="music_listenbrainz_token_hint">"En la página de configuración de ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Servidor"</string>
+    <string name="music_listenbrainz_server_help">"Deja Servidor vacío para usar ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"No se pudo vincular ListenBrainz. Revisa el token e inténtalo de nuevo."</string>
+    <string name="music_welcome_title">"Te damos la bienvenida a Música"</string>
+    <string name="music_welcome_subtitle">"Conecta una cuenta para ver tus propias playlists y selecciones."</string>
+    <string name="music_welcome_youtube">"Conectar YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Tus playlists, canciones que te gustan y recomendaciones"</string>
+    <string name="music_welcome_spotify">"Conectar Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Copia tus playlists y canciones que te gustan a Música"</string>
+    <string name="music_welcome_skip">"Omitir por ahora"</string>
+    <string name="music_welcome_skip_hint">"Puedes hacer ambas cosas después con los botones de cuenta y configuración"</string>
+    <string name="music_column_song">"Canción"</string>
+    <string name="music_column_time">"Duración"</string>
 </resources>

@@ -246,7 +246,7 @@
     <string name="music_integrations_open_navidrome">"Apri Navidrome"</string>
     <string name="music_integrations_open_webdav">"Apri WebDAV"</string>
     <string name="music_link_with_phone">"Collega con il telefono"</string>
-    <string name="music_integrations_subtitle">"Last.fm, sorgenti musicali e il tuo server."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, sorgenti musicali e il tuo server."</string>
     <string name="music_settings_detail_radio">"Avvia un mix radio quando la coda termina."</string>
     <string name="music_settings_detail_skip_silence">"Salta i lunghi passaggi silenziosi di un brano."</string>
     <string name="music_account_scan_or_go">"Scansiona il codice con il telefono o vai su %1$s e inserisci:"</string>
@@ -549,4 +549,23 @@
     <string name="music_tab_discover">Scopri</string>
     <string name="music_discover_learning">"Discover sta ancora imparando"</string>
     <string name="music_discover_subtitle">"Musica nuova per te, scelta da ciò che ami"</string>
+    <string name="music_tab_new">"Novità"</string>
+    <string name="music_new_subtitle">"Nuovi album, singoli e brani in salita nelle classifiche"</string>
+    <string name="music_home_find_mood">"Trova il tuo mood"</string>
+    <string name="music_listenbrainz_help">"Conserva la cronologia dei tuoi ascolti su ListenBrainz o su un tuo server compatibile."</string>
+    <string name="music_listenbrainz_token">"Token utente"</string>
+    <string name="music_listenbrainz_token_hint">"Dalla pagina delle impostazioni di ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Server"</string>
+    <string name="music_listenbrainz_server_help">"Lascia vuoto Server per usare ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Impossibile collegare ListenBrainz. Controlla il token e riprova."</string>
+    <string name="music_welcome_title">"Ti diamo il benvenuto in Musica"</string>
+    <string name="music_welcome_subtitle">"Collega un account per vedere le tue playlist e i consigli per te."</string>
+    <string name="music_welcome_youtube">"Collega YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Le tue playlist, i brani che ti piacciono e i consigli"</string>
+    <string name="music_welcome_spotify">"Collega Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Copia in Musica le tue playlist e i brani che ti piacciono"</string>
+    <string name="music_welcome_skip">"Salta per ora"</string>
+    <string name="music_welcome_skip_hint">"Puoi fare entrambe le cose più tardi con i pulsanti account e impostazioni"</string>
+    <string name="music_column_song">"Brano"</string>
+    <string name="music_column_time">"Durata"</string>
 </resources>

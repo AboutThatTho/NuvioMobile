@@ -246,7 +246,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome openen"</string>
     <string name="music_integrations_open_webdav">"WebDAV openen"</string>
     <string name="music_link_with_phone">"Koppelen met telefoon"</string>
-    <string name="music_integrations_subtitle">"Last.fm, muziekbronnen en je eigen server."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, muziekbronnen en je eigen server."</string>
     <string name="music_settings_detail_radio">"Start een radiomix wanneer de wachtrij eindigt."</string>
     <string name="music_settings_detail_skip_silence">"Slaat lange stille stukken in een nummer over."</string>
     <string name="music_account_scan_or_go">"Scan de code met je telefoon of ga naar %1$s en voer in:"</string>
@@ -549,4 +549,23 @@
     <string name="music_tab_discover">Ontdekken</string>
     <string name="music_discover_learning">"Ontdekken is nog steeds leren"</string>
     <string name="music_discover_subtitle">"Muziek die nieuw voor je is, gekozen uit waar je van houdt"</string>
+    <string name="music_tab_new">"Nieuw"</string>
+    <string name="music_new_subtitle">"Nieuwe albums, singles en stijgers in de hitlijsten"</string>
+    <string name="music_home_find_mood">"Vind je stemming"</string>
+    <string name="music_listenbrainz_help">"Houd bij wat je afspeelt op ListenBrainz, of op je eigen server die hetzelfde werkt."</string>
+    <string name="music_listenbrainz_token">"Gebruikerstoken"</string>
+    <string name="music_listenbrainz_token_hint">"Van je instellingenpagina op ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Server"</string>
+    <string name="music_listenbrainz_server_help">"Laat Server leeg voor ListenBrainz zelf."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz kon niet worden gekoppeld. Controleer het token en probeer het opnieuw."</string>
+    <string name="music_welcome_title">"Welkom bij Muziek"</string>
+    <string name="music_welcome_subtitle">"Koppel een account om je eigen playlists en aanbevelingen te zien."</string>
+    <string name="music_welcome_youtube">"YouTube Music koppelen"</string>
+    <string name="music_welcome_youtube_hint">"Je playlists, gelikete nummers en aanbevelingen"</string>
+    <string name="music_welcome_spotify">"Spotify koppelen"</string>
+    <string name="music_welcome_spotify_hint">"Kopieert je playlists en gelikete nummers naar Muziek"</string>
+    <string name="music_welcome_skip">"Nu overslaan"</string>
+    <string name="music_welcome_skip_hint">"Je kunt beide later doen met de account- en instellingenknoppen"</string>
+    <string name="music_column_song">"Nummer"</string>
+    <string name="music_column_time">"Duur"</string>
 </resources>

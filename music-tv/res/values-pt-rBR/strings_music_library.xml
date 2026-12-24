@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Procurando músicas…</string>
     <string name="music_lib_downloading_n">Baixando %d músicas</string>
     <string name="music_lib_none_found">Nenhuma música encontrada</string>
+    <string name="music_stat_plays">"Músicas tocadas"</string>
+    <string name="music_stat_artists">"Artistas ouvidos"</string>
+    <string name="music_stat_top_artist">"Artista principal"</string>
+    <string name="music_stat_top_song">"Música principal"</string>
 </resources>

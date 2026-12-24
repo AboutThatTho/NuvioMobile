@@ -308,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Atidaryti Navidrome"</string>
     <string name="music_integrations_open_webdav">"Atidaryti WebDAV"</string>
     <string name="music_link_with_phone">"Susieti su telefonu"</string>
-    <string name="music_integrations_subtitle">"Klausymo registravimas, grojaraščių importas ir savas serveris."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, grojaraščių importas ir savas serveris."</string>
     <string name="music_settings_detail_radio">"Eilei pasibaigus paleidžia radijo rinkinį."</string>
     <string name="music_settings_detail_skip_silence">"Praleidžia ilgas tylos atkarpas kūrinyje."</string>
     <string name="music_account_scan_or_go">"Nuskaitykite kodą telefonu arba eikite į %1$s ir įveskite:"</string>
@@ -581,4 +581,23 @@
     <string name="music_tab_discover">"Atrasti"</string>
     <string name="music_discover_learning">"Atradimai dar mokosi"</string>
     <string name="music_discover_subtitle">"Jums nauja muzika, atrinkta pagal tai, ką mėgstate"</string>
+    <string name="music_tab_new">"Nauja"</string>
+    <string name="music_new_subtitle">"Nauji albumai, singlai ir kylantys topuose"</string>
+    <string name="music_home_find_mood">"Raskite savo nuotaiką"</string>
+    <string name="music_listenbrainz_help">"Saugokite klausymo istoriją „ListenBrainz“ arba savo serveryje, kuris veikia taip pat."</string>
+    <string name="music_listenbrainz_token">"Naudotojo prieigos raktas"</string>
+    <string name="music_listenbrainz_token_hint">"Iš „ListenBrainz“ nustatymų puslapio"</string>
+    <string name="music_listenbrainz_server">"Serveris"</string>
+    <string name="music_listenbrainz_server_help">"Jei naudojate patį „ListenBrainz“, lauką „Serveris“ palikite tuščią."</string>
+    <string name="music_listenbrainz_rejected">"Nepavyko susieti „ListenBrainz“. Patikrinkite prieigos raktą ir bandykite dar kartą."</string>
+    <string name="music_welcome_title">"Sveiki atvykę į Muziką"</string>
+    <string name="music_welcome_subtitle">"Prijunkite paskyrą, kad matytumėte savo grojaraščius ir rekomendacijas."</string>
+    <string name="music_welcome_youtube">"Prijungti „YouTube Music“"</string>
+    <string name="music_welcome_youtube_hint">"Jūsų grojaraščiai, pamėgtos dainos ir rekomendacijos"</string>
+    <string name="music_welcome_spotify">"Prijungti „Spotify“"</string>
+    <string name="music_welcome_spotify_hint">"Nukopijuoja jūsų grojaraščius ir pamėgtas dainas į Muziką"</string>
+    <string name="music_welcome_skip">"Kol kas praleisti"</string>
+    <string name="music_welcome_skip_hint">"Abu veiksmus galėsite atlikti vėliau paskyros ir nustatymų mygtukais"</string>
+    <string name="music_column_song">"Daina"</string>
+    <string name="music_column_time">"Trukmė"</string>
 </resources>

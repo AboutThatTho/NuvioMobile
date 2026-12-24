@@ -246,7 +246,7 @@
     <string name="music_integrations_open_navidrome">"Открыть Navidrome"</string>
     <string name="music_integrations_open_webdav">"Открыть WebDAV"</string>
     <string name="music_link_with_phone">"Связать с телефоном"</string>
-    <string name="music_integrations_subtitle">"Last.fm, источники музыки и ваш сервер."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, источники музыки и ваш сервер."</string>
     <string name="music_settings_detail_radio">"Запускает радиомикс после окончания очереди."</string>
     <string name="music_settings_detail_skip_silence">"Пропускает длинные паузы внутри трека."</string>
     <string name="music_account_scan_or_go">"Отсканируйте код телефоном или перейдите на %1$s и введите:"</string>
@@ -553,4 +553,23 @@
     <string name="music_tab_discover">Навигатор</string>
     <string name="music_discover_learning">"Discover все еще учится"</string>
     <string name="music_discover_subtitle">"Новая для вас музыка, выбранная из того, что вам нравится."</string>
+    <string name="music_tab_new">"Новинки"</string>
+    <string name="music_new_subtitle">"Новые альбомы, синглы и то, что поднимается в чартах"</string>
+    <string name="music_home_find_mood">"Музыка под настроение"</string>
+    <string name="music_listenbrainz_help">"Сохраняйте историю прослушивания в ListenBrainz или на своём сервере, который работает так же."</string>
+    <string name="music_listenbrainz_token">"Токен пользователя"</string>
+    <string name="music_listenbrainz_token_hint">"На странице настроек ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Сервер"</string>
+    <string name="music_listenbrainz_server_help">"Оставьте поле «Сервер» пустым для самого ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Не удалось привязать ListenBrainz. Проверьте токен и повторите попытку."</string>
+    <string name="music_welcome_title">"Добро пожаловать в Музыку"</string>
+    <string name="music_welcome_subtitle">"Подключите аккаунт, чтобы видеть свои плейлисты и подборки."</string>
+    <string name="music_welcome_youtube">"Подключить YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Ваши плейлисты, понравившиеся песни и рекомендации"</string>
+    <string name="music_welcome_spotify">"Подключить Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Копирует ваши плейлисты и любимые песни в Музыку"</string>
+    <string name="music_welcome_skip">"Пока пропустить"</string>
+    <string name="music_welcome_skip_hint">"И то и другое можно сделать позже кнопками аккаунта и настроек"</string>
+    <string name="music_column_song">"Песня"</string>
+    <string name="music_column_time">"Время"</string>
 </resources>

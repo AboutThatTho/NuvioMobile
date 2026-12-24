@@ -308,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"פתיחת Navidrome"</string>
     <string name="music_integrations_open_webdav">"פתיחת WebDAV"</string>
     <string name="music_link_with_phone">"קישור עם הטלפון"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, ייבוא רשימות השמעה והשרת שלך."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, ייבוא רשימות השמעה והשרת שלך."</string>
     <string name="music_settings_detail_radio">"מתחיל מיקס רדיו כשהתור מסתיים."</string>
     <string name="music_settings_detail_skip_silence">"מדלג על קטעי שקט ארוכים בתוך רצועה."</string>
     <string name="music_account_scan_or_go">"סרקו את הקוד בטלפון, או היכנסו אל %1$s והזינו:"</string>
@@ -581,4 +581,23 @@
     <string name="music_tab_discover">"גילוי"</string>
     <string name="music_discover_learning">"״גילוי״ עדיין לומד"</string>
     <string name="music_discover_subtitle">"מוזיקה חדשה לך, שנבחרה לפי מה שאתם אוהבים"</string>
+    <string name="music_tab_new">"חדש"</string>
+    <string name="music_new_subtitle">"אלבומים וסינגלים חדשים ומה שמטפס במצעדים"</string>
+    <string name="music_home_find_mood">"מוזיקה לפי מצב רוח"</string>
+    <string name="music_listenbrainz_help">"שמירת היסטוריית ההאזנה ב-ListenBrainz, או בשרת משלך שפועל באותו אופן."</string>
+    <string name="music_listenbrainz_token">"אסימון משתמש"</string>
+    <string name="music_listenbrainz_token_hint">"מדף ההגדרות שלך ב-ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"שרת"</string>
+    <string name="music_listenbrainz_server_help">"יש להשאיר את השדה \"שרת\" ריק עבור ListenBrainz עצמו."</string>
+    <string name="music_listenbrainz_rejected">"לא ניתן היה לקשר את ListenBrainz. יש לבדוק את האסימון ולנסות שוב."</string>
+    <string name="music_welcome_title">"ברוכים הבאים למוזיקה"</string>
+    <string name="music_welcome_subtitle">"חברו חשבון כדי לראות את רשימות ההשמעה וההמלצות שלכם."</string>
+    <string name="music_welcome_youtube">"חיבור YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"רשימות ההשמעה, השירים שאהבתם וההמלצות"</string>
+    <string name="music_welcome_spotify">"חיבור Spotify"</string>
+    <string name="music_welcome_spotify_hint">"מעתיק את רשימות ההשמעה והשירים שאהבתם למוזיקה"</string>
+    <string name="music_welcome_skip">"דילוג בינתיים"</string>
+    <string name="music_welcome_skip_hint">"אפשר לעשות את שניהם מאוחר יותר דרך לחצני החשבון וההגדרות"</string>
+    <string name="music_column_song">"שיר"</string>
+    <string name="music_column_time">"משך"</string>
 </resources>

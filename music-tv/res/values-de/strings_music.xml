@@ -246,7 +246,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome öffnen"</string>
     <string name="music_integrations_open_webdav">"WebDAV öffnen"</string>
     <string name="music_link_with_phone">"Mit Telefon verbinden"</string>
-    <string name="music_integrations_subtitle">"Last.fm, Musikquellen und dein eigener Server."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, Musikquellen und dein eigener Server."</string>
     <string name="music_settings_detail_radio">"Startet einen Radio-Mix, wenn die Warteschlange endet."</string>
     <string name="music_settings_detail_skip_silence">"Überspringt lange stille Passagen in einem Titel."</string>
     <string name="music_account_scan_or_go">"Scanne den Code mit deinem Telefon oder gehe zu %1$s und gib ein:"</string>
@@ -549,4 +549,23 @@
     <string name="music_tab_discover">Entdecken</string>
     <string name="music_discover_learning">"Discover lernt noch"</string>
     <string name="music_discover_subtitle">"Für Sie neue Musik, ausgewählt aus dem, was Sie lieben"</string>
+    <string name="music_tab_new">"Neu"</string>
+    <string name="music_new_subtitle">"Neue Alben, Singles und Aufsteiger in den Charts"</string>
+    <string name="music_home_find_mood">"Musik nach Stimmung"</string>
+    <string name="music_listenbrainz_help">"Speichern Sie Ihren Hörverlauf auf ListenBrainz oder auf einem eigenen Server, der genauso funktioniert."</string>
+    <string name="music_listenbrainz_token">"Benutzer-Token"</string>
+    <string name="music_listenbrainz_token_hint">"Von Ihrer ListenBrainz-Einstellungsseite"</string>
+    <string name="music_listenbrainz_server">"Server"</string>
+    <string name="music_listenbrainz_server_help">"Lassen Sie „Server“ für ListenBrainz selbst leer."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz konnte nicht verknüpft werden. Prüfen Sie das Token und versuchen Sie es erneut."</string>
+    <string name="music_welcome_title">"Willkommen bei Musik"</string>
+    <string name="music_welcome_subtitle">"Verbinden Sie ein Konto, um Ihre eigenen Playlists und Empfehlungen zu sehen."</string>
+    <string name="music_welcome_youtube">"YouTube Music verbinden"</string>
+    <string name="music_welcome_youtube_hint">"Ihre Playlists, Lieblingssongs und Empfehlungen"</string>
+    <string name="music_welcome_spotify">"Spotify verbinden"</string>
+    <string name="music_welcome_spotify_hint">"Kopiert Ihre Playlists und Lieblingssongs in Musik"</string>
+    <string name="music_welcome_skip">"Vorerst überspringen"</string>
+    <string name="music_welcome_skip_hint">"Beides geht später über die Konto- und Einstellungstasten"</string>
+    <string name="music_column_song">"Song"</string>
+    <string name="music_column_time">"Dauer"</string>
 </resources>

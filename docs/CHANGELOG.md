@@ -136,6 +136,7 @@ Everything since 1.2.6-beta.1.
 - Album, playlist and artist pages are new: a big cover or the artist's photo with its colors behind the page, Play and Shuffle up top, and songs in columns.
 - Liked Songs, Downloaded and History open on the same kind of page as a playlist.
 - Now Playing is laid out again: the song and its buttons on the left, with lyrics, Up Next or song info filling the right side.
+- Music's new texts (the New tab, welcome page, ListenBrainz and listening stats) are translated into all 38 languages.
 - Lyrics follow the song: the last line on top, the line being sung large and bold, and the next two lines softly out of focus below it.
 - Party fits on one screen: the code to join and what's playing side by side, with requests and the queue under them.
 - You can send what you play to ListenBrainz, or to your own server that works like it, under Integrations.

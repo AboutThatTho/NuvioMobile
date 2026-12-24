@@ -306,7 +306,7 @@
     <string name="music_integrations_open_navidrome">"開啟 Navidrome"</string>
     <string name="music_integrations_open_webdav">"開啟 WebDAV"</string>
     <string name="music_link_with_phone">"用手機連結"</string>
-    <string name="music_integrations_subtitle">"收聽紀錄、播放清單匯入和自有伺服器。"</string>
+    <string name="music_integrations_subtitle">"Last.fm、ListenBrainz、播放清單匯入和自有伺服器。"</string>
     <string name="music_settings_detail_radio">"佇列結束時開始電台混音。"</string>
     <string name="music_settings_detail_skip_silence">"略過曲目中較長的靜音段落。"</string>
     <string name="music_account_scan_or_go">"用手機掃描 QR 碼，或前往 %1$s 並輸入："</string>
@@ -575,4 +575,23 @@
     <string name="music_tab_discover">"探索"</string>
     <string name="music_discover_learning">"「探索」仍在了解你的喜好"</string>
     <string name="music_discover_subtitle">"依你的喜好挑選的新音樂"</string>
+    <string name="music_tab_new">"最新"</string>
+    <string name="music_new_subtitle">"新專輯、單曲和排行榜上升歌曲"</string>
+    <string name="music_home_find_mood">"依心情找音樂"</string>
+    <string name="music_listenbrainz_help">"將播放紀錄儲存到 ListenBrainz，或儲存到相容的自有伺服器。"</string>
+    <string name="music_listenbrainz_token">"使用者權杖"</string>
+    <string name="music_listenbrainz_token_hint">"來自你的 ListenBrainz 設定頁面"</string>
+    <string name="music_listenbrainz_server">"伺服器"</string>
+    <string name="music_listenbrainz_server_help">"若使用 ListenBrainz 官方服務，請將「伺服器」留空。"</string>
+    <string name="music_listenbrainz_rejected">"無法連結 ListenBrainz。請檢查權杖後再試一次。"</string>
+    <string name="music_welcome_title">"歡迎使用音樂"</string>
+    <string name="music_welcome_subtitle">"連結帳號，查看你自己的播放清單和推薦。"</string>
+    <string name="music_welcome_youtube">"連結 YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"你的播放清單、喜歡的歌曲和推薦"</string>
+    <string name="music_welcome_spotify">"連結 Spotify"</string>
+    <string name="music_welcome_spotify_hint">"將你的播放清單和喜歡的歌曲複製到音樂"</string>
+    <string name="music_welcome_skip">"暫時略過"</string>
+    <string name="music_welcome_skip_hint">"稍後可透過帳號和設定按鈕完成這兩項"</string>
+    <string name="music_column_song">"歌曲"</string>
+    <string name="music_column_time">"時長"</string>
 </resources>

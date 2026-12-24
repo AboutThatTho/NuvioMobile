@@ -308,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome খুলুন"</string>
     <string name="music_integrations_open_webdav">"WebDAV খুলুন"</string>
     <string name="music_link_with_phone">"ফোন দিয়ে লিংক"</string>
-    <string name="music_integrations_subtitle">"স্ক্রবলিং, প্লেলিস্ট ইম্পোর্ট ও আপনার নিজের সার্ভার।"</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, প্লেলিস্ট ইম্পোর্ট ও আপনার নিজের সার্ভার।"</string>
     <string name="music_settings_detail_radio">"সারি শেষ হলে রেডিও মিক্স শুরু করে।"</string>
     <string name="music_settings_detail_skip_silence">"ট্র্যাকের ভেতরের লম্বা নীরব অংশ বাদ দেয়।"</string>
     <string name="music_account_scan_or_go">"ফোন দিয়ে কোডটি স্ক্যান করুন, অথবা %1$s-এ গিয়ে লিখুন:"</string>
@@ -577,4 +577,23 @@
     <string name="music_tab_discover">"ডিসকভার"</string>
     <string name="music_discover_learning">"ডিসকভার এখনও শিখছে"</string>
     <string name="music_discover_subtitle">"আপনার পছন্দ থেকে বাছা, আপনার জন্য নতুন গান"</string>
+    <string name="music_tab_new">"নতুন"</string>
+    <string name="music_new_subtitle">"নতুন অ্যালবাম, সিঙ্গেল ও চার্টে উঠে আসা গান"</string>
+    <string name="music_home_find_mood">"আপনার মুড খুঁজুন"</string>
+    <string name="music_listenbrainz_help">"আপনি যা শোনেন তার ইতিহাস ListenBrainz-এ বা একইভাবে কাজ করে এমন নিজের সার্ভারে রাখুন।"</string>
+    <string name="music_listenbrainz_token">"ইউজার টোকেন"</string>
+    <string name="music_listenbrainz_token_hint">"আপনার ListenBrainz সেটিংস পেজ থেকে"</string>
+    <string name="music_listenbrainz_server">"সার্ভার"</string>
+    <string name="music_listenbrainz_server_help">"ListenBrainz ব্যবহার করতে সার্ভার খালি রাখুন।"</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz লিংক করা যায়নি। টোকেন দেখে আবার চেষ্টা করুন।"</string>
+    <string name="music_welcome_title">"মিউজিকে স্বাগতম"</string>
+    <string name="music_welcome_subtitle">"নিজের প্লেলিস্ট ও বাছাই দেখতে একটি অ্যাকাউন্ট যুক্ত করুন।"</string>
+    <string name="music_welcome_youtube">"YouTube Music যুক্ত করুন"</string>
+    <string name="music_welcome_youtube_hint">"আপনার প্লেলিস্ট, পছন্দের গান ও সুপারিশ"</string>
+    <string name="music_welcome_spotify">"Spotify যুক্ত করুন"</string>
+    <string name="music_welcome_spotify_hint">"আপনার প্লেলিস্ট ও পছন্দের গান মিউজিকে কপি করে"</string>
+    <string name="music_welcome_skip">"এখন এড়িয়ে যান"</string>
+    <string name="music_welcome_skip_hint">"পরে অ্যাকাউন্ট ও সেটিংস বোতাম থেকে দুটিই করতে পারবেন"</string>
+    <string name="music_column_song">"গান"</string>
+    <string name="music_column_time">"সময়"</string>
 </resources>

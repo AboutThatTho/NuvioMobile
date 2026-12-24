@@ -305,7 +305,7 @@
     <string name="music_integrations_open_navidrome">"Hap Navidrome"</string>
     <string name="music_integrations_open_webdav">"Hap WebDAV"</string>
     <string name="music_link_with_phone">"Lidh me telefon"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, importim listash dhe serveri yt."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, importim listash dhe serveri yt."</string>
     <string name="music_settings_detail_radio">"Nis një miks radio kur mbaron radha."</string>
     <string name="music_settings_detail_skip_silence">"Kapërcen pjesët e gjata të heshtura brenda këngës."</string>
     <string name="music_account_scan_or_go">"Skano kodin me telefon, ose hap %1$s dhe fut:"</string>
@@ -577,4 +577,23 @@
     <string name="music_tab_discover">"Zbulo"</string>
     <string name="music_discover_learning">"Zbulo po mëson ende"</string>
     <string name="music_discover_subtitle">"Muzikë e re për ty, zgjedhur nga ajo që të pëlqen"</string>
+    <string name="music_tab_new">"Të reja"</string>
+    <string name="music_new_subtitle">"Albume e këngë të reja dhe çfarë po ngjitet në klasifikime"</string>
+    <string name="music_home_find_mood">"Gjej humorin tënd"</string>
+    <string name="music_listenbrainz_help">"Mbaj një histori të asaj që dëgjon në ListenBrainz ose në serverin tënd që punon njësoj."</string>
+    <string name="music_listenbrainz_token">"Token i përdoruesit"</string>
+    <string name="music_listenbrainz_token_hint">"Nga faqja e cilësimeve të ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Serveri"</string>
+    <string name="music_listenbrainz_server_help">"Lëre Serveri bosh për vetë ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz nuk u lidh dot. Kontrollo tokenin dhe provo përsëri."</string>
+    <string name="music_welcome_title">"Mirë se erdhe te Muzika"</string>
+    <string name="music_welcome_subtitle">"Lidh një llogari për të parë listat dhe sugjerimet e tua."</string>
+    <string name="music_welcome_youtube">"Lidh YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Listat, këngët e pëlqyera dhe rekomandimet e tua"</string>
+    <string name="music_welcome_spotify">"Lidh Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Kopjon listat dhe këngët e pëlqyera te Muzika"</string>
+    <string name="music_welcome_skip">"Kapërce tani për tani"</string>
+    <string name="music_welcome_skip_hint">"Mund t'i bësh të dyja më vonë me butonat e llogarisë dhe cilësimeve"</string>
+    <string name="music_column_song">"Kënga"</string>
+    <string name="music_column_time">"Koha"</string>
 </resources>

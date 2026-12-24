@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Szukanie utworów…</string>
     <string name="music_lib_downloading_n">Pobieranie utworów: %d</string>
     <string name="music_lib_none_found">Nie znaleziono utworów</string>
+    <string name="music_stat_plays">"Odtworzone utwory"</string>
+    <string name="music_stat_artists">"Słuchani wykonawcy"</string>
+    <string name="music_stat_top_artist">"Najczęstszy wykonawca"</string>
+    <string name="music_stat_top_song">"Najczęstszy utwór"</string>
 </resources>

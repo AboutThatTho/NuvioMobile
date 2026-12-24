@@ -307,7 +307,7 @@
     <string name="music_integrations_open_navidrome">"Відкрити Navidrome"</string>
     <string name="music_integrations_open_webdav">"Відкрити WebDAV"</string>
     <string name="music_link_with_phone">"Зв’язати з телефоном"</string>
-    <string name="music_integrations_subtitle">"Скроблінг, імпорт плейлистів і власний сервер."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, імпорт плейлистів і власний сервер."</string>
     <string name="music_settings_detail_radio">"Коли черга скінчиться, запускає радіомікс."</string>
     <string name="music_settings_detail_skip_silence">"Пропускає довгу тишу всередині треку."</string>
     <string name="music_account_scan_or_go">"Скануйте код телефоном або перейдіть на %1$s і введіть:"</string>
@@ -581,4 +581,23 @@
     <string name="music_tab_discover">"Навігатор"</string>
     <string name="music_discover_learning">"«Відкриття» ще навчається"</string>
     <string name="music_discover_subtitle">"Нова для вас музика, дібрана за вашими вподобаннями"</string>
+    <string name="music_tab_new">"Новинки"</string>
+    <string name="music_new_subtitle">"Нові альбоми, сингли й те, що піднімається в чартах"</string>
+    <string name="music_home_find_mood">"Музика під настрій"</string>
+    <string name="music_listenbrainz_help">"Зберігайте історію прослуховування в ListenBrainz або на власному сервері, що працює так само."</string>
+    <string name="music_listenbrainz_token">"Токен користувача"</string>
+    <string name="music_listenbrainz_token_hint">"Зі сторінки налаштувань ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Сервер"</string>
+    <string name="music_listenbrainz_server_help">"Залиште поле «Сервер» порожнім для самого ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Не вдалося прив'язати ListenBrainz. Перевірте токен і спробуйте ще раз."</string>
+    <string name="music_welcome_title">"Ласкаво просимо до Музики"</string>
+    <string name="music_welcome_subtitle">"Підключіть обліковий запис, щоб бачити свої плейлисти й добірки."</string>
+    <string name="music_welcome_youtube">"Підключити YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Ваші плейлисти, вподобані пісні та рекомендації"</string>
+    <string name="music_welcome_spotify">"Підключити Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Копіює ваші плейлисти та вподобані пісні в Музику"</string>
+    <string name="music_welcome_skip">"Поки пропустити"</string>
+    <string name="music_welcome_skip_hint">"І те, і те можна зробити пізніше кнопками облікового запису й налаштувань"</string>
+    <string name="music_column_song">"Пісня"</string>
+    <string name="music_column_time">"Час"</string>
 </resources>
