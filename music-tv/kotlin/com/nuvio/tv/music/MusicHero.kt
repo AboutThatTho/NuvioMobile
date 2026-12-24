@@ -54,6 +54,7 @@ import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.artworkAt
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.modern.ModernPrefs
+import com.nuvio.tv.mobile.mobileHeroSwipe
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.HERO_ADVANCE_MS
 import com.nuvio.tv.ui.components.HeroDots
@@ -179,6 +180,7 @@ internal fun MusicHero(
             Modifier
                 .fillMaxWidth()
                 .height(with(LocalDensity.current) { heightPx.toDp() })
+                .mobileHeroSwipe { forward -> index = Math.floorMod(at + if (forward) 1 else -1, picks.size) }
                 .padding(horizontal = 26.dp)
                 .onFocusChanged {
                     if (it.hasFocus && !focused) onFocused()
