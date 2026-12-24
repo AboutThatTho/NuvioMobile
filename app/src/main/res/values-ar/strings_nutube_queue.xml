@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nutube_queue_next">التشغيل تاليًا</string>
+    <string name="nutube_queue_add">إضافة إلى قائمة الانتظار</string>
+    <string name="nutube_queue_remove">إزالة من قائمة الانتظار</string>
+    <string name="nutube_queue_added">تمت الإضافة إلى قائمة الانتظار</string>
+    <string name="nutube_share">مشاركة</string>
+</resources>

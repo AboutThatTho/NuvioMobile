@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.automirrored.filled.Notes
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Explore
@@ -80,6 +81,7 @@ internal fun PlayerNuTubeActions(
     down: FocusRequester,
     onShowSpeedDialog: () -> Unit,
     onShowYouTubeRecommendations: () -> Unit,
+    onShowYouTubeDescription: () -> Unit,
     youtubeSubscribed: Boolean,
     onYouTubeSubscribe: (() -> Unit)?,
     youtubeLiked: Boolean,
@@ -216,6 +218,12 @@ internal fun PlayerNuTubeActions(
                             onClick = onShowYouTubeRecommendations,
                             downFocusRequester = down,
                             onFocused = onResetHideTimer
+                        )
+                    }
+                    if (!underVideo) {
+                        ControlButton(
+                            Icons.AutoMirrored.Filled.Notes, contentDescription = stringResource(R.string.library_list_description_label),
+                            onClick = onShowYouTubeDescription, downFocusRequester = down, onFocused = onResetHideTimer
                         )
                     }
                     if (!live) onYouTubeDownload?.let { download ->

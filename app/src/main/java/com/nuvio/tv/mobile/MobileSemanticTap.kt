@@ -74,10 +74,8 @@ internal object MobileTouch {
     /** Clicks the TV component under the finger; false when there is none. For a page whose own tap covers them all. */
     fun tap(): Boolean = view?.get()?.let { runClickAt(it, point) } ?: false
 
-    /** Runs the long-click action (Hold OK) of whatever TV component is under the finger, if it has one. */
-    fun longPress() {
-        view?.get()?.let { runLongClickAt(it, point) }
-    }
+    /** Runs the long-click action (Hold OK) of whatever TV component is under the finger; false when it has none. */
+    fun longPress(): Boolean = view?.get()?.let { runLongClickAt(it, point) } ?: false
 }
 
 private fun runClickAt(view: View, point: Offset): Boolean {
@@ -88,9 +86,9 @@ private fun runClickAt(view: View, point: Offset): Boolean {
     return true
 }
 
-private fun runLongClickAt(view: View, point: Offset) {
-    val root = findRoot(view) ?: return
-    longClickAt(root.semanticsOwner.rootSemanticsNode, point)
+private fun runLongClickAt(view: View, point: Offset): Boolean {
+    val root = findRoot(view) ?: return false
+    return longClickAt(root.semanticsOwner.rootSemanticsNode, point)
 }
 
 /** The innermost component at [p] whose long-click action does something; false when there is none. */

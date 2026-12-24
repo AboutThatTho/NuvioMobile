@@ -134,7 +134,10 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `ui/screens/home/ModernHomeCarouselCard.kt`, `ui/components/ContinueWatchingSection.kt`, `ui/screens/detail/EpisodesCard.kt`, `youtube/YouTubeScreenCards.kt` | `mobileHold` for the card's options |
 | `ui/screens/stream/StreamScreen.kt`, `StreamScreenSections.kt` | `MobileSourcesLayout`: upright, the title above the source list; `mobileSourcesPadding` for the room around it |
 | `MainSidebarLegacy.kt`, `MainSidebarModern.kt`, `MainActivity.kt` | Show `AppPages` instead of `NuvioNavHost`. Anything these pass that differs between upright and sideways must reach the pages as state (`rememberUpdatedState` in `NuvioNavHost.kt`), or the NavHost builds every page again. Between there and a page (`mobilePage`), draw one way for both: an `if` upright and an `else` sideways makes the page again from nothing |
-| `youtube/NuTubeFullScreenDrag.kt`, `ui/screens/player/PlayerScreen.kt` | nuTube: drag up on the video for full screen, down to leave it |
+| `youtube/NuTubeFullScreenDrag.kt`, `ui/screens/player/PlayerScreen.kt` | nuTube: drag up on the video for full screen, down to leave it; upright, down shrinks it to the small window at the bottom right |
+| `youtube/NuTubeTouch.kt`, `ui/screens/player/PlayerScreen.kt` | nuTube: hold the video for 2x, keep tapping to skip more, pinch in full screen to fill it |
+| `mobile/MobilePip.kt`, `launcher/PipWindowHost.kt` | The small window follows the finger; thrown off its side or the bottom it closes |
+| `youtube/NuTubeUprightPage.kt` | Share and Download, times to tap, hold a related video for the queue |
 | `livetv/ui/GuideGearPanel.kt` | Upright: solid back, taller list, a tap outside closes it |
 | `ui/screens/search/SearchInputField.kt`, `SearchDiscoverSection.kt` | Upright: narrower side room in the search box; long filter values leave room for the arrow |
 | `livetv/sports/SportsTables.kt`, `SportsDesign.kt` | Upright: the streak instead of the last five squares; the two teams under each other |

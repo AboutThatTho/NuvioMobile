@@ -5,16 +5,22 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
 import androidx.media3.common.MimeTypes
+import androidx.media3.common.Player
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import coil3.compose.AsyncImage
 import com.nuvio.tv.music.InAppMusic
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
@@ -40,7 +46,11 @@ internal fun NuTubeWindowPicture(videoId: String) {
                 .build()
         }
     }
-    DisposableEffect(player) { onDispose { player.release() } }
+    var drawn by remember(videoId) { mutableStateOf(false) }
+    DisposableEffect(player) {
+        player.addListener(object : Player.Listener { override fun onRenderedFirstFrame() { drawn = true } })
+        onDispose { player.release() }
+    }
     LaunchedEffect(player) {
         val playable = NuTubeStreamRefresh.lookup(videoId)?.getOrNull() ?: return@LaunchedEffect
         val http = DefaultHttpDataSource.Factory().setDefaultRequestProperties(playable.headers)
@@ -63,4 +73,6 @@ internal fun NuTubeWindowPicture(videoId: String) {
         factory = { TextureView(it).also { view -> player.setVideoTextureView(view) } },
         modifier = Modifier.fillMaxSize()
     )
+    // The video's still until its picture is there, instead of an empty window.
+    if (!drawn) AsyncImage("https://i.ytimg.com/vi/$videoId/hqdefault.jpg", contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
 }

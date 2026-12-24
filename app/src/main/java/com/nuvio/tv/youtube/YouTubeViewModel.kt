@@ -405,6 +405,8 @@ class YouTubeViewModel @Inject constructor(
     internal val _upNext = MutableStateFlow<YtItem?>(null)
     val upNext: StateFlow<YtItem?> = _upNext.asStateFlow()
     internal var upNextFor: String? = null
+    /** What the queue had next when that was picked (NuTubeQueue.kt). */
+    internal var upNextQueued: String? = null
 
     /** What plays next, once its stream is found: (the video on now, the one after it). Shorts load it early. */
     internal val _nextReady = MutableStateFlow<Pair<String, YtPlayable>?>(null)

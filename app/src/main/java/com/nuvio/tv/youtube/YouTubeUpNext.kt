@@ -53,17 +53,20 @@ fun BoxScope.YouTubeUpNext(
 ) {
     val context = LocalContext.current
     val next by viewModel.upNext.collectAsState()
+    val queue = rememberNuTubeQueue()
+    val queued = queue.firstOrNull { it.videoId != videoId }?.videoId
+    val playsOn = queued != null || YouTubeSettings.autoplayNext(context)
     val remaining = timeline.duration - timeline.currentPosition
     val inRange = !isLiveStream && !timeline.isLive && timeline.duration > 0 && remaining in 1..PICK_WITHIN_MS
 
     // Pick the next video early enough that it's ready, and its stream is looked up.
-    LaunchedEffect(videoId, inRange) {
-        if (inRange && !looping && !musicVideo && YouTubeSettings.autoplayNext(context)) viewModel.prepareNext(videoId)
+    LaunchedEffect(videoId, inRange, queued) {
+        if (inRange && !looping && !musicVideo && playsOn) viewModel.prepareNext(videoId)
     }
 
     val picture = if (musicVideo) nextSong?.thumbnailUrl else next?.thumbnail
     val title = (if (musicVideo) nextSong?.title else next?.title) ?: return
-    if (looping || !inRange || remaining > SHOW_WITHIN_MS || !(musicVideo || YouTubeSettings.autoplayNext(context))) return
+    if (looping || !inRange || remaining > SHOW_WITHIN_MS || !(musicVideo || playsOn)) return
 
     val seconds = ((remaining + 999) / 1000).toInt().coerceAtLeast(1)
     Column(

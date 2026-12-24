@@ -123,7 +123,10 @@ Everything since 1.2.6-beta.1.
 - SponsorBlock can ask first for each kind of segment and can jump to the highlight, and there's an "Are you still watching?" check.
 - Not Interested always takes the video away.
 - The player's row of buttons is shorter: More Actions slides out Video Quality, Chapters and Related, Download, Play the Next Video and Hide This Channel.
-- Previous and Next only show when you're playing from a playlist, and follow its order.
+- Previous and Next only show when you're playing from a playlist, and follow its order. Next also shows when there are videos in your queue.
+- A play queue: hold OK on a video for Play Next or Add to Queue. The queue plays before anything else, and you can see it above the related videos.
+- Hold OK while a video plays to watch at 2x speed, and let go to return to normal.
+- A Description button in the player. Press OK on a time in the description to jump there.
 - Quick settings drop down from your profile picture.
 - Preview on Highlight is one setting: With Sound, No Sound or Off. Your current choice carries over.
 - Pressing Down from the search microphone goes to the first video on the page.

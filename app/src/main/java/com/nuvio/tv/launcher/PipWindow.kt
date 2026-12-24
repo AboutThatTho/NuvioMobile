@@ -92,6 +92,13 @@ object PipWindow {
         prefs(context).edit().putString(KEY_SPOT, spot.name).apply()
     }
 
+    /** To the bottom right: where a video pulled down on a phone goes. */
+    fun toCorner(context: Context) {
+        load(context)
+        spot = PipSpot.BOTTOM_RIGHT
+        saveSpot(context)
+    }
+
     fun onShowing(on: Boolean) {
         showing = on
         main.removeCallbacks(hold)

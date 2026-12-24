@@ -131,6 +131,8 @@ data class PlayerUiState(
     val youTubePanelStartWithComments: Boolean = false,
     /** The panel was opened by the player's Save to playlist button. */
     val youTubePanelStartWithPlaylists: Boolean = false,
+    /** The panel was opened by the player's Description button. */
+    val youTubePanelStartWithDescription: Boolean = false,
     /** 0 = video full screen, 1 = recommendations fill the screen and the video is scrolled away. */
     val youTubeScrollFraction: Float = 0f,
     val showSubtitleOverlay: Boolean = false,
@@ -412,6 +414,7 @@ sealed class PlayerEvent {
     data object OnShowYouTubeRecommendations : PlayerEvent()
     data object OnShowYouTubeComments : PlayerEvent()
     data object OnShowYouTubePlaylists : PlayerEvent()
+    data object OnShowYouTubeDescription : PlayerEvent()
     data class OnSetYouTubeScrollFraction(val fraction: Float) : PlayerEvent()
     data object OnShowSubtitleOverlay : PlayerEvent()
     data object OnOpenSubtitleStylePanel : PlayerEvent()

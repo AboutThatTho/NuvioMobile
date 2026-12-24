@@ -35,6 +35,8 @@ object NuTubeBackground {
     private const val TAG = "NuTubeBackground"
     /** After the player screen goes: long enough to see whether another video took its place (up next, a new pick). */
     private const val SETTLE_MS = 400L
+    /** After one of the two buttons it is known to carry on: no silence to wait out. */
+    private const val PRESSED_SETTLE_MS = 50L
     /** Not worth carrying on this close to the end. */
     private const val END_MARGIN_MS = 5_000L
     /** Paused this long, the video is let go: the audio stops and Now playing no longer shows it. */
@@ -97,6 +99,13 @@ object NuTubeBackground {
     /** One of the player's two buttons: the video carries on as [mode] once the player closes, which the caller does next. */
     fun carryOnAs(mode: CarryOn) { leavingAs = mode }
 
+    /** A phone's video was pulled down to the small window: it sits at the bottom right, and a paused one stays paused. */
+    fun shrunk(context: Context, playing: Boolean) {
+        com.nuvio.tv.launcher.PipWindow.toCorner(context)
+        stayPaused = !playing
+    }
+    private var stayPaused = false
+
     /** True while [song] is a nuTube video carried on as audio (Music leaves it alone then). */
     fun owns(song: Song?): Boolean = song != null && song.videoId == _videoId.value
 
@@ -114,10 +123,10 @@ object NuTubeBackground {
             positionMs = (last.positionMs + if (last.playing) since else 0L)
                 .let { if (last.durationMs > 0) it.coerceAtMost(last.durationMs) else it }
         )
-        startAfterLeaving(context, stoppedAt, mode)
+        startAfterLeaving(context, stoppedAt, mode, if (pressed != null) PRESSED_SETTLE_MS else SETTLE_MS)
     }
 
-    private fun startAfterLeaving(context: Context, last: Snapshot, mode: CarryOn) {
+    private fun startAfterLeaving(context: Context, last: Snapshot, mode: CarryOn, settle: Long) {
         val app = context.applicationContext
         if (last.live) return
         if (last.durationMs > 0 && last.positionMs >= last.durationMs - END_MARGIN_MS) return
@@ -125,7 +134,7 @@ object NuTubeBackground {
             // Another video (up next, previous, a related pick) took its place, or the app is closing: nothing to carry on.
             if (currentRoute?.startsWith("player") == true || !appVisible) return@postDelayed
             start(app, last, mode)
-        }, SETTLE_MS)
+        }, settle)
     }
 
     private var current: Snapshot? = null
@@ -144,7 +153,12 @@ object NuTubeBackground {
             isVideo = true
         )
         startJob?.cancel()
-        startJob = scope.launch { InAppMusic.playFrom(context, song, s.positionMs) }
+        val quiet = stayPaused
+        stayPaused = false
+        startJob = scope.launch {
+            InAppMusic.playFrom(context, song, s.positionMs)
+            if (quiet) InAppMusic.pause()
+        }
         followProgress(context, s)
     }
 

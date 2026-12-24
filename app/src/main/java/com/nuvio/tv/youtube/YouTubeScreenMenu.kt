@@ -109,6 +109,7 @@ internal fun YouTubeItemMenuDialog(
                     value = if (!hasChannel && menu.loadingChannel) waiting else null
                 )
                 if (isChannel) NuvioMenuRow(stringResource(R.string.nutube_open_channel), onClick = onOpenItem)
+                NuTubeQueueRows(menu.item, onDone = onClose)
                 if (menu.item.kind == YtKind.PLAYLIST) {
                     NuvioMenuRow(stringResource(R.string.nutube_open_playlist), onClick = onOpenItem)
                     NuvioMenuRow(
