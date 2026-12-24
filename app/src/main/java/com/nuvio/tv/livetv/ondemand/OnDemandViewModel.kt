@@ -168,6 +168,10 @@ class OnDemandViewModel @Inject constructor(
         }
         viewModelScope.launch { ParentalControls.unlocked.drop(1).collect { reload(keepSelection = true); if (homeActive) loadHome() } }
         viewModelScope.launch { ParentalControls.adultUnlocked.drop(1).collect { reload(keepSelection = true); if (homeActive) loadHome() } }
+        // Changed in the page's own settings panel, with the page still up.
+        viewModelScope.launch {
+            prefs.settings.map { it.vodDefaultSort to it.vodMergeDuplicates }.distinctUntilChanged().drop(1).collect { if (homeActive) loadHome() }
+        }
         // Names change without rereading catalog pages or restarting metadata enrichment.
         viewModelScope.launch {
             kotlinx.coroutines.flow.combine(

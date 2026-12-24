@@ -222,5 +222,5 @@ Everything since 1.2.6-beta.1.
 - Create Your Own Channel: the line of text under the title is gone, so the top of the page has room to breathe.
 - Create Your Own Channel: the "Kind" row is now called "Genre", in every language.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
-- The settings menus on Music, Sports, Recordings and Downloads are shorter and open right at the button, like nuTube's.
+- The settings menus on Music, Sports, Recordings, Downloads, Calendar, Search and On Demand are shorter and open right at the button, like nuTube's.
 - The temperature beside Home's clock is easier to read over bright pictures.

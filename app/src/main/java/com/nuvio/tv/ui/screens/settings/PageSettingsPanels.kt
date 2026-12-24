@@ -28,6 +28,9 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveTvSettings
+import com.nuvio.tv.livetv.ondemand.VodSort
+import com.nuvio.tv.livetv.ondemand.VodSortPicker
+import com.nuvio.tv.livetv.ondemand.vodSortLabelResource
 import com.nuvio.tv.livetv.sports.SportsSettings
 import com.nuvio.tv.livetv.sports.SportsViewModel
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
@@ -40,8 +43,8 @@ import kotlinx.coroutines.delay
 
 /*
  * A page's settings button drops down a small panel over the page: what you change most, then All Settings
- * (docs/THEME.md). The panels of Sports, nuTube ([NuTubePanel], opened by its page), Recordings and Downloads; Home, Live TV, Calendar, Search, Music
- * and On Demand have their own, with the same last row ([AllSettingsRow]).
+ * (docs/THEME.md). The panels of Sports, nuTube ([NuTubePanel], opened by its page), Recordings, Downloads, Calendar and
+ * On Demand; Home, Live TV, Search and Music have their own, with the same last row ([AllSettingsRow]).
  */
 
 /** Opens Settings over the page you're on, at one of its sections (null: where it was). Set by NuvioNavHost. */
@@ -81,7 +84,7 @@ internal fun AllSettingsRow(onClick: () -> Unit) =
     NuvioMenuRow(stringResource(R.string.quick_settings_all_settings), onClick = onClick)
 
 @Composable
-private fun Panel(title: String, onClose: () -> Unit, onAll: () -> Unit, rows: @Composable (FocusRequester) -> Unit) {
+internal fun PageSettingsPanel(title: String, onClose: () -> Unit, onAll: () -> Unit, rows: @Composable (FocusRequester) -> Unit) {
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(80); runCatching { first.requestFocus() } }
     NuvioSettingsDropDown(title = title, onDismiss = onClose) {
@@ -91,7 +94,7 @@ private fun Panel(title: String, onClose: () -> Unit, onAll: () -> Unit, rows: @
 }
 
 @Composable
-private fun Switch(label: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = NuvioMenuRow(
+internal fun PanelSwitch(label: String, on: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) = NuvioMenuRow(
     label, onClick = onClick, modifier = modifier,
     value = stringResource(if (on) R.string.launcher_settings_on else R.string.launcher_settings_off),
 )
@@ -100,23 +103,23 @@ private fun Switch(label: String, on: Boolean, modifier: Modifier = Modifier, on
 private fun SportsPanel(onClose: () -> Unit, onAll: () -> Unit, viewModel: SportsViewModel = hiltViewModel()) {
     val s by viewModel.settings.collectAsStateWithLifecycle()
     fun update(t: (SportsSettings) -> SportsSettings) = viewModel.repo.updateSettings(t)
-    Panel(stringResource(R.string.msp_sports_settings), onClose, onAll) { first ->
-        Switch(stringResource(R.string.sportsui_sx_t_hide_scores), s.hideScores, Modifier.focusRequester(first)) {
+    PageSettingsPanel(stringResource(R.string.msp_sports_settings), onClose, onAll) { first ->
+        PanelSwitch(stringResource(R.string.sportsui_sx_t_hide_scores), s.hideScores, Modifier.focusRequester(first)) {
             update { it.copy(hideScores = !it.hideScores) }
         }
-        Switch(stringResource(R.string.sportsui_sx_t_only_games_on_my_channels), s.onlyOnMyChannels) {
+        PanelSwitch(stringResource(R.string.sportsui_sx_t_only_games_on_my_channels), s.onlyOnMyChannels) {
             update { it.copy(onlyOnMyChannels = !it.onlyOnMyChannels) }
         }
-        Switch(stringResource(R.string.iptv_sports_best_channel_first), s.bestChannelFirst) {
+        PanelSwitch(stringResource(R.string.iptv_sports_best_channel_first), s.bestChannelFirst) {
             update { it.copy(bestChannelFirst = !it.bestChannelFirst) }
         }
-        Switch(stringResource(R.string.sportsui_sx_t_video_window_in_sports), s.videoWindow) {
+        PanelSwitch(stringResource(R.string.sportsui_sx_t_video_window_in_sports), s.videoWindow) {
             update { it.copy(videoWindow = !it.videoWindow) }
         }
-        Switch(stringResource(R.string.sportsui_sx_t_remind_me_about_my_teams), s.remindMyTeams) {
+        PanelSwitch(stringResource(R.string.sportsui_sx_t_remind_me_about_my_teams), s.remindMyTeams) {
             update { it.copy(remindMyTeams = !it.remindMyTeams) }
         }
-        Switch(stringResource(R.string.sportsui_sx_t_scoring_alerts_for_my_teams), s.scoringAlerts) {
+        PanelSwitch(stringResource(R.string.sportsui_sx_t_scoring_alerts_for_my_teams), s.scoringAlerts) {
             update { it.copy(scoringAlerts = !it.scoringAlerts) }
         }
     }
@@ -164,16 +167,16 @@ internal fun NuTubePanel(
             stringResource(R.string.nutube_settings_thumbnail_previews), value = stringResource(preview.labelRes),
             onClick = { preview = preview.next(); YouTubeSettings.setPreviewMode(context, preview) },
         )
-        Switch(stringResource(R.string.nutube_settings_autoplay_next_video), autoplay) {
+        PanelSwitch(stringResource(R.string.nutube_settings_autoplay_next_video), autoplay) {
             autoplay = !autoplay; YouTubeSettings.setAutoplayNext(context, autoplay)
         }
-        Switch(stringResource(R.string.nutube_settings_skip_marked_segments), skip) {
+        PanelSwitch(stringResource(R.string.nutube_settings_skip_marked_segments), skip) {
             skip = !skip; YouTubeSettings.setSponsorBlockEnabled(context, skip)
         }
-        Switch(stringResource(R.string.nutube_settings_hide_shorts), hideShorts) {
+        PanelSwitch(stringResource(R.string.nutube_settings_hide_shorts), hideShorts) {
             hideShorts = !hideShorts; YouTubeSettings.setHideShorts(context, hideShorts)
         }
-        Switch(stringResource(R.string.nutube_settings_hide_watched_videos), hideWatched) {
+        PanelSwitch(stringResource(R.string.nutube_settings_hide_watched_videos), hideWatched) {
             hideWatched = !hideWatched; YouTubeSettings.setHideWatched(context, hideWatched)
         }
         AllSettingsRow(onAll)
@@ -188,7 +191,7 @@ private fun RecordingsPanel(onClose: () -> Unit, onAll: () -> Unit, viewModel: L
     fun update(t: (LiveTvSettings) -> LiveTvSettings) = viewModel.update(t)
     var early by remember { mutableStateOf(false) }
     var late by remember { mutableStateOf(false) }
-    Panel(stringResource(R.string.iptv_rec_settings_cd), onClose, onAll) { first ->
+    PageSettingsPanel(stringResource(R.string.iptv_rec_settings_cd), onClose, onAll) { first ->
         NuvioMenuRow(
             stringResource(R.string.iptv_settings_start_recording_early), onClick = { early = true },
             modifier = Modifier.focusRequester(first), value = padLabel(context, s.recordPreMinutes),
@@ -197,11 +200,11 @@ private fun RecordingsPanel(onClose: () -> Unit, onAll: () -> Unit, viewModel: L
             stringResource(R.string.iptv_settings_keep_recording_after), onClick = { late = true },
             value = padLabel(context, s.recordPostMinutes),
         )
-        Switch(stringResource(R.string.iptv_settings_skip_commercials), s.showCommercialSkip) {
+        PanelSwitch(stringResource(R.string.iptv_settings_skip_commercials), s.showCommercialSkip) {
             update { it.copy(showCommercialSkip = !it.showCommercialSkip) }
         }
         // As in Settings: skipping by itself needs the breaks found first.
-        Switch(stringResource(R.string.iptv_dvr_auto_skip), s.autoSkipCommercials) {
+        PanelSwitch(stringResource(R.string.iptv_dvr_auto_skip), s.autoSkipCommercials) {
             update {
                 it.copy(autoSkipCommercials = !it.autoSkipCommercials, detectCommercials = it.detectCommercials || !it.autoSkipCommercials)
             }
@@ -240,10 +243,56 @@ internal fun RecordLatePicker(s: LiveTvSettings, update: ((LiveTvSettings) -> Li
 @Composable
 private fun DownloadsPanel(onClose: () -> Unit, onAll: () -> Unit) {
     val profile = com.nuvio.tv.livetv.ondemand.activeDownloadProfile()
-    Panel(stringResource(R.string.mui_dl_settings), onClose, onAll) { first ->
+    PageSettingsPanel(stringResource(R.string.mui_dl_settings), onClose, onAll) { first ->
         // The folder or quality goes under the name: beside it, a phone has no room for both.
         val row: DownloadRow = { title, _, value, modifier, onClick -> NuvioMenuRow(title, onClick = onClick, modifier = modifier, description = value) }
         if (profile != null) DownloadPlaces(profile, first, row)
         DownloadQualities(first.takeIf { profile == null }, row)
+    }
+}
+
+/** The Calendar's: what OK on an episode opens, and what is left out. */
+@Composable
+internal fun CalendarPanel(viewModel: com.nuvio.tv.livetv.calendar.CalendarViewModel, s: LiveTvSettings, onClose: () -> Unit) {
+    val settings = LocalAllSettings.current
+    val page = s.calendarOkAction == "PAGE"
+    PageSettingsPanel(stringResource(R.string.mui_cal_settings), onClose, { onClose(); settings(SettingsCategory.CALENDAR) }) { first ->
+        NuvioMenuRow(
+            stringResource(R.string.iptv_settings_opens_in), onClick = { viewModel.setOkAction(if (page) "LIVE" else "PAGE") },
+            modifier = Modifier.focusRequester(first),
+            value = stringResource(if (page) R.string.iptv_calendar_show_page else R.string.iptv_settings_live_tv_options),
+        )
+        PanelSwitch(stringResource(R.string.iptv_calendar_unwatched_only), s.calendarHideWatched) { viewModel.setHideWatched(!s.calendarHideWatched) }
+        PanelSwitch(stringResource(R.string.iptv_calendar_news_talk_shows), !s.calendarSkipNewsTalk) { viewModel.setSkipNewsTalk(!s.calendarSkipNewsTalk) }
+    }
+}
+
+/** On Demand's: how its titles are listed, and [onGroups] for the provider's groups. */
+@Composable
+internal fun OnDemandPanel(onGroups: () -> Unit, onClose: () -> Unit, viewModel: LiveTvSettingsViewModel = hiltViewModel()) {
+    val settings = LocalAllSettings.current
+    val s by viewModel.settings.collectAsStateWithLifecycle()
+    var sorting by remember { mutableStateOf(false) }
+    val sort = VodSort.parse(s.vodDefaultSort)?.first ?: VodSort.DEFAULT
+    PageSettingsPanel(stringResource(R.string.mui_od_settings), onClose, { onClose(); settings(SettingsCategory.ON_DEMAND) }) { first ->
+        NuvioMenuRow(stringResource(R.string.iptv_od_manage_groups), onClick = { onClose(); onGroups() }, modifier = Modifier.focusRequester(first))
+        NuvioMenuRow(
+            stringResource(R.string.iptv_settings_default_sort_order), onClick = { sorting = true },
+            value = stringResource(vodSortLabelResource(sort)),
+        )
+        PanelSwitch(stringResource(R.string.iptv_settings_merge_duplicates), s.vodMergeDuplicates) {
+            viewModel.update { it.copy(vodMergeDuplicates = !it.vodMergeDuplicates) }
+        }
+        PanelSwitch(stringResource(R.string.iptv_settings_hide_non_english_titles), s.vodHideNonEnglish) {
+            viewModel.update { it.copy(vodHideNonEnglish = !it.vodHideNonEnglish) }
+        }
+        PanelSwitch(stringResource(R.string.iptv_settings_play_straight_from_my_provider), s.onDemandPlayDirect) {
+            viewModel.update { it.copy(onDemandPlayDirect = !it.onDemandPlayDirect) }
+        }
+        if (sorting) VodSortPicker(
+            title = stringResource(R.string.iptv_settings_default_sort_order), current = sort,
+            onPick = { picked -> sorting = false; viewModel.update { it.copy(vodDefaultSort = VodSort.encode(picked ?: VodSort.DEFAULT)) } },
+            onDismiss = { sorting = false },
+        )
     }
 }
