@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.NuvioTile
 import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
@@ -23,6 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.focusGroup
@@ -167,7 +169,7 @@ fun DiscoverMixScreen(
                 .fillMaxSize()
                 .padding(
                     start = com.nuvio.tv.mobile.discoverEdge() - DiscoverFocusRoom,
-                    end = com.nuvio.tv.mobile.discoverEdge() - DiscoverFocusRoom,
+                    end = com.nuvio.tv.mobile.discoverEdge() - DiscoverEndRoom,
                     top = NuvioTheme.spacing.md
                 )
         ) {
@@ -178,7 +180,7 @@ fun DiscoverMixScreen(
                     DiscoverWord(stringResource(R.string.discover_mixes_pick_sources), { viewModel.setPickSources(!pickSources) }, focus("pick"), on = pickSources)
                 }
             }
-            Row(Modifier.fillMaxWidth().padding(start = DiscoverFocusRoom), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.fillMaxWidth().padding(DiscoverRowRoom), verticalAlignment = Alignment.CenterVertically) {
                 Icon(Icons.Default.Shuffle, null, tint = NuvioTheme.colors.Secondary, modifier = Modifier.size(NuvioTheme.spacing.lg))
                 Spacer(Modifier.width(NuvioTheme.spacing.xs))
                 Text(current?.name.orEmpty(), style = MaterialTheme.typography.titleSmall, color = NuvioTheme.colors.TextPrimary, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f))
@@ -186,7 +188,7 @@ fun DiscoverMixScreen(
             }
             if (current != null && !ranOut && com.nuvio.tv.mobile.rememberIsMobileView()) Row(Modifier.mobileScrollX().padding(horizontal = NuvioTheme.spacing.sm)) { switches() }
             Column(
-                modifier = Modifier.weight(1f).fillMaxWidth().mobilePageScroll().padding(horizontal = DiscoverFocusRoom),
+                modifier = Modifier.weight(1f).fillMaxWidth().mobilePageScroll().padding(DiscoverRowRoom),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
             ) {
                 if (episode != null) DiscoverHeroLogo(current?.shows?.firstOrNull { it.sameShow(episode.show) }?.logo ?: episode.meta.logo, episode.meta.name, if (compact) LOGO_SMALL else LOGO_TALL)
@@ -270,9 +272,12 @@ fun DiscoverMixScreen(
             }
             if (ranOut) {
                 if (offers.isNotEmpty()) {
-                    Text(stringResource(R.string.discover_mixes_fits), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 1, modifier = Modifier.padding(horizontal = DiscoverFocusRoom))
+                    Text(stringResource(R.string.discover_mixes_fits), style = MaterialTheme.typography.titleLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 1, modifier = Modifier.padding(DiscoverRowRoom))
+                    val row = rememberLazyListState()
                     LazyRow(
-                        contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = NuvioTheme.spacing.sm),
+                        state = row,
+                        modifier = Modifier.rowEdgeFade(row, DiscoverFocusRoom),
+                        contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.sm),
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                     ) {
                         items(offers, key = { it.id }) { offer ->
@@ -313,9 +318,11 @@ fun DiscoverMixScreen(
                 val tiles = remember(state.tabShow, episode, state.coming, state.showEpisodes) {
                     if (state.tabShow == null) mixQueueTiles(episode, state.coming) else state.showEpisodes.distinctBy { it.key }
                 }
+                val row = rememberLazyListState()
                 LazyRow(
-                    modifier = Modifier.fillMaxWidth().height(tileHeight + NuvioTheme.spacing.md),
-                    contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = NuvioTheme.spacing.xs),
+                    state = row,
+                    modifier = Modifier.fillMaxWidth().height(tileHeight + NuvioTheme.spacing.md).rowEdgeFade(row, DiscoverFocusRoom),
+                    contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xs),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {
                     itemsIndexed(tiles, key = { _, it -> it.meta.id + it.video.id }) { index, item ->

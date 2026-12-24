@@ -7,7 +7,6 @@ One plain line per change, added in the commit that makes it. This is the source
 Everything since 1.2.6-beta.1.
 
 ### First setup
-- Your Stats: on a tablet every card fits on one page, held upright or sideways, and nothing in the top card is cut off on a phone.
 
 - A cleaner first screen with just the QR code and two buttons under it: "Everything Nuvio. Right at Home."
 - The checklist is gone from the start. If your phone connects and the TV's debugging setting is off, the TV shows you where to turn it on.
@@ -71,6 +70,9 @@ Everything since 1.2.6-beta.1.
 - Your Taste opens on what shapes your picks, with a title to rate always in view.
 - Your Stats, one press below Your Taste: your watch time, genres, a calendar of your month, most watched shows, decades and countries, for all time, this month or this week.
 - Leave a genre out of your picks, or let it back in, right from the genre list in Your Stats.
+- Your Stats: on a tablet every card fits on one page, held upright or sideways, and nothing in the top card is cut off on a phone.
+- Discover's rows fade out at the end instead of being cut off, and line up with the buttons above them.
+- Channels' and Your Taste's small headings match the coloured line in Home's carousel.
 - Create Your Own Channel: the choices sit right beside their category instead of across a big gap.
 - Create Your Own Channel: the show posters along the bottom are whole, not cut off at the top and bottom.
 - Create Your Own Channel: pressing Down from the last row goes to Create Channel first, and choices at the edge of the screen fade out instead of being cut.

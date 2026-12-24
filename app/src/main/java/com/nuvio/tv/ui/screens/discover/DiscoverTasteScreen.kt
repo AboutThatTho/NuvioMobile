@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.components.knownToMenu
 import com.nuvio.tv.ui.components.NuvioPageTop
 import androidx.compose.foundation.layout.RowScope
@@ -31,6 +32,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -78,6 +80,7 @@ import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.core.discover.DISCOVER_TASTE_MIN_TITLES
 import com.nuvio.tv.core.discover.DiscoverSlices
 import com.nuvio.tv.core.discover.DiscoverTastePerson
+import com.nuvio.tv.core.discover.DiscoverTasteSummary
 import com.nuvio.tv.domain.model.DiscoverPick
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -132,7 +135,7 @@ internal fun DiscoverTastePage(
     modifier: Modifier
 ) {
     val phone = com.nuvio.tv.mobile.rememberIsCompact()
-    val edge = Modifier.padding(horizontal = DiscoverFocusRoom)
+    val edge = Modifier.padding(DiscoverRowRoom)
     val nudge = state.nudge?.takeIf { state.profile.settings.ratingsEnabled }
     // Answering the last one takes the card away, and the highlight with it.
     var answered by remember { mutableStateOf(false) }
@@ -157,12 +160,14 @@ internal fun DiscoverTastePage(
             // Straight down from the first picture lies the bar: the title to rate comes first.
             val down = nudge?.let { entry(TASTE_LEARN_KEY) }
             val tall = (maxHeight - NuvioTheme.spacing.xs * 2).coerceAtMost(POSTER_TALLEST)
+            val titles = rememberLazyListState()
             when (row) {
                 DISCOVER_ROW_DIRECTORS -> DiscoverFaceRow(state.summary.directors, tall, down, focus, onOpenPerson)
                 DISCOVER_ROW_ACTORS -> DiscoverFaceRow(state.summary.actors, tall, down, focus, onOpenPerson)
                 else -> LazyRow(
-                    modifier = Modifier.discoverRowBounds(down = down),
-                    contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = NuvioTheme.spacing.xs),
+                    state = titles,
+                    modifier = Modifier.rowEdgeFade(titles, DiscoverFocusRoom).discoverRowBounds(down = down),
+                    contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xs),
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {
                     items(state.shaping, key = { it.id }) { title ->
@@ -202,38 +207,19 @@ private fun DiscoverTasteHead(state: DiscoverTasteState, modifier: Modifier, atE
     val line = when {
         working -> stringResource(R.string.discover_taste_working, state.done, state.total)
         few -> stringResource(R.string.discover_taste_new_sub)
-        else -> tasteSentence(state)
+        else -> null
     }
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
         NuvioPageTop(stringResource(if (few && !working) R.string.discover_taste_new else R.string.discover_your_taste), subtitle = line, actions = atEnd)
         if (working) DiscoverTrack(state.done.toFloat() / state.total.coerceAtLeast(1), Modifier.fillMaxWidth(.4f))
+        if (line == null) DiscoverArtLabel(tasteLine(state.summary), state.summary.backdrops.firstOrNull())
     }
 }
 
-/** "You mostly watch Comedy and Drama from the 2010s and 2020s. Lately, more Family." */
+/** What they mostly watch, in a few words: "Comedy • Drama • 2010s • 2020s". */
 @Composable
-private fun tasteSentence(state: DiscoverTasteState): String {
-    val summary = state.summary
-    val genres = summary.genres.mapNotNull { genreName(it.key) }.take(2)
-    val decades = summary.topDecades.map { decadeName(it) }
-    val mostly = buildString {
-        if (genres.size >= 2) append(stringResource(R.string.discover_taste_headline_two, genres[0], genres[1]))
-        else if (genres.size == 1) append(stringResource(R.string.discover_taste_headline_one, genres[0]))
-        if (genres.isNotEmpty()) {
-            if (decades.size >= 2) append(stringResource(R.string.discover_taste_headline_decades, decades[0], decades[1]))
-            else if (decades.size == 1) append(stringResource(R.string.discover_taste_headline_decade, decades[0]))
-        }
-    }
-    val latelyGenre = summary.latelyGenre?.let { genreName(it.toString()) }
-    val latelyCountry = summary.latelyCountry?.let { countryName(it) }
-    val lately = when {
-        latelyGenre != null && latelyCountry != null -> stringResource(R.string.discover_taste_lately_both, latelyGenre, latelyCountry)
-        latelyGenre != null -> stringResource(R.string.discover_taste_lately_genre, latelyGenre)
-        latelyCountry != null -> stringResource(R.string.discover_taste_lately_country, latelyCountry)
-        else -> ""
-    }
-    return if (mostly.isBlank() || lately.isBlank()) mostly + lately else stringResource(R.string.discover_taste_sentences, mostly, lately)
-}
+private fun tasteLine(summary: DiscoverTasteSummary): String =
+    (summary.genres.mapNotNull { genreName(it.key) }.take(2) + summary.topDecades.map { decadeName(it) }).joinToString(" • ")
 
 /** What the row under it shows: the heading and its three choices on one line, or one above the other on a phone, with [tidy] behind them. */
 @Composable
@@ -264,13 +250,13 @@ private fun DiscoverShapingTabs(
         }
     }
     if (phone) Column(verticalArrangement = gap) {
-        Box(Modifier.padding(horizontal = DiscoverFocusRoom).padding(top = NuvioTheme.spacing.md)) { heading() }
-        Row(Modifier.fillMaxWidth().mobileScrollX().padding(horizontal = DiscoverFocusRoom), horizontalArrangement = gap) {
+        Box(Modifier.padding(DiscoverRowRoom).padding(top = NuvioTheme.spacing.md)) { heading() }
+        Row(Modifier.fillMaxWidth().mobileScrollX().padding(DiscoverRowRoom), horizontalArrangement = gap) {
             tabs()
             tidy()
         }
     } else Row(
-        Modifier.fillMaxWidth().padding(horizontal = DiscoverFocusRoom).padding(top = NuvioTheme.spacing.lg),
+        Modifier.fillMaxWidth().padding(DiscoverRowRoom).padding(top = NuvioTheme.spacing.lg),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -346,9 +332,11 @@ private fun DiscoverPosterTile(title: DiscoverShapingTitle, width: Dp, onClick: 
 private fun DiscoverFaceRow(people: List<DiscoverTastePerson>, height: Dp, down: FocusRequester?, focus: (String) -> Modifier, onOpen: (Int, String, Boolean) -> Unit) {
     val size = (height - FACE_NAME_ROOM).coerceAtLeast(FACE_SMALLEST)
     val slot = size.coerceAtLeast(FACE_SLOT)
+    val list = rememberLazyListState()
     LazyRow(
-        modifier = Modifier.discoverRowBounds(down = down),
-        contentPadding = PaddingValues(horizontal = DiscoverFocusRoom, vertical = NuvioTheme.spacing.xs),
+        state = list,
+        modifier = Modifier.rowEdgeFade(list, DiscoverFocusRoom).discoverRowBounds(down = down),
+        contentPadding = PaddingValues(start = DiscoverFocusRoom, end = DiscoverEndRoom, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
         items(people, key = { it.id }) { person ->

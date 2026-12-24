@@ -159,8 +159,7 @@ class DiscoverPagesTest {
             decades = listOf(DiscoverTasteBar("1980", .1f), DiscoverTasteBar("1990", .3f), DiscoverTasteBar("2000", .5f), DiscoverTasteBar("2010", .9f), DiscoverTasteBar("2020", .7f)),
             countries = listOf(DiscoverTasteBar("US", .9f), DiscoverTasteBar("GB", .3f), DiscoverTasteBar("CA", .1f)),
             directors = List(8) { DiscoverTastePerson(it, "Director $it") },
-            actors = List(8) { DiscoverTastePerson(50 + it, "Actor $it") },
-            latelyGenre = 35, latelyCountry = "GB"
+            actors = List(8) { DiscoverTastePerson(50 + it, "Actor $it") }
         ),
         done = 9, total = 9, titlesUsed = 90, watchedCount = 240,
         shaping = List(12) { DiscoverShapingTitle("tt$it", "series", "Shaping $it", poster, DiscoverRating.LOVE) },
@@ -422,7 +421,7 @@ class DiscoverPagesTest {
     @Test
     fun `Your Taste opens on what shapes the picks, and Down walks to the way to the stats`() {
         showTaste()
-        wholeText("Your Taste", "You mostly watch Comedy and Animation from the 2010s and 2020s. Lately, more Comedy and more from United Kingdom.", "Directors & Creators", "Your Thumbs (12)", "Start Fresh", "Not For Me", "Haven't Seen It", "Press Down")
+        wholeText("Your Taste", "COMEDY • ANIMATION • 2010S • 2020S", "Directors & Creators", "Your Thumbs (12)", "Start Fresh", "Not For Me", "Haven't Seen It", "Press Down")
         assertTrue(compose.onNodeWithText("Start Fresh").getUnclippedBoundsInRoot().right <= 960.dp)
         val poster = named("Shaping 0").getUnclippedBoundsInRoot()
         val seen = compose.onNodeWithText("Not For Me").getUnclippedBoundsInRoot()

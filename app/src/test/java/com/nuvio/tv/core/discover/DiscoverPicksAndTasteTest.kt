@@ -171,18 +171,6 @@ class DiscoverPicksAndTasteTest {
     }
 
     @Test
-    fun `lately needs a real rise among recent titles`() {
-        val old = (1..30).map { DiscoverTasteTitle("o$it", genres = listOf(878), countries = listOf("US")) }
-        val recent = (1..12).map { DiscoverTasteTitle("r$it", genres = listOf(18), countries = listOf("KR")) }
-        val s = discoverTasteSummary(old + recent, emptyMap(), recent.map { it.contentId }.toSet())
-        assertEquals(18, s.latelyGenre)
-        assertEquals("KR", s.latelyCountry)
-        val flat = discoverTasteSummary(old, emptyMap(), old.take(12).map { it.contentId }.toSet())
-        assertNull(flat.latelyGenre)
-        assertNull(discoverTasteSummary(old, emptyMap(), setOf("o1")).latelyGenre)
-    }
-
-    @Test
     fun `no history gives an empty page`() {
         assertTrue(discoverTasteSummary(emptyList(), emptyMap()).isEmpty)
     }
