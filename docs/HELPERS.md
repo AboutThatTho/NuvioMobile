@@ -586,7 +586,7 @@ to change a line, change the KDoc.
   - `DMSansFamily`
   - `InterFamily`
   - `OpenSansFamily`
-  - `RobotoFlexFamily`: Headings of the Material theme: Roboto Flex, wide and heavy as in Material 3 Expressive.
+  - `RobotoFlexFamily`: Headings of the Material theme: Roboto Flex at its normal width and the weight a heading asks for, but never lighter than medium: this cut is hairline thin b...
   - `withHeadings()`: These styles with [family] on the large titles and headings; running text keeps its own.
   - `getFontFamily()`
   - `NuvioTextStyleTokens`
