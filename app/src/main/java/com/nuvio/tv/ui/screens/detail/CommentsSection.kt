@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.util.isRtlLayout
@@ -418,7 +419,7 @@ fun CommentsSection(
                         }
                         .focusProperties {
                             onEnter = {
-                                commentsTargetFocusRequester?.requestFocus()
+                                commentsTargetFocusRequester?.tryRequestFocus()
                             }
                         }
                         .focusGroup(),

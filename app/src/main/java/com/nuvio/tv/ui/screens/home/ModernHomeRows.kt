@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.util.SafePinning
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Row
 import com.nuvio.tv.ui.components.ROW_FADE
 import com.nuvio.tv.ui.components.rowEdgeFade
@@ -608,7 +610,8 @@ internal fun ModernRowSection(
                     .focusRequester(rowFocusRequester)
                     .focusProperties {
                         onEnter = {
-                            itemFocusRequesters[focusedItemByRow[rowKey] ?: 0]?.requestFocus()
+                            // Moving fast, the remembered card can belong to a row just thrown away: that throws, and closed the app.
+                            itemFocusRequesters[focusedItemByRow[rowKey] ?: 0]?.tryRequestFocus()
                         }
                     }
                     .focusGroup(),
@@ -634,7 +637,7 @@ internal fun ModernRowSection(
                             is ModernPayload.InstalledApp -> "installed_app"
                         }
                     }
-                ) { index, item ->
+                ) { index, item -> SafePinning {
                     val requester = itemFocusRequesters.getOrPut(index) { FocusRequester() }
                     val isContinueWatchingRow = row.key == MODERN_CONTINUE_WATCHING_ROW_KEY || row.key == MODERN_UPCOMING_ROW_KEY || row.key == MODERN_YOUTUBE_ROW_KEY
                     val onFocused = remember(row.key, index, isContinueWatchingRow) {
@@ -759,7 +762,7 @@ internal fun ModernRowSection(
                             )
                         }
                     }
-                }
+                } }
             }
         }
     }

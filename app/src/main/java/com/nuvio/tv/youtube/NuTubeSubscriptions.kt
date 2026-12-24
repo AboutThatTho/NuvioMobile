@@ -218,7 +218,7 @@ internal fun NuTubeSubscriptions(
                 // Always onto the picked line: landing on another would change the videos.
                 onEnter = {
                     if (listState.layoutInfo.visibleItemsInfo.any { it.index == pickedIndex }) {
-                        pickedFocus.requestFocus()
+                        pickedFocus.tryRequestFocus()
                     } else {
                         cancelFocusChange()
                         scope.launch { focusPicked() }
