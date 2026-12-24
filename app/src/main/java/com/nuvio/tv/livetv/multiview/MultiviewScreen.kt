@@ -69,6 +69,7 @@ import com.nuvio.tv.livetv.ui.KeepScreenAwake
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.mobile.MobileFullscreenLandscape
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.mobileTapWithin
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
@@ -652,7 +653,8 @@ fun MultiviewScreen(
                     Modifier.align(Alignment.TopCenter).padding(top = 16.dp)
                         .graphicsLayer { alpha = barAlpha }
                         .onFocusChanged { barFocused = it.hasFocus }
-                        .multiviewPanel(panelBackground)
+                        // The pane under the bar takes every tap, so the bar claims its own first.
+                        .multiviewPanel(panelBackground).mobileTapWithin()
                         .padding(start = 16.dp, end = 10.dp, top = 8.dp, bottom = 8.dp)
                         .then(barKeys),
                     horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
