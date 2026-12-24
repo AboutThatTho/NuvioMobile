@@ -115,7 +115,7 @@ private fun DiscoverRateAction(
         val startKey = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionRight else Key.DirectionLeft
         Row(
             modifier = (if (phase == RatePhase.CLOSING) Modifier.width(0.dp).clipToBounds() else Modifier)
-                .background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.09f), RoundedCornerShape(999.dp))
+                .background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.09f), RoundedCornerShape(NuvioTheme.radii.full))
                 .onFocusChanged { state ->
                     if (!state.hasFocus && phase == RatePhase.OPEN) phase = RatePhase.CLOSED
                     if (state.hasFocus) onFocused()

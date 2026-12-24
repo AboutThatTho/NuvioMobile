@@ -215,7 +215,7 @@ internal fun ManageVodGroupsPanel(
                         PanelSpot.Done -> listOf(stringResource(R.string.iptv_od_done))
                         PanelSpot.AllSettings -> listOf(stringResource(R.string.quick_settings_all_settings))
                     })
-                    .focusable()
+                    .focusable() // theme-check: ok: the whole list takes the keys; every line in it takes a finger
                     .onPreviewKeyEvent { e ->
                         if (renaming != null || sorting != null || confirmLeave) return@onPreviewKeyEvent false
                         if (e.type != KeyEventType.KeyDown) return@onPreviewKeyEvent e.key != Key.Back
