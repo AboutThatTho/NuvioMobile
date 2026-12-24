@@ -677,7 +677,8 @@ internal fun MusicBrowseRow(
 
 @Composable
 internal fun MusicSectionHeader(title: String, modifier: Modifier = Modifier, subtitle: String? = null) =
-    NuvioSectionHeading(title, modifier.fillMaxWidth().padding(horizontal = 26.dp), subtitle)
+    // The margin is Music's, outside the heading: inside it is laid out at Nuvio's size, a little wider than the rows'.
+    Box(modifier.fillMaxWidth().padding(horizontal = 26.dp)) { NuvioSectionHeading(title, subtitle = subtitle) }
 
 @Composable
 internal fun MusicLoading(modifier: Modifier = Modifier) = com.nuvio.tv.ui.components.LoadingIndicator(modifier)

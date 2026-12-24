@@ -3,6 +3,7 @@ package com.nuvio.tv.music
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -45,7 +46,8 @@ import com.nuvio.tv.ui.components.pageCardShape
 
 /** A tab's name at the top of its page, with a line under it. */
 @Composable
-internal fun MusicTabTitle(title: String, subtitle: String) = NuvioPageTop(title, Modifier.padding(horizontal = 26.dp), subtitle)
+internal fun MusicTabTitle(title: String, subtitle: String) =
+    Box(Modifier.padding(horizontal = 26.dp)) { NuvioPageTop(title, subtitle = subtitle) }
 
 /** A tall card: the cover on top, its colour running down behind the title. */
 @Composable
