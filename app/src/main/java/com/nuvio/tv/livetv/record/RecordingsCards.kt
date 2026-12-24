@@ -146,7 +146,7 @@ internal fun ArtThumb(
 
 @Composable
 internal fun ProgressLine(fraction: Float, color: Color, modifier: Modifier) {
-    Box(modifier.height(4.dp).clip(RoundedCornerShape(2.dp)).background(LiveLook.Tint.copy(alpha = 0.18f))) {
+    Box(modifier.height(4.dp).clip(RoundedCornerShape(NuvioTheme.radii.xxs)).background(LiveLook.Tint.copy(alpha = 0.18f))) {
         Box(Modifier.fillMaxHeight().fillMaxWidth(fraction.coerceIn(0f, 1f)).background(color))
     }
 }

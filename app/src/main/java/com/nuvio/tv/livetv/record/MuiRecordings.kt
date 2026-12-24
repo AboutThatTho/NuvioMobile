@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.livetv.ui.LiveClock
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
@@ -80,7 +82,6 @@ import com.nuvio.tv.livetv.mui.MuiTitleHero
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import com.nuvio.tv.livetv.mui.MuiTopBarGap
 import com.nuvio.tv.livetv.mui.MuiTab
 import com.nuvio.tv.livetv.mui.muiTopBarRow
 
@@ -95,7 +96,6 @@ import com.nuvio.tv.livetv.mui.muiTopBarRow
 @Composable
 internal fun MuiRecordingsHeader(
     tab: Int,
-    doneCount: Int,
     scheduledCount: Int,
     seriesCount: Int,
     freeText: String?,
@@ -106,28 +106,21 @@ internal fun MuiRecordingsHeader(
     onNew: () -> Unit,
 ) {
     MuiTopLine(tabs = {
-        // Coming in from above or below lands on the tab you're on; highlighting a tab opens it.
-        Row(
-            Modifier.focusProperties { enter = { tabReqs[tab] } }.focusGroup(),
-            horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // Tabs always show their names, with the count after it.
-            fun label(base: String, count: Int) = if (count > 0) "$base · $count" else base
-            data class RecTab(val text: String, val count: Int, val index: Int)
-            listOf(
-                RecTab(stringResource(R.string.iptv_rec_tab_recorded), 0, TAB_RECORDED),
-                RecTab(stringResource(R.string.iptv_rec_tab_scheduled), scheduledCount, TAB_SCHEDULED),
-                RecTab(stringResource(R.string.iptv_rec_tab_series), seriesCount, TAB_SERIES),
-            ).forEach { t ->
-                MuiTab(
-                    label(t.text, t.count),
-                    selected = tab == t.index,
-                    requester = tabReqs[t.index],
-                    onFocusChange = { if (it && tab != t.index) onTab(t.index) },
-                    onClick = { onTab(t.index) },
-                )
-            }
+        // Tabs always show their names, with the count after it.
+        fun label(base: String, count: Int) = if (count > 0) "$base · $count" else base
+        data class RecTab(val text: String, val count: Int, val index: Int)
+        listOf(
+            RecTab(stringResource(R.string.iptv_rec_tab_recorded), 0, TAB_RECORDED),
+            RecTab(stringResource(R.string.iptv_rec_tab_scheduled), scheduledCount, TAB_SCHEDULED),
+            RecTab(stringResource(R.string.iptv_rec_tab_series), seriesCount, TAB_SERIES),
+        ).forEach { t ->
+            MuiTab(
+                label(t.text, t.count),
+                selected = tab == t.index,
+                requester = tabReqs[t.index],
+                onFocusChange = { if (it && tab != t.index) onTab(t.index) },
+                onClick = { onTab(t.index) },
+            )
         }
     }, buttons = {
         if (freeText != null && !com.nuvio.tv.mobile.rememberIsMobileView()) MuiText(freeText, size = 14, color = Mui.Dim)
@@ -163,7 +156,7 @@ internal fun MuiRecordingNow(
     upTo: FocusRequester? = null,
 ) {
     val context = LocalContext.current
-    val time = remember { SimpleDateFormat("h:mm a", Locale.getDefault()) }
+    val time = remember(LiveClock.use24h) { SimpleDateFormat(LiveClock.timePattern(), Locale.getDefault()) }
     val upMod = if (upTo != null) Modifier.focusProperties { up = upTo } else Modifier
     val from = rec.programStartMs.takeIf { it > 0 } ?: rec.startedAtMs
     val to = rec.programStopMs.takeIf { it > 0 } ?: rec.stopAtMs
@@ -188,7 +181,7 @@ internal fun MuiRecordingNow(
         MuiPill(stringResource(R.string.iptv_rec_watch), selected = true, modifier = upMod, requester = watchRequester, small = true, onLong = onMenu, onClick = onWatch)
         MuiPill(stringResource(R.string.iptv_rec_stop), selected = false, modifier = upMod, small = true, onLong = onMenu, onClick = onStop)
     }
-    val strip = Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).background(Mui.LiveBg)
+    val strip = Modifier.fillMaxWidth().clip(RoundedCornerShape(NuvioTheme.radii.lg)).background(Mui.LiveBg)
     if (upright) Column(strip.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         name()
         what(Modifier)
@@ -307,7 +300,7 @@ internal fun MuiRecordedTab(
                     extra = listOf(channelLine, detailLine).filter { it.isNotBlank() },
                     tag = when {
                         recordingNow -> stringResource(R.string.iptv_rec_info_recording_now).uppercase()
-                        nextMs != null -> stringResource(R.string.calendar_next_airing, shortDayLabel(context, nextMs) + " " + java.text.DateFormat.getTimeInstance(java.text.DateFormat.SHORT).format(Date(nextMs))).uppercase()
+                        nextMs != null -> stringResource(R.string.calendar_next_airing, shortDayLabel(context, nextMs) + " " + SimpleDateFormat(LiveClock.timePattern(), Locale.getDefault()).format(Date(nextMs))).uppercase()
                         else -> null
                     },
                     tagLive = recordingNow,
@@ -346,7 +339,7 @@ internal fun MuiRecordedTab(
         val buttonReq = remember(shown.key) { FocusRequester() }
         val showTitle = if (shown is RecordedShow) shown.title else single.title
         Column(
-            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(20.dp), Mui.Card)
+            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(NuvioTheme.radii.xxl), Mui.Card)
                 .focusProperties {
                     enter = {
                         if (!series) buttonReq
@@ -461,7 +454,7 @@ internal fun MuiRecordedTab(
                 val resumeMs = states[single.id]?.second
                 Row(
                     Modifier.padding(horizontal = 26.dp).padding(top = 14.dp).fillMaxWidth()
-                        .skinCard(RoundedCornerShape(14.dp), Mui.Raised.faded(0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
+                        .skinCard(RoundedCornerShape(NuvioTheme.radii.lg), Mui.Raised.faded(0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
@@ -596,7 +589,7 @@ private fun MuiRecStateTag(watched: Boolean, minutesLeft: Int?) {
     when {
         watched -> MuiText(stringResource(R.string.iptv_rec_watched_label), size = 12, color = Mui.Dim)
         minutesLeft != null -> MuiText(stringResource(R.string.iptv_rec_minutes_left, minutesLeft), size = 12, color = Mui.Text)
-        else -> Box(Modifier.clip(RoundedCornerShape(4.dp)).background(Mui.accent).padding(horizontal = 6.dp, vertical = 2.dp)) {
+        else -> Box(Modifier.clip(RoundedCornerShape(NuvioTheme.radii.xs)).background(Mui.accent).padding(horizontal = 6.dp, vertical = 2.dp)) {
             MuiText(stringResource(R.string.iptv_rec_new_badge), size = 11, color = Mui.onAccent, strong = true)
         }
     }
@@ -652,7 +645,7 @@ internal fun MuiTitleRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Box(Modifier.width(if (wide) 150.dp else 78.dp).height(if (wide) 84.dp else 112.dp).clip(RoundedCornerShape(8.dp)).background(Mui.LogoBg), contentAlignment = Alignment.Center) {
+            Box(Modifier.width(if (wide) 150.dp else 78.dp).height(if (wide) 84.dp else 112.dp).clip(RoundedCornerShape(NuvioTheme.radii.sm)).background(Mui.LogoBg), contentAlignment = Alignment.Center) {
                 if (poster != null) AsyncImage(model = poster, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                 else MuiLogo(logo, height = 32.dp, name = logoName)
                 if (progress != null && !watched) {
@@ -672,7 +665,7 @@ internal fun MuiTitleRow(
                 extra.forEach { MuiText(it, size = 12, color = Mui.Dim) }
                 if (state != null || tag != null) Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     state?.invoke()
-                    if (tag != null) Box(Modifier.clip(RoundedCornerShape(4.dp)).background(if (tagLive) Mui.Live else Mui.accent).padding(horizontal = 6.dp, vertical = 1.dp)) {
+                    if (tag != null) Box(Modifier.clip(RoundedCornerShape(NuvioTheme.radii.xs)).background(if (tagLive) Mui.Live else Mui.accent).padding(horizontal = 6.dp, vertical = 1.dp)) {
                         MuiText(tag, size = 10, color = if (tagLive) Mui.Text else Mui.onAccent, strong = true)
                     }
                 }
@@ -778,7 +771,7 @@ internal fun MuiSeriesTab(
             if (rule != null && !rule.matchKeyword && !rule.backupsOff) value = runCatching { backupCount(rule) }.getOrNull()
         }
         Column(
-            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(20.dp), Mui.Card)
+            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(NuvioTheme.radii.xxl), Mui.Card)
                 .focusProperties {
                     enter = { buttonReq }
                     exit = { d ->
@@ -873,7 +866,7 @@ internal fun MuiSeriesTab(
                             MuiText(shortDayLabel(context, s.startMs), size = 13, color = Mui.Dim, modifier = Modifier.width(110.dp))
                             MuiText(time.format(Date(s.startMs)), size = 13, color = Mui.Dim, modifier = Modifier.width(80.dp))
                             MuiText(listOfNotNull(s.title, s.episode?.takeIf { it.isNotBlank() }).joinToString(" · "), size = 15, strong = true, modifier = Modifier.weight(1f))
-                            if (s.isNew == true) Box(Modifier.clip(RoundedCornerShape(4.dp)).background(Mui.accent).padding(horizontal = 6.dp, vertical = 2.dp)) {
+                            if (s.isNew == true) Box(Modifier.clip(RoundedCornerShape(NuvioTheme.radii.xs)).background(Mui.accent).padding(horizontal = 6.dp, vertical = 2.dp)) {
                                 MuiText(stringResource(R.string.iptv_rec_new_badge), size = 11, color = Mui.onAccent, strong = true)
                             }
                             MuiLogo(logoOf(s.channel), height = 22.dp, name = s.channel.name)
