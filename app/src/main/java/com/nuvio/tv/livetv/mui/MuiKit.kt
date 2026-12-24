@@ -155,7 +155,6 @@ internal data class MuiThemeColors(
     val outlinedTabs: Boolean = false,
     /** A highlighted card glows. */
     val glow: Boolean = false,
-    val listFocus: Color? = null,
 )
 
 internal object Mui {
@@ -232,8 +231,6 @@ internal object Mui {
     val ButtonRim: Color get() = nuvio.buttonRim
     val outlinedTabs: Boolean get() = nuvio.outlinedTabs
     val glow: Boolean get() = nuvio.glow
-    /** A highlighted entry of a list, solid with [OnButtonFocus] text; null: [Focus]. */
-    val ListFocus: Color? get() = nuvio.listFocus
     val Track: Color get() = skinned?.track ?: if (deep) Color(0xFF2F2F2F) else Color(0xFF444444)
     /** The grey tile behind a channel logo. */
     val LogoBg: Color get() = if (deep) Color(0xFF262626) else Color(0xFF3A3A3A)

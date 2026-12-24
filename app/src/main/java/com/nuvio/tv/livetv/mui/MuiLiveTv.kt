@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.livetv.ui.refresh
 import com.nuvio.tv.livetv.ui.updatePlaylistNow
@@ -51,7 +52,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.material.icons.Icons
@@ -1142,16 +1142,14 @@ private fun MuiBrowse(
     // Design frame: the same margin on both sides (and the bottom), so Channels and Guide line up and
     // nothing touches or passes the screen edge; the pills sit 27 from the top.
     Column(
-        Modifier.fillMaxSize().muiTopBarInset(reserveNavPill, 27.dp, MuiTopBarRowHeight).padding(start = MuiMargin, end = MuiMargin, bottom = if (tab == 1) 4.dp else MuiMargin)
+        Modifier.fillMaxSize().menuReturn().muiTopBarInset(reserveNavPill, 27.dp, MuiTopBarRowHeight).padding(start = MuiMargin, end = MuiMargin, bottom = if (tab == 1) 4.dp else MuiMargin)
             .onFocusChanged { browseHasFocus = it.hasFocus }
             .muiHoldLeftStopsAtEdge(),
     ) {
         // ---- top bar: coming up from the lists always lands on the tab you are on
-        Row(
+        com.nuvio.tv.ui.components.TabLine(selectedTab = if (tab == 1) tabReq1 else tabReq0) { Row(
             // The floating navigation pill sits in the top-left corner: the tabs start after its measured edge.
-            Modifier.fillMaxWidth().height(MuiTopBarRowHeight).padding(end = endInset).muiNavPillInset(reserveNavPill, MuiMargin)
-                .focusProperties { enter = { if (tab == 1) tabReq1 else tabReq0 } }
-                .focusGroup(),
+            Modifier.fillMaxWidth().height(MuiTopBarRowHeight).padding(end = endInset).muiNavPillInset(reserveNavPill, MuiMargin),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             // Down from the Channels tab lands on the category you are in, not on whichever row is below it.
@@ -1197,7 +1195,7 @@ private fun MuiBrowse(
                     }
                 }
             } else MuiBarClock(clock)
-        }
+        } }
         Spacer(Modifier.height(if (tab == 1) 8.dp else 29.dp))
 
         if (tab == 1) {
@@ -1454,13 +1452,13 @@ private fun CategoryRow(
     onLong: () -> Unit,
 ) {
     MuiFocusBox(
-        modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), row = true,
+        modifier.fillMaxWidth(), shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), row = true,
         requester = requester, onClick = onOk, onLong = onLong,
     ) { focused ->
         val lit = selected || focused
         val accent = Mui.accent
         Row(
-            Modifier.fillMaxWidth().height(48.dp).clip(RoundedCornerShape(14.dp))
+            Modifier.fillMaxWidth().height(48.dp).clip(com.nuvio.tv.ui.components.pageCardShape(14.dp))
                 // The category you are in stays tinted in the accent colour with a bar at its edge,
                 // whichever list the cursor is in.
                 .background(if (selected) accent.copy(alpha = 0.16f) else Color.Transparent)
@@ -1522,13 +1520,13 @@ private fun ChannelRow(
 ) {
     val cur = list?.firstOrNull { now >= it.startMs && now < it.stopMs }
     MuiFocusBox(
-        modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), row = true,
+        modifier.fillMaxWidth(), shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), row = true,
         requester = requester, onClick = onOk, onLong = onLong,
         onFocusChange = { if (it) onFocus() },
     ) { focused ->
         val accent = Mui.accent
         Row(
-            Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(14.dp))
+            Modifier.fillMaxWidth().height(52.dp).clip(com.nuvio.tv.ui.components.pageCardShape(14.dp))
                 .background(if (playing) accent.copy(alpha = 0.16f) else Color.Transparent)
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -1750,7 +1748,7 @@ private fun MuiPlaylistHeading(
     onLong: (() -> Unit)? = null,
 ) {
     MuiFocusBox(
-        modifier.fillMaxWidth().padding(top = 6.dp), shape = RoundedCornerShape(12.dp), row = true,
+        modifier.fillMaxWidth().padding(top = 6.dp), shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), row = true,
         requester = requester, onClick = onOk, onLong = onLong,
     ) { focused ->
         Row(
@@ -1758,7 +1756,7 @@ private fun MuiPlaylistHeading(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                if (folded) Icons.Filled.KeyboardArrowRight else Icons.Filled.KeyboardArrowDown, null,
+                if (folded) Icons.AutoMirrored.Filled.KeyboardArrowRight else Icons.Filled.KeyboardArrowDown, null,
                 tint = if (focused) Mui.Text else Mui.accent, modifier = Modifier.size(20.dp),
             )
             Spacer(Modifier.width(10.dp))

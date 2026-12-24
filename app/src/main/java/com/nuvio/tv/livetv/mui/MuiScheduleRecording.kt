@@ -80,10 +80,13 @@ private fun StepRow(label: String, value: String, requester: FocusRequester? = n
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MuiText(label, size = 17, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.width(150.dp))
-            Row(Modifier.weight(1f).mobileStepTap(onStep), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim)
-                MuiText(value, size = 19, weight = FontWeight.Bold, modifier = Modifier.weight(1f), align = TextAlign.Center)
-                Icon(Icons.Filled.ChevronRight, null, tint = Mui.Dim)
+            // The arrows stand where their keys are, in a right-to-left language too.
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+                Row(Modifier.weight(1f).mobileStepTap(onStep), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim)
+                    MuiText(value, size = 19, weight = FontWeight.Bold, modifier = Modifier.weight(1f), align = TextAlign.Center)
+                    Icon(Icons.Filled.ChevronRight, null, tint = Mui.Dim)
+                }
             }
         }
     }

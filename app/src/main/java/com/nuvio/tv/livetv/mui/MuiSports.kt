@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.theme.faded
@@ -83,7 +84,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.ChevronRight
-import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.NotificationsActive
 import androidx.compose.material.icons.filled.SportsBaseball
@@ -971,7 +971,7 @@ private fun EarlierGamesArrows(state: androidx.compose.foundation.lazy.LazyListS
     if (n <= 0) return
     Box(Modifier.offset(x = -GLOW_ROOM).padding(top = 8.dp).width(GLOW_ROOM).height(CARD_H)) {
         listOf(0.3f, 0.6f, 1f).takeLast(n).forEachIndexed { k, a ->
-            Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Text.copy(alpha = a),
+            Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, null, tint = Mui.Text.copy(alpha = a),
                 modifier = Modifier.align(Alignment.CenterStart).offset(x = (2 + 6 * k).dp).size(16.dp))
         }
     }
@@ -988,7 +988,7 @@ private fun LastResultPill(ev: SportsEvent, hideScores: Boolean) {
         Modifier.padding(start = 14.dp).skinCard(RoundedCornerShape(50), Mui.Raised).padding(start = 6.dp, end = 12.dp, top = 4.dp, bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim, modifier = Modifier.size(16.dp))
+        Icon(Icons.AutoMirrored.Filled.KeyboardArrowLeft, null, tint = Mui.Dim, modifier = Modifier.size(16.dp))
         MuiText(text, size = 15, color = Mui.Dim, modifier = Modifier.padding(start = 2.dp))
     }
 }

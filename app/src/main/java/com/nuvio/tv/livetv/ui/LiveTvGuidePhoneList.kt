@@ -52,9 +52,11 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
@@ -208,7 +210,11 @@ internal fun GuidePhoneRow(
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.width(GUIDE_PHONE_LOGO).fillMaxHeight().then(if (on != null) Modifier.spokenName(name) else Modifier), contentAlignment = Alignment.Center) {
-            ChannelLogo(channel.logo, backup = channel.logoBackup, size = 44.dp)
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                ChannelLogo(channel.logo, backup = channel.logoBackup, size = 44.dp)
+                // With a show on, its title has the first line, so the channel's name goes here. The box already speaks it.
+                if (on != null) LiveText(name, Modifier.padding(horizontal = 4.dp).clearAndSetSemantics { }, NuvioTheme.colors.TextSecondary, LiveType.Small, align = TextAlign.Center)
+            }
         }
         Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -230,7 +236,7 @@ internal fun GuidePhoneRow(
                 }
             }
             LiveText(
-                next?.let { stringResource(R.string.mobile_live_next, formatClock(it.startMs, use24h), it.title) } ?: if (on != null) name else stringResource(R.string.iptv_guide_no_information),
+                next?.let { stringResource(R.string.mobile_live_next, formatClock(it.startMs, use24h), it.title) } ?: if (on != null) "" else stringResource(R.string.iptv_guide_no_information),
                 size = LiveType.Small, color = NuvioTheme.colors.TextSecondary
             )
         }

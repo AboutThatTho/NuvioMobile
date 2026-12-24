@@ -38,7 +38,7 @@ Everything since 1.2.6-beta.1.
 - Side Menu: The line above nuTube can be turned off.
 - Glass and Material themes: the side menu floats clear of the screen edge, with more breathing room between it and the page.
 - Going up to a page's tabs always lands on the tab you are on.
-- Closing the side menu on Sports, Library, Apps, Discover, Search, Music, Calendar, Recordings and Downloads goes back to what you had highlighted.
+- Closing the side menu on Live TV, Sports, Library, Apps, Discover, Search, Music, Calendar, Recordings and Downloads goes back to what you had highlighted.
 
 ### Home
 
