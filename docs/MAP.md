@@ -159,7 +159,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/launcher
 
-- `AccessibilityTreeGate.kt`: setLauncherContent()
+- `AccessibilityTreeGate.kt`: setLauncherContent(), LocalAccessibilityTreeHidden
 - `AccessibilityWatchdog.kt`: accessibilityWriteBackoffMs(), AccessibilityWatchdog
 - `AdbServiceWatcher.kt`: AdbServiceWatcher
 - `AppsKeyStore.kt`: AppsKeyStore
