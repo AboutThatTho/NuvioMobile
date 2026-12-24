@@ -1296,6 +1296,10 @@ shared helpers: `docs/HELPERS.md`.
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
 
+## app/src/test/java/com/nuvio/tv/ui/discover
+
+- `DiscoverRateRowTest.kt`: DiscoverRateRowTest
+
 ## app/src/test/java/com/nuvio/tv/ui/navigation
 
 - `NavSessionViewModelStoreTest.kt`: NavSessionViewModelStoreTest
