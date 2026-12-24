@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">停止观看</string>
     <string name="iptv_player_back_to_live">回到直播</string>
     <string name="iptv_player_go_live">回到直播</string>
-    <string name="iptv_player_sleep_timer_off">睡眠定时已关</string>
     <string name="iptv_player_sleep_timer_set">睡眠定时：%1$d 分钟</string>
     <string name="iptv_player_bell_on_it">已设置</string>
     <string name="iptv_player_screen_size_set">画面尺寸：%1$s</string>

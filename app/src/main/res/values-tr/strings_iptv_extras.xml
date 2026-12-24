@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">İzlemeyi durdur</string>
     <string name="iptv_player_back_to_live">Canlıya dön</string>
     <string name="iptv_player_go_live">Canlıya dön</string>
-    <string name="iptv_player_sleep_timer_off">Uyku zamanlayıcısı kapalı</string>
     <string name="iptv_player_sleep_timer_set">Uyku zamanlayıcısı: %1$d dk</string>
     <string name="iptv_player_bell_on_it">Açık</string>
     <string name="iptv_player_screen_size_set">Ekran boyutu: %1$s</string>

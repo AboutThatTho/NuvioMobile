@@ -14,13 +14,6 @@
     <string name="live_leagues_womens">Frauenwettbewerbe</string>
     <string name="live_leagues_hide_all">Alle Wettbewerbe ausblenden</string>
     <string name="live_leagues_show_all">Alle Wettbewerbe anzeigen</string>
-    <string name="live_picture_quality">Bildqualität</string>
-    <string name="live_reload_video">Video neu laden</string>
-    <string name="live_channel_hidden">Ausgeblendet. Über „Sichtbarkeit verwalten“ holst du ihn zurück.</string>
-    <string name="live_cant_replay">Dieser Sender kann das nicht wiederholen</string>
-    <string name="live_sleep_timer_minutes">Sleep-Timer: %1$d Min.</string>
-    <string name="live_info_resolution">Auflösung</string>
-    <string name="live_info_captions">Untertitel</string>
     <string name="live_in_the_bar">In der Leiste</string>
     <string name="live_not_in_the_bar">Nicht in der Leiste</string>
     <string name="live_official_trailer">Offizieller Trailer</string>
@@ -29,12 +22,4 @@
     <string name="live_maybe_showing">VIELLEICHT</string>
     <string name="live_youtube_short">YouTube Short</string>
     <string name="music_source_no_picker">Dieser TV hat keine Dateiauswahl des Systems. Versuche „Auf diesem TV“.</string>
-    <plurals name="live_channel_count">
-        <item quantity="one">%1$d Sender</item>
-        <item quantity="other">%1$d Sender</item>
-    </plurals>
-    <plurals name="live_copy_count">
-        <item quantity="one">%1$d Kopie</item>
-        <item quantity="other">%1$d Kopien</item>
-    </plurals>
 </resources>

@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Redenumește canalul</string>
     <string name="mui_channel_number">Număr canal</string>
     <string name="mui_category_options">Opțiuni categorie</string>
-    <string name="mui_this_channel_isn_t_playing">Acest canal nu emite</string>
-    <string name="mui_press_up_or_down_for_another_channel">Apasă Sus sau Jos pentru alt canal</string>
-    <string name="mui_languages">Limbi</string>
-    <string name="mui_audio_tracks">Piste audio</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Urmărește echipe și ligi ca să construiești Sporturile mele</string>
     <string name="mui_their_games_results_and_tables_show_up">Meciurile, rezultatele și clasamentele lor apar aici.</string>
     <string name="mui_replays_and_highlights">Reluări și rezumate</string>

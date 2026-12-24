@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">Dừng xem</string>
     <string name="iptv_player_back_to_live">Quay lại trực tiếp</string>
     <string name="iptv_player_go_live">Về trực tiếp</string>
-    <string name="iptv_player_sleep_timer_off">Đã tắt hẹn giờ tắt</string>
     <string name="iptv_player_sleep_timer_set">Hẹn giờ tắt: %1$d phút</string>
     <string name="iptv_player_bell_on_it">Đã bật chuông</string>
     <string name="iptv_player_screen_size_set">Kích cỡ màn hình: %1$s</string>

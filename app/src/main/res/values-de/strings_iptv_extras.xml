@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">Ansehen beenden</string>
     <string name="iptv_player_back_to_live">Zurück zu Live</string>
     <string name="iptv_player_go_live">Zu Live</string>
-    <string name="iptv_player_sleep_timer_off">Sleep-Timer aus</string>
     <string name="iptv_player_sleep_timer_set">Sleep-Timer: %1$d Min.</string>
     <string name="iptv_player_bell_on_it">Darauf</string>
     <string name="iptv_player_screen_size_set">Bildschirmgröße: %1$s</string>

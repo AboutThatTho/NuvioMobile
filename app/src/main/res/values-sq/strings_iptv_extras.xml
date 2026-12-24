@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">Ndalo shikimin</string>
     <string name="iptv_player_back_to_live">Kthehu te transmetimi direkt</string>
     <string name="iptv_player_go_live">Shko direkt</string>
-    <string name="iptv_player_sleep_timer_off">Kohëmatësi i gjumit fikur</string>
     <string name="iptv_player_sleep_timer_set">Kohëmatësi i gjumit: %1$d min</string>
     <string name="iptv_player_bell_on_it">Te ajo</string>
     <string name="iptv_player_screen_size_set">Madhësia e ekranit: %1$s</string>

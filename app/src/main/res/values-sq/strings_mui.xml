@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Riemërto kanalin</string>
     <string name="mui_channel_number">Numri i kanalit</string>
     <string name="mui_category_options">Opsionet e kategorisë</string>
-    <string name="mui_this_channel_isn_t_playing">Ky kanal nuk po transmeton</string>
-    <string name="mui_press_up_or_down_for_another_channel">Shtyp Lart ose Poshtë për një kanal tjetër</string>
-    <string name="mui_languages">Gjuhët</string>
-    <string name="mui_audio_tracks">Pistat audio</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Ndiq skuadra dhe liga për të ndërtuar “Sportet e mia”</string>
     <string name="mui_their_games_results_and_tables_show_up">Ndeshjet, rezultatet dhe renditjet e tyre shfaqen këtu.</string>
     <string name="mui_replays_and_highlights">Përsëritjet dhe momentet kryesore</string>

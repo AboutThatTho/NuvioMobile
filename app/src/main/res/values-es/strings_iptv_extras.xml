@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">Dejar de ver</string>
     <string name="iptv_player_back_to_live">Volver al directo</string>
     <string name="iptv_player_go_live">Ir al directo</string>
-    <string name="iptv_player_sleep_timer_off">Temporizador de apagado desactivado</string>
     <string name="iptv_player_sleep_timer_set">Temporizador de apagado: %1$d min</string>
     <string name="iptv_player_bell_on_it">Activado</string>
     <string name="iptv_player_screen_size_set">Tamaño de pantalla: %1$s</string>

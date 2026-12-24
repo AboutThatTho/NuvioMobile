@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Đổi tên kênh</string>
     <string name="mui_channel_number">Số kênh</string>
     <string name="mui_category_options">Tùy chọn danh mục</string>
-    <string name="mui_this_channel_isn_t_playing">Kênh này không phát sóng</string>
-    <string name="mui_press_up_or_down_for_another_channel">Nhấn Lên hoặc Xuống để đổi kênh</string>
-    <string name="mui_languages">Ngôn ngữ</string>
-    <string name="mui_audio_tracks">Kênh âm thanh</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Theo dõi đội và giải đấu để tạo Thể thao của tôi</string>
     <string name="mui_their_games_results_and_tables_show_up">Trận đấu, kết quả và bảng xếp hạng của họ hiện ở đây.</string>
     <string name="mui_replays_and_highlights">Phát lại và điểm nhấn</string>

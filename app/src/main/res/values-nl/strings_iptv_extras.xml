@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">Stoppen met kijken</string>
     <string name="iptv_player_back_to_live">Terug naar live</string>
     <string name="iptv_player_go_live">Naar live</string>
-    <string name="iptv_player_sleep_timer_off">Slaaptimer uit</string>
     <string name="iptv_player_sleep_timer_set">Slaaptimer: %1$d min</string>
     <string name="iptv_player_bell_on_it">Aan</string>
     <string name="iptv_player_screen_size_set">Schermgrootte: %1$s</string>

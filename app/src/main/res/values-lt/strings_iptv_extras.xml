@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">Nustoti žiūrėti</string>
     <string name="iptv_player_back_to_live">Grįžti į tiesioginę transliaciją</string>
     <string name="iptv_player_go_live">Eiti į tiesioginę transliaciją</string>
-    <string name="iptv_player_sleep_timer_off">Miego laikmatis išjungtas</string>
     <string name="iptv_player_sleep_timer_set">Miego laikmatis: %1$d min.</string>
     <string name="iptv_player_bell_on_it">Ant jo</string>
     <string name="iptv_player_screen_size_set">Ekrano dydis: %1$s</string>

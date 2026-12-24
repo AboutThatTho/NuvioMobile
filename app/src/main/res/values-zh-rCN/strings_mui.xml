@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">重命名频道</string>
     <string name="mui_channel_number">频道号</string>
     <string name="mui_category_options">分类选项</string>
-    <string name="mui_this_channel_isn_t_playing">此频道未在播出</string>
-    <string name="mui_press_up_or_down_for_another_channel">按上或下键切换频道</string>
-    <string name="mui_languages">语言</string>
-    <string name="mui_audio_tracks">音轨</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">关注球队和联赛，打造“我的体育”</string>
     <string name="mui_their_games_results_and_tables_show_up">它们的比赛、赛果和积分榜会显示在这里。</string>
     <string name="mui_replays_and_highlights">回放和集锦</string>

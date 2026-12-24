@@ -70,7 +70,7 @@ internal object SportsPosters {
     /** After a "too many requests" answer nothing is asked for a minute. */
     @Volatile private var pausedUntil = 0L
 
-    /** True while a video plays (see MuiPlayer): background lookups wait, what is cached still shows. */
+    /** True while a video plays (nothing sets it at the moment): background lookups wait, what is cached still shows. */
     @Volatile var paused = false
 
     @Volatile private var engine: PosterEngine? = null

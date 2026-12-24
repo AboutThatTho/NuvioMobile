@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">பார்ப்பதை நிறுத்தவும்</string>
     <string name="iptv_player_back_to_live">நேரலைக்குத் திரும்பவும்</string>
     <string name="iptv_player_go_live">நேரலைக்குச் செல்</string>
-    <string name="iptv_player_sleep_timer_off">உறக்க நேரம் முடக்கப்பட்டுள்ளது</string>
     <string name="iptv_player_sleep_timer_set">உறக்க நேரம்: %1$d நிமிடம்</string>
     <string name="iptv_player_bell_on_it">அதில் உள்ளது</string>
     <string name="iptv_player_screen_size_set">திரை அளவு: %1$s</string>

@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">إيقاف المشاهدة</string>
     <string name="iptv_player_back_to_live">العودة إلى المباشر</string>
     <string name="iptv_player_go_live">إلى البث المباشر</string>
-    <string name="iptv_player_sleep_timer_off">مؤقت النوم متوقف</string>
     <string name="iptv_player_sleep_timer_set">مؤقت النوم: %1$d دقيقة</string>
     <string name="iptv_player_bell_on_it">عليه</string>
     <string name="iptv_player_screen_size_set">حجم الشاشة: %1$s</string>

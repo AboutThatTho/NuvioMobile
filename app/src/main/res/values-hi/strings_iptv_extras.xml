@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">देखना बंद करें</string>
     <string name="iptv_player_back_to_live">लाइव पर वापस जाएँ</string>
     <string name="iptv_player_go_live">लाइव जाएँ</string>
-    <string name="iptv_player_sleep_timer_off">स्लीप टाइमर बंद है</string>
     <string name="iptv_player_sleep_timer_set">स्लीप टाइमर: %1$d मिनट</string>
     <string name="iptv_player_bell_on_it">इस पर है</string>
     <string name="iptv_player_screen_size_set">स्क्रीन का आकार: %1$s</string>

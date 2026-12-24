@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Μετονομασία καναλιού</string>
     <string name="mui_channel_number">Αριθμός καναλιού</string>
     <string name="mui_category_options">Επιλογές κατηγορίας</string>
-    <string name="mui_this_channel_isn_t_playing">Αυτό το κανάλι δεν εκπέμπει</string>
-    <string name="mui_press_up_or_down_for_another_channel">Πατήστε Πάνω ή Κάτω για άλλο κανάλι</string>
-    <string name="mui_languages">Γλώσσες</string>
-    <string name="mui_audio_tracks">Κομμάτια ήχου</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Ακολουθήστε ομάδες και λίγκες για να φτιάξετε Τα σπορ μου</string>
     <string name="mui_their_games_results_and_tables_show_up">Οι αγώνες, τα αποτελέσματα και οι βαθμολογίες τους εμφανίζονται εδώ.</string>
     <string name="mui_replays_and_highlights">Επαναλήψεις και στιγμιότυπα</string>

@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">Prekinite gledanje</string>
     <string name="iptv_player_back_to_live">Nazad na uživo</string>
     <string name="iptv_player_go_live">Idi na uživo</string>
-    <string name="iptv_player_sleep_timer_off">Tajmer za spavanje isključen</string>
     <string name="iptv_player_sleep_timer_set">Tajmer za spavanje: %1$d min</string>
     <string name="iptv_player_bell_on_it">Na njemu</string>
     <string name="iptv_player_screen_size_set">Veličina ekrana: %1$s</string>

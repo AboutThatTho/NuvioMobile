@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">Berhenti menonton</string>
     <string name="iptv_player_back_to_live">Kembali ke live</string>
     <string name="iptv_player_go_live">Ke siaran langsung</string>
-    <string name="iptv_player_sleep_timer_off">Timer tidur mati</string>
     <string name="iptv_player_sleep_timer_set">Timer tidur: %1$d mnt</string>
     <string name="iptv_player_bell_on_it">Aktif</string>
     <string name="iptv_player_screen_size_set">Ukuran layar: %1$s</string>

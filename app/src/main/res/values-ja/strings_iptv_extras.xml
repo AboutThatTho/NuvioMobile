@@ -553,7 +553,6 @@
     <string name="iptv_player_stop_watching">視聴を停止</string>
     <string name="iptv_player_back_to_live">ライブに戻る</string>
     <string name="iptv_player_go_live">ライブに戻る</string>
-    <string name="iptv_player_sleep_timer_off">スリープタイマー オフ</string>
     <string name="iptv_player_sleep_timer_set">スリープタイマー：%1$d分</string>
     <string name="iptv_player_bell_on_it">設定済み</string>
     <string name="iptv_player_screen_size_set">画面サイズ：%1$s</string>

@@ -14,13 +14,6 @@
     <string name="live_leagues_womens">Damtävlingar</string>
     <string name="live_leagues_hide_all">Dölj alla tävlingar</string>
     <string name="live_leagues_show_all">Visa alla tävlingar</string>
-    <string name="live_picture_quality">Bildkvalitet</string>
-    <string name="live_reload_video">Läs in videon igen</string>
-    <string name="live_channel_hidden">Dold. Hämta tillbaka den under Hantera synlighet.</string>
-    <string name="live_cant_replay">Den här kanalen kan inte spela upp det igen</string>
-    <string name="live_sleep_timer_minutes">Insomningstimer: %1$d min</string>
-    <string name="live_info_resolution">Upplösning</string>
-    <string name="live_info_captions">Undertexter</string>
     <string name="live_in_the_bar">I fältet</string>
     <string name="live_not_in_the_bar">Inte i fältet</string>
     <string name="live_official_trailer">Officiell trailer</string>
@@ -29,12 +22,4 @@
     <string name="live_maybe_showing">KANSKE</string>
     <string name="live_youtube_short">YouTube Short</string>
     <string name="music_source_no_picker">Den här tv:n saknar filväljare. Prova På den här tv:n.</string>
-    <plurals name="live_channel_count">
-        <item quantity="one">%1$d kanal</item>
-        <item quantity="other">%1$d kanaler</item>
-    </plurals>
-    <plurals name="live_copy_count">
-        <item quantity="one">%1$d kopia</item>
-        <item quantity="other">%1$d kopior</item>
-    </plurals>
 </resources>
