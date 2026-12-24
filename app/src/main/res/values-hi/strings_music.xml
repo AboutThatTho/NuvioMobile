@@ -309,7 +309,6 @@
     <string name="music_integrations_subtitle">"स्क्रॉबलिंग, प्लेलिस्ट इंपोर्ट और आपका अपना सर्वर।"</string>
     <string name="music_settings_detail_radio">"कतार ख़त्म होने पर रेडियो मिक्स शुरू करता है।"</string>
     <string name="music_settings_detail_skip_silence">"ट्रैक के अंदर लंबे ख़ामोश हिस्से छोड़ता है।"</string>
-    <string name="music_settings_pauses_in">"%1$s में रुकेगा।"</string>
     <string name="music_account_scan_or_go">"फ़ोन से कोड स्कैन करें, या %1$s पर जाकर डालें:"</string>
     <string name="music_settings_unsupported">"इस डिवाइस पर समर्थित नहीं; चुनाव याद रखा जाता है।"</string>
     <string name="music_account_waiting_approve">"आपकी मंज़ूरी का इंतज़ार है।"</string>
@@ -323,7 +322,6 @@
     <string name="music_settings_detail_keep_playing">"मूवीज़, Live TV और लाइब्रेरी देखते समय संगीत चलता रहता है। वीडियो शुरू होने पर रुकता है।"</string>
     <string name="music_settings_downloads_mobile">"डाउनलोड मोबाइल डेटा इस्तेमाल कर सकते हैं।"</string>
     <string name="music_settings_detail_lyrics_speed">"लिरिक्स और प्रगति गति के साथ चलते हैं।"</string>
-    <string name="music_settings_pauses_after">"चुने समय के बाद प्लेबैक रोकता है।"</string>
     <string name="music_webdav_subtitle">"अपने सर्वर से संगीत स्ट्रीम करें।"</string>
     <string name="music_server">"सर्वर"</string>
     <string name="music_waiting_for_phone">"आपके फ़ोन का इंतज़ार।"</string>

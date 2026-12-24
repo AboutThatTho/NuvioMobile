@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
@@ -71,7 +72,7 @@ fun BoxScope.YouTubeUpNext(
             // Above the seek bar, so it doesn't sit on the controls.
             .padding(end = 28.dp, bottom = 100.dp)
             .width(140.dp)
-            .skinPanel(RoundedCornerShape(8.dp), border = null, kind = SkinPanelKind.OVER_VIDEO)
+            .skinPanel(RoundedCornerShape(NuvioTheme.radii.sm), border = null, kind = SkinPanelKind.OVER_VIDEO)
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
             AsyncImage(

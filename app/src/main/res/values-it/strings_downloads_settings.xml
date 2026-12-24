@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Download</string>
     <string name="dls_subtitle">Dove viene salvato ogni download e in quale qualità</string>
-    <string name="dls_where">Dove vengono salvati</string>
+    <string name="dls_where">Dove vengono salvati i download</string>
     <string name="dls_movies">Film e serie</string>
     <string name="dls_movies_hint">On Demand, componenti aggiuntivi e debrid</string>
     <string name="dls_videos">Video NuTube</string>

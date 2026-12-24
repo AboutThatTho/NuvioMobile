@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Omdøb kanal</string>
     <string name="mui_channel_number">Kanalnummer</string>
     <string name="mui_category_options">Kategoriindstillinger</string>
-    <string name="mui_this_channel_isn_t_playing">Denne kanal sender ikke</string>
-    <string name="mui_press_up_or_down_for_another_channel">Tryk Op eller Ned for en anden kanal</string>
-    <string name="mui_languages">Sprog</string>
-    <string name="mui_audio_tracks">Lydspor</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Følg hold og ligaer for at bygge Min sport</string>
     <string name="mui_their_games_results_and_tables_show_up">Deres kampe, resultater og stillinger vises her.</string>
     <string name="mui_replays_and_highlights">Genudsendelser og højdepunkter</string>

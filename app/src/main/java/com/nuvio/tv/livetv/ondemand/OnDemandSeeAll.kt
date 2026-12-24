@@ -2,23 +2,16 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.NuvioPageTop
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.pageBackground
-import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -44,9 +37,6 @@ import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.semantics.Role
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.CatalogRow
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.components.GridContentCard
@@ -54,7 +44,6 @@ import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.fittedTo
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 /**
@@ -85,6 +74,7 @@ internal fun OnDemandSeeAll(
     headerExtra: (@Composable () -> Unit)? = null
 ) {
     BackHandler { onBack() }
+    com.nuvio.tv.mobile.MobileInnerPage()
 
     val gridState = rememberLazyGridState()
     val firstFocus = remember { FocusRequester() }
@@ -132,26 +122,15 @@ internal fun OnDemandSeeAll(
             .pageBackground()
             .padding(vertical = NuvioTheme.spacing.xl)
     ) {
-        androidx.compose.foundation.layout.Row(
-            modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xxxl),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Text(
-                text = row?.catalogName ?: title ?: stringResource(R.string.home_rows_type_vod),
-                style = MaterialTheme.typography.headlineLarge,
-                color = NuvioTheme.colors.TextPrimary,
-                modifier = Modifier.spokenHeading()
-            )
+        NuvioPageTop(
+            row?.catalogName ?: title ?: stringResource(R.string.home_rows_type_vod),
+            Modifier.padding(horizontal = NuvioTheme.spacing.xxxl),
             // Sort: Up from the first row of posters reaches it.
-            if (headerExtra != null) {
-                Spacer(Modifier.width(NuvioTheme.spacing.lg))
-                androidx.compose.foundation.layout.Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) { headerExtra() }
-            }
-            if (sortLabel != null) {
-                Spacer(Modifier.width(NuvioTheme.spacing.lg))
-                SortButton(sortLabel, onSort)
-            }
-        }
+            beside = if (headerExtra == null && sortLabel == null) null else ({
+                headerExtra?.invoke()
+                if (sortLabel != null) SortButton(sortLabel, onSort)
+            })
+        )
         Spacer(Modifier.height(NuvioTheme.spacing.xl))
 
         if (items.isEmpty()) {
@@ -204,30 +183,5 @@ internal fun OnDemandSeeAll(
 
 /** "Sort: A–Z" next to the group's name in See all. */
 @Composable
-private fun SortButton(label: String, onClick: () -> Unit) {
-    val colors = NuvioTheme.colors
-    var focused by remember { mutableStateOf(false) }
-    val shape = androidx.compose.foundation.shape.RoundedCornerShape(24.dp)
-    androidx.compose.foundation.layout.Row(
-        modifier = Modifier
-            .height(40.dp)
-            .clip(shape)
-            .background(if (focused) colors.FocusBackground else LiveLook.Tint.copy(alpha = 0.08f))
-            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.18f)), shape)
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        androidx.tv.material3.Icon(
-            Icons.AutoMirrored.Filled.Sort, contentDescription = null,
-            tint = colors.TextPrimary,
-            modifier = Modifier.size(20.dp)
-        )
-        Spacer(Modifier.width(8.dp))
-        com.nuvio.tv.livetv.ui.LiveText(
-            stringResource(R.string.iptv_od_sort_button, label), size = LiveType.Body, weight = androidx.compose.ui.text.font.FontWeight.SemiBold,
-            color = colors.TextPrimary
-        )
-    }
-}
+private fun SortButton(label: String, onClick: () -> Unit) =
+    NuvioActionButton(stringResource(R.string.iptv_od_sort_button, label), onClick, icon = Icons.AutoMirrored.Filled.Sort)

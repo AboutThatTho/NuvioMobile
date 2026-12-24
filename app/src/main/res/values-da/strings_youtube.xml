@@ -87,7 +87,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Et stillbillede fra selve videoen"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtrer, hvad nuTube-siden viser. Historikken filtreres aldrig."</string>
     <string name="nutube_settings_hide_shorts">"Skjul Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Lodrette klip på under et minut"</string>
+    <string name="nutube_settings_short_vertical_videos">"Lodrette klip på under et minut. Søgning har stadig en række til dem"</string>
+    <string name="nutube_preview_with_sound">"Med lyd"</string>
+    <string name="nutube_preview_no_sound">"Uden lyd"</string>
     <string name="nutube_settings_hide_watched_videos">"Skjul det, du har set"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Udelader videoer, du næsten har set færdig, her eller på din konto"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Skjul videoer, der ikke er live endnu"</string>

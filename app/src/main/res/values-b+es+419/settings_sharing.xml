@@ -601,4 +601,5 @@
         <item quantity="many">"%d ajustes"</item>
         <item quantity="other">"%d ajustes"</item>
     </plurals>
+    <string name="sharing_f_live_side_menu_nutube_line">Línea encima de nuTube</string>
 </resources>

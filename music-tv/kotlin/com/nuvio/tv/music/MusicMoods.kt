@@ -6,13 +6,12 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.pageCardShape
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -28,7 +27,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,13 +35,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
@@ -59,7 +55,6 @@ import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
@@ -113,7 +108,7 @@ internal fun MusicMoodRow(moods: List<MoodGenre>, onMoodClick: (MoodGenre) -> Un
                         .widthIn(min = HOME_MOOD_WIDTH / 2)
                         .height(MOOD_TILE_HEIGHT)
                         .onFocusChanged { focused = it.isFocused }
-                        .musicHighlight(focused, RoundedCornerShape(15.dp), rest = MusicPalette.surfaceRaised)
+                        .musicHighlight(focused, pageCardShape(15.dp), rest = MusicPalette.surfaceRaised)
                         .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onShowAll)
                         .padding(horizontal = 15.dp),
                     contentAlignment = Alignment.Center
@@ -156,31 +151,20 @@ internal fun MusicMoodTile(
             MusicMoodCovers.put(context, mood.browseId, mood.params, url)
         }
     }
-    val scale by animateFloatAsState(
-        targetValue = if (focused) 1.04f else 1f,
-        animationSpec = tween(140),
-        label = "moodTileScale"
-    )
     val base = mood.stripeColor?.let { Color(it) } ?: MusicPalette.accent
     // YouTube's stripe colours range from near-black to pale yellow. Keep every tile
     // recognisably its own hue, but pull the whole set toward ink so the title can stay white.
     val light = lerp(base, MusicPalette.background, 0.46f)
     val dark = lerp(base, MusicPalette.background, 0.64f)
-    val shape = RoundedCornerShape(15.dp)
+    val shape = pageCardShape(15.dp)
     // The tile is 96 dp tall with 15 dp padding, so the cover fills the inner height; a phone's tile is narrow.
     val coverSize = mobileDp(66.dp, 52.dp)
     val background = Brush.linearGradient(listOf(light, dark))
     Box(
         modifier
             .height(MOOD_TILE_HEIGHT)
-            .musicLift { scale }
-            .clip(shape)
+            .nuvioTileLook(focused, shape, edge = BorderStroke(NuvioTheme.spacing.xxs, MusicLook.OnImage.copy(alpha = 0.12f)))
             .background(background)
-            .border(
-                if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
-                else BorderStroke(NuvioTheme.spacing.xxs, MusicLook.OnImage.copy(alpha = 0.12f)),
-                shape
-            )
             .onFocusChanged { focused = it.isFocused }
             .clickable(role = Role.Button, onClick = onClick)
             .padding(15.dp)
@@ -199,7 +183,6 @@ internal fun MusicMoodTile(
         Text(
             text = mood.title,
             color = MusicLook.OnImage,
-            fontFamily = MusicDisplay,
             fontSize = MusicType.Large,
             lineHeight = MusicType.TitleLine,
             fontWeight = FontWeight.Bold,
@@ -243,7 +226,6 @@ internal fun MusicMoodScreen(
                 Text(
                     text = mood.title,
                     color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
                     fontSize = MusicType.Big,
                     fontWeight = FontWeight.Bold,
                     maxLines = 1,

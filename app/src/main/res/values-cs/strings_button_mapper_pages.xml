@@ -12,10 +12,10 @@
     <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Stránka aplikací"</string>
     <string name="button_mapper_open_page_subtitle">"Otevřít stránku %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Otevřít nabídku s ozubeným kolem"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Otevřít nabídku s ozubeným kolem nahoře na domovské stránce"</string>
+    <string name="button_mapper_open_quick_settings">"Otevřít rychlé nastavení"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Otevřít rychlé nastavení přes to, co je právě na obrazovce</string>
     <string name="button_mapper_open_google_home">"Otevřít Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Otevřít panel Google Home v nabídce s ozubeným kolem (jen Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Otevřít panel Google Home v rychlém nastavení (jen Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Přejít na právě přehrávané"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Otevřít, co právě hraje: Hudba, video z nuTube nebo hrající aplikace"</string>
     <string name="button_mapper_background_audio_play_pause">"Přehrát/pozastavit zvuk na pozadí"</string>

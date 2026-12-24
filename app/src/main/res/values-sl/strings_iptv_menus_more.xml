@@ -6,7 +6,6 @@
     <string name="iptv_mx_view_label">Pogled: %1$s</string>
     <string name="iptv_mx_show_more">Prikaži še %1$d</string>
     <string name="iptv_mx_ch_line">KAN: %1$s</string>
-    <string name="iptv_mx_tag_playing">PREDVAJA SE</string>
     <string name="iptv_mx_watching">Gledanje</string>
     <string name="iptv_mx_channels">Kanali</string>
     <string name="iptv_mx_a11y_playing">Predvajanje</string>

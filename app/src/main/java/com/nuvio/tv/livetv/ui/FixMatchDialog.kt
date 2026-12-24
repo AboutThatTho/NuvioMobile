@@ -1,9 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.nuvioTileLook
 import androidx.compose.foundation.background
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -208,9 +208,7 @@ private fun MatchCard(c: TitleMatchFixes.Candidate, current: Boolean, modifier: 
     ) {
         Box(
             Modifier.fillMaxWidth().aspectRatio(2f / 3f)
-                .clip(shape)
-                .background(guideSurfaceVariant())
-                .border(if (focused) 3.dp else 1.dp, if (focused) colors.FocusRing else GuideGlassEdge, shape)
+                .nuvioTileLook(focused, shape, guideSurfaceVariant(), androidx.compose.foundation.BorderStroke(1.dp, GuideGlassEdge))
         ) {
             if (c.poster != null) AsyncImage(
                 model = c.poster, contentDescription = null, contentScale = ContentScale.Crop,

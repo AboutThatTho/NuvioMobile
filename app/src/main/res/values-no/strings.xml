@@ -1184,7 +1184,7 @@
     <string name="appearance_launcher_artwork">"Startskjermgrafikk"</string>
     <string name="appearance_launcher_artwork_subtitle">"Velg hvordan Nuvio vises på TV-ens startskjerm"</string>
     <string name="ambient_mode_title">"Omgivelsesmodus"</string>
-    <string name="ambient_mode_subtitle">"Vis bilder fra katalogene mens TV-en står urørt"</string>
+    <string name="ambient_mode_subtitle">Vis grafikk fra katalogene dine eller egne bilder mens TV-en står ubrukt</string>
     <string name="ambient_mode_enabled_subtitle">"Fyll skjermen med bakgrunnsbilder etter en stund uten bruk av fjernkontrollen"</string>
     <string name="ambient_mode_timeout">"Start etter"</string>
     <string name="ambient_mode_timeout_subtitle">"Hvor lenge det skal gå før omgivelsesmodus starter"</string>
@@ -3328,4 +3328,5 @@
     <string name="profile_pin_unlock_action">Lås opp</string>
     <string name="subtitle_on">På</string>
     <string name="livetv_guide_filter_unknown_help">Slå på Ta med ukjente språk i kanalfiltrene for å vise strømmer uten språkmerking.</string>
+    <string name="settings_integrations_subtitle">Sporingskontoene dine og tjenestene Nuvio fungerer med</string>
 </resources>

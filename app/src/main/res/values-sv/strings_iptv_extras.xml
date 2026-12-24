@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">LISTOR · OK slår på eller av, pilarna flyttar</string>
     <string name="iptv_gear_add_playlist_group_row">+  Lägg till en spellistegrupp…</string>
     <string name="iptv_gear_add_playlist_group_hint">Vilken grupp som helst från vilken spellista som helst, även dina egna</string>
-    <string name="iptv_gear_info_bar_stays_hint">Efter kanalbyte eller när du trycker på OK</string>
     <string name="iptv_calendar_on_channel">På %1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Inget meddelat än</string>
     <string name="iptv_calendar_recording_gone">Den inspelningen finns inte längre</string>
@@ -121,8 +120,6 @@
     <string name="iptv_calendar_on_now">På nu</string>
     <string name="iptv_calendar_watched_badge">✓ SEDD</string>
     <string name="iptv_calendar_out_at_home">Ute för att titta hemma</string>
-    <string name="iptv_calendar_episodes_count">%1$d avsnitt</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d avsnitt (hel säsong)</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Den här veckan</string>
     <string name="iptv_calendar_next_week">Nästa vecka</string>
@@ -460,7 +457,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Kontroller körs på matchsidor och på grupperade stationer i TV-guiden.</string>
     <string name="iptv_sports_settings_subtitle">Resultat och scheman, och vilka av dina kanaler som visar varje match</string>
     <string name="iptv_sports_turned_off">Sport är avstängt</string>
-    <string name="iptv_sports_turned_off_hint">Sportsidan, matchpåminnelser och resultat i infofältet är av. Det slås på och av i Inställningar → Meny &amp; funktioner.</string>
+    <string name="iptv_sports_turned_off_hint">Sportsidan, matchpåminnelser och resultat i infofältet är av. Det slås på och av i Inställningar → Sidofält.</string>
     <string name="iptv_sports_your_teams">Dina lag</string>
     <string name="iptv_sports_teams_leagues_follow">Lag och ligor jag följer</string>
     <string name="iptv_sports_follow_none">Inget än. Följ lag och ligor för att se dem på Min sport.</string>
@@ -555,7 +552,6 @@
     <string name="iptv_player_stop_watching">Sluta titta</string>
     <string name="iptv_player_back_to_live">Tillbaka till live</string>
     <string name="iptv_player_go_live">Gå till live</string>
-    <string name="iptv_player_sleep_timer_off">Insomningstimer av</string>
     <string name="iptv_player_sleep_timer_set">Insomningstimer: %1$d min</string>
     <string name="iptv_player_bell_on_it">På den</string>
     <string name="iptv_player_screen_size_set">Skärmstorlek: %1$s</string>
@@ -606,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Livtabell: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Livtabell</string>
     <string name="iptv_sports_ok_game_info">OK · Matchinfo</string>
-    <string name="iptv_multiview_sports_kicker">SPORT</string>
     <string name="iptv_multiview_streams">Strömmar</string>
     <string name="iptv_multiview_all_panes">Alla rutor</string>
     <string name="iptv_multiview_full_screen">Fullskärm</string>

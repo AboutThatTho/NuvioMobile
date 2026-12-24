@@ -29,7 +29,6 @@
     <string name="iptv_multiview_view_in_sports_hub">Bekijken in de Sporthub</string>
     <string name="iptv_multiview_no_matching_channels">Geen passende zenders.</string>
     <string name="iptv_multiview_folded">Ingeklapt</string>
-    <string name="iptv_multiview_no_program_info">Geen programma-informatie</string>
     <string name="iptv_multiview_playing_here">Speelt hier af</string>
     <string name="iptv_multiview_pane">Paneel %1$d</string>
     <string name="iptv_multiview_current">HUIDIG</string>
@@ -75,7 +74,6 @@
     <string name="iptv_multiview_error_lost">"De verbinding met deze stream is verbroken. Probeer het opnieuw of kies een andere zender."</string>
     <string name="iptv_multiview_error_start">"Deze tv kon de stream niet starten. Probeer een andere zender."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
-    <string name="iptv_multiview_multiview_2">"Multiview"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
     <string name="iptv_multiview_pane_short">"P%1$d"</string>
 </resources>

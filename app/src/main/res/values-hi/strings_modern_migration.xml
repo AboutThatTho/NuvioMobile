@@ -14,7 +14,19 @@
     <string name="mui_top_bar">ऊपरी बार</string>
     <string name="mui_top_bar_hint">OK बार में बटन जोड़ता या हटाता है। खिसकाने के लिए बार में किसी खेल पर OK दबाए रखें।</string>
     <string name="mui_remove_sport">खेल हटाएँ</string>
-    <string name="mui_remove_sport_hint">ऊपरी बार से हटाएँ। स्पोर्ट्स बटन से वापस लाएँ।</string>
+    <string name="sports_row_remove_hint" formatted="true">इसे पंक्ति से हटाता है। वापस लाने के लिए “%1$s” को दबाकर रखें।</string>
+    <string name="sports_match_vs" formatted="true">%1$s बनाम %2$s</string>
+    <string name="sports_match_at" formatted="true">%2$s के मैदान पर %1$s</string>
+    <string name="sports_no_table_for" formatted="true">%1$s की कोई तालिका नहीं</string>
+    <string name="sports_pick_day">दिन चुनें</string>
+    <string name="side_menu_apps_sub">इस डिवाइस के सभी ऐप</string>
+    <string name="side_menu_nutube_sub">YouTube: होम, सदस्यताएँ, प्लेलिस्ट और खोज</string>
+    <string name="side_menu_music_sub">YouTube Music: गाने, बोल, डाउनलोड और आपकी लाइब्रेरी</string>
+    <string name="side_menu_pinned_sub">पिन किया गया ऐप। पेंसिल से मेनू में इसका नाम बदलता है।</string>
+    <string name="touch_thumbs_sub">रेटिंग बदलने या हटाने के लिए किसी शीर्षक पर टैप करें</string>
+    <string name="touch_spoiler">स्पॉइलर देखने के लिए टैप करें।</string>
+    <string name="touch_ambient_sub">कुछ देर तक न छूने पर स्क्रीन को बैकड्रॉप से भरता है</string>
+    <string name="touch_profile_idle_sub">कुछ देर तक Nuvio इस्तेमाल न होने पर प्रोफ़ाइल चुनने पर लौटता है।</string>
     <string name="mui_remove_from_top_bar">ऊपरी बार से हटाएँ</string>
     <string name="mui_unpin_league">%1$s अनपिन करें</string>
     <string name="mui_stop_following_league">%1$s को फ़ॉलो करना बंद करें</string>

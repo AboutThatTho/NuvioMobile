@@ -44,7 +44,7 @@ index 0000000..dafc840
 +
 +      # A fixed key committed to the repo so every build can update the previous install.
 +      # To use your own private key instead, add a secret named LIVETV_KEYSTORE_BASE64
-+      # (store password / key password "livetvfork", alias "livetv").
++      # (store password / key password "REMOVED", alias "livetv").
 +      - name: Signing
 +        env:
 +          LIVETV_KEYSTORE_BASE64: ${{ secrets.LIVETV_KEYSTORE_BASE64 }}
@@ -57,8 +57,8 @@ index 0000000..dafc840
 +          {
 +            echo "NUVIO_RELEASE_STORE_FILE=$RUNNER_TEMP/key.jks"
 +            echo "NUVIO_RELEASE_KEY_ALIAS=livetv"
-+            echo "NUVIO_RELEASE_KEY_PASSWORD=livetvfork"
-+            echo "NUVIO_RELEASE_STORE_PASSWORD=livetvfork"
++            echo "NUVIO_RELEASE_KEY_PASSWORD=REMOVED"
++            echo "NUVIO_RELEASE_STORE_PASSWORD=REMOVED"
 +          } >> "$GITHUB_ENV"
 +
 +      - name: Build APK

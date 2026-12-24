@@ -204,4 +204,5 @@
     <string name="discover_country_this_tv">הטלוויזיה הזו</string>
     <string name="discover_country_empty">אין כרגע מה להציג עבור %1$s</string>
     <string name="discover_country_empty_sub">נסו שוב מאוחר יותר או החליפו מדינה.</string>
+    <string name="discover_regional">"אזורי"</string>
 </resources>

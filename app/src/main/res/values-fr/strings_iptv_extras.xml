@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">LISTES · OK active ou désactive, les flèches déplacent</string>
     <string name="iptv_gear_add_playlist_group_row">+  Ajouter un groupe de playlist…</string>
     <string name="iptv_gear_add_playlist_group_hint">N\'importe quel groupe de n\'importe quelle playlist, les vôtres aussi</string>
-    <string name="iptv_gear_info_bar_stays_hint">Après un changement de chaîne ou une pression sur OK</string>
     <string name="iptv_calendar_on_channel">Sur %1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Rien d\'annoncé pour le moment</string>
     <string name="iptv_calendar_recording_gone">Cet enregistrement n\'existe plus</string>
@@ -121,8 +120,6 @@
     <string name="iptv_calendar_on_now">En cours</string>
     <string name="iptv_calendar_watched_badge">✓ REGARDÉ</string>
     <string name="iptv_calendar_out_at_home">Disponible à la maison</string>
-    <string name="iptv_calendar_episodes_count">%1$d épisodes</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d épisodes (saison entière)</string>
     <string name="iptv_calendar_live_badge">● EN DIRECT</string>
     <string name="iptv_calendar_this_week">Cette semaine</string>
     <string name="iptv_calendar_next_week">La semaine prochaine</string>
@@ -460,7 +457,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Les vérifications s\'exécutent sur les pages de matchs et sur les stations groupées du guide TV.</string>
     <string name="iptv_sports_settings_subtitle">Scores et programmes, et lesquelles de vos chaînes diffusent chaque match</string>
     <string name="iptv_sports_turned_off">Le sport est désactivé</string>
-    <string name="iptv_sports_turned_off_hint">La page Sports, les rappels de matchs et les scores sur la barre d\'infos sont désactivés. Cela s\'active et se désactive dans Réglages → Menu et fonctionnalités.</string>
+    <string name="iptv_sports_turned_off_hint">La page Sports, les rappels de matchs et les scores sur la barre d\'infos sont désactivés. Cela s\'active et se désactive dans Réglages → Barre latérale.</string>
     <string name="iptv_sports_your_teams">Vos équipes</string>
     <string name="iptv_sports_teams_leagues_follow">Équipes et ligues que je suis</string>
     <string name="iptv_sports_follow_none">Rien pour le moment. Suivez des équipes et des ligues pour les voir sur Mes Sports.</string>
@@ -555,7 +552,6 @@
     <string name="iptv_player_stop_watching">Arrêter de regarder</string>
     <string name="iptv_player_back_to_live">Retour au direct</string>
     <string name="iptv_player_go_live">Revenir au direct</string>
-    <string name="iptv_player_sleep_timer_off">Minuteur de veille désactivé</string>
     <string name="iptv_player_sleep_timer_set">Minuteur de veille : %1$d min</string>
     <string name="iptv_player_bell_on_it">Activée</string>
     <string name="iptv_player_screen_size_set">Taille de l\'écran : %1$s</string>
@@ -606,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Classement en direct : %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Classement en direct</string>
     <string name="iptv_sports_ok_game_info">OK · Infos du match</string>
-    <string name="iptv_multiview_sports_kicker">SPORTS</string>
     <string name="iptv_multiview_streams">Flux</string>
     <string name="iptv_multiview_all_panes">Tous les volets</string>
     <string name="iptv_multiview_full_screen">Plein écran</string>

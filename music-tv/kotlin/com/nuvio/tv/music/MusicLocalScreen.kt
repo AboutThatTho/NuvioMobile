@@ -7,6 +7,7 @@
 package com.nuvio.tv.music
 
 
+import com.nuvio.tv.ui.components.NuvioPageTop
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
@@ -103,27 +104,10 @@ internal fun MusicLocalScreen(
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item(key = "local-header") {
-            MusicTextAndActions(
-                modifier = Modifier.padding(horizontal = 26.dp),
-                text = { width ->
-                    Column(width) {
-                        Text(
-                            text = stringResource(R.string.music_p2_local_music),
-                            color = MusicPalette.text,
-                            fontFamily = MusicDisplay,
-                            fontSize = MusicType.Display,
-                            lineHeight = MusicType.HeadingLine,
-                            fontWeight = FontWeight.Bold,
-                            modifier = Modifier.spokenHeading()
-                        )
-                        Spacer(Modifier.height(5.dp))
-                        Text(
-                            text = stringResource(R.string.music_dl_local_subtitle),
-                            color = MusicPalette.textSecondary,
-                            fontSize = MusicType.Body
-                        )
-                    }
-                },
+            NuvioPageTop(
+                stringResource(R.string.music_p2_local_music),
+                Modifier.padding(horizontal = 26.dp),
+                stringResource(R.string.music_dl_local_subtitle),
                 actions = {
                     MusicButton(
                         icon = Icons.Default.FolderOpen,

@@ -12,6 +12,7 @@ import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import androidx.compose.foundation.border
 import androidx.compose.ui.draw.alpha
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withPermit
 import androidx.activity.compose.BackHandler
@@ -143,7 +144,7 @@ internal fun MuiUfcPage(
     val arts = rememberArts(shown)
     val ctx = LocalContext.current
     val dayFmt = remember { SimpleDateFormat("EEE", Locale.getDefault()) }
-    val dateFmt = remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
+    val dateFmt = remember { SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()) }
     val next = upcoming.firstOrNull()
     // A trailer per upcoming event (past ones: highlights). Its video is TheSportsDB's own when it has one, else the matching
     // upload of the official UFC channel (its public feed, matched by card number or the two main-event surnames). It always
@@ -178,7 +179,7 @@ internal fun MuiUfcPage(
                         UfcPoster(art, next, Modifier.fillMaxHeight().aspectRatio(2f / 3f))
                         Spacer(Modifier.width(24.dp))
                         Column(Modifier.weight(1f)) {
-                            val whenText = dayFmt.format(Date(next.startMs)).uppercase() + (if (hasRealTime(next)) " " + formatClock(next.startMs, use24h) else "")
+                            val whenText = com.nuvio.tv.livetv.sports.dayWord(ctx, next.startMs, now).uppercase() + (if (hasRealTime(next)) " " + formatClock(next.startMs, use24h) else "")
                             MuiText(stringResource(R.string.live_next_event, whenText), size = 15, weight = FontWeight.Bold, color = Color(0xFFE6E8EC))
                             MuiText(next.title, size = if (rememberIsMobileView()) 24 else 36, strong = true, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
                             val sub = listOfNotNull(next.subtitle, next.note).filter { it.isNotBlank() }.joinToString(" · ")
@@ -203,7 +204,7 @@ internal fun MuiUfcPage(
                         val art = arts[ev.id]
                         val image = art?.thumb ?: art?.fanart ?: art?.banner ?: art?.poster
                         Column(Modifier.width(CARD_W)) {
-                            MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = RoundedCornerShape(16.dp), scale = 1f, card = true, onClick = {
+                            MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = com.nuvio.tv.ui.components.pageCardShape(16.dp), scale = 1f, card = true, onClick = {
                                 scope.launch {
                                     val own = art?.video?.takeIf { it.isNotBlank() }
                                     val clip = if (own != null) {
@@ -212,7 +213,7 @@ internal fun MuiUfcPage(
                                     if (clip != null) onPlayClip(clip) else LiveTvNotice.show(noVideo)
                                 }
                             }) { _ ->
-                                Box(Modifier.fillMaxSize().skinCard(RoundedCornerShape(16.dp), Mui.Raised)) {
+                                Box(Modifier.fillMaxSize().skinCard(com.nuvio.tv.ui.components.pageCardShape(16.dp), Mui.Raised)) {
                                     if (image != null) AsyncImage(model = artRequest(image, 440, 248), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
                                     else Box(Modifier.fillMaxSize().angleGradient(listOf(vivid(base), cardMiddle(vivid(base), vivid(companion(base))), vivid(companion(base))), 135f, listOf(0f, 0.5f, 1f)), contentAlignment = Alignment.Center) {
                                         MuiText(shortName(ev.title), size = 20, weight = FontWeight.Black, maxLines = 2, align = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 40.dp))
@@ -243,10 +244,10 @@ internal fun MuiUfcPage(
                     val featured = next != null && ev.id == next.id && (sameDay(ev.startMs, now) || ev.startMs - now < 7 * 24 * 3_600_000L)
                     val over = ev.state == GameState.POST
                     Column(Modifier.width(if (featured) 132.dp else 112.dp)) {
-                        MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(2f / 3f), shape = RoundedCornerShape(14.dp), scale = 1f, card = true, onClick = { onOpen(ev) }) { _ ->
+                        MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(2f / 3f), shape = com.nuvio.tv.ui.components.pageCardShape(14.dp), scale = 1f, card = true, onClick = { onOpen(ev) }) { _ ->
                             Box(Modifier.fillMaxSize()) {
                                 UfcPoster(arts[ev.id], ev, Modifier.fillMaxSize().alpha(if (over) 0.78f else 1f))
-                                if (featured) Box(Modifier.fillMaxSize().border(3.dp, Mui.accent, RoundedCornerShape(14.dp)))
+                                if (featured) Box(Modifier.fillMaxSize().border(3.dp, Mui.accent, com.nuvio.tv.ui.components.pageCardShape(14.dp)))
                                 val tag = when { featured && sameDay(ev.startMs, now) -> "TODAY"; featured -> "NEXT"; over -> "REPLAY"; else -> null }
                                 if (tag != null) Box(Modifier.align(Alignment.BottomStart).padding(6.dp).clip(RoundedCornerShape(6.dp)).background(if (featured) Mui.accent else Color(0xB3000000)).padding(horizontal = 7.dp, vertical = 2.dp)) {
                                     MuiText(tag, size = 11, weight = FontWeight.Black)
@@ -268,7 +269,7 @@ internal fun MuiUfcPage(
 private fun UfcPoster(art: EventArt?, ev: SportsEvent, modifier: Modifier) {
     val url = art?.poster ?: art?.thumb ?: art?.fanart
     var failed by remember(url) { androidx.compose.runtime.mutableStateOf(false) }
-    Box(modifier.skinCard(RoundedCornerShape(14.dp), Mui.Raised)) {
+    Box(modifier.skinCard(com.nuvio.tv.ui.components.pageCardShape(14.dp), Mui.Raised)) {
         if (url != null && !failed) {
             AsyncImage(model = artRequest(url, 320, 480), contentDescription = ev.title, contentScale = ContentScale.Crop, alignment = Alignment.TopCenter, modifier = Modifier.fillMaxSize(), onError = { failed = true })
         } else {
@@ -314,6 +315,7 @@ internal fun MuiUfcEventPage(
 ) {
     val noneShow = stringResource(R.string.mui_none_of_channels)
     BackHandler(onBack = onBack)
+    com.nuvio.tv.mobile.MobileInnerPage()
     val matches by vm.matches.collectAsStateWithLifecycle()
     val vod by vm.repo.vodMatches.collectAsStateWithLifecycle()
     val vids by vm.repo.videoMatches.collectAsStateWithLifecycle()
@@ -327,7 +329,7 @@ internal fun MuiUfcEventPage(
     val channels = matches[ev.id].orEmpty().sortedByDescending { it.score }
     val replays = vod[ev.id].orEmpty() + vids[ev.id].orEmpty()
     val reminded = follows.reminders.any { it.eventId == ev.id }
-    val dateFmt = remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
+    val dateFmt = remember { SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()) }
     val first = remember { androidx.compose.ui.focus.FocusRequester() }
     androidx.compose.runtime.LaunchedEffect(ev.id) { runCatching { first.requestFocus() } }
     val about = ev.about?.takeIf { it.isNotBlank() }

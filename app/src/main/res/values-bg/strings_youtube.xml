@@ -91,7 +91,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Кадър от самото видео"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Филтрира какво показва страницата на nuTube. Историята никога не се филтрира."</string>
     <string name="nutube_settings_hide_shorts">"Скриване на Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Вертикални клипове под минута"</string>
+    <string name="nutube_settings_short_vertical_videos">"Вертикални клипове под минута. Търсенето все още има ред за тях"</string>
+    <string name="nutube_preview_with_sound">"Със звук"</string>
+    <string name="nutube_preview_no_sound">"Без звук"</string>
     <string name="nutube_settings_hide_watched_videos">"Скриване на гледаното"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Пропуска видеоклипове, които почти сте изгледали тук или в профила си"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Скриване на видео, което още не е на живо"</string>

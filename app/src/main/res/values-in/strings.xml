@@ -2228,7 +2228,7 @@
     <string name="appearance_launcher_artwork">Gambar Peluncur</string>
     <string name="appearance_launcher_artwork_subtitle">Pilih bagaimana Nuvio tampil di layar utama TV Anda</string>
     <string name="ambient_mode_title">Mode Ambien</string>
-    <string name="ambient_mode_subtitle">Tampilkan gambar dari katalog Anda saat TV sedang tidak digunakan</string>
+    <string name="ambient_mode_subtitle">Tampilkan artwork dari katalog Anda atau foto sendiri saat TV tidak digunakan</string>
     <string name="ambient_mode_enabled_subtitle">Isi layar dengan latar belakang setelah beberapa saat tanpa input remote</string>
     <string name="ambient_mode_timeout">Mulai Setelah</string>
     <string name="ambient_mode_timeout_subtitle">Berapa lama menunggu sebelum Mode Ambien dimulai</string>
@@ -3453,4 +3453,5 @@
     <string name="profile_pin_unlock_action">Buka kunci</string>
     <string name="subtitle_on">Aktif</string>
     <string name="livetv_guide_filter_unknown_help">Aktifkan Sertakan bahasa tak dikenal di filter Channel untuk menampilkan feed tanpa label bahasa.</string>
+    <string name="settings_integrations_subtitle">Akun pelacakan Anda, dan layanan yang didukung Nuvio</string>
 </resources>

@@ -16,12 +16,6 @@
     <string name="iptv_gt_from_time">"Nga %1$s"</string>
     <string name="iptv_gt_live_time">"Direkt %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s pas transmetimit direkt"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ lëviz · OK luaj/ndalo"</string>
-    <string name="iptv_gt_seek_hint">"▲ Lart për të lëvizur në video"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d ndeshje"</item>
-        <item quantity="other">"%1$d ndeshje"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"KTHEHU"</string>
     <string name="iptv_gt_key_switch_list">"ndërro listën"</string>
     <string name="iptv_gt_key_pick_list">"zgjidh një listë"</string>

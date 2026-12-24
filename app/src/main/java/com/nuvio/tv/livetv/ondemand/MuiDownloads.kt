@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -28,11 +29,6 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.Movie
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.SmartDisplay
-import androidx.compose.material.icons.filled.MusicNote
 import androidx.compose.material.icons.filled.Replay
 import androidx.compose.material.icons.filled.AccountCircle
 import androidx.compose.material.icons.automirrored.filled.DriveFileMove
@@ -72,15 +68,15 @@ import com.nuvio.tv.livetv.mui.MuiPill
 import com.nuvio.tv.livetv.mui.muiRememberFocus
 import com.nuvio.tv.livetv.mui.muiGlowPadding
 import com.nuvio.tv.livetv.mui.muiGlowRoom
-import com.nuvio.tv.livetv.mui.MuiTopBarHeight
 import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.livetv.mui.MuiProgress
 import com.nuvio.tv.livetv.mui.MuiText
+import com.nuvio.tv.livetv.mui.MuiTopLine
 import com.nuvio.tv.livetv.mui.MuiTitleHero
 import com.nuvio.tv.livetv.record.MuiTitleRow
 import com.nuvio.tv.livetv.record.RecordingStorage
 import java.util.Locale
-import com.nuvio.tv.livetv.mui.MuiTopBarGap
+import com.nuvio.tv.livetv.mui.MuiTab
 import com.nuvio.tv.livetv.mui.muiTopBarRow
 
 /*
@@ -116,42 +112,36 @@ internal fun MuiDownloadsHeader(
     onMoveAll: () -> Unit,
     onSettings: () -> Unit,
 ) {
-    Row(Modifier.muiTopBarRow().mobileRowScroll(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
-        Row(
-            Modifier.focusProperties { enter = { tabReqs[tab] } }.focusGroup(),
-            horizontalArrangement = Arrangement.spacedBy(10.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            // Tabs always show their names.
-            listOf(
-                Triple(stringResource(R.string.mui_dl_all), Icons.Filled.Apps, MUI_DL_ALL),
-                Triple(stringResource(R.string.iptv_od_movies), Icons.Filled.Movie, MUI_DL_MOVIES),
-                Triple(stringResource(R.string.iptv_od_series), Icons.Filled.VideoLibrary, MUI_DL_SERIES),
-            ).let { if (showVideos) it + Triple(stringResource(R.string.nutube_dl_videos), Icons.Filled.SmartDisplay, MUI_DL_VIDEOS) else it }
-            .let { if (showMusic) it + Triple(stringResource(R.string.dl_music_tab), Icons.Filled.MusicNote, MUI_DL_MUSIC) else it }
-            .forEach { (text, icon, index) ->
-                MuiTopRound(
-                    icon, text,
-                    selected = tab == index,
-                    requester = tabReqs[index],
-                    showName = true,
-                    onFocusChange = { if (it && tab != index) onTab(index) },
-                    onClick = { onTab(index) },
-                )
-            }
+    MuiTopLine(tabs = {
+        // Tabs always show their names.
+        listOf(
+            stringResource(R.string.mui_dl_all) to MUI_DL_ALL,
+            stringResource(R.string.iptv_od_movies) to MUI_DL_MOVIES,
+            stringResource(R.string.iptv_od_series) to MUI_DL_SERIES,
+        ).let { if (showVideos) it + (stringResource(R.string.nutube_dl_videos) to MUI_DL_VIDEOS) else it }
+        .let { if (showMusic) it + (stringResource(R.string.dl_music_tab) to MUI_DL_MUSIC) else it }
+        .forEach { (text, index) ->
+            MuiTab(
+                text,
+                selected = tab == index,
+                requester = tabReqs[index],
+                onFocusChange = { if (it && tab != index) onTab(index) },
+                onClick = { onTab(index) },
+            )
         }
-        Spacer(Modifier.weight(1f))
+    }, buttons = {
         if (savingText != null && !com.nuvio.tv.mobile.rememberIsMobileView()) MuiText(savingText, size = 14, color = Mui.Dim)
         if (canMoveAll) MuiTopRound(Icons.AutoMirrored.Filled.DriveFileMove, stringResource(R.string.iptv_od_move_all), onClick = onMoveAll)
-        // A plain round ⚙ (its name shows while highlighted). It opens the folder picker: the only download setting.
+        // A plain round ⚙. It opens the folder picker: the only download setting.
         MuiTopRound(
             Icons.Default.Settings,
             stringResource(if (folderChosen) R.string.mui_dl_settings else R.string.iptv_od_choose_dl_folder),
             selected = !folderChosen,
+            iconOnly = folderChosen, // Until a folder is picked the name says what is missing
             requester = folderRequester,
             onClick = onSettings,
         )
-    }
+    })
 }
 
 /** "Downloading": what it is, how far along, and Cancel. */
@@ -163,7 +153,7 @@ internal fun MuiDownloadingNow(entry: VodDownload, onCancel: () -> Unit, onMenu:
     val progress = if (entry.total > 0) stringResource(R.string.iptv_od_progress, RecordingStorage.sizeLabel(context, entry.bytes), RecordingStorage.sizeLabel(context, entry.total), entry.percent())
         else RecordingStorage.sizeLabel(context, entry.bytes)
     Row(
-        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Card).padding(horizontal = 16.dp, vertical = 8.dp),
+        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(NuvioTheme.radii.lg), Mui.Card).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -171,7 +161,7 @@ internal fun MuiDownloadingNow(entry: VodDownload, onCancel: () -> Unit, onMenu:
         MuiText(label, size = 15, color = Mui.Text.copy(alpha = 0.8f), modifier = Modifier.weight(1f))
         if (!com.nuvio.tv.mobile.rememberIsMobileView()) MuiProgress(entry.fraction(), Modifier.width(220.dp))
         MuiText(progress, size = 14, color = Mui.Dim)
-        MuiPill(stringResource(R.string.iptv_od_cancel), selected = false, height = 32.dp, onLong = onMenu, onClick = onCancel)
+        MuiPill(stringResource(R.string.iptv_od_cancel), selected = false, small = true, onLong = onMenu, onClick = onCancel)
     }
 }
 
@@ -386,7 +376,7 @@ internal fun MuiDownloadsTab(
         val buttonReq = remember(shown.key) { FocusRequester() }
         val showName = if (shown is DlShow) shown.s.name else (shown as DlMovie).d.shown().show
         Column(
-            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(20.dp), Mui.Card)
+            Modifier.weight(1f).fillMaxHeight().skinCard(RoundedCornerShape(NuvioTheme.radii.xxl), Mui.Card)
                 .focusProperties {
                     enter = { (lastEpisodeId?.let { episodeReqs[it] } ?: episodeReqs.values.firstOrNull()) ?: buttonReq }
                     // Left out of the card: back to the show you were on.
@@ -494,15 +484,15 @@ private fun MuiDownloadRow(
         modifier = Modifier.fillMaxWidth().onPreviewKeyEvent { e ->
             if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onMenu(); true } else false
         },
-        shape = RoundedCornerShape(12.dp),
-        scale = 1f,
+        shape = com.nuvio.tv.ui.components.pageCardShape(12.dp),
+        row = true,
         requester = requester,
         onFocusChange = { if (it) onFocus() },
         onLong = onMenu,
         onClick = onClick,
     ) { focused ->
         Column(
-            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(12.dp), if (focused) Mui.Raised else Color.Transparent)
+            Modifier.fillMaxWidth().skinCard(com.nuvio.tv.ui.components.pageCardShape(12.dp), Color.Transparent)
                 .padding(horizontal = 14.dp).padding(bottom = if (focused) 10.dp else 0.dp),
         ) {
             // The line itself, the same height on every row.
@@ -561,7 +551,7 @@ private fun MuiDownloadMovieCard(
     val active = d.status == VodDownloadStatus.QUEUED || d.status == VodDownloadStatus.DOWNLOADING
     val firstReq = remember(d.id) { FocusRequester() }
     Column(
-        modifier.skinCard(RoundedCornerShape(20.dp), Mui.Card)
+        modifier.skinCard(RoundedCornerShape(NuvioTheme.radii.xxl), Mui.Card)
             .focusProperties { enter = { firstReq } }
             .focusGroup()
             .onPreviewKeyEvent { e ->
@@ -652,7 +642,7 @@ private fun MuiDownloadVideoCard(
     val resume = complete && !offline && watched in 1..94
     val firstReq = remember(d.id) { FocusRequester() }
     Column(
-        modifier.skinCard(RoundedCornerShape(20.dp), Mui.Card)
+        modifier.skinCard(RoundedCornerShape(NuvioTheme.radii.xxl), Mui.Card)
             .focusProperties { enter = { firstReq } }
             .focusGroup()
             .onPreviewKeyEvent { e ->

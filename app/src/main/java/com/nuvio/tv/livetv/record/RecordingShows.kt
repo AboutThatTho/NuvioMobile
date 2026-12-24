@@ -2,15 +2,13 @@
 
 package com.nuvio.tv.livetv.record
 
-import com.nuvio.tv.livetv.ui.LiveLook
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.focusGroup
 import com.nuvio.tv.R
-import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -170,81 +168,6 @@ internal fun recordingEpisodeName(rec: LiveTvRecording, names: Map<String, Strin
 
 private fun newestOf(show: RecordedShow): LiveTvRecording = show.episodes.maxByOrNull { airedMs(it) } ?: show.episodes.first()
 
-/** A folder in the Recorded tab: the show's poster stacked, how many episodes, how many are new. */
-@Composable
-internal fun RecordedFolderCard(
-    show: RecordedShow,
-    poster: String?,
-    watched: Int,
-    fresh: Int,
-    modifier: Modifier,
-    onClick: () -> Unit,
-    onMenu: () -> Unit
-) {
-    var focused by remember { mutableStateOf(false) }
-    val colors = NuvioTheme.colors
-    val shape = RoundedCornerShape(liveCorner())
-    val layer = com.nuvio.tv.livetv.ui.guideSurfaceVariant()
-    val top = RoundedCornerShape(topStart = 8.dp, topEnd = 8.dp)
-    val newest = newestOf(show)
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .onFocusChanged { focused = it.isFocused }
-            .onPreviewKeyEvent { e ->
-                if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onMenu(); true } else false
-            }
-            .okTapOrHold(onTap = onClick, onHold = onMenu)
-            .combinedClickable(
-                role = Role.Button,
-                interactionSource = remember { MutableInteractionSource() },
-                indication = null,
-                onClick = onClick,
-                onLongClick = onMenu
-            ),
-        verticalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        Box(Modifier.fillMaxWidth()) {
-            Box(Modifier.align(Alignment.TopCenter).fillMaxWidth(0.86f).height(16.dp).clip(top).background(layer.copy(alpha = 0.55f)))
-            Box(Modifier.align(Alignment.TopCenter).padding(top = 5.dp).fillMaxWidth(0.93f).height(16.dp).clip(top).background(layer.copy(alpha = 0.8f)))
-            PosterThumb(
-                poster, newest.channelLogo, show.title,
-                Modifier
-                    .padding(top = 10.dp)
-                    .fillMaxWidth()
-                    .aspectRatio(2f / 3f)
-                    .border(2.dp, if (focused) colors.FocusRing else androidx.compose.ui.graphics.Color.Transparent, shape)
-            ) {
-                if (fresh > 0) {
-                    Box(
-                        Modifier.align(Alignment.TopEnd).padding(8.dp).clip(RoundedCornerShape(50))
-                            .background(colors.Secondary).padding(horizontal = 9.dp, vertical = 2.dp)
-                    ) { LiveText(stringResource(R.string.iptv_recui_n_new, fresh), size = LiveType.Small, weight = FontWeight.Bold, color = colors.Background) }
-                }
-                Box(
-                    Modifier.align(Alignment.BottomStart).padding(8.dp).clip(RoundedCornerShape(6.dp))
-                        .background(LiveLook.Shade.copy(alpha = 0.7f)).padding(horizontal = 8.dp, vertical = 3.dp)
-                ) {
-                    LiveText(androidx.compose.ui.res.pluralStringResource(R.plurals.iptv_recui_episodes, show.episodes.size, show.episodes.size), size = LiveType.Small, weight = FontWeight.SemiBold, color = LiveLook.OnImage)
-                }
-            }
-        }
-        LiveText(
-            show.title,
-            size = LiveType.Body,
-            weight = FontWeight.SemiBold,
-            color = if (focused) colors.TextPrimary else colors.TextPrimary.copy(alpha = 0.9f),
-            marquee = focused
-        )
-        LiveText(
-            (if (watched >= show.episodes.size) stringResource(R.string.iptv_recui_all_watched) else stringResource(R.string.iptv_recui_watched_of, watched, show.episodes.size)) +
-                " · " + shortDayLabel(androidx.compose.ui.platform.LocalContext.current, airedMs(newest)),
-            size = LiveType.Small,
-            color = colors.TextSecondary
-        )
-    }
-}
-
 /**
  * A folder opened: the show on the left with Play (the next episode you haven't watched), and
  * its episodes in order on the right, each marked Watched, how long is left, or New.
@@ -270,6 +193,7 @@ internal fun RecordedShowPage(
     pageFocus: FocusRequester? = null
 ) {
     androidx.activity.compose.BackHandler(onBack = onClose)
+    com.nuvio.tv.mobile.MobileInnerPage()
     val colors = NuvioTheme.colors
     val states = remember(show, resumeTick) {
         show.episodes.associate { it.id to EpisodeState(isWatched(it), resumeOf(it)) }
@@ -312,16 +236,13 @@ internal fun RecordedShowPage(
             }
             .focusGroup()
     ) {
-        com.nuvio.tv.livetv.ui.ThemeGlow(backdrop, Modifier.fillMaxWidth().height(260.dp))
-        Row(
-            Modifier.fillMaxSize().padding(start = 56.dp, end = 48.dp, top = 32.dp),
-            horizontalArrangement = Arrangement.spacedBy(40.dp)
-        ) {
+        // A phone held upright: one page to scroll, the show and its buttons over the episodes.
+        val upright = com.nuvio.tv.mobile.rememberIsMobileView()
+        val side: @Composable () -> Unit = {
             // Everything fits without scrolling (a scrolling column jumped as Play took the
             // highlight): when room is short the thumbnail gives way, the buttons never do.
             Column(
-                Modifier.width(310.dp).fillMaxHeight()
-                    .padding(bottom = 32.dp)
+                (if (upright) Modifier.fillMaxWidth() else Modifier.width(310.dp).fillMaxHeight().padding(bottom = 32.dp))
                     .onPreviewKeyEvent { e ->
                         if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionRight) { toEpisodes(); true } else false
                     },
@@ -333,7 +254,7 @@ internal fun RecordedShowPage(
                 }
                 ArtThumb(
                     art[newestOf(show).id], newestOf(show).channelLogo, show.title,
-                    Modifier.weight(1f, fill = false).widthIn(max = 263.dp).aspectRatio(16f / 9f)
+                    (if (upright) Modifier.fillMaxWidth() else Modifier.weight(1f, fill = false).widthIn(max = 263.dp)).aspectRatio(16f / 9f)
                 )
                 LiveText(show.title, size = LiveType.Big, weight = FontWeight.Bold, maxLines = 2)
                 PillButton(
@@ -351,29 +272,34 @@ internal fun RecordedShowPage(
                 }
                 PillButton(stringResource(R.string.iptv_recui_delete_all_episodes), primary = false, modifier = Modifier.fillMaxWidth().focusRequester(buttons[3]), onFocus = { if (it) lastButton = 3 }, onClick = onDeleteAll, onMenu = onDeleteAll)
             }
+        }
+        val episodes: @Composable (Modifier) -> Unit = { width ->
             Column(
-                Modifier.weight(1f).onPreviewKeyEvent { e ->
+                width.onPreviewKeyEvent { e ->
                     if (e.type == KeyEventType.KeyDown && e.key == Key.DirectionLeft) {
                         runCatching { buttons[lastButton].requestFocus() }.onFailure { runCatching { buttons[0].requestFocus() } }
                         true
                     } else false
                 }
             ) {
-                EpisodesHeader(
-                    listOf(
-                        pluralStringResource(R.plurals.iptv_recui_episodes, show.episodes.size, show.episodes.size),
-                        stringResource(R.string.iptv_recui_watched_count, watchedCount),
-                        stringResource(R.string.iptv_recui_new_count, freshCount).takeIf { freshCount > 0 },
-                        durationLabel(androidx.compose.ui.platform.LocalContext.current, totalSec).takeIf { totalSec > 0 },
-                        sizeLabel(totalBytes).takeIf { totalBytes > 0 }
-                    ).filterNotNull()
-                )
-                Spacer(Modifier.height(12.dp))
+                if (!upright) {
+                    EpisodesHeader(
+                        listOf(
+                            pluralStringResource(R.plurals.iptv_recui_episodes, show.episodes.size, show.episodes.size),
+                            stringResource(R.string.iptv_recui_watched_count, watchedCount),
+                            stringResource(R.string.iptv_recui_new_count, freshCount).takeIf { freshCount > 0 },
+                            durationLabel(androidx.compose.ui.platform.LocalContext.current, totalSec).takeIf { totalSec > 0 },
+                            sizeLabel(totalBytes).takeIf { totalBytes > 0 }
+                        ).filterNotNull()
+                    )
+                    Spacer(Modifier.height(12.dp))
+                }
                 LazyColumn(
                     state = listState,
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                     contentPadding = PaddingValues(bottom = 40.dp)
                 ) {
+                    if (upright) item(key = "show") { side() }
                     items(show.episodes, key = { it.id }) { rec ->
                         EpisodeRow(
                             rec = rec,
@@ -389,6 +315,14 @@ internal fun RecordedShowPage(
                     }
                 }
             }
+        }
+        if (upright) episodes(Modifier.fillMaxSize().padding(horizontal = NuvioTheme.spacing.md))
+        else Row(
+            Modifier.fillMaxSize().padding(start = 56.dp, end = 48.dp, top = 32.dp),
+            horizontalArrangement = Arrangement.spacedBy(40.dp)
+        ) {
+            side()
+            episodes(Modifier.weight(1f))
         }
     }
 }
@@ -439,16 +373,13 @@ private fun EpisodeRow(
     var focused by remember { mutableStateOf(false) }
     val colors = NuvioTheme.colors
     val shape = RoundedCornerShape(liveCorner())
-    val (bg, ring) = cardColors(focused)
     val fraction = state.resumeMs?.let { ms -> if (rec.durationSec > 0) (ms / 1000.0 / rec.durationSec).toFloat().coerceIn(0f, 1f) else null }
     val minutesLeft = state.resumeMs?.let { ms -> ((rec.durationSec * 1000 - ms) / 60_000).toInt().coerceAtLeast(1) }
     val failed = rec.status == RecordingStatus.FAILED
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(bg)
-            .border(2.dp, ring, shape)
+            .nuvioRowLook(focused, shape, com.nuvio.tv.livetv.ui.guideSurface(), androidx.compose.foundation.BorderStroke(1.dp, com.nuvio.tv.livetv.ui.GuideGlassEdge))
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e ->
                 if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onMenu(); true } else false

@@ -179,7 +179,6 @@ internal fun MusicHero(picks: List<MusicHeroPick>, state: MusicHeroState, onPlay
                 Text(
                     text = item.title,
                     color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
                     fontSize = if (upright) MusicType.Big else MusicType.Display,
                     lineHeight = MusicType.HeadingLine,
                     fontWeight = FontWeight.Bold,

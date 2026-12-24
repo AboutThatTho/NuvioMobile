@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -35,11 +36,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.modern.ModernPrefs
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuHeading
@@ -80,7 +77,7 @@ private fun DesignBody(content: @Composable () -> Unit) {
 private val LocalDialogDensity = compositionLocalOf<Density?> { null }
 
 @Composable
-private fun NuvioSize(content: @Composable () -> Unit) {
+internal fun NuvioSize(content: @Composable () -> Unit) {
     CompositionLocalProvider(LocalDensity provides (LocalDialogDensity.current ?: LocalDensity.current), content = content)
 }
 
@@ -106,6 +103,9 @@ internal class MuiItem(
 
 /** More rows than this are only built as they scroll into view. */
 private const val LONG_LIST = 30
+
+/** A menu that opens with the highlight past this row starts scrolled to it, so the row is never cut off at the bottom. */
+private const val FAR_DOWN = 4
 
 /** A menu of the redesigned screens, drawn as Nuvio's long-press menu ([NuvioMenuDialog]). */
 @Composable
@@ -133,7 +133,7 @@ internal fun MuiMenu(
         ?: items.indexOfFirst { !it.header }.coerceAtLeast(0)
     // Decided once: a menu whose list grows while it is open must not change its window.
     val listed = remember {
-        wide || top != null || header != null || items.size > LONG_LIST || items.any { it.logo != null || it.flag != null }
+        wide || top != null || header != null || items.size > LONG_LIST || startAt > FAR_DOWN || items.any { it.logo != null || it.flag != null }
     }
     val listState = rememberLazyListState(initialFirstVisibleItemIndex = (startAt - 3).coerceAtLeast(0))
     LaunchedEffect(items.any { !it.header }, focusKey) {
@@ -239,18 +239,11 @@ internal fun NuvioDialogButton(
     onFocusChange: (Boolean) -> Unit = {},
     onLong: (() -> Unit)? = null,
 ) = NuvioSize {
-    Button(
-        onClick = onClick,
-        onLongClick = onLong,
-        modifier = modifier
-            .then(if (requester != null) Modifier.focusRequester(requester) else Modifier)
-            .onFocusChanged { onFocusChange(it.isFocused) }
-            .mobileTap(onClick = onClick, onLongPress = onLong),
-        colors = ButtonDefaults.colors(
-            containerColor = if (selected) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
-            contentColor = if (selected) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextPrimary,
-        ),
-    ) { Text(text, maxLines = 1) }
+    NuvioActionButton(
+        text, onClick,
+        modifier.then(if (requester != null) Modifier.focusRequester(requester) else Modifier).onFocusChanged { onFocusChange(it.isFocused) },
+        primary = selected, onLongClick = onLong,
+    )
 }
 
 /** A one-line text box in a pop-up: the keyboard's Done or [confirmLabel] saves, Cancel or Back closes. */

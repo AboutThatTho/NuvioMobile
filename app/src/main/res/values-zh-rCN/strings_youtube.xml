@@ -92,7 +92,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"取自视频内部的静止画面"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"筛选 nuTube 页面显示的内容。历史记录从不筛选。"</string>
     <string name="nutube_settings_hide_shorts">"隐藏 Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"不到一分钟的竖屏短片"</string>
+    <string name="nutube_settings_short_vertical_videos">"不到一分钟的竖屏短片。搜索中仍有一行显示它们"</string>
+    <string name="nutube_preview_with_sound">"有声"</string>
+    <string name="nutube_preview_no_sound">"无声"</string>
     <string name="nutube_settings_hide_watched_videos">"隐藏已看过的内容"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"排除你在此处或你的账户上几乎看完的视频"</string>
     <string name="nutube_settings_hide_upcoming_videos">"隐藏尚未开始的直播视频"</string>

@@ -16,12 +16,6 @@
     <string name="iptv_gt_from_time">"%1$s itibarıyla"</string>
     <string name="iptv_gt_live_time">"Canlı %1$s"</string>
     <string name="iptv_gt_behind_live">"Canlının %1$s gerisinde"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ sar · OK oynat/duraklat"</string>
-    <string name="iptv_gt_seek_hint">"▲ Sarmak için yukarı"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d maç"</item>
-        <item quantity="other">"%1$d maç"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"GERİ"</string>
     <string name="iptv_gt_key_switch_list">"liste değiştir"</string>
     <string name="iptv_gt_key_pick_list">"liste seç"</string>

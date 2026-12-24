@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Adatok betöltése…</string>
     <string name="iptv_od_choose_version">Válassz verziót</string>
     <string name="iptv_od_play">Lejátszás</string>
-    <string name="iptv_od_play_version">Lejátszás · %1$s</string>
     <string name="iptv_od_season">%1$d. évad</string>
     <string name="iptv_od_no_episodes">A szolgáltató nem adott meg epizódokat.</string>
     <string name="iptv_od_download">Letöltés</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Mentés ide: %1$s</string>
     <string name="iptv_od_saving_to_free">Mentés ide: %1$s · %2$s szabad</string>
     <string name="iptv_od_choose_dl_folder">Letöltési mappa kiválasztása</string>
-    <string name="iptv_od_change_folder">Mappa módosítása</string>
     <string name="iptv_od_no_downloads">Még nincs letöltés</string>
     <string name="iptv_od_no_downloads_folder">Válassz letöltési mappát, majd tölts le filmeket és epizódokat az On Demandból.</string>
     <string name="iptv_od_no_downloads_hint">Az On Demandból letöltött filmek és epizódok itt jelennek meg.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Sor</string>
     <string name="iptv_od_no_movies">Még nincs mentett film.</string>
     <string name="iptv_od_no_episodes_saved">Még nincs letöltött epizód.</string>
-    <string name="iptv_od_queue_empty">Semmi sem vár. A várakozó vagy félbemaradt letöltések itt jelennek meg.</string>
     <string name="iptv_od_remove_all_of">Mindent eltávolítasz innen: %1$s?</string>
     <string name="iptv_od_episode_count">Epizódok: %1$d</string>
     <string name="iptv_od_episodes_with_files">Epizódok: %1$d, a mentett fájlokkal együtt</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Mentve · %1$s</string>
     <string name="iptv_od_download_failed">A letöltés sikertelen</string>
     <string name="iptv_od_progress">%1$s / %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Epizód</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK az újrapróbáláshoz</string>
     <string name="iptv_od_waiting">Várakozik</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">Sorozat</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Nem sikerült megnyitni a letöltési mappát.</string>
-    <string name="iptv_od_download_badge">"LETÖLT"</string>
     <string name="iptv_od_adding_genres">"Műfajok hozzáadása… még %1$s"</string>
     <string name="iptv_od_find_in">Keresés az On Demandban</string>
     <string name="iptv_od_find_none">Nincs találat. Próbálj rövidebb nevet, vagy azt, amelyet a szolgáltatód használ.</string>

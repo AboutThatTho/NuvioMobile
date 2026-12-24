@@ -258,7 +258,6 @@
     <string name="sportsui_live_now">ЗАРАЗ НАЖИВО</string>
     <string name="sportsui_live_now_title">Зараз наживо</string>
     <string name="sportsui_live_table">Таблиця наживо</string>
-    <string name="sportsui_loading_details">Завантаження деталей гри…</string>
     <string name="sportsui_looking_channel">Шукаю канал для %1$s…</string>
     <string name="sportsui_looking_channels">Переглядаю ваші канали…</string>
     <string name="sportsui_looking_replays">Шукаю повтори та найкращі моменти…</string>
@@ -321,7 +320,6 @@
     <string name="sportsui_nothing_coming_up">Поки нічого не заплановано.</string>
     <string name="sportsui_nothing_day">Нічого в цей день.</string>
     <string name="sportsui_nothing_in_sport">У %1$s поки нічого не заплановано.</string>
-    <string name="sportsui_nothing_more">Про цю гру поки більше нічого.</string>
     <string name="sportsui_nothing_now">Зараз нічого немає.</string>
     <string name="sportsui_nothing_teams_day">Нічого від ваших команд у цей день.</string>
     <string name="sportsui_nothing_yet">Поки нічого: виберіть команду нижче.</string>
@@ -490,7 +488,6 @@
     <string name="sportsui_tables_none">Жодна з ваших ліг не має таблиці (кубки, гольф, теніс і бої — ні).</string>
     <string name="sportsui_tables_show_scores_bar">Виберіть «Показувати рахунки» на панелі «Спорт», щоб побачити таблиці.</string>
     <string name="sportsui_tables_show_scores_hub">Поверніться до Sports Hub і виберіть «Показувати рахунки», щоб побачити таблиці.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ вкладки · «Назад»: закрити</string>
     <string name="sportsui_team_stats">СТАТИСТИКА КОМАНД</string>
     <string name="sportsui_teams">Команди</string>
     <string name="sportsui_teams_failed">Не вдалося отримати команди цієї ліги. Спробуйте ще раз за деякий час.</string>
@@ -567,7 +564,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Посилань ще немає. На грі утримуйте OK → «Виправити канал», виберіть правильний канал, а потім виберіть мережу або команду, щоб і надалі його використовувати.</string>
     <string name="sportsui_settings_notice_updating">Оновлення спорту…</string>
     <string name="sportsui_settings_notice_removed">Видалено: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Сторінку Спорт, нагадування про матчі та рахунки на інформаційній панелі вимкнено. Увімкнути й вимкнути: Налаштування → Меню та функції."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Сторінку Спорт, нагадування про матчі та рахунки на інформаційній панелі вимкнено. Увімкнути й вимкнути: Налаштування → Бічна панель."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Порядок рядків ваших команд і ліг у «Мій Спорт»"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"«Усі події» показує ліги вашого регіону та все, за чим ви стежите"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV відстає від живого матчу. Рахунки, час гри, результати та сповіщення про голи чекають стільки часу, щоб не з\'явитися раніше, ніж ви це побачите"</string>

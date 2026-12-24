@@ -311,7 +311,6 @@
     <string name="music_integrations_subtitle">"scrobble、プレイリストのインポート、自分のサーバー。"</string>
     <string name="music_settings_detail_radio">"キューが終わるとラジオミックスを始めます。"</string>
     <string name="music_settings_detail_skip_silence">"曲中の長い無音部分をスキップします。"</string>
-    <string name="music_settings_pauses_in">"%1$s後に一時停止します。"</string>
     <string name="music_account_scan_or_go">"スマートフォンでコードを読み取るか、%1$s を開いて次を入力してください:"</string>
     <string name="music_settings_unsupported">"このデバイスは非対応です。選択内容は記憶されます。"</string>
     <string name="music_account_waiting_approve">"承認を待っています。"</string>
@@ -325,7 +324,6 @@
     <string name="music_settings_detail_keep_playing">"映画、Live TV、ライブラリを閲覧する間も音楽は続きます。動画が始まると一時停止します。"</string>
     <string name="music_settings_downloads_mobile">"モバイルデータでもダウンロードできます。"</string>
     <string name="music_settings_detail_lyrics_speed">"歌詞と進行バーは再生速度に合わせます。"</string>
-    <string name="music_settings_pauses_after">"指定した時間が経つと再生を一時停止します。"</string>
     <string name="music_webdav_subtitle">"自分のサーバーから音楽を再生します。"</string>
     <string name="music_waiting_for_phone">"スマートフォンを待っています。"</string>
     <string name="music_play_folder">"フォルダを再生"</string>

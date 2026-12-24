@@ -1,10 +1,10 @@
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.NuvioTile
 import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -67,7 +67,6 @@ import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Border
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -82,7 +81,6 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.home.MODERN_LANDSCAPE_LOGO_GRADIENT
-import com.nuvio.tv.ui.components.LightweightCard
 import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.mobile.mobileScrollX
@@ -542,12 +540,9 @@ private fun MixCard(
     content: @Composable BoxScope.() -> Unit
 ) {
     val shape = remember(corner) { RoundedCornerShape(corner) }
-    val ring = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
-    LightweightCard(
+    NuvioTile(
         onClick = onClick,
         shape = shape,
-        containerColor = NuvioTheme.colors.BackgroundCard,
-        focusedBorder = Border(border = ring, shape = shape),
         modifier = Modifier
             .width(width)
             .aspectRatio(16f / 9f)

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
 
@@ -150,6 +151,7 @@ internal fun SportsGameStrip(
     suspend fun requestKeyboardFocus(requester: FocusRequester?): Boolean {
         if (requester == null) return false
         val generation = ++focusGeneration[0]
+        if (com.nuvio.tv.mobile.MobileMode.phoneDevice) return false // Touch: nothing to highlight
         inputModeManager.requestInputMode(InputMode.Keyboard)
         repeat(4) {
             withFrameNanos { }
@@ -373,8 +375,10 @@ internal fun SportsGameStrip(
                         onClick = {
                             // The header is already attached. Do not queue a focus request that
                             // could outlive the mode change and take focus from its new cards.
-                            inputModeManager.requestInputMode(InputMode.Keyboard)
-                            runCatching { controlFocus[control.id]?.requestFocus(FocusDirection.Enter) }
+                            if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) {
+                                inputModeManager.requestInputMode(InputMode.Keyboard)
+                                runCatching { controlFocus[control.id]?.requestFocus(FocusDirection.Enter) }
+                            }
                             control.onClick()
                         },
                         modifier = Modifier.focusRequester(controlFocus.getValue(control.id))
@@ -575,26 +579,9 @@ private class StripControl(
 )
 
 @Composable
-private fun StripButton(control: StripControl, onClick: () -> Unit, modifier: Modifier) {
-    var focused by remember { mutableStateOf(false) }
-    LiveText(
-        control.label,
-        modifier = modifier.onFocusChanged { focused = it.isFocused }
-            .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp,
-                background = if (control.selected) NuvioTheme.colors.Secondary else SportsLook.Card)
-            .semantics { if (!control.enabled) disabled(); if (control.selected) this.selected = true }
-            .focusProperties { canFocus = true }
-            .clickable(role = Role.Button) { if (control.enabled) onClick() }
-            .padding(horizontal = 11.dp, vertical = 5.dp),
-        color = when {
-            control.selected -> NuvioTheme.colors.OnSecondary
-            control.enabled -> NuvioTheme.colors.TextPrimary
-            else -> NuvioTheme.colors.TextSecondary
-        },
-        size = SportsType.Small,
-        weight = if (control.selected) FontWeight.Bold else FontWeight.Medium,
-    )
-}
+private fun StripButton(control: StripControl, onClick: () -> Unit, modifier: Modifier) = NuvioActionButton(
+    control.label, { if (control.enabled) onClick() }, modifier.semantics { if (!control.enabled) disabled() }, selected = control.selected, compact = true
+)
 
 @Composable
 private fun StripStreamCard(
@@ -686,7 +673,7 @@ internal fun StripGameCard(
     }
     // Modern Interface: a game between two sides is the design's match card (team-colour glow,
     // both logos, the channel along the bottom). Same focus, click and long press as below.
-    if (com.nuvio.tv.livetv.ui.ModernLook.on && sides.size == 2) {
+    if (sides.size == 2) {
         val foot = channel?.channel?.name?.let { if (otherStreams > 0) "$it  +$otherStreams" else it }
             ?: if (upcoming != null) upcoming else "No matched channel"
         Box(

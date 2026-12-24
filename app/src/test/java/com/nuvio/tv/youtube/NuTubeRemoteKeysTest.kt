@@ -65,7 +65,7 @@ import org.robolectric.annotation.GraphicsMode
 /** nuTube's page driven by the remote's keys: the top line, rows of cards, and a channel's page. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // real text heights: whether a row fits on the page depends on them
 class NuTubeRemoteKeysTest {
     @get:Rule val compose = createComposeRule()

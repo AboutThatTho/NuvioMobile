@@ -266,7 +266,6 @@
     <string name="sportsui_live_now">ÉLŐ MOST</string>
     <string name="sportsui_live_now_title">Élő most</string>
     <string name="sportsui_live_table">Élő tabella</string>
-    <string name="sportsui_loading_details">A meccs részleteinek betöltése…</string>
     <string name="sportsui_looking_channel">Csatorna keresése ehhez: %1$s…</string>
     <string name="sportsui_looking_channels">Csatornáid áttekintése…</string>
     <string name="sportsui_looking_replays">Visszajátszások és összefoglalók keresése…</string>
@@ -327,7 +326,6 @@
     <string name="sportsui_nothing_coming_up">Még semmi nem jön.</string>
     <string name="sportsui_nothing_day">Ezen a napon semmi.</string>
     <string name="sportsui_nothing_in_sport">Még semmi nem jön a(z) %1$s ligában.</string>
-    <string name="sportsui_nothing_more">Még nincs több erről a meccsről.</string>
     <string name="sportsui_nothing_now">Most semmi nem megy.</string>
     <string name="sportsui_nothing_teams_day">Ezen a napon semmi a csapataidtól.</string>
     <string name="sportsui_nothing_yet">Még semmi: válassz egy csapatot alább.</string>
@@ -483,7 +481,6 @@
     <string name="sportsui_tables_none">Egyik ligádnak sincs tabellája (kupák, golf, tenisz és küzdősportok nincsenek).</string>
     <string name="sportsui_tables_show_scores_bar">Válaszd az Eredmények megjelenítése lehetőséget a Sportsávban a tabellák megtekintéséhez.</string>
     <string name="sportsui_tables_show_scores_hub">Térj vissza a Sport Hubba, és válaszd az Eredmények megjelenítése lehetőséget a tabellák megtekintéséhez.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ lapok · Vissza: bezárás</string>
     <string name="sportsui_team_stats">CSAPATSTATISZTIKA</string>
     <string name="sportsui_teams">Csapatok</string>
     <string name="sportsui_teams_failed">Nem sikerült betölteni ennek a ligának a csapatait. Próbáld újra egy kicsit később.</string>
@@ -560,7 +557,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Még nincsenek kapcsolatok. Egy meccsen tartsd lenyomva az OK gombot → Csatorna javítása, válaszd ki a megfelelő csatornát, majd válassz egy csatornát vagy csapatot, hogy továbbra is használd.</string>
     <string name="sportsui_settings_notice_updating">Sport frissítése…</string>
     <string name="sportsui_settings_notice_removed">Eltávolítva: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A Sport oldal, a meccsemlékeztetők és az infósáv eredményei ki vannak kapcsolva. Itt kapcsolhatod: Beállítások → Menü és funkciók."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A Sport oldal, a meccsemlékeztetők és az infósáv eredményei ki vannak kapcsolva. Itt kapcsolhatod: Beállítások → Oldalsáv."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"A csapataid és bajnokságaid sorainak sorrendje a Sportjaim oldalon"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Az Összes esemény a régiód bajnokságait mutatja, és mindent, amit követsz"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"Az IPTV késik az élő meccshez képest. Az eredmények, a játékidő és a gólriasztások ennyit várnak, hogy ne lásd őket előbb, mint a meccsen"</string>

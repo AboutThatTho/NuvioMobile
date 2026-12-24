@@ -90,7 +90,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Gambar diam yang diambil dari dalam video"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Saring yang ditampilkan halaman nuTube. Riwayat tidak pernah disaring."</string>
     <string name="nutube_settings_hide_shorts">"Sembunyikan Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Klip vertikal di bawah satu menit"</string>
+    <string name="nutube_settings_short_vertical_videos">"Klip vertikal di bawah satu menit. Pencarian tetap punya baris untuknya"</string>
+    <string name="nutube_preview_with_sound">"Dengan Suara"</string>
+    <string name="nutube_preview_no_sound">"Tanpa Suara"</string>
     <string name="nutube_settings_hide_watched_videos">"Sembunyikan yang Sudah Ditonton"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Mengecualikan video yang hampir selesai Anda tonton, di sini atau di akun Anda"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Sembunyikan Video yang Belum Tayang"</string>

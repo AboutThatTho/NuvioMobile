@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Завантаження відомостей…</string>
     <string name="iptv_od_choose_version">Виберіть версію</string>
     <string name="iptv_od_play">Дивитися</string>
-    <string name="iptv_od_play_version">Дивитися · %1$s</string>
     <string name="iptv_od_season">Сезон %1$d</string>
     <string name="iptv_od_no_episodes">Провайдер не вказав жодної серії.</string>
     <string name="iptv_od_download">Завантажити</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Збереження в %1$s</string>
     <string name="iptv_od_saving_to_free">Збереження в %1$s · вільно %2$s</string>
     <string name="iptv_od_choose_dl_folder">Вибрати папку завантажень</string>
-    <string name="iptv_od_change_folder">Змінити папку</string>
     <string name="iptv_od_no_downloads">Завантажень ще немає</string>
     <string name="iptv_od_no_downloads_folder">Виберіть папку завантажень, потім завантажуйте фільми й серії з On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Тут з’являться фільми й серії, завантажені з On Demand.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Черга</string>
     <string name="iptv_od_no_movies">Збережених фільмів ще немає.</string>
     <string name="iptv_od_no_episodes_saved">Завантажених серій ще немає.</string>
-    <string name="iptv_od_queue_empty">Нічого не очікує. Тут з’являться завантаження, що очікують або не завершилися.</string>
     <string name="iptv_od_remove_all_of">Видалити все з %1$s?</string>
     <string name="iptv_od_episode_count">Серій: %1$d</string>
     <string name="iptv_od_episodes_with_files">Серій: %1$d, разом зі збереженими файлами</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Збережено · %1$s</string>
     <string name="iptv_od_download_failed">Помилка завантаження</string>
     <string name="iptv_od_progress">%1$s з %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Серія</string>
     <string name="iptv_od_movie">Фільм</string>
     <string name="iptv_od_ok_retry">OK — повторити</string>
     <string name="iptv_od_waiting">Очікує</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">"Серіали"</string>
     <string name="iptv_on_demand_kind_movie">Фільм</string>
     <string name="iptv_od_dl_folder_failed">Не вдалося відкрити папку завантажень.</string>
-    <string name="iptv_od_download_badge">"ЗАВ"</string>
     <string name="iptv_od_adding_genres">"Додавання жанрів… залишилося %1$s"</string>
     <string name="iptv_od_find_in">Знайти в On Demand</string>
     <string name="iptv_od_find_none">Нічого не знайдено. Спробуйте коротшу назву або ту, яку використовує ваш провайдер.</string>

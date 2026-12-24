@@ -10,8 +10,6 @@ import androidx.compose.material.icons.filled.Check
 import androidx.tv.material3.ButtonDefaults
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.graphics.graphicsLayer
-import com.nuvio.tv.ui.components.LocalDarkPanels
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.animation.core.animateFloatAsState
 import android.content.Context
 import android.content.Intent
@@ -153,65 +151,63 @@ internal fun PreflightChecklist(session: PhonePairingSession, onClose: () -> Uni
     LaunchedEffect(at == READY, rowOff, at) { if (at < READY) focus.requestFocusAfterFrames() }
 
     val finished by animateFloatAsState(if (at == READY) 1f else 0f, tween(READY_FADE_MS), label = "preflightReady") // theme-check: ok: animation label
-    CompositionLocalProvider(LocalDarkPanels provides true) {
-        NuvioDialog(onDismiss = onClose, title = stringResource(R.string.setup_check_tv), width = 560.dp, containerBrush = PROMO_PANEL, containerBorderColor = PROMO_EDGE) {
-            // The checklist keeps its place while "ready" fades in over it, so the window never changes size.
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
-                Column(
-                    Modifier.fillMaxWidth().graphicsLayer { alpha = 1f - finished; clip = false }
-                        .then(if (at == READY) Modifier.clearAndSetSemantics {} else Modifier),
-                    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
-                ) {
+    NuvioDialog(onDismiss = onClose, title = stringResource(R.string.setup_check_tv), width = 560.dp, containerBrush = PROMO_PANEL, containerBorderColor = PROMO_EDGE) {
+        // The checklist keeps its place while "ready" fades in over it, so the window never changes size.
+        Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.CenterStart) {
+            Column(
+                Modifier.fillMaxWidth().graphicsLayer { alpha = 1f - finished; clip = false }
+                    .then(if (at == READY) Modifier.clearAndSetSemantics {} else Modifier),
+                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+            ) {
+                PreflightRow(
+                    mark(CHECK_DEV), stringResource(R.string.preflight_item_dev),
+                    body = stringResource(R.string.preflight_dev_body, place, buildItem),
+                    button = stringResource(R.string.preflight_open_about), focus = focus,
+                    onOpen = { openAbout(context, family) }
+                )
+                PreflightRow(
+                    mark(CHECK_DEBUGGING), debugName,
+                    body = stringResource(R.string.preflight_debug_body, place, debugName) +
+                        if (family == TvFamily.FIRE_TV) " " + stringResource(R.string.preflight_debug_fire_note) else "",
+                    button = stringResource(R.string.preflight_open_developer), focus = focus,
+                    onOpen = { openDeveloperOptions(context, family) }
+                )
+                if (askedForCode) {
                     PreflightRow(
-                        mark(CHECK_DEV), stringResource(R.string.preflight_item_dev),
-                        body = stringResource(R.string.preflight_dev_body, place, buildItem),
-                        button = stringResource(R.string.preflight_open_about), focus = focus,
-                        onOpen = { openAbout(context, family) }
-                    )
-                    PreflightRow(
-                        mark(CHECK_DEBUGGING), debugName,
-                        body = stringResource(R.string.preflight_debug_body, place, debugName) +
-                            if (family == TvFamily.FIRE_TV) " " + stringResource(R.string.preflight_debug_fire_note) else "",
+                        mark(CHECK_PAIRING), stringResource(R.string.preflight_item_pairing),
+                        body = stringResource(R.string.preflight_pairing_body, place),
                         button = stringResource(R.string.preflight_open_developer), focus = focus,
                         onOpen = { openDeveloperOptions(context, family) }
                     )
-                    if (askedForCode) {
-                        PreflightRow(
-                            mark(CHECK_PAIRING), stringResource(R.string.preflight_item_pairing),
-                            body = stringResource(R.string.preflight_pairing_body, place),
-                            button = stringResource(R.string.preflight_open_developer), focus = focus,
-                            onOpen = { openDeveloperOptions(context, family) }
-                        )
-                    }
-                    Button(
-                        onClick = onClose,
-                        modifier = Modifier.align(Alignment.End).then(if (rowOff) Modifier else Modifier.focusRequester(focus)),
-                        scale = ButtonDefaults.scale(focusedScale = 1.04f)
-                    ) {
-                        Text(stringResource(R.string.self_setup_close))
-                    }
                 }
-                if (at == READY) Row(
-                    Modifier.fillMaxWidth().graphicsLayer { alpha = finished },
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+                Button(
+                    onClick = onClose,
+                    modifier = Modifier.align(Alignment.End).then(if (rowOff) Modifier else Modifier.focusRequester(focus)),
+                    scale = ButtonDefaults.scale(focusedScale = 1.04f)
                 ) {
-                    AllSetCheck(64.dp)
-                    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
-                        Text(stringResource(R.string.preflight_ready_title), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
-                        Text(
-                            stringResource(
-                                when {
-                                    askedForCode -> R.string.preflight_ready_body_paired
-                                    family == TvFamily.FIRE_TV -> if (phoneSeen) R.string.preflight_debug_fire_note else R.string.preflight_ready_body_fire
-                                    phoneSeen -> R.string.preflight_ready_body_paired
-                                    else -> R.string.preflight_ready_body
-                                }
-                            ),
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = NuvioTheme.colors.TextSecondary
-                        )
-                    }
+                    Text(stringResource(R.string.self_setup_close))
+                }
+            }
+            if (at == READY) Row(
+                Modifier.fillMaxWidth().graphicsLayer { alpha = finished },
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
+            ) {
+                AllSetCheck(64.dp)
+                Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs)) {
+                    Text(stringResource(R.string.preflight_ready_title), style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary)
+                    Text(
+                        stringResource(
+                            when {
+                                askedForCode -> R.string.preflight_ready_body_paired
+                                family == TvFamily.FIRE_TV -> if (phoneSeen) R.string.preflight_debug_fire_note else R.string.preflight_ready_body_fire
+                                phoneSeen -> R.string.preflight_ready_body_paired
+                                else -> R.string.preflight_ready_body
+                            }
+                        ),
+                        style = MaterialTheme.typography.bodyLarge,
+                        color = NuvioTheme.colors.TextSecondary
+                    )
                 }
             }
         }

@@ -368,7 +368,7 @@
     <string name="appearance_launcher_artwork">Launcher-illustratie</string>
     <string name="appearance_launcher_artwork_subtitle">Kies hoe Nuvio op je tv-startscherm verschijnt</string>
     <string name="ambient_mode_title">Ambient-modus</string>
-    <string name="ambient_mode_subtitle">Toon illustraties uit je catalogi wanneer de tv niet wordt gebruikt</string>
+    <string name="ambient_mode_subtitle">Toon artwork uit je catalogi of je eigen foto\'s terwijl de tv niets doet</string>
     <string name="ambient_mode_enabled_subtitle">Vul het scherm met achtergronden als de afstandsbediening een tijd niet is gebruikt</string>
     <string name="ambient_mode_timeout">Starten na</string>
     <string name="ambient_mode_timeout_subtitle">Hoe lang er gewacht wordt voordat de Ambient-modus start</string>
@@ -3295,4 +3295,5 @@
     <string name="profile_pin_unlock_action">Ontgrendelen</string>
     <string name="subtitle_on">Aan</string>
     <string name="livetv_guide_filter_unknown_help">Zet Onbekende talen opnemen aan bij de zenderfilters om feeds zonder taallabel te tonen.</string>
+    <string name="settings_integrations_subtitle">Je trackingaccounts en de diensten waarmee Nuvio werkt</string>
 </resources>

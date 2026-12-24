@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
@@ -266,10 +267,7 @@ fun DiscoverMixOwnScreen(
                     bottom = NuvioTheme.spacing.lg
                 )
         ) {
-            Column(Modifier.padding(horizontal = DiscoverFocusRoom)) {
-                Text(stringResource(R.string.discover_premix_own), style = MaterialTheme.typography.headlineLarge, color = NuvioTheme.colors.TextPrimary, maxLines = 1)
-                Text(stringResource(R.string.discover_premix_own_sub), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, maxLines = 2)
-            }
+            NuvioPageTop(stringResource(R.string.discover_premix_own), Modifier.padding(horizontal = DiscoverFocusRoom), stringResource(R.string.discover_premix_own_sub))
             Spacer(Modifier.height(NuvioTheme.spacing.xs))
             lines.forEach { line ->
                 MobileTwoLines(Modifier, 0.dp, start = {

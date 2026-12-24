@@ -54,6 +54,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.LibraryListTab
 import com.nuvio.tv.domain.model.LibrarySourceMode
+import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import kotlinx.coroutines.delay
@@ -74,7 +75,7 @@ internal fun LibraryViewModeRow(
     /** Optional action pinned to the right of the tabs (used for the cloud refresh button). */
     trailing: (@Composable () -> Unit)? = null
 ) {
-    Row(
+    com.nuvio.tv.ui.components.TabLine { Row( // Fork: Up lands on the tab you are on
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
@@ -82,32 +83,20 @@ internal fun LibraryViewModeRow(
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
             modes.forEach { mode ->
                 val selected = mode == selectedMode
-                Button(
+                NuvioTab(
+                    text = when (mode) {
+                        LibraryViewMode.Saved -> stringResource(R.string.library_source_saved)
+                        LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud)
+                        LibraryViewMode.Servers -> stringResource(R.string.library_source_servers)
+                    },
+                    selected = selected,
                     onClick = { onSelected(mode) },
-                    modifier = Modifier
-                        .mobileTap(onClick = { onSelected(mode) }) // A finger tap in the mobile view
-                        .then(if (selected) Modifier.focusRequester(primaryFocusRequester) else Modifier)
-                        .semantics {
-                            role = Role.Tab
-                            this.selected = selected
-                        },
-                    colors = ButtonDefaults.colors(
-                        containerColor = if (selected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                        contentColor = NuvioTheme.colors.TextPrimary
-                    )
-                ) {
-                    Text(
-                        text = when (mode) {
-                            LibraryViewMode.Saved -> stringResource(R.string.library_source_saved)
-                            LibraryViewMode.Cloud -> stringResource(R.string.library_source_cloud)
-                            LibraryViewMode.Servers -> stringResource(R.string.library_source_servers)
-                        }
-                    )
-                }
+                    modifier = if (selected) Modifier.focusRequester(primaryFocusRequester) else Modifier
+                )
             }
         }
         trailing?.invoke()
-    }
+    } }
 }
 
 @OptIn(ExperimentalTvMaterial3Api::class)

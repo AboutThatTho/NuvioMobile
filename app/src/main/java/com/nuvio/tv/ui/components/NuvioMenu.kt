@@ -112,14 +112,13 @@ fun NuvioMenuDialog(
 
 /** A small heading over a group of rows. */
 @Composable
-fun NuvioMenuHeading(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextSecondary,
-        modifier = Modifier.spokenHeading().padding(top = NuvioTheme.spacing.sm)
-    )
-}
+fun NuvioMenuHeading(text: String) = NuvioGroupHeading(text)
+
+/** The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides. */
+internal fun menuRowLift(width: Dp): Float = if (width <= 0.dp) 1f else 1f + MENU_ROW_ROOM * 2 / width
+
+/** How far a highlighted row may reach over each of its ends. */
+private val MENU_ROW_ROOM = 14.dp
 
 /**
  * One action: a Nuvio button. [value] shows at its end; [description] is one short line under the label;
@@ -138,19 +137,24 @@ fun NuvioMenuRow(
     /** How much it grows with the highlight: less for a row that fills a panel, which would cut off its sides. */
     focusedScale: Float = 1.1f
 ) {
+    var width by remember { mutableStateOf(0.dp) }
+    val density = LocalDensity.current
     Button(
         onClick = onClick,
         onLongClick = onLongClick,
         enabled = enabled,
         // TV buttons take no touch: a finger on the phone goes through mobileTap.
         modifier = modifier.fillMaxWidth()
+            .onSizeChanged { width = with(density) { it.width.toDp() } }
             .then(if (enabled) Modifier.mobileTap(onClick = onClick, onLongPress = onLongClick) else Modifier),
-        scale = ButtonDefaults.scale(focusedScale = focusedScale),
+        shape = ButtonDefaults.shape(skinControlShape()),
+        scale = ButtonDefaults.scale(focusedScale = minOf(focusedScale, NuvioTheme.skin.parts.buttonLift, menuRowLift(width))),
         colors = ButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
             contentColor = NuvioTheme.colors.TextPrimary,
             focusedContainerColor = NuvioButtonColors.focusedContainer,
-            focusedContentColor = NuvioButtonColors.focusedContent
+            focusedContentColor = NuvioButtonColors.focusedContent,
+            disabledContainerColor = NuvioTheme.colors.DisabledContainer
         )
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -224,7 +228,7 @@ internal fun NuvioMenuDropDown(
                     .widthIn(min = widest, max = 460.dp)
                     .width(IntrinsicSize.Max)
                     .onSizeChanged { widest = maxOf(widest, with(density) { it.width.toDp() }) }
-                    .skinPanel(RoundedCornerShape(side / 2 + gap), fill = panelFill(), borderWidth = NuvioTheme.spacing.hairline) // round the picture
+                    .skinPanel(RoundedCornerShape(side / 2 + gap), fill = NuvioTheme.colors.BackgroundElevated, borderWidth = NuvioTheme.spacing.hairline) // round the picture
                     .padding(top = gap)
             ) {
                 Row(

@@ -204,4 +204,5 @@
     <string name="discover_country_this_tv">Tento televízor</string>
     <string name="discover_country_empty">Pre %1$s teraz niet čo zobraziť</string>
     <string name="discover_country_empty_sub">Skúste to neskôr alebo zmeňte krajinu.</string>
+    <string name="discover_regional">"Regionálne"</string>
 </resources>

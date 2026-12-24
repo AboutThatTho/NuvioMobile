@@ -2,10 +2,12 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.datePattern
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -690,7 +692,7 @@ internal fun GamePage(
                     }
                     ev.state == GameState.PRE -> {
                         LiveText(
-                            SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date(ev.startMs)) + " · " + startLabel(noticeContext, ev, use24h),
+                            SimpleDateFormat(datePattern("EEEEdMMMM"), Locale.getDefault()).format(Date(ev.startMs)) + " · " + startLabel(noticeContext, ev, use24h),
                             size = SportsType.Body, weight = FontWeight.Bold
                         )
                         if (ev.broadcasts.isNotEmpty()) LiveText(sportsText(R.string.sportsui_on_tv, ev.broadcasts.joinToString(", ")), color = SportsLook.Dim, size = SportsType.Small)
@@ -759,7 +761,7 @@ internal fun GamePage(
     }
     // Something playing: the two teams' colours wash across the top of the page and fade into it.
     Box(Modifier.fillMaxSize().swallowPressFromBefore(ev.id)) {
-    if (showVideo && sides.size == 2) TeamColourWash(sides, Modifier.fillMaxWidth().height(TEAM_WASH_HEIGHT))
+    if (showVideo && sides.size == 2) TeamColourWash(sides, Modifier.fillMaxWidth().height(TEAM_WASH_HEIGHT).behindStatusBar())
     if (com.nuvio.tv.mobile.MobileMode.scaffoldShown) { // One scrolling column on a phone
         Column(Modifier.fillMaxSize().statusBarsPadding().verticalScroll(rememberScrollState()).padding(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 32.dp)) {
             top()

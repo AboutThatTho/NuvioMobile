@@ -62,7 +62,7 @@ class MusicSearchBarTest {
             NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) {
                 Column(Modifier.fillMaxSize().padding(8.dp)) {
                     MusicTopNavigation(
-                        MusicTab.HOME, {}, MusicPlayerStore.State(), null, null, false, {}, {}, {}, {}, {}, {}, home,
+                        MusicTab.HOME, {}, MusicPlayerStore.State(), null, null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), home,
                         search = search, suggestions = listOf("rainy day jazz", "ivy coast"), onSearch = { searched += it }
                     )
                     MusicButton("Card", onClick = {})

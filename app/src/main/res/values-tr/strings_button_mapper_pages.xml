@@ -13,10 +13,10 @@
     <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Uygulamalar Sayfası"</string>
     <string name="button_mapper_open_page_subtitle">"%1$s sayfasını aç"</string>
-    <string name="button_mapper_open_quick_settings">"Dişli Menüsünü Aç"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Ana sayfanın üstündeki dişli menüsünü aç"</string>
+    <string name="button_mapper_open_quick_settings">"Hızlı Ayarlar\'ı Aç"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Hızlı Ayarlar\'ı ekranda ne varsa onun üzerinde aç</string>
     <string name="button_mapper_open_google_home">"Google Home\'u Aç"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Dişli menüsündeki Google Home panelini aç (yalnızca Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Hızlı Ayarlar\'daki Google Home panelini aç (yalnızca Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Şimdi Çalana Git"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Çalanı aç: Müzik, bir nuTube videosu veya çalan uygulama"</string>
     <string name="button_mapper_background_audio_play_pause">"Arka Plan Sesini Oynat/Duraklat"</string>

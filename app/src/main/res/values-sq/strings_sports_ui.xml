@@ -259,7 +259,6 @@
     <string name="sportsui_live_now">DIREKT TANI</string>
     <string name="sportsui_live_now_title">Direkt tani</string>
     <string name="sportsui_live_table">Tabela direkte</string>
-    <string name="sportsui_loading_details">Po ngarkohen detajet e ndeshjes…</string>
     <string name="sportsui_looking_channel">Po kërkoj një kanal për %1$s…</string>
     <string name="sportsui_looking_channels">Po kërkoj nëpër kanalet tuaja…</string>
     <string name="sportsui_looking_replays">Po kërkoj përsëritje dhe momente…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">Ende asgjë në vazhdim.</string>
     <string name="sportsui_nothing_day">Asgjë këtë ditë.</string>
     <string name="sportsui_nothing_in_sport">Ende asgjë në vazhdim te %1$s.</string>
-    <string name="sportsui_nothing_more">Asgjë më shumë për këtë ndeshje ende.</string>
     <string name="sportsui_nothing_now">Asgjë tani.</string>
     <string name="sportsui_nothing_teams_day">Asgjë nga skuadrat tuaja këtë ditë.</string>
     <string name="sportsui_nothing_yet">Asgjë ende: zgjidhni një skuadër më poshtë.</string>
@@ -485,7 +483,6 @@
     <string name="sportsui_tables_none">Asnjë nga ligat tuaja nuk ka tabelë (kupat, golfi, tenisi dhe luftimet nuk kanë).</string>
     <string name="sportsui_tables_show_scores_bar">Zgjidhni Shfaq rezultatet në shiritin e Sporteve për të parë tabelat.</string>
     <string name="sportsui_tables_show_scores_hub">Kthehuni te Qendra e Sporteve dhe zgjidhni Shfaq rezultatet për të parë tabelat.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ skedat · Prapa: mbyll</string>
     <string name="sportsui_team_stats">STATISTIKAT E SKUADRËS</string>
     <string name="sportsui_teams">Skuadrat</string>
     <string name="sportsui_teams_failed">Skuadrat e kësaj lige nuk u morën dot. Provoni sërish pas pak.</string>
@@ -562,7 +559,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Ende nuk ka lidhje. Te një ndeshje, mbani shtypur OK → Rregullo kanalin, zgjidhni kanalin e duhur, pastaj zgjidhni një rrjet ose një skuadër për ta përdorur vazhdimisht.</string>
     <string name="sportsui_settings_notice_updating">Po përditësohen Sportet…</string>
     <string name="sportsui_settings_notice_removed">U hoq: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Faqja Sport, kujtesat e ndeshjeve dhe rezultatet në shiritin e informacionit janë joaktive. Aktivizohen dhe çaktivizohen te Cilësimet → Menuja dhe Veçoritë."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Faqja Sport, kujtesat e ndeshjeve dhe rezultatet në shiritin e informacionit janë joaktive. Aktivizohen dhe çaktivizohen te Cilësimet → Shiriti anësor."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Renditja e rreshtave të ekipeve dhe ligave te Sportet e mia"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Të gjitha ngjarjet tregon ligat e rajonit tënd dhe çdo gjë që ndjek"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV mbetet pas ndeshjes së drejtpërdrejtë. Rezultatet, koha e ndeshjes dhe njoftimet për gola presin kaq kohë që të mos shfaqen para se t\'i shohësh"</string>

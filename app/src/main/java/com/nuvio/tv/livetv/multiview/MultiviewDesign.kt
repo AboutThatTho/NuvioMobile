@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -34,7 +33,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.CornerRadius
@@ -47,8 +45,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.disabled
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
@@ -61,17 +57,11 @@ import com.nuvio.tv.livetv.model.EpgProgram
 import com.nuvio.tv.livetv.mui.muiPickerPanel
 import com.nuvio.tv.livetv.sports.SportsBadge
 import com.nuvio.tv.livetv.sports.SportsLook
-import com.nuvio.tv.livetv.sports.sportsFrame
 import com.nuvio.tv.livetv.ui.ChannelLogo
-import com.nuvio.tv.livetv.ui.GuideColors
 import com.nuvio.tv.livetv.ui.LiveText
-import com.nuvio.tv.livetv.ui.drawThemeGlow
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.glass
-import com.nuvio.tv.livetv.ui.glassColor
-import com.nuvio.tv.livetv.ui.resolveBackdrop
 import com.nuvio.tv.ui.theme.NuvioTheme
-import androidx.compose.ui.unit.sp
 
 /*
  * The look both Multiview screens share (opened from Live TV and from Sports): the Sports cards'
@@ -84,23 +74,11 @@ internal val MultiviewPanelShape = RoundedCornerShape(22.dp)
 private val LabelChip = com.nuvio.tv.ui.theme.NuvioPrimitives.neutral950.copy(alpha = 0.72f)
 internal val MultiviewNeutralTag = LiveLook.Tint.copy(alpha = 0.14f)
 
-/** The same soft glow in the theme colour as the top of the Guide and Sports. */
-@Composable
-internal fun Modifier.multiviewBackdrop(backdrop: String): Modifier {
-    val style = resolveBackdrop(backdrop)
-    if (style == GuideColors.BLACK_BACKDROP) return this
-    val accent = NuvioTheme.colors.Secondary
-    val top = NuvioTheme.colors.BackgroundElevated
-    // Modern Interface: flat background, no theme glow.
-    if (com.nuvio.tv.livetv.ui.ModernLook.on) return this
-    return this.drawBehind { drawThemeGlow(accent, top, size.width, 220.dp.toPx(), style) }
-}
-
 /** The floating glass card the pickers and the top bar sit in: as dark as the play bar ("Bar darkness"). */
 @Composable
 internal fun Modifier.multiviewPanel(level: String, shape: Shape = MultiviewPanelShape): Modifier =
     // Modern Interface: the design's flat card (the bar darkness setting is for the classic glass).
-    if (com.nuvio.tv.livetv.ui.ModernLook.on) this.muiPickerPanel() else glass(glassColor(level), shape)
+    this.muiPickerPanel()
 
 /** A button or tab in a Multiview header: Nuvio's tab (ui/components/NuvioTabs.kt), selected when [selected]. */
 @Composable
@@ -116,30 +94,7 @@ internal fun MultiviewChip(
     subtle: Boolean = false,
     onClick: () -> Unit,
 ) {
-    if (com.nuvio.tv.livetv.ui.ModernLook.on) {
-        com.nuvio.tv.livetv.mui.MuiMiniPill(text, modifier, selected, enabled, icon, subtle, center, onClick)
-        return
-    }
-    var focused by remember { mutableStateOf(false) }
-    // Picked: filled with the theme colour. Only the remote's highlight is an outline.
-    val color = when {
-        selected -> NuvioTheme.colors.OnSecondary
-        enabled -> NuvioTheme.colors.TextPrimary
-        else -> NuvioTheme.colors.TextSecondary
-    }
-    Row(
-        modifier.onFocusChanged { focused = it.isFocused }
-            .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp,
-                background = if (selected) NuvioTheme.colors.Secondary else SportsLook.Card)
-            .semantics { if (!enabled) disabled() }
-            .clickable { if (enabled) onClick() }
-            .padding(horizontal = 11.dp, vertical = 5.dp),
-        horizontalArrangement = if (center) Arrangement.spacedBy(5.dp, Alignment.CenterHorizontally) else Arrangement.spacedBy(5.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        if (icon != null) Icon(icon, contentDescription = null, tint = color, modifier = Modifier.size(13.dp))
-        LiveText(text, color = color, size = 12.sp, weight = if (selected) FontWeight.Bold else FontWeight.Medium)
-    }
+    com.nuvio.tv.livetv.mui.MuiMiniPill(text, modifier, selected, enabled, icon, subtle, center, onClick)
 }
 
 /** "On now" for a card or pane: the show and its times, or nothing when the guide has none. */
@@ -356,23 +311,7 @@ internal fun MultiviewLayoutIcon(layout: MultiviewLayout, modifier: Modifier = M
 /** The top bar's Layout button: a picture of the current layout and its name. */
 @Composable
 internal fun MultiviewLayoutButton(label: String, layout: MultiviewLayout, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    if (com.nuvio.tv.livetv.ui.ModernLook.on) {
-        com.nuvio.tv.livetv.mui.MuiLayoutPill(label, modifier, icon = {
-            MultiviewLayoutIcon(layout, Modifier.width(26.dp).height(16.dp), color = com.nuvio.tv.livetv.mui.Mui.Dim)
-        }, onClick = onClick)
-        return
-    }
-    var focused by remember { mutableStateOf(false) }
-    Row(
-        modifier.onFocusChanged { focused = it.isFocused }
-            .sportsFrame(focused, accent = NuvioTheme.colors.Secondary, radius = 8.dp)
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(start = 8.dp, end = 8.dp, top = 4.dp, bottom = 4.dp),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        MultiviewLayoutIcon(layout, Modifier.width(26.dp).height(16.dp))
-        LiveText(label, size = LiveType.Small, weight = FontWeight.Bold)
-        Icon(Icons.Default.KeyboardArrowDown, contentDescription = null, tint = NuvioTheme.colors.TextSecondary, modifier = Modifier.size(14.dp))
-    }
+    com.nuvio.tv.livetv.mui.MuiLayoutPill(label, modifier, icon = {
+        MultiviewLayoutIcon(layout, Modifier.width(26.dp).height(16.dp), color = com.nuvio.tv.livetv.mui.Mui.Dim)
+    }, onClick = onClick)
 }

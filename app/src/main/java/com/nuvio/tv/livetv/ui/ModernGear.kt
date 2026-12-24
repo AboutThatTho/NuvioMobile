@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.theme.faded
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -190,7 +191,7 @@ private fun ModernTile(
     Column(
         modifier
             .height(76.dp)
-            .muiRowFocus(focused, shape, com.nuvio.tv.livetv.mui.Mui.Raised.copy(alpha = 0.7f))
+            .muiRowFocus(focused, shape, com.nuvio.tv.livetv.mui.Mui.Raised.faded(0.7f))
             .onFocusChanged { focused = it.isFocused }
             .combinedClickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onLongClick = onLongClick, onClick = onClick)
             .padding(horizontal = 4.dp, vertical = 8.dp),

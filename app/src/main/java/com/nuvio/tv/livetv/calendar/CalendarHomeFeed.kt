@@ -4,6 +4,7 @@ import android.content.Context
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.screens.home.ContinueWatchingItem
 import com.nuvio.tv.ui.screens.home.NextUpInfo
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.time.Instant
@@ -138,7 +139,7 @@ object CalendarHomeFeed {
         val at = e.airMs ?: e.day.atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         val label = if (e.airMs != null) {
             DateTimeFormatter.ofPattern("EEE " + com.nuvio.tv.livetv.ui.LiveClock.timePattern()).format(Instant.ofEpochMilli(e.airMs).atZone(ZoneId.systemDefault()))
-        } else DateTimeFormatter.ofPattern("EEE MMM d").format(e.day)
+        } else DateTimeFormatter.ofPattern(datePattern("EEEMMMd")).format(e.day)
         return ContinueWatchingItem.NextUp(
             info = NextUpInfo(
                 contentId = e.contentId,

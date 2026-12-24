@@ -18,11 +18,11 @@ import kotlin.math.abs
 
 /*
  * The redesigned pages (`livetv/mui`) are drawn for a TV's width. A phone held sideways gets them, with its finger
- * doing what the remote does; held upright it gets the redesigned Sports page too, and keeps the pages made for it
- * elsewhere (the guide's list, the Calendar's day list, Recordings). Both show the same view model, so turning the phone goes on where it was.
+ * doing what the remote does; held upright it gets the same pages with what sits side by side put one under the other
+ * ([RedesignedPage]). Only Live TV has a page of its own there (the guide's list), on the same view model.
  */
 
-/** Whether the redesigned page is the one to draw: always on a TV, sideways only on a phone. */
+/** Live TV: whether the redesigned page is the one to draw: always on a TV, sideways only on a phone. */
 @Composable
 internal fun redesignedPage(): Boolean {
     val wanted = ModernLook.on && !rememberIsMobileView()
@@ -47,16 +47,21 @@ internal fun rememberUprightLayout(): Boolean {
 }
 
 /**
- * Sports: the redesigned page whichever way a phone is held (`livetv/mui/MuiSportsPhone.kt`). It can't be moved to the
+ * A redesigned page whichever way a phone is held (all but Live TV, which has its own upright). It can't be moved to the
  * other layout (see [redesignedPage]), so it is away while the phone turns, and what it remembers (the tab, the day) is
  * kept meanwhile.
  */
 @Composable
-internal fun SportsPageHolder(page: @Composable () -> Unit) {
+internal fun RedesignedPage(key: String, page: @Composable () -> Unit) {
     val kept = rememberSaveableStateHolder()
-    val drawn = rememberTurnDone()
-    MobileSportsTurn.Carry(drawn)
-    if (drawn) kept.SaveableStateProvider("sports") { page() }
+    if (rememberTurnDone()) kept.SaveableStateProvider(key) { page() }
+}
+
+/** [RedesignedPage] for Sports, which also goes on with the game that was open. */
+@Composable
+internal fun SportsPageHolder(page: @Composable () -> Unit) {
+    MobileSportsTurn.Carry(rememberTurnDone())
+    RedesignedPage("sports", page)
 }
 
 /** False from the moment a phone is turned until its pages have moved to the other layout. */

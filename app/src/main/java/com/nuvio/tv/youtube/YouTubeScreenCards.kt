@@ -1,9 +1,9 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.nuvioTileLook
 import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.background
 import com.nuvio.tv.mobile.mobileHold
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
@@ -53,16 +53,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.zIndex
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import coil3.compose.AsyncImage
-
-/** How much the highlighted card grows. */
-private const val FOCUSED_CARD_SCALE = 1.06f
 
 /** Separators YouTube puts between the parts of a card's second line. */
 private val YOUTUBE_INFO_SEPARATOR = Regex("\\s+[.·•|]\\s+|\\s*[•·|]\\s*|\\n")
@@ -150,10 +146,7 @@ internal fun ItemCard(
     }
     // YouTube's look (owner, Dec 20): only the thumbnail is highlighted, with Nuvio's ring and a lift as on Home's
     // cards; the title and info stay on the page under it. Always padded, so nothing moves on focus.
-    val thumbShape = RoundedCornerShape(NuvioTheme.radii.lg)
-    val scale by androidx.compose.animation.core.animateFloatAsState(
-        if (focused) FOCUSED_CARD_SCALE else 1f, androidx.compose.animation.core.tween(150), label = "cardScale" // theme-check: ok (animation label, not shown)
-    )
+    val thumbShape = com.nuvio.tv.ui.components.pageCardShape(NuvioTheme.radii.lg)
     Column(
         modifier
             .zIndex(if (focused) 1f else 0f)
@@ -214,9 +207,7 @@ internal fun ItemCard(
         Box(Modifier.fillMaxWidth().aspectRatio(if (tall) 9f / 16f else 16f / 9f), contentAlignment = Alignment.Center) {
         Box(
             (if (isChannel) Modifier.fillMaxHeight().aspectRatio(1f) else Modifier.fillMaxSize())
-                .graphicsLayer { scaleX = scale; scaleY = scale }
-                .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
-                .clip(shape).background(NuTubeColors.Shade)
+                .nuvioTileLook(focused, shape).background(NuTubeColors.Shade)
         ) {
             AsyncImage(
                 model = item.thumbnail,
@@ -261,7 +252,7 @@ internal fun ItemCard(
                     modifier = Modifier
                         .align(Alignment.BottomEnd)
                         .padding(6.dp)
-                        .background(if (item.isLive) YtRed else NuTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(4.dp))
+                        .background(if (item.isLive) YtRed else NuTubeColors.Shade.copy(alpha = 0.8f), RoundedCornerShape(NuvioTheme.radii.xs))
                         .padding(horizontal = 6.dp, vertical = 2.dp)
                 )
             }

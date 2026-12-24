@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">СПИСКИ · OK вмикає або вимикає, стрілки переміщують</string>
     <string name="iptv_gear_add_playlist_group_row">+  Додати групу плейлиста…</string>
     <string name="iptv_gear_add_playlist_group_hint">Будь-яка група з будь-якого плейлиста, зокрема ваша</string>
-    <string name="iptv_gear_info_bar_stays_hint">Після зміни каналу або натискання OK</string>
     <string name="iptv_calendar_on_channel">На %1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Ще нічого не оголошено</string>
     <string name="iptv_calendar_recording_gone">Цього запису більше немає</string>
@@ -121,8 +120,6 @@
     <string name="iptv_calendar_on_now">Зараз в ефірі</string>
     <string name="iptv_calendar_watched_badge">✓ ПЕРЕГЛЯНУТО</string>
     <string name="iptv_calendar_out_at_home">Вийде для домашнього перегляду</string>
-    <string name="iptv_calendar_episodes_count">%1$d серій</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d серій (весь сезон)</string>
     <string name="iptv_calendar_live_badge">● НАЖИВО</string>
     <string name="iptv_calendar_this_week">Цей тиждень</string>
     <string name="iptv_calendar_next_week">Наступний тиждень</string>
@@ -460,7 +457,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Перевірки виконуються на сторінках ігор і на згрупованих станціях у гіді ТБ.</string>
     <string name="iptv_sports_settings_subtitle">Рахунки та розклади, а також які з ваших каналів показують кожну гру</string>
     <string name="iptv_sports_turned_off">Спорт вимкнено</string>
-    <string name="iptv_sports_turned_off_hint">Сторінка «Спорт», нагадування про ігри та рахунки на інформаційній панелі вимкнено. Вмикається та вимикається в «Налаштування → Меню та функції».</string>
+    <string name="iptv_sports_turned_off_hint">Сторінка «Спорт», нагадування про ігри та рахунки на інформаційній панелі вимкнено. Вмикається та вимикається в «Налаштування → Бічна панель».</string>
     <string name="iptv_sports_your_teams">Ваші команди</string>
     <string name="iptv_sports_teams_leagues_follow">Команди та ліги, за якими я стежу</string>
     <string name="iptv_sports_follow_none">Поки нічого. Стежте за командами та лігами, щоб бачити їх у «Мій спорт».</string>
@@ -555,7 +552,6 @@
     <string name="iptv_player_stop_watching">Зупинити перегляд</string>
     <string name="iptv_player_back_to_live">Повернутися до прямого ефіру</string>
     <string name="iptv_player_go_live">До прямого ефіру</string>
-    <string name="iptv_player_sleep_timer_off">Таймер сну вимкнено</string>
     <string name="iptv_player_sleep_timer_set">Таймер сну: %1$d хв</string>
     <string name="iptv_player_bell_on_it">Увімкнено</string>
     <string name="iptv_player_screen_size_set">Розмір екрана: %1$s</string>
@@ -606,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Жива таблиця: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Жива таблиця</string>
     <string name="iptv_sports_ok_game_info">OK · Інформація про гру</string>
-    <string name="iptv_multiview_sports_kicker">СПОРТ</string>
     <string name="iptv_multiview_streams">Потоки</string>
     <string name="iptv_multiview_all_panes">Усі панелі</string>
     <string name="iptv_multiview_full_screen">На весь екран</string>

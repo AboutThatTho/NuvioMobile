@@ -23,7 +23,6 @@
     <string name="iptv_recordings_watched">Pogledano</string>
     <string name="iptv_recordings_new">NOVO</string>
     <string name="iptv_recordings_breadcrumb">Snimke  ›  %1$s</string>
-    <string name="iptv_recordings_rec">"REC"</string>
     <plurals name="iptv_recordings_more_now">
         <item quantity="one">"I još %d snimanje u tijeku"</item>
         <item quantity="few">"I još %d snimanja u tijeku"</item>

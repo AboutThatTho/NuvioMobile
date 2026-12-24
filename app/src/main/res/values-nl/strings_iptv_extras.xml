@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">LIJSTEN · OK zet er een aan of uit, met de pijltjes verplaats je hem</string>
     <string name="iptv_gear_add_playlist_group_row">+  Afspeellijstgroep toevoegen…</string>
     <string name="iptv_gear_add_playlist_group_hint">Elke groep uit elke afspeellijst, ook je eigen groepen</string>
-    <string name="iptv_gear_info_bar_stays_hint">Na het wisselen van zender of het indrukken van OK</string>
     <string name="iptv_calendar_on_channel">Op %1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Nog niets aangekondigd</string>
     <string name="iptv_calendar_recording_gone">Die opname bestaat niet meer</string>
@@ -121,8 +120,6 @@
     <string name="iptv_calendar_on_now">Nu op tv</string>
     <string name="iptv_calendar_watched_badge">✓ GEKEKEN</string>
     <string name="iptv_calendar_out_at_home">Thuis te bekijken</string>
-    <string name="iptv_calendar_episodes_count">%1$d afleveringen</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d afleveringen (heel seizoen)</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Deze week</string>
     <string name="iptv_calendar_next_week">Volgende week</string>
@@ -460,7 +457,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Controles worden uitgevoerd op wedstrijdpagina\'s en op gegroepeerde zenders in de tv-gids.</string>
     <string name="iptv_sports_settings_subtitle">Scores en programma\'s, en welke van je zenders elke wedstrijd tonen</string>
     <string name="iptv_sports_turned_off">Sport staat uit</string>
-    <string name="iptv_sports_turned_off_hint">De Sportpagina, wedstrijdherinneringen en scores op de infobalk staan uit. Je schakelt ze aan en uit in Instellingen → Menu &amp; functies.</string>
+    <string name="iptv_sports_turned_off_hint">De Sportpagina, wedstrijdherinneringen en scores op de infobalk staan uit. Je schakelt ze aan en uit in Instellingen → Zijbalk.</string>
     <string name="iptv_sports_your_teams">Je teams</string>
     <string name="iptv_sports_teams_leagues_follow">Teams en competities die ik volg</string>
     <string name="iptv_sports_follow_none">Nog niets. Volg teams en competities om ze te zien op Mijn Sport.</string>
@@ -555,7 +552,6 @@
     <string name="iptv_player_stop_watching">Stoppen met kijken</string>
     <string name="iptv_player_back_to_live">Terug naar live</string>
     <string name="iptv_player_go_live">Naar live</string>
-    <string name="iptv_player_sleep_timer_off">Slaaptimer uit</string>
     <string name="iptv_player_sleep_timer_set">Slaaptimer: %1$d min</string>
     <string name="iptv_player_bell_on_it">Aan</string>
     <string name="iptv_player_screen_size_set">Schermgrootte: %1$s</string>
@@ -606,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Livetabel: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Livetabel</string>
     <string name="iptv_sports_ok_game_info">OK · Wedstrijdinfo</string>
-    <string name="iptv_multiview_sports_kicker">SPORT</string>
     <string name="iptv_multiview_streams">Streams</string>
     <string name="iptv_multiview_all_panes">Alle panelen</string>
     <string name="iptv_multiview_full_screen">Volledig scherm</string>

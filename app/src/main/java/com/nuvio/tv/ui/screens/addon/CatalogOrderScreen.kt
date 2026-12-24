@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioMotion
@@ -67,7 +68,6 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.SurfaceDefaults
 import androidx.tv.material3.Switch
-import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.TvReorderList
@@ -360,15 +360,7 @@ private fun CatalogOrderHeader(
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                 contentAlignment = Alignment.Center
             ) {
-                Switch(
-                    checked = followAddonsOrder,
-                    onCheckedChange = null,
-                    enabled = movingKey == null,
-                    colors = SwitchDefaults.colors(
-                        checkedThumbColor = NuvioTheme.colors.Secondary,
-                        checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
-                    ),
-                )
+                NuvioSwitch(followAddonsOrder, enabled = movingKey == null)
             }
         }
     }
@@ -508,7 +500,7 @@ private fun CatalogOrderCard(
                             containerColor = NuvioTheme.colors.BackgroundCard,
                             contentColor = NuvioTheme.colors.TextSecondary,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
+                            focusedContentColor = NuvioTheme.colors.FocusContent
                         ),
                         border = ButtonDefaults.border(
                             focusedBorder = Border(
@@ -552,14 +544,7 @@ private fun CatalogOrderCard(
                         modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
                         contentAlignment = Alignment.Center
                     ) {
-                        Switch(
-                            checked = !item.isDisabled,
-                            onCheckedChange = null,
-                            colors = SwitchDefaults.colors(
-                                checkedThumbColor = NuvioTheme.colors.Secondary,
-                                checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f)
-                            )
-                        )
+                        NuvioSwitch(!item.isDisabled)
                     }
                 }
                 if (item.isPinnedToTop) {
@@ -570,7 +555,7 @@ private fun CatalogOrderCard(
                             containerColor = NuvioTheme.colors.BackgroundCard,
                             contentColor = NuvioTheme.colors.TextSecondary,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
+                            focusedContentColor = NuvioTheme.colors.FocusContent
                         ),
                         border = ButtonDefaults.border(
                             focusedBorder = Border(
@@ -602,7 +587,7 @@ private fun CatalogOrderCard(
                                 containerColor = NuvioTheme.colors.BackgroundCard,
                                 contentColor = NuvioTheme.colors.TextSecondary,
                                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.Primary
+                                focusedContentColor = NuvioTheme.colors.FocusContent
                             )
                         },
                         border = ButtonDefaults.border(

@@ -255,7 +255,6 @@
     <string name="sportsui_live_now">LIVE SEKARANG</string>
     <string name="sportsui_live_now_title">Live Sekarang</string>
     <string name="sportsui_live_table">Klasemen langsung</string>
-    <string name="sportsui_loading_details">Memuat detail pertandingan…</string>
     <string name="sportsui_looking_channel">Mencari channel untuk %1$s…</string>
     <string name="sportsui_looking_channels">Mencari di channel-mu…</string>
     <string name="sportsui_looking_replays">Mencari tayangan ulang dan highlight…</string>
@@ -318,7 +317,6 @@
     <string name="sportsui_nothing_coming_up">Belum ada yang akan tayang.</string>
     <string name="sportsui_nothing_day">Tidak ada acara hari ini.</string>
     <string name="sportsui_nothing_in_sport">Belum ada yang akan tayang di %1$s.</string>
-    <string name="sportsui_nothing_more">Belum ada info lain tentang pertandingan ini.</string>
     <string name="sportsui_nothing_now">Tidak ada yang tayang saat ini.</string>
     <string name="sportsui_nothing_teams_day">Tidak ada pertandingan timmu hari ini.</string>
     <string name="sportsui_nothing_yet">Belum ada: pilih tim di bawah.</string>
@@ -478,7 +476,6 @@
     <string name="sportsui_tables_none">Tidak ada ligamu yang punya klasemen (piala, golf, tenis, dan tarung tidak punya).</string>
     <string name="sportsui_tables_show_scores_bar">Pilih Tampilkan Skor di bar Olahraga untuk melihat klasemen.</string>
     <string name="sportsui_tables_show_scores_hub">Kembali ke Sports Hub lalu pilih Tampilkan Skor untuk melihat klasemen.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ tab · Kembali: tutup</string>
     <string name="sportsui_team_stats">STATISTIK TIM</string>
     <string name="sportsui_teams">Tim</string>
     <string name="sportsui_teams_failed">Tim liga ini gagal dimuat. Coba lagi sebentar lagi.</string>
@@ -555,7 +552,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Belum ada tautan. Pada pertandingan, tahan OK → Perbaiki Channel, pilih channel yang benar, lalu pilih jaringan atau tim untuk terus memakainya.</string>
     <string name="sportsui_settings_notice_updating">Memperbarui Olahraga…</string>
     <string name="sportsui_settings_notice_removed">Dihapus: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Halaman Olahraga, pengingat pertandingan, dan skor di bilah info sedang nonaktif. Nyalakan atau matikan di Pengaturan → Menu &amp; Fitur."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Halaman Olahraga, pengingat pertandingan, dan skor di bilah info sedang nonaktif. Nyalakan atau matikan di Pengaturan → Bilah Samping."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Urutan baris tim dan liga Anda di Olahraga Saya"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Semua Acara menampilkan liga di wilayah Anda, plus apa pun yang Anda ikuti"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV tertinggal dari pertandingan langsung. Skor, waktu pertandingan, hasil, dan pemberitahuan skor menunggu selama ini agar tidak tampil sebelum Anda melihatnya"</string>

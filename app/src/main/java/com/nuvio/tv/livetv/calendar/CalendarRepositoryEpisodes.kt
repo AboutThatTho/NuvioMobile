@@ -3,6 +3,7 @@ package com.nuvio.tv.livetv.calendar
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.idLike
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.model.LiveTvSettings
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
@@ -177,7 +178,7 @@ internal fun CalendarRepository.moviesOf(
     val out = ArrayList<CalendarEntry>()
     val contentId = m.imdb ?: m.id
     val watched = seen?.watched?.contains(0 to 0) == true
-    fun fmt(d: LocalDate) = d.format(java.time.format.DateTimeFormatter.ofPattern("MMM d"))
+    fun fmt(d: LocalDate) = d.format(java.time.format.DateTimeFormatter.ofPattern(datePattern("MMMd")))
     fun entry(day: LocalDate, tag: CalendarTag, note: String?) = CalendarEntry(
         key = "mv|$contentId|$tag", kind = CalendarKind.MOVIE, contentId = contentId, type = "movie",
         title = m.name.ifBlank { dates.title ?: "" }, poster = m.poster ?: dates.poster, background = m.background ?: dates.backdrop,

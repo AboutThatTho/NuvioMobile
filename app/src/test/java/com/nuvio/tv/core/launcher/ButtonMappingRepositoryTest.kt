@@ -112,6 +112,19 @@ class ButtonMappingRepositoryTest {
     }
 
     @Test
+    fun `a Home hold someone chose before version 2 is kept`() = runBlocking {
+        val file = tempFolder.newFile("home_hold_own.preferences_pb").also { it.delete() }
+        val prefs = PreferenceDataStoreFactory.create(scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined), produceFile = { file })
+        prefs.edit {
+            it[intPreferencesKey("schema_version")] = 1
+            it[booleanPreferencesKey("initialized")] = true
+            it[stringPreferencesKey("mappings_json")] =
+                """[{"keyCode":3,"displayName":"Home","singleAction":"NONE","doubleAction":"NONE","longAction":"OPEN_SEARCH"}]"""
+        }
+        assertEquals(ButtonAction.OpenSearch, ButtonMappingDataStore(prefs).ensureInitialized().homeMapping().longAction)
+    }
+
+    @Test
     fun `disabling Home customization falls back to factory Home defaults and restoreHomeDefaults resets Home`() = runBlocking {
         val dataStore = createDataStore("home_customization.preferences_pb")
         val repo = ButtonMappingRepository(dataStore, Dispatchers.Unconfined)

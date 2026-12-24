@@ -91,7 +91,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Kadras iš paties vaizdo įrašo"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtruokite, ką rodo nuTube puslapis. Istorija niekada nefiltruojama."</string>
     <string name="nutube_settings_hide_shorts">"Slėpti Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Vertikalūs klipai iki minutės"</string>
+    <string name="nutube_settings_short_vertical_videos">"Vertikalūs klipai iki minutės. Paieškoje jiems vis tiek yra eilutė"</string>
+    <string name="nutube_preview_with_sound">"Su garsu"</string>
+    <string name="nutube_preview_no_sound">"Be garso"</string>
     <string name="nutube_settings_hide_watched_videos">"Slėpti peržiūrėtus"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Praleidžia vaizdo įrašus, kuriuos beveik baigėte žiūrėti čia ar savo paskyroje"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Slėpti dar neprasidėjusius vaizdo įrašus"</string>

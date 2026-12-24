@@ -1,12 +1,9 @@
 package com.nuvio.tv.livetv.ui
 
-import com.nuvio.tv.ui.components.skinControlRing
-import androidx.compose.ui.focus.onFocusChanged
+import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.R
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.lazy.LazyRow
 import com.nuvio.tv.livetv.data.LiveTvRepository
@@ -22,7 +19,6 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -41,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -383,26 +378,7 @@ fun LiveTvSearchRow(
 
 /** The small button by the heading that changes how the results look (OK: the next view). */
 @Composable
-private fun ViewChip(label: String, modifier: Modifier, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
-    LiveText(
-        label,
-        modifier = modifier
-            .clip(shape)
-            .background(if (focused) LiveLook.Tint.copy(alpha = 0.16f) else LiveLook.Tint.copy(alpha = 0.06f))
-            .border(
-                if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.15f)),
-                shape
-            )
-            .onFocusChanged { focused = it.isFocused }
-            .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(horizontal = 14.dp, vertical = 6.dp),
-        color = LiveLook.OnImage,
-        size = LiveType.Small,
-        weight = FontWeight.Bold
-    )
-}
+private fun ViewChip(label: String, modifier: Modifier, onClick: () -> Unit) = NuvioActionButton(label, onClick, modifier)
 
 private const val WIDE_COLUMNS = 3
 private const val WIDE_FIRST = 12

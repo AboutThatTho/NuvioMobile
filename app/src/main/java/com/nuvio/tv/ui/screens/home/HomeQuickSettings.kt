@@ -120,7 +120,9 @@ internal fun HomeQuickSettingsPanel(
     /** Watch Party can be used here (its server is set up), so it has a tile. */
     partyAvailable: Boolean = false,
     /** The tile being carried (hold OK, Move), as the apps are; the drawer leaves Back to it meanwhile. */
-    move: AppMoveState = rememberAppMoveState()
+    move: AppMoveState = rememberAppMoveState(),
+    /** The tile whose page Back just left: it has the highlight again. */
+    cameFrom: HomeQuickTile? = null
 ) {
     val context = LocalContext.current
     val ambient = com.nuvio.tv.ui.screens.ambient.LocalAmbientIdleController.current
@@ -317,6 +319,7 @@ internal fun HomeQuickSettingsPanel(
         ).filterNotNull()
         val arranged = rememberHomeQuickTiles()
         val visible = arranged.order.filterNot { it in arranged.hidden }.mapNotNull { id -> tiles.firstOrNull { it.id == id } }
+        val landing = visible.indexOfFirst { it.id == cameFrom }.coerceAtLeast(0)
         // Pinned apps and radio stations: a row of icons over the tiles, held and moved like Home's Apps row.
         val pinnedIds by remember { HomeGearPins.flow(context) }.collectAsState()
         val pins = rememberGearPins(pinnedIds.orEmpty())
@@ -362,7 +365,7 @@ internal fun HomeQuickSettingsPanel(
                             tile.copy(onClick = { if (!move.placeAt(tile.id.name, visible.map { it.id.name })) tile.onClick() }),
                             moving = move.carrying == tile.id.name,
                             onLongClick = { menuFor = tile.id },
-                            modifier = Modifier.weight(1f).then(if (index == 0) Modifier.focusRequester(firstFocus) else Modifier)
+                            modifier = Modifier.weight(1f).then(if (index == landing) Modifier.focusRequester(firstFocus) else Modifier)
                         )
                     }
                 }
@@ -445,7 +448,7 @@ private data class QuickTile(val id: HomeQuickTile, val icon: ImageVector, val v
 /** Google TV's Quick Settings layout, in Nuvio's button colours (NuvioButtonColors): white with dark text when focused. */
 @Composable
 private fun QuickSettingsTile(tile: QuickTile, moving: Boolean, onLongClick: () -> Unit, modifier: Modifier = Modifier) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = RoundedCornerShape(NuvioTheme.radii.xxl)
     Card(
         onClick = tile.onClick,
         onLongClick = onLongClick,

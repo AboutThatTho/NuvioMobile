@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">Läser in detaljer…</string>
     <string name="iptv_od_choose_version">Välj en version</string>
     <string name="iptv_od_play">Spela</string>
-    <string name="iptv_od_play_version">Spela · %1$s</string>
     <string name="iptv_od_season">Säsong %1$d</string>
     <string name="iptv_od_no_episodes">Leverantören listade inga avsnitt.</string>
     <string name="iptv_od_download">Ladda ned</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">Sparar i %1$s</string>
     <string name="iptv_od_saving_to_free">Sparar i %1$s · %2$s ledigt</string>
     <string name="iptv_od_choose_dl_folder">Välj nedladdningsmapp</string>
-    <string name="iptv_od_change_folder">Byt mapp</string>
     <string name="iptv_od_no_downloads">Inga nedladdningar än</string>
     <string name="iptv_od_no_downloads_folder">Välj en nedladdningsmapp och ladda sedan ned filmer och avsnitt från On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Filmer och avsnitt du laddar ned från On Demand visas här.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Kö</string>
     <string name="iptv_od_no_movies">Inga filmer sparade än.</string>
     <string name="iptv_od_no_episodes_saved">Inga avsnitt nedladdade än.</string>
-    <string name="iptv_od_queue_empty">Inget väntar. Nedladdningar som väntar eller inte blev klara visas här.</string>
     <string name="iptv_od_remove_all_of">Ta bort allt i %1$s?</string>
     <string name="iptv_od_episode_count">Avsnitt: %1$d</string>
     <string name="iptv_od_episodes_with_files">Avsnitt: %1$d, med deras sparade filer</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Sparad · %1$s</string>
     <string name="iptv_od_download_failed">Nedladdningen misslyckades</string>
     <string name="iptv_od_progress">%1$s av %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Avsnitt</string>
     <string name="iptv_od_movie">Film</string>
     <string name="iptv_od_ok_retry">OK för att försöka igen</string>
     <string name="iptv_od_waiting">Väntar</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">Serier</string>
     <string name="iptv_on_demand_kind_movie">Film</string>
     <string name="iptv_od_dl_folder_failed">Kunde inte öppna nedladdningsmappen.</string>
-    <string name="iptv_od_download_badge">"LADDA NER"</string>
     <string name="iptv_od_adding_genres">"Lägger till genrer… %1$s kvar"</string>
     <string name="iptv_od_find_in">Hitta i On Demand</string>
     <string name="iptv_od_find_none">Inget hittades. Prova ett kortare namn eller det som din leverantör använder.</string>

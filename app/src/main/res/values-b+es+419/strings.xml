@@ -358,7 +358,7 @@
     <string name="appearance_launcher_artwork">Ilustración del launcher</string>
     <string name="appearance_launcher_artwork_subtitle">Elige cómo aparece Nuvio en la pantalla de inicio de tu TV</string>
     <string name="ambient_mode_title">Modo ambiente</string>
-    <string name="ambient_mode_subtitle">Muestra imágenes de tus catálogos mientras la TV está inactiva</string>
+    <string name="ambient_mode_subtitle">Muestra imágenes de tus catálogos o tus propias fotos mientras la TV está inactiva</string>
     <string name="ambient_mode_enabled_subtitle">Llena la pantalla con imágenes de fondo después de un período sin usar el control remoto</string>
     <string name="ambient_mode_timeout">Iniciar después de</string>
     <string name="ambient_mode_timeout_subtitle">Cuánto tiempo esperar antes de iniciar el modo ambiente</string>
@@ -3345,4 +3345,5 @@
     <string name="setup_adb_network">Depuración por red (televisores antiguos, muchos Fire TV)</string>
     <string name="live_tv_list_channels_desc">Canales creados con las filas de Inicio, las carpetas de colecciones y las listas de la biblioteca: reproducen un título tras otro, como la TV en vivo</string>
     <string name="discover_loading">Cargando...</string>
+    <string name="settings_integrations_subtitle">Tus cuentas de seguimiento y los servicios con los que funciona Nuvio</string>
 </resources>

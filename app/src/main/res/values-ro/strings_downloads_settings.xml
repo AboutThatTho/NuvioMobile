@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Descărcări</string>
     <string name="dls_subtitle">Unde se salvează fiecare descărcare și la ce calitate</string>
-    <string name="dls_where">Unde se salvează</string>
+    <string name="dls_where">Unde se salvează descărcările</string>
     <string name="dls_movies">Filme și seriale</string>
     <string name="dls_movies_hint">La cerere, suplimente și debrid</string>
     <string name="dls_videos">Videoclipuri NuTube</string>

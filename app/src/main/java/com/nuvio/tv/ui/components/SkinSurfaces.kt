@@ -1,11 +1,11 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.mobile.pageBackground
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawOutline
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
@@ -29,6 +29,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
@@ -151,15 +153,6 @@ private val GLOW_STEP = 1.5.dp
 private const val GLOW_RINGS = 7
 private const val GLOW_ALPHA = 0.5f
 
-/** True for what opens from Quick Settings: its pop-ups are dark and slightly see-through. */
-val LocalDarkPanels = staticCompositionLocalOf { false }
-
-/** The Classic fill of a panel or dialog: black and slightly see-through under [LocalDarkPanels], so its solid buttons stand out. */
-@Composable
-fun panelFill(): Color =
-    if (LocalDarkPanels.current) Color.Black.copy(alpha = 0.86f) // theme-check: ok: the owner's choice for Quick Settings, whatever the colours
-    else NuvioTheme.colors.BackgroundElevated
-
 /** The edge of a small control (tab, tile, top bar button): the theme's light rim, or [classic]. */
 @Composable
 fun skinControlBorder(shape: Shape, classic: Border = Border.None): Border =
@@ -184,6 +177,13 @@ fun skinControlRing(width: Dp, alpha: Float = 1f, filled: Boolean = false): Bord
     // Never a hairline: it has to be seen from the sofa.
     return BorderStroke(width.coerceAtLeast(NuvioTheme.spacing.xxs), (if (filled) NuvioTheme.colors.TextPrimary else ring).copy(alpha = alpha))
 }
+
+/** The theme's corner [corner] as a shape; round ends where it is `radii.full`. */
+internal fun skinShape(corner: Dp): Shape = if (corner >= NuvioTheme.radii.full) CircleShape else RoundedCornerShape(corner)
+
+/** The shape of a button or a tab. */
+@Composable
+fun skinControlShape(): Shape = skinShape(NuvioTheme.skin.parts.controlCorner)
 
 /** Fill of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic]. */
 @Composable
@@ -219,15 +219,17 @@ fun Modifier.underSideMenu(): Modifier {
     }
 }
 
-/** What a whole page is painted with, also under the side menu's floating pill. */
+/** What a whole page is painted with, also under the side menu's floating pill and up behind a phone's status bar. */
 @Composable
 fun Modifier.pageBackground(brush: Brush = NuvioTheme.colors.Page): Modifier {
     val under = LocalPageUnderMenu.current
-    if (under == 0.dp) return background(brush)
-    return drawBehind {
-        val extra = under.toPx()
-        translate(left = if (layoutDirection == LayoutDirection.Ltr) -extra else 0f) {
-            drawRect(brush, size = Size(size.width + extra, size.height))
+    if (under == 0.dp) return pageBackground(Modifier.background(brush))
+    return pageBackground(
+        Modifier.drawBehind {
+            val extra = under.toPx()
+            translate(left = if (layoutDirection == LayoutDirection.Ltr) -extra else 0f) {
+                drawRect(brush, size = Size(size.width + extra, size.height))
+            }
         }
-    }
+    )
 }

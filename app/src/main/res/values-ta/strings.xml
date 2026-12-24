@@ -2129,7 +2129,7 @@
     <string name="appearance_launcher_artwork">"லாஞ்சர் படக்கலை"</string>
     <string name="appearance_launcher_artwork_subtitle">"உங்கள் TV முகப்புத் திரையில் Nuvio எப்படித் தோன்ற வேண்டும் எனத் தேர்ந்தெடுக்கவும்"</string>
     <string name="ambient_mode_title">"சூழல் பயன்முறை"</string>
-    <string name="ambient_mode_subtitle">"TV சும்மா இருக்கும்போது உங்கள் பட்டியல்களின் படங்களைக் காட்டு"</string>
+    <string name="ambient_mode_subtitle">TV சும்மா இருக்கும்போது உங்கள் பட்டியல்களின் படங்கள் அல்லது உங்கள் சொந்தப் புகைப்படங்களைக் காட்டு</string>
     <string name="ambient_mode_enabled_subtitle">"சிறிது நேரம் ரிமோட் உள்ளீடு இல்லையெனில் திரையைப் பின்னணிப் படங்களால் நிரப்பு"</string>
     <string name="ambient_mode_timeout">"தொடங்கும் நேரம்"</string>
     <string name="ambient_mode_timeout_subtitle">"சூழல் பயன்முறை தொடங்கும் முன் காத்திருக்கும் நேரம்"</string>
@@ -3434,4 +3434,5 @@
     <string name="profile_pin_unlock_action">திற</string>
     <string name="subtitle_on">இயக்கத்தில்</string>
     <string name="livetv_guide_filter_unknown_help">மொழிக் குறி இல்லாத ஊட்டங்களைக் காட்ட சேனல் வடிகட்டிகளில் \'தெரியாத மொழிகளையும் சேர்\' என்பதை இயக்கவும்.</string>
+    <string name="settings_integrations_subtitle">உங்கள் கண்காணிப்புக் கணக்குகள் மற்றும் Nuvio இணைந்து செயல்படும் சேவைகள்</string>
 </resources>

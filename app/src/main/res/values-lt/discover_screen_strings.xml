@@ -204,4 +204,5 @@
     <string name="discover_country_this_tv">Šis televizorius</string>
     <string name="discover_country_empty">Šiuo metu nėra ką rodyti: %1$s</string>
     <string name="discover_country_empty_sub">Bandykite vėliau arba pakeiskite šalį.</string>
+    <string name="discover_regional">"Regioniniai"</string>
 </resources>

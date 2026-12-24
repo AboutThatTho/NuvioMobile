@@ -2166,7 +2166,7 @@
     <string name="appearance_launcher_artwork">"Launcher-Grafik"</string>
     <string name="appearance_launcher_artwork_subtitle">"Wähle, wie Nuvio auf dem TV-Startbildschirm erscheint"</string>
     <string name="ambient_mode_title">"Ambient-Modus"</string>
-    <string name="ambient_mode_subtitle">"Zeigt Bilder aus deinen Katalogen, wenn der Fernseher ruht"</string>
+    <string name="ambient_mode_subtitle">Zeigt Bilder aus deinen Katalogen oder deine eigenen Fotos, wenn der Fernseher ruht</string>
     <string name="ambient_mode_enabled_subtitle">"Füllt den Bildschirm mit Hintergründen, wenn eine Zeit lang keine Taste gedrückt wird"</string>
     <string name="ambient_mode_timeout">"Start nach"</string>
     <string name="ambient_mode_timeout_subtitle">"Wartezeit, bis der Ambient-Modus startet"</string>
@@ -3438,4 +3438,5 @@
     <string name="profile_pin_unlock_action">Entsperren</string>
     <string name="subtitle_on">An</string>
     <string name="livetv_guide_filter_unknown_help">Aktiviere in den Senderfiltern „Unbekannte Sprachen einschließen“, um Feeds ohne Sprachangabe anzuzeigen.</string>
+    <string name="settings_integrations_subtitle">Deine Tracking-Konten und die Dienste, mit denen Nuvio arbeitet</string>
 </resources>

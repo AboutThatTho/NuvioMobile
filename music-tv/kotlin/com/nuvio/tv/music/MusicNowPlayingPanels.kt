@@ -22,7 +22,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -167,7 +166,7 @@ private fun UpNextRow(
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e -> hold.onKey(e, holdScope) { menu = true } }
             .mobileHold { menu = true }
-            .musicHighlight(focused, RoundedCornerShape(9.dp))
+            .musicHighlight(focused)
             .onPreviewKeyEvent { event ->
                 if (event.type == KeyEventType.KeyDown &&
                     event.key == Key.DirectionDown &&

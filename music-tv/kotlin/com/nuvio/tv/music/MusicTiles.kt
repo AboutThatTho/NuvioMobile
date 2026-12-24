@@ -1,9 +1,6 @@
 package com.nuvio.tv.music
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -17,7 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,11 +21,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
@@ -40,8 +34,9 @@ import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.ShelfLayout
 import com.nuvio.tv.mobile.rememberIsMobileView
-import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.components.NuvioPageTop
+import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.pageCardShape
 
 /*
  * Music's larger tiles: tall cards and mix tiles in their cover's own colour ([MusicArtColors]), the compact list in
@@ -50,26 +45,7 @@ import com.nuvio.tv.ui.util.spokenHeading
 
 /** A tab's name at the top of its page, with a line under it. */
 @Composable
-internal fun MusicTabTitle(title: String, subtitle: String) {
-    Column(Modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
-        Text(
-            text = title,
-            color = MusicPalette.text,
-            fontFamily = MusicDisplay,
-            fontSize = MusicType.Display,
-            lineHeight = MusicType.HeadingLine,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.spokenHeading()
-        )
-        Spacer(Modifier.height(5.dp))
-        Text(text = subtitle, color = MusicPalette.textSecondary, fontSize = MusicType.Body)
-    }
-}
-
-/** The ring of a focused tile that has a picture or colour of its own. */
-@Composable
-internal fun Modifier.musicTileRing(focused: Boolean, shape: Shape): Modifier =
-    if (focused) border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape) else this
+internal fun MusicTabTitle(title: String, subtitle: String) = NuvioPageTop(title, Modifier.padding(horizontal = 26.dp), subtitle)
 
 /** A tall card: the cover on top, its colour running down behind the title. */
 @Composable
@@ -79,18 +55,15 @@ internal fun MusicTallCard(item: ShelfItem, modifier: Modifier = Modifier, onCli
     val (art, onArt) = rememberArtTint(item.thumbnailUrl)
     val tint = art ?: MusicPalette.surfaceRaised
     val page = MusicPalette.background
-    val scale by animateFloatAsState(if (focused) 1.035f else 1f, tween(140))
-    val shape = RoundedCornerShape(16.dp)
+    val shape = pageCardShape(16.dp)
     Column(
         modifier
             // The cover follows the poster size setting, as every Music card does.
             .width(rememberMusicCoverSize() + 20.dp)
-            .musicLift { scale }
+            .nuvioTileLook(focused, shape)
             .onFocusChanged { focused = it.isFocused }
             .then(hold)
-            .clip(shape)
             .background(Brush.verticalGradient(listOf(lerp(tint, page, 0.35f), lerp(tint, page, 0.8f))))
-            .musicTileRing(focused, shape)
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
             .padding(10.dp)
     ) {
@@ -141,7 +114,7 @@ private fun MusicCompactRow(item: ShelfItem, modifier: Modifier = Modifier, onCl
         modifier
             .onFocusChanged { focused = it.isFocused }
             .then(hold)
-            .musicHighlight(focused, RoundedCornerShape(10.dp), rest = MusicPalette.surfaceRaised)
+            .musicHighlight(focused, rest = MusicPalette.surfaceRaised)
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
             .padding(6.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -208,16 +181,13 @@ internal fun MusicMixTile(title: String, subtitle: String, imageUrl: String?, mo
     val (art, onArt) = rememberArtTint(imageUrl)
     val tint: Color = art ?: MusicPalette.surfaceRaised
     val page = MusicPalette.background
-    val scale by animateFloatAsState(if (focused) 1.03f else 1f, tween(140))
-    val shape = RoundedCornerShape(16.dp)
+    val shape = pageCardShape(16.dp)
     Row(
         modifier
             .height(132.dp)
-            .musicLift { scale }
+            .nuvioTileLook(focused, shape)
             .onFocusChanged { focused = it.isFocused }
-            .clip(shape)
             .background(Brush.horizontalGradient(listOf(lerp(tint, page, 0.5f), lerp(tint, page, 0.75f))))
-            .musicTileRing(focused, shape)
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
             .padding(12.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -227,7 +197,6 @@ internal fun MusicMixTile(title: String, subtitle: String, imageUrl: String?, mo
             Text(
                 text = title,
                 color = MusicLook.OnImage,
-                fontFamily = MusicDisplay,
                 fontSize = MusicType.Large,
                 lineHeight = MusicType.HeadingLine,
                 fontWeight = FontWeight.Bold,

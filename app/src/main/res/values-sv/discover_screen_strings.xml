@@ -198,4 +198,5 @@
     <string name="discover_country_this_tv">Den här tv:n</string>
     <string name="discover_country_empty">Inget att visa för %1$s just nu</string>
     <string name="discover_country_empty_sub">Försök igen senare eller byt land.</string>
+    <string name="discover_regional">"Regionalt"</string>
 </resources>

@@ -263,7 +263,6 @@
     <string name="sportsui_live_now">EN DIRECT</string>
     <string name="sportsui_live_now_title">En direct</string>
     <string name="sportsui_live_table">Classement en direct</string>
-    <string name="sportsui_loading_details">Chargement des détails du match…</string>
     <string name="sportsui_looking_channel">Recherche d\'une chaîne pour %1$s…</string>
     <string name="sportsui_looking_channels">Recherche dans vos chaînes…</string>
     <string name="sportsui_looking_replays">Recherche de rediffusions et de temps forts…</string>
@@ -324,7 +323,6 @@
     <string name="sportsui_nothing_coming_up">Rien à venir pour le moment.</string>
     <string name="sportsui_nothing_day">Rien ce jour-là.</string>
     <string name="sportsui_nothing_in_sport">Rien à venir dans %1$s pour le moment.</string>
-    <string name="sportsui_nothing_more">Rien de plus sur ce match pour le moment.</string>
     <string name="sportsui_nothing_now">Rien en cours pour le moment.</string>
     <string name="sportsui_nothing_teams_day">Rien de vos équipes ce jour-là.</string>
     <string name="sportsui_nothing_yet">Rien pour le moment : choisissez une équipe ci-dessous.</string>
@@ -473,7 +471,6 @@
     <string name="sportsui_tables_none">Aucune de vos ligues n\'a de classement (les coupes, le golf, le tennis et les combats n\'en ont pas).</string>
     <string name="sportsui_tables_show_scores_bar">Choisissez Afficher les scores dans la barre Sports pour voir les classements.</string>
     <string name="sportsui_tables_show_scores_hub">Retournez au Hub Sports et choisissez Afficher les scores pour voir les classements.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ onglets · Retour : fermer</string>
     <string name="sportsui_team_stats">STATS D\'ÉQUIPE</string>
     <string name="sportsui_teams">Équipes</string>
     <string name="sportsui_teams_failed">Impossible d\'obtenir les équipes de cette ligue. Réessayez dans un moment.</string>
@@ -550,7 +547,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Aucun lien pour le moment. Sur un match, maintenez OK → Corriger la chaîne, choisissez la bonne chaîne, puis choisissez un réseau ou une équipe pour continuer à l\'utiliser.</string>
     <string name="sportsui_settings_notice_updating">Mise à jour de Sports…</string>
     <string name="sportsui_settings_notice_removed">Supprimé : %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"La page Sports, les rappels de matchs et les scores de la barre d\'infos sont désactivés. Cela se règle dans Paramètres → Menu et fonctions."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"La page Sports, les rappels de matchs et les scores de la barre d\'infos sont désactivés. Cela se règle dans Paramètres → Barre latérale."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"L\'ordre des rangées de vos équipes et ligues dans Mes sports"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Tous les événements affiche les ligues de votre région, plus celles que vous suivez"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"L\'IPTV a du retard sur le direct. Scores, chronos, résultats et alertes attendent ce délai pour ne pas s\'afficher avant que vous les voyiez"</string>

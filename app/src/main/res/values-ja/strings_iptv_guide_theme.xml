@@ -15,11 +15,6 @@
     <string name="iptv_gt_from_time">"%1$s から"</string>
     <string name="iptv_gt_live_time">"ライブ %1$s"</string>
     <string name="iptv_gt_behind_live">"ライブから%1$s遅れ"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ シーク · OK 再生/一時停止"</string>
-    <string name="iptv_gt_seek_hint">"▲ 上でシーク"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="other">"%1$d試合"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"戻る"</string>
     <string name="iptv_gt_key_switch_list">"リスト切替"</string>
     <string name="iptv_gt_key_pick_list">"リストを選択"</string>

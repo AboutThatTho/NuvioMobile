@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.mobile.pageBackground
 import com.nuvio.tv.ui.components.LocalPageUnderMenu
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.AppColors
@@ -50,7 +52,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -59,7 +60,6 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
-import androidx.compose.runtime.collectAsState
 import kotlinx.coroutines.launch
 import androidx.compose.ui.viewinterop.AndroidView
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
@@ -70,11 +70,9 @@ import androidx.media3.common.Player
 import androidx.media3.ui.AspectRatioFrameLayout
 import androidx.media3.ui.PlayerView
 import coil3.compose.AsyncImage
-import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioPrimitives
@@ -363,9 +361,9 @@ internal fun resolveBackdrop(style: String): String {
 @Composable
 internal fun Modifier.guideBackdrop(styleKey: String, modern: Boolean = ModernLook.on): Modifier {
     // Modern Interface: one flat charcoal, no colored glow (unless a background colour is picked: see MuiLiveTvScreen).
-    if (modern) return this.background(ModernLook.Background)
+    if (modern) return pageBackground(Modifier.background(ModernLook.Background))
     val style = resolveBackdrop(styleKey)
-    if (style == GuideColors.BLACK_BACKDROP) return this.background(LiveLook.Shade)
+    if (style == GuideColors.BLACK_BACKDROP) return pageBackground(Modifier.background(LiveLook.Shade))
     // One modifier per style, kept across redraws. Built fresh on every pass, its picture was
     // painted again (by the processor, five full-screen gradients) each time anything on the
     // screen changed: that was the guide's freezing.
@@ -389,7 +387,7 @@ internal fun Modifier.guideBackdrop(styleKey: String, modern: Boolean = ModernLo
             }
         }
     }
-    return this.then(painter)
+    return pageBackground(painter)
 }
 
 private fun backdropBrushes(style: String, w: Float, h: Float): List<Brush> {
@@ -422,33 +420,32 @@ internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawGuideBackdrop(
  */
 @Composable
 internal fun guideSurface(): Color {
-    if (ModernLook.on) return ModernLook.Card
-    // The same dark, see-through glass as the info panel at the top (glassColor): the theme's
-    // background, not its lighter "elevated" grey, which read as a different, flatter material
-    // next to it. The tiles also get a soft white edge (see ProgramBlock/channel cell) — the
-    // alpha alone barely shows, the edge is what reads as "glass".
-    return GuideColors.surface(NuvioTheme.colors, LocalGuideDarkness.current)
+    return ModernLook.Card
 }
 
 /** Shows on now, and the group on screen: raised glass unless pure-black surfaces are enabled. */
 @Composable
 internal fun guideSurfaceVariant(): Color {
-    if (ModernLook.on) return ModernLook.CardRaised
-    return GuideColors.surfaceVariant(NuvioTheme.colors, LocalGuideDarkness.current)
+    return ModernLook.CardRaised
 }
 
 /** The faint edge every glass surface in the guide shares (tiles, groups, the info panel). */
 internal val GuideGlassEdge = LiveLook.Tint.copy(alpha = 0.10f)
 
 /** Background / border / text colors for a focused or unfocused guide cell. */
-internal data class LiveCellColors(val background: Color, val border: Color, val text: Color)
+internal data class LiveCellColors(val background: Color, val border: Color, val text: Color, val focused: Boolean = false)
+
+/** A row in these colours: Nuvio's row, with the ring only while it has the highlight. */
+@Composable
+internal fun Modifier.liveCellLook(colors: LiveCellColors, shape: androidx.compose.ui.graphics.Shape): Modifier =
+    nuvioRowLook(colors.focused, shape, colors.background)
 
 @Composable
 internal fun liveCellColors(focused: Boolean, idle: Color, idleText: Color = NuvioTheme.colors.TextPrimary): LiveCellColors {
     if (!focused) return LiveCellColors(idle, Color.Transparent, idleText)
     // Focus is always the ring (with the theme's soft focus tint behind it); a solid
     // accent fill means "selected" and is never used for focus.
-    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.skin.controlFocusRing ?: NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary)
+    return LiveCellColors(NuvioTheme.colors.FocusBackground, NuvioTheme.skin.controlFocusRing ?: NuvioTheme.colors.FocusRing, NuvioTheme.colors.TextPrimary, focused = true)
 }
 
 
@@ -471,9 +468,7 @@ internal fun LiveFocusRow(
     val colors = liveCellColors(focused, if (selected) NuvioTheme.colors.Secondary else Color.Transparent)
     Row(
         modifier = modifier
-            .clip(RoundedCornerShape(8.dp))
-            .background(colors.background)
-            .border(2.dp, colors.border, RoundedCornerShape(8.dp))
+            .liveCellLook(colors, RoundedCornerShape(8.dp))
             .onFocusChanged {
                 focused = it.isFocused
                 if (it.isFocused) onFocused?.invoke()
@@ -563,44 +558,6 @@ internal object DeadLogos {
     }
 }
 
-/**
- * A soft glow in the theme's color behind the top of a screen (instead of show artwork, which
- * isn't always right): strongest at the top right, fading out before the bottom edge. Follows
- * the theme, kept fainter for the white theme (a white glow looks like grey haze).
- */
-@Composable
-internal fun ThemeGlow(backdrop: String, modifier: Modifier = Modifier) {
-    if (ModernLook.on) return // Modern Interface: flat background, no glow
-    val style = resolveBackdrop(backdrop)
-    if (style == GuideColors.BLACK_BACKDROP) return
-    val accent = NuvioTheme.colors.Secondary
-    val top = NuvioTheme.colors.BackgroundElevated
-    Box(modifier = modifier.drawBehind { drawThemeGlow(accent, top, size.width, size.height, style) })
-}
-
-/**
- * The glow itself, for an area [w] x [h] from the top left. Also used to paint the preview's
- * rounded corners in exactly the colors behind them.
- */
-internal fun androidx.compose.ui.graphics.drawscope.DrawScope.drawThemeGlow(accent: Color, top: Color, w: Float, h: Float, backdrop: String) {
-    if (backdrop == GuideColors.BLACK_BACKDROP) return
-    val strength = if (accent.luminance() > 0.8f) 0.08f else 0.16f
-    drawRect(
-        Brush.verticalGradient(listOf(top.copy(alpha = 0.85f), Color.Transparent), startY = 0f, endY = h),
-        size = androidx.compose.ui.geometry.Size(w, h)
-    )
-    val right = Offset(w * 0.80f, h * 0.04f)
-    val r1 = h * 0.94f
-    scale(scaleX = 2.4f, scaleY = 1f, pivot = right) {
-        drawCircle(Brush.radialGradient(listOf(accent.copy(alpha = strength), Color.Transparent), center = right, radius = r1), radius = r1, center = right)
-    }
-    val left = Offset(w * 0.10f, 0f)
-    val r2 = h * 0.80f
-    scale(scaleX = 2.2f, scaleY = 1f, pivot = left) {
-        drawCircle(Brush.radialGradient(listOf(accent.copy(alpha = strength * 0.4f), Color.Transparent), center = left, radius = r2), radius = r2, center = left)
-    }
-}
-
 /** What a show's title says about it: on live, or new. Many guides only mark these in the title. */
 internal data class TitleMarks(val title: String, val live: Boolean, val isNew: Boolean)
 
@@ -664,12 +621,7 @@ internal fun muiSheetColor(level: String): Color =
 /** Nuvio's highlight for a menu line or tile: its focus fill and ring; [idle] is drawn while the remote is elsewhere. */
 @Composable
 internal fun Modifier.muiRowFocus(focused: Boolean, shape: androidx.compose.ui.graphics.Shape, idle: Color = Color.Transparent): Modifier =
-    this.clip(shape)
-        .background(if (focused) NuvioTheme.colors.FocusBackground else idle, shape)
-        .border(
-            if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent),
-            shape
-        )
+    nuvioRowLook(focused, shape, idle)
 
 
 /**
@@ -1004,36 +956,12 @@ internal interface LiveCornerEntryPoint {
     fun layoutPreferences(): com.nuvio.tv.data.local.LayoutPreferenceDataStore
 }
 
-/**
- * Nuvio's poster corner setting (Settings › Layout), followed by Live TV's tiles, posters and
- * preview so they're rounded the same as the posters on the home screen. Per profile, like
- * Nuvio's own setting.
- */
-internal object LiveCorners {
-    private val _radius = kotlinx.coroutines.flow.MutableStateFlow(12)
-    val radius: kotlinx.coroutines.flow.StateFlow<Int> = _radius
-    @Volatile private var started = false
-
-    fun start(context: android.content.Context) {
-        if (started) return
-        started = true
-        val entry = runCatching {
-            dagger.hilt.android.EntryPointAccessors.fromApplication(context.applicationContext, LiveCornerEntryPoint::class.java)
-        }.getOrNull() ?: return
-        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.IO).launch {
-            runCatching { entry.layoutPreferences().posterCardCornerRadiusDp.collect { _radius.value = it.coerceIn(0, 40) } }
-        }
-    }
-}
-
 /** The corner rounding for Live TV's cards and tiles (the same as Nuvio's posters). */
 @Composable
 internal fun liveCorner(): androidx.compose.ui.unit.Dp {
+    com.nuvio.tv.ui.components.LocalPageCards.current?.let { return it.radius.dp }
     // Modern Interface: every guide tile gets the design's soft corners.
-    if (ModernLook.on) return 14.dp
-    val context = androidx.compose.ui.platform.LocalContext.current
-    androidx.compose.runtime.remember { LiveCorners.start(context) }
-    return LiveCorners.radius.collectAsState().value.dp
+    return 14.dp
 }
 
 /**

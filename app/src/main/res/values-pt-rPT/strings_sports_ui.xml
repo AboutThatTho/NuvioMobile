@@ -256,7 +256,6 @@
     <string name="sportsui_live_now">EM DIRETO AGORA</string>
     <string name="sportsui_live_now_title">Em direto agora</string>
     <string name="sportsui_live_table">Tabela em direto</string>
-    <string name="sportsui_loading_details">A carregar os detalhes do jogo…</string>
     <string name="sportsui_looking_channel">A procurar um canal para %1$s…</string>
     <string name="sportsui_looking_channels">A procurar nos seus canais…</string>
     <string name="sportsui_looking_replays">A procurar repetições e destaques…</string>
@@ -319,7 +318,6 @@
     <string name="sportsui_nothing_coming_up">Ainda nada previsto.</string>
     <string name="sportsui_nothing_day">Nada neste dia.</string>
     <string name="sportsui_nothing_in_sport">Ainda nada previsto em %1$s.</string>
-    <string name="sportsui_nothing_more">Ainda não há mais nada sobre este jogo.</string>
     <string name="sportsui_nothing_now">Nada neste momento.</string>
     <string name="sportsui_nothing_teams_day">Nada das suas equipas neste dia.</string>
     <string name="sportsui_nothing_yet">Ainda nada: escolha uma equipa abaixo.</string>
@@ -480,7 +478,6 @@
     <string name="sportsui_tables_none">Nenhuma das suas ligas tem tabela (taças, golfe, ténis e combates não têm).</string>
     <string name="sportsui_tables_show_scores_bar">Escolha Mostrar resultados na barra de Desporto para ver as tabelas.</string>
     <string name="sportsui_tables_show_scores_hub">Volte ao Hub de Desporto e escolha Mostrar resultados para ver as tabelas.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ separadores · Voltar: fechar</string>
     <string name="sportsui_team_stats">ESTATÍSTICAS DA EQUIPA</string>
     <string name="sportsui_teams">Equipas</string>
     <string name="sportsui_teams_failed">Não foi possível obter as equipas desta liga. Tente novamente daqui a pouco.</string>
@@ -557,7 +554,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Ainda não há ligações. Num jogo, mantenha OK premido → Corrigir canal, escolha o canal certo e depois escolha uma rede ou uma equipa para continuar a usá-lo.</string>
     <string name="sportsui_settings_notice_updating">A atualizar Desporto…</string>
     <string name="sportsui_settings_notice_removed">Removido: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A página Desporto, os lembretes de jogos e os resultados na barra de informações estão desligados. Liga-se e desliga-se em Definições → Menu e funcionalidades."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A página Desporto, os lembretes de jogos e os resultados na barra de informações estão desligados. Liga-se e desliga-se em Definições → Barra lateral."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"A ordem das filas das suas equipas e ligas em O meu desporto"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Todos os eventos mostra as ligas da sua região e tudo o que segue"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"A IPTV vai atrasada em relação ao jogo. Os resultados, tempos de jogo e avisos de golos esperam este tempo para não aparecerem antes de os ver"</string>

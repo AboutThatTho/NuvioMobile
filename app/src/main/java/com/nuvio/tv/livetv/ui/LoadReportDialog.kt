@@ -127,7 +127,7 @@ fun LoadReportDialog(onDismiss: () -> Unit) {
                             else -> false
                         }
                     }
-                    .focusable()
+                    .focusable() // theme-check: ok: a list that is only read, and a finger scrolls it
             ) {
                 if (lines.isEmpty()) item { LiveText(stringResource(R.string.iptv_settings_support_report_empty), size = LiveType.Body) }
                 items(lines) { line ->

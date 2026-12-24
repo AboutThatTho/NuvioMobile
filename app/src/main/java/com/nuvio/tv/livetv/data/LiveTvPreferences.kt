@@ -586,8 +586,8 @@ class LiveTvPreferences @Inject internal constructor(
         .map { p -> epgsMemo.get(p, null, 0) { decodeEpgs(p[Keys.epgs]) } }
         .distinctUntilChanged()
 
-    val settings: Flow<LiveTvSettings> = kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId) { p0, id ->
-        settingsMemo.get(p0, null, id) { buildSettings(withMyMenu(p0, id)) }
+    val settings: Flow<LiveTvSettings> = kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId, com.nuvio.tv.mobile.PhoneOwnMenu.state) { p0, id, _ ->
+        com.nuvio.tv.mobile.PhoneOwnMenu.over(settingsMemo.get(p0, null, id) { buildSettings(withMyMenu(p0, id)) }, id)
     }.distinctUntilChanged()
         // The redesigned screens paint the picked background without each reading settings.
         .onEach { com.nuvio.tv.livetv.mui.Mui.backdrop = it.guideBackdrop; com.nuvio.tv.livetv.mui.Mui.use24h = it.use24HourClock }
@@ -729,7 +729,9 @@ class LiveTvPreferences @Inject internal constructor(
     suspend fun updateSettings(transform: (LiveTvSettings) -> LiveTvSettings) {
         store.edit { p ->
             val previous = buildSettings(withMyMenu(p, currentProfile))
-        val next = transform(previous)
+            // A phone with its own menu keeps the menu part of the change to itself.
+            val next = com.nuvio.tv.mobile.PhoneOwnMenu.split(transform(com.nuvio.tv.mobile.PhoneOwnMenu.over(previous, currentProfile)), previous, currentProfile)
+            if (next == previous && com.nuvio.tv.mobile.PhoneOwnMenu.of(currentProfile) != null) return@edit
             // A first compression edit must not materialize portable defaults and trigger sync.
             if (previous.recordingOptimization != next.recordingOptimization &&
                 previous.copy(recordingOptimization = next.recordingOptimization) == next) {
@@ -762,18 +764,20 @@ class LiveTvPreferences @Inject internal constructor(
      * one, null when it hasn't chosen yet (then the shared Sports settings' choice stands).
      */
     val sportsShowInSidebar: Flow<Boolean?> =
-        kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId) { p, id ->
+        com.nuvio.tv.mobile.PhoneOwnMenu.choose(kotlinx.coroutines.flow.combine(store.data, profileManager.activeProfileId) { p, id ->
             p[my(Keys.sportsInSidebar, id, groupsOf(p))]
-        }.distinctUntilChanged()
+        }, profileManager.activeProfileId) { it.sports }.distinctUntilChanged()
 
     /** Sports on/off for the profile in use, right now (its own copy, else the shared choice). */
     suspend fun sportsShowInSidebarNow(): Boolean {
+        com.nuvio.tv.mobile.PhoneOwnMenu.of(currentProfile)?.let { return it.sports }
         val p = store.data.first()
         return sportsFlagFor(p, currentProfile)
     }
 
     /** Sports on/off for the profile in use (matched profiles: their group's one copy). */
     suspend fun setSportsShowInSidebar(on: Boolean) {
+        if (com.nuvio.tv.mobile.PhoneOwnMenu.edit(currentProfile) { it.copy(sports = on) }) return
         store.edit { p ->
             val owner = groupsOf(p).owner(currentProfile)
             p[own(Keys.sportsInSidebar, owner)] = on
@@ -798,7 +802,9 @@ class LiveTvPreferences @Inject internal constructor(
             val before = p[Keys.sports]
             val after = transform(before)
             val owner = groupsOf(p).owner(currentProfile)
-            if (owner <= 1) {
+            if (com.nuvio.tv.mobile.PhoneOwnMenu.edit(currentProfile) { it.copy(sports = sportsFlagFromJson(after)) }) {
+                p[Keys.sports] = withSportsFlag(after, sportsFlagFromJson(before)) // The phone's own menu: the launcher's on/off stays
+            } else if (owner <= 1) {
                 // The first profile: the shared settings are its copy; its own on/off follows them.
                 p[Keys.sports] = after
                 p[Keys.sportsInSidebar] = sportsFlagFromJson(after)

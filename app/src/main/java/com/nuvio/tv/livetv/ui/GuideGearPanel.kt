@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.material.icons.filled.GridView
+import com.nuvio.tv.ui.components.NuvioRoundButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.draw.drawWithContent
@@ -7,15 +9,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.RadioButtonChecked
 import androidx.compose.runtime.collectAsState
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.platform.LocalFocusManager
@@ -50,9 +48,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -246,77 +242,25 @@ internal fun GuideGearPanel(
 /** The ⚙ in the guide's top bar: OK opens the Guide display panel, Down goes back to the channels. */
 @Composable
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
-internal fun GuideGearButton(modifier: Modifier = Modifier, onOpen: () -> Unit, onDown: () -> Unit) {
-    var focused by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
-    val cell = liveCellColors(focused, LiveLook.Tint.copy(alpha = 0.10f))
-    val shape = RoundedCornerShape(10.dp)
-    Box(
-        modifier = modifier
-            .size(34.dp)
-            .clip(shape)
-            .background(cell.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) cell.border else GuideGlassEdge, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .onPreviewKeyEvent { e ->
-                if (e.key == Key.DirectionDown) {
-                    if (e.type == KeyEventType.KeyDown) onDown()
-                    true
-                } else false
-            }
-            .combinedClickable(
-                role = Role.Button,
-                interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                indication = null,
-                onClick = onOpen
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        androidx.tv.material3.Icon(
-            androidx.compose.material.icons.Icons.Default.Settings,
-            contentDescription = stringResource(R.string.iptv_guide_gear_cd_guide_display),
-            tint = focusedTextColor(focused),
-            modifier = Modifier.size(18.dp)
-        )
-    }
+internal fun GuideGearButton(modifier: Modifier = Modifier, onOpen: () -> Unit, onDown: () -> Unit) =
+    NuvioRoundButton(androidx.compose.material.icons.Icons.Default.Settings, stringResource(R.string.iptv_guide_gear_cd_guide_display), onOpen, modifier.downToGuide(onDown))
+
+/** Down from a button in the guide's top bar goes to the channels. */
+private fun Modifier.downToGuide(onDown: () -> Unit): Modifier = onPreviewKeyEvent { e ->
+    if (e.key == Key.DirectionDown) {
+        if (e.type == KeyEventType.KeyDown) onDown()
+        true
+    } else false
 }
 
 /** Multiview uses the guide's existing TV focus treatment and Down-to-guide behavior. */
 @Composable
 @OptIn(androidx.compose.foundation.ExperimentalFoundationApi::class)
-internal fun GuideMultiviewButton(modifier: Modifier = Modifier, onOpen: () -> Unit, onDown: () -> Unit) {
-    var focused by remember { androidx.compose.runtime.mutableStateOf(false) }
-    val cell = liveCellColors(focused, LiveLook.Tint.copy(alpha = 0.10f))
-    val shape = RoundedCornerShape(10.dp)
-    val tint = focusedTextColor(focused)
-    val label = stringResource(R.string.iptv_guide_gear_cd_multiview)
-    Box(
-        modifier.size(34.dp).clip(shape).background(cell.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) cell.border else GuideGlassEdge, shape)
-            .semantics { contentDescription = label }
-            .onFocusChanged { focused = it.isFocused }
-            .onPreviewKeyEvent { event ->
-                if (event.key == Key.DirectionDown) {
-                    if (event.type == KeyEventType.KeyDown) onDown()
-                    true
-                } else false
-            }
-            .combinedClickable(
-                role = Role.Button,
-                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                indication = null, onClick = { GuideHeaderReturn.mark(GuideHeaderReturn.MULTIVIEW); onOpen() }
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        androidx.compose.foundation.Canvas(Modifier.size(18.dp)) {
-            val gap = 2.dp.toPx()
-            val tile = (size.width - gap) / 2f
-            for (row in 0..1) for (column in 0..1) {
-                drawRect(tint, androidx.compose.ui.geometry.Offset(column * (tile + gap), row * (tile + gap)),
-                    androidx.compose.ui.geometry.Size(tile, tile))
-            }
-        }
-    }
-}
+internal fun GuideMultiviewButton(modifier: Modifier = Modifier, onOpen: () -> Unit, onDown: () -> Unit) =
+    NuvioRoundButton(
+        androidx.compose.material.icons.Icons.Default.GridView, stringResource(R.string.iptv_guide_gear_cd_multiview),
+        { GuideHeaderReturn.mark(GuideHeaderReturn.MULTIVIEW); onOpen() }, modifier.downToGuide(onDown)
+    )
 
 /**
  * Which guide header button opened another screen (Multiview, Recordings), so Back from that
@@ -337,7 +281,6 @@ internal object GuideHeaderReturn {
  */
 @Composable
 internal fun GuideRecordingsButton(modifier: Modifier = Modifier, onOpen: () -> Unit, onDown: () -> Unit) {
-    var focused by androidx.compose.runtime.remember { androidx.compose.runtime.mutableStateOf(false) }
     val context = androidx.compose.ui.platform.LocalContext.current
     val recorder = androidx.compose.runtime.remember {
         runCatching {
@@ -348,34 +291,10 @@ internal fun GuideRecordingsButton(modifier: Modifier = Modifier, onOpen: () -> 
     }
     val recordingNow = recorder?.recordings?.collectAsState()?.value.orEmpty()
         .any { it.status == com.nuvio.tv.livetv.record.RecordingStatus.RECORDING }
-    val cell = liveCellColors(focused, LiveLook.Tint.copy(alpha = 0.10f))
-    val shape = RoundedCornerShape(10.dp)
-    Box(
-        modifier = modifier
-            .size(34.dp)
-            .clip(shape)
-            .background(cell.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) cell.border else GuideGlassEdge, shape)
-            .onFocusChanged { focused = it.isFocused }
-            .onPreviewKeyEvent { e ->
-                if (e.key == Key.DirectionDown) {
-                    if (e.type == KeyEventType.KeyDown) onDown()
-                    true
-                } else false
-            }
-            .combinedClickable(
-                role = Role.Button,
-                interactionSource = androidx.compose.runtime.remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                indication = null,
-                onClick = { GuideHeaderReturn.mark(GuideHeaderReturn.RECORDINGS); onOpen() }
-            ),
-        contentAlignment = Alignment.Center
-    ) {
-        androidx.tv.material3.Icon(
-            androidx.compose.material.icons.Icons.Default.RadioButtonChecked,
-            contentDescription = stringResource(R.string.iptv_guide_gear_cd_recordings),
-            tint = if (recordingNow) LIVE_RED else focusedTextColor(focused),
-            modifier = Modifier.size(18.dp)
-        )
-    }
+    val icon = androidx.compose.material.icons.Icons.Default.RadioButtonChecked
+    val name = stringResource(R.string.iptv_guide_gear_cd_recordings)
+    NuvioRoundButton(
+        icon, name, { GuideHeaderReturn.mark(GuideHeaderReturn.RECORDINGS); onOpen() }, modifier.downToGuide(onDown),
+        content = if (recordingNow) ({ androidx.tv.material3.Icon(icon, contentDescription = name, tint = LIVE_RED, modifier = Modifier.size(com.nuvio.tv.ui.components.NUVIO_ROUND_ICON)) }) else null
+    )
 }

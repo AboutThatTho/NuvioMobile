@@ -257,7 +257,6 @@
     <string name="sportsui_live_now">EN DIRECTO AHORA</string>
     <string name="sportsui_live_now_title">En directo ahora</string>
     <string name="sportsui_live_table">Tabla en directo</string>
-    <string name="sportsui_loading_details">Cargando los detalles del partido…</string>
     <string name="sportsui_looking_channel">Buscando un canal para %1$s…</string>
     <string name="sportsui_looking_channels">Buscando en tus canales…</string>
     <string name="sportsui_looking_replays">Buscando repeticiones y momentos destacados…</string>
@@ -320,7 +319,6 @@
     <string name="sportsui_nothing_coming_up">Nada previsto todavía.</string>
     <string name="sportsui_nothing_day">Nada este día.</string>
     <string name="sportsui_nothing_in_sport">Nada previsto en %1$s todavía.</string>
-    <string name="sportsui_nothing_more">Nada más sobre este partido todavía.</string>
     <string name="sportsui_nothing_now">Nada ahora mismo.</string>
     <string name="sportsui_nothing_teams_day">Nada de tus equipos este día.</string>
     <string name="sportsui_nothing_yet">Nada todavía: elige un equipo abajo.</string>
@@ -478,7 +476,6 @@
     <string name="sportsui_tables_none">Ninguna de tus ligas tiene tabla (las copas, el golf, el tenis y las peleas no tienen).</string>
     <string name="sportsui_tables_show_scores_bar">Elige Mostrar marcadores en la barra de Deportes para ver las tablas.</string>
     <string name="sportsui_tables_show_scores_hub">Vuelve al centro de Deportes y elige Mostrar marcadores para ver las tablas.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ pestañas · Atrás: cerrar</string>
     <string name="sportsui_team_stats">ESTADÍSTICAS DEL EQUIPO</string>
     <string name="sportsui_teams">Equipos</string>
     <string name="sportsui_teams_failed">No se pudieron cargar los equipos de esta liga. Inténtalo de nuevo en un rato.</string>
@@ -556,7 +553,7 @@
     <string name="sportsui_settings_notice_updating">Actualizando Deportes…</string>
     <string name="sportsui_settings_notice_removed">Eliminado: %1$s</string>
     <string name="sportsui_yesterday">"Ayer"</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"La página de Deportes, los recordatorios de partidos y los marcadores de la barra de información están desactivados. Se activa y desactiva en Ajustes → Menú y funciones."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"La página de Deportes, los recordatorios de partidos y los marcadores de la barra de información están desactivados. Se activa y desactiva en Ajustes → Barra lateral."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"El orden de las filas de tus equipos y ligas en Mis deportes"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Todos los eventos muestra las ligas de tu región, además de lo que sigues"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"La IPTV va con retraso respecto al partido. Los marcadores, relojes, resultados y avisos esperan este tiempo para no mostrarse antes de que lo veas"</string>

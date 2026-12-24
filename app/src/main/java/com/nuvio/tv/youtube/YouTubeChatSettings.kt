@@ -1,20 +1,18 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioMenuRow
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
-import androidx.tv.material3.Button
 import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.R
-import androidx.compose.ui.text.style.TextOverflow
 
 /** How the in-player live chat looks. Kept in [YouTubeSettings], applied as the viewer changes it. */
 data class ChatAppearance(
@@ -128,7 +126,7 @@ fun YouTubeChatSettingsPanel(
             CycleRow(stringResource(R.string.nutube_background), "${appearance.backgroundOpacity}%") {
                 onChange(appearance.copy(backgroundOpacity = nextOpacity(appearance.backgroundOpacity)))
             }
-            Button(onClick = onClose, modifier = Modifier.fillMaxWidth().height(44.dp)) { Text(stringResource(R.string.nutube_done)) }
+            NuvioActionButton(stringResource(R.string.nutube_done), onClose, Modifier.fillMaxWidth())
         }
     }
 }
@@ -136,7 +134,5 @@ fun YouTubeChatSettingsPanel(
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
 private fun CycleRow(label: String, value: String, onCycle: () -> Unit) {
-    Button(onClick = onCycle, modifier = Modifier.fillMaxWidth().height(44.dp)) {
-        Text("$label: $value", maxLines = 1, overflow = TextOverflow.Ellipsis)
-    }
+    NuvioMenuRow(label, onCycle, value = value)
 }

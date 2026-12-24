@@ -31,7 +31,6 @@
     <string name="iptv_multiview_no_matching_channels">Žiadne zodpovedajúce kanály.</string>
     <string name="iptv_multiview_folded">Zbalené</string>
     <string name="iptv_multiview_open">Otvorené</string>
-    <string name="iptv_multiview_no_program_info">Žiadne info o programe</string>
     <string name="iptv_multiview_playing_here">Prehráva sa tu</string>
     <string name="iptv_multiview_pane">Panel %1$d</string>
     <string name="iptv_multiview_current">AKTUÁLNE</string>
@@ -76,6 +75,5 @@
     <string name="iptv_multiview_error_lost">"Spojenie s týmto streamom sa stratilo. Skúste to znova alebo vyberte iný kanál."</string>
     <string name="iptv_multiview_error_start">"Televízor nedokázal spustiť tento stream. Skúste iný kanál."</string>
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
-    <string name="iptv_multiview_multiview_2">"Multiview"</string>
     <string name="iptv_multiview_layout_four_hint">"2 × 2"</string>
 </resources>

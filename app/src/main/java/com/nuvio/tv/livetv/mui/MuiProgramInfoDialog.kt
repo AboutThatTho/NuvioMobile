@@ -110,32 +110,32 @@ internal fun MuiProgramInfoDialog(
         val series = vm.isSeries(channel, program)
         val cantReplay = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.mui_guide_replay_unavailable)
         FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
-            if (!past) MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_watch), selected = true, requester = if (!upcoming) first else null, vector = Icons.Filled.PlayArrow, height = 46.dp, onClick = { onCloseAll(); onWatch() })
+            if (!past) MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_watch), selected = true, requester = if (!upcoming) first else null, vector = Icons.Filled.PlayArrow, onClick = { onCloseAll(); onWatch() })
             if (live && vm.canWatchFromStart(channel)) {
-                MuiPill(androidx.compose.ui.res.stringResource(vm.restartLabel(channel)), selected = false, off = Mui.Raised, vector = Icons.Filled.Replay, height = 46.dp, onClick = {
+                MuiPill(androidx.compose.ui.res.stringResource(vm.restartLabel(channel)), selected = false, off = Mui.Raised, vector = Icons.Filled.Replay, onClick = {
                     if (vm.watchFromStart(channel)) { onCloseAll(); onWatchFull() } else LiveTvNotice.show(cantReplay)
                 })
             }
             if (channel.catchup != null && !upcoming) {
-                MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_play_from_archive), selected = past, requester = if (past) first else null, off = Mui.Raised, vector = Icons.Filled.History, height = 46.dp, onClick = {
+                MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_play_from_archive), selected = past, requester = if (past) first else null, off = Mui.Raised, vector = Icons.Filled.History, onClick = {
                     if (vm.playCatchup(channel, program)) { onCloseAll(); onWatchFull() } else LiveTvNotice.show(cantReplay)
                 })
             }
             if (upcoming) {
                 MuiPill(androidx.compose.ui.res.stringResource(if (reminded) com.nuvio.tv.R.string.iptv_guide_cancel_reminder else com.nuvio.tv.R.string.iptv_guide_remind_me), selected = reminded, requester = first, off = Mui.Raised,
-                    vector = if (reminded) Icons.Filled.NotificationsActive else Icons.Filled.Notifications, height = 46.dp,
+                    vector = if (reminded) Icons.Filled.NotificationsActive else Icons.Filled.Notifications,
                     onClick = { vm.toggleReminder(channel, program); onBack() })
             }
             if (!past) {
-                MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_record), selected = false, off = Mui.Raised, vector = Icons.Filled.FiberManualRecord, height = 46.dp,
+                MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_record), selected = false, off = Mui.Raised, vector = Icons.Filled.FiberManualRecord,
                     onClick = { vm.toggleRecording(channel) { LiveTvNotice.show(it) }; onCloseAll() })
-                MuiPill(androidx.compose.ui.res.stringResource(if (series) com.nuvio.tv.R.string.livetv_backups_stop_recording_series else com.nuvio.tv.R.string.livetv_backups_record_series), selected = false, off = Mui.Raised, vector = Icons.Filled.Subscriptions, height = 46.dp,
+                MuiPill(androidx.compose.ui.res.stringResource(if (series) com.nuvio.tv.R.string.livetv_backups_stop_recording_series else com.nuvio.tv.R.string.livetv_backups_record_series), selected = false, off = Mui.Raised, vector = Icons.Filled.Subscriptions,
                     onClick = { LiveTvNotice.show(vm.toggleSeries(channel, program)); onCloseAll() })
-                if (!series) MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_record_new_episodes), selected = false, off = Mui.Raised, vector = Icons.Filled.Subscriptions, height = 46.dp,
+                if (!series) MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.livetv_backups_record_new_episodes), selected = false, off = Mui.Raised, vector = Icons.Filled.Subscriptions,
                     onClick = { LiveTvNotice.show(vm.toggleSeries(channel, program, newOnly = true)); onCloseAll() })
             }
-            MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_find_stream), selected = false, off = Mui.Raised, vector = Icons.Filled.Search, height = 46.dp, onClick = { onCloseAll(); onFindInNuvio(program) })
-            MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_close), selected = false, requester = if (past && channel.catchup == null) first else null, off = Mui.Raised, vector = Icons.Filled.Check, height = 46.dp, onClick = onBack)
+            MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_find_stream), selected = false, off = Mui.Raised, vector = Icons.Filled.Search, onClick = { onCloseAll(); onFindInNuvio(program) })
+            MuiPill(androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.action_close), selected = false, requester = if (past && channel.catchup == null) first else null, off = Mui.Raised, vector = Icons.Filled.Check, onClick = onBack)
         }
     }
 }

@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -39,7 +40,7 @@ internal fun Modifier.episodeRowFocusLanding(
     .focusProperties {
         onEnter = {
             if (isCurrentRow) {
-                resolveTarget()?.requestFocus()
+                resolveTarget()?.tryRequestFocus()
             }
         }
     }

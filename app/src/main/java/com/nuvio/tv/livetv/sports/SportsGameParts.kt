@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.nuvioTileLook
 import android.content.Context
 import com.nuvio.tv.ui.components.rowEdgeFade
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -175,15 +176,9 @@ private fun StripCard(ev: SportsEvent, open: Boolean, hideScores: Boolean, use24
         modifier
             .width(164.dp)
             .height(50.dp)
-            .clip(shape)
-            .background(if (open) accent.copy(alpha = 0.16f) else SportsLook.Card)
-            .border(
-                when {
-                    focused -> NuvioTheme.focusRing.border(2.dp)
-                    open -> androidx.compose.foundation.BorderStroke(1.5.dp, accent)
-                    else -> androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border)
-                },
-                shape
+            .nuvioTileLook(
+                focused, shape, if (open) accent.copy(alpha = 0.16f) else SportsLook.Card,
+                if (open) androidx.compose.foundation.BorderStroke(1.5.dp, accent) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border)
             )
             .onFocusChanged { focused = it.isFocused }
             .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)

@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.mobile.mobileOpenLink
@@ -774,7 +775,7 @@ private fun StatusPill(
     Box(
         modifier = Modifier
             .fillMaxWidth()
-            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.copy(alpha = 0.35f), RoundedCornerShape(NuvioTheme.radii.md))
+            .border(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border.faded(0.35f), RoundedCornerShape(NuvioTheme.radii.md))
             .background(containerColor, RoundedCornerShape(NuvioTheme.radii.md))
             .padding(horizontal = NuvioTheme.spacing.md, vertical = 10.dp)
             .semantics { liveRegion = LiveRegionMode.Polite },
@@ -820,7 +821,7 @@ private fun AccountConnectedStatsStrip(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(NuvioTheme.spacing.hairline)
-                .background(NuvioTheme.colors.Border.copy(alpha = 0.8f))
+                .background(NuvioTheme.colors.Border.faded(0.8f))
         )
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -837,7 +838,7 @@ private fun AccountConnectedStatsStrip(
                         modifier = Modifier
                             .height(44.dp)
                             .width(NuvioTheme.spacing.hairline)
-                            .background(NuvioTheme.colors.Border.copy(alpha = 0.75f))
+                            .background(NuvioTheme.colors.Border.faded(0.75f))
                     )
                 }
             }
@@ -846,7 +847,7 @@ private fun AccountConnectedStatsStrip(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(NuvioTheme.spacing.hairline)
-                .background(NuvioTheme.colors.Border.copy(alpha = 0.8f))
+                .background(NuvioTheme.colors.Border.faded(0.8f))
         )
     }
 }

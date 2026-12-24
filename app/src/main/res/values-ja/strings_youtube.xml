@@ -89,7 +89,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"動画そのものから取った静止画"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"nuTubeページに表示する内容を絞り込みます。履歴は対象外です。"</string>
     <string name="nutube_settings_hide_shorts">"ショートを非表示"</string>
-    <string name="nutube_settings_short_vertical_videos">"1分未満の縦長の動画"</string>
+    <string name="nutube_settings_short_vertical_videos">"1分未満の縦長の動画。検索には引き続き専用の行があります"</string>
+    <string name="nutube_preview_with_sound">"音声あり"</string>
+    <string name="nutube_preview_no_sound">"音声なし"</string>
     <string name="nutube_settings_hide_watched_videos">"視聴済みを非表示"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"ここやアカウントでほぼ見終えた動画を省きます"</string>
     <string name="nutube_settings_hide_upcoming_videos">"まだ始まっていない動画を非表示"</string>

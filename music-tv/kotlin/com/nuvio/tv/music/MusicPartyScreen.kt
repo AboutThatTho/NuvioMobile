@@ -10,6 +10,7 @@ package com.nuvio.tv.music
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.IntrinsicSize
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -107,7 +108,7 @@ internal fun MusicPartyScreen(onClose: () -> Unit) {
         }
     }
 
-    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
+    Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
             MusicPageHeader(
                 title = stringResource(R.string.music_sidebar_party),

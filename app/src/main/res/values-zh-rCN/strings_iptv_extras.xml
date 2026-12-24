@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">列表 · 按 OK 开启或关闭，方向键移动</string>
     <string name="iptv_gear_add_playlist_group_row">+  添加播放列表分组…</string>
     <string name="iptv_gear_add_playlist_group_hint">任何播放列表中的分组，也包括你自己的</string>
-    <string name="iptv_gear_info_bar_stays_hint">切换频道或按 OK 之后</string>
     <string name="iptv_calendar_on_channel">在 %1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">暂无消息</string>
     <string name="iptv_calendar_recording_gone">该录制已不存在</string>
@@ -121,8 +120,6 @@
     <string name="iptv_calendar_on_now">正在播出</string>
     <string name="iptv_calendar_watched_badge">✓ 已看过</string>
     <string name="iptv_calendar_out_at_home">居家观看已上线</string>
-    <string name="iptv_calendar_episodes_count">%1$d 集</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d 集（整季）</string>
     <string name="iptv_calendar_live_badge">● 直播</string>
     <string name="iptv_calendar_this_week">本周</string>
     <string name="iptv_calendar_next_week">下周</string>
@@ -460,7 +457,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">检查会在比赛页面和电视节目单中的分组频道上运行。</string>
     <string name="iptv_sports_settings_subtitle">比分和赛程，以及你的哪些频道播出每场比赛</string>
     <string name="iptv_sports_turned_off">体育已关闭</string>
-    <string name="iptv_sports_turned_off_hint">体育页面、比赛提醒和信息条上的比分都已关闭。请在“设置 → 菜单与功能”中开关。</string>
+    <string name="iptv_sports_turned_off_hint">体育页面、比赛提醒和信息条上的比分都已关闭。请在“设置 → 侧边栏”中开关。</string>
     <string name="iptv_sports_your_teams">你的球队</string>
     <string name="iptv_sports_teams_leagues_follow">我关注的球队与联赛</string>
     <string name="iptv_sports_follow_none">还没有内容。关注球队和联赛后，它们会显示在“我的体育”中。</string>
@@ -555,7 +552,6 @@
     <string name="iptv_player_stop_watching">停止观看</string>
     <string name="iptv_player_back_to_live">回到直播</string>
     <string name="iptv_player_go_live">回到直播</string>
-    <string name="iptv_player_sleep_timer_off">睡眠定时已关</string>
     <string name="iptv_player_sleep_timer_set">睡眠定时：%1$d 分钟</string>
     <string name="iptv_player_bell_on_it">已设置</string>
     <string name="iptv_player_screen_size_set">画面尺寸：%1$s</string>
@@ -606,7 +602,6 @@
     <string name="iptv_sports_live_table_line">实时积分榜：%1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · 实时积分榜</string>
     <string name="iptv_sports_ok_game_info">OK · 比赛信息</string>
-    <string name="iptv_multiview_sports_kicker">体育</string>
     <string name="iptv_multiview_streams">流</string>
     <string name="iptv_multiview_all_panes">全部窗口</string>
     <string name="iptv_multiview_full_screen">全屏</string>

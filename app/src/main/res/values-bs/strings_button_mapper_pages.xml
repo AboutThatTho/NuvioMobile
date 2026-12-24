@@ -13,10 +13,10 @@
     <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Stranica Aplikacije"</string>
     <string name="button_mapper_open_page_subtitle">"Otvori stranicu %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Otvori meni zupčanika"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Otvori meni zupčanika na vrhu Početne"</string>
+    <string name="button_mapper_open_quick_settings">"Otvori brze postavke"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Otvori brze postavke preko onoga što je na ekranu</string>
     <string name="button_mapper_open_google_home">"Otvori Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Otvori panel Google Home u meniju zupčanika (samo Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Otvori panel Google Home u brzim postavkama (samo Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Idi na Sada svira"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Otvori ono što se pušta: Muziku, nuTube video ili aplikaciju koja svira"</string>
     <string name="button_mapper_background_audio_play_pause">"Pusti/pauziraj zvuk u pozadini"</string>

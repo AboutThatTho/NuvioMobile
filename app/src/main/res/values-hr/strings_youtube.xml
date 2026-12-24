@@ -88,7 +88,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Kadar iz samog videa"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtriraj što stranica nuTube prikazuje. Povijest se nikad ne filtrira."</string>
     <string name="nutube_settings_hide_shorts">"Sakrij Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Okomiti isječci kraći od minute"</string>
+    <string name="nutube_settings_short_vertical_videos">"Okomiti isječci kraći od minute. Pretraživanje i dalje ima red za njih"</string>
+    <string name="nutube_preview_with_sound">"Sa zvukom"</string>
+    <string name="nutube_preview_no_sound">"Bez zvuka"</string>
     <string name="nutube_settings_hide_watched_videos">"Sakrij već pogledano"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Izostavlja videe koje si gotovo dovršio, ovdje ili na svom računu"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Sakrij videe koji još nisu počeli"</string>

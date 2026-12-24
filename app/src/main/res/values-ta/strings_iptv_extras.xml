@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">பட்டியல்கள் · OK ஒன்றை இயக்கும் அல்லது முடக்கும், அம்புகள் அதை நகர்த்தும்</string>
     <string name="iptv_gear_add_playlist_group_row">+  பிளேலிஸ்ட் குழுவைச் சேர்க்கவும்…</string>
     <string name="iptv_gear_add_playlist_group_hint">எந்தப் பிளேலிஸ்ட்டிலிருந்தும் எந்தக் குழுவும், உங்களுடையதும் கூட</string>
-    <string name="iptv_gear_info_bar_stays_hint">சேனல் மாற்றிய பிறகு அல்லது OK அழுத்திய பிறகு</string>
     <string name="iptv_calendar_on_channel">%1$s-இல் · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">இன்னும் எதுவும் அறிவிக்கப்படவில்லை</string>
     <string name="iptv_calendar_recording_gone">அந்தப் பதிவு இனி இல்லை</string>
@@ -121,8 +120,6 @@
     <string name="iptv_calendar_on_now">இப்போது ஒளிபரப்பில்</string>
     <string name="iptv_calendar_watched_badge">✓ பார்க்கப்பட்டது</string>
     <string name="iptv_calendar_out_at_home">வீட்டில் பார்க்க வெளியாகிறது</string>
-    <string name="iptv_calendar_episodes_count">%1$d அத்தியாயங்கள்</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d அத்தியாயங்கள் (முழு சீசன்)</string>
     <string name="iptv_calendar_live_badge">● நேரலை</string>
     <string name="iptv_calendar_this_week">இந்த வாரம்</string>
     <string name="iptv_calendar_next_week">அடுத்த வாரம்</string>
@@ -460,7 +457,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">விளையாட்டுப் பக்கங்களிலும், டிவி வழிகாட்டியில் தொகுக்கப்பட்ட நிலையங்களிலும் சரிபார்ப்புகள் இயங்கும்.</string>
     <string name="iptv_sports_settings_subtitle">மதிப்பெண்களும் அட்டவணைகளும், உங்கள் சேனல்களில் எவை ஒவ்வொரு விளையாட்டையும் காட்டுகின்றன என்பதும்</string>
     <string name="iptv_sports_turned_off">விளையாட்டு முடக்கப்பட்டுள்ளது</string>
-    <string name="iptv_sports_turned_off_hint">விளையாட்டுப் பக்கம், விளையாட்டு நினைவூட்டல்கள் மற்றும் தகவல் பட்டையில் உள்ள மதிப்பெண்கள் முடக்கப்பட்டுள்ளன. அமைப்புகள் → மெனு &amp; அம்சங்கள் என்பதில் இது இயக்கப்படும் அல்லது முடக்கப்படும்.</string>
+    <string name="iptv_sports_turned_off_hint">விளையாட்டுப் பக்கம், விளையாட்டு நினைவூட்டல்கள் மற்றும் தகவல் பட்டையில் உள்ள மதிப்பெண்கள் முடக்கப்பட்டுள்ளன. அமைப்புகள் → பக்கப்பட்டி என்பதில் இது இயக்கப்படும் அல்லது முடக்கப்படும்.</string>
     <string name="iptv_sports_your_teams">உங்கள் அணிகள்</string>
     <string name="iptv_sports_teams_leagues_follow">நான் பின்தொடரும் அணிகள் மற்றும் லீக்குகள்</string>
     <string name="iptv_sports_follow_none">இன்னும் எதுவும் இல்லை. என் விளையாட்டு பக்கத்தில் பார்க்க அணிகளையும் லீக்குகளையும் பின்தொடரவும்.</string>
@@ -555,7 +552,6 @@
     <string name="iptv_player_stop_watching">பார்ப்பதை நிறுத்தவும்</string>
     <string name="iptv_player_back_to_live">நேரலைக்குத் திரும்பவும்</string>
     <string name="iptv_player_go_live">நேரலைக்குச் செல்</string>
-    <string name="iptv_player_sleep_timer_off">உறக்க நேரம் முடக்கப்பட்டுள்ளது</string>
     <string name="iptv_player_sleep_timer_set">உறக்க நேரம்: %1$d நிமிடம்</string>
     <string name="iptv_player_bell_on_it">அதில் உள்ளது</string>
     <string name="iptv_player_screen_size_set">திரை அளவு: %1$s</string>
@@ -606,7 +602,6 @@
     <string name="iptv_sports_live_table_line">நேரலை அட்டவணை: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · நேரலை அட்டவணை</string>
     <string name="iptv_sports_ok_game_info">OK · விளையாட்டு விவரம்</string>
-    <string name="iptv_multiview_sports_kicker">விளையாட்டு</string>
     <string name="iptv_multiview_streams">ஸ்ட்ரீம்கள்</string>
     <string name="iptv_multiview_all_panes">எல்லா பலகைகளும்</string>
     <string name="iptv_multiview_full_screen">முழுத் திரை</string>

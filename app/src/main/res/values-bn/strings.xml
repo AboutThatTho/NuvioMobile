@@ -2804,7 +2804,7 @@
 
     <!-- NuvioTV Added Translations -->
     <string name="ambient_mode_title">অ্যাম্বিয়েন্ট মোড</string>
-    <string name="ambient_mode_subtitle">টিভি নিষ্ক্রিয় অবস্থায় থাকলে ক্যাটালগ থেকে আর্টওয়ার্ক প্রদর্শন করুন</string>
+    <string name="ambient_mode_subtitle">টিভি নিষ্ক্রিয় থাকলে ক্যাটালগের আর্টওয়ার্ক বা আপনার নিজের ছবি দেখান</string>
     <string name="ambient_mode_enabled_subtitle">রিমোটের কোনো ইনপুট ছাড়া নির্দিষ্ট সময় পার হলে স্ক্রিনে ব্যাকড্রপ প্রদর্শন করুন</string>
     <string name="ambient_mode_timeout">চালু হওয়ার সময়</string>
     <string name="ambient_mode_timeout_subtitle">অ্যাম্বিয়েন্ট মোড শুরু হওয়ার আগে কতক্ষণ অপেক্ষা করা হবে</string>
@@ -3224,4 +3224,5 @@
     <string name="profile_pin_unlock_action">আনলক করুন</string>
     <string name="subtitle_on">চালু</string>
     <string name="livetv_guide_filter_unknown_help">ভাষার লেবেল ছাড়া ফিড দেখতে চ্যানেল ফিল্টারে \'অজানা ভাষা অন্তর্ভুক্ত করুন\' চালু করুন।</string>
+    <string name="settings_integrations_subtitle">আপনার ট্র্যাকিং অ্যাকাউন্ট এবং যেসব পরিষেবার সাথে Nuvio কাজ করে</string>
 </resources>

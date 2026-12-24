@@ -64,7 +64,6 @@
     <string name="iptv_gear_settings">Configuración</string>
     <string name="iptv_gear_reset_to_default">Restablecer los valores predeterminados</string>
     <string name="iptv_gear_bar_darkness">Oscuridad de la barra</string>
-    <string name="iptv_gear_info_bar_stays_for">La barra se muestra</string>
     <string name="iptv_side_menu_discover">Descubrir</string>
     <string name="iptv_guide_gear_background_color">Color de fondo</string>
     <string name="iptv_guide_gear_all_live_tv_settings">Toda la configuración de TV en vivo</string>
@@ -137,7 +136,7 @@
     <string name="iptv_settings_error_1_s">"Error: %1$s"</string>
     <string name="iptv_settings_not_downloaded_yet">"Aún no se descargó"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV está desactivado"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"La guía, su fila en Inicio y todo lo demás de Live TV está apagado. Se activa y desactiva en Ajustes → Menú y funciones."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"La guía, su fila en Inicio y todo lo demás de Live TV está apagado. Se activa y desactiva en Ajustes → Barra lateral."</string>
     <string name="iptv_settings_turn_on">"Activar"</string>
     <string name="iptv_settings_import_from_google_drive">"¿Importar desde Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Tu copia de Google Drive se combina con la configuración de este televisor y se guarda. No se elimina nada de tu Google Drive."</string>
@@ -813,7 +812,15 @@
     <string name="iptv_gear_add_a_playlist_group_button">"+  Agregar un grupo de playlist…"</string>
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">"Cualquier grupo de cualquier playlist, también los tuyos"</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">"Tras cambiar de canal o presionar OK"</string>
-    <string name="iptv_side_menu_menu_features">"Menú y funciones"</string>
+    <string name="iptv_side_menu_menu_features">"Barra lateral"</string>
+    <string name="phone_same_menu">"Mismo menú que el launcher"</string>
+    <string name="phone_same_menu_on">"Si cambias el menú o la página de inicio aquí o en la TV, cambian en ambos. Desactívalo para que este teléfono tenga los suyos."</string>
+    <string name="phone_same_menu_off">"Este teléfono tiene su propio menú y página de inicio. Actívalo para volver a los del launcher."</string>
+    <string name="phone_own_menu_bar">"Las cinco primeras páginas de abajo forman la barra inferior."</string>
+    <string name="phone_menu_title">"Menú y página de inicio"</string>
+    <string name="phone_menu_about">"Las páginas de la app, su orden y la página en la que se abre. Una página desactivada lo está en todas partes."</string>
+    <string name="phone_menu_pages_hint">"Toca una página para activarla o desactivarla. Las flechas la suben o bajan."</string>
+    <string name="phone_menu_start_hint">"La app se abrirá en esta página la próxima vez que se inicie."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Al iniciar la app"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"La app se abre directo en esta página; Atrás abre el menú como siempre. Se aplica la próxima vez que inicies la app."</string>
     <string name="iptv_side_menu_pages">"Páginas"</string>

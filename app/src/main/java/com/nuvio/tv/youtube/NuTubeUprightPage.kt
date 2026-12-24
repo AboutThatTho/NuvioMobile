@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -28,7 +29,7 @@ import androidx.compose.material.icons.filled.Forum
 import androidx.compose.material.icons.filled.ThumbDown
 import androidx.compose.material.icons.filled.ThumbUp
 import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
+import androidx.tv.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -106,9 +107,7 @@ fun NuTubeUprightPage(state: YtPlayerState, fallbackTitle: String, actions: NuTu
 }
 
 @Composable
-private fun Heading(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier.spokenHeading(), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = NuvioTheme.colors.TextPrimary)
-}
+private fun Heading(text: String, modifier: Modifier = Modifier) = NuvioSectionHeading(text, modifier, small = true)
 
 /** The title, views and date, and the description, cut short until it's tapped. */
 @Composable

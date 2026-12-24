@@ -10,7 +10,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Star
@@ -116,7 +115,7 @@ internal fun GuideNameCell(
     val accent = Mui.accent
     Row(
         Modifier.width(nameW).fillMaxHeight().padding(vertical = 4.dp).padding(end = 12.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .clip(com.nuvio.tv.ui.components.pageCardShape(14.dp))
             // The channel of the show you are on is marked, so the eye can follow the row. Browsing by channel name,
             // the name under the highlight gets the same look as a highlighted show (lighter fill, accent bar).
             .background(if (focused) Mui.Focus else if (rowSel) Mui.Card else Color.Transparent)

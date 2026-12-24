@@ -64,8 +64,8 @@ internal fun HighlightsRow(
         LazyRow(Modifier.glowRoom().rowEdgeFade(rowState, GLOW_ROOM, end = fadeEnd).keepFocusIn(right = true), state = rowState, horizontalArrangement = Arrangement.spacedBy(18.dp), contentPadding = ROW_END) {
             items(clips, key = { it.id }) { c ->
                 Column(Modifier.width(CARD_W)) {
-                    MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = RoundedCornerShape(16.dp), scale = 1f, card = true, onClick = { onPlay(c) }) { _ ->
-                        Box(Modifier.fillMaxSize().skinCard(RoundedCornerShape(16.dp), Mui.Raised)) {
+                    MuiFocusBox(Modifier.fillMaxWidth().aspectRatio(16f / 9f), shape = com.nuvio.tv.ui.components.pageCardShape(16.dp), scale = 1f, card = true, onClick = { onPlay(c) }) { _ ->
+                        Box(Modifier.fillMaxSize().skinCard(com.nuvio.tv.ui.components.pageCardShape(16.dp), Mui.Raised)) {
                             c.thumb?.let { t ->
                                 val req = androidx.compose.runtime.remember(t) { coil3.request.ImageRequest.Builder(ctx).data(SportsImages.secure(t)).size(440, 248).build() }
                                 AsyncImage(model = req, contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())

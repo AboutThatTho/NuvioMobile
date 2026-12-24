@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.tmdb
 
+import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -224,7 +225,7 @@ private fun TmdbEntityBrowseContent(
             AsyncImage(
                 model = backgroundRequest,
                 contentDescription = null,
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().behindStatusBar(),
                 contentScale = ContentScale.Crop,
                 alpha = 0.14f
             )

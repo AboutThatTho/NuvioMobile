@@ -1,5 +1,8 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.nuvioTileLook
+import com.nuvio.tv.ui.components.NuvioButtonLook
+import com.nuvio.tv.ui.theme.solidCardColor
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -389,23 +392,12 @@ private fun ModernChip(text: String) {
  * with dark text, as Nuvio's other buttons; switched on (pinned, reminder set): the theme's accent on the icon.
  */
 @Composable
-private fun ModernPill(icon: ImageVector?, label: String, focused: Boolean, on: Boolean = false, iconOnly: Boolean = false, dot: Boolean = false, tint: Color? = null) {
-    val colors = NuvioTheme.colors
-    val shape = RoundedCornerShape(16.dp)
-    val bg = if (focused) com.nuvio.tv.livetv.mui.Mui.ButtonFocus else Color.White.copy(alpha = 0.08f)
-    val fg = if (focused) com.nuvio.tv.livetv.mui.Mui.OnButtonFocus else colors.TextPrimary
-    Row(
-        Modifier.height(if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) 38.dp else 30.dp)
-            .background(bg, shape)
-            .padding(horizontal = if (iconOnly) 7.dp else 11.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
-        if (dot) Box(Modifier.size(7.dp).background(LIVE_RED, CircleShape))
-        if (icon != null) Icon(icon, contentDescription = if (iconOnly) label else null, tint = tint ?: if (on) colors.Secondary else fg, modifier = Modifier.size(15.dp))
-        if (!iconOnly) LiveText(label, size = 11.sp, weight = if (focused) FontWeight.Bold else FontWeight.SemiBold, color = fg)
-    }
-}
+private fun ModernPill(icon: ImageVector?, label: String, focused: Boolean, on: Boolean = false, iconOnly: Boolean = false, dot: Boolean = false, tint: Color? = null) =
+    NuvioButtonLook(
+        if (iconOnly) null else label, focused, icon = icon, height = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) 38.dp else 30.dp,
+        iconTint = tint ?: if (on) NuvioTheme.colors.Secondary else null, spoken = if (iconOnly) label else null,
+        leading = if (dot) ({ Box(Modifier.size(7.dp).background(LIVE_RED, CircleShape)) }) else null
+    )
 
 /**
  * The seek line. Idle: "Up to seek" (or how far behind live you are) at its end. Grabbed (Up): the
@@ -488,7 +480,7 @@ private fun ModernSeekLine(
                 ) {
                     Column(
                         Modifier.width(cardW)
-                            .background(colors.BackgroundCard.copy(alpha = 0.96f), RoundedCornerShape(12.dp))
+                            .background(solidCardColor.copy(alpha = 0.96f), RoundedCornerShape(12.dp))
                             .border(1.dp, Color.White.copy(alpha = 0.10f), RoundedCornerShape(12.dp))
                             .padding(6.dp),
                         verticalArrangement = Arrangement.spacedBy(5.dp)
@@ -583,8 +575,7 @@ private fun ModernRowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pil
                     t.title, size = 11.sp, weight = FontWeight.SemiBold,
                     color = if (isSel) colors.OnSecondary else colors.TextSecondary, marquee = focused,
                     modifier = Modifier.height(24.dp)
-                        .background(if (isSel) colors.Secondary else Color.White.copy(alpha = 0.08f), shape)
-                        .border(2.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
+                        .nuvioTileLook(focused, shape, if (isSel) colors.Secondary else Color.White.copy(alpha = 0.08f))
                         .padding(horizontal = 11.dp, vertical = 4.dp)
                         .widthIn(max = 170.dp)
                 ) }
@@ -600,14 +591,14 @@ private fun QuickTile(focused: Boolean, playing: Boolean, width: Dp, onTap: (() 
     Column(
         Modifier.width(width).height(50.dp)
             .then(if (onTap == null) Modifier else Modifier.mobileTap(onClick = onTap).spokenTap(androidx.compose.ui.semantics.Role.Button, onTap = onTap))
-            .background(
+            .nuvioTileLook(
+                focused, shape,
                 when {
                     focused -> colors.FocusBackground
                     playing -> colors.Secondary.copy(alpha = 0.22f)
                     else -> Color.White.copy(alpha = 0.08f)
-                }, shape
+                }
             )
-            .border(2.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
             .padding(horizontal = 11.dp),
         verticalArrangement = Arrangement.Center
     ) { content() }

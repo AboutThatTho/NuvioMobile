@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.components
 
+import com.nuvio.tv.ui.theme.faded
 import androidx.compose.runtime.mutableFloatStateOf
 import com.nuvio.tv.core.performance.PerformanceMode
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -113,7 +114,7 @@ fun StreamCardSkeleton(
 fun MetaDetailsSkeleton(backdropAware: Boolean = false) {
     val shimmer = rememberSkeletonShimmer(backdropAware = backdropAware)
     val episodeCardColor = if (backdropAware) {
-        NuvioTheme.colors.BackgroundCard.copy(alpha = 0.40f)
+        NuvioTheme.colors.BackgroundCard.faded(0.40f)
     } else {
         NuvioTheme.colors.BackgroundCard
     }
@@ -453,9 +454,9 @@ private fun skeletonShimmerColors(backdropAware: Boolean): List<Color> =
         )
     } else {
         listOf(
-            NuvioTheme.colors.SurfaceVariant.copy(alpha = 0.30f),
-            NuvioTheme.colors.SurfaceVariant.copy(alpha = 0.60f),
-            NuvioTheme.colors.SurfaceVariant.copy(alpha = 0.30f)
+            NuvioTheme.colors.SurfaceVariant.faded(0.30f),
+            NuvioTheme.colors.SurfaceVariant.faded(0.60f),
+            NuvioTheme.colors.SurfaceVariant.faded(0.30f)
         )
     }
 

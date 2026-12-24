@@ -526,7 +526,7 @@ internal fun ImportContent(
                                 containerColor = NuvioTheme.colors.BackgroundCard,
                                 contentColor = NuvioTheme.colors.TextPrimary,
                                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.Primary
+                                focusedContentColor = NuvioTheme.colors.FocusContent
                             )
                         },
                         border = ButtonDefaults.border(
@@ -773,7 +773,7 @@ private fun CollectionListItem(
                         containerColor = if (isMoving) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
                         contentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,
                         focusedContainerColor = if (isMoving) NuvioTheme.colors.SecondaryVariant else NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.Primary
+                        focusedContentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.FocusContent
                     ),
                     border = ButtonDefaults.border(
                         focusedBorder = Border(
@@ -798,7 +798,7 @@ private fun CollectionListItem(
                         containerColor = NuvioTheme.colors.BackgroundCard,
                         contentColor = NuvioTheme.colors.TextSecondary,
                         focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.Primary
+                        focusedContentColor = NuvioTheme.colors.FocusContent
                     ),
                     border = ButtonDefaults.border(
                         focusedBorder = Border(

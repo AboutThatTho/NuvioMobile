@@ -14,7 +14,19 @@
     <string name="mui_top_bar">顶部栏</string>
     <string name="mui_top_bar_hint">按 OK 在栏中添加或移除按钮。在栏中的运动上长按 OK 可移动它。</string>
     <string name="mui_remove_sport">移除运动</string>
-    <string name="mui_remove_sport_hint">从顶部栏移除。可用“体育”按钮加回。</string>
+    <string name="sports_row_remove_hint" formatted="true">从此行移除。长按“%1$s”即可加回。</string>
+    <string name="sports_match_vs" formatted="true">%1$s 对 %2$s</string>
+    <string name="sports_match_at" formatted="true">%1$s 客场对 %2$s</string>
+    <string name="sports_no_table_for" formatted="true">没有 %1$s 的积分榜</string>
+    <string name="sports_pick_day">选择日期</string>
+    <string name="side_menu_apps_sub">此设备上的所有应用</string>
+    <string name="side_menu_nutube_sub">YouTube：首页、订阅、播放列表和搜索</string>
+    <string name="side_menu_music_sub">YouTube Music：歌曲、歌词、下载内容和你的音乐库</string>
+    <string name="side_menu_pinned_sub">已固定的应用。点铅笔可在菜单中重命名。</string>
+    <string name="touch_thumbs_sub">点按标题可更改或清除评分</string>
+    <string name="touch_spoiler">点按以显示剧透。</string>
+    <string name="touch_ambient_sub">一段时间未触摸时，用背景图填满屏幕</string>
+    <string name="touch_profile_idle_sub">一段时间未使用 Nuvio 时，返回个人资料选择页。</string>
     <string name="mui_remove_from_top_bar">从顶部栏移除</string>
     <string name="mui_unpin_league">取消固定 %1$s</string>
     <string name="mui_stop_following_league">取消关注 %1$s</string>

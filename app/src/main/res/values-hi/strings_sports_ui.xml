@@ -254,7 +254,6 @@
     <string name="sportsui_live_now">अभी लाइव</string>
     <string name="sportsui_live_now_title">अभी लाइव</string>
     <string name="sportsui_live_table">लाइव तालिका</string>
-    <string name="sportsui_loading_details">गेम का विवरण लोड हो रहा है…</string>
     <string name="sportsui_looking_channel">%1$s के लिए चैनल ढूँढ रहे हैं…</string>
     <string name="sportsui_looking_channels">आपके चैनल देख रहे हैं…</string>
     <string name="sportsui_looking_replays">रिप्ले और हाइलाइट्स ढूँढ रहे हैं…</string>
@@ -317,7 +316,6 @@
     <string name="sportsui_nothing_coming_up">अभी कुछ नहीं आ रहा।</string>
     <string name="sportsui_nothing_day">इस दिन कुछ नहीं है।</string>
     <string name="sportsui_nothing_in_sport">%1$s में अभी कुछ नहीं आ रहा।</string>
-    <string name="sportsui_nothing_more">इस गेम के बारे में अभी और कुछ नहीं है।</string>
     <string name="sportsui_nothing_now">अभी कुछ नहीं चल रहा।</string>
     <string name="sportsui_nothing_teams_day">इस दिन आपकी टीमों का कुछ नहीं है।</string>
     <string name="sportsui_nothing_yet">अभी कुछ नहीं है: नीचे से टीम चुनें।</string>
@@ -489,7 +487,6 @@
     <string name="sportsui_tables_none">आपकी किसी लीग की तालिका नहीं है (कप, गोल्फ़, टेनिस और फ़ाइट में नहीं होती)।</string>
     <string name="sportsui_tables_show_scores_bar">तालिकाएँ देखने के लिए स्पोर्ट्स बार में स्कोर दिखाएँ चुनें।</string>
     <string name="sportsui_tables_show_scores_hub">Sports Hub पर वापस जाएँ और तालिकाएँ देखने के लिए स्कोर दिखाएँ चुनें।</string>
-    <string name="sportsui_tabs_hint">◀ ▶ टैब · वापस: बंद करें</string>
     <string name="sportsui_team_stats">टीम आँकड़े</string>
     <string name="sportsui_teams">टीमें</string>
     <string name="sportsui_teams_failed">इस लीग की टीमें नहीं मिल सकीं। थोड़ी देर में फिर कोशिश करें।</string>
@@ -566,7 +563,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">अभी कोई लिंक नहीं है। किसी गेम पर OK दबाकर रखें → चैनल ठीक करें, सही चैनल चुनें, फिर उसे इस्तेमाल करते रहने के लिए नेटवर्क या टीम चुनें।</string>
     <string name="sportsui_settings_notice_updating">स्पोर्ट्स अपडेट हो रहा है…</string>
     <string name="sportsui_settings_notice_removed">हटाया गया: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"स्पोर्ट्स पेज, मैच के रिमाइंडर और जानकारी बार के स्कोर बंद हैं। इन्हें सेटिंग्स → मेनू और सुविधाएँ में चालू या बंद किया जाता है।"</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"स्पोर्ट्स पेज, मैच के रिमाइंडर और जानकारी बार के स्कोर बंद हैं। इन्हें सेटिंग्स → साइडबार में चालू या बंद किया जाता है।"</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"\"मेरे खेल\" में आपकी टीमों और लीग की रो का क्रम"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"\"सभी इवेंट\" में आपके क्षेत्र की लीग और आपका फ़ॉलो किया सब कुछ दिखता है"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV असली मैच से पीछे चलता है। स्कोर, मैच की घड़ी, नतीजे और स्कोर अलर्ट इतनी देर रुकते हैं ताकि आपके देखने से पहले न दिखें"</string>

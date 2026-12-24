@@ -145,7 +145,6 @@ private fun ColumnScope.UntimedLyrics(lines: List<LyricLine>, size: LyricsSize) 
             else Text(
                 text = line.text,
                 color = MusicLook.OnImage.copy(alpha = 0.62f),
-                fontFamily = MusicDisplay,
                 fontSize = size.untimed,
                 lineHeight = MusicType.HeadingLine
             )
@@ -214,9 +213,9 @@ private fun SungLine(line: LyricLine, step: Int, shown: Boolean, sung: Float, fo
     val alpha by animateFloatAsState(
         when { !shown -> 0f; step == 0 -> 0.6f; step == -1 -> 0.4f; step == 1 -> 0.5f; else -> 0.32f }, change, label = "lyric-alpha"
     )
-    val scale by animateFloatAsState(if (step == 0) 1f else 0.82f, change, label = "lyric-scale")
+    val scale by animateFloatAsState(if (step == 0) 1f else 0.94f, change, label = "lyric-scale")
     val blur by animateFloatAsState(
-        when { light || step <= 0 -> 0f; step == 1 -> 3f; else -> 6f }, change, label = "lyric-blur"
+        when { light || step == 0 -> 0f; step == -1 -> 1.5f; step <= 1 -> 3f; else -> 5f }, change, label = "lyric-blur"
     )
     // The player reports its position twice a second; in between, the colour travels instead of stepping.
     val sweep by animateFloatAsState(sung, tween(durationMillis = 200, easing = LinearEasing), label = "lyric-sweep")
@@ -226,7 +225,6 @@ private fun SungLine(line: LyricLine, step: Int, shown: Boolean, sung: Float, fo
         text = line.text,
         // Drawn below, where its focus can change without laying the text out again.
         color = Color.Transparent,
-        fontFamily = MusicDisplay,
         fontSize = fontSize,
         fontWeight = FontWeight.Bold,
         lineHeight = MusicType.HeadingLine,

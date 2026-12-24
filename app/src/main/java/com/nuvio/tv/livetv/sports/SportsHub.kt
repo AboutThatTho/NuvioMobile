@@ -2,8 +2,8 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.rowEdgeFade
-import com.nuvio.tv.ui.components.skinControlRing
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.structuralEqualityPolicy
 import com.nuvio.tv.livetv.ondemand.query
@@ -13,7 +13,6 @@ import com.nuvio.tv.ui.theme.NuvioColors
 import com.nuvio.tv.R
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -49,7 +48,6 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusRequester
@@ -77,6 +75,7 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.LiveTextField
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.first
@@ -162,7 +161,7 @@ internal fun SportsHub(
     val tabsScope = androidx.compose.runtime.rememberCoroutineScope()
     fun showPickedDay() {
         val i = (day + SportsRepository.DAYS_BACK - 1).coerceAtLeast(0)
-        tabsScope.launch { runCatching { if (com.nuvio.tv.livetv.ui.ModernLook.on) tabsState.scrollToItem(i) else tabsState.animateScrollToItem(i) } }
+        tabsScope.launch { runCatching { tabsState.scrollToItem(i) } }
     }
     LaunchedEffect(day) { showPickedDay() }
     fun dayTabReq(offset: Int) = dayTabReqs.getOrPut(offset) { FocusRequester() }
@@ -439,9 +438,9 @@ internal fun SportsHub(
             0 -> sportsText(R.string.sportsui_no_games_today, name)
             1 -> sportsText(R.string.sportsui_no_games_tomorrow, name)
             -1 -> sportsText(R.string.sportsui_no_games_yesterday, name)
-            else -> sportsText(R.string.sportsui_no_games_on_date, name, SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(viewModel.repo.dayStart(day) + 12 * 3_600_000L)))
+            else -> sportsText(R.string.sportsui_no_games_on_date, name, SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(viewModel.repo.dayStart(day) + 12 * 3_600_000L)))
         }
-        val nextWord = SimpleDateFormat("EEEE d MMMM", Locale.getDefault()).format(Date(viewModel.repo.dayStart(next) + 12 * 3_600_000L))
+        val nextWord = SimpleDateFormat(datePattern("EEEEdMMMM"), Locale.getDefault()).format(Date(viewModel.repo.dayStart(next) + 12 * 3_600_000L))
         whenWord to sportsText(R.string.sportsui_next_match_day, nextWord)
     }
     val leagueEmpty: String? = pickedLeague?.let { context.getString(R.string.iptv_sports_no_games_this_week, it.name) }
@@ -826,9 +825,7 @@ private fun LeaguesBar(line: String, modifier: Modifier = Modifier, onClick: () 
     Row(
         modifier
             .fillMaxWidth()
-            .clip(SportsLook.SmallShape)
-            .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else NuvioColors.TextPrimary.copy(alpha = 0.05f))
-            .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.08f)), SportsLook.SmallShape)
+            .nuvioRowLook(focused, SportsLook.SmallShape, NuvioColors.TextPrimary.copy(alpha = 0.05f), androidx.compose.foundation.BorderStroke(1.dp, NuvioColors.TextPrimary.copy(alpha = 0.08f)))
             .onFocusChanged { focused = it.isFocused }
             .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
             .height(SportsSpace.Control)

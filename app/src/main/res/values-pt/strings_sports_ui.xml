@@ -246,7 +246,6 @@
     <string name="sportsui_live_now">AO VIVO AGORA</string>
     <string name="sportsui_live_now_title">Ao vivo agora</string>
     <string name="sportsui_live_table">Tabela ao vivo</string>
-    <string name="sportsui_loading_details">Carregando os detalhes do jogo…</string>
     <string name="sportsui_looking_channel">Procurando um canal para %1$s…</string>
     <string name="sportsui_looking_channels">Procurando nos seus canais…</string>
     <string name="sportsui_looking_replays">Procurando replays e melhores momentos…</string>
@@ -309,7 +308,6 @@
     <string name="sportsui_nothing_coming_up">Nada previsto ainda.</string>
     <string name="sportsui_nothing_day">Nada neste dia.</string>
     <string name="sportsui_nothing_in_sport">Nada previsto em %1$s ainda.</string>
-    <string name="sportsui_nothing_more">Nada mais sobre este jogo ainda.</string>
     <string name="sportsui_nothing_now">Nada no ar agora.</string>
     <string name="sportsui_nothing_teams_day">Nada dos seus times neste dia.</string>
     <string name="sportsui_nothing_yet">Nada ainda: escolha um time abaixo.</string>
@@ -477,7 +475,6 @@
     <string name="sportsui_tables_none">Nenhuma das suas ligas tem tabela (copas, golfe, tênis e lutas não têm).</string>
     <string name="sportsui_tables_show_scores_bar">Escolha Mostrar placares na barra de Esportes para ver as tabelas.</string>
     <string name="sportsui_tables_show_scores_hub">Volte ao Hub de Esportes e escolha Mostrar placares para ver as tabelas.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ abas · Voltar: fechar</string>
     <string name="sportsui_team_stats">ESTATÍSTICAS DO TIME</string>
     <string name="sportsui_teams">Times</string>
     <string name="sportsui_teams_failed">Não foi possível buscar os times desta liga. Tente novamente daqui a pouco.</string>
@@ -557,7 +554,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Ainda não há links. Em um jogo, segure OK → Corrigir canal, escolha o canal certo e depois escolha uma rede ou um time para continuar usando-o.</string>
     <string name="sportsui_settings_notice_updating">Atualizando Esportes…</string>
     <string name="sportsui_settings_notice_removed">Removido: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A página Esportes, os lembretes de jogos e os placares na barra de informações estão desativados. Isso se ativa e desativa em Configurações → Menu e recursos."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"A página Esportes, os lembretes de jogos e os placares na barra de informações estão desativados. Isso se ativa e desativa em Configurações → Barra lateral."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"A ordem das fileiras dos seus times e ligas em Meus Esportes"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Todos os eventos mostra as ligas da sua região e tudo que você segue"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"O IPTV fica atrasado em relação ao jogo real. Placares, tempo de jogo, resultados e avisos de pontos esperam este tempo para não aparecerem antes de você ver"</string>

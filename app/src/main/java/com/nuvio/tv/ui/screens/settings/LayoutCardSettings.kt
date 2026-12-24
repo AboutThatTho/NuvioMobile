@@ -327,6 +327,7 @@ internal fun LayoutPosterCardSection(
         options = radiusOptions,
         onSelected = { radius -> onEvent(LayoutSettingsEvent.SetPosterCardCornerRadius(radius)) }
     )
+    PageCardSettings(widthOptions, radiusOptions)
     SettingsToggleRow(
         title = stringResource(R.string.layout_landscape_posters),
         subtitle = stringResource(R.string.layout_landscape_posters_sub),
@@ -409,7 +410,7 @@ internal fun LayoutCustomPosterSection(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .fillMaxWidth()
-                .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(10.dp))
+                .background(NuvioTheme.colors.BackgroundElevated, RoundedCornerShape(NuvioTheme.radii.md))
                 .padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.md)
         )
     }

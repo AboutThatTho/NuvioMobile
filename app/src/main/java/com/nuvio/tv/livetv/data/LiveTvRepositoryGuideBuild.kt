@@ -10,6 +10,7 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.model.LiveTvLoadReport as LIVE_REPORT
 import com.nuvio.tv.livetv.model.LiveTvSettings
 import com.nuvio.tv.livetv.record.LiveTvNotice
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -501,7 +502,7 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
                 runCatching { File(file.parentFile, file.name + ".meta").delete() }
             }
             if (lastStop > 0) {
-                val fmt = java.text.SimpleDateFormat("EEE d MMM, ${com.nuvio.tv.livetv.ui.LiveClock.timePattern()}", java.util.Locale.getDefault())
+                val fmt = java.text.SimpleDateFormat(datePattern("EEEdMMM") + ", " + com.nuvio.tv.livetv.ui.LiveClock.timePattern(), java.util.Locale.getDefault())
                 val hours = ((lastStop - System.currentTimeMillis()) / HOUR).coerceAtLeast(0)
                 LIVE_REPORT.add(
                     "Guide \"${target.name}\": listings until ${fmt.format(java.util.Date(lastStop))} " +

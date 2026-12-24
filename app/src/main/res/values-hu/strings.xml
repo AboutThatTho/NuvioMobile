@@ -367,7 +367,7 @@
     <string name="appearance_launcher_artwork">Megjelenés a TV kezdőképernyőjén</string>
     <string name="appearance_launcher_artwork_subtitle">Válaszd ki, hogyan jelenjen meg a Nuvio a TV kezdőképernyőjén</string>
     <string name="ambient_mode_title">Ambient mód</string>
-    <string name="ambient_mode_subtitle">Borítóképek megjelenítése a katalógusaidból, amíg a TV tétlen</string>
+    <string name="ambient_mode_subtitle">Borítóképek a katalógusaidból vagy saját fotók, amíg a tévé tétlen</string>
     <string name="ambient_mode_enabled_subtitle">Háttérképek töltik ki a képernyőt, ha egy ideig nem használod a távirányítót</string>
     <string name="ambient_mode_timeout">Indítás ennyi idő után</string>
     <string name="ambient_mode_timeout_subtitle">Mennyi idő elteltével induljon el az Ambient mód</string>
@@ -3300,4 +3300,5 @@
     <string name="profile_pin_unlock_action">Feloldás</string>
     <string name="subtitle_on">Be</string>
     <string name="livetv_guide_filter_unknown_help">Kapcsold be a csatornaszűrőkben az Ismeretlen nyelvek is beállítást a nyelvjelölés nélküli adások megjelenítéséhez.</string>
+    <string name="settings_integrations_subtitle">A követőfiókjaid és a Nuvióval együttműködő szolgáltatások</string>
 </resources>

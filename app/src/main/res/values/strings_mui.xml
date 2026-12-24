@@ -59,10 +59,6 @@
     <string name="mui_rename_channel">Rename channel</string>
     <string name="mui_channel_number">Channel number</string>
     <string name="mui_category_options">Category options</string>
-    <string name="mui_this_channel_isn_t_playing">This channel isn\'t playing</string>
-    <string name="mui_press_up_or_down_for_another_channel">Press Up or Down for another channel</string>
-    <string name="mui_languages">Languages</string>
-    <string name="mui_audio_tracks">Audio tracks</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Follow teams and leagues to build My Sports</string>
     <string name="mui_their_games_results_and_tables_show_up">Their games, results and tables show up here.</string>
     <string name="mui_watch_on_your_channels">Watch on your channels</string>

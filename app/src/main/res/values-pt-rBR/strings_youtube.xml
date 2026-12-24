@@ -81,7 +81,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Um quadro tirado de dentro do vídeo"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtre o que a página do nuTube mostra. O histórico nunca é filtrado."</string>
     <string name="nutube_settings_hide_shorts">"Ocultar Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Vídeos verticais com menos de um minuto"</string>
+    <string name="nutube_settings_short_vertical_videos">"Vídeos verticais com menos de um minuto. A busca ainda tem uma linha para eles"</string>
+    <string name="nutube_preview_with_sound">"Com som"</string>
+    <string name="nutube_preview_no_sound">"Sem som"</string>
     <string name="nutube_settings_hide_watched_videos">"Ocultar o que você já viu"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Deixa de fora vídeos que você quase terminou, aqui ou na sua conta"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Ocultar vídeos que ainda não estão no ar"</string>

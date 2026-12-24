@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.ui.components.menuReturn
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -15,7 +16,6 @@ import android.speech.RecognizerIntent
 import android.speech.SpeechRecognizer
 import android.util.Log
 import android.widget.Toast
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -295,9 +295,13 @@ fun SearchScreen(
         }
     }
 
-    val posterCardStyle = remember(uiState.posterCardCornerRadiusDp) {
+    val cardWidthDp = com.nuvio.tv.ui.components.pageCardWidth(uiState.posterCardWidthDp)
+    val cardCorner = com.nuvio.tv.ui.components.pageCorner(uiState.posterCardCornerRadiusDp.dp)
+    val posterCardStyle = remember(cardWidthDp, cardCorner) {
         PosterCardStyle(
-            cornerRadius = uiState.posterCardCornerRadiusDp.dp,
+            width = cardWidthDp.dp,
+            height = (cardWidthDp * 3 / 2).dp,
+            cornerRadius = cardCorner,
             focusedBorderWidth = PosterCardDefaults.Style.focusedBorderWidth,
             focusedScale = PosterCardDefaults.Style.focusedScale
         )
@@ -631,6 +635,7 @@ fun SearchScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
+            .menuReturn()
             .imeTeardownKeyBypass(imeTeardownKeyBypass)
             .onPreviewKeyEvent { keyEvent ->
                 if (keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN &&

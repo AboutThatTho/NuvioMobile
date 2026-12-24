@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.material.icons.filled.Info
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.text.KeyboardActions
@@ -129,7 +130,7 @@ internal fun LauncherClockWeatherSettings() {
             label = stringResource(R.string.launcher_settings_weather_location),
             icon = Icons.Default.LocationOn,
             description = if (notFound) stringResource(R.string.launcher_settings_weather_city_not_found)
-            else stringResource(R.string.launcher_settings_weather_location_desc),
+            else com.nuvio.tv.mobile.touchDescription(stringResource(R.string.launcher_settings_weather_location_desc)),
             value = city ?: stringResource(R.string.launcher_settings_clock_auto),
             onClick = {
                 typed = city.orEmpty()
@@ -160,8 +161,8 @@ internal fun LauncherClockWeatherSettings() {
                 }
             }),
             colors = androidx.compose.material3.OutlinedTextFieldDefaults.colors(
-                focusedTextColor = Color.White,
-                unfocusedTextColor = Color.White,
+                focusedTextColor = NuvioTheme.colors.TextPrimary,
+                unfocusedTextColor = NuvioTheme.colors.TextPrimary,
                 cursorColor = Color.White,
                 focusedBorderColor = Color.White,
                 unfocusedBorderColor = Color.Gray,
@@ -183,7 +184,7 @@ private fun HiddenTilesSettingsRow() {
     PageRow(
         label = stringResource(R.string.launcher_settings_hidden_tiles),
         icon = Icons.Default.VisibilityOff,
-        description = stringResource(R.string.launcher_settings_hidden_tiles_desc),
+        description = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.launcher_settings_hidden_tiles_desc)),
         value = if (hidden.isEmpty()) stringResource(R.string.hidden_apps_none) else hidden.size.toString(),
         enabled = hidden.isNotEmpty() || open,
         onClick = { open = true }

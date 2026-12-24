@@ -215,7 +215,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Ein Standbild aus dem Video selbst"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtert, was die nuTube-Seite zeigt. Der Verlauf wird nie gefiltert."</string>
     <string name="nutube_settings_hide_shorts">"Shorts ausblenden"</string>
-    <string name="nutube_settings_short_vertical_videos">"Hochkant-Clips unter einer Minute"</string>
+    <string name="nutube_settings_short_vertical_videos">"Hochkant-Clips unter einer Minute. Die Suche hat weiterhin eine Zeile dafür"</string>
+    <string name="nutube_preview_with_sound">"Mit Ton"</string>
+    <string name="nutube_preview_no_sound">"Ohne Ton"</string>
     <string name="nutube_settings_hide_watched_videos">"Gesehenes ausblenden"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Lässt Videos weg, die du hier oder in deinem Konto fast zu Ende gesehen hast"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Noch nicht gestartete Videos ausblenden"</string>

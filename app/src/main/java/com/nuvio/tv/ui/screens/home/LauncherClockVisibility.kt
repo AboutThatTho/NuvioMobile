@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.StateFlow
  * Which of the launcher's clocks, weather readings and the notifications button show (Settings → Launcher → Quick Settings Bar): Home's top bar and
  * Ambient Mode, each with its own clock and weather switch. What was changed from the stock look is stored in the same
  * file as [LauncherClockFormat] so Settings Sync carries it to the other TVs. The top bar's keys ("info_bar_hide_…")
- * were new in 1.2.6, so that everyone starts from its stock look: the older "hide_…" ones are not read.
+ * were new in 1.2.6, with its new stock look; the older "hide_…" ones are carried over ([InfoBarCarryOver]).
  */
 internal object LauncherClockVisibility {
     enum class Spot(val key: String, val hiddenByStock: Boolean = false) {
@@ -45,6 +45,7 @@ internal object LauncherClockVisibility {
     val flow: StateFlow<Set<Spot>?> = _hidden
 
     private fun prefs(context: Context) = context.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        .also { InfoBarCarryOver.run(context, it) }
 
     fun hidden(context: Context): Set<Spot> = _hidden.value
         ?: Spot.entries.filter { prefs(context).getBoolean(it.key, it.hiddenByStock) }.toSet().also { _hidden.value = it }

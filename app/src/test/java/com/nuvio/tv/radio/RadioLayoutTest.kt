@@ -1,5 +1,6 @@
 package com.nuvio.tv.radio
 
+import com.nuvio.tv.music.MusicBarButtons
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -81,7 +82,7 @@ class RadioLayoutTest {
         NavChrome.pillEndPx.intValue = pillEnd
         val state = if (playing) MusicPlayerStore.State(song = station.toSong(), isPlaying = true) else MusicPlayerStore.State()
         try {
-            check { MusicTopNavigation(MusicTab.RADIO, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, FocusRequester()) }
+            check { MusicTopNavigation(MusicTab.RADIO, {}, state, "Someone", null, false, {}, {}, {}, {}, {}, {}, MusicBarButtons(), FocusRequester()) }
         } finally {
             MuiChrome.reserveNavPill = false
             NavChrome.pillEndPx.intValue = 0

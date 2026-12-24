@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Ainda não baixado"</string>
     <string name="iptv_settings_updating">"Atualizando…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"A TV ao vivo está desligada"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"O guia, a fileira dele no Início e todo o resto da TV ao vivo estão desligados. Isso é ligado e desligado em Configurações → Menu e recursos."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"O guia, a fileira dele no Início e todo o resto da TV ao vivo estão desligados. Isso é ligado e desligado em Configurações → Barra lateral."</string>
     <string name="iptv_settings_turn_on">"Ligar"</string>
     <string name="iptv_settings_import_from_google_drive">"Importar do Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Seu backup do Google Drive é combinado com a configuração desta TV e salvo. Nada é apagado do seu Google Drive."</string>
@@ -780,9 +780,16 @@
     <string name="iptv_gear_lists_ok_turns_one_on_or_off_the">LISTAS · OK liga ou desliga, as setas movem</string>
     <string name="iptv_gear_add_a_playlist_group_button">+  Adicionar um grupo da playlist…</string>
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Qualquer grupo de qualquer playlist, os seus também</string>
-    <string name="iptv_gear_info_bar_stays_for">A barra de informações fica por</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Depois de trocar de canal ou apertar OK</string>
-    <string name="iptv_side_menu_menu_features">"Menu e recursos"</string>
+    <string name="iptv_side_menu_menu_features">"Barra lateral"</string>
+    <string name="phone_same_menu">"Mesmo menu do launcher"</string>
+    <string name="phone_same_menu_on">"Alterar o menu ou a página inicial aqui ou na TV altera ambos. Desative para este telemóvel ter os seus."</string>
+    <string name="phone_same_menu_off">"Este telemóvel tem menu e página inicial próprios. Ative para voltar aos do launcher."</string>
+    <string name="phone_own_menu_bar">"As primeiras cinco páginas abaixo formam a barra inferior."</string>
+    <string name="phone_menu_title">"Menu e página inicial"</string>
+    <string name="phone_menu_about">"As páginas da app, a sua ordem e a página em que abre. Uma página desativada fica desativada em todo o lado."</string>
+    <string name="phone_menu_pages_hint">"Toque numa página para a ativar ou desativar. As setas movem-na para cima ou para baixo."</string>
+    <string name="phone_menu_start_hint">"A app abrirá nesta página da próxima vez que iniciar."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Quando o app inicia"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"O app abre direto nesta página; Voltar abre o menu como sempre. Vale a partir da próxima vez que o app iniciar."</string>
     <string name="iptv_side_menu_pages">"Páginas"</string>

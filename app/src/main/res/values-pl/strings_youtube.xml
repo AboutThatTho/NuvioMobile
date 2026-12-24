@@ -218,7 +218,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Kadr z samego filmu"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtruje to, co pokazuje strona nuTube. Historia nigdy nie jest filtrowana."</string>
     <string name="nutube_settings_hide_shorts">"Ukryj Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Pionowe klipy krótsze niż minuta"</string>
+    <string name="nutube_settings_short_vertical_videos">"Pionowe klipy krótsze niż minuta. W wyszukiwaniu nadal mają swój wiersz"</string>
+    <string name="nutube_preview_with_sound">"Z dźwiękiem"</string>
+    <string name="nutube_preview_no_sound">"Bez dźwięku"</string>
     <string name="nutube_settings_hide_watched_videos">"Ukryj obejrzane"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Pomija filmy prawie obejrzane do końca, tutaj lub na twoim koncie"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Ukryj filmy jeszcze nienadawane"</string>

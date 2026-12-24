@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">マルチビュー</string>
     <string name="iptv_multiview_layout">レイアウト</string>
     <string name="iptv_multiview_ok_apply_back_close">OK：適用・戻る：閉じる</string>
-    <string name="iptv_multiview_multiview_2">マルチビュー</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">再生が一時停止しました。ペインを選んで音声を再試行してください。</string>
     <string name="iptv_multiview_reconnecting">再接続中…</string>
     <string name="iptv_multiview_sound">音声</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">一致するチャンネルがありません。</string>
     <string name="iptv_multiview_folded">折りたたみ済み</string>
     <string name="iptv_multiview_open">閉じる</string>
-    <string name="iptv_multiview_no_program_info">番組情報がありません</string>
     <string name="iptv_multiview_playing_here">ここで再生中</string>
     <string name="iptv_multiview_pane">ペイン %1$d</string>
     <string name="iptv_multiview_current">現在</string>

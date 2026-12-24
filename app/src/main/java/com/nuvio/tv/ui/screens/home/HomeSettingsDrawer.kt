@@ -2,9 +2,6 @@
 
 package com.nuvio.tv.ui.screens.home
 
-import com.nuvio.tv.ui.components.panelFill
-import com.nuvio.tv.ui.components.LocalDarkPanels
-import androidx.compose.runtime.CompositionLocalProvider
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -90,12 +87,13 @@ fun HomeSettingsDrawer(
     val apps = remember(allApps) { allApps.filterNot { it.hiddenInGear } }
     var mode by remember(startInApps) { mutableStateOf(if (startInApps) DrawerMode.APPS else DrawerMode.MENU) }
     var actionsFor by remember { mutableStateOf<InstalledApp?>(null) }
+    var cameFrom by remember { mutableStateOf<HomeQuickTile?>(null) }
     val move = rememberAppMoveState()
     val first = remember { FocusRequester() }
 
     val handleBack = { if (mode != DrawerMode.MENU) mode = DrawerMode.MENU else onDismiss() }
 
-    CompositionLocalProvider(LocalDarkPanels provides true) { Dialog(
+    Dialog(
         onDismissRequest = handleBack,
         properties = DialogProperties(usePlatformDefaultWidth = false, dismissOnBackPress = true, dismissOnClickOutside = true)
     ) {
@@ -130,7 +128,7 @@ fun HomeSettingsDrawer(
                     // Narrow enough that the tiles hug their labels ("Launcher settings" on one line or two).
                     .width(440.dp)
                     .padding(24.dp)
-                    .skinPanel(RoundedCornerShape(NuvioTheme.skin.drawerCorner), fill = if (mode == DrawerMode.CAMERAS) panelFill() else NuvioTheme.colors.BackgroundElevated)
+                    .skinPanel(RoundedCornerShape(NuvioTheme.skin.drawerCorner), fill = NuvioTheme.colors.BackgroundElevated)
                     .quietTap(),
                 // Drawn by skinPanel: Nuvio's dialog surface (docs/THEME.md), or the theme's glass.
                 shape = androidx.compose.ui.graphics.RectangleShape,
@@ -141,14 +139,15 @@ fun HomeSettingsDrawer(
                     DrawerMode.MENU -> HomeQuickSettingsPanel(
                         firstFocus = first,
                         move = move,
-                        onOpenApps = { mode = DrawerMode.APPS },
-                        onOpenCameras = { mode = DrawerMode.CAMERAS },
+                        onOpenApps = { cameFrom = HomeQuickTile.APPS; mode = DrawerMode.APPS },
+                        onOpenCameras = { cameFrom = HomeQuickTile.CAMERAS; mode = DrawerMode.CAMERAS },
                         onOpenNuvioSettings = onOpenNuvioSettings,
                         onOpenLibrary = onOpenLibrary,
-                        onOpenWatchParty = { mode = DrawerMode.PARTY },
+                        onOpenWatchParty = { cameFrom = HomeQuickTile.WATCH_PARTY; mode = DrawerMode.PARTY },
                         showNowPlaying = !onHome,
                         partyAvailable = partyAvailable,
-                        onDismiss = onDismiss
+                        onDismiss = onDismiss,
+                        cameFrom = cameFrom
                     )
                     DrawerMode.CAMERAS -> CamerasPanel(firstFocus = first, onDismiss = onDismiss)
                     DrawerMode.PARTY -> PartyDrawerContent(onWatch = { onDismiss(); onOpenWatchParty(it) })
@@ -227,7 +226,7 @@ fun HomeSettingsDrawer(
                 onHome = onDismiss
             )
         }
-    } }
+    }
 }
 
 @Composable

@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">טוען פרטים…</string>
     <string name="iptv_od_choose_version">בחרו גרסה</string>
     <string name="iptv_od_play">הפעלה</string>
-    <string name="iptv_od_play_version">הפעלה · %1$s</string>
     <string name="iptv_od_season">עונה %1$d</string>
     <string name="iptv_od_no_episodes">הספק לא פירט פרקים.</string>
     <string name="iptv_od_download">הורדה</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">שמירה אל %1$s</string>
     <string name="iptv_od_saving_to_free">שמירה אל %1$s · %2$s פנויים</string>
     <string name="iptv_od_choose_dl_folder">בחירת תיקיית הורדות</string>
-    <string name="iptv_od_change_folder">החלפת תיקייה</string>
     <string name="iptv_od_no_downloads">אין עדיין הורדות</string>
     <string name="iptv_od_no_downloads_folder">בחרו תיקיית הורדות, ואז הורידו סרטים ופרקים מ-On Demand.</string>
     <string name="iptv_od_no_downloads_hint">סרטים ופרקים שתורידו מ-On Demand יופיעו כאן.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">תור</string>
     <string name="iptv_od_no_movies">עדיין לא נשמרו סרטים.</string>
     <string name="iptv_od_no_episodes_saved">עדיין לא הורדו פרקים.</string>
-    <string name="iptv_od_queue_empty">אין שום דבר בהמתנה. הורדות שממתינות או שלא הסתיימו יופיעו כאן.</string>
     <string name="iptv_od_remove_all_of">להסיר את כל %1$s?</string>
     <string name="iptv_od_episode_count">פרקים: %1$d</string>
     <string name="iptv_od_episodes_with_files">פרקים: %1$d, עם הקבצים השמורים שלהם</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">נשמר · %1$s</string>
     <string name="iptv_od_download_failed">ההורדה נכשלה</string>
     <string name="iptv_od_progress">%1$s מתוך %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">פרק</string>
     <string name="iptv_od_movie">סרט</string>
     <string name="iptv_od_ok_retry">OK לניסיון חוזר</string>
     <string name="iptv_od_waiting">ממתין</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">"סדרות"</string>
     <string name="iptv_on_demand_kind_movie">סרט</string>
     <string name="iptv_od_dl_folder_failed">לא ניתן היה לפתוח את תיקיית ההורדות.</string>
-    <string name="iptv_od_download_badge">"הורדה"</string>
     <string name="iptv_od_adding_genres">"מוסיפים ז׳אנרים… נותרו %1$s"</string>
     <string name="iptv_od_find_in">חיפוש ב-On Demand</string>
     <string name="iptv_od_find_none">לא נמצא דבר. נסו שם קצר יותר או את השם שהספק שלכם משתמש בו.</string>

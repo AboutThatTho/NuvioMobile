@@ -8,7 +8,6 @@
     <string name="iptv_multiview_no_available_channels_add_a_playlist_in_live">Nuk ka kanale të disponueshme. Shtoni një listë luajtjeje te cilësimet e Live TV.</string>
     <string name="iptv_multiview_layout">Paraqitja</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: zbato · Prapa: mbyll</string>
-    <string name="iptv_multiview_multiview_2">Shikim i shumëfishtë</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Luajtja u ndal. Zgjidhni një panel për të provuar sërish zërin.</string>
     <string name="iptv_multiview_reconnecting">Po rilidhet…</string>
     <string name="iptv_multiview_sound">ZËRI</string>
@@ -32,7 +31,6 @@
     <string name="iptv_multiview_no_matching_channels">Nuk ka kanale përputhëse.</string>
     <string name="iptv_multiview_folded">E palosur</string>
     <string name="iptv_multiview_open">Hapur</string>
-    <string name="iptv_multiview_no_program_info">Nuk ka informacion programi</string>
     <string name="iptv_multiview_playing_here">Po luhet këtu</string>
     <string name="iptv_multiview_pane">Paneli %1$d</string>
     <string name="iptv_multiview_current">AKTUALI</string>

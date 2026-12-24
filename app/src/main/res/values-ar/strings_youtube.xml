@@ -218,7 +218,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"لقطة مأخوذة من داخل الفيديو"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"تصفية ما تعرضه صفحة nuTube. لا يُصفّى السجل أبدًا."</string>
     <string name="nutube_settings_hide_shorts">"إخفاء Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"مقاطع عمودية أقل من دقيقة"</string>
+    <string name="nutube_settings_short_vertical_videos">"مقاطع عمودية أقل من دقيقة. يبقى لها صف في البحث"</string>
+    <string name="nutube_preview_with_sound">"مع الصوت"</string>
+    <string name="nutube_preview_no_sound">"بدون صوت"</string>
     <string name="nutube_settings_hide_watched_videos">"إخفاء ما شاهدته"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"يستبعد الفيديوهات التي أوشكت على إنهائها، هنا أو في حسابك"</string>
     <string name="nutube_settings_hide_upcoming_videos">"إخفاء الفيديوهات التي لم تُبث بعد"</string>

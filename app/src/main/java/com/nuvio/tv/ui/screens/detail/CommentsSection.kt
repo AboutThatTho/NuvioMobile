@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.util.datePattern
+import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.util.isRtlLayout
@@ -418,7 +420,7 @@ fun CommentsSection(
                         }
                         .focusProperties {
                             onEnter = {
-                                commentsTargetFocusRequester?.requestFocus()
+                                commentsTargetFocusRequester?.tryRequestFocus()
                             }
                         }
                         .focusGroup(),
@@ -1035,7 +1037,7 @@ private fun CommentOverlayContent(
                 )
                 if (review.hasSpoilerContent && !isSpoilerRevealed) {
                     Text(
-                        text = stringResource(R.string.detail_comments_reveal_spoiler_hint),
+                        text = stringResource(com.nuvio.tv.mobile.touchHint(R.string.detail_comments_reveal_spoiler_hint, R.string.touch_spoiler)),
                         style = MaterialTheme.typography.bodyMedium,
                         color = Color.White.copy(alpha = 0.62f)
                     )
@@ -1107,7 +1109,7 @@ private fun formatCommentTimestamp(createdAt: String?, updatedAt: String?): Stri
         }
     }.getOrNull() ?: return null
 
-    val formatter = DateTimeFormatter.ofPattern("MMM d, yyyy", Locale.getDefault())
+    val formatter = DateTimeFormatter.ofPattern(datePattern("MMMdy"), Locale.getDefault())
     return formatter.format(instant.atZone(ZoneId.systemDefault()))
 }
 

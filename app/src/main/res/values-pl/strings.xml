@@ -1630,7 +1630,7 @@
     <string name="appearance_launcher_artwork">Grafika launchera</string>
     <string name="appearance_launcher_artwork_subtitle">Wybierz jak Nuvio wygląda na ekranie głównym TV</string>
     <string name="ambient_mode_title">Tryb Ambient</string>
-    <string name="ambient_mode_subtitle">Wyświetlaj grafiki z katalogów gdy TV jest nieaktywny</string>
+    <string name="ambient_mode_subtitle">Pokazuj grafiki z katalogów lub własne zdjęcia, gdy telewizor jest bezczynny</string>
     <string name="ambient_mode_enabled_subtitle">Wypełnij ekran tłami po okresie bez użycia pilota</string>
     <string name="ambient_mode_timeout">Uruchom po</string>
     <string name="ambient_mode_timeout_subtitle">Czas oczekiwania przed uruchomieniem trybu Ambient</string>
@@ -3594,4 +3594,5 @@
     <string name="simkl_watch_progress_selected">Simkl wybrany dla Kontynuuj oglądanie</string>
     <string name="discover_loading">Ladowanie...</string>
     <string name="livetv_guide_filter_unknown_help">Włącz „Uwzględniaj nieznane języki” w filtrach kanałów, aby widzieć strumienie bez oznaczenia języka.</string>
+    <string name="settings_integrations_subtitle">Twoje konta śledzenia i usługi, z którymi działa Nuvio</string>
 </resources>

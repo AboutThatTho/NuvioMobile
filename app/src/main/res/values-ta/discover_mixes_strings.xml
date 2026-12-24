@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="discover_mixes_title">சேனல்கள்</string>
-    <string name="discover_mixes_add">தனிப்பயன் சேனலில் சேர்</string>
-    <string name="discover_mixes_add_title">%1$s ஐத் தனிப்பயன் சேனலில் சேர்</string>
+    <string name="discover_mixes_add">சேனலில் சேர்</string>
+    <string name="discover_mixes_add_title">%1$s ஐ சேனலில் சேர்</string>
     <string name="discover_mixes_already_in">இந்தச் சேனலில் ஏற்கனவே உள்ளது</string>
     <string name="discover_mixes_new">புதிய தனிப்பயன் சேனல்</string>
     <string name="discover_mixes_name_title">இந்தச் சேனலுக்குப் பெயரிடுங்கள்</string>

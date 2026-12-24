@@ -266,7 +266,6 @@
     <string name="sportsui_live_now">مباشر الآن</string>
     <string name="sportsui_live_now_title">مباشر الآن</string>
     <string name="sportsui_live_table">الترتيب المباشر</string>
-    <string name="sportsui_loading_details">جارٍ تحميل تفاصيل المباراة…</string>
     <string name="sportsui_looking_channel">جارٍ البحث عن قناة لـ%1$s…</string>
     <string name="sportsui_looking_channels">جارٍ البحث في قنواتك…</string>
     <string name="sportsui_looking_replays">جارٍ البحث عن إعادات وأبرز اللقطات…</string>
@@ -327,7 +326,6 @@
     <string name="sportsui_nothing_coming_up">لا شيء قادم بعد.</string>
     <string name="sportsui_nothing_day">لا شيء في هذا اليوم.</string>
     <string name="sportsui_nothing_in_sport">لا شيء قادم في %1$s بعد.</string>
-    <string name="sportsui_nothing_more">لا مزيد عن هذه المباراة بعد.</string>
     <string name="sportsui_nothing_now">لا شيء يُعرض الآن.</string>
     <string name="sportsui_nothing_teams_day">لا شيء من فرقك في هذا اليوم.</string>
     <string name="sportsui_nothing_yet">لا شيء بعد: اختر فريقًا أدناه.</string>
@@ -491,7 +489,6 @@
     <string name="sportsui_tables_none">لا يوجد جدول لأي من دورياتك (الكؤوس والغولف والتنس والنزالات ليس لها جداول).</string>
     <string name="sportsui_tables_show_scores_bar">اختر «إظهار النتائج» في شريط الرياضة لرؤية الجداول.</string>
     <string name="sportsui_tables_show_scores_hub">عُد إلى Sports Hub واختر «إظهار النتائج» لرؤية الجداول.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ التبويبات · رجوع: إغلاق</string>
     <string name="sportsui_team_stats">إحصائيات الفريق</string>
     <string name="sportsui_teams">الفرق</string>
     <string name="sportsui_teams_failed">تعذّر جلب فرق هذا الدوري. حاول مجددًا بعد قليل.</string>
@@ -568,7 +565,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">لا توجد روابط بعد. في مباراة، اضغط مطولًا على OK ← إصلاح القناة، واختر القناة الصحيحة، ثم اختر شبكة أو فريقًا لمواصلة استخدامها.</string>
     <string name="sportsui_settings_notice_updating">جارٍ تحديث الرياضة…</string>
     <string name="sportsui_settings_notice_removed">تمت الإزالة: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"صفحة الرياضة وتذكيرات المباريات والنتائج على شريط المعلومات متوقفة. يمكنك تشغيلها وإيقافها من الإعدادات ← القائمة والميزات."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"صفحة الرياضة وتذكيرات المباريات والنتائج على شريط المعلومات متوقفة. يمكنك تشغيلها وإيقافها من الإعدادات ← الشريط الجانبي."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"ترتيب صفوف فرقك ودورياتك في رياضاتي"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"يعرض كل الأحداث دوريات منطقتك وكل ما تتابعه"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"يتأخر IPTV عن المباراة الفعلية. تنتظر النتائج وتوقيت المباراة وتنبيهات التسجيل هذه المدة كي لا تظهر قبل أن تشاهدها"</string>

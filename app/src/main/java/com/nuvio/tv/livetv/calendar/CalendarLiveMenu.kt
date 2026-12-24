@@ -3,7 +3,6 @@ package com.nuvio.tv.livetv.calendar
 import android.content.Context
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
-import androidx.compose.foundation.background
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -27,7 +25,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
@@ -42,6 +39,7 @@ import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.focusedTextColor
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.record.LiveTvNotice
@@ -159,7 +157,7 @@ internal fun whenLabel(context: Context, ms: Long, now: Long, use24h: Boolean): 
         0L -> context.getString(R.string.iptv_calendar_when_today, clock)
         1L -> context.getString(R.string.iptv_calendar_when_tomorrow, clock)
         in 2L..6L -> day.format(java.time.format.DateTimeFormatter.ofPattern("EEE")) + " " + clock
-        else -> day.format(java.time.format.DateTimeFormatter.ofPattern("EEE MMM d")) + " " + clock
+        else -> day.format(java.time.format.DateTimeFormatter.ofPattern(datePattern("EEEMMMd"))) + " " + clock
     }
 }
 
@@ -337,13 +335,7 @@ internal fun ChannelPicker(
 
 /** A small on/off switch. */
 @Composable
-internal fun SwitchMark(on: Boolean) {
-    Box(
-        Modifier.size(width = 34.dp, height = 19.dp).clip(RoundedCornerShape(50))
-            .background(if (on) CalendarLook.Good else CalendarLook.OnImage.copy(alpha = 0.22f)),
-        contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart
-    ) { Box(Modifier.padding(2.dp).size(15.dp).clip(RoundedCornerShape(50)).background(CalendarLook.OnImage)) }
-}
+internal fun SwitchMark(on: Boolean) = com.nuvio.tv.ui.components.NuvioSwitch(on)
 
 /**
  * Type part of a channel's name and pick it: that channel is used for the show from now on

@@ -346,6 +346,7 @@ class LauncherHost(
 
     private fun refreshHomeRole() {
         handlesHomeKey = runCatching { LauncherSetup.handlesHome(activity) }.getOrDefault(false)
+        HomeKeeper.note(activity)
     }
 
     /**

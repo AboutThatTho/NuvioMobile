@@ -218,7 +218,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Videonun içinden alınan bir kare"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"nuTube sayfasının gösterdiklerini filtreler. Geçmiş asla filtrelenmez."</string>
     <string name="nutube_settings_hide_shorts">"Shorts\'u Gizle"</string>
-    <string name="nutube_settings_short_vertical_videos">"Bir dakikadan kısa dikey klipler"</string>
+    <string name="nutube_settings_short_vertical_videos">"Bir dakikadan kısa dikey klipler. Aramada bunlar için hâlâ bir satır var"</string>
+    <string name="nutube_preview_with_sound">"Sesli"</string>
+    <string name="nutube_preview_no_sound">"Sessiz"</string>
     <string name="nutube_settings_hide_watched_videos">"İzlediklerini Gizle"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Burada veya hesabında neredeyse bitirdiğin videoları çıkarır"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Henüz Başlamayan Videoları Gizle"</string>

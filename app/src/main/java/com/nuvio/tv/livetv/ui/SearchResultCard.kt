@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.NuvioTile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -33,9 +34,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -106,18 +104,14 @@ internal fun SearchResultCard(
     val spoken = (listOf(title) + lines).joinToString(", ")
     val pictured = !poster.isNullOrBlank() || !logo.isNullOrBlank()
     Column(modifier = Modifier.width(posterCardStyle.width)) {
-        Card(
+        NuvioTile(
             onClick = onClick,
             onLongClick = onLongClick,
             modifier = modifier
                 .fillMaxWidth()
                 .onFocusChanged { focused = it.isFocused },
-            shape = CardDefaults.shape(shape = shape),
-            colors = CardDefaults.colors(containerColor = Color.Transparent, focusedContainerColor = Color.Transparent),
-            border = CardDefaults.border(
-                focusedBorder = Border(border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth), shape = shape)
-            ),
-            scale = CardDefaults.scale(focusedScale = posterCardStyle.focusedScale)
+            shape = shape,
+            fill = Color.Transparent
         ) {
             Box(
                 modifier = Modifier
@@ -196,16 +190,12 @@ internal fun SearchResultWideCard(
 ) {
     val shape = remember(posterCardStyle.cornerRadius) { RoundedCornerShape(posterCardStyle.cornerRadius) }
     val depth = LocalCardDepthStyle.current
-    Card(
+    NuvioTile(
         onClick = onClick,
         onLongClick = onLongClick,
         modifier = modifier.fillMaxWidth(),
-        shape = CardDefaults.shape(shape = shape),
-        colors = CardDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard, focusedContainerColor = NuvioTheme.colors.BackgroundCard),
-        border = CardDefaults.border(
-            focusedBorder = Border(border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth), shape = shape)
-        ),
-        scale = CardDefaults.scale(focusedScale = 1.03f)
+        shape = shape,
+        fill = NuvioTheme.colors.BackgroundCard
     ) {
         // A fixed card height: long names end in "…" here (the List view shows them whole).
         Row(modifier = Modifier.fillMaxWidth().height(WIDE_CARD_HEIGHT), verticalAlignment = Alignment.CenterVertically) {
@@ -275,16 +265,12 @@ internal fun SearchResultListRow(
 ) {
     val shape = remember(posterCardStyle.cornerRadius) { RoundedCornerShape(posterCardStyle.cornerRadius) }
     val depth = LocalCardDepthStyle.current
-    Card(
+    NuvioTile(
         onClick = onClick,
         onLongClick = onLongClick,
         modifier = modifier.fillMaxWidth(),
-        shape = CardDefaults.shape(shape = shape),
-        colors = CardDefaults.colors(containerColor = NuvioTheme.colors.BackgroundCard, focusedContainerColor = NuvioTheme.colors.BackgroundCard),
-        border = CardDefaults.border(
-            focusedBorder = Border(border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth), shape = shape)
-        ),
-        scale = CardDefaults.scale(focusedScale = 1.01f)
+        shape = shape,
+        fill = NuvioTheme.colors.BackgroundCard
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(end = 14.dp),

@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">ĐA MÀN HÌNH</string>
     <string name="iptv_multiview_layout">Bố cục</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: áp dụng · Quay lại: đóng</string>
-    <string name="iptv_multiview_multiview_2">Đa màn hình</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Đã tạm dừng phát. Chọn một ô để thử lại âm thanh.</string>
     <string name="iptv_multiview_reconnecting">Đang kết nối lại…</string>
     <string name="iptv_multiview_sound">ÂM THANH</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">Không có kênh nào khớp.</string>
     <string name="iptv_multiview_folded">Đã thu gọn</string>
     <string name="iptv_multiview_open">Mở</string>
-    <string name="iptv_multiview_no_program_info">Không có thông tin chương trình</string>
     <string name="iptv_multiview_playing_here">Đang phát tại đây</string>
     <string name="iptv_multiview_pane">Ô %1$d</string>
     <string name="iptv_multiview_current">HIỆN TẠI</string>

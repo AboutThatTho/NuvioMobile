@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">A carregar detalhes…</string>
     <string name="iptv_od_choose_version">Escolha uma versão</string>
     <string name="iptv_od_play">Reproduzir</string>
-    <string name="iptv_od_play_version">Reproduzir · %1$s</string>
     <string name="iptv_od_season">Temporada %1$d</string>
     <string name="iptv_od_no_episodes">O provedor não listou nenhum episódio.</string>
     <string name="iptv_od_download">Transferir</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">A guardar em %1$s</string>
     <string name="iptv_od_saving_to_free">A guardar em %1$s · %2$s livres</string>
     <string name="iptv_od_choose_dl_folder">Escolher pasta de downloads</string>
-    <string name="iptv_od_change_folder">Mudar de pasta</string>
     <string name="iptv_od_no_downloads">Nenhum download ainda</string>
     <string name="iptv_od_no_downloads_folder">Escolha uma pasta de downloads e depois baixe filmes e episódios do On Demand.</string>
     <string name="iptv_od_no_downloads_hint">Filmes e episódios que você transferir do On Demand aparecem aqui.</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">Fila</string>
     <string name="iptv_od_no_movies">Nenhum filme guardado ainda.</string>
     <string name="iptv_od_no_episodes_saved">Nenhum episódio transferido ainda.</string>
-    <string name="iptv_od_queue_empty">Nada esperando. Downloads em espera ou não concluídos aparecem aqui.</string>
     <string name="iptv_od_remove_all_of">Remover tudo de %1$s?</string>
     <string name="iptv_od_episode_count">Episódios: %1$d</string>
     <string name="iptv_od_episodes_with_files">Episódios: %1$d, com os ficheiros guardados</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">Guardado · %1$s</string>
     <string name="iptv_od_download_failed">Falha no download</string>
     <string name="iptv_od_progress">%1$s de %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">Episódio</string>
     <string name="iptv_od_movie">Filme</string>
     <string name="iptv_od_ok_retry">OK para tentar novamente</string>
     <string name="iptv_od_waiting">A aguardar</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">Série</string>
     <string name="iptv_on_demand_kind_movie">Filme</string>
     <string name="iptv_od_dl_folder_failed">Não foi possível abrir a pasta de transferências.</string>
-    <string name="iptv_od_download_badge">"TRANSF."</string>
     <string name="iptv_od_adding_genres">"A adicionar géneros… faltam %1$s"</string>
     <string name="iptv_od_find_in">Procurar em On Demand</string>
     <string name="iptv_od_find_none">Nada encontrado. Tente um nome mais curto ou o que o seu fornecedor usa.</string>

@@ -351,7 +351,7 @@
     <string name="appearance_launcher_artwork">Grafismo no ecrã principal</string>
     <string name="appearance_launcher_artwork_subtitle">Escolha como o Nuvio aparece no ecrã principal da sua TV</string>
     <string name="ambient_mode_title">Modo ambiente</string>
-    <string name="ambient_mode_subtitle">Mostrar imagens dos seus catálogos enquanto a TV está inativa</string>
+    <string name="ambient_mode_subtitle">Mostrar imagens dos seus catálogos ou as suas próprias fotos enquanto a TV está inativa</string>
     <string name="ambient_mode_enabled_subtitle">Preencher o ecrã com imagens de fundo após um período sem interação com o comando</string>
     <string name="ambient_mode_timeout">Iniciar após</string>
     <string name="ambient_mode_timeout_subtitle">Quanto tempo aguardar antes de iniciar o Modo ambiente</string>
@@ -3315,4 +3315,5 @@
     <string name="profile_pin_unlock_action">Desbloquear</string>
     <string name="subtitle_on">Ligado</string>
     <string name="livetv_guide_filter_unknown_help">Ative Incluir idiomas desconhecidos nos filtros de canais para ver emissões sem idioma indicado.</string>
+    <string name="settings_integrations_subtitle">As suas contas de acompanhamento e os serviços com que o Nuvio funciona</string>
 </resources>

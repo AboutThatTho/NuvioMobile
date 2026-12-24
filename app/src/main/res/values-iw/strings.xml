@@ -381,7 +381,7 @@
     <string name="appearance_launcher_artwork">עיצוב מסך הבית</string>
     <string name="appearance_launcher_artwork_subtitle">בחירת האופן שבו Nuvio מופיע במסך הבית של הטלוויזיה</string>
     <string name="ambient_mode_title">מצב אווירה</string>
-    <string name="ambient_mode_subtitle">הצגת תמונות מהקטלוגים שלך כשהטלוויזיה במצב סרק</string>
+    <string name="ambient_mode_subtitle">הצגת תמונות מהקטלוגים או תמונות משלכם כשהטלוויזיה במנוחה</string>
     <string name="ambient_mode_enabled_subtitle">מילוי המסך בתמונות רקע לאחר פרק זמן שלא היה קלט מהשלט</string>
     <string name="ambient_mode_timeout">התחלה לאחר</string>
     <string name="ambient_mode_timeout_subtitle">כמה זמן להמתין לפני שמצב אווירה מתחיל</string>
@@ -3444,4 +3444,5 @@
     <string name="profile_pin_unlock_action">ביטול נעילה</string>
     <string name="subtitle_on">פועל</string>
     <string name="livetv_guide_filter_unknown_help">הפעילו את ״כלילת שפות לא ידועות״ במסנני הערוצים כדי להציג שידורים בלי תווית שפה.</string>
+    <string name="settings_integrations_subtitle">חשבונות המעקב שלכם והשירותים ש-Nuvio עובד איתם</string>
 </resources>

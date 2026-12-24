@@ -2893,7 +2893,7 @@
     <string name="appearance_startup_splash">"Заставка при запуске"</string>
     <string name="appearance_startup_splash_subtitle">"Показывать логотип и индикатор загрузки после выбора профиля"</string>
     <string name="ambient_mode_title">"Фоновый режим"</string>
-    <string name="ambient_mode_subtitle">"Показывать обложки из ваших каталогов, пока телевизор простаивает"</string>
+    <string name="ambient_mode_subtitle">Показывать обложки из ваших каталогов или ваши фото, пока телевизор простаивает</string>
     <string name="ambient_mode_enabled_subtitle">"Заполнять экран фонами, если пультом некоторое время не пользуются"</string>
     <string name="ambient_mode_timeout">"Включать через"</string>
     <string name="ambient_mode_timeout_subtitle">"Сколько ждать до запуска фонового режима"</string>
@@ -3418,4 +3418,5 @@
     <string name="profile_pin_unlock_action">Разблокировать</string>
     <string name="subtitle_on">Вкл.</string>
     <string name="livetv_guide_filter_unknown_help">Включите «Показывать неизвестные языки» в фильтрах каналов, чтобы видеть потоки без метки языка.</string>
+    <string name="settings_integrations_subtitle">Ваши аккаунты отслеживания и сервисы, с которыми работает Nuvio</string>
 </resources>

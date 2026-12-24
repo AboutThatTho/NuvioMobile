@@ -86,7 +86,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Sličica, vzeta iz samega videa"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtrirajte, kaj prikazuje stran nuTube. Zgodovina se nikoli ne filtrira."</string>
     <string name="nutube_settings_hide_shorts">"Skrij Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Pokončni posnetki, krajši od minute"</string>
+    <string name="nutube_settings_short_vertical_videos">"Pokončni posnetki, krajši od minute. Iskanje ima zanje še vedno vrstico"</string>
+    <string name="nutube_preview_with_sound">"Z zvokom"</string>
+    <string name="nutube_preview_no_sound">"Brez zvoka"</string>
     <string name="nutube_settings_hide_watched_videos">"Skrij ogledano"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Izpusti videe, ki ste jih skoraj do konca pogledali tukaj ali v svojem računu"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Skrij videe, ki še niso v živo"</string>

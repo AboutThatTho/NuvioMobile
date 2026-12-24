@@ -90,7 +90,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Një pamje e marrë nga vetë videoja"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtro çfarë shfaq faqja e nuTube. Historiku nuk filtrohet kurrë."</string>
     <string name="nutube_settings_hide_shorts">"Fshih Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Klipe vertikale nën një minutë"</string>
+    <string name="nutube_settings_short_vertical_videos">"Klipe vertikale nën një minutë. Kërkimi ka ende një rresht për to"</string>
+    <string name="nutube_preview_with_sound">"Me zë"</string>
+    <string name="nutube_preview_no_sound">"Pa zë"</string>
     <string name="nutube_settings_hide_watched_videos">"Fshih ato që ke parë"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Lë jashtë videot që i ke mbaruar pothuajse, këtu ose në llogarinë tënde"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Fshih videot që s\'kanë nisur ende"</string>

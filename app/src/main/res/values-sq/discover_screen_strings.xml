@@ -197,4 +197,5 @@
     <string name="discover_country_why_made_film">Film i prodhuar në %1$s, ndër më popullorët tani.</string>
     <string name="discover_country_setting">Shfaq shtetin tim te Discover</string>
     <string name="discover_country_setting_sub">Një Top 10 për transmetim, çfarë ka në kinema dhe çfarë prodhohet në shtetin tënd. Fillon me shtetin e vendosur në Android TV; “Ndrysho shtetin” në faqe zgjedh një tjetër.</string>
+    <string name="discover_regional">"Rajonale"</string>
 </resources>

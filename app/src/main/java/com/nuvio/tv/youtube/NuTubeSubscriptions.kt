@@ -7,6 +7,8 @@
  */
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.ui.components.NuvioSectionHeading
 import com.nuvio.tv.ui.components.skinCard
 import kotlin.math.roundToInt
 import com.nuvio.tv.LocalSidebarExpanded
@@ -16,9 +18,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -217,7 +217,7 @@ internal fun NuTubeSubscriptions(
                 // Always onto the picked line: landing on another would change the videos.
                 onEnter = {
                     if (listState.layoutInfo.visibleItemsInfo.any { it.index == pickedIndex }) {
-                        pickedFocus.requestFocus()
+                        pickedFocus.tryRequestFocus()
                     } else {
                         cancelFocusChange()
                         scope.launch { focusPicked() }
@@ -406,14 +406,8 @@ private fun SubsRow(
 }
 
 @Composable
-private fun SubsHeading(text: String) = Text(
-    nuTubeTitleCase(text),
-    style = MaterialTheme.typography.titleMedium,
-    color = NuvioTheme.colors.TextPrimary,
-    maxLines = 1,
-    overflow = TextOverflow.Ellipsis,
-    modifier = Modifier.padding(start = CARD_PADDING)
-)
+private fun SubsHeading(text: String) =
+    NuvioSectionHeading(nuTubeTitleCase(text), Modifier.padding(start = CARD_PADDING), small = true)
 
 /** One line of the channel list; holding OK opens a channel's menu. */
 @Composable
@@ -433,8 +427,7 @@ private fun SubsLine(entry: SubsEntry, picked: Boolean, small: Boolean, modifier
     Row(
         modifier
             .fillMaxWidth()
-            .skinCard(shape, if (!picked) Color.Transparent else if (small) colors.BackgroundElevated else colors.FocusBackground) // closed, it must not look highlighted
-            .border(if (focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+            .nuvioRowLook(focused, shape, if (!picked) Color.Transparent else if (small) colors.BackgroundElevated else colors.FocusBackground) // closed, it must not look highlighted
             .onFocusChanged {
                 focused = it.isFocused
                 if (it.isFocused) {

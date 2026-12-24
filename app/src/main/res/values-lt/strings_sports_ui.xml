@@ -259,7 +259,6 @@
     <string name="sportsui_live_now">TIESIOGIAI DABAR</string>
     <string name="sportsui_live_now_title">Tiesiogiai dabar</string>
     <string name="sportsui_live_table">Tiesioginė lentelė</string>
-    <string name="sportsui_loading_details">Įkeliamos rungtynių detalės…</string>
     <string name="sportsui_looking_channel">Ieškoma kanalo, rodančio %1$s…</string>
     <string name="sportsui_looking_channels">Peržiūrimi jūsų kanalai…</string>
     <string name="sportsui_looking_replays">Ieškoma pakartojimų ir geriausių momentų…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">Kol kas nieko artimiausiu metu nėra.</string>
     <string name="sportsui_nothing_day">Šią dieną nieko nėra.</string>
     <string name="sportsui_nothing_in_sport">%1$s kol kas nieko artimiausiu metu nėra.</string>
-    <string name="sportsui_nothing_more">Apie šias rungtynes kol kas daugiau nieko nėra.</string>
     <string name="sportsui_nothing_now">Šiuo metu nieko nėra.</string>
     <string name="sportsui_nothing_teams_day">Šią dieną iš jūsų komandų nieko nėra.</string>
     <string name="sportsui_nothing_yet">Kol kas nieko: pasirinkite komandą žemiau.</string>
@@ -489,7 +487,6 @@
     <string name="sportsui_tables_none">Nė viena jūsų lyga neturi lentelės (taurės, golfas, tenisas ir kovos – ne).</string>
     <string name="sportsui_tables_show_scores_bar">Pasirinkite „Rodyti rezultatus“ Sporto juostoje, kad matytumėte lenteles.</string>
     <string name="sportsui_tables_show_scores_hub">Grįžkite į Sporto centrą ir pasirinkite „Rodyti rezultatus“, kad matytumėte lenteles.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ skirtukai · Atgal: uždaryti</string>
     <string name="sportsui_team_stats">KOMANDŲ STATISTIKA</string>
     <string name="sportsui_teams">Komandos</string>
     <string name="sportsui_teams_failed">Nepavyko gauti šios lygos komandų. Bandykite dar kartą po kurio laiko.</string>
@@ -566,7 +563,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Nuorodų dar nėra. Ant rungtynių laikykite OK → „Taisyti kanalą“, pasirinkite tinkamą kanalą, tada pasirinkite tinklą ar komandą, kad jį toliau naudotumėte.</string>
     <string name="sportsui_settings_notice_updating">Atnaujinamas sportas…</string>
     <string name="sportsui_settings_notice_removed">Pašalinta: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Sporto puslapis, rungtynių priminimai ir rezultatai informacijos juostoje išjungti. Įjungiama ir išjungiama: Nustatymai → Meniu ir funkcijos."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Sporto puslapis, rungtynių priminimai ir rezultatai informacijos juostoje išjungti. Įjungiama ir išjungiama: Nustatymai → Šoninė juosta."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Jūsų komandų ir lygų eilučių tvarka skiltyje „Mano sportas“"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"„Visi įvykiai“ rodo jūsų regiono lygas ir viską, ką sekate"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV atsilieka nuo tiesioginių rungtynių. Rezultatai, rungtynių laikas ir pranešimai apie įvarčius palaukia tiek laiko, kad nepasirodytų anksčiau, nei pamatysite"</string>

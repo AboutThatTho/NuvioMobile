@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Zatím nestaženo"</string>
     <string name="iptv_settings_updating">"Aktualizace…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live TV je vypnuté"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Průvodce, jeho řada na Domů a vše ostatní z Live TV je vypnuté. Zapíná a vypíná se v Nastavení → Nabídka a funkce."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"Průvodce, jeho řada na Domů a vše ostatní z Live TV je vypnuté. Zapíná a vypíná se v Nastavení → Boční panel."</string>
     <string name="iptv_settings_turn_on">"Zapnout"</string>
     <string name="iptv_settings_import_from_google_drive">"Importovat z Disku Google?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Vaše záloha na Disku Google se spojí s nastavením této TV a uloží. Z Disku Google se nic nesmaže."</string>
@@ -781,9 +781,16 @@
     <string name="iptv_gear_lists_ok_turns_one_on_or_off_the">SEZNAMY · OK zapne nebo vypne, šipky přesunou</string>
     <string name="iptv_gear_add_a_playlist_group_button">+  Přidat skupinu z playlistu…</string>
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Jakákoli skupina z jakéhokoli playlistu, i vaše vlastní</string>
-    <string name="iptv_gear_info_bar_stays_for">Informační lišta zůstane</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Po přepnutí kanálu nebo stisknutí OK</string>
-    <string name="iptv_side_menu_menu_features">"Nabídka a funkce"</string>
+    <string name="iptv_side_menu_menu_features">"Boční panel"</string>
+    <string name="phone_same_menu">"Stejná nabídka jako v launcheru"</string>
+    <string name="phone_same_menu_on">"Změna nabídky nebo úvodní stránky zde či na televizi změní obojí. Vypněte, aby měl tento telefon vlastní."</string>
+    <string name="phone_same_menu_off">"Tento telefon má vlastní nabídku a úvodní stránku. Zapnutím se vrátíte k těm z launcheru."</string>
+    <string name="phone_own_menu_bar">"Prvních pět stránek níže tvoří lištu dole."</string>
+    <string name="phone_menu_title">"Nabídka a úvodní stránka"</string>
+    <string name="phone_menu_about">"Stránky v aplikaci, jejich pořadí a stránka, na které se otevře. Vypnutá stránka je vypnutá všude."</string>
+    <string name="phone_menu_pages_hint">"Klepnutím stránku zapnete nebo vypnete. Šipky ji posouvají nahoru nebo dolů."</string>
+    <string name="phone_menu_start_hint">"Aplikace se při příštím spuštění otevře na této stránce."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Při spuštění aplikace"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"Aplikace se otevře rovnou na této stránce; Zpět otevře nabídku jako obvykle. Projeví se při příštím spuštění aplikace."</string>
     <string name="iptv_side_menu_pages">"Stránky"</string>

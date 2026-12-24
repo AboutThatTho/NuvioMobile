@@ -1,6 +1,7 @@
 package com.nuvio.tv.livetv.sports
 
 import com.nuvio.tv.livetv.model.LiveChannel
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
@@ -161,7 +162,7 @@ fun SportsRepository.channelLinks(): List<ChannelLink> {
         val start = v.substringAfterLast('|').toLongOrNull() ?: 0L
         if (start > now - 6 * HOUR) {
             val ev = games[id]
-            val day = java.text.SimpleDateFormat("EEE d MMM", java.util.Locale.getDefault()).format(java.util.Date(start))
+            val day = java.text.SimpleDateFormat(datePattern("EEEdMMM"), java.util.Locale.getDefault()).format(java.util.Date(start))
             out += ChannelLink(ChannelLink.Kind.GAME, id, (ev?.title ?: sportsText(R.string.sportsui_a_game)) + ", " + day, channels[v.substringBeforeLast('|')])
         }
     }

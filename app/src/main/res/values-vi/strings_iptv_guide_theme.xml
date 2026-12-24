@@ -15,11 +15,6 @@
     <string name="iptv_gt_from_time">"Từ %1$s"</string>
     <string name="iptv_gt_live_time">"Trực tiếp %1$s"</string>
     <string name="iptv_gt_behind_live">"chậm %1$s so với trực tiếp"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ tua · OK phát/tạm dừng"</string>
-    <string name="iptv_gt_seek_hint">"▲ Lên để tua"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="other">"%1$d trận đấu"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"QUAY LẠI"</string>
     <string name="iptv_gt_key_switch_list">"đổi danh sách"</string>
     <string name="iptv_gt_key_pick_list">"chọn danh sách"</string>

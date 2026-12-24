@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -41,7 +40,6 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.StarBorder
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -124,9 +122,9 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
                 .focusGroup(),
         ) {
             val pageTabs: @Composable () -> Unit = {
-                MuiTopRound(Icons.Filled.StarBorder, stringResource(R.string.mfo_pick_your_teams), selected = tab == MuiFollowTab.TEAMS, showName = true,
+                MuiTab(stringResource(R.string.mfo_pick_your_teams), selected = tab == MuiFollowTab.TEAMS,
                     onClick = { tab = MuiFollowTab.TEAMS })
-                MuiTopRound(Icons.Filled.Check, stringResource(R.string.mfo_edit_league_list), selected = tab == MuiFollowTab.LEAGUES, showName = true,
+                MuiTab(stringResource(R.string.mfo_edit_league_list), selected = tab == MuiFollowTab.LEAGUES,
                     onClick = { tab = MuiFollowTab.LEAGUES })
             }
             // ---- the title, the two tabs and Close
@@ -141,9 +139,9 @@ internal fun MuiFollowPage(vm: SportsViewModel, start: MuiFollowTab, reserveNavP
                         size = 16, color = Mui.Dim, modifier = Modifier.padding(top = 2.dp),
                     )
                 }
-                Row(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalAlignment = Alignment.CenterVertically) {
+                Row(horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap), verticalAlignment = Alignment.CenterVertically) {
                     if (!upright) pageTabs()
-                    MuiRoundButton(Icons.Filled.Close, stringResource(R.string.action_close), size = MuiTopBarHeight, onClick = onClose)
+                    MuiRoundButton(Icons.Filled.Close, stringResource(R.string.action_close), onClick = onClose)
                 }
             }
             if (upright) Row(Modifier.padding(top = 10.dp).mobileScrollX(), horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) { pageTabs() }
@@ -228,12 +226,12 @@ private fun teamLeaguesBySport(vm: SportsViewModel, settings: SportsSettings, fo
 @Composable
 private fun RailItem(icon: ImageVector, label: String, count: String?, selected: Boolean, requester: FocusRequester?, onPick: () -> Unit) {
     MuiFocusBox(
-        Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), scale = 1f, requester = requester,
+        Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), row = true, requester = requester,
         // Moving onto a sport shows it (the tabs of the game page work the same way).
         onFocusChange = { if (it) onPick() }, onClick = onPick,
     ) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(54.dp).skinCard(RoundedCornerShape(16.dp), if (focused) Mui.Focus else if (selected) Mui.Raised else Color.Transparent)
+            Modifier.fillMaxWidth().height(54.dp).skinCard(RoundedCornerShape(16.dp), if (focused) Color.Transparent else if (selected) Mui.Raised else Color.Transparent)
                 .drawBehind { if (selected) drawRect(Mui.accent, Offset(0f, size.height * 0.22f), Size(4.dp.toPx(), size.height * 0.56f)) }
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -277,7 +275,7 @@ private fun TeamsPane(vm: SportsViewModel, sport: Sport, leagues: List<League>, 
             MuiText(league.name, size = 22, strong = true, modifier = Modifier.weight(1f))
             MuiPill(
                 if (every) stringResource(R.string.mfo_following_every_game) else stringResource(R.string.mfo_follow_every_game), every,
-                height = 40.dp, vector = if (every) Icons.Filled.Check else Icons.Filled.Add,
+                small = true, vector = if (every) Icons.Filled.Check else Icons.Filled.Add,
                 onClick = {
                     // Followed with the old "every game" (league) switch: turned off there; otherwise the pin.
                     if (league.id in follows.leagues) vm.repo.toggleLeague(league.id)
@@ -323,7 +321,7 @@ private fun LazyListScope.teamGrid(columns: Int, prefix: String, list: List<Team
 @Composable
 private fun TeamCard(team: TeamInfo, followed: Boolean, outlined: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
-    MuiFocusBox(modifier, shape = shape, scale = 1f, onClick = onClick) { focused ->
+    MuiFocusBox(modifier, shape = shape, card = true, onClick = onClick) { focused ->
         Row(
             Modifier.fillMaxWidth().height(64.dp).skinCard(shape, when {
                         focused -> Mui.Focus
@@ -442,17 +440,12 @@ private fun FollowingPane(vm: SportsViewModel, follows: SportsFollows, teamLeagu
 private fun FollowedTeam.asTeam(): TeamInfo = TeamInfo(leagueId, teamId, name, name, abbr, null, color, null, logo)
 
 @Composable
-private fun PaneHeading(text: String, hint: String?) {
-    Row(Modifier.fillMaxWidth().padding(top = 10.dp, bottom = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-        MuiText(text.uppercase(), size = 14, weight = FontWeight.Bold, color = Color(0xFF8F98A8), modifier = Modifier.weight(1f))
-        if (hint != null) MuiText(hint, size = 14, color = Mui.Dim)
-    }
-}
+private fun PaneHeading(text: String, hint: String?) = NuvioSize { com.nuvio.tv.ui.components.NuvioGroupHeading(text, hint = hint) }
 
 @Composable
 private fun FollowedLeagueCard(league: League, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
-    MuiFocusBox(modifier, shape = shape, scale = 1f, onClick = onClick) { focused ->
+    MuiFocusBox(modifier, shape = shape, card = true, onClick = onClick) { focused ->
         Row(
             Modifier.fillMaxWidth().height(64.dp).clip(shape).background(if (focused) Mui.Focus else Mui.accent.copy(alpha = 0.16f)).padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -472,7 +465,7 @@ private fun FollowedLeagueCard(league: League, modifier: Modifier, onClick: () -
 @Composable
 private fun WordCard(word: String, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
-    MuiFocusBox(modifier, shape = shape, scale = 1f, onClick = onClick) { focused ->
+    MuiFocusBox(modifier, shape = shape, card = true, onClick = onClick) { focused ->
         Row(
             Modifier.fillMaxWidth().height(64.dp).clip(shape).background(if (focused) Mui.Focus else Mui.accent.copy(alpha = 0.16f)).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -497,9 +490,9 @@ private fun LeagueListPane(vm: SportsViewModel, sport: Sport, leagues: List<Leag
                 MuiText(stringResource(R.string.mfo_on_of, on, leagues.size), size = 15, color = Mui.Dim)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                MuiPill(stringResource(R.string.mfo_turn_all_on), false, height = 40.dp,
+                MuiPill(stringResource(R.string.mfo_turn_all_on), false, small = true,
                     onClick = { vm.repo.updateSettings { SportsCatalog.setShown(leagues, true, mine, it) } })
-                MuiPill(stringResource(R.string.mfo_turn_all_off), false, height = 40.dp,
+                MuiPill(stringResource(R.string.mfo_turn_all_off), false, small = true,
                     onClick = { vm.repo.updateSettings { SportsCatalog.setShown(leagues, false, mine, it) } })
             }
         }
@@ -534,9 +527,9 @@ private fun LeagueListPane(vm: SportsViewModel, sport: Sport, leagues: List<Leag
 @Composable
 private fun LeagueSwitchRow(league: League, on: Boolean, following: Boolean, onLong: () -> Unit, onClick: () -> Unit) {
     val shape = RoundedCornerShape(14.dp)
-    MuiFocusBox(Modifier.fillMaxWidth(), shape = shape, scale = 1f, onLong = onLong, onClick = onClick) { focused ->
+    MuiFocusBox(Modifier.fillMaxWidth(), shape = shape, row = true, onLong = onLong, onClick = onClick) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(58.dp).clip(shape).background(if (focused) Mui.Focus else Color.Transparent).padding(horizontal = 14.dp),
+            Modifier.fillMaxWidth().height(58.dp).clip(shape).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val logo = rememberLeagueLogo(league)
@@ -564,13 +557,4 @@ private fun LeagueSwitchRow(league: League, on: Boolean, following: Boolean, onL
 
 /** The design's small switch: the accent colour with the knob on the right when on, grey with it on the left when off. */
 @Composable
-private fun MuiSwitch(on: Boolean) {
-    Box(
-        Modifier.width(44.dp).height(24.dp).clip(RoundedCornerShape(50)).background(if (on) Mui.accent else Mui.Track),
-    ) {
-        Box(
-            Modifier.padding(3.dp).size(18.dp).offset(x = if (on) 20.dp else 0.dp)
-                .clip(CircleShape).background(if (on) Mui.onAccent else Color(0xFF8F98A8)),
-        )
-    }
-}
+private fun MuiSwitch(on: Boolean) = NuvioSize { com.nuvio.tv.ui.components.NuvioSwitch(on) }

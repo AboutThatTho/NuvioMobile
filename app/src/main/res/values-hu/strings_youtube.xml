@@ -91,7 +91,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Egy képkocka magából a videóból"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Szűrd, mit mutat a nuTube oldala. Az előzményeket sosem szűri."</string>
     <string name="nutube_settings_hide_shorts">"Shorts elrejtése"</string>
-    <string name="nutube_settings_short_vertical_videos">"Egy percnél rövidebb álló klipek"</string>
+    <string name="nutube_settings_short_vertical_videos">"Egy percnél rövidebb álló klipek. A keresésben továbbra is van soruk"</string>
+    <string name="nutube_preview_with_sound">"Hanggal"</string>
+    <string name="nutube_preview_no_sound">"Hang nélkül"</string>
     <string name="nutube_settings_hide_watched_videos">"A már látottak elrejtése"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Kihagyja a videókat, amelyeket itt vagy a fiókodban majdnem végignéztél"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Még nem élő videók elrejtése"</string>

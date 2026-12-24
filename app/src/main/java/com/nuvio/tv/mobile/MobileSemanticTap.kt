@@ -26,7 +26,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
  *
  * Put this on a window's root. A finger tap that nothing else handled (no `clickable`, no `mobileTap`; those
  * consume the tap) runs the on-click action of the component under the finger, and a press and hold runs its
- * long-click action (Hold OK on a TV). Drags are left alone. On a phone, whichever way it is held; never on a TV.
+ * long-click action (Hold OK on a TV). Nothing is highlighted by touch ([noTouchHighlight]). Drags are left alone. On a phone, whichever way it is held; never on a TV.
  */
 @Composable
 fun Modifier.mobileSemanticTap(): Modifier {
@@ -35,7 +35,7 @@ fun Modifier.mobileSemanticTap(): Modifier {
     if (!rememberIsMobileView() && !phone) return this
     val view = LocalView.current
     val originHolder = remember { arrayOf(Offset.Zero) }
-    return this
+    return (if (phone) noTouchHighlight(view) else this)
         .onGloballyPositioned { originHolder[0] = it.positionInRoot() }
         .pointerInput(Unit) {
             awaitEachGesture {
@@ -104,7 +104,7 @@ private fun longClickAt(node: SemanticsNode, p: Offset): Boolean {
     return config[SemanticsActions.OnLongClick].action?.invoke() == true
 }
 
-private fun findRoot(view: View): ViewRootForTest? {
+internal fun findRoot(view: View): ViewRootForTest? {
     if (view is ViewRootForTest) return view
     if (view is ViewGroup) {
         for (i in 0 until view.childCount) findRoot(view.getChildAt(i))?.let { return it }

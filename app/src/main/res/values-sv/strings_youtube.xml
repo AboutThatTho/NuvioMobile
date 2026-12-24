@@ -91,7 +91,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"En stillbild från själva videon"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtrera vad nuTube-sidan visar. Historiken filtreras aldrig."</string>
     <string name="nutube_settings_hide_shorts">"Dölj Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Stående klipp under en minut"</string>
+    <string name="nutube_settings_short_vertical_videos">"Stående klipp under en minut. Sökningen har fortfarande en rad för dem"</string>
+    <string name="nutube_preview_with_sound">"Med ljud"</string>
+    <string name="nutube_preview_no_sound">"Utan ljud"</string>
     <string name="nutube_settings_hide_watched_videos">"Dölj det du har sett"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Utelämnar videor du nästan sett klart, här eller på ditt konto"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Dölj videor som inte börjat än"</string>

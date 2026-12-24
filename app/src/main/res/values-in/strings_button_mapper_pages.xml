@@ -13,10 +13,10 @@
     <string name="button_mapper_page_nutube">"nuTube"</string>
     <string name="button_mapper_page_apps">"Halaman Aplikasi"</string>
     <string name="button_mapper_open_page_subtitle">"Buka halaman %1$s"</string>
-    <string name="button_mapper_open_quick_settings">"Buka Menu Roda Gigi"</string>
-    <string name="button_mapper_open_quick_settings_subtitle">"Buka menu roda gigi di bagian atas Beranda"</string>
+    <string name="button_mapper_open_quick_settings">"Buka Setelan Cepat"</string>
+    <string name="button_mapper_open_quick_settings_subtitle">Buka Setelan Cepat di atas apa pun yang ada di layar</string>
     <string name="button_mapper_open_google_home">"Buka Google Home"</string>
-    <string name="button_mapper_open_google_home_subtitle">"Buka panel Google Home di menu roda gigi (hanya Google TV)"</string>
+    <string name="button_mapper_open_google_home_subtitle">"Buka panel Google Home di Setelan Cepat (hanya Google TV)"</string>
     <string name="button_mapper_open_now_playing">"Lompat ke Sedang Diputar"</string>
     <string name="button_mapper_open_now_playing_subtitle">"Buka yang sedang diputar: Musik, video nuTube, atau aplikasi yang memutar"</string>
     <string name="button_mapper_background_audio_play_pause">"Putar/Jeda Audio Latar Belakang"</string>

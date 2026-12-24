@@ -42,7 +42,6 @@
     <string name="iptv_od_loading_details">詳細を読み込み中…</string>
     <string name="iptv_od_choose_version">バージョンを選択</string>
     <string name="iptv_od_play">再生</string>
-    <string name="iptv_od_play_version">再生 · %1$s</string>
     <string name="iptv_od_season">シーズン %1$d</string>
     <string name="iptv_od_no_episodes">プロバイダーはエピソードを掲載していません。</string>
     <string name="iptv_od_download">ダウンロード</string>
@@ -50,7 +49,6 @@
     <string name="iptv_od_saving_to">保存先: %1$s</string>
     <string name="iptv_od_saving_to_free">保存先: %1$s · 空き %2$s</string>
     <string name="iptv_od_choose_dl_folder">ダウンロードフォルダを選択</string>
-    <string name="iptv_od_change_folder">フォルダを変更</string>
     <string name="iptv_od_no_downloads">まだダウンロードはありません</string>
     <string name="iptv_od_no_downloads_folder">ダウンロードフォルダを選んでから、On Demand の映画やエピソードをダウンロードしてください。</string>
     <string name="iptv_od_no_downloads_hint">On Demand からダウンロードした映画やエピソードがここに表示されます。</string>
@@ -58,7 +56,6 @@
     <string name="iptv_od_queue">キュー</string>
     <string name="iptv_od_no_movies">保存した映画はまだありません。</string>
     <string name="iptv_od_no_episodes_saved">ダウンロードしたエピソードはまだありません。</string>
-    <string name="iptv_od_queue_empty">待機中のものはありません。待機中や未完了のダウンロードがここに表示されます。</string>
     <string name="iptv_od_remove_all_of">%1$s をすべて削除しますか？</string>
     <string name="iptv_od_episode_count">エピソード: %1$d</string>
     <string name="iptv_od_episodes_with_files">エピソード: %1$d（保存したファイルを含む）</string>
@@ -81,7 +78,6 @@
     <string name="iptv_od_saved_size">保存済み · %1$s</string>
     <string name="iptv_od_download_failed">ダウンロードに失敗しました</string>
     <string name="iptv_od_progress">%1$s / %2$s · %3$d%%</string>
-    <string name="iptv_od_episode">エピソード</string>
     <string name="iptv_od_movie">映画</string>
     <string name="iptv_od_ok_retry">OK で再試行</string>
     <string name="iptv_od_waiting">待機中</string>
@@ -203,7 +199,6 @@
     <string name="iptv_on_demand_kind_series">"シリーズ"</string>
     <string name="iptv_on_demand_kind_movie">映画</string>
     <string name="iptv_od_dl_folder_failed">ダウンロードフォルダーを開けませんでした。</string>
-    <string name="iptv_od_download_badge">"DL中"</string>
     <string name="iptv_od_adding_genres">"ジャンルを追加中…残り%1$s"</string>
     <string name="iptv_od_find_in">On Demandで探す</string>
     <string name="iptv_od_find_none">見つかりませんでした。短い名前か、プロバイダーが使っている名前で試してください。</string>

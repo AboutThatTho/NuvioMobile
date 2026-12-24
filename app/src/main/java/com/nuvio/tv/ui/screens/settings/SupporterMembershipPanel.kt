@@ -55,6 +55,7 @@ import com.nuvio.tv.ui.components.badgeStyle
 import com.nuvio.tv.ui.components.rememberMemberBadgeGradientBrush
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.datePattern
 import com.nuvio.tv.ui.util.spokenHeading
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -387,7 +388,7 @@ private fun MembershipRefreshButton(
             containerColor = Color.Transparent,
             focusedContainerColor = NuvioTheme.colors.FocusBackground,
             contentColor = MembershipSecondaryText,
-            focusedContentColor = NuvioTheme.colors.Primary
+            focusedContentColor = NuvioTheme.colors.FocusContent
         ),
         shape = ButtonDefaults.shape(RoundedCornerShape(50))
     ) {
@@ -496,7 +497,7 @@ private fun MembershipPanelBack(
                 containerColor = NuvioTheme.colors.BackgroundCard,
                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
                 contentColor = NuvioTheme.colors.TextPrimary,
-                focusedContentColor = NuvioTheme.colors.Primary
+                focusedContentColor = NuvioTheme.colors.FocusContent
             ),
             shape = ButtonDefaults.shape(RoundedCornerShape(50))
         ) {
@@ -511,5 +512,5 @@ private fun MembershipPanelBack(
 
 private fun formatMembershipDate(rawDate: String): String = runCatching {
     val date = LocalDate.parse(rawDate.substringBefore('T'))
-    date.format(DateTimeFormatter.ofPattern("MMM d, uuuu", Locale.getDefault()))
+    date.format(DateTimeFormatter.ofPattern(datePattern("MMMdy"), Locale.getDefault()))
 }.getOrDefault(rawDate)

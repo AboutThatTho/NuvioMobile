@@ -1000,7 +1000,7 @@
     <string name="appearance_launcher_artwork">Paleidyklės iliustracija</string>
     <string name="appearance_launcher_artwork_subtitle">Pasirinkite, kaip „Nuvio“ atrodys televizoriaus pradžios ekrane</string>
     <string name="ambient_mode_title">Aplinkos režimas</string>
-    <string name="ambient_mode_subtitle">Nenaudojant televizoriaus rodyti katalogų iliustracijas</string>
+    <string name="ambient_mode_subtitle">Rodyti katalogų iliustracijas arba savo nuotraukas, kai televizorius nenaudojamas</string>
     <string name="ambient_mode_enabled_subtitle">Kurį laiką nenaudojant pulto užpildyti ekraną fono vaizdais</string>
     <string name="ambient_mode_timeout">Įjungti po</string>
     <string name="ambient_mode_timeout_subtitle">Kiek laiko laukti prieš įjungiant aplinkos režimą</string>
@@ -3287,4 +3287,5 @@
     <string name="profile_pin_unlock_action">Atrakinti</string>
     <string name="subtitle_on">Įjungta</string>
     <string name="livetv_guide_filter_unknown_help">Kanalų filtruose įjunkite „Įtraukti nežinomas kalbas“, kad matytumėte srautus be kalbos žymės.</string>
+    <string name="settings_integrations_subtitle">Jūsų sekimo paskyros ir paslaugos, su kuriomis veikia Nuvio</string>
 </resources>

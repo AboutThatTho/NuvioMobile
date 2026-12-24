@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">הורדות</string>
     <string name="dls_subtitle">איפה כל הורדה נשמרת ובאיזו איכות</string>
-    <string name="dls_where">מיקום השמירה</string>
+    <string name="dls_where">איפה ההורדות נשמרות</string>
     <string name="dls_movies">סרטים וסדרות</string>
     <string name="dls_movies_hint">לפי דרישה, תוספים ו-debrid</string>
     <string name="dls_videos">סרטוני NuTube</string>

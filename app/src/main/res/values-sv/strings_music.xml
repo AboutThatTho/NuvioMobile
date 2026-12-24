@@ -309,7 +309,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, import av spellistor och din egen server."</string>
     <string name="music_settings_detail_radio">"Startar en radiomix när kön tar slut."</string>
     <string name="music_settings_detail_skip_silence">"Hoppar över långa tysta partier i ett spår."</string>
-    <string name="music_settings_pauses_in">"Pausas om %1$s."</string>
     <string name="music_account_scan_or_go">"Skanna koden med telefonen, eller gå till %1$s och ange:"</string>
     <string name="music_settings_unsupported">"Stöds inte på den här enheten; valet sparas."</string>
     <string name="music_account_waiting_approve">"Väntar på att du ska godkänna."</string>
@@ -323,7 +322,6 @@
     <string name="music_settings_detail_keep_playing">"Musiken fortsätter medan du bläddrar bland filmer, Live TV och dina bibliotek. Den pausas när en video startar."</string>
     <string name="music_settings_downloads_mobile">"Nedladdningar får använda mobildata."</string>
     <string name="music_settings_detail_lyrics_speed">"Låttext och förlopp följer hastigheten."</string>
-    <string name="music_settings_pauses_after">"Pausar uppspelningen efter den valda tiden."</string>
     <string name="music_webdav_subtitle">"Strömma musik från din egen server."</string>
     <string name="music_waiting_for_phone">"Väntar på telefonen."</string>
     <string name="music_play_folder">"Spela mappen"</string>

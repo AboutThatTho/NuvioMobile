@@ -18,14 +18,6 @@
     <string name="iptv_gt_from_time">"Od %1$s"</string>
     <string name="iptv_gt_live_time">"Naživo %1$s"</string>
     <string name="iptv_gt_behind_live">"%1$s za živým vysielaním"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ posun · OK prehrať/pauza"</string>
-    <string name="iptv_gt_seek_hint">"▲ Nahor pre posun"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$d zápas"</item>
-        <item quantity="few">"%1$d zápasy"</item>
-        <item quantity="many">"%1$d zápasu"</item>
-        <item quantity="other">"%1$d zápasov"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"SPÄŤ"</string>
     <string name="iptv_gt_key_switch_list">"prepnúť zoznam"</string>
     <string name="iptv_gt_key_pick_list">"vybrať zoznam"</string>

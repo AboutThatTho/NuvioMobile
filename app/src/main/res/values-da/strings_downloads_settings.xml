@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Downloads</string>
     <string name="dls_subtitle">Hvor hver download gemmes og i hvilken kvalitet</string>
-    <string name="dls_where">Hvor de gemmes</string>
+    <string name="dls_where">Hvor downloads gemmes</string>
     <string name="dls_movies">Film og serier</string>
     <string name="dls_movies_hint">On Demand, tilføjelser og debrid</string>
     <string name="dls_videos">NuTube-videoer</string>

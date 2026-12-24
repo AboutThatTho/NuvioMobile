@@ -198,4 +198,5 @@
     <string name="discover_country_this_tv">Αυτή η τηλεόραση</string>
     <string name="discover_country_empty">Δεν υπάρχει κάτι για %1$s αυτή τη στιγμή</string>
     <string name="discover_country_empty_sub">Δοκιμάστε αργότερα ή αλλάξτε χώρα.</string>
+    <string name="discover_regional">"Τοπικά"</string>
 </resources>

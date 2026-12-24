@@ -58,7 +58,6 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 /** The edit dialog's "Choose several…" entry (opens the tick-box list; never saved). */
@@ -67,14 +66,7 @@ private const val SEVERAL = "\u0000several"
 private enum class PickerOption { PLAYLIST_GROUP, MY_GROUP, SPORTS_ONE, VOD_GROUP, VOD_RECENT, MUSIC_PLAYLIST }
 
 @Composable
-internal fun Heading(text: String) {
-    Text(
-        text = text.uppercase(),
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.sm, top = NuvioTheme.spacing.md, bottom = NuvioTheme.spacing.xxs)
-    )
-}
+internal fun Heading(text: String) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.sm))
 
 /**
  * Reorder Home Catalogs › Add a row: one wide list of what a row can show, each with its full
@@ -446,7 +438,7 @@ private fun LazyListScope.mainChoices(
             Choice(
                 icon = feed.icon,
                 title = stringResource(feed.title),
-                subtitle = stringResource(feed.hint),
+                subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(feed.hint)),
                 modifier = Modifier.focusRequester(requester("nutube_${feed.source}")),
                 onFocused = { onFocused(12 + i, count) },
                 onClick = { onAdd(HomeLiveRow.nuTube(feed.source)) }
@@ -458,7 +450,7 @@ private fun LazyListScope.mainChoices(
             Choice(
                 icon = feed.icon,
                 title = stringResource(feed.title),
-                subtitle = stringResource(feed.hint),
+                subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(feed.hint)),
                 modifier = Modifier.focusRequester(requester("music_${feed.source}")),
                 onFocused = { onFocused(12 + NuTubeHomeRows.ALL.size + i, count) },
                 onClick = { onAdd(HomeLiveRow.music(feed.source)) }
@@ -469,7 +461,7 @@ private fun LazyListScope.mainChoices(
         Choice(
             icon = Icons.Default.LibraryMusic,
             title = stringResource(R.string.home_rows_pick_music_playlist),
-            subtitle = stringResource(R.string.home_rows_pick_music_playlist_hint),
+            subtitle = com.nuvio.tv.mobile.touchDescription(stringResource(R.string.home_rows_pick_music_playlist_hint)),
             opensList = true,
             modifier = Modifier.focusRequester(requester("music_playlist")),
             onFocused = { onFocused(count, count) },

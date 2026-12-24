@@ -1,6 +1,5 @@
 package com.nuvio.tv.livetv.ui
 
-import com.nuvio.tv.livetv.model.LiveTvSettings
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -168,16 +167,16 @@ fun LiveTvLoadingHost(navController: NavController) {
     val notice by com.nuvio.tv.livetv.record.LiveTvNotice.current.collectAsState()
     androidx.compose.runtime.LaunchedEffect(notice) {
         val n = notice ?: return@LaunchedEffect
-        kotlinx.coroutines.delay(if (ModernLook.on && n.retry) 10_000 else if (n.text.length > 60) 6_000 else 4_000)
+        kotlinx.coroutines.delay(if (n.retry) 10_000 else if (n.text.length > 60) 6_000 else 4_000)
         com.nuvio.tv.livetv.record.LiveTvNotice.clear(n)
     }
     Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomEnd) {
         AnimatedVisibility(
             visible = notice != null,
             enter = fadeIn(), exit = fadeOut(),
-            modifier = Modifier.align(if (ModernLook.on && notice?.retry == true) Alignment.TopEnd else Alignment.BottomCenter)
+            modifier = Modifier.align(if (notice?.retry == true) Alignment.TopEnd else Alignment.BottomCenter)
         ) {
-            if (ModernLook.on) com.nuvio.tv.livetv.mui.MuiTheme {
+            com.nuvio.tv.livetv.mui.MuiTheme {
                 val n = notice
                 if (n != null && n.retry) {
                     // Notices board: a failed update gets its own card with a Retry button (top right).
@@ -204,7 +203,7 @@ fun LiveTvLoadingHost(navController: NavController) {
                             text = stringResource(R.string.action_retry),
                             selected = false,
                             requester = retryFocus,
-                            height = 36.dp,
+                            small = true,
                             onClick = {
                                 com.nuvio.tv.livetv.record.LiveTvNotice.clear(n)
                                 entry.liveTvRepository().refreshAll()
@@ -220,23 +219,14 @@ fun LiveTvLoadingHost(navController: NavController) {
                     size = 16,
                     maxLines = 3
                 )
-            } else LiveText(
-                notice?.text.orEmpty(),
-                modifier = Modifier
-                    .padding(bottom = 64.dp, start = 48.dp, end = 48.dp)
-                    .skinPanel(RoundedCornerShape(14.dp), fill = LiveLook.Shade.copy(alpha = 0.85f), kind = SkinPanelKind.OVER_VIDEO)
-                    .padding(horizontal = 18.dp, vertical = 10.dp),
-                color = LiveLook.OnImage,
-                size = LiveType.Title,
-                maxLines = 3
-            )
+            }
         }
         AnimatedVisibility(visible = busy && !playing, enter = fadeIn(), exit = fadeOut()) {
             Row(
                 modifier = Modifier
                     .padding(end = 28.dp, bottom = 22.dp)
-                    .background(if (ModernLook.on) Color(0xFF1B2230) else LiveLook.Shade.copy(alpha = 0.78f), RoundedCornerShape(50))
-                    .border(if (ModernLook.on) 0.dp else 1.dp, NuvioTheme.colors.Border, RoundedCornerShape(50))
+                    .background(Color(0xFF1B2230), RoundedCornerShape(50))
+                    .border(0.dp, NuvioTheme.colors.Border, RoundedCornerShape(50))
                     .padding(horizontal = 14.dp, vertical = 8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -254,6 +244,4 @@ fun LiveTvLoadingHost(navController: NavController) {
 
 /** The same spinner, for use next to a status line in settings. */
 @Composable
-internal fun LoadingSpinner(modifier: Modifier = Modifier) {
-    CircularProgressIndicator(modifier = modifier.size(16.dp), color = NuvioTheme.colors.Secondary, strokeWidth = 2.dp)
-}
+internal fun LoadingSpinner(modifier: Modifier = Modifier) = com.nuvio.tv.ui.components.LoadingIndicator(modifier, size = 20.dp)

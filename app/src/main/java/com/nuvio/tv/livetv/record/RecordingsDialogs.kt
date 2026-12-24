@@ -17,6 +17,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.plainProblem
+import com.nuvio.tv.ui.util.datePattern
 import kotlinx.coroutines.flow.first
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -31,6 +32,9 @@ import java.util.Date
 import java.util.Locale
 import com.nuvio.tv.livetv.mui.muiScreenBackground
 import com.nuvio.tv.livetv.mui.muiPageFrame
+
+/** At the end of an action's name: the choice in use, shown as a tick at the row's end. */
+internal const val ACTION_TICK = "  ✓"
 
 @Composable
 internal fun RecordingActionDialog(
@@ -50,7 +54,7 @@ internal fun RecordingActionDialog(
         })
     ) {
         actions.forEachIndexed { i, (label, action) ->
-            com.nuvio.tv.ui.components.NuvioMenuRow(label, onClick = action, modifier = if (i == 0) Modifier.focusRequester(first) else Modifier)
+            com.nuvio.tv.ui.components.NuvioMenuRow(label.removeSuffix(ACTION_TICK), onClick = action, value = if (label.endsWith(ACTION_TICK)) "✓" else null, modifier = if (i == 0) Modifier.focusRequester(first) else Modifier)
         }
     }
 }
@@ -62,7 +66,7 @@ internal fun RecordingInfoDialog(rec: LiveTvRecording, savedOn: String, playlist
     val commercialsTitle = androidx.compose.ui.res.stringResource(R.string.iptv_dvr_status_title)
     val first = remember { FocusRequester() }
     LaunchedEffect(Unit) { kotlinx.coroutines.delay(80); runCatching { first.requestFocus() } }
-    val day = SimpleDateFormat("EEE d MMM", Locale.getDefault())
+    val day = SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault())
     val time = SimpleDateFormat(com.nuvio.tv.livetv.ui.LiveClock.timePattern(), Locale.getDefault())
     val aired = if (rec.programStartMs > 0 && rec.programStopMs > rec.programStartMs)
         day.format(Date(rec.programStartMs)) + ", " + time.format(Date(rec.programStartMs)) + " – " + time.format(Date(rec.programStopMs))

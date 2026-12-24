@@ -309,7 +309,6 @@
     <string name="music_integrations_subtitle">"播放记录、播放列表导入和自有服务器。"</string>
     <string name="music_settings_detail_radio">"队列结束时开始电台混音。"</string>
     <string name="music_settings_detail_skip_silence">"跳过曲目中较长的静音段落。"</string>
-    <string name="music_settings_pauses_in">"%1$s后暂停。"</string>
     <string name="music_account_scan_or_go">"用手机扫描二维码，或打开 %1$s 并输入："</string>
     <string name="music_settings_unsupported">"此设备不支持；选择会保留。"</string>
     <string name="music_account_waiting_approve">"正在等待你批准。"</string>
@@ -323,7 +322,6 @@
     <string name="music_settings_detail_keep_playing">"浏览电影、Live TV 和媒体库时音乐继续播放。视频开始时暂停。"</string>
     <string name="music_settings_downloads_mobile">"下载可使用移动数据。"</string>
     <string name="music_settings_detail_lyrics_speed">"歌词和进度跟随播放速度。"</string>
-    <string name="music_settings_pauses_after">"在所选时间后暂停播放。"</string>
     <string name="music_webdav_subtitle">"从你自己的服务器串流音乐。"</string>
     <string name="music_waiting_for_phone">"正在等待你的手机。"</string>
     <string name="music_play_folder">"播放文件夹"</string>

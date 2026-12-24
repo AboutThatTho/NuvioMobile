@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -39,6 +41,7 @@ import com.nuvio.tv.livetv.model.LiveChannel
 import com.nuvio.tv.livetv.record.LiveTvNotice
 import com.nuvio.tv.livetv.record.RepeatRule
 import com.nuvio.tv.livetv.ui.LiveTvViewModel
+import com.nuvio.tv.ui.util.datePattern
 import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
@@ -71,18 +74,21 @@ private fun StepRow(label: String, value: String, requester: FocusRequester? = n
                 else -> false
             }
         },
-        shape = RoundedCornerShape(14.dp), scale = 1f, ring = false, requester = requester, fill = Mui.Focus,
+        shape = RoundedCornerShape(NuvioTheme.radii.lg), row = true, requester = requester,
         onClick = { onStep(1) },
-    ) { _ ->
+    ) { focused ->
         Row(
-            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Raised.copy(alpha = 0.6f)).padding(horizontal = 18.dp, vertical = 12.dp),
+            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(NuvioTheme.radii.lg), if (focused) androidx.compose.ui.graphics.Color.Transparent else Mui.Raised.faded(0.6f)).padding(horizontal = 18.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MuiText(label, size = 17, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.width(150.dp))
-            Row(Modifier.weight(1f).mobileStepTap(onStep), verticalAlignment = Alignment.CenterVertically) {
-                Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim)
-                MuiText(value, size = 19, weight = FontWeight.Bold, modifier = Modifier.weight(1f), align = TextAlign.Center)
-                Icon(Icons.Filled.ChevronRight, null, tint = Mui.Dim)
+            // The arrows stand where their keys are, in a right-to-left language too.
+            androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalLayoutDirection provides androidx.compose.ui.unit.LayoutDirection.Ltr) {
+                Row(Modifier.weight(1f).mobileStepTap(onStep), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Filled.ChevronLeft, null, tint = Mui.Dim)
+                    MuiText(value, size = 19, weight = FontWeight.Bold, modifier = Modifier.weight(1f), align = TextAlign.Center)
+                    Icon(Icons.Filled.ChevronRight, null, tint = Mui.Dim)
+                }
             }
         }
     }
@@ -152,7 +158,7 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
     }
 
     val timeFmt = remember(use24h) { SimpleDateFormat(if (use24h) "HH:mm" else "h:mm a", Locale.getDefault()) }
-    val dayFmt = remember { SimpleDateFormat("EEE d MMM", Locale.getDefault()) }
+    val dayFmt = remember { SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()) }
     val shortDays = remember { java.text.DateFormatSymbols.getInstance().shortWeekdays }
     val defaultName = if (repeat == 0) stringResource(R.string.iptv_manual_recording_default_name_day, channel.name, SimpleDateFormat("EEE", Locale.getDefault()).format(Date(startMs())), timeFmt.format(Date(startMs())))
         else stringResource(R.string.iptv_manual_recording_default_name, channel.name, timeFmt.format(Date(startMs())))
@@ -212,7 +218,7 @@ internal fun MuiScheduleRecording(vm: LiveTvViewModel, channel: LiveChannel, onC
             if (custom) {
                 Row(Modifier.padding(vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     WEEK.forEach { d ->
-                        MuiPill(shortDays[d].take(3), selected = d in customDays, height = 40.dp, onClick = {
+                        MuiPill(shortDays[d].take(3), selected = d in customDays, small = true, onClick = {
                             customDays = if (d in customDays) customDays - d else customDays + d; problem = null
                         })
                     }

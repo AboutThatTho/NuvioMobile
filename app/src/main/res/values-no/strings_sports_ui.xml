@@ -251,7 +251,6 @@
     <string name="sportsui_live_now">DIREKTE NÅ</string>
     <string name="sportsui_live_now_title">Direkte nå</string>
     <string name="sportsui_live_table">Direktetabell</string>
-    <string name="sportsui_loading_details">Laster kampens detaljer …</string>
     <string name="sportsui_looking_channel">Leter etter en kanal for %1$s …</string>
     <string name="sportsui_looking_channels">Går gjennom kanalene dine …</string>
     <string name="sportsui_looking_replays">Leter etter repriser og høydepunkter …</string>
@@ -314,7 +313,6 @@
     <string name="sportsui_nothing_coming_up">Ingenting på vei ennå.</string>
     <string name="sportsui_nothing_day">Ingenting denne dagen.</string>
     <string name="sportsui_nothing_in_sport">Ingenting på vei i %1$s ennå.</string>
-    <string name="sportsui_nothing_more">Ingenting mer om denne kampen ennå.</string>
     <string name="sportsui_nothing_now">Ingenting på akkurat nå.</string>
     <string name="sportsui_nothing_teams_day">Ingenting fra lagene dine denne dagen.</string>
     <string name="sportsui_nothing_yet">Ingenting ennå: velg et lag nedenfor.</string>
@@ -474,7 +472,6 @@
     <string name="sportsui_tables_none">Ingen av ligaene dine har en tabell (cuper, golf, tennis og kamper har ikke det).</string>
     <string name="sportsui_tables_show_scores_bar">Velg Vis resultater i Sports-linjen for å se tabeller.</string>
     <string name="sportsui_tables_show_scores_hub">Gå tilbake til Sports-huben og velg Vis resultater for å se tabeller.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ faner · Tilbake: lukk</string>
     <string name="sportsui_team_stats">LAGSTATISTIKK</string>
     <string name="sportsui_teams">Lag</string>
     <string name="sportsui_teams_failed">Kunne ikke hente denne ligaens lag. Prøv igjen om litt.</string>
@@ -550,7 +547,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Ingen lenker ennå. På en kamp: hold inne OK → Fiks kanal, velg riktig kanal, og velg deretter et nettverk eller et lag å fortsette å bruke den for.</string>
     <string name="sportsui_settings_notice_updating">Oppdaterer Sports …</string>
     <string name="sportsui_settings_notice_removed">Fjernet: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Sport-siden, kamppåminnelser og resultater på infolinjen er av. Det slås på og av i Innstillinger → Meny og funksjoner."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Sport-siden, kamppåminnelser og resultater på infolinjen er av. Det slås på og av i Innstillinger → Sidefelt."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Rekkefølgen på radene for lagene og ligaene dine i Min sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Alle arrangementer viser ligaer fra regionen din, pluss alt du følger"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV ligger bak den faktiske kampen. Stillinger, kampklokker, resultater og målvarsler venter så lenge, slik at de ikke vises før du ser det"</string>

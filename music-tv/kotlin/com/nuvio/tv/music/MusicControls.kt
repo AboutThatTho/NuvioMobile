@@ -1,6 +1,10 @@
 package com.nuvio.tv.music
 
-import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.ui.components.NuvioPageTop
+import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.ui.components.LocalNuvioDensity
+import com.nuvio.tv.ui.components.NuvioRoundButton
+import com.nuvio.tv.ui.components.NuvioActionButton
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -21,9 +25,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -45,13 +47,11 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
@@ -70,10 +70,9 @@ import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioSubTab
-import com.nuvio.tv.ui.components.nuvioLift
 import com.nuvio.tv.ui.components.skinControlBorder
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
+import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.screens.player.ControlButton
@@ -85,9 +84,6 @@ import com.nuvio.tv.ui.util.spokenHeading
  * Music's buttons, chips, highlights and page parts: Nuvio's own, at Nuvio's size (docs/THEME.md). Every Music page
  * uses these; none draws its own.
  */
-
-/** The screen's own density. Music's pages are laid out a little smaller; Nuvio's buttons and card sizes are not. */
-internal val LocalNuvioDensity = compositionLocalOf<Density?> { null }
 
 /** Draws [content] at Nuvio's size inside Music's smaller pages. */
 @Composable
@@ -140,35 +136,14 @@ internal fun MusicButton(
     compact: Boolean = false
 ) = MusicNuvioSize {
     val accent = NuvioTheme.colors.Secondary
-    var width by remember { mutableStateOf(0.dp) }
-    val density = LocalDensity.current
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier
-            .musicReturnFocus()
-            .onSizeChanged { width = with(density) { it.width.toDp() } }
-            .then(if (enabled) Modifier.mobileTap(onClick = onClick) else Modifier),
-        colors = musicButtonColors(active),
-        border = ButtonDefaults.border(border = skinControlBorder(CircleShape)),
-        scale = ButtonDefaults.scale(focusedScale = if (lift) nuvioLift(width) else 1f),
-        contentPadding = if (compact) PaddingValues(horizontal = NuvioTheme.spacing.md) else if (icon != null) ButtonDefaults.ButtonWithIconContentPadding else ButtonDefaults.ContentPadding
-    ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
-            Spacer(Modifier.width(NuvioTheme.spacing.sm))
+    NuvioActionButton(
+        label, onClick, modifier.musicReturnFocus(), icon = icon, selected = active, enabled = enabled, lift = lift, compact = compact,
+        textModifier = if (progress == null) Modifier else Modifier.drawWithContent {
+            drawContent()
+            val y = size.height + 2.dp.toPx()
+            drawLine(accent, Offset(0f, y), Offset(size.width * progress.coerceIn(0f, 1f), y), 2.dp.toPx(), StrokeCap.Round)
         }
-        Text(
-            label,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = if (progress == null) Modifier else Modifier.drawWithContent {
-                drawContent()
-                val y = size.height + 2.dp.toPx()
-                drawLine(accent, Offset(0f, y), Offset(size.width * progress.coerceIn(0f, 1f), y), 2.dp.toPx(), StrokeCap.Round)
-            }
-        )
-    }
+    )
 }
 
 /** An icon-only button (Back, Settings, Remove). [label] is what TalkBack says. [progress]: a ring fills round it. */
@@ -185,40 +160,23 @@ internal fun MusicRoundButton(
     /** Shows its name beside the icon while focused, for a row of icons that need explaining. */
     named: Boolean = false
 ) = MusicNuvioSize {
-    var focused by remember { mutableStateOf(false) }
-    val wide = named && focused
     val accent = NuvioTheme.colors.Secondary
     val track = NuvioTheme.colors.Border
-    Button(
-        onClick = onClick,
-        modifier = modifier
-            .musicReturnFocus()
-            .onFocusChanged { focused = it.isFocused }
-            .then(if (wide) Modifier.height(NUVIO_TAB_ROUND) else Modifier.size(NUVIO_TAB_ROUND))
-            .mobileTap(onClick = onClick)
-            .drawWithContent {
-                drawContent()
-                if (progress != null) {
-                    val width = 2.dp.toPx()
-                    val arc = Size(size.width - width, size.height - width)
-                    val at = Offset(width / 2f, width / 2f)
-                    drawArc(track, -90f, 360f, false, at, arc, style = Stroke(width))
-                    drawArc(accent, -90f, 360f * progress.coerceIn(0f, 1f), false, at, arc, style = Stroke(width, cap = StrokeCap.Round))
-                }
-            },
-        colors = musicButtonColors(active),
-        border = ButtonDefaults.border(border = skinControlBorder(CircleShape)),
-        contentPadding = PaddingValues(horizontal = if (wide) NuvioTheme.spacing.lg else NuvioTheme.spacing.none)
-    ) {
-        if (wide) {
-            Icon(icon, contentDescription = null, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(NuvioTheme.spacing.sm))
-            Text(label, maxLines = 1)
-        } else Box(Modifier.weight(1f), contentAlignment = Alignment.Center) {
-            if (picture != null) AsyncImage(picture, label, Modifier.size(28.dp).clip(CircleShape), contentScale = ContentScale.Crop) else
-            Icon(icon, contentDescription = label, modifier = Modifier.size(20.dp))
+    NuvioRoundButton(
+        icon, label, onClick,
+        modifier.musicReturnFocus().then(if (progress == null) Modifier else Modifier.drawWithContent {
+            drawContent()
+            val width = 2.dp.toPx()
+            val arc = Size(size.width - width, size.height - width)
+            val at = Offset(width / 2f, width / 2f)
+            drawArc(track, -90f, 360f, false, at, arc, style = Stroke(width))
+            drawArc(accent, -90f, 360f * progress.coerceIn(0f, 1f), false, at, arc, style = Stroke(width, cap = StrokeCap.Round))
+        }),
+        selected = active, named = named,
+        content = if (picture == null) null else {
+            { AsyncImage(picture, label, Modifier.size(28.dp).clip(CircleShape), contentScale = ContentScale.Crop) }
         }
-    }
+    )
 }
 
 /** The arrow that leaves a page. */
@@ -290,10 +248,8 @@ internal fun MusicSubTab(label: String, selected: Boolean, onClick: () -> Unit, 
 
 /** A row or tile that lights up under the remote: Nuvio's highlight and ring, on [rest] otherwise. */
 @Composable
-internal fun Modifier.musicHighlight(focused: Boolean, shape: Shape, rest: Color = Color.Transparent): Modifier =
-    clip(shape)
-        .background(if (focused) skinFocusFill(NuvioTheme.colors.FocusBackground) else rest)
-        .border(if (focused) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), shape)
+internal fun Modifier.musicHighlight(focused: Boolean, shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner), rest: Color = Color.Transparent): Modifier =
+    nuvioRowLook(focused, shape, rest)
 
 /** A panel that is part of a page. */
 @Composable
@@ -309,37 +265,11 @@ internal fun MusicPageHeader(
     modifier: Modifier = Modifier,
     backFocus: FocusRequester? = null,
     actions: (@Composable () -> Unit)? = null
-) {
-    val upright = rememberIsMobileView()
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            MusicBackButton(onBack, if (backFocus != null) Modifier.focusRequester(backFocus) else Modifier)
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
-                    fontSize = if (upright) MusicType.Headline else MusicType.Display,
-                    lineHeight = MusicType.HeadingLine,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.spokenHeading()
-                )
-                if (subtitle.isNotBlank()) {
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = subtitle,
-                        color = MusicPalette.textMuted,
-                        fontSize = MusicType.Body,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-            if (!upright) actions?.invoke()
-        }
-        if (upright && actions != null) MusicActions { actions() }
-    }
-}
+) = NuvioPageTop(
+    title, modifier, subtitle,
+    leading = { MusicBackButton(onBack, if (backFocus != null) Modifier.focusRequester(backFocus) else Modifier) },
+    actions = actions?.let { { it() } }
+)
 
 /** A row of buttons; on an upright phone they wrap. */
 @Composable

@@ -258,7 +258,6 @@
     <string name="sportsui_live_now">ACUM ÎN DIRECT</string>
     <string name="sportsui_live_now_title">Acum în direct</string>
     <string name="sportsui_live_table">Clasament live</string>
-    <string name="sportsui_loading_details">Se încarcă detaliile meciului…</string>
     <string name="sportsui_looking_channel">Se caută un canal pentru %1$s…</string>
     <string name="sportsui_looking_channels">Se caută prin canalele tale…</string>
     <string name="sportsui_looking_replays">Se caută reluări și rezumate…</string>
@@ -320,7 +319,6 @@
     <string name="sportsui_nothing_coming_up">Nimic în curând încă.</string>
     <string name="sportsui_nothing_day">Nimic în această zi.</string>
     <string name="sportsui_nothing_in_sport">Nimic în curând în %1$s încă.</string>
-    <string name="sportsui_nothing_more">Nimic mai mult despre acest meci încă.</string>
     <string name="sportsui_nothing_now">Nimic acum.</string>
     <string name="sportsui_nothing_teams_day">Nimic de la echipele tale în această zi.</string>
     <string name="sportsui_nothing_yet">Nimic încă: alege o echipă de mai jos.</string>
@@ -473,7 +471,6 @@
     <string name="sportsui_tables_none">Nicio ligă de-ale tale nu are clasament (cupele, golful, tenisul și luptele n-au).</string>
     <string name="sportsui_tables_show_scores_bar">Alege Afișează scoruri în bara Sport pentru a vedea clasamentele.</string>
     <string name="sportsui_tables_show_scores_hub">Revino la Hubul Sport și alege Afișează scoruri pentru a vedea clasamentele.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ file · Înapoi: închide</string>
     <string name="sportsui_team_stats">STATISTICI ECHIPE</string>
     <string name="sportsui_teams">Echipe</string>
     <string name="sportsui_teams_failed">Nu s-au putut obține echipele acestei ligi. Încearcă din nou peste puțin timp.</string>
@@ -550,7 +547,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Nicio legătură încă. Pe un meci, ține apăsat OK → Repară canalul, alege canalul potrivit, apoi alege o rețea sau o echipă pentru a-l folosi în continuare.</string>
     <string name="sportsui_settings_notice_updating">Se actualizează Sportul…</string>
     <string name="sportsui_settings_notice_removed">Eliminat: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Pagina Sport, mementourile de meciuri și scorurile din bara de informații sunt oprite. Se pornesc și se opresc din Setări → Meniu și funcții."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Pagina Sport, mementourile de meciuri și scorurile din bara de informații sunt oprite. Se pornesc și se opresc din Setări → Bară laterală."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Ordinea rândurilor cu echipele și ligile tale în Sportul meu"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Toate evenimentele arată ligile din regiunea ta și tot ce urmărești"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV-ul este în urma meciului real. Scorurile, cronometrul și alertele de gol așteaptă atât, ca să nu apară înainte să vezi faza"</string>

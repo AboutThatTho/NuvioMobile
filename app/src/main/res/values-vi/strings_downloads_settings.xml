@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Tải xuống</string>
     <string name="dls_subtitle">Nơi lưu mỗi bản tải xuống và chất lượng của nó</string>
-    <string name="dls_where">Nơi lưu</string>
+    <string name="dls_where">Nơi lưu nội dung tải xuống</string>
     <string name="dls_movies">Phim &amp; TV</string>
     <string name="dls_movies_hint">Theo yêu cầu, tiện ích và debrid</string>
     <string name="dls_videos">Video NuTube</string>

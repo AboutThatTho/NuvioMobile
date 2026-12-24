@@ -15,11 +15,6 @@
     <string name="iptv_gt_from_time">"從 %1$s 起"</string>
     <string name="iptv_gt_live_time">"直播 %1$s"</string>
     <string name="iptv_gt_behind_live">"落後直播 %1$s"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ 快轉倒轉 · OK 播放/暫停"</string>
-    <string name="iptv_gt_seek_hint">"▲ 按上鍵拖曳進度"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="other">"%1$d 場比賽"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"返回"</string>
     <string name="iptv_gt_key_switch_list">"切換清單"</string>
     <string name="iptv_gt_key_pick_list">"選擇清單"</string>

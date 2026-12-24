@@ -160,19 +160,19 @@ class NuvioColorScheme(
     /** Rows and tiles set into a card. */
     val Inset = if (pureBlackSurfaces) pureBlack else skin.inset ?: Background
     val BorderFocused = FocusRing
-    val BorderMuted = Border.copy(alpha = Border.alpha * 0.58f)
+    val BorderMuted = Border.faded(Border.alpha * 0.58f)
 
-    /** What a whole page is painted with: `Modifier.background(NuvioTheme.colors.Page)`. */
-    val Page: Brush = skin.page(Background, Secondary, SecondaryVariant)
+    /** What a whole page is painted with: `Modifier.pageBackground(NuvioTheme.colors.Page)`. */
+    val Page: Brush = skin.page(Background)
 
     val Scrim = NuvioPrimitives.black.copy(alpha = 0.62f)
     val ImageScrim = NuvioPrimitives.black.copy(alpha = 0.58f)
     val VideoControlsScrim = NuvioPrimitives.black.copy(alpha = 0.72f)
     val PosterFallback = BackgroundCard
 
-    val DisabledContainer = SurfaceVariant.copy(alpha = 0.42f)
+    val DisabledContainer = SurfaceVariant.faded(0.42f)
     val DisabledContent = TextDisabled
-    val DisabledBorder = Border.copy(alpha = 0.48f)
+    val DisabledBorder = Border.faded(0.48f)
     val DisabledOverlay = NuvioPrimitives.black.copy(alpha = 0.42f)
 
     val surfaces = NuvioSurfaceColors(

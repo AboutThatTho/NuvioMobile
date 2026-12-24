@@ -90,7 +90,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Hình tĩnh lấy từ trong video"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Lọc nội dung hiện trên trang nuTube. Lịch sử không bao giờ bị lọc."</string>
     <string name="nutube_settings_hide_shorts">"Ẩn Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Video dọc dưới một phút"</string>
+    <string name="nutube_settings_short_vertical_videos">"Video dọc dưới một phút. Tìm kiếm vẫn có một hàng cho chúng"</string>
+    <string name="nutube_preview_with_sound">"Có âm thanh"</string>
+    <string name="nutube_preview_no_sound">"Không âm thanh"</string>
     <string name="nutube_settings_hide_watched_videos">"Ẩn video đã xem"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Bỏ các video bạn gần xem hết, ở đây hoặc trên tài khoản của bạn"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Ẩn video chưa phát trực tiếp"</string>

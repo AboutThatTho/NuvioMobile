@@ -16,12 +16,6 @@
     <string name="iptv_gt_from_time">"%1$s থেকে"</string>
     <string name="iptv_gt_live_time">"লাইভ %1$s"</string>
     <string name="iptv_gt_behind_live">"লাইভের %1$s পেছনে"</string>
-    <string name="iptv_gt_seek_hint_grabbed">"◀ ▶ সিক · OK চালান/থামান"</string>
-    <string name="iptv_gt_seek_hint">"▲ সিক করতে ওপরে"</string>
-    <plurals name="iptv_gt_games">
-        <item quantity="one">"%1$dটি খেলা"</item>
-        <item quantity="other">"%1$dটি খেলা"</item>
-    </plurals>
     <string name="iptv_gt_key_back">"ব্যাক"</string>
     <string name="iptv_gt_key_switch_list">"তালিকা বদলান"</string>
     <string name="iptv_gt_key_pick_list">"তালিকা বাছুন"</string>

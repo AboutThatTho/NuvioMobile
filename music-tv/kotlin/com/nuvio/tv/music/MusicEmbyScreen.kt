@@ -1,7 +1,7 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.pageBackground
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -109,7 +109,7 @@ internal fun MusicEmbyScreen(onClose: () -> Unit, onPlay: (List<Song>, Int) -> U
     BackHandler { back() }
 
     val album = openAlbum
-    Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
+    Box(Modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         Column(Modifier.fillMaxSize().padding(horizontal = mobileDp(40.dp, 20.dp), vertical = mobileDp(20.dp, 12.dp))) {
             MusicPageHeader(
                 title = album?.name ?: stringResource(R.string.music_emby_page_title),

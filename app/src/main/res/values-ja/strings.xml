@@ -380,7 +380,7 @@
     <string name="appearance_launcher_artwork">ランチャーアートワーク</string>
     <string name="appearance_launcher_artwork_subtitle">TVのホーム画面にNuvioを表示する方法を選択</string>
     <string name="ambient_mode_title">アンビエントモード</string>
-    <string name="ambient_mode_subtitle">TVがアイドル状態のときにカタログのアートワークを表示</string>
+    <string name="ambient_mode_subtitle">テレビを操作していない間、カタログのアートワークや自分の写真を表示</string>
     <string name="ambient_mode_enabled_subtitle">リモコン入力がない状態が続くとバックドロップで画面を埋める</string>
     <string name="ambient_mode_timeout">開始まで</string>
     <string name="ambient_mode_timeout_subtitle">アンビエントモード開始までの待ち時間</string>
@@ -3442,4 +3442,5 @@
     <string name="profile_pin_unlock_action">ロック解除</string>
     <string name="subtitle_on">オン</string>
     <string name="livetv_guide_filter_unknown_help">言語ラベルのない配信を表示するには、チャンネルフィルターで「不明な言語を含める」をオンにしてください。</string>
+    <string name="settings_integrations_subtitle">視聴記録アカウントと、Nuvioが連携するサービス</string>
 </resources>

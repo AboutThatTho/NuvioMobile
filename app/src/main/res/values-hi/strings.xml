@@ -1054,7 +1054,7 @@
     <string name="appearance_launcher_artwork">"लॉन्चर आर्टवर्क"</string>
     <string name="appearance_launcher_artwork_subtitle">"चुनें कि आपके टीवी की होम स्क्रीन पर Nuvio कैसा दिखे"</string>
     <string name="ambient_mode_title">"एंबिएंट मोड"</string>
-    <string name="ambient_mode_subtitle">"टीवी खाली रहने पर अपने कैटलॉग का आर्टवर्क दिखाएँ"</string>
+    <string name="ambient_mode_subtitle">टीवी खाली रहने पर अपने कैटलॉग का आर्टवर्क या अपनी फ़ोटो दिखाएँ</string>
     <string name="ambient_mode_enabled_subtitle">"कुछ देर तक रिमोट न चलाने पर स्क्रीन पर बैकड्रॉप दिखाएँ"</string>
     <string name="ambient_mode_timeout">"इतनी देर बाद शुरू"</string>
     <string name="ambient_mode_timeout_subtitle">"एंबिएंट मोड शुरू होने से पहले कितनी देर रुकें"</string>
@@ -3264,4 +3264,5 @@
     <string name="profile_pin_unlock_action">अनलॉक करें</string>
     <string name="subtitle_on">चालू</string>
     <string name="livetv_guide_filter_unknown_help">भाषा लेबल रहित फ़ीड दिखाने के लिए चैनल फ़िल्टर में \'अज्ञात भाषाएँ शामिल करें\' चालू करें।</string>
+    <string name="settings_integrations_subtitle">आपके ट्रैकिंग खाते और वे सेवाएँ जिनके साथ Nuvio काम करता है</string>
 </resources>

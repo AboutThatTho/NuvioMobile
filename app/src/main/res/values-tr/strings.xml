@@ -365,7 +365,7 @@
     <string name="appearance_launcher_artwork">Başlatıcı Görseli</string>
     <string name="appearance_launcher_artwork_subtitle">Nuvio\'nun TV ana ekranında nasıl görüneceğini seçin</string>
     <string name="ambient_mode_title">Ortam Modu</string>
-    <string name="ambient_mode_subtitle">TV boştayken kataloglarınızdan görseller gösterin</string>
+    <string name="ambient_mode_subtitle">TV boştayken kataloglarınızdan görselleri veya kendi fotoğraflarınızı gösterin</string>
     <string name="ambient_mode_enabled_subtitle">Kumanda girişi olmadan geçen bir sürenin ardından ekranı arka plan görselleriyle doldurun</string>
     <string name="ambient_mode_timeout">Şu Süreden Sonra Başlat</string>
     <string name="ambient_mode_timeout_subtitle">Ortam Modu başlamadan önce ne kadar bekleneceği</string>
@@ -3458,4 +3458,5 @@
     <string name="profile_pin_unlock_action">Kilidi aç</string>
     <string name="subtitle_on">Açık</string>
     <string name="livetv_guide_filter_unknown_help">Dil etiketi olmayan yayınları görmek için kanal filtrelerinde Bilinmeyen dilleri dahil et\'i açın.</string>
+    <string name="settings_integrations_subtitle">Takip hesaplarınız ve Nuvio\'nun birlikte çalıştığı hizmetler</string>
 </resources>

@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.skinCard
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.BorderStroke
@@ -161,6 +162,7 @@ fun BoxScope.YouTubePlayerPanel(
         }
     }
     BackHandler { goBack() }
+    com.nuvio.tv.mobile.MobileFillsPage()
 
     // Comments look like YouTube's phone app, on black (NuTubeComments.kt).
     val inComments = mode == PanelMode.COMMENTS || mode == PanelMode.REPLIES
@@ -233,7 +235,7 @@ fun BoxScope.YouTubePlayerPanel(
                             .fillMaxWidth()
                             .height(1.dp)
                             .focusRequester(upToVideo)
-                            .focusable()
+                            .focusable() // theme-check: ok: where Up goes back to the video; the phone closes the panel
                             .onFocusChanged { if (it.isFocused) onReturnToVideo() }
                     )
                     RecommendationsContent(
@@ -528,16 +530,7 @@ private fun RecommendationCard(
                 }
             } else Modifier)
             .width(220.dp)
-            .clip(RowShape)
-            .background(if (focused) RowFocusedBg else RowBg)
-            .border(focusBorder(focused), RowShape)
-            // The focused card grows a little, so it's clear where the remote is.
-            .graphicsLayer {
-                val scale = if (focused) 1.06f else 1f
-                scaleX = scale
-                scaleY = scale
-            }
-            // No ripple or dim: the selection border is the focus indication.
+            .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg)
             .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
             .focusable(interactionSource = interaction)
     ) {
@@ -603,16 +596,7 @@ private fun ChannelRecommendationCard(
                 }
             } else Modifier)
             .width(220.dp)
-            .clip(RowShape)
-            .background(if (focused) RowFocusedBg else RowBg)
-            .border(focusBorder(focused), RowShape)
-            // The focused card grows a little, so it's clear where the remote is.
-            .graphicsLayer {
-                val scale = if (focused) 1.06f else 1f
-                scaleX = scale
-                scaleY = scale
-            }
-            // No ripple or dim: the selection border is the focus indication.
+            .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg)
             .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
             .focusable(interactionSource = interaction)
     ) {
@@ -638,7 +622,7 @@ private fun ChannelRecommendationCard(
                 modifier = Modifier
                     .align(Alignment.BottomEnd)
                     .padding(6.dp)
-                    .clip(RoundedCornerShape(4.dp))
+                    .clip(RoundedCornerShape(NuvioTheme.radii.xs))
                     .background(NuTubeColors.Shade.copy(alpha = 0.75f))
                     .padding(horizontal = 6.dp, vertical = 2.dp)
             )

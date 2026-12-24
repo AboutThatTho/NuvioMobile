@@ -195,4 +195,5 @@
     <string name="discover_country_this_tv">此电视</string>
     <string name="discover_country_empty">%1$s 目前没有可显示的内容</string>
     <string name="discover_country_empty_sub">请稍后重试或更改国家/地区。</string>
+    <string name="discover_regional">"地区"</string>
 </resources>

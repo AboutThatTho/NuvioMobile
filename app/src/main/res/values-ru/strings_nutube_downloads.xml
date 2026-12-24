@@ -8,9 +8,9 @@
     <string name="nutube_dl_in_progress">Загрузка…</string>
     <string name="nutube_dl_finding">Поиск качества…</string>
     <string name="nutube_dl_save_to">Сохранять в</string>
-    <string name="nutube_dl_save_videos_to">Сохранять видео YouTube в</string>
+    <string name="nutube_dl_save_videos_to">Куда сохранять видео nuTube</string>
     <string name="nutube_dl_save_videos_hint">Куда попадают загрузки NuTube. Без отдельной папки они сохраняются вместе с другими загрузками.</string>
-    <string name="nutube_dl_same_as_downloads">Как другие загрузки</string>
+    <string name="nutube_dl_same_as_downloads">Как «Фильмы и сериалы»</string>
     <string name="nutube_dl_own_folder">Отдельная папка</string>
     <string name="nutube_dl_downloads">Загрузки</string>
     <string name="nutube_dl_not_chosen">Ещё не выбрано</string>

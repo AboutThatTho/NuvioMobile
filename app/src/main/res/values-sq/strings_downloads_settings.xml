@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Shkarkimet</string>
     <string name="dls_subtitle">Ku ruhet çdo shkarkim dhe me çfarë cilësie</string>
-    <string name="dls_where">Ku ruhen</string>
+    <string name="dls_where">Ku ruhen shkarkimet</string>
     <string name="dls_movies">Filma dhe seriale</string>
     <string name="dls_movies_hint">Sipas kërkesës, shtesa dhe debrid</string>
     <string name="dls_videos">Video NuTube</string>

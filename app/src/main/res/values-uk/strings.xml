@@ -2519,7 +2519,7 @@
     <string name="appearance_launcher_artwork">"Оформлення в лаунчері"</string>
     <string name="appearance_launcher_artwork_subtitle">"Виберіть, як Nuvio виглядає на головному екрані телевізора"</string>
     <string name="ambient_mode_title">"Фоновий режим"</string>
-    <string name="ambient_mode_subtitle">"Показувати обкладинки з ваших каталогів, коли телевізор простоює"</string>
+    <string name="ambient_mode_subtitle">Показувати обкладинки з ваших каталогів або власні фото, коли телевізор простоює</string>
     <string name="ambient_mode_enabled_subtitle">"Заповнювати екран фонами, коли пультом довго не користуються"</string>
     <string name="ambient_mode_timeout">"Запуск через"</string>
     <string name="ambient_mode_timeout_subtitle">"Скільки чекати до запуску фонового режиму"</string>
@@ -3440,4 +3440,5 @@
     <string name="profile_pin_unlock_action">Розблокувати</string>
     <string name="subtitle_on">Увімк.</string>
     <string name="livetv_guide_filter_unknown_help">Увімкніть «Показувати невідомі мови» у фільтрах каналів, щоб бачити потоки без позначки мови.</string>
+    <string name="settings_integrations_subtitle">Ваші облікові записи відстеження та сервіси, з якими працює Nuvio</string>
 </resources>

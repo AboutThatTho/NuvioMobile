@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="discover_mixes_title">Kanalet</string>
-    <string name="discover_mixes_add">Shto te një kanal i personalizuar</string>
-    <string name="discover_mixes_add_title">Shto %1$s te një kanal i personalizuar</string>
+    <string name="discover_mixes_add">Shto te një kanal</string>
+    <string name="discover_mixes_add_title">Shto %1$s te një kanal</string>
     <string name="discover_mixes_already_in">Është tashmë në këtë kanal</string>
     <string name="discover_mixes_new">Kanal i ri i personalizuar</string>
     <string name="discover_mixes_name_title">Emërtoje kanalin</string>

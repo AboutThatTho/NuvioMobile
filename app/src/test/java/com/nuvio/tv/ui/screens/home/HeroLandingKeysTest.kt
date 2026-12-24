@@ -42,7 +42,7 @@ import org.robolectric.annotation.Config
 /** The full-screen hero driven by the remote's keys. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land", application = android.app.Application::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television", application = android.app.Application::class)
 class HeroLandingKeysTest {
     @get:Rule val compose = createComposeRule()
 

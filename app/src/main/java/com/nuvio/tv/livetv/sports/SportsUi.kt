@@ -7,6 +7,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.formatClock
+import com.nuvio.tv.ui.util.datePattern
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -81,7 +82,7 @@ internal fun displayStatus(context: Context, ev: SportsEvent): String? = when (e
 internal fun displayNote(context: Context, ev: SportsEvent): String? = when (ev.noteCode) {
     "tbc" -> context.getString(R.string.iptv_sports_time_to_be_confirmed)
     "starts_today" -> context.getString(R.string.iptv_sports_starts_today)
-    "until" -> ev.endMs?.let { context.getString(R.string.iptv_sports_until_date, SimpleDateFormat("EEE d MMM", Locale.getDefault()).format(Date(it))) } ?: ev.note
+    "until" -> ev.endMs?.let { context.getString(R.string.iptv_sports_until_date, SimpleDateFormat(datePattern("EEEdMMM"), Locale.getDefault()).format(Date(it))) } ?: ev.note
     "race" -> context.getString(R.string.iptv_sports_race)
     "race_live" -> context.getString(R.string.iptv_sports_race_live)
     "race_session_live" -> ev.noteArg?.let { context.getString(R.string.iptv_sports_session_live, it) } ?: ev.note

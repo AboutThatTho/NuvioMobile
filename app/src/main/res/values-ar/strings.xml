@@ -2832,7 +2832,7 @@
     <string name="appearance_launcher_artwork">صورة التطبيق في المشغّل</string>
     <string name="appearance_launcher_artwork_subtitle">اختر شكل ظهور Nuvio على الشاشة الرئيسية للتلفاز</string>
     <string name="ambient_mode_title">الوضع المحيطي</string>
-    <string name="ambient_mode_subtitle">عرض صور من قوائمك عندما لا يُستخدم التلفاز</string>
+    <string name="ambient_mode_subtitle">عرض صور من قوائمك أو صورك الخاصة عندما لا يُستخدم التلفاز</string>
     <string name="ambient_mode_enabled_subtitle">ملء الشاشة بالخلفيات بعد فترة من عدم استخدام جهاز التحكم</string>
     <string name="ambient_mode_timeout">البدء بعد</string>
     <string name="ambient_mode_timeout_subtitle">مدة الانتظار قبل بدء الوضع المحيطي</string>
@@ -3474,4 +3474,5 @@
     <string name="profile_pin_unlock_action">إلغاء القفل</string>
     <string name="subtitle_on">تشغيل</string>
     <string name="livetv_guide_filter_unknown_help">فعّل «تضمين اللغات غير المعروفة» في مرشحات القنوات لعرض البث دون تسمية لغة.</string>
+    <string name="settings_integrations_subtitle">حسابات التتبّع الخاصة بك والخدمات التي يعمل معها Nuvio</string>
 </resources>

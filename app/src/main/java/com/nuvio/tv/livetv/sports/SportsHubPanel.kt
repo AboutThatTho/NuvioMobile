@@ -1,7 +1,5 @@
 package com.nuvio.tv.livetv.sports
 
-import com.nuvio.tv.ui.components.skinFocusFill
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.compose.foundation.background
@@ -22,7 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
@@ -63,61 +60,34 @@ import com.nuvio.tv.ui.util.spokenHeading
 @Composable
 internal fun LeagueChip(league: League?, label: String, selected: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     var focused by remember { mutableStateOf(false) }
-    val shape = RoundedCornerShape(50)
     // Modern Interface: the design's league circle (its logo in a round tile, the name under it).
-    if (com.nuvio.tv.livetv.ui.ModernLook.on) {
-        val ring = NuvioTheme.colors.FocusRing
-        val accent = NuvioTheme.colors.Secondary
-        Column(
-            modifier
-                .width(70.dp)
-                .onFocusChanged { focused = it.isFocused }
-                .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Box(
-                Modifier.size(50.dp).clip(CircleShape)
-                    .background(if (selected) com.nuvio.tv.livetv.ui.ModernLook.CardRaised else com.nuvio.tv.livetv.ui.ModernLook.Card)
-                    .border(
-                        if (focused) 3.dp else if (selected) 2.dp else 1.dp,
-                        if (focused) ring else if (selected) accent else com.nuvio.tv.livetv.ui.ModernLook.Divider,
-                        CircleShape
-                    ),
-                contentAlignment = Alignment.Center
-            ) {
-                if (league != null) LeagueMark(league, 30.dp)
-                else LiveText(stringResource(R.string.sportsui_all), color = Color.White, size = 13.sp, weight = FontWeight.Black)
-            }
-            Spacer(Modifier.height(3.dp))
-            LiveText(
-                label, color = if (selected || focused) Color.White else SportsLook.Dim, size = 10.sp,
-                weight = if (selected) FontWeight.Bold else FontWeight.Medium, maxLines = 1, align = TextAlign.Center
-            )
-        }
-        return
-    }
-    Row(
+    val ring = NuvioTheme.colors.FocusRing
+    val accent = NuvioTheme.colors.Secondary
+    Column(
         modifier
-            .height(SportsSpace.Control)
-            .clip(shape)
-            .background(
-                when {
-                    selected -> NuvioTheme.colors.Secondary
-                    focused -> skinFocusFill(SportsLook.CardRaised)
-                    else -> SportsLook.Card
-                }
-            )
-            .border(if (focused) skinControlRing(2.dp, filled = selected) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
+            .width(70.dp)
             .onFocusChanged { focused = it.isFocused }
-            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick)
-            .padding(start = if (league != null) 5.dp else 12.dp, end = 12.dp),
-        verticalAlignment = Alignment.CenterVertically
+            .clickable(interactionSource = remember { MutableInteractionSource() }, indication = null, onClick = onClick),
+        horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        if (league != null) {
-            LeagueMark(league, 22.dp)
-            Spacer(Modifier.width(7.dp))
+        Box(
+            Modifier.size(50.dp).clip(CircleShape)
+                .background(if (selected) com.nuvio.tv.livetv.ui.ModernLook.CardRaised else com.nuvio.tv.livetv.ui.ModernLook.Card)
+                .border(
+                    if (focused) 3.dp else if (selected) 2.dp else 1.dp,
+                    if (focused) ring else if (selected) accent else com.nuvio.tv.livetv.ui.ModernLook.Divider,
+                    CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            if (league != null) LeagueMark(league, 30.dp)
+            else LiveText(stringResource(R.string.sportsui_all), color = Color.White, size = 13.sp, weight = FontWeight.Black)
         }
-        LiveText(label, color = if (selected) NuvioTheme.colors.OnSecondary else Color.White, size = 12.sp, weight = FontWeight.ExtraBold)
+        Spacer(Modifier.height(3.dp))
+        LiveText(
+            label, color = if (selected || focused) Color.White else SportsLook.Dim, size = 10.sp,
+            weight = if (selected) FontWeight.Bold else FontWeight.Medium, maxLines = 1, align = TextAlign.Center
+        )
     }
 }
 

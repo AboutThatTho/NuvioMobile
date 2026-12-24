@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.home
 
 import android.content.Context
 import android.graphics.Bitmap
+import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
 import androidx.compose.runtime.CompositionLocalProvider
@@ -53,6 +54,9 @@ class HomeMusicTilesLayoutTest {
     private fun file(name: String, bitmap: Bitmap): String {
         val file = File.createTempFile(name, ".png")
         file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 90, it) }
+        // Robolectric's graphics look up Java's classes at the first file read. On a picture loader's thread that can fail,
+        // which ends the whole test process, so the first read is done here.
+        file.inputStream().use { BitmapFactory.decodeFileDescriptor(it.fd) }
         return "file://${file.path}"
     }
 

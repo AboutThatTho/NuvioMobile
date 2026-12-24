@@ -7,9 +7,9 @@
     <string name="nutube_dl_in_progress">Завантаження…</string>
     <string name="nutube_dl_finding">Пошук варіантів якості…</string>
     <string name="nutube_dl_save_to">Зберегти в</string>
-    <string name="nutube_dl_save_videos_to">Зберігати відео YouTube в</string>
+    <string name="nutube_dl_save_videos_to">Куди зберігати відео nuTube</string>
     <string name="nutube_dl_save_videos_hint">Куди зберігаються завантаження NuTube. Якщо не вибрати окрему папку, вони потрапляють до інших завантажень.</string>
-    <string name="nutube_dl_same_as_downloads">Так само, як інші завантаження</string>
+    <string name="nutube_dl_same_as_downloads">Так само, як «Фільми та серіали»</string>
     <string name="nutube_dl_own_folder">Окрема папка</string>
     <string name="nutube_dl_videos">Відео</string>
     <string name="nutube_dl_none_saved">Ще немає завантажених відео. Скористайтеся «Завантажити» в плеєрі NuTube.</string>

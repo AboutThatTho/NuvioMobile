@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -25,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -47,7 +49,6 @@ import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Switch
-import androidx.tv.material3.SwitchDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -60,6 +61,13 @@ fun DebugSettingsContent(
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     var showErrorDialog by remember { mutableStateOf(false) }
+
+    val debugListState = rememberLazyListState()
+    var samples by rememberSaveable { mutableStateOf(false) }
+    if (samples) {
+        ThemeSamplePage(onBack = { samples = false })
+        return
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         Text(
@@ -79,7 +87,6 @@ fun DebugSettingsContent(
 
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))
 
-        val debugListState = rememberLazyListState()
         Box(modifier = Modifier.fillMaxSize()) {
         LazyColumn(
             state = debugListState,
@@ -102,6 +109,14 @@ fun DebugSettingsContent(
                     title = stringResource(R.string.debug_playback_error_title),
                     subtitle = stringResource(R.string.debug_playback_error_subtitle),
                     onClick = { showErrorDialog = true }
+                )
+            }
+
+            item(key = "debug_theme_samples") {
+                DebugActionCard(
+                    title = "Theme samples", // theme-check: ok: test builds only
+                    subtitle = "Every shared part in every theme", // theme-check: ok: test builds only
+                    onClick = { samples = true }
                 )
             }
 
@@ -349,16 +364,7 @@ private fun DebugToggleCard(
 
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.md))
 
-            Switch(
-                checked = checked,
-                onCheckedChange = null,
-                colors = SwitchDefaults.colors(
-                    checkedThumbColor = NuvioTheme.colors.Secondary,
-                    checkedTrackColor = NuvioTheme.colors.Secondary.copy(alpha = 0.3f),
-                    uncheckedThumbColor = NuvioTheme.colors.TextSecondary,
-                    uncheckedTrackColor = NuvioTheme.colors.BackgroundCard
-                )
-            )
+            NuvioSwitch(checked)
         }
     }
 }

@@ -97,6 +97,7 @@ class LayoutPreferenceDataStore @Inject constructor(
         stringPreferencesKey("focused_poster_backdrop_trailer_playback_target")
     private val posterCardWidthDpKey = intPreferencesKey("poster_card_width_dp")
     private val posterCardHeightDpKey = intPreferencesKey("poster_card_height_dp")
+    private val pageCardsKey = stringPreferencesKey("page_cards")
     private val posterCardCornerRadiusDpKey = intPreferencesKey("poster_card_corner_radius_dp")
     private val cardDepthEnabledKey = booleanPreferencesKey("card_depth_enabled")
     private val cardDepthEdgeStrengthKey = intPreferencesKey("card_depth_edge_strength")
@@ -277,11 +278,11 @@ class LayoutPreferenceDataStore @Inject constructor(
         prefs[heroSectionEnabledKey] ?: true
     }
 
-    val discoverLocation: Flow<DiscoverLocation> = profileFlow { prefs ->
+    val discoverLocation: Flow<DiscoverLocation> = com.nuvio.tv.mobile.PhoneOwnMenu.choose(profileFlow { prefs ->
         val stored = prefs[discoverLocationKey] ?: DiscoverLocation.IN_SEARCH.name
         runCatching { DiscoverLocation.valueOf(stored) }
             .getOrDefault(DiscoverLocation.IN_SEARCH)
-    }
+    }, profileManager.activeProfileId) { own -> runCatching { DiscoverLocation.valueOf(own.discover) }.getOrDefault(DiscoverLocation.IN_SEARCH) }
 
     val lastNonOffDiscoverLocation: Flow<DiscoverLocation> = profileFlow { prefs ->
         val stored = prefs[lastNonOffDiscoverLocationKey]
@@ -353,6 +354,13 @@ class LayoutPreferenceDataStore @Inject constructor(
 
     val posterCardCornerRadiusDp: Flow<Int> = profileFlow { prefs ->
         prefs[posterCardCornerRadiusDpKey] ?: DEFAULT_POSTER_CARD_CORNER_RADIUS_DP
+    }
+
+    /** The pages with their own card size and corners (PageCardChoices). */
+    val pageCards: Flow<String?> = profileFlow { prefs -> prefs[pageCardsKey] }
+
+    suspend fun editPageCards(change: (String?) -> String) {
+        store().edit { prefs -> prefs[pageCardsKey] = change(prefs[pageCardsKey]) }
     }
 
     val cardDepthStyle: Flow<CardDepthStyle> = profileFlow { prefs ->
@@ -659,6 +667,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     }
 
     suspend fun setDiscoverLocation(location: DiscoverLocation) {
+        if (com.nuvio.tv.mobile.PhoneOwnMenu.edit(profileManager.activeProfileId.value) { it.copy(discover = location.name) }) return
         store().edit { prefs ->
             prefs[discoverLocationKey] = location.name
             if (location != DiscoverLocation.OFF) {

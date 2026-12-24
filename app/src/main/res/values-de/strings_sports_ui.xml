@@ -255,7 +255,6 @@
     <string name="sportsui_live_now">JETZT LIVE</string>
     <string name="sportsui_live_now_title">Jetzt live</string>
     <string name="sportsui_live_table">Live-Tabelle</string>
-    <string name="sportsui_loading_details">Spieldetails werden geladen…</string>
     <string name="sportsui_looking_channel">Suche einen Sender für %1$s…</string>
     <string name="sportsui_looking_channels">Deine Sender werden durchsucht…</string>
     <string name="sportsui_looking_replays">Wiederholungen und Highlights werden gesucht…</string>
@@ -318,7 +317,6 @@
     <string name="sportsui_nothing_coming_up">Es kommt noch nichts.</string>
     <string name="sportsui_nothing_day">An diesem Tag nichts.</string>
     <string name="sportsui_nothing_in_sport">In %1$s kommt noch nichts.</string>
-    <string name="sportsui_nothing_more">Noch nichts weiter über dieses Spiel.</string>
     <string name="sportsui_nothing_now">Gerade läuft nichts.</string>
     <string name="sportsui_nothing_teams_day">Nichts von deinen Teams an diesem Tag.</string>
     <string name="sportsui_nothing_yet">Noch nichts: Wähle unten ein Team.</string>
@@ -464,7 +462,6 @@
     <string name="sportsui_tables_none">Keine deiner Ligen hat eine Tabelle (Pokale, Golf, Tennis und Kämpfe nicht).</string>
     <string name="sportsui_tables_show_scores_bar">Wähle „Spielstände anzeigen“ in der Sports-Leiste, um Tabellen zu sehen.</string>
     <string name="sportsui_tables_show_scores_hub">Gehe zurück zum Sports Hub und wähle „Spielstände anzeigen“, um Tabellen zu sehen.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ Tabs · Zurück: schließen</string>
     <string name="sportsui_team_stats">TEAMSTATISTIK</string>
     <string name="sportsui_teams_failed">Die Teams dieser Liga konnten nicht geladen werden. Versuch es in einer Weile noch einmal.</string>
     <string name="sportsui_teams_followed">%1$d gefolgt</string>
@@ -539,7 +536,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Noch keine Links. Halte bei einem Spiel OK → Sender korrigieren, wähle den richtigen Sender und dann ein Netzwerk oder ein Team, um ihn weiter zu verwenden.</string>
     <string name="sportsui_settings_notice_updating">Sports wird aktualisiert…</string>
     <string name="sportsui_settings_notice_removed">Entfernt: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Die Sportseite, Spielerinnerungen und Ergebnisse in der Infoleiste sind aus. Ein- und ausgeschaltet wird das unter Einstellungen → Menü &amp; Funktionen."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Die Sportseite, Spielerinnerungen und Ergebnisse in der Infoleiste sind aus. Ein- und ausgeschaltet wird das unter Einstellungen → Seitenleiste."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Die Reihenfolge der Reihen deiner Teams und Ligen in Mein Sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Alle Events zeigt die Ligen deiner Region und alles, dem du folgst"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV hinkt dem Live-Spiel hinterher. Spielstände, Spieluhren, Ergebnisse und Tormeldungen warten so lange, damit sie nicht erscheinen, bevor du es siehst"</string>

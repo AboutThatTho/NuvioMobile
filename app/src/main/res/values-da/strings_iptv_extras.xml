@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">LISTER · OK tænder eller slukker én, pilene flytter den</string>
     <string name="iptv_gear_add_playlist_group_row">+  Tilføj en playlistegruppe…</string>
     <string name="iptv_gear_add_playlist_group_hint">Enhver gruppe fra enhver playlist, også dine egne</string>
-    <string name="iptv_gear_info_bar_stays_hint">Efter kanalskift eller tryk på OK</string>
     <string name="iptv_calendar_on_channel">På %1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Intet annonceret endnu</string>
     <string name="iptv_calendar_recording_gone">Den optagelse findes ikke længere</string>
@@ -121,8 +120,6 @@
     <string name="iptv_calendar_on_now">På nu</string>
     <string name="iptv_calendar_watched_badge">✓ SET</string>
     <string name="iptv_calendar_out_at_home">Kan ses derhjemme</string>
-    <string name="iptv_calendar_episodes_count">%1$d afsnit</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d afsnit (hele sæsonen)</string>
     <string name="iptv_calendar_live_badge">● LIVE</string>
     <string name="iptv_calendar_this_week">Denne uge</string>
     <string name="iptv_calendar_next_week">Næste uge</string>
@@ -460,7 +457,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Tjek kører på kampsider og på grupperede stationer i tv-guiden.</string>
     <string name="iptv_sports_settings_subtitle">Resultater og program, og hvilke af dine kanaler der viser hver kamp</string>
     <string name="iptv_sports_turned_off">Sport er slået fra</string>
-    <string name="iptv_sports_turned_off_hint">Sportsiden, kamppåmindelser og resultater på infobjælken er slået fra. Det slås til og fra i Indstillinger → Menu og funktioner.</string>
+    <string name="iptv_sports_turned_off_hint">Sportsiden, kamppåmindelser og resultater på infobjælken er slået fra. Det slås til og fra i Indstillinger → Sidebjælke.</string>
     <string name="iptv_sports_your_teams">Dine hold</string>
     <string name="iptv_sports_teams_leagues_follow">Hold og ligaer, jeg følger</string>
     <string name="iptv_sports_follow_none">Intet endnu. Følg hold og ligaer for at se dem under Min Sport.</string>
@@ -555,7 +552,6 @@
     <string name="iptv_player_stop_watching">Stop med at se</string>
     <string name="iptv_player_back_to_live">Tilbage til live</string>
     <string name="iptv_player_go_live">Gå live</string>
-    <string name="iptv_player_sleep_timer_off">Søvntimer fra</string>
     <string name="iptv_player_sleep_timer_set">Søvntimer: %1$d min</string>
     <string name="iptv_player_bell_on_it">På den</string>
     <string name="iptv_player_screen_size_set">Skærmstørrelse: %1$s</string>
@@ -606,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Livetabel: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Livetabel</string>
     <string name="iptv_sports_ok_game_info">OK · Kampinfo</string>
-    <string name="iptv_multiview_sports_kicker">SPORT</string>
     <string name="iptv_multiview_streams">Streams</string>
     <string name="iptv_multiview_all_panes">Alle ruder</string>
     <string name="iptv_multiview_full_screen">Fuld skærm</string>

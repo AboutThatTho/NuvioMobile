@@ -260,7 +260,6 @@
     <string name="sportsui_live_now">NU LIVE</string>
     <string name="sportsui_live_now_title">Nu live</string>
     <string name="sportsui_live_table">Live stand</string>
-    <string name="sportsui_loading_details">Details van de wedstrijd laden…</string>
     <string name="sportsui_looking_channel">Zoeken naar een zender voor %1$s…</string>
     <string name="sportsui_looking_channels">Je zenders doorzoeken…</string>
     <string name="sportsui_looking_replays">Herhalingen en hoogtepunten zoeken…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">Nog niets gepland.</string>
     <string name="sportsui_nothing_day">Niets op deze dag.</string>
     <string name="sportsui_nothing_in_sport">Nog niets gepland in %1$s.</string>
-    <string name="sportsui_nothing_more">Nog niets meer over deze wedstrijd.</string>
     <string name="sportsui_nothing_now">Niets op dit moment.</string>
     <string name="sportsui_nothing_teams_day">Niets van je teams op deze dag.</string>
     <string name="sportsui_nothing_yet">Nog niets: kies hieronder een team.</string>
@@ -474,7 +472,6 @@
     <string name="sportsui_tables_none">Geen van je competities heeft een tabel (bekers, golf, tennis en gevechten niet).</string>
     <string name="sportsui_tables_show_scores_bar">Kies Scores tonen in de sportbalk om tabellen te zien.</string>
     <string name="sportsui_tables_show_scores_hub">Ga terug naar de Sporthub en kies Scores tonen om tabellen te zien.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ tabbladen · Terug: sluiten</string>
     <string name="sportsui_team_stats">TEAMSTATISTIEKEN</string>
     <string name="sportsui_teams_failed">De teams van deze competitie konden niet worden opgehaald. Probeer het over een tijdje opnieuw.</string>
     <string name="sportsui_teams_followed">%1$d gevolgd</string>
@@ -550,7 +547,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Nog geen koppelingen. Houd op een wedstrijd OK ingedrukt → Zender corrigeren, kies de juiste zender en kies daarna een netwerk of een team om hem te blijven gebruiken.</string>
     <string name="sportsui_settings_notice_updating">Sport bijwerken…</string>
     <string name="sportsui_settings_notice_removed">Verwijderd: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"De sportpagina, wedstrijdherinneringen en scores in de infobalk staan uit. Je zet ze aan en uit in Instellingen → Menu &amp; functies."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"De sportpagina, wedstrijdherinneringen en scores in de infobalk staan uit. Je zet ze aan en uit in Instellingen → Zijbalk."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"De volgorde van de rijen van je teams en competities in Mijn Sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Alle evenementen toont de competities van je regio, plus alles wat je volgt"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV loopt achter op de livewedstrijd. Scores, wedstrijdklokken, uitslagen en scoremeldingen wachten zo lang, zodat ze niet verschijnen voordat jij het ziet"</string>

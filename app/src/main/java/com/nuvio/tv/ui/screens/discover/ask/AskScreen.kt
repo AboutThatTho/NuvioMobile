@@ -2,6 +2,9 @@
 
 package com.nuvio.tv.ui.screens.discover.ask
 
+import com.nuvio.tv.ui.components.NuvioSectionHeading
+import com.nuvio.tv.ui.theme.solidCardColor
+import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.components.pageBackground
 import android.view.KeyEvent
 import androidx.activity.compose.BackHandler
@@ -155,7 +158,7 @@ internal fun pagePadding(): PaddingValues = PaddingValues(
 
 @Composable
 internal fun Modifier.askGlass(shape: Shape): Modifier =
-    background(NuvioTheme.colors.BackgroundCard.copy(alpha = .88f), shape)
+    background(solidCardColor.copy(alpha = .88f), shape)
 
 @Composable
 internal fun Panel(modifier: Modifier = Modifier, content: @Composable ColumnScope.() -> Unit) {
@@ -213,44 +216,46 @@ internal fun AskCard(
 internal fun AskBackdrop(url: String?, heavyScrim: Boolean = false) {
     val background = NuvioTheme.colors.Background
     val ltr = LocalLayoutDirection.current == LayoutDirection.Ltr
-    Crossfade(targetState = url, animationSpec = tween(450)) { shown ->
-        if (shown != null) {
-            AsyncImage(
-                model = sizedHomeArtworkUrl(shown, 1280),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                alignment = Alignment.TopCenter,
-                modifier = Modifier.fillMaxSize()
-            )
+    Box(Modifier.fillMaxSize().behindStatusBar()) {
+        Crossfade(targetState = url, animationSpec = tween(450)) { shown ->
+            if (shown != null) {
+                AsyncImage(
+                    model = sizedHomeArtworkUrl(shown, 1280),
+                    contentDescription = null,
+                    contentScale = ContentScale.Crop,
+                    alignment = Alignment.TopCenter,
+                    modifier = Modifier.fillMaxSize()
+                )
+            }
         }
-    }
-    val side = arrayOf(
-        0f to background.copy(alpha = .96f),
-        .42f to background.copy(alpha = .74f),
-        .8f to background.copy(alpha = .12f)
-    )
-    Box(
-        Modifier.fillMaxSize().background(
-            if (ltr) Brush.horizontalGradient(*side)
-            else Brush.horizontalGradient(*side.map { (at, color) -> (1f - at) to color }.sortedBy { it.first }.toTypedArray())
+        val side = arrayOf(
+            0f to background.copy(alpha = .96f),
+            .42f to background.copy(alpha = .74f),
+            .8f to background.copy(alpha = .12f)
         )
-    )
-    Box(
-        Modifier.fillMaxSize().background(
-            Brush.verticalGradient(
-                0f to Color.Transparent,
-                (if (heavyScrim) .22f else .28f) to Color.Transparent,
-                (if (heavyScrim) .5f else .56f) to background.copy(alpha = .78f),
-                (if (heavyScrim) .68f else .74f) to background
+        Box(
+            Modifier.fillMaxSize().background(
+                if (ltr) Brush.horizontalGradient(*side)
+                else Brush.horizontalGradient(*side.map { (at, color) -> (1f - at) to color }.sortedBy { it.first }.toTypedArray())
             )
         )
-    )
+        Box(
+            Modifier.fillMaxSize().background(
+                Brush.verticalGradient(
+                    0f to Color.Transparent,
+                    (if (heavyScrim) .22f else .28f) to Color.Transparent,
+                    (if (heavyScrim) .5f else .56f) to background.copy(alpha = .78f),
+                    (if (heavyScrim) .68f else .74f) to background
+                )
+            )
+        )
+    }
 }
 
 /** Slowly moving posters behind a page. Only the layer moves, so nothing is redrawn while it does. */
 @Composable
 internal fun PosterWall(posters: List<String>, drift: Boolean, scrim: Brush) {
-    BoxWithConstraints(Modifier.fillMaxSize().clipToBounds()) {
+    BoxWithConstraints(Modifier.fillMaxSize().behindStatusBar().clipToBounds()) {
         if (posters.isNotEmpty()) {
             val tile = maxWidth / 6.6f
             val gap = tile * .09f
@@ -500,14 +505,8 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
 }
 
 @Composable
-internal fun SectionHeading(text: String, bottom: Dp = NuvioTheme.spacing.md) {
-    Text(
-        text,
-        style = MaterialTheme.typography.titleLarge,
-        color = NuvioTheme.colors.TextPrimary,
-        modifier = Modifier.padding(bottom = bottom)
-    )
-}
+internal fun SectionHeading(text: String, bottom: Dp = NuvioTheme.spacing.md) =
+    NuvioSectionHeading(text, Modifier.padding(bottom = bottom))
 
 @Composable
 private fun StarterCard(starter: AskStarter, onClick: () -> Unit, onFocused: () -> Unit, modifier: Modifier) {

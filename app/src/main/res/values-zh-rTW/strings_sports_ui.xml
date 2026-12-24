@@ -259,7 +259,6 @@
     <string name="sportsui_live_now">正在直播</string>
     <string name="sportsui_live_now_title">正在直播</string>
     <string name="sportsui_live_table">即時積分榜</string>
-    <string name="sportsui_loading_details">正在載入比賽詳情…</string>
     <string name="sportsui_looking_channel">正在為 %1$s 查詢頻道…</string>
     <string name="sportsui_looking_channels">正在查詢你的頻道…</string>
     <string name="sportsui_looking_replays">正在查詢回放與集錦…</string>
@@ -322,7 +321,6 @@
     <string name="sportsui_nothing_coming_up">暫無即將開始的比賽。</string>
     <string name="sportsui_nothing_day">當天沒有比賽。</string>
     <string name="sportsui_nothing_in_sport">%1$s 暫無即將開始的比賽。</string>
-    <string name="sportsui_nothing_more">關於本場比賽暫無更多資訊。</string>
     <string name="sportsui_nothing_now">現在沒有比賽。</string>
     <string name="sportsui_nothing_teams_day">當天沒有你關注的球隊的比賽。</string>
     <string name="sportsui_nothing_yet">還沒有內容：請在下方選擇一支球隊。</string>
@@ -490,7 +488,6 @@
     <string name="sportsui_tables_none">你的聯賽中沒有積分榜（盃賽、高爾夫、網球和格鬥沒有）。</string>
     <string name="sportsui_tables_show_scores_bar">請在體育欄中選擇“顯示比分”以檢視積分榜。</string>
     <string name="sportsui_tables_show_scores_hub">請返回體育中心並選擇“顯示比分”以檢視積分榜。</string>
-    <string name="sportsui_tabs_hint">◀ ▶ 切換標籤 · 返回：關閉</string>
     <string name="sportsui_team_stats">球隊資料</string>
     <string name="sportsui_teams">球隊</string>
     <string name="sportsui_teams_failed">無法獲取該聯賽的球隊。請稍後再試。</string>
@@ -567,7 +564,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">還沒有關聯。在比賽中按住 OK → 修復頻道，選擇正確的頻道，然後選擇一個頻道或球隊以繼續使用它。</string>
     <string name="sportsui_settings_notice_updating">正在更新體育…</string>
     <string name="sportsui_settings_notice_removed">已移除：%1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"運動頁面、比賽提醒和資訊列上的比分已關閉。可在設定 → 選單與功能中開啟或關閉。"</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"運動頁面、比賽提醒和資訊列上的比分已關閉。可在設定 → 側邊欄中開啟或關閉。"</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"「我的體育」中你的球隊和聯盟各列的順序"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"「所有賽事」顯示你所在地區的聯盟，以及你追蹤的內容"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV 比現場比賽有延遲。比分、比賽時鐘、賽果和得分提醒會等待這麼久，以免在你看到之前就顯示"</string>

@@ -2503,7 +2503,7 @@
     <string name="appearance_launcher_artwork">"Launcher-grafik"</string>
     <string name="appearance_launcher_artwork_subtitle">"Vælg, hvordan Nuvio vises på tv\'ets startskærm"</string>
     <string name="ambient_mode_title">"Stemningstilstand"</string>
-    <string name="ambient_mode_subtitle">"Vis grafik fra dine kataloger, når tv\'et står ubrugt"</string>
+    <string name="ambient_mode_subtitle">Vis grafik fra dine kataloger eller dine egne fotos, når tv\'et står ubrugt</string>
     <string name="ambient_mode_enabled_subtitle">"Fyld skærmen med baggrundsbilleder efter en periode uden input fra fjernbetjeningen"</string>
     <string name="ambient_mode_timeout">"Start efter"</string>
     <string name="ambient_mode_timeout_subtitle">"Ventetid, før Stemningstilstand starter"</string>
@@ -3430,4 +3430,5 @@
     <string name="profile_pin_unlock_action">Lås op</string>
     <string name="subtitle_on">Til</string>
     <string name="livetv_guide_filter_unknown_help">Slå Medtag ukendte sprog til i kanalfiltrene for at vise streams uden sprogmærke.</string>
+    <string name="settings_integrations_subtitle">Dine trackingkonti og de tjenester, Nuvio arbejder med</string>
 </resources>

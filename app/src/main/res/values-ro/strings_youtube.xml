@@ -89,7 +89,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Un cadru luat din videoclip"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtrează ce arată pagina nuTube. Istoricul nu este filtrat niciodată."</string>
     <string name="nutube_settings_hide_shorts">"Ascunde Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Clipuri verticale sub un minut"</string>
+    <string name="nutube_settings_short_vertical_videos">"Clipuri verticale sub un minut. Căutarea are în continuare un rând pentru ele"</string>
+    <string name="nutube_preview_with_sound">"Cu sunet"</string>
+    <string name="nutube_preview_no_sound">"Fără sunet"</string>
     <string name="nutube_settings_hide_watched_videos">"Ascunde ce ai văzut"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Omite videoclipurile aproape terminate, aici sau în contul tău"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Ascunde videoclipurile care nu au început"</string>

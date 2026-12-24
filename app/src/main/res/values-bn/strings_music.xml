@@ -311,7 +311,6 @@
     <string name="music_integrations_subtitle">"স্ক্রবলিং, প্লেলিস্ট ইম্পোর্ট ও আপনার নিজের সার্ভার।"</string>
     <string name="music_settings_detail_radio">"সারি শেষ হলে রেডিও মিক্স শুরু করে।"</string>
     <string name="music_settings_detail_skip_silence">"ট্র্যাকের ভেতরের লম্বা নীরব অংশ বাদ দেয়।"</string>
-    <string name="music_settings_pauses_in">"%1$s পরে থামবে।"</string>
     <string name="music_account_scan_or_go">"ফোন দিয়ে কোডটি স্ক্যান করুন, অথবা %1$s-এ গিয়ে লিখুন:"</string>
     <string name="music_settings_unsupported">"এই ডিভাইসে সমর্থিত নয়; পছন্দটি মনে রাখা হবে।"</string>
     <string name="music_account_waiting_approve">"আপনার অনুমোদনের অপেক্ষা।"</string>
@@ -325,7 +324,6 @@
     <string name="music_settings_detail_keep_playing">"আপনি মুভি, Live TV ও লাইব্রেরি ঘাঁটার সময়ও গান চলে। ভিডিও শুরু হলে থামে।"</string>
     <string name="music_settings_downloads_mobile">"ডাউনলোডে মোবাইল ডেটা ব্যবহার হতে পারে।"</string>
     <string name="music_settings_detail_lyrics_speed">"লিরিক্স ও প্রোগ্রেস গতি অনুসরণ করে।"</string>
-    <string name="music_settings_pauses_after">"বেছে নেওয়া সময়ের পর প্লেব্যাক থামায়।"</string>
     <string name="music_webdav_subtitle">"আপনার নিজের সার্ভার থেকে গান স্ট্রিম করুন।"</string>
     <string name="music_waiting_for_phone">"আপনার ফোনের অপেক্ষা।"</string>
     <string name="music_play_folder">"ফোল্ডার চালান"</string>

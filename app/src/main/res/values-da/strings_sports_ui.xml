@@ -254,7 +254,6 @@
     <string name="sportsui_live_now">LIVE NU</string>
     <string name="sportsui_live_now_title">Live nu</string>
     <string name="sportsui_live_table">Livetabel</string>
-    <string name="sportsui_loading_details">Indlæser kampens detaljer…</string>
     <string name="sportsui_looking_channel">Leder efter en kanal til %1$s…</string>
     <string name="sportsui_looking_channels">Gennemgår dine kanaler…</string>
     <string name="sportsui_looking_replays">Leder efter genudsendelser og højdepunkter…</string>
@@ -317,7 +316,6 @@
     <string name="sportsui_nothing_coming_up">Intet på vej endnu.</string>
     <string name="sportsui_nothing_day">Intet denne dag.</string>
     <string name="sportsui_nothing_in_sport">Intet på vej i %1$s endnu.</string>
-    <string name="sportsui_nothing_more">Intet mere om denne kamp endnu.</string>
     <string name="sportsui_nothing_now">Intet på lige nu.</string>
     <string name="sportsui_nothing_teams_day">Intet fra dine hold denne dag.</string>
     <string name="sportsui_nothing_yet">Intet endnu: vælg et hold nedenfor.</string>
@@ -467,7 +465,6 @@
     <string name="sportsui_tables_none">Ingen af dine ligaer har en tabel (pokaler, golf, tennis og kampe har ikke).</string>
     <string name="sportsui_tables_show_scores_bar">Vælg Vis resultater i sportsbjælken for at se tabeller.</string>
     <string name="sportsui_tables_show_scores_hub">Gå tilbage til Sportshubben, og vælg Vis resultater for at se tabeller.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ faner · Tilbage: luk</string>
     <string name="sportsui_team_stats">HOLDSTATISTIK</string>
     <string name="sportsui_teams">Hold</string>
     <string name="sportsui_teams_failed">Kunne ikke hente denne ligas hold. Prøv igen om lidt.</string>
@@ -543,7 +540,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Ingen links endnu. På en kamp skal du holde OK nede → Ret kanal, vælge den rigtige kanal og derefter vælge et netværk eller et hold for at blive ved med at bruge den.</string>
     <string name="sportsui_settings_notice_updating">Opdaterer Sport…</string>
     <string name="sportsui_settings_notice_removed">Fjernet: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Sportssiden, kamppåmindelser og resultater på infolinjen er slået fra. Det slås til og fra under Indstillinger → Menu og funktioner."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Sportssiden, kamppåmindelser og resultater på infolinjen er slået fra. Det slås til og fra under Indstillinger → Sidebjælke."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Rækkefølgen af dine holds og ligaers rækker i Min Sport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Alle begivenheder viser ligaer fra din region samt alt, du følger"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV er bagud i forhold til den virkelige kamp. Stillinger, kampure, resultater og målvarsler venter så længe, så de ikke vises, før du ser det"</string>

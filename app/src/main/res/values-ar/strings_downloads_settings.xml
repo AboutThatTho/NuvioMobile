@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">التنزيلات</string>
     <string name="dls_subtitle">مكان حفظ كل تنزيل وجودته</string>
-    <string name="dls_where">مكان الحفظ</string>
+    <string name="dls_where">مكان حفظ التنزيلات</string>
     <string name="dls_movies">الأفلام والمسلسلات</string>
     <string name="dls_movies_hint">المحتوى عند الطلب والإضافات وdebrid</string>
     <string name="dls_videos">فيديوهات NuTube</string>

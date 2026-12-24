@@ -87,7 +87,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Snímek přímo z videa"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtrujte, co ukazuje stránka nuTube. Historie se nikdy nefiltruje."</string>
     <string name="nutube_settings_hide_shorts">"Skrýt Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Svislé klipy kratší než minutu"</string>
+    <string name="nutube_settings_short_vertical_videos">"Svislé klipy kratší než minutu. Vyhledávání pro ně řádek stále má"</string>
+    <string name="nutube_preview_with_sound">"Se zvukem"</string>
+    <string name="nutube_preview_no_sound">"Bez zvuku"</string>
     <string name="nutube_settings_hide_watched_videos">"Skrýt, co jste už viděli"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Vynechá videa, která jste zde nebo na svém účtu skoro dokoukali"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Skrýt videa, která ještě nezačala"</string>

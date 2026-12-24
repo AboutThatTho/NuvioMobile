@@ -91,7 +91,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"Kadar iz samog videa"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"Filtriraj šta prikazuje nuTube stranica. Istorija se nikad ne filtrira."</string>
     <string name="nutube_settings_hide_shorts">"Sakrij Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"Vertikalni klipovi kraći od minute"</string>
+    <string name="nutube_settings_short_vertical_videos">"Vertikalni klipovi kraći od minute. Pretraga i dalje ima red za njih"</string>
+    <string name="nutube_preview_with_sound">"Sa zvukom"</string>
+    <string name="nutube_preview_no_sound">"Bez zvuka"</string>
     <string name="nutube_settings_hide_watched_videos">"Sakrij odgledano"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"Izostavlja videe koji su skoro odgledani, ovde ili na tvom nalogu"</string>
     <string name="nutube_settings_hide_upcoming_videos">"Sakrij videe koji još nisu uživo"</string>

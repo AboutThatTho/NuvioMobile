@@ -2,7 +2,7 @@
 <resources>
     <string name="dls_title">Nedladdningar</string>
     <string name="dls_subtitle">Var varje nedladdning sparas och i vilken kvalitet</string>
-    <string name="dls_where">Var de sparas</string>
+    <string name="dls_where">Var nedladdningar sparas</string>
     <string name="dls_movies">Filmer och serier</string>
     <string name="dls_movies_hint">On Demand, tillägg och debrid</string>
     <string name="dls_videos">NuTube-videor</string>

@@ -10,7 +10,6 @@
     <string name="iptv_multiview_multiview">"MULTIVIEW"</string>
     <string name="iptv_multiview_layout">"Layout"</string>
     <string name="iptv_multiview_ok_apply_back_close">"OK: apply · Back: close"</string>
-    <string name="iptv_multiview_multiview_2">"Multiview"</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">"Playback paused. Select a pane to retry sound."</string>
     <string name="iptv_multiview_reconnecting">"Reconnecting…"</string>
     <string name="iptv_multiview_sound">"SOUND"</string>
@@ -35,7 +34,6 @@
     <string name="iptv_multiview_no_matching_channels">"No matching channels."</string>
     <string name="iptv_multiview_folded">"Folded"</string>
     <string name="iptv_multiview_open">"Open"</string>
-    <string name="iptv_multiview_no_program_info">"No program information"</string>
     <string name="iptv_multiview_playing_here">"Playing here"</string>
     <string name="iptv_multiview_pane">"Pane %1$d"</string>
     <string name="iptv_multiview_current">"CURRENT"</string>

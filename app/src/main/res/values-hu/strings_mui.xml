@@ -49,10 +49,6 @@
     <string name="mui_rename_channel">Csatorna átnevezése</string>
     <string name="mui_channel_number">Csatornaszám</string>
     <string name="mui_category_options">Kategória beállításai</string>
-    <string name="mui_this_channel_isn_t_playing">Ez a csatorna nem sugároz</string>
-    <string name="mui_press_up_or_down_for_another_channel">Nyomj Fel vagy Le gombot másik csatornához</string>
-    <string name="mui_languages">Nyelvek</string>
-    <string name="mui_audio_tracks">Hangsávok</string>
     <string name="mui_follow_teams_and_leagues_to_build_my_s">Kövess csapatokat és ligákat, hogy összeállítsd a Saját sportot</string>
     <string name="mui_their_games_results_and_tables_show_up">A meccseik, eredményeik és tabelláik itt jelennek meg.</string>
     <string name="mui_replays_and_highlights">Ismétlések és összefoglalók</string>

@@ -5,10 +5,8 @@ import com.nuvio.tv.ui.theme.NuvioColors
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.gestures.animateScrollBy
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -24,7 +22,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -48,22 +45,17 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.ui.LiveText
-import com.nuvio.tv.livetv.ui.glass
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.mobile.mobileTapBeside
 import com.nuvio.tv.mobile.mobileTapWithin
-import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.ui.spokenCursor
-import com.nuvio.tv.livetv.ui.spokenTap
 import com.nuvio.tv.ui.util.spokenHeading
 
 /*
@@ -220,110 +212,26 @@ internal fun LiveGamePanel(
             }
             .focusable()
 
-    if (com.nuvio.tv.livetv.ui.ModernLook.on) {
-        com.nuvio.tv.livetv.mui.MuiTheme {
-            com.nuvio.tv.livetv.mui.MuiScale {
-                Box(Modifier.fillMaxSize().mobileTapBeside(onClose)) {
-                    MuiGamePanelCard(
-                        game = game, sport = sport, hideScores = settings.hideScores,
-                        tabLabels = tabs.map { it.label }, tabIndex = tabIndex, zone = zone, keys = Modifier.mobileTapWithin().then(keys),
-                        channelName = channelName, onTab = { zone = 0; moveTab(it - tabIndex) }, onFullPage = onOpenGamePage,
-                        body = {
-                            val rows = shown?.rows
-                            LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(4.dp)) {
-                                when {
-                                    rows != null -> rows()
-                                    shown != null -> item(key = "tab:" + shown.key) { Column(Modifier.fillMaxWidth()) { shown.content() } }
-                                    extras == null && tabs.isEmpty() -> item(key = "loading") { LiveText(stringResource(R.string.iptv_sports_loading_game_details), color = SportsLook.Dim, size = 13.sp) }
-                                    else -> item(key = "nothing") { LiveText(stringResource(R.string.iptv_sports_nothing_more_game), color = SportsLook.Dim, size = 13.sp) }
-                                }
+    com.nuvio.tv.livetv.mui.MuiTheme {
+        com.nuvio.tv.livetv.mui.MuiScale {
+            Box(Modifier.fillMaxSize().mobileTapBeside(onClose)) {
+                MuiGamePanelCard(
+                    game = game, sport = sport, hideScores = settings.hideScores,
+                    tabLabels = tabs.map { it.label }, tabIndex = tabIndex, zone = zone, keys = Modifier.mobileTapWithin().then(keys),
+                    channelName = channelName, onTab = { zone = 0; moveTab(it - tabIndex) }, onFullPage = onOpenGamePage,
+                    body = {
+                        val rows = shown?.rows
+                        LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(4.dp)) {
+                            when {
+                                rows != null -> rows()
+                                shown != null -> item(key = "tab:" + shown.key) { Column(Modifier.fillMaxWidth()) { shown.content() } }
+                                extras == null && tabs.isEmpty() -> item(key = "loading") { LiveText(stringResource(R.string.iptv_sports_loading_game_details), color = SportsLook.Dim, size = 13.sp) }
+                                else -> item(key = "nothing") { LiveText(stringResource(R.string.iptv_sports_nothing_more_game), color = SportsLook.Dim, size = 13.sp) }
                             }
                         }
-                    )
-                }
-            }
-        }
-        return
-    }
-
-    Box(
-        modifier
-            .width(560.dp)
-            .fillMaxHeight()
-            .padding(vertical = 24.dp)
-            .padding(end = 24.dp)
-            .glass(background)
-            .then(keys)
-    ) {
-        Column(Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 18.dp)) {
-            PanelHeader(game, sport, hideScores = settings.hideScores)
-            Spacer(Modifier.height(12.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                tabs.forEachIndexed { i, t -> PanelTabChip(t.label, selected = i == tabIndex, focused = i == tabIndex && zone == 0, onTap = { zone = 0; moveTab(i - tabIndex) }) }
-            }
-            Spacer(Modifier.height(10.dp))
-            Box(
-                Modifier.weight(1f).fillMaxWidth().clip(RoundedCornerShape(12.dp))
-                    .border(if (zone == 1) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, Color.Transparent), RoundedCornerShape(12.dp))
-            ) {
-                // A list built a screenful at a time: a long tab (every basket of a basketball game)
-                // only builds the rows on screen, and a refresh only redraws the rows that changed.
-                val rows = shown?.rows
-                LazyColumn(state = list, modifier = Modifier.fillMaxSize(), contentPadding = PaddingValues(4.dp)) {
-                    when {
-                        rows != null -> rows()
-                        shown != null -> item(key = "tab:" + shown.key) { Column(Modifier.fillMaxWidth()) { shown.content() } }
-                        extras == null && tabs.isEmpty() -> item(key = "loading") { LiveText(sportsText(R.string.sportsui_loading_details), color = SportsLook.Dim, size = SportsType.Body) }
-                        else -> item(key = "nothing") { LiveText(sportsText(R.string.sportsui_nothing_more), color = SportsLook.Dim, size = SportsType.Body) }
                     }
-                }
-            }
-            Spacer(Modifier.height(10.dp))
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                val shape = RoundedCornerShape(50)
-                LiveText(
-                    sportsText(R.string.sportsui_open_full_page),
-                    modifier = Modifier.clip(shape)
-                        .mobileTap(onClick = onOpenGamePage)
-                        .spokenTap(Role.Button, onTap = onOpenGamePage)
-                        .background(if (zone == 2) NuvioColors.TextPrimary else SportsLook.Card)
-                        .border(if (zone == 2) NuvioTheme.focusRing.border(2.dp) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border), shape)
-                        .padding(horizontal = 16.dp, vertical = 8.dp),
-                    color = if (zone == 2) SportsLook.Ink else NuvioColors.TextPrimary, size = SportsType.Small, weight = FontWeight.ExtraBold
                 )
-                Spacer(Modifier.weight(1f))
-                if (com.nuvio.tv.mobile.keyHintsShown) LiveText(sportsText(R.string.sportsui_tabs_hint), color = SportsLook.Dim, size = SportsType.Small)
             }
-        }
-    }
-}
-
-/** The panel's tabs are moved by the panel itself, so they're Nuvio's tab drawn only (ui/components/NuvioTabs.kt). */
-@Composable
-private fun PanelTabChip(text: String, selected: Boolean, focused: Boolean, onTap: () -> Unit) {
-    com.nuvio.tv.ui.components.NuvioTabLook(text, selected, focused, Modifier.mobileTap(onClick = onTap).spokenTap(Role.Tab, chosen = selected, onTap = onTap))
-}
-
-/** The two teams, the score and the clock. */
-@Composable
-private fun PanelHeader(game: SportsEvent, sport: Sport?, hideScores: Boolean) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    val sides = if (sport != null) game.ordered(sport) else game.sides
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        sides.forEachIndexed { i, s ->
-            if (i == 1) {
-                val score = if (!hideScores && game.hasScore) "${sides[0].score} – ${sides[1].score}" else "v"
-                LiveText(score, color = NuvioColors.TextPrimary, size = SportsType.Large, weight = FontWeight.Black,
-                    modifier = Modifier.padding(horizontal = 10.dp))
-            }
-            if (i == 0) { TeamLogo(s.team, 30.dp); Spacer(Modifier.width(8.dp)) }
-            LiveText(s.team.name, color = NuvioColors.TextPrimary, size = SportsType.Title, weight = FontWeight.ExtraBold,
-                modifier = Modifier.widthIn(max = 150.dp))
-            if (i == 1) { Spacer(Modifier.width(8.dp)); TeamLogo(s.team, 30.dp) }
-        }
-        Spacer(Modifier.weight(1f))
-        if (game.state == GameState.LIVE) {
-            SportsBadge(listOfNotNull(stringResource(R.string.home_hero_live), displayStatus(context, game)?.takeIf { !hideScores }).joinToString(" · "), SportsLook.Live, Color.White)
         }
     }
 }
@@ -483,16 +391,14 @@ private fun MomentRow(m: GameMoment, team: TeamInfo?) {
     }
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(8.dp))
-            .background(if (m.kind == MomentKind.GOAL) (if (com.nuvio.tv.livetv.ui.ModernLook.on) Color.White.copy(alpha = 0.05f) else Color(0xFF7FD99A).copy(alpha = 0.10f)) else Color.Transparent)
+            .background(if (m.kind == MomentKind.GOAL) Color.White.copy(alpha = 0.05f) else Color.Transparent)
             .padding(horizontal = 6.dp, vertical = 5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        val modern = com.nuvio.tv.livetv.ui.ModernLook.on
         LiveText(m.clock, color = Color(0xFFC9CCD6), size = 12.sp, weight = FontWeight.Bold, modifier = Modifier.width(52.dp))
         Box(Modifier.width(46.dp), contentAlignment = Alignment.CenterStart) {
             when (m.kind) {
-                MomentKind.GOAL -> if (modern) SportsBadge(stringResource(R.string.iptv_sports_badge_goal), Color(0xFFE8EEFC), Color(0xFF16243F))
-                    else SportsBadge(stringResource(R.string.iptv_sports_badge_goal), Color(0xFF7FD99A), SportsLook.Ink)
+                MomentKind.GOAL -> SportsBadge(stringResource(R.string.iptv_sports_badge_goal), Color(0xFFE8EEFC), Color(0xFF16243F))
                 MomentKind.SUB -> SportsBadge(stringResource(R.string.iptv_sports_badge_sub), Color(0xFF2A3448), Color(0xFFC9D0DC))
                 MomentKind.YELLOW -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFF2C230)))
                 MomentKind.RED -> Box(Modifier.padding(start = 12.dp).size(width = 13.dp, height = 18.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFFE5483C)))

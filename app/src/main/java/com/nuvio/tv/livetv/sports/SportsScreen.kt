@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.mobile.LocalStatusBarRoom
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -607,6 +608,7 @@ fun SportsScreen(
             picker -> SportsPicker(viewModel = viewModel, onClose = { picker = false; returnTo = null; rowsReturning = false; viewModel.repo.markSetUp() })
             tableReq != null -> {
                 BackHandler { tableReq = null }
+                com.nuvio.tv.mobile.MobileInnerPage()
                 TablesPage(
                     viewModel = viewModel,
                     follows = follows,
@@ -810,6 +812,7 @@ private fun VideoLayer(
     onAttached: () -> Unit, onHidden: (Boolean) -> Unit
 ) {
     val density = LocalDensity.current
+    val statusBarRoom = LocalStatusBarRoom.current
     val placed = slot != null && root != null && slot.width > 1f
     // A page with no spot for the video (Follow Teams & Leagues…): after a moment, no picture at
     // all rather than one squeezed into a single pixel (some boxes lost their whole picture
@@ -848,7 +851,9 @@ private fun VideoLayer(
                 val dx = slot!!.left - root!!.left
                 val dy = slot.top - root.top
                 translate(-dx, -dy) {
-                    with(backdrop) { drawAt(root.width, root.height) }
+                    // It starts up behind a phone's status bar (SportsBackdrop).
+                    val above = statusBarRoom().toFloat()
+                    translate(0f, -above) { with(backdrop) { drawAt(root.width, root.height + above) } }
                     // A game page's team colours (they'd be missing from the top corners).
                     val wash = SportsPageWash.colors
                     val washAt = SportsPageWash.bounds

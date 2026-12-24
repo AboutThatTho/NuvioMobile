@@ -255,7 +255,6 @@
     <string name="sportsui_live_now">ZDAJ V ŽIVO</string>
     <string name="sportsui_live_now_title">Zdaj v živo</string>
     <string name="sportsui_live_table">Lestvica v živo</string>
-    <string name="sportsui_loading_details">Nalaganje podrobnosti tekme …</string>
     <string name="sportsui_looking_channel">Iščem kanal za %1$s …</string>
     <string name="sportsui_looking_channels">Pregledovanje vaših kanalov …</string>
     <string name="sportsui_looking_replays">Iskanje ponovitev in povzetkov …</string>
@@ -318,7 +317,6 @@
     <string name="sportsui_nothing_coming_up">Nič še ni napovedanega.</string>
     <string name="sportsui_nothing_day">Ta dan ni ničesar.</string>
     <string name="sportsui_nothing_in_sport">V %1$s še ni ničesar napovedanega.</string>
-    <string name="sportsui_nothing_more">O tej tekmi še ni več podatkov.</string>
     <string name="sportsui_nothing_now">Trenutno ni ničesar na sporedu.</string>
     <string name="sportsui_nothing_teams_day">Ta dan ni ničesar od vaših ekip.</string>
     <string name="sportsui_nothing_yet">Nič še ni: spodaj izberite ekipo.</string>
@@ -483,7 +481,6 @@
     <string name="sportsui_tables_none">Nobena od vaših lig nima lestvice (pokali, golf, tenis in borbe je nimajo).</string>
     <string name="sportsui_tables_show_scores_bar">Izberite Prikaži rezultate v športni vrstici, da vidite lestvice.</string>
     <string name="sportsui_tables_show_scores_hub">Vrnite se na Športno središče in izberite Prikaži rezultate, da vidite lestvice.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ zavihki · Nazaj: zapri</string>
     <string name="sportsui_team_stats">STATISTIKA EKIPE</string>
     <string name="sportsui_teams">Ekipe</string>
     <string name="sportsui_teams_failed">Ekip te lige ni bilo mogoče pridobiti. Poskusite znova čez nekaj časa.</string>
@@ -562,7 +559,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Ni še povezav. Na tekmi držite OK → Popravi kanal, izberite pravi kanal, nato izberite omrežje ali ekipo, da ga obdržite.</string>
     <string name="sportsui_settings_notice_updating">Posodabljanje športa …</string>
     <string name="sportsui_settings_notice_removed">Odstranjeno: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Stran Šport, opomniki na tekme in izidi v informacijski vrstici so izklopljeni. Vklopite ali izklopite jih v Nastavitve → Meni in funkcije."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Stran Šport, opomniki na tekme in izidi v informacijski vrstici so izklopljeni. Vklopite ali izklopite jih v Nastavitve → Stranska vrstica."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Vrstni red vrstic vaših ekip in lig v Moj šport"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Vsi dogodki pokažejo lige za vašo regijo in vse, čemur sledite"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV zaostaja za tekmo v živo. Izidi, ura tekme, rezultati in obvestila o izidih počakajo toliko časa, da se ne pokažejo, preden jih vidite"</string>

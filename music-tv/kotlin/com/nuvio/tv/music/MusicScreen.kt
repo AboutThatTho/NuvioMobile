@@ -6,6 +6,9 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.menuReturn
+import com.nuvio.tv.ui.components.LocalNuvioDensity
+import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.radio.RadioTab
 import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.material.icons.filled.Groups
@@ -149,6 +152,9 @@ fun MusicScreen(
     val search = remember { NuTubeSearchState() }
     val searchFilterFocus = remember { FocusRequester() }
     var searchFiltersShown by remember { mutableStateOf(false) }
+    // The top bar's own buttons, and the one whose window is open: closing it goes back there, not to the tab.
+    val barButtons = remember { MusicBarButtons() }
+    var cameFrom by remember { mutableStateOf<FocusRequester?>(null) }
     val openNuvioSidebar = LocalOpenSidebar.current
     val sidebarExpanded = LocalSidebarExpanded.current
     val openPlaylist = playlists.firstOrNull { it.id == openPlaylistId }
@@ -331,10 +337,12 @@ fun MusicScreen(
         if (!musicOverlayOpen) {
             kotlinx.coroutines.delay(300)
             when {
+                cameFrom != null -> cameFrom
                 state.tab != MusicTab.SEARCH -> topNavFocus
                 state.search.submitted -> searchFilterFocus
                 else -> search.iconFocus
-            }.tryRequestFocus()
+            }?.tryRequestFocus()
+            cameFrom = null
         }
     }
 
@@ -361,7 +369,7 @@ fun MusicScreen(
     }
 
     MusicTextTheme {
-      Box(Modifier.fillMaxSize().background(NuvioTheme.colors.Page)) {
+      Box(Modifier.fillMaxSize().menuReturn().pageBackground(NuvioTheme.colors.Page)) {
         MusicHeroBackdrop(hero)
         MusicPageBackdrop(pageArt)
         Column(Modifier.fillMaxSize()) {
@@ -374,10 +382,11 @@ fun MusicScreen(
                 partyRunning = party.running,
                 onOpenNowPlaying = { showNowPlaying = true },
                 onStopAndClear = { MusicPlaybackService.stopAndClear(context) },
-                onOpenAccount = { showAccount = true },
-                onOpenSettings = { showSettings = true },
-                onOpenParty = { showParty = true },
+                onOpenAccount = { cameFrom = barButtons.account; showAccount = true },
+                onOpenSettings = { cameFrom = barButtons.settings; showSettings = true },
+                onOpenParty = { cameFrom = barButtons.party; showParty = true },
                 onOpenNuvioMenu = { openNuvioSidebar() },
+                barButtons = barButtons,
                 initialFocus = topNavFocus,
                 search = search,
                 suggestions = state.search.suggestions,
@@ -690,19 +699,18 @@ fun MusicScreen(
     }
 
     if (showSettings) {
-        MusicOverlayDialog(onDismiss = { showSettings = false }) {
-            MusicSettingsScreen(
-                onClose = { showSettings = false },
-                // Integrations (Last.fm, music sources, your own server) live in ⚙ now, not in the tab row.
-                onOpenIntegrations = {
-                    showSettings = false
-                    showIntegrations = true
-                    showWebDav = false
-                    showNavidrome = false
-                    showEmby = false
-                }
-            )
-        }
+        // Its own window already: inside a second one, the highlight came back to Home instead of ⚙.
+        MusicSettingsScreen(
+            onClose = { showSettings = false },
+            // Integrations (Last.fm, music sources, your own server) live in ⚙ now, not in the tab row.
+            onOpenIntegrations = {
+                showSettings = false
+                showIntegrations = true
+                showWebDav = false
+                showNavidrome = false
+                showEmby = false
+            }
+        )
     }
 
     // A song was picked to download before any download folder was chosen: ask where downloads go, then carry on.
@@ -849,6 +857,7 @@ internal fun MusicTopNavigation(
     onOpenSettings: () -> Unit,
     onOpenParty: () -> Unit,
     onOpenNuvioMenu: () -> Unit,
+    barButtons: MusicBarButtons,
     initialFocus: FocusRequester,
     search: NuTubeSearchState = remember { NuTubeSearchState() },
     /** Recent searches, or what to search for while typing. */
@@ -867,13 +876,13 @@ internal fun MusicTopNavigation(
     val tabScroll = rememberScrollState()
     val playing = playback.song != null
     // Beside the navigation pill or with a song on, the tabs can run out of room. Until every tab is in full view, the bar
-    // gives up, in turn: the song's name (its cover stays), the room in and between the tabs, and the clock.
+    // gives up, in turn: the song's name (its cover stays), the clock, and only then the tabs' size (docs/THEME.md: one size).
     var squeeze by remember(playing, LocalConfiguration.current) { mutableIntStateOf(0) }
     val coverOnly = squeeze >= 1
-    val compact = squeeze >= 2
+    val compact = squeeze >= 3
     if (!upright && !search.shown) LaunchedEffect(tabScroll.maxValue, playing, squeeze) {
         repeat(2) { withFrameNanos { } } // The last step is laid out before the room is judged again.
-        if (squeeze < 3 && tabScroll.maxValue in 1 until Int.MAX_VALUE) squeeze = if (playing) squeeze + 1 else maxOf(squeeze + 1, 2)
+        if (squeeze < 3 && tabScroll.maxValue in 1 until Int.MAX_VALUE) squeeze = if (playing) squeeze + 1 else maxOf(squeeze + 1, 2) // No song: its name is no step.
     }
     val tabs: @Composable (Modifier) -> Unit = { width ->
         // Up from the page lands on the tab you're on, not on whichever is right above; Search is to its left.
@@ -927,26 +936,27 @@ internal fun MusicTopNavigation(
     }
     val buttons: @Composable () -> Unit = {
         // Party stays lit while a party is running.
-        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, toPage, active = partyRunning)
+        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, toPage.focusRequester(barButtons.party), active = partyRunning)
         MusicRoundButton(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
-            onOpenAccount, toPage, picture = accountAvatar
+            onOpenAccount, toPage.focusRequester(barButtons.account), picture = accountAvatar
         )
-        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, toPage)
+        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, toPage.focusRequester(barButtons.settings))
     }
     MusicNuvioSize {
         Column {
             if (upright) Column(Modifier.padding(horizontal = NuvioTheme.spacing.sm)) {
-                tabs(Modifier.fillMaxWidth())
+                // One line, as on every page of a phone (MobileTopLine); the open search box takes all of it.
                 Row(
-                    Modifier.fillMaxWidth().padding(start = NUVIO_TAB_LIFT_ROOM, end = NUVIO_TAB_LIFT_ROOM, bottom = NuvioTheme.spacing.sm),
+                    Modifier.fillMaxWidth().padding(end = NUVIO_TAB_LIFT_ROOM),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
                 ) {
-                    chip()
-                    Spacer(Modifier.weight(1f))
-                    buttons()
+                    tabs(Modifier.weight(1f))
+                    if (!search.shown) buttons()
                 }
+                // What is playing, under the line and only while something is.
+                Box(Modifier.padding(horizontal = NUVIO_TAB_LIFT_ROOM)) { chip() }
             } else Row(
                 // Level with the navigation pill when there is one, like the other pages' top bars.
                 Modifier.muiTopBarInset(MuiChrome.reserveNavPill, NuvioTheme.spacing.sm, TopBarHeight)
@@ -960,7 +970,7 @@ internal fun MusicTopNavigation(
                 tabs(Modifier.weight(1f))
                 chip()
                 buttons()
-                if (squeeze < 3) MuiTopClock()
+                if (squeeze < 2) MuiTopClock()
             }
             Box(Modifier.padding(start = NuvioTheme.spacing.sm)) {
                 NuTubeSearchSuggestions(search, suggestions, downTarget, onSearch, onClearSearches)
@@ -969,6 +979,13 @@ internal fun MusicTopNavigation(
     }
 }
 
+
+/** The top bar's round buttons, so closing the window one opened can go back to it. */
+internal class MusicBarButtons {
+    val party = FocusRequester()
+    val account = FocusRequester()
+    val settings = FocusRequester()
+}
 
 /** The browse id prefixes YouTube Music uses, for cards that don't carry a type. */
 private fun browseTypeOf(browseId: String): BrowseType = when {

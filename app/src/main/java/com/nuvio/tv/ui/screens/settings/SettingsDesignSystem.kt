@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
@@ -87,7 +89,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.res.stringResource
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardBorder
 import androidx.tv.material3.CardColors
@@ -673,7 +674,7 @@ internal fun SettingsGroupCard(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .skinCard(settingsGroupShape(), NuvioTheme.colors.BackgroundCard.let { it.copy(alpha = it.alpha * 0.55f) })
+                    .skinCard(settingsGroupShape(), NuvioTheme.colors.BackgroundCard.faded(0.55f))
                     .padding(NuvioTheme.spacing.sm),
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
             ) {
@@ -1189,23 +1190,7 @@ internal fun SettingsDialogActionButton(
     primary: Boolean = false,
     enabled: Boolean = true,
     modifier: Modifier = Modifier
-) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = modifier,
-        colors = ButtonDefaults.colors(
-            containerColor = if (primary) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-            contentColor = NuvioTheme.colors.TextPrimary
-        )
-    ) {
-        Text(
-            text = text,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-        )
-    }
-}
+) = NuvioActionButton(text, onClick, modifier, selected = primary, enabled = enabled)
 
 @Composable
 internal fun SettingsChoiceChip(
@@ -1287,44 +1272,4 @@ internal fun SettingsChoiceChip(
 }
 
 @Composable
-internal fun SettingsTogglePill(
-    checked: Boolean,
-    enabled: Boolean
-) {
-    val alpha = if (enabled) 1f else 0.35f
-    val zen = settingsRowsAreSoft()
-    val trackColor = when {
-        zen && checked -> NuvioTheme.colors.Secondary.copy(alpha = 0.9f * alpha)
-        checked -> NuvioTheme.colors.Secondary.copy(alpha = 0.35f * alpha)
-        else -> NuvioTheme.colors.Border.copy(alpha = alpha)
-    }
-    val knobColor = if (zen && checked) {
-        NuvioTheme.colors.OnSecondary.copy(alpha = alpha)
-    } else {
-        Color.White.copy(alpha = alpha)
-    }
-    Box(
-        modifier = Modifier
-            .width(46.dp)
-            .height(NuvioTheme.spacing.xl)
-            .clip(RoundedCornerShape(SettingsPillRadius))
-            .background(trackColor)
-            .then(
-                // Off, the track is nearly the colour of a highlighted row: an outline keeps it visible.
-                if (zen && !checked) {
-                    Modifier.border(NuvioTheme.spacing.hairline, NuvioTheme.colors.TextTertiary.copy(alpha = alpha), RoundedCornerShape(SettingsPillRadius))
-                } else {
-                    Modifier
-                }
-            )
-            .padding(NuvioTheme.spacing.xxs),
-        contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
-    ) {
-        Box(
-            modifier = Modifier
-                .size(20.dp)
-                .clip(CircleShape)
-                .background(knobColor)
-        )
-    }
-}
+internal fun SettingsTogglePill(checked: Boolean, enabled: Boolean) = com.nuvio.tv.ui.components.NuvioSwitch(checked, enabled = enabled)

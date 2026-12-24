@@ -361,7 +361,7 @@
     <string name="appearance_launcher_artwork">Grafică launcher</string>
     <string name="appearance_launcher_artwork_subtitle">Alege cum apare Nuvio pe ecranul principal al TV-ului</string>
     <string name="ambient_mode_title">Mod ambiental</string>
-    <string name="ambient_mode_subtitle">Afișează imagini din cataloagele tale când TV-ul este inactiv</string>
+    <string name="ambient_mode_subtitle">Afișează imagini din cataloagele tale sau fotografiile proprii cât timp televizorul e inactiv</string>
     <string name="ambient_mode_enabled_subtitle">Umple ecranul cu fundaluri după o perioadă fără activitate pe telecomandă</string>
     <string name="ambient_mode_timeout">Pornește după</string>
     <string name="ambient_mode_timeout_subtitle">Cât timp să aștepte înainte să pornească Modul ambiental</string>
@@ -3307,4 +3307,5 @@
     <string name="profile_pin_unlock_action">Deblochează</string>
     <string name="subtitle_on">Activat</string>
     <string name="livetv_guide_filter_unknown_help">Activează Include limbile necunoscute în filtrele de canale pentru a vedea fluxurile fără etichetă de limbă.</string>
+    <string name="settings_integrations_subtitle">Conturile tale de urmărire și serviciile cu care funcționează Nuvio</string>
 </resources>

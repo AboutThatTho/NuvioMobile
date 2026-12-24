@@ -45,7 +45,7 @@
     <string name="iptv_settings_not_downloaded_yet">"Nog niet gedownload"</string>
     <string name="iptv_settings_updating">"Bijwerken…"</string>
     <string name="iptv_settings_live_tv_is_turned_off">"Live tv staat uit"</string>
-    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"De gids, de rij op Home en al het andere van live tv staat uit. Je zet het aan en uit in Instellingen → Menu en functies."</string>
+    <string name="iptv_settings_the_guide_its_row_on_home_and_everything">"De gids, de rij op Home en al het andere van live tv staat uit. Je zet het aan en uit in Instellingen → Zijbalk."</string>
     <string name="iptv_settings_turn_on">"Aanzetten"</string>
     <string name="iptv_settings_import_from_google_drive">"Importeren uit Google Drive?"</string>
     <string name="iptv_settings_your_google_drive_backup_is_combined_with_this">"Je Google Drive-back-up wordt samengevoegd met de instellingen van deze tv en opgeslagen. Er wordt niets verwijderd uit je Google Drive."</string>
@@ -779,9 +779,16 @@
     <string name="iptv_gear_lists_ok_turns_one_on_or_off_the">LIJSTEN · OK zet er een aan of uit, met de pijltjes verplaats je hem</string>
     <string name="iptv_gear_add_a_playlist_group_button">+  Afspeellijstgroep toevoegen…</string>
     <string name="iptv_gear_any_group_from_any_playlist_your_own_too">Elke groep uit elke afspeellijst, ook je eigen groepen</string>
-    <string name="iptv_gear_info_bar_stays_for">Infobalk blijft staan gedurende</string>
     <string name="iptv_gear_after_changing_channel_or_pressing_ok">Na het wisselen van zender of het indrukken van OK</string>
-    <string name="iptv_side_menu_menu_features">"Menu &amp; functies"</string>
+    <string name="iptv_side_menu_menu_features">"Zijbalk"</string>
+    <string name="phone_same_menu">"Zelfde menu als de launcher"</string>
+    <string name="phone_same_menu_on">"Het menu of de openingspagina hier of op je tv wijzigen verandert beide. Zet uit om deze telefoon een eigen menu te geven."</string>
+    <string name="phone_same_menu_off">"Deze telefoon heeft een eigen menu en openingspagina. Zet aan om weer die van de launcher te gebruiken."</string>
+    <string name="phone_own_menu_bar">"De eerste vijf pagina's hieronder vormen de balk onderaan."</string>
+    <string name="phone_menu_title">"Menu en startpagina"</string>
+    <string name="phone_menu_about">"De pagina\'s in de app, hun volgorde en de pagina waarop de app opent. Een pagina die uit staat, staat overal uit."</string>
+    <string name="phone_menu_pages_hint">"Tik op een pagina om die aan of uit te zetten. De pijlen verplaatsen die omhoog of omlaag."</string>
+    <string name="phone_menu_start_hint">"De app opent de volgende keer op deze pagina."</string>
     <string name="iptv_side_menu_when_the_app_starts">"Wanneer de app start"</string>
     <string name="iptv_side_menu_the_app_opens_straight_on_this_page_back">"De app opent direct op deze pagina; Terug opent het menu zoals gewoonlijk. Wordt van kracht als de app de volgende keer start."</string>
     <string name="iptv_side_menu_pages">"Pagina\'s"</string>

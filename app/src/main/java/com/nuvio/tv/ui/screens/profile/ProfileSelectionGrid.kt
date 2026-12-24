@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.profile
 
+import com.nuvio.tv.ui.theme.faded
 import androidx.tv.material3.MaterialTheme
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.util.contentTextDirection
@@ -435,7 +436,7 @@ private fun ProfileCard(
                     .clip(CircleShape)
                     .border(
                         width = NuvioTheme.spacing.hairline,
-                        color = NuvioTheme.colors.Border.copy(alpha = 0.75f),
+                        color = NuvioTheme.colors.Border.faded(0.75f),
                         shape = CircleShape
                     )
                     .border(
@@ -602,7 +603,7 @@ private fun AddProfileCard(
                     .clip(CircleShape)
                     .border(
                         width = NuvioTheme.spacing.hairline,
-                        color = NuvioTheme.colors.Border.copy(alpha = 0.5f),
+                        color = NuvioTheme.colors.Border.faded(0.5f),
                         shape = CircleShape
                     )
                     .border(

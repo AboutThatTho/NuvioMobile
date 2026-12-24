@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">LISTE · OK uključuje ili isključuje, strelice pomjeraju</string>
     <string name="iptv_gear_add_playlist_group_row">+  Dodaj grupu iz liste…</string>
     <string name="iptv_gear_add_playlist_group_hint">Bilo koja grupa iz bilo koje liste, i vaša</string>
-    <string name="iptv_gear_info_bar_stays_hint">Nakon promjene kanala ili pritiska na OK</string>
     <string name="iptv_calendar_on_channel">Na %1$s · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">Još ništa nije najavljeno</string>
     <string name="iptv_calendar_recording_gone">Tog snimka više nema</string>
@@ -121,8 +120,6 @@
     <string name="iptv_calendar_on_now">Sada na programu</string>
     <string name="iptv_calendar_watched_badge">✓ POGLEDANO</string>
     <string name="iptv_calendar_out_at_home">Dostupno za gledanje kod kuće</string>
-    <string name="iptv_calendar_episodes_count">%1$d epizoda</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d epizoda (cijela sezona)</string>
     <string name="iptv_calendar_live_badge">● UŽIVO</string>
     <string name="iptv_calendar_this_week">Ove sedmice</string>
     <string name="iptv_calendar_next_week">Sljedeće sedmice</string>
@@ -460,7 +457,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">Provjere se pokreću na stranicama utakmica i na grupiranim stanicama u TV vodiču.</string>
     <string name="iptv_sports_settings_subtitle">Rezultati i rasporedi, i koji vaši kanali prikazuju svaku utakmicu</string>
     <string name="iptv_sports_turned_off">Sport je isključen</string>
-    <string name="iptv_sports_turned_off_hint">Stranica Sport, podsjetnici za utakmice i rezultati na info traci su isključeni. Uključuje se i isključuje u Postavke → Meni i funkcije.</string>
+    <string name="iptv_sports_turned_off_hint">Stranica Sport, podsjetnici za utakmice i rezultati na info traci su isključeni. Uključuje se i isključuje u Postavke → Bočna traka.</string>
     <string name="iptv_sports_your_teams">Vaši timovi</string>
     <string name="iptv_sports_teams_leagues_follow">Timovi i lige koje pratim</string>
     <string name="iptv_sports_follow_none">Još ništa. Pratite timove i lige da ih vidite u Moj sport.</string>
@@ -555,7 +552,6 @@
     <string name="iptv_player_stop_watching">Prestani gledati</string>
     <string name="iptv_player_back_to_live">Nazad na uživo</string>
     <string name="iptv_player_go_live">Idi uživo</string>
-    <string name="iptv_player_sleep_timer_off">Tajmer za spavanje isključen</string>
     <string name="iptv_player_sleep_timer_set">Tajmer za spavanje: %1$d min</string>
     <string name="iptv_player_bell_on_it">Na njemu</string>
     <string name="iptv_player_screen_size_set">Veličina ekrana: %1$s</string>
@@ -606,7 +602,6 @@
     <string name="iptv_sports_live_table_line">Tabela uživo: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · Tabela uživo</string>
     <string name="iptv_sports_ok_game_info">OK · Info o utakmici</string>
-    <string name="iptv_multiview_sports_kicker">SPORT</string>
     <string name="iptv_multiview_streams">Streamovi</string>
     <string name="iptv_multiview_all_panes">Sva okna</string>
     <string name="iptv_multiview_full_screen">Cijeli ekran</string>

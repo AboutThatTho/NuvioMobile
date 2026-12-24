@@ -93,7 +93,9 @@
     <string name="nutube_settings_thumbnails_picked_from_the_video_itself">"פריים מתוך הסרטון עצמו"</string>
     <string name="nutube_settings_leave_things_out_of_the_nutube_page_history">"סינון מה שעמוד nuTube מציג. ההיסטוריה אף פעם לא מסוננת."</string>
     <string name="nutube_settings_hide_shorts">"הסתרת Shorts"</string>
-    <string name="nutube_settings_short_vertical_videos">"קטעים לאורך של פחות מדקה"</string>
+    <string name="nutube_settings_short_vertical_videos">"קטעים לאורך של פחות מדקה. בחיפוש עדיין יש להם שורה"</string>
+    <string name="nutube_preview_with_sound">"עם צליל"</string>
+    <string name="nutube_preview_no_sound">"ללא צליל"</string>
     <string name="nutube_settings_hide_watched_videos">"הסתרת מה שכבר ראיתם"</string>
     <string name="nutube_settings_videos_you_ve_mostly_watched_on_this_device">"משמיט סרטונים שכמעט סיימתם, כאן או בחשבון שלכם"</string>
     <string name="nutube_settings_hide_upcoming_videos">"הסתרת סרטונים שעוד לא בשידור"</string>

@@ -2797,7 +2797,7 @@
     <string name="appearance_startup_splash">Schermata di avvio</string>
     <string name="appearance_startup_splash_subtitle">Mostra il logo e l\'indicatore di caricamento dopo la selezione di un profilo.</string>
     <string name="ambient_mode_title">Modalità ambientale</string>
-    <string name="ambient_mode_subtitle">Mostra le immagini dei cataloghi quando la TV è inattiva.</string>
+    <string name="ambient_mode_subtitle">Mostra le immagini dei tuoi cataloghi o le tue foto quando la TV è inattiva</string>
     <string name="ambient_mode_enabled_subtitle">Riempi lo schermo con gli sfondi dopo un periodo di inattività del telecomando.</string>
     <string name="ambient_mode_timeout">Avvia dopo</string>
     <string name="ambient_mode_timeout_subtitle">Attendi questo intervallo prima di avviare la modalità ambientale.</string>
@@ -3310,4 +3310,5 @@
     <string name="profile_pin_unlock_action">Sblocca</string>
     <string name="subtitle_on">Attivo</string>
     <string name="livetv_guide_filter_unknown_help">Attiva Includi lingue sconosciute nei filtri dei canali per vedere i flussi senza lingua indicata.</string>
+    <string name="settings_integrations_subtitle">I tuoi account di tracciamento e i servizi con cui funziona Nuvio</string>
 </resources>

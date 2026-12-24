@@ -13,10 +13,11 @@ are independent: any accent colour works with any theme. So is Settings Style, w
 | Piece | File |
 |---|---|
 | The list of themes | `domain/model/AppSkin.kt` |
-| **Everything a theme changes, one table per theme** | `ui/theme/NuvioSkin.kt` |
+| **Everything a theme changes, one table of plain values per theme** (`SkinSpec`) | end of `ui/theme/NuvioSkin.kt` |
 | The pieces that draw it: panels, control edges, highlights | `ui/components/SkinSurfaces.kt` |
 | The blurred copy behind a panel | `ui/components/SkinFrost.kt` |
-| Material's colours, worked out from the accent's hue | `ui/theme/MaterialTones.kt` |
+| How a table names a colour (`SkinTone`), and how it is worked out for the accent in use | `ui/theme/SkinTone.kt` |
+| Every shared part in every theme, on one page | `ui/screens/settings/ThemeSamplePage.kt`: Settings › Debug, test builds only |
 | Which theme a screen gets | `ui/theme/Theme.kt`: `NuvioTheme` (launcher), `SettingsTheme` (settings routes in `NuvioNavHost.kt`) |
 | The picker | `ui/screens/settings/ThemePickerSettings.kt` |
 | Every place that uses them | `docs/THEME_SURFACES.md` (generated) |
@@ -26,14 +27,27 @@ Screens never ask which theme is on. They read `NuvioTheme.colors` and draw with
 ## Adding a theme
 
 1. Add a value to `AppSkin`.
-2. Add a function for it to `NuvioSkins` in `NuvioSkin.kt`, and to `NuvioSkins.of`. It gets the colour theme and returns
-   a `NuvioSkin`. Only set what differs from Classic; each value says what it changes.
+2. Write its `SkinSpec` at the end of `NuvioSkin.kt` and name it in `NuvioSkins.spec`. Only set what differs from
+   Classic; each value says what it changes.
 3. Name and describe it: `theme_<name>` and `theme_<name>_desc` in `strings_launcher.xml`, used in
-   `ThemePickerSettings.kt`. The compiler points at the two places.
-4. Walk through `docs/THEME_SURFACES.md` on a TV.
+   `ThemePickerSettings.kt`. The compiler points at the places.
+4. Look at Settings › Debug › Theme samples on a TV and a phone, then walk through `docs/THEME_SURFACES.md`.
+
+A `SkinSpec` holds values only, never code, so a theme can later be read from a file:
+
+- **Colours** are a `SkinTone`: typed in (`Fixed`), the accent (`Accent`) or its ring (`Ring`), a tone of its hue
+  (`Hue`), a mix of two (`Mix`), or one of these at another strength (`Clear`). A panel's fill is a `SkinPaint`: one
+  tone, or a few running into each other.
+- **Corners, rings and growth** are its `SkinParts`: buttons and tabs, rows, text boxes, dialogs, tiles. The shared
+  parts (`docs/THEME.md`) read them, so no page changes. `ThemeSamplePageTest` draws a trial theme with all of them
+  different.
+- **The page's light** is a `SkinPageLight`, and its heading font a `SkinFont`, one of the fonts in the app.
+
+Not a theme's to choose yet: the heights of tabs and buttons, and spacing (`NuvioTheme.spacing`), which pages are laid
+out around.
 
 Every surface in that list changes with it. If the new theme needs something no theme has changed before, add a value to
-`NuvioSkin` with Classic's look as its default, and read it in `SkinSurfaces.kt`.
+`SkinSpec` and `NuvioSkin` with Classic's look as its default, and read it in the shared part that draws it.
 
 ## Drawing something new
 
@@ -97,3 +111,9 @@ The colour recipe, the filled highlight and the heading font (Roboto Flex, OFL 1
 [m3-home](https://github.com/saranshma/m3-home) (MIT). The colours follow the accent picked in Settings, not the artwork on
 screen as they can there: changing every colour in the app with each picture would redraw every screen. A white or grey
 accent gives m3-home's own violet. Material has nothing see-through and nothing blurred.
+
+## See-through colours
+
+Glass's cards and edges are white at about a tenth of its strength. `copy(alpha = 0.6f)` on one makes it nearly white:
+use `faded(0.6f)`, and over a picture or video `solidCardColor` (`Mui.CardSolid` on the redesigned pages), from
+`ui/theme/SeeThrough.kt`. The theme check names any place that doesn't.

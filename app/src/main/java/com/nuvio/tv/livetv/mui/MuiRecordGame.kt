@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
@@ -83,11 +85,11 @@ internal fun MuiRecordGameDialog(
             list.forEachIndexed { i, m ->
                 val on = i == picked
                 MuiFocusBox(
-                    Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), scale = 1f, ring = false,
-                    requester = if (i == 0) first else null, fill = Mui.Focus, onClick = { picked = i },
-                ) { _ ->
+                    Modifier.fillMaxWidth(), shape = RoundedCornerShape(NuvioTheme.radii.xl), row = true,
+                    requester = if (i == 0) first else null, onClick = { picked = i },
+                ) { focused ->
                     Row(
-                        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(16.dp), Mui.Raised.copy(alpha = 0.6f))
+                        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(NuvioTheme.radii.xl), if (focused) Color.Transparent else Mui.Raised.faded(0.6f))
                             .padding(horizontal = 14.dp, vertical = 9.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
@@ -118,9 +120,9 @@ internal fun MuiRecordGameDialog(
         Spacer(Modifier.height(18.dp))
         Row(verticalAlignment = Alignment.CenterVertically) {
             MuiText(stringResource(R.string.iptv_sports_record_for), size = 18, weight = FontWeight.SemiBold, modifier = Modifier.weight(1f))
-            MuiRoundButton(Icons.Filled.Remove, stringResource(R.string.mui_shorter_recording), size = 44.dp, onClick = { minutes = (minutes - MIN_STEP).coerceAtLeast(MIN_LENGTH) })
+            MuiRoundButton(Icons.Filled.Remove, stringResource(R.string.mui_shorter_recording), onClick = { minutes = (minutes - MIN_STEP).coerceAtLeast(MIN_LENGTH) })
             MuiText(muiLengthLabel(minutes), size = 19, weight = FontWeight.Bold, modifier = Modifier.width(120.dp), align = androidx.compose.ui.text.style.TextAlign.Center)
-            MuiRoundButton(Icons.Filled.Add, stringResource(R.string.mui_longer_recording), size = 44.dp, onClick = { minutes = (minutes + MIN_STEP).coerceAtMost(MAX_LENGTH) })
+            MuiRoundButton(Icons.Filled.Add, stringResource(R.string.mui_longer_recording), onClick = { minutes = (minutes + MIN_STEP).coerceAtMost(MAX_LENGTH) })
         }
         Spacer(Modifier.height(22.dp))
         MuiDialogButtons {

@@ -266,7 +266,6 @@
     <string name="sportsui_live_now">ĐANG DIỄN RA</string>
     <string name="sportsui_live_now_title">Đang trực tiếp</string>
     <string name="sportsui_live_table">BXH trực tiếp</string>
-    <string name="sportsui_loading_details">Đang tải chi tiết trận đấu…</string>
     <string name="sportsui_looking_channel">Đang tìm kênh cho %1$s…</string>
     <string name="sportsui_looking_channels">Đang xem qua các kênh của bạn…</string>
     <string name="sportsui_looking_replays">Đang tìm bản phát lại và điểm nhấn…</string>
@@ -327,7 +326,6 @@
     <string name="sportsui_nothing_coming_up">Chưa có gì sắp tới.</string>
     <string name="sportsui_nothing_day">Không có gì trong ngày này.</string>
     <string name="sportsui_nothing_in_sport">Chưa có gì sắp tới trong %1$s.</string>
-    <string name="sportsui_nothing_more">Chưa có thêm thông tin về trận này.</string>
     <string name="sportsui_nothing_now">Không có gì đang diễn ra.</string>
     <string name="sportsui_nothing_teams_day">Không có gì từ các đội của bạn trong ngày này.</string>
     <string name="sportsui_nothing_yet">Chưa có gì: chọn một đội bên dưới.</string>
@@ -487,7 +485,6 @@
     <string name="sportsui_tables_none">Không giải nào của bạn có bảng (cúp, golf, quần vợt và võ thuật thì không).</string>
     <string name="sportsui_tables_show_scores_bar">Chọn Hiện tỉ số trong thanh Thể thao để xem bảng.</string>
     <string name="sportsui_tables_show_scores_hub">Quay lại Thể thao và chọn Hiện tỉ số để xem bảng.</string>
-    <string name="sportsui_tabs_hint">◀ ▶ chuyển tab · Quay lại: đóng</string>
     <string name="sportsui_team_stats">THỐNG KÊ ĐỘI</string>
     <string name="sportsui_teams">Đội</string>
     <string name="sportsui_teams_failed">Không thể tải đội của giải này. Hãy thử lại sau một lúc.</string>
@@ -564,7 +561,7 @@
     <string name="sportsui_settings_no_links_yet_on_a_game_hold_ok">Chưa có liên kết nào. Trên một trận đấu, giữ OK → Sửa kênh, chọn đúng kênh, rồi chọn một kênh truyền hình hoặc một đội để tiếp tục dùng kênh đó.</string>
     <string name="sportsui_settings_notice_updating">Đang cập nhật Thể thao…</string>
     <string name="sportsui_settings_notice_removed">Đã xóa: %1$s</string>
-    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Trang Thể thao, nhắc trận đấu và tỷ số trên thanh thông tin đang tắt. Bật và tắt trong Cài đặt → Menu &amp; Tính năng."</string>
+    <string name="sportsui_settings_the_sports_page_game_reminders_and_scores_on">"Trang Thể thao, nhắc trận đấu và tỷ số trên thanh thông tin đang tắt. Bật và tắt trong Cài đặt → Thanh bên."</string>
     <string name="sportsui_settings_the_order_of_your_teams_and_leagues_rows">"Thứ tự các hàng đội và giải đấu của bạn trong Thể thao của tôi"</string>
     <string name="sportsui_settings_all_events_shows_your_region_s_leagues_plus">"Tất cả sự kiện hiện các giải đấu trong khu vực của bạn và mọi thứ bạn theo dõi"</string>
     <string name="sportsui_settings_iptv_runs_behind_the_live_game_scores_game">"IPTV chậm hơn trận đấu thực tế. Tỷ số, đồng hồ trận, kết quả và thông báo ghi điểm sẽ chờ bấy lâu để không hiện trước khi bạn xem thấy"</string>

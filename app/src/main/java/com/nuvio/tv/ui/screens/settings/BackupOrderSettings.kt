@@ -22,8 +22,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.livetv.model.BackupOrder
@@ -32,7 +30,6 @@ import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.model.PreferredGroup
 import com.nuvio.tv.livetv.ui.LiveTextField
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.delay
 
 /** The Group by choice's name. */
@@ -269,14 +266,7 @@ private fun GroupPicker(
 }
 
 @Composable
-private fun Heading(text: String, hint: String?) {
-    Text(
-        text = if (hint == null) text else "$text · $hint",
-        style = MaterialTheme.typography.labelMedium,
-        color = NuvioTheme.colors.TextTertiary,
-        modifier = Modifier.spokenHeading().padding(start = NuvioTheme.spacing.lg, top = NuvioTheme.spacing.sm, bottom = NuvioTheme.spacing.xxs)
-    )
-}
+private fun Heading(text: String, hint: String?) = com.nuvio.tv.ui.components.NuvioGroupHeading(text, Modifier.padding(start = NuvioTheme.spacing.lg), hint)
 
 @Composable
 private fun OrderRow(

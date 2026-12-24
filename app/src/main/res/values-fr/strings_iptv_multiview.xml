@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">MULTIVUE</string>
     <string name="iptv_multiview_layout">Disposition</string>
     <string name="iptv_multiview_ok_apply_back_close">OK : appliquer · Retour : fermer</string>
-    <string name="iptv_multiview_multiview_2">Multivue</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">Lecture en pause. Sélectionnez un volet pour réessayer le son.</string>
     <string name="iptv_multiview_reconnecting">Reconnexion…</string>
     <string name="iptv_multiview_sound">SON</string>
@@ -31,7 +30,6 @@
     <string name="iptv_multiview_no_matching_channels">Aucune chaîne correspondante.</string>
     <string name="iptv_multiview_folded">Replié</string>
     <string name="iptv_multiview_open">Ouvert</string>
-    <string name="iptv_multiview_no_program_info">Aucune info sur le programme</string>
     <string name="iptv_multiview_playing_here">Lecture ici</string>
     <string name="iptv_multiview_pane">Volet %1$d</string>
     <string name="iptv_multiview_current">ACTUEL</string>

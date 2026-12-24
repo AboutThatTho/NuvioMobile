@@ -321,6 +321,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.music_integrations_title, R.string.music_integrations_subtitle)
     }
     group(SettingsCategory.SIDE_MENU) {
+        if (com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.phone_same_menu, R.string.phone_same_menu_on)
         row("Open the App On", "The app opens straight on this page; Back opens the menu as usual. Takes effect the next time the app starts.")
         row("Line Above Live TV", "The thin line between Nuvio's pages and the Live TV pages. Off: the pages sit a little closer together.")
         row(R.string.side_menu_line_above_nutube, R.string.side_menu_line_above_nutube_desc)

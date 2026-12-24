@@ -65,7 +65,6 @@
     <string name="iptv_gear_lists_hint">सूचियाँ · OK से चालू/बंद करें, तीर से हिलाएँ</string>
     <string name="iptv_gear_add_playlist_group_row">+  प्लेलिस्ट ग्रुप जोड़ें…</string>
     <string name="iptv_gear_add_playlist_group_hint">किसी भी प्लेलिस्ट का कोई भी ग्रुप, आपका अपना भी</string>
-    <string name="iptv_gear_info_bar_stays_hint">चैनल बदलने या OK दबाने के बाद</string>
     <string name="iptv_calendar_on_channel">%1$s पर · %2$s %3$s</string>
     <string name="iptv_calendar_nothing_announced_yet">अभी कुछ घोषित नहीं हुआ</string>
     <string name="iptv_calendar_recording_gone">वह रिकॉर्डिंग अब नहीं है</string>
@@ -121,8 +120,6 @@
     <string name="iptv_calendar_on_now">अभी चल रहा है</string>
     <string name="iptv_calendar_watched_badge">✓ देखा गया</string>
     <string name="iptv_calendar_out_at_home">घर पर देखने के लिए बाहर</string>
-    <string name="iptv_calendar_episodes_count">%1$d एपिसोड</string>
-    <string name="iptv_calendar_episodes_whole_season">%1$d एपिसोड (पूरा सीज़न)</string>
     <string name="iptv_calendar_live_badge">● लाइव</string>
     <string name="iptv_calendar_this_week">इस सप्ताह</string>
     <string name="iptv_calendar_next_week">अगले सप्ताह</string>
@@ -460,7 +457,7 @@
     <string name="iptv_sports_channel_checks_dialog_hint">जाँच गेम पेजों पर और टीवी गाइड में ग्रुप किए गए स्टेशनों पर चलती है।</string>
     <string name="iptv_sports_settings_subtitle">स्कोर और शेड्यूल, और आपके कौन से चैनल हर गेम दिखाते हैं</string>
     <string name="iptv_sports_turned_off">स्पोर्ट्स बंद है</string>
-    <string name="iptv_sports_turned_off_hint">स्पोर्ट्स पेज, गेम रिमाइंडर और जानकारी बार पर स्कोर बंद हैं। यह सेटिंग्स → मेनू और सुविधाएँ में चालू और बंद होता है।</string>
+    <string name="iptv_sports_turned_off_hint">स्पोर्ट्स पेज, गेम रिमाइंडर और जानकारी बार पर स्कोर बंद हैं। यह सेटिंग्स → साइडबार में चालू और बंद होता है।</string>
     <string name="iptv_sports_your_teams">आपकी टीमें</string>
     <string name="iptv_sports_teams_leagues_follow">मैं जिन टीमों और लीग को फ़ॉलो करता हूँ</string>
     <string name="iptv_sports_follow_none">अभी कुछ नहीं है। My Sports पर देखने के लिए टीमें और लीग फ़ॉलो करें।</string>
@@ -555,7 +552,6 @@
     <string name="iptv_player_stop_watching">देखना बंद करें</string>
     <string name="iptv_player_back_to_live">लाइव पर वापस जाएँ</string>
     <string name="iptv_player_go_live">लाइव जाएँ</string>
-    <string name="iptv_player_sleep_timer_off">स्लीप टाइमर बंद है</string>
     <string name="iptv_player_sleep_timer_set">स्लीप टाइमर: %1$d मिनट</string>
     <string name="iptv_player_bell_on_it">इस पर है</string>
     <string name="iptv_player_screen_size_set">स्क्रीन का आकार: %1$s</string>
@@ -606,7 +602,6 @@
     <string name="iptv_sports_live_table_line">लाइव तालिका: %1$s%2$s</string>
     <string name="iptv_sports_ok_live_table">OK · लाइव तालिका</string>
     <string name="iptv_sports_ok_game_info">OK · गेम की जानकारी</string>
-    <string name="iptv_multiview_sports_kicker">स्पोर्ट्स</string>
     <string name="iptv_multiview_streams">स्ट्रीम</string>
     <string name="iptv_multiview_all_panes">सभी पैन</string>
     <string name="iptv_multiview_full_screen">पूरी स्क्रीन</string>

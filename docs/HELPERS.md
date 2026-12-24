@@ -151,15 +151,38 @@ to change a line, change the KDoc.
   - `badgeStyle()`
   - `MemberBrandWordmark()`
   - `rememberMemberBadgeGradientBrush()`
+- `MenuReturn.kt`
+  - `PageHighlight`: The button, tab, tile or row the highlight is on, when it is one of the shared parts ([knownToMenu]).
+  - `knownToMenu()`: On a shared part: [menuReturn] can send the highlight back to it.
+  - `menuReturn()`: On a page's full-size container: closing the side menu puts the highlight back on what it was on when the menu opened.
 - `MonochromePosterPlaceholder.kt`
   - `MonochromePosterPlaceholder()`
+- `NuvioButtons.kt`
+  - `NuvioActionButton()`: A button with a name.
+  - `NuvioRoundButton()`: A round button with only an icon, as tall as a page's tabs.
+  - `NUVIO_ROUND_ICON`: The icon in a round button.
+  - `NuvioButtonSurface()`: What both buttons are drawn on.
+  - `LocalButtonRest`: A resting button's fill where the usual one is too close to what is behind it (a Sports pop-up); null: the usual one.
+  - `nuvioButtonColors()`: A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere.
+  - `NuvioButtonLook()`: The button drawn only, for a bar whose page moves the highlight itself (the players' bars): it takes no focus and no press; the caller adds those.
 - `NuvioDialog.kt`
   - `NuvioDialog()`
 - `NuvioMenu.kt`
   - `NuvioMenuDialog()`: A long-press menu.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
+  - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
   - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture ([anchor], its place on the screen in pixel...
+- `NuvioPageTop.kt`
+  - `NuvioPageTop()`: The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the page's icon), the name with [subtitle] un...
+- `NuvioParts.kt`
+  - `NuvioSwitch()`: An on/off switch, drawn only: the row it stands in takes the press and says its state (Modifier.spokenSwitch).
+  - `NuvioGroupHeading()`: The small heading over a group of rows in a panel, a dialog or Settings.
+  - `NuvioMessage()`: What a page or a panel says when it has nothing to show or couldn't load: [title], [text] under it, and one button ([action], [onAction]).
+  - `nuvioFieldLook()`: How a text box looks: its fill, corner and edge, and the theme's highlight while [focused].
+  - `nuvioRowLook()`: How a row of a list looks: [rest] behind it, and the theme's highlight and ring while [focused].
+  - `LocalNuvioDensity`: The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there.
+  - `NuvioSectionHeading()`: The heading over a row or a section of a page, with an optional line under it.
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
 - `NuvioTabs.kt`
@@ -168,15 +191,34 @@ to change a line, change the KDoc.
   - `NuvioTabLook()`: A [NuvioTab] that is only drawn, for a strip whose focus is moved by its page (the Sports game panel): the same colours, shape, size and lift as the TV butto...
   - `NUVIO_TAB_LIFT_ROOM`: Room a strip of tabs leaves at its ends so a focused tab (10% bigger) isn't cut off by a scrolling row: put it in the row's content padding, not outside the...
   - `NUVIO_TAB_ROUND`: How tall a page's main tabs and round buttons are, on every page (the redesigned ones' `MuiTopBarHeight` comes from it): the TV button's own height.
-  - `nuvioLift()`: How much a focused button [width] wide grows: 10%, less for a long one ([NUVIO_LIFT_MOST]).
+  - `nuvioLift()`: How much a focused button [width] wide grows: [most] (the theme's, 10%), less for a long one ([NUVIO_LIFT_MOST]).
   - `NuvioTabRow()`: A strip of [NuvioTab]s, spaced like Library's; [compact] sets them closer, for compact tabs.
   - `NuvioSubTab()`: A second-row tab, under a page's tabs or search box (Calendar's All / Shows / Movies…, Sports' days, Music search's Songs / Videos): [NuvioTab]'s look and fo...
   - `NUVIO_SUB_TAB_HEIGHT`: How tall a second-row tab is, on every page.
   - `skinTabFill()`: Fill of the tab you are on.
   - `skinTabInk()`: Text and icon of the tab you are on.
+  - `skinTabBorder()`: Edge of a tab at rest: the accent's round the one you are on where the theme outlines it.
   - `NuvioTabDefaults`
+- `NuvioTile.kt`
+  - `nuvioTileLift()`: How much a highlighted tile [width] wide grows; [most] is the theme's (`SkinParts.tileLift`).
+  - `nuvioTileRing()`: The ring round a highlighted tile, for a card that draws its own border (LightweightCard).
+  - `nuvioTileLook()`: How a tile looks: clipped to [shape] and filled with [fill] (none for a picture), with [edge] round it at rest, and the highlight while [focused].
+  - `NuvioTile()`: A tile that takes the remote (OK, hold OK) and the finger (tap, press and hold) itself.
+  - `outsideOutline()`: [shape]'s outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric.
 - `P2pConsentDialog.kt`
   - `P2pConsentDialog()`
+- `PageCards.kt`
+  - `CardPage`: The pages that can have their own card size and corners (Settings › Layout › Poster Card).
+  - `OwnCards`: A page's own poster width and corner radius in dp; null follows Home.
+  - `PageCardChoices`: Every page's own choices, kept as one setting.
+  - `PageCardStyle`: What the page on screen draws its cards with: Home's choices with the page's own on top.
+  - `LocalPageCards`: Null outside the pages above (Home itself, Settings, a player).
+  - `WithPageCards()`: Draws [content] with the card choices of the page at [route]; any other route is left as it is.
+  - `pageCardWidth()`: The poster width for the page on screen: its own, or [home].
+  - `pageCorner()`: The card corners for the page on screen: its own, or Home's; [elsewhere] outside those pages.
+  - `pageCardShape()`
+  - `pageCardScale()`: How much bigger or smaller than usual a page's own size makes cards that are fitted to the screen; 1 without one.
+  - `pageColumns()`: [usual] columns, more or fewer when the page has its own size.
 - `PlaceholderShimmer.kt`
   - `rememberPlaceholderShimmerOffsetState()`
   - `placeholderCardShimmer()`
@@ -215,6 +257,10 @@ to change a line, change the KDoc.
   - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.
   - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
   - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.
+- `SelectedTabFocus.kt`
+  - `LocalSelectedTab`: The tab of the [TabLine] around it that is selected attaches itself here (every shared tab does, by [selectedTabFocus]).
+  - `TabLine()`: A page's line of tabs, with its round buttons if they stand on the same line.
+  - `selectedTabFocus()`: On a shared tab: the selected one is where its [TabLine] sends the highlight.
 - `SevenBandEqualizerFaders.kt`
   - `SevenBandEqualizerFaders()`: TV-remote-friendly graphic EQ faders; Up/Down changes a band in 1 dB steps.
 - `Shimmer.kt`
@@ -247,17 +293,17 @@ to change a line, change the KDoc.
   - `skinCard()`: A card or tile in a page: clipped to [shape] and filled with [fill], with the theme's light edge.
   - `skinPanelAround()`: The [skinPanel] of a list in its page (the guide's), drawn [out] around it: the list itself keeps its place and size.
   - `drawFocusGlow()`: The glow round a highlighted card, as rings that fade outwards: nothing is blurred.
-  - `LocalDarkPanels`: True for what opens from Quick Settings: its pop-ups are dark and slightly see-through.
-  - `panelFill()`: The Classic fill of a panel or dialog: black and slightly see-through under [LocalDarkPanels], so its solid buttons stand out.
   - `skinControlBorder()`: The edge of a small control (tab, tile, top bar button): the theme's light rim, or [classic].
   - `skinRestFill()`: Fill of a resting button or tile drawn in see-through white: the theme's raised surface, or [classic].
   - `skinFocusFill()`: Fill of a highlighted button, row or tile whose own look only gains a ring: the theme's highlight, or [classic].
   - `skinControlRing()`: Edge of a highlighted button, row or tile: the theme's bright ring, or the accent ring.
+  - `skinShape()`: The theme's corner [corner] as a shape; round ends where it is `radii.full`.
+  - `skinControlShape()`: The shape of a button or a tab.
   - `skinNavFill()`: Fill of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic].
   - `skinNavContent()`: Text and icon of a side menu entry that is highlighted, or the page you are on: the theme's, or [classic].
   - `LocalPageUnderMenu`: How far the side menu's pill floats over the start of this page: pages paint under it (docs/THEMES.md).
   - `underSideMenu()`: A page's artwork, widened to run under the side menu's floating pill.
-  - `pageBackground()`: What a whole page is painted with, also under the side menu's floating pill.
+  - `pageBackground()`: What a whole page is painted with, also under the side menu's floating pill and up behind a phone's status bar.
 - `SourceStatusFilterChip.kt`
   - `SourceChipStatus`
   - `SourceChipItem`
@@ -372,8 +418,14 @@ to change a line, change the KDoc.
   - `LocalRecompositionHighlighterEnabled`
   - `recompositionHighlighter()`: A [Modifier] that draws a border around elements that are recomposing.
   - `RecompositionHighlighterFlag`
+- `RegionalDate.kt`
+  - `datePattern()`: The pattern for a date written the way [locale]'s region writes it: "EEEdMMM" is "Thu, Dec 24" in the US and "Thu 24 Dec" in the UK.
+  - `dateRange()`: "December 21 – 27", or "Dec 28 – Jan 3" across two months: from [start] to [end], as the region writes it.
 - `RtlKeyUtils.kt`
   - `RtlKeyUtils`
+- `SafePinning.kt`
+  - `SafePinnableContainer`: A list item's [PinnableContainer] that shrugs when the item is already gone.
+  - `SafePinning()`: Put inside a lazy list's item, around what can be highlighted.
 - `SmoothDownscaleTransformation.kt`
   - `SmoothDownscaleTransformation`
 - `StableHolders.kt`
@@ -429,10 +481,6 @@ to change a line, change the KDoc.
   - `NuvioMediaTokens`
   - `NuvioLayout`
   - `NuvioMedia`
-- `MaterialTones.kt`
-  - `hue()`: 0 to 360.
-  - `isGrey()`: White, black, or too grey to have a hue worth using.
-  - `MaterialTones`: The dark Material scheme of one [hue].
 - `MotionFocusTokens.kt`
   - `NuvioMotionDurations`
   - `NuvioMotionEasings`
@@ -446,10 +494,19 @@ to change a line, change the KDoc.
   - `SkinPanel`: What a floating panel (dialog, menu, drawer, side menu) is made of; null in a [NuvioSkin] = the plain card.
   - `SkinNavEntry`: Fill and ink of a highlighted entry whose text changes colour with it (menus, the side menu).
   - `SkinPageColors`: The redesigned Live TV pages' greys ([com.nuvio.tv.livetv.mui.Mui]).
+  - `SkinParts`: Corners, rings and growth of the shared parts (ui/components/Nuvio*.kt).
   - `NuvioSkin`: One theme, worked out for one colour theme.
+  - `SkinFont`: A font a theme can put on its headings, by name: the ones in the app.
+  - `SkinPaletteSpec`: The colours a theme puts in place of the colour theme's; null keeps its own.
+  - `SkinPanelSpec`: [SkinPanel] as values.
+  - `SkinNavSpec`
+  - `SkinPagesSpec`
+  - `SkinSpec`: A theme as plain values.
   - `NuvioSkins`
 - `PrimitiveTokens.kt`
   - `NuvioPrimitives`
+- `SeeThrough.kt`
+  - `faded()`: This colour at [part] of the strength it has.
 - `ShapeTokens.kt`
   - `NuvioRadiusTokens`
   - `NuvioShapeTokens`
@@ -465,6 +522,14 @@ to change a line, change the KDoc.
   - `NuvioSettingsSizes`
   - `NuvioSizeTokens`
   - `NuvioSizes`
+- `SkinTone.kt`
+  - `SkinTone`: One colour of a theme.
+  - `SkinPaint`: A colour, or several running into each other: from the top down, or from corner to corner ([diagonal]).
+  - `SkinPageLight`: The page's background, lit in places: how much of [light] is mixed in, from corner to corner.
+  - `SkinToneMixer`: Works out a theme's [SkinTone]s for one accent.
+  - `readable()`
+  - `hue()`: 0 to 360.
+  - `isGrey()`: White, black, or too grey to have a hue worth using.
 - `SpacingTokens.kt`
   - `NuvioScreenSpacing`
   - `NuvioRailSpacing`
@@ -493,6 +558,7 @@ to change a line, change the KDoc.
   - `LocalNuvioFocusRingStyle`
   - `NuvioTheme()`
   - `SettingsTheme()`: Settings pages and everything that opens from them use the theme picked for Settings (docs/THEMES.md).
+  - `SkinPreview()`: [content] in the theme [spec] with the accent in use, whatever theme is on: for the sample page.
   - `NuvioTheme`
 - `ThemeColors.kt`
   - `ThemeColorPalette`

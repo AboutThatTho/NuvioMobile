@@ -32,12 +32,13 @@ jobs:
           git fetch --depth=1 https://github.com/homelessbrian/NuvioPlusIPTV.git "$(cut -d' ' -f1 UPSTREAM_BASE)"
           python3 scripts/gen_map.py --check
 
-      # No new hard-coded UI text, text sizes or colours, no rows that cut off a highlighted button (docs/THEME.md); and the checks' own tests.
+      # No new hard-coded UI text, text sizes or colours, no rows that cut off a highlighted button, no new home-made parts (docs/THEME.md); and the checks' own tests.
       - name: Theme check
         run: |
           python3 scripts/check_hardcoded.py
           python3 scripts/check_clipping.py
-          PYTHONPATH=scripts python3 -m unittest scripts.tests.test_check_hardcoded scripts.tests.test_check_clipping
+          python3 scripts/check_shared_parts.py
+          PYTHONPATH=scripts python3 -m unittest scripts.tests.test_check_hardcoded scripts.tests.test_check_clipping scripts.tests.test_check_shared_parts
           python3 scripts/gen_theme_surfaces.py --check
 
       # Java, Gradle, the NDK, CMake and Go, with their downloads and Gradle's build cache kept between runs.
@@ -109,11 +110,16 @@ jobs:
 
       # A fixed key committed to the repo so every build can update the previous install.
       # To use your own private key instead, add a secret named LIVETV_KEYSTORE_BASE64
-      # (store password / key password "livetvfork", alias "livetv").
+      # (alias "livetv"). Either key's password is the secret LIVETV_KEY_PASSWORD.
       - name: Signing
         env:
           LIVETV_KEYSTORE_BASE64: ${{ secrets.LIVETV_KEYSTORE_BASE64 }}
+          LIVETV_KEY_PASSWORD: ${{ secrets.LIVETV_KEY_PASSWORD }}
         run: |
+          if [ -z "$LIVETV_KEY_PASSWORD" ]; then
+            echo "The LIVETV_KEY_PASSWORD secret is missing: add it under Settings -> Secrets and variables -> Actions." >&2
+            exit 1
+          fi
           if [ -n "$LIVETV_KEYSTORE_BASE64" ]; then
             printf '%s' "$LIVETV_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/key.jks"
           else
@@ -122,8 +128,8 @@ jobs:
           {
             echo "NUVIO_RELEASE_STORE_FILE=$RUNNER_TEMP/key.jks"
             echo "NUVIO_RELEASE_KEY_ALIAS=livetv"
-            echo "NUVIO_RELEASE_KEY_PASSWORD=livetvfork"
-            echo "NUVIO_RELEASE_STORE_PASSWORD=livetvfork"
+            echo "NUVIO_RELEASE_KEY_PASSWORD=$LIVETV_KEY_PASSWORD"
+            echo "NUVIO_RELEASE_STORE_PASSWORD=$LIVETV_KEY_PASSWORD"
           } >> "$GITHUB_ENV"
 
       - name: Name the test build

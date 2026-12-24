@@ -311,7 +311,6 @@
     <string name="music_integrations_subtitle">"Scrobbling, importação de playlists e o seu próprio servidor."</string>
     <string name="music_settings_detail_radio">"Inicia uma mistura de rádio quando a fila termina."</string>
     <string name="music_settings_detail_skip_silence">"Salta passagens longas de silêncio numa faixa."</string>
-    <string name="music_settings_pauses_in">"Faz pausa dentro de %1$s."</string>
     <string name="music_account_scan_or_go">"Leia o código com o telemóvel ou aceda a %1$s e introduza:"</string>
     <string name="music_settings_unsupported">"Não suportado neste dispositivo; a escolha é memorizada."</string>
     <string name="music_account_waiting_approve">"A aguardar a sua aprovação."</string>
@@ -325,7 +324,6 @@
     <string name="music_settings_detail_keep_playing">"A música continua enquanto explora filmes, a Live TV e as suas bibliotecas. Faz pausa quando um vídeo começa."</string>
     <string name="music_settings_downloads_mobile">"Os downloads podem usar dados móveis."</string>
     <string name="music_settings_detail_lyrics_speed">"A letra e o progresso acompanham a velocidade."</string>
-    <string name="music_settings_pauses_after">"Pausa a reprodução após o tempo escolhido."</string>
     <string name="music_webdav_subtitle">"Transmita música do seu próprio servidor."</string>
     <string name="music_waiting_for_phone">"A aguardar o seu telemóvel."</string>
     <string name="music_play_folder">"Reproduzir pasta"</string>

@@ -9,7 +9,6 @@
     <string name="iptv_multiview_multiview">मल्टीव्यू</string>
     <string name="iptv_multiview_layout">लेआउट</string>
     <string name="iptv_multiview_ok_apply_back_close">OK: लागू करें · वापस: बंद करें</string>
-    <string name="iptv_multiview_multiview_2">मल्टीव्यू</string>
     <string name="iptv_multiview_playback_paused_select_a_pane_to_retry_sound">प्लेबैक रुका हुआ है। आवाज़ फिर कोशिश करने के लिए पैन चुनें।</string>
     <string name="iptv_multiview_reconnecting">फिर से जुड़ रहे हैं…</string>
     <string name="iptv_multiview_sound">आवाज़</string>
@@ -33,7 +32,6 @@
     <string name="iptv_multiview_no_matching_channels">कोई मेल खाता चैनल नहीं है।</string>
     <string name="iptv_multiview_folded">मोड़ा हुआ</string>
     <string name="iptv_multiview_open">खुला</string>
-    <string name="iptv_multiview_no_program_info">कोई कार्यक्रम जानकारी नहीं है</string>
     <string name="iptv_multiview_playing_here">यहाँ चल रहा है</string>
     <string name="iptv_multiview_pane">पैन %1$d</string>
     <string name="iptv_multiview_current">मौजूदा</string>

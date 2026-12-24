@@ -5,9 +5,11 @@ isn't covered, extend the shared piece named here instead of drawing your own.
 
 ## 1. Nuvio's stock theme, for everything
 
-Owner, Dec 15: the app uses Nuvio's stock theme for everything, with no exceptions. Upstream screens stay as
-upstream draws them; our screens, menus, dialogs and panels are drawn the way Nuvio draws its own. When in doubt,
-find the nearest upstream screen and match it.
+Owner, Dec 15: the app uses Nuvio's stock theme for everything, with no exceptions. Our screens, menus, dialogs and
+panels are drawn the way Nuvio draws its own. When in doubt, find the nearest upstream screen and match it. Upstream's
+screens keep their layout, but every colour, button, tab, tile, corner and highlight on them follows the theme too
+(owner, Dec 23). The only exceptions: team colours, brand logos, nuTube's black comments panel, and the layout of the
+phone's own Live TV page.
 
 - Colours, spacing, corner radii, shapes, text styles, sizes and the focus ring come from `NuvioTheme`
   (`ui/theme`): `NuvioTheme.colors`, `.spacing`, `.radii`, `.shapes`, `.textStyles`, `.sizes`, `.focusRing`.
@@ -15,6 +17,12 @@ find the nearest upstream screen and match it.
   or, for a single feature's palette, into that feature's named set (`SportsLook`, `LiveLook`, `GuideColors`, `NuTubeColors`).
 - Dialogs, panels, menus and highlights are drawn by the shared pieces, so that they follow the theme the user picked
   (Classic or Glass): `docs/THEMES.md`, checked by `scripts/gen_theme_surfaces.py`.
+- A page's background goes up behind a phone's status bar: paint it with `Modifier.pageBackground(NuvioTheme.colors.Page)`
+  (not `.background`), and put `.behindStatusBar()` after the size of a picture or glow drawn behind a page
+  (`mobile/MobileStatusBarRoom.kt`). Neither changes anything on a TV.
+- Upright on a phone the top of a page is one line, `MobileTopLine`: tabs at the start, the page's buttons at the end, no
+  page name (owner, Dec 23). Every page has the bottom bar, and a page inside a page says so with `MobileInnerPage()`,
+  which gives it the Back button.
 - Layout follows Nuvio's: its Home layouts, its settings rows on settings pages, its cards and rows elsewhere.
 
 ## 2. Menus are Nuvio's menus
@@ -73,6 +81,42 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
 - Request focus with `tryRequestFocus()` (`ui/util`), never `runCatching { requestFocus() }.isSuccess`.
 - No dead ends: every screen can be left with the D-pad and Back. Back returns focus to where it came from.
 
+### Buttons
+
+- Every button is `NuvioActionButton` (a name, an optional icon), `NuvioRoundButton` (only an icon) or, for an inside of
+  its own, `NuvioButtonSurface` (`ui/components/NuvioButtons.kt`). They take their size, colours, edge and highlight
+  from the theme, and handle the remote, a tap and a long press. Don't draw one, and don't add `mobileTap` to one.
+- `selected`: it is on, or the choice in use (a tab's look). `primary`: the main action of a pop-up, in the accent.
+- `SettingsDialogActionButton`, `NuvioDialogButton`, `MusicButton`, `MusicRoundButton`, `PillButton` (Recordings) and
+  `SportsAction` are names ported code uses; inside they only call these. New code uses the shared ones.
+- `NuvioButtonLook` is the button drawn only, for a bar that moves the highlight itself (the players' bars, a panel that
+  reads the keys). It takes no focus and no press.
+
+### Shared parts
+
+One of each, in `ui/components`; pages and ported code call them and draw none of their own:
+
+- `NuvioSwitch`: the on/off switch at the end of a row (never Material's `Switch`). The row takes the press.
+- `NuvioGroupHeading`: the small heading over a group of rows in a panel, a dialog or Settings.
+- `NuvioMessage`: what a page says when it has nothing or couldn't load, with its one button. `EmptyScreenState`,
+  `MuiCalEmpty` and `MusicEmptyState` call it.
+- `LoadingIndicator`: the spinner, `size` smaller beside a line of text (`LoadingSpinner`).
+- `Modifier.nuvioFieldLook(focused)`: a text box's fill, corner, edge and highlight.
+- `Modifier.nuvioRowLook(focused, shape, rest)`: a list row's highlight and ring. `LiveFocusRow`, `GearRow`, `liveCellLook` and
+  `musicHighlight` call it.
+- `NuvioSectionHeading`: the heading over a row or a section of a page, in two sizes (`small` for pages with many short
+  rows). It keeps Nuvio's size on the pages that are laid out at another scale (`LocalNuvioDensity`).
+- `NuvioTile`: a poster, a picture or a card that takes OK, hold OK, tap and long press itself. A tile that handles its own
+  keys uses `Modifier.nuvioTileLook(focused, shape, fill, edge)` on the part that is highlighted, and the redesigned pages
+  `MuiFocusBox(card = true)`. All three draw the theme's ring and lift (`SkinParts`; Nuvio's posters': 1.02, at most 8 dp across) and Glass glow; none
+  on a phone. Never type a tile's ring or growth in a page. Its size and corners come from `PageCards.kt`.
+- `MuiFocusBox(row = true)`: a list row on the redesigned pages, with the look of `nuvioRowLook`. Keep the row's own fill
+  clear while it has the highlight. `nuvioRowLook(edge)` draws a line round a row that looks like a card.
+- `NuvioMenuRow`: a line of a menu or a choosing list: its name, what it is set to, a tick when it is the one picked.
+- `NuvioPageTop`: the top of a page that has a name instead of tabs: Back or an icon, the name, a line under it, what
+  belongs beside the name, and the page's buttons at the end (on an upright phone, under the name). `MusicPageHeader` and
+  `DiscoverPageTitle` call it. A page with tabs uses `MuiTopLine`.
+
 ### Tabs
 
 - Every strip of tabs or filter chips uses Nuvio's tab, the look of Library's Saved / Cloud / Servers:
@@ -87,10 +131,21 @@ Confirmations, text entry, forms and messages use upstream's `NuvioDialog` (`ui/
   All / Songs / Videos, nuTube's Pinned line and search filters, a player's Lyrics / Up next) look the same everywhere: the tab's own look, a size smaller.
   `NuvioSubTab`, or `MuiSubTab` on the redesigned pages. No underlines.
 - **One size for every page:** main tabs are `NUVIO_TAB_ROUND` tall and second rows `NUVIO_SUB_TAB_HEIGHT`
-  (`NuvioTabs.kt`); the redesigned pages' `MuiTopRound` and `MuiSubTab` work theirs out from those. Never type a tab's
+  (`NuvioTabs.kt`); the redesigned pages' `MuiTab`, `MuiTopRound` and `MuiSubTab` work theirs out from those. Never type a tab's
   height or text size in a page, or pad the bar's row above and below (it squashes them).
-- **Tabs always show their names.** Only Sports' sport icons are round until picked (there are too many to fit). Round
-  buttons that aren't tabs (search, settings, tools) stay icons.
+  `scripts/gen_theme_surfaces.py --check` fails on a page that draws a tab by hand; Nuvio's own strips are named there.
+- **Main tabs are words only, as Library's**: `NuvioTab`, or `MuiTab` on the redesigned pages. No icon beside the name.
+  A button among them that opens a list has an arrow (Discover's kind, Sports' day). Too many to fit go on a second row, as Sports' sports do. Round buttons that aren't tabs (search, settings, tools) stay icons.
+- **Up lands on the tab you are on**: put a page's line of tabs, with the buttons beside them, in `TabLine { … }`
+  (`ui/components/SelectedTabFocus.kt`). The shared tabs do the rest; without it Up picks whichever button is nearest.
+- **Closing the side menu goes back to where you were**: `Modifier.menuReturn()` on the page's full-size
+  container (`ui/components/MenuReturn.kt`). The shared tabs, buttons, tiles and cards are known to it; a home-made one
+  needs `Modifier.knownToMenu()`.
+- **A banner or panel that follows the highlight** changes in one go, once the next one's pictures are in, and keeps its
+  size (Sports' `SportsHighlight(ready = …)`). No fading one into the other: the page dims on every step.
+- **A page with tabs stays still** as you go along them: `MuiStillScroll { … }` round its list (Sports' game page).
+- A gear and a magnifying glass at the top of a page stay plain icons when highlighted (`MuiTopRound(iconOnly = true)`,
+  `NuvioRoundButton`). An icon that needs explaining shows its name while highlighted.
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
@@ -107,20 +162,24 @@ A highlighted button grows. Whatever scrolls cuts off what passes its edges, and
   the top and bottom of a list whose rows grow. To keep the first button in line with the page, take the room off the page's own margin.
 - **A row longer than the screen** also scrolls its buttons well inside its edges, not just up to them:
   `CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec)`.
-- **Buttons side by side:** the lift is `nuvioLift(width)`: 10%, but at most 5 dp a side, so a long name can't reach the
-  button beside it. `NuvioTab`, `MusicButton` and `MuiPill` do this themselves; a hand-made one uses it too, never a plain 1.1. Leave at
+- **Buttons side by side:** the lift is `nuvioLift(width)`: the theme's, 10% in ours, but at most 5 dp a side, so a long name can't reach the
+  button beside it. `NuvioTab`, `NuvioActionButton` and `MuiPill` do this themselves; a hand-made one uses it too, never a plain 1.1. Leave at
   least `NuvioTheme.spacing.sm` between them (`Arrangement.spacedBy`), also when the ones at rest have no background.
 - **`python scripts/check_clipping.py`** (CI runs it) finds rows that scroll sideways without that room. If nothing in the row grows,
   say so: `// clip-check: ok: <why>`.
 - **`compose.assertNothingCutOff { settle() }`** (`app/src/test/.../ui/testing/NothingCutOff.kt`) draws the page, highlights every button in turn and
   fails if one is cut off on any side, covers another or lies over text. Every new or changed page, menu, dialog and settings
   section gets a test that calls it; `DiscoverPagesTest` is the one to copy. Give it the longest names and enough items to fill the rows.
+  A phone highlights nothing: its test calls `compose.assertTapsFit { … }` instead, which checks what takes a tap.
 
 ## 5. Text and phones
 
 - All visible text is in string resources (`docs/INDEX.md`, "Strings"). No hard-coded English in Kotlin.
 - Phone-only changes are gated with `MobileMode.scaffoldShown`; taps use `Modifier.mobileTap`. The TV must not
   change (`mobile/README.md`).
+- **No highlight by touch:** on a phone nothing takes the focus except a text box, or a page as a whole; a keyboard or
+  controller brings the highlight back (`mobile/MobileNoHighlight.kt`, at the root of every window). So a phone feature
+  must never wait for something to be focused, and what is picked needs its own colour.
 
 ## 6. Menus moved
 
@@ -170,6 +229,19 @@ let new hard-coding in. Meant on purpose (a QR code's white, a brand's colour): 
 `// theme-check: ok: <why>`. A file that is a table of colours (team colours) has `theme-check: off` at the top.
 Run it before committing a UI change: `python scripts/check_hardcoded.py`.
 
+**Home-made parts** are checked the same way by `python scripts/check_shared_parts.py`, over the whole app with Music and
+Nuvio's own screens: a highlight drawn by hand, a TV `Button`, `Card` or `Surface` used as it comes, a corner typed in, a font
+picked in a page, a shared tab or button given a height or size of its own, and anything the remote can stand on
+(`.focusable()`) that a finger can't use. The counts of today are `scripts/shared_parts_baseline.txt` and only go down; a new file gets none. It
+names the file and the shared part to use. After moving a page to the shared parts, lower it with `--update`. `scripts/` is
+ignored by git: add a new script with `git add -f`.
+
+**Dates** with a day and a month use `datePattern("EEEdMMM")` (`ui/util/RegionalDate.kt`), never a typed-in "d MMM": it
+puts them in the order of the user's region.
+
+Translations do not follow the English by themselves. After adding or rewording a text, and after a merge, run
+`python scripts/check_translations.py`: it names every text a language was left behind on.
+
 ## 8. Cards and tiles: one size across the app
 
 A card of the same kind is the same size on every page, and follows the user's poster size (Settings > Layout,
@@ -183,7 +255,11 @@ A card of the same kind is the same size on every page, and follows the user's p
 - **Music:** square covers are as wide as Home's posters, `rememberMusicCoverSize()`; videos are the wide card,
   `rememberMusicVideoWidth()` (`music-tv/`, `MusicControls.kt`).
 - **App tiles:** the launcher's tile size and shape settings (`core/apps`).
-- Corners, the gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
+- **A page's own size and corners** (Settings > Layout > Poster Card): each page is drawn inside `WithPageCards`
+  (`ui/components/PageCards.kt`), and the sizes above follow it by themselves. A poster page takes its width from
+  `pageCardWidth()`, a grid its columns from `pageColumns()`, and every card its corners from `pageCorner()` or
+  `pageCardShape()`. Home keeps the main setting. A new page gets a line in `CardPage`.
+- The gap between cards, the focus ring and how far a focused card grows are the theme's, the same on every row.
 - On a phone, sizes come from `mobile/` (`mobileDp`), never a second set in the screen.
 
 ## 9. Bringing in someone else's code

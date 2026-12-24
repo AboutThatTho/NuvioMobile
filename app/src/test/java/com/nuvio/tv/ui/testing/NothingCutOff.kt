@@ -65,6 +65,35 @@ fun ComposeContentTestRule.assertNothingCutOff(skip: (String) -> Boolean = { fal
     assertTrue("Cut off or covered (docs/THEME.md):\n" + problems.joinToString("\n"), problems.isEmpty())
 }
 
+/**
+ * The same for a phone, where nothing is highlighted: everything that takes a tap fits across the screen (a row that
+ * scrolls sideways may run on), covers nothing else that does, and is not squashed. [page] is called for each part of a
+ * long page: scroll on and say whether there was more.
+ */
+fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
+    val tappable = SemanticsMatcher.keyIsDefined(SemanticsActions.OnClick)
+    val problems = linkedSetOf<String>()
+    var checked = 0
+    do {
+        val all = onAllNodes(tappable).fetchSemanticsNodes(atLeastOneRootRequired = false).filter { it.boundsInRoot.height > SLACK }
+        for (node in all) {
+            checked++
+            val whole = node.drawn(cut = false)
+            val seen = node.drawn()
+            val runsOn = generateSequence(node.parent) { it.parent }.any { it.config.getOrNull(SemanticsProperties.HorizontalScrollAxisRange) != null }
+            if (!runsOn && (seen.left - whole.left > SLACK || whole.right - seen.right > SLACK)) problems += "\"${node.name()}\" does not fit across: $seen of $whole"
+            if (whole.width < MIN_TAP * density.density || whole.height < MIN_TAP * density.density) problems += "\"${node.name()}\" is too small to tap: $whole"
+            val family = node.family()
+            all.filter { it.id !in family && it.root === node.root && it.drawn().overlaps(seen) }
+                .forEach { problems += "\"${node.name()}\" covers part of \"${it.name()}\": $seen and ${it.drawn()}" }
+        }
+    } while (page())
+    assertTrue("Nothing on the screen takes a tap, so nothing was checked", checked > 0)
+    assertTrue("Cut off, covered or too small (docs/THEME.md):\n" + problems.joinToString("\n"), problems.isEmpty())
+}
+
+private const val MIN_TAP = 24 // dp, the least that can be hit with a finger
+
 private fun Rect.overlaps(other: Rect) = intersect(other).let { it.width > SLACK && it.height > SLACK }
 
 /**

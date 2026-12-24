@@ -3161,7 +3161,7 @@
   <string name="appearance_launcher_artwork">Εικόνα εκκίνησης</string>
   <string name="appearance_launcher_artwork_subtitle">Επιλέξτε πώς εμφανίζεται το Nuvio στην αρχική οθόνη του TV σας</string>
   <string name="ambient_mode_title">Λειτουργία περιβάλλοντος</string>
-  <string name="ambient_mode_subtitle">Εμφάνιση εικόνων από τους καταλόγους σας όταν η τηλεόραση είναι σε αδράνεια</string>
+  <string name="ambient_mode_subtitle">Εμφάνιση εικόνων από τους καταλόγους σας ή δικών σας φωτογραφιών όταν η τηλεόραση είναι σε αδράνεια</string>
   <string name="ambient_mode_enabled_subtitle">Γέμισμα της οθόνης με εικόνες φόντου μετά από περίοδο χωρίς είσοδο από το τηλεχειριστήριο</string>
   <string name="ambient_mode_timeout">Έναρξη μετά από</string>
   <string name="ambient_mode_timeout_subtitle">Πόση ώρα να περιμένει πριν ξεκινήσει η Λειτουργία περιβάλλοντος</string>
@@ -3349,4 +3349,5 @@
     <string name="profile_pin_unlock_action">Ξεκλείδωμα</string>
     <string name="subtitle_on">Ενεργό</string>
     <string name="livetv_guide_filter_unknown_help">Ενεργοποιήστε τη «Συμπερίληψη άγνωστων γλωσσών» στα φίλτρα καναλιών για να εμφανίζονται ροές χωρίς ετικέτα γλώσσας.</string>
+    <string name="settings_integrations_subtitle">Οι λογαριασμοί παρακολούθησης και οι υπηρεσίες με τις οποίες συνεργάζεται το Nuvio</string>
 </resources>

@@ -161,7 +161,6 @@ internal fun MusicCollectionHeader(
             Text(
                 text = title,
                 color = MusicPalette.text,
-                fontFamily = MusicDisplay,
                 fontSize = if (cover == null && !upright) MusicType.Hero else MusicType.Display,
                 lineHeight = MusicType.HeadingLine,
                 fontWeight = FontWeight.Bold,
