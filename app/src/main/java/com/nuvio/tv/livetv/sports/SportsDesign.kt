@@ -963,7 +963,9 @@ internal fun SportsDialog(
             header?.invoke()
             // The highlighted button grows by a share of its width: a wide pop-up needs more room at its sides.
             val sides = if (rememberIsPhoneDevice()) NuvioTheme.spacing.xl else maxOf(NuvioTheme.spacing.xl, width * 0.05f + NuvioTheme.spacing.sm)
-            Column(Modifier.padding(horizontal = sides, vertical = NuvioTheme.spacing.xl)) { content() }
+            androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.ui.components.LocalButtonRest provides NuvioTheme.colors.SurfaceVariant) {
+                Column(Modifier.padding(horizontal = sides, vertical = NuvioTheme.spacing.xl)) { content() }
+            }
         }
     }
 }

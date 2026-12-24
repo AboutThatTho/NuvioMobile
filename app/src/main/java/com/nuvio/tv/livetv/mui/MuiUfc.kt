@@ -178,7 +178,7 @@ internal fun MuiUfcPage(
                         UfcPoster(art, next, Modifier.fillMaxHeight().aspectRatio(2f / 3f))
                         Spacer(Modifier.width(24.dp))
                         Column(Modifier.weight(1f)) {
-                            val whenText = dayFmt.format(Date(next.startMs)).uppercase() + (if (hasRealTime(next)) " " + formatClock(next.startMs, use24h) else "")
+                            val whenText = com.nuvio.tv.livetv.sports.dayWord(ctx, next.startMs, now).uppercase() + (if (hasRealTime(next)) " " + formatClock(next.startMs, use24h) else "")
                             MuiText(stringResource(R.string.live_next_event, whenText), size = 15, weight = FontWeight.Bold, color = Color(0xFFE6E8EC))
                             MuiText(next.title, size = if (rememberIsMobileView()) 24 else 36, strong = true, maxLines = 2, modifier = Modifier.padding(top = 4.dp))
                             val sub = listOfNotNull(next.subtitle, next.note).filter { it.isNotBlank() }.joinToString(" · ")

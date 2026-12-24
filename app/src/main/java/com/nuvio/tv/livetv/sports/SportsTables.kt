@@ -743,12 +743,12 @@ internal fun TeamCard(
                 TeamLogo(team, 46.dp)
                 Spacer(Modifier.width(12.dp))
                 Column(Modifier.weight(1f)) {
-                    LiveText(team.fullName.ifBlank { team.name } + if (following) " ★" else "", size = SportsType.Large, weight = FontWeight.Black)
+                    LiveText(team.fullName.ifBlank { team.name }, size = SportsType.Large, weight = FontWeight.Bold)
                     val where = listOfNotNull(
                         if (hide) null else t?.placeText(team.id, context),
                         SportsCatalog.league(team.leagueId)?.name
                     ).distinct().joinToString(" · ")
-                    if (where.isNotBlank()) LiveText(where, color = NuvioColors.TextPrimary.copy(alpha = 0.85f), size = SportsType.Small, weight = FontWeight.Bold)
+                    if (where.isNotBlank()) LiveText(where, color = NuvioColors.TextPrimary.copy(alpha = 0.85f), size = SportsType.Small)
                 }
             }
         }
@@ -759,13 +759,13 @@ internal fun TeamCard(
                 PlayerProfile(who, team)
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SportsAction("‹  " + sportsText(R.string.sportsui_back), modifier = Modifier.focusRequester(first), onClick = { picked = null })
+                    SportsAction(sportsText(R.string.sportsui_back), modifier = Modifier.focusRequester(first), onClick = { picked = null })
                 }
             } else {
                 PlayerList(roster!!, first, onPick = { picked = it })
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    SportsAction("‹  " + sportsText(R.string.sportsui_back), onClick = { playersView = false })
+                    SportsAction(sportsText(R.string.sportsui_back), onClick = { playersView = false })
                 }
             }
             return@SportsDialog
@@ -774,7 +774,7 @@ internal fun TeamCard(
             AllGames(team, list, hide, now, use24h, first, onOpen)
             Spacer(Modifier.height(10.dp))
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                SportsAction("‹  " + sportsText(R.string.sportsui_back), onClick = { allGames = false })
+                SportsAction(sportsText(R.string.sportsui_back), onClick = { allGames = false })
             }
             return@SportsDialog
         }
@@ -802,20 +802,20 @@ internal fun TeamCard(
             LiveText(sportsText(R.string.sportsui_no_games_known), color = SportsLook.Dim, size = SportsType.Small)
         }
         Spacer(Modifier.height(12.dp))
-        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
             var firstSet = false
             fun f(): Modifier = if (!firstSet) { firstSet = true; Modifier.focusRequester(first) } else Modifier
             val liveMatch = live?.let { matches[it.id]?.firstOrNull() }
             if (live != null && liveMatch != null) {
-                SportsAction("▶  " + sportsText(R.string.sportsui_watch_now), modifier = f(), onClick = { onWatch(live) })
+                SportsAction(sportsText(R.string.sportsui_watch_now), modifier = f(), onClick = { onWatch(live) })
             } else if (next != null && next.hasTime) {
                 val on = follows.reminders.any { it.eventId == next.id }
-                SportsAction(stringResource(if (on) R.string.iptv_sports_reminder_set else R.string.iptv_sports_remind_me), modifier = f(), selected = on, onClick = {
+                SportsAction(stringResource(if (on) R.string.mui7_reminder_on else R.string.mui7_reminder_set), modifier = f(), selected = on, onClick = {
                     viewModel.repo.toggleReminder(next)
                     LiveTvNotice.show(sportsText(if (on) R.string.sportsui_reminder_cancelled else R.string.sportsui_reminder_will))
                 })
             }
-            SportsAction(stringResource(if (following) R.string.iptv_sports_following_star else R.string.iptv_sports_follow_star), modifier = f(), selected = following, onClick = { viewModel.repo.toggleTeam(team) })
+            SportsAction(stringResource(if (following) R.string.iptv_sports_following else R.string.mui_follow), modifier = f(), selected = following, onClick = { viewModel.repo.toggleTeam(team) })
             if (list.isNotEmpty()) SportsAction(stringResource(R.string.iptv_sports_all_their_games), modifier = f(), onClick = { allGames = true })
             if (roster != null) SportsAction(stringResource(R.string.iptv_sports_players), modifier = f(), onClick = { playersView = true })
             (live ?: next)?.let { ev -> SportsAction(stringResource(R.string.iptv_sports_game_info), modifier = f(), onClick = { onOpen(ev) }) }
@@ -846,23 +846,23 @@ private fun cardStats(t: Standings, r: StandingsRow, ordinalFormat: android.icu.
 @Composable
 private fun StatBox(@StringRes label: Int, value: String, modifier: Modifier) {
     Column(
-        modifier.clip(RoundedCornerShape(9.dp)).background(SportsLook.CardRaised)
+        modifier.clip(RoundedCornerShape(9.dp)).background(SportsLook.Card)
             .border(1.dp, SportsLook.Border, RoundedCornerShape(9.dp))
             .padding(horizontal = 9.dp, vertical = 6.dp)
     ) {
-        LiveText(stringResource(label), color = SportsLook.Dim, size = 8.sp, weight = FontWeight.Black)
+        LiveText(stringResource(label), color = SportsLook.Dim, size = SportsType.Tiny)
         val color = when {
-            label == R.string.iptv_sports_stat_streak && value.startsWith("W") -> Color(0xFF5FD38D)
-            label == R.string.iptv_sports_stat_streak && value.startsWith("L") -> Color(0xFFE05A4F)
-            else -> Color.White
+            label == R.string.iptv_sports_stat_streak && value.startsWith("W") -> SportsLook.Good
+            label == R.string.iptv_sports_stat_streak && value.startsWith("L") -> SportsLook.Bad
+            else -> NuvioColors.TextPrimary
         }
-        LiveText(value, color = color, size = SportsType.Title, weight = FontWeight.Black)
+        LiveText(value, color = color, size = SportsType.Title, weight = FontWeight.Bold)
     }
 }
 
 @Composable
 private fun CardHeading(text: String) {
-    LiveText(text, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Black, modifier = Modifier.spokenHeading().padding(top = 8.dp, bottom = 3.dp))
+    LiveText(text, color = SportsLook.Dim, size = SportsType.Tiny, weight = FontWeight.Medium, modifier = Modifier.spokenHeading().padding(top = 8.dp, bottom = 3.dp))
 }
 
 /** One of the team's games on its card: W/D/L, the opponent, the date, the score (or the time). */
@@ -882,11 +882,11 @@ private fun CardGame(ev: SportsEvent, team: TeamInfo, hide: Boolean, now: Long, 
                 ),
                 contentAlignment = Alignment.Center
             ) { LiveText(result.toString(), color = NuvioColors.TextPrimary, size = SportsType.Tiny, weight = FontWeight.Black) }
-            else -> Spacer(Modifier.width(18.dp))
+            ev.state != GameState.PRE -> Spacer(Modifier.width(18.dp)) // In line with the results above and below
         }
-        Spacer(Modifier.width(9.dp))
+        if (ev.state != GameState.PRE) Spacer(Modifier.width(9.dp))
         val vs = if (us?.home == true) (if (sport.homeFirst) "v " else "v ") else "@ "
-        LiveText(vs + (them?.team?.name ?: ev.title), size = SportsType.Small, weight = FontWeight.ExtraBold)
+        LiveText(vs + (them?.team?.name ?: ev.title), size = SportsType.Small, weight = FontWeight.SemiBold)
         val whenText = when (ev.state) {
             GameState.LIVE -> displayStatus(context, ev).orEmpty()
             GameState.PRE -> dayWord(context, ev.startMs, now) + " " + startLabel(context, ev, use24h)
@@ -894,7 +894,7 @@ private fun CardGame(ev: SportsEvent, team: TeamInfo, hide: Boolean, now: Long, 
         }
         LiveText("  ·  $whenText", color = SportsLook.Dim, size = SportsType.Small, modifier = Modifier.weight(1f))
         if (!hide && us?.score != null && them?.score != null && (ev.state == GameState.POST || ev.state == GameState.LIVE)) {
-            LiveText("${us.score}–${them.score}", size = SportsType.Small, weight = FontWeight.Black)
+            LiveText("${us.score}–${them.score}", size = SportsType.Small, weight = FontWeight.Bold)
         }
     }
 }

@@ -37,6 +37,8 @@ Everything since 1.2.6-beta.1.
 - Side Menu: You can show the new launcher logo at the top of the side menu, in your app icon's color (off to start with, so the pages fill the menu).
 - Side Menu: The line above nuTube can be turned off.
 - Glass and Material themes: the side menu floats clear of the screen edge, with more breathing room between it and the page.
+- Going up to a page's tabs always lands on the tab you are on.
+- Closing the side menu on Sports, Library, Apps, Discover, Search, Music, Calendar, Recordings and Downloads goes back to what you had highlighted.
 
 ### Home
 
@@ -89,6 +91,13 @@ Everything since 1.2.6-beta.1.
 
 ### Sports and Calendar
 
+- Sports has four tabs: My Sports, All Events, League Networks and Tables. Under All Events, one row has a button for the day and the sports by name instead of symbols.
+- Sports: the banner says which day a game is on, and it and the table no longer flash or change size as you move between games.
+- Sports: Back from a league's page goes back to where you opened it.
+- Sports: a game page's buttons show their names, its top stays still as you move along its tabs, and following its teams is one Follow button.
+- Sports: hiding scores is in Sports settings.
+- Sports: an add-on's message ("Please reinstall the addon") is no longer listed as a channel.
+- League Networks shows what's on at the top of the page until you play a channel.
 - A Home row can mix any sports and leagues you choose.
 - A 45-second Score Delay choice.
 - Calendar shows your teams' games on cards in their team colors.
