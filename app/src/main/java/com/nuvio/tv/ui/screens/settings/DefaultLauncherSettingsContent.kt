@@ -253,7 +253,6 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
             description = stringResource(
                 when (background) {
                     AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow_desc
-                    AppsBackdropMode.APP_COLOUR -> R.string.launcher_settings_background_app_colour_desc
                     AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork_desc
                     AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom_desc
                 }
@@ -509,7 +508,6 @@ private fun AppNameMode.label(): String = stringResource(
 private fun AppsBackdropMode.label(): String = stringResource(
     when (this) {
         AppsBackdropMode.GLOW -> R.string.launcher_settings_background_glow
-        AppsBackdropMode.APP_COLOUR -> R.string.launcher_settings_background_app_colour
         AppsBackdropMode.ARTWORK -> R.string.launcher_settings_background_artwork
         AppsBackdropMode.CUSTOM -> R.string.launcher_settings_background_custom
     }

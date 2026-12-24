@@ -442,8 +442,6 @@
 <string name="launcher_settings_names_always">Always</string>
 <string name="launcher_settings_app_background">App Background</string>
 <string name="launcher_settings_background_glow">Glow</string>
-    <string name="launcher_settings_background_app_colour">App Colour</string>
-    <string name="launcher_settings_background_app_colour_desc">Behind Home while an app is highlighted: a glow in that app\'s main colour, like red for YouTube.</string>
 <string name="launcher_settings_background_artwork">App artwork</string>
 <string name="launcher_settings_wallpaper">Custom Picture</string>
 <string name="launcher_settings_change">Change</string>

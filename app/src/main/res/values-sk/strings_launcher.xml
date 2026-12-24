@@ -246,8 +246,6 @@
     <string name="launcher_settings_names_focused">"Pri zvýraznení"</string>
     <string name="launcher_settings_app_background">"Pozadie aplikácie"</string>
     <string name="launcher_settings_background_glow">"Žiara"</string>
-    <string name="launcher_settings_background_app_colour">"Farba aplikácie"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Za Domov, kým je aplikácia zvýraznená: žiara v hlavnej farbe tej aplikácie, napríklad červená pre YouTube."</string>
     <string name="launcher_settings_background_artwork">"Grafika aplikácie"</string>
     <string name="launcher_settings_wallpaper">"Vlastný obrázok"</string>
     <string name="launcher_settings_home_desc_works">"Home na ovládači otvára Nuvio. Výberom spustíte nastavenie znova."</string>

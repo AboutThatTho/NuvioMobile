@@ -246,8 +246,6 @@
     <string name="launcher_settings_names_focused">"選取時"</string>
     <string name="launcher_settings_app_background">"應用程式背景"</string>
     <string name="launcher_settings_background_glow">"光暈"</string>
-    <string name="launcher_settings_background_app_colour">"應用程式顏色"</string>
-    <string name="launcher_settings_background_app_colour_desc">"應用程式醒目顯示時首頁後方：該應用程式主色的光暈，例如 YouTube 為紅色。"</string>
     <string name="launcher_settings_background_artwork">"應用程式圖像"</string>
     <string name="launcher_settings_wallpaper">"自訂圖片"</string>
     <string name="launcher_settings_home_desc_works">"遙控器上的主畫面鍵會開啟 Nuvio。選取即可重新執行設定。"</string>

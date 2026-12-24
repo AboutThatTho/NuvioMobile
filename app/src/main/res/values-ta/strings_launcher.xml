@@ -246,8 +246,6 @@
     <string name="launcher_settings_names_focused">"தேர்வில் இருக்கும்போது"</string>
     <string name="launcher_settings_app_background">"ஆப் பின்னணி"</string>
     <string name="launcher_settings_background_glow">"ஒளிர்வு"</string>
-    <string name="launcher_settings_background_app_colour">"ஆப்பின் நிறம்"</string>
-    <string name="launcher_settings_background_app_colour_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: அந்த ஆப்பின் முக்கிய நிறத்தில் ஒளிர்வு, YouTube-க்கு சிவப்பு போல."</string>
     <string name="launcher_settings_background_artwork">"ஆப்பின் படம்"</string>
     <string name="launcher_settings_wallpaper">"தனிப்பயன் படம்"</string>
     <string name="launcher_settings_home_desc_works">"ரிமோட்டின் முகப்பு பொத்தான் Nuvio-ஐத் திறக்கிறது. மீண்டும் அமைக்கத் தேர்ந்தெடுக்கவும்."</string>

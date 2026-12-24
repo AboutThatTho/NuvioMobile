@@ -249,8 +249,6 @@
     <string name="launcher_settings_names_focused">"בסימון"</string>
     <string name="launcher_settings_app_background">"רקע האפליקציה"</string>
     <string name="launcher_settings_background_glow">"זוהר"</string>
-    <string name="launcher_settings_background_app_colour">"צבע האפליקציה"</string>
-    <string name="launcher_settings_background_app_colour_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: זוהר בצבע הראשי של האפליקציה, למשל אדום ל-YouTube."</string>
     <string name="launcher_settings_background_artwork">"גרפיקה של האפליקציה"</string>
     <string name="launcher_settings_wallpaper">"תמונה מותאמת"</string>
     <string name="launcher_settings_home_desc_works">"Home בשלט פותח את Nuvio. בחרו כדי להריץ שוב את ההגדרה."</string>

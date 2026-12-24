@@ -246,8 +246,6 @@
     <string name="launcher_settings_names_focused">"Kijelöléskor"</string>
     <string name="launcher_settings_app_background">"Alkalmazás háttere"</string>
     <string name="launcher_settings_background_glow">"Ragyogás"</string>
-    <string name="launcher_settings_background_app_colour">"Alkalmazás színe"</string>
-    <string name="launcher_settings_background_app_colour_desc">"A Kezdőlap mögött, ha egy alkalmazás ki van jelölve: ragyogás az alkalmazás fő színében, például piros a YouTube-nál."</string>
     <string name="launcher_settings_background_artwork">"Alkalmazás képe"</string>
     <string name="launcher_settings_wallpaper">"Egyéni kép"</string>
     <string name="launcher_settings_home_desc_works">"A távirányító Home gombja a Nuviót nyitja meg. Válaszd ki, ha újra végigmennél a beállításon."</string>

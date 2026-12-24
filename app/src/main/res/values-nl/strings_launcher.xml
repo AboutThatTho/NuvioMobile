@@ -250,8 +250,6 @@
     <string name="launcher_settings_names_focused">"Indien gemarkeerd"</string>
     <string name="launcher_settings_app_background">"App-achtergrond"</string>
     <string name="launcher_settings_background_glow">"Gloed"</string>
-    <string name="launcher_settings_background_app_colour">"App-kleur"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Achter Home als een app is gemarkeerd: een gloed in de hoofdkleur van die app, zoals rood voor YouTube."</string>
     <string name="launcher_settings_background_artwork">"App-illustratie"</string>
     <string name="launcher_settings_wallpaper">"Eigen afbeelding"</string>
     <string name="launcher_settings_home_desc_works">"Home op je afstandsbediening opent Nuvio. Selecteer om het instellen opnieuw te doen."</string>

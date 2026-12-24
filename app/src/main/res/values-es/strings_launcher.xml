@@ -248,8 +248,6 @@
     <string name="launcher_settings_names_focused">"Al resaltar"</string>
     <string name="launcher_settings_app_background">"Fondo de la app"</string>
     <string name="launcher_settings_background_glow">"Resplandor"</string>
-    <string name="launcher_settings_background_app_colour">"Color de la app"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Detrás de Inicio mientras una app está resaltada: un resplandor con el color principal de esa app, como rojo para YouTube."</string>
     <string name="launcher_settings_background_artwork">"Imagen de la app"</string>
     <string name="launcher_settings_wallpaper">"Imagen personalizada"</string>
     <string name="launcher_settings_home_desc_works">"Inicio en tu mando abre Nuvio. Selecciona para repetir la configuración."</string>
