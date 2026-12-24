@@ -43,7 +43,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -157,13 +160,17 @@ internal fun HeroLandingButtons(
     shown: List<HeroButton>,
     focused: Boolean,
     inLibrary: Boolean,
-    rating: DiscoverRating?
+    rating: DiscoverRating?,
+    /** What a finger on one does (a phone or tablet); null on a TV. */
+    onPress: ((HeroButton, DiscoverRating?) -> Unit)? = null
 ) {
+    fun touch(button: HeroButton, choice: DiscoverRating? = null) =
+        if (onPress == null) Modifier else Modifier.semantics(mergeDescendants = true) { role = Role.Button; onClick { onPress(button, choice); true } }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         shown.forEach { button ->
             val highlighted = focused && buttons.selected == button && buttons.choice == null
             when (button) {
-                HeroButton.PLAY -> HeroPill(highlighted) {
+                HeroButton.PLAY -> HeroPill(highlighted, touch(button)) {
                     Image(
                         painter = rememberRawSvgPainter(rawIconRes = R.raw.ic_player_play),
                         contentDescription = null,
@@ -174,7 +181,8 @@ internal fun HeroLandingButtons(
                 }
                 HeroButton.LIBRARY -> HeroCircle(
                     highlighted,
-                    stringResource(if (inLibrary) R.string.hero_remove_from_library else R.string.hero_add_to_library)
+                    stringResource(if (inLibrary) R.string.hero_remove_from_library else R.string.hero_add_to_library),
+                    touch(button)
                 ) { Icon(if (inLibrary) Icons.Default.Check else Icons.Default.Add, null, Modifier.size(18.dp)) }
                 // The circle opens out into its three choices, and closes back into it.
                 HeroButton.RATE -> AnimatedContent(
@@ -185,12 +193,12 @@ internal fun HeroLandingButtons(
                 ) { open ->
                     if (open) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
                         DiscoverRating.entries.forEach { choice ->
-                            HeroPill(focused && buttons.choice == choice, marked = rating == choice) {
+                            HeroPill(focused && buttons.choice == choice, touch(button, choice), marked = rating == choice) {
                                 DiscoverRatingIcon(choice, 14.dp)
                                 HeroPillLabel(stringResource(choice.labelRes()))
                             }
                         }
-                    } else HeroCircle(highlighted, stringResource(rating?.labelRes() ?: R.string.discover_rate), marked = rating != null) {
+                    } else HeroCircle(highlighted, stringResource(rating?.labelRes() ?: R.string.discover_rate), touch(button), marked = rating != null) {
                         DiscoverRatingIcon(rating, 15.dp)
                     }
                 }
@@ -210,8 +218,8 @@ private fun HeroPillLabel(text: String) =
     Text(text = text, style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold), maxLines = 1)
 
 @Composable
-private fun HeroCircle(highlighted: Boolean, description: String, marked: Boolean = false, content: @Composable RowScope.() -> Unit) =
-    HeroPill(highlighted, Modifier.semantics { contentDescription = description }, marked, PaddingValues(), content)
+private fun HeroCircle(highlighted: Boolean, description: String, modifier: Modifier = Modifier, marked: Boolean = false, content: @Composable RowScope.() -> Unit) =
+    HeroPill(highlighted, modifier.semantics { contentDescription = description }, marked, PaddingValues(), content)
 
 /**
  * Looks like a button; the hero itself takes the focus and the OK press, so this only shows it: solid and ringed while

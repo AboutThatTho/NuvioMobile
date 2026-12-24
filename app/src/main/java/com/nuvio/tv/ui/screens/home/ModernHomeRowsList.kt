@@ -67,6 +67,8 @@ import com.nuvio.tv.domain.model.FocusedPosterTrailerPlaybackTarget
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.domain.model.isPlaceholder
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
+import com.nuvio.tv.mobile.heroScrolledPx
+import kotlinx.coroutines.launch
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawerHost
 import com.nuvio.tv.livetv.home.LiveTvHomeRow
 import com.nuvio.tv.livetv.home.LocalLiveTvHintHere
@@ -108,7 +110,8 @@ internal fun ModernHomeRowsList(
     onFastScrollingChanged: (Boolean) -> Unit,
     contentFocusRequester: FocusRequester,
     rowsViewportHeight: Dp,
-    mobileHeroSpace: Dp = 0.dp, // On a phone the hero scrolls away with the rows
+    mobileHeroSpace: Dp = 0.dp, // On a phone or tablet the hero scrolls away with the rows
+    byTouch: Boolean = false, // The page is scrolled by finger: the list has the whole height
     catalogBottomPadding: Dp,
     verticalRowBringIntoViewSpec: BringIntoViewSpec,
     onRowItemFocusedInternal: (String, Int, Boolean) -> Unit,
@@ -313,6 +316,14 @@ internal fun ModernHomeRowsList(
     if (heroPeek != null) androidx.compose.runtime.SideEffect {
         heroPeek.heroOverDrawer = liveTvAnchorIndex == 0 && homePreview?.active != true
     }
+    if (heroPeek?.touchScroll != null) {
+        val scope = androidx.compose.runtime.rememberCoroutineScope()
+        androidx.compose.runtime.DisposableEffect(heroPeek, verticalRowListState) {
+            heroPeek.touchScroll = { verticalRowListState.heroScrolledPx() }
+            heroPeek.scrollToHero = { scope.launch { verticalRowListState.animateScrollToItem(0) } }
+            onDispose { heroPeek.scrollToHero = {} }
+        }
+    }
     val rowsViewportPx = with(density) { rowsViewportHeight.roundToPx() }
     val rowFadeDistancePx = with(LocalDensity.current) { 160.dp.toPx() }
 
@@ -332,7 +343,7 @@ internal fun ModernHomeRowsList(
             focusRows = { contentFocusRequester.tryRequestFocus() },
             modifier = modifier
                 .fillMaxWidth()
-                .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier.fillMaxHeight() else Modifier.height(rowsViewportHeight)), // Fork
+                .then(if (byTouch) Modifier.fillMaxHeight() else Modifier.height(rowsViewportHeight)), // Fork
             row = {
                 LiveTvHomeRow(
                     startPadding = com.nuvio.tv.mobile.mobileHomeRowPadding(52.dp),
@@ -443,7 +454,7 @@ internal fun ModernHomeRowsList(
                         }
                     },
                 ),
-            contentPadding = PaddingValues(top = mobileHeroSpace, bottom = com.nuvio.tv.mobile.mobileDp(rowsViewportHeight, 40.dp)), // No blank scroll past the last row on a phone
+            contentPadding = PaddingValues(top = mobileHeroSpace, bottom = if (byTouch) 40.dp else rowsViewportHeight), // No blank scroll past the last row on a phone
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)
         ) {
             itemsIndexed(

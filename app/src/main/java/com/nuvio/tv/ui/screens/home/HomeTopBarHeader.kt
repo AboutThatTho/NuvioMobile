@@ -149,6 +149,7 @@ fun HomeTopBarHeader(
         HomeTopBarFocus.attached = true
         onDispose { HomeTopBarFocus.attached = false }
     }
+    val touch = com.nuvio.tv.mobile.rememberIsPhoneDevice()
     var barFocused by remember { mutableStateOf(false) }
     val barAlpha by androidx.compose.animation.core.animateFloatAsState(
         if (HomeTopBarScroll.contentScrolled && !barFocused) 0f else 1f, label = "topBarAlpha"
@@ -156,7 +157,10 @@ fun HomeTopBarHeader(
     Row(
         modifier = modifier
             .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(BAR_END), top = 28.dp) // Phone edge
-            .graphicsLayer { alpha = barAlpha }
+            .graphicsLayer {
+                alpha = barAlpha
+                if (touch && barAlpha == 0f) translationY = -2f * (size.height + 28.dp.toPx()) // Out of a finger's reach too
+            }
             .onFocusChanged { barFocused = it.hasFocus }
             .focusRequester(HomeTopBarFocus.requester)
             .onKeyEvent { event -> // after the buttons' own keys (Now Playing's Down switches cards)
