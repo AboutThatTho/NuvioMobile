@@ -66,7 +66,7 @@ internal data class MusicHomePin(
         fun of(browseId: String?, title: String, subtitle: String, imageUrl: String?): MusicHomePin? = when {
             browseId.isNullOrBlank() || browseId.startsWith("account:group:") -> null
             browseId.startsWith("UC") -> MusicHomePin(KIND_ARTIST, browseId, title, subtitle, imageUrl)
-            isCollectionId(browseId) -> MusicHomePin(KIND_COLLECTION, browseId, title, subtitle, imageUrl)
+            isCollectionId(browseId) || browseId.startsWith(SPOTIFY_PAGE_PREFIX) -> MusicHomePin(KIND_COLLECTION, browseId, title, subtitle, imageUrl)
             else -> null
         }
     }
@@ -106,6 +106,7 @@ internal object MusicHomePins {
     fun play(context: Context, pin: MusicHomePin) {
         pin.station?.let { RadioPlayback.play(context, listOf(it), 0); return }
         val app = context.applicationContext
+        if (pin.id.startsWith(SPOTIFY_PAGE_PREFIX)) return playSpotify(app, pin)
         scope.launch {
             val songs = try {
                 val music = InAppMusic.open(app)
@@ -118,6 +119,16 @@ internal object MusicHomePins {
             }
             if (songs.isEmpty()) Toast.makeText(app, app.getString(R.string.music_pin_open_failed, pin.title), Toast.LENGTH_SHORT).show()
             else InAppMusic.playQueue(app, songs, 0)
+        }
+    }
+
+    /** Starts with the first song found; the page gives the queue the rest as it finds them. */
+    private fun playSpotify(app: Context, pin: MusicHomePin) {
+        scope.launch {
+            val page = runCatching { InAppMusic.open(app).musicSpotify.open(app, pin.id) }.getOrNull()
+            val started = page?.playAll() == true
+            page?.close()
+            if (!started) Toast.makeText(app, app.getString(R.string.music_pin_open_failed, pin.title), Toast.LENGTH_SHORT).show()
         }
     }
 

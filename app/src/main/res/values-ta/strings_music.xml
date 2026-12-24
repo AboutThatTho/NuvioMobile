@@ -46,7 +46,6 @@
     <string name="music_integrations_playlist_link">"பிளேலிஸ்ட் இணைப்பு"</string>
     <string name="music_integrations_username">"பயனர்பெயர்"</string>
     <string name="music_integrations_password">"கடவுச்சொல்"</string>
-    <string name="music_integrations_syncing">"ஒத்திசைக்கிறது…"</string>
     <string name="music_refresh">"புதுப்பிப்பு"</string>
     <string name="music_party_unlock">"திற"</string>
     <string name="music_party_step_add">"சேர்"</string>
@@ -242,8 +241,8 @@
     <string name="music_p2_download_failed_retry">"பதிவிறக்கம் தோல்வி · மீண்டும் முயல தேர்ந்தெடு"</string>
     <string name="music_p2_songs_you_like_heart">"நீங்கள் விரும்பும் பாடல்கள் இங்கே தோன்றும். இப்போது ஒலிப்பதில் உள்ள இதயத்தைப் பயன்படுத்தவும்."</string>
     <string name="music_p2_sign_in_to_see_liked">"விரும்பிய பாடல்களையும் பிளேலிஸ்ட்களையும் காண YouTube Music இல் உள்நுழையவும்."</string>
+    <string name="music_spotify_about">"உங்கள் Spotify பிளேலிஸ்ட்களும் விரும்பிய பாடல்களும், நேரடியாக இசையில்."</string>
     <string name="music_integrations_spotify_account">"உங்கள் Spotify கணக்கு"</string>
-    <string name="music_integrations_spotify_subtitle">"இந்த TV இல் உள்நுழையவும், அல்லது பொது பிளேலிஸ்ட்டை இறக்குமதி செய்யவும்."</string>
     <string name="music_p2_playing_from_source">"%1$s இல் இருந்து ஒலிக்கிறது"</string>
     <string name="music_sources_lossless_needed">"தவிர்க்கப்பட்டது: இந்த மூலத்துக்கு HDMI, USB அல்லது கம்பி வெளியீடு தேவை."</string>
     <string name="music_sources_none_added">"எதுவும் சேர்க்கவில்லை"</string>
@@ -281,7 +280,6 @@
     <string name="music_gemini_recents">"சமீபத்தில் ஒலித்தவை"</string>
     <string name="music_integrations_setup_webdav">"WebDAV ஐ அமை"</string>
     <string name="music_integrations_add_source">"மூலத்தைச் சேர்"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"இந்த TV இல் Spotify இல் உள்நுழை"</string>
     <string name="music_integrations_lastfm_username">"Last.fm பயனர்பெயர்"</string>
     <string name="music_integrations_or_import">"அல்லது பொது பிளேலிஸ்ட்டை இறக்குமதி செய்"</string>
     <string name="music_integrations_close">"ஒருங்கிணைப்புகளை மூடு"</string>
@@ -298,7 +296,6 @@
     <string name="music_integrations_import_failed">"பிளேலிஸ்ட்டை இறக்குமதி செய்ய முடியவில்லை."</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic இசைச் சேவையகத்தை இணைக்கவும்."</string>
     <string name="music_integrations_log_in">"உள்நுழை"</string>
-    <string name="music_integrations_sync_spotify">"பிளேலிஸ்ட்கள் &amp; விரும்பிய பாடல்கள் ஒத்திசை"</string>
     <string name="music_integrations_turn_scrobbling_on">"scrobbling ஐ இயக்கு"</string>
     <string name="music_integrations_turn_scrobbling_off">"scrobbling ஐ அணை"</string>
     <string name="music_integrations_manage_sources">"மூலங்களை நிர்வகி"</string>
@@ -428,10 +425,8 @@
     <string name="music_spotify_cursor_off">"சுட்டி: ஆஃப்"</string>
     <string name="music_spotify_loading">"Spotify ஏற்றுகிறது."</string>
     <string name="music_spotify_cursor_off_hint">"சுட்டி ஆஃப். பின் அல்லது ரத்து அழுத்தவும்."</string>
-    <string name="music_spotify_checking">"Spotify அமர்வைச் சோதிக்கிறது."</string>
     <string name="music_spotify_dpad_hint">"D-pad சுட்டியை நகர்த்தும் · OK சொடுக்கும் · பின் மறைக்கும்"</string>
     <string name="music_spotify_waiting">"Spotify உள்நுழைவுக்குக் காத்திருக்கிறது."</string>
-    <string name="music_spotify_check_failed">"Spotify சோதனை தோல்வி: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"அனைத்தையும் பதிவிறக்கு (.zip)"</string>
     <string name="music_share_footer">"இந்த நெட்வொர்க்கின் சாதனங்கள் மட்டுமே இப்பக்கத்தைத் திறக்கலாம். மூட TV இல் பகிர்வை நிறுத்தவும்."</string>
@@ -446,8 +441,6 @@
     <string name="music_share_volume">"ஒலியளவு"</string>
     <string name="music_home_building">"நீங்கள் கேட்பது, விரும்புவதிலிருந்து தேர்வுகளைத் தொகுக்கிறது…"</string>
     <string name="music_home_from_youtube">"YOUTUBE MUSIC இல் இருந்து"</string>
-    <string name="music_integrations_spotify_connected">"Spotify இணைந்தது."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify துண்டிக்கப்பட்டது."</string>
     <string name="music_integrations_signed_in_as">"%1$s ஆக உள்நுழைந்துள்ளீர்கள்."</string>
     <string name="music_integrations_signed_in_off">"%1$s ஆக உள்நுழைந்துள்ளீர்கள், தற்போது ஆஃப்."</string>
     <string name="music_integrations_scrobbling_as">"%1$s ஆக scrobble செய்கிறது."</string>
@@ -474,7 +467,6 @@
     <string name="music_settings_content_description">"இசை அமைப்புகள்"</string>
     <string name="music_spotify_reading_library">"உங்கள் Spotify நூலகத்தைப் படிக்கிறது…"</string>
     <string name="music_player_radio_failed">"ரேடியோவைத் தொடங்க முடியவில்லை."</string>
-    <string name="music_spotify_link_first">"முதலில் Spotify ஐ இணைக்கவும்."</string>
     <string name="music_drive_cant_reach_google">"Google ஐ அடைய முடியவில்லை. மீண்டும் முயலவும்."</string>
     <string name="music_drive_signin_not_started">"Google உள்நுழைவைத் தொடங்கவில்லை."</string>
     <string name="music_drive_declined">"Google Drive அணுகல் நிராகரிக்கப்பட்டது."</string>
@@ -509,13 +501,9 @@
     <string name="music_navidrome_album_failed">"அந்த ஆல்பத்தை ஏற்ற முடியவில்லை."</string>
     <string name="music_navidrome_playlist_failed">"அந்தப் பிளேலிஸ்ட்டை ஏற்ற முடியவில்லை."</string>
     <string name="music_navidrome_connect_failed">"இணைக்க முடியவில்லை."</string>
-    <string name="music_spotify_library_sync_failed">"Spotify நூலகத்தை ஒத்திசைக்க முடியவில்லை."</string>
     <string name="music_youtube_music_busy">"YouTube Music பரபரப்பாக உள்ளது; 20 வினாடி காத்திருக்கிறது."</string>
     <string name="music_youtube_music_limited">"YouTube Music கோரிக்கைகளைத் தற்காலிகமாக வரம்பிடுகிறது. சில நிமிடங்கள் கழித்து மீண்டும் ஒத்திசைக்கவும். ஏற்கனவே சேர்த்த பாடல்கள் பாதுகாப்பாக உள்ளன."</string>
-    <string name="music_spotify_syncing">"Spotify ஒத்திசைக்கிறது…"</string>
     <string name="music_optional">"விருப்பத்தேர்வு"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%3$d இல் %2$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %3$d இல் %2$d…"</string>
     <string name="music_err_addon_manifest">ஆடானின் மேனிஃபெஸ்ட்டைப் படிக்க முடியவில்லை.</string>
     <string name="music_err_addon_url">இது சரியான ஆடான் URL அல்ல.</string>
     <string name="music_err_addon_bitchord">இந்த ஆடானுக்கு BitChord ஆப் சரிபார்ப்பு தேவை; அதை Nuvio வழங்க முடியாது.</string>
@@ -570,7 +558,6 @@
     <string name="music_progress_reading_own_library">உங்கள் Spotify நூலகம் படிக்கப்படுகிறது…</string>
     <string name="music_progress_reading_library">%1$s-இன் நூலகம் படிக்கப்படுகிறது…</string>
     <string name="music_progress_count">%1$s (%2$s / %3$s)…</string>
-    <string name="music_spotify_sync_added">விரும்பிய பாடல்கள்: %1$s, பிளேலிஸ்ட் பாடல்கள்: %2$s சேர்க்கப்பட்டன (Spotify பிளேலிஸ்ட்கள்: %3$s).</string>
     <string name="music_mix_because">நீங்கள் %1$s கேட்டதால்</string>
     <string name="music_mix_daily">டெய்லி மிக்ஸ் %1$s</string>
     <string name="music_tab_discover">"கண்டறிதல்"</string>
@@ -590,7 +577,6 @@
     <string name="music_welcome_youtube">"YouTube Music ஐ இணை"</string>
     <string name="music_welcome_youtube_hint">"உங்கள் பிளேலிஸ்ட்கள், விரும்பிய பாடல்கள், பரிந்துரைகள்"</string>
     <string name="music_welcome_spotify">"Spotify ஐ இணை"</string>
-    <string name="music_welcome_spotify_hint">"உங்கள் பிளேலிஸ்ட்களையும் விரும்பிய பாடல்களையும் இசைக்கு நகலெடுக்கும்"</string>
     <string name="music_welcome_skip">"இப்போது தவிர்"</string>
     <string name="music_welcome_skip_hint">"இரண்டையும் பிறகு கணக்கு, அமைப்புகள் பொத்தான்களில் செய்யலாம்"</string>
     <string name="music_column_song">"பாடல்"</string>

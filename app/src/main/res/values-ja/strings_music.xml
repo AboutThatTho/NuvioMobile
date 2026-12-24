@@ -46,7 +46,6 @@
     <string name="music_integrations_username">"ユーザー名"</string>
     <string name="music_integrations_password">"パスワード"</string>
     <string name="music_integrations_importing">"インポート中…"</string>
-    <string name="music_integrations_syncing">"同期中…"</string>
     <string name="music_server">"サーバー"</string>
     <string name="music_connecting">"接続しています…"</string>
     <string name="music_webdav_connect_button">"接続"</string>
@@ -244,8 +243,8 @@
     <string name="music_p2_download_failed_retry">"ダウンロード失敗 · 選択して再試行"</string>
     <string name="music_p2_songs_you_like_heart">"高評価した曲がここに表示されます。再生中画面のハートを使ってください。"</string>
     <string name="music_p2_sign_in_to_see_liked">"高評価した曲やプレイリストを表示するには、YouTube Music にサインインしてください。"</string>
+    <string name="music_spotify_about">"Spotifyのプレイリストとお気に入りの曲を、ミュージックでそのまま。"</string>
     <string name="music_integrations_spotify_account">"Spotify アカウント"</string>
-    <string name="music_integrations_spotify_subtitle">"このTVでサインインするか、公開プレイリストをインポートします。"</string>
     <string name="music_p2_playing_from_source">"%1$s から再生中"</string>
     <string name="music_sources_lossless_needed">"スキップ: このソースには HDMI、USB、または有線出力が必要です。"</string>
     <string name="music_sources_none_added">"追加なし"</string>
@@ -282,7 +281,6 @@
     <string name="music_gemini_recents">"最近再生した項目"</string>
     <string name="music_integrations_setup_webdav">"WebDAVを設定"</string>
     <string name="music_integrations_add_source">"ソースを追加"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"このTVで Spotify にサインイン"</string>
     <string name="music_integrations_lastfm_username">"Last.fm ユーザー名"</string>
     <string name="music_integrations_or_import">"または公開プレイリストをインポート"</string>
     <string name="music_integrations_close">"連携を閉じる"</string>
@@ -298,7 +296,6 @@
     <string name="music_integrations_import_failed">"プレイリストをインポートできませんでした。"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic 音楽サーバーを連携します。"</string>
     <string name="music_integrations_log_in">"ログイン"</string>
-    <string name="music_integrations_sync_spotify">"プレイリストと高評価した曲を同期"</string>
     <string name="music_integrations_turn_scrobbling_on">"scrobble をオンにする"</string>
     <string name="music_integrations_turn_scrobbling_off">"scrobble をオフにする"</string>
     <string name="music_integrations_manage_sources">"ソースを管理"</string>
@@ -421,10 +418,8 @@
     <string name="music_spotify_cursor_off">"カーソル: オフ"</string>
     <string name="music_spotify_loading">"Spotify を読み込んでいます。"</string>
     <string name="music_spotify_cursor_off_hint">"カーソルはオフです。戻るかキャンセルを押してください。"</string>
-    <string name="music_spotify_checking">"Spotify のセッションを確認中です。"</string>
     <string name="music_spotify_dpad_hint">"十字キーでカーソル移動 · OKでクリック · 戻るで非表示"</string>
     <string name="music_spotify_waiting">"Spotify のサインインを待っています。"</string>
-    <string name="music_spotify_check_failed">"Spotify の確認に失敗しました: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"すべてダウンロード（.zip）"</string>
     <string name="music_share_footer">"このネットワーク上のデバイスだけがこのページを開けます。閉じるにはTVで共有を停止してください。"</string>
@@ -444,8 +439,6 @@
     <string name="music_share_volume">"音量"</string>
     <string name="music_home_building">"再生と高評価をもとにおすすめを作成中…"</string>
     <string name="music_home_from_youtube">"YouTube Music から"</string>
-    <string name="music_integrations_spotify_connected">"Spotify を接続しました。"</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify の接続を解除しました。"</string>
     <string name="music_integrations_signed_in_as">"%1$sとしてサインイン中。"</string>
     <string name="music_integrations_signed_in_off">"%1$sとしてサインイン中、現在はオフです。"</string>
     <string name="music_integrations_scrobbling_as">"%1$sとして scrobble 中。"</string>
@@ -472,7 +465,6 @@
     <string name="music_settings_content_description">"音楽の設定"</string>
     <string name="music_spotify_reading_library">"Spotify ライブラリを読み込み中…"</string>
     <string name="music_player_radio_failed">"ラジオを開始できませんでした。"</string>
-    <string name="music_spotify_link_first">"先に Spotify を連携してください。"</string>
     <string name="music_drive_cant_reach_google">"Googleに接続できませんでした。もう一度お試しください。"</string>
     <string name="music_drive_signin_not_started">"Googleがサインインを開始しませんでした。"</string>
     <string name="music_drive_declined">"Google ドライブへのアクセスが拒否されました。"</string>
@@ -507,13 +499,9 @@
     <string name="music_navidrome_album_failed">"そのアルバムを読み込めませんでした。"</string>
     <string name="music_navidrome_playlist_failed">"そのプレイリストを読み込めませんでした。"</string>
     <string name="music_navidrome_connect_failed">"接続できませんでした。"</string>
-    <string name="music_spotify_library_sync_failed">"Spotify ライブラリを同期できませんでした。"</string>
     <string name="music_youtube_music_busy">"YouTube Music が混雑しています。20秒待っています。"</string>
     <string name="music_youtube_music_limited">"YouTube Music が一時的にリクエストを制限しています。数分待ってからもう一度同期してください。追加済みの曲は保持されます。"</string>
-    <string name="music_spotify_syncing">"Spotify を同期中…"</string>
     <string name="music_optional">"任意"</string>
-    <string name="music_spotify_playlist_progress">"%1$s（%3$d件中%2$d件目）…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %3$d件中%2$d件目…"</string>
     <string name="music_err_addon_manifest">アドオンのマニフェストを読み込めませんでした。</string>
     <string name="music_err_addon_url">有効なアドオンのURLではありません。</string>
     <string name="music_err_addon_bitchord">このアドオンはBitChordアプリでの認証が必要で、Nuvioでは対応できません。</string>
@@ -568,7 +556,6 @@
     <string name="music_progress_reading_own_library">Spotifyのライブラリを読み込んでいます…</string>
     <string name="music_progress_reading_library">%1$sのライブラリを読み込んでいます…</string>
     <string name="music_progress_count">%1$s（%2$s/%3$s）…</string>
-    <string name="music_spotify_sync_added">お気に入りの曲%1$s件とプレイリストの曲%2$s件を、%3$s件のSpotifyプレイリストから追加しました。</string>
     <string name="music_mix_because">%1$sを聴いたあなたに</string>
     <string name="music_mix_daily">デイリーミックス %1$s</string>
     <string name="music_tab_discover">"ディスカバー"</string>
@@ -588,7 +575,6 @@
     <string name="music_welcome_youtube">"YouTube Music を接続"</string>
     <string name="music_welcome_youtube_hint">"プレイリスト、高く評価した曲、おすすめ"</string>
     <string name="music_welcome_spotify">"Spotify を接続"</string>
-    <string name="music_welcome_spotify_hint">"プレイリストとお気に入りの曲をミュージックにコピーします"</string>
     <string name="music_welcome_skip">"今はスキップ"</string>
     <string name="music_welcome_skip_hint">"どちらも後からアカウントボタンと設定ボタンで行えます"</string>
     <string name="music_column_song">"曲"</string>

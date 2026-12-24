@@ -368,7 +368,6 @@
     <string name="music_spotify_cursor_on">"Cursor: ligado"</string>
     <string name="music_spotify_loading">"A carregar o Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Cursor desligado. Prima Voltar ou Cancelar."</string>
-    <string name="music_spotify_checking">"A verificar a sessão do Spotify."</string>
     <string name="music_share_track_count_on_device">"%1$s em %2$s"</string>
     <string name="music_share_search_hint">"Pesquisar título, artista ou álbum"</string>
     <string name="music_share_no_match">"Nenhuma faixa corresponde à pesquisa."</string>
@@ -386,8 +385,6 @@
     <string name="music_account_current">"Atual"</string>
     <string name="music_home_building">"A criar as suas escolhas a partir do que ouve e gosta…"</string>
     <string name="music_home_from_youtube">"DO YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify ligado."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify desligado."</string>
     <string name="music_integrations_signed_in_as">"Sessão iniciada como %1$s."</string>
     <string name="music_integrations_signed_in_off">"Sessão iniciada como %1$s, atualmente desligada."</string>
     <string name="music_integrations_scrobbling_as">"A fazer scrobble como %1$s."</string>
@@ -419,7 +416,6 @@
     <string name="music_settings_content_description">"Definições de música"</string>
     <string name="music_spotify_reading_library">"A ler a sua biblioteca do Spotify…"</string>
     <string name="music_player_radio_failed">"Não foi possível iniciar a rádio."</string>
-    <string name="music_spotify_link_first">"Ligue primeiro o Spotify."</string>
     <string name="music_drive_cant_reach_google">"Não foi possível contactar o Google. Tente novamente."</string>
     <string name="music_drive_signin_not_started">"O Google não iniciou o início de sessão."</string>
     <string name="music_drive_declined">"O acesso ao Google Drive foi recusado."</string>
@@ -458,11 +454,9 @@
     <string name="music_navidrome_album_failed">"Não foi possível carregar esse álbum."</string>
     <string name="music_navidrome_playlist_failed">"Não foi possível carregar essa playlist."</string>
     <string name="music_navidrome_connect_failed">"Não foi possível ligar."</string>
-    <string name="music_spotify_library_sync_failed">"Não foi possível sincronizar a biblioteca do Spotify."</string>
     <string name="music_youtube_music_busy">"O YouTube Music está ocupado; a aguardar 20 segundos."</string>
     <string name="music_youtube_music_limited">"O YouTube Music está a limitar temporariamente os pedidos. Aguarde alguns minutos e sincronize novamente. As faixas já adicionadas estão seguras."</string>
     <string name="music_account_fallback">"Conta"</string>
-    <string name="music_spotify_syncing">"A sincronizar o Spotify…"</string>
     <string name="music_optional">"opcional"</string>
     <plurals name="music_share_track_count">
         <item quantity="one">"%1$d faixa"</item>
@@ -552,7 +546,6 @@
     <string name="music_progress_reading_own_library">A ler a sua biblioteca do Spotify…</string>
     <string name="music_progress_reading_library">A ler a biblioteca de %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s de %3$s)…</string>
-    <string name="music_spotify_sync_added">Adicionadas %1$s músicas de que gosta e %2$s faixas de %3$s playlists do Spotify.</string>
     <string name="music_mix_because">Porque ouviu %1$s</string>
     <string name="music_mix_daily">Mix diário %1$s</string>
     <string name="music_sidebar_webdav">WebDAV</string>
@@ -561,8 +554,6 @@
     <string name="music_p2_playing_from_this_device">JOGANDO COM ESTE DISPOSITIVO</string>
     <string name="music_settings_applied">"Aplicado ao leitor de música."</string>
     <string name="music_integrations_import_failed">"Não foi possível importar a playlist."</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d de %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d de %3$d…"</string>
     <string name="music_tab_discover">Descobrir</string>
     <string name="music_discover_learning">"Descobrir ainda está a aprender"</string>
     <string name="music_discover_subtitle">"Música nova para si, escolhida a partir do que adora"</string>
@@ -580,7 +571,6 @@
     <string name="music_welcome_youtube">"Ligar YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"As suas playlists, músicas de que gosta e recomendações"</string>
     <string name="music_welcome_spotify">"Ligar Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Copia as suas playlists e músicas de que gosta para a Música"</string>
     <string name="music_welcome_skip">"Ignorar por agora"</string>
     <string name="music_welcome_skip_hint">"Pode fazer ambas as coisas mais tarde com os botões de conta e definições"</string>
     <string name="music_column_song">"Música"</string>

@@ -46,7 +46,6 @@
     <string name="music_integrations_username">"Tên người dùng"</string>
     <string name="music_integrations_password">"Mật khẩu"</string>
     <string name="music_integrations_importing">"Đang nhập…"</string>
-    <string name="music_integrations_syncing">"Đang đồng bộ…"</string>
     <string name="music_server">"Máy chủ"</string>
     <string name="music_connecting">"Đang kết nối…"</string>
     <string name="music_webdav_connect_button">"Kết nối"</string>
@@ -243,8 +242,8 @@
     <string name="music_p2_download_failed_retry">"Tải xuống thất bại · chọn để thử lại"</string>
     <string name="music_p2_songs_you_like_heart">"Bài hát bạn thích sẽ hiện ở đây. Dùng nút trái tim ở màn hình Đang phát."</string>
     <string name="music_p2_sign_in_to_see_liked">"Đăng nhập YouTube Music để xem bài hát đã thích và danh sách phát."</string>
+    <string name="music_spotify_about">"Danh sách phát và bài hát đã thích trên Spotify, ngay trong Âm nhạc."</string>
     <string name="music_integrations_spotify_account">"tài khoản Spotify của bạn"</string>
-    <string name="music_integrations_spotify_subtitle">"Đăng nhập trên TV này hoặc nhập một danh sách phát công khai."</string>
     <string name="music_p2_playing_from_source">"ĐANG PHÁT TỪ %1$s"</string>
     <string name="music_sources_lossless_needed">"Đã bỏ qua: nguồn này cần đầu ra HDMI, USB hoặc có dây."</string>
     <string name="music_sources_none_added">"Chưa thêm"</string>
@@ -281,7 +280,6 @@
     <string name="music_gemini_recents">"Phát gần đây"</string>
     <string name="music_integrations_setup_webdav">"Thiết lập WebDAV"</string>
     <string name="music_integrations_add_source">"Thêm nguồn"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Đăng nhập Spotify trên TV này"</string>
     <string name="music_integrations_lastfm_username">"Tên người dùng Last.fm"</string>
     <string name="music_integrations_or_import">"Hoặc nhập danh sách phát công khai"</string>
     <string name="music_integrations_close">"Đóng phần tích hợp"</string>
@@ -297,7 +295,6 @@
     <string name="music_integrations_import_failed">"Không thể nhập danh sách phát."</string>
     <string name="music_integrations_navidrome_help">"Liên kết máy chủ nhạc Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Đăng nhập"</string>
-    <string name="music_integrations_sync_spotify">"Đồng bộ danh sách phát và Bài hát đã thích"</string>
     <string name="music_integrations_turn_scrobbling_on">"Bật scrobble"</string>
     <string name="music_integrations_turn_scrobbling_off">"Tắt scrobble"</string>
     <string name="music_integrations_manage_sources">"Quản lý nguồn"</string>
@@ -420,10 +417,8 @@
     <string name="music_spotify_cursor_off">"Con trỏ: tắt"</string>
     <string name="music_spotify_loading">"Đang tải Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Con trỏ đã tắt. Nhấn Quay lại hoặc Hủy."</string>
-    <string name="music_spotify_checking">"Đang kiểm tra phiên Spotify."</string>
     <string name="music_spotify_dpad_hint">"Phím mũi tên di chuyển con trỏ · OK để nhấp · Quay lại để ẩn"</string>
     <string name="music_spotify_waiting">"Đang chờ đăng nhập Spotify."</string>
-    <string name="music_spotify_check_failed">"Kiểm tra Spotify thất bại: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Tải tất cả (.zip)"</string>
     <string name="music_share_footer">"Chỉ thiết bị trong mạng này mở được trang này. Dừng chia sẻ trên TV để đóng."</string>
@@ -444,8 +439,6 @@
     <string name="music_share_volume">"Âm lượng"</string>
     <string name="music_home_building">"Đang tạo gợi ý từ những gì bạn nghe và thích…"</string>
     <string name="music_home_from_youtube">"TỪ YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Đã kết nối Spotify."</string>
-    <string name="music_integrations_spotify_disconnected">"Đã ngắt kết nối Spotify."</string>
     <string name="music_integrations_signed_in_as">"Đã đăng nhập bằng %1$s."</string>
     <string name="music_integrations_signed_in_off">"Đã đăng nhập bằng %1$s, hiện đang tắt."</string>
     <string name="music_integrations_scrobbling_as">"Đang scrobble bằng %1$s."</string>
@@ -472,7 +465,6 @@
     <string name="music_settings_content_description">"Cài đặt nhạc"</string>
     <string name="music_spotify_reading_library">"Đang đọc thư viện Spotify của bạn…"</string>
     <string name="music_player_radio_failed">"Không thể bắt đầu radio."</string>
-    <string name="music_spotify_link_first">"Hãy liên kết Spotify trước."</string>
     <string name="music_drive_cant_reach_google">"Không kết nối được với Google. Thử lại."</string>
     <string name="music_drive_signin_not_started">"Google chưa bắt đầu đăng nhập."</string>
     <string name="music_drive_declined">"Quyền truy cập Google Drive bị từ chối."</string>
@@ -507,13 +499,9 @@
     <string name="music_navidrome_album_failed">"Không tải được album đó."</string>
     <string name="music_navidrome_playlist_failed">"Không tải được danh sách phát đó."</string>
     <string name="music_navidrome_connect_failed">"Không thể kết nối."</string>
-    <string name="music_spotify_library_sync_failed">"Không đồng bộ được thư viện Spotify."</string>
     <string name="music_youtube_music_busy">"YouTube Music đang bận; chờ 20 giây."</string>
     <string name="music_youtube_music_limited">"YouTube Music đang tạm giới hạn yêu cầu. Hãy đợi vài phút rồi đồng bộ lại. Các bài đã thêm vẫn an toàn."</string>
-    <string name="music_spotify_syncing">"Đang đồng bộ Spotify…"</string>
     <string name="music_optional">"không bắt buộc"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d/%3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d/%3$d…"</string>
     <string name="music_err_addon_manifest">Không đọc được tệp manifest của tiện ích.</string>
     <string name="music_err_addon_url">Đó không phải URL tiện ích hợp lệ.</string>
     <string name="music_err_addon_bitchord">Tiện ích này yêu cầu xác minh bằng ứng dụng BitChord, điều Nuvio không đáp ứng được.</string>
@@ -568,7 +556,6 @@
     <string name="music_progress_reading_own_library">Đang đọc thư viện Spotify của bạn…</string>
     <string name="music_progress_reading_library">Đang đọc thư viện của %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s/%3$s)…</string>
-    <string name="music_spotify_sync_added">Đã thêm %1$s bài yêu thích và %2$s bài từ %3$s danh sách phát Spotify.</string>
     <string name="music_mix_because">Vì bạn đã nghe %1$s</string>
     <string name="music_mix_daily">Mix hằng ngày %1$s</string>
     <string name="music_tab_discover">"Khám phá"</string>
@@ -588,7 +575,6 @@
     <string name="music_welcome_youtube">"Kết nối YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Danh sách phát, bài hát đã thích và đề xuất của bạn"</string>
     <string name="music_welcome_spotify">"Kết nối Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Sao chép danh sách phát và bài hát đã thích vào Âm nhạc"</string>
     <string name="music_welcome_skip">"Bỏ qua lúc này"</string>
     <string name="music_welcome_skip_hint">"Bạn có thể làm cả hai sau bằng nút tài khoản và nút cài đặt"</string>
     <string name="music_column_song">"Bài hát"</string>

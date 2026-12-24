@@ -539,12 +539,9 @@
     <string name="music_progress_reading_own_library">جارٍ قراءة مكتبتك في Spotify…</string>
     <string name="music_progress_reading_library">جارٍ قراءة مكتبة %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s من %3$s)…</string>
-    <string name="music_spotify_sync_added">أُضيفت الأغاني المعجب بها: %1$s، ومقاطع قوائم التشغيل: %2$s (قوائم Spotify: ‏%3$s).</string>
     <string name="music_mix_because">لأنك استمعت إلى %1$s</string>
     <string name="music_mix_daily">المزيج اليومي %1$s</string>
     <string name="music_integrations_import_failed">"تعذّر استيراد قائمة التشغيل."</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d من %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d من %3$d…"</string>
     <string name="music_tab_discover">استكشاف</string>
     <string name="music_discover_learning">"اكتشف لا يزال يتعلم"</string>
     <string name="music_discover_subtitle">"موسيقى جديدة بالنسبة لك، منتقاة مما تحب"</string>
@@ -562,7 +559,6 @@
     <string name="music_welcome_youtube">"ربط YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"قوائم التشغيل والأغاني التي أعجبتك والتوصيات"</string>
     <string name="music_welcome_spotify">"ربط Spotify"</string>
-    <string name="music_welcome_spotify_hint">"ينسخ قوائم التشغيل والأغاني التي أعجبتك إلى الموسيقى"</string>
     <string name="music_welcome_skip">"التخطي الآن"</string>
     <string name="music_welcome_skip_hint">"يمكنك القيام بالأمرين لاحقًا من زرّي الحساب والإعدادات"</string>
     <string name="music_column_song">"الأغنية"</string>

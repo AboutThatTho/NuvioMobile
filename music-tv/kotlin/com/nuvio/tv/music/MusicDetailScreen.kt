@@ -32,6 +32,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.input.key.Key
@@ -47,6 +48,7 @@ import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
+import com.nuvio.tv.livetv.mui.MuiText
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -122,7 +124,7 @@ internal fun MusicDetailScreen(
             ) {
                 if (state.songs.isNotEmpty()) {
                     MusicPlayButtons(playFocus, toSongs, onPlay = { onPlay(0) }, onShuffle = onShuffle)
-                    MusicDownloadAllButton(state.songs, toSongs)
+                    MusicDownloadAllButton(state.songs.filterNot { it.isUnmatchedSpotify }, toSongs)
                 }
                 val context = LocalContext.current
                 remember(context) { MusicHomePins.init(context) }
@@ -171,7 +173,8 @@ internal fun MusicDetailScreen(
                 if (columns != null) item(key = "detail-columns") { MusicTrackColumnNames(columns, Modifier.padding(horizontal = 26.dp)) }
                 itemsIndexed(
                     items = state.songs,
-                    key = { index, song -> "${song.videoId}#$index" }
+                    // Not the song's id: a Spotify row gets its own while you stand on it.
+                    key = { index, _ -> "song#$index" }
                 ) { index, song ->
                     DetailTrack(song, index, columns, onPlay, Modifier.padding(horizontal = 26.dp).then(if (index == 0) Modifier.focusRequester(firstTrackFocus) else Modifier))
                 }
@@ -238,6 +241,7 @@ private fun DetailTrack(song: Song, index: Int, columns: MusicTrackColumns?, onP
         isPlaying = playing.running && playing.videoId == song.videoId,
         onClick = { onPlay(index) },
         columns = columns,
-        modifier = modifier
+        modifier = if (song.isMissingSpotify) modifier.alpha(0.5f) else modifier,
+        trailing = if (song.isMissingSpotify) ({ MuiText(stringResource(R.string.ambient_mode_album_missing), size = 13, color = MusicPalette.textMuted) }) else null
     )
 }

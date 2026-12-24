@@ -1,14 +1,17 @@
 package com.nuvio.tv.music
 
 import android.content.Context
-import com.music.bitchord.data.YtMusicRepository
-import com.music.bitchord.data.model.SearchFilter
-import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.sources.TrackMatcher
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
 import com.nuvio.tv.livetv.ui.plainError
+import com.nuvio.tv.music.spotifyweb.Query
+import com.nuvio.tv.music.spotifyweb.SPOTIFY_USER_AGENT
+import com.nuvio.tv.music.spotifyweb.SpotifyTrack
+import com.nuvio.tv.music.spotifyweb.allPages
+import com.nuvio.tv.music.spotifyweb.parseTracks
+import com.nuvio.tv.music.spotifyweb.playlistVariables
+import com.nuvio.tv.music.spotifyweb.spotifyQuery
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -22,7 +25,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import org.json.JSONObject
@@ -37,8 +39,8 @@ data class SpotifyImportState(
 )
 
 /**
- * Copies a public Spotify playlist into a playlist of yours. The track list is read from the playlist's embed page, so
- * no Spotify account or key is needed; each track is matched to a YouTube Music song.
+ * Copies a public Spotify playlist into a playlist of yours. The track list is read from the playlist's embed page, and
+ * past its first 100 with the visitor's token that page carries, so no Spotify account is needed.
  */
 class MusicSpotifyImportStore internal constructor(private val library: MusicRuntime) {
     private val scope = CoroutineScope(SupervisorJob(library.job) + Dispatchers.Main)
@@ -75,67 +77,24 @@ class MusicSpotifyImportStore internal constructor(private val library: MusicRun
 
     private suspend fun copyPlaylist(app: Context, playlistUrl: String): Result<String> = withContext(Dispatchers.IO) {
         runCatching {
-            val concurrency = 2
-            val paceMs = 300L
             val id = idPattern.find(playlistUrl.trim())?.groupValues?.getOrNull(1).orEmpty()
             val texts = app.withAppLocale()
             library.musicLibrary.init(app)
-            val html = fetch("https://open.spotify.com/embed/playlist/$id")
-            val entity = parseEntity(html)
+            val state = parseState(fetch("https://open.spotify.com/embed/playlist/$id"))
+            val entity = state.getJSONObject("data").getJSONObject("entity")
             val name = entity.optString("name").ifBlank { texts.getString(R.string.music_screen_playlist) }
-            val tracks = entity.optJSONArray("trackList") ?: error(texts.getString(R.string.music_lib_none_found))
-            val total = tracks.length().coerceAtMost(100)
+            val first = embedTracks(entity) ?: error(texts.getString(R.string.music_lib_none_found))
+            val tracks = first + if (first.size < EMBED_LIMIT) emptyList() else restOf(id, state)
+            val total = tracks.size
+            val matcher = library.musicSpotify.matcher(app)
             val matchedSongs = ArrayList<Song>()
-            for (range in (0 until total).chunked(concurrency)) {
-                val chunk = coroutineScope {
-                    range.map { i ->
-                        async {
-                            val track = tracks.optJSONObject(i)
-                            val title = track?.optString("title")?.takeIf { it.isNotBlank() }
-                            val artist = track?.optString("subtitle").orEmpty()
-                            if (title == null) return@async i to null
-                            val target = TrackMatcher.targetOf(
-                                Song(
-                                    videoId = "",
-                                    title = title,
-                                    artist = artist,
-                                    thumbnailUrl = null,
-                                )
-                            )
-                            val query = TrackMatcher.queries(target).firstOrNull()
-                                ?.takeIf { it.isNotBlank() }
-                                ?: listOf(title, artist)
-                                    .filter { it.isNotBlank() }
-                                    .joinToString(" ")
-                            val found = runCatching {
-                                withTimeoutOrNull(12_000L) {
-                                    YtMusicRepository.search(query, SearchFilter.SONGS)
-                                }
-                            }.getOrNull()?.getOrNull()
-                            val candidates = found.orEmpty()
-                                .asSequence()
-                                .mapNotNull { result ->
-                                    when (result) {
-                                        is SearchResult.TopTrack -> result.song
-                                        is SearchResult.Track -> result.song
-                                        else -> null
-                                    }
-                                }
-                                .filter { it.videoId.isNotBlank() }
-                                .toList()
-                            val song = TrackMatcher.best(candidates, target)
-                                ?: candidates.firstOrNull { !it.isVideo }
-                                ?: candidates.firstOrNull()
-                            i to song
-                        }
-                    }.awaitAll()
-                }
-                chunk.sortedBy { it.first }.forEach { (_, song) ->
-                    if (song != null) matchedSongs += song
-                }
-                _state.value = SpotifyImportState(busy = true, progress = texts.getString(R.string.music_integrations_matched_tracks, range.last() + 1, total))
-                if (range.last() + 1 < total) delay(paceMs)
+            tracks.chunked(MusicSpotifyMatcher.AT_ONCE).forEachIndexed { group, chunk ->
+                matchedSongs += coroutineScope { chunk.map { async { matcher.find(it) } }.awaitAll() }.filterNotNull()
+                val done = group * MusicSpotifyMatcher.AT_ONCE + chunk.size
+                _state.value = SpotifyImportState(busy = true, progress = texts.getString(R.string.music_integrations_matched_tracks, done, total))
+                if (done < total) delay(matcher.pauseMs)
             }
+            matcher.save()
             if (matchedSongs.isEmpty()) {
                 error(texts.getString(R.string.music_lib_none_found))
             }
@@ -150,11 +109,7 @@ class MusicSpotifyImportStore internal constructor(private val library: MusicRun
     private fun fetch(url: String): String {
         val request = Request.Builder()
             .url(url)
-            .header(
-                "User-Agent",
-                "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 " +
-                    "(KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36"
-            )
+            .header("User-Agent", SPOTIFY_USER_AGENT)
             .build()
         client.newCall(request).execute().use { response ->
             require(response.isSuccessful) { "Spotify returned HTTP ${response.code}." }
@@ -162,16 +117,43 @@ class MusicSpotifyImportStore internal constructor(private val library: MusicRun
         }
     }
 
-    private fun parseEntity(html: String): JSONObject {
-        val match = Regex(
-            """<script id="__NEXT_DATA__" type="application/json">(.*?)</script>""",
-            setOf(RegexOption.DOT_MATCHES_ALL)
-        ).find(html) ?: error("Spotify didn't return playlist details.")
-        val root = JSONObject(match.groupValues[1])
-        return root.getJSONObject("props")
-            .getJSONObject("pageProps")
-            .getJSONObject("state")
-            .getJSONObject("data")
-            .getJSONObject("entity")
+    /** The tracks after the embed page's first [EMBED_LIMIT]; none when Spotify won't give them. */
+    private suspend fun restOf(id: String, state: JSONObject): List<SpotifyTrack> {
+        val token = state.optJSONObject("settings")?.optJSONObject("session")?.optString("accessToken").orEmpty()
+        if (token.isEmpty()) return emptyList()
+        val headers = mapOf(
+            "Authorization" to "Bearer $token", "app-platform" to "WebPlayer", "Accept" to "application/json", "User-Agent" to SPOTIFY_USER_AGENT
+        )
+        return try {
+            allPages(start = EMBED_LIMIT) { offset -> parseTracks(spotifyQuery(Query.PLAYLIST, playlistVariables(id, offset), headers)) }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            emptyList()
+        }
+    }
+
+    private fun embedTracks(entity: JSONObject): List<SpotifyTrack>? {
+        val list = entity.optJSONArray("trackList") ?: return null
+        return (0 until list.length()).mapNotNull { i ->
+            val track = list.optJSONObject(i) ?: return@mapNotNull null
+            SpotifyTrack(
+                id = track.optString("uri").substringAfterLast(':'),
+                title = track.optString("title").trim(),
+                artist = track.optString("subtitle").replace('\u00a0', ' ').trim(),
+                durationMs = track.optInt("duration")
+            ).takeIf { it.title.isNotEmpty() }
+        }
+    }
+
+    private fun parseState(html: String): JSONObject {
+        val match = Regex("""<script id="__NEXT_DATA__" type="application/json">(.*?)</script>""", RegexOption.DOT_MATCHES_ALL)
+            .find(html) ?: error("Spotify didn't return playlist details.")
+        return JSONObject(match.groupValues[1]).getJSONObject("props").getJSONObject("pageProps").getJSONObject("state")
+    }
+
+    private companion object {
+        /** The embed page lists no more than this. */
+        const val EMBED_LIMIT = 100
     }
 }

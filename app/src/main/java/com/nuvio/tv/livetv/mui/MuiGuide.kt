@@ -149,7 +149,7 @@ private const val GUIDE_STEP_ROWS = 3
  * the preview window, the smaller top, guide darkness and background colour, channel numbers, logos and
  * names (two-line names, detailed rows).
  *
- * Remote (see CONTROLS.md):
+ * Remote (see guide/controls.md):
  *   Left on the first show of a row (or with nothing to the left), or Back from the channels: the group list
  *   slides in on the left, as in the classic guide (see [GuideGroupColumn]). Holding Left on a channel with
  *   catch-up keeps going back into earlier shows, as far as the channel's catch-up goes.

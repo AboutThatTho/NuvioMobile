@@ -26,7 +26,7 @@ internal fun MusicWelcome(onYouTube: () -> Unit, onSpotify: () -> Unit, onSkip: 
     subtitle = stringResource(R.string.music_welcome_subtitle),
     items = listOf(
         MuiItem(stringResource(R.string.music_welcome_youtube), hint = stringResource(R.string.music_welcome_youtube_hint), onClick = onYouTube),
-        MuiItem(stringResource(R.string.music_welcome_spotify), hint = stringResource(R.string.music_welcome_spotify_hint), onClick = onSpotify),
+        MuiItem(stringResource(R.string.music_welcome_spotify), hint = stringResource(R.string.music_spotify_about), onClick = onSpotify),
         MuiItem(stringResource(R.string.music_welcome_skip), hint = stringResource(R.string.music_welcome_skip_hint), onClick = onSkip)
     ),
     wide = true,

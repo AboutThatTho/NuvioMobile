@@ -217,6 +217,7 @@
     <string name="music_p2_paused_pct">"Pausado · %1$d%%"</string>
     <string name="music_p2_downloaded_plays_offline">"Baixado · toca offline"</string>
     <string name="music_p2_download_failed_retry">"Falha no download · selecione para tentar de novo"</string>
+    <string name="music_spotify_about">"Suas playlists e músicas curtidas do Spotify, direto em Música."</string>
     <string name="music_integrations_spotify_account">"sua conta do Spotify"</string>
     <string name="music_p2_playing_from_source">"REPRODUZINDO DE %1$s"</string>
     <string name="music_sources_none_added">"Nenhum adicionado"</string>
@@ -245,7 +246,6 @@
     <string name="music_gemini_playlists">"Playlists"</string>
     <string name="music_integrations_setup_webdav">"Configurar WebDAV"</string>
     <string name="music_integrations_add_source">"Adicionar uma fonte"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Entrar no Spotify nesta TV"</string>
     <string name="music_integrations_lastfm_username">"Nome de usuário do Last.fm"</string>
     <string name="music_integrations_connected_to">"Conectado a %1$s"</string>
     <string name="music_integrations_or_import">"Ou importe uma playlist pública"</string>
@@ -257,10 +257,8 @@
     <string name="music_integrations_paste_spotify_link">"Cole primeiro um link de playlist do Spotify."</string>
     <string name="music_integrations_lastfm_password">"Senha do Last.fm"</string>
     <string name="music_integrations_import_failed">"Não foi possível importar a playlist."</string>
-    <string name="music_integrations_syncing">"Sincronizando…"</string>
     <string name="music_integrations_navidrome_help">"Vincule um servidor de música Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Entrar"</string>
-    <string name="music_integrations_sync_spotify">"Sincronizar playlists e Músicas curtidas"</string>
     <string name="music_integrations_turn_scrobbling_on">"Ativar scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Desativar scrobbling"</string>
     <string name="music_integrations_manage_sources">"Gerenciar fontes"</string>
@@ -355,9 +353,7 @@
     <string name="music_spotify_cursor_off">"Cursor: desligado"</string>
     <string name="music_spotify_loading">"Carregando Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Cursor desligado. Pressione Voltar ou Cancelar."</string>
-    <string name="music_spotify_checking">"Verificando a sessão do Spotify."</string>
     <string name="music_spotify_waiting">"Aguardando login no Spotify."</string>
-    <string name="music_spotify_check_failed">"Falha na verificação do Spotify: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Baixar tudo (.zip)"</string>
     <string name="music_share_track_count_on_device">"%1$s em %2$s"</string>
@@ -371,8 +367,6 @@
     <string name="music_share_repeat_all">"Repetir tudo"</string>
     <string name="music_share_volume">"Volume"</string>
     <string name="music_home_from_youtube">"DO YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify conectado."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify desconectado."</string>
     <string name="music_integrations_signed_in_as">"Conectado como %1$s."</string>
     <string name="music_integrations_signed_in_off">"Conectado como %1$s, atualmente desativado."</string>
     <string name="music_integrations_scrobbling_as">"Scrobbling como %1$s."</string>
@@ -397,7 +391,6 @@
     <string name="music_settings_content_description">"Configurações de música"</string>
     <string name="music_spotify_reading_library">"Lendo sua biblioteca do Spotify…"</string>
     <string name="music_player_radio_failed">"Não foi possível iniciar o rádio."</string>
-    <string name="music_spotify_link_first">"Vincule o Spotify primeiro."</string>
     <string name="music_drive_cant_reach_google">"Não foi possível acessar o Google. Tente novamente."</string>
     <string name="music_drive_signin_not_started">"O Google não iniciou o login."</string>
     <string name="music_drive_declined">"O acesso ao Google Drive foi recusado."</string>
@@ -428,12 +421,8 @@
     <string name="music_navidrome_album_failed">"Não foi possível carregar esse álbum."</string>
     <string name="music_navidrome_playlist_failed">"Não foi possível carregar essa playlist."</string>
     <string name="music_navidrome_connect_failed">"Não foi possível conectar."</string>
-    <string name="music_spotify_library_sync_failed">"A biblioteca do Spotify não pôde ser sincronizada."</string>
     <string name="music_youtube_music_busy">"O YouTube Music está ocupado; aguardando 20 segundos."</string>
-    <string name="music_spotify_syncing">"Sincronizando Spotify…"</string>
     <string name="music_optional">"opcional"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d de %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d de %3$d…"</string>
     <string name="music_p2_allow_storage_access_above_to">"Permita o acesso ao armazenamento acima para compartilhar músicas locais."</string>
     <string name="music_p2_choose_download_on_an_album">"Escolha Baixar em um álbum, playlist ou faixa para ouvir offline."</string>
     <string name="music_p2_create_a_playlist_then_add">"Crie uma playlist e depois adicione músicas em Tocando agora."</string>
@@ -452,7 +441,6 @@
     <string name="music_p2_waiting_for_wi_fi_downloads">"Aguardando Wi-Fi. Os downloads continuam em uma rede não limitada."</string>
     <string name="music_p2_songs_you_like_heart">"As músicas que você curtir aparecerão aqui. Use o coração em Tocando agora."</string>
     <string name="music_p2_sign_in_to_see_liked">"Entre no YouTube Music para ver suas músicas curtidas e playlists."</string>
-    <string name="music_integrations_spotify_subtitle">"Entre nesta TV ou importe uma playlist pública."</string>
     <string name="music_sources_lossless_needed">"Ignorada: esta fonte precisa de saída HDMI, USB ou com fio."</string>
     <string name="music_sources_none_help">"Adicione um catálogo que use o protocolo de addons BitChord e as faixas dele aparecerão primeiro na busca de músicas."</string>
     <string name="music_sources_prefer_on_subtitle">"Os addons são consultados primeiro para faixas do YouTube."</string>
@@ -572,7 +560,6 @@
     <string name="music_progress_reading_own_library">Lendo sua biblioteca do Spotify…</string>
     <string name="music_progress_reading_library">Lendo a biblioteca de %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s de %3$s)…</string>
-    <string name="music_spotify_sync_added">%1$s músicas curtidas e %2$s faixas de %3$s playlists do Spotify foram adicionadas.</string>
     <string name="music_mix_because">Porque você ouviu %1$s</string>
     <string name="music_mix_daily">Mix diário %1$s</string>
     <string name="music_tab_discover">"Descobrir"</string>
@@ -592,7 +579,6 @@
     <string name="music_welcome_youtube">"Conectar YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Suas playlists, músicas curtidas e recomendações"</string>
     <string name="music_welcome_spotify">"Conectar Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Copia suas playlists e músicas curtidas para a Música"</string>
     <string name="music_welcome_skip">"Pular por enquanto"</string>
     <string name="music_welcome_skip_hint">"Você pode fazer as duas coisas depois com os botões de conta e configurações"</string>
     <string name="music_column_song">"Música"</string>

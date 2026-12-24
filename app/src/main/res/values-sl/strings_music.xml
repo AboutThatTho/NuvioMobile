@@ -42,7 +42,6 @@
     <string name="music_integrations_playlist_link">"Povezava seznama predvajanja"</string>
     <string name="music_integrations_username">"Uporabniško ime"</string>
     <string name="music_integrations_password">"Geslo"</string>
-    <string name="music_integrations_syncing">"Sinhronizacija…"</string>
     <string name="music_refresh">"Frekvenca osveževanja"</string>
     <string name="music_party_unlock">"Odkleni"</string>
     <string name="music_party_step_add">"Dodaj"</string>
@@ -242,8 +241,8 @@
     <string name="music_p2_download_failed_retry">"Prenos ni uspel · izberite za ponovitev"</string>
     <string name="music_p2_songs_you_like_heart">"Tukaj se prikažejo pesmi, ki so vam všeč. Uporabite srce v Zdaj se predvaja."</string>
     <string name="music_p2_sign_in_to_see_liked">"Za ogled všečkanih pesmi in seznamov se prijavite v YouTube Music."</string>
+    <string name="music_spotify_about">"Vaši seznami predvajanja in všečkane skladbe iz Spotifyja, neposredno v Glasbi."</string>
     <string name="music_integrations_spotify_account">"vaš račun Spotify"</string>
-    <string name="music_integrations_spotify_subtitle">"Prijavite se na tem televizorju ali uvozite javni seznam."</string>
     <string name="music_p2_playing_from_source">"PREDVAJA SE IZ %1$s"</string>
     <string name="music_sources_lossless_needed">"Preskočeno: ta vir potrebuje izhod HDMI, USB ali žični izhod."</string>
     <string name="music_sources_none_added">"Ni dodanih"</string>
@@ -281,7 +280,6 @@
     <string name="music_gemini_recents">"Nedavno predvajano"</string>
     <string name="music_integrations_setup_webdav">"Nastavi WebDAV"</string>
     <string name="music_integrations_add_source">"Dodaj vir"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Prijavite se v Spotify na tem televizorju"</string>
     <string name="music_integrations_lastfm_username">"Uporabniško ime Last.fm"</string>
     <string name="music_integrations_or_import">"Ali uvozite javni seznam"</string>
     <string name="music_integrations_close">"Zapri integracije"</string>
@@ -298,7 +296,6 @@
     <string name="music_integrations_import_failed">"Seznama ni bilo mogoče uvoziti."</string>
     <string name="music_integrations_navidrome_help">"Povežite glasbeni strežnik Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Prijava"</string>
-    <string name="music_integrations_sync_spotify">"Sinhroniziraj sezname in všečke"</string>
     <string name="music_integrations_turn_scrobbling_on">"Vklopi beleženje"</string>
     <string name="music_integrations_turn_scrobbling_off">"Izklopi beleženje"</string>
     <string name="music_integrations_manage_sources">"Upravljaj vire"</string>
@@ -432,10 +429,8 @@
     <string name="music_spotify_cursor_off">"Kazalec: izklopljen"</string>
     <string name="music_spotify_loading">"Nalaganje Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Kazalec izklopljen. Pritisnite Nazaj ali Prekliči."</string>
-    <string name="music_spotify_checking">"Preverjanje seje Spotify."</string>
     <string name="music_spotify_dpad_hint">"Smerne tipke premikajo kazalec · OK klikne · Nazaj ga skrije"</string>
     <string name="music_spotify_waiting">"Čakanje na prijavo v Spotify."</string>
-    <string name="music_spotify_check_failed">"Preverjanje Spotify ni uspelo: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Prenesi vse (.zip)"</string>
     <string name="music_share_footer">"To stran lahko odprejo le naprave v tem omrežju. Za zaprtje ustavite deljenje na televizorju."</string>
@@ -450,8 +445,6 @@
     <string name="music_share_volume">"Glasnost"</string>
     <string name="music_home_building">"Sestavljanje izbora iz tega, kar poslušate in vam je všeč …"</string>
     <string name="music_home_from_youtube">"IZ YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify je povezan."</string>
-    <string name="music_integrations_spotify_disconnected">"Povezava s Spotify je prekinjena."</string>
     <string name="music_integrations_signed_in_as">"Prijavljeni kot %1$s."</string>
     <string name="music_integrations_signed_in_off">"Prijavljeni kot %1$s, trenutno izklopljeno."</string>
     <string name="music_integrations_scrobbling_as">"Beleženje kot %1$s."</string>
@@ -478,7 +471,6 @@
     <string name="music_settings_content_description">"Nastavitve glasbe"</string>
     <string name="music_spotify_reading_library">"Branje vaše knjižnice Spotify …"</string>
     <string name="music_player_radio_failed">"Radia ni bilo mogoče začeti."</string>
-    <string name="music_spotify_link_first">"Najprej povežite Spotify."</string>
     <string name="music_drive_cant_reach_google">"Googla ni mogoče doseči. Poskusite znova."</string>
     <string name="music_drive_signin_not_started">"Google ni začel prijave."</string>
     <string name="music_drive_declined">"Dostop do Google Drive je bil zavrnjen."</string>
@@ -513,13 +505,9 @@
     <string name="music_navidrome_album_failed">"Tega albuma ni bilo mogoče naložiti."</string>
     <string name="music_navidrome_playlist_failed">"Tega seznama ni bilo mogoče naložiti."</string>
     <string name="music_navidrome_connect_failed">"Povezava ni uspela."</string>
-    <string name="music_spotify_library_sync_failed">"Knjižnice Spotify ni bilo mogoče sinhronizirati."</string>
     <string name="music_youtube_music_busy">"YouTube Music je zaseden; čakamo 20 sekund."</string>
     <string name="music_youtube_music_limited">"YouTube Music začasno omejuje zahteve. Počakajte nekaj minut in znova sinhronizirajte. Že dodane skladbe so varne."</string>
-    <string name="music_spotify_syncing">"Sinhroniziranje Spotify …"</string>
     <string name="music_optional">"izbirno"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d od %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d od %3$d…"</string>
     <string name="music_err_addon_manifest">Manifesta dodatka ni bilo mogoče prebrati.</string>
     <string name="music_err_addon_url">To ni veljaven URL dodatka.</string>
     <string name="music_err_addon_bitchord">Ta dodatek zahteva preverjanje v aplikaciji BitChord, česar Nuvio ne more zagotoviti.</string>
@@ -574,7 +562,6 @@
     <string name="music_progress_reading_own_library">Branje vaše knjižnice Spotify…</string>
     <string name="music_progress_reading_library">Branje knjižnice uporabnika %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s od %3$s)…</string>
-    <string name="music_spotify_sync_added">Dodane všečkane skladbe: %1$s, skladbe s seznamov: %2$s (seznami Spotify: %3$s).</string>
     <string name="music_mix_because">Ker ste poslušali %1$s</string>
     <string name="music_mix_daily">Dnevni miks %1$s</string>
     <string name="music_tab_discover">"Odkrij"</string>
@@ -594,7 +581,6 @@
     <string name="music_welcome_youtube">"Poveži YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Vaši seznami, všečkane skladbe in priporočila"</string>
     <string name="music_welcome_spotify">"Poveži Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Kopira vaše sezname in všečkane skladbe v Glasbo"</string>
     <string name="music_welcome_skip">"Za zdaj preskoči"</string>
     <string name="music_welcome_skip_hint">"Oboje lahko storite pozneje z gumboma za račun in nastavitve"</string>
     <string name="music_column_song">"Skladba"</string>

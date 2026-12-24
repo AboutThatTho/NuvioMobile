@@ -81,7 +81,7 @@ jobs:
           prompt: |
             A git merge of Brock's dev into his version branch stopped on conflicts
             (`git diff --name-only --diff-filter=U`). Both sides are Brock's: keep both changes' intent; where they
-            truly clash, the version branch (HEAD) is newer work and wins. Follow CLAUDE.md and LAUNCHER_RULES.md.
+            truly clash, the version branch (HEAD) is newer work and wins. Follow CLAUDE.md and docs/LAUNCHER_RULES.md.
             Remove all markers, `git add` each file, don't commit. At the end, list each file and what you kept.
           claude_args: |
             --model claude-sonnet-5-5
@@ -112,7 +112,7 @@ jobs:
           prompt: |
             A git merge of our work branch into Brock's version branch stopped on conflicts
             (`git diff --name-only --diff-filter=U`). Keep both sides' intent: Brock's branch has other people's
-            merged work, ours has the new launcher changes. Follow CLAUDE.md and LAUNCHER_RULES.md. Remove all
+            merged work, ours has the new launcher changes. Follow CLAUDE.md and docs/LAUNCHER_RULES.md. Remove all
             markers, `git add` each file, don't commit. At the end, list each file and what you kept.
           claude_args: |
             --model claude-sonnet-5-5
@@ -139,7 +139,7 @@ jobs:
           github_token: ${{ github.token }}
           prompt: |
             `bash scripts/launcher_quick_check.sh` failed after merging; its output is in quick.log (read the end).
-            Fix the cause with the smallest change, following CLAUDE.md and LAUNCHER_RULES.md.
+            Fix the cause with the smallest change, following CLAUDE.md and docs/LAUNCHER_RULES.md.
             Code map out of date: run `python3 scripts/gen_map.py`. Don't commit. Say what you changed and why.
           claude_args: |
             --model claude-sonnet-5-5
@@ -164,7 +164,7 @@ jobs:
           github_token: ${{ github.token }}
           prompt: |
             `bash scripts/launcher_quick_check.sh` failed after merging; its output is in quick.log (read the end).
-            Fix the cause with the smallest change, following CLAUDE.md and LAUNCHER_RULES.md.
+            Fix the cause with the smallest change, following CLAUDE.md and docs/LAUNCHER_RULES.md.
             Code map out of date: run `python3 scripts/gen_map.py`. Don't commit. Say what you changed and why.
           claude_args: |
             --model claude-sonnet-5-5

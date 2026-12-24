@@ -445,7 +445,6 @@
     <string name="music_navidrome_album_failed">"No se pudo cargar ese álbum."</string>
     <string name="music_navidrome_playlist_failed">"No se pudo cargar esa lista de reproducción."</string>
     <string name="music_navidrome_connect_failed">"No se pudo conectar."</string>
-    <string name="music_spotify_library_sync_failed">"No se pudo sincronizar la biblioteca de Spotify."</string>
     <string name="music_youtube_music_busy">"YouTube Music está ocupado; esperando 20 segundos."</string>
     <string name="music_youtube_music_limited">"YouTube Music está limitando temporalmente las solicitudes. Espera unos minutos y vuelve a sincronizar. Las pistas ya añadidas están a salvo."</string>
     <string name="music_account_fallback">"Cuenta"</string>
@@ -538,7 +537,6 @@
     <string name="music_progress_reading_own_library">Leyendo tu biblioteca de Spotify…</string>
     <string name="music_progress_reading_library">Leyendo la biblioteca de %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s de %3$s)…</string>
-    <string name="music_spotify_sync_added">Se han añadido %1$s canciones favoritas y %2$s canciones de %3$s playlists de Spotify.</string>
     <string name="music_mix_because">Porque escuchaste %1$s</string>
     <string name="music_mix_daily">Mix diario %1$s</string>
     <string name="music_sidebar_webdav">WebDAV</string>
@@ -547,8 +545,6 @@
     <string name="music_p2_playing_from_this_device">JUGAR DESDE ESTE DISPOSITIVO</string>
     <string name="music_settings_applied">"Aplicado al reproductor de música."</string>
     <string name="music_integrations_import_failed">"No se pudo importar la lista."</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d de %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d de %3$d…"</string>
     <string name="music_tab_discover">Descubrir</string>
     <string name="music_discover_learning">"Descubrir aún está aprendiendo"</string>
     <string name="music_discover_subtitle">"Música nueva para ti, elegida a partir de lo que te encanta"</string>
@@ -566,7 +562,6 @@
     <string name="music_welcome_youtube">"Conectar YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Tus listas, canciones que te gustan y recomendaciones"</string>
     <string name="music_welcome_spotify">"Conectar Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Copia tus listas y canciones que te gustan a Música"</string>
     <string name="music_welcome_skip">"Omitir por ahora"</string>
     <string name="music_welcome_skip_hint">"Puedes hacer ambas cosas más tarde con los botones de cuenta y ajustes"</string>
     <string name="music_column_song">"Canción"</string>

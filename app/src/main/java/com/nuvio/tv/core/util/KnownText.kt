@@ -67,7 +67,6 @@ internal object KnownText {
         "Reading your Spotify library…" to R.string.music_progress_reading_own_library,
         "Reading %s library…" to R.string.music_progress_reading_library,
         "%s (%s of %s)…" to R.string.music_progress_count,
-        "Added %s liked songs and %s playlist tracks from %s Spotify playlists." to R.string.music_spotify_sync_added,
         "Because you listened to %s" to R.string.music_mix_because,
         "Daily Mix %s" to R.string.music_mix_daily,
         "The recording folder could not be created" to R.string.iptv_problem_folder_create,

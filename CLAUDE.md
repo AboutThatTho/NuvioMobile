@@ -19,10 +19,10 @@ These rules apply to everyone who changes the code, people and AI tools alike (`
 
 ## Hard rules
 - Code from another branch or app (a merge, a port) is restyled to our theme, menus and card sizes before it lands: `docs/THEME.md` sections 8 and 9.
-- This is a hard fork (`LAUNCHER_RULES.md` section 0). We don't merge upstream releases, so all code here is ours to change, upstream bugs included: fix them here. To take a fix from NuvioPlusIPTV (or Nuvio One for nuTube/Music), copy it over by hand and name its tag in the commit message.
-- Files allowed over 1,500 lines, gotchas and open notes: `LAUNCHER_RULES.md` sections 4 to 6.
+- This is a hard fork (`docs/LAUNCHER_RULES.md` section 0). We don't merge upstream releases, so all code here is ours to change, upstream bugs included: fix them here. To take a fix from NuvioPlusIPTV (or Nuvio One for nuTube/Music), copy it over by hand and name its tag in the commit message.
+- Files allowed over 1,500 lines, gotchas and open notes: `docs/LAUNCHER_RULES.md` sections 4 to 6.
 - Changes must work from a plain APK install (no ADB) and need nothing hosted in this repo.
-- APK size trims live in `app/launcher.gradle`, and CI fails if they regress (`LAUNCHER_RULES.md` section 3).
+- APK size trims live in `app/launcher.gradle`, and CI fails if they regress (`docs/LAUNCHER_RULES.md` section 3).
 - Panels, menus and highlights follow the user's theme (Classic or Glass): draw them with the shared pieces in `docs/THEMES.md`, then run `scripts/gen_theme_surfaces.py` (CI checks it).
 - After adding or removing a file, or changing a shared helper, run `scripts/gen_map.py`. CI fails if `docs/MAP.md` or `docs/HELPERS.md` is stale, or any source file passes 1,500 lines (or grows past its size in `scripts/file_size_baseline.txt`; after a split, `scripts/gen_map.py --sizes-update`).
 - Don't trigger builds or push unless asked.

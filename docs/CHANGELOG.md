@@ -149,6 +149,9 @@ Everything since 1.2.6-beta.1.
 - Party fits on one screen: the code to join and what's playing side by side, with requests and the queue under them.
 - You can send what you play to ListenBrainz, or to your own server that works like it, under Integrations.
 - The first time you open Music it offers to connect YouTube Music or Spotify.
+- New Spotify link in Music: sign in once and your Spotify playlists and Liked Songs show up on Music's Home and in your Library, always up to date instead of copied. No Premium needed.
+- Open or play a Spotify playlist of any length right away: songs are found on YouTube Music as you go, and remembered for next time.
+- Signing in to Spotify on a TV: the pointer now clicks exactly where it shows, instead of below it.
 - Home has bigger Quick Picks cards in their cover's color, songs in a compact two-column list, and a Find Your Mood row.
 - Coming back from a music video finds the tab, album or playlist you had open.
 - Row names on Music pages are in Title Case, such as Quick Picks.
@@ -249,3 +252,4 @@ Everything since 1.2.6-beta.1.
 - The temperature beside Home's clock is easier to read over bright pictures.
 - Music's phone pages (linking a service, Navidrome and Party) show the Nuvio Launcher logo and name; no page says "Nuvio One" anymore.
 - Emby and Navidrome now list the TV's Music as Nuvio Launcher instead of NuvioOne.
+- The project's front page on GitHub is tidier: the remote control guide now sits with the other guides, and the notes for developers are in the docs folder.

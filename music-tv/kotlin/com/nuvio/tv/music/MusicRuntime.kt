@@ -58,9 +58,9 @@ internal class MusicRuntime(val profile: Int, val account: AccountScope) {
     val musicSecurePreferences by lazy { MusicSecurePreferencesStore(this) }
     val musicSettings by lazy { MusicSettingsStore(profile, job) }
     val musicShareServerManager by lazy { MusicShareServerManagerStore(this) }
+    val musicSpotify by lazy { MusicSpotifyStore(this) }
     val musicSpotifyImport by lazy { MusicSpotifyImportStore(this) }
     val musicSpotifyWebSession by lazy { MusicSpotifyWebSessionStore(this) }
-    val musicSpotifyWebSync by lazy { MusicSpotifyWebSyncStore(this) }
     val musicStreamResolver by lazy { MusicStreamResolverStore(this) }
     val musicWebDav by lazy { MusicWebDavStore(this) }
 
@@ -142,8 +142,8 @@ val MusicScrobbler get() = library.musicScrobbler
 internal val MusicSecurePreferences get() = library.musicSecurePreferences
 val MusicSettings get() = library.musicSettings
 val MusicShareServerManager get() = library.musicShareServerManager
+internal val MusicSpotify get() = library.musicSpotify
 val MusicSpotifyImport get() = library.musicSpotifyImport
 val MusicSpotifyWebSession get() = library.musicSpotifyWebSession
-val MusicSpotifyWebSync get() = library.musicSpotifyWebSync
 val MusicStreamResolver get() = library.musicStreamResolver
 val MusicWebDav get() = library.musicWebDav

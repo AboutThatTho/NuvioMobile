@@ -88,7 +88,7 @@ Music, apps and nuTube keep playing in the background and show up top with Now P
 | **[Calendar](guide/calendar.md)** | Episodes, games and recordings in one place |
 | **[nuTube and Music](guide/nutube-music.md)** | YouTube and music, built in |
 | **[Sync and profiles](guide/sync-profiles.md)** | What follows you from TV to TV, and what each profile keeps |
-| **[Remote controls](CONTROLS.md)** | Every button for the guide, full screen, Sports, Calendar and more |
+| **[Remote controls](guide/controls.md)** | Every button for the guide, full screen, Sports, Calendar and more |
 | **[FAQ](guide/faq.md)** | Common questions |
 
 ---

@@ -42,7 +42,6 @@
     <string name="music_integrations_username">"Brugernavn"</string>
     <string name="music_integrations_password">"Adgangskode"</string>
     <string name="music_integrations_importing">"Importerer…"</string>
-    <string name="music_integrations_syncing">"Synkroniserer…"</string>
     <string name="music_server">"Server"</string>
     <string name="music_refresh">"Opdater"</string>
     <string name="music_party_unlock">"Lås op"</string>
@@ -242,8 +241,8 @@
     <string name="music_p2_download_failed_retry">"Download mislykkedes · vælg for at prøve igen"</string>
     <string name="music_p2_songs_you_like_heart">"Sange, du synes om, vises her. Brug hjertet på Afspilles nu."</string>
     <string name="music_p2_sign_in_to_see_liked">"Log ind på YouTube Music for at se dine likede sange og playlister."</string>
+    <string name="music_spotify_about">"Dine Spotify-playlister og sange, du synes om, direkte i Musik."</string>
     <string name="music_integrations_spotify_account">"din Spotify-konto"</string>
-    <string name="music_integrations_spotify_subtitle">"Log ind på dette tv, eller importer en offentlig playliste."</string>
     <string name="music_p2_playing_from_source">"AFSPILLES FRA %1$s"</string>
     <string name="music_sources_lossless_needed">"Sprunget over: kilden kræver HDMI, USB eller kablet udgang."</string>
     <string name="music_sources_none_added">"Ingen tilføjet"</string>
@@ -281,7 +280,6 @@
     <string name="music_gemini_recents">"Afspillet for nylig"</string>
     <string name="music_integrations_setup_webdav">"Opsæt WebDAV"</string>
     <string name="music_integrations_add_source">"Tilføj en kilde"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Log ind på Spotify på dette tv"</string>
     <string name="music_integrations_lastfm_username">"Last.fm-brugernavn"</string>
     <string name="music_integrations_or_import">"Eller importer en offentlig playliste"</string>
     <string name="music_integrations_close">"Luk integrationer"</string>
@@ -297,7 +295,6 @@
     <string name="music_integrations_import_failed">"Playlisten kunne ikke importeres."</string>
     <string name="music_integrations_navidrome_help">"Tilknyt en Navidrome-/Subsonic-musikserver."</string>
     <string name="music_integrations_log_in">"Log ind"</string>
-    <string name="music_integrations_sync_spotify">"Synkroniser playlister og likede sange"</string>
     <string name="music_integrations_turn_scrobbling_on">"Slå scrobbling til"</string>
     <string name="music_integrations_turn_scrobbling_off">"Slå scrobbling fra"</string>
     <string name="music_integrations_manage_sources">"Administrer kilder"</string>
@@ -426,10 +423,8 @@
     <string name="music_spotify_cursor_off">"Markør: fra"</string>
     <string name="music_spotify_loading">"Indlæser Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Markør fra. Tryk på Tilbage eller Annuller."</string>
-    <string name="music_spotify_checking">"Tjekker Spotify-sessionen."</string>
     <string name="music_spotify_dpad_hint">"Piletasterne flytter markøren · OK klikker · Tilbage skjuler den"</string>
     <string name="music_spotify_waiting">"Venter på Spotify-login."</string>
-    <string name="music_spotify_check_failed">"Spotify-tjek mislykkedes: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Download alle (.zip)"</string>
     <string name="music_share_footer">"Kun enheder på dette netværk kan åbne siden. Stop delingen fra tv\'et for at lukke den."</string>
@@ -446,8 +441,6 @@
     <string name="music_share_volume">"Lydstyrke"</string>
     <string name="music_home_building">"Sammensætter forslag ud fra det, du hører og liker…"</string>
     <string name="music_home_from_youtube">"FRA YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify tilknyttet."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify ikke længere tilknyttet."</string>
     <string name="music_integrations_signed_in_as">"Logget ind som %1$s."</string>
     <string name="music_integrations_signed_in_off">"Logget ind som %1$s, slået fra lige nu."</string>
     <string name="music_integrations_scrobbling_as">"Scrobbler som %1$s."</string>
@@ -474,7 +467,6 @@
     <string name="music_settings_content_description">"Musikindstillinger"</string>
     <string name="music_spotify_reading_library">"Læser dit Spotify-bibliotek…"</string>
     <string name="music_player_radio_failed">"Radioen kunne ikke startes."</string>
-    <string name="music_spotify_link_first">"Tilknyt først Spotify."</string>
     <string name="music_drive_cant_reach_google">"Kunne ikke nå Google. Prøv igen."</string>
     <string name="music_drive_signin_not_started">"Google startede ikke login."</string>
     <string name="music_drive_declined">"Adgang til Google Drive blev afvist."</string>
@@ -509,13 +501,9 @@
     <string name="music_navidrome_album_failed">"Albummet kunne ikke indlæses."</string>
     <string name="music_navidrome_playlist_failed">"Playlisten kunne ikke indlæses."</string>
     <string name="music_navidrome_connect_failed">"Kunne ikke oprette forbindelse."</string>
-    <string name="music_spotify_library_sync_failed">"Spotify-biblioteket kunne ikke synkroniseres."</string>
     <string name="music_youtube_music_busy">"YouTube Music har travlt; venter 20 sekunder."</string>
     <string name="music_youtube_music_limited">"YouTube Music begrænser midlertidigt forespørgsler. Vent et par minutter, og synkroniser igen. De numre, der allerede er tilføjet, er sikre."</string>
-    <string name="music_spotify_syncing">"Synkroniserer Spotify…"</string>
     <string name="music_optional">"valgfrit"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d af %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d af %3$d…"</string>
     <string name="music_err_addon_manifest">Addon\'ets manifest kunne ikke læses.</string>
     <string name="music_err_addon_url">Det er ikke en gyldig addon-URL.</string>
     <string name="music_err_addon_bitchord">Dette addon kræver verificering i BitChord-appen, som Nuvio ikke kan levere.</string>
@@ -570,7 +558,6 @@
     <string name="music_progress_reading_own_library">Læser dit Spotify-bibliotek…</string>
     <string name="music_progress_reading_library">Læser biblioteket for %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s af %3$s)…</string>
-    <string name="music_spotify_sync_added">Tilføjede %1$s synes godt om-numre og %2$s playlistenumre fra %3$s Spotify-playlister.</string>
     <string name="music_mix_because">Fordi du lyttede til %1$s</string>
     <string name="music_mix_daily">Dagligt mix %1$s</string>
     <string name="music_tab_discover">"Opdag"</string>
@@ -590,7 +577,6 @@
     <string name="music_welcome_youtube">"Tilknyt YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Dine playlister, sange du kan lide, og anbefalinger"</string>
     <string name="music_welcome_spotify">"Tilknyt Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Kopierer dine playlister og sange, du kan lide, til Musik"</string>
     <string name="music_welcome_skip">"Spring over for nu"</string>
     <string name="music_welcome_skip_hint">"Du kan gøre begge dele senere med konto- og indstillingsknapperne"</string>
     <string name="music_column_song">"Sang"</string>

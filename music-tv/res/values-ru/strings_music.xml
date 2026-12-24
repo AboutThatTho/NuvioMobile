@@ -543,12 +543,9 @@
     <string name="music_progress_reading_own_library">Чтение вашей медиатеки Spotify…</string>
     <string name="music_progress_reading_library">Чтение медиатеки %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s из %3$s)…</string>
-    <string name="music_spotify_sync_added">Добавлено любимых треков: %1$s, треков из плейлистов: %2$s (плейлистов Spotify: %3$s).</string>
     <string name="music_mix_because">Потому что вы слушали %1$s</string>
     <string name="music_mix_daily">Микс дня %1$s</string>
     <string name="music_integrations_import_failed">"Не удалось импортировать плейлист."</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d из %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d из %3$d…"</string>
     <string name="music_tab_discover">Навигатор</string>
     <string name="music_discover_learning">"Discover все еще учится"</string>
     <string name="music_discover_subtitle">"Новая для вас музыка, выбранная из того, что вам нравится."</string>
@@ -566,7 +563,6 @@
     <string name="music_welcome_youtube">"Подключить YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Ваши плейлисты, понравившиеся песни и рекомендации"</string>
     <string name="music_welcome_spotify">"Подключить Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Копирует ваши плейлисты и любимые песни в Музыку"</string>
     <string name="music_welcome_skip">"Пока пропустить"</string>
     <string name="music_welcome_skip_hint">"И то и другое можно сделать позже кнопками аккаунта и настроек"</string>
     <string name="music_column_song">"Песня"</string>

@@ -46,7 +46,6 @@
     <string name="music_integrations_username">"Nume utilizator"</string>
     <string name="music_integrations_password">"Parolă"</string>
     <string name="music_integrations_importing">"Se importă…"</string>
-    <string name="music_integrations_syncing">"Se sincronizează…"</string>
     <string name="music_server">"Server"</string>
     <string name="music_connecting">"Se conectează…"</string>
     <string name="music_webdav_connect_button">"Conectează-te"</string>
@@ -244,8 +243,8 @@
     <string name="music_p2_download_failed_retry">"Descărcare eșuată · alege pentru a reîncerca"</string>
     <string name="music_p2_songs_you_like_heart">"Melodiile pe care le apreciezi vor apărea aici. Folosește inima din Se redă acum."</string>
     <string name="music_p2_sign_in_to_see_liked">"Conectează-te la YouTube Music ca să vezi melodiile apreciate și playlisturile."</string>
+    <string name="music_spotify_about">"Playlisturile și melodiile tale apreciate din Spotify, direct în Muzică."</string>
     <string name="music_integrations_spotify_account">"contul tău Spotify"</string>
-    <string name="music_integrations_spotify_subtitle">"Conectează-te pe acest TV sau importă un playlist public."</string>
     <string name="music_p2_playing_from_source">"SE REDĂ DIN %1$s"</string>
     <string name="music_sources_lossless_needed">"Omisă: această sursă necesită ieșire HDMI, USB sau cu fir."</string>
     <string name="music_sources_none_added">"Niciuna adăugată"</string>
@@ -282,7 +281,6 @@
     <string name="music_gemini_recents">"Redate recent"</string>
     <string name="music_integrations_setup_webdav">"Configurează WebDAV"</string>
     <string name="music_integrations_add_source">"Adaugă o sursă"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Conectează-te la Spotify pe acest TV"</string>
     <string name="music_integrations_lastfm_username">"Nume de utilizator Last.fm"</string>
     <string name="music_integrations_or_import">"Sau importă un playlist public"</string>
     <string name="music_integrations_close">"Închide integrările"</string>
@@ -298,7 +296,6 @@
     <string name="music_integrations_import_failed">"Playlistul nu a putut fi importat."</string>
     <string name="music_integrations_navidrome_help">"Asociază un server de muzică Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Conectare"</string>
-    <string name="music_integrations_sync_spotify">"Sincronizează listele și Melodiile apreciate"</string>
     <string name="music_integrations_turn_scrobbling_on">"Pornește scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Oprește scrobbling"</string>
     <string name="music_integrations_manage_sources">"Gestionează sursele"</string>
@@ -423,10 +420,8 @@
     <string name="music_spotify_cursor_off">"Cursor: oprit"</string>
     <string name="music_spotify_loading">"Se încarcă Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Cursor oprit. Apasă Înapoi sau Anulare."</string>
-    <string name="music_spotify_checking">"Se verifică sesiunea Spotify."</string>
     <string name="music_spotify_dpad_hint">"Săgețile mută cursorul · OK face clic · Înapoi îl ascunde"</string>
     <string name="music_spotify_waiting">"Se așteaptă conectarea la Spotify."</string>
-    <string name="music_spotify_check_failed">"Verificarea Spotify a eșuat: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Descarcă tot (.zip)"</string>
     <string name="music_share_footer">"Doar dispozitivele din această rețea pot deschide pagina. Oprește partajarea de pe TV ca s-o închizi."</string>
@@ -448,8 +443,6 @@
     <string name="music_share_volume">"Volum"</string>
     <string name="music_home_building">"Se pregătesc alegerile din ce asculți și apreciezi…"</string>
     <string name="music_home_from_youtube">"DE PE YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify conectat."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify deconectat."</string>
     <string name="music_integrations_signed_in_as">"Conectat ca %1$s."</string>
     <string name="music_integrations_signed_in_off">"Conectat ca %1$s, momentan oprit."</string>
     <string name="music_integrations_scrobbling_as">"Scrobbling ca %1$s."</string>
@@ -476,7 +469,6 @@
     <string name="music_settings_content_description">"Setări muzică"</string>
     <string name="music_spotify_reading_library">"Se citește biblioteca ta Spotify…"</string>
     <string name="music_player_radio_failed">"Radioul nu a putut porni."</string>
-    <string name="music_spotify_link_first">"Asociază mai întâi Spotify."</string>
     <string name="music_drive_cant_reach_google">"Google nu a putut fi contactat. Încearcă din nou."</string>
     <string name="music_drive_signin_not_started">"Google nu a pornit conectarea."</string>
     <string name="music_drive_declined">"Accesul la Google Drive a fost refuzat."</string>
@@ -511,13 +503,9 @@
     <string name="music_navidrome_album_failed">"Albumul nu a putut fi încărcat."</string>
     <string name="music_navidrome_playlist_failed">"Playlistul nu a putut fi încărcat."</string>
     <string name="music_navidrome_connect_failed">"Conectarea nu a reușit."</string>
-    <string name="music_spotify_library_sync_failed">"Biblioteca Spotify nu a putut fi sincronizată."</string>
     <string name="music_youtube_music_busy">"YouTube Music e ocupat; se așteaptă 20 de secunde."</string>
     <string name="music_youtube_music_limited">"YouTube Music limitează temporar cererile. Așteaptă câteva minute, apoi sincronizează din nou. Piesele deja adăugate sunt în siguranță."</string>
-    <string name="music_spotify_syncing">"Se sincronizează Spotify…"</string>
     <string name="music_optional">"opțional"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d din %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d din %3$d…"</string>
     <string name="music_err_addon_manifest">Manifestul add-on-ului nu a putut fi citit.</string>
     <string name="music_err_addon_url">Acesta nu este un URL de add-on valid.</string>
     <string name="music_err_addon_bitchord">Acest add-on cere verificarea prin aplicația BitChord, pe care Nuvio nu o poate oferi.</string>
@@ -572,7 +560,6 @@
     <string name="music_progress_reading_own_library">Se citește biblioteca dvs. Spotify…</string>
     <string name="music_progress_reading_library">Se citește biblioteca lui %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s din %3$s)…</string>
-    <string name="music_spotify_sync_added">S-au adăugat %1$s piese apreciate și %2$s piese din %3$s playlisturi Spotify.</string>
     <string name="music_mix_because">Pentru că ați ascultat %1$s</string>
     <string name="music_mix_daily">Mix zilnic %1$s</string>
     <string name="music_tab_discover">"Descoperă"</string>
@@ -592,7 +579,6 @@
     <string name="music_welcome_youtube">"Conectează YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Playlisturile, melodiile apreciate și recomandările tale"</string>
     <string name="music_welcome_spotify">"Conectează Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Copiază playlisturile și melodiile apreciate în Muzică"</string>
     <string name="music_welcome_skip">"Omite deocamdată"</string>
     <string name="music_welcome_skip_hint">"Le poți face pe amândouă mai târziu din butoanele de cont și setări"</string>
     <string name="music_column_song">"Melodie"</string>

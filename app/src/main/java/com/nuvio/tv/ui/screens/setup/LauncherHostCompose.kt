@@ -31,7 +31,7 @@ import com.nuvio.tv.ui.screens.home.HomeViewModel
 
 /**
  * The launcher's Compose hooks for `MainActivity`, kept here so `MainActivity.kt` only needs a call to each.
- * See `LAUNCHER_RULES.md`.
+ * See `docs/LAUNCHER_RULES.md`.
  */
 
 /**

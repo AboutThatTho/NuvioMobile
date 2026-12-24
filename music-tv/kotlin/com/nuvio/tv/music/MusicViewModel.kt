@@ -197,6 +197,8 @@ class MusicViewModel @Inject constructor(
     private var suggestionJob: Job? = null
     private var detailJob: Job? = null
     private var detailMoreJob: Job? = null
+    /** The open Spotify playlist, when that is what the detail page shows. */
+    private var spotifyPage: MusicSpotifyPage? = null
     private var exploreJob: Job? = null
     private var moodJob: Job? = null
     private var accountJob: Job? = null
@@ -691,6 +693,7 @@ class MusicViewModel @Inject constructor(
         type: BrowseType
     ) {
         if (browseId.isBlank()) return
+        closeSpotifyPage()
         if (browseId.startsWith("account:")) {
             openAccountDetail(browseId, title, subtitle, thumbnailUrl, type)
             return
@@ -709,6 +712,10 @@ class MusicViewModel @Inject constructor(
                     type = type
                 )
             )
+        }
+        if (browseId.startsWith(SPOTIFY_PAGE_PREFIX)) {
+            followSpotifyPage(browseId)
+            return
         }
         detailJob = viewModelScope.launch {
             val isArtist = type == BrowseType.ARTIST || browseId.startsWith("UC")
@@ -846,6 +853,21 @@ class MusicViewModel @Inject constructor(
         }
     }
 
+    private fun followSpotifyPage(browseId: String) {
+        val page = MusicSpotify.open(context, browseId).also { spotifyPage = it }
+        detailJob = viewModelScope.launch {
+            page.state.collect { shown ->
+                val error = shown.error?.let { plainError(context, it, text(R.string.music_error_page)) }
+                _state.update { it.copy(detail = it.detail.copy(loading = shown.loading, songs = shown.songs, error = error)) }
+            }
+        }
+    }
+
+    private fun closeSpotifyPage() {
+        spotifyPage?.close()
+        spotifyPage = null
+    }
+
     private fun openAccountDetail(
         browseId: String,
         title: String,
@@ -934,6 +956,7 @@ class MusicViewModel @Inject constructor(
 
     /** A mix's page: its songs are here already. */
     fun openMix(mix: MusicCuratedMix, title: String) {
+        closeSpotifyPage()
         detailJob?.cancel()
         detailMoreJob?.cancel()
         _state.update {
@@ -952,6 +975,7 @@ class MusicViewModel @Inject constructor(
     }
 
     fun closeDetail() {
+        closeSpotifyPage()
         detailJob?.cancel()
         detailMoreJob?.cancel()
         _state.update { it.copy(detail = MusicDetailState()) }
@@ -1099,14 +1123,31 @@ class MusicViewModel @Inject constructor(
     }
 
     /** Plays the whole detail page from [startIndex]. */
-    fun playDetail(startIndex: Int) {
+    /** [onStarted] runs once something plays: a Spotify song has to be found on YouTube Music first. */
+    fun playDetail(startIndex: Int, onStarted: () -> Unit) {
+        val page = spotifyPage
+        if (page != null) {
+            viewModelScope.launch { if (page.play(startIndex)) onStarted() }
+            return
+        }
         val detail = _state.value.detail
         if (detail.songs.isEmpty()) return
         MusicPlayer.playQueue(detail.songs, startIndex)
+        onStarted()
     }
 
     /** Plays the whole detail page in a random order. */
-    fun shuffleDetail() = MusicPlayer.playQueue(_state.value.detail.songs.shuffled())
+    fun shuffleDetail(onStarted: () -> Unit) {
+        val page = spotifyPage
+        if (page != null) {
+            viewModelScope.launch { if (page.shuffle()) onStarted() }
+            return
+        }
+        MusicPlayer.playQueue(_state.value.detail.songs.shuffled())
+        onStarted()
+    }
+
+    override fun onCleared() = closeSpotifyPage()
 
     private fun persistFeedCache() {
         val state = _state.value

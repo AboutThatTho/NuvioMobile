@@ -33,19 +33,18 @@ import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioButtonColors
 import com.nuvio.tv.ui.theme.NuvioTheme
 
-/** Integrations' Spotify card: sign in and copy your playlists and Liked Songs, or copy one public playlist by its link. */
+/** Integrations' Spotify card: link an account, whose playlists and Liked Songs then show in Music, or copy one public playlist by its link. */
 @Composable
 internal fun MusicSpotifyCard(onLinkWithPhone: () -> Unit) {
     val context = LocalContext.current
     val session by MusicSpotifyWebSession.state.collectAsState()
-    val sync by MusicSpotifyWebSync.state.collectAsState()
+    val spotify by MusicSpotify.state.collectAsState()
     val import by MusicSpotifyImport.state.collectAsState()
     val importFocus = remember { FocusRequester() }
     var link by remember { mutableStateOf("") }
-    var message by remember { mutableStateOf<String?>(null) }
-    val signIn = rememberSpotifySignIn { message = context.getString(R.string.music_integrations_spotify_connected) }
+    val signIn = rememberSpotifySignIn {}
 
-    LaunchedEffect(Unit) { MusicSpotifyWebSession.init(context) }
+    LaunchedEffect(Unit) { MusicSpotify.refresh(context) }
 
     MusicServiceCard(
         icon = Icons.Default.MusicNote,
@@ -53,31 +52,23 @@ internal fun MusicSpotifyCard(onLinkWithPhone: () -> Unit) {
         subtitle = if (session.connected) {
             stringResource(R.string.music_p2_connected_as, session.accountName ?: stringResource(R.string.music_integrations_spotify_account))
         } else {
-            stringResource(R.string.music_integrations_spotify_subtitle)
+            stringResource(R.string.music_spotify_about)
         }
     ) {
         if (session.connected) MusicActions {
-            // Stays highlightable while it syncs; a disabled button would lose the highlight to another card.
-            MusicButton(
-                stringResource(if (sync.busy) R.string.music_integrations_syncing else R.string.music_integrations_sync_spotify),
-                { if (!sync.busy) MusicSpotifyWebSync.sync(context) }, icon = Icons.Default.Sync
-            )
-            MusicButton(stringResource(R.string.music_integrations_relink), { if (!sync.busy) signIn() }, icon = Icons.AutoMirrored.Filled.Login)
-            MusicButton(stringResource(R.string.music_p2_disconnect), {
-                if (!sync.busy) {
-                    MusicSpotifyWebSession.clear(context)
-                    MusicSpotifyWebSync.reset()
-                    message = context.getString(R.string.music_integrations_spotify_disconnected)
-                }
-            }, icon = Icons.AutoMirrored.Filled.Logout)
+            // Stays highlightable while it reads; a disabled button would lose the highlight to another card.
+            MusicButton(stringResource(R.string.music_refresh), { MusicSpotify.refresh(context, force = true) }, icon = Icons.Default.Sync)
+            MusicButton(stringResource(R.string.music_integrations_relink), { signIn() }, icon = Icons.AutoMirrored.Filled.Login)
+            MusicButton(stringResource(R.string.music_p2_disconnect), { MusicSpotify.disconnect(context) }, icon = Icons.AutoMirrored.Filled.Logout)
         } else {
-            MusicActions { MusicButton(stringResource(R.string.music_integrations_spotify_sign_in_tv), { signIn() }, icon = Icons.AutoMirrored.Filled.Login) }
+            MusicActions { MusicButton(stringResource(R.string.music_spotify_sign_in), { signIn() }, icon = Icons.AutoMirrored.Filled.Login) }
             CardLine(stringResource(R.string.music_integrations_spotify_sign_in_help), MusicPalette.textMuted)
         }
-        CardLine(message, MusicPalette.accent)
-        CardLine(sync.progress, MusicPalette.textSecondary)
-        CardLine(sync.result, MusicPalette.accent)
-        CardLine(sync.error, MusicPalette.error)
+        when {
+            spotify.loading -> CardLine(stringResource(R.string.music_spotify_reading_library), MusicPalette.textSecondary)
+            spotify.error != null -> CardLine(spotify.error, MusicPalette.error)
+            session.connected -> CardLine(stringResource(R.string.music_spotify_about), MusicPalette.textSecondary)
+        }
 
         Spacer(Modifier.height(NuvioTheme.spacing.lg))
         Text(stringResource(R.string.music_integrations_or_import), color = MusicPalette.textMuted, fontSize = MusicType.Small)
