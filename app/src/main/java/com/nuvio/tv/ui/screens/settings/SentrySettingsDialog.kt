@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -79,14 +80,16 @@ internal fun SentrySettingsDialog(
 
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             NuvioActionButton(
                 text = stringResource(if (enabled) R.string.sentry_keep_enabled else R.string.action_cancel),
                 onClick = onDismiss,
                 modifier = Modifier
                     .weight(1f)
-                    .focusRequester(cancelFocusRequester)
+                    .focusRequester(cancelFocusRequester),
+                maxLines = 2
             )
             NuvioActionButton(
                 text = stringResource(if (enabled) R.string.sentry_turn_off else R.string.sentry_turn_on),
@@ -96,7 +99,8 @@ internal fun SentrySettingsDialog(
                 },
                 modifier = Modifier
                     .weight(1f)
-                    .focusRequester(confirmFocusRequester)
+                    .focusRequester(confirmFocusRequester),
+                maxLines = 2
             )
         }
     }

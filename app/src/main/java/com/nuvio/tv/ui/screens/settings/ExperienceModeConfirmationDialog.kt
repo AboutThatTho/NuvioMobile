@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -48,7 +49,8 @@ internal fun ExperienceModeConfirmationDialog(
     ) {
         Row(
             modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+            verticalAlignment = Alignment.CenterVertically
         ) {
             NuvioActionButton(text = stringResource(R.string.action_cancel), onClick = onDismiss, modifier = Modifier.weight(1f))
             NuvioActionButton(
@@ -59,7 +61,8 @@ internal fun ExperienceModeConfirmationDialog(
                 },
                 modifier = Modifier
                     .weight(1f)
-                    .focusRequester(confirmFocusRequester)
+                    .focusRequester(confirmFocusRequester),
+                maxLines = 2
             )
         }
     }

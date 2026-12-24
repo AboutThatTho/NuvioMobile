@@ -30,6 +30,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Border
@@ -70,7 +71,9 @@ fun NuvioActionButton(
     trailing: (@Composable () -> Unit)? = null,
     /** For the name only (a progress line under it). */
     textModifier: Modifier = Modifier,
-    danger: Boolean = false
+    danger: Boolean = false,
+    /** 2 where two buttons share a narrow pop-up, so a long translation wraps instead of being cut. */
+    maxLines: Int = 1
 ) = NuvioButtonSurface(
     onClick, modifier, selected, primary, enabled, lift, onLongClick, danger = danger,
     contentPadding = when {
@@ -87,7 +90,10 @@ fun NuvioActionButton(
         leading()
         Spacer(Modifier.width(NuvioTheme.spacing.sm))
     }
-    Text(text, textModifier, maxLines = 1, overflow = TextOverflow.Ellipsis)
+    Text(
+        text, textModifier, maxLines = maxLines, overflow = TextOverflow.Ellipsis,
+        textAlign = if (maxLines > 1) TextAlign.Center else null
+    )
     if (trailing != null) {
         Spacer(Modifier.width(NuvioTheme.spacing.sm))
         trailing()
