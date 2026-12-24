@@ -33,15 +33,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.role
-import androidx.compose.ui.semantics.semantics
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.focus.focusRestorer
-import androidx.tv.material3.Button
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -51,6 +47,7 @@ import kotlinx.coroutines.delay
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.components.NuvioActionButton
 
 @Composable
 fun PluginScreen(
@@ -323,18 +320,17 @@ fun PluginScreenContent(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.End)
             ) {
-                Button(
+                NuvioActionButton(
+                    text = stringResource(R.string.plugin_repo_delete_no),
                     onClick = {
                         repoRefocusRequester = repoDeleteFocusRequesters[repo.id]
                         repoPendingDeletion = null
                     },
                     modifier = Modifier
                         .focusRequester(deleteDialogFocusRequester)
-                        .semantics { role = Role.Button }
-                ) {
-                    Text(stringResource(R.string.plugin_repo_delete_no))
-                }
-                Button(
+                )
+                NuvioActionButton(
+                    text = stringResource(R.string.plugin_repo_delete_yes),
                     onClick = {
                         val index = uiState.repositories.indexOfFirst { it.id == repo.id }
                         val neighborId = uiState.repositories.getOrNull(index + 1)?.id
@@ -344,10 +340,8 @@ fun PluginScreenContent(
                         viewModel.onEvent(PluginUiEvent.RemoveRepository(repo.id))
                         repoPendingDeletion = null
                     },
-                    modifier = Modifier.semantics { role = Role.Button }
-                ) {
-                    Text(stringResource(R.string.plugin_repo_delete_yes))
-                }
+                    danger = true
+                )
             }
         }
     }

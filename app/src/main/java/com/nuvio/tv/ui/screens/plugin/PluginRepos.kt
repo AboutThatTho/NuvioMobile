@@ -3,7 +3,6 @@
 package com.nuvio.tv.ui.screens.plugin
 
 import com.nuvio.tv.ui.components.NuvioSwitch
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioPrimitives
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -12,7 +11,6 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -55,9 +53,7 @@ import androidx.compose.ui.semantics.toggleableState
 import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
 import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
@@ -74,6 +70,11 @@ import java.util.Date
 import java.util.Locale
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NuvioRowButton
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.screens.settings.SettingsSecondaryCardRadius
 
 @Composable
 internal fun RepositoryCard(
@@ -109,14 +110,11 @@ internal fun RepositoryCard(
                 scaleX = cardScale
                 scaleY = cardScale
             }
-            .background(
-                color = NuvioTheme.colors.BackgroundCard,
-                shape = RoundedCornerShape(18.dp)
-            )
+            .skinCard(RoundedCornerShape(SettingsSecondaryCardRadius), NuvioTheme.colors.BackgroundCard)
             .border(
                 width = if (isCardFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.none,
                 color = cardBorderColor,
-                shape = RoundedCornerShape(18.dp)
+                shape = RoundedCornerShape(SettingsSecondaryCardRadius)
             )
     ) {
         Row(
@@ -150,7 +148,7 @@ internal fun RepositoryCard(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 if (repoScrapers.isNotEmpty()) {
-                    Surface(
+                    NuvioRowCard(
                         onClick = { onToggleAll(!anyEnabled) },
                         modifier = Modifier
                             .onFocusChanged { isToggleFocused = it.isFocused }
@@ -158,18 +156,7 @@ internal fun RepositoryCard(
                                 role = Role.Switch
                                 toggleableState = if (anyEnabled) ToggleableState.On else ToggleableState.Off
                             },
-                        colors = ClickableSurfaceDefaults.colors(
-                            containerColor = NuvioTheme.colors.Surface,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground
-                        ),
-                        border = ClickableSurfaceDefaults.border(
-                            focusedBorder = Border(
-                                border = skinControlRing(NuvioTheme.spacing.xxs),
-                                shape = RoundedCornerShape(NuvioTheme.radii.md)
-                            )
-                        ),
-                        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                        scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
+                        fill = NuvioTheme.colors.Surface
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = NuvioTheme.spacing.md, vertical = NuvioTheme.spacing.sm),
@@ -186,19 +173,14 @@ internal fun RepositoryCard(
                     }
                 }
 
-                Button(
+                NuvioRowButton(
                     onClick = onRefresh,
-                    enabled = !isLoading,
                     modifier = Modifier
                         .onFocusChanged { isRefreshFocused = it.isFocused }
                         .semantics { role = Role.Button },
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.Surface,
-                        contentColor = NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.FocusContent
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                    enabled = !isLoading,
+                    fill = NuvioTheme.colors.Surface,
+                    classicRing = false
                 ) {
                     Icon(
                         imageVector = Icons.Default.Refresh,
@@ -206,20 +188,16 @@ internal fun RepositoryCard(
                     )
                 }
 
-                Button(
+                NuvioRowButton(
                     onClick = onRemove,
-                    enabled = !isLoading,
                     modifier = Modifier
                         .focusRequester(removeFocusRequester)
                         .onFocusChanged { isRemoveFocused = it.isFocused }
                         .semantics { role = Role.Button },
-                    colors = ButtonDefaults.colors(
-                        containerColor = NuvioTheme.colors.Surface,
-                        contentColor = NuvioTheme.colors.TextSecondary,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                        focusedContentColor = NuvioTheme.colors.Error
-                    ),
-                    shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                    enabled = !isLoading,
+                    fill = NuvioTheme.colors.Surface,
+                    focusInk = NuvioTheme.colors.Error,
+                    classicRing = false
                 ) {
                     Icon(
                         imageVector = Icons.Default.Delete,
@@ -266,14 +244,11 @@ internal fun ScraperCard(
                 scaleX = cardScale
                 scaleY = cardScale
             }
-            .background(
-                color = NuvioTheme.colors.BackgroundCard,
-                shape = RoundedCornerShape(18.dp)
-            )
+            .skinCard(RoundedCornerShape(SettingsSecondaryCardRadius), NuvioTheme.colors.BackgroundCard)
             .border(
                 width = if (isCardFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.none,
                 color = cardBorderColor,
-                shape = RoundedCornerShape(18.dp)
+                shape = RoundedCornerShape(SettingsSecondaryCardRadius)
             )
     ) {
         Column(
@@ -317,20 +292,16 @@ internal fun ScraperCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     // Test button
-                    Button(
+                    NuvioRowButton(
                         onClick = onTest,
-                        enabled = !isTesting && scraper.enabled,
                         modifier = Modifier
                             .focusProperties { start = FocusRequester.Cancel }
                             .onFocusChanged { isTestFocused = it.isFocused }
                             .semantics { role = Role.Button },
-                        colors = ButtonDefaults.colors(
-                            containerColor = NuvioTheme.colors.Surface,
-                            contentColor = NuvioTheme.colors.TextPrimary,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.FocusContent
-                        ),
-                        shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
+                        enabled = !isTesting && scraper.enabled,
+                        fill = NuvioTheme.colors.Surface,
+                        ink = NuvioTheme.colors.TextPrimary,
+                        classicRing = false
                     ) {
                         if (isTesting) {
                             LoadingIndicator(modifier = Modifier.size(NuvioTheme.spacing.lg))
@@ -350,7 +321,7 @@ internal fun ScraperCard(
                         // The card carries the name as visible text, but the toggle is its own
                         // node, so without this a screen reader hears only "switch, on".
                         val toggleLabel = stringResource(R.string.cd_enable_scraper, scraper.name)
-                        Surface(
+                        NuvioRowCard(
                             onClick = { onToggle(!scraper.enabled) },
                             modifier = Modifier
                                 .onFocusChanged { isToggleFocused = it.isFocused }
@@ -359,18 +330,7 @@ internal fun ScraperCard(
                                     contentDescription = toggleLabel
                                     toggleableState = if (scraper.enabled) ToggleableState.On else ToggleableState.Off
                                 },
-                            colors = ClickableSurfaceDefaults.colors(
-                                containerColor = NuvioTheme.colors.Surface,
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground
-                            ),
-                            border = ClickableSurfaceDefaults.border(
-                                focusedBorder = Border(
-                                    border = skinControlRing(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(NuvioTheme.radii.md)
-                                )
-                            ),
-                            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
-                            scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
+                            fill = NuvioTheme.colors.Surface
                         ) {
                             Row(
                                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
@@ -393,24 +353,14 @@ internal fun ScraperCard(
                     // Diagnostic steps — collapsible, click to expand/collapse
                     if (testDiagnostics != null && testDiagnostics.steps.isNotEmpty()) {
                         var diagnosticsExpanded by remember { mutableStateOf(false) }
-                        Surface(
+                        NuvioRowCard(
                             onClick = { diagnosticsExpanded = !diagnosticsExpanded },
-                            colors = ClickableSurfaceDefaults.colors(
-                                containerColor = NuvioTheme.colors.Surface,
-                                focusedContainerColor = skinFocusFill(NuvioTheme.colors.Surface),
-                                contentColor = NuvioTheme.colors.TextSecondary,
-                                focusedContentColor = NuvioTheme.colors.TextSecondary
-                            ),
-                            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(6.dp)),
-                            border = ClickableSurfaceDefaults.border(
-                                focusedBorder = Border(
-                                    BorderStroke(NuvioTheme.spacing.xxs, NuvioTheme.colors.Primary),
-                                    shape = RoundedCornerShape(6.dp)
-                                )
-                            ),
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .semantics { role = Role.Button }
+                                .semantics { role = Role.Button },
+                            shape = skinShape(NuvioTheme.skin.parts.badgeCorner),
+                            fill = NuvioTheme.colors.Surface,
+                            focusFill = skinFocusFill(NuvioTheme.colors.Surface) // theme-check: ok: Classic gains the ring only
                         ) {
                             Column(modifier = Modifier.padding(NuvioTheme.spacing.sm)) {
                                 Text(
@@ -422,6 +372,7 @@ internal fun ScraperCard(
                                     Text(
                                         text = testDiagnostics.steps.joinToString("\n"),
                                         style = MaterialTheme.typography.labelSmall,
+                                        color = NuvioTheme.colors.TextSecondary,
                                         modifier = Modifier.padding(top = NuvioTheme.spacing.xs)
                                     )
                                 }
@@ -486,7 +437,7 @@ private fun TestResultItem(result: LocalScraperResult) {
             .fillMaxWidth()
             .background(
                 color = NuvioTheme.colors.Surface,
-                shape = RoundedCornerShape(6.dp)
+                shape = skinShape(NuvioTheme.skin.parts.badgeCorner)
             )
             .padding(NuvioTheme.spacing.sm)
     ) {
@@ -545,7 +496,7 @@ internal fun MessageOverlay(
             val isSuccess = successMessage != null
             val message = successMessage ?: errorMessage ?: ""
 
-            Surface(
+            Surface( // theme-check: ok: its colours say how it went; nothing to press
                 onClick = { },
                 colors = ClickableSurfaceDefaults.colors(
                     containerColor = if (isSuccess)
