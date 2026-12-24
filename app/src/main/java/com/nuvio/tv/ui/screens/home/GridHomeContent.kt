@@ -10,6 +10,7 @@ import com.nuvio.tv.livetv.home.LocalLiveTvHintHere
 import com.nuvio.tv.livetv.home.rememberLiveTvHomeRowOn
 import com.nuvio.tv.livetv.home.upOpensLiveTvDrawer
 import com.nuvio.tv.ui.util.tryRequestFocus
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.activity.compose.BackHandler
@@ -273,7 +274,7 @@ fun GridHomeContent(
     val hasHero = remember(gridItems) {
         gridItems.firstOrNull() is GridItem.Hero
     }
-    val topPadding = if (hasHero) NuvioTheme.spacing.none else NuvioTheme.spacing.xl
+    val topPadding = if (hasHero) NuvioTheme.spacing.none else com.nuvio.tv.mobile.underMenuPill(NuvioTheme.spacing.xl)
 
     // Determine if hero is scrolled past
     val isScrolledPastHeroState = remember(hasHero, gridState) {
@@ -1133,7 +1134,7 @@ private fun StickyCategoryHeader(
                 textDirection = sectionName.contentTextDirection()
             ),
             color = NuvioTheme.colors.TextPrimary,
-            modifier = Modifier.spokenHeading()
+            modifier = Modifier.besideMenuPill(NuvioTheme.spacing.md).spokenHeading()
         )
     }
 }

@@ -16,11 +16,11 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileTouchDialog.kt` | `MobileTouchDialog` (import it `as Dialog`: a dialog is its own window and needs its own touch), `mobileDialogMargin`, `mobileDialogScroll` |
 | `MobileFullscreen.kt` | Players sideways, and the cover that hides the app while the phone turns back (`MobileOrientationHold`, `MobileRotationCover`) |
 | `MobileHold.kt` | `mobileHold`: press and hold on a card whose menu only answered the remote's OK key |
-| `MobileMenuPill.kt` | Held sideways: the side menu's floating pill is always there (`menuLook`), and the app keeps clear of Android's taskbar (`besideSystemButtons`) |
+| `MobileMenuPill.kt` | Held sideways: the side menu's floating pill is always there (`menuLook`), a page's top row starts beside it (`besideMenuPill`) or the page below it (`underMenuPill`), and the app keeps clear of Android's taskbar (`besideSystemButtons`) |
 | `MobileHeroSwipe.kt` | `mobileHeroSwipe`: a swipe turns Home's hero; `rememberTouchHome`: Home's hero and rows scroll as one page |
 | `MobileRowStart.kt` | `MobileRowShowsNewFirst`: Continue Watching goes to its start when a new card is first |
 | `MobileBarRoom.kt` | The room pages keep for the bottom bar (`LocalMobileBarRoom`) and the clock |
-| `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it) |
+| `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it); beside the menu's pill where that shows |
 | `MobileTopLine.kt` | The top of every page upright: tabs that slide, the page's buttons fixed at the end, no page name |
 | `MobileStatusBarRoom.kt` | `behindStatusBar()` and `pageBackground()`: a page's picture and colours reach up behind the clock |
 | `MobileDetailLoading.kt` | The title page's shading while it loads |

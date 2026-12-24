@@ -42,6 +42,7 @@ import com.liskovsoft.mediaserviceinterfaces.data.MediaItem
 import com.nuvio.tv.data.local.LayoutPreferenceDataStore
 import com.nuvio.tv.domain.model.ContinueWatchingCardStyle
 import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
+import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.EntryPointAccessors
 import io.mockk.every
@@ -68,7 +69,9 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE) // real text heights: whether a row fits on the page depends on them
 class NuTubeRemoteKeysTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule(order = 1) val compose = createComposeRule()
+    @get:Rule(order = 0) val tablet = TabletPill()
+    private var onTablet = false
 
     private lateinit var viewModel: YouTubeViewModel
     private val cardStyle = MutableStateFlow(ContinueWatchingCardStyle.CARD)
@@ -129,7 +132,8 @@ class NuTubeRemoteKeysTest {
                         } else false
                     }
                     Box(Modifier.fillMaxSize().then(sideMenu).background(NuvioTheme.colors.Background)) {
-                        YouTubeScreen(onPlay = {}, onPlayId = { _, _, _ -> }, viewModel = viewModel)
+                        val page = @androidx.compose.runtime.Composable { YouTubeScreen(onPlay = {}, onPlayId = { _, _, _ -> }, viewModel = viewModel) }
+                        if (onTablet) tablet.Page(page) else page()
                     }
                 }
             }
@@ -164,6 +168,18 @@ class NuTubeRemoteKeysTest {
 
     private fun focusedBounds(): Rect = compose.onNode(isFocused()).fetchSemanticsNode().boundsInRoot
     private fun screen(): Rect = compose.onRoot().fetchSemanticsNode().boundsInRoot
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun `on a tablet the top line stands beside the menu's pill`() {
+        tablet.touch()
+        onTablet = true
+        show(YtUiState(rows = listOf(row("A"), row("B"))))
+        tablet.assertClear(compose, "nutube", top = "Home")
+        viewModel._state.value = viewModel._state.value.copy(subTitle = "A playlist with a name")
+        settle()
+        tablet.assertClear(compose, "nutube-playlist", top = "A playlist with a name")
+    }
 
     @Test
     fun `up and down always land on a row's first card`() {

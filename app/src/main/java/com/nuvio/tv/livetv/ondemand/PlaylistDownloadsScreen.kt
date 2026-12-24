@@ -68,6 +68,7 @@ import com.nuvio.tv.livetv.ui.liveCorner
 import com.nuvio.tv.livetv.ui.okTapOrHold
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.settings.SettingsActionRow
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
 import java.util.Locale
@@ -625,7 +626,7 @@ private fun DownloadShowPage(
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     val side: @Composable () -> Unit = {
         Column(if (upright) Modifier.fillMaxWidth() else Modifier.width(280.dp).padding(bottom = 32.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            LiveText(stringResource(R.string.iptv_od_breadcrumb, show.name), size = LiveType.Body, color = colors.TextSecondary)
+            LiveText(stringResource(R.string.iptv_od_breadcrumb, show.name), modifier = Modifier.besideMenuPill(32.dp), size = LiveType.Body, color = colors.TextSecondary)
             PosterThumb(show.poster, null, show.name, (if (upright) Modifier.width(150.dp) else Modifier.weight(1f, fill = false).widthIn(max = 220.dp)).aspectRatio(2f / 3f))
             LiveText(show.name, size = LiveType.Big, weight = FontWeight.Bold, maxLines = 2)
             LiveText(
