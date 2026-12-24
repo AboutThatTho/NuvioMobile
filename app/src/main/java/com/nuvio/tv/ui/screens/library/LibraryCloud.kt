@@ -57,6 +57,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -202,7 +203,8 @@ internal fun CloudLibrarySearchRow(
                         keyboardController?.hide()
                         focusManager.moveFocus(direction)
                         true
-                    },
+                    }
+                    .textBoxKeys(),
                 readOnly = !editing,
                 singleLine = true,
                 keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),

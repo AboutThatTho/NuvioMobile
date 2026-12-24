@@ -19,11 +19,7 @@ import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.annotation.PluralsRes
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -54,6 +50,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.foundation.shape.RoundedCornerShape
 import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun UsenetSourcesCard(
@@ -768,16 +765,7 @@ internal fun SourceField(label: String, value: String, changed: (String) -> Unit
             focusFill = skinFocusFill(NuvioTheme.colors.BackgroundElevated) // theme-check: ok: Classic gains the ring only
         ) {
             BasicTextField(value = value, onValueChange = changed, singleLine = true,
-                modifier = Modifier.fillMaxWidth().padding(12.dp).focusRequester(focus).testTag(label)
-                    // A focused text field keeps the D-pad; without this a remote cannot reach the next field.
-                    .onPreviewKeyEvent { event ->
-                        if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                        when (event.key) {
-                            Key.DirectionDown -> focusManager.moveFocus(FocusDirection.Down)
-                            Key.DirectionUp -> focusManager.moveFocus(FocusDirection.Up)
-                            else -> false
-                        }
-                    },
+                modifier = Modifier.fillMaxWidth().padding(12.dp).focusRequester(focus).testTag(label).textBoxKeys(),
                 visualTransformation = if (secret) PasswordVisualTransformation() else VisualTransformation.None,
                 keyboardOptions = KeyboardOptions(keyboardType = when {
                     secret -> KeyboardType.Password

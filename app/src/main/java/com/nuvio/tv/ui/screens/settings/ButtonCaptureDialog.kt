@@ -73,6 +73,7 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenChosen
 import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.util.textBoxKeys
 
 /**
  * Dialog for adding a new remote button mapping by capturing a physical key press (or selecting
@@ -880,7 +881,7 @@ internal fun InstalledAppSelectorDialog(
                                     color = NuvioTheme.colors.TextPrimary
                                 ),
                                 cursorBrush = SolidColor(NuvioTheme.colors.FocusRing),
-                                modifier = Modifier.fillMaxWidth()
+                                modifier = Modifier.fillMaxWidth().textBoxKeys()
                             )
                         }
                     }

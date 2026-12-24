@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun SearchInputField(
@@ -298,7 +299,8 @@ internal fun SearchInputField(
                         }
                     }
                     false
-                },
+                }
+                .textBoxKeys(),
             keyboardOptions = KeyboardOptions.Default.copy(
                  imeAction = ImeAction.Done,
                  autoCorrectEnabled = false

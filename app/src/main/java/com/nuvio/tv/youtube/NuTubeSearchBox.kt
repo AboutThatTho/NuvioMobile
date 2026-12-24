@@ -63,6 +63,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.LocalSidebarExpanded
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.delay
 
@@ -313,7 +314,8 @@ internal fun NuTubeSearchBox(
                                     }
                                 }
                             }
-                        },
+                        }
+                        .textBoxKeys(),
                     decorationBox = { inner ->
                         if (state.query.isEmpty()) Text(stringResource(label), color = NuvioTheme.colors.TextTertiary, style = MaterialTheme.typography.bodyLarge)
                         inner()

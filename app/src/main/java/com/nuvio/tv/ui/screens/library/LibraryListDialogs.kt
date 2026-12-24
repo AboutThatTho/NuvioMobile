@@ -4,6 +4,7 @@ import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
+import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.ui.util.tryRequestFocus
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.layout.Arrangement
@@ -233,7 +234,8 @@ internal fun ListEditorDialog(
                         keyboardController?.show()
                     }
                     false
-                },
+                }
+                .textBoxKeys(),
             enabled = !pending,
             readOnly = !nameEditing,
             singleLine = true,
@@ -282,7 +284,8 @@ internal fun ListEditorDialog(
                             keyboardController?.show()
                         }
                         false
-                    },
+                    }
+                    .textBoxKeys(),
                 enabled = !pending,
                 readOnly = !descriptionEditing,
                 minLines = 3,

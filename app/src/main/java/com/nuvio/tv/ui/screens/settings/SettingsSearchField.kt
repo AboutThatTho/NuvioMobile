@@ -60,6 +60,7 @@ import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.textBoxKeys
 
 /** The search box's width among the tabs of the top bar style. */
 internal val SettingsSearchTabWidth = 200.dp
@@ -222,7 +223,8 @@ private fun SettingsSearchInput(
                 }
                 if (event.type == KeyEventType.KeyDown && !focusManager.moveFocus(direction)) onStop()
                 true
-            },
+            }
+            .textBoxKeys(),
         singleLine = true,
         keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
         keyboardActions = KeyboardActions(onSearch = { onSubmit() }),

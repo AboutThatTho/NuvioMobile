@@ -45,6 +45,7 @@ import com.nuvio.tv.core.server.AddonWebConfigMode
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -108,7 +109,8 @@ fun EssentialAddonSetupScreen(
                             onValueChange = viewModel::onInstallUrlChange,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(NuvioTheme.spacing.xxxl),
+                                .height(NuvioTheme.spacing.xxxl)
+                                .textBoxKeys(),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = KeyboardType.Uri,

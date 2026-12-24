@@ -39,6 +39,7 @@ import com.nuvio.tv.ui.screens.home.LauncherClockFormat
 import com.nuvio.tv.ui.screens.home.LauncherClockVisibility
 import com.nuvio.tv.ui.screens.home.rememberHiddenClockSpots
 import com.nuvio.tv.ui.screens.home.rememberHomeQuickTiles
+import com.nuvio.tv.ui.util.textBoxKeys
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.launch
 
@@ -169,7 +170,7 @@ internal fun LauncherClockWeatherSettings() {
                 focusedLabelColor = Color.White,
                 unfocusedLabelColor = Color.Gray
             ),
-            modifier = Modifier.fillMaxWidth().focusRequester(focus)
+            modifier = Modifier.fillMaxWidth().focusRequester(focus).textBoxKeys()
         )
     }
 }

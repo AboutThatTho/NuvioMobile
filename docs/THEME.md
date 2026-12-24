@@ -105,6 +105,7 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
   `MuiCalEmpty` and `MusicEmptyState` call it.
 - `LoadingIndicator`: the spinner, `size` smaller beside a line of text (`LoadingSpinner`).
 - `Modifier.nuvioFieldLook(focused)`: a text box's fill, corner, edge and highlight.
+- `Modifier.textBoxKeys()`: last on every text box, so the arrows leave it and OK opens the keyboard again with any remote.
 - `Modifier.nuvioRowLook(focused, shape, rest)`: a list row's highlight and ring. `LiveFocusRow`, `GearRow`, `liveCellLook` and
   `musicHighlight` call it.
 - `NuvioSectionHeading`: the heading over a row or a section of a page, in two sizes (`small` for pages with many short

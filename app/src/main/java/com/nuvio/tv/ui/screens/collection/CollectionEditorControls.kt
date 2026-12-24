@@ -59,6 +59,7 @@ import com.nuvio.tv.R
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextDirection
+import com.nuvio.tv.ui.util.textBoxKeys
 
 internal suspend fun requestFocusWhenReady(
     requester: FocusRequester,
@@ -175,7 +176,8 @@ fun NuvioTextField(
                             isEditing = false
                             keyboardController?.hide()
                         }
-                    },
+                    }
+                    .textBoxKeys(),
                 singleLine = true,
                 visualTransformation = if (secret) androidx.compose.ui.text.input.PasswordVisualTransformation()
                     else androidx.compose.ui.text.input.VisualTransformation.None,

@@ -67,6 +67,7 @@ import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.screens.settings.SettingsSecondaryCardRadius
 import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.components.skinControlShape
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun PluginStreamGroupingCard(
@@ -219,7 +220,8 @@ internal fun AddRepositoryInline(
                                         isEditing = false
                                         keyboardController?.hide()
                                     }
-                                },
+                                }
+                                .textBoxKeys(),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = KeyboardType.Text,

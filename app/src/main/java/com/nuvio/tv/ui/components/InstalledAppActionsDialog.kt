@@ -26,6 +26,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.core.apps.InstalledApp
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.util.textBoxKeys
 
 /**
  * Long-press on an app: open it, move it (the Apps page and the Home row share one order; "Move" picks
@@ -137,6 +138,7 @@ private fun RenameDialog(app: InstalledApp, onSave: (String?) -> Unit, onDismiss
                 .focusRequester(field)
                 .skinCard(RoundedCornerShape(10.dp), NuvioTheme.colors.BackgroundCard)
                 .padding(14.dp)
+                .textBoxKeys()
         )
         NuvioMenuRow(stringResource(R.string.app_rename_save), onClick = { onSave(text); onDismiss() })
         NuvioMenuRow(stringResource(R.string.app_rename_reset), onClick = { onSave(null); onDismiss() })

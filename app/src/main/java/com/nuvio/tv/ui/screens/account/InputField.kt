@@ -38,6 +38,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun InputField(
@@ -94,7 +95,8 @@ internal fun InputField(
                         isEditing = false
                         keyboardController?.hide()
                     }
-                },
+                }
+                .textBoxKeys(),
             singleLine = true,
             keyboardOptions = KeyboardOptions(
                 keyboardType = keyboardType,

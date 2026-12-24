@@ -52,6 +52,7 @@ import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 fun AnimeSkipSettingsContent(
@@ -168,7 +169,8 @@ private fun AnimeSkipClientIdDialog(
                         .onKeyEvent { event ->
                             event.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_CENTER &&
                                 event.nativeKeyEvent.action == KeyEvent.ACTION_DOWN
-                        },
+                        }
+                        .textBoxKeys(),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { keyboardController?.hide() }),

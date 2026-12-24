@@ -79,6 +79,7 @@ import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.components.ProfileEditorTab
 import com.nuvio.tv.ui.components.ProfileEditorTabs
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.util.textBoxKeys
 
 internal data class KeyboardVisibilityState(
     val isVisible: Boolean,
@@ -839,7 +840,8 @@ private fun ProfileNameField(
                 .onFocusChanged {
                     isFocused = it.isFocused
                     if (it.isFocused) onFocused()
-                },
+                }
+                .textBoxKeys(),
             textStyle = TextStyle(
                 color = Color.White,
                 fontSize = 16.sp,

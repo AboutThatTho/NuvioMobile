@@ -460,6 +460,8 @@ to change a line, change the KDoc.
   - `StableSet`: A wrapper to make standard Sets stable.
   - `asStable()`: Extension to easily wrap a Set.
   - `StableRef`: A @Stable wrapper around a mutable reference.
+- `TextBoxKeys.kt`
+  - `textBoxKeys()`: For every text box: once the on-screen keyboard is closed, the arrows leave the box and OK opens the keyboard again.
 - `TextDirectionUtils.kt`
   - `contentTextDirection()`: Detects a string's own reading direction, independent of the app's ambient UI locale/LayoutDirection.
   - `isContentRtl()`: True if the string's own content direction (see [contentTextDirection]) is RTL.

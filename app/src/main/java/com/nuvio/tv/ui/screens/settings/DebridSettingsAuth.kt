@@ -61,6 +61,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.delay
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun DebridDeviceAuthDialog(
@@ -382,7 +383,8 @@ internal fun DebridApiKeyDialog(
                                 }
                                 else -> false
                             }
-                        },
+                        }
+                        .textBoxKeys(),
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(

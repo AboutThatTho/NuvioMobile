@@ -72,6 +72,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun PlaybackStreamSelectionSection(
@@ -859,7 +860,8 @@ private fun StreamRegexDialog(
                                 .onKeyEvent { keyEvent ->
                                     keyEvent.nativeKeyEvent.keyCode == KeyEvent.KEYCODE_DPAD_CENTER &&
                                         keyEvent.nativeKeyEvent.action == KeyEvent.ACTION_DOWN
-                                },
+                                }
+                                .textBoxKeys(),
                             singleLine = true,
                             keyboardOptions = KeyboardOptions(
                                 keyboardType = KeyboardType.Text,

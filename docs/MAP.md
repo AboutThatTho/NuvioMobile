@@ -3795,6 +3795,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RtlKeyUtils.kt`: RtlKeyUtils
 - `SmoothDownscaleTransformation.kt`: SmoothDownscaleTransformation
 - `StableHolders.kt`: StableMap, StableList, StableSet, asStable(), StableRef
+- `TextBoxKeys.kt`: textBoxKeys()
 - `TextDirectionUtils.kt`: contentTextDirection(), isContentRtl(), contentLayoutDirection(), toAbsoluteAlignment(), keepLtr()
 - `TypeLabelFormatter.kt`: formatAddonTypeLabel(), localizedContentType()
 

@@ -79,6 +79,7 @@ import androidx.compose.ui.text.style.TextDirection
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @OptIn(ExperimentalTvMaterial3Api::class)
 @Composable
@@ -576,7 +577,7 @@ internal fun ImportContent(
                                 BasicTextField(
                                     value = importText,
                                     onValueChange = onTextChange,
-                                    modifier = Modifier.fillMaxSize(),
+                                    modifier = Modifier.fillMaxSize().textBoxKeys(),
                                     textStyle = MaterialTheme.typography.bodySmall.copy(
                                         color = NuvioTheme.colors.TextPrimary,
                                             textDirection = TextDirection.Content

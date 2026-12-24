@@ -94,6 +94,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withTimeoutOrNull
+import com.nuvio.tv.ui.util.textBoxKeys
 
 private sealed interface AddonExperienceModeState {
     data object Loading : AddonExperienceModeState
@@ -509,7 +510,8 @@ fun AddonManagerScreen(
                                                             isEditing = false
                                                             keyboardController?.hide()
                                                         }
-                                                    },
+                                                    }
+                                                    .textBoxKeys(),
                                                 singleLine = true,
                                                 keyboardOptions = KeyboardOptions(
                                                     keyboardType = KeyboardType.Uri,

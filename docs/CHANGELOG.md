@@ -216,6 +216,7 @@ Everything since 1.2.6-beta.1.
 - Settings: rows fade out before they reach the scroll arrows, so an arrow never sits on top of text.
 - Highlighted buttons in Search history, Collections, add-ons and a few Settings pages have white text instead of grey, so they are easier to read.
 - Settings: Glass panels in the Minimal and Top Bar styles are no longer washed out, so their text is readable.
+- Text boxes: With some remotes, the highlight got stuck in a text box once the on-screen keyboard was closed (a profile's name, nuTube's search). Now the arrows leave the box, and OK opens the keyboard again.
 
 ### Speed and reliability
 

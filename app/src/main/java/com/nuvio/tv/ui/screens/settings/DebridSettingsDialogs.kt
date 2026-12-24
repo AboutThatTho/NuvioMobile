@@ -37,6 +37,7 @@ import com.nuvio.tv.core.debrid.DebridProvider
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.skinShape
+import com.nuvio.tv.ui.util.textBoxKeys
 
 @Composable
 internal fun prepareCountLabel(limit: Int): String {
@@ -239,7 +240,8 @@ internal fun DebridTextListDialog(
                             } else {
                                 false
                             }
-                        },
+                        }
+                        .textBoxKeys(),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
                     keyboardActions = KeyboardActions(onDone = { submit() }),
                     textStyle = MaterialTheme.typography.bodyMedium.copy(color = NuvioTheme.colors.TextPrimary,

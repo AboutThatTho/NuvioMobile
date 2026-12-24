@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stops new home-made parts (docs/THEME.md, "Shared parts"): pages use the shared ones, which follow the theme.
 
-Seven things are counted in each Kotlin file of the app and of Music:
+Eight things are counted in each Kotlin file of the app and of Music:
   highlights  a highlight drawn by hand (skinControlRing, skinFocusFill, focusRing.border/brush) instead of nuvioRowLook,
               nuvioTileLook, nuvioFieldLook or a shared part that has one;
   buttons     a TV button, card or surface used as it comes (Button(...), Card(...), Surface(...)) instead of
@@ -12,7 +12,8 @@ Seven things are counted in each Kotlin file of the app and of Music:
   sizes       a shared tab or button given a height or size by the page (NuvioTab(..., Modifier.height(40.dp))): they
               have the theme's own;
   keysonly    something the remote can stand on (.focusable()) with no tap for a finger near it: it needs mobileTap,
-              clickable or an accessibility click (a plain TV button is fine, the phone presses it: MobileTouch).
+              clickable or an accessibility click (a plain TV button is fine, the phone presses it: MobileTouch);
+  textboxes   a text box (BasicTextField, OutlinedTextField, TextField) without textBoxKeys(): some remotes get stuck in it.
 
 Today's counts are the baseline (scripts/shared_parts_baseline.txt) and may only go down: the check fails when a file has
 more of any than its baseline, or a new file has any. After moving a page over, run --update to lower it.
@@ -37,7 +38,7 @@ PATTERNS = {
     "corners": re.compile(r"\bRoundedCornerShape\s*\([^()]*?\b\d+(?:\.\d+)?f?\.dp"),
     "fonts": re.compile(r"\bfontFamily\s*=(?!=)"),
 }
-KINDS = (*PATTERNS, "dates", "sizes", "keysonly")
+KINDS = (*PATTERNS, "dates", "sizes", "keysonly", "textboxes")
 
 # In the text itself: the code has its strings blanked out. A line that is a comment doesn't count.
 DATE = re.compile(r"(?m)^(?!\s*(?://|/?\*)).*?\"[^\"\n]*\b(?:d MMMM?|MMMM? d)\b[^\"\n]*\"")
@@ -46,6 +47,7 @@ PART = re.compile(r"(?<![\w.])(?:NuvioTab|NuvioSubTab|NuvioActionButton|NuvioRou
 SIZED = re.compile(r"\.\s*(?:height|size|requiredHeight|requiredSize)\s*\(\s*(?:width\s*=\s*[^,()]+,\s*)?(?:height\s*=\s*)?\d")
 FOCUSABLE = re.compile(r"\.\s*focusable\s*\(")
 TOUCH = re.compile(r"\b(?:mobile(?:\w*Tap\w*|Scrub|ReorderDrag)|spokenTap|spokenSlider|verticalScroll|pointerInput|clickable|combinedClickable|accessibilityClick|onClick)\b")
+TEXT_BOX = re.compile(r"(?<![\w])(?:Basic|Outlined)?TextField\s*\(")
 NEAR = 30  # lines either way: one part's modifiers and its content
 
 
@@ -72,6 +74,11 @@ def keys_only(code):
     return [a for a, row in rows if not TOUCH.search("\n".join(lines[max(0, row - NEAR):row + NEAR + 1]))]
 
 
+def stuck_text_boxes(code):
+    """Where a text box is made without textBoxKeys: a remote that calls itself a keyboard can't leave it."""
+    return [m.start() for m in TEXT_BOX.finditer(code) if "textBoxKeys()" not in arguments(code, m.end())]
+
+
 def counts(text):
     """{kind: n} for one file's text."""
     lines = text.splitlines()
@@ -81,7 +88,7 @@ def counts(text):
     n = {}
     found = {kind: [m.start() for m in pattern.finditer(code)] for kind, pattern in PATTERNS.items()}
     found["dates"] = [m.end() for m in DATE.finditer(text)]
-    found["sizes"], found["keysonly"] = sized_parts(code), keys_only(code)
+    found["sizes"], found["keysonly"], found["textboxes"] = sized_parts(code), keys_only(code), stuck_text_boxes(code)
     for kind in KINDS:
         at = (lines[code.count("\n", 0, i)] for i in found[kind])
         n[kind] = sum(1 for l in at if LINE_OK not in l and not l.startswith("import "))
@@ -103,7 +110,7 @@ if __name__ == "__main__":
         print("\n".join(found))
         print("Use nuvioRowLook / nuvioTileLook for a highlight; NuvioActionButton, NuvioRoundButton, NuvioTab, NuvioTile or "
               "NuvioMenuRow for\na button; NuvioTheme.radii, NuvioTheme.shapes or pageCorner() for a corner; MaterialTheme.typography for a font; datePattern() for a date;\n"
-              "no height or size on a shared tab or button; mobileTap or clickable on anything the remote can stand on.\n"
+              "no height or size on a shared tab or button; mobileTap or clickable on anything the remote can stand on; textBoxKeys() last on a text box.\n"
               "Meant on purpose: mark the line \"// theme-check: ok: <why>\". After moving a page over: --update.")
         sys.exit(1)
     print("No new home-made highlights, buttons, corners, fonts, dates or sizes, and nothing new a finger can't use.")

@@ -429,7 +429,7 @@ internal fun ProfilePinOverlay(
 
         val pinFieldLabel = stringResource(R.string.profile_pin_enter)
 
-        BasicTextField(
+        BasicTextField( // theme-check: ok: the page handles OK, and the highlight has nowhere else to go
             value = pin,
             onValueChange = { value ->
                 if (!isWorking) {
