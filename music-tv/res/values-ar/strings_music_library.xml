@@ -31,4 +31,8 @@
     <string name="music_lib_finding">جارٍ البحث عن الأغاني…</string>
     <string name="music_lib_downloading_n">جارٍ تنزيل %d أغنية</string>
     <string name="music_lib_none_found">لم يُعثر على أغانٍ</string>
+    <string name="music_stat_plays">"الأغاني المشغّلة"</string>
+    <string name="music_stat_artists">"الفنانون المسموعون"</string>
+    <string name="music_stat_top_artist">"أفضل فنان"</string>
+    <string name="music_stat_top_song">"أفضل أغنية"</string>
 </resources>

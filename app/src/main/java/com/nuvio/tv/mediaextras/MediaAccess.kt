@@ -15,7 +15,9 @@ import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.navigation.NavHostController
 import com.nuvio.tv.livetv.calendar.CalendarEntryPoint
 import com.nuvio.tv.ui.navigation.Screen
+import com.nuvio.tv.ui.navigation.musicVideoRoute
 import com.nuvio.tv.youtube.NuTubeBackground
+import com.music.bitchord.data.model.Song
 import dagger.hilt.android.EntryPointAccessors
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -26,6 +28,8 @@ internal class MediaAccess(
     val profile: Int, val music: MusicSession, val openVideos: () -> Unit,
     /** Opens the Music page; Settings › Music uses it for Integrations, which live on the page. */
     val openMusic: () -> Unit = {},
+    /** Opens a song's music video in nuTube's player (MusicVideoSession). */
+    val openMusicVideo: (Song) -> Unit = {},
 )
 
 @Composable
@@ -56,6 +60,7 @@ internal fun rememberMediaAccess(profile: Int, route: String?, nav: NavHostContr
             profile, music,
             openVideos = { nav.navigate(Screen.YouTube.route) { launchSingleTop = true } },
             openMusic = { nav.navigate(Screen.Music.route) { launchSingleTop = true } },
+            openMusicVideo = { nav.navigate(musicVideoRoute(it)) },
         )
     }
 }
@@ -69,5 +74,5 @@ internal fun MusicDestination() {
     val access = LocalMediaAccess.current ?: return
     // Music highlights in the Appearance accent colour, like the Modern pages.
     com.nuvio.tv.livetv.mui.MuiSyncColors()
-    key(access.profile) { FullMusicScreen(access.music) }
+    key(access.profile) { FullMusicScreen(access.music, access.openMusicVideo) }
 }

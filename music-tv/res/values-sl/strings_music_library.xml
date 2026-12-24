@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Iskanje skladb…</string>
     <string name="music_lib_downloading_n">Prenašanje skladb: %d</string>
     <string name="music_lib_none_found">Ni najdenih skladb</string>
+    <string name="music_stat_plays">"Predvajane skladbe"</string>
+    <string name="music_stat_artists">"Poslušani izvajalci"</string>
+    <string name="music_stat_top_artist">"Najbolj poslušan izvajalec"</string>
+    <string name="music_stat_top_song">"Najbolj poslušana skladba"</string>
 </resources>

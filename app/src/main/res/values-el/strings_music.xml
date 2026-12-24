@@ -34,11 +34,9 @@
     <string name="music_p2_streaming">"Ροές"</string>
     <string name="music_p2_this_device">"Αυτή η συσκευή"</string>
     <string name="music_p2_up_next">"Επόμενο"</string>
-    <string name="music_p2_video">"Βίντεο"</string>
     <string name="music_p2_waiting_for_approval">"Αναμονή έγκρισης…"</string>
     <string name="music_p2_downloading_pct">"Λήψη · %1$d%%"</string>
     <string name="music_p2_connected_as">"Συνδεδεμένος ως %1$s"</string>
-    <string name="music_tab_discover">"Ανακάλυψη"</string>
     <string name="music_sources_on">"Ενεργό"</string>
     <string name="music_sources_off">"Ανενεργό"</string>
     <string name="music_gemini_cancel">"Ακύρωση"</string>
@@ -69,7 +67,6 @@
     <string name="music_share_play">"Αναπαραγωγή"</string>
     <string name="music_share_download">"Λήψη"</string>
     <string name="music_account_current">"Τρέχον"</string>
-    <string name="music_discover_title">"Ανακάλυψη"</string>
     <string name="music_search_show_all">"Εμφάνιση όλων"</string>
     <string name="music_navidrome_connected_as">"Συνδεδεμένος ως %1$s"</string>
     <string name="music_phone_connected_to">"Συνδέθηκε σε %1$s"</string>
@@ -100,7 +97,6 @@
     <string name="music_settings_pin_library_detail">"Οι λίστες σας μένουν στην κορυφή της Αρχικής"</string>
     <string name="music_settings_reset_rows">"Επαναφορά σειρών Αρχικής"</string>
     <string name="music_settings_reset_rows_detail">"Επιστρέφει κάθε σειρά στη συνηθισμένη της θέση"</string>
-    <string name="music_tab_explore">"Εξερεύνηση"</string>
     <string name="music_tab_local">"Τοπικά"</string>
     <string name="music_sidebar_party">"Πάρτι"</string>
     <string name="music_section_jump_back_in">"Συνεχίστε την ακρόαση"</string>
@@ -150,7 +146,6 @@
     <string name="music_p2_allow_storage_access">"Άδεια αποθήκευσης"</string>
     <string name="music_p2_allow_storage_access_above_to">"Επιτρέψτε παραπάνω την πρόσβαση στον χώρο αποθήκευσης για κοινή χρήση τοπικής μουσικής."</string>
     <string name="music_p2_artist">"Καλλιτέχνης"</string>
-    <string name="music_p2_browse">"ΠΕΡΙΗΓΗΣΗ"</string>
     <string name="music_p2_canvas_lyrics">"Στίχοι σε canvas"</string>
     <string name="music_p2_catalogue_track">"Κομμάτι καταλόγου"</string>
     <string name="music_p2_choose_download_on_an_album">"Επιλέξτε Λήψη σε άλμπουμ, λίστα ή κομμάτι για ακρόαση εκτός σύνδεσης."</string>
@@ -165,7 +160,6 @@
     <string name="music_p2_duration">"Διάρκεια"</string>
     <string name="music_p2_exit_canvas">"Έξοδος από canvas"</string>
     <string name="music_p2_featured">"Προτεινόμενα"</string>
-    <string name="music_p2_find_a_song_an_album">"Βρείτε τραγούδι, άλμπουμ, καλλιτέχνη ή λίστα."</string>
     <string name="music_p2_finding_the_tv_s_network">"Εύρεση της διεύθυνσης δικτύου της TV…"</string>
     <string name="music_p2_format">"Μορφή"</string>
     <string name="music_p2_google_drive_connected">"Το Google Drive συνδέθηκε"</string>
@@ -180,7 +174,6 @@
     <string name="music_p2_lyrics">"Στίχοι"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"Οι στίχοι αυτού του κομματιού δεν είναι συγχρονισμένοι."</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"Διαχείριση λήψεων, επανάληψη αποτυχιών και απελευθέρωση χώρου στην οθόνη Λήψεις."</string>
-    <string name="music_p2_moods_moments_and_genres_for">"Διαθέσεις, στιγμές και είδη για κάθε χώρο ακρόασης."</string>
     <string name="music_p2_music_on_this_tv_usb">"Μουσική σε αυτή την TV, σε μονάδες USB και στον κοινόχρηστο φάκελο δικτύου."</string>
     <string name="music_p2_music_playlist">"Λίστα μουσικής"</string>
     <string name="music_p2_music_video">"Μουσικό βίντεο"</string>
@@ -191,7 +184,6 @@
     <string name="music_p2_no_songs_yet">"Δεν υπάρχουν τραγούδια ακόμη"</string>
     <string name="music_p2_not_liked">"Χωρίς «Μου αρέσει»"</string>
     <string name="music_p2_nothing_downloaded_yet">"Καμία λήψη ακόμη"</string>
-    <string name="music_p2_nothing_to_explore">"Τίποτα προς εξερεύνηση"</string>
     <string name="music_p2_nothing_to_play">"Τίποτα προς αναπαραγωγή"</string>
     <string name="music_p2_now_playing">"ΠΑΙΖΕΙ ΤΩΡΑ"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Το Nuvio χρειάζεται άδεια για να διαβάζει αρχεία μουσικής σε αυτή τη συσκευή και σε μονάδες USB."</string>
@@ -203,7 +195,6 @@
     <string name="music_p2_open_the_address_in_a">"Ανοίξτε τη διεύθυνση σε πρόγραμμα περιήγησης στο ίδιο δίκτυο Wi-Fi ή Ethernet."</string>
     <string name="music_p2_pause_all">"Παύση όλων"</string>
     <string name="music_p2_play_a_track_to_see">"Παίξτε ένα κομμάτι για να δείτε τους στίχους."</string>
-    <string name="music_p2_playing_from_nuvio_music">"ΑΝΑΠΑΡΑΓΩΓΗ ΑΠΟ NUVIO MUSIC"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"Οι λίστες του λογαριασμού σας YouTube Music θα εμφανίζονται εδώ."</string>
     <string name="music_p2_plug_in_a_usb_drive">"Συνδέστε μονάδα USB με αρχεία ήχου και πατήστε Σάρωση."</string>
     <string name="music_p2_popular">"Δημοφιλή"</string>
@@ -221,8 +212,6 @@
     <string name="music_p2_scan_the_device_and_any">"Σαρώστε πρώτα τη συσκευή και τις συνδεδεμένες μονάδες USB."</string>
     <string name="music_p2_scanning">"Σάρωση…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"Σάρωση της συσκευής και των συνδεδεμένων μονάδων…"</string>
-    <string name="music_p2_search_music">"Αναζήτηση μουσικής"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"Αναζήτηση τραγουδιών, άλμπουμ, καλλιτεχνών και λιστών"</string>
     <string name="music_p2_share">"Κοινή χρήση"</string>
     <string name="music_p2_share_over_network">"Κοινή χρήση στο δίκτυο"</string>
     <string name="music_p2_share_page_qr_code">"Κωδικός QR σελίδας κοινής χρήσης"</string>
@@ -256,7 +245,6 @@
     <string name="music_p2_download_failed_retry">"Η λήψη απέτυχε · επιλέξτε για επανάληψη"</string>
     <string name="music_p2_songs_you_like_heart">"Τα τραγούδια που σας αρέσουν θα εμφανίζονται εδώ. Πατήστε την καρδιά στο Παίζει τώρα."</string>
     <string name="music_p2_sign_in_to_see_liked">"Συνδεθείτε στο YouTube Music για να δείτε τα τραγούδια και τις λίστες που σας αρέσουν."</string>
-    <string name="music_p2_service_no_moods">"Η υπηρεσία μουσικής δεν έστειλε διαθέσεις ή είδη."</string>
     <string name="music_integrations_spotify_account">"τον λογαριασμό σας Spotify"</string>
     <string name="music_integrations_spotify_subtitle">"Συνδεθείτε σε αυτή την TV ή εισαγάγετε μια δημόσια λίστα."</string>
     <string name="music_p2_playing_from_source">"ΑΝΑΠΑΡΑΓΩΓΗ ΑΠΟ %1$s"</string>
@@ -320,7 +308,7 @@
     <string name="music_integrations_open_navidrome">"Άνοιγμα Navidrome"</string>
     <string name="music_integrations_open_webdav">"Άνοιγμα WebDAV"</string>
     <string name="music_link_with_phone">"Σύνδεση με τηλέφωνο"</string>
-    <string name="music_integrations_subtitle">"Scrobbling, εισαγωγή λιστών και δικός σας διακομιστής."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, εισαγωγή λιστών και δικός σας διακομιστής."</string>
     <string name="music_settings_detail_radio">"Ξεκινά μείξη ραδιοφώνου όταν τελειώσει η ουρά."</string>
     <string name="music_settings_detail_skip_silence">"Παραλείπει μεγάλα σιωπηλά τμήματα μέσα σε ένα κομμάτι."</string>
     <string name="music_account_scan_or_go">"Σαρώστε τον κωδικό με το τηλέφωνο ή μεταβείτε στο %1$s και εισαγάγετε:"</string>
@@ -388,18 +376,6 @@
     <string name="music_party_step_add_help">"Μπαίνει στην κοινή ουρά."</string>
     <string name="music_party_clear_up_next">"Εκκαθάριση επόμενων"</string>
     <string name="music_party_approval_off">"Έγκριση: Ανενεργή"</string>
-    <string name="music_video_load_failed">"Δεν ήταν δυνατή η φόρτωση του μουσικού βίντεο."</string>
-    <string name="music_video_unavailable">"Το βίντεο δεν είναι διαθέσιμο"</string>
-    <string name="music_video_previous_track">"Προηγούμενο κομμάτι"</string>
-    <string name="music_video_back_resumes">"Το Πίσω συνεχίζει το τραγούδι"</string>
-    <string name="music_video_forward_10">"Μπροστά 10 δευτερόλεπτα"</string>
-    <string name="music_video_switch_audio">"Αλλαγή σε ήχο"</string>
-    <string name="music_video_play_failed">"Δεν ήταν δυνατή η αναπαραγωγή του μουσικού βίντεο."</string>
-    <string name="music_video_back_10">"Πίσω 10 δευτερόλεπτα"</string>
-    <string name="music_video_back_song">"Πίσω στο τραγούδι"</string>
-    <string name="music_video_label">"ΜΟΥΣΙΚΟ ΒΙΝΤΕΟ"</string>
-    <string name="music_video_next_track">"Επόμενο κομμάτι"</string>
-    <string name="music_video_back_now_playing">"Πίσω στο Παίζει τώρα"</string>
     <string name="music_new_qr">"Νέος QR"</string>
     <string name="music_phone_wifi_help">"Προσβάσιμο μόνο στο ίδιο Wi-Fi. Ο σύνδεσμος λήγει σε πέντε λεπτά."</string>
     <string name="music_phone_scan_help">"Σαρώστε τον κωδικό και συμπληρώστε τη φόρμα στο τηλέφωνο. Η TV κρατά και τη φόρμα που πληκτρολογήσατε."</string>
@@ -422,15 +398,11 @@
     <string name="music_home_daily_mixes">"Οι ημερήσιες μείξεις σας"</string>
     <string name="music_home_daily_mixes_sub">"Οι αγαπημένοι σας καλλιτέχνες μαζί με παρόμοια μουσική"</string>
     <string name="music_home_from_account">"Από τον λογαριασμό σας"</string>
-    <string name="music_discover_learning">"Η Ανακάλυψη μαθαίνει ακόμη"</string>
     <string name="music_discover_weekly">"Εβδομαδιαία ανακάλυψη"</string>
-    <string name="music_discover_weekly_sub">"Η εβδομαδιαία σας συλλογή με φρέσκια μουσική — νέα κάθε εβδομάδα"</string>
     <string name="music_discover_radar">"Ραντάρ κυκλοφοριών"</string>
     <string name="music_discover_radar_sub">"Τα νεότερα άλμπουμ και single καλλιτεχνών που ακούτε"</string>
     <string name="music_discover_fans">"Αρέσουν και σε άλλους θαυμαστές"</string>
     <string name="music_discover_fans_sub">"Καλλιτέχνες κοντά σε όσους ακούτε, που δεν έχετε ακούσει ακόμη"</string>
-    <string name="music_explore_new_releases">"Νέες κυκλοφορίες"</string>
-    <string name="music_explore_charts">"Charts"</string>
     <string name="music_screen_youtube_account">"Λογαριασμός YouTube Music"</string>
     <string name="music_navidrome_albums">"Άλμπουμ"</string>
     <string name="music_party_approve">"Έγκριση: %1$s"</string>
@@ -473,9 +445,6 @@
     <string name="music_share_repeat_one">"Επανάληψη ενός"</string>
     <string name="music_share_repeat_all">"Επανάληψη όλων"</string>
     <string name="music_share_volume">"Ένταση"</string>
-    <string name="music_discover_empty">"Ακούστε και σημειώστε μερικά τραγούδια και επιστρέψτε για εβδομαδιαία μείξη, νέες κυκλοφορίες και συγγενείς καλλιτέχνες."</string>
-    <string name="music_discover_subtitle">"Νέα για εσάς μουσική, με βάση όσα αγαπάτε"</string>
-    <string name="music_explore_loading">"Φόρτωση νέων κυκλοφοριών και charts…"</string>
     <string name="music_home_building">"Δημιουργία προτάσεων από όσα ακούτε και σας αρέσουν…"</string>
     <string name="music_home_from_youtube">"ΑΠΟ ΤΟ YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Το Spotify συνδέθηκε."</string>
@@ -545,7 +514,6 @@
     <string name="music_youtube_music_busy">"Το YouTube Music είναι απασχολημένο· αναμονή 20 δευτερολέπτων."</string>
     <string name="music_youtube_music_limited">"Το YouTube Music περιορίζει προσωρινά τα αιτήματα. Περιμένετε μερικά λεπτά και συγχρονίστε ξανά. Όσα κομμάτια προστέθηκαν είναι ασφαλή."</string>
     <string name="music_spotify_syncing">"Συγχρονισμός Spotify…"</string>
-    <string name="music_library_playlist_label">"ΛΙΣΤΑ"</string>
     <string name="music_optional">"προαιρετικό"</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d από %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d από %3$d…"</string>
@@ -606,4 +574,26 @@
     <string name="music_spotify_sync_added">Προστέθηκαν %1$s αγαπημένα τραγούδια και %2$s κομμάτια από %3$s λίστες του Spotify.</string>
     <string name="music_mix_because">Επειδή ακούσατε %1$s</string>
     <string name="music_mix_daily">Ημερήσιο μιξ %1$s</string>
+    <string name="music_tab_discover">"Ανακάλυψη"</string>
+    <string name="music_discover_learning">"Η Ανακάλυψη μαθαίνει ακόμη"</string>
+    <string name="music_discover_subtitle">"Νέα για εσάς μουσική, με βάση όσα αγαπάτε"</string>
+    <string name="music_tab_new">"Νέα"</string>
+    <string name="music_new_subtitle">"Νέα άλμπουμ, σινγκλ και όσα ανεβαίνουν στα τσαρτ"</string>
+    <string name="music_home_find_mood">"Βρείτε τη διάθεσή σας"</string>
+    <string name="music_listenbrainz_help">"Κρατήστε ιστορικό όσων ακούτε στο ListenBrainz ή σε δικό σας διακομιστή που λειτουργεί με τον ίδιο τρόπο."</string>
+    <string name="music_listenbrainz_token">"Διακριτικό χρήστη"</string>
+    <string name="music_listenbrainz_token_hint">"Από τη σελίδα ρυθμίσεων του ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Διακομιστής"</string>
+    <string name="music_listenbrainz_server_help">"Αφήστε το πεδίο «Διακομιστής» κενό για το ίδιο το ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Δεν ήταν δυνατή η σύνδεση του ListenBrainz. Ελέγξτε το διακριτικό και δοκιμάστε ξανά."</string>
+    <string name="music_welcome_title">"Καλώς ήρθατε στη Μουσική"</string>
+    <string name="music_welcome_subtitle">"Συνδέστε έναν λογαριασμό για να δείτε τις δικές σας λίστες και προτάσεις."</string>
+    <string name="music_welcome_youtube">"Σύνδεση YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Οι λίστες σας, τα τραγούδια που σας αρέσουν και προτάσεις"</string>
+    <string name="music_welcome_spotify">"Σύνδεση Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Αντιγράφει τις λίστες και τα τραγούδια που σας αρέσουν στη Μουσική"</string>
+    <string name="music_welcome_skip">"Παράλειψη προς το παρόν"</string>
+    <string name="music_welcome_skip_hint">"Μπορείτε να κάνετε και τα δύο αργότερα από τα κουμπιά λογαριασμού και ρυθμίσεων"</string>
+    <string name="music_column_song">"Τραγούδι"</string>
+    <string name="music_column_time">"Διάρκεια"</string>
 </resources>

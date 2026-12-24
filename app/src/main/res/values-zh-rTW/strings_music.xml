@@ -34,11 +34,9 @@
     <string name="music_p2_streaming">"串流"</string>
     <string name="music_p2_this_device">"此裝置"</string>
     <string name="music_p2_up_next">"下一集"</string>
-    <string name="music_p2_video">"影片"</string>
     <string name="music_p2_waiting_for_approval">"正在等待批准…"</string>
     <string name="music_p2_downloading_pct">"下載中 · %1$d%%"</string>
     <string name="music_p2_connected_as">"以 %1$s 身分連線"</string>
-    <string name="music_tab_discover">"探索"</string>
     <string name="music_sources_on">"開啟"</string>
     <string name="music_sources_off">"關閉"</string>
     <string name="music_gemini_cancel">"取消"</string>
@@ -67,7 +65,6 @@
     <string name="music_share_play">"播放"</string>
     <string name="music_share_download">"下載"</string>
     <string name="music_account_current">"播出中"</string>
-    <string name="music_discover_title">"探索"</string>
     <string name="music_search_show_all">"全部顯示"</string>
     <string name="music_navidrome_connected_as">"以 %1$s 身分連線"</string>
     <string name="music_phone_connected_to">"已連線到 %1$s"</string>
@@ -98,7 +95,6 @@
     <string name="music_settings_pin_library_detail">"將你的播放清單保留在首頁頂端"</string>
     <string name="music_settings_reset_rows">"重設首頁各列"</string>
     <string name="music_settings_reset_rows_detail">"將每一列放回原來的位置"</string>
-    <string name="music_tab_explore">"探索"</string>
     <string name="music_tab_local">"本機"</string>
     <string name="music_sidebar_party">"派對"</string>
     <string name="music_section_jump_back_in">"繼續收聽"</string>
@@ -148,7 +144,6 @@
     <string name="music_p2_allow_storage_access">"允許存取儲存空間"</string>
     <string name="music_p2_allow_storage_access_above_to">"請先在上方允許存取儲存空間，才能分享本機音樂。"</string>
     <string name="music_p2_artist">"藝人"</string>
-    <string name="music_p2_browse">"瀏覽"</string>
     <string name="music_p2_canvas_lyrics">"動態畫布歌詞"</string>
     <string name="music_p2_catalogue_track">"曲庫曲目"</string>
     <string name="music_p2_choose_download_on_an_album">"在專輯、播放清單或曲目上選擇「下載」，即可離線保存。"</string>
@@ -163,7 +158,6 @@
     <string name="music_p2_duration">"長度"</string>
     <string name="music_p2_exit_canvas">"離開畫布"</string>
     <string name="music_p2_featured">"精選"</string>
-    <string name="music_p2_find_a_song_an_album">"尋找歌曲、專輯、藝人或播放清單。"</string>
     <string name="music_p2_finding_the_tv_s_network">"正在尋找電視的網路位址…"</string>
     <string name="music_p2_format">"格式"</string>
     <string name="music_p2_google_drive_connected">"Google 雲端硬碟已連接"</string>
@@ -178,7 +172,6 @@
     <string name="music_p2_lyrics">"歌詞"</string>
     <string name="music_p2_lyrics_aren_t_time_synced">"此曲目的歌詞沒有時間同步。"</string>
     <string name="music_p2_manage_downloads_retry_failures_and">"在「下載內容」畫面管理下載、重試失敗項目和釋放空間。"</string>
-    <string name="music_p2_moods_moments_and_genres_for">"適合各種聆聽場合的心情、時刻和曲風。"</string>
     <string name="music_p2_music_on_this_tv_usb">"這台電視、隨身碟和網路共用資料夾上的音樂。"</string>
     <string name="music_p2_music_playlist">"音樂播放清單"</string>
     <string name="music_p2_music_video">"音樂影片"</string>
@@ -189,7 +182,6 @@
     <string name="music_p2_no_songs_yet">"還沒有歌曲"</string>
     <string name="music_p2_not_liked">"未喜歡"</string>
     <string name="music_p2_nothing_downloaded_yet">"還沒有下載內容"</string>
-    <string name="music_p2_nothing_to_explore">"沒有可探索的內容"</string>
     <string name="music_p2_nothing_to_play">"沒有可播放的內容"</string>
     <string name="music_p2_now_playing">"正在播放"</string>
     <string name="music_p2_nuvio_needs_permission_to_read">"Nuvio 需要權限才能讀取此裝置和隨身碟上的音樂檔案。"</string>
@@ -201,7 +193,6 @@
     <string name="music_p2_open_the_address_in_a">"在同一個 Wi-Fi 或乙太網路的瀏覽器中開啟此位址。"</string>
     <string name="music_p2_pause_all">"全部暫停"</string>
     <string name="music_p2_play_a_track_to_see">"播放曲目即可查看歌詞。"</string>
-    <string name="music_p2_playing_from_nuvio_music">"正在從 NUVIO 音樂播放"</string>
     <string name="music_p2_playlists_from_your_youtube_music">"你 YouTube Music 帳戶中的播放清單會顯示在這裡。"</string>
     <string name="music_p2_plug_in_a_usb_drive">"插入含有音訊檔案的隨身碟，然後按「掃描」。"</string>
     <string name="music_p2_popular">"熱門"</string>
@@ -219,8 +210,6 @@
     <string name="music_p2_scan_the_device_and_any">"請先掃描裝置和已連接的隨身碟。"</string>
     <string name="music_p2_scanning">"正在掃描…"</string>
     <string name="music_p2_scanning_the_device_and_connected">"正在掃描裝置和已連接的磁碟…"</string>
-    <string name="music_p2_search_music">"搜尋音樂"</string>
-    <string name="music_p2_search_songs_albums_artists_and">"搜尋歌曲、專輯、藝人和播放清單"</string>
     <string name="music_p2_share">"分享"</string>
     <string name="music_p2_share_over_network">"透過網路分享"</string>
     <string name="music_p2_share_page_qr_code">"分享頁面 QR 碼"</string>
@@ -254,7 +243,6 @@
     <string name="music_p2_download_failed_retry">"下載失敗 · 選取即可重試"</string>
     <string name="music_p2_songs_you_like_heart">"你喜歡的歌曲會顯示在這裡。請使用「正在播放」中的愛心按鈕。"</string>
     <string name="music_p2_sign_in_to_see_liked">"登入 YouTube Music 以查看你喜歡的歌曲和播放清單。"</string>
-    <string name="music_p2_service_no_moods">"音樂服務沒有傳回任何心情或曲風。"</string>
     <string name="music_integrations_spotify_account">"你的 Spotify 帳戶"</string>
     <string name="music_integrations_spotify_subtitle">"在這台電視上登入，或匯入公開播放清單。"</string>
     <string name="music_p2_playing_from_source">"播放來源：%1$s"</string>
@@ -318,7 +306,7 @@
     <string name="music_integrations_open_navidrome">"開啟 Navidrome"</string>
     <string name="music_integrations_open_webdav">"開啟 WebDAV"</string>
     <string name="music_link_with_phone">"用手機連結"</string>
-    <string name="music_integrations_subtitle">"收聽紀錄、播放清單匯入和自有伺服器。"</string>
+    <string name="music_integrations_subtitle">"Last.fm、ListenBrainz、播放清單匯入和自有伺服器。"</string>
     <string name="music_settings_detail_radio">"佇列結束時開始電台混音。"</string>
     <string name="music_settings_detail_skip_silence">"略過曲目中較長的靜音段落。"</string>
     <string name="music_account_scan_or_go">"用手機掃描 QR 碼，或前往 %1$s 並輸入："</string>
@@ -388,18 +376,6 @@
     <string name="music_party_step_add_help">"它會進入共用佇列。"</string>
     <string name="music_party_clear_up_next">"清除待播"</string>
     <string name="music_party_approval_off">"審核：關"</string>
-    <string name="music_video_load_failed">"無法載入這部音樂影片。"</string>
-    <string name="music_video_unavailable">"影片無法播放"</string>
-    <string name="music_video_previous_track">"上一首"</string>
-    <string name="music_video_back_resumes">"按返回鍵回到歌曲"</string>
-    <string name="music_video_forward_10">"快轉 10 秒"</string>
-    <string name="music_video_switch_audio">"切換到音訊"</string>
-    <string name="music_video_play_failed">"無法播放這部音樂影片。"</string>
-    <string name="music_video_back_10">"倒轉 10 秒"</string>
-    <string name="music_video_back_song">"返回歌曲"</string>
-    <string name="music_video_label">"音樂影片"</string>
-    <string name="music_video_next_track">"下一首"</string>
-    <string name="music_video_back_now_playing">"返回正在播放"</string>
     <string name="music_new_qr">"新 QR 碼"</string>
     <string name="music_phone_wifi_help">"僅同一個 Wi-Fi 可連線。此連結五分鐘後失效。"</string>
     <string name="music_phone_scan_help">"掃描 QR 碼並在手機上填寫表單。電視也會保留已輸入的表單。"</string>
@@ -422,15 +398,11 @@
     <string name="music_home_daily_mixes">"你的每日合輯"</string>
     <string name="music_home_daily_mixes_sub">"你喜愛的藝人，搭配風格相近的音樂"</string>
     <string name="music_home_from_account">"來自你的帳戶"</string>
-    <string name="music_discover_learning">"「探索」仍在了解你的喜好"</string>
     <string name="music_discover_weekly">"每週新發現"</string>
-    <string name="music_discover_weekly_sub">"每週新鮮音樂合輯，每週更新"</string>
     <string name="music_discover_radar">"新歌雷達"</string>
     <string name="music_discover_radar_sub">"你常聽藝人的最新專輯和單曲"</string>
     <string name="music_discover_fans">"歌迷也喜歡"</string>
     <string name="music_discover_fans_sub">"與你常聽藝人風格相近、你還沒聽過的藝人"</string>
-    <string name="music_explore_new_releases">"新發行"</string>
-    <string name="music_explore_charts">"排行榜"</string>
     <string name="music_screen_youtube_account">"YouTube Music 帳戶"</string>
     <string name="music_navidrome_albums">"專輯"</string>
     <string name="music_party_approve">"核准 %1$s"</string>
@@ -471,9 +443,6 @@
     <string name="music_share_repeat_one">"單曲循環"</string>
     <string name="music_share_repeat_all">"清單循環"</string>
     <string name="music_share_volume">"音量"</string>
-    <string name="music_discover_empty">"播放並喜歡幾首歌後再回來，即可取得每週合輯、新發行和相關藝人。"</string>
-    <string name="music_discover_subtitle">"依你的喜好挑選的新音樂"</string>
-    <string name="music_explore_loading">"正在載入新發行和排行榜…"</string>
     <string name="music_home_building">"正在依你的播放和喜好建立精選…"</string>
     <string name="music_home_from_youtube">"來自 YOUTUBE MUSIC"</string>
     <string name="music_integrations_spotify_connected">"Spotify 已連接。"</string>
@@ -543,7 +512,6 @@
     <string name="music_youtube_music_busy">"YouTube Music 忙碌中；等待 20 秒。"</string>
     <string name="music_youtube_music_limited">"YouTube Music 暫時限制了請求。請等幾分鐘後再次同步。已加入的曲目不受影響。"</string>
     <string name="music_spotify_syncing">"正在同步 Spotify…"</string>
-    <string name="music_library_playlist_label">"播放清單"</string>
     <string name="music_optional">"選填"</string>
     <string name="music_spotify_playlist_progress">"%1$s（%2$d/%3$d）…"</string>
     <string name="music_spotify_track_progress">"%1$s：%2$d/%3$d…"</string>
@@ -604,4 +572,26 @@
     <string name="music_spotify_sync_added">已新增 %1$s 首喜歡的歌曲和 %2$s 首播放清單曲目（來自 %3$s 個 Spotify 播放清單）。</string>
     <string name="music_mix_because">因為你聽過 %1$s</string>
     <string name="music_mix_daily">每日合輯 %1$s</string>
+    <string name="music_tab_discover">"探索"</string>
+    <string name="music_discover_learning">"「探索」仍在了解你的喜好"</string>
+    <string name="music_discover_subtitle">"依你的喜好挑選的新音樂"</string>
+    <string name="music_tab_new">"最新"</string>
+    <string name="music_new_subtitle">"新專輯、單曲和排行榜上升歌曲"</string>
+    <string name="music_home_find_mood">"依心情找音樂"</string>
+    <string name="music_listenbrainz_help">"將播放紀錄儲存到 ListenBrainz，或儲存到相容的自有伺服器。"</string>
+    <string name="music_listenbrainz_token">"使用者權杖"</string>
+    <string name="music_listenbrainz_token_hint">"來自你的 ListenBrainz 設定頁面"</string>
+    <string name="music_listenbrainz_server">"伺服器"</string>
+    <string name="music_listenbrainz_server_help">"若使用 ListenBrainz 官方服務，請將「伺服器」留空。"</string>
+    <string name="music_listenbrainz_rejected">"無法連結 ListenBrainz。請檢查權杖後再試一次。"</string>
+    <string name="music_welcome_title">"歡迎使用音樂"</string>
+    <string name="music_welcome_subtitle">"連結帳號，查看你自己的播放清單和推薦。"</string>
+    <string name="music_welcome_youtube">"連結 YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"你的播放清單、喜歡的歌曲和推薦"</string>
+    <string name="music_welcome_spotify">"連結 Spotify"</string>
+    <string name="music_welcome_spotify_hint">"將你的播放清單和喜歡的歌曲複製到音樂"</string>
+    <string name="music_welcome_skip">"暫時略過"</string>
+    <string name="music_welcome_skip_hint">"稍後可透過帳號和設定按鈕完成這兩項"</string>
+    <string name="music_column_song">"歌曲"</string>
+    <string name="music_column_time">"時長"</string>
 </resources>

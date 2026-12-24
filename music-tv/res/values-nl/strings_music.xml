@@ -2,7 +2,6 @@
 <!-- From Nuvio One by zoga2o3-ops and contributors. GPL-3.0-only. See MEDIA_CREDITS.md. -->
 <resources>
     <string name="music_tab_home">Start</string>
-    <string name="music_tab_explore">Ontdekken</string>
     <string name="music_tab_library">Bibliotheek</string>
     <string name="music_tab_local">Lokaal</string>
     <string name="music_tab_search">Zoeken</string>
@@ -66,7 +65,6 @@
     <string name="music_p2_allow_storage_access_above_to">Sta opslagtoegang hierboven toe om lokale muziek te delen.</string>
     <string name="music_p2_artist">Artiest</string>
     <string name="music_p2_back">Terug</string>
-    <string name="music_p2_browse">BLADEREN</string>
     <string name="music_p2_cancel">Annuleren</string>
     <string name="music_p2_cancel_download">Download annuleren</string>
     <string name="music_p2_canvas_lyrics">Canvas-teksten</string>
@@ -89,7 +87,6 @@
     <string name="music_p2_duration">Duur</string>
     <string name="music_p2_exit_canvas">Verlaat het canvas</string>
     <string name="music_p2_featured">Uitgelicht</string>
-    <string name="music_p2_find_a_song_an_album">Zoek een nummer, een album, een artiest of een afspeellijst.</string>
     <string name="music_p2_finding_the_tv_s_network">Het netwerkadres van de TV vinden...</string>
     <string name="music_p2_format">Formaat</string>
     <string name="music_p2_google_drive_connected">Google Drive verbonden</string>
@@ -104,7 +101,6 @@
     <string name="music_p2_lyrics">Songtekst</string>
     <string name="music_p2_lyrics_aren_t_time_synced">De songteksten voor dit nummer zijn niet tijdgesynchroniseerd.</string>
     <string name="music_p2_manage_downloads_retry_failures_and">Beheer downloads, mislukte pogingen en maak ruimte vrij in het scherm Downloads.</string>
-    <string name="music_p2_moods_moments_and_genres_for">Stemmingen, momenten en genres voor elke luisterruimte.</string>
     <string name="music_p2_music_on_this_tv_usb">Muziek op deze TV, USB schijven en uw netwerkshare.</string>
     <string name="music_p2_music_playlist">Muziek-afspeellijst</string>
     <string name="music_p2_music_video">Muziekvideo</string>
@@ -117,7 +113,6 @@
     <string name="music_p2_not_liked">Vind ik niet leuk</string>
     <string name="music_p2_nothing_downloaded_yet">Nog niets gedownload</string>
     <string name="music_p2_nothing_playing">Er speelt niets</string>
-    <string name="music_p2_nothing_to_explore">Niets te ontdekken</string>
     <string name="music_p2_nothing_to_play">Niets om af te spelen</string>
     <string name="music_p2_now_playing">NU AAN HET SPELEN</string>
     <string name="music_p2_nuvio_needs_permission_to_read">Nuvio heeft toestemming nodig om muziekbestanden op dit apparaat en op USB-schijven te lezen.</string>
@@ -131,7 +126,6 @@
     <string name="music_p2_pause">Pauze</string>
     <string name="music_p2_pause_all">Pauzeer alles</string>
     <string name="music_p2_play_a_track_to_see">Speel een nummer af om de songtekst te zien.</string>
-    <string name="music_p2_playing_from_nuvio_music">SPELEN VAN NUVIO-MUZIEK</string>
     <string name="music_p2_playing_from_this_device">SPELEN VANAF DIT APPARAAT</string>
     <string name="music_p2_playlists_from_your_youtube_music">Afspeellijsten van uw YouTube Music-account verschijnen hier.</string>
     <string name="music_p2_plug_in_a_usb_drive">Sluit een USB-station met audiobestanden aan en druk vervolgens op Scannen.</string>
@@ -153,8 +147,6 @@
     <string name="music_p2_scan_the_device_and_any">Scan eerst het apparaat en eventuele aangesloten USB-schijven.</string>
     <string name="music_p2_scanning">Scannen…</string>
     <string name="music_p2_scanning_the_device_and_connected">Het apparaat en de aangesloten schijven scannen...</string>
-    <string name="music_p2_search_music">Muziek zoeken</string>
-    <string name="music_p2_search_songs_albums_artists_and">Zoek naar nummers, albums, artiesten en afspeellijsten</string>
     <string name="music_p2_share">Delen</string>
     <string name="music_p2_share_over_network">Deel via netwerk</string>
     <string name="music_p2_share_page_qr_code">Deel pagina QR code</string>
@@ -181,7 +173,6 @@
     <string name="music_p2_upload">Uploaden</string>
     <string name="music_p2_upload_local_music">Lokale muziek uploaden</string>
     <string name="music_p2_uploads_local_tracks_to_a">Uploadt lokale nummers naar een map “Nuvio Music” in uw eigen Drive.</string>
-    <string name="music_p2_video">Video</string>
     <string name="music_p2_video_upload">Video-upload</string>
     <string name="music_p2_waiting">Wachten…</string>
     <string name="music_p2_waiting_for_approval">Wachten op goedkeuring…</string>
@@ -197,9 +188,7 @@
     <string name="music_p2_download_failed_retry">Download mislukt · kies om opnieuw te proberen</string>
     <string name="music_p2_songs_you_like_heart">Nummers die je leuk vindt, verschijnen hier. Gebruik het hart op Now Playing.</string>
     <string name="music_p2_sign_in_to_see_liked">Meld u aan bij YouTube Music om uw favoriete nummers en afspeellijsten te bekijken.</string>
-    <string name="music_p2_service_no_moods">De muziekservice heeft geen stemmingen of genres verzonden.</string>
     <string name="music_p2_connected_as">Verbonden als %1$s</string>
-    <string name="music_tab_discover">Ontdekken</string>
     <string name="music_p2_playing_from_source">SPELEN VANAF %1$s</string>
     <string name="music_sources_lossless_needed">"Overgeslagen: deze bron vereist HDMI-, USB- of bekabelde uitvoer."</string>
     <string name="music_sources_none_added">"Geen toegevoegd"</string>
@@ -257,7 +246,7 @@
     <string name="music_integrations_open_navidrome">"Navidrome openen"</string>
     <string name="music_integrations_open_webdav">"WebDAV openen"</string>
     <string name="music_link_with_phone">"Koppelen met telefoon"</string>
-    <string name="music_integrations_subtitle">"Last.fm, muziekbronnen en je eigen server."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, muziekbronnen en je eigen server."</string>
     <string name="music_settings_detail_radio">"Start een radiomix wanneer de wachtrij eindigt."</string>
     <string name="music_settings_detail_skip_silence">"Slaat lange stille stukken in een nummer over."</string>
     <string name="music_account_scan_or_go">"Scan de code met je telefoon of ga naar %1$s en voer in:"</string>
@@ -333,18 +322,6 @@
     <string name="music_party_step_add_help">"Het komt in de gedeelde wachtrij."</string>
     <string name="music_party_clear_up_next">"Wachtrij leegmaken"</string>
     <string name="music_party_approval_off">"Goedkeuring: uit"</string>
-    <string name="music_video_load_failed">"Deze videoclip kon niet worden geladen."</string>
-    <string name="music_video_unavailable">"Video niet beschikbaar"</string>
-    <string name="music_video_previous_track">"Vorig nummer"</string>
-    <string name="music_video_back_resumes">"Terug hervat het nummer"</string>
-    <string name="music_video_forward_10">"10 seconden vooruit"</string>
-    <string name="music_video_switch_audio">"Naar audio schakelen"</string>
-    <string name="music_video_play_failed">"Deze videoclip kon niet worden afgespeeld."</string>
-    <string name="music_video_back_10">"10 seconden terug"</string>
-    <string name="music_video_back_song">"Terug naar nummer"</string>
-    <string name="music_video_label">"MUZIEKVIDEO"</string>
-    <string name="music_video_next_track">"Volgend nummer"</string>
-    <string name="music_video_back_now_playing">"Terug naar Nu afspelen"</string>
     <string name="music_new_qr">"Nieuwe QR"</string>
     <string name="music_phone_wifi_help">"Alleen bereikbaar op dezelfde Wi-Fi. Deze link verloopt na vijf minuten."</string>
     <string name="music_done">"Klaar"</string>
@@ -373,15 +350,11 @@
     <string name="music_home_daily_mixes_sub">"Je favoriete artiesten, gemengd met muziek zoals die van hen"</string>
     <string name="music_home_your_playlists">"Jouw afspeellijsten"</string>
     <string name="music_home_from_account">"Vanaf uw account"</string>
-    <string name="music_discover_learning">"Ontdekken is nog steeds leren"</string>
     <string name="music_discover_weekly">"Ontdek wekelijks"</string>
-    <string name="music_discover_weekly_sub">"Je wekelijkse mixtape met nieuwe muziek - elke week nieuw"</string>
     <string name="music_discover_radar">"Laat Radar los"</string>
     <string name="music_discover_radar_sub">"De nieuwste albums en singles van artiesten die je speelt"</string>
     <string name="music_discover_fans">"Fans houden ook van"</string>
     <string name="music_discover_fans_sub">"Artiesten die dicht bij de artiesten liggen die je speelt en die je nog niet hebt gespeeld"</string>
-    <string name="music_explore_new_releases">"Nieuwe uitgaven"</string>
-    <string name="music_explore_charts">"Grafieken"</string>
     <string name="music_screen_playlist">"Afspeellijst"</string>
     <string name="music_screen_youtube_account">"YouTube Music-account"</string>
     <string name="music_navidrome_albums">"Albums"</string>
@@ -412,10 +385,6 @@
     <string name="music_share_download">"Downloaden"</string>
     <string name="music_share_volume">"Volume"</string>
     <string name="music_account_current">"Huidig"</string>
-    <string name="music_discover_empty">"Speel en like een paar nummers, en kom dan terug voor een wekelijkse mix, nieuwe releases en gerelateerde artiesten."</string>
-    <string name="music_discover_title">"Ontdekken"</string>
-    <string name="music_discover_subtitle">"Muziek die nieuw voor je is, gekozen uit waar je van houdt"</string>
-    <string name="music_explore_loading">"Nieuwe releases en hitlijsten laden..."</string>
     <string name="music_home_building">"Je keuze maken op basis van wat je speelt en leuk vindt..."</string>
     <string name="music_home_from_youtube">"VAN YOUTUBE-MUZIEK"</string>
     <string name="music_integrations_signed_in_as">"Aangemeld als %1$s."</string>
@@ -482,7 +451,6 @@
     <string name="music_navidrome_playlist_failed">"Kan die afspeellijst niet laden."</string>
     <string name="music_navidrome_connect_failed">"Kon geen verbinding maken."</string>
     <string name="music_account_fallback">"Rekening"</string>
-    <string name="music_library_playlist_label">"AFSPEELLIJST"</string>
     <string name="music_optional">"optioneel"</string>
     <plurals name="music_share_track_count">
         <item quantity="one">"%1$d nummer"</item>
@@ -578,4 +546,26 @@
     <string name="music_integrations_import_failed">"De afspeellijst kon niet worden geïmporteerd."</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d van %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d van %3$d…"</string>
+    <string name="music_tab_discover">Ontdekken</string>
+    <string name="music_discover_learning">"Ontdekken is nog steeds leren"</string>
+    <string name="music_discover_subtitle">"Muziek die nieuw voor je is, gekozen uit waar je van houdt"</string>
+    <string name="music_tab_new">"Nieuw"</string>
+    <string name="music_new_subtitle">"Nieuwe albums, singles en stijgers in de hitlijsten"</string>
+    <string name="music_home_find_mood">"Vind je stemming"</string>
+    <string name="music_listenbrainz_help">"Houd bij wat je afspeelt op ListenBrainz, of op je eigen server die hetzelfde werkt."</string>
+    <string name="music_listenbrainz_token">"Gebruikerstoken"</string>
+    <string name="music_listenbrainz_token_hint">"Van je instellingenpagina op ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Server"</string>
+    <string name="music_listenbrainz_server_help">"Laat Server leeg voor ListenBrainz zelf."</string>
+    <string name="music_listenbrainz_rejected">"ListenBrainz kon niet worden gekoppeld. Controleer het token en probeer het opnieuw."</string>
+    <string name="music_welcome_title">"Welkom bij Muziek"</string>
+    <string name="music_welcome_subtitle">"Koppel een account om je eigen playlists en aanbevelingen te zien."</string>
+    <string name="music_welcome_youtube">"YouTube Music koppelen"</string>
+    <string name="music_welcome_youtube_hint">"Je playlists, gelikete nummers en aanbevelingen"</string>
+    <string name="music_welcome_spotify">"Spotify koppelen"</string>
+    <string name="music_welcome_spotify_hint">"Kopieert je playlists en gelikete nummers naar Muziek"</string>
+    <string name="music_welcome_skip">"Nu overslaan"</string>
+    <string name="music_welcome_skip_hint">"Je kunt beide later doen met de account- en instellingenknoppen"</string>
+    <string name="music_column_song">"Nummer"</string>
+    <string name="music_column_time">"Duur"</string>
 </resources>

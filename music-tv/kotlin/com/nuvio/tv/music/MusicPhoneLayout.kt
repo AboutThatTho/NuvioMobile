@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -30,8 +29,9 @@ internal fun rememberNowPlayingSizes(): NowPlayingSizes = when {
 }
 
 /**
- * Now Playing's two halves: side by side as one group in the middle of a TV, one above the other and scrolling on an
- * upright phone. A sideways phone keeps them side by side, but it's too short for the song's half, so that scrolls.
+ * Now Playing's two halves. On a TV the song (its [artwork] over its [details]) is at the left and the [panel] (lyrics,
+ * Up Next) takes the whole height at the right. An upright phone puts all three under each other and scrolls; a sideways
+ * one is too short for the song's half, so only the artwork stays at the left there.
  */
 @Composable
 internal fun NowPlayingHalves(
@@ -39,24 +39,32 @@ internal fun NowPlayingHalves(
     sizes: NowPlayingSizes,
     artwork: @Composable (Modifier) -> Unit,
     details: @Composable (Modifier) -> Unit,
+    panel: @Composable (Modifier) -> Unit,
 ) {
     val scroll = rememberScrollState()
-    if (rememberIsMobileView()) {
-        Column(modifier.verticalScroll(scroll)) {
+    val under = Modifier.fillMaxWidth().height(sizes.panel)
+    when {
+        rememberIsMobileView() -> Column(modifier.verticalScroll(scroll)) {
             artwork(Modifier.fillMaxWidth())
             Spacer(Modifier.height(24.dp))
             details(Modifier.fillMaxWidth())
+            panel(under)
         }
-    } else {
-        Row(
-            modifier,
-            horizontalArrangement = Arrangement.spacedBy(48.dp, Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
+        sizes.scrolls -> Row(modifier, horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically) {
             // A little wider than the artwork: the record peeks out at its side.
             artwork(Modifier.width(sizes.art * 1.07f).fillMaxHeight())
-            val side = Modifier.widthIn(max = 560.dp).weight(1f, fill = false).fillMaxHeight()
-            details(if (sizes.scrolls) side.verticalScroll(scroll) else side)
+            Column(Modifier.weight(1f).fillMaxHeight().verticalScroll(scroll)) {
+                details(Modifier.fillMaxWidth())
+                panel(under)
+            }
+        }
+        else -> Row(modifier, horizontalArrangement = Arrangement.spacedBy(48.dp)) {
+            Column(Modifier.weight(0.46f).fillMaxHeight()) {
+                artwork(Modifier.fillMaxWidth().weight(1f))
+                Spacer(Modifier.height(14.dp))
+                details(Modifier.fillMaxWidth())
+            }
+            panel(Modifier.weight(0.54f).fillMaxHeight())
         }
     }
 }

@@ -576,6 +576,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileTouchDialog.kt`: MobileTouchDialog(), MobileTouchArea(), mobileDialogScroll(), mobileDialogMargin()
 - `MobileTouchHints.kt`: touchHint(), keyHintsShown, touchDescription(), firstSentence(), afterFirstSentence()
 - `MobileTuning.kt`: mobileHomeRowPadding(), mobileHeroLogoHeight(), mobileHomeRowsFraction(), mobileTap(), mobileScrollX(), mobileRowScroll(), mobileOpenLink(), mobileSeek(), mobileTitleLineHeight(), MobileWrapRow(), +10
+- `MobileWelcome.kt`: MobileWelcome()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuCard.kt`: SameMenuCard()
 
@@ -596,10 +597,11 @@ shared helpers: `docs/HELPERS.md`.
 - `MenuReturn.kt`: PageHighlight, knownToMenu(), menuReturn()
 - `NuvioButtons.kt`: NuvioActionButton(), NuvioRoundButton(), NUVIO_ROUND_ICON, NuvioButtonSurface(), LocalButtonRest, nuvioButtonColors(), NuvioButtonLook()
 - `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuHeading(), menuRowLift(), NuvioMenuRow(), NuvioMenuDropDown()
+- `NuvioOverlay.kt`: NUVIO_OVERLAY_HEIGHT, overlayShape(), overlayEdge(), NuvioOverlayButton()
 - `NuvioPageTop.kt`: NuvioPageTop()
 - `NuvioParts.kt`: NuvioSwitch(), NuvioGroupHeading(), NuvioMessage(), nuvioFieldLook(), nuvioRowLook(), LocalNuvioDensity, NuvioSectionHeading()
 - `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, nuvioLift(), NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_HEIGHT, skinTabFill(), +3
-- `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioTileLook(), NuvioTile(), outsideOutline()
+- `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioPosterRing(), nuvioPosterLift(), nuvioTileLook(), NuvioTile(), outsideOutline()
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale(), +1
 - `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), distanceToStart(), distanceToEnd()
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
@@ -717,8 +719,8 @@ shared helpers: `docs/HELPERS.md`.
 - `AppsRowBackdrop.kt`: AppsRowFocus, reportAppsRowFocus(), hiddenUnderAppsRowBackdrop(), AppsRowBackdrop()
 - `AppsRowJump.kt`: AppsRowJump, scrollToKeyedItem()
 - `ContinueWatchingMixPlays.kt`: withoutMixPlays(), withoutMixPlaySeeds()
-- `GearApps.kt`: RECENT_APPS_SHOWN, rememberMenuApps(), rememberGearPins(), openGearPin(), isGearPanelOverApp(), rememberRecentApps(), RecentAppsLine(), gearTileBorder(), GEAR_PINS_PER_ROW, GearPinsRow(), +1
-- `GearNowPlayingTile.kt`: rememberGearNowPlaying(), NowPlayingBarSize, GearNowPlayingTile(), NowPlayingBar()
+- `GearApps.kt`: RECENT_APPS_SHOWN, rememberMenuApps(), rememberGearPins(), openGearPin(), isGearPanelOverApp(), rememberRecentApps(), RecentAppsLine(), GearTile(), GEAR_PINS_PER_ROW, GearPinsRow(), +1
+- `GearNowPlayingTile.kt`: rememberGearNowPlaying(), NowPlayingBarSize, GearNowPlayingTile(), NowPlayingBar(), PANEL_CORNER
 - `GearPanelActivity.kt`: GearPanelActivity
 - `GearSleepTimer.kt`: sleepTimerTileValue(), GearSleepTimerMenu()
 - `HeroLanding.kt`: HeroPeek, LocalHeroPeek, LocalCentredRowPeek, centredUnderHero(), HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
@@ -730,13 +732,13 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeGearPins.kt`: HomeGearPins
 - `HomeMixMenu.kt`: HomeMixTarget, HomeMixMenuViewModel, HomeMixMenu(), homeMixMenu()
 - `HomeMusicPill.kt`: HomeMusicPill()
-- `HomeNotifications.kt`: QuickSettingsNotifications(), activateNotification()
-- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), HomeBarGlass, NowPlayingArt(), NowPlayingCardButton()
+- `HomeNotifications.kt`: QuickSettingsNotifications(), ClearNotificationsButton(), NotificationCard(), activateNotification(), formatPostTime()
+- `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingArt(), NowPlayingCardButton()
 - `HomePlacedRows.kt`: HOME_PLACED_ROW_KEYS, isHomePlacedRowKey(), homePlacedRowKeysIn(), hiddenPlacedRowKeys()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
 - `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), activeAudioOutputName()
 - `HomeQuickTiles.kt`: HomeQuickTile, HomeQuickTiles, rememberHomeQuickTiles()
-- `HomeSettingsDrawer.kt`: HomeSettingsDrawer()
+- `HomeSettingsDrawer.kt`: HomeSettingsDrawer(), HomeSidePanel()
 - `HomeShortRows.kt`: HomeShortRows
 - `HomeSize.kt`: HomeSize, HomeSizeScope()
 - `HomeSportsCard.kt`: HomeSportsEntryPoint, HomeSportsScores, homeDismissKey(), pickHomeGames(), HomeSportsTicker, HomeGoal, HomeSportsState, rememberHomeSportsState(), HomeSportsCardBody()
@@ -767,7 +769,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernHomeCarouselCard.kt`: ModernCarouselCard()
 - `ModernHomeContentHelpers.kt`: ItemIdentitySnapshot, findRelocatedItemIndex(), ModernHeroSection(), IsolatedReadScope()
 - `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
-- `NotificationsDrawer.kt`: NotificationsDrawer()
+- `NotificationsDrawer.kt`: NotificationsDrawer(), NotificationAccessDialog(), NotificationsDrawerContent()
 - `PhoneHeroRow.kt`: rememberPhoneCatalogsLate(), pickPhoneHeroRow()
 - `SetupCompileCover.kt`: SetupCompileCover()
 
@@ -957,7 +959,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeProblemDialog.kt`: HomeProblemDialog()
 - `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
-- `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage(), PROMO_TEXT
+- `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage(), PromoSlogan(), promoCard(), PROMO_TEXT
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
 - `PreflightChecklist.kt`: PreflightChecklist(), AllSetCheck(), ALL_SET_COLORS
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
@@ -1013,6 +1015,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeRepeat.kt`: NuTubeRepeat
 - `NuTubeRowScroll.kt`: rememberNuTubeRowScroll(), nuTubeRowEndFade()
 - `NuTubeSearch.java`
+- `NuTubeSearchBox.kt`: NuTubeSearchState, NuTubeSearchBox(), NuTubeSearchSuggestions()
 - `NuTubeSeekPictures.kt`: NuTubeSeekPictures
 - `NuTubeSheet.kt`: NuTubeSheet(), NuTubeSheetRow()
 - `NuTubeSponsorChoices.kt`: NuTubeSponsorChoices, subscriberCountOnly()
@@ -1051,6 +1054,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeSponsorBlock.kt`: SponsorBlockSession, SponsorBlockUi, SponsorSkipCard()
 - `YouTubeTabHide.kt`: hideTabFromStrip()
 - `YouTubeTabMenu.kt`: YouTubeTabMenu(), youTubeTabCarried()
+- `YouTubeUpNext.kt`: YouTubeUpNext()
 - `YouTubeViewModel.kt`: YtKind, YtItem, YtRow, YtTab, YtSearchFilter, YtSearch, YtSubsPage, YtUiState, YtItemMenu, YtPlayable, +3
 - `YouTubeViewModelBrowse.kt`: text(), selectTab(), refreshIfStale(), ensureLoaded(), refreshNow(), search(), setSearchFilter(), searchRows(), open(), openChannel(), +8
 - `YouTubeViewModelItems.kt`: toItems(), itemsOf(), allowed(), toItem(), resolveBlocking(), downloadChoices(), lookup(), lookupById()
@@ -1267,6 +1271,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobilePlaceAtTest.kt`: MobilePlaceAtTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
+- `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
 
@@ -1324,9 +1329,11 @@ shared helpers: `docs/HELPERS.md`.
 - `HeroLandingTest.kt`: HeroLandingTest
 - `HomeMusicTilesLayoutTest.kt`: HomeMusicTilesLayoutTest
 - `HomeQuickTilesTest.kt`: HomeQuickTilesTest
+- `HomeRowTilesTest.kt`: HomeRowTilesTest
 - `HomeShortRowsTest.kt`: HomeShortRowsTest
 - `HomeSizeTest.kt`: HomeSizeTest
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
+- `NotificationsDrawerTest.kt`: NotificationsDrawerTest
 - `PhoneHeroRowTest.kt`: PhoneHeroRowTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
@@ -1550,17 +1557,21 @@ shared helpers: `docs/HELPERS.md`.
 
 - `GeminiKeyStore.kt`: GeminiKeyStore
 - `InAppMusic.kt`: InAppMusic
+- `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
 - `MusicBackdrop.kt`: MusicBackdrop
+- `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), MusicPlayButtons(), MusicDownloadAllButton(), PlayingSong, rememberPlayingSong(), MusicTrackColumns, +4
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
 - `MusicEmby.kt`: EmbyMusicConfig, EmbyAlbum, MusicEmbyStore
 - `MusicEmbyScreen.kt`: MusicEmbyScreen()
 - `MusicFilePicker.kt`: rememberMusicFilePicker()
+- `MusicFirstRun.kt`: MusicFirstRun, MusicWelcome()
 - `MusicGemini.kt`: MusicGeminiState, MusicGeminiStore
 - `MusicGeminiCache.kt`: MusicGeminiCache
 - `MusicGeminiCard.kt`: MusicGeminiCard()
 - `MusicGeminiClient.kt`: GeminiSuggestion, MusicGeminiClient
 - `MusicGeminiRepository.kt`: GeminiMusicPicks, MusicGeminiRepository
 - `MusicGeminiSettings.kt`: GeminiSettings, MusicGeminiSettings
+- `MusicHero.kt`: MusicHeroPick, musicHeroPicks(), MusicHeroState, MusicHeroBackdrop(), MusicPhotoBackdrop(), MusicHero()
 - `MusicHomePins.kt`: MusicHomePin, MusicHomePins
 - `MusicHomeRowSettings.kt`: MusicHomeRowSettings()
 - `MusicHomeRows.kt`: MusicHomeRow, MusicHomeRowConfig, MusicHomeRows
@@ -1568,17 +1579,25 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicItemMenu.kt`: MusicItemMenu, MusicItemMenuHost(), MusicPinRow(), MusicPlaylistPicker()
 - `MusicLikes.kt`: MusicLikes
 - `MusicLinks.kt`: MusicLinks, searchMusic()
+- `MusicListenBrainz.kt`: ListenBrainzConfig, MusicListenBrainzStore, LISTENBRAINZ_SERVER, listenBrainzServer(), listenBrainzBody()
+- `MusicListenBrainzCard.kt`: MusicListenBrainzCard()
 - `MusicLook.kt`: MusicPalette, MusicLook, musicInkOn(), musicAuroraColors()
+- `MusicLyricsPanel.kt`: LyricsSize, lyricSteps(), LyricsPanel()
 - `MusicMatchKeys.kt`: MusicMatchKeys
+- `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodRow(), MusicMoodTile(), MusicMoodScreen()
+- `MusicNewScreen.kt`: MusicNewScreen()
 - `MusicNoteTile.kt`: MusicNoteTile
+- `MusicNowPlayingPanels.kt`: QueuePanel(), NowInfoPanel()
 - `MusicNowPlayingPins.kt`: MusicNowPlayingPins()
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
 - `MusicProfilePrefs.kt`: MusicProfilePrefs
-- `MusicSpotifyCard.kt`: MusicSpotifyCard(), MusicSpotifyImportText(), CardLine()
+- `MusicSpotifyCard.kt`: MusicSpotifyCard(), rememberSpotifySignIn(), MusicSpotifyImportText(), CardLine()
 - `MusicSpotifyImport.kt`: SpotifyImportState, MusicSpotifyImportStore
 - `MusicSpotifyWebSession.kt`: SpotifyWebSessionState, MusicSpotifyWebSessionStore
 - `MusicSpotifyWebSync.kt`: SpotifyWebSyncState, MusicSpotifyWebSyncStore
+- `MusicTiles.kt`: MusicTabTitle(), MusicTallCard(), MusicTallCardRow(), MusicCompactGrid(), MusicTileGrid(), MusicMixTile(), MusicLayoutShelf()
 - `MusicType.kt`: MusicType
+- `MusicVideoSession.kt`: hasMusicVideo(), musicVideoTarget(), MusicVideoSession
 - `SpotifyLoginActivity.kt`: SpotifyLoginActivity
 
 ## music-tv/kotlin/com/nuvio/tv/music/spotifyweb
@@ -1614,7 +1633,12 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicLibraryLikedDedupeTest.kt`: MusicLibraryLikedDedupeTest
+- `MusicListenBrainzTest.kt`: MusicListenBrainzTest
+- `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest
+- `MusicPagesTest.kt`: MusicPagesTest
+- `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
+- `MusicVideoSessionTest.kt`: MusicVideoSessionTest
 
 ## vpn-android/src/main/java/com/nuvio/vpn/android
 
@@ -3043,7 +3067,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mediaextras
 
-- `FullMusicScreen.kt`: FullMusicScreen()
+- `FullMusicScreen.kt`: FullMusicScreen(), MusicPages
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
@@ -3079,7 +3103,7 @@ shared helpers: `docs/HELPERS.md`.
 - `BrandWordmark.kt`: BrandWordmark()
 - `CardDepthEffect.kt`: LocalCardDepthStyle, nuvioCardDepth(), cardDepthVisual()
 - `CatalogRowSection.kt`: CatalogRowSection()
-- `CollectionCardGlow.kt`: rememberArtworkBackedCardGlow(), rememberArtworkBackedFocusGlow()
+- `CollectionCardGlow.kt`: rememberArtworkBackedCardGlow(), rememberArtworkBackedFocusGlow(), artworkColor()
 - `CollectionFolderCardMedia.kt`: collectionFolderCardImageUrl(), rememberCollectionFolderCover(), TextFolderCardFace()
 - `CollectionRowSection.kt`: CollectionRowSection()
 - `ContentCard.kt`: ContentCard()
@@ -3092,7 +3116,7 @@ shared helpers: `docs/HELPERS.md`.
 - `FocusScrollingText.kt`: DefaultFocusScrollStartDelayMillis, focusScrollDurationMillis(), focusScrollOverflowPx(), FocusScrollingText()
 - `GridContentCard.kt`: GridContentCard()
 - `GridContinueWatchingSection.kt`: GridContinueWatchingSection()
-- `HeroCarousel.kt`: resolveHeroActiveIndex(), resolveHeroNextIndex(), HeroCarousel(), HeroCarouselBackdrop()
+- `HeroCarousel.kt`: HERO_ADVANCE_MS, resolveHeroActiveIndex(), resolveHeroNextIndex(), HeroCarousel(), HeroDots(), HeroCarouselBackdrop()
 - `HeroMetaBadges.kt`: heroAgeRatingBadgeText(), rememberHeroStatusBadgeText(), HeroAgeRatingStatusBadges(), HeroCombinedMetaBadge(), HeroMetaBadge()
 - `ImdbRatingSourceLabel.kt`: ImdbRatingSourceLabel()
 - `LaunchAnimation.kt`: LaunchAnimationState, LaunchAnimation()
@@ -3148,7 +3172,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DetailChildHost.kt`: DETAIL_CHILD_IDLE, LocalDetailChildClosedEpoch, LocalDetailChildOverlayVisible, DetailChildHost(), navigateNestedDetail(), navigateToDetailStream()
 - `NavSessionViewModelStore.kt`: LocalNavViewModelStoreOwner, NavSessionViewModelStoreHolder, rememberNavSessionViewModelStoreOwner()
-- `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), NuvioNavHost()
+- `NuvioNavHost.kt`: youtubePlayerRoute(), youtubeStartRoute(), musicVideoRoute(), NuvioNavHost()
 - `PostPlayRecommendationNavigationPolicy.kt`: postPlayRecommendationPopUpRoute()
 - `Screen.kt`: DetailEntryEpisodeFocus, Screen, catalogDownloadRoute()
 - `ServerCatalogDestination.kt`: ServerCatalogDestination()
@@ -3168,7 +3192,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AccountSignOutConfirmationDialog.kt`: AccountSignOutConfirmationDialog()
 - `AccountUiState.kt`: AccountConnectedStats, ProfileSyncStats, SyncOverview, AccountUiState
 - `AccountViewModel.kt`: AccountViewModel
-- `AuthQrSignInScreen.kt`: AuthQrSignInScreen()
+- `AuthQrSignInScreen.kt`: AuthQrSignInScreen(), MobileLinkSignIn(), AuthEmailLoginForm()
 - `AuthSignInScreen.kt`: AuthSignInScreen()
 - `InputField.kt`: InputField()
 - `ServerConnectionDialogs.kt`: ServerOptionsMenuHost()
@@ -3772,7 +3796,6 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeStoryboardFrameSource.kt`: openYouTubeStoryboardFrameSource(), YouTubeStoryboardCache, YouTubeStoryboardFrameSource
 - `YouTubeStoryboards.kt`: YouTubeStoryboards
 - `YouTubeThumbnailPreview.kt`: YouTubeThumbnailPreview()
-- `YouTubeUpNext.kt`: YouTubeUpNext()
 
 ## app/src/main/java/com/nuvio/vpn/android
 

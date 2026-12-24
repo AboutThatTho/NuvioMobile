@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Finner sanger…</string>
     <string name="music_lib_downloading_n">Laster ned %d sanger</string>
     <string name="music_lib_none_found">Ingen sanger funnet</string>
+    <string name="music_stat_plays">"Avspilte sanger"</string>
+    <string name="music_stat_artists">"Artister du har hørt"</string>
+    <string name="music_stat_top_artist">"Toppartist"</string>
+    <string name="music_stat_top_song">"Toppsang"</string>
 </resources>

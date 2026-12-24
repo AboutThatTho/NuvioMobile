@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Söker låtar…</string>
     <string name="music_lib_downloading_n">Laddar ned %d låtar</string>
     <string name="music_lib_none_found">Inga låtar hittades</string>
+    <string name="music_stat_plays">"Spelade låtar"</string>
+    <string name="music_stat_artists">"Artister du hört"</string>
+    <string name="music_stat_top_artist">"Toppartist"</string>
+    <string name="music_stat_top_song">"Topplåt"</string>
 </resources>

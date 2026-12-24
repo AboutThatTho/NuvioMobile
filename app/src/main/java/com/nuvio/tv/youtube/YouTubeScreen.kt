@@ -11,8 +11,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.focusGroup
@@ -30,24 +28,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowLeft
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material3.Icon
 import androidx.tv.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -56,41 +44,29 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.input.key.type
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onPlaced
 import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.unit.toSize
 import com.nuvio.tv.ui.screens.settings.NuTubePanel
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.Lifecycle
@@ -173,7 +149,6 @@ fun YouTubeScreen(
         if (!state.loading) viewModel.prefetchFirstFeedVideo()
     }
 
-    var query by remember { mutableStateOf("") }
     // nuTube sits slightly smaller than the rest of the app; the section scaling above the
     // NavHost applies that now, so this is already the page's final density.
     val contentDensity = LocalDensity.current
@@ -181,27 +156,13 @@ fun YouTubeScreen(
     // Signing in happens on this page: the code shows here and the tab reloads when it's approved.
     val account by accountViewModel.state.collectAsState()
     var signInStarted by remember { mutableStateOf(false) }
-    var suggestionsOpen by remember { mutableStateOf(false) }
+    val search = remember { NuTubeSearchState() }
     val suggestions by viewModel.suggestions.collectAsState()
-    val firstSuggestion = remember { FocusRequester() }
-    // Search stays a magnifier until it's opened, so the header isn't dominated by a text box.
-    var searchExpanded by remember { mutableStateOf(false) }
-    var searchEditing by remember { mutableStateOf(false) }
-    var collapseToSearchIcon by remember { mutableStateOf(false) }
-    // The box pulls out to the right when opened and stays on screen while it shrinks back to the magnifier.
-    var searchBoxShown by remember { mutableStateOf(false) }
-    val searchBoxWidth by androidx.compose.animation.core.animateDpAsState(
-        if (searchExpanded) 420.dp else 44.dp, tween(240), label = "searchWidth" // theme-check: ok: animation label, not shown
-    )
-    LaunchedEffect(searchExpanded) {
-        if (searchExpanded) searchBoxShown = true else { delay(240); searchBoxShown = false }
-    }
     // Below the first row of cards: the lines under the header (Pinned, a search's filters) make way for more cards.
     // The header itself always stays.
     var scrolledDown by remember { mutableStateOf(false) }
     var focusHeaderAfterBack by remember { mutableStateOf(false) }
     val selectedTabFocus = remember { FocusRequester() }
-    val searchIconFocus = remember { FocusRequester() }
     // Down from any tab should land on the first video card, not whichever card happens
     // to sit underneath that tab.
     val firstCardFocus = remember { FocusRequester() }
@@ -214,7 +175,7 @@ fun YouTubeScreen(
     // Down from Search and the profile goes to a channel's buttons, else to the cards (the tabs are on the same line).
     val headerDownFocus = if (state.channel != null) channelHeaderFocus else tabsDownFocus
     // While recent searches or suggestions are showing, Down from the search buttons goes into them first.
-    val searchDownFocus = if (suggestionsOpen && suggestions.isNotEmpty()) firstSuggestion else headerDownFocus
+    val searchDownFocus = search.downFocus(suggestions, headerDownFocus)
     // Kept outside the collapsing band so the tab strip doesn't jump back to the start when the
     // header is shown again.
     val tabScrollState = rememberScrollState()
@@ -313,7 +274,6 @@ fun YouTubeScreen(
         }
     }
     val keyboard = LocalSoftwareKeyboardController.current
-    val focusManager = LocalFocusManager.current
     val sidebarExpanded = com.nuvio.tv.LocalSidebarExpanded.current
     val openNuvioSidebar = com.nuvio.tv.LocalOpenSidebar.current
     // Room for the side menu only while it is showing, plus a small edge margin, without black bands when it's hidden.
@@ -324,34 +284,11 @@ fun YouTubeScreen(
     // not leave a text box sitting in the header of the next page.
     fun collapseSearch() {
         keyboard?.hide()
-        suggestionsOpen = false
-        searchEditing = false
-        searchExpanded = false
-        query = ""
-    }
-
-    // Opening the side menu ends the search. Left open, the suggestions stayed up and Down from the tabs had
-    // nowhere to go when you came back.
-    LaunchedEffect(sidebarExpanded) {
-        if (sidebarExpanded) collapseSearch()
-    }
-
-    // After the search box closes, the remote's highlight goes back to the magnifier.
-    LaunchedEffect(collapseToSearchIcon, searchBoxShown) {
-        if (collapseToSearchIcon && !searchBoxShown) {
-            repeat(6) {
-                delay(30)
-                if (searchIconFocus.tryRequestFocus()) {
-                    collapseToSearchIcon = false
-                    return@LaunchedEffect
-                }
-            }
-            collapseToSearchIcon = false
-        }
+        search.collapse()
     }
 
     // Back goes up from a channel, playlist or search before it leaves the page.
-    BackHandler(enabled = state.subTitle == null && !suggestionsOpen && !searchExpanded && !sidebarExpanded) { openNuvioSidebar() }
+    BackHandler(enabled = state.subTitle == null && !search.suggestionsOpen && !search.expanded && !sidebarExpanded) { openNuvioSidebar() }
     com.nuvio.tv.mobile.MobileInnerPage(state.subTitle != null)
     BackHandler(enabled = state.subTitle != null) {
         viewModel.back()
@@ -362,14 +299,9 @@ fun YouTubeScreen(
             focusHeaderAfterBack = true
         }
     }
-    // Back out of a search closes the suggestions and the box together, and the highlight returns to the magnifier.
-    BackHandler(enabled = suggestionsOpen || searchExpanded) {
-        collapseSearch()
-        collapseToSearchIcon = true
-    }
     BackHandler(
         enabled = scrolledDown && state.subTitle == null &&
-            !suggestionsOpen && !sidebarExpanded
+            !search.suggestionsOpen && !sidebarExpanded
     ) {
         scrolledDown = false
         focusHeaderAfterBack = true
@@ -404,238 +336,7 @@ fun YouTubeScreen(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)
             ) {
-                if (!searchBoxShown) {
-                    IconChip(
-                        Icons.Default.Search,
-                        stringResource(R.string.nutube_search),
-                        searchIconFocus,
-                        downFocusRequester = searchDownFocus
-                    ) {
-                        searchExpanded = true
-                        // Open straight into typing: the field takes focus and the
-                        // keyboard comes up without an extra OK press.
-                        searchEditing = true
-                    }
-                } else {
-                    // The box is selected like any other item on the page (it's just something the arrows land on),
-                    // and only starts taking text, with the keyboard, once OK is pressed on it.
-                    var boxFocused by remember { mutableStateOf(false) }
-                    var boxHadFocus by remember { mutableStateOf(false) }
-                    var textPlaced by remember { mutableStateOf(false) }
-                    // Moving across to the microphone is not leaving the search: the box closes only when focus
-                    // has settled somewhere else.
-                    var micFocused by remember { mutableStateOf(false) }
-                    var collapseCheck by remember { mutableIntStateOf(0) }
-                    LaunchedEffect(collapseCheck) {
-                        if (collapseCheck > 0) {
-                            delay(80)
-                            // The box itself isn't focused while its text field is, so typing and "something inside
-                            // has focus" count as still being in the search (the mic reports a focus loss as it appears).
-                            if (!micFocused && !boxFocused && !boxHadFocus && !searchEditing) {
-                                searchExpanded = false
-                                suggestionsOpen = false
-                            }
-                        }
-                    }
-                    // The keyboard coming up can knock focus off the field without the remote moving. Only an arrow
-                    // press just before the loss counts as leaving; otherwise the field takes its focus back.
-                    var lastArrowAt by remember { mutableLongStateOf(0L) }
-                    var reclaims by remember { mutableIntStateOf(0) }
-                    var reclaimTick by remember { mutableIntStateOf(0) }
-                    val voiceSearch = rememberYouTubeVoiceSearch { spoken ->
-                        collapseSearch()
-                        collapseToSearchIcon = true
-                        viewModel.search(spoken)
-                    }
-                    // The field gets a focus-lost callback as it enters composition. Only
-                    // leave typing mode after it has actually held focus and then lost it.
-                    var hadTextFocus by remember { mutableStateOf(false) }
-                    val textFocus = remember { FocusRequester() }
-                    val clearFocus = remember { FocusRequester() }
-                    LaunchedEffect(reclaimTick) {
-                        if (reclaimTick > 0 && searchEditing) {
-                            delay(40)
-                            if (textFocus.tryRequestFocus()) keyboard?.show()
-                        }
-                    }
-                    LaunchedEffect(searchEditing, textPlaced) {
-                        if (searchEditing) reclaims = 0
-                        if (searchEditing && textPlaced) {
-                            // Focus restoration after the search icon disappears can land on the
-                            // account chip. Keep asking for the field across a few frames until
-                            // it actually owns focus.
-                            repeat(6) {
-                                delay(30)
-                                if (textFocus.tryRequestFocus()) {
-                                    keyboard?.show()
-                                    return@LaunchedEffect
-                                }
-                            }
-                            keyboard?.show()
-                        }
-                    }
-                    // Back out of the search: the keyboard goes, the suggestions close, and the
-                    // magnifier takes its place again. The query is kept for the next time it opens.
-                    BackHandler {
-                        keyboard?.hide()
-                        suggestionsOpen = false
-                        searchEditing = false
-                        searchExpanded = false
-                        query = ""
-                        collapseToSearchIcon = true
-                    }
-                    Box(
-                        Modifier
-                            .width(searchBoxWidth)
-                            .focusRequester(searchIconFocus)
-                            .clip(RoundedCornerShape(com.nuvio.tv.ui.theme.NuvioTheme.radii.full))
-                            .background(CardBg)
-                            .border(if (boxFocused || searchEditing) com.nuvio.tv.ui.theme.NuvioTheme.focusRing.border(com.nuvio.tv.ui.theme.NuvioTheme.spacing.xxs) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(com.nuvio.tv.ui.theme.NuvioTheme.radii.full))
-                            // Down from the box goes into the suggestions when they're showing.
-                            .focusProperties {
-                                if (query.isNotEmpty()) right = clearFocus
-                                if (suggestionsOpen && suggestions.isNotEmpty()) down = firstSuggestion
-                                else if (headerDownFocus != null) down = headerDownFocus
-                            }
-                            .onFocusChanged { focusState ->
-                                boxFocused = focusState.isFocused
-                                // Moving focus out to the page (not down into a visible suggestion list) means the
-                                // search is done: collapse it. While typing, the field itself decides (below).
-                                if (boxHadFocus && !focusState.hasFocus && !searchEditing &&
-                                    !(suggestionsOpen && suggestions.isNotEmpty())
-                                ) {
-                                    collapseCheck++
-                                }
-                                boxHadFocus = focusState.hasFocus
-                            }
-                            .clickable(
-                                interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
-                                indication = null
-                            ) { searchEditing = true }
-                            .padding(horizontal = 20.dp, vertical = 10.dp)
-                    ) {
-                        Row(
-                            // Laid out at full size and revealed as the box widens, not squeezed with it.
-                            Modifier.wrapContentWidth(Alignment.Start, unbounded = true).width(380.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
-                        ) {
-                            BasicTextField(
-                                value = query,
-                                onValueChange = {
-                                    query = it
-                                    viewModel.suggest(it)
-                                },
-                                singleLine = true,
-                                textStyle = androidx.tv.material3.MaterialTheme.typography.bodyLarge.copy(color = NuvioTheme.colors.TextPrimary),
-                                cursorBrush = SolidColor(NuvioTheme.colors.TextPrimary),
-                                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                                keyboardActions = KeyboardActions(onSearch = {
-                                    // Close the keyboard and move on to the results.
-                                    keyboard?.hide()
-                                    suggestionsOpen = false
-                                    searchEditing = false
-                                    focusManager.moveFocus(FocusDirection.Down)
-                                    viewModel.search(query)
-                                    query = ""
-                                }),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .onPlaced { textPlaced = true }
-                                    .focusRequester(textFocus)
-                                    .onPreviewKeyEvent { e ->
-                                        if (e.type == KeyEventType.KeyDown && (e.key == Key.DirectionDown || e.key == Key.DirectionUp ||
-                                                e.key == Key.DirectionLeft || e.key == Key.DirectionRight)
-                                        ) lastArrowAt = android.os.SystemClock.uptimeMillis()
-                                        false
-                                    }
-                                    // Only while typing: the arrows never land inside the text field by themselves.
-                                    .focusProperties {
-                                        canFocus = searchEditing
-                                        if (suggestionsOpen && suggestions.isNotEmpty()) {
-                                            down = firstSuggestion
-                                        } else if (headerDownFocus != null) {
-                                            down = headerDownFocus
-                                        }
-                                    }
-                                    .onFocusChanged {
-                                        if (it.isFocused) {
-                                            hadTextFocus = true
-                                            // Each key tapped on the on-screen keyboard can knock focus off the field and
-                                            // back; only a run of failed returns counts as giving up.
-                                            reclaims = 0
-                                            suggestionsOpen = true
-                                            viewModel.suggest(query)
-                                        } else if (hadTextFocus && searchEditing) {
-                                            hadTextFocus = false
-                                            val moved = android.os.SystemClock.uptimeMillis() - lastArrowAt < 600
-                                            if (!moved && reclaims < 3) {
-                                                // Not the remote: keep typing.
-                                                reclaims++
-                                                reclaimTick++
-                                            } else {
-                                                // Focus left the box (down into the suggestions, say): done typing.
-                                                searchEditing = false
-                                                // With no suggestion list to browse, the arrows have moved on to the
-                                                // page itself, so put the magnifier back instead of leaving the box open.
-                                                if (!(suggestionsOpen && suggestions.isNotEmpty())) {
-                                                    collapseCheck++
-                                                }
-                                            }
-                                        }
-                                    },
-                                decorationBox = { inner ->
-                                    if (query.isEmpty()) Text(stringResource(R.string.nutube_search), color = NuvioTheme.colors.TextTertiary, style = androidx.tv.material3.MaterialTheme.typography.bodyLarge)
-                                    inner()
-                                }
-                            )
-                            if (query.isNotEmpty()) {
-                                var clearFocused by remember { mutableStateOf(false) }
-                                Box(
-                                    Modifier
-                                        .size(24.dp)
-                                        .clip(CircleShape)
-                                        .background(
-                                            if (clearFocused) NuvioTheme.colors.TextPrimary.copy(alpha = 0.16f)
-                                            else Color.Transparent
-                                        )
-                                        .focusRequester(clearFocus)
-                                        .onFocusChanged { clearFocused = it.isFocused }
-                                        .clickable(role = Role.Button) {
-                                            query = ""
-                                            viewModel.suggest("")
-                                            if (searchEditing) {
-                                                runCatching { textFocus.requestFocus() }
-                                            } else {
-                                                runCatching { searchIconFocus.requestFocus() }
-                                            }
-                                        },
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    Icon(
-                                        Icons.Default.Close,
-                                        contentDescription = stringResource(R.string.nutube_clear_search),
-                                        tint = if (clearFocused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextTertiary,
-                                        modifier = Modifier.size(16.dp)
-                                    )
-                                }
-                            }
-                        }
-                    }
-                    // The microphone, in its own circle beside the box (SmartTube's search page has the same).
-                    if (voiceSearch != null) {
-                        IconChip(
-                            Icons.Default.Mic,
-                            stringResource(R.string.nutube_voice_search),
-                            // Down leaves the search for the page's first card. Leaving closes the recent searches, so
-                            // going into them from here lost the highlight, which then jumped to the Home tab.
-                            downFocusRequester = headerDownFocus,
-                            onFocusChange = { micFocused = it; if (!it) collapseCheck++ },
-                            modifier = Modifier.listeningGlow(voiceSearch),
-                            onClick = voiceSearch::press
-                        )
-                    }
-                }
+                NuTubeSearchBox(search, suggestions, headerDownFocus, viewModel::suggest, viewModel::search)
                 // The tabs, or the name of the channel or playlist you're in.
                 Row(Modifier.weight(1f).fillMaxHeight(), verticalAlignment = Alignment.CenterVertically) {
                     val subTitle = state.subTitle
@@ -676,14 +377,13 @@ fun YouTubeScreen(
                                         stringResource(tab.titleRes),
                                         selected = state.tab == tab,
                                         focusRequester = if (state.tab == tab) selectedTabFocus else null,
-                                        upFocusRequester = searchIconFocus,
+                                        upFocusRequester = search.iconFocus,
                                         downFocusRequester = tabsDownFocus,
                                         onDownKey = if (pinnedShown) ({ runCatching { pinnedFocus.requestFocus() }; Unit }) else focusFeedFromTabs,
                                         onLongClick = { tabMenu = tab },
                                         modifier = Modifier.youTubeTabCarried(tab, tabs, tabMove) { tabs = it }
                                     ) {
                                         if (tabMove.placeAt(tab.name, tabs.map { it.name })) return@TabChip
-                                        query = ""
                                         collapseSearch()
                                         viewModel.selectTab(tab)
                                     }
@@ -710,25 +410,7 @@ fun YouTubeScreen(
                 if (settingsOpen) NuTubePanel(profileBounds, profilePicture, accountViewModel, viewModel) { settingsOpen = false }
             }
             // The suggestions sit right under the search box, above the tabs.
-            if (suggestionsOpen && suggestions.isNotEmpty()) {
-                SuggestionRow(
-                    items = suggestions,
-                    recent = query.isBlank(),
-                    first = firstSuggestion,
-                    upFocusRequester = searchIconFocus,
-                    downFocusRequester = headerDownFocus ?: tabsDownFocus,
-                    onPick = { text ->
-                        query = text
-                        suggestionsOpen = false
-                        keyboard?.hide()
-                        viewModel.search(text)
-                    },
-                    onClearHistory = {
-                        viewModel.clearSearchHistory()
-                        suggestionsOpen = false
-                    }
-                )
-            }
+            NuTubeSearchSuggestions(search, suggestions, headerDownFocus ?: tabsDownFocus, viewModel::search, viewModel::clearSearchHistory)
         }
 
         // Channels and playlists you've pinned, one press away from the top of the page.
@@ -747,8 +429,8 @@ fun YouTubeScreen(
         }
 
         // A search's filter chips, as YouTube has them. Picking one swaps the results in place.
-        state.search?.let { search -> LineUnderHeader(!scrolledDown) {
-            SearchFilterChips(search.filter, searchFilterFocus, searchIconFocus, if (state.isEmpty) null else firstCardFocus, viewModel::setSearchFilter)
+        state.search?.let { found -> LineUnderHeader(!scrolledDown) {
+            SearchFilterChips(found.filter, searchFilterFocus, search.iconFocus, if (state.isEmpty) null else firstCardFocus, viewModel::setSearchFilter)
         } }
 
         error?.let {
@@ -791,7 +473,7 @@ fun YouTubeScreen(
             header = state.channel?.let { channel ->
                 {
                     // Up from its buttons goes to Search, as from the tabs: the list keeps the focus otherwise.
-                    Box(Modifier.focusProperties { up = searchIconFocus }) {
+                    Box(Modifier.focusProperties { up = search.iconFocus }) {
                         NuTubeChannelHeader(channel, state, viewModel, pageStartInset + pageEndInset, channelHeaderFocus) { item -> collapseSearch(); onPlay(item) }
                     }
                 }

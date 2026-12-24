@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Ieškoma dainų…</string>
     <string name="music_lib_downloading_n">Atsisiunčiama dainų: %d</string>
     <string name="music_lib_none_found">Dainų nerasta</string>
+    <string name="music_stat_plays">"Paleistos dainos"</string>
+    <string name="music_stat_artists">"Klausyti atlikėjai"</string>
+    <string name="music_stat_top_artist">"Klausomiausias atlikėjas"</string>
+    <string name="music_stat_top_song">"Klausomiausia daina"</string>
 </resources>

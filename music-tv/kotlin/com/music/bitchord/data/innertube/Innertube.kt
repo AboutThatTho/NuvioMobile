@@ -668,22 +668,6 @@ object Innertube {
             put("input", input)
         }
 
-    /**
-     * Live media results for the typeahead phase — same shape as [search] but
-     * deliberately unauthenticated so YouTube Music does not log each debounced
-     * keystroke to the account's server-side search history.
-     *
-     * The regular [search] endpoint records every call against the signed-in
-     * account, which turns a slow typist's intermediate queries ("P", "Pe",
-     * "Perf…") into polluting history entries.  By omitting the session cookie
-     * here we still get full search results (tracks, artists, albums) but they
-     * land as anonymous lookups that don't touch the user's account history.
-     */
-    suspend fun searchTypeahead(query: String): JsonObject =
-        postMusicAnonymous("search", region = searchRegion) {
-            put("query", query)
-        }
-
     /** The stats endpoints a player response nominates for one playback. */
     data class PlaybackTracking(
         val playbackUrl: String,
@@ -1195,8 +1179,7 @@ object Innertube {
      * Like [postMusic] but deliberately strips the session cookie so YouTube
      * Music does not record the call against any account.
      *
-     * Used for typeahead lookups where intermediate keystrokes must remain
-     * anonymous — see [searchTypeahead].
+     * Used for lookups the listener did not type themselves.
      */
     private suspend fun postMusicAnonymous(
         endpoint: String,

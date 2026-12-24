@@ -2,12 +2,15 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import androidx.compose.ui.graphics.vector.ImageVector
+import com.nuvio.tv.ui.components.NUVIO_OVERLAY_HEIGHT
+import com.nuvio.tv.ui.components.overlayShape
+import com.nuvio.tv.ui.components.NuvioOverlayButton
 import androidx.compose.ui.graphics.Shape
 import android.content.Context
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.graphicsLayer
 import android.text.format.DateFormat
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -35,7 +38,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Notifications
@@ -62,16 +64,12 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
-import androidx.tv.material3.Border
-import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.datePattern
@@ -169,35 +167,10 @@ fun HomeTopBarHeader(
     ) {
         // Downloads Button
         if (onDownloadsClick != null) {
-            Surface(
-                onClick = onDownloadsClick,
-                modifier = Modifier
-                    .size(36.dp)
-                    .then(if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier),
-                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-                colors = ClickableSurfaceDefaults.colors(
-                    containerColor = NuvioTheme.skin.overlayButton,
-                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    pressedContainerColor = NuvioTheme.colors.FocusBackground
-                ),
-                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-                border = ClickableSurfaceDefaults.border(
-                    border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                    focusedBorder = Border(skinControlRing(2.dp))
-                )
-            ) {
-                Box(
-                    modifier = Modifier.fillMaxSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Download,
-                        contentDescription = stringResource(R.string.vod_downloads_title),
-                        tint = Color.White,
-                        modifier = Modifier.size(18.dp)
-                    )
-                }
-            }
+            NuvioOverlayButton(
+                onDownloadsClick,
+                if (downloadsFocusRequester != null) Modifier.focusRequester(downloadsFocusRequester) else Modifier
+            ) { BarIcon(Icons.Default.Download, stringResource(R.string.vod_downloads_title)) }
         }
 
         val hidden = rememberHiddenClockSpots()
@@ -215,53 +188,11 @@ fun HomeTopBarHeader(
                         HomeTopBarItem.VPN -> HomeVpnChip()
                         HomeTopBarItem.TV_INPUTS -> { // TV Inputs Button
                             if (tvInputs.isNotEmpty()) {
-                                Surface(
-                                    onClick = openTvInputs,
-                                    modifier = Modifier.size(36.dp),
-                                    shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-                                    colors = ClickableSurfaceDefaults.colors(
-                                        containerColor = NuvioTheme.skin.overlayButton,
-                                        focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                        pressedContainerColor = NuvioTheme.colors.FocusBackground
-                                    ),
-                                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-                                    border = ClickableSurfaceDefaults.border(
-                                        border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                                        focusedBorder = Border(skinControlRing(2.dp))
-                                    )
-                                ) {
-                                    Box(
-                                        modifier = Modifier.fillMaxSize(),
-                                        contentAlignment = Alignment.Center
-                                    ) {
-                                        Icon(
-                                            imageVector = Icons.Default.Tv,
-                                            contentDescription = stringResource(R.string.profile_tv_inputs_label),
-                                            tint = Color.White,
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    }
-                                }
+                                NuvioOverlayButton(openTvInputs) { BarIcon(Icons.Default.Tv, stringResource(R.string.profile_tv_inputs_label)) }
                             }
                         }
                         HomeTopBarItem.NOTIFICATIONS -> { // Notifications Button (switched off, the notifications live in the gear panel: Settings > Launcher)
-                            Surface(
-                                onClick = onNotificationsClick,
-                                modifier = Modifier
-                                    .height(36.dp)
-                                    .wrapContentWidth(),
-                                shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(10.dp)),
-                                colors = ClickableSurfaceDefaults.colors(
-                                    containerColor = NuvioTheme.skin.overlayButton,
-                                    focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                        pressedContainerColor = NuvioTheme.colors.FocusBackground
-                                ),
-                                scale = ClickableSurfaceDefaults.scale(focusedScale = 1f),
-                                border = ClickableSurfaceDefaults.border(
-                                    border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))),
-                                    focusedBorder = Border(skinControlRing(2.dp))
-                                )
-                            ) {
+                            NuvioOverlayButton(onNotificationsClick) {
                                 Row(
                                     modifier = Modifier
                                         .wrapContentWidth()
@@ -270,12 +201,7 @@ fun HomeTopBarHeader(
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(6.dp)
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Notifications,
-                                        contentDescription = stringResource(R.string.top_bar_notifications),
-                                        tint = Color.White,
-                                        modifier = Modifier.size(18.dp)
-                                    )
+                                    BarIcon(Icons.Default.Notifications, stringResource(R.string.top_bar_notifications))
                                     if (notificationCount > 0) {
                                         Box(
                                             modifier = Modifier
@@ -308,7 +234,7 @@ fun HomeTopBarHeader(
                         HomeTopBarItem.SETTINGS -> { // Settings Button: the profile's picture, or a gear with only one profile or the two apart. Opens the gear panel.
                             val profile = LocalHomeProfile.current.takeIf { profileAsSettings }
                             val settingsLabel = stringResource(R.string.top_bar_settings)
-                            val settingsShape = if (profile != null) CircleShape else RoundedCornerShape(10.dp)
+                            val settingsShape = if (profile != null) CircleShape else overlayShape()
                             Box {
                                 BarRoundButton(settingsLabel, settingsShape, onSettingsClick) {
                                     Box(
@@ -324,12 +250,7 @@ fun HomeTopBarHeader(
                                                 imageCrossfade = false
                                             )
                                         } else {
-                                            Icon(
-                                                imageVector = Icons.Default.Settings,
-                                                contentDescription = null,
-                                                tint = Color.White,
-                                                modifier = Modifier.size(18.dp)
-                                            )
+                                            BarIcon(Icons.Default.Settings, null)
                                         }
                                     }
                                 }
@@ -361,24 +282,12 @@ fun HomeTopBarHeader(
 
 /** The settings button and the profile's own. */
 @Composable
-private fun BarRoundButton(label: String, shape: Shape, onClick: () -> Unit, content: @Composable () -> Unit) {
-    Surface(
-        onClick = onClick,
-        modifier = Modifier.size(36.dp).semantics { contentDescription = label },
-        shape = ClickableSurfaceDefaults.shape(shape),
-        colors = ClickableSurfaceDefaults.colors(
-            containerColor = NuvioTheme.skin.overlayButton,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground,
-            pressedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        // Grows a little too: a ring alone was easy to miss around a colourful picture.
-        scale = ClickableSurfaceDefaults.scale(focusedScale = 1.12f),
-        border = ClickableSurfaceDefaults.border(
-            border = Border(BorderStroke(1.dp, Color.White.copy(alpha = 0.12f)), shape = shape),
-            focusedBorder = Border(skinControlRing(3.dp, filled = true), shape = shape)
-        )
-    ) { content() }
-}
+private fun BarRoundButton(label: String, shape: Shape, onClick: () -> Unit, content: @Composable () -> Unit) =
+    NuvioOverlayButton(onClick, Modifier.width(NUVIO_OVERLAY_HEIGHT).semantics { contentDescription = label }, shape, bold = true, content = content)
+
+@Composable
+private fun BarIcon(icon: ImageVector, label: String?) =
+    Icon(icon, contentDescription = label, tint = NuvioTheme.skin.overlayInk, modifier = Modifier.size(18.dp))
 
 internal val BAR_GAP = 14.dp
 /** Ends the bar in line with the fourth Continue Watching card at the stock card size. */
@@ -469,7 +378,7 @@ internal fun HomeTopBarClock() {
             lineHeight = 20.sp,
             letterSpacing = (-0.02).em
         ),
-        color = Color.White,
+        color = NuvioTheme.skin.overlayInk,
         maxLines = 1
     )
 }

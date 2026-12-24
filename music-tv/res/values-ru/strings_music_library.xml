@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Поиск песен…</string>
     <string name="music_lib_downloading_n">Скачивание песен: %d</string>
     <string name="music_lib_none_found">Песни не найдены</string>
+    <string name="music_stat_plays">"Прослушано песен"</string>
+    <string name="music_stat_artists">"Прослушано исполнителей"</string>
+    <string name="music_stat_top_artist">"Лучший исполнитель"</string>
+    <string name="music_stat_top_song">"Лучшая песня"</string>
 </resources>

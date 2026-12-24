@@ -31,4 +31,8 @@
     <string name="music_lib_finding">गाने खोजे जा रहे हैं…</string>
     <string name="music_lib_downloading_n">%d गाने डाउनलोड हो रहे हैं</string>
     <string name="music_lib_none_found">कोई गाना नहीं मिला</string>
+    <string name="music_stat_plays">"चलाए गए गाने"</string>
+    <string name="music_stat_artists">"सुने गए कलाकार"</string>
+    <string name="music_stat_top_artist">"टॉप कलाकार"</string>
+    <string name="music_stat_top_song">"टॉप गाना"</string>
 </resources>

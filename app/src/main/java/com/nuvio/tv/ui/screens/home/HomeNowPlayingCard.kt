@@ -1,12 +1,12 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.overlayShape
 import android.content.Context
 import android.content.Intent
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -108,14 +108,6 @@ private fun NowPlayingCardBody(now: NowPlayingInfo, focusRequester: FocusRequest
     )
 }
 
-/** Home's Now Playing bar at rest: dark glass with a thin light outline, so the artwork behind it shows through. */
-internal object HomeBarGlass {
-    val fill = Color.Black.copy(alpha = 0.35f)
-    val outline = BorderStroke(1.dp, Color.White.copy(alpha = 0.12f))
-    val button = Color.White.copy(alpha = 0.08f)
-    val content = Color.White
-}
-
 /** The picture of what's playing, or a music note where it has none. */
 @Composable
 internal fun NowPlayingArt(now: NowPlayingInfo, size: Dp) {
@@ -147,9 +139,9 @@ internal fun NowPlayingCardButton(
         onClick = onClick,
         onLongClick = onLongClick,
         modifier = modifier,
-        shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(7.dp)),
+        shape = ClickableSurfaceDefaults.shape(overlayShape(inside = 3.dp)),
         colors = ClickableSurfaceDefaults.colors(
-            containerColor = if (filled) Color.White.copy(alpha = 0.08f) else Color.Transparent,
+            containerColor = if (filled) NuvioTheme.skin.overlayRaised else Color.Transparent,
             focusedContainerColor = NuvioTheme.colors.FocusBackground,
             pressedContainerColor = NuvioTheme.colors.FocusBackground
         ),

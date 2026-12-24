@@ -29,11 +29,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
+import com.nuvio.tv.ui.components.NUVIO_ROUND_ICON
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.components.NuvioDialog
@@ -41,6 +43,7 @@ import com.nuvio.tv.ui.components.NuvioGroupHeading
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.components.NuvioMessage
+import com.nuvio.tv.ui.components.NuvioOverlayButton
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioSectionHeading
@@ -126,6 +129,11 @@ private fun LazyListScope.controls() {
                 NuvioActionButton("Off", {}, enabled = false)
                 NuvioRoundButton(Icons.Default.Settings, "Settings", {})
                 NuvioRoundButton(Icons.Default.Settings, "Settings on", {}, selected = true)
+            }
+            NuvioGroupHeading("Over artwork")
+            Strip {
+                NuvioOverlayButton({}) { Icon(Icons.Default.Settings, "Over artwork", Modifier.size(NUVIO_ROUND_ICON)) }
+                NuvioOverlayButton({}, bold = true) { Icon(Icons.Default.PlayArrow, "Over artwork, bold", Modifier.size(NUVIO_ROUND_ICON)) }
             }
             NuvioGroupHeading("Drawn only: at rest, highlighted, chosen")
             Strip {

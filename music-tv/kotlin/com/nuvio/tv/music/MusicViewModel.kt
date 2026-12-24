@@ -42,8 +42,8 @@ import javax.inject.Inject
 /** The top tabs of the Music section. Library and Settings join these in a later wave. */
 enum class MusicTab(val title: String, @StringRes val titleRes: Int) {
     HOME("Home", R.string.music_tab_home),
+    NEW("New", R.string.music_tab_new),
     DISCOVER("Discover", R.string.music_tab_discover),
-    EXPLORE("Explore", R.string.music_tab_explore),
     LIBRARY("Library", R.string.music_tab_library),
     LOCAL("Local", R.string.music_tab_local),
     RADIO("Radio", R.string.radio_nav_label),
@@ -74,9 +74,7 @@ data class MusicSearchState(
     val addonRows: List<SearchResult> = emptyList(),
     val continuation: String? = null,
     val error: String? = null,
-    val suggestions: List<String> = emptyList(),
-    /** Songs and artists YouTube Music offers while the listener is still typing. */
-    val typeahead: List<SearchResult> = emptyList()
+    val suggestions: List<String> = emptyList()
 ) {
     /** The playable tracks in this result page, in display order. */
     val songs: List<Song>
@@ -168,6 +166,8 @@ data class MusicAccountLibraryState(
 
 data class MusicUiState(
     val tab: MusicTab = MusicTab.HOME,
+    /** Where Back goes from the Search page. */
+    val tabBeforeSearch: MusicTab = MusicTab.HOME,
     val home: MusicHomeState = MusicHomeState(),
     val search: MusicSearchState = MusicSearchState(),
     val detail: MusicDetailState = MusicDetailState(),
@@ -230,6 +230,9 @@ class MusicViewModel @Inject constructor(
                 }
             }
             loadHome()
+            // Home's Find Your Mood row, once the rest of Home has loaded.
+            homeJob?.join()
+            if (_state.value.explore.sections.isEmpty()) loadExplore()
         }
         // Likes and playlist edits change the taste fingerprint. Rebuild quietly while
         // the personal tabs are open; recents are left out so playback does not churn it.
@@ -261,7 +264,10 @@ class MusicViewModel @Inject constructor(
 
     fun selectTab(tab: MusicTab) {
         if (_state.value.tab == tab) return
-        _state.update { it.copy(tab = tab) }
+        // The Search page opens on the moods and genres, until something is searched for.
+        _state.update {
+            if (tab == MusicTab.SEARCH) it.copy(tab = tab, tabBeforeSearch = it.tab, search = MusicSearchState()) else it.copy(tab = tab)
+        }
         when (tab) {
             MusicTab.HOME -> if (_state.value.home.shelves.isEmpty() && _state.value.home.error == null) {
                 loadHome()
@@ -276,12 +282,12 @@ class MusicViewModel @Inject constructor(
             } else {
                 loadCuration()
             }
-            MusicTab.EXPLORE -> if (_state.value.explore.sections.isEmpty() &&
+            // The Search page shows the moods and genres.
+            MusicTab.NEW, MusicTab.SEARCH -> if (_state.value.explore.sections.isEmpty() &&
                 _state.value.explore.error == null
             ) {
                 loadExplore()
             }
-            MusicTab.SEARCH -> Unit
             MusicTab.LIBRARY -> loadAccountLibrary()
             MusicTab.LOCAL, MusicTab.RADIO -> Unit
         }
@@ -540,26 +546,10 @@ class MusicViewModel @Inject constructor(
 
     // ---- search ----
 
-    fun onSearchQueryChanged(value: String) {
-        _state.update { it.copy(search = it.search.copy(query = value, submitted = false)) }
-        scheduleSuggestions(value)
-    }
-
-    fun submitSearch(query: String = _state.value.search.query) {
+    fun submitSearch(query: String) {
         val trimmed = query.trim()
-        if (trimmed.isEmpty()) {
-            addonSearchJob?.cancel()
-            _state.update {
-                it.copy(
-                    search = it.search.copy(
-                        submitted = false,
-                        rows = emptyList(),
-                        addonRows = emptyList()
-                    )
-                )
-            }
-            return
-        }
+        if (trimmed.isEmpty()) return
+        MusicLibrary.addSearch(trimmed)
         searchJob?.cancel()
         searchMoreJob?.cancel()
         addonSearchJob?.cancel()
@@ -676,36 +666,24 @@ class MusicViewModel @Inject constructor(
         }
     }
 
-    private fun scheduleSuggestions(value: String) {
+    /** What to offer under the search box for [text]; with nothing typed, your recent searches. */
+    fun suggestSearch(text: String) {
         suggestionJob?.cancel()
-        if (value.isBlank()) {
-            _state.update {
-                it.copy(search = it.search.copy(suggestions = emptyList(), typeahead = emptyList()))
-            }
-            return
-        }
+        fun show(words: List<String>) = _state.update { it.copy(search = it.search.copy(suggestions = words)) }
+        if (text.isBlank()) return show(MusicLibrary.searches.value)
         suggestionJob = viewModelScope.launch {
             delay(220L)
-            val (found, quick) = withContext(Dispatchers.IO) {
-                val suggestions = runCatching {
-                    YtMusicRepository.searchSuggestions(value).getOrNull()
-                }.getOrNull().orEmpty()
-                val typeahead = runCatching {
-                    YtMusicRepository.searchTypeahead(value).getOrNull()?.rows
-                }.getOrNull().orEmpty()
-                suggestions to typeahead
-            }
-            _state.update {
-                if (it.search.query != value) it
-                else it.copy(
-                    search = it.search.copy(
-                        suggestions = found.take(8),
-                        typeahead = quick.take(6)
-                    )
-                )
-            }
+            show(withContext(Dispatchers.IO) { YtMusicRepository.searchSuggestions(text).getOrNull() }.orEmpty().take(8))
         }
     }
+
+    fun clearSearchHistory() {
+        MusicLibrary.clearSearches()
+        suggestSearch("")
+    }
+
+    /** Back out of the Search page: to the tab it was opened from. */
+    fun leaveSearch() = selectTab(_state.value.tabBeforeSearch)
 
     // ---- detail ----
 
@@ -1111,6 +1089,10 @@ class MusicViewModel @Inject constructor(
         if (detail.songs.isEmpty()) return
         MusicPlayer.playQueue(detail.songs, startIndex)
     }
+
+    /** Plays the whole detail page in a random order. */
+    fun shuffleDetail() = MusicPlayer.playQueue(_state.value.detail.songs.shuffled())
+
     private fun persistFeedCache() {
         val state = _state.value
         viewModelScope.launch(Dispatchers.IO) {

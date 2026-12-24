@@ -43,15 +43,7 @@ internal fun MusicSpotifyCard(onLinkWithPhone: () -> Unit) {
     val importFocus = remember { FocusRequester() }
     var link by remember { mutableStateOf("") }
     var message by remember { mutableStateOf<String?>(null) }
-    val login = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
-        if (result.resultCode == Activity.RESULT_OK) message = context.getString(R.string.music_integrations_spotify_connected)
-    }
-    val pageColors = listOf(
-        NuvioTheme.colors.BackgroundElevated, NuvioTheme.colors.TextPrimary, NuvioButtonColors.container,
-        skinFocusFill(NuvioButtonColors.focusedContainer),
-        if (NuvioTheme.skin.softRows) NuvioTheme.colors.TextPrimary else NuvioButtonColors.focusedContent
-    ).map { it.toArgb() }
-    val signIn = { login.launch(SpotifyLoginActivity.intent(context, pageColors)) }
+    val signIn = rememberSpotifySignIn { message = context.getString(R.string.music_integrations_spotify_connected) }
 
     LaunchedEffect(Unit) { MusicSpotifyWebSession.init(context) }
 
@@ -110,6 +102,21 @@ internal fun MusicSpotifyCard(onLinkWithPhone: () -> Unit) {
         }
         MusicSpotifyImportText()
     }
+}
+
+/** Opens Spotify's sign-in page, in the app's colours; [onConnected] when it worked. */
+@Composable
+internal fun rememberSpotifySignIn(onConnected: () -> Unit): () -> Unit {
+    val context = LocalContext.current
+    val login = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == Activity.RESULT_OK) onConnected()
+    }
+    val pageColors = listOf(
+        NuvioTheme.colors.BackgroundElevated, NuvioTheme.colors.TextPrimary, NuvioButtonColors.container,
+        skinFocusFill(NuvioButtonColors.focusedContainer),
+        if (NuvioTheme.skin.softRows) NuvioTheme.colors.TextPrimary else NuvioButtonColors.focusedContent
+    ).map { it.toArgb() }
+    return { login.launch(SpotifyLoginActivity.intent(context, pageColors)) }
 }
 
 /** How the playlist import is going, or how it ended. */

@@ -31,4 +31,8 @@
     <string name="music_lib_finding">מחפש שירים…</string>
     <string name="music_lib_downloading_n">מוריד %d שירים</string>
     <string name="music_lib_none_found">לא נמצאו שירים</string>
+    <string name="music_stat_plays">"שירים שהושמעו"</string>
+    <string name="music_stat_artists">"אמנים שהושמעו"</string>
+    <string name="music_stat_top_artist">"האמן המוביל"</string>
+    <string name="music_stat_top_song">"השיר המוביל"</string>
 </resources>

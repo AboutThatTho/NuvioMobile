@@ -31,4 +31,8 @@
     <string name="music_lib_finding">பாடல்கள் தேடப்படுகின்றன…</string>
     <string name="music_lib_downloading_n">%d பாடல்கள் பதிவிறக்கப்படுகின்றன</string>
     <string name="music_lib_none_found">பாடல்கள் எதுவும் இல்லை</string>
+    <string name="music_stat_plays">"கேட்ட பாடல்கள்"</string>
+    <string name="music_stat_artists">"கேட்ட கலைஞர்கள்"</string>
+    <string name="music_stat_top_artist">"முதன்மை கலைஞர்"</string>
+    <string name="music_stat_top_song">"முதன்மை பாடல்"</string>
 </resources>

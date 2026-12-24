@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Mencari lagu…</string>
     <string name="music_lib_downloading_n">Mengunduh %d lagu</string>
     <string name="music_lib_none_found">Lagu tidak ditemukan</string>
+    <string name="music_stat_plays">"Lagu Diputar"</string>
+    <string name="music_stat_artists">"Artis Didengar"</string>
+    <string name="music_stat_top_artist">"Artis Teratas"</string>
+    <string name="music_stat_top_song">"Lagu Teratas"</string>
 </resources>

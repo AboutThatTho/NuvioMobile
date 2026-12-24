@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Đang tìm bài hát…</string>
     <string name="music_lib_downloading_n">Đang tải %d bài hát</string>
     <string name="music_lib_none_found">Không tìm thấy bài hát</string>
+    <string name="music_stat_plays">"Bài hát đã phát"</string>
+    <string name="music_stat_artists">"Nghệ sĩ đã nghe"</string>
+    <string name="music_stat_top_artist">"Nghệ sĩ hàng đầu"</string>
+    <string name="music_stat_top_song">"Bài hát hàng đầu"</string>
 </resources>

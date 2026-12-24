@@ -110,6 +110,11 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
   keys uses `Modifier.nuvioTileLook(focused, shape, fill, edge)` on the part that is highlighted, and the redesigned pages
   `MuiFocusBox(card = true)`. All three draw the theme's ring and lift (`SkinParts`; Nuvio's posters': 1.02, at most 8 dp across) and Glass glow; none
   on a phone. Never type a tile's ring or growth in a page. Its size and corners come from `PageCards.kt`.
+- Nuvio's own poster cards draw themselves (`ContentCard`, `GridContentCard`, Continue Watching, Modern Home's): their ring and
+  growth are `nuvioPosterRing(style, shape)` / `nuvioPosterLift(style)`, or `nuvioTileRing(shape)`, never `focusRing.border` in the page.
+- `NuvioOverlayButton`: a button that floats over artwork (Home's top bar). A card beside them takes `overlayShape()`, `overlayEdge()`
+  and the theme's `overlayButton`, `overlayInk` and `overlayRaised`, and is `NUVIO_OVERLAY_HEIGHT` tall.
+- `GearTile` (`ui/screens/home/GearApps.kt`): everything the gear panel is built of.
 - `MuiFocusBox(row = true)`: a list row on the redesigned pages, with the look of `nuvioRowLook`. Keep the row's own fill
   clear while it has the highlight. `nuvioRowLook(edge)` draws a line round a row that looks like a card.
 - `NuvioMenuRow`: a line of a menu or a choosing list: its name, what it is set to, a tick when it is the one picked.

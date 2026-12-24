@@ -47,6 +47,7 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
@@ -94,30 +95,18 @@ import com.music.bitchord.data.model.Song
 import com.nuvio.tv.youtube.YouTubeAccountViewModel
 import com.nuvio.tv.LocalOpenSidebar
 import com.nuvio.tv.LocalSidebarExpanded
-import com.nuvio.tv.mobile.MobileTopLine
 import com.nuvio.tv.youtube.tabStripEdgeFade
+import androidx.compose.ui.text.style.TextOverflow
+import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.youtube.NuTubeSearchSuggestions
+import com.nuvio.tv.youtube.NuTubeSearchState
+import com.nuvio.tv.youtube.NuTubeSearchBox
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
 /** One density scale for the whole Music section. */
 private const val MUSIC_UI_SCALE = 0.88f
-
-private data class MusicVideoRequest(val video: Song, val startPositionMs: Long)
-
-/** A queue item that can open the full-screen video player instead of audio-only. */
-private fun Song.hasMusicVideo(): Boolean =
-    localUri == null &&
-        !videoId.startsWith("local:") &&
-        !videoId.startsWith("webdav:") &&
-        !videoId.startsWith("navidrome:") &&
-        !videoId.startsWith(MusicEmbyStore.PREFIX)
-
-/** Queue picks and skip keys must start audio when there is no video to take over. */
-internal fun selectMusicQueueItem(queue: List<Song>, index: Int, select: (Song, Boolean) -> Unit) {
-    val song = queue.getOrNull(index) ?: return
-    select(song, !song.hasMusicVideo())
-}
 
 /**
  * The Music section: YouTube Music browsing, search and an audio-first player, in BitChord's
@@ -128,7 +117,9 @@ internal fun selectMusicQueueItem(queue: List<Song>, index: Int, select: (Song, 
 @Composable
 fun MusicScreen(
     viewModel: MusicViewModel,
-    accountViewModel: YouTubeAccountViewModel
+    accountViewModel: YouTubeAccountViewModel,
+    /** Opens a song's music video in nuTube's player. */
+    onOpenVideo: (Song) -> Unit
 ) {
     val state by viewModel.state.collectAsState()
     val playback by MusicPlayer.state.collectAsState()
@@ -140,9 +131,7 @@ fun MusicScreen(
     val homeRows by MusicHomeRows.config.collectAsState()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val videoLookup = remember(scope) { MusicVideoLookup(scope) }
     var showNowPlaying by remember { mutableStateOf(false) }
-    var musicVideo by remember { mutableStateOf<MusicVideoRequest?>(null) }
     var showSettings by remember { mutableStateOf(false) }
     var showParty by remember { mutableStateOf(false) }
     var showWebDav by remember { mutableStateOf(false) }
@@ -154,15 +143,18 @@ fun MusicScreen(
     var showNavidrome by remember { mutableStateOf(false) }
     var showEmby by remember { mutableStateOf(false) }
     var showAccount by remember { mutableStateOf(false) }
-    var lastAccountKey by remember { mutableStateOf<String?>(null) }
-    var openPlaylistId by remember { mutableStateOf<String?>(null) }
+    var lastAccountKey by rememberSaveable { mutableStateOf<String?>(null) }
+    var openPlaylistId by rememberSaveable { mutableStateOf<String?>(null) }
+    val hero = remember { MusicHeroState() }
+    val pageArt = remember { MusicPageArt() }
     val topNavFocus = remember { FocusRequester() }
+    // The box in the top bar is nuTube's own. Down from the top bar lands on the picked filter while results are showing.
+    val search = remember { NuTubeSearchState() }
+    val searchFilterFocus = remember { FocusRequester() }
+    var searchFiltersShown by remember { mutableStateOf(false) }
     // The top bar's own buttons, and the one whose window is open: closing it goes back there, not to the tab.
     val barButtons = remember { MusicBarButtons() }
     var cameFrom by remember { mutableStateOf<FocusRequester?>(null) }
-    // The Search page's search bar: Down from the top bar goes straight to it while the Search page is showing.
-    val searchBoxFocus = remember { FocusRequester() }
-    var searchBoxShown by remember { mutableStateOf(false) }
     val openNuvioSidebar = LocalOpenSidebar.current
     val sidebarExpanded = LocalSidebarExpanded.current
     val openPlaylist = playlists.firstOrNull { it.id == openPlaylistId }
@@ -215,6 +207,18 @@ fun MusicScreen(
         }
     }
 
+    // The first time, with nothing in Music yet: offer to connect an account.
+    var showWelcome by remember { mutableStateOf(false) }
+    LaunchedEffect(account.checked, account.signedIn) {
+        if (!account.checked || MusicFirstRun.seen(context)) return@LaunchedEffect
+        if (account.signedIn || recents.isNotEmpty() || playlists.isNotEmpty() || liked.isNotEmpty()) MusicFirstRun.markSeen(context)
+        else showWelcome = true
+    }
+    val connectSpotify = rememberSpotifySignIn {
+        MusicSpotifyWebSync.sync(context)
+        showIntegrations = true
+    }
+
     fun play(items: List<Song>, index: Int) {
         if (items.isEmpty()) return
         viewModel.play(items, index.coerceIn(0, items.lastIndex))
@@ -262,63 +266,6 @@ fun MusicScreen(
         }
     }
 
-    fun showVideoFor(song: Song, startMs: Long) {
-        // A local track has no YouTube video; leave the video screen and let its audio play.
-        if (!song.hasMusicVideo()) {
-            videoLookup.cancel()
-            musicVideo = null
-            showNowPlaying = true
-            return
-        }
-        videoLookup.select(song, resolve = { track ->
-            withContext(Dispatchers.IO) { YtMusicRepository.resolveVideo(track) }
-        }) { video ->
-            if (musicVideo != null && MusicPlayer.state.value.song?.videoId == song.videoId) {
-                musicVideo = MusicVideoRequest(video, startMs)
-            }
-        }
-    }
-
-    fun selectVideoQueue(index: Int) {
-        selectMusicQueueItem(MusicPlayer.state.value.queue, index) { song, playAudio ->
-            MusicPlayer.jumpTo(index, play = playAudio)
-            showVideoFor(song, 0L)
-        }
-    }
-
-    fun skipVideo(direction: Int, auto: Boolean = false) {
-        val s = MusicPlayer.state.value
-        if (s.queue.isEmpty() || s.index !in s.queue.indices) return
-        val target = when {
-            direction > 0 && s.index < s.queue.lastIndex -> s.index + 1
-            direction < 0 && s.index > 0 -> s.index - 1
-            direction > 0 && s.repeatMode == RepeatMode.ALL -> 0
-            direction < 0 && s.repeatMode == RepeatMode.ALL -> s.queue.lastIndex
-            else -> null
-        }
-        if (target == null) {
-            // End of the queue. Let the audio player do its usual autoplay/stop, then
-            // hand back to Now Playing because there is no next video to show.
-            if (auto && direction > 0) {
-                videoLookup.cancel()
-                MusicPlayer.next(auto = true)
-                musicVideo = null
-                showNowPlaying = true
-            }
-            return
-        }
-        selectVideoQueue(target)
-    }
-
-    fun closeVideo(videoPositionMs: Long) {
-        val request = musicVideo ?: return
-        videoLookup.cancel()
-        val mapped = MusicPlayer.audioPositionForVideo(request.video.videoId, videoPositionMs)
-        musicVideo = null
-        showNowPlaying = true
-        MusicPlayer.jumpTo(MusicPlayer.state.value.index, mapped, play = true)
-    }
-
     fun selectTab(tab: MusicTab) {
         openPlaylistId = null
         showIntegrations = false
@@ -331,6 +278,14 @@ fun MusicScreen(
         if (state.explore.selected != null) viewModel.closeMood()
         if (state.detail.open) viewModel.closeDetail()
         viewModel.selectTab(tab)
+    }
+
+    fun searchFor(words: String) {
+        if (words.isBlank()) return
+        search.collapse()
+        showNowPlaying = false
+        selectTab(MusicTab.SEARCH)
+        viewModel.submitSearch(words)
     }
 
     // Sent here from elsewhere: open on Local (Settings › Downloads › Google Drive), or play something and show Now playing (the Downloads page's Music tab).
@@ -358,9 +313,7 @@ fun MusicScreen(
             MusicLaunch.search.collect { words ->
                 if (words == null) return@collect
                 MusicLaunch.search.value = null
-                showNowPlaying = false
-                selectTab(MusicTab.SEARCH)
-                viewModel.submitSearch(words)
+                searchFor(words)
             }
         }
         MusicLaunch.page.collect { item ->
@@ -374,15 +327,21 @@ fun MusicScreen(
     val musicOverlayOpen = showNowPlaying || state.detail.open ||
         state.explore.selected != null || openPlaylistId != null ||
         showSettings || showParty || showWebDav ||
-        showIntegrations || showSources || showNavidrome || showEmby || showAccount || musicVideo != null
+        showIntegrations || showSources || showNavidrome || showEmby || showAccount
 
     // Re-anchor focus to the selected top tab whenever the tab changes or an overlay closes.
     // Without this, tapping a tab (which does not move focus) or closing Integrations leaves
     // the remote with no focused control, and the next D-pad press lands somewhere random.
-    LaunchedEffect(state.tab, musicOverlayOpen) {
+    // The Search page has no tab: its results start on the picked filter, its moods on the magnifier.
+    LaunchedEffect(state.tab, musicOverlayOpen, state.search.query) {
         if (!musicOverlayOpen) {
-            kotlinx.coroutines.delay(250)
-            (cameFrom ?: topNavFocus).tryRequestFocus()
+            kotlinx.coroutines.delay(300)
+            when {
+                cameFrom != null -> cameFrom
+                state.tab != MusicTab.SEARCH -> topNavFocus
+                state.search.submitted -> searchFilterFocus
+                else -> search.iconFocus
+            }?.tryRequestFocus()
             cameFrom = null
         }
     }
@@ -405,16 +364,15 @@ fun MusicScreen(
     // Like Home: the first Back takes the highlight to the first card of its row, the next one opens the menu.
     val rowBack = com.nuvio.tv.livetv.mui.rememberMuiRowBack()
     BackHandler(enabled = !musicOverlayOpen && !sidebarExpanded) {
-        if (!rowBack()) openNuvioSidebar()
+        if (rowBack()) return@BackHandler
+        if (state.tab == MusicTab.SEARCH) viewModel.leaveSearch() else openNuvioSidebar()
     }
 
     MusicTextTheme {
-        Column(
-            Modifier
-                .fillMaxSize()
-                .menuReturn()
-                .pageBackground(NuvioTheme.colors.Page)
-        ) {
+      Box(Modifier.fillMaxSize().menuReturn().pageBackground(NuvioTheme.colors.Page)) {
+        MusicHeroBackdrop(hero)
+        MusicPageBackdrop(pageArt)
+        Column(Modifier.fillMaxSize()) {
             MusicTopNavigation(
                 selectedTab = state.tab,
                 onTabSelected = ::selectTab,
@@ -430,7 +388,13 @@ fun MusicScreen(
                 onOpenNuvioMenu = { openNuvioSidebar() },
                 barButtons = barButtons,
                 initialFocus = topNavFocus,
-                downTarget = if (searchBoxShown) searchBoxFocus else null
+                search = search,
+                suggestions = state.search.suggestions,
+                onSuggest = viewModel::suggestSearch,
+                onSearch = ::searchFor,
+                onClearSearches = viewModel::clearSearchHistory,
+                pageTitle = if (state.tab != MusicTab.SEARCH) null else state.search.query.ifEmpty { stringResource(R.string.music_home_find_mood) },
+                downTarget = if (searchFiltersShown) searchFilterFocus else null
             )
             if (playback.error != null && playback.song == null) {
                 Row(
@@ -518,6 +482,11 @@ fun MusicScreen(
                             viewModel.playDetail(index)
                             showNowPlaying = true
                         },
+                        onShuffle = {
+                            viewModel.shuffleDetail()
+                            showNowPlaying = true
+                        },
+                        pageArt = pageArt,
                         onRetry = {
                             val detail = state.detail
                             viewModel.openDetail(
@@ -531,8 +500,19 @@ fun MusicScreen(
                         onShelfItemClick = ::openShelfItem,
                         onLoadMore = viewModel::loadMoreDetail
                     )
+                    // A mood opened from Home or the Search tab, over whichever it was.
+                    state.explore.selected != null -> MusicMoodScreen(
+                        state = state.explore,
+                        onBack = viewModel::closeMood,
+                        onRetry = { state.explore.selected?.let(viewModel::openMood) },
+                        onShelfItemClick = ::openShelfItem
+                    )
                     state.tab == MusicTab.HOME -> MusicHomeScreen(
                         state = state.home,
+                        hero = hero,
+                        moods = state.explore.sections.flatMap { it.items },
+                        onMoodClick = viewModel::openMood,
+                        onShowAllMoods = { selectTab(MusicTab.SEARCH) },
                         onShelfItemClick = ::openShelfItem,
                         onHeroDetails = { item ->
                             item.browseId?.let { id ->
@@ -572,7 +552,7 @@ fun MusicScreen(
                     state.tab == MusicTab.DISCOVER -> MusicDiscoverScreen(
                         curation = state.home.curation,
                         loading = state.home.curationLoading,
-                        onPlaySongs = { songs, index -> play(songs, index) },
+                        onPlayMix = { mix -> play(mix.tracks, 0) },
                         onOpenRelease = { release ->
                             viewModel.openDetail(
                                 browseId = release.browseId,
@@ -592,15 +572,9 @@ fun MusicScreen(
                             )
                         }
                     )
-                    state.tab == MusicTab.EXPLORE -> MusicExploreScreen(
+                    state.tab == MusicTab.NEW -> MusicNewScreen(
                         state = state.explore,
-                        onMoodClick = viewModel::openMood,
-                        onMoodBack = viewModel::closeMood,
                         onShelfItemClick = ::openShelfItem,
-                        onPlayShelfItem = { shelf, index ->
-                            viewModel.playShelfItem(shelf, index)
-                            showNowPlaying = true
-                        },
                         onRetry = viewModel::loadExplore
                     )
                     state.tab == MusicTab.LIBRARY && openPlaylist != null ->
@@ -610,6 +584,8 @@ fun MusicScreen(
                             onPlay = { index ->
                                 play(openPlaylist.songs.map { it.toSong() }, index)
                             },
+                            onShuffle = { play(openPlaylist.songs.map { it.toSong() }.shuffled(), 0) },
+                            pageArt = pageArt,
                             onDelete = {
                                 MusicLibrary.deletePlaylist(openPlaylist.id)
                                 openPlaylistId = null
@@ -642,14 +618,15 @@ fun MusicScreen(
                         onOpenArtist = { song -> viewModel.openArtist(song) },
                         onOpenLocal = { selectTab(MusicTab.LOCAL) },
                         onPlay = { songs, index -> play(songs, index) },
+                        pageArt = pageArt,
                     )
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(
                         onPlay = { songs, index -> play(songs, index) }
                     )
                     state.tab == MusicTab.RADIO -> RadioTab(onPlayed = { showNowPlaying = true })
+                    !state.search.submitted -> MusicMoodBrowser(state.explore.sections, viewModel::openMood)
                     else -> MusicSearchScreen(
                         state = state.search,
-                        onQueryChange = viewModel::onSearchQueryChanged,
                         onSubmit = { query ->
                             viewModel.submitSearch(query)
                         },
@@ -671,12 +648,33 @@ fun MusicScreen(
                         },
                         onLoadMore = viewModel::loadMoreSearch,
                         onStationPlayed = { showNowPlaying = true },
-                        boxFocus = searchBoxFocus,
-                        onBoxShown = { searchBoxShown = it }
+                        filterFocus = searchFilterFocus,
+                        searchFocus = search.iconFocus,
+                        onFiltersShown = { searchFiltersShown = it }
                     )
                 }
             }
         }
+      }
+    }
+
+    if (showWelcome) MusicTextTheme {
+        val close = {
+            showWelcome = false
+            MusicFirstRun.markSeen(context)
+        }
+        MusicWelcome(
+            onYouTube = {
+                close()
+                accountViewModel.startSignIn()
+                showAccount = true
+            },
+            onSpotify = {
+                close()
+                connectSpotify()
+            },
+            onSkip = close
+        )
     }
 
     if (showNowPlaying) {
@@ -686,10 +684,9 @@ fun MusicScreen(
                 onClose = { showNowPlaying = false },
                 onOpenSettings = { showSettings = true },
                 onOpenMusicVideo = { video, startPositionMs ->
-                    videoLookup.cancel()
-                    MusicPlayer.pause()
-                    musicVideo = MusicVideoRequest(video, startPositionMs)
+                    MusicVideoSession.begin(video, startPositionMs)
                     showNowPlaying = false
+                    onOpenVideo(video)
                 },
                 onOpenArtist = { song ->
                     viewModel.openArtist(song) { showNowPlaying = false }
@@ -697,24 +694,6 @@ fun MusicScreen(
                 onOpenAlbum = { song ->
                     viewModel.openAlbum(song) { showNowPlaying = false }
                 }
-            )
-        }
-    }
-
-    musicVideo?.let { request ->
-        MusicOverlayDialog(onDismiss = {
-            videoLookup.cancel()
-            musicVideo = null
-            showNowPlaying = true
-            if (!MusicPlayer.state.value.isPlaying) MusicPlayer.toggle()
-        }) {
-            MusicVideoPlayerScreen(
-                video = request.video,
-                startPositionMs = request.startPositionMs,
-                onClose = ::closeVideo,
-                onSkip = { skipVideo(it) },
-                onSelectQueue = ::selectVideoQueue,
-                onEnded = { skipVideo(1, auto = true) }
             )
         }
     }
@@ -847,18 +826,21 @@ private fun MusicOverlayDialog(
 
 private val MusicTopTabs = listOf(
     MusicTab.HOME to R.string.music_tab_home,
+    MusicTab.NEW to R.string.music_tab_new,
     MusicTab.DISCOVER to R.string.music_tab_discover,
-    MusicTab.EXPLORE to R.string.music_tab_explore,
     MusicTab.LIBRARY to R.string.music_tab_library,
     MusicTab.LOCAL to R.string.music_tab_local,
     MusicTab.RADIO to R.string.radio_nav_label,
-    MusicTab.SEARCH to R.string.music_tab_search,
 )
 
 /** The tabs and the room they need to grow when focused. */
 private val TopBarHeight = NUVIO_TAB_ROUND + NUVIO_TAB_LIFT_ROOM * 2
 
-/** Music's top bar: its tabs, then what is playing, Party, the account, settings and the time. */
+/** How wide the search box opens, and what an upright phone keeps beside it for the microphone. */
+private val OpenSearchWidth = 420.dp
+private val UprightSearchRoom = 96.dp
+
+/** Music's top bar: Search, its tabs, then what is playing, Party, the account, settings and the time. */
 @OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
 @Composable
 internal fun MusicTopNavigation(
@@ -877,11 +859,20 @@ internal fun MusicTopNavigation(
     onOpenNuvioMenu: () -> Unit,
     barButtons: MusicBarButtons,
     initialFocus: FocusRequester,
+    search: NuTubeSearchState = remember { NuTubeSearchState() },
+    /** Recent searches, or what to search for while typing. */
+    suggestions: List<String> = emptyList(),
+    onSuggest: (String) -> Unit = {},
+    onSearch: (String) -> Unit = {},
+    onClearSearches: () -> Unit = {},
+    /** The Search page's name, in place of the tabs. */
+    pageTitle: String? = null,
     downTarget: FocusRequester? = null
 ) {
     val upright = rememberIsMobileView()
-    // On the Search page, Down from any top-bar button lands on the search bar, not on the filters under it.
-    val toSearch = if (downTarget != null) Modifier.focusProperties { down = downTarget } else Modifier
+    // Down from any top-bar button goes into the suggestions while they show, and on the Search page to the picked filter.
+    val downFocus = search.downFocus(suggestions, downTarget)
+    val toPage = if (downFocus != null) Modifier.focusProperties { down = downFocus } else Modifier
     val tabScroll = rememberScrollState()
     val playing = playback.song != null
     // Beside the navigation pill or with a song on, the tabs can run out of room. Until every tab is in full view, the bar
@@ -889,64 +880,101 @@ internal fun MusicTopNavigation(
     var squeeze by remember(playing, LocalConfiguration.current) { mutableIntStateOf(0) }
     val coverOnly = squeeze >= 1
     val compact = squeeze >= 3
-    if (!upright) LaunchedEffect(tabScroll.maxValue, playing, squeeze) {
+    if (!upright && !search.shown) LaunchedEffect(tabScroll.maxValue, playing, squeeze) {
         repeat(2) { withFrameNanos { } } // The last step is laid out before the room is judged again.
         if (squeeze < 3 && tabScroll.maxValue in 1 until Int.MAX_VALUE) squeeze = if (playing) squeeze + 1 else maxOf(squeeze + 1, 2) // No song: its name is no step.
     }
     val tabs: @Composable (Modifier) -> Unit = { width ->
-        // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
-        // Up from the page lands on the tab you're on, not on whichever is right above.
+        // Up from the page lands on the tab you're on, not on whichever is right above; Search is to its left.
         val entry = Modifier.focusProperties {
-            enter = { if (it == FocusDirection.Up && MusicTopTabs.any { tab -> tab.first == selectedTab }) initialFocus else FocusRequester.Default }
+            enter = {
+                when {
+                    it != FocusDirection.Up -> FocusRequester.Default
+                    pageTitle != null || search.shown -> search.iconFocus
+                    else -> initialFocus
+                }
+            }
         }.focusGroup()
-        NuvioTabRow(width.then(entry).then(if (!upright) Modifier.tabStripEdgeFade(tabScroll).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM) else Modifier.padding(NUVIO_TAB_LIFT_ROOM)), compact = compact) {
-            MusicTopTabs.forEachIndexed { index, (tab, label) ->
-                NuvioTab(
-                    stringResource(label),
-                    selected = selectedTab == tab,
-                    onClick = { onTabSelected(tab) },
-                    modifier = toSearch
-                        .then(if (selectedTab == tab) Modifier.focusRequester(initialFocus) else Modifier)
-                        // Left from the first tab opens Nuvio's menu, like the other pages.
-                        .then(if (index > 0) Modifier else Modifier.onPreviewKeyEvent { event ->
-                            (event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft).also { if (it) onOpenNuvioMenu() }
-                        }),
-                    compact = compact
-                )
+        Row(width.then(entry), verticalAlignment = Alignment.CenterVertically) {
+            Spacer(Modifier.width(NUVIO_TAB_LIFT_ROOM))
+            NuTubeSearchBox(
+                search, suggestions, downTarget, onSuggest, onSearch,
+                label = R.string.music_tab_search,
+                // An upright phone has room for the box and its microphone, and nothing else.
+                openWidth = if (upright) minOf(OpenSearchWidth, LocalConfiguration.current.screenWidthDp.dp - UprightSearchRoom) else OpenSearchWidth,
+                // Left from Search opens Nuvio's menu, like the other pages.
+                iconModifier = Modifier.onPreviewKeyEvent { event ->
+                    (event.type == KeyEventType.KeyDown && event.key == Key.DirectionLeft).also { if (it) onOpenNuvioMenu() }
+                }
+            )
+            if (pageTitle != null) Text(
+                pageTitle,
+                color = NuvioTheme.colors.TextPrimary,
+                style = androidx.tv.material3.MaterialTheme.typography.titleLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.spokenHeading().weight(1f).padding(start = NuvioTheme.spacing.md)
+            ) else
+            // Room inside the scrolling strip, so a focused tab's lift isn't cut at its edges.
+            NuvioTabRow(Modifier.weight(1f).tabStripEdgeFade(tabScroll).horizontalScroll(tabScroll).padding(NUVIO_TAB_LIFT_ROOM), compact = compact) {
+                MusicTopTabs.forEach { (tab, label) ->
+                    NuvioTab(
+                        stringResource(label),
+                        selected = selectedTab == tab,
+                        onClick = { search.collapse(); onTabSelected(tab) },
+                        modifier = toPage
+                            .focusProperties { up = search.iconFocus }
+                            .then(if (selectedTab == tab) Modifier.focusRequester(initialFocus) else Modifier),
+                        compact = compact
+                    )
+                }
             }
         }
     }
     val chip: @Composable () -> Unit = {
-        if (playing) NowPlayingChip(playback, onOpenNowPlaying, onLongClick = onStopAndClear, modifier = toSearch, coverOnly = coverOnly)
+        if (playing) NowPlayingChip(playback, onOpenNowPlaying, onLongClick = onStopAndClear, modifier = toPage, coverOnly = coverOnly)
     }
     val buttons: @Composable () -> Unit = {
         // Party stays lit while a party is running.
-        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, toSearch.focusRequester(barButtons.party), active = partyRunning)
+        MusicRoundButton(Icons.Default.Groups, stringResource(R.string.music_sidebar_party), onOpenParty, toPage.focusRequester(barButtons.party), active = partyRunning)
         MusicRoundButton(
             Icons.Default.AccountCircle, accountName ?: stringResource(R.string.music_p2_sign_in_to_youtube_music),
-            onOpenAccount, toSearch.focusRequester(barButtons.account), picture = accountAvatar
+            onOpenAccount, toPage.focusRequester(barButtons.account), picture = accountAvatar
         )
-        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, toSearch.focusRequester(barButtons.settings))
+        MusicRoundButton(Icons.Default.Settings, stringResource(R.string.music_settings_content_description), onOpenSettings, toPage.focusRequester(barButtons.settings))
     }
     MusicNuvioSize {
-        if (upright) Column(Modifier.padding(horizontal = NuvioTheme.spacing.sm)) {
-            MobileTopLine(Modifier.padding(end = NUVIO_TAB_LIFT_ROOM), buttons = buttons) { tabs(Modifier) }
-            // What is playing, under the line and only while something is.
-            Box(Modifier.padding(horizontal = NUVIO_TAB_LIFT_ROOM)) { chip() }
-        } else Row(
-            // Level with the navigation pill when there is one, like the other pages' top bars.
-            Modifier.muiTopBarInset(MuiChrome.reserveNavPill, NuvioTheme.spacing.sm, TopBarHeight)
-                .padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.xl)
-                .fillMaxWidth()
-                .height(TopBarHeight)
-                .muiNavPillInset(MuiChrome.reserveNavPill, NuvioTheme.spacing.sm, gap = NuvioTheme.spacing.xs),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
-        ) {
-            tabs(Modifier.weight(1f))
-            chip()
-            buttons()
-            if (squeeze < 2) MuiTopClock()
+        Column {
+            if (upright) Column(Modifier.padding(horizontal = NuvioTheme.spacing.sm)) {
+                // One line, as on every page of a phone (MobileTopLine); the open search box takes all of it.
+                Row(
+                    Modifier.fillMaxWidth().padding(end = NUVIO_TAB_LIFT_ROOM),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+                ) {
+                    tabs(Modifier.weight(1f))
+                    if (!search.shown) buttons()
+                }
+                // What is playing, under the line and only while something is.
+                Box(Modifier.padding(horizontal = NUVIO_TAB_LIFT_ROOM)) { chip() }
+            } else Row(
+                // Level with the navigation pill when there is one, like the other pages' top bars.
+                Modifier.muiTopBarInset(MuiChrome.reserveNavPill, NuvioTheme.spacing.sm, TopBarHeight)
+                    .padding(start = NuvioTheme.spacing.sm, end = NuvioTheme.spacing.xl)
+                    .fillMaxWidth()
+                    .height(TopBarHeight)
+                    .muiNavPillInset(MuiChrome.reserveNavPill, NuvioTheme.spacing.sm, gap = NuvioTheme.spacing.xs),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
+            ) {
+                tabs(Modifier.weight(1f))
+                chip()
+                buttons()
+                if (squeeze < 2) MuiTopClock()
+            }
+            Box(Modifier.padding(start = NuvioTheme.spacing.sm)) {
+                NuTubeSearchSuggestions(search, suggestions, downTarget, onSearch, onClearSearches)
+            }
         }
     }
 }

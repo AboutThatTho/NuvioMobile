@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Recherche des titres…</string>
     <string name="music_lib_downloading_n">Téléchargement de %d titres</string>
     <string name="music_lib_none_found">Aucun titre trouvé</string>
+    <string name="music_stat_plays">"Titres écoutés"</string>
+    <string name="music_stat_artists">"Artistes écoutés"</string>
+    <string name="music_stat_top_artist">"Artiste favori"</string>
+    <string name="music_stat_top_song">"Titre favori"</string>
 </resources>

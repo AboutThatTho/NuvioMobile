@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Se caută melodii…</string>
     <string name="music_lib_downloading_n">Se descarcă %d melodii</string>
     <string name="music_lib_none_found">Nicio melodie găsită</string>
+    <string name="music_stat_plays">"Melodii redate"</string>
+    <string name="music_stat_artists">"Artiști ascultați"</string>
+    <string name="music_stat_top_artist">"Artist preferat"</string>
+    <string name="music_stat_top_song">"Melodie preferată"</string>
 </resources>

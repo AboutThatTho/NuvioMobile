@@ -24,6 +24,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
 import coil3.compose.AsyncImage
+import com.music.bitchord.data.model.Song
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.screens.player.PlaybackTimelineState
@@ -45,7 +46,10 @@ fun BoxScope.YouTubeUpNext(
     /** The video playing right now is a live stream: nothing is stringResource(R.string.nutube_up_next_lower). */
     isLiveStream: Boolean = false,
     /** While the video is repeating, nothing is coming up next. */
-    looping: Boolean = false
+    looping: Boolean = false,
+    /** A music video: what follows it is the [nextSong] in Music's queue, whatever nuTube's Autoplay says. */
+    musicVideo: Boolean = false,
+    nextSong: Song? = null
 ) {
     val context = LocalContext.current
     val next by viewModel.upNext.collectAsState()
@@ -54,11 +58,12 @@ fun BoxScope.YouTubeUpNext(
 
     // Pick the next video early enough that it's ready, and its stream is looked up.
     LaunchedEffect(videoId, inRange) {
-        if (inRange && !looping && YouTubeSettings.autoplayNext(context)) viewModel.prepareNext(videoId)
+        if (inRange && !looping && !musicVideo && YouTubeSettings.autoplayNext(context)) viewModel.prepareNext(videoId)
     }
 
-    val item = next
-    if (looping || item == null || !inRange || remaining > SHOW_WITHIN_MS || !YouTubeSettings.autoplayNext(context)) return
+    val picture = if (musicVideo) nextSong?.thumbnailUrl else next?.thumbnail
+    val title = (if (musicVideo) nextSong?.title else next?.title) ?: return
+    if (looping || !inRange || remaining > SHOW_WITHIN_MS || !(musicVideo || YouTubeSettings.autoplayNext(context))) return
 
     val seconds = ((remaining + 999) / 1000).toInt().coerceAtLeast(1)
     Column(
@@ -71,7 +76,7 @@ fun BoxScope.YouTubeUpNext(
     ) {
         Box(Modifier.fillMaxWidth().aspectRatio(16f / 9f)) {
             AsyncImage(
-                model = item.thumbnail,
+                model = picture,
                 contentDescription = null,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxWidth().aspectRatio(16f / 9f)
@@ -80,7 +85,7 @@ fun BoxScope.YouTubeUpNext(
         Column(Modifier.padding(horizontal = 7.dp, vertical = 5.dp)) {
             Text(stringResource(R.string.nutube_up_next_seconds, seconds), color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextSecondary, style = androidx.tv.material3.MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold)
             Text(
-                item.title,
+                title,
                 color = com.nuvio.tv.ui.theme.NuvioTheme.colors.TextPrimary,
                 style = androidx.tv.material3.MaterialTheme.typography.labelSmall,
                 maxLines = 2,

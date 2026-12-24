@@ -281,8 +281,11 @@ internal fun MusicArtwork(
     iconSize: Dp = 30.dp,
     artworkPx: Int = 480,
     /** What the picture is of: without one, or if it doesn't load, a music note in this name's colour stands in. */
-    name: String? = null
+    name: String? = null,
+    /** Gets the picture's own colour once it has loaded ([rememberArtTint]). */
+    onArtColor: ((Color) -> Unit)? = null
 ) {
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
     val shape = RoundedCornerShape(cornerRadius)
     val (first, second) = musicAuroraColors()
     // YouTube serves every size from the same image URL. Ask for a sharp source instead of
@@ -319,6 +322,9 @@ internal fun MusicArtwork(
                 contentDescription = null,
                 error = note,
                 contentScale = ContentScale.Crop,
+                onSuccess = { loaded ->
+                    if (onArtColor != null) scope.launch { MusicArtColors.sample(url, loaded.result.image)?.let(onArtColor) }
+                },
                 modifier = Modifier.fillMaxSize()
             )
         }
@@ -442,7 +448,7 @@ internal fun MusicShelfRow(
             }
         }
         Spacer(Modifier.height(10.dp))
-        MusicCardRow { first ->
+        MusicCardRow(square = shelf.items.any { !it.isVideo }) { first ->
             itemsIndexed(
                 items = shelf.items,
                 key = { index, item ->
@@ -471,6 +477,8 @@ internal fun MusicTrackRow(
     showArtwork: Boolean = true,
     /** Small marks before the length (Library's song list: downloaded tick, YT/TV badge). */
     trailing: (@Composable RowScope.() -> Unit)? = null,
+    /** Artist and album in columns of their own instead of under the song's name ([MusicTrackColumnNames]). */
+    columns: MusicTrackColumns? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu (Play, Download, Save songs to).
@@ -516,7 +524,7 @@ internal fun MusicTrackRow(
                 iconSize = 18.dp
             )
         }
-        Column(Modifier.weight(1f)) {
+        Column(Modifier.weight(if (columns != null) TRACK_TITLE_WEIGHT else 1f)) {
             Text(
                 text = song.title,
                 color = if (isCurrent) MusicPalette.accent else MusicPalette.text,
@@ -525,8 +533,8 @@ internal fun MusicTrackRow(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis
             )
-            Spacer(Modifier.height(2.dp))
-            Text(
+            if (columns == null) Spacer(Modifier.height(2.dp))
+            if (columns == null) Text(
                 text = buildString {
                     append(song.artist)
                     if (!song.albumName.isNullOrBlank() && song.albumName != song.title) {
@@ -540,17 +548,28 @@ internal fun MusicTrackRow(
                 overflow = TextOverflow.Ellipsis
             )
         }
-        trailing?.invoke(this)
-        song.durationText?.takeIf { it.isNotBlank() }?.let { duration ->
-            Text(
-                text = duration,
-                color = MusicPalette.textMuted,
-                fontSize = MusicType.Small
-            )
+        if (columns?.artist == true) MusicTrackCell(song.artist, Modifier.weight(1f))
+        if (columns?.album == true) MusicTrackCell(song.albumName.orEmpty(), Modifier.weight(1f))
+        val end: @Composable RowScope.() -> Unit = {
+            trailing?.invoke(this)
+            song.durationText?.takeIf { it.isNotBlank() }?.let { duration ->
+                Text(
+                    text = duration,
+                    color = MusicPalette.textMuted,
+                    fontSize = MusicType.Small
+                )
+            }
         }
+        // As wide in every row, so the columns stay in line whatever the length and marks are.
+        if (columns == null) end()
+        else Row(Modifier.width(TRACK_END_WIDTH), Arrangement.spacedBy(10.dp, Alignment.End), Alignment.CenterVertically, end)
     }
     if (menu) MusicSongMenu(song, onPlay = onClick, onClose = { menu = false })
 }
+
+@Composable
+private fun MusicTrackCell(text: String, modifier: Modifier) =
+    Text(text = text, color = MusicPalette.textSecondary, fontSize = MusicType.Body, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier)
 
 /** Tells a held OK from a press: [onKey] fires [onHold] after a moment and swallows that OK's release. */
 internal class MusicHold {
@@ -658,7 +677,8 @@ internal fun MusicBrowseRow(
 
 @Composable
 internal fun MusicSectionHeader(title: String, modifier: Modifier = Modifier, subtitle: String? = null) =
-    NuvioSectionHeading(title, modifier.fillMaxWidth().padding(horizontal = 26.dp), subtitle)
+    // The margin is Music's, outside the heading: inside it is laid out at Nuvio's size, a little wider than the rows'.
+    Box(modifier.fillMaxWidth().padding(horizontal = 26.dp)) { NuvioSectionHeading(title, subtitle = subtitle) }
 
 @Composable
 internal fun MusicLoading(modifier: Modifier = Modifier) = com.nuvio.tv.ui.components.LoadingIndicator(modifier)

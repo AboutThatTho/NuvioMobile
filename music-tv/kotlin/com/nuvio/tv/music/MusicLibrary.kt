@@ -67,6 +67,8 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     private val KEY_LIKED = "liked_songs"
     private val KEY_RECENTS = "recent_songs"
     private val KEY_PLAYLISTS = "playlists"
+    private val KEY_SEARCHES = "recent_searches"
+    private val MAX_SEARCHES = 8
     /**
      * Recently played is kept effectively unlimited for a TV listener: one entry per track and
      * old rows age out only once this many distinct songs have been played. Stored as a single
@@ -90,6 +92,10 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
     private val _playlists = MutableStateFlow<List<StoredPlaylist>>(emptyList())
     val playlists: StateFlow<List<StoredPlaylist>> = _playlists.asStateFlow()
 
+    private val _searches = MutableStateFlow<List<String>>(emptyList())
+    /** What was searched for, newest first. */
+    val searches: StateFlow<List<String>> = _searches.asStateFlow()
+
     @Synchronized
     fun init(context: Context) {
         if (prefs != null) return
@@ -98,6 +104,17 @@ class MusicLibraryStore internal constructor(private val library: MusicRuntime) 
         _liked.value = decode(store.getString(KEY_LIKED, null), emptyList<StoredSong>())
         _recents.value = decode(store.getString(KEY_RECENTS, null), emptyList<StoredSong>())
         _playlists.value = decode(store.getString(KEY_PLAYLISTS, null), emptyList<StoredPlaylist>())
+        _searches.value = decode(store.getString(KEY_SEARCHES, null), emptyList<String>())
+    }
+
+    fun addSearch(words: String) {
+        _searches.value = (listOf(words) + _searches.value.filterNot { it.equals(words, ignoreCase = true) }).take(MAX_SEARCHES)
+        persist(KEY_SEARCHES, _searches.value)
+    }
+
+    fun clearSearches() {
+        _searches.value = emptyList()
+        persist(KEY_SEARCHES, _searches.value)
     }
 
     fun isLiked(videoId: String): Boolean = _liked.value.any { it.videoId == videoId }

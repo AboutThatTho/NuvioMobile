@@ -5,7 +5,6 @@ import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.LocalNuvioDensity
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioActionButton
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -26,7 +25,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -54,7 +52,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
@@ -74,8 +71,8 @@ import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioSubTab
 import com.nuvio.tv.ui.components.skinControlBorder
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
+import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.components.SkinPanelKind
 import com.nuvio.tv.ui.screens.player.ControlButton
@@ -251,7 +248,7 @@ internal fun MusicSubTab(label: String, selected: Boolean, onClick: () -> Unit, 
 
 /** A row or tile that lights up under the remote: Nuvio's highlight and ring, on [rest] otherwise. */
 @Composable
-internal fun Modifier.musicHighlight(focused: Boolean, shape: Shape, rest: Color = Color.Transparent): Modifier =
+internal fun Modifier.musicHighlight(focused: Boolean, shape: Shape = skinShape(NuvioTheme.skin.parts.rowCorner), rest: Color = Color.Transparent): Modifier =
     nuvioRowLook(focused, shape, rest)
 
 /** A panel that is part of a page. */

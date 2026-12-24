@@ -57,7 +57,8 @@ import com.nuvio.tv.R
 import com.nuvio.tv.radio.RadioLibrary
 import com.nuvio.tv.radio.RadioMusicHomeRow
 import com.nuvio.tv.radio.prepareRadio
-import com.nuvio.tv.mobile.rememberIsMobileView
+import androidx.compose.runtime.DisposableEffect
+import com.music.bitchord.data.model.MoodGenre
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.ui.components.listTopFade
@@ -70,6 +71,10 @@ internal fun MusicHomeScreen(
     onHeroDetails: (ShelfItem) -> Unit,
     onLoadMore: () -> Unit,
     onRetry: () -> Unit,
+    hero: MusicHeroState = remember { MusicHeroState() },
+    moods: List<MoodGenre> = emptyList(),
+    onMoodClick: (MoodGenre) -> Unit = {},
+    onShowAllMoods: () -> Unit = {},
     recentSongs: List<Song> = emptyList(),
     localPlaylists: List<StoredPlaylist> = emptyList(),
     accountPlaylists: List<MusicAccountPlaylist> = emptyList(),
@@ -100,6 +105,10 @@ internal fun MusicHomeScreen(
             onShelfItemClick = onShelfItemClick,
             onHeroDetails = onHeroDetails,
             onLoadMore = onLoadMore,
+            hero = hero,
+            moods = moods,
+            onMoodClick = onMoodClick,
+            onShowAllMoods = onShowAllMoods,
             recentSongs = recentSongs,
             localPlaylists = localPlaylists,
             accountPlaylists = accountPlaylists,
@@ -115,12 +124,19 @@ internal fun MusicHomeScreen(
     }
 }
 
+/** Scrolled this far, the hero's picture has faded away. */
+private const val HERO_LEAVES_AT_PX = 80
+
 @Composable
 private fun MusicHomeFeed(
     state: MusicHomeState,
     onShelfItemClick: (HomeShelf, Int) -> Unit,
     onHeroDetails: (ShelfItem) -> Unit,
     onLoadMore: () -> Unit,
+    hero: MusicHeroState,
+    moods: List<MoodGenre>,
+    onMoodClick: (MoodGenre) -> Unit,
+    onShowAllMoods: () -> Unit,
     recentSongs: List<Song>,
     localPlaylists: List<StoredPlaylist>,
     accountPlaylists: List<MusicAccountPlaylist>,
@@ -144,8 +160,10 @@ private fun MusicHomeFeed(
         if (nearEnd) onLoadMore()
     }
 
-    val heroShelf = state.shelves.firstOrNull { it.items.isNotEmpty() }
-    val heroItem = heroShelf?.items?.firstOrNull()
+    val heroPicks = remember(state.shelves) { musicHeroPicks(state.shelves) }
+    val atTop by remember { derivedStateOf { listState.firstVisibleItemIndex == 0 && listState.firstVisibleItemScrollOffset < HERO_LEAVES_AT_PX } }
+    LaunchedEffect(atTop) { hero.inView = atTop }
+    DisposableEffect(hero) { onDispose { hero.pick = null } }
     val curatedIds = remember(state.curation) {
         buildSet {
             addAll(state.curation.quickPicks.map { it.videoId })
@@ -168,7 +186,7 @@ private fun MusicHomeFeed(
     // a key in the feed, go back to the top whenever something new lands above.
     var feedUsed by remember { mutableStateOf(false) }
     val rows = homeRows.visibleRows()
-    val topSections = listOf(heroItem != null) + rows.map { row ->
+    val topSections = listOf(heroPicks.isNotEmpty()) + rows.map { row ->
         when (row) {
             MusicHomeRow.PINS -> pins.isNotEmpty()
             MusicHomeRow.QUICK_PICKS -> state.curation.quickPicks.isNotEmpty()
@@ -185,20 +203,18 @@ private fun MusicHomeFeed(
     LazyColumn(
         state = listState,
         modifier = modifier.fillMaxSize().listTopFade(listState).onPreviewKeyEvent { feedUsed = true; false },
-        contentPadding = PaddingValues(top = 22.dp, bottom = 18.dp),
+        contentPadding = PaddingValues(top = 6.dp, bottom = 18.dp),
         verticalArrangement = Arrangement.spacedBy(18.dp)
     ) {
-        if (heroShelf != null && heroItem != null) {
+        if (heroPicks.isNotEmpty()) {
             item(key = "hero") {
                 MusicHero(
-                    shelf = heroShelf,
-                    item = heroItem,
-                    onClick = { onHeroDetails(heroItem) },
-                    onPlay = {
-                        // A card that carries a playlist/mix id opens as that full queue;
-                        // [onShelfItemClick] also plays a plain track card directly.
-                        onShelfItemClick(heroShelf, 0)
-                    }
+                    picks = heroPicks,
+                    state = hero,
+                    // A card that carries a playlist/mix id opens as that full queue;
+                    // [onShelfItemClick] also plays a plain track card directly.
+                    onPlay = { onShelfItemClick(it.shelf, it.index) },
+                    onDetails = { onHeroDetails(it.item) }
                 )
             }
         }
@@ -211,13 +227,16 @@ private fun MusicHomeFeed(
                 MusicHomeRow.RADIO -> if (hasStations) {
                     item(key = "radio-stations") { RadioMusicHomeRow(onPlayed = {}) }
                 }
+                MusicHomeRow.MOODS -> if (moods.isNotEmpty()) {
+                    item(key = "moods") { MusicMoodRow(moods, onMoodClick, onShowAllMoods) }
+                }
                 MusicHomeRow.QUICK_PICKS -> if (curation.quickPicks.isNotEmpty()) {
                     item(key = "curated-quick") {
-                        MusicCuratedSongsRow(
+                        MusicTallCardRow(
                             title = stringResource(R.string.music_home_quick_picks),
                             subtitle = stringResource(R.string.music_home_quick_picks_sub),
-                            songs = curation.quickPicks,
-                            onPlay = onPlayCurated
+                            items = curation.quickPicks.map { it.toCuratedShelfItem() },
+                            onClick = { onPlayCurated(curation.quickPicks, it) }
                         )
                     }
                 }
@@ -232,10 +251,11 @@ private fun MusicHomeFeed(
                 }
                 MusicHomeRow.JUMP_BACK -> if (jumpBackSongs.isNotEmpty()) {
                     item(key = "curated-recents") {
-                        MusicCuratedSongsRow(
+                        MusicCompactGrid(
                             title = stringResource(R.string.music_home_jump_back),
-                            songs = jumpBackSongs,
-                            onPlay = onPlayCurated
+                            subtitle = null,
+                            items = jumpBackSongs.map { it.toCuratedShelfItem() },
+                            onClick = { onPlayCurated(jumpBackSongs, it) }
                         )
                     }
                 }
@@ -340,10 +360,7 @@ private fun MusicHomeFeed(
             items = state.shelves,
             key = { index, shelf -> "${shelf.title}#$index" }
         ) { _, shelf ->
-            MusicShelfRow(
-                shelf = shelf,
-                onItemClick = { _, index -> onShelfItemClick(shelf, index) }
-            )
+            MusicLayoutShelf(shelf) { index -> onShelfItemClick(shelf, index) }
         }
         if (state.loadingMore) {
             item(key = "loading-more") {
@@ -502,139 +519,3 @@ private fun Song.toCuratedShelfItem(): ShelfItem = ShelfItem(
     browseId = null,
     isVideo = isVideo
 )
-
-@Composable
-private fun MusicHero(
-    shelf: HomeShelf,
-    item: ShelfItem,
-    onClick: () -> Unit,
-    onPlay: () -> Unit
-) {
-    val colors = musicAuroraColors()
-    val (first, second) = colors
-    val shelfSubtitle = shelf.subtitle.withoutMusicServiceBrand()
-    val heroSubtitle = item.subtitle.withoutMusicServiceBrand()
-
-    // The big picture at the top shrinks with a smaller Interface size but never grows past its
-    // normal size, so a bigger Interface size can't push the rows under it off the screen.
-    val outer = androidx.compose.ui.platform.LocalDensity.current
-    val grow = com.nuvio.tv.livetv.modern.ModernPrefs.sizeFactor.coerceAtLeast(1f)
-    androidx.compose.runtime.CompositionLocalProvider(
-        androidx.compose.ui.platform.LocalDensity provides androidx.compose.ui.unit.Density(outer.density / grow, outer.fontScale)
-    ) {
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .padding(horizontal = 26.dp)
-            .clip(RoundedCornerShape(19.dp))
-            .background(
-                Brush.linearGradient(
-                    listOf(
-                        first.copy(alpha = 0.34f),
-                        MusicPalette.surface,
-                        MusicPalette.background
-                    )
-                )
-            )
-            .border(1.dp, MusicLook.OnImage.copy(alpha = 0.08f), RoundedCornerShape(19.dp))
-            .padding(horizontal = 18.dp, vertical = 18.dp)
-    ) {
-        // Artwork (with the record peeking out) and the text sit together as one group, centred in the hero,
-        // instead of being split into two halves; on an upright phone one under the other.
-        val upright = rememberIsMobileView()
-        val art = if (rememberIsPhoneDevice()) 150.dp else 212.dp
-        val picture: @Composable () -> Unit = {
-            Box(
-                Modifier.width(art * 1.2f),
-                contentAlignment = Alignment.CenterStart
-            ) {
-                Box(
-                    Modifier.size(art),
-                    contentAlignment = Alignment.Center
-                ) {
-                    MusicVinyl(
-                        colors = colors,
-                        modifier = Modifier
-                            .size(art * 0.88f)
-                            .offset(x = art * 0.26f, y = art * 0.03f),
-                        spinning = true
-                    )
-                    MusicArtwork(
-                        url = item.thumbnailUrl,
-                        name = item.title,
-                        modifier = Modifier.size(art),
-                        cornerRadius = 14.dp,
-                        iconSize = 52.dp,
-                        artworkPx = 1080
-                    )
-                }
-            }
-        }
-        val words: @Composable (Modifier) -> Unit = { width ->
-            Column(width) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    MusicTag(
-                        text = if (item.isVideo) stringResource(R.string.music_p2_video) else stringResource(R.string.music_p2_featured),
-                        color = MusicPalette.accent
-                    )
-                    if (shelfSubtitle.isNotBlank()) {
-                        MusicTag(shelfSubtitle)
-                    }
-                }
-                Spacer(Modifier.height(9.dp))
-                Text(
-                    text = item.title,
-                    color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
-                    fontSize = if (upright) MusicType.Display else MusicType.Hero,
-                    lineHeight = MusicType.HeroLine,
-                    fontWeight = FontWeight.Bold,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.spokenHeading()
-                )
-                if (heroSubtitle.isNotBlank()) {
-                    Spacer(Modifier.height(7.dp))
-                    Text(
-                        text = heroSubtitle,
-                        color = MusicPalette.textSecondary,
-                        fontSize = MusicType.Body,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-                Spacer(Modifier.height(19.dp))
-                MusicActions {
-                    MusicButton(
-                        icon = Icons.Default.PlayArrow,
-                        label = if (item.videoId != null) stringResource(R.string.music_action_play) else stringResource(R.string.music_p2_open),
-                        onClick = onPlay
-                    )
-                    if (item.browseId != null) {
-                        MusicButton(
-                            icon = Icons.Default.ChevronRight,
-                            label = stringResource(R.string.music_p2_details),
-                            onClick = onClick
-                        )
-                    }
-                }
-            }
-        }
-        if (upright) Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            picture()
-            words(Modifier.fillMaxWidth())
-        } else Row(
-            Modifier.fillMaxWidth(),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(40.dp, Alignment.CenterHorizontally)
-        ) {
-            picture()
-            words(Modifier.widthIn(max = 520.dp).weight(1f, fill = false))
-        }
-    }
-    }
-}
-

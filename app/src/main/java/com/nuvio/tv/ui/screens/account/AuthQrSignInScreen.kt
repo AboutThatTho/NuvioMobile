@@ -5,6 +5,7 @@ package com.nuvio.tv.ui.screens.account
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
+import com.nuvio.tv.mobile.MobileWelcome
 import com.nuvio.tv.mobile.mobileOpenLink
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -106,8 +107,9 @@ fun AuthQrSignInScreen(
     val fullAccount = uiState.authState as? AuthState.FullAccount
     val isSignedIn = fullAccount != null
     val isOnboardingMode = onContinue != null
-    val phoneView = com.nuvio.tv.mobile.rememberIsMobileView() // Email and password on a phone, no QR
-    val useEmailLogin = viewModel.usesEmailPasswordLogin || phoneView
+    val phoneView = com.nuvio.tv.mobile.rememberIsMobileView()
+    val handheld = phoneView || com.nuvio.tv.mobile.rememberIsPhoneDevice() // Email, password or a link on a phone or tablet, no QR
+    val useEmailLogin = viewModel.usesEmailPasswordLogin || handheld
     val useQrLogin = !useEmailLogin
     var linkRequested by remember { mutableStateOf(false) } // Phone "Sign In with Link"
     val isApproved = remember(uiState.qrLoginStatus) {
@@ -193,7 +195,15 @@ fun AuthQrSignInScreen(
         val authLayout: @Composable (@Composable (Modifier) -> Unit) -> Unit = { content ->
             if (phoneView) Column(stackModifier, horizontalAlignment = Alignment.CenterHorizontally) { content(Modifier) } else Row(stackModifier) { content(Modifier.weight(1f)) }
         }
-        authLayout { weightMod ->
+        if (handheld && (isOnboardingMode || !isSignedIn)) MobileWelcome(
+            uiState = uiState,
+            firstRun = isOnboardingMode,
+            linkRequested = linkRequested,
+            onSignIn = viewModel::signIn,
+            onStartLink = { linkRequested = true; viewModel.startQrLogin() },
+            onCancelLink = { linkRequested = false; viewModel.clearQrLoginSession() },
+            onLeave = { if (isOnboardingMode) continueFromAuthScreen() else leaveAuthScreen() }
+        ) else authLayout { weightMod ->
             AuthQrBrandPanel(
                 modifier = if (phoneView) Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 32.dp) else weightMod
                     .fillMaxHeight()
@@ -221,9 +231,6 @@ fun AuthQrSignInScreen(
                 isOnboardingMode = isOnboardingMode,
                 useEmailLogin = useEmailLogin,
                 onSignIn = viewModel::signIn,
-                linkRequested = linkRequested,
-                onStartLink = { linkRequested = true; viewModel.startQrLogin() },
-                onCancelLink = { linkRequested = false; viewModel.clearQrLoginSession() },
                 onRefreshOrSignOut = {
                     if (isSignedIn) {
                         showSignOutConfirmation = true
@@ -338,9 +345,6 @@ private fun AuthQrLoginPane(
     isOnboardingMode: Boolean,
     useEmailLogin: Boolean,
     onSignIn: (String, String) -> Unit,
-    linkRequested: Boolean = false,
-    onStartLink: () -> Unit = {},
-    onCancelLink: () -> Unit = {},
     onRefreshOrSignOut: () -> Unit,
     onBackOrContinue: () -> Unit,
     initialFocusRequester: FocusRequester
@@ -386,10 +390,6 @@ private fun AuthQrLoginPane(
                 onSignIn = onSignIn,
                 initialFocusRequester = initialFocusRequester
             )
-            if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Sign in with a link, like Nuvio
-                Spacer(modifier = Modifier.height(20.dp))
-                MobileLinkSignIn(uiState, linkRequested, onStartLink, onCancelLink)
-            }
         } else {
             AuthQrCodeBlock(uiState = uiState)
         }
@@ -460,8 +460,9 @@ private fun AuthQrLoginPane(
     }
 }
 
+/** "or", then sign-in with a short code on nuvio.tv/link, as Nuvio's own phone app has it. */
 @Composable
-private fun MobileLinkSignIn(uiState: AccountUiState, requested: Boolean, onStart: () -> Unit, onCancel: () -> Unit) {
+internal fun MobileLinkSignIn(uiState: AccountUiState, requested: Boolean, onStart: () -> Unit, onCancel: () -> Unit) {
     val context = LocalContext.current
     val outline = RoundedCornerShape(16.dp)
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -496,7 +497,7 @@ private fun MobileLinkSignIn(uiState: AccountUiState, requested: Boolean, onStar
 }
 
 @Composable
-private fun AuthEmailLoginForm(
+internal fun AuthEmailLoginForm(
     uiState: AccountUiState,
     onSignIn: (String, String) -> Unit,
     initialFocusRequester: FocusRequester

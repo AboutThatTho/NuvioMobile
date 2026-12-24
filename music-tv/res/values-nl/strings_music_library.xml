@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Nummers zoeken…</string>
     <string name="music_lib_downloading_n">%d nummers downloaden</string>
     <string name="music_lib_none_found">Geen nummers gevonden</string>
+    <string name="music_stat_plays">"Afgespeelde nummers"</string>
+    <string name="music_stat_artists">"Beluisterde artiesten"</string>
+    <string name="music_stat_top_artist">"Topartiest"</string>
+    <string name="music_stat_top_song">"Topnummer"</string>
 </resources>

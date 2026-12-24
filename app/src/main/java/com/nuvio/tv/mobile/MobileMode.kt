@@ -1,11 +1,15 @@
 package com.nuvio.tv.mobile
 
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.res.Configuration
+import android.view.InputDevice
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 
 /**
  * The mobile version is the same app shown in a portrait view. The TV screens are the one UI; in portrait a few
@@ -46,12 +50,29 @@ object MobileMode {
      */
     var turningBack by androidx.compose.runtime.mutableStateOf(false)
 
-    /** [rememberIsPhoneDevice] outside Compose (a view model): a small screen that isn't a TV. */
+    /** [rememberIsPhoneDevice] outside Compose (a view model): a phone or tablet. */
     fun isPhoneDevice(c: Context): Boolean {
         val config = c.resources.configuration
-        return (config.uiMode and Configuration.UI_MODE_TYPE_MASK) != Configuration.UI_MODE_TYPE_TELEVISION &&
-            config.smallestScreenWidthDp in 1 until 600 // 0: the size is not known
+        return isHandheld(
+            isTv = (config.uiMode and Configuration.UI_MODE_TYPE_MASK) == Configuration.UI_MODE_TYPE_TELEVISION,
+            shortSideDp = config.smallestScreenWidthDp,
+            touchTablet = { hasTouchscreen(c) }
+        )
     }
+
+    /**
+     * A phone by its size, a tablet by its real touchscreen: many TV boxes run a tablet's Android, call themselves no
+     * TV and even claim touch, but have no touchscreen connected.
+     */
+    internal fun isHandheld(isTv: Boolean, shortSideDp: Int, touchTablet: () -> Boolean): Boolean =
+        !isTv && shortSideDp > 0 && (shortSideDp < 600 || touchTablet()) // 0: the size is not known
+
+    private var touchscreen: Boolean? = null
+
+    private fun hasTouchscreen(c: Context): Boolean = touchscreen ?: (
+        !c.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) &&
+            InputDevice.getDeviceIds().any { InputDevice.getDevice(it)?.supportsSource(InputDevice.SOURCE_TOUCHSCREEN) == true }
+        ).also { touchscreen = it }
 
     /** The screen is taller than it is wide: show the mobile view. */
     fun isMobileView(c: Context): Boolean = heldView ?: (c.resources.configuration.orientation == Configuration.ORIENTATION_PORTRAIT)
@@ -65,12 +86,12 @@ fun rememberIsMobileView(): Boolean {
 }
 
 /**
- * The device is a phone (small screen), whichever way it is held; the player runs in landscape on one and still needs touch.
+ * The device is a phone or a tablet, whichever way it is held; the player runs in landscape on one and still needs touch.
  * Never a TV: most 1080p TV boxes report a 540dp short side, under the 600dp phone line.
  */
 @Composable
 fun rememberIsPhoneDevice(): Boolean {
-    val c = LocalConfiguration.current
-    return (c.uiMode and Configuration.UI_MODE_TYPE_MASK) != Configuration.UI_MODE_TYPE_TELEVISION &&
-        c.smallestScreenWidthDp < 600
+    val config = LocalConfiguration.current
+    val context = LocalContext.current
+    return remember(config, context) { MobileMode.isPhoneDevice(context) }
 }

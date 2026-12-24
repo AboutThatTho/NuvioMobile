@@ -1,5 +1,8 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.overlayShape
+import com.nuvio.tv.ui.components.NUVIO_OVERLAY_HEIGHT
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.Network
@@ -13,7 +16,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Lock
 import androidx.compose.material3.Icon
@@ -109,10 +111,10 @@ internal fun HomeVpnBadge(connected: Boolean) {
     val label = if (connected) "VPN" else "VPN · playback"
     Row(
         modifier = Modifier
-            .height(36.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(Color.Black.copy(alpha = 0.35f))
-            .border(1.dp, tint.copy(alpha = 0.6f), RoundedCornerShape(10.dp))
+            .height(NUVIO_OVERLAY_HEIGHT)
+            .clip(overlayShape())
+            .background(NuvioTheme.skin.overlayButton)
+            .border(1.dp, tint.copy(alpha = 0.6f), overlayShape())
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {

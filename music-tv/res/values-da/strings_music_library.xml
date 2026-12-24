@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Finder sange…</string>
     <string name="music_lib_downloading_n">Downloader %d sange</string>
     <string name="music_lib_none_found">Ingen sange fundet</string>
+    <string name="music_stat_plays">"Afspillede sange"</string>
+    <string name="music_stat_artists">"Hørte kunstnere"</string>
+    <string name="music_stat_top_artist">"Topkunstner"</string>
+    <string name="music_stat_top_song">"Topsang"</string>
 </resources>

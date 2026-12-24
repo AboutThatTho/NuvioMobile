@@ -7,11 +7,6 @@
 package com.nuvio.tv.music
 
 import com.nuvio.tv.ui.components.listTopFade
-import com.nuvio.tv.ui.components.rowEdgeFade
-import com.nuvio.tv.ui.util.tryRequestFocus
-import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -25,15 +20,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Search
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -45,19 +34,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.platform.LocalSoftwareKeyboardController
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.BrowseItem
@@ -68,7 +51,6 @@ import com.music.bitchord.data.model.Song
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import com.nuvio.tv.R
-import androidx.compose.foundation.BorderStroke
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.mobile.mobileSp
@@ -76,14 +58,11 @@ import com.nuvio.tv.radio.RADIO_SEARCH_SHOWN
 import com.nuvio.tv.radio.RADIO_SEARCH_SHOWN_ALL
 import com.nuvio.tv.radio.RadioStationRow
 import com.nuvio.tv.radio.rememberRadioSearch
-import com.nuvio.tv.ui.components.skinControlRing
-import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
 internal fun MusicSearchScreen(
     state: MusicSearchState,
-    onQueryChange: (String) -> Unit,
     onSubmit: (String) -> Unit,
     onFilterChange: (SearchFilter) -> Unit,
     onTrackClick: (Song) -> Unit,
@@ -92,33 +71,21 @@ internal fun MusicSearchScreen(
     /** A radio station was started: show Now Playing. */
     onStationPlayed: () -> Unit,
     modifier: Modifier = Modifier,
-    boxFocus: FocusRequester = remember { FocusRequester() },
-    onBoxShown: (Boolean) -> Unit = {}
+    /** The picked filter, and the magnifier Up goes to from the filters. */
+    filterFocus: FocusRequester = remember { FocusRequester() },
+    searchFocus: FocusRequester? = null,
+    onFiltersShown: (Boolean) -> Unit = {}
 ) {
-    val keyboard = LocalSoftwareKeyboardController.current
     DisposableEffect(Unit) {
-        onBoxShown(true)
-        onDispose { onBoxShown(false) }
+        onFiltersShown(true)
+        onDispose { onFiltersShown(false) }
     }
-    val textFocus = remember { FocusRequester() }
-    val firstFilterFocus = remember { FocusRequester() }
-    var editing by remember { mutableStateOf(false) }
-    var boxFocused by remember { mutableStateOf(false) }
     val playback by MusicPlayer.state.collectAsState()
-
-    LaunchedEffect(editing) {
-        if (editing) textFocus.tryRequestFocus()
-    }
-
-    BackHandler(enabled = editing) {
-        editing = false
-        keyboard?.hide()
-    }
 
     // Radio Stations is a filter of its own: Music's others are YouTube Music's.
     var stationsOnly by remember { mutableStateOf(false) }
     val stations = rememberRadioSearch(
-        state.query, active = state.submitted && (stationsOnly || state.filter == SearchFilter.ALL),
+        state.query, active = (stationsOnly || state.filter == SearchFilter.ALL),
         limit = if (stationsOnly) RADIO_SEARCH_SHOWN_ALL else RADIO_SEARCH_SHOWN
     )
 
@@ -130,153 +97,26 @@ internal fun MusicSearchScreen(
         }
     }
     LaunchedEffect(nearEnd, state.rows.size) {
-        if (nearEnd && state.submitted) onLoadMore()
+        if (nearEnd) onLoadMore()
     }
 
     Column(modifier.fillMaxSize()) {
-        // ---- search box + filters ----
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .padding(start = 26.dp, end = 26.dp, top = 22.dp)
-                .height(52.dp)
-                .clip(RoundedCornerShape(26.dp))
-                .background(NuvioTheme.colors.Field)
-                .border(
-                    if (boxFocused || editing) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, MusicPalette.border),
-                    RoundedCornerShape(26.dp)
-                )
-                .focusProperties { down = firstFilterFocus }
-                .focusRequester(boxFocus)
-                .onFocusChanged { boxFocused = it.isFocused }
-                .clickable {
-                    editing = true
-                    textFocus.tryRequestFocus()
-                    keyboard?.show()
-                }
-                .padding(horizontal = 18.dp),
-            contentAlignment = Alignment.CenterStart
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                Icon(
-                    Icons.Default.Search,
-                    contentDescription = null,
-                    tint = MusicPalette.textSecondary,
-                    modifier = Modifier.size(20.dp)
-                )
-                BasicTextField(
-                    value = state.query,
-                    onValueChange = onQueryChange,
-                    singleLine = true,
-                    textStyle = TextStyle(
-                        color = MusicPalette.text,
-                        fontSize = MusicType.Title,
-                        fontFamily = MusicSans
-                    ),
-                    cursorBrush = SolidColor(MusicPalette.accent),
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = {
-                        keyboard?.hide()
-                        editing = false
-                        onSubmit(state.query)
-                        firstFilterFocus.tryRequestFocus()
-                    }),
-                    modifier = Modifier
-                        .weight(1f)
-                        .focusRequester(textFocus)
-                        .focusProperties { canFocus = editing }
-                        .onFocusChanged {
-                            if (!it.isFocused && editing) editing = false
-                        },
-                    decorationBox = { inner ->
-                        if (state.query.isEmpty()) {
-                            Text(
-                                text = stringResource(R.string.music_p2_search_songs_albums_artists_and),
-                                color = MusicPalette.textMuted,
-                                fontSize = MusicType.Title
-                            )
-                        }
-                        inner()
-                    }
-                )
-            }
-        }
-
         Row(
-            // Up from the filter buttons goes back to the search bar.
-            Modifier.padding(start = 26.dp, end = 26.dp, top = 12.dp).focusProperties { up = boxFocus }.mobileScrollX(),
+            // Up from the filters goes back to the magnifier.
+            Modifier.padding(start = 26.dp, end = 26.dp, top = 12.dp).focusProperties { if (searchFocus != null) up = searchFocus }.mobileScrollX(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            SearchFilter.entries.forEachIndexed { index, filter ->
+            SearchFilter.entries.forEach { filter ->
                 MusicSubTab(
                     label = stringResource(filter.nameRes),
                     selected = !stationsOnly && state.filter == filter,
                     onClick = { stationsOnly = false; onFilterChange(filter) },
-                    modifier = if (index == 0) Modifier.focusRequester(firstFilterFocus) else Modifier
+                    modifier = if (!stationsOnly && state.filter == filter) Modifier.focusRequester(filterFocus) else Modifier
                 )
             }
-            MusicSubTab(stringResource(R.string.radio_stations), selected = stationsOnly, onClick = { stationsOnly = true })
-        }
-
-        if (state.suggestions.isNotEmpty() && state.query.isNotBlank()) {
-            val suggestionRow = rememberLazyListState()
-            LazyRow(
-                state = suggestionRow,
-                contentPadding = PaddingValues(horizontal = 26.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                modifier = Modifier.padding(top = 10.dp).rowEdgeFade(suggestionRow)
-            ) {
-                itemsIndexed(state.suggestions) { _, suggestion ->
-                    MusicButton(suggestion, lift = false, onClick = {
-                        keyboard?.hide()
-                        editing = false
-                        onQueryChange(suggestion)
-                        onSubmit(suggestion)
-                    })
-                }
-            }
-        }
-
-        if (state.typeahead.isNotEmpty() && state.query.isNotBlank() && !state.submitted) {
-            val typeaheadRow = rememberLazyListState()
-            LazyRow(
-                state = typeaheadRow,
-                contentPadding = PaddingValues(horizontal = 26.dp),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.padding(top = 10.dp).rowEdgeFade(typeaheadRow)
-            ) {
-                itemsIndexed(
-                    items = state.typeahead,
-                    key = { index, row -> searchKey(row, index) }
-                ) { _, row ->
-                    when (row) {
-                        is SearchResult.TopTrack -> MusicCard(
-                            item = row.song.toSearchShelfItem(),
-                            onClick = { onTrackClick(row.song) }
-                        )
-                        is SearchResult.Track -> MusicCard(
-                            item = row.song.toSearchShelfItem(),
-                            onClick = { onTrackClick(row.song) }
-                        )
-                        is SearchResult.Browse -> MusicCard(
-                            item = ShelfItem(
-                                title = row.item.title,
-                                subtitle = row.item.subtitle,
-                                thumbnailUrl = row.item.thumbnailUrl,
-                                videoId = null,
-                                browseId = row.item.browseId,
-                                isVideo = false
-                            ),
-                            onClick = { onBrowseClick(row.item) }
-                        )
-                    }
-                }
-            }
+            MusicSubTab(stringResource(R.string.radio_stations), selected = stationsOnly, onClick = { stationsOnly = true },
+                modifier = if (stationsOnly) Modifier.focusRequester(filterFocus) else Modifier)
         }
 
         Spacer(Modifier.height(14.dp))
@@ -284,24 +124,19 @@ internal fun MusicSearchScreen(
         when {
             // Addon answers can arrive before YouTube's; show them instead of hiding the list.
             // Stations come from Radio's own search, so they show whatever YouTube Music says.
-            state.submitted && stations.isNotEmpty() && (stationsOnly || (state.rows.isEmpty() && !state.loading)) -> LazyColumn(
+            stations.isNotEmpty() && (stationsOnly || (state.rows.isEmpty() && !state.loading)) -> LazyColumn(
                 modifier = Modifier.weight(1f),
                 contentPadding = PaddingValues(horizontal = 26.dp, vertical = 4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp)
             ) {
                 itemsIndexed(stations, key = { _, station -> "r:${station.id}" }) { index, _ -> RadioStationRow(stations, index, onStationPlayed) }
             }
-            stationsOnly && state.submitted -> MusicEmptyState(
+            stationsOnly -> MusicEmptyState(
                 title = stringResource(R.string.music_p2_no_results),
                 message = stringResource(R.string.music_search_no_match, state.query),
                 modifier = Modifier.weight(1f)
             )
             state.loading && state.rows.isEmpty() -> MusicLoading(Modifier.weight(1f).fillMaxWidth())
-            !state.submitted -> MusicEmptyState(
-                title = stringResource(R.string.music_p2_search_music),
-                message = stringResource(R.string.music_p2_find_a_song_an_album),
-                modifier = Modifier.weight(1f)
-            )
             state.error != null && state.rows.isEmpty() -> MusicErrorState(
                 message = state.error,
                 onRetry = { onSubmit(state.query) },
@@ -552,7 +387,7 @@ private fun SearchTopResult(
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 26.dp, vertical = 6.dp)
+            .padding(vertical = 6.dp)
             .then(holdKeys)
             .onFocusChanged { focused = it.isFocused }
             .musicHighlight(focused, RoundedCornerShape(16.dp), MusicPalette.surfaceRaised)
@@ -615,7 +450,7 @@ private fun SearchGroupHeader(
     Row(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 26.dp, vertical = 6.dp),
+            .padding(vertical = 6.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(

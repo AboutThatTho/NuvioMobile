@@ -71,6 +71,9 @@ fun rememberArtworkBackedFocusGlow(
     }
 }
 
+/** A loaded picture's own colour, not too dark or light, or null when it can't be read. Call it off the main thread. */
+fun artworkColor(image: Image): Color? = (image as? BitmapImage)?.let { sampleCoverGlow(it.bitmap) }
+
 private fun sampleCoverGlow(bitmap: Bitmap): Color? {
     if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || bitmap.config != Bitmap.Config.HARDWARE) {
         return sampledGlowColor(bitmap)

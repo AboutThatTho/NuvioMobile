@@ -7,7 +7,8 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 
 | File here | What it holds |
 |---|---|
-| `MobileMode.kt` | `MobileMode.isMobileView / isPortrait`, `rememberIsMobileView()` |
+| `MobileMode.kt` | `MobileMode.isMobileView / isPortrait`, `rememberIsMobileView()`, `rememberIsPhoneDevice()` (a phone, or a tablet with a real touchscreen) |
+| `MobileWelcome.kt` | The first screen on a phone or tablet: sign in to Nuvio or skip, in the TV setup's look; the same form signs in from Settings |
 | `MobileScaffold.kt` | The bottom bar that replaces the side menu: Home, Search, Library, Live TV and one more (nuTube, or the first of Sports, Music and Calendar on the menu), then More for the rest, and the profile. Apps page left out; Search below the status bar |
 | `MobileTuning.kt` | `mobileTap` (finger tap and long press), `mobileScrub` (sliders), `mobileReorderDrag` (moving a picked-up row), `mobileScrollX`, `mobileRowScroll`, `mobileHomeRowPadding`, `mobileHomeRowsFraction` |
 | `MobileSemanticTap.kt` | Tap and press-and-hold for every TV button, either way up (`mobileSemanticTap`, `MobileTouch`) |
@@ -98,7 +99,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `youtube/YouTubeScreenPanels.kt` (`SignInPanel`), `music/MusicAccountScreen.kt` | Phone: sign-in shows code boxes and a tappable link (`MobileSignIn`) instead of a QR code |
 | `youtube/YouTubeSettings.kt` | Phone: nuTube grids and rows are two posters wide |
 | `ui/screens/collection/FolderDetailScreen.kt` | Phone: a folder row's ">" opens that row's items as a grid (`MobileFolderSeeAll`) |
-| `ui/screens/account/AuthQrSignInScreen.kt` | Phone: email and password form, stacked and scrollable, instead of the QR code |
+| `ui/screens/account/AuthQrSignInScreen.kt` | Phone and tablet: `MobileWelcome` (email and password, or a link) instead of the QR code |
 | `mobile/MobileScaffold.kt` | Phone: floating back button on menu pages with none of their own; Live TV is the sixth bar icon |
 | `mobile/MobileScaffold.kt` | Phone: menu pages (Live TV, Music, nuTube, Sports, About, ...) sit below the status bar |
 | `ui/screens/player/PlayerScreen.kt` | Phone: player locks to landscape and restores the orientation on exit; touch (tap, seek, back) works in landscape too (`rememberIsPhoneDevice`) |
@@ -106,7 +107,7 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `livetv/ui/LiveTvGuideScreen.kt`, `livetv/ui/LiveTvPlayerScreen.kt` | Phone: Live TV and Sports full screen plays in landscape; swipe up or down changes channel (`mobileSwipeVertical`) |
 | `ModernSidebarBlurPanel.kt` | Phone: finger tap on the side menu's items (landscape) |
 | `livetv/ui/LiveTvPlayerScreen.kt` | Phone: back button (sends a Back key) and tap the picture to show or hide the bar |
-| `core/launcher/LauncherSetup.kt` | the automatic and after-update launcher-role offers return null on a phone (smallest width under 600dp) |
+| `core/launcher/LauncherSetup.kt` | the automatic and after-update launcher-role offers return null on a phone or tablet |
 | `MainActivity.kt` | `MobileRotationCover` over the whole app; it also hides the status bar while the app is sideways |
 | Every file that opens a dialog | `import com.nuvio.tv.mobile.MobileTouchDialog as Dialog` in place of Compose's `Dialog` |
 | `ui/components/NuvioDialog.kt`, `livetv/ui/LiveTvComponents.kt`, `livetv/sports/SportsDesign.kt` | `mobileDialogMargin`, `mobileDialogScroll` |

@@ -2,7 +2,6 @@
 <!-- From Nuvio One by zoga2o3-ops and contributors. GPL-3.0-only. See MEDIA_CREDITS.md. -->
 <resources>
     <string name="music_tab_home">Главная</string>
-    <string name="music_tab_explore">Обзор</string>
     <string name="music_tab_library">Библиотека</string>
     <string name="music_tab_local">Локальные</string>
     <string name="music_tab_search">Поиск</string>
@@ -66,7 +65,6 @@
     <string name="music_p2_allow_storage_access_above_to">Разрешите доступ к хранилищу выше, чтобы делиться локальной музыкой.</string>
     <string name="music_p2_artist">Исполнитель</string>
     <string name="music_p2_back">Назад</string>
-    <string name="music_p2_browse">ПРОСМАТРИВАТЬ</string>
     <string name="music_p2_cancel">Отмена</string>
     <string name="music_p2_cancel_download">Отменить загрузку</string>
     <string name="music_p2_canvas_lyrics">Тексты песен на холсте</string>
@@ -89,7 +87,6 @@
     <string name="music_p2_duration">Продолжительность</string>
     <string name="music_p2_exit_canvas">Выйти из холста</string>
     <string name="music_p2_featured">Рекомендуемое</string>
-    <string name="music_p2_find_a_song_an_album">Найдите песню, альбом, исполнителя или плейлист.</string>
     <string name="music_p2_finding_the_tv_s_network">Поиск сетевого адреса TV…</string>
     <string name="music_p2_format">Формат</string>
     <string name="music_p2_google_drive_connected">Google Drive подключён</string>
@@ -104,7 +101,6 @@
     <string name="music_p2_lyrics">Текст песни</string>
     <string name="music_p2_lyrics_aren_t_time_synced">Тексты для этого трека не синхронизированы по времени.</string>
     <string name="music_p2_manage_downloads_retry_failures_and">Управляйте загрузками, ошибками повторных попыток и свободным местом на экране «Загрузки».</string>
-    <string name="music_p2_moods_moments_and_genres_for">Настроения, моменты и жанры для каждой комнаты прослушивания.</string>
     <string name="music_p2_music_on_this_tv_usb">Музыка на дисках TV, USB и в вашей сетевой папке.</string>
     <string name="music_p2_music_playlist">Музыкальный плейлист</string>
     <string name="music_p2_music_video">Музыкальное видео</string>
@@ -117,7 +113,6 @@
     <string name="music_p2_not_liked">Не нравится</string>
     <string name="music_p2_nothing_downloaded_yet">Еще ничего не скачано</string>
     <string name="music_p2_nothing_playing">Ничего не играет</string>
-    <string name="music_p2_nothing_to_explore">Нечего изучать</string>
     <string name="music_p2_nothing_to_play">Нечего воспроизводить</string>
     <string name="music_p2_now_playing">СЕЙЧАС ВОСПРОИЗВОДИТСЯ</string>
     <string name="music_p2_nuvio_needs_permission_to_read">Nuvio требуется разрешение на чтение музыкальных файлов на этом устройстве и на дисках USB.</string>
@@ -131,7 +126,6 @@
     <string name="music_p2_pause">Пауза</string>
     <string name="music_p2_pause_all">Приостановить все</string>
     <string name="music_p2_play_a_track_to_see">Воспроизведите трек, чтобы увидеть его текст.</string>
-    <string name="music_p2_playing_from_nuvio_music">ВОСПРОИЗВЕДЕНИЕ С NUVIO MUSIC</string>
     <string name="music_p2_playing_from_this_device">ИГРА С ЭТОГО УСТРОЙСТВА</string>
     <string name="music_p2_playlists_from_your_youtube_music">Здесь появятся плейлисты из вашей учетной записи YouTube Music.</string>
     <string name="music_p2_plug_in_a_usb_drive">Подключите диск USB с аудиофайлами и нажмите «Сканировать».</string>
@@ -153,8 +147,6 @@
     <string name="music_p2_scan_the_device_and_any">Сначала просканируйте устройство и любой подключенный диск USB.</string>
     <string name="music_p2_scanning">Сканирование…</string>
     <string name="music_p2_scanning_the_device_and_connected">Сканирование устройства и подключенных дисков…</string>
-    <string name="music_p2_search_music">Поиск музыки</string>
-    <string name="music_p2_search_songs_albums_artists_and">Поиск песен, альбомов, исполнителей и плейлистов</string>
     <string name="music_p2_share">Поделиться</string>
     <string name="music_p2_share_over_network">Поделиться по сети</string>
     <string name="music_p2_share_page_qr_code">Поделиться страницей QR код</string>
@@ -181,7 +173,6 @@
     <string name="music_p2_upload">Загрузить</string>
     <string name="music_p2_upload_local_music">Загрузить локальную музыку</string>
     <string name="music_p2_uploads_local_tracks_to_a">Загружает локальные треки в папку «Nuvio Music» вашего собственного Drive.</string>
-    <string name="music_p2_video">Видео</string>
     <string name="music_p2_video_upload">Загрузка видео</string>
     <string name="music_p2_waiting">Ожидание…</string>
     <string name="music_p2_waiting_for_approval">Ожидание одобрения…</string>
@@ -197,9 +188,7 @@
     <string name="music_p2_download_failed_retry">Загрузка не удалась · выберите повтор</string>
     <string name="music_p2_songs_you_like_heart">Здесь появятся песни, которые вам нравятся. Используйте сердце на «Сейчас исполняется».</string>
     <string name="music_p2_sign_in_to_see_liked">Войдите в YouTube Music, чтобы просмотреть понравившиеся песни и плейлисты.</string>
-    <string name="music_p2_service_no_moods">Музыкальный сервис не передал ни настроений, ни жанров.</string>
     <string name="music_p2_connected_as">Подключено как %1$s</string>
-    <string name="music_tab_discover">Навигатор</string>
     <string name="music_p2_playing_from_source">ВОСПРОИЗВЕДЕНИЕ ИЗ %1$s</string>
     <string name="music_sources_lossless_needed">"Пропущен: этому источнику нужен вывод HDMI, USB или по кабелю."</string>
     <string name="music_sources_none_added">"Ничего не добавлено"</string>
@@ -257,7 +246,7 @@
     <string name="music_integrations_open_navidrome">"Открыть Navidrome"</string>
     <string name="music_integrations_open_webdav">"Открыть WebDAV"</string>
     <string name="music_link_with_phone">"Связать с телефоном"</string>
-    <string name="music_integrations_subtitle">"Last.fm, источники музыки и ваш сервер."</string>
+    <string name="music_integrations_subtitle">"Last.fm, ListenBrainz, источники музыки и ваш сервер."</string>
     <string name="music_settings_detail_radio">"Запускает радиомикс после окончания очереди."</string>
     <string name="music_settings_detail_skip_silence">"Пропускает длинные паузы внутри трека."</string>
     <string name="music_account_scan_or_go">"Отсканируйте код телефоном или перейдите на %1$s и введите:"</string>
@@ -333,18 +322,6 @@
     <string name="music_party_step_add_help">"Она попадает в общую очередь."</string>
     <string name="music_party_clear_up_next">"Очистить очередь"</string>
     <string name="music_party_approval_off">"Подтверждение: выключено"</string>
-    <string name="music_video_load_failed">"Не удалось загрузить этот музыкальный клип."</string>
-    <string name="music_video_unavailable">"Видео недоступно"</string>
-    <string name="music_video_previous_track">"Предыдущий трек"</string>
-    <string name="music_video_back_resumes">"Назад продолжает песню"</string>
-    <string name="music_video_forward_10">"Вперёд на 10 секунд"</string>
-    <string name="music_video_switch_audio">"Переключить на аудио"</string>
-    <string name="music_video_play_failed">"Не удалось воспроизвести этот музыкальный клип."</string>
-    <string name="music_video_back_10">"Назад на 10 секунд"</string>
-    <string name="music_video_back_song">"Назад к песне"</string>
-    <string name="music_video_label">"МУЗЫКАЛЬНЫЙ КЛИП"</string>
-    <string name="music_video_next_track">"Следующий трек"</string>
-    <string name="music_video_back_now_playing">"Назад к воспроизведению"</string>
     <string name="music_new_qr">"Новый QR-код"</string>
     <string name="music_phone_wifi_help">"Доступно только в той же сети Wi-Fi. Ссылка действует пять минут."</string>
     <string name="music_done">"Готово"</string>
@@ -375,15 +352,11 @@
     <string name="music_home_daily_mixes_sub">"Ваши любимые исполнители в сочетании с такой же музыкой, как у них"</string>
     <string name="music_home_your_playlists">"Ваши плейлисты"</string>
     <string name="music_home_from_account">"Из вашего аккаунта"</string>
-    <string name="music_discover_learning">"Discover все еще учится"</string>
     <string name="music_discover_weekly">"Откройте для себя еженедельно"</string>
-    <string name="music_discover_weekly_sub">"Ваш еженедельный микстейп свежей музыки — новый каждую неделю"</string>
     <string name="music_discover_radar">"Релиз радара"</string>
     <string name="music_discover_radar_sub">"Последние альбомы и синглы исполнителей, с которыми вы играете."</string>
     <string name="music_discover_fans">"Поклонникам также нравится"</string>
     <string name="music_discover_fans_sub">"Артисты, близкие к тем, с которыми ты играешь, но с которыми ты еще не играл"</string>
-    <string name="music_explore_new_releases">"Новые релизы"</string>
-    <string name="music_explore_charts">"Графики"</string>
     <string name="music_screen_playlist">"Плейлист"</string>
     <string name="music_screen_youtube_account">"Аккаунт YouTube Музыка"</string>
     <string name="music_navidrome_albums">"Альбомы"</string>
@@ -414,10 +387,6 @@
     <string name="music_share_download">"Скачать"</string>
     <string name="music_share_volume">"Громкость"</string>
     <string name="music_account_current">"Текущий"</string>
-    <string name="music_discover_empty">"Поиграйте и полюбите несколько песен, а затем возвращайтесь, чтобы увидеть еженедельный микс, новые релизы и похожих исполнителей."</string>
-    <string name="music_discover_title">"Обнаружить"</string>
-    <string name="music_discover_subtitle">"Новая для вас музыка, выбранная из того, что вам нравится."</string>
-    <string name="music_explore_loading">"Загрузка новых релизов и чартов…"</string>
     <string name="music_home_building">"Делайте выбор на основе того, во что вы играете и что вам нравится…"</string>
     <string name="music_home_from_youtube">"ИЗ ЮТУБ МУЗЫКА"</string>
     <string name="music_integrations_signed_in_as">"Выполнен вход как %1$s."</string>
@@ -484,7 +453,6 @@
     <string name="music_navidrome_playlist_failed">"«Не удалось загрузить этот плейлист»."</string>
     <string name="music_navidrome_connect_failed">"«Не удалось подключиться»."</string>
     <string name="music_account_fallback">"Счет"</string>
-    <string name="music_library_playlist_label">"ПЛЕЙЛИСТ"</string>
     <string name="music_optional">"необязательный"</string>
     <plurals name="music_share_track_count">
         <item quantity="one">"%1$d трек"</item>
@@ -582,4 +550,26 @@
     <string name="music_integrations_import_failed">"Не удалось импортировать плейлист."</string>
     <string name="music_spotify_playlist_progress">"%1$s (%2$d из %3$d)…"</string>
     <string name="music_spotify_track_progress">"%1$s: %2$d из %3$d…"</string>
+    <string name="music_tab_discover">Навигатор</string>
+    <string name="music_discover_learning">"Discover все еще учится"</string>
+    <string name="music_discover_subtitle">"Новая для вас музыка, выбранная из того, что вам нравится."</string>
+    <string name="music_tab_new">"Новинки"</string>
+    <string name="music_new_subtitle">"Новые альбомы, синглы и то, что поднимается в чартах"</string>
+    <string name="music_home_find_mood">"Музыка под настроение"</string>
+    <string name="music_listenbrainz_help">"Сохраняйте историю прослушивания в ListenBrainz или на своём сервере, который работает так же."</string>
+    <string name="music_listenbrainz_token">"Токен пользователя"</string>
+    <string name="music_listenbrainz_token_hint">"На странице настроек ListenBrainz"</string>
+    <string name="music_listenbrainz_server">"Сервер"</string>
+    <string name="music_listenbrainz_server_help">"Оставьте поле «Сервер» пустым для самого ListenBrainz."</string>
+    <string name="music_listenbrainz_rejected">"Не удалось привязать ListenBrainz. Проверьте токен и повторите попытку."</string>
+    <string name="music_welcome_title">"Добро пожаловать в Музыку"</string>
+    <string name="music_welcome_subtitle">"Подключите аккаунт, чтобы видеть свои плейлисты и подборки."</string>
+    <string name="music_welcome_youtube">"Подключить YouTube Music"</string>
+    <string name="music_welcome_youtube_hint">"Ваши плейлисты, понравившиеся песни и рекомендации"</string>
+    <string name="music_welcome_spotify">"Подключить Spotify"</string>
+    <string name="music_welcome_spotify_hint">"Копирует ваши плейлисты и любимые песни в Музыку"</string>
+    <string name="music_welcome_skip">"Пока пропустить"</string>
+    <string name="music_welcome_skip_hint">"И то и другое можно сделать позже кнопками аккаунта и настроек"</string>
+    <string name="music_column_song">"Песня"</string>
+    <string name="music_column_time">"Время"</string>
 </resources>

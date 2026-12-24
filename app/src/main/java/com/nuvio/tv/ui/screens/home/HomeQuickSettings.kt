@@ -66,10 +66,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
 import com.nuvio.tv.ui.theme.NuvioButtonColors
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
@@ -449,22 +446,13 @@ private data class QuickTile(val id: HomeQuickTile, val icon: ImageVector, val v
 @Composable
 private fun QuickSettingsTile(tile: QuickTile, moving: Boolean, onLongClick: () -> Unit, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(NuvioTheme.radii.xxl)
-    Card(
+    GearTile(
         onClick = tile.onClick,
         onLongClick = onLongClick,
         modifier = modifier,
-        shape = CardDefaults.shape(shape),
-        colors = CardDefaults.colors(
-            containerColor = NuvioButtonColors.container,
-            contentColor = NuvioButtonColors.content,
-            focusedContainerColor = NuvioButtonColors.focusedContainer,
-            focusedContentColor = NuvioButtonColors.focusedContent
-        ),
-        // Carried: the same accent frame as an app being moved.
-        border = CardDefaults.border(
-            focusedBorder = gearTileBorder(moving, shape)
-        ),
-        scale = CardDefaults.scale(focusedScale = if (moving) 1.06f else 1.03f)
+        shape = shape,
+        moving = moving,
+        lift = if (moving) 1.06f else 1.03f
     ) {
         // Every tile the same height, with room for a label on two lines (or a label and its value).
         Box(Modifier.fillMaxWidth().height(60.dp)) {
@@ -570,18 +558,11 @@ private val ALL_SETTINGS_SIZE = 44.dp
 
 @Composable
 private fun QuickSettingsProfileButton(profile: HomeProfile, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Card(
+    GearTile(
         onClick = onClick,
         modifier = modifier,
-        shape = CardDefaults.shape(CircleShape),
-        colors = CardDefaults.colors(
-            containerColor = NuvioButtonColors.container,
-            contentColor = NuvioButtonColors.content,
-            focusedContainerColor = NuvioButtonColors.focusedContainer,
-            focusedContentColor = NuvioButtonColors.focusedContent
-        ),
-        border = CardDefaults.border(focusedBorder = Border.None),
-        scale = CardDefaults.scale(focusedScale = 1.05f)
+        shape = CircleShape,
+        lift = 1.05f
     ) {
         Row(
             Modifier.height(ALL_SETTINGS_SIZE).padding(start = 6.dp, end = 12.dp),
@@ -604,18 +585,11 @@ private fun QuickSettingsProfileButton(profile: HomeProfile, modifier: Modifier 
 
 @Composable
 private fun QuickSettingsAllButton(modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Card(
+    GearTile(
         onClick = onClick,
         modifier = modifier,
-        shape = CardDefaults.shape(CircleShape),
-        colors = CardDefaults.colors(
-            containerColor = NuvioButtonColors.container,
-            contentColor = NuvioButtonColors.content,
-            focusedContainerColor = NuvioButtonColors.focusedContainer,
-            focusedContentColor = NuvioButtonColors.focusedContent
-        ),
-        border = CardDefaults.border(focusedBorder = Border.None),
-        scale = CardDefaults.scale(focusedScale = 1.05f)
+        shape = CircleShape,
+        lift = 1.05f
     ) {
         Box(Modifier.size(ALL_SETTINGS_SIZE), contentAlignment = Alignment.Center) {
             Icon(

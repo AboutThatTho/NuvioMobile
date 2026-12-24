@@ -31,4 +31,8 @@
     <string name="music_lib_finding">Songs werden gesucht…</string>
     <string name="music_lib_downloading_n">%d Songs werden geladen</string>
     <string name="music_lib_none_found">Keine Songs gefunden</string>
+    <string name="music_stat_plays">"Gespielte Songs"</string>
+    <string name="music_stat_artists">"Gehörte Künstler"</string>
+    <string name="music_stat_top_artist">"Top-Künstler"</string>
+    <string name="music_stat_top_song">"Top-Song"</string>
 </resources>

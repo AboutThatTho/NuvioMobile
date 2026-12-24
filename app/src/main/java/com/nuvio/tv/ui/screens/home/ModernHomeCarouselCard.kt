@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.nuvioTileRing
 import androidx.compose.animation.core.VectorConverter
 import com.nuvio.tv.mobile.mobileHold
 import androidx.compose.animation.core.VisibilityThreshold
@@ -330,15 +331,9 @@ internal fun ModernCarouselCard(
     var longPressTriggered by remember { mutableStateOf(false) }
     val longPressKeyTracker = rememberLongPressKeyTracker()
     val backgroundCardColor = NuvioTheme.colors.BackgroundCard
-    val focusRingBorder = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs)
     val titleMedium = MaterialTheme.typography.titleMedium
     val backgroundPainter = remember(backgroundCardColor) { ColorPainter(backgroundCardColor) }
-    val focusedBorder = remember(cardShape, focusRingBorder) {
-        Border(
-            border = focusRingBorder,
-            shape = cardShape
-        )
-    }
+    val focusedBorder = nuvioTileRing(cardShape)
     val isFastScrollingState = LocalFastScrollActive.current
     // Nothing is highlighted on a phone. Fast scrolling hides the focus chrome in the card itself.
     val isMobileView = com.nuvio.tv.mobile.rememberIsMobileView()
