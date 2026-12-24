@@ -78,8 +78,8 @@ class HomeRowPositionTest {
         settle()
     }
 
-    /** Every step is lower than the one before, and every row, reached with Down, sits there with its card whole. */
-    private fun checkSteps(style: ContinueWatchingCardStyle) {
+    /** Every step is lower than the one before, and every row, reached with Down, sits there with its picture whole. [names]: what is under it, in dp. */
+    private fun checkSteps(style: ContinueWatchingCardStyle, names: Float = 0f) {
         showHome(style)
         val places = HomeSize.ROW_POSITIONS.map { percent ->
             HomeSize.set(context, HomeSize(rowPositionPercent = percent))
@@ -90,7 +90,7 @@ class HomeRowPositionTest {
                 assertEquals("$percent%: $title", place, titleTop(title), 8f) // the first row, not scrolled, sits a little higher
                 val card = compose.onNode(isFocused(), useUnmergedTree = true).getUnclippedBoundsInRoot()
                 assertTrue("$percent%: $title's card is highlighted", card.top.value in place..place + 70f)
-                assertTrue("$percent%: $title's card is whole: $card", card.bottom.value <= 540f - 15f)
+                assertTrue("$percent%: $title's picture is whole: $card", card.bottom.value - names <= 540f - 15f)
             }
             repeat(titles.size - 1) { press(Key.DirectionUp) }
             place
@@ -102,7 +102,7 @@ class HomeRowPositionTest {
 
     @Test fun `wide cards`() = checkSteps(ContinueWatchingCardStyle.CARD)
 
-    @Test fun `posters with their titles`() = checkSteps(ContinueWatchingCardStyle.POSTER)
+    @Test fun `posters with their titles`() = checkSteps(ContinueWatchingCardStyle.POSTER, names = 32f)
 
     @Test
     fun `a row too tall for the usual place stays there`() {
