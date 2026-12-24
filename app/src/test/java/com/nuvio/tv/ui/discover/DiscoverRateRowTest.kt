@@ -22,7 +22,7 @@ import org.robolectric.annotation.Config
 
 /** The three thumbs in a title's long-press menu: side by side, every name whole. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = android.app.Application::class, qualifiers = "w960dp-h540dp-land-mdpi-television")
+@Config(sdk = [34], application = android.app.Application::class, qualifiers = "w960dp-h540dp-land-television-mdpi")
 class DiscoverRateRowTest {
     @get:Rule val compose = createComposeRule()
 
@@ -45,6 +45,6 @@ class DiscoverRateRowTest {
 
     @Test fun `in English`() = check("Not For Me", "I Like This", "Love This")
 
-    @Test @Config(qualifiers = "de-w960dp-h540dp-land-mdpi-television")
+    @Test @Config(qualifiers = "de-w960dp-h540dp-land-television-mdpi")
     fun `in German`() = check("Nichts für mich", "Gefällt mir", "Liebe ich")
 }

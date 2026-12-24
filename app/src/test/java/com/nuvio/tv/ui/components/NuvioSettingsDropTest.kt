@@ -18,7 +18,7 @@ import org.robolectric.annotation.Config
 
 /** Where a page's settings panel drops down from. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], application = android.app.Application::class, qualifiers = "w960dp-h540dp-land-mdpi-television")
+@Config(sdk = [34], application = android.app.Application::class, qualifiers = "w960dp-h540dp-land-television-mdpi")
 class NuvioSettingsDropTest {
     @get:Rule val compose = createComposeRule()
 
