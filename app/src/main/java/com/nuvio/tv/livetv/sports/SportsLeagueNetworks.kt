@@ -214,7 +214,7 @@ internal fun LeagueNetworksPage(
     menuFor?.let { t -> NetworkMenu(t, viewModel, onWatchFull = onWatchFull, onDismiss = { menuFor = null }) }
     chooseFrom?.let { list ->
         val first = remember { FocusRequester() }
-        SportsDialog(onDismiss = { chooseFrom = null }, width = 460.dp) {
+        SportsDialog(onDismiss = { chooseFrom = null }, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
             LiveText(sportsText(R.string.sportsui_choose_channel_for), size = SportsType.Large, weight = FontWeight.Bold)
             Spacer(Modifier.height(8.dp))
             list.forEachIndexed { i, net ->

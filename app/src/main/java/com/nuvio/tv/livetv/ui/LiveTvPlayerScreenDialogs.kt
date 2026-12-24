@@ -57,7 +57,7 @@ internal fun TrackDialog(
     val first = remember { FocusRequester() }
     // Opened already when one of the extra tracks is the one on.
     var showMore by remember { mutableStateOf(more.any { it.selected }) }
-    LiveDialog(onDismiss = onDismiss, width = 480.dp) {
+    LiveDialog(onDismiss = onDismiss, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
         LiveText(title, size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         if (options.isEmpty() && !allowOff) {
@@ -247,7 +247,7 @@ internal fun ScreenSizeDialog(
     onDismiss: () -> Unit
 ) {
     val first = remember { FocusRequester() }
-    LiveDialog(onDismiss = onDismiss, width = 420.dp) {
+    LiveDialog(onDismiss = onDismiss, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
         LiveText(stringResource(R.string.iptv_gear_screen_size), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         Spacer(Modifier.height(12.dp))
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -369,7 +369,7 @@ internal fun sleepLengthLabel(minutes: Int): String = when {
 @Composable
 internal fun SleepTimerDialog(onPick: (Int?) -> Unit, onDismiss: () -> Unit) {
     val first = remember { FocusRequester() }
-    LiveDialog(onDismiss = onDismiss, width = 380.dp) {
+    LiveDialog(onDismiss = onDismiss, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
         LiveText(stringResource(R.string.iptv_gear_sleep_timer), size = LiveType.Large, weight = FontWeight.Bold, modifier = Modifier.spokenHeading())
         LiveText(stringResource(R.string.iptv_player_stops_playback_after), color = NuvioTheme.colors.TextSecondary, size = LiveType.Body)
         Spacer(Modifier.height(12.dp))

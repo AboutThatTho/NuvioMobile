@@ -731,7 +731,7 @@ fun OnDemandHomeScreen(
 
     cardMenu?.let { item ->
         val first = remember { androidx.compose.ui.focus.FocusRequester() }
-        com.nuvio.tv.livetv.ui.LiveDialog(onDismiss = { cardMenu = null }, width = 460.dp) {
+        com.nuvio.tv.livetv.ui.LiveDialog(onDismiss = { cardMenu = null }, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
             com.nuvio.tv.livetv.ui.LiveText(OnDemandDatabase.displayTitle(item.name), size = LiveType.Large, weight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 2)
             androidx.compose.foundation.layout.Spacer(Modifier.height(14.dp))
             androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)) {
@@ -743,7 +743,7 @@ fun OnDemandHomeScreen(
     }
     folderMenu?.let { id ->
         val first = remember { androidx.compose.ui.focus.FocusRequester() }
-        com.nuvio.tv.livetv.ui.LiveDialog(onDismiss = { folderMenu = null }, width = 460.dp) {
+        com.nuvio.tv.livetv.ui.LiveDialog(onDismiss = { folderMenu = null }, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
             com.nuvio.tv.livetv.ui.LiveText(viewModel.tidyFolderName(id).orEmpty(), size = LiveType.Large, weight = androidx.compose.ui.text.font.FontWeight.Bold, maxLines = 2)
             androidx.compose.foundation.layout.Spacer(Modifier.height(14.dp))
             androidx.compose.foundation.layout.Column(verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(4.dp)) {

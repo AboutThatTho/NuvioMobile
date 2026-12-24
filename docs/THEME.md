@@ -56,6 +56,8 @@ full-screen pickers. The launcher's own panels (Change icon, the phone setup) ar
 
 Menu rules:
 
+- Every menu and pick list is `NuvioMenuWidth` wide, so the window never jumps between one and the next. Don't give
+  a menu a width of its own.
 - Labels are short, in Title Case (`CLAUDE.md`), one line.
 - A row that opens another menu opens another `NuvioMenuDialog`. Back returns to the menu it came from with that
   row focused. The parent stays drawn in place; it doesn't reload or jump to the top.

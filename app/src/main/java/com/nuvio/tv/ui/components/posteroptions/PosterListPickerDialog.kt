@@ -90,7 +90,7 @@ fun PosterListPickerDialog(
         onDismiss = onDismiss,
         title = title,
         subtitle = stringResource(R.string.detail_lists_subtitle),
-        width = if (isSplit) 820.dp else 500.dp,
+        width = if (isSplit) 820.dp else com.nuvio.tv.ui.components.NuvioMenuWidth,
         usePlatformDefaultWidth = !isSplit,
         contentPadding = if (isSplit) NuvioTheme.spacing.xxl else NuvioTheme.spacing.xl
     ) {

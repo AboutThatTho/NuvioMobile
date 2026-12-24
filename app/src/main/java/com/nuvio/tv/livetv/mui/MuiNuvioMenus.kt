@@ -179,7 +179,7 @@ internal fun MuiMenu(
         }
         return
     }
-    NuvioDialog(onDismiss = onClose, title = title, subtitle = subtitle, width = if (wide) 560.dp else 460.dp) {
+    NuvioDialog(onDismiss = onClose, title = title, subtitle = subtitle, width = com.nuvio.tv.ui.components.NuvioMenuWidth) {
         if (top != null) DesignBody(top)
         if (header != null) DesignBody(header)
         LazyColumn(
