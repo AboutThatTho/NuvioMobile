@@ -257,8 +257,6 @@
     <string name="launcher_settings_row_orientation_desc">"Горизонтальні або вертикальні плитки в рядку застосунків на Головній і на сторінці застосунків, незалежно від карток постерів."</string>
     <string name="launcher_settings_row_size_desc">"Розмір застосунків у рядку на Головній, як у карток постерів."</string>
     <string name="launcher_settings_background_glow_desc">"За Головною, коли застосунок виділено: м\'яке сяйво в кольорах вашої теми."</string>
-    <string name="launcher_settings_background_app_colour">"Колір застосунку"</string>
-    <string name="launcher_settings_background_app_colour_desc">"За Головною, коли застосунок виділено: сяйво в основному кольорі цього застосунку, наприклад червоне для YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"За Головною, коли застосунок виділено: розмита ілюстрація цього застосунку."</string>
     <string name="launcher_settings_background_custom_desc">"За Головною, коли застосунок виділено: ваше власне зображення."</string>
     <string name="launcher_settings_wallpaper_desc">"Зображення зі сховища телевізора або USB-накопичувача."</string>

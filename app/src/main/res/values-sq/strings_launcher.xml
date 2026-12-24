@@ -255,8 +255,6 @@
     <string name="launcher_settings_row_orientation_desc">"Pllaka horizontale ose vertikale në rreshtin e Faqes kryesore dhe në faqen e aplikacioneve, pavarësisht nga kartat e posterave."</string>
     <string name="launcher_settings_row_size_desc">"Sa të mëdha janë aplikacionet në rreshtin e Faqes kryesore, me madhësitë e kartave të posterave."</string>
     <string name="launcher_settings_background_glow_desc">"Pas Faqes kryesore kur një aplikacion theksohet: një shkëlqim i zbehtë me ngjyrat e temës."</string>
-    <string name="launcher_settings_background_app_colour">"Ngjyra e aplikacionit"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Pas Faqes kryesore kur një aplikacion theksohet: një shkëlqim me ngjyrën kryesore të atij aplikacioni, si e kuqja për YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Pas Faqes kryesore kur një aplikacion theksohet: grafika e tij, e turbulluar."</string>
     <string name="launcher_settings_background_custom_desc">"Pas Faqes kryesore kur një aplikacion theksohet: një foto jotja."</string>
     <string name="launcher_settings_wallpaper_desc">"Një imazh nga memoria e televizorit ose një disk USB."</string>

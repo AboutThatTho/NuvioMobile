@@ -164,7 +164,7 @@ internal fun NowPlayingCardButton(
 }
 
 private fun openPlayingApp(context: Context, now: NowPlayingInfo) {
-    // Nuvio's own Music opens its Now Playing; a nuTube video opens again where the sound got to.
+    // Nuvio's own Music opens its page; a nuTube video opens again where the sound got to.
     if (now.source != com.nuvio.tv.core.media.NowPlayingSource.EXTERNAL) {
         NowPlaying.openInApp(now)
         return

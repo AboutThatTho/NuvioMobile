@@ -251,8 +251,6 @@
     <string name="launcher_settings_row_orientation_desc">"Liggende eller stående appfliser i appraden på Hjem og på Apper-siden, uansett hva plakatkortene bruker."</string>
     <string name="launcher_settings_row_size_desc">"Hvor store appene i appraden på Hjem er, i plakatkortenes størrelser."</string>
     <string name="launcher_settings_background_glow_desc">"Bak Hjem mens en app er uthevet: en dempet glød i temaets farger."</string>
-    <string name="launcher_settings_background_app_colour">"Appens farge"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Bak Hjem mens en app er uthevet: en glød i appens hovedfarge, for eksempel rød for YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Bak Hjem mens en app er uthevet: appens egen illustrasjon, uskarp."</string>
     <string name="launcher_settings_background_custom_desc">"Bak Hjem mens en app er uthevet: ditt eget bilde."</string>
     <string name="launcher_settings_wallpaper_desc">"Et bilde fra TV-ens lagring eller en USB-stasjon."</string>

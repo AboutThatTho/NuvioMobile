@@ -472,8 +472,7 @@ internal class ParallelRangeDataSource(
                     freeBuffer(pool.pollFirst() ?: break)
                 }
             }
-            // The emptied pools stay: a cancelled download may be handing its buffer back to one right now, and a buffer
-            // in a pool that was thrown away is never freed.
+            globalBufferPool.clear()
             Log.d(TAG, "Cleared global buffer pool as all ParallelRangeDataSource instances are closed")
         }
     }

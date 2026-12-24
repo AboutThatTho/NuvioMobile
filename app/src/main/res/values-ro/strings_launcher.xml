@@ -256,8 +256,6 @@
     <string name="launcher_settings_row_orientation_desc">"Dale late sau înalte în rândul de aplicații din Acasă și în pagina Aplicații, indiferent de cardurile cu postere."</string>
     <string name="launcher_settings_row_size_desc">"Cât de mari sunt aplicațiile din rândul din Acasă, la mărimile cardurilor cu postere."</string>
     <string name="launcher_settings_background_glow_desc">"În spatele paginii Acasă când o aplicație este selectată: o strălucire discretă în culorile temei."</string>
-    <string name="launcher_settings_background_app_colour">"Culoarea aplicației"</string>
-    <string name="launcher_settings_background_app_colour_desc">"În spatele paginii Acasă când o aplicație este selectată: o strălucire în culoarea principală a aplicației, de exemplu roșu pentru YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"În spatele paginii Acasă când o aplicație este selectată: grafica aplicației, estompată."</string>
     <string name="launcher_settings_background_custom_desc">"În spatele paginii Acasă când o aplicație este selectată: o imagine de-a ta."</string>
     <string name="launcher_settings_wallpaper_desc">"O imagine din memoria TV-ului sau de pe o unitate USB."</string>

@@ -260,8 +260,6 @@
     <string name="launcher_settings_row_orientation_desc">"אריחים לרוחב או לאורך בשורת האפליקציות במסך הבית ובעמוד האפליקציות, בלי קשר לכרטיסי הפוסטרים."</string>
     <string name="launcher_settings_row_size_desc">"כמה גדולות האפליקציות בשורה במסך הבית, בגדלים של כרטיסי הפוסטרים."</string>
     <string name="launcher_settings_background_glow_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: זוהר עמום בצבעי ערכת הנושא."</string>
-    <string name="launcher_settings_background_app_colour">"צבע האפליקציה"</string>
-    <string name="launcher_settings_background_app_colour_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: זוהר בצבע הראשי של האפליקציה, למשל אדום ל-YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: הגרפיקה שלה, מטושטשת."</string>
     <string name="launcher_settings_background_custom_desc">"מאחורי מסך הבית כשאפליקציה מסומנת: תמונה משלכם."</string>
     <string name="launcher_settings_wallpaper_desc">"תמונה מאחסון הטלוויזיה או מכונן USB."</string>

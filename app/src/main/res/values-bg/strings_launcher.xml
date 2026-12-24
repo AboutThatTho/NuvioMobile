@@ -255,8 +255,6 @@
     <string name="launcher_settings_row_orientation_desc">"Хоризонтални или вертикални плочки в реда в Начало и на страницата с приложения, независимо от картите с плакати."</string>
     <string name="launcher_settings_row_size_desc">"Колко големи са приложенията в реда в Начало, с размерите на картите с плакати."</string>
     <string name="launcher_settings_background_glow_desc">"Зад Начало, докато приложение е откроено: приглушено сияние в цветовете на темата ви."</string>
-    <string name="launcher_settings_background_app_colour">"Цвят на приложението"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Зад Начало, докато приложение е откроено: сияние в основния цвят на приложението, например червено за YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Зад Начало, докато приложение е откроено: неговото изображение, размазано."</string>
     <string name="launcher_settings_background_custom_desc">"Зад Начало, докато приложение е откроено: ваша картина."</string>
     <string name="launcher_settings_wallpaper_desc">"Изображение от паметта на телевизора или от USB устройство."</string>

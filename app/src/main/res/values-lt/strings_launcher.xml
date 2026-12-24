@@ -254,8 +254,6 @@
     <string name="launcher_settings_row_orientation_desc">"Horizontalios arba vertikalios programų plytelės Pagrindinio eilutėje ir Programų puslapyje, nepriklausomai nuo plakatų kortelių."</string>
     <string name="launcher_settings_row_size_desc">"Programų dydis Pagrindinio eilutėje pagal plakatų kortelių dydžius."</string>
     <string name="launcher_settings_background_glow_desc">"Už Pagrindinio, kai programa pažymėta: blausus švytėjimas jūsų temos spalvomis."</string>
-    <string name="launcher_settings_background_app_colour">"Programos spalva"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Už Pagrindinio, kai programa pažymėta: švytėjimas pagrindine tos programos spalva, pavyzdžiui, raudona „YouTube“."</string>
     <string name="launcher_settings_background_artwork_desc">"Už Pagrindinio, kai programa pažymėta: jos pačios paveikslėlis, sulietas."</string>
     <string name="launcher_settings_background_custom_desc">"Už Pagrindinio, kai programa pažymėta: jūsų paveikslėlis."</string>
     <string name="launcher_settings_wallpaper_desc">"Paveikslėlis iš TV atminties arba USB laikmenos."</string>

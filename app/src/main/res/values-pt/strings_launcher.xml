@@ -247,8 +247,6 @@
     <string name="launcher_settings_row_orientation_desc">"Blocos de apps na horizontal ou na vertical na fileira do Início e na página de apps, seja qual for o formato dos pôsteres."</string>
     <string name="launcher_settings_row_size_desc">"O tamanho dos apps na fileira do Início, nos mesmos tamanhos dos cartões de pôster."</string>
     <string name="launcher_settings_background_glow_desc">"Atrás do Início enquanto um app está destacado: um brilho suave nas cores do seu tema."</string>
-    <string name="launcher_settings_background_app_colour">"Cor do app"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Atrás do Início enquanto um app está destacado: um brilho na cor principal desse app, como vermelho para o YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Atrás do Início enquanto um app está destacado: a arte do próprio app, desfocada."</string>
     <string name="launcher_settings_background_custom_desc">"Atrás do Início enquanto um app está destacado: uma imagem sua."</string>
     <string name="launcher_settings_wallpaper_desc">"Uma imagem do armazenamento da TV ou de uma unidade USB."</string>

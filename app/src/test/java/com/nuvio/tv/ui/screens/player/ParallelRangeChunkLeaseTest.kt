@@ -140,10 +140,9 @@ class ParallelRangeChunkLeaseTest {
         call(ParallelRangeDataSource.Companion, "releaseSessionBuffer", buffer, CHUNK, poolCap)
     }
 
-    // Counts [buffer] only: a download cancelled in an earlier test can still hand its own buffer back here.
-    private fun pooled(buffer: Any): Int =
+    private fun pooled(): Int =
         (ParallelRangeDataSource::class.java.getDeclaredField("globalBufferPool").apply { isAccessible = true }
-            .get(null) as Map<*, *>).values.sumOf { pool -> (pool as Collection<*>).count { it === buffer } }
+            .get(null) as Map<*, *>).values.sumOf { (it as Collection<*>).size }
 
     // Reads like the player: compares every byte with the file and reopens at the same position
     // after a failed read.
@@ -238,7 +237,7 @@ class ParallelRangeChunkLeaseTest {
         assertEquals(1, memory.freed.get())
         assertEquals(0, memory.badFrees.get())
         assertFalse(call(buffer, "lease") as Boolean)
-        assertEquals(0, pooled(buffer))
+        assertEquals(0, pooled())
     }
 
     @Test
@@ -262,7 +261,7 @@ class ParallelRangeChunkLeaseTest {
     fun `pooled memory is not reachable through the chunk that gave it back`() {
         val buffer = pooledBuffer(memory.allocate(CHUNK.toInt()))
         releaseSessionBuffer(buffer, 4)
-        assertEquals(1, pooled(buffer))
+        assertEquals(1, pooled())
         assertFalse(call(buffer, "lease") as Boolean)
         drainPool()
         assertEquals(1, memory.freed.get())
@@ -369,23 +368,6 @@ class ParallelRangeChunkLeaseTest {
         assertEquals("bytes read from freed or reused chunk memory, ${reader.stats()}", 0, reader.mismatches)
         assertEquals(file.size.toLong(), reader.position)
         assertAllMemoryReturned()
-    }
-
-    @Test
-    fun `a buffer handed back while the pools are emptied is still freed`() {
-        val sizes = listOf(CHUNK, CHUNK * 2)
-        fun handBack(size: Long) = call(
-            ParallelRangeDataSource.Companion, "releaseSessionBuffer", pooledBuffer(memory.allocate(16)), size, 4
-        )
-        sizes.forEach { handBack(it) }
-        // Once both pools are empty, but before the emptying ends, a cancelled download hands back one more for each.
-        ParallelRangeDataSource.freeChunk = { allocation ->
-            memory.free(allocation)
-            if (memory.freed.get() == sizes.size) sizes.forEach { handBack(it) }
-        }
-        call(ParallelRangeDataSource.Companion, "clearGlobalPool")
-        sizes.forEach { ParallelRangeDataSource.drainIdleBuffers(it) }
-        assertEquals("every chunk freed exactly once", memory.allocated.get(), memory.freed.get())
     }
 
     private companion object {

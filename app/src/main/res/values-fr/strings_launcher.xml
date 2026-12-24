@@ -259,8 +259,6 @@
     <string name="launcher_settings_row_orientation_desc">"Tuiles d\'applis en paysage ou en portrait dans la rangée de l\'accueil et sur la page Applis, quel que soit le format des affiches."</string>
     <string name="launcher_settings_row_size_desc">"La taille des applis dans la rangée de l\'accueil, selon les tailles des affiches."</string>
     <string name="launcher_settings_background_glow_desc">"Derrière l\'accueil quand une appli est sélectionnée : une lueur discrète aux couleurs de votre thème."</string>
-    <string name="launcher_settings_background_app_colour">"Couleur de l\'appli"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Derrière l\'accueil quand une appli est sélectionnée : une lueur dans la couleur principale de cette appli, comme le rouge pour YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Derrière l\'accueil quand une appli est sélectionnée : l\'illustration de cette appli, floutée."</string>
     <string name="launcher_settings_background_custom_desc">"Derrière l\'accueil quand une appli est sélectionnée : une image à vous."</string>
     <string name="launcher_settings_wallpaper_desc">"Une image du stockage de votre TV ou d\'une clé USB."</string>

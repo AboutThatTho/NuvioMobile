@@ -261,8 +261,6 @@
     <string name="launcher_settings_row_orientation_desc">"Afiş kartları ne kullanırsa kullansın, uygulama satırında ve Uygulamalar sayfasında yatay veya dikey kutucuklar."</string>
     <string name="launcher_settings_row_size_desc">"Uygulama satırındaki uygulamaların boyutu, afiş kartlarının boyutlarında."</string>
     <string name="launcher_settings_background_glow_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: temanın renklerinde hafif bir parıltı."</string>
-    <string name="launcher_settings_background_app_colour">"Uygulama rengi"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: o uygulamanın ana renginde bir parıltı, örneğin YouTube için kırmızı."</string>
     <string name="launcher_settings_background_artwork_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: o uygulamanın bulanık görseli."</string>
     <string name="launcher_settings_background_custom_desc">"Bir uygulama vurgulanırken Ana sayfanın arkasında: kendi resmin."</string>
     <string name="launcher_settings_wallpaper_desc">"TV depolamasından veya USB sürücüden bir resim."</string>

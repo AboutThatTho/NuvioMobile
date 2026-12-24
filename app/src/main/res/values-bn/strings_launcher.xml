@@ -256,8 +256,6 @@
     <string name="launcher_settings_row_orientation_desc">"হোমের অ্যাপ সারি ও অ্যাপ পেজে আড়াআড়ি বা খাড়া টাইল, পোস্টার কার্ড যেমনই হোক।"</string>
     <string name="launcher_settings_row_size_desc">"হোমের অ্যাপ সারিতে অ্যাপ কত বড়, পোস্টার কার্ডের আকার অনুযায়ী।"</string>
     <string name="launcher_settings_background_glow_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: আপনার থিমের রঙে মৃদু আভা।"</string>
-    <string name="launcher_settings_background_app_colour">"অ্যাপের রঙ"</string>
-    <string name="launcher_settings_background_app_colour_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: সেই অ্যাপের মূল রঙে আভা, যেমন YouTube-এর জন্য লাল।"</string>
     <string name="launcher_settings_background_artwork_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: সেই অ্যাপের নিজের ছবি, ঝাপসা করা।"</string>
     <string name="launcher_settings_background_custom_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: আপনার নিজের ছবি।"</string>
     <string name="launcher_settings_wallpaper_desc">"টিভির স্টোরেজ বা USB ড্রাইভের একটি ছবি।"</string>

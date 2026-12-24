@@ -258,8 +258,6 @@
     <string name="launcher_settings_row_orientation_desc">"Riquadri delle app orizzontali o verticali nella riga App e nella pagina App, qualunque sia il formato delle locandine."</string>
     <string name="launcher_settings_row_size_desc">"Quanto sono grandi le app nella riga App, con le dimensioni delle locandine."</string>
     <string name="launcher_settings_background_glow_desc">"Dietro la Home mentre un\'app è evidenziata: un bagliore tenue nei colori del tuo tema."</string>
-    <string name="launcher_settings_background_app_colour">"Colore dell\'app"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Dietro la Home mentre un\'app è evidenziata: un bagliore nel colore principale di quell\'app, ad esempio rosso per YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Dietro la Home mentre un\'app è evidenziata: la grafica di quell\'app, sfocata."</string>
     <string name="launcher_settings_background_custom_desc">"Dietro la Home mentre un\'app è evidenziata: un\'immagine tua."</string>
     <string name="launcher_settings_wallpaper_desc">"Un\'immagine dalla memoria della TV o da un\'unità USB."</string>

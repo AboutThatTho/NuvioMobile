@@ -259,8 +259,6 @@
     <string name="launcher_settings_row_orientation_desc">"Iconos de apps horizontales o verticales en la fila de Inicio y en la página de apps, sea cual sea el formato de los pósteres."</string>
     <string name="launcher_settings_row_size_desc">"El tamaño de las apps en la fila de Inicio, según los tamaños de los pósteres."</string>
     <string name="launcher_settings_background_glow_desc">"Detrás de Inicio mientras una app está resaltada: un resplandor tenue con los colores de tu tema."</string>
-    <string name="launcher_settings_background_app_colour">"Color de la app"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Detrás de Inicio mientras una app está resaltada: un resplandor con el color principal de esa app, como rojo para YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Detrás de Inicio mientras una app está resaltada: la imagen de esa app, difuminada."</string>
     <string name="launcher_settings_background_custom_desc">"Detrás de Inicio mientras una app está resaltada: una imagen tuya."</string>
     <string name="launcher_settings_wallpaper_desc">"Una imagen del almacenamiento de la TV o de una unidad USB."</string>

@@ -257,8 +257,6 @@
     <string name="launcher_settings_row_orientation_desc">"Οριζόντια ή κάθετα πλακίδια στη σειρά εφαρμογών της Αρχικής και στη σελίδα εφαρμογών, όποιο κι αν έχουν οι κάρτες αφισών."</string>
     <string name="launcher_settings_row_size_desc">"Πόσο μεγάλες είναι οι εφαρμογές στη σειρά της Αρχικής, στα μεγέθη των καρτών αφισών."</string>
     <string name="launcher_settings_background_glow_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: απαλή λάμψη στα χρώματα του θέματος."</string>
-    <string name="launcher_settings_background_app_colour">"Χρώμα εφαρμογής"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: λάμψη στο κύριο χρώμα της εφαρμογής, όπως κόκκινο για το YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: τα δικά της γραφικά, θολωμένα."</string>
     <string name="launcher_settings_background_custom_desc">"Πίσω από την Αρχική όσο είναι επιλεγμένη μια εφαρμογή: μια δική σας εικόνα."</string>
     <string name="launcher_settings_wallpaper_desc">"Μια εικόνα από τον χώρο αποθήκευσης της τηλεόρασης ή δίσκο USB."</string>

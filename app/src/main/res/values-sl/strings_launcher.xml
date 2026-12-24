@@ -256,8 +256,6 @@
     <string name="launcher_settings_row_orientation_desc">"Ležeče ali pokončne ploščice aplikacij v vrstici na strani Domov in na strani Aplikacije, ne glede na kartice s plakati."</string>
     <string name="launcher_settings_row_size_desc">"Velikost aplikacij v vrstici na strani Domov, v velikostih kartic s plakati."</string>
     <string name="launcher_settings_background_glow_desc">"Za stranjo Domov, ko je aplikacija označena: nežen sij v barvah vaše teme."</string>
-    <string name="launcher_settings_background_app_colour">"Barva aplikacije"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Za stranjo Domov, ko je aplikacija označena: sij v glavni barvi te aplikacije, na primer rdeč za YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Za stranjo Domov, ko je aplikacija označena: njena lastna slika, zamegljena."</string>
     <string name="launcher_settings_background_custom_desc">"Za stranjo Domov, ko je aplikacija označena: vaša slika."</string>
     <string name="launcher_settings_wallpaper_desc">"Slika iz shrambe televizorja ali s pogona USB."</string>

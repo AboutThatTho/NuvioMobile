@@ -257,8 +257,6 @@
     <string name="launcher_settings_row_orientation_desc">"Vodoravne ili uspravne pločice aplikacija u redu na Početnoj i na stranici Aplikacije, bez obzira na poster kartice."</string>
     <string name="launcher_settings_row_size_desc">"Veličina aplikacija u redu na Početnoj, u veličinama poster kartica."</string>
     <string name="launcher_settings_background_glow_desc">"Iza Početne dok je aplikacija označena: prigušen sjaj u bojama tvoje teme."</string>
-    <string name="launcher_settings_background_app_colour">"Boja aplikacije"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Iza Početne dok je aplikacija označena: sjaj u glavnoj boji te aplikacije, na primer crvena za YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Iza Početne dok je aplikacija označena: njena sopstvena slika, zamućena."</string>
     <string name="launcher_settings_background_custom_desc">"Iza Početne dok je aplikacija označena: tvoja slika."</string>
     <string name="launcher_settings_wallpaper_desc">"Slika iz memorije TV-a ili sa USB diska."</string>

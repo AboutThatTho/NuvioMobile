@@ -260,8 +260,6 @@
     <string name="launcher_settings_row_orientation_desc">"Poziome lub pionowe kafelki w rzędzie aplikacji i na stronie Aplikacje, niezależnie od kart plakatów."</string>
     <string name="launcher_settings_row_size_desc">"Wielkość aplikacji w rzędzie, w rozmiarach kart plakatów."</string>
     <string name="launcher_settings_background_glow_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: delikatna poświata w kolorach motywu."</string>
-    <string name="launcher_settings_background_app_colour">"Kolor aplikacji"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: poświata w głównym kolorze tej aplikacji, na przykład czerwona dla YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: rozmyta grafika tej aplikacji."</string>
     <string name="launcher_settings_background_custom_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: twój własny obraz."</string>
     <string name="launcher_settings_wallpaper_desc">"Obraz z pamięci telewizora lub dysku USB."</string>

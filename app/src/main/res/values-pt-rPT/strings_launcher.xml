@@ -255,8 +255,6 @@
     <string name="launcher_settings_row_orientation_desc">"Mosaicos de apps na horizontal ou na vertical na fila de apps do Início e na página de apps, seja qual for o formato dos cartazes."</string>
     <string name="launcher_settings_row_size_desc">"O tamanho das apps na fila de apps do Início, nos tamanhos dos cartões de cartaz."</string>
     <string name="launcher_settings_background_glow_desc">"Atrás do Início enquanto uma app está realçada: um brilho ténue nas cores do seu tema."</string>
-    <string name="launcher_settings_background_app_colour">"Cor da app"</string>
-    <string name="launcher_settings_background_app_colour_desc">"Atrás do Início enquanto uma app está realçada: um brilho na cor principal dessa app, como vermelho para o YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Atrás do Início enquanto uma app está realçada: a imagem dessa app, desfocada."</string>
     <string name="launcher_settings_background_custom_desc">"Atrás do Início enquanto uma app está realçada: uma imagem sua."</string>
     <string name="launcher_settings_wallpaper_desc">"Uma imagem do armazenamento da TV ou de uma unidade USB."</string>
