@@ -80,7 +80,7 @@
     <string name="discover_premix_why_world">その国で作られたコメディや犯罪ものなどを、あなたに合わせて選びました。</string>
 
     <string name="discover_premix_own_decade">年代</string>
-    <string name="discover_premix_own_kind">種類</string>
+    <string name="discover_premix_own_kind">ジャンル</string>
     <string name="discover_premix_own_mood">気分</string>
     <string name="discover_premix_own_from">制作国</string>
     <string name="discover_premix_own_blend">好みとの近さ</string>
@@ -96,5 +96,5 @@
     <string name="discover_premix_too_few">合う番組が少ないです。別の年代を試してください。</string>
     <string name="discover_premix_no_link_skipped">%1$s のソースがないため、「ディスカバー」 は別のエピソードを選びました。</string>
     <string name="discover_premix_no_link_stopped">直近3話のソースがありません。再生でこのエピソードを試すか、リミックスしてください。</string>
-    <string name="discover_premix_none">この条件に合う番組はありません。別の年代や種類を試してください。</string>
+    <string name="discover_premix_none">この条件に合う番組はありません。別の年代やジャンルを試してください。</string>
 </resources>

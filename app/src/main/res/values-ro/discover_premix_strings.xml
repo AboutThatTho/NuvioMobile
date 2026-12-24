@@ -80,7 +80,7 @@
     <string name="discover_premix_why_world">Comedii, crimă și multe altele făcute acolo, alese pentru tine.</string>
 
     <string name="discover_premix_own_decade">Deceniu</string>
-    <string name="discover_premix_own_kind">Tip</string>
+    <string name="discover_premix_own_kind">Gen</string>
     <string name="discover_premix_own_mood">Stare</string>
     <string name="discover_premix_own_from">Origine</string>
     <string name="discover_premix_own_blend">Potrivire</string>
@@ -98,5 +98,5 @@
     <string name="discover_premix_too_few">Se potrivesc doar câteva seriale. Încearcă alt deceniu.</string>
     <string name="discover_premix_no_link_skipped">Nicio sursă pentru %1$s, așa că „Descoperă” a ales alt episod.</string>
     <string name="discover_premix_no_link_stopped">Nicio sursă pentru ultimele 3 episoade. Apasă Redă ca să încerci acest episod, sau Remixează.</string>
-    <string name="discover_premix_none">Nimic nu se potrivește cu aceste alegeri. Încearcă alt deceniu sau alt tip.</string>
+    <string name="discover_premix_none">Nimic nu se potrivește cu aceste alegeri. Încearcă alt deceniu sau alt gen.</string>
 </resources>

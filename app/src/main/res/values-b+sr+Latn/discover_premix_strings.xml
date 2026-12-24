@@ -80,7 +80,7 @@
     <string name="discover_premix_why_world">Komedije, krimići i još mnogo toga odande, izabrano za vas.</string>
 
     <string name="discover_premix_own_decade">Decenija</string>
-    <string name="discover_premix_own_kind">Vrsta</string>
+    <string name="discover_premix_own_kind">Žanr</string>
     <string name="discover_premix_own_mood">Raspoloženje</string>
     <string name="discover_premix_own_from">Odakle</string>
     <string name="discover_premix_own_blend">Podudarnost</string>
@@ -98,5 +98,5 @@
     <string name="discover_premix_too_few">Odgovara samo nekoliko serija. Probajte drugu deceniju.</string>
     <string name="discover_premix_no_link_skipped">Nema izvora za %1$s, pa je „Otkrijte” izabrao drugu epizodu.</string>
     <string name="discover_premix_no_link_stopped">Nema izvora za poslednje 3 epizode. Pritisnite Pusti da probate ovu, ili Ponovo izmešaj.</string>
-    <string name="discover_premix_none">Ništa ne odgovara ovom izboru. Probajte drugu deceniju ili vrstu.</string>
+    <string name="discover_premix_none">Ništa ne odgovara ovom izboru. Probajte drugu deceniju ili žanr.</string>
 </resources>

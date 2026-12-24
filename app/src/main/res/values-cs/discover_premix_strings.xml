@@ -80,7 +80,7 @@
     <string name="discover_premix_why_world">Komedie, krimi a další odtamtud, vybrané pro vás.</string>
 
     <string name="discover_premix_own_decade">Desetiletí</string>
-    <string name="discover_premix_own_kind">Druh</string>
+    <string name="discover_premix_own_kind">Žánr</string>
     <string name="discover_premix_own_mood">Nálada</string>
     <string name="discover_premix_own_from">Odkud</string>
     <string name="discover_premix_own_blend">Shoda</string>
@@ -99,5 +99,5 @@
     <string name="discover_premix_too_few">Vyhovuje jen pár seriálů. Zkuste jiné desetiletí.</string>
     <string name="discover_premix_no_link_skipped">Pro %1$s nejsou žádné zdroje, proto „Objevovat“ vybral jiný díl.</string>
     <string name="discover_premix_no_link_stopped">Pro poslední 3 díly nejsou žádné zdroje. Stiskněte Přehrát a zkuste tento, nebo Znovu zamíchat.</string>
-    <string name="discover_premix_none">Těmto volbám nic nevyhovuje. Zkuste jiné desetiletí nebo druh.</string>
+    <string name="discover_premix_none">Těmto volbám nic nevyhovuje. Zkuste jiné desetiletí nebo žánr.</string>
 </resources>

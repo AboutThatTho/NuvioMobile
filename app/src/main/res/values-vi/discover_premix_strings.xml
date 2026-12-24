@@ -80,7 +80,7 @@
     <string name="discover_premix_why_world">Phim hài, hình sự và nhiều hơn nữa sản xuất tại đó, chọn riêng cho bạn.</string>
 
     <string name="discover_premix_own_decade">Thập niên</string>
-    <string name="discover_premix_own_kind">Loại</string>
+    <string name="discover_premix_own_kind">Thể loại</string>
     <string name="discover_premix_own_mood">Tâm trạng</string>
     <string name="discover_premix_own_from">Từ đâu</string>
     <string name="discover_premix_own_blend">Mức hợp gu</string>
@@ -96,5 +96,5 @@
     <string name="discover_premix_too_few">Chỉ có ít chương trình phù hợp. Hãy thử thập niên khác.</string>
     <string name="discover_premix_no_link_skipped">Không có nguồn cho %1$s, nên “Khám phá” đã chọn tập khác.</string>
     <string name="discover_premix_no_link_stopped">Không có nguồn cho 3 tập gần nhất. Nhấn Xem để thử tập này, hoặc Trộn lại.</string>
-    <string name="discover_premix_none">Không có gì phù hợp với các lựa chọn này. Hãy thử thập niên hoặc loại khác.</string>
+    <string name="discover_premix_none">Không có gì phù hợp với các lựa chọn này. Hãy thử thập niên hoặc thể loại khác.</string>
 </resources>

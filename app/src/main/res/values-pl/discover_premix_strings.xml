@@ -80,7 +80,7 @@
     <string name="discover_premix_why_world">Komedie, kryminały i inne seriale stamtąd, wybrane dla Ciebie.</string>
 
     <string name="discover_premix_own_decade">Dekada</string>
-    <string name="discover_premix_own_kind">Rodzaj</string>
+    <string name="discover_premix_own_kind">Gatunek</string>
     <string name="discover_premix_own_mood">Nastrój</string>
     <string name="discover_premix_own_from">Skąd</string>
     <string name="discover_premix_own_blend">Dopasowanie</string>
@@ -99,5 +99,5 @@
     <string name="discover_premix_too_few">Pasuje tylko kilka seriali. Spróbuj innej dekady.</string>
     <string name="discover_premix_no_link_skipped">Brak źródeł dla %1$s, więc „Odkrywaj” wybrał inny odcinek.</string>
     <string name="discover_premix_no_link_stopped">Brak źródeł dla ostatnich 3 odcinków. Naciśnij Odtwórz, aby spróbować tego, lub Wymieszaj.</string>
-    <string name="discover_premix_none">Nic nie pasuje do tych wyborów. Spróbuj innej dekady lub rodzaju.</string>
+    <string name="discover_premix_none">Nic nie pasuje do tych wyborów. Spróbuj innej dekady lub gatunku.</string>
 </resources>

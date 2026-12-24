@@ -80,7 +80,7 @@
     <string name="discover_premix_why_world">Komedijos, kriminaliniai ir kiti ten sukurti serialai, parinkti jums.</string>
 
     <string name="discover_premix_own_decade">Dešimtmetis</string>
-    <string name="discover_premix_own_kind">Rūšis</string>
+    <string name="discover_premix_own_kind">Žanras</string>
     <string name="discover_premix_own_mood">Nuotaika</string>
     <string name="discover_premix_own_from">Iš kur</string>
     <string name="discover_premix_own_blend">Skonio derinys</string>
@@ -99,5 +99,5 @@
     <string name="discover_premix_too_few">Tinka tik keli serialai. Išbandykite kitą dešimtmetį.</string>
     <string name="discover_premix_no_link_skipped">%1$s šaltinių nėra, todėl „Atrasti“ pasirinko kitą seriją.</string>
     <string name="discover_premix_no_link_stopped">Paskutinių 3 serijų šaltinių nėra. Paspauskite Leisti, kad išbandytumėte šią, arba Maišyti iš naujo.</string>
-    <string name="discover_premix_none">Nieko nerasta pagal šiuos pasirinkimus. Išbandykite kitą dešimtmetį ar rūšį.</string>
+    <string name="discover_premix_none">Nieko nerasta pagal šiuos pasirinkimus. Išbandykite kitą dešimtmetį ar žanrą.</string>
 </resources>

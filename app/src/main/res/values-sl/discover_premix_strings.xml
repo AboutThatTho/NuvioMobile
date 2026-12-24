@@ -80,7 +80,7 @@
     <string name="discover_premix_why_world">Komedije, kriminalke in drugo, posneto tam, izbrano za vas.</string>
 
     <string name="discover_premix_own_decade">Desetletje</string>
-    <string name="discover_premix_own_kind">Vrsta</string>
+    <string name="discover_premix_own_kind">Žanr</string>
     <string name="discover_premix_own_mood">Razpoloženje</string>
     <string name="discover_premix_own_from">Od kod</string>
     <string name="discover_premix_own_blend">Ujemanje z okusom</string>
@@ -99,5 +99,5 @@
     <string name="discover_premix_too_few">Ustreza le nekaj serij. Poskusite z drugim desetletjem.</string>
     <string name="discover_premix_no_link_skipped">Ni virov za %1$s, zato je „Odkrij“ izbral drugo epizodo.</string>
     <string name="discover_premix_no_link_stopped">Ni virov za zadnje 3 epizode. Pritisnite Predvajaj, da poskusite to, ali Znova premešaj.</string>
-    <string name="discover_premix_none">Nič ne ustreza tem izbiram. Poskusite z drugim desetletjem ali vrsto.</string>
+    <string name="discover_premix_none">Nič ne ustreza tem izbiram. Poskusite z drugim desetletjem ali žanrom.</string>
 </resources>

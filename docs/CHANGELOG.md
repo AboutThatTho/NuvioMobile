@@ -222,5 +222,5 @@ Everything since 1.2.6-beta.1.
 - Phones and tablets no longer get the TV's Home screen setup. They open on a matching welcome screen where you sign in to Nuvio or skip it, with no QR code.
 - Tablets now respond to touch when held sideways too, the same as phones.
 - Create Your Own Channel: the line of text under the title is gone, so the top of the page has room to breathe.
-- Create Your Own Channel: the "Kind" row is now called "Genre".
+- Create Your Own Channel: the "Kind" row is now called "Genre", in every language.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.

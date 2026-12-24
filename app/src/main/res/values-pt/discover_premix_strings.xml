@@ -80,7 +80,7 @@
     <string name="discover_premix_why_world">Comédias, crime e muito mais feitos lá, escolhidos para ti.</string>
 
     <string name="discover_premix_own_decade">Década</string>
-    <string name="discover_premix_own_kind">Tipo</string>
+    <string name="discover_premix_own_kind">Género</string>
     <string name="discover_premix_own_mood">Disposição</string>
     <string name="discover_premix_own_from">Origem</string>
     <string name="discover_premix_own_blend">Afinidade</string>
@@ -98,5 +98,5 @@
     <string name="discover_premix_too_few">Só algumas séries servem. Experimenta outra década.</string>
     <string name="discover_premix_no_link_skipped">Sem fontes para %1$s, por isso o “Descobrir” escolheu outro episódio.</string>
     <string name="discover_premix_no_link_stopped">Sem fontes para os últimos 3 episódios. Carrega em Reproduzir para tentar este, ou em Voltar a misturar.</string>
-    <string name="discover_premix_none">Nada serve para estas escolhas. Experimenta outra década ou outro tipo.</string>
+    <string name="discover_premix_none">Nada serve para estas escolhas. Experimenta outra década ou outro género.</string>
 </resources>

@@ -76,7 +76,7 @@
     <string name="discover_premix_why_action">Aventura me shumë aksion, për gjithë familjen.</string>
     <string name="discover_premix_why_world">Komedi, krim dhe më shumë të bëra atje, të zgjedhura për ty.</string>
     <string name="discover_premix_own_decade">Dekada</string>
-    <string name="discover_premix_own_kind">Lloji</string>
+    <string name="discover_premix_own_kind">Zhanri</string>
     <string name="discover_premix_own_mood">Humori</string>
     <string name="discover_premix_own_from">Nga</string>
     <string name="discover_premix_own_blend">Përzierja</string>
@@ -93,5 +93,5 @@
     <string name="discover_premix_too_few">Përshtaten vetëm pak seriale. Provo një dekadë tjetër.</string>
     <string name="discover_premix_no_link_skipped">Nuk ka lidhje për %1$s, prandaj Discover zgjodhi një episod tjetër.</string>
     <string name="discover_premix_no_link_stopped">Nuk ka lidhje për 3 episodet e fundit. Shtyp Play për ta provuar, ose përziej sërish.</string>
-    <string name="discover_premix_none">Asgjë nuk i përshtatet këtyre zgjedhjeve. Provo një dekadë ose lloj tjetër.</string>
+    <string name="discover_premix_none">Asgjë nuk i përshtatet këtyre zgjedhjeve. Provo një dekadë ose zhanër tjetër.</string>
 </resources>

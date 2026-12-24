@@ -80,7 +80,7 @@
     <string name="discover_premix_why_world">Comedys, Krimis und mehr von dort, für dich ausgewählt.</string>
 
     <string name="discover_premix_own_decade">Jahrzehnt</string>
-    <string name="discover_premix_own_kind">Art</string>
+    <string name="discover_premix_own_kind">Genre</string>
     <string name="discover_premix_own_mood">Stimmung</string>
     <string name="discover_premix_own_from">Aus</string>
     <string name="discover_premix_own_blend">Geschmack</string>
@@ -97,5 +97,5 @@
     <string name="discover_premix_too_few">Nur wenige Serien passen. Probier ein anderes Jahrzehnt.</string>
     <string name="discover_premix_no_link_skipped">Keine Quellen für %1$s, deshalb hat „Entdecken“ eine andere Folge gewählt.</string>
     <string name="discover_premix_no_link_stopped">Keine Quellen für die letzten 3 Folgen. Drück auf Abspielen, um diese zu versuchen, oder auf Neu mischen.</string>
-    <string name="discover_premix_none">Nichts passt zu dieser Auswahl. Probier ein anderes Jahrzehnt oder eine andere Art.</string>
+    <string name="discover_premix_none">Nichts passt zu dieser Auswahl. Probier ein anderes Jahrzehnt oder ein anderes Genre.</string>
 </resources>

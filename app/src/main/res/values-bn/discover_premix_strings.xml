@@ -76,7 +76,7 @@
     <string name="discover_premix_why_action">প্রচুর অ্যাকশনসহ অভিযান, পুরো পরিবারের জন্য।</string>
     <string name="discover_premix_why_world">সেখানে তৈরি কমেডি, অপরাধ ও আরও অনেক কিছু, আপনার জন্য বাছা।</string>
     <string name="discover_premix_own_decade">দশক</string>
-    <string name="discover_premix_own_kind">ধরন</string>
+    <string name="discover_premix_own_kind">জঁর</string>
     <string name="discover_premix_own_mood">মুড</string>
     <string name="discover_premix_own_from">কোথা থেকে</string>
     <string name="discover_premix_own_blend">মিশ্রণ</string>
@@ -93,5 +93,5 @@
     <string name="discover_premix_too_few">অল্প কিছু শো মিলেছে। অন্য দশক চেষ্টা করুন।</string>
     <string name="discover_premix_no_link_skipped">%1$s-এর কোনো লিঙ্ক নেই, তাই Discover অন্য পর্ব বেছেছে।</string>
     <string name="discover_premix_no_link_stopped">শেষ ৩টি পর্বের কোনো লিঙ্ক নেই। এটি চেষ্টা করতে Play চাপুন, বা আবার এলোমেলো করুন।</string>
-    <string name="discover_premix_none">এই পছন্দে কিছু মেলে না। অন্য দশক বা ধরন চেষ্টা করুন।</string>
+    <string name="discover_premix_none">এই পছন্দে কিছু মেলে না। অন্য দশক বা জঁর চেষ্টা করুন।</string>
 </resources>
