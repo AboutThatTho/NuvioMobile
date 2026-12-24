@@ -436,10 +436,12 @@ private fun RecommendationsContent(
     val queued = rememberNuTubeQueue()
     var menuFor by remember { mutableStateOf<YtItem?>(null) }
     menuFor?.let { NuTubeQueueMenu(it) { menuFor = null } }
-    // A video taken out of the queue took the highlight with it.
+    // A video taken out of the queue took the highlight with it; the queue's row coming in pushed it out of sight.
+    val list = rememberLazyListState()
     val before = remember { intArrayOf(queued.size) }
     LaunchedEffect(queued.size) {
         if (queued.size < before[0]) runCatching { firstItemFocusRequester.requestFocus() }
+        else if (before[0] == 0 && queued.isNotEmpty()) list.animateScrollToItem(if (chapters.isEmpty()) 2 else 4)
         before[0] = queued.size
     }
     // Rows are named (key): the one with the highlight stays itself when the queue comes in above it.
@@ -457,6 +459,7 @@ private fun RecommendationsContent(
         }
 
         LazyColumn(
+            state = list,
             modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
