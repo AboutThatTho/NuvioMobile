@@ -797,7 +797,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Лінія над Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Стиснути меню, щоб умістити"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Коли сторінок більше, ніж уміщується на екрані, меню трохи зменшується."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Повернути звичайний порядок"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Скинути порядок"</string>
     <string name="iptv_side_menu_discover">Навігатор</string>
     <string name="iptv_side_menu_on_home">"На Головній"</string>
     <string name="iptv_side_menu_the_calendar">"Календар"</string>
@@ -924,7 +924,7 @@
     <string name="iptv_settings_pick_another_page_first">"Спочатку виберіть іншу сторінку в «Відкривати застосунок на»"</string>
     <string name="iptv_settings_search_subtitle">"Пошук фільмів, шоу, каналів і On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Ваші збережені фільми та шоу"</string>
-    <string name="iptv_settings_discover_subtitle">"Перегляд за жанром, мережею та іншим"</string>
+    <string name="iptv_settings_discover_subtitle">"Добірка за вашим смаком, Мікси і перегляд за жанром."</string>
     <string name="iptv_settings_in_the_menu">"У меню"</string>
     <string name="iptv_settings_inside_search">"Усередині пошуку"</string>
     <string name="iptv_settings_off">"Вимкнено"</string>

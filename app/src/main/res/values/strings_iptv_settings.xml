@@ -945,7 +945,7 @@
     <string name="iptv_settings_pick_another_page_first">"Pick another page in Open the App On first"</string>
     <string name="iptv_settings_search_subtitle">"Search movies, shows, channels and On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Your saved movies and shows"</string>
-    <string name="iptv_settings_discover_subtitle">"Picks from your taste, Mixes, and browsing by genre."</string>
+    <string name="iptv_settings_discover_subtitle">"Picks from your taste, your own channels, and browsing by genre."</string>
     <string name="iptv_settings_in_the_menu">"In the menu"</string>
     <string name="iptv_settings_inside_search">"Inside Search"</string>
     <string name="iptv_settings_off">"Off"</string>

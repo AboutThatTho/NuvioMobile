@@ -794,7 +794,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Čiara nad Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Zmenšiť ponuku, aby sa zmestila"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Keď je viac stránok, ako sa zmestí na obrazovku, ponuka sa trochu zmenší."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Vrátiť obvyklé poradie"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Obnoviť poradie"</string>
     <string name="iptv_side_menu_discover">Objavovať</string>
     <string name="iptv_side_menu_on_home">"Na domovskej obrazovke"</string>
     <string name="iptv_side_menu_the_calendar">"Kalendár"</string>
@@ -921,7 +921,7 @@
     <string name="iptv_settings_pick_another_page_first">"Najprv vyberte inú stránku v časti Otvoriť aplikáciu na"</string>
     <string name="iptv_settings_search_subtitle">"Hľadať filmy, programy, kanály a On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Vaše uložené filmy a programy"</string>
-    <string name="iptv_settings_discover_subtitle">"Prehliadať podľa žánru, siete a ďalších"</string>
+    <string name="iptv_settings_discover_subtitle">"Výber podľa vášho vkusu, Mixy a prehliadanie podľa žánru."</string>
     <string name="iptv_settings_in_the_menu">"V ponuke"</string>
     <string name="iptv_settings_inside_search">"Vo vyhľadávaní"</string>
     <string name="iptv_settings_off">"Vypnuté"</string>

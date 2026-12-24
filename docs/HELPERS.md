@@ -429,6 +429,8 @@ to change a line, change the KDoc.
   - `stopHeldLeft()`: Left held down stops at the first item in here instead of running on into the side menu; a fresh press goes on.
 - `HeroMetadataFormatter.kt`
   - `formatHeroRuntime()`
+- `IgnoreHeldSelect.kt`
+  - `ignoreHeldSelect()`: On a page opened by holding OK: the press still held down does nothing here, only a fresh one counts.
 - `ImeTeardownKeyBypass.kt`
   - `ImeTeardownKeyBypass`: Keeps D-pad keys away from a keyboard (IME) that the system is tearing down.
   - `imeTeardownKeyBypass()`: Applies [bypass] to D-pad keys while focus is anywhere inside this modifier.

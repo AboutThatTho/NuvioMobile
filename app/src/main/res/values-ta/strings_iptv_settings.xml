@@ -792,7 +792,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Live TV-க்கு மேலே கோடு"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"பொருந்தும்படி மெனுவைச் சுருக்கவும்"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"திரையில் பொருந்தாத அளவுக்கு அதிகப் பக்கங்கள் இருக்கும்போது, மெனு சற்று சிறியதாகும்."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"வழக்கமான வரிசையை மீண்டும் வைக்கவும்"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"வரிசையை மீட்டமை"</string>
     <string name="iptv_side_menu_discover">கண்டறிதல்</string>
     <string name="iptv_side_menu_on_home">"முகப்பில்"</string>
     <string name="iptv_side_menu_the_calendar">"நாட்காட்டி"</string>
@@ -919,7 +919,7 @@
     <string name="iptv_settings_pick_another_page_first">"முதலில் செயலி திறக்கும் பக்கத்தில் வேறு பக்கத்தைத் தேர்ந்தெடுக்கவும்"</string>
     <string name="iptv_settings_search_subtitle">"திரைப்படங்கள், நிகழ்ச்சிகள், சேனல்கள் மற்றும் On Demand-ஐத் தேடவும்"</string>
     <string name="iptv_settings_library_subtitle">"உங்கள் சேமிக்கப்பட்ட திரைப்படங்கள் மற்றும் நிகழ்ச்சிகள்"</string>
-    <string name="iptv_settings_discover_subtitle">"வகை, நெட்வொர்க் மற்றும் பலவற்றால் உலாவவும்"</string>
+    <string name="iptv_settings_discover_subtitle">"உங்கள் ரசனைக்கேற்ற தேர்வுகள், சேனல்கள் மற்றும் வகை வாரியாக உலாவல்."</string>
     <string name="iptv_settings_in_the_menu">"மெனுவில்"</string>
     <string name="iptv_settings_inside_search">"தேடலுக்குள்"</string>
     <string name="iptv_settings_off">"முடக்கம்"</string>

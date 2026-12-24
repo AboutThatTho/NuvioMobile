@@ -799,7 +799,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"خط فوق Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"تصغير القائمة لتناسب"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"عندما تكون الصفحات أكثر مما يتسع على الشاشة، تصغر القائمة قليلًا."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"إعادة الترتيب المعتاد"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"إعادة ضبط الترتيب"</string>
     <string name="iptv_side_menu_discover">استكشاف</string>
     <string name="iptv_side_menu_on_home">"في الرئيسية"</string>
     <string name="iptv_side_menu_the_calendar">"التقويم"</string>
@@ -926,7 +926,7 @@
     <string name="iptv_settings_pick_another_page_first">"اختر صفحة أخرى في «فتح التطبيق على» أولًا"</string>
     <string name="iptv_settings_search_subtitle">"البحث في الأفلام والعروض والقنوات وOn Demand"</string>
     <string name="iptv_settings_library_subtitle">"أفلامك وعروضك المحفوظة"</string>
-    <string name="iptv_settings_discover_subtitle">"التصفح حسب النوع والشبكة والمزيد"</string>
+    <string name="iptv_settings_discover_subtitle">"اختيارات حسب ذوقك، والمزيج، والتصفح حسب النوع."</string>
     <string name="iptv_settings_in_the_menu">"في القائمة"</string>
     <string name="iptv_settings_inside_search">"داخل البحث"</string>
     <string name="iptv_settings_off">"متوقف"</string>

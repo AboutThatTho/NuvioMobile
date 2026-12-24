@@ -1589,10 +1589,12 @@ internal fun MetaDetailsContent(
                         onDownloadMovie = if (isSeries) null else onDownload?.let { { it(null) } },
                         onPlayClick = { heroPlayClick() },
                         isPlayEnabled = isPlayEnabled,
-                        onPlayLongPress = if (isPlayEnabled && (showManualPlayOption || nextToWatch?.isResume == true)) {
-                            { showHeroPlayOptionsDialog = true }
-                        } else {
-                            null
+                        // Holding Play opens the sources; a title to resume has Start from Beginning too, so a menu.
+                        onPlayLongPress = when {
+                            !isPlayEnabled -> null
+                            nextToWatch?.isResume == true -> ({ showHeroPlayOptionsDialog = true })
+                            showManualPlayOption -> ({ heroPlayManualClick() })
+                            else -> null
                         },
                         isInLibrary = isInLibrary,
                         onToggleLibrary = onToggleLibrary,
