@@ -8,6 +8,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.key.Key
@@ -18,9 +21,11 @@ import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.longClick
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performKeyInput
@@ -30,6 +35,7 @@ import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.mui.MuiFocusBox
+import com.nuvio.tv.livetv.mui.MuiTopRound
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
@@ -133,5 +139,22 @@ class NuvioTileTest {
         val name = compose.onNodeWithText("Songs, Albums", substring = true).fetchSemanticsNode().boundsInRoot
         val scan = compose.onNodeWithText("Scan").fetchSemanticsNode().boundsInRoot
         assertTrue("name $name, Scan $scan", scan.top >= name.bottom)
+    }
+
+    @Test
+    fun `a highlighted gear stays a gear, and an icon that needs its name shows it`() {
+        show {
+            Row {
+                MuiTopRound(Icons.Default.Settings, "Calendar settings", iconOnly = true) {}
+                MuiTopRound(Icons.Default.Star, "Follow") {}
+            }
+        }
+        compose.onNodeWithContentDescription("Calendar settings").performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        compose.onNodeWithContentDescription("Calendar settings").assertIsFocused()
+        compose.onNodeWithText("Calendar settings").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Follow").performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        compose.onNodeWithText("Follow").assertIsDisplayed()
     }
 }

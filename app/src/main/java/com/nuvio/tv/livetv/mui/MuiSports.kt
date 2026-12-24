@@ -492,7 +492,7 @@ internal fun MuiSportsScreen(
                     selected = settings.hideScores) { vm.repo.updateSettings { it.copy(hideScores = !it.hideScores) } }
                 if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) MuiTopRound(Icons.Outlined.GridView, stringResource(R.string.mui_multiview)) { onOpenMultiview(vm.prepareMultiview()) }
                 MuiTopRound(Icons.Filled.StarBorder, stringResource(R.string.mui_follow)) { followTab = MuiFollowTab.TEAMS; followOpen = true }
-                MuiTopRound(Icons.Filled.Settings, stringResource(R.string.msp_sports_settings)) { onOpenSettings() }
+                MuiTopRound(Icons.Filled.Settings, stringResource(R.string.msp_sports_settings), iconOnly = true) { onOpenSettings() }
             }
             if (upright) MuiSportsUprightBar(pageButtons) {
                 mainTabs()

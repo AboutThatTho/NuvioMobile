@@ -1354,6 +1354,7 @@ internal fun MuiTab(
 /**
  * A round top-bar button (Sports board): an icon, and its name beside it while it is highlighted. Used on every new-look top bar.
  * [showName]: show the name without the highlight too (Sports' picked sport). A page's main tabs are [MuiTab].
+ * [iconOnly]: never the name, for a picture everyone knows: every page's gear and magnifying glass (docs/THEME.md).
  * [badge]: a small count on the round icon while the name is hidden (Recordings' Scheduled / Series).
  */
 @Composable
@@ -1364,6 +1365,7 @@ internal fun MuiTopRound(
     modifier: Modifier = Modifier,
     requester: FocusRequester? = null,
     showName: Boolean = false,
+    iconOnly: Boolean = false,
     badge: String? = null,
     onFocusChange: (Boolean) -> Unit = {},
     onLong: (() -> Unit)? = null,
@@ -1374,7 +1376,7 @@ internal fun MuiTopRound(
         onLong = onLong, onClick = onClick,
     ) { focused ->
         val fg = muiButtonText(focused, selected)
-        val named = focused || showName
+        val named = !iconOnly && (focused || showName)
         Box {
             Row(
                 Modifier.height(MuiTopBarHeight).widthIn(min = MuiTopBarHeight).muiButton(focused, selected, Mui.Card)

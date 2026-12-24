@@ -151,7 +151,7 @@ internal fun MuiCalendarChrome(
             filters.forEach { f -> MuiTab(f.label, selected = f.selected, onClick = f.onClick) }
         }
         // A plain round ⚙, like the other round buttons; its name shows while highlighted.
-        val gear: @Composable () -> Unit = { MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_cal_settings), onClick = onSettings) }
+        val gear: @Composable () -> Unit = { MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_cal_settings), iconOnly = true, onClick = onSettings) }
         if (upright) MobileTopLine(Modifier.height(MuiTopBarRowHeight), buttons = gear, tabs = views)
         else Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
             Row(Modifier.weight(1f).muiTabStrip(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {

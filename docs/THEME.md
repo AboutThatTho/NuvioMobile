@@ -137,6 +137,8 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
 - **Main tabs are words only, as Library's**: `NuvioTab`, or `MuiTab` on the redesigned pages. No icon beside the name.
   Only Sports' sports are symbols (there are too many to spell out; the picked one shows its name), and Discover's
   kind button has an arrow, as it opens a list. Round buttons that aren't tabs (search, settings, tools) stay icons.
+- A gear and a magnifying glass at the top of a page stay plain icons when highlighted (`MuiTopRound(iconOnly = true)`,
+  `NuvioRoundButton`). An icon that needs explaining shows its name while highlighted.
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
