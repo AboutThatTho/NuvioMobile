@@ -73,6 +73,13 @@ internal fun NuTubeWindowPicture(videoId: String) {
         factory = { TextureView(it).also { view -> player.setVideoTextureView(view) } },
         modifier = Modifier.fillMaxSize()
     )
-    // The video's still until its picture is there, instead of an empty window.
-    if (!drawn) AsyncImage("https://i.ytimg.com/vi/$videoId/hqdefault.jpg", contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+    // The video's still until its picture is there, instead of an empty window. Before the sound is ready the picture
+    // stands at the video's first moment, often black.
+    var heard by remember(videoId) { mutableStateOf(false) }
+    LaunchedEffect(videoId) {
+        while (InAppMusic.currentPositionMs() <= 0L) delay(200L)
+        delay(300L) // The picture's jump to it
+        heard = true
+    }
+    if (!drawn || !heard) AsyncImage("https://i.ytimg.com/vi/$videoId/hqdefault.jpg", contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
 }

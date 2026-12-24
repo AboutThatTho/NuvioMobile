@@ -1015,7 +1015,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeChannelPage.kt`: NuTubeChannel, loadChannelDetails(), channelNewestVideo(), toggleChannelSubscribe(), channelRows(), NuTubeChannelBackdrop(), NuTubeChannelHeader()
 - `NuTubeColors.kt`: NuTubeColors
 - `NuTubeComments.kt`: CommentsBackground, CommentRow, CommentItemRow(), CommentsSortBar()
-- `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeFullScreenDrag()
+- `NuTubeFullScreenDrag.kt`: NuTubeShrink, nuTubeBackdrop(), nuTubeFullScreenDrag()
 - `NuTubeHomeFeed.kt`: NuTubeHomeVideo, NuTubeHomeFeed
 - `NuTubeLinks.kt`: NuTubeLinks, openLink()
 - `NuTubeOldNames.kt`: NuTubeOldNames
@@ -1419,6 +1419,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeStartupBufferPolicyTest.kt`: NuTubeStartupBufferPolicyTest
 - `NuTubeStreamRefreshTest.kt`: NuTubeStreamRefreshTest
 - `NuTubeTimesTest.kt`: NuTubeTimesTest
+- `NuTubeTouchTest.kt`: NuTubeTouchTest
 - `YouTubeContentRegionTest.kt`: YouTubeContentRegionTest
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest

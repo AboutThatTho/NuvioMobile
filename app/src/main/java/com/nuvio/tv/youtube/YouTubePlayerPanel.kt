@@ -436,6 +436,13 @@ private fun RecommendationsContent(
     val queued = rememberNuTubeQueue()
     var menuFor by remember { mutableStateOf<YtItem?>(null) }
     menuFor?.let { NuTubeQueueMenu(it) { menuFor = null } }
+    // A video taken out of the queue took the highlight with it.
+    val before = remember { intArrayOf(queued.size) }
+    LaunchedEffect(queued.size) {
+        if (queued.size < before[0]) runCatching { firstItemFocusRequester.requestFocus() }
+        before[0] = queued.size
+    }
+    // Rows are named (key): the one with the highlight stays itself when the queue comes in above it.
     Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             Text(
@@ -454,10 +461,10 @@ private fun RecommendationsContent(
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             if (chapters.isNotEmpty()) {
-                item {
+                item(key = "chaptersTitle") {
                     Text(stringResource(R.string.nutube_chapters), style = MaterialTheme.typography.titleSmall, color = TextMain)
                 }
-                item {
+                item(key = "chapters") {
                     LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(chapters.size) { index ->
                             val (chapterTitle, startMs) = chapters[index]
@@ -477,10 +484,10 @@ private fun RecommendationsContent(
             }
 
             if (queued.isNotEmpty()) {
-                item { Text(stringResource(R.string.iptv_od_queue), style = MaterialTheme.typography.titleSmall, color = TextMain) }
-                item {
+                item(key = "queueTitle") { Text(stringResource(R.string.iptv_od_queue), style = MaterialTheme.typography.titleSmall, color = TextMain) }
+                item(key = "queue") {
                     LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        items(queued.size) { index ->
+                        items(queued.size, key = { queued[it].videoId.orEmpty() }) { index ->
                             val item = queued[index]
                             RecommendationCard(
                                 title = item.title, detail = item.author.orEmpty(), badge = item.badge, thumbnail = item.thumbnail,
@@ -490,7 +497,7 @@ private fun RecommendationsContent(
                     }
                 }
             }
-            item {
+            item(key = "relatedTitle") {
                 Text(stringResource(R.string.nutube_related_suggestions), style = MaterialTheme.typography.titleSmall, color = TextMain)
             }
             if (related.isEmpty() && loading) {
@@ -498,7 +505,7 @@ private fun RecommendationsContent(
             } else if (related.isEmpty()) {
                 item { Text(stringResource(R.string.nutube_no_recommendations), style = MaterialTheme.typography.bodySmall, color = TextMuted) }
             } else {
-                item {
+                item(key = "related") {
                     LazyRow(contentPadding = CARD_ROW_ROOM, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         items(related.size) { index ->
                             val item = related[index]

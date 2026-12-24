@@ -15,6 +15,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
@@ -34,6 +36,9 @@ object NuTubeShrink {
     var amount by mutableFloatStateOf(0f)
         internal set
 }
+
+/** Black behind the video; gone while it is pulled away, so no black hole stays behind. */
+fun Modifier.nuTubeBackdrop(): Modifier = drawBehind { if (NuTubeShrink.amount == 0f) drawRect(Color.Black) } // theme-check: ok: behind a video
 
 /**
  * Phone, as in the YouTube app. On an upright nuTube video: drag up for full screen, or down to send it to the small

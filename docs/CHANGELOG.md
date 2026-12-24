@@ -126,6 +126,7 @@ Everything since 1.2.6-beta.1.
 - Previous and Next only show when you're playing from a playlist, and follow its order. Next also shows when there are videos in your queue.
 - A play queue: hold OK on a video for Play Next or Add to Queue. The queue plays before anything else, and you can see it above the related videos.
 - Hold OK while a video plays to watch at 2x speed, and let go to return to normal.
+- Picking a related video no longer loads forever when the video you were watching was opened from Home.
 - A Description button in the player. Press OK on a time in the description to jump there.
 - Quick settings drop down from your profile picture.
 - Preview on Highlight is one setting: With Sound, No Sound or Off. Your current choice carries over.

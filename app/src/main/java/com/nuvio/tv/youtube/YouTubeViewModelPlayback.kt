@@ -243,6 +243,7 @@ fun YouTubeViewModel.start(item: YtItem, from: List<YtItem>, onOpen: (YtItem) ->
     }
     val id = item.videoId ?: return
     Log.i(TAG, "start video=$id title=${item.title}")
+    NuTubeQueue.remove(id)
     if (prefetchLookupId != id) cancelPrefetchLookup()
     seedResume(item)
     queueFrom(item, from)

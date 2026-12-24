@@ -36,6 +36,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import com.nuvio.tv.mobile.MobilePlayerButtons
 import com.nuvio.tv.youtube.NuTubeUprightPanelRoom
 import com.nuvio.tv.youtube.NuTubeTouchHints
+import com.nuvio.tv.youtube.nuTubeBackdrop
 import com.nuvio.tv.youtube.nuTubeFullScreenDrag
 import com.nuvio.tv.youtube.nuTubeTouch
 import androidx.compose.foundation.border
@@ -671,7 +672,7 @@ fun PlayerScreen(
         modifier = Modifier
             .zIndex(if (uprightNow) 1f else 0f) // Fork: over the page under it while it shrinks to the small window
             .then(if (uprightNow && !playerPanelOpen) Modifier.fillMaxWidth().aspectRatio(16f / 9f) else Modifier.fillMaxSize()) // Fork: nuTube upright on a phone; an open panel gets the room under the video
-            .then(if (transparentLetterbox) Modifier else Modifier.background(Color.Black))
+            .then(if (transparentLetterbox) Modifier else Modifier.nuTubeBackdrop())
             .focusRequester(containerFocusRequester)
             .focusable(enabled = uiState.error == null)
             .then(if (nuTubeTouch != null) Modifier.nuTubeTouch(nuTubeTouch, enabled = !playerPanelOpen, sideways = !uprightNow) { viewModel.onEvent(PlayerEvent.OnToggleControls) } else Modifier)
@@ -1599,6 +1600,7 @@ fun PlayerScreen(
             !uiState.showSubtitleOverlay &&
             !uiState.showSubtitleStylePanel &&
             !(uiState.showSpeedDialog || uiState.showDiscTitlesDialog) && !uiState.showZoomDialog &&
+            !uiState.showYouTubePanel && // Fork: the clock lay on its first card
             !uiState.showMoreDialog &&
             !uiState.showDisplayModeInfo &&
             !postPlayRecommendationState.isVisible
