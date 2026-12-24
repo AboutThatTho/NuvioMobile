@@ -148,13 +148,8 @@ internal object LauncherSetup {
         preferences(context).edit().putBoolean(NATIVE_HOME_OBSERVED, false).apply()
     }
 
-    /** A phone (narrow screen) is never asked to become the launcher. */
-    private fun isPhone(context: Context): Boolean {
-        val c = context.resources.configuration
-        // A TV is never a phone: most 1080p TV boxes report a 540dp short side.
-        return (c.uiMode and android.content.res.Configuration.UI_MODE_TYPE_MASK) != android.content.res.Configuration.UI_MODE_TYPE_TELEVISION &&
-            c.smallestScreenWidthDp < 600
-    }
+    /** A phone or tablet is never asked to become the launcher. */
+    private fun isPhone(context: Context): Boolean = com.nuvio.tv.mobile.MobileMode.isPhoneDevice(context)
 
     internal const val AUTO_REQUEST_ATTEMPTED = "auto_home_request_attempted"
     internal const val REQUEST_FAILED = "native_home_request_failed"
