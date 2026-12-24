@@ -2,14 +2,22 @@ package com.nuvio.tv.music
 
 import android.content.Context
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
 import androidx.compose.ui.input.InputModeManager
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInputModeManager
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.music.bitchord.data.model.BrowseType
@@ -19,6 +27,7 @@ import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.ShelfLayout
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.domain.model.AppFont
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
@@ -124,6 +133,43 @@ class MusicPagesTest {
         val prefs = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("listenbrainz", Context.MODE_PRIVATE)
         MusicListenBrainz.javaClass.getDeclaredField("prefs").apply { isAccessible = true }.set(MusicListenBrainz, prefs)
         check { MusicListenBrainzCard {} }
+    }
+
+    /** The height of the hero's Play text with [title], and of the hero itself. */
+    private fun heroHeights(vararg titles: String, font: AppFont, fontScale: Float = 1f): List<Pair<Float, Float>> {
+        asTelevision()
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale)) {
+                NuvioTheme(appFont = font) { MusicTextTheme { Column(Modifier.verticalScroll(rememberScrollState())) {
+                    titles.forEach { title ->
+                        val pick = MusicHeroPick(HomeShelf("Recently played", listOf(ShelfItem(title, "Artist", "https://a.invalid/1", "t1", null))), 0)
+                        Box(Modifier.testTag("hero")) { MusicHero(listOf(pick), MusicHeroState(), {}, {}) }
+                    }
+                } } }
+            }
+        }
+        settle()
+        val heroes = compose.onAllNodesWithTag("hero").fetchSemanticsNodes()
+        val play = compose.onAllNodesWithText("Play", useUnmergedTree = true).fetchSemanticsNodes()
+        assertEquals(titles.size, play.size)
+        return play.zip(heroes) { text, hero -> text.size.height.toFloat() to hero.size.height.toFloat() }
+    }
+
+    private fun twoLines(font: AppFont) {
+        val (short, two) = heroHeights("Song", long, font = font)
+        assertEquals("the Play text", short.first, two.first, 0.5f)
+        assertEquals("the hero, or the rows under it would jump", short.second, two.second, 0.5f)
+    }
+
+    @Test fun `a two line title leaves the hero's Play button whole in Inter`() = twoLines(AppFont.INTER)
+    @Test fun `a two line title leaves the hero's Play button whole in DM Sans`() = twoLines(AppFont.DM_SANS)
+    @Test fun `a two line title leaves the hero's Play button whole in Open Sans`() = twoLines(AppFont.OPEN_SANS)
+
+    @Test
+    fun `a two line title leaves the hero's Play button whole with big text`() {
+        val (short, two) = heroHeights("Song", long, font = AppFont.OPEN_SANS, fontScale = 1.3f)
+        assertEquals(short.first, two.first, 0.5f)
     }
 
     @Test

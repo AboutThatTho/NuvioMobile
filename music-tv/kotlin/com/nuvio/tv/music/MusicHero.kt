@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ChevronRight
@@ -88,9 +89,10 @@ internal class MusicHeroState {
     var inView by mutableStateOf(true)
 }
 
-private val HERO_HEIGHT = 194.dp
+/** Room for a two line title in every font, so the rows stay put from pick to pick; bigger text makes the hero taller. */
+private val HERO_HEIGHT = 204.dp
 /** The hero's picture goes from the top of the screen, behind the tabs, to just under the hero. */
-private val BACKDROP_HEIGHT = 300.dp
+private val BACKDROP_HEIGHT = 310.dp
 
 /** The hero's picture, from the very top of the screen. */
 @Composable
@@ -165,7 +167,7 @@ internal fun MusicHero(picks: List<MusicHeroPick>, state: MusicHeroState, onPlay
         Column(
             Modifier
                 .fillMaxWidth()
-                .height(HERO_HEIGHT)
+                .heightIn(min = HERO_HEIGHT)
                 .padding(horizontal = 26.dp)
                 .onFocusChanged { focused = it.hasFocus },
             verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.Bottom)
