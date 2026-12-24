@@ -46,7 +46,6 @@
     <string name="music_integrations_username">"Používateľské meno"</string>
     <string name="music_integrations_password">"Heslo"</string>
     <string name="music_integrations_importing">"Importuje sa…"</string>
-    <string name="music_integrations_syncing">"Synchronizácia…"</string>
     <string name="music_server">"Server"</string>
     <string name="music_connecting">"Pripája sa…"</string>
     <string name="music_webdav_connect_button">"Pripojiť"</string>
@@ -244,8 +243,8 @@
     <string name="music_p2_download_failed_retry">"Sťahovanie zlyhalo · vyberte na zopakovanie"</string>
     <string name="music_p2_songs_you_like_heart">"Tu sa zobrazia skladby, ktoré sa vám páčia. Použite srdce v Práve hrá."</string>
     <string name="music_p2_sign_in_to_see_liked">"Prihláste sa do YouTube Music a zobrazia sa vaše obľúbené skladby a playlisty."</string>
+    <string name="music_spotify_about">"Vaše playlisty a obľúbené skladby zo Spotify priamo v Hudbe."</string>
     <string name="music_integrations_spotify_account">"váš účet Spotify"</string>
-    <string name="music_integrations_spotify_subtitle">"Prihláste sa na tomto televízore alebo importujte verejný playlist."</string>
     <string name="music_p2_playing_from_source">"PREHRÁVA SA Z %1$s"</string>
     <string name="music_sources_lossless_needed">"Preskočené: tento zdroj vyžaduje výstup cez HDMI, USB alebo kábel."</string>
     <string name="music_sources_none_added">"Nič nepridané"</string>
@@ -282,7 +281,6 @@
     <string name="music_gemini_recents">"Nedávno prehrané"</string>
     <string name="music_integrations_setup_webdav">"Nastaviť WebDAV"</string>
     <string name="music_integrations_add_source">"Pridať zdroj"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Prihlásiť sa do Spotify na tomto TV"</string>
     <string name="music_integrations_lastfm_username">"Používateľské meno Last.fm"</string>
     <string name="music_integrations_or_import">"Alebo importujte verejný playlist"</string>
     <string name="music_integrations_close">"Zavrieť integrácie"</string>
@@ -298,7 +296,6 @@
     <string name="music_integrations_import_failed">"Playlist sa nepodarilo importovať."</string>
     <string name="music_integrations_navidrome_help">"Prepojte hudobný server Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"Prihlásiť sa"</string>
-    <string name="music_integrations_sync_spotify">"Synchronizovať playlisty a obľúbené"</string>
     <string name="music_integrations_turn_scrobbling_on">"Zapnúť scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"Vypnúť scrobbling"</string>
     <string name="music_integrations_manage_sources">"Spravovať zdroje"</string>
@@ -424,10 +421,8 @@
     <string name="music_spotify_cursor_off">"Kurzor: vypnutý"</string>
     <string name="music_spotify_loading">"Načítava sa Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Kurzor vypnutý. Stlačte Späť alebo Zrušiť."</string>
-    <string name="music_spotify_checking">"Kontroluje sa relácia Spotify."</string>
     <string name="music_spotify_dpad_hint">"Šípky posúvajú kurzor · OK klikne · Späť ho skryje"</string>
     <string name="music_spotify_waiting">"Čaká sa na prihlásenie do Spotify."</string>
-    <string name="music_spotify_check_failed">"Kontrola Spotify zlyhala: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Stiahnuť všetko (.zip)"</string>
     <string name="music_share_footer">"Túto stránku môžu otvoriť iba zariadenia v tejto sieti. Zavriete ju ukončením zdieľania na TV."</string>
@@ -450,8 +445,6 @@
     <string name="music_share_volume">"Hlasitosť"</string>
     <string name="music_home_building">"Zostavuje sa výber z toho, čo počúvate a máte radi…"</string>
     <string name="music_home_from_youtube">"Z YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify pripojené."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify odpojené."</string>
     <string name="music_integrations_signed_in_as">"Prihlásený ako %1$s."</string>
     <string name="music_integrations_signed_in_off">"Prihlásený ako %1$s, momentálne vypnuté."</string>
     <string name="music_integrations_scrobbling_as">"Scrobbling ako %1$s."</string>
@@ -478,7 +471,6 @@
     <string name="music_settings_content_description">"Nastavenia hudby"</string>
     <string name="music_spotify_reading_library">"Číta sa vaša knižnica Spotify…"</string>
     <string name="music_player_radio_failed">"Rádio sa nepodarilo spustiť."</string>
-    <string name="music_spotify_link_first">"Najprv prepojte Spotify."</string>
     <string name="music_drive_cant_reach_google">"Nepodarilo sa spojiť s Google. Skúste to znova."</string>
     <string name="music_drive_signin_not_started">"Google nespustil prihlásenie."</string>
     <string name="music_drive_declined">"Prístup k Google Drive bol odmietnutý."</string>
@@ -513,13 +505,9 @@
     <string name="music_navidrome_album_failed">"Album sa nepodarilo načítať."</string>
     <string name="music_navidrome_playlist_failed">"Playlist sa nepodarilo načítať."</string>
     <string name="music_navidrome_connect_failed">"Nepodarilo sa pripojiť."</string>
-    <string name="music_spotify_library_sync_failed">"Knižnicu Spotify sa nepodarilo synchronizovať."</string>
     <string name="music_youtube_music_busy">"YouTube Music je zaneprázdnený; čaká sa 20 sekúnd."</string>
     <string name="music_youtube_music_limited">"YouTube Music dočasne obmedzuje požiadavky. Počkajte niekoľko minút a synchronizujte znova. Už pridané skladby sú v bezpečí."</string>
-    <string name="music_spotify_syncing">"Synchronizuje sa Spotify…"</string>
     <string name="music_optional">"voliteľné"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d z %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d z %3$d…"</string>
     <string name="music_err_addon_manifest">Manifest doplnku sa nepodarilo prečítať.</string>
     <string name="music_err_addon_url">To nie je platná adresa URL doplnku.</string>
     <string name="music_err_addon_bitchord">Tento doplnok vyžaduje overenie v aplikácii BitChord, ktoré Nuvio nedokáže poskytnúť.</string>
@@ -574,7 +562,6 @@
     <string name="music_progress_reading_own_library">Načítava sa vaša knižnica Spotify…</string>
     <string name="music_progress_reading_library">Načítava sa knižnica používateľa %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s z %3$s)…</string>
-    <string name="music_spotify_sync_added">Pridané obľúbené skladby: %1$s, skladby z playlistov: %2$s (playlisty Spotify: %3$s).</string>
     <string name="music_mix_because">Lebo ste počúvali %1$s</string>
     <string name="music_mix_daily">Denný mix %1$s</string>
     <string name="music_tab_discover">"Objavovať"</string>
@@ -594,7 +581,6 @@
     <string name="music_welcome_youtube">"Pripojiť YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Vaše playlisty, obľúbené skladby a odporúčania"</string>
     <string name="music_welcome_spotify">"Pripojiť Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Skopíruje vaše playlisty a obľúbené skladby do Hudby"</string>
     <string name="music_welcome_skip">"Zatiaľ preskočiť"</string>
     <string name="music_welcome_skip_hint">"Oboje môžete urobiť neskôr tlačidlami účtu a nastavení"</string>
     <string name="music_column_song">"Skladba"</string>

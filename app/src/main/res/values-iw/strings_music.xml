@@ -46,7 +46,6 @@
     <string name="music_integrations_username">"שם משתמש"</string>
     <string name="music_integrations_password">"סיסמה"</string>
     <string name="music_integrations_importing">"מייבא…"</string>
-    <string name="music_integrations_syncing">"מסנכרן…"</string>
     <string name="music_server">"שרת"</string>
     <string name="music_connecting">"מתחבר…"</string>
     <string name="music_webdav_connect_button">"התחברות"</string>
@@ -244,8 +243,8 @@
     <string name="music_p2_download_failed_retry">"ההורדה נכשלה · בחרו לניסיון נוסף"</string>
     <string name="music_p2_songs_you_like_heart">"שירים שתאהבו יופיעו כאן. השתמשו בלב שבמסך מתנגן עכשיו."</string>
     <string name="music_p2_sign_in_to_see_liked">"התחברו ל-YouTube Music כדי לראות את השירים שאהבתם ואת רשימות ההשמעה."</string>
+    <string name="music_spotify_about">"הפלייליסטים והשירים שאהבת ב-Spotify, ישירות במוזיקה."</string>
     <string name="music_integrations_spotify_account">"חשבון Spotify שלך"</string>
-    <string name="music_integrations_spotify_subtitle">"התחברו בטלוויזיה הזו, או ייבאו רשימת השמעה ציבורית."</string>
     <string name="music_p2_playing_from_source">"מתנגן מ-%1$s"</string>
     <string name="music_sources_lossless_needed">"דולג: המקור הזה דורש יציאת HDMI, USB או חוטית."</string>
     <string name="music_sources_none_added">"לא נוספו"</string>
@@ -282,7 +281,6 @@
     <string name="music_gemini_recents">"הושמעו לאחרונה"</string>
     <string name="music_integrations_setup_webdav">"הגדרת WebDAV"</string>
     <string name="music_integrations_add_source">"הוספת מקור"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"התחברות ל-Spotify בטלוויזיה הזו"</string>
     <string name="music_integrations_lastfm_username">"שם משתמש ב-Last.fm"</string>
     <string name="music_integrations_or_import">"או ייבוא רשימת השמעה ציבורית"</string>
     <string name="music_integrations_close">"סגירת שילובים"</string>
@@ -298,7 +296,6 @@
     <string name="music_integrations_import_failed">"לא ניתן היה לייבא את רשימת ההשמעה."</string>
     <string name="music_integrations_navidrome_help">"קישור שרת מוזיקה של Navidrome / Subsonic."</string>
     <string name="music_integrations_log_in">"התחברות"</string>
-    <string name="music_integrations_sync_spotify">"סנכרון רשימות ושירים שאהבתי"</string>
     <string name="music_integrations_turn_scrobbling_on">"הפעלת scrobbling"</string>
     <string name="music_integrations_turn_scrobbling_off">"כיבוי scrobbling"</string>
     <string name="music_integrations_manage_sources">"ניהול מקורות"</string>
@@ -424,10 +421,8 @@
     <string name="music_spotify_cursor_off">"סמן: כבוי"</string>
     <string name="music_spotify_loading">"טוען את Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"הסמן כבוי. לחצו חזרה או ביטול."</string>
-    <string name="music_spotify_checking">"בודק את ההפעלה ב-Spotify."</string>
     <string name="music_spotify_dpad_hint">"החצים מזיזים את הסמן · OK לוחץ · חזרה מסתיר"</string>
     <string name="music_spotify_waiting">"ממתין להתחברות ל-Spotify."</string>
-    <string name="music_spotify_check_failed">"בדיקת Spotify נכשלה: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"הורדת הכול (.zip)"</string>
     <string name="music_share_footer">"רק מכשירים ברשת הזו יכולים לפתוח את העמוד. הפסיקו את השיתוף מהטלוויזיה כדי לסגור אותו."</string>
@@ -450,8 +445,6 @@
     <string name="music_account_current">"נוכחי"</string>
     <string name="music_home_building">"בונה את הבחירות לפי מה שאתם משמיעים ואוהבים…"</string>
     <string name="music_home_from_youtube">"מ-YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify מחובר."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify נותק."</string>
     <string name="music_integrations_signed_in_as">"מחובר בתור %1$s."</string>
     <string name="music_integrations_signed_in_off">"מחובר בתור %1$s, כבוי כעת."</string>
     <string name="music_integrations_scrobbling_as">"מתעד האזנות בתור %1$s."</string>
@@ -478,7 +471,6 @@
     <string name="music_settings_content_description">"הגדרות מוזיקה"</string>
     <string name="music_spotify_reading_library">"קורא את ספריית Spotify שלך…"</string>
     <string name="music_player_radio_failed">"לא ניתן היה להפעיל את הרדיו."</string>
-    <string name="music_spotify_link_first">"קשרו תחילה את Spotify."</string>
     <string name="music_drive_cant_reach_google">"לא ניתן היה להגיע אל Google. נסו שוב."</string>
     <string name="music_drive_signin_not_started">"Google לא התחיל את ההתחברות."</string>
     <string name="music_drive_declined">"הגישה ל-Google Drive נדחתה."</string>
@@ -513,13 +505,9 @@
     <string name="music_navidrome_album_failed">"לא ניתן היה לטעון את האלבום."</string>
     <string name="music_navidrome_playlist_failed">"לא ניתן היה לטעון את רשימת ההשמעה."</string>
     <string name="music_navidrome_connect_failed">"לא ניתן היה להתחבר."</string>
-    <string name="music_spotify_library_sync_failed">"לא ניתן היה לסנכרן את ספריית Spotify."</string>
     <string name="music_youtube_music_busy">"YouTube Music עמוס; ממתין 20 שניות."</string>
     <string name="music_youtube_music_limited">"YouTube Music מגביל זמנית את הבקשות. המתינו כמה דקות וסנכרנו שוב. הרצועות שכבר נוספו שמורות."</string>
-    <string name="music_spotify_syncing">"מסנכרן את Spotify…"</string>
     <string name="music_optional">"לא חובה"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d מתוך %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d מתוך %3$d…"</string>
     <string name="music_err_addon_manifest">לא ניתן היה לקרוא את המניפסט של התוסף.</string>
     <string name="music_err_addon_url">זו אינה כתובת URL תקינה של תוסף.</string>
     <string name="music_err_addon_bitchord">התוסף הזה דורש אימות באפליקציית BitChord, ו-Nuvio לא יכול לספק אותו.</string>
@@ -574,7 +562,6 @@
     <string name="music_progress_reading_own_library">קורא את הספרייה שלך ב-Spotify…</string>
     <string name="music_progress_reading_library">קורא את הספרייה של %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s מתוך %3$s)…</string>
-    <string name="music_spotify_sync_added">נוספו שירים שאהבת: %1$s, רצועות מפלייליסטים: %2$s (פלייליסטים של Spotify: ‏%3$s).</string>
     <string name="music_mix_because">כי האזנת ל-%1$s</string>
     <string name="music_mix_daily">מיקס יומי %1$s</string>
     <string name="music_tab_discover">"גילוי"</string>
@@ -594,7 +581,6 @@
     <string name="music_welcome_youtube">"חיבור YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"רשימות ההשמעה, השירים שאהבתם וההמלצות"</string>
     <string name="music_welcome_spotify">"חיבור Spotify"</string>
-    <string name="music_welcome_spotify_hint">"מעתיק את רשימות ההשמעה והשירים שאהבתם למוזיקה"</string>
     <string name="music_welcome_skip">"דילוג בינתיים"</string>
     <string name="music_welcome_skip_hint">"אפשר לעשות את שניהם מאוחר יותר דרך לחצני החשבון וההגדרות"</string>
     <string name="music_column_song">"שיר"</string>

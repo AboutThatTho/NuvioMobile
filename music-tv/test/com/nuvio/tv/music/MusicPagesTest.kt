@@ -32,6 +32,7 @@ import com.music.bitchord.data.model.MoodGenreSection
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.ShelfLayout
 import com.music.bitchord.data.model.Song
+import com.nuvio.tv.music.spotifyweb.SpotifyPlaylist
 import com.nuvio.tv.ui.screens.home.LayoutTestApp
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
@@ -151,6 +152,33 @@ class MusicPagesTest {
     @Test fun `an album`(): Unit = detail(BrowseType.ALBUM)
     @Test fun `an artist`(): Unit = detail(BrowseType.ARTIST)
     @Test fun `a playlist`(): Unit = check { MusicLocalPlaylistScreen(StoredPlaylist("p", long, songs.map { it.toStored() }), {}, {}, {}, {}) }
+
+    @Test fun `a Spotify playlist while its songs are looked for`(): Unit = check {
+        val rows = songs.mapIndexed { i, song -> when (i) { 0 -> song.copy(videoId = "sp-miss:$i"); 3 -> song.copy(videoId = "sp:$i"); else -> song } }
+        MusicDetailScreen(
+            MusicDetailState(open = true, browseId = SPOTIFY_PAGE_PREFIX + "p", title = long, subtitle = "Spotify · Artist 1", type = BrowseType.PLAYLIST, songs = rows),
+            {}, {}, {}, {}, { _, _ -> }, {}
+        )
+    }
+
+    private val spotify = listOf(SpotifyPlaylist("liked", "Liked Songs")) + (1..6).map { SpotifyPlaylist("p$it", if (it % 3 == 0) long else "Playlist $it", if (it == 6) long else "Artist $it") }
+
+    @Test fun `home's playlists with Spotify's`() = check {
+        MusicPlaylistsRow(3, {}, remember { FocusRequester() }, emptyList(), {}, listOf(MusicAccountPlaylist("a", long, null)), {}, spotify, {})
+    }
+
+    @Test fun `the library with Spotify's playlists`() = check {
+        MusicLibraryScreen(emptyList(), emptyList(), emptyList(), null, emptyList(), emptyList(), spotify, {}, false, {}, {}, {}, {}, {}, {}, {}, { _, _ -> })
+    }
+
+    private fun spotifySession(cookie: String?) {
+        val prefs = ApplicationProvider.getApplicationContext<Context>().getSharedPreferences("spotify", Context.MODE_PRIVATE)
+        MusicSpotifyWebSession.javaClass.getDeclaredField("prefs").apply { isAccessible = true }.set(MusicSpotifyWebSession, prefs)
+        if (cookie != null) MusicSpotifyWebSession.save(ApplicationProvider.getApplicationContext(), cookie)
+    }
+
+    @Test fun `the Spotify card, signed out`() { spotifySession(null); check { MusicSpotifyCard {} } }
+    @Test fun `the Spotify card, linked`() { spotifySession("cookie"); MusicSpotifyWebSession.setName(long); check { MusicSpotifyCard {} } }
 
     @Test fun `the ListenBrainz card`() {
         // Its own file needs Android's key store, which there is none of here.

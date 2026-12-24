@@ -539,12 +539,9 @@
     <string name="music_progress_reading_own_library">Lettura della tua libreria Spotify…</string>
     <string name="music_progress_reading_library">Lettura della libreria di %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s di %3$s)…</string>
-    <string name="music_spotify_sync_added">Aggiunti %1$s brani preferiti e %2$s brani di playlist da %3$s playlist di Spotify.</string>
     <string name="music_mix_because">Perché hai ascoltato %1$s</string>
     <string name="music_mix_daily">Mix giornaliero %1$s</string>
     <string name="music_integrations_import_failed">"Impossibile importare la playlist."</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d di %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d di %3$d…"</string>
     <string name="music_tab_discover">Scopri</string>
     <string name="music_discover_learning">"Discover sta ancora imparando"</string>
     <string name="music_discover_subtitle">"Musica nuova per te, scelta da ciò che ami"</string>
@@ -562,7 +559,6 @@
     <string name="music_welcome_youtube">"Collega YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Le tue playlist, i brani che ti piacciono e i consigli"</string>
     <string name="music_welcome_spotify">"Collega Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Copia in Musica le tue playlist e i brani che ti piacciono"</string>
     <string name="music_welcome_skip">"Salta per ora"</string>
     <string name="music_welcome_skip_hint">"Puoi fare entrambe le cose più tardi con i pulsanti account e impostazioni"</string>
     <string name="music_column_song">"Brano"</string>

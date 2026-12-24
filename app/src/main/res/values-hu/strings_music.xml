@@ -46,7 +46,6 @@
     <string name="music_integrations_username">"Felhasználónév"</string>
     <string name="music_integrations_password">"Jelszó"</string>
     <string name="music_integrations_importing">"Importálás..."</string>
-    <string name="music_integrations_syncing">"Szinkronizálás…"</string>
     <string name="music_server">"Szerver"</string>
     <string name="music_connecting">"Csatlakozás..."</string>
     <string name="music_webdav_connect_button">"Csatlakozás"</string>
@@ -244,8 +243,8 @@
     <string name="music_p2_download_failed_retry">"A letöltés nem sikerült · válaszd az újrapróbáláshoz"</string>
     <string name="music_p2_songs_you_like_heart">"A kedvelt számaid itt jelennek meg. Használd a szívet a Most szól képernyőn."</string>
     <string name="music_p2_sign_in_to_see_liked">"Jelentkezz be a YouTube Musicba a kedvelt számaid és listáid megtekintéséhez."</string>
+    <string name="music_spotify_about">"A Spotify-lejátszási listáid és kedvelt számaid, közvetlenül a Zenében."</string>
     <string name="music_integrations_spotify_account">"a Spotify-fiókod"</string>
-    <string name="music_integrations_spotify_subtitle">"Jelentkezz be ezen a TV-n, vagy importálj egy nyilvános listát."</string>
     <string name="music_p2_playing_from_source">"LEJÁTSZÁS INNEN: %1$s"</string>
     <string name="music_sources_lossless_needed">"Kihagyva: ehhez a forráshoz HDMI-, USB- vagy vezetékes kimenet kell."</string>
     <string name="music_sources_none_added">"Nincs hozzáadva"</string>
@@ -282,7 +281,6 @@
     <string name="music_gemini_recents">"Legutóbb játszott"</string>
     <string name="music_integrations_setup_webdav">"WebDAV beállítása"</string>
     <string name="music_integrations_add_source">"Forrás hozzáadása"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Bejelentkezés a Spotifyba ezen a TV-n"</string>
     <string name="music_integrations_lastfm_username">"Last.fm-felhasználónév"</string>
     <string name="music_integrations_or_import">"Vagy importálj nyilvános listát"</string>
     <string name="music_integrations_close">"Integrációk bezárása"</string>
@@ -298,7 +296,6 @@
     <string name="music_integrations_import_failed">"A listát nem sikerült importálni."</string>
     <string name="music_integrations_navidrome_help">"Kapcsolj össze egy Navidrome / Subsonic zeneszervert."</string>
     <string name="music_integrations_log_in">"Bejelentkezés"</string>
-    <string name="music_integrations_sync_spotify">"Listák és Kedvelt számok szinkronizálása"</string>
     <string name="music_integrations_turn_scrobbling_on">"Scrobbling bekapcsolása"</string>
     <string name="music_integrations_turn_scrobbling_off">"Scrobbling kikapcsolása"</string>
     <string name="music_integrations_manage_sources">"Források kezelése"</string>
@@ -422,10 +419,8 @@
     <string name="music_spotify_cursor_off">"Kurzor: ki"</string>
     <string name="music_spotify_loading">"Spotify betöltése."</string>
     <string name="music_spotify_cursor_off_hint">"A kurzor ki. Nyomd meg a Vissza vagy a Mégse gombot."</string>
-    <string name="music_spotify_checking">"Spotify-munkamenet ellenőrzése."</string>
     <string name="music_spotify_dpad_hint">"A nyilak mozgatják a kurzort · OK kattint · Vissza elrejti"</string>
     <string name="music_spotify_waiting">"Spotify-bejelentkezésre vár."</string>
-    <string name="music_spotify_check_failed">"A Spotify ellenőrzése nem sikerült: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Összes letöltése (.zip)"</string>
     <string name="music_share_footer">"Ezt az oldalt csak a hálózat eszközei nyithatják meg. A bezáráshoz állítsd le a megosztást a TV-n."</string>
@@ -446,8 +441,6 @@
     <string name="music_share_volume">"Hangerő"</string>
     <string name="music_home_building">"Válogatás készül abból, amit hallgatsz és kedvelsz…"</string>
     <string name="music_home_from_youtube">"A YOUTUBE MUSICRÓL"</string>
-    <string name="music_integrations_spotify_connected">"Spotify csatlakoztatva."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify leválasztva."</string>
     <string name="music_integrations_signed_in_as">"Bejelentkezve: %1$s."</string>
     <string name="music_integrations_signed_in_off">"Bejelentkezve: %1$s, jelenleg kikapcsolva."</string>
     <string name="music_integrations_scrobbling_as">"Scrobbling mint: %1$s."</string>
@@ -474,7 +467,6 @@
     <string name="music_settings_content_description">"Zenebeállítások"</string>
     <string name="music_spotify_reading_library">"A Spotify-könyvtárad beolvasása…"</string>
     <string name="music_player_radio_failed">"A rádiót nem sikerült elindítani."</string>
-    <string name="music_spotify_link_first">"Előbb kapcsold össze a Spotifyt."</string>
     <string name="music_drive_cant_reach_google">"A Google nem érhető el. Próbáld újra."</string>
     <string name="music_drive_signin_not_started">"A Google nem indította el a bejelentkezést."</string>
     <string name="music_drive_declined">"A Google Drive-hozzáférést elutasították."</string>
@@ -509,13 +501,9 @@
     <string name="music_navidrome_album_failed">"Az albumot nem sikerült betölteni."</string>
     <string name="music_navidrome_playlist_failed">"A listát nem sikerült betölteni."</string>
     <string name="music_navidrome_connect_failed">"Nem sikerült csatlakozni."</string>
-    <string name="music_spotify_library_sync_failed">"A Spotify-könyvtárat nem sikerült szinkronizálni."</string>
     <string name="music_youtube_music_busy">"A YouTube Music foglalt; 20 másodperc várakozás."</string>
     <string name="music_youtube_music_limited">"A YouTube Music átmenetileg korlátozza a kéréseket. Várj pár percet, majd szinkronizálj újra. A már hozzáadott számok megmaradnak."</string>
-    <string name="music_spotify_syncing">"Spotify szinkronizálása…"</string>
     <string name="music_optional">"nem kötelező"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d / %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d / %3$d…"</string>
     <string name="music_err_addon_manifest">A kiegészítő manifestjét nem sikerült beolvasni.</string>
     <string name="music_err_addon_url">Ez nem érvényes kiegészítő-URL.</string>
     <string name="music_err_addon_bitchord">Ez a kiegészítő BitChord alkalmazásos ellenőrzést kér, amit a Nuvio nem tud biztosítani.</string>
@@ -570,7 +558,6 @@
     <string name="music_progress_reading_own_library">A Spotify-könyvtárad beolvasása…</string>
     <string name="music_progress_reading_library">%1$s könyvtárának beolvasása…</string>
     <string name="music_progress_count">%1$s (%2$s / %3$s)…</string>
-    <string name="music_spotify_sync_added">Hozzáadva: %1$s kedvelt dal és %2$s lejátszásilista-szám %3$s Spotify-listából.</string>
     <string name="music_mix_because">Mert ezt hallgattad: %1$s</string>
     <string name="music_mix_daily">Napi mix %1$s</string>
     <string name="music_tab_discover">"Felfedezés"</string>
@@ -590,7 +577,6 @@
     <string name="music_welcome_youtube">"YouTube Music csatlakoztatása"</string>
     <string name="music_welcome_youtube_hint">"Lejátszási listáid, kedvelt dalaid és ajánlásaid"</string>
     <string name="music_welcome_spotify">"Spotify csatlakoztatása"</string>
-    <string name="music_welcome_spotify_hint">"A Zenébe másolja a lejátszási listáidat és kedvelt dalaidat"</string>
     <string name="music_welcome_skip">"Kihagyás most"</string>
     <string name="music_welcome_skip_hint">"Később mindkettőt megteheted a fiók és a beállítások gombjával"</string>
     <string name="music_column_song">"Dal"</string>

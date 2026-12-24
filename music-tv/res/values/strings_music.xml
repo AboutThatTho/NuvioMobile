@@ -92,7 +92,6 @@
     <string name="music_welcome_youtube">Connect YouTube Music</string>
     <string name="music_welcome_youtube_hint">Your playlists, liked songs and recommendations</string>
     <string name="music_welcome_spotify">Connect Spotify</string>
-    <string name="music_welcome_spotify_hint">Copies your playlists and Liked Songs into Music</string>
     <string name="music_welcome_skip">Skip For Now</string>
     <string name="music_welcome_skip_hint">You can do both later with the account and settings buttons</string>
     <string name="music_column_song">Song</string>
@@ -472,8 +471,6 @@
     <string name="music_navidrome_connect_failed">"Couldn't connect."</string>
     <string name="music_account_fallback">"Account"</string>
     <string name="music_optional">"optional"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d of %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d of %3$d…"</string>
     <string name="music_err_addon_manifest">The addon\'s manifest couldn\'t be read.</string>
     <string name="music_err_addon_url">That isn\'t a valid addon URL.</string>
     <string name="music_err_addon_bitchord">This addon requires BitChord app verification, which Nuvio can\'t provide.</string>
@@ -528,7 +525,6 @@
     <string name="music_progress_reading_own_library">Reading your Spotify library…</string>
     <string name="music_progress_reading_library">Reading %1$s library…</string>
     <string name="music_progress_count">%1$s (%2$s of %3$s)…</string>
-    <string name="music_spotify_sync_added">Added %1$s liked songs and %2$s playlist tracks from %3$s Spotify playlists.</string>
     <string name="music_mix_because">Because you listened to %1$s</string>
     <string name="music_mix_daily">Daily Mix %1$s</string>
     <string name="music_sidebar_webdav">WebDAV</string>

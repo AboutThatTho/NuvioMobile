@@ -45,7 +45,6 @@
     <string name="music_integrations_username">"Naudotojo vardas"</string>
     <string name="music_integrations_password">"Slaptažodis"</string>
     <string name="music_integrations_importing">"Importuojama…"</string>
-    <string name="music_integrations_syncing">"Sinchronizuojama…"</string>
     <string name="music_server">"Serveris"</string>
     <string name="music_connecting">"Jungiamasi…"</string>
     <string name="music_webdav_connect_button">"Prisijungti"</string>
@@ -244,8 +243,8 @@
     <string name="music_p2_download_failed_retry">"Atsisiųsti nepavyko · pasirinkite ir kartokite"</string>
     <string name="music_p2_songs_you_like_heart">"Čia bus rodomos jums patikusios dainos. Spauskite širdelę ekrane „Dabar leidžiama“."</string>
     <string name="music_p2_sign_in_to_see_liked">"Prisijunkite prie „YouTube Music“, kad matytumėte patikusias dainas ir grojaraščius."</string>
+    <string name="music_spotify_about">"Jūsų „Spotify“ grojaraščiai ir patikusios dainos tiesiai skiltyje „Muzika“."</string>
     <string name="music_integrations_spotify_account">"jūsų Spotify paskyra"</string>
-    <string name="music_integrations_spotify_subtitle">"Prisijunkite šiame televizoriuje arba importuokite viešą grojaraštį."</string>
     <string name="music_p2_playing_from_source">"GROJAMA IŠ %1$s"</string>
     <string name="music_sources_lossless_needed">"Praleista: šiam šaltiniui reikia HDMI, USB arba laidinės išvesties."</string>
     <string name="music_sources_none_added">"Nepridėta"</string>
@@ -282,7 +281,6 @@
     <string name="music_gemini_recents">"Neseniai klausyta"</string>
     <string name="music_integrations_setup_webdav">"Nustatyti WebDAV"</string>
     <string name="music_integrations_add_source">"Pridėti šaltinį"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"Prisijunkite prie Spotify šiame televizoriuje"</string>
     <string name="music_integrations_lastfm_username">"Last.fm naudotojo vardas"</string>
     <string name="music_integrations_or_import">"Arba importuokite viešą grojaraštį"</string>
     <string name="music_integrations_close">"Uždaryti integracijas"</string>
@@ -298,7 +296,6 @@
     <string name="music_integrations_import_failed">"Grojaraščio importuoti nepavyko."</string>
     <string name="music_integrations_navidrome_help">"Susiekite Navidrome / Subsonic muzikos serverį."</string>
     <string name="music_integrations_log_in">"Prisijungti"</string>
-    <string name="music_integrations_sync_spotify">"Sinchronizuoti grojaraščius ir patikusias dainas"</string>
     <string name="music_integrations_turn_scrobbling_on">"Įjungti klausymo registravimą"</string>
     <string name="music_integrations_turn_scrobbling_off">"Išjungti klausymo registravimą"</string>
     <string name="music_integrations_manage_sources">"Tvarkyti šaltinius"</string>
@@ -424,10 +421,8 @@
     <string name="music_spotify_cursor_off">"Žymeklis: išjungtas"</string>
     <string name="music_spotify_loading">"Įkeliama Spotify."</string>
     <string name="music_spotify_cursor_off_hint">"Žymeklis išjungtas. Spauskite „Atgal“ arba „Atšaukti“."</string>
-    <string name="music_spotify_checking">"Tikrinamas Spotify seansas."</string>
     <string name="music_spotify_dpad_hint">"Kryptiniai mygtukai stumia žymeklį · OK spusteli · „Atgal“ paslepia"</string>
     <string name="music_spotify_waiting">"Laukiama Spotify prisijungimo."</string>
-    <string name="music_spotify_check_failed">"Spotify patikra nepavyko: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"Atsisiųsti viską (.zip)"</string>
     <string name="music_share_footer">"Šį puslapį gali atidaryti tik šio tinklo įrenginiai. Kad jį uždarytumėte, televizoriuje nebebendrinkite."</string>
@@ -450,8 +445,6 @@
     <string name="music_share_volume">"Garsumas"</string>
     <string name="music_home_building">"Sudaromi pasiūlymai pagal tai, ką klausote ir mėgstate…"</string>
     <string name="music_home_from_youtube">"IŠ „YOUTUBE MUSIC“"</string>
-    <string name="music_integrations_spotify_connected">"Spotify prijungta."</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify atjungta."</string>
     <string name="music_integrations_signed_in_as">"Prisijungta kaip %1$s."</string>
     <string name="music_integrations_signed_in_off">"Prisijungta kaip %1$s, šiuo metu išjungta."</string>
     <string name="music_integrations_scrobbling_as">"Klausymas registruojamas kaip %1$s."</string>
@@ -478,7 +471,6 @@
     <string name="music_settings_content_description">"Muzikos nustatymai"</string>
     <string name="music_spotify_reading_library">"Skaitoma jūsų Spotify biblioteka…"</string>
     <string name="music_player_radio_failed">"Nepavyko paleisti radijo."</string>
-    <string name="music_spotify_link_first">"Pirmiausia susiekite Spotify."</string>
     <string name="music_drive_cant_reach_google">"Nepavyko pasiekti „Google“. Bandykite dar kartą."</string>
     <string name="music_drive_signin_not_started">"„Google“ nepradėjo prisijungimo."</string>
     <string name="music_drive_declined">"Prieiga prie Google disko atmesta."</string>
@@ -513,13 +505,9 @@
     <string name="music_navidrome_album_failed">"Nepavyko įkelti šio albumo."</string>
     <string name="music_navidrome_playlist_failed">"Nepavyko įkelti šio grojaraščio."</string>
     <string name="music_navidrome_connect_failed">"Nepavyko prisijungti."</string>
-    <string name="music_spotify_library_sync_failed">"Nepavyko sinchronizuoti Spotify bibliotekos."</string>
     <string name="music_youtube_music_busy">"„YouTube Music“ užimta; laukiama 20 sekundžių."</string>
     <string name="music_youtube_music_limited">"„YouTube Music“ laikinai riboja užklausas. Palaukite kelias minutes ir sinchronizuokite dar kartą. Jau pridėti kūriniai nedings."</string>
-    <string name="music_spotify_syncing">"Sinchronizuojama Spotify…"</string>
     <string name="music_optional">"neprivaloma"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d iš %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d iš %3$d…"</string>
     <string name="music_err_addon_manifest">Nepavyko perskaityti priedo manifesto.</string>
     <string name="music_err_addon_url">Tai netinkamas priedo URL.</string>
     <string name="music_err_addon_bitchord">Šis priedas reikalauja patvirtinimo per programėlę „BitChord“, o „Nuvio“ to negali.</string>
@@ -574,7 +562,6 @@
     <string name="music_progress_reading_own_library">Skaitoma jūsų „Spotify“ biblioteka…</string>
     <string name="music_progress_reading_library">Skaitoma %1$s biblioteka…</string>
     <string name="music_progress_count">%1$s (%2$s iš %3$s)…</string>
-    <string name="music_spotify_sync_added">Pridėta mėgstamų dainų: %1$s, grojaraščių kūrinių: %2$s („Spotify“ grojaraščių: %3$s).</string>
     <string name="music_mix_because">Nes klausėtės %1$s</string>
     <string name="music_mix_daily">Dienos miksas %1$s</string>
     <string name="music_tab_discover">"Atrasti"</string>
@@ -594,7 +581,6 @@
     <string name="music_welcome_youtube">"Prijungti „YouTube Music“"</string>
     <string name="music_welcome_youtube_hint">"Jūsų grojaraščiai, pamėgtos dainos ir rekomendacijos"</string>
     <string name="music_welcome_spotify">"Prijungti „Spotify“"</string>
-    <string name="music_welcome_spotify_hint">"Nukopijuoja jūsų grojaraščius ir pamėgtas dainas į Muziką"</string>
     <string name="music_welcome_skip">"Kol kas praleisti"</string>
     <string name="music_welcome_skip_hint">"Abu veiksmus galėsite atlikti vėliau paskyros ir nustatymų mygtukais"</string>
     <string name="music_column_song">"Daina"</string>

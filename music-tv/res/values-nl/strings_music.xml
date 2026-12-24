@@ -539,12 +539,9 @@
     <string name="music_progress_reading_own_library">Je Spotify-bibliotheek wordt gelezen…</string>
     <string name="music_progress_reading_library">De bibliotheek van %1$s wordt gelezen…</string>
     <string name="music_progress_count">%1$s (%2$s van %3$s)…</string>
-    <string name="music_spotify_sync_added">%1$s gelikete nummers en %2$s playlistnummers uit %3$s Spotify-playlists toegevoegd.</string>
     <string name="music_mix_because">Omdat je %1$s hebt geluisterd</string>
     <string name="music_mix_daily">Daily Mix %1$s</string>
     <string name="music_integrations_import_failed">"De afspeellijst kon niet worden geïmporteerd."</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d van %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d van %3$d…"</string>
     <string name="music_tab_discover">Ontdekken</string>
     <string name="music_discover_learning">"Ontdekken is nog steeds leren"</string>
     <string name="music_discover_subtitle">"Muziek die nieuw voor je is, gekozen uit waar je van houdt"</string>
@@ -562,7 +559,6 @@
     <string name="music_welcome_youtube">"YouTube Music koppelen"</string>
     <string name="music_welcome_youtube_hint">"Je playlists, gelikete nummers en aanbevelingen"</string>
     <string name="music_welcome_spotify">"Spotify koppelen"</string>
-    <string name="music_welcome_spotify_hint">"Kopieert je playlists en gelikete nummers naar Muziek"</string>
     <string name="music_welcome_skip">"Nu overslaan"</string>
     <string name="music_welcome_skip_hint">"Je kunt beide later doen met de account- en instellingenknoppen"</string>
     <string name="music_column_song">"Nummer"</string>

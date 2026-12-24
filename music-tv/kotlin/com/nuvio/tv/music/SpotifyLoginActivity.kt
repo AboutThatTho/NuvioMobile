@@ -32,18 +32,13 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
-import com.nuvio.tv.livetv.ui.plainError
 import com.nuvio.tv.mobile.MobileMode
-import com.nuvio.tv.music.spotifyweb.SpotifyWebClient
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.SupervisorJob
-import kotlinx.coroutines.cancel
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import com.nuvio.tv.music.spotifyweb.SPOTIFY_USER_AGENT
+import com.nuvio.tv.music.spotifyweb.SPOTIFY_WEB
+import com.nuvio.tv.music.spotifyweb.SpotifyToken
 
 /**
- * Spotify's own sign-in page. Once you are signed in, the session cookie is read, checked and kept ([MusicSpotifyWebSession]);
+ * Spotify's own sign-in page. Once you are signed in, the session cookie is kept ([MusicSpotifyWebSession]);
  * Nuvio never sees the password.
  *
  * A remote can't click a web page, so a cursor sits over it: the arrows move it, OK clicks. While the keyboard is open the
@@ -53,9 +48,18 @@ class SpotifyLoginActivity : Activity() {
     companion object {
         private const val LOGIN_URL =
             "https://accounts.spotify.com/login?continue=https%3A%2F%2Fopen.spotify.com%2F"
-        private const val MOBILE_USER_AGENT =
-            "Mozilla/5.0 (Linux; Android 9; AFTALMO) AppleWebKit/537.36 " +
-                "(KHTML, like Gecko) Chrome/138.0.0.0 Mobile Safari/537.36"
+        /** Spotify's page is as tall as its window and hides the rest; let it scroll (BitChord Desktop Revived's fix). */
+        private const val LAYOUT_FIX = """
+            (function () {
+              if (document.getElementById('nuvio-layout-fix')) return;
+              var style = document.createElement('style');
+              style.id = 'nuvio-layout-fix';
+              style.textContent = 'html, body { height: auto !important; min-height: 100% !important; overflow: visible !important; }' +
+                'body > div { height: auto !important; min-height: 100% !important; }' +
+                'main { position: static !important; height: auto !important; min-height: 100dvh !important; max-height: none !important; overflow: visible !important; }';
+              (document.head || document.documentElement).appendChild(style);
+            })();
+        """
         private const val PANEL = "panel"
         private const val INK = "ink"
         private const val BUTTON = "button"
@@ -81,9 +85,6 @@ class SpotifyLoginActivity : Activity() {
     private lateinit var cursor: CursorView
     private lateinit var cursorButton: Button
     private val handler = Handler(Looper.getMainLooper())
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
-    private var lastTriedCookie = ""
-    private var validating = false
     private var finished = false
     private var cursorOn = true
     private var cursorX = 0f
@@ -125,7 +126,7 @@ class SpotifyLoginActivity : Activity() {
             settings.domStorageEnabled = true
             settings.databaseEnabled = true
             settings.cacheMode = WebSettings.LOAD_DEFAULT
-            settings.userAgentString = MOBILE_USER_AGENT
+            settings.userAgentString = SPOTIFY_USER_AGENT
             settings.useWideViewPort = true
             settings.loadWithOverviewMode = true
             settings.mediaPlaybackRequiresUserGesture = true
@@ -135,6 +136,7 @@ class SpotifyLoginActivity : Activity() {
                 override fun onPageFinished(view: WebView?, url: String?) {
                     super.onPageFinished(view, url)
                     showHint()
+                    if (url?.contains("spotify.com/") == true) view?.evaluateJavascript(LAYOUT_FIX, null)
                     checkCookie()
                 }
             }
@@ -192,21 +194,17 @@ class SpotifyLoginActivity : Activity() {
             Gravity.BOTTOM
         ))
 
-        // The page sits between the two bars, not under them.
-        (webView.layoutParams as FrameLayout.LayoutParams).apply { topMargin = 68.px; bottomMargin = 44.px }
+        // The page sits between the two bars, not under them, and the cursor lies exactly over it: it clicks where it shows.
+        listOf(webView, cursor).forEach { (it.layoutParams as FrameLayout.LayoutParams).apply { topMargin = 68.px; bottomMargin = 44.px } }
 
         setContentView(root)
         if (phone) {
             cursorOn = false
             cursor.visibility = View.GONE
         }
-        // Start from a clean guest session; a stale sp_dc from an earlier attempt can make
-        // Spotify's login form fail after the email step.
-        runCatching { android.webkit.WebStorage.getInstance().deleteAllData() }
-        webView.clearCache(true)
-        CookieManager.getInstance().removeAllCookies {
-            webView.loadUrl(LOGIN_URL)
-        }
+        // Start signed out: what an earlier try left can make Spotify's form fail after the email step.
+        SpotifyToken.clearCookies()
+        webView.loadUrl(LOGIN_URL)
         handler.postDelayed(poll, POLL_MS)
         handler.postDelayed(timeout, TIMEOUT_MS)
 
@@ -312,50 +310,19 @@ class SpotifyLoginActivity : Activity() {
     }
 
     private fun checkCookie() {
-        if (validating || finished) return
-        val header = CookieManager.getInstance().getCookie("https://open.spotify.com").orEmpty()
-        val cookie = header.split(';')
+        if (finished) return
+        val cookie = CookieManager.getInstance().getCookie(SPOTIFY_WEB).orEmpty().split(';')
             .map { it.trim() }
             .firstOrNull { it.startsWith("sp_dc=") }
             ?.substringAfter('=')
             ?.takeIf { it.isNotBlank() }
             ?: return
-        if (cookie == lastTriedCookie) return
-        lastTriedCookie = cookie
-        validating = true
-        status.text = getString(R.string.music_spotify_checking)
-        scope.launch {
-            val result = runCatching {
-                withContext(Dispatchers.IO) {
-                    SpotifyWebClient.connect(cookie, requireSignedIn = true).getOrThrow()
-                }
-            }
-            val client = result.getOrNull()
-            if (client?.isSignedIn == true) {
-                val account = runCatching {
-                    withContext(Dispatchers.IO) { client.account().getOrNull() }
-                }.getOrNull()
-                MusicSpotifyWebSession.save(
-                    this@SpotifyLoginActivity,
-                    cookie,
-                    account?.name
-                )
-                finished = true
-                handler.removeCallbacksAndMessages(null)
-                setResult(RESULT_OK, Intent().putExtra("spotify_account", account?.name))
-                finish()
-            } else {
-                val error = result.exceptionOrNull()?.let {
-                    plainError(this@SpotifyLoginActivity, it, getString(R.string.account_error_generic_retry))
-                }
-                status.text = if (error.isNullOrBlank()) {
-                    getString(R.string.music_spotify_waiting)
-                } else {
-                    getString(R.string.music_spotify_check_failed, error)
-                }
-                validating = false
-            }
-        }
+        finished = true
+        handler.removeCallbacksAndMessages(null)
+        webView.stopLoading()
+        if (MusicRuntime.current != null) MusicSpotify.signedIn(applicationContext, cookie)
+        setResult(RESULT_OK)
+        finish()
     }
 
     private fun cancelAndFinish() {
@@ -378,7 +345,6 @@ class SpotifyLoginActivity : Activity() {
     override fun onDestroy() {
         finished = true
         handler.removeCallbacksAndMessages(null)
-        scope.cancel()
         if (::webView.isInitialized) runCatching { webView.stopLoading(); webView.destroy() }
         super.onDestroy()
     }

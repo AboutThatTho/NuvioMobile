@@ -539,12 +539,9 @@
     <string name="music_progress_reading_own_library">Lecture de votre bibliothèque Spotify…</string>
     <string name="music_progress_reading_library">Lecture de la bibliothèque de %1$s…</string>
     <string name="music_progress_count">%1$s (%2$s sur %3$s)…</string>
-    <string name="music_spotify_sync_added">%1$s titres aimés et %2$s titres de playlist ajoutés à partir de %3$s playlists Spotify.</string>
     <string name="music_mix_because">Parce que vous avez écouté %1$s</string>
     <string name="music_mix_daily">Mix quotidien %1$s</string>
     <string name="music_integrations_import_failed">"La playlist n’a pas pu être importée."</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d sur %3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d sur %3$d…"</string>
     <string name="music_tab_discover">Découvrir</string>
     <string name="music_discover_learning">"Découvrir, c'est encore apprendre"</string>
     <string name="music_discover_subtitle">"Une musique nouvelle pour toi, choisie parmi ce que tu aimes"</string>
@@ -562,7 +559,6 @@
     <string name="music_welcome_youtube">"Connecter YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"Vos playlists, titres aimés et recommandations"</string>
     <string name="music_welcome_spotify">"Connecter Spotify"</string>
-    <string name="music_welcome_spotify_hint">"Copie vos playlists et titres aimés dans Musique"</string>
     <string name="music_welcome_skip">"Ignorer pour l'instant"</string>
     <string name="music_welcome_skip_hint">"Vous pourrez faire les deux plus tard avec les boutons de compte et de paramètres"</string>
     <string name="music_column_song">"Titre"</string>

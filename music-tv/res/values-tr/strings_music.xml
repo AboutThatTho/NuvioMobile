@@ -539,12 +539,9 @@
     <string name="music_progress_reading_own_library">Spotify kitaplığınız okunuyor…</string>
     <string name="music_progress_reading_library">%1$s kitaplığı okunuyor…</string>
     <string name="music_progress_count">%1$s (%2$s/%3$s)…</string>
-    <string name="music_spotify_sync_added">%1$s beğenilen şarkı ve %2$s çalma listesi parçası, %3$s Spotify çalma listesinden eklendi.</string>
     <string name="music_mix_because">%1$s dinlediğiniz için</string>
     <string name="music_mix_daily">Günlük Mix %1$s</string>
     <string name="music_integrations_import_failed">"Oynatma listesi içe aktarılamadı."</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%2$d/%3$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %2$d/%3$d…"</string>
     <string name="music_tab_discover">Keşfet</string>
     <string name="music_discover_learning">"Keşfet hâlâ öğreniyor"</string>
     <string name="music_discover_subtitle">"Sevdiklerinizden seçilmiş, sizin için yeni olan müzik"</string>
@@ -562,7 +559,6 @@
     <string name="music_welcome_youtube">"YouTube Music'i bağla"</string>
     <string name="music_welcome_youtube_hint">"Çalma listeleriniz, beğendiğiniz şarkılar ve öneriler"</string>
     <string name="music_welcome_spotify">"Spotify'ı bağla"</string>
-    <string name="music_welcome_spotify_hint">"Çalma listelerinizi ve beğendiğiniz şarkıları Müzik'e kopyalar"</string>
     <string name="music_welcome_skip">"Şimdilik atla"</string>
     <string name="music_welcome_skip_hint">"İkisini de daha sonra hesap ve ayarlar düğmeleriyle yapabilirsiniz"</string>
     <string name="music_column_song">"Şarkı"</string>

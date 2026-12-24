@@ -46,7 +46,6 @@
     <string name="music_integrations_username">"使用者名稱"</string>
     <string name="music_integrations_password">"密碼"</string>
     <string name="music_integrations_importing">"匯入中…"</string>
-    <string name="music_integrations_syncing">"正在同步…"</string>
     <string name="music_server">"伺服器"</string>
     <string name="music_refresh">"重新整理"</string>
     <string name="music_party_unlock">"解鎖"</string>
@@ -242,8 +241,8 @@
     <string name="music_p2_download_failed_retry">"下載失敗 · 選取即可重試"</string>
     <string name="music_p2_songs_you_like_heart">"你喜歡的歌曲會顯示在這裡。請使用「正在播放」中的愛心按鈕。"</string>
     <string name="music_p2_sign_in_to_see_liked">"登入 YouTube Music 以查看你喜歡的歌曲和播放清單。"</string>
+    <string name="music_spotify_about">"你的 Spotify 播放清單和已按讚的歌曲，直接在音樂中播放。"</string>
     <string name="music_integrations_spotify_account">"你的 Spotify 帳戶"</string>
-    <string name="music_integrations_spotify_subtitle">"在這台電視上登入，或匯入公開播放清單。"</string>
     <string name="music_p2_playing_from_source">"播放來源：%1$s"</string>
     <string name="music_sources_lossless_needed">"已略過：此來源需要 HDMI、USB 或有線輸出。"</string>
     <string name="music_sources_none_added">"尚未新增"</string>
@@ -280,7 +279,6 @@
     <string name="music_gemini_recents">"最近播放"</string>
     <string name="music_integrations_setup_webdav">"設定 WebDAV"</string>
     <string name="music_integrations_add_source">"新增來源"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"在這台電視上登入 Spotify"</string>
     <string name="music_integrations_lastfm_username">"Last.fm 使用者名稱"</string>
     <string name="music_integrations_or_import">"或匯入公開播放清單"</string>
     <string name="music_integrations_close">"關閉整合"</string>
@@ -296,7 +294,6 @@
     <string name="music_integrations_import_failed">"無法匯入該播放清單。"</string>
     <string name="music_integrations_navidrome_help">"連結 Navidrome / Subsonic 音樂伺服器。"</string>
     <string name="music_integrations_log_in">"登入"</string>
-    <string name="music_integrations_sync_spotify">"同步播放清單和喜歡的歌曲"</string>
     <string name="music_integrations_turn_scrobbling_on">"開啟 scrobble"</string>
     <string name="music_integrations_turn_scrobbling_off">"關閉 scrobble"</string>
     <string name="music_integrations_manage_sources">"管理來源"</string>
@@ -421,10 +418,8 @@
     <string name="music_spotify_cursor_off">"游標：關"</string>
     <string name="music_spotify_loading">"正在載入 Spotify。"</string>
     <string name="music_spotify_cursor_off_hint">"游標已關閉。按返回鍵或「取消」。"</string>
-    <string name="music_spotify_checking">"正在檢查 Spotify 工作階段。"</string>
     <string name="music_spotify_dpad_hint">"方向鍵移動游標 · OK 點選 · 返回鍵隱藏"</string>
     <string name="music_spotify_waiting">"正在等待 Spotify 登入。"</string>
-    <string name="music_spotify_check_failed">"Spotify 檢查失敗：%1$s"</string>
     <string name="music_share_page_title">"Nuvio 音樂"</string>
     <string name="music_share_download_all">"全部下載（.zip）"</string>
     <string name="music_share_footer">"只有這個網路上的裝置能開啟此頁面。在電視上停止分享即可關閉。"</string>
@@ -444,8 +439,6 @@
     <string name="music_share_volume">"音量"</string>
     <string name="music_home_building">"正在依你的播放和喜好建立精選…"</string>
     <string name="music_home_from_youtube">"來自 YOUTUBE MUSIC"</string>
-    <string name="music_integrations_spotify_connected">"Spotify 已連接。"</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify 已中斷連接。"</string>
     <string name="music_integrations_signed_in_as">"已登入為 %1$s。"</string>
     <string name="music_integrations_signed_in_off">"已登入為 %1$s，目前關閉中。"</string>
     <string name="music_integrations_scrobbling_as">"正在以 %1$s 記錄收聽。"</string>
@@ -472,7 +465,6 @@
     <string name="music_settings_content_description">"音樂設定"</string>
     <string name="music_spotify_reading_library">"正在讀取你的 Spotify 音樂庫…"</string>
     <string name="music_player_radio_failed">"無法開啟電台。"</string>
-    <string name="music_spotify_link_first">"請先連結 Spotify。"</string>
     <string name="music_drive_cant_reach_google">"無法連上 Google。請再試一次。"</string>
     <string name="music_drive_signin_not_started">"Google 未啟動登入。"</string>
     <string name="music_drive_declined">"Google 雲端硬碟存取遭拒。"</string>
@@ -507,13 +499,9 @@
     <string name="music_navidrome_album_failed">"無法載入該專輯。"</string>
     <string name="music_navidrome_playlist_failed">"無法載入該播放清單。"</string>
     <string name="music_navidrome_connect_failed">"無法連線。"</string>
-    <string name="music_spotify_library_sync_failed">"無法同步 Spotify 音樂庫。"</string>
     <string name="music_youtube_music_busy">"YouTube Music 忙碌中；等待 20 秒。"</string>
     <string name="music_youtube_music_limited">"YouTube Music 暫時限制了請求。請等幾分鐘後再次同步。已加入的曲目不受影響。"</string>
-    <string name="music_spotify_syncing">"正在同步 Spotify…"</string>
     <string name="music_optional">"選填"</string>
-    <string name="music_spotify_playlist_progress">"%1$s（%2$d/%3$d）…"</string>
-    <string name="music_spotify_track_progress">"%1$s：%2$d/%3$d…"</string>
     <string name="music_err_addon_manifest">無法讀取擴充套件的資訊清單。</string>
     <string name="music_err_addon_url">這不是有效的擴充套件網址。</string>
     <string name="music_err_addon_bitchord">此擴充套件需要透過 BitChord 應用程式驗證，Nuvio 無法提供。</string>
@@ -568,7 +556,6 @@
     <string name="music_progress_reading_own_library">正在讀取你的 Spotify 音樂庫…</string>
     <string name="music_progress_reading_library">正在讀取 %1$s 的音樂庫…</string>
     <string name="music_progress_count">%1$s（%2$s/%3$s）…</string>
-    <string name="music_spotify_sync_added">已新增 %1$s 首喜歡的歌曲和 %2$s 首播放清單曲目（來自 %3$s 個 Spotify 播放清單）。</string>
     <string name="music_mix_because">因為你聽過 %1$s</string>
     <string name="music_mix_daily">每日合輯 %1$s</string>
     <string name="music_tab_discover">"探索"</string>
@@ -588,7 +575,6 @@
     <string name="music_welcome_youtube">"連結 YouTube Music"</string>
     <string name="music_welcome_youtube_hint">"你的播放清單、喜歡的歌曲和推薦"</string>
     <string name="music_welcome_spotify">"連結 Spotify"</string>
-    <string name="music_welcome_spotify_hint">"將你的播放清單和喜歡的歌曲複製到音樂"</string>
     <string name="music_welcome_skip">"暫時略過"</string>
     <string name="music_welcome_skip_hint">"稍後可透過帳號和設定按鈕完成這兩項"</string>
     <string name="music_column_song">"歌曲"</string>

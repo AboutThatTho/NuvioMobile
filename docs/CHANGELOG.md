@@ -146,6 +146,9 @@ Everything since 1.2.6-beta.1.
 - Party fits on one screen: the code to join and what's playing side by side, with requests and the queue under them.
 - You can send what you play to ListenBrainz, or to your own server that works like it, under Integrations.
 - The first time you open Music it offers to connect YouTube Music or Spotify.
+- New Spotify link in Music: sign in once and your Spotify playlists and Liked Songs show up on Music's Home and in your Library, always up to date instead of copied. No Premium needed.
+- Open or play a Spotify playlist of any length right away: songs are found on YouTube Music as you go, and remembered for next time.
+- Signing in to Spotify on a TV: the pointer now clicks exactly where it shows, instead of below it.
 - Home has bigger Quick Picks cards in their cover's color, songs in a compact two-column list, and a Find Your Mood row.
 - Coming back from a music video finds the tab, album or playlist you had open.
 - Row names on Music pages are in Title Case, such as Quick Picks.

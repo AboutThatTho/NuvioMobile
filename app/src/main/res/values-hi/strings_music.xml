@@ -41,7 +41,6 @@
     <string name="music_integrations_playlist_link">"प्लेलिस्ट लिंक"</string>
     <string name="music_integrations_username">"यूज़रनेम"</string>
     <string name="music_integrations_password">"पासवर्ड"</string>
-    <string name="music_integrations_syncing">"सिंक हो रहा है…"</string>
     <string name="music_refresh">"रिफ्रेश"</string>
     <string name="music_party_unlock">"अनलॉक"</string>
     <string name="music_party_step_add">"जोड़ें"</string>
@@ -240,8 +239,8 @@
     <string name="music_p2_download_failed_retry">"डाउनलोड विफल · दोबारा करने के लिए चुनें"</string>
     <string name="music_p2_songs_you_like_heart">"आपके पसंदीदा गाने यहाँ दिखेंगे। अभी चल रहा पर दिल का बटन इस्तेमाल करें।"</string>
     <string name="music_p2_sign_in_to_see_liked">"अपने लाइक किए गाने और प्लेलिस्ट देखने के लिए YouTube Music में साइन इन करें।"</string>
+    <string name="music_spotify_about">"आपकी Spotify प्लेलिस्ट और लाइक किए गाने, सीधे म्यूज़िक में।"</string>
     <string name="music_integrations_spotify_account">"आपका Spotify अकाउंट"</string>
-    <string name="music_integrations_spotify_subtitle">"इस टीवी पर साइन इन करें, या कोई सार्वजनिक प्लेलिस्ट इंपोर्ट करें।"</string>
     <string name="music_p2_playing_from_source">"%1$s से चल रहा"</string>
     <string name="music_sources_lossless_needed">"छोड़ा गया: इस सोर्स को HDMI, USB या तार वाला आउटपुट चाहिए।"</string>
     <string name="music_sources_none_added">"कुछ नहीं जोड़ा"</string>
@@ -279,7 +278,6 @@
     <string name="music_gemini_recents">"हाल में चलाए"</string>
     <string name="music_integrations_setup_webdav">"WebDAV सेट करें"</string>
     <string name="music_integrations_add_source">"सोर्स जोड़ें"</string>
-    <string name="music_integrations_spotify_sign_in_tv">"इस टीवी पर Spotify में साइन इन करें"</string>
     <string name="music_integrations_lastfm_username">"Last.fm उपयोगकर्ता नाम"</string>
     <string name="music_integrations_or_import">"या कोई सार्वजनिक प्लेलिस्ट इंपोर्ट करें"</string>
     <string name="music_integrations_close">"इंटीग्रेशन बंद करें"</string>
@@ -296,7 +294,6 @@
     <string name="music_integrations_import_failed">"प्लेलिस्ट इंपोर्ट नहीं हो सकी।"</string>
     <string name="music_integrations_navidrome_help">"Navidrome / Subsonic संगीत सर्वर लिंक करें।"</string>
     <string name="music_integrations_log_in">"लॉग इन"</string>
-    <string name="music_integrations_sync_spotify">"प्लेलिस्ट और लाइक किए गाने सिंक करें"</string>
     <string name="music_integrations_turn_scrobbling_on">"स्क्रॉबलिंग चालू करें"</string>
     <string name="music_integrations_turn_scrobbling_off">"स्क्रॉबलिंग बंद करें"</string>
     <string name="music_integrations_manage_sources">"सोर्स प्रबंधित करें"</string>
@@ -426,10 +423,8 @@
     <string name="music_spotify_cursor_off">"कर्सर: बंद"</string>
     <string name="music_spotify_loading">"Spotify लोड हो रहा है।"</string>
     <string name="music_spotify_cursor_off_hint">"कर्सर बंद। बैक या रद्द करें दबाएँ।"</string>
-    <string name="music_spotify_checking">"Spotify सत्र जाँचा जा रहा है।"</string>
     <string name="music_spotify_dpad_hint">"D-pad से कर्सर चलाएँ · OK से क्लिक · बैक से छिपाएँ"</string>
     <string name="music_spotify_waiting">"Spotify साइन-इन का इंतज़ार।"</string>
-    <string name="music_spotify_check_failed">"Spotify जाँच विफल: %1$s"</string>
     <string name="music_share_page_title">"Nuvio Music"</string>
     <string name="music_share_download_all">"सब डाउनलोड करें (.zip)"</string>
     <string name="music_share_footer">"केवल इस नेटवर्क के डिवाइस यह पेज खोल सकते हैं। इसे बंद करने के लिए टीवी से साझा करना बंद करें।"</string>
@@ -446,8 +441,6 @@
     <string name="music_share_volume">"वॉल्यूम"</string>
     <string name="music_home_building">"आपके चलाए और लाइक किए के आधार पर सुझाव बन रहे हैं…"</string>
     <string name="music_home_from_youtube">"YOUTUBE MUSIC से"</string>
-    <string name="music_integrations_spotify_connected">"Spotify जुड़ गया।"</string>
-    <string name="music_integrations_spotify_disconnected">"Spotify डिस्कनेक्ट हुआ।"</string>
     <string name="music_integrations_signed_in_as">"%1$s के रूप में साइन इन।"</string>
     <string name="music_integrations_signed_in_off">"%1$s के रूप में साइन इन, अभी बंद।"</string>
     <string name="music_integrations_scrobbling_as">"%1$s के रूप में स्क्रॉबलिंग।"</string>
@@ -474,7 +467,6 @@
     <string name="music_settings_content_description">"संगीत सेटिंग्स"</string>
     <string name="music_spotify_reading_library">"आपकी Spotify लाइब्रेरी पढ़ी जा रही है…"</string>
     <string name="music_player_radio_failed">"रेडियो शुरू नहीं हो सका।"</string>
-    <string name="music_spotify_link_first">"पहले Spotify लिंक करें।"</string>
     <string name="music_drive_cant_reach_google">"Google तक नहीं पहुँच सके। फिर कोशिश करें।"</string>
     <string name="music_drive_signin_not_started">"Google ने साइन-इन शुरू नहीं किया।"</string>
     <string name="music_drive_declined">"Google Drive की पहुँच अस्वीकार हुई।"</string>
@@ -509,13 +501,9 @@
     <string name="music_navidrome_album_failed">"वह एल्बम लोड नहीं हो सका।"</string>
     <string name="music_navidrome_playlist_failed">"वह प्लेलिस्ट लोड नहीं हो सकी।"</string>
     <string name="music_navidrome_connect_failed">"कनेक्ट नहीं हो सका।"</string>
-    <string name="music_spotify_library_sync_failed">"Spotify लाइब्रेरी सिंक नहीं हो सकी।"</string>
     <string name="music_youtube_music_busy">"YouTube Music व्यस्त है; 20 सेकंड रुक रहे हैं।"</string>
     <string name="music_youtube_music_limited">"YouTube Music अभी अनुरोध सीमित कर रहा है। कुछ मिनट रुकें, फिर दोबारा सिंक करें। पहले जोड़े ट्रैक सुरक्षित हैं।"</string>
-    <string name="music_spotify_syncing">"Spotify सिंक हो रहा है…"</string>
     <string name="music_optional">"वैकल्पिक"</string>
-    <string name="music_spotify_playlist_progress">"%1$s (%3$d में से %2$d)…"</string>
-    <string name="music_spotify_track_progress">"%1$s: %3$d में से %2$d…"</string>
     <string name="music_err_addon_manifest">ऐड-ऑन का मेनिफ़ेस्ट पढ़ा नहीं जा सका।</string>
     <string name="music_err_addon_url">यह ऐड-ऑन का मान्य URL नहीं है।</string>
     <string name="music_err_addon_bitchord">इस ऐड-ऑन को BitChord ऐप से सत्यापन चाहिए, जो Nuvio नहीं दे सकता।</string>
@@ -570,7 +558,6 @@
     <string name="music_progress_reading_own_library">आपकी Spotify लाइब्रेरी पढ़ी जा रही है…</string>
     <string name="music_progress_reading_library">%1$s की लाइब्रेरी पढ़ी जा रही है…</string>
     <string name="music_progress_count">%1$s (%2$s / %3$s)…</string>
-    <string name="music_spotify_sync_added">पसंदीदा गाने: %1$s, प्लेलिस्ट ट्रैक: %2$s जोड़े गए (Spotify प्लेलिस्ट: %3$s)।</string>
     <string name="music_mix_because">क्योंकि आपने %1$s सुना</string>
     <string name="music_mix_daily">डेली मिक्स %1$s</string>
     <string name="music_tab_discover">"डिस्कवर"</string>
@@ -590,7 +577,6 @@
     <string name="music_welcome_youtube">"YouTube Music कनेक्ट करें"</string>
     <string name="music_welcome_youtube_hint">"आपकी प्लेलिस्ट, पसंद किए गए गाने और सुझाव"</string>
     <string name="music_welcome_spotify">"Spotify कनेक्ट करें"</string>
-    <string name="music_welcome_spotify_hint">"आपकी प्लेलिस्ट और पसंद किए गए गाने म्यूज़िक में कॉपी करता है"</string>
     <string name="music_welcome_skip">"अभी छोड़ें"</string>
     <string name="music_welcome_skip_hint">"आप दोनों काम बाद में खाता और सेटिंग्स बटन से कर सकते हैं"</string>
     <string name="music_column_song">"गाना"</string>
