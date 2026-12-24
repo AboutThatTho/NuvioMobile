@@ -1,6 +1,9 @@
 package com.nuvio.tv.ui.screens.detail
 
-import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinTabFill
+import com.nuvio.tv.ui.components.skinControlShape
+import com.nuvio.tv.ui.components.NuvioTile
+import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.focusGroup
@@ -31,9 +34,7 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusRestorer
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
 import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -178,7 +179,7 @@ fun EpisodeRatingsSection(
                             seasonFocusRequesters.getValue(season)
                         }
 
-                        Card(
+                        NuvioRowCard(
                             onClick = { selectedSeason = season },
                             modifier = Modifier
                                 .focusRequester(focusRequester)
@@ -196,22 +197,8 @@ fun EpisodeRatingsSection(
                                     role = Role.Tab
                                     selected = isSelected
                                 },
-                            shape = CardDefaults.shape(shape = RoundedCornerShape(14.dp)),
-                            colors = CardDefaults.colors(
-                                containerColor = if (isSelected) {
-                                    NuvioTheme.colors.FocusBackground
-                                } else {
-                                    NuvioTheme.colors.BackgroundCard
-                                },
-                                focusedContainerColor = NuvioTheme.colors.FocusBackground
-                            ),
-                            border = CardDefaults.border(
-                                focusedBorder = Border(
-                                    border = skinControlRing(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(14.dp)
-                                )
-                            ),
-                            scale = CardDefaults.scale(focusedScale = 1f)
+                            shape = skinControlShape(),
+                            fill = if (isSelected) skinTabFill() else NuvioTheme.colors.BackgroundCard
                         ) {
                             Text(
                                 text = stringResource(R.string.ratings_season_label, season),
@@ -249,7 +236,7 @@ fun EpisodeRatingsSection(
                         val ratingDescription =
                             "S${episodeRating.seasonNumber}E${episodeRating.episodeNumber}, ${episodeRating.ratingText}"
 
-                        Card(
+                        NuvioTile(
                             onClick = { },
                             modifier = Modifier
                                 .focusProperties {
@@ -264,18 +251,8 @@ fun EpisodeRatingsSection(
                                 // empty onClick stays; clearAndSetSemantics replaces the chip's two
                                 // Texts with one name that carries both the episode and its rating.)
                                 .clearAndSetSemantics { contentDescription = ratingDescription },
-                            shape = CardDefaults.shape(shape = RoundedCornerShape(14.dp)),
-                            colors = CardDefaults.colors(
-                                containerColor = episodeRating.chipColor,
-                                focusedContainerColor = episodeRating.chipColor
-                            ),
-                            border = CardDefaults.border(
-                                focusedBorder = Border(
-                                    border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                                    shape = RoundedCornerShape(14.dp)
-                                )
-                            ),
-                            scale = CardDefaults.scale(focusedScale = 1.03f)
+                            shape = RoundedCornerShape(NuvioTheme.radii.md),
+                            fill = episodeRating.chipColor
                         ) {
                             Column(
                                 modifier = Modifier

@@ -1,5 +1,14 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.nuvioCardGlow
+import com.nuvio.tv.ui.components.nuvioTileRing
+import com.nuvio.tv.ui.components.skinNavContent
+import com.nuvio.tv.ui.components.skinNavFill
+import com.nuvio.tv.ui.components.skinTabInk
+import com.nuvio.tv.ui.components.skinTabFill
+import com.nuvio.tv.ui.components.skinTabBorder
+import com.nuvio.tv.ui.components.skinControlShape
+import androidx.tv.material3.Glow
 import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.util.isRtlLayout
@@ -271,24 +280,17 @@ private fun SeasonTab(
     onLongPress: (Int) -> Unit,
     onFocused: (Int, Boolean) -> Unit
 ) {
-    val tabShape = remember(isPosterMode) {
-        RoundedCornerShape(if (isPosterMode) SEASON_TAB_POSTER_CORNER_RADIUS else 20.dp)
-    }
+    val tabShape = if (isPosterMode) RoundedCornerShape(SEASON_TAB_POSTER_CORNER_RADIUS) else skinControlShape()
     val tabBorder = CardDefaults.border(
-        focusedBorder = Border(
-            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-            shape = tabShape
-        )
+        border = if (isPosterMode) Border.None else skinTabBorder(isSelected, tabShape),
+        focusedBorder = nuvioTileRing(tabShape)
     )
     val selectedPosterTabBorder = CardDefaults.border(
         border = Border(
             border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.TextPrimary.copy(alpha = 0.25f)),
             shape = tabShape
         ),
-        focusedBorder = Border(
-            border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-            shape = tabShape
-        )
+        focusedBorder = nuvioTileRing(tabShape)
     )
     val tabScale = CardDefaults.scale(focusedScale = 1.0f)
     val textSecondary = NuvioTheme.extendedColors.textSecondary
@@ -298,14 +300,14 @@ private fun SeasonTab(
     val label = if (season == 0) stringResource(R.string.episodes_specials) else stringResource(R.string.episodes_season, season)
     val isHighlighted = isFocused || (isSelected && !rowHasFocus)
     val containerColor by animateColorAsState(
-        targetValue = if (isSelected) NuvioTheme.colors.SurfaceVariant else NuvioTheme.colors.BackgroundCard,
+        targetValue = if (isSelected && NuvioTheme.skin.outlinedTabs) skinTabFill() else if (isSelected) NuvioTheme.colors.SurfaceVariant else NuvioTheme.colors.BackgroundCard,
         animationSpec = NuvioMotion.mediumTween(),
         label = "seasonTabContainer"
     )
     val textColor by animateColorAsState(
         targetValue = when {
-            isFocused -> NuvioTheme.colors.OnSecondary
-            isSelected -> NuvioTheme.colors.TextPrimary
+            isFocused -> skinNavContent(true, NuvioTheme.colors.OnSecondary)
+            isSelected -> skinTabInk()
             else -> textSecondary
         },
         animationSpec = if (isFocused) snap() else NuvioMotion.mediumTween(),
@@ -378,10 +380,11 @@ private fun SeasonTab(
             shape = CardDefaults.shape(shape = tabShape),
             colors = CardDefaults.colors(
                 containerColor = containerColor,
-                focusedContainerColor = NuvioTheme.colors.Secondary
+                focusedContainerColor = skinNavFill(true, NuvioTheme.colors.Secondary)
             ),
             border = if (isPosterMode && isSelected && !rowHasFocus) selectedPosterTabBorder else tabBorder,
-            scale = tabScale
+            scale = tabScale,
+            glow = CardDefaults.glow(focusedGlow = if (isPosterMode) nuvioCardGlow() else Glow.None)
         ) {
             if (isPosterMode) {
                 SeasonPosterImage(posterUrl = posterUrl, shape = tabShape)

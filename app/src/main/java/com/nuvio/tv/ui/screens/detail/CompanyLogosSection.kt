@@ -5,6 +5,7 @@
 
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.NuvioTile
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
@@ -53,9 +54,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
@@ -262,7 +260,7 @@ private fun CompanyLogoCard(
     }
     var logoLoadFailed by remember(company.logo) { mutableStateOf(false) }
 
-    Card(
+    NuvioTile(
         onClick = {
             if (company.tmdbId != null) {
                 onClick()
@@ -288,18 +286,8 @@ private fun CompanyLogoCard(
             .onFocusChanged { state ->
                 if (state.isFocused) onFocused()
             },
-        shape = CardDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm)),
-        colors = CardDefaults.colors(
-            containerColor = Color.White,
-            focusedContainerColor = Color.White
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs),
-                shape = RoundedCornerShape(NuvioTheme.radii.sm)
-            )
-        ),
-        scale = CardDefaults.scale(focusedScale = 1.03f)
+        shape = RoundedCornerShape(NuvioTheme.radii.sm),
+        fill = Color.White
     ) {
         Box(
             modifier = Modifier

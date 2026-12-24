@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.ui.components.skinControlShape
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -9,8 +10,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -37,7 +36,6 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.IconButton
 import androidx.tv.material3.IconButtonDefaults
@@ -46,7 +44,6 @@ import com.nuvio.tv.domain.model.DiscoverFeature
 import com.nuvio.tv.domain.model.DiscoverRating
 import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.mobile.mobileTap
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.discover.DiscoverRateChip
 import com.nuvio.tv.ui.discover.DiscoverRatingIcon
 import com.nuvio.tv.ui.discover.DiscoverRatingViewModel
@@ -115,7 +112,7 @@ private fun DiscoverRateAction(
         val startKey = if (LocalLayoutDirection.current == LayoutDirection.Rtl) Key.DirectionRight else Key.DirectionLeft
         Row(
             modifier = (if (phase == RatePhase.CLOSING) Modifier.width(0.dp).clipToBounds() else Modifier)
-                .background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.09f), RoundedCornerShape(NuvioTheme.radii.full))
+                .background(NuvioTheme.colors.TextPrimary.copy(alpha = 0.09f), skinControlShape())
                 .onFocusChanged { state ->
                     if (!state.hasFocus && phase == RatePhase.OPEN) phase = RatePhase.CLOSED
                     if (state.hasFocus) onFocused()
@@ -168,14 +165,15 @@ private fun DiscoverRateButton(rating: DiscoverRating?, focusRequester: FocusReq
             .semantics { contentDescription = label },
         colors = IconButtonDefaults.colors(
             containerColor = if (rating != null) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.Secondary,
+            focusedContainerColor = heroActionFocusFill(),
             contentColor = if (rating != null) NuvioTheme.colors.Background else NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.OnSecondary
+            focusedContentColor = heroActionFocusInk()
         ),
         border = IconButtonDefaults.border(
-            focusedBorder = Border(border = skinControlRing(NuvioTheme.spacing.xxs), shape = CircleShape)
+            focusedBorder = heroActionRing()
         ),
-        shape = IconButtonDefaults.shape(shape = CircleShape)
+        shape = IconButtonDefaults.shape(shape = skinControlShape()),
+        scale = IconButtonDefaults.scale(focusedScale = NuvioTheme.skin.parts.buttonLift)
     ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { DiscoverRatingIcon(rating, 20.dp) }
     }
