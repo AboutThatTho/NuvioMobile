@@ -684,7 +684,7 @@ fun LiveTvPlayerScreen(
         sportsGamesOpen = true
     }
     // The play bar's Multiview button works for any live channel (not only ones with a game).
-    val multiviewEligible = current != null && playback.catchupTitle == null && !playingRecording && !com.nuvio.tv.mobile.rememberIsPhoneDevice() // No multiview on a phone
+    val multiviewEligible = current != null && playback.catchupTitle == null && !playingRecording && com.nuvio.tv.mobile.rememberMultiviewOffered()
     fun openMultiview() {
         okHoldJob?.cancel()
         longPressFired = false
@@ -2064,7 +2064,7 @@ fun LiveTvPlayerScreen(
                         }
                     },
                 onReload = { dialog = PlayerDialog.NONE; viewModel.playback.retry() },
-                onMultiview = if (archive || com.nuvio.tv.mobile.MobileMode.phoneDevice) null else {
+                onMultiview = if (archive || !com.nuvio.tv.mobile.rememberMultiviewOffered()) null else {
                     { dialog = PlayerDialog.NONE; com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(context, ch.key) }
                 },
                 onHide = {

@@ -180,7 +180,7 @@
     <string name="launcher_tool_restore_desc">"Nút Home sẽ lại mở trình khởi chạy có sẵn của TV. Hãy làm việc này trước khi gỡ Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Tắt trình khởi chạy của TV"</string>
     <string name="launcher_tool_uninstall_stock">"Gỡ trình khởi chạy của TV"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Giống như tắt, nhưng vẫn tắt sau khi khởi động lại (Chromecast sẽ bật lại). Rủi ro hơn vì cùng lý do."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Giống như tắt, nhưng vẫn tắt sau khi khởi động lại (Chromecast sẽ bật lại)."</string>
     <string name="launcher_tool_enable_stock">"Bật lại trình khởi chạy của TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Hoàn tác cả hai mục trên. Dùng khi Home hiện màn hình đen."</string>
     <string name="launcher_tool_needs_pairing">"Các công cụ này cần chạy thiết lập bằng điện thoại một lần trên TV này. Chọn Nút Home ở trên, thiết lập bằng điện thoại rồi thử lại."</string>
@@ -655,4 +655,21 @@
     <string name="radio_favorite">Yêu thích</string>
     <string name="radio_favorited">Đã thích</string>
     <string name="radio_stations">Đài radio</string>
+    <string name="launcher_tool_stock_off_desc">"Khi đó nút Home chỉ có thể mở Nuvio. Ứng dụng thiết lập của Google cũng được tắt theo, vì nó sẽ chiếm nút Home. Nếu cuối cùng nút Home không mở Nuvio, mọi thứ sẽ được bật lại."</string>
+    <string name="launcher_tool_stock_off_confirm">"Tắt trình khởi chạy của TV và ứng dụng thiết lập của Google? Tính năng truyền và Google Home có thể ngừng hoạt động cho đến khi bạn bật lại trong Cài đặt → Trình khởi chạy → Công cụ nút Home."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Gỡ trình khởi chạy của TV và ứng dụng thiết lập của Google cho người dùng này? Tính năng truyền và Google Home có thể ngừng hoạt động cho đến khi bạn bật lại trong Cài đặt → Trình khởi chạy → Công cụ nút Home."</string>
+    <string name="launcher_tool_stock_off">"Xong. Nút Home mở Nuvio và trình khởi chạy của TV đã tắt. Hãy khởi động lại TV một lần để kiểm tra Nuvio có hiện lên không."</string>
+    <string name="launcher_tool_stock_wifi">"Chưa thực hiện, vì TV sẽ mất Wi-Fi. Mạng này được lưu khi thiết lập TV lần đầu và thuộc về ứng dụng thiết lập của Google. Trong phần cài đặt của TV, hãy quên mạng Wi-Fi, kết nối lại rồi thử lại."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Chưa thực hiện. TV không cho biết Wi-Fi có thuộc về ứng dụng thiết lập của Google hay không, và tắt ứng dụng đó có thể làm TV mất Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"TV không đặt Nuvio làm ứng dụng Home, nên trình khởi chạy của TV đã được bật lại."</string>
+    <string name="launcher_tool_stock_on">"Trình khởi chạy của TV đang bật."</string>
+    <string name="launcher_tool_no_other_launcher">"Không tìm thấy trình khởi chạy nào khác trên TV này."</string>
+    <string name="home_problem_lost_title">"Nút Home không còn mở Nuvio"</string>
+    <string name="home_problem_lost_body">"Bản cập nhật đã đặt lại nút Home của TV. Thiết lập lại mất khoảng hai phút."</string>
+    <string name="home_problem_fix_phone">"Thiết lập bằng điện thoại"</string>
+    <string name="home_problem_fix_tv">"Thiết lập trên TV này"</string>
+    <string name="home_problem_not_now">"Để sau"</string>
+    <string name="home_problem_setup_off">"Tắt ứng dụng thiết lập của Google"</string>
+    <string name="home_problem_setup_title">"Khởi động lại có thể hiện màn hình đen"</string>
+    <string name="home_problem_setup_body">"Trình khởi chạy của TV đã tắt và màn hình thiết lập của Google đã chiếm chỗ trên nút Home. Hãy tắt cả màn hình đó, nút Home sẽ mở Nuvio."</string>
 </resources>

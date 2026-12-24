@@ -180,7 +180,7 @@
     <string name="launcher_tool_restore_desc">"Home apre di nuovo il launcher fornito con la TV. Fallo prima di disinstallare Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Disattiva il launcher originale della TV"</string>
     <string name="launcher_tool_uninstall_stock">"Rimuovi il launcher originale della TV"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Come disattivarlo, ma resta così dopo un riavvio (un Chromecast lo riattiva). Più rischioso per lo stesso motivo."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Come disattivarlo, ma resta disattivato anche dopo un riavvio (un Chromecast lo riattiva)."</string>
     <string name="launcher_tool_enable_stock">"Riattiva il launcher originale della TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Annulla entrambe le opzioni sopra. Usalo se Home mostra una schermata nera."</string>
     <string name="launcher_tool_needs_pairing">"Questi strumenti richiedono che la configurazione dal telefono sia stata eseguita una volta su questa TV. Seleziona Tasto Home qui sopra, configura con il telefono e riprova."</string>
@@ -661,4 +661,21 @@
     <string name="radio_favorite">Preferito</string>
     <string name="radio_favorited">Nei preferiti</string>
     <string name="radio_stations">Stazioni radio</string>
+    <string name="launcher_tool_stock_off_desc">"Home può così aprire solo Nuvio. Viene disattivata anche l\'app di configurazione di Google, perché prenderebbe il suo posto. Se alla fine Home non apre Nuvio, tutto viene riattivato."</string>
+    <string name="launcher_tool_stock_off_confirm">"Disattivare il launcher originale della TV e l\'app di configurazione di Google? La trasmissione e Google Home potrebbero non funzionare finché non li riattivi in Impostazioni → Launcher → Strumenti del tasto Home."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Rimuovere il launcher originale della TV e l\'app di configurazione di Google per questo utente? La trasmissione e Google Home potrebbero non funzionare finché non li riattivi in Impostazioni → Launcher → Strumenti del tasto Home."</string>
+    <string name="launcher_tool_stock_off">"Fatto. Home apre Nuvio e il launcher originale della TV è disattivato. Riavvia la TV una volta per controllare che compaia Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Non eseguito, perché la TV perderebbe il Wi-Fi. La rete è stata salvata durante la prima configurazione della TV e appartiene all\'app di configurazione di Google. Nelle impostazioni della TV, dimentica la rete Wi-Fi, ricollegati e poi riprova."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Non eseguito. La TV non ha indicato se il suo Wi-Fi appartiene all\'app di configurazione di Google, e disattivarla potrebbe scollegare la TV dal Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"La TV non ha accettato Nuvio come app Home, quindi il suo launcher è stato riattivato."</string>
+    <string name="launcher_tool_stock_on">"Il launcher originale della TV è attivo."</string>
+    <string name="launcher_tool_no_other_launcher">"Nessun altro launcher trovato su questa TV."</string>
+    <string name="home_problem_lost_title">"Home non apre più Nuvio"</string>
+    <string name="home_problem_lost_body">"L\'aggiornamento ha reimpostato il tasto Home della TV. Configurarlo di nuovo richiede circa due minuti."</string>
+    <string name="home_problem_fix_phone">"Configura con il telefono"</string>
+    <string name="home_problem_fix_tv">"Configura su questa TV"</string>
+    <string name="home_problem_not_now">"Non ora"</string>
+    <string name="home_problem_setup_off">"Disattiva l\'app di configurazione di Google"</string>
+    <string name="home_problem_setup_title">"Un riavvio potrebbe mostrare una schermata nera"</string>
+    <string name="home_problem_setup_body">"Il launcher originale della TV è disattivato e la schermata di configurazione di Google ha preso il suo posto sul tasto Home. Disattiva anche quella e Home aprirà Nuvio."</string>
 </resources>

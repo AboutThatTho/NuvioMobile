@@ -90,6 +90,7 @@ import com.nuvio.tv.core.image.sizedHomeArtworkUrl
 import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import com.nuvio.tv.ui.screens.home.MODERN_LANDSCAPE_LOGO_GRADIENT
 import com.nuvio.tv.livetv.mui.MUI_BUTTON_LIFT
+import com.nuvio.tv.ui.components.NuvioSubTab
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.launch
@@ -129,7 +130,7 @@ internal fun BoxScope.DiscoverBackdrop(picture: String?, wide: Boolean = false) 
     )
 }
 
-/** One of the page's sections, in the row across its top: Nuvio's tab, with the picture showing through the others. */
+/** One of the page's sections, in the row across its top. */
 @Composable
 internal fun DiscoverWord(
     label: String,
@@ -144,7 +145,6 @@ internal fun DiscoverWord(
         selected = on,
         onClick = onClick,
         modifier = modifier.onFocusChanged { if (it.isFocused) onFocused() },
-        restColor = Color.Transparent,
         leading = icon?.let { { Icon(it, null, Modifier.size(NuvioTheme.spacing.lg)) } }
     )
 }
@@ -173,7 +173,7 @@ internal fun discoverCardBorder(shape: Shape) = CardDefaults.border(
     focusedBorder = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = shape)
 )
 
-/** A round icon button with its name under it. With [quiet] the name only shows while the button has focus. */
+/** A round icon button with its name under it. */
 @Composable
 internal fun DiscoverCircle(
     label: String,
@@ -182,7 +182,6 @@ internal fun DiscoverCircle(
     size: Dp = CIRCLE,
     on: Boolean = false,
     enabled: Boolean = true,
-    quiet: Boolean = false,
     icon: @Composable () -> Unit
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -210,21 +209,18 @@ internal fun DiscoverCircle(
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { icon() }
         }
-        // Nothing is highlighted on an upright phone, so a quiet name never shows there: no empty room for it either.
-        if (quiet && com.nuvio.tv.mobile.rememberIsMobileView()) return@Column
         // Takes no more room than the button, so a long name never pushes the buttons apart.
         Text(
             text = label,
             style = MaterialTheme.typography.labelSmall,
             color = if (focused) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
             textAlign = TextAlign.Center,
-            maxLines = if (quiet) 1 else 2,
+            maxLines = 2,
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier
                 .width(size)
                 .wrapContentWidth(Alignment.CenterHorizontally, unbounded = true)
-                .then(if (quiet) Modifier else Modifier.widthIn(max = size + NuvioTheme.spacing.lg))
-                .alpha(if (quiet && !focused) 0f else 1f)
+                .widthIn(max = size + NuvioTheme.spacing.lg)
                 .clearAndSetSemantics { }
         )
     }
@@ -235,7 +231,7 @@ internal val CIRCLE = 44.dp
 internal data class DiscoverTabItem(val key: String, val label: String, val selected: Boolean, val icon: ImageVector? = null)
 
 /**
- * The row of tabs, drawn as the details page draws its Seasons. [under] is for a [DiscoverDropDown] below one of them.
+ * The second row of tabs, under the page's main ones. [under] is for a [DiscoverDropDown] below one of them.
  * [room]: what is left above and below for the focused tab to grow into.
  */
 @OptIn(ExperimentalFoundationApi::class)
@@ -329,12 +325,12 @@ internal suspend fun LazyListState.showWhole(index: Int) {
 
 @Composable
 private fun DiscoverTab(item: DiscoverTabItem, modifier: Modifier, onFocused: () -> Unit, onClick: () -> Unit) {
-    NuvioTab(
+    NuvioSubTab(
         text = item.label,
         selected = item.selected,
         onClick = onClick,
         modifier = modifier.onFocusChanged { if (it.isFocused) onFocused() },
-        leading = item.icon?.let { { Icon(it, null, Modifier.size(NuvioTheme.spacing.lg)) } }
+        leading = item.icon?.let { { Icon(it, null, Modifier.size(NuvioTheme.spacing.md)) } }
     )
 }
 

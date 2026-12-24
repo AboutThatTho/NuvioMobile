@@ -25,4 +25,12 @@ class MuiSearchTabsTest {
         assertFalse(MuiSearchTab.NUTUBE in tabsFor(settings))
         assertEquals(everything.copy(nuTube = false), everything.onMenu(settings))
     }
+
+    @Test
+    fun `OK on a settings row goes to the next choice and round to the first`() {
+        val looks = listOf("posters", "cards", "list")
+        assertEquals("cards", looks.after("posters"))
+        assertEquals("posters", looks.after("list"))
+        assertEquals("posters", looks.after("gone"))
+    }
 }

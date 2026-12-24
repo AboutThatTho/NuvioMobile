@@ -70,7 +70,7 @@ import com.nuvio.tv.core.discover.DiscoverWidened
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.mobile.MobileTwoLines
 import com.nuvio.tv.mobile.mobilePageScroll
-import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.tabStripEdgeFade
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -253,7 +253,7 @@ fun DiscoverMixOwnScreen(
     val lines = ownLines(recipe)
     val labelStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
     val labelWidth = ownLabelWidth(lines.map { stringResource(it.label) }, labelStyle)
-    val scrolls = rememberIsPhoneDevice()
+    val scrolls = rememberIsCompact()
     Box(Modifier.fillMaxSize().pageBackground()) {
         DiscoverBackdrop(picks.firstNotNullOfOrNull { it.backdrop }, wide = true)
         Column(

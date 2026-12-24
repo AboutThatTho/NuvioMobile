@@ -177,7 +177,7 @@
     <string name="launcher_tool_restore_desc">"„Начало“ отново ще отваря стартера, с който е дошъл телевизорът. Направете го, преди да деинсталирате Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Изключване на стартера на телевизора"</string>
     <string name="launcher_tool_uninstall_stock">"Премахване на стартера на телевизора"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Като изключването, но остава изключен и след рестартиране (Chromecast го включва отново). По-рисковано по същата причина."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Като изключването, но остава изключен и след рестарт (Chromecast го включва отново)."</string>
     <string name="launcher_tool_enable_stock">"Повторно включване на стартера на телевизора"</string>
     <string name="launcher_tool_enable_stock_desc">"Отменя и двете действия по-горе. Използвайте го, ако „Начало“ показва черен екран."</string>
     <string name="launcher_tool_needs_pairing">"За тези инструменти настройването от телефон трябва да е минало веднъж на този телевизор. Изберете бутона „Начало“ по-горе, настройте с телефона си и опитайте отново."</string>
@@ -658,4 +658,21 @@
     <string name="radio_favorite">Любима</string>
     <string name="radio_favorited">В любими</string>
     <string name="radio_stations">Радиостанции</string>
+    <string name="launcher_tool_stock_off_desc">"Тогава „Начало“ може да отвори само Nuvio. Заедно с него се изключва и приложението за настройка на Google, защото то би поело бутона. Ако накрая „Начало“ не отваря Nuvio, всичко се включва отново."</string>
+    <string name="launcher_tool_stock_off_confirm">"Да се изключат ли стартерът на телевизора и приложението за настройка на Google? Предаването и Google Home може да спрат да работят, докато не ги включите отново в Настройки → Стартер → Инструменти за бутона „Начало“."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Да се премахнат ли стартерът на телевизора и приложението за настройка на Google за този потребител? Предаването и Google Home може да спрат да работят, докато не ги включите отново в Настройки → Стартер → Инструменти за бутона „Начало“."</string>
+    <string name="launcher_tool_stock_off">"Готово. „Начало“ отваря Nuvio, а стартерът на телевизора е изключен. Рестартирайте телевизора веднъж, за да проверите дали се появява Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Не е направено, защото телевизорът щеше да остане без Wi-Fi. Мрежата е запазена при първата настройка на телевизора и принадлежи на приложението за настройка на Google. В настройките на телевизора забравете Wi-Fi мрежата, свържете се отново и опитайте пак."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Не е направено. Телевизорът не съобщи дали неговата Wi-Fi мрежа принадлежи на приложението за настройка на Google, а изключването му може да прекъсне Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"Телевизорът не прие Nuvio за приложение за „Начало“, затова неговият стартер беше включен отново."</string>
+    <string name="launcher_tool_stock_on">"Стартерът на телевизора е включен."</string>
+    <string name="launcher_tool_no_other_launcher">"На този телевизор не е намерен друг стартер."</string>
+    <string name="home_problem_lost_title">"„Начало“ спря да отваря Nuvio"</string>
+    <string name="home_problem_lost_body">"Актуализацията нулира бутона „Начало“ на телевизора. Повторната настройка отнема около две минути."</string>
+    <string name="home_problem_fix_phone">"Настройка с телефона"</string>
+    <string name="home_problem_fix_tv">"Настройка на този телевизор"</string>
+    <string name="home_problem_not_now">"Не сега"</string>
+    <string name="home_problem_setup_off">"Изключване на приложението за настройка на Google"</string>
+    <string name="home_problem_setup_title">"След рестарт може да се появи черен екран"</string>
+    <string name="home_problem_setup_body">"Стартерът на телевизора е изключен и екранът за настройка на Google е заел мястото му на бутона „Начало“. Изключете и него и „Начало“ ще отваря Nuvio."</string>
 </resources>

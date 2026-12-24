@@ -159,7 +159,7 @@ fun DiscoverMixScreen(
 
     BoxWithConstraints(Modifier.fillMaxSize().pageBackground()) {
         val compact = maxHeight < COMPACT_PAGE
-        val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+        val phone = com.nuvio.tv.mobile.rememberIsCompact()
         val tileHeight = if (phone) (maxHeight * .3f).coerceIn(MOBILE_TILE_LOWEST, TILE_LOWEST) else (maxHeight * .3f).coerceIn(TILE_LOWEST, TILE_TALLEST)
         DiscoverBackdrop(art)
         Column(

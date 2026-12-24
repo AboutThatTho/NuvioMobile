@@ -179,7 +179,7 @@
     <string name="launcher_tool_restore_desc">"Home bude znova otvárať spúšťač, s ktorým televízor prišiel. Urobte to pred odinštalovaním Nuvia."</string>
     <string name="launcher_tool_disable_stock">"Vypnúť spúšťač televízora"</string>
     <string name="launcher_tool_uninstall_stock">"Odstrániť spúšťač televízora"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Ako vypnutie, ale ostane vypnutý aj po reštarte (Chromecast ho znova zapne). Z rovnakého dôvodu riskantnejšie."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Ako vypnutie, ale zostane vypnutý aj po reštarte (Chromecast ho znova zapne)."</string>
     <string name="launcher_tool_enable_stock">"Znova zapnúť spúšťač televízora"</string>
     <string name="launcher_tool_enable_stock_desc">"Vráti späť obe možnosti vyššie. Použite, ak Home ukazuje čiernu obrazovku."</string>
     <string name="launcher_tool_needs_pairing">"Tieto nástroje vyžadujú, aby na tomto televízore raz prebehlo nastavenie telefónom. Vyberte Tlačidlo Home vyššie, nastavte telefónom a skúste to znova."</string>
@@ -664,4 +664,21 @@
     <string name="radio_favorite">Obľúbiť</string>
     <string name="radio_favorited">Obľúbené</string>
     <string name="radio_stations">Rádiové stanice</string>
+    <string name="launcher_tool_stock_off_desc">"Home potom môže otvoriť iba Nuvio. Spolu so spúšťačom sa vypne aj aplikácia Google na nastavenie, pretože by tlačidlo prevzala. Ak Home nakoniec neotvorí Nuvio, všetko sa znova zapne."</string>
+    <string name="launcher_tool_stock_off_confirm">"Vypnúť spúšťač televízora a aplikáciu Google na nastavenie? Prenášanie a Google Home nemusia fungovať, kým ich znova nezapnete v Nastavenia → Spúšťač → Nástroje tlačidla Home."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Odstrániť spúšťač televízora a aplikáciu Google na nastavenie pre tohto používateľa? Prenášanie a Google Home nemusia fungovať, kým ich znova nezapnete v Nastavenia → Spúšťač → Nástroje tlačidla Home."</string>
+    <string name="launcher_tool_stock_off">"Hotovo. Home otvára Nuvio a spúšťač televízora je vypnutý. Raz reštartujte televízor a overte, že sa Nuvio zobrazí."</string>
+    <string name="launcher_tool_stock_wifi">"Nevykonané, pretože by televízor prišiel o Wi-Fi. Sieť sa uložila pri prvom nastavení televízora a patrí aplikácii Google na nastavenie. V nastaveniach televízora sieť Wi-Fi zabudnite, znova sa k nej pripojte a potom to skúste znova."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Nevykonané. Televízor neoznámil, či jeho Wi-Fi patrí aplikácii Google na nastavenie, a jej vypnutie by ho mohlo odpojiť od Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"Televízor nenastavil Nuvio ako domovskú aplikáciu, preto sa jeho spúšťač znova zapol."</string>
+    <string name="launcher_tool_stock_on">"Spúšťač televízora je zapnutý."</string>
+    <string name="launcher_tool_no_other_launcher">"V tomto televízore sa nenašiel iný spúšťač."</string>
+    <string name="home_problem_lost_title">"Home prestal otvárať Nuvio"</string>
+    <string name="home_problem_lost_body">"Aktualizácia resetovala tlačidlo Home na televízore. Nové nastavenie trvá asi dve minúty."</string>
+    <string name="home_problem_fix_phone">"Nastaviť pomocou telefónu"</string>
+    <string name="home_problem_fix_tv">"Nastaviť na tomto televízore"</string>
+    <string name="home_problem_not_now">"Teraz nie"</string>
+    <string name="home_problem_setup_off">"Vypnúť aplikáciu Google na nastavenie"</string>
+    <string name="home_problem_setup_title">"Po reštarte sa môže objaviť čierna obrazovka"</string>
+    <string name="home_problem_setup_body">"Spúšťač televízora je vypnutý a jeho miesto na tlačidle Home zabrala obrazovka nastavenia Google. Vypnite aj ju a Home bude otvárať Nuvio."</string>
 </resources>

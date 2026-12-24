@@ -34,6 +34,6 @@ internal fun MobileSourcesLayout(title: @Composable (Modifier) -> Unit, sources:
 @Composable
 internal fun Modifier.mobileSourcesPadding(tv: Dp): Modifier = when {
     rememberIsMobileView() -> padding(start = 12.dp, top = 16.dp, end = 12.dp, bottom = 28.dp)
-    rememberIsPhoneDevice() -> padding(top = 16.dp, end = 24.dp, bottom = 24.dp)
+    rememberIsCompact() -> padding(top = 16.dp, end = 24.dp, bottom = 24.dp)
     else -> padding(top = tv, end = tv, bottom = tv)
 }

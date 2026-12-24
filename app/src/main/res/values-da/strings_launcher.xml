@@ -176,7 +176,7 @@
     <string name="launcher_tool_restore_desc">"Hjem åbner igen den launcher, tv\'et kom med. Gør det, før du afinstallerer Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Slå tv\'ets egen launcher fra"</string>
     <string name="launcher_tool_uninstall_stock">"Fjern tv\'ets egen launcher"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Som at slå den fra, men den forbliver slået fra efter en genstart (en Chromecast slår den til igen). Mere risikabelt af samme grund."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Som at slå den fra, men den forbliver slået fra efter en genstart (en Chromecast slår den til igen)."</string>
     <string name="launcher_tool_enable_stock">"Slå tv\'ets egen launcher til igen"</string>
     <string name="launcher_tool_enable_stock_desc">"Fortryder begge dele ovenfor. Brug det, hvis Hjem viser en sort skærm."</string>
     <string name="launcher_tool_needs_pairing">"Disse værktøjer kræver, at telefonopsætningen har kørt én gang på dette tv. Vælg Hjem-knap ovenfor, sæt op med telefonen, og prøv igen."</string>
@@ -658,4 +658,21 @@
     <string name="radio_favorite">Favorit</string>
     <string name="radio_favorited">Favoritmarkeret</string>
     <string name="radio_stations">Radiostationer</string>
+    <string name="launcher_tool_stock_off_desc">"Så kan Hjem kun åbne Nuvio. Googles konfigurationsapp slås også fra, fordi den ellers ville overtage Hjem. Hvis Hjem ikke ender på Nuvio, slås det hele til igen."</string>
+    <string name="launcher_tool_stock_off_confirm">"Vil du slå tv\'ets egen launcher og Googles konfigurationsapp fra? Casting og Google Home virker måske ikke, før du slår dem til igen i Indstillinger → Launcher → Værktøjer til Hjem-knappen."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Vil du fjerne tv\'ets egen launcher og Googles konfigurationsapp for denne bruger? Casting og Google Home virker måske ikke, før du slår dem til igen i Indstillinger → Launcher → Værktøjer til Hjem-knappen."</string>
+    <string name="launcher_tool_stock_off">"Færdig. Hjem åbner Nuvio, og tv\'ets egen launcher er slået fra. Genstart tv\'et én gang for at tjekke, at Nuvio kommer frem."</string>
+    <string name="launcher_tool_stock_wifi">"Ikke udført, fordi tv\'et ville miste Wi-Fi. Netværket blev gemt under tv\'ets første konfiguration og tilhører Googles konfigurationsapp. Glem Wi-Fi-netværket i tv\'ets indstillinger, opret forbindelse igen, og prøv så igen."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Ikke udført. Tv\'et oplyste ikke, om dets Wi-Fi tilhører Googles konfigurationsapp, og hvis den slås fra, kan tv\'et miste Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"Tv\'et gjorde ikke Nuvio til sin Hjem-app, så dets egen launcher blev slået til igen."</string>
+    <string name="launcher_tool_stock_on">"Tv\'ets egen launcher er slået til."</string>
+    <string name="launcher_tool_no_other_launcher">"Der blev ikke fundet andre launchere på dette tv."</string>
+    <string name="home_problem_lost_title">"Hjem åbner ikke længere Nuvio"</string>
+    <string name="home_problem_lost_body">"Opdateringen nulstillede tv\'ets Hjem-knap. Det tager cirka to minutter at konfigurere den igen."</string>
+    <string name="home_problem_fix_phone">"Konfigurer med telefonen"</string>
+    <string name="home_problem_fix_tv">"Konfigurer på dette tv"</string>
+    <string name="home_problem_not_now">"Ikke nu"</string>
+    <string name="home_problem_setup_off">"Slå Googles konfigurationsapp fra"</string>
+    <string name="home_problem_setup_title">"En genstart kan give en sort skærm"</string>
+    <string name="home_problem_setup_body">"Tv\'ets egen launcher er slået fra, og Googles konfigurationsskærm har overtaget dens plads på Hjem-knappen. Slå også den fra, så åbner Hjem Nuvio."</string>
 </resources>

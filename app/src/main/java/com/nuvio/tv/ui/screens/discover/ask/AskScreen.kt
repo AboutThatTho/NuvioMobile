@@ -392,7 +392,7 @@ private fun AskContent(state: AskUiState, viewModel: AskViewModel) {
                 Spacer(Modifier.height(NuvioTheme.spacing.xs))
                 Text(
                     stringResource(R.string.discover_mood_question),
-                    style = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.displayMedium,
+                    style = if (com.nuvio.tv.mobile.rememberIsCompact()) MaterialTheme.typography.headlineMedium else MaterialTheme.typography.displayMedium,
                     color = NuvioTheme.colors.TextPrimary
                 )
                 Spacer(Modifier.height(NuvioTheme.spacing.md))

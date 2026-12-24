@@ -158,7 +158,7 @@ internal fun DiscoverStatsPage(
         wanted.firstOrNull { it in requesters && entry(it).requestFocusAfterFrames() }
     }
 
-    val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val phone = com.nuvio.tv.mobile.rememberIsCompact()
     Column(Modifier.fillMaxSize().mobilePageScroll(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         StatsHeader(span, focus, onSpan, onBack)
         if (stats == null) return@Column
@@ -282,7 +282,7 @@ private fun StatsCard(title: String, modifier: Modifier, sub: String?, body: @Co
 private fun StatsTotals(state: DiscoverTasteState, stats: DiscoverStats, focus: (String) -> Modifier, onThumbs: () -> Unit) {
     val locale = locale()
     val number = remember(locale) { NumberFormat.getIntegerInstance(locale) }
-    val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val phone = com.nuvio.tv.mobile.rememberIsCompact()
     Row(
         Modifier.fillMaxWidth().skinCard(RoundedCornerShape(NuvioTheme.radii.lg), NuvioTheme.colors.BackgroundCard).mobileScrollX().padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg),

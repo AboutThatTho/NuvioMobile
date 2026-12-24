@@ -178,7 +178,7 @@
     <string name="launcher_tool_restore_desc">"Domov spet odpre zaganjalnik, s katerim je prišel televizor. To naredite, preden odstranite Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Izklopi zaganjalnik televizorja"</string>
     <string name="launcher_tool_uninstall_stock">"Odstrani zaganjalnik televizorja"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Kot izklop, a ostane izklopljen tudi po ponovnem zagonu (Chromecast ga znova vklopi). Bolj tvegano iz istega razloga."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Kot izklop, vendar ostane izklopljen tudi po vnovičnem zagonu (Chromecast ga znova vklopi)."</string>
     <string name="launcher_tool_enable_stock">"Znova vklopi zaganjalnik televizorja"</string>
     <string name="launcher_tool_enable_stock_desc">"Razveljavi obe dejanji zgoraj. Uporabite, če Domov pokaže črn zaslon."</string>
     <string name="launcher_tool_needs_pairing">"Za ta orodja mora biti na tem televizorju enkrat opravljena nastavitev s telefonom. Zgoraj izberite Gumb Domov, nastavite s telefonom in poskusite znova."</string>
@@ -664,4 +664,21 @@
     <string name="radio_favorite">Priljubljeno</string>
     <string name="radio_favorited">Med priljubljenimi</string>
     <string name="radio_stations">Radijske postaje</string>
+    <string name="launcher_tool_stock_off_desc">"Domov lahko potem odpre samo Nuvio. Hkrati se izklopi tudi Googlova aplikacija za nastavitev, ker bi prevzela ta gumb. Če Domov na koncu ne odpre Nuvia, se vse znova vklopi."</string>
+    <string name="launcher_tool_stock_off_confirm">"Izklopiti zaganjalnik televizorja in Googlovo aplikacijo za nastavitev? Predvajanje na televizor in Google Home morda ne bosta delovala, dokler ju znova ne vklopite v Nastavitve → Zaganjalnik → Orodja za gumb Domov."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Odstraniti zaganjalnik televizorja in Googlovo aplikacijo za nastavitev za tega uporabnika? Predvajanje na televizor in Google Home morda ne bosta delovala, dokler ju znova ne vklopite v Nastavitve → Zaganjalnik → Orodja za gumb Domov."</string>
+    <string name="launcher_tool_stock_off">"Končano. Domov odpre Nuvio, zaganjalnik televizorja pa je izklopljen. Televizor enkrat znova zaženite in preverite, ali se prikaže Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Ni izvedeno, ker bi televizor ostal brez povezave Wi-Fi. Omrežje je bilo shranjeno ob prvi nastavitvi televizorja in pripada Googlovi aplikaciji za nastavitev. V nastavitvah televizorja pozabite omrežje Wi-Fi, se znova povežite in poskusite še enkrat."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Ni izvedeno. Televizor ni sporočil, ali njegov Wi-Fi pripada Googlovi aplikaciji za nastavitev, njen izklop pa bi lahko prekinil povezavo Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"Televizor ni nastavil Nuvia za domačo aplikacijo, zato je bil njegov zaganjalnik znova vklopljen."</string>
+    <string name="launcher_tool_stock_on">"Zaganjalnik televizorja je vklopljen."</string>
+    <string name="launcher_tool_no_other_launcher">"Na tem televizorju ni bilo najdenega drugega zaganjalnika."</string>
+    <string name="home_problem_lost_title">"Domov ne odpira več Nuvia"</string>
+    <string name="home_problem_lost_body">"Posodobitev je ponastavila gumb Domov na televizorju. Vnovična nastavitev traja približno dve minuti."</string>
+    <string name="home_problem_fix_phone">"Nastavi s telefonom"</string>
+    <string name="home_problem_fix_tv">"Nastavi na tem televizorju"</string>
+    <string name="home_problem_not_now">"Ne zdaj"</string>
+    <string name="home_problem_setup_off">"Izklopi Googlovo aplikacijo za nastavitev"</string>
+    <string name="home_problem_setup_title">"Po vnovičnem zagonu se lahko prikaže črn zaslon"</string>
+    <string name="home_problem_setup_body">"Zaganjalnik televizorja je izklopljen, njegovo mesto na gumbu Domov pa je prevzel Googlov zaslon za nastavitev. Izklopite še tega in Domov bo odprl Nuvio."</string>
 </resources>

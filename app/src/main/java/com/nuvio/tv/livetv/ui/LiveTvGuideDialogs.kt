@@ -138,7 +138,7 @@ internal fun ChannelContextMenu(
                 onClick = onChooseStream
             )
         }
-        if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) MenuItem(stringResource(R.string.iptv_menu_add_to_multiview), onClick = { com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(menuContext, ch.key); onDismiss() })
+        if (com.nuvio.tv.mobile.rememberMultiviewOffered()) MenuItem(stringResource(R.string.iptv_menu_add_to_multiview), onClick = { com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(menuContext, ch.key); onDismiss() })
         // On now, with catch-up or a recording running: start it over (right under Watch).
         if (!generated && canRestart && (program == null || (now >= program.startMs && now < program.stopMs))) {
             MenuItem(restartLabel ?: androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.iptv_guide_watch_from_beginning), onClick = onRestart)

@@ -10,7 +10,6 @@ package com.nuvio.tv.music
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -30,7 +29,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.MuiReturnFocusOnClose
 import com.nuvio.tv.ui.components.MenuBar
 import com.nuvio.tv.ui.components.NuvioMenuDropDown
-import com.nuvio.tv.ui.components.NuvioMenuHeading
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.ui.screens.settings.AllSettingsRow
 import com.nuvio.tv.core.media.SleepTimer
@@ -42,7 +40,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
- * Playback, sound and timer preferences for the Music section, dropping down round the top [bar]'s buttons, as nuTube's do.
+ * What people change most in Music, dropping down round the top [bar]'s buttons, as nuTube's do; the rest is in Settings › Music.
  * Left/Right (or OK, or a tap) change a value, Up/Down move between rows, Back closes.
  */
 @Composable
@@ -59,35 +57,31 @@ internal fun MusicSettingsScreen(bar: MenuBar, onClose: () -> Unit, onOpenIntegr
         NuvioMenuRow(
             stringResource(R.string.music_integrations_title), onClick = onOpenIntegrations,
             modifier = Modifier.focusRequester(firstFocus),
-            description = stringResource(R.string.music_integrations_subtitle),
         )
         MusicSettingsBody(
             profile = runtime.profile,
             runtime = runtime,
-            choice = { title, detail, options, selected, onSelect ->
-                ChoiceRow(title, detail, options, selected, onSelect)
+            quick = true,
+            choice = { title, _, options, selected, onSelect ->
+                ChoiceRow(title, options, selected, onSelect)
             },
-            action = { title, detail, value, modifier, onClick ->
-                NuvioMenuRow(title, onClick = onClick, modifier = modifier, value = value, description = detail)
+            action = { title, _, value, modifier, onClick ->
+                NuvioMenuRow(title, onClick = onClick, modifier = modifier, value = value)
             },
-            group = { title, content -> Group(title, content) },
+            group = { _, content -> Group(content) },
         )
-        // Where downloaded songs are saved and their quality: Settings › Downloads, with every other download.
         val allSettings = LocalAllSettings.current
         AllSettingsRow { onClose(); allSettings(SettingsCategory.MUSIC) }
     }
 }
 
 @Composable
-private fun Group(title: String, content: @Composable ColumnScope.() -> Unit) =
-    Column(Modifier.padding(bottom = NuvioTheme.spacing.md), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        NuvioMenuHeading(title)
-        content()
-    }
+private fun Group(content: @Composable ColumnScope.() -> Unit) =
+    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md), content = content)
 
 /** A choice from a short list: Left/Right, OK or a tap step through it and wrap round. */
 @Composable
-private fun ChoiceRow(title: String, detail: String?, options: List<String>, selected: Int, onSelect: (Int) -> Unit) {
+private fun ChoiceRow(title: String, options: List<String>, selected: Int, onSelect: (Int) -> Unit) {
     val at = selected.coerceIn(0, (options.size - 1).coerceAtLeast(0))
     fun step(by: Int) { if (options.isNotEmpty()) onSelect((at + by + options.size) % options.size) }
     val keys = Modifier.onPreviewKeyEvent { event ->
@@ -100,7 +94,7 @@ private fun ChoiceRow(title: String, detail: String?, options: List<String>, sel
         true
     }
     NuvioMenuRow(
-        title, onClick = { step(1) }, value = options.getOrElse(at) { "" }, description = detail,
+        title, onClick = { step(1) }, value = options.getOrElse(at) { "" },
         modifier = keys,
     )
 }
@@ -130,13 +124,15 @@ internal object MusicLaunch {
 }
 
 /**
- * Every Music option, drawn by [choice] and [group] so the drawer on the Music page (Modern rows) and the Music
- * category in Settings (Nuvio rows) show the same list and write the same saved values.
+ * The Music options, drawn by [choice] and [group] so the panel on the Music page ([quick]: a few of them) and the
+ * Music category in Settings (all) write the same saved values.
  */
 @Composable
 internal fun MusicSettingsBody(
     profile: Int,
     runtime: MusicRuntime?,
+    /** Only what people change most, for the panel on the Music page. */
+    quick: Boolean = false,
     choice: @Composable (String, String?, List<String>, Int, (Int) -> Unit) -> Unit,
     action: @Composable (String, String?, String?, Modifier, () -> Unit) -> Unit,
     group: @Composable (String, @Composable ColumnScope.() -> Unit) -> Unit,
@@ -159,7 +155,7 @@ internal fun MusicSettingsBody(
     val equalizerPreset by settings.equalizerPreset.collectAsState()
     val equalizerAvailable = runtime?.musicEqualizer?.available?.collectAsState()?.value == true
 
-    Column {
+    Column(verticalArrangement = if (quick) Arrangement.spacedBy(NuvioTheme.spacing.md) else Arrangement.Top) {
         group(stringResource(R.string.music_mx_h_playback)) {
             choice(
                 stringResource(R.string.music_settings_audio_quality), stringResource(audioQuality.detailRes),
@@ -187,7 +183,7 @@ internal fun MusicSettingsBody(
                     player()?.setFadeSeconds(value) ?: settings.setFadeSeconds(value)
                 }
             )
-            choice(
+            if (!quick) choice(
                 stringResource(R.string.music_settings_skip_silence), stringResource(R.string.music_settings_detail_skip_silence),
                 listOf(stringResource(R.string.music_mx_off), stringResource(R.string.music_mx_on)), if (skipSilence) 1 else 0,
                 { player()?.setSkipSilence(it == 1) ?: settings.setSkipSilence(it == 1) }
@@ -195,8 +191,8 @@ internal fun MusicSettingsBody(
         }
 
         val speeds = listOf(0.75f, 1f, 1.25f, 1.5f, 2f)
-        group(stringResource(R.string.music_mx_h_sound)) {
-            choice(
+        if (!quick || equalizerAvailable) group(stringResource(R.string.music_mx_h_sound)) {
+            if (!quick) choice(
                 stringResource(R.string.music_settings_playback_speed), stringResource(R.string.music_settings_detail_lyrics_speed),
                 speeds.map(::speedLabel), speeds.indexOf(playbackSpeed).coerceAtLeast(0),
                 { player()?.setPlaybackSpeed(speeds[it]) ?: settings.setPlaybackSpeed(speeds[it]) }
@@ -214,9 +210,9 @@ internal fun MusicSettingsBody(
 
         // Download quality moved to Settings › Downloads.
 
-        group(stringResource(R.string.radio_nav_label)) { RadioSettingsRows(action, choice) }
+        if (!quick) group(stringResource(R.string.radio_nav_label)) { RadioSettingsRows(action, choice) }
 
-        MusicHomeRowSettings(profile, choice, action, group)
+        if (!quick) MusicHomeRowSettings(profile, choice, action, group)
 
         // The one sleep timer for the whole app, never saved as a setting.
         val timer = SleepTimer.running(context).collectAsState().value

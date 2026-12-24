@@ -100,7 +100,7 @@ internal fun MusicTallCardRow(title: String, subtitle: String?, items: List<Shel
         MusicSectionHeader(title = title, subtitle = subtitle)
         Spacer(Modifier.height(10.dp))
         MusicCardRow(resetKey = items) { first ->
-            itemsIndexed(items, key = { index, item -> "${item.videoId ?: item.browseId ?: item.title}#$index" }) { index, item ->
+            itemsIndexed(items) { index, item ->
                 MusicTallCard(item, if (index == 0) first else Modifier) { onClick(index) }
             }
         }

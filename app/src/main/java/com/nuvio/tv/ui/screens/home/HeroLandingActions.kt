@@ -15,6 +15,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.SizeTransform
 import androidx.compose.animation.AnimatedContent
 import com.nuvio.tv.ui.components.skinControlRing
+import com.nuvio.tv.ui.components.skinControlShape
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
@@ -27,7 +28,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
@@ -238,6 +238,7 @@ private fun HeroPill(
         label = "heroLandingButton" // theme-check: ok: animation debug label, not shown
     )
     val ring = NuvioTheme.spacing.xxs
+    val corner = NuvioTheme.skin.parts.controlCorner
     Row(
         modifier = modifier
             .height(BUTTON_HEIGHT)
@@ -246,9 +247,9 @@ private fun HeroPill(
             .drawBehind {
                 val inset = if (highlighted) ring.toPx() / 2f else 0f
                 val body = Size(size.width - inset * 2, size.height - inset * 2)
-                drawRoundRect(fill, Offset(inset, inset), body, CornerRadius(body.height / 2f))
+                drawRoundRect(fill, Offset(inset, inset), body, CornerRadius(minOf(body.height / 2f, (corner.toPx() - inset).coerceAtLeast(0f))))
             }
-            .border(if (highlighted) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), CircleShape)
+            .border(if (highlighted) skinControlRing(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), skinControlShape())
             .padding(padding),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm, Alignment.CenterHorizontally)

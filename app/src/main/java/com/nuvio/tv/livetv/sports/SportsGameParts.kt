@@ -331,8 +331,10 @@ internal fun GameChannelsDialog(
                     }
                     Spacer(Modifier.width(8.dp))
                     SportsAction("▶  " + sportsText(R.string.sportsui_watch), modifier = if (i == 0) Modifier.focusRequester(first) else Modifier) { onWatch(m) }
-                    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) Spacer(Modifier.width(6.dp)) // No multiview on a phone
-                    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) SportsAction("▦  " + sportsText(R.string.sportsui_multiview)) { onMultiview(m) }
+                    if (com.nuvio.tv.mobile.rememberMultiviewOffered()) {
+                        Spacer(Modifier.width(6.dp))
+                        SportsAction("▦  " + sportsText(R.string.sportsui_multiview)) { onMultiview(m) }
+                    }
                 }
                 }
             }

@@ -191,6 +191,11 @@ to change a line, change the KDoc.
   - `NuvioSectionHeading()`: The heading over a row or a section of a page, with an optional line under it.
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
+- `NuvioSettingsDrop.kt`
+  - `SettingsButtonPlace`: A page's settings button that its panel drops down from: put [modifier] on the button and give it [onClick] ([rememberSettingsButton]).
+  - `rememberSettingsButton()`
+  - `NuvioSettingsDropDown()`: A page's settings panel, dropping down from the button that opened it; a plain menu when none did.
+  - `endCircle()`: The round end of a button that also shows its name; the button itself when it is round.
 - `NuvioTabs.kt`
   - `NuvioTab()`: Nuvio's tab, the look of Library's Saved / Cloud / Servers tabs (LibraryViewModeRow): a TV button, the selected tab in the focus-background colour, the other...
   - `NuvioTabSurface()`: [NuvioTab] with its inside left to the caller: an icon-only filter, a logo, a count.
@@ -210,6 +215,7 @@ to change a line, change the KDoc.
   - `nuvioTileRing()`: The ring round a highlighted tile, for a card that draws its own border (LightweightCard).
   - `nuvioPosterRing()`: A Nuvio poster's ring and growth in the theme, for a card that draws itself; none where the page's [style] has none (a phone).
   - `nuvioPosterLift()`
+  - `nuvioCardGlow()`: The theme's glow round a highlighted card that draws its own border; none in a theme without it.
   - `nuvioTileLook()`: How a tile looks: clipped to [shape] and filled with [fill] (none for a picture), with [edge] round it at rest, and the highlight while [focused].
   - `NuvioTile()`: A tile that takes the remote (OK, hold OK) and the finger (tap, press and hold) itself.
   - `outsideOutline()`: [shape]'s outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric.

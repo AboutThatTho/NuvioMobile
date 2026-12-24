@@ -88,7 +88,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 306 in 181 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 304 in 180 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -97,7 +97,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SidebarPageMenu.kt`
 - `livetv/calendar/`
   - `CalendarLiveMenu.kt` ×4
-  - `CalendarScreen.kt` ×3
+  - `CalendarScreen.kt` ×2
 - `livetv/home/`
   - `HomeRowDialogs.kt` ×2
 - `livetv/mui/`
@@ -114,7 +114,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MuiProgramInfoDialog.kt`
   - `MuiRecordGame.kt`
   - `MuiScheduleRecording.kt` ×3
-  - `MuiSearch.kt`
   - `MuiSportsBar.kt` ×3
 - `livetv/ondemand/`
   - `ManageVodGroupsPanel.kt`
@@ -164,6 +163,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ContinueWatchingOptionsDialog.kt`
   - `InstalledAppActionsDialog.kt` ×2
   - `NuvioMenu.kt`
+  - `NuvioSettingsDrop.kt`
   - `PlayManualOverrideDialog.kt`
 - `ui/components/posteroptions/`
   - `PosterListPickerDialog.kt`
@@ -248,7 +248,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `NetworkFolderDialog.kt`
   - `NowPlayingControlsDialog.kt`
   - `OrderEditor.kt`
-  - `PageSettingsPanels.kt`
   - `PerformanceModeRow.kt`
   - `PictureBrowserDialog.kt`
   - `PlaybackAutoPlaySettings.kt` ×2
@@ -306,7 +305,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 181 in 46 files.
+`NuvioMenuRow`. 187 in 47 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -317,6 +316,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `CalendarLiveMenu.kt`
 - `livetv/mui/`
   - `MuiNuvioMenus.kt` ×2
+  - `MuiSearch.kt` ×3
 - `livetv/ondemand/`
   - `PlaylistDownloadsScreen.kt` ×4
 - `livetv/record/`
@@ -357,7 +357,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `HiddenAppsSettings.kt` ×5
   - `LauncherClockWeatherSettings.kt`
   - `LauncherDeviceTools.kt` ×2
-  - `PageSettingsPanels.kt` ×8
+  - `PageSettingsPanels.kt` ×11
   - `PerformanceModeRow.kt` ×3
   - `RecordingPlaceDialogs.kt` ×3
   - `ThemeSamplePage.kt` ×3
@@ -392,8 +392,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/components/`
   - `NuvioTabs.kt` ×2
 - `ui/screens/discover/`
-  - `DiscoverKindPicker.kt`
-  - `DiscoverPageParts.kt` ×2
+  - `DiscoverKindTabs.kt` ×2
+  - `DiscoverPageParts.kt`
   - `DiscoverStatsPage.kt` ×2
   - `DiscoverTasteScreen.kt` ×3
 - `ui/screens/library/`
@@ -672,7 +672,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 84 in 39 files.
+Other values of the theme (`NuvioTheme.skin`). 109 in 47 files.
 
 - `./`
   - `MainActivity.kt`
@@ -692,6 +692,8 @@ Other values of the theme (`NuvioTheme.skin`). 84 in 39 files.
 - `mobile/`
   - `MobileCameras.kt`
 - `ui/components/`
+  - `HeroMetaBadges.kt` ×4
+  - `InstalledAppCard.kt` ×2
   - `LightweightCard.kt`
   - `NuvioButtons.kt` ×2
   - `NuvioDialog.kt`
@@ -702,16 +704,25 @@ Other values of the theme (`NuvioTheme.skin`). 84 in 39 files.
   - `NuvioTile.kt` ×5
 - `ui/navigation/`
   - `PageBesideMenu.kt`
+- `ui/screens/detail/`
+  - `HeroSection.kt` ×2
 - `ui/screens/home/`
   - `GearNowPlayingTile.kt` ×4
+  - `HeroLandingActions.kt`
   - `HomeNowPlayingCard.kt`
   - `HomeScreen.kt`
   - `HomeSettingsDrawer.kt` ×2
   - `HomeSportsCard.kt` ×5
   - `HomeTopBarHeader.kt` ×2
   - `HomeTopBarPlayingSlot.kt`
+  - `HomeTopBarWeather.kt` ×2
   - `HomeVpnChip.kt`
   - `NotificationsDrawer.kt`
+- `ui/screens/library/`
+  - `LibraryCloud.kt` ×3
+- `ui/screens/search/`
+  - `SearchInputField.kt` ×7
+  - `SearchRecent.kt` ×4
 - `ui/screens/settings/`
   - `SettingsDesignSystem.kt` ×5
   - `SettingsScreen.kt` ×2

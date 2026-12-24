@@ -118,6 +118,8 @@ fun OnDemandHomeScreen(
     androidx.compose.runtime.DisposableEffect(viewModel) { onDispose { viewModel.stopHome() } }
 
     var showManage by remember { mutableStateOf(false) }
+    var showSettings by remember { mutableStateOf(false) }
+    val gear = com.nuvio.tv.ui.components.rememberSettingsButton { showSettings = true }
     val importStatus by viewModel.status.collectAsStateWithLifecycle()
     // The card last highlighted, for the Menu button's "Fix Match".
     var lastFocusedCard by remember { mutableStateOf<String?>(null) }
@@ -501,7 +503,7 @@ fun OnDemandHomeScreen(
                         onTidy = { viewModel.setTidy(!tidyOn) },
                         onSearch = openSearch,
                         searchFocus = searchFocus,
-                        onSettings = { showManage = true },
+                        onSettings = { showSettings = true },
                     )
                     val stillLoading = (state.loading || !state.tidyKnown || state.pendingKinds.isNotEmpty()) && rows.isEmpty() && collections.isEmpty()
                     if (stillLoading) MuiTidyPlaceholder()
@@ -710,7 +712,7 @@ fun OnDemandHomeScreen(
             }
             KindTab(stringResource(R.string.iptv_od_downloads), selected = false, modifier = Modifier.focusRequester(downloadsFocus), onClick = openDownloads)
             TopButton(Icons.Default.Search, stringResource(R.string.nav_search), Modifier.focusRequester(searchFocus), onClick = openSearch)
-            TopButton(Icons.Default.Tune, stringResource(R.string.mui_od_settings), onClick = { showManage = true })
+            TopButton(Icons.Default.Tune, stringResource(R.string.mui_od_settings), gear.modifier, onClick = gear.onClick)
         }
     }
 
@@ -754,6 +756,7 @@ fun OnDemandHomeScreen(
     fixFor?.let { item ->
         FixMatchFor(item, viewModel) { fixFor = null }
     }
+    if (showSettings) com.nuvio.tv.ui.screens.settings.OnDemandPanel(onGroups = { showManage = true }, onClose = { showSettings = false })
     if (showManage) {
         // With Tidy View on, its parts and what you hid there come first.
         val tidySettings = remember { if (tidyOn) viewModel.tidySettings() else null }

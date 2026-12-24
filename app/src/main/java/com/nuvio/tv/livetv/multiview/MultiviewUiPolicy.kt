@@ -195,6 +195,17 @@ fun multiviewBackAction(pickerOpen: Boolean, overlaysShown: Boolean, fullScreen:
     else -> MultiviewBack.LEAVE
 }
 
+/** What a finger's tap on a pane does. */
+enum class MultiviewTap { TAKE_SOUND, OPEN_PICKER, HIDE_OVERLAYS }
+
+/** A tap gives a playing pane the sound; on the pane that has it, or one with nothing playing, it opens the picker (as OK does). */
+fun multiviewTap(playing: Boolean, hasSound: Boolean, fullScreen: Boolean): MultiviewTap = when {
+    !playing -> MultiviewTap.OPEN_PICKER
+    fullScreen -> MultiviewTap.HIDE_OVERLAYS
+    hasSound -> MultiviewTap.OPEN_PICKER
+    else -> MultiviewTap.TAKE_SOUND
+}
+
 /** Left/Right in full screen: the next pane that has something in it, going round; [from] if there is no other. */
 fun multiviewNextFullPane(filled: List<Int>, from: Int, forward: Boolean): Int {
     if (filled.isEmpty()) return from

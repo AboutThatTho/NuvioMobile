@@ -131,7 +131,7 @@ internal fun DiscoverTastePage(
     onStats: () -> Unit,
     modifier: Modifier
 ) {
-    val phone = com.nuvio.tv.mobile.rememberIsPhoneDevice()
+    val phone = com.nuvio.tv.mobile.rememberIsCompact()
     val edge = Modifier.padding(horizontal = DiscoverFocusRoom)
     val nudge = state.nudge?.takeIf { state.profile.settings.ratingsEnabled }
     // Answering the last one takes the card away, and the highlight with it.

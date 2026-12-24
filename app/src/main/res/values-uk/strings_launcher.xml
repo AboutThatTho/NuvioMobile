@@ -179,7 +179,7 @@
     <string name="launcher_tool_restore_desc">"«Додому» знову відкриватиме лаунчер, з яким постачався телевізор. Зробіть це перед видаленням Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Вимкнути лаунчер телевізора"</string>
     <string name="launcher_tool_uninstall_stock">"Вилучити лаунчер телевізора"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Як вимкнення, але діє й після перезапуску (Chromecast вмикає його знову). Ризикованіше з тієї ж причини."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Те саме, що вимкнення, але він лишається вимкненим і після перезапуску (Chromecast вмикає його знову)."</string>
     <string name="launcher_tool_enable_stock">"Знову ввімкнути лаунчер телевізора"</string>
     <string name="launcher_tool_enable_stock_desc">"Скасовує обидві дії вище. Скористайтеся, якщо «Додому» показує чорний екран."</string>
     <string name="launcher_tool_needs_pairing">"Для цих інструментів потрібно хоча б раз виконати налаштування з телефона на цьому телевізорі. Виберіть вище кнопку «Додому», налаштуйте з телефона та спробуйте знову."</string>
@@ -664,4 +664,21 @@
     <string name="radio_favorite">В обране</string>
     <string name="radio_favorited">В обраному</string>
     <string name="radio_stations">Радіостанції</string>
+    <string name="launcher_tool_stock_off_desc">"Тоді «Додому» зможе відкрити лише Nuvio. Разом із лаунчером вимикається програма налаштування Google, бо вона зайняла б цю кнопку. Якщо зрештою «Додому» не відкриває Nuvio, усе вмикається знову."</string>
+    <string name="launcher_tool_stock_off_confirm">"Вимкнути лаунчер телевізора та програму налаштування Google? Трансляція та Google Home можуть не працювати, доки ви не ввімкнете їх знову: Налаштування → Лаунчер → Інструменти кнопки «Додому»."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Видалити лаунчер телевізора та програму налаштування Google для цього користувача? Трансляція та Google Home можуть не працювати, доки ви не ввімкнете їх знову: Налаштування → Лаунчер → Інструменти кнопки «Додому»."</string>
+    <string name="launcher_tool_stock_off">"Готово. «Додому» відкриває Nuvio, лаунчер телевізора вимкнено. Один раз перезапустіть телевізор і перевірте, чи з\'являється Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Не виконано, бо телевізор залишився б без Wi-Fi. Мережу було збережено під час першого налаштування телевізора, і вона належить програмі налаштування Google. У налаштуваннях телевізора забудьте мережу Wi-Fi, підключіться знову й повторіть спробу."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Не виконано. Телевізор не повідомив, чи належить його Wi-Fi програмі налаштування Google, а її вимкнення може залишити телевізор без Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"Телевізор не призначив Nuvio головною програмою, тому його власний лаунчер знову ввімкнено."</string>
+    <string name="launcher_tool_stock_on">"Лаунчер телевізора ввімкнено."</string>
+    <string name="launcher_tool_no_other_launcher">"На цьому телевізорі не знайдено іншого лаунчера."</string>
+    <string name="home_problem_lost_title">"«Додому» більше не відкриває Nuvio"</string>
+    <string name="home_problem_lost_body">"Оновлення скинуло кнопку «Додому» на телевізорі. Повторне налаштування триває близько двох хвилин."</string>
+    <string name="home_problem_fix_phone">"Налаштувати з телефона"</string>
+    <string name="home_problem_fix_tv">"Налаштувати на цьому телевізорі"</string>
+    <string name="home_problem_not_now">"Не зараз"</string>
+    <string name="home_problem_setup_off">"Вимкнути програму налаштування Google"</string>
+    <string name="home_problem_setup_title">"Після перезапуску може з\'явитися чорний екран"</string>
+    <string name="home_problem_setup_body">"Лаунчер телевізора вимкнено, і його місце на кнопці «Додому» зайняв екран налаштування Google. Вимкніть і його, і «Додому» відкриватиме Nuvio."</string>
 </resources>

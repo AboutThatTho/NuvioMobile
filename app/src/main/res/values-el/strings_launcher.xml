@@ -179,7 +179,7 @@
     <string name="launcher_tool_restore_desc">"Το Home ανοίγει ξανά τον αρχικό εκκινητή της τηλεόρασης. Κάντε το πριν απεγκαταστήσετε το Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Απενεργοποίηση του εκκινητή της τηλεόρασης"</string>
     <string name="launcher_tool_uninstall_stock">"Αφαίρεση του εκκινητή της τηλεόρασης"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Όπως η απενεργοποίηση, αλλά μένει ανενεργός και μετά από επανεκκίνηση (το Chromecast τον ενεργοποιεί ξανά). Πιο ριψοκίνδυνο για τον ίδιο λόγο."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Όπως η απενεργοποίηση, αλλά μένει ανενεργός και μετά από επανεκκίνηση (ένα Chromecast τον ενεργοποιεί ξανά)."</string>
     <string name="launcher_tool_enable_stock">"Επανενεργοποίηση του εκκινητή της τηλεόρασης"</string>
     <string name="launcher_tool_enable_stock_desc">"Αναιρεί και τα δύο παραπάνω. Χρησιμοποιήστε το αν το Home δείχνει μαύρη οθόνη."</string>
     <string name="launcher_tool_needs_pairing">"Αυτά τα εργαλεία χρειάζονται να έχει γίνει μία φορά η ρύθμιση από κινητό σε αυτή την τηλεόραση. Επιλέξτε Κουμπί Home παραπάνω, κάντε τη ρύθμιση με το κινητό και δοκιμάστε ξανά."</string>
@@ -658,4 +658,21 @@
     <string name="radio_favorite">Αγαπημένο</string>
     <string name="radio_favorited">Στα αγαπημένα</string>
     <string name="radio_stations">Ραδιοφωνικοί σταθμοί</string>
+    <string name="launcher_tool_stock_off_desc">"Τότε το Home μπορεί να ανοίξει μόνο το Nuvio. Μαζί απενεργοποιείται και η εφαρμογή ρύθμισης της Google, γιατί θα έπαιρνε τη θέση του. Αν τελικά το Home δεν ανοίγει το Nuvio, όλα ενεργοποιούνται ξανά."</string>
+    <string name="launcher_tool_stock_off_confirm">"Να απενεργοποιηθούν ο εκκινητής της τηλεόρασης και η εφαρμογή ρύθμισης της Google; Η μετάδοση και το Google Home ίσως σταματήσουν να λειτουργούν μέχρι να τα ενεργοποιήσετε ξανά από Ρυθμίσεις → Εκκινητής → Εργαλεία κουμπιού Home."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Να αφαιρεθούν ο εκκινητής της τηλεόρασης και η εφαρμογή ρύθμισης της Google για αυτόν τον χρήστη; Η μετάδοση και το Google Home ίσως σταματήσουν να λειτουργούν μέχρι να τα ενεργοποιήσετε ξανά από Ρυθμίσεις → Εκκινητής → Εργαλεία κουμπιού Home."</string>
+    <string name="launcher_tool_stock_off">"Έτοιμο. Το Home ανοίγει το Nuvio και ο εκκινητής της τηλεόρασης είναι ανενεργός. Επανεκκινήστε την τηλεόραση μία φορά για να βεβαιωθείτε ότι εμφανίζεται το Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Δεν έγινε, γιατί η τηλεόραση θα έχανε το Wi-Fi. Το Wi-Fi αποθηκεύτηκε κατά την πρώτη ρύθμιση της τηλεόρασης και ανήκει στην εφαρμογή ρύθμισης της Google. Στις ρυθμίσεις της τηλεόρασης, διαγράψτε το δίκτυο Wi-Fi, συνδεθείτε ξανά και μετά δοκιμάστε πάλι."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Δεν έγινε. Η τηλεόραση δεν ανέφερε αν το Wi-Fi της ανήκει στην εφαρμογή ρύθμισης της Google, και η απενεργοποίησή της μπορεί να διακόψει το Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"Η τηλεόραση δεν όρισε το Nuvio ως εφαρμογή Home, γι\' αυτό ο δικός της εκκινητής ενεργοποιήθηκε ξανά."</string>
+    <string name="launcher_tool_stock_on">"Ο εκκινητής της τηλεόρασης είναι ενεργός."</string>
+    <string name="launcher_tool_no_other_launcher">"Δεν βρέθηκε άλλος εκκινητής σε αυτήν την τηλεόραση."</string>
+    <string name="home_problem_lost_title">"Το Home σταμάτησε να ανοίγει το Nuvio"</string>
+    <string name="home_problem_lost_body">"Η ενημέρωση επανέφερε το κουμπί Home της τηλεόρασης. Η εκ νέου ρύθμιση διαρκεί περίπου δύο λεπτά."</string>
+    <string name="home_problem_fix_phone">"Ρύθμιση με το κινητό"</string>
+    <string name="home_problem_fix_tv">"Ρύθμιση σε αυτήν την τηλεόραση"</string>
+    <string name="home_problem_not_now">"Όχι τώρα"</string>
+    <string name="home_problem_setup_off">"Απενεργοποίηση της εφαρμογής ρύθμισης της Google"</string>
+    <string name="home_problem_setup_title">"Μετά από επανεκκίνηση ίσως εμφανιστεί μαύρη οθόνη"</string>
+    <string name="home_problem_setup_body">"Ο εκκινητής της τηλεόρασης είναι ανενεργός και η οθόνη ρύθμισης της Google πήρε τη θέση του στο κουμπί Home. Απενεργοποιήστε και αυτήν, και το Home θα ανοίγει το Nuvio."</string>
 </resources>

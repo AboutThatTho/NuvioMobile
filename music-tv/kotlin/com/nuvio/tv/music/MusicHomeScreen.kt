@@ -428,10 +428,7 @@ internal fun MusicCuratedSongsRow(
         MusicSectionHeader(title = title, subtitle = subtitle)
         Spacer(Modifier.height(10.dp))
         MusicCardRow(resetKey = songs, square = songs.any { !it.isVideo }) { first ->
-            itemsIndexed(
-                items = songs,
-                key = { index, song -> "${song.videoId}#$index" }
-            ) { index, song ->
+            itemsIndexed(songs) { index, song ->
                 MusicCard(
                     modifier = if (index == 0) first else Modifier,
                     item = song.toCuratedShelfItem(),

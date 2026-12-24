@@ -212,4 +212,13 @@ class MultiviewUiPolicyTest {
         assertEquals(2, multiviewNextFullPane(listOf(2), 2, forward = true))
         assertEquals(1, multiviewNextFullPane(emptyList(), 1, forward = true))
     }
+
+    @Test
+    fun `a tap takes the sound first and opens the picker on the pane that has it`() {
+        assertEquals(MultiviewTap.TAKE_SOUND, multiviewTap(playing = true, hasSound = false, fullScreen = false))
+        assertEquals(MultiviewTap.OPEN_PICKER, multiviewTap(playing = true, hasSound = true, fullScreen = false))
+        assertEquals(MultiviewTap.OPEN_PICKER, multiviewTap(playing = false, hasSound = false, fullScreen = false))
+        assertEquals(MultiviewTap.OPEN_PICKER, multiviewTap(playing = false, hasSound = true, fullScreen = true))
+        assertEquals(MultiviewTap.HIDE_OVERLAYS, multiviewTap(playing = true, hasSound = true, fullScreen = true))
+    }
 }

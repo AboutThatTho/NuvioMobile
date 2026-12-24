@@ -48,6 +48,7 @@ import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.core.cloud.CloudLibraryFile
 import com.nuvio.tv.core.cloud.CloudLibraryItem
 import com.nuvio.tv.core.cloud.CloudLibraryItemType
@@ -166,14 +167,14 @@ internal fun CloudLibrarySearchRow(
             border = ClickableSurfaceDefaults.border(
                 border = Border(
                     border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                    shape = RoundedCornerShape(NuvioTheme.radii.md)
+                    shape = skinShape(NuvioTheme.skin.parts.rowCorner)
                 ),
                 focusedBorder = Border(
                     border = skinControlRing(NuvioTheme.spacing.xxs),
-                    shape = RoundedCornerShape(NuvioTheme.radii.md)
+                    shape = skinShape(NuvioTheme.skin.parts.rowCorner)
                 )
             ),
-            shape = ClickableSurfaceDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md)),
+            shape = ClickableSurfaceDefaults.shape(skinShape(NuvioTheme.skin.parts.rowCorner)),
             scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
         ) {
             BasicTextField(

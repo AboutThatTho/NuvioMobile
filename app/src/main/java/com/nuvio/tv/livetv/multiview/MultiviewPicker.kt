@@ -59,6 +59,9 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
+import com.nuvio.tv.mobile.keyHintsShown
+import com.nuvio.tv.mobile.mobileTapBeside
+import com.nuvio.tv.mobile.mobileTapWithin
 import androidx.annotation.StringRes
 import androidx.compose.ui.window.DialogProperties
 import com.nuvio.tv.livetv.model.EpgProgram
@@ -485,13 +488,13 @@ internal fun MultiviewChannelPicker(
         // Modern Interface: the same panel at the design's width and look; everything inside works the same.
         val host: @Composable (@Composable () -> Unit) -> Unit = { body -> if (modern) MuiPickerHost(body) else body() }
         host {
-        Box(Modifier.fillMaxSize().background(LiveLook.Shade.copy(alpha = 0.15f))) {
+        Box(Modifier.fillMaxSize().background(LiveLook.Shade.copy(alpha = 0.15f)).mobileTapBeside(::back)) {
             Column(
                 Modifier.align(if (dockRight) Alignment.CenterEnd else Alignment.CenterStart)
                     .fillMaxHeight()
                     .then(if (modern) Modifier.padding(start = 16.dp, end = 16.dp, top = 80.dp, bottom = 16.dp).width(MODERN_PICKER_WIDTH)
                           else Modifier.padding(10.dp).width(PickerWidth))
-                    .multiviewPanel(panelBackground)
+                    .multiviewPanel(panelBackground).mobileTapWithin()
             ) {
                 // The design's panel starts with the tabs; the pane and title show only inside a game's menus and the search.
                 if (!modern || searching || (sportsMode && (optionsGame != null || streamsGame != null))) {
@@ -870,7 +873,7 @@ internal fun MultiviewChannelPicker(
                         }
                     }
                 }
-                Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)) {
+                if (keyHintsShown) Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)) {
                     if (modern) MuiText(hint, size = 12, color = Mui.Dim, maxLines = 2)
                     else LiveText(hint, size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
                 }
@@ -1038,10 +1041,10 @@ internal fun MultiviewLayoutPicker(
         runCatching { focus.requestFocus() }
     }
     Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-        Box(Modifier.fillMaxSize().background(LiveLook.Shade.copy(alpha = 0.15f))) {
+        Box(Modifier.fillMaxSize().background(LiveLook.Shade.copy(alpha = 0.15f)).mobileTapBeside(onClose)) {
             Column(
                 Modifier.align(Alignment.CenterEnd).fillMaxHeight().padding(10.dp).width(PickerWidth - 30.dp)
-                    .multiviewPanel(panelBackground)
+                    .multiviewPanel(panelBackground).mobileTapWithin()
             ) {
                 Column(Modifier.fillMaxWidth().padding(start = 18.dp, end = 18.dp, top = 12.dp, bottom = 6.dp)) {
                     LiveText(stringResource(R.string.iptv_multiview_multiview), size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
@@ -1096,7 +1099,7 @@ internal fun MultiviewLayoutPicker(
                         }
                     }
                 }
-                Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)) {
+                if (keyHintsShown) Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 10.dp)) {
                     LiveText(stringResource(R.string.iptv_multiview_ok_apply_back_close), size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
                 }
             }

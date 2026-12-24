@@ -5,18 +5,13 @@ package com.nuvio.tv.livetv.mui
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -31,6 +26,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
+import com.nuvio.tv.ui.components.NuvioMenuRow
+import com.nuvio.tv.ui.screens.settings.LocalAllSettings
+import com.nuvio.tv.ui.screens.settings.PageSettingsPanel
+import com.nuvio.tv.ui.screens.settings.PanelSwitch
+import com.nuvio.tv.ui.screens.settings.SettingsCategory
 import com.nuvio.tv.mobile.mobileRowScroll
 import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -38,7 +38,6 @@ import com.nuvio.tv.livetv.ui.LiveTvSearchBridge
 import com.nuvio.tv.livetv.ui.SearchScope
 import com.nuvio.tv.livetv.ui.onMenu
 import com.nuvio.tv.livetv.ui.parseSearchOrder
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 /** The Modern Interface search: its tabs, what each one searches, and the settings that shape them. */
@@ -166,6 +165,7 @@ internal fun MuiSearchTabs(
         if (upTo != null) up = upTo
         if (downTo != null) down = downTo
     }
+    val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onGear)
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     val tabs: @Composable () -> Unit = {
         model.tabs.forEachIndexed { i, t ->
@@ -190,84 +190,46 @@ internal fun MuiSearchTabs(
             horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap),
             verticalAlignment = Alignment.CenterVertically,
         ) { tabs() }
-        MuiTopRound(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), modifier = keep, requester = gearFocus, iconOnly = true, onClick = onGear)
+        MuiTopRound(Icons.Filled.Settings, stringResource(R.string.muisearch_settings_title), modifier = keep.then(gear.modifier), requester = gearFocus, iconOnly = true, onClick = gear.onClick)
     } }
 }
 
-@Composable
-private fun Heading(text: String) = NuvioSize { com.nuvio.tv.ui.components.NuvioGroupHeading(text) }
-
-
-@Composable
-private fun SwitchTile(label: String, note: String?, on: Boolean, requester: FocusRequester? = null, onClick: () -> Unit) =
-    MuiSwitchRow(label, note, on, requester = requester, onClick = onClick)
-
-
-@Composable
-private fun ValueTile(label: String, value: String, onClick: () -> Unit) = MuiValueRow(label, value, onClick = onClick)
-
-/** A row of choices; the picked one shows the accent. */
-@Composable
-private fun Choices(options: List<Pair<String, String>>, picked: String, first: FocusRequester? = null, onPick: (String) -> Unit) {
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-        options.forEachIndexed { i, (key, label) ->
-            MuiPill(
-                text = label, selected = picked == key, small = true,
-                modifier = if (i == 0 && first != null) Modifier.focusRequester(first) else Modifier,
-                onClick = { onPick(key) },
-            )
-        }
-    }
-}
-
-private val ORDERS = listOf(
-    listOf("live", "ondemand", "catalog"), listOf("live", "catalog", "ondemand"),
-    listOf("ondemand", "live", "catalog"), listOf("ondemand", "catalog", "live"),
-    listOf("catalog", "live", "ondemand"), listOf("catalog", "ondemand", "live"),
-)
-
 /**
- * The search settings, over the search screen: which tab a search from the guide / from On Demand opens on, how the Live TV results look, their order and the channel preview. Every row
- * writes the same Live TV setting as Settings, so the two always agree.
+ * The search settings, dropping down from the search tabs' button: which tab a search from the guide / from On Demand
+ * opens on, how the Live TV results look and the channel preview. The order of the results is in Settings.
  */
 @Composable
 internal fun MuiSearchSettingsPanel(model: MuiSearchModel, onClose: () -> Unit) {
     val s = model.settings
-    val first = remember { FocusRequester() }
-    LaunchedEffect(Unit) { delay(60); runCatching { first.requestFocus() } }
-    val tabOptions = model.tabs.map { it to tabName(it) }
+    val allSettings = LocalAllSettings.current
     val guideStart = muiSearchStartTab(LiveTvSearchBridge.GUIDE, s)
     val onDemandStart = muiSearchStartTab(LiveTvSearchBridge.ON_DEMAND, s)
-    val liveName = stringResource(R.string.iptv_settings_live_tv)
-    val odName = stringResource(R.string.iptv_settings_on_demand)
-    val catName = stringResource(R.string.iptv_settings_movies_series_2)
-    fun short(k: String) = when (k) { "live" -> liveName; "ondemand" -> odName; else -> catName }
-    val order = parseSearchOrder(s.searchOrder)
-    val view = s.searchResultsView.takeIf { it == "posters" || it == "list" } ?: "cards"
-    MuiSidePanel(title = stringResource(R.string.muisearch_settings_title), onClose = onClose, width = 600.dp) {
-        Heading(stringResource(R.string.muisearch_opens_guide))
-        Choices(tabOptions, guideStart, first) { k -> model.update { it.copy(searchStartGuide = k) } }
-        Heading(stringResource(R.string.muisearch_opens_on_demand))
-        Choices(tabOptions, onDemandStart) { k -> model.update { it.copy(searchStartOnDemand = k) } }
-        Heading(stringResource(R.string.muisearch_results_look))
-        Choices(
-            listOf(
-                "posters" to stringResource(R.string.iptv_search_view_posters),
-                "cards" to stringResource(R.string.iptv_search_view_cards),
-                "list" to stringResource(R.string.iptv_search_view_list),
-            ), view
-        ) { k -> model.update { it.copy(searchResultsView = k) } }
-        Heading(stringResource(R.string.muisearch_results))
-        ValueTile(stringResource(R.string.iptv_settings_search_results_order), order.joinToString(" · ") { short(it) }) {
-            val at = ORDERS.indexOf(order).let { if (it < 0) 0 else it }
-            model.update { it.copy(searchOrder = ORDERS[(at + 1) % ORDERS.size].joinToString(",")) }
-        }
-        Spacer(Modifier.height(8.dp))
-        SwitchTile(stringResource(R.string.iptv_settings_preview_channels_behind_search), null, s.searchPreview) {
+    val view = s.searchResultsView.takeIf { it in RESULT_VIEWS } ?: "cards"
+    PageSettingsPanel(stringResource(R.string.muisearch_settings_title), onClose, { onClose(); allSettings(SettingsCategory.LIVE_TV) }) { first ->
+        NuvioMenuRow(
+            stringResource(R.string.muisearch_opens_guide), value = tabName(guideStart), modifier = Modifier.focusRequester(first),
+            onClick = { model.update { it.copy(searchStartGuide = model.tabs.after(guideStart)) } },
+        )
+        NuvioMenuRow(
+            stringResource(R.string.muisearch_opens_on_demand), value = tabName(onDemandStart),
+            onClick = { model.update { it.copy(searchStartOnDemand = model.tabs.after(onDemandStart)) } },
+        )
+        NuvioMenuRow(
+            stringResource(R.string.muisearch_results_look),
+            value = stringResource(when (view) {
+                "posters" -> R.string.iptv_search_view_posters
+                "list" -> R.string.iptv_search_view_list
+                else -> R.string.iptv_search_view_cards
+            }),
+            onClick = { model.update { it.copy(searchResultsView = RESULT_VIEWS.after(view)) } },
+        )
+        PanelSwitch(stringResource(R.string.iptv_settings_preview_channels_behind_search), s.searchPreview) {
             model.update { it.copy(searchPreview = !it.searchPreview) }
         }
-        Spacer(Modifier.height(8.dp))
-        val allSettings = com.nuvio.tv.ui.screens.settings.LocalAllSettings.current
-        MuiValueRow(stringResource(R.string.quick_settings_all_settings), null) { onClose(); allSettings(null) }
     }
 }
+
+private val RESULT_VIEWS = listOf("posters", "cards", "list")
+
+/** The choice after [current], round to the first again. */
+internal fun List<String>.after(current: String): String = this[(indexOf(current) + 1) % size]

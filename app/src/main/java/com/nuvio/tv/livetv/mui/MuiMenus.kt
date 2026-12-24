@@ -270,7 +270,7 @@ internal fun MuiChannelOptions(
                             vm.toggleReminder(channel, upcoming); onClose()
                         })
                     }
-                    if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) add(MuiItem(stringResource(R.string.mui_add_to_multiview), icon = Icons.Filled.GridView) {
+                    if (com.nuvio.tv.mobile.rememberMultiviewOffered()) add(MuiItem(stringResource(R.string.mui_add_to_multiview), icon = Icons.Filled.GridView) {
                         com.nuvio.tv.livetv.multiview.MultiviewQueue.addAndAnnounce(menuContext, channel.key); onClose()
                     })
                     add(MuiItem(stringResource(R.string.mui_record), icon = Icons.Filled.FiberManualRecord) { vm.toggleRecording(channel) { LiveTvNotice.show(it) }; onClose() })

@@ -241,3 +241,5 @@ Everything since 1.2.6-beta.1.
 - New TV banner with the new logo, in all six icon colors.
 - The new logo replaces the old one in About, on the sign-in screen and on every page your phone opens, in the color you picked for the app icon.
 - Backups now save in Downloads › Nuvio Launcher. Backups you made before still show up under Restore.
+- The settings menus on Music, Sports, Recordings, Downloads, Calendar, Search and On Demand are shorter and open right at the button, like nuTube's.
+- The temperature beside Home's clock is easier to read over bright pictures.

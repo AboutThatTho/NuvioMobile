@@ -64,8 +64,9 @@ Menu rules:
 - A page's settings button always opens a small panel over the page: the few choices people change most, then
   **All Settings** (`AllSettingsRow`), which opens Settings at that page's section. New pages use `settingsPanel`
   (`ui/screens/settings/PageSettingsPanels.kt`); never send the button straight to Settings.
-  Where a round picture opens it (nuTube's profile), it drops down round that picture: `NuvioMenuDropDown`. Music's ⚙ drops
-  down round its whole row of buttons: the same menu, given the row (`MenuBar`).
+  It drops down from the button (`rememberSettingsButton` on the button, `NuvioSettingsDropDown` for the panel; nuTube's
+  profile picture: `NuvioMenuDropDown`), with five or six short rows and no descriptions, so it fits without scrolling.
+  Music's ⚙ drops down round its whole row of buttons: `NuvioMenuDropDown`, given the row (`MenuBar`).
 - More under the menu's name (a time, badges) goes in `NuvioMenuDialog(details = { ... })`.
 - Missing something? Add a parameter to `NuvioMenuRow` (it has `value`, `description`, `enabled`, `onLongClick`).
   Don't copy it into a new row. `NuvioMenuRow` takes phone taps itself (`mobileTap`).
@@ -141,7 +142,7 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
   height or text size in a page, or pad the bar's row above and below (it squashes them).
   `scripts/gen_theme_surfaces.py --check` fails on a page that draws a tab by hand; Nuvio's own strips are named there.
 - **Main tabs are words only, as Library's**: `NuvioTab`, or `MuiTab` on the redesigned pages. No icon beside the name.
-  A button among them that opens a list has an arrow (Discover's kind, Sports' day). Too many to fit go on a second row, as Sports' sports do. Round buttons that aren't tabs (search, settings, tools) stay icons.
+  A button among them that opens a list has an arrow (Sports' day). Too many to fit go on a second row, as Sports' sports do. Round buttons that aren't tabs (search, settings, tools) stay icons.
 - **Up lands on the tab you are on**: put a page's line of tabs, with the buttons beside them, in `TabLine { … }`
   (`ui/components/SelectedTabFocus.kt`). The shared tabs do the rest; without it Up picks whichever button is nearest.
 - **Closing the side menu goes back to where you were**: `Modifier.menuReturn()` on the page's full-size

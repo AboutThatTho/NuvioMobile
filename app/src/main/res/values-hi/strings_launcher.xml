@@ -174,7 +174,7 @@
     <string name="launcher_tool_restore_desc">"होम फिर से वही लॉन्चर खोलेगा जो टीवी के साथ आया था। Nuvio अनइंस्टॉल करने से पहले यह करें।"</string>
     <string name="launcher_tool_disable_stock">"टीवी का अपना लॉन्चर बंद करें"</string>
     <string name="launcher_tool_uninstall_stock">"टीवी का अपना लॉन्चर हटाएँ"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"बंद करने जैसा ही, पर रीस्टार्ट के बाद भी बंद रहता है (Chromecast इसे फिर चालू कर देता है)। इसी वजह से ज़्यादा जोखिम भरा।"</string>
+    <string name="launcher_tool_uninstall_stock_desc">"बंद करने जैसा ही, लेकिन रीस्टार्ट के बाद भी बंद रहता है (Chromecast इसे फिर से चालू कर देता है)।"</string>
     <string name="launcher_tool_enable_stock">"टीवी का अपना लॉन्चर फिर चालू करें"</string>
     <string name="launcher_tool_enable_stock_desc">"ऊपर की दोनों चीज़ें पलट देता है। होम पर काली स्क्रीन दिखे तो इसे इस्तेमाल करें।"</string>
     <string name="launcher_tool_needs_pairing">"इन टूल के लिए इस टीवी पर फ़ोन वाला सेटअप एक बार चला होना चाहिए। ऊपर होम बटन चुनें, फ़ोन से सेटअप करें, फिर कोशिश करें।"</string>
@@ -658,4 +658,21 @@
     <string name="radio_favorite">पसंद करें</string>
     <string name="radio_favorited">पसंद किया</string>
     <string name="radio_stations">रेडियो स्टेशन</string>
+    <string name="launcher_tool_stock_off_desc">"तब होम सिर्फ़ Nuvio खोल सकता है। इसके साथ Google का सेटअप ऐप भी बंद होता है, क्योंकि वह होम पर कब्ज़ा कर लेता। अगर आखिर में होम से Nuvio नहीं खुलता, तो सब कुछ फिर से चालू कर दिया जाता है।"</string>
+    <string name="launcher_tool_stock_off_confirm">"टीवी का अपना लॉन्चर और Google का सेटअप ऐप बंद करें? जब तक आप इन्हें सेटिंग्स → लॉन्चर → होम बटन टूल में फिर से चालू नहीं करते, कास्टिंग और Google Home काम करना बंद कर सकते हैं।"</string>
+    <string name="launcher_tool_stock_remove_confirm">"इस उपयोगकर्ता के लिए टीवी का अपना लॉन्चर और Google का सेटअप ऐप हटाएँ? जब तक आप इन्हें सेटिंग्स → लॉन्चर → होम बटन टूल में फिर से चालू नहीं करते, कास्टिंग और Google Home काम करना बंद कर सकते हैं।"</string>
+    <string name="launcher_tool_stock_off">"हो गया। होम से Nuvio खुलता है और टीवी का अपना लॉन्चर बंद है। Nuvio आता है या नहीं, यह देखने के लिए टीवी को एक बार रीस्टार्ट करें।"</string>
+    <string name="launcher_tool_stock_wifi">"नहीं किया गया, क्योंकि इससे टीवी का Wi-Fi कट जाता। Wi-Fi टीवी के पहले सेटअप के दौरान सेव हुआ था और Google के सेटअप ऐप से जुड़ा है। टीवी की सेटिंग्स में Wi-Fi नेटवर्क को भूल जाएँ, फिर से जुड़ें और उसके बाद दोबारा कोशिश करें।"</string>
+    <string name="launcher_tool_stock_wifi_unknown">"नहीं किया गया। टीवी ने नहीं बताया कि उसका Wi-Fi Google के सेटअप ऐप से जुड़ा है या नहीं, और उसे बंद करने से टीवी का Wi-Fi कट सकता है।"</string>
+    <string name="launcher_tool_stock_undone">"इस टीवी ने Nuvio को अपना होम ऐप नहीं बनाया, इसलिए उसका अपना लॉन्चर फिर से चालू कर दिया गया।"</string>
+    <string name="launcher_tool_stock_on">"टीवी का अपना लॉन्चर चालू है।"</string>
+    <string name="launcher_tool_no_other_launcher">"इस टीवी पर कोई दूसरा लॉन्चर नहीं मिला।"</string>
+    <string name="home_problem_lost_title">"होम से Nuvio खुलना बंद हो गया"</string>
+    <string name="home_problem_lost_body">"अपडेट ने आपके टीवी का होम बटन रीसेट कर दिया। इसे फिर से सेट अप करने में करीब दो मिनट लगते हैं।"</string>
+    <string name="home_problem_fix_phone">"फ़ोन से सेट अप करें"</string>
+    <string name="home_problem_fix_tv">"इस टीवी पर सेट अप करें"</string>
+    <string name="home_problem_not_now">"अभी नहीं"</string>
+    <string name="home_problem_setup_off">"Google का सेटअप ऐप बंद करें"</string>
+    <string name="home_problem_setup_title">"रीस्टार्ट करने पर काली स्क्रीन दिख सकती है"</string>
+    <string name="home_problem_setup_body">"आपके टीवी का अपना लॉन्चर बंद है और होम बटन पर उसकी जगह Google की सेटअप स्क्रीन ने ले ली है। उसे भी बंद करें, फिर होम से Nuvio खुलेगा।"</string>
 </resources>
