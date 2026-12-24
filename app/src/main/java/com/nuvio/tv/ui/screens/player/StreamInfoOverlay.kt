@@ -56,6 +56,9 @@ import com.nuvio.tv.R
 import com.nuvio.tv.ui.util.keepLtr
 import com.nuvio.tv.ui.util.languageCodeToName
 import com.nuvio.tv.ui.util.spokenHeading
+import com.nuvio.tv.ui.components.skinAccentFocusInk
+import com.nuvio.tv.ui.components.skinNavFill
+import com.nuvio.tv.ui.components.skinNavContent
 
 @Composable
 fun StreamInfoOverlay(
@@ -375,8 +378,8 @@ private fun StreamInfoHudButton(
         colors = ButtonDefaults.colors(
             containerColor = if (enabled) NuvioTheme.colors.Secondary.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.08f),
             contentColor = if (enabled) Color.White else Color.White.copy(alpha = 0.7f),
-            focusedContainerColor = if (enabled) NuvioTheme.colors.Secondary else Color.White,
-            focusedContentColor = if (enabled) NuvioTheme.colors.OnSecondary else Color.Black
+            focusedContainerColor = skinNavFill(true, if (enabled) NuvioTheme.colors.Secondary else Color.White),
+            focusedContentColor = skinNavContent(true, if (enabled) NuvioTheme.colors.OnSecondary else Color.Black)
         ),
         shape = ButtonDefaults.shape(shape = RoundedCornerShape(NuvioTheme.radii.sm)),
         scale = ButtonDefaults.scale(focusedScale = 1.05f),
@@ -407,7 +410,7 @@ private fun StreamInfoHudButton(
                 .clip(CircleShape)
                 .background(
                     if (enabled) {
-                        if (isFocused) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.FocusRing
+                        if (isFocused) skinAccentFocusInk() else NuvioTheme.colors.FocusRing
                     } else {
                         if (isFocused) Color.Black.copy(alpha = 0.35f) else Color.White.copy(alpha = 0.4f)
                     }

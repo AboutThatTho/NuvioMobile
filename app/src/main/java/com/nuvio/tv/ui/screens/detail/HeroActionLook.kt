@@ -3,10 +3,10 @@ package com.nuvio.tv.ui.screens.detail
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.tv.material3.Border
+import com.nuvio.tv.ui.components.skinAccentFocusFill
+import com.nuvio.tv.ui.components.skinAccentFocusInk
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinControlShape
-import com.nuvio.tv.ui.components.skinNavContent
-import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
@@ -15,10 +15,10 @@ import com.nuvio.tv.ui.theme.NuvioTheme
  */
 
 @Composable
-internal fun heroActionFocusFill(): Color = skinNavFill(focused = true, classic = NuvioTheme.colors.Secondary)
+internal fun heroActionFocusFill(): Color = skinAccentFocusFill()
 
 @Composable
-internal fun heroActionFocusInk(): Color = skinNavContent(focused = true, classic = NuvioTheme.colors.OnSecondary)
+internal fun heroActionFocusInk(): Color = skinAccentFocusInk()
 
 @Composable
 internal fun heroActionRing(): Border = Border(skinControlRing(NuvioTheme.spacing.xxs), shape = skinControlShape()) // theme-check: ok: the one place for these buttons

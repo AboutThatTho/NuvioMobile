@@ -121,6 +121,9 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
 - `MuiFocusBox(row = true)`: a list row on the redesigned pages, with the look of `nuvioRowLook`. Keep the row's own fill
   clear while it has the highlight. `nuvioRowLook(edge)` draws a line round a row that looks like a card.
 - `NuvioMenuRow`: a line of a menu or a choosing list: its name, what it is set to, a tick when it is the one picked.
+- `NuvioPlayerCard` (`NuvioPlayerParts.kt`): a row, card or button over a film, in the player's panels and pop-ups. `selected` is the one in
+  use, in the accent. `NuvioStepButton` is a plus or minus beside a value, `NuvioColorDot` a colour to pick. `ring` only says what Classic
+  draws round a highlighted one; every other theme draws its own.
 - `NuvioPageTop`: the top of a page that has a name instead of tabs: Back or an icon, the name, a line under it, what
   belongs beside the name, and the page's buttons at the end (on an upright phone, under the name). `MusicPageHeader` and
   `DiscoverPageTitle` call it. A page with tabs uses `MuiTopLine`.

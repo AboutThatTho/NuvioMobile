@@ -189,6 +189,13 @@ to change a line, change the KDoc.
   - `nuvioRowLook()`: How a row of a list looks: [rest] behind it, and the theme's highlight and ring while [focused].
   - `LocalNuvioDensity`: The screen's own density, on pages that are laid out larger or smaller than Nuvio's: shared parts keep Nuvio's size there.
   - `NuvioSectionHeading()`: The heading over a row or a section of a page, with an optional line under it.
+- `NuvioPlayerParts.kt`
+  - `PlayerCardRing`: What a highlighted card has round it in Classic.
+  - `NuvioPlayerCard()`: A row, a card or a button in the player.
+  - `NuvioStepButton()`: A plus or a minus beside a value in the player's panels.
+  - `NuvioColorDot()`: A colour to pick, as a dot of it.
+  - `skinAccentFocusFill()`: Fill and ink of a highlighted button that Classic fills with the accent: a theme with a highlight of its own uses that.
+  - `skinAccentFocusInk()`
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
 - `NuvioSettingsDrop.kt`

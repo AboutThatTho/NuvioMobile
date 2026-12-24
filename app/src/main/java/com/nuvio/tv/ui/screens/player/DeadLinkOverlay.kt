@@ -2,7 +2,6 @@
 
 package com.nuvio.tv.ui.screens.player
 
-import com.nuvio.tv.ui.components.skinFocusFill
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -16,7 +15,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -29,15 +27,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.SkinPanelKind
-import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinPanel
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.NuvioPlayerCard
+import com.nuvio.tv.ui.components.skinControlShape
 
 /**
  * Shown when the link that is playing stopped like a placeholder. Play next best match starts the
@@ -65,7 +61,7 @@ fun DeadLinkOverlay(
             modifier = Modifier
                 .width(420.dp)
                 .skinPanel(
-                    RoundedCornerShape(14.dp),
+                    RoundedCornerShape(NuvioTheme.radii.lg),
                     fill = Color(0xE3191919),
                     border = Color.White.copy(alpha = 0.16f),
                     kind = SkinPanelKind.OVER_VIDEO,
@@ -110,25 +106,13 @@ private fun DeadLinkButton(
     onClick: () -> Unit,
     focusRequester: FocusRequester,
 ) {
-    Card(
+    NuvioPlayerCard(
         onClick = onClick,
-        shape = CardDefaults.shape(shape = CircleShape),
-        colors = CardDefaults.colors(
-            containerColor = if (primary) Color.White.copy(alpha = 0.12f) else Color.Transparent,
-            focusedContainerColor = skinFocusFill(Color.White.copy(alpha = 0.22f)),
-        ),
-        border = CardDefaults.border(
-            border = Border(
-                border = BorderStroke(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.2f)),
-                shape = CircleShape,
-            ),
-            focusedBorder = Border(
-                border = skinControlRing(NuvioTheme.spacing.xxs),
-                shape = CircleShape,
-            ),
-        ),
-        scale = CardDefaults.scale(focusedScale = 1f),
         modifier = Modifier.focusRequester(focusRequester),
+        shape = skinControlShape(),
+        fill = if (primary) Color.White.copy(alpha = 0.12f) else Color.Transparent,
+        focusFill = Color.White.copy(alpha = 0.22f),
+        edge = BorderStroke(NuvioTheme.spacing.hairline, Color.White.copy(alpha = 0.2f))
     ) {
         Text(
             text = label,
