@@ -188,6 +188,8 @@ Everything since 1.2.6-beta.1.
 
 ### Profiles and settings
 
+- nuTube's name in the Settings list is drawn like it is in the side menu.
+- On phones and tablets, the Sidebar page in Settings is called Sidebar, as on TV, and Sync Sidebar With TV says plainly what it does.
 - Lock Add Profile, or a profile's Settings, with the main profile's PIN.
 - Return to Profile Picker on Standby (off by default).
 - Settings are reorganized, with clearer names, and each page's settings button opens a small panel.
