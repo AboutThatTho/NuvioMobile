@@ -37,8 +37,6 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
@@ -54,6 +52,8 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import androidx.compose.foundation.shape.RoundedCornerShape
+import com.nuvio.tv.ui.components.NuvioRowCard
 
 @Composable
 internal fun UsenetSourcesCard(
@@ -760,9 +760,13 @@ internal fun SourceField(label: String, value: String, changed: (String) -> Unit
     val focusManager = LocalFocusManager.current
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
         Text(label, style = MaterialTheme.typography.labelMedium, color = NuvioTheme.colors.TextSecondary)
-        Card(onClick = { focus.requestFocus() }, modifier = Modifier.fillMaxWidth(),
-            colors = CardDefaults.colors(containerColor = NuvioTheme.colors.Inset,
-                focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)), scale = CardDefaults.scale(focusedScale = 1f)) {
+        NuvioRowCard(
+            onClick = { focus.requestFocus() },
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(NuvioTheme.radii.sm),
+            fill = NuvioTheme.colors.Inset,
+            focusFill = skinFocusFill(NuvioTheme.colors.BackgroundElevated) // theme-check: ok: Classic gains the ring only
+        ) {
             BasicTextField(value = value, onValueChange = changed, singleLine = true,
                 modifier = Modifier.fillMaxWidth().padding(12.dp).focusRequester(focus).testTag(label)
                     // A focused text field keeps the D-pad; without this a remote cannot reach the next field.

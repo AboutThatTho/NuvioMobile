@@ -3,7 +3,6 @@
 package com.nuvio.tv.ui.screens.settings
 
 import com.nuvio.tv.ui.theme.faded
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -57,8 +56,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.toggleableState
-import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
@@ -68,19 +65,19 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.tv.material3.Border
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
-import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
-import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.components.TvReorderList
 import com.nuvio.tv.ui.components.tvReorderDisabledFocusBorder
 import com.nuvio.tv.ui.theme.NuvioMotion
+import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.NuvioSwitchButton
+import com.nuvio.tv.ui.components.skinShape
 
 private data class RatingOrderItem(
     val provider: String,
@@ -307,27 +304,15 @@ private fun MDBListApiKeyDialog(
         subtitle = stringResource(R.string.mdblist_ratings_key_override_subtitle),
         width = 700.dp
     ) {
-        Card(
+        NuvioRowCard(
             onClick = { inputFocusRequester.requestFocus() },
-            modifier = Modifier.mobileTap(onClick = { inputFocusRequester.requestFocus() }) // A finger tap in the mobile view
+            modifier = Modifier
                 .fillMaxWidth()
                 .onFocusChanged { isInputFocused = it.isFocused || it.hasFocus },
-            colors = CardDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundElevated,
-                focusedContainerColor = skinFocusFill(NuvioTheme.colors.BackgroundElevated)
-            ),
-            border = CardDefaults.border(
-                border = Border(
-                    border = androidx.compose.foundation.BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
-                ),
-                focusedBorder = Border(
-                    border = skinControlRing(NuvioTheme.spacing.xxs),
-                    shape = androidx.compose.foundation.shape.RoundedCornerShape(10.dp)
-                )
-            ),
-            shape = CardDefaults.shape(androidx.compose.foundation.shape.RoundedCornerShape(10.dp)),
-            scale = CardDefaults.scale(focusedScale = 1f)
+            shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+            fill = NuvioTheme.colors.BackgroundElevated,
+            focusFill = skinFocusFill(NuvioTheme.colors.BackgroundElevated), // theme-check: ok: Classic gains the ring only
+            edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border)
         ) {
             Box(modifier = Modifier.padding(horizontal = 14.dp, vertical = NuvioTheme.spacing.md)) {
                 BasicTextField(
@@ -369,35 +354,15 @@ private fun MDBListApiKeyDialog(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.End
         ) {
-            Button(
-                onClick = onDismiss,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundElevated,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.action_cancel))
-            }
+            NuvioActionButton(text = stringResource(R.string.action_cancel), onClick = onDismiss)
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-            Button(
-                onClick = onClear,
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundElevated,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.action_clear))
-            }
+            NuvioActionButton(text = stringResource(R.string.action_clear), onClick = onClear)
             Spacer(modifier = Modifier.width(NuvioTheme.spacing.sm))
-            Button(
+            NuvioActionButton(
+                text = if (validating) stringResource(R.string.action_saving) else stringResource(R.string.action_save),
                 onClick = { if (!validating) viewModel.validateAndSaveApiKey(value, onSaved) },
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(if (validating) stringResource(R.string.action_saving) else stringResource(R.string.action_save))
-            }
+                selected = true
+            )
         }
     }
 }
@@ -430,7 +395,6 @@ private fun RatingOrderRow(
     val flat = settingsRowsAreSoft()
     val contentAlpha = if (enabled) 1f else 0.4f
     val rowShape = settingsRowShape()
-    val toggleShape = RoundedCornerShape(NuvioTheme.radii.md)
     val moveButtonShape = RoundedCornerShape(NuvioTheme.radii.md)
     val canToggle = enabled && actionsEnabled && !isMoving
     val moveButtonEnabled = isMoving || (canMove && actionsEnabled)
@@ -480,43 +444,17 @@ private fun RatingOrderRow(
                 horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                Surface(
-                    onClick = {
-                        if (canToggle) onToggle()
-                    },
+                NuvioSwitchButton(
+                    on = checked,
+                    onToggle = { if (canToggle) onToggle() },
                     modifier = Modifier
                         .focusProperties { canFocus = enabled }
-                        .semantics {
-                            if (!canToggle) disabled()
-                            role = Role.Switch
-                            contentDescription = title
-                            toggleableState = if (checked) ToggleableState.On else ToggleableState.Off
-                        },
-                    colors = ClickableSurfaceDefaults.colors(
-                        containerColor = Color.Transparent,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    border = ClickableSurfaceDefaults.border(
-                        focusedBorder = Border(
-                            border = skinControlRing(NuvioTheme.spacing.xxs),
-                            shape = toggleShape
-                        )
-                    ),
-                    shape = ClickableSurfaceDefaults.shape(toggleShape),
-                    scale = ClickableSurfaceDefaults.scale(focusedScale = 1f)
-                ) {
-                    Box(
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        SettingsTogglePill(
-                            checked = checked,
-                            enabled = enabled
-                        )
-                    }
-                }
+                        .semantics { if (!canToggle) disabled() },
+                    label = title,
+                    enabled = enabled
+                )
 
-                Button(
+                Button( // theme-check: ok: fainter while it can't move, in each Settings style's own fill
                     onClick = if (isMoving) onConfirmMove else onStartMove,
                     enabled = moveButtonEnabled,
                     modifier = Modifier
@@ -550,7 +488,7 @@ private fun RatingOrderRow(
                     },
                     border = ButtonDefaults.border(
                         focusedBorder = Border(
-                            border = skinControlRing(NuvioTheme.spacing.xxs),
+                            border = skinControlRing(NuvioTheme.spacing.xxs), // theme-check: ok: as above
                             shape = moveButtonShape
                         ),
                         focusedDisabledBorder = tvReorderDisabledFocusBorder(moveButtonShape)

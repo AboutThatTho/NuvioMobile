@@ -206,7 +206,6 @@ internal fun AudioSettingsDialogs(
                 onDismiss()
             },
             onDismiss = onDismiss,
-            width = 420.dp,
             maxHeight = 320.dp
         )
         PlaybackDialog.NIGHT_MODE -> NightModeDialog(
@@ -242,7 +241,6 @@ private fun AudioOutputChannelsDialog(
         selectedValue = selectedChannels,
         onOptionSelected = onChannelsSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 420.dp
     )
 }
@@ -279,7 +277,6 @@ private fun NightModeDialog(
         selectedValue = selectedMode,
         onOptionSelected = onModeSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 320.dp
     )
 }
@@ -316,7 +313,6 @@ private fun AudioLanguageSelectionDialog(
         selectedValue = selectedLanguage,
         onOptionSelected = onLanguageSelected,
         onDismiss = onDismiss,
-        width = 400.dp,
         maxHeight = 320.dp
     )
 }
@@ -340,7 +336,6 @@ internal fun DecoderPriorityDialog(
         selectedValue = selectedPriority,
         onOptionSelected = onPrioritySelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 320.dp
     )
 }

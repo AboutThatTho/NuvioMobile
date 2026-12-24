@@ -1,6 +1,5 @@
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.foundation.layout.Arrangement
@@ -13,12 +12,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
-import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.ui.components.NuvioDialog
+import com.nuvio.tv.ui.components.NuvioActionButton
 
 @Composable
 internal fun ExperienceModeConfirmationDialog(
@@ -53,39 +50,17 @@ internal fun ExperienceModeConfirmationDialog(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            Button(
-                onClick = onDismiss,
-                modifier = Modifier.mobileTap(onClick = { onDismiss() }).weight(1f),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.action_cancel))
-            }
-            Button(
+            NuvioActionButton(text = stringResource(R.string.action_cancel), onClick = onDismiss, modifier = Modifier.weight(1f))
+            NuvioActionButton(
+                text = stringResource(if (isEssential) R.string.experience_mode_switch_to_essential else R.string.experience_mode_switch_to_advanced),
                 onClick = {
                     onConfirm()
                     onDismiss()
                 },
                 modifier = Modifier
                     .weight(1f)
-                    .focusRequester(confirmFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(
-                    stringResource(
-                        if (isEssential) {
-                            R.string.experience_mode_switch_to_essential
-                        } else {
-                            R.string.experience_mode_switch_to_advanced
-                        }
-                    )
-                )
-            }
+                    .focusRequester(confirmFocusRequester)
+            )
         }
     }
 }

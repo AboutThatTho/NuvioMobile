@@ -564,7 +564,6 @@ private fun ContinueWatchingClickActionDialog(
         selectedValue = currentAction,
         onOptionSelected = onActionSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 320.dp
     )
 }
@@ -599,7 +598,6 @@ private fun ContinueWatchingSortModeDialog(
         selectedValue = currentMode,
         onOptionSelected = onModeSelected,
         onDismiss = onDismiss,
-        width = 420.dp,
         maxHeight = 320.dp
     )
 }

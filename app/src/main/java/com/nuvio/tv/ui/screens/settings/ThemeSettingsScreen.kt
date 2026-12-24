@@ -380,7 +380,6 @@ fun ThemeSettingsContent(
                 showFontDialog = false
             },
             onDismiss = { showFontDialog = false },
-            width = 400.dp,
             maxHeight = 280.dp
         )
     }
@@ -405,7 +404,6 @@ fun ThemeSettingsContent(
                 }
             },
             onDismiss = { showLanguageDialog = false },
-            width = 400.dp,
             maxHeight = 280.dp
         )
     }

@@ -1,6 +1,5 @@
 package com.nuvio.tv.ui.screens.settings
 
-import com.nuvio.tv.mobile.mobileTap
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,13 +14,12 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.NuvioActionButton
 
 @Composable
 internal fun SentrySettingsDialog(
@@ -83,49 +81,23 @@ internal fun SentrySettingsDialog(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
         ) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(if (enabled) R.string.sentry_keep_enabled else R.string.action_cancel),
                 onClick = onDismiss,
-                modifier = Modifier.mobileTap(onClick = { onDismiss() }) // A finger tap in the mobile view
+                modifier = Modifier
                     .weight(1f)
-                    .focusRequester(cancelFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(
-                    text = stringResource(
-                        if (enabled) {
-                            R.string.sentry_keep_enabled
-                        } else {
-                            R.string.action_cancel
-                        }
-                    )
-                )
-            }
-            Button(
+                    .focusRequester(cancelFocusRequester)
+            )
+            NuvioActionButton(
+                text = stringResource(if (enabled) R.string.sentry_turn_off else R.string.sentry_turn_on),
                 onClick = {
                     onConfirm()
                     onDismiss()
                 },
                 modifier = Modifier
                     .weight(1f)
-                    .focusRequester(confirmFocusRequester),
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(
-                    text = stringResource(
-                        if (enabled) {
-                            R.string.sentry_turn_off
-                        } else {
-                            R.string.sentry_turn_on
-                        }
-                    )
-                )
-            }
+                    .focusRequester(confirmFocusRequester)
+            )
         }
     }
 }

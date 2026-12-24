@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.runtime.Composable
@@ -30,8 +29,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
@@ -41,6 +38,8 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.screens.profile.ProfileIdleStore
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.skinShape
 
 @Composable
 private fun idleLabel(minutes: Int): String = when {
@@ -100,7 +99,7 @@ internal fun ProfilePickerAfterRow(modifier: Modifier = Modifier) {
             ) {
                 ProfileIdleStore.OPTIONS_MINUTES.forEach { option ->
                     val isSelected = option == current
-                    Card(
+                    NuvioRowCard(
                         onClick = {
                             ProfileIdleStore.set(context, option)
                             showDialog = false
@@ -112,12 +111,8 @@ internal fun ProfilePickerAfterRow(modifier: Modifier = Modifier) {
                                 role = Role.RadioButton
                                 selected = isSelected
                             },
-                        colors = CardDefaults.colors(
-                            containerColor = if (isSelected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard,
-                            focusedContainerColor = NuvioTheme.colors.FocusBackground
-                        ),
-                        shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-                        scale = CardDefaults.scale(focusedScale = 1f)
+                        shape = skinShape(NuvioTheme.skin.parts.overlayCorner),
+                        fill = if (isSelected) NuvioTheme.colors.FocusBackground else NuvioTheme.colors.BackgroundCard
                     ) {
                         Row(
                             modifier = Modifier.fillMaxWidth().padding(NuvioTheme.spacing.lg),
