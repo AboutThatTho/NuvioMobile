@@ -358,12 +358,19 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
 /** Moves a row [up] or down. */
 @Composable
 internal fun ArrowButton(up: Boolean, enabled: Boolean, onClick: () -> Unit) {
-    NuvioRoundButton(
+    SettingsRoundButton(
         if (up) Icons.Default.KeyboardArrowUp else Icons.Default.KeyboardArrowDown,
         stringResource(if (up) com.nuvio.tv.R.string.iptv_settings_move_up else com.nuvio.tv.R.string.iptv_settings_move_down),
         onClick, enabled = enabled,
     )
 }
+
+/** The round button beside a row on a settings card. At rest it is lighter than the card, which has a button's usual colour. */
+@Composable
+internal fun SettingsRoundButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit, enabled: Boolean = true) =
+    androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.ui.components.LocalButtonRest provides NuvioTheme.colors.SurfaceVariant) {
+        NuvioRoundButton(icon, label, onClick, enabled = enabled)
+    }
 
 /** Settings → Calendar. */
 @Composable

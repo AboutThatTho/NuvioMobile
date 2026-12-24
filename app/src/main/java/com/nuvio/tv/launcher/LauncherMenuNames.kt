@@ -1,6 +1,6 @@
 package com.nuvio.tv.launcher
 
-import com.nuvio.tv.ui.components.NuvioRoundButton
+import com.nuvio.tv.ui.screens.settings.SettingsRoundButton
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.skinCard
 import android.content.Context
@@ -71,7 +71,7 @@ object LauncherMenuNames {
 @Composable
 fun MenuNameButton(id: String, pages: PinnedPages) {
     var editing by remember { mutableStateOf(false) }
-    NuvioRoundButton(Icons.Default.Edit, stringResource(R.string.launcher_mx_menu_rename_a11y), onClick = { editing = true })
+    SettingsRoundButton(Icons.Default.Edit, stringResource(R.string.launcher_mx_menu_rename_a11y), onClick = { editing = true })
     if (editing) MenuNameDialog(pages.name(id), onSave = { pages.rename(id, it) }, onDismiss = { editing = false })
 }
 
