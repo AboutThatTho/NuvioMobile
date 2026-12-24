@@ -607,10 +607,12 @@ private fun formatQuickSettingsTime(context: Context, millis: Long): String {
     return SimpleDateFormat(pattern, Locale.getDefault()).format(Date(millis))
 }
 
-/** Android TV's audio output picker (TV system UI, Android 12+), or null where the TV doesn't have it. */
-private fun audioOutputPickerIntent(context: Context): Intent? = runCatching {
-    if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.S) return@runCatching null
-    Intent().setClassName("com.android.systemui", "com.android.systemui.media.dialog.tv.TvMediaOutputDialogActivity")
+/**
+ * Android TV's audio output picker (TV system UI), or null where the TV doesn't have it. Asked for by its action, not
+ * by class name: Android 16 renamed the class, and the Audio Output tile then fell back to Display & Sound.
+ */
+internal fun audioOutputPickerIntent(context: Context): Intent? = runCatching {
+    Intent("com.android.systemui.TV_MEDIA_OUTPUT_DIALOG").setPackage("com.android.systemui")
         .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         .takeIf { context.packageManager.resolveActivity(it, 0) != null }
 }.getOrNull()

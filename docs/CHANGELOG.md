@@ -241,6 +241,7 @@ Everything since 1.2.6-beta.1.
 - "Pin App to Menu" is now called "Pin to Sidebar", in every language.
 - Long app names in Quick Settings' Apps list no longer break in the middle of a word.
 - Pin apps and radio stations to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
+- Audio Output in Quick Settings opens the TV's list of outputs on Android 16 too, instead of Display & Sound.
 
 ### Profiles and settings
 
