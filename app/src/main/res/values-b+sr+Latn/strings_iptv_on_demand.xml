@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Upravljaj VOD grupama</string>
     <string name="iptv_od_fix_scope">Njegov poster, slike i detalji, i šta otvara</string>
     <string name="iptv_od_all_playlists">Sve plejliste</string>
-    <string name="iptv_od_show_from">PRIKAŽI ON DEMAND IZ</string>
+    <string name="iptv_od_show_from">Prikaži On Demand iz</string>
     <string name="iptv_od_playlist">Plejlista</string>
     <string name="iptv_od_pl_hidden">Sakrivena za ovaj profil</string>
     <string name="iptv_od_pl_both">Filmovi i serije</string>

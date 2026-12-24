@@ -808,7 +808,7 @@ private fun TopButton(icon: ImageVector, label: String, modifier: Modifier = Mod
 
 /** The playlist button at the top of the page and its list, dropping down from it. */
 @Composable
-private fun PlaylistPicker(
+internal fun PlaylistPicker(
     choices: List<OnDemandViewModel.VodPlaylistChoice>,
     picked: String?,
     onPick: (String?) -> Unit

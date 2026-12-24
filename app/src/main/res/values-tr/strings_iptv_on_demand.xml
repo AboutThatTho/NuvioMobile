@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">VOD Gruplarını Yönet</string>
     <string name="iptv_od_fix_scope">Afişi, görselleri ve ayrıntıları ile neyi açtığı</string>
     <string name="iptv_od_all_playlists">Tüm oynatma listeleri</string>
-    <string name="iptv_od_show_from">ON DEMAND\'İ ŞURADAN GÖSTER</string>
+    <string name="iptv_od_show_from">On Demand\'i şuradan göster</string>
     <string name="iptv_od_playlist">Oynatma listesi</string>
     <string name="iptv_od_pl_hidden">Bu profil için gizli</string>
     <string name="iptv_od_pl_both">Filmler ve diziler</string>
