@@ -92,6 +92,7 @@ import com.nuvio.tv.youtube.tabStripEdgeFade
 import java.util.Locale
 
 private val POSTER_TALLEST = 210.dp
+private val POSTER_TALLEST_TABLET = 380.dp
 private val FACE_NAME_ROOM = 40.dp
 private val FACE_SMALLEST = 56.dp
 private val FACE_SLOT = 84.dp
@@ -135,6 +136,8 @@ internal fun DiscoverTastePage(
     modifier: Modifier
 ) {
     val phone = com.nuvio.tv.mobile.rememberIsCompact()
+    // A tablet sideways is taller than a TV: the title stands freer there and the posters grow.
+    val tablet = !phone && com.nuvio.tv.mobile.rememberIsPhoneDevice()
     val edge = Modifier.padding(DiscoverRowRoom)
     val nudge = state.nudge?.takeIf { state.profile.settings.ratingsEnabled }
     // Answering the last one takes the card away, and the highlight with it.
@@ -152,14 +155,16 @@ internal fun DiscoverTastePage(
                 NuvioTab(stringResource(R.string.discover_taste_start_fresh), false, onStartFresh, (if (first == TASTE_FRESH_KEY) back else Modifier).then(focus(TASTE_FRESH_KEY)), lift = false)
             }
         }
-        DiscoverTasteHead(state, edge.padding(top = if (phone) NuvioTheme.spacing.md else NuvioTheme.spacing.lg), atEnd = if (phone) null else ({ tidy() }))
+        DiscoverTasteHead(state, edge.padding(top = if (phone) NuvioTheme.spacing.md else if (tablet) NuvioTheme.spacing.xxl else NuvioTheme.spacing.lg), atEnd = if (phone) null else ({ tidy() }))
         val row = shownRow(state, viewModel.rowShown.collectAsState().value)
         DiscoverShapingTabs(row, viewModel::showRow, focus, phone, after = entry(first).takeIf { state.thumbs > 0 }, tidy)
         // The pictures take the height that is left, whatever the size of the text around them.
         BoxWithConstraints(if (phone) Modifier.height(PHONE_ROW) else Modifier.weight(1f)) {
             // Straight down from the first picture lies the bar: the title to rate comes first.
             val down = nudge?.let { entry(TASTE_LEARN_KEY) }
-            val tall = (maxHeight - NuvioTheme.spacing.xs * 2).coerceAtMost(POSTER_TALLEST)
+            val room = maxHeight - NuvioTheme.spacing.xs * 2
+            val tall = room.coerceAtMost(POSTER_TALLEST)
+            val poster = room.coerceAtMost(if (tablet) POSTER_TALLEST_TABLET else POSTER_TALLEST)
             val titles = rememberLazyListState()
             when (row) {
                 DISCOVER_ROW_DIRECTORS -> DiscoverFaceRow(state.summary.directors, tall, down, focus, onOpenPerson)
@@ -171,7 +176,7 @@ internal fun DiscoverTastePage(
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
                 ) {
                     items(state.shaping, key = { it.id }) { title ->
-                        DiscoverPosterTile(title, tall / 1.5f, onClick = { onOpenTitle(title.id, title.type) }, modifier = focus("taste_title_${title.id}"))
+                        DiscoverPosterTile(title, poster / 1.5f, onClick = { onOpenTitle(title.id, title.type) }, modifier = focus("taste_title_${title.id}"))
                     }
                 }
             }

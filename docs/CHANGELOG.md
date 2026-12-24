@@ -146,6 +146,7 @@ Everything since 1.2.6-beta.1.
 - Now Playing's buttons above and below the seek bar are plain white and the same size, and its Lyrics, Up Next and Info tabs are bigger and level with the top of the album cover.
 - Now Playing's background is a soft, frosted blur of the album art, in the art's own colors.
 - Lyrics that don't follow the song fade out at the bottom instead of ending on half a line, and the artist's name lines up with the song title.
+- Music's and nuTube's quick settings grow smoothly out of the buttons that open them, and the buttons no longer move when it opens or closes.
 - Now Playing's other buttons are see-through like the ones on Home's carousel, so they take on the song's color.
 - Music's new texts (the New page, welcome page, ListenBrainz and listening stats) are translated into all 38 languages.
 - Lyrics follow the song: the line being sung is large and bold in the middle and lights up as it goes, with two lines before it and two after it softly out of focus.

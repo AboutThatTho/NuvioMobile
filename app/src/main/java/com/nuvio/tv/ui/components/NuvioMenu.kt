@@ -5,52 +5,58 @@ package com.nuvio.tv.ui.components
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.graphics.TransformOrigin
+import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Outline
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.nuvio.tv.sidebarLabelInline
-import com.nuvio.tv.sidebarLabelText
-import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
-import com.nuvio.tv.ui.theme.AppColors
-import com.nuvio.tv.ui.theme.NuvioMotion
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.key.onPreviewKeyEvent
-import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.DialogWindowProvider
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.WindowInsetsControllerCompat
 import androidx.tv.material3.Button
 import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
@@ -58,7 +64,12 @@ import androidx.tv.material3.LocalContentColor
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.sidebarLabelInline
+import com.nuvio.tv.sidebarLabelText
+import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
+import com.nuvio.tv.ui.theme.AppColors
 import com.nuvio.tv.ui.theme.NuvioButtonColors
+import com.nuvio.tv.ui.theme.NuvioMotion
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 
@@ -193,10 +204,39 @@ internal class MenuBar(val place: Rect, val buttons: @Composable () -> Unit)
 internal fun NuvioMenuDropDown(title: String, bar: MenuBar, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) =
     NuvioMenuDropDown(title, bar.place, onDismiss, picture = bar.buttons, inRow = true, content = content)
 
+/** The panel's edge while it opens: from the buttons it closes round ([start], [corner]) out to its whole size, [grown] 0 to 1. */
+private class GrowingPanel(private val start: Size, private val corner: Float, private val grown: Float) : Shape {
+    override fun createOutline(size: Size, layoutDirection: LayoutDirection, density: Density): Outline {
+        val width = start.width + (size.width - start.width).coerceAtLeast(0f) * grown
+        val height = start.height + (size.height - start.height).coerceAtLeast(0f) * grown
+        val left = if (layoutDirection == LayoutDirection.Rtl) 0f else size.width - width
+        return Outline.Rounded(RoundRect(left, 0f, left + width, height, CornerRadius(corner)))
+    }
+}
+
+/**
+ * Sets up a drop-down's window so nothing on the page moves: Android's own pop-up animation would shrink its copy of
+ * the buttons over the page's, and a status bar the page has hidden ([barHidden]) would come back and push things down.
+ */
+@Composable
+private fun StillWindow(barHidden: Boolean) {
+    val window = (LocalView.current.parent as? DialogWindowProvider)?.window ?: return
+    // While composing, before the window is first shown.
+    remember(window) {
+        window.setWindowAnimations(0)
+        if (barHidden) WindowCompat.getInsetsController(window, window.decorView).run {
+            systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+            hide(WindowInsetsCompat.Type.statusBars())
+        }
+        window
+    }
+}
+
 /**
  * A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture
  * ([anchor], its place on the screen in pixels), which stays where it was, now in the panel's top corner beside the [title].
- * [inRow]: the picture is a row of buttons, drawn as they are, with the title under it.
+ * [inRow]: the picture is a row of buttons, drawn as they are, with the title under it. The panel grows out of the picture
+ * and shrinks back into it; the picture itself never moves.
  */
 @Composable
 internal fun NuvioMenuDropDown(
@@ -207,18 +247,24 @@ internal fun NuvioMenuDropDown(
     inRow: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) = AppColors {
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    val page = LocalView.current
+    val barHidden = remember(page) { ViewCompat.getRootWindowInsets(page)?.isVisible(WindowInsetsCompat.Type.statusBars()) == false }
+    var closing by remember { mutableStateOf(false) }
+    Dialog(onDismissRequest = { closing = true }, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        StillWindow(barHidden)
         AmbientDialogEffect(onDismiss)
         // The dialog's own place on the screen, to line the panel up with the page under it.
         var window by remember { mutableStateOf<Rect?>(null) }
         Box(
-            Modifier.fillMaxSize().onGloballyPositioned { window = Rect(it.positionOnScreen(), it.size.toSize()) },
+            Modifier.fillMaxSize().mobileTap(onClick = { closing = true }).onGloballyPositioned { window = Rect(it.positionOnScreen(), it.size.toSize()) },
             contentAlignment = Alignment.TopEnd
         ) {
             val screen = window ?: return@Box
             val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
             val density = LocalDensity.current
-            val gap = NuvioTheme.spacing.md
+            // Whole pixels, or the picture could land one beside where it was.
+            val gapPx = with(density) { NuvioTheme.spacing.md.roundToPx() }
+            val gap = with(density) { gapPx.toDp() }
             val side = with(density) { anchor.width.toDp() }
             val tall = with(density) { anchor.height.toDp() }
             val top = (with(density) { (anchor.top - screen.top).toDp() } - gap).coerceAtLeast(0.dp)
@@ -226,16 +272,20 @@ internal fun NuvioMenuDropDown(
             // Stays as wide as it has been: a row whose value gets shorter ("No Sound" to "Off") must not pull the panel in.
             var widest by remember { mutableStateOf(maxOf(280.dp, side + gap * 2)) }
             val opened = remember { Animatable(0f) }
-            LaunchedEffect(Unit) { opened.animateTo(1f, tween(NuvioMotion.tokens.durations.fast)) }
+            LaunchedEffect(closing) {
+                opened.animateTo(if (closing) 0f else 1f, tween(NuvioMotion.tokens.durations.fast))
+                if (closing) onDismiss()
+            }
             Column(
                 Modifier
                     .padding(top = top, end = end, bottom = gap)
                     .graphicsLayer {
-                        transformOrigin = TransformOrigin(if (rtl) 0f else 1f, 0f) // out of the picture's corner
-                        alpha = opened.value
-                        scaleX = 0.85f + 0.15f * opened.value
-                        scaleY = scaleX
+                        val grown = opened.value
+                        alpha = (grown * 3).coerceAtMost(1f)
+                        clip = grown < 1f
+                        if (clip) shape = GrowingPanel(Size(anchor.width + gapPx * 2, anchor.height + gapPx * 2), anchor.height / 2 + gapPx, grown)
                     }
+                    .mobileTap(onClick = {}) // A tap on an empty part of the panel isn't one beside it.
                     .widthIn(min = widest, max = maxOf(widest, 460.dp))
                     .width(IntrinsicSize.Max)
                     .onSizeChanged { widest = maxOf(widest, with(density) { it.width.toDp() }) }
