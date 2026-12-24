@@ -23,7 +23,6 @@ import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SportsScore
 import androidx.compose.material.icons.filled.VolumeUp
 import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.SettingsRemote
 import androidx.compose.material.icons.filled.Title
@@ -322,7 +321,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         )
         }
 
-        Section("clock", R.string.launcher_settings_section_clock_weather, R.string.launcher_settings_section_clock_weather_desc, Icons.Default.Schedule) {
+        Section("clock", R.string.launcher_settings_section_clock_weather, R.string.launcher_settings_section_clock_weather_desc, Icons.Default.Settings) {
             LauncherClockWeatherSettings()
         }
 
