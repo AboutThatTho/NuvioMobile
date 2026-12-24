@@ -172,6 +172,7 @@ to change a line, change the KDoc.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
+  - `MenuBar`: The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel.
   - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture ([anchor], its place on the screen in pixel...
 - `NuvioOverlay.kt`
   - `NUVIO_OVERLAY_HEIGHT`: How tall they all are.
