@@ -4,6 +4,7 @@ package com.nuvio.tv.ui.screens.home
 
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.nuvio.tv.ui.components.NUVIO_OVERLAY_HEIGHT
+import com.nuvio.tv.ui.components.overlayEdge
 import com.nuvio.tv.ui.components.overlayShape
 import com.nuvio.tv.ui.components.NuvioOverlayButton
 import androidx.compose.ui.graphics.Shape
@@ -38,7 +39,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Download
 import androidx.compose.material.icons.filled.Notifications
@@ -66,15 +66,15 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.zIndex
 import androidx.tv.material3.Icon
+import androidx.tv.material3.Border
+import androidx.tv.material3.Surface
+import androidx.tv.material3.SurfaceDefaults
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawer
 import com.nuvio.tv.ui.components.ProfileAvatarCircle
-import com.nuvio.tv.ui.components.SkinPanelKind
-import com.nuvio.tv.ui.components.skinPanel
-import com.nuvio.tv.ui.theme.NuvioComponents
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.datePattern
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -296,16 +296,20 @@ fun HomeTopBarHeader(
     }
 }
 
-/** The time and weather in one box, drawn as the side menu is and as high as the bar's buttons. */
+/** The time and weather in one box, drawn like a longer settings button. */
 @Composable
-private fun ClockWeatherBox(content: @Composable () -> Unit) = Row(
-    Modifier
-        .height(NUVIO_OVERLAY_HEIGHT)
-        .skinPanel(RoundedCornerShape(NuvioComponents.tokens.sidebar.panelRadius), kind = SkinPanelKind.RESTING)
-        .padding(horizontal = NuvioTheme.spacing.md),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(BAR_GAP)
-) { content() }
+private fun ClockWeatherBox(content: @Composable () -> Unit) = Surface(
+    modifier = Modifier.height(NUVIO_OVERLAY_HEIGHT),
+    shape = overlayShape(),
+    colors = SurfaceDefaults.colors(containerColor = NuvioTheme.skin.overlayButton, contentColor = NuvioTheme.skin.overlayInk),
+    border = Border(overlayEdge(), shape = overlayShape())
+) {
+    Row(
+        Modifier.fillMaxHeight().padding(horizontal = NuvioTheme.spacing.md),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(BAR_GAP)
+    ) { content() }
+}
 
 /** The settings button and the profile's own. */
 @Composable

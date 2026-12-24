@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 82 in 58 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 81 in 57 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -57,7 +57,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverDropDown.kt`
 - `ui/screens/home/`
   - `HomeSettingsDrawer.kt`
-  - `HomeTopBarHeader.kt`
 - `ui/screens/library/`
   - `LibraryListDialogs.kt`
 - `ui/screens/party/`
@@ -675,7 +674,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 84 in 39 files.
+Other values of the theme (`NuvioTheme.skin`). 85 in 39 files.
 
 - `./`
   - `MainActivity.kt`
@@ -711,7 +710,7 @@ Other values of the theme (`NuvioTheme.skin`). 84 in 39 files.
   - `HomeScreen.kt`
   - `HomeSettingsDrawer.kt` ×2
   - `HomeSportsCard.kt` ×5
-  - `HomeTopBarHeader.kt` ×2
+  - `HomeTopBarHeader.kt` ×3
   - `HomeTopBarPlayingSlot.kt`
   - `HomeVpnChip.kt`
   - `NotificationsDrawer.kt`

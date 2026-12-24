@@ -555,8 +555,8 @@
     <string name="side_menu_line_above_nutube_desc">Đường kẻ mảnh phía trên nuTube trong menu bên. Khi tắt, các trang nằm sát nhau hơn một chút.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Logo Nuvio Launcher ở đầu menu bên, theo màu đã chọn cho biểu tượng ứng dụng. Khi tắt, các trang lấp đầy menu.</string>
-    <string name="side_menu_clock_box">Khung quanh giờ và thời tiết</string>
-    <string name="side_menu_clock_box_desc">Hiện giờ và thời tiết cùng nhau trên Trang chủ, trong một khung giống menu bên.</string>
+    <string name="launcher_settings_clock_box">Khung quanh giờ và thời tiết</string>
+    <string name="launcher_settings_clock_box_desc">Hiện giờ và thời tiết cùng nhau trên Trang chủ, trong một khung giống nút cài đặt.</string>
     <string name="settings_section_tabs">Hiện các mục dưới dạng thẻ</string>
     <string name="settings_section_tabs_desc">Các mục của một trang nằm trong hàng thẻ ở trên cùng, như trong TV trực tiếp.</string>
     <string name="launcher_settings_interface_size">Kích thước giao diện</string>

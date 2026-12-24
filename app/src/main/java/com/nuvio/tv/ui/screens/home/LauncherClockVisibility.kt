@@ -39,7 +39,7 @@ internal object LauncherClockVisibility {
         /** The profile's own button in Home's top bar, while it is apart from the settings button. */
         HOME_PROFILE("info_bar_hide_profile"),
 
-        /** The time and weather together in a box like the side menu's (Settings → Sidebar). Off until switched on. */
+        /** The time and weather together in a box like the settings button's. Off until switched on. */
         CLOCK_BOX("info_bar_hide_clock_box", hiddenByStock = true)
     }
 

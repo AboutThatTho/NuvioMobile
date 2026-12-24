@@ -558,8 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">Yan menüde nuTube\'un üstündeki ince çizgi. Kapalıyken sayfalar birbirine biraz daha yakın durur.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Yan menünün üstündeki Nuvio Launcher logosu, uygulama simgesi için seçilen renkte. Kapalıyken sayfalar menüyü doldurur.</string>
-    <string name="side_menu_clock_box">Saat ve Hava Durumu Kutusu</string>
-    <string name="side_menu_clock_box_desc">Ana sayfada saati ve hava durumunu yan menününki gibi bir kutuda birlikte gösterir.</string>
+    <string name="launcher_settings_clock_box">Saat ve Hava Durumu Kutusu</string>
+    <string name="launcher_settings_clock_box_desc">Ana sayfada saati ve hava durumunu ayarlar düğmesininki gibi bir kutuda birlikte gösterir.</string>
     <string name="settings_section_tabs">Bölümleri Sekme Olarak Göster</string>
     <string name="settings_section_tabs_desc">Bir sayfanın bölümleri, Canlı TV\'deki gibi üstte bir sekme sırasında durur.</string>
     <string name="launcher_settings_interface_size">Arayüz boyutu</string>

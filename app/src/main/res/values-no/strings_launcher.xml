@@ -558,8 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">Den tynne linjen over nuTube i sidemenyen. Når den er av, står sidene litt tettere.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Nuvio Launcher-logoen øverst i sidemenyen, i fargen som er valgt for appikonet. Når den er av, fyller sidene menyen.</string>
-    <string name="side_menu_clock_box">Boks rundt klokken og været</string>
-    <string name="side_menu_clock_box_desc">Viser klokken og været samlet på Hjem i en boks som sidemenyens.</string>
+    <string name="launcher_settings_clock_box">Boks rundt klokken og været</string>
+    <string name="launcher_settings_clock_box_desc">Viser klokken og været samlet på Hjem i en boks som innstillingsknappens.</string>
     <string name="settings_section_tabs">Vis seksjoner som faner</string>
     <string name="settings_section_tabs_desc">Seksjonene på en side vises i en rad med faner øverst, som i Direkte-TV.</string>
     <string name="launcher_settings_interface_size">Grensesnittstørrelse</string>

@@ -561,8 +561,8 @@
     <string name="side_menu_line_above_nutube_desc">Tanka linija iznad nuTube u bočnom meniju. Kada je isključena, stranice su malo bliže jedna drugoj.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Logo Nuvio Launchera na vrhu bočnog menija, u boji odabranoj za ikonu aplikacije. Kada je isključen, stranice popunjavaju meni.</string>
-    <string name="side_menu_clock_box">Okvir oko sata i vremenske prognoze</string>
-    <string name="side_menu_clock_box_desc">Prikazuje sat i vremensku prognozu zajedno na početnoj stranici, u okviru kao kod bočnog menija.</string>
+    <string name="launcher_settings_clock_box">Okvir oko sata i vremenske prognoze</string>
+    <string name="launcher_settings_clock_box_desc">Prikazuje sat i vremensku prognozu zajedno na početnoj stranici, u okviru kao kod dugmeta za postavke.</string>
     <string name="settings_section_tabs">Prikaži odjeljke kao kartice</string>
     <string name="settings_section_tabs_desc">Odjeljci stranice stoje u redu kartica na vrhu, kao u TV uživo.</string>
     <string name="launcher_settings_interface_size">Veličina sučelja</string>

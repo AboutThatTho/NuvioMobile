@@ -705,8 +705,8 @@
     <string name="side_menu_line_above_nutube_desc">The thin line above nuTube in the side menu. When off, the pages sit a little closer together.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">The Nuvio Launcher logo at the top of the side menu, in the color picked for the app icon. When off, the pages fill the menu.</string>
-    <string name="side_menu_clock_box">Box Around the Time and Weather</string>
-    <string name="side_menu_clock_box_desc">Shows the time and weather on Home together in a box like the side menu\'s.</string>
+    <string name="launcher_settings_clock_box">Box Around the Time and Weather</string>
+    <string name="launcher_settings_clock_box_desc">Shows the time and weather on Home together in a box like the settings button\'s.</string>
     <string name="settings_section_tabs">Show Sections as Tabs</string>
     <string name="settings_section_tabs_desc">A page\'s sections sit in a row of tabs along the top, as in Live TV.</string>
     <string name="launcher_settings_interface_size">Interface Size</string>

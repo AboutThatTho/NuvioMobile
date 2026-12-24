@@ -558,8 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">Η λεπτή γραμμή πάνω από το nuTube στο πλευρικό μενού. Όταν είναι απενεργοποιημένη, οι σελίδες είναι λίγο πιο κοντά.</string>
     <string name="side_menu_logo">Λογότυπο</string>
     <string name="side_menu_logo_desc">Το λογότυπο του Nuvio Launcher στην κορυφή του πλευρικού μενού, στο χρώμα που επιλέχθηκε για το εικονίδιο της εφαρμογής. Όταν είναι απενεργοποιημένο, οι σελίδες γεμίζουν το μενού.</string>
-    <string name="side_menu_clock_box">Πλαίσιο γύρω από την ώρα και τον καιρό</string>
-    <string name="side_menu_clock_box_desc">Δείχνει την ώρα και τον καιρό μαζί στην Αρχική, σε πλαίσιο όπως του πλευρικού μενού.</string>
+    <string name="launcher_settings_clock_box">Πλαίσιο γύρω από την ώρα και τον καιρό</string>
+    <string name="launcher_settings_clock_box_desc">Δείχνει την ώρα και τον καιρό μαζί στην Αρχική, σε πλαίσιο όπως του κουμπιού ρυθμίσεων.</string>
     <string name="settings_section_tabs">Εμφάνιση ενοτήτων ως καρτέλες</string>
     <string name="settings_section_tabs_desc">Οι ενότητες μιας σελίδας βρίσκονται σε μια σειρά καρτελών στο επάνω μέρος, όπως στη Ζωντανή TV.</string>
     <string name="launcher_settings_interface_size">Μέγεθος περιβάλλοντος</string>

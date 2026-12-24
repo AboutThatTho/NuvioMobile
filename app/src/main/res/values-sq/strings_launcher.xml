@@ -558,8 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">Vija e hollë mbi nuTube në menunë anësore. Kur është çaktivizuar, faqet rrinë pak më afër.</string>
     <string name="side_menu_logo">Logoja</string>
     <string name="side_menu_logo_desc">Logoja e Nuvio Launcher në krye të menusë anësore, me ngjyrën e zgjedhur për ikonën e aplikacionit. Kur është çaktivizuar, faqet e mbushin menunë.</string>
-    <string name="side_menu_clock_box">Kuti rreth orës dhe motit</string>
-    <string name="side_menu_clock_box_desc">Shfaq orën dhe motin bashkë në Kreu, në një kuti si ajo e menysë anësore.</string>
+    <string name="launcher_settings_clock_box">Kuti rreth orës dhe motit</string>
+    <string name="launcher_settings_clock_box_desc">Shfaq orën dhe motin bashkë në Kreu, në një kuti si ajo e butonit të cilësimeve.</string>
     <string name="settings_section_tabs">Shfaq seksionet si skeda</string>
     <string name="settings_section_tabs_desc">Seksionet e një faqeje qëndrojnë në një rresht skedash lart, si te TV drejtpërdrejt.</string>
     <string name="launcher_settings_interface_size">Madhësia e ndërfaqes</string>

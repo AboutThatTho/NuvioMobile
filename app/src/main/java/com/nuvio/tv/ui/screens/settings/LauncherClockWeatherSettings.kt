@@ -63,6 +63,13 @@ internal fun LauncherClockWeatherSettings() {
         onClick = { ordering = true }
     )
     if (ordering) TopBarEditor(onDone = { ordering = false })
+    val clockBox = LauncherClockVisibility.Spot.CLOCK_BOX
+    SettingsToggleRow(
+        title = stringResource(R.string.launcher_settings_clock_box),
+        subtitle = stringResource(R.string.launcher_settings_clock_box_desc),
+        checked = clockBox !in hidden,
+        onToggle = { LauncherClockVisibility.setShown(context, clockBox, clockBox in hidden) }
+    )
     GearPinsSettingsRow()
     HiddenTilesSettingsRow()
     val clockSpot = LauncherClockVisibility.Spot.AMBIENT_CLOCK

@@ -558,8 +558,8 @@
     <string name="side_menu_line_above_nutube_desc">பக்க மெனுவில் nuTube-க்கு மேலுள்ள மெல்லிய கோடு. முடக்கினால் பக்கங்கள் சற்று நெருக்கமாக இருக்கும்.</string>
     <string name="side_menu_logo">லோகோ</string>
     <string name="side_menu_logo_desc">பக்க மெனுவின் மேலே, ஆப் ஐகானுக்குத் தேர்ந்தெடுத்த நிறத்தில் உள்ள Nuvio Launcher லோகோ. முடக்கினால் பக்கங்கள் மெனுவை நிரப்பும்.</string>
-    <string name="side_menu_clock_box">நேரம் மற்றும் வானிலையைச் சுற்றி பெட்டி</string>
-    <string name="side_menu_clock_box_desc">முகப்பில் நேரத்தையும் வானிலையையும் பக்க மெனு போன்ற ஒரு பெட்டியில் ஒன்றாகக் காட்டும்.</string>
+    <string name="launcher_settings_clock_box">நேரம் மற்றும் வானிலையைச் சுற்றி பெட்டி</string>
+    <string name="launcher_settings_clock_box_desc">முகப்பில் நேரத்தையும் வானிலையையும் அமைப்புகள் பொத்தான் போன்ற ஒரு பெட்டியில் ஒன்றாகக் காட்டும்.</string>
     <string name="settings_section_tabs">பிரிவுகளை தாவல்களாகக் காட்டு</string>
     <string name="settings_section_tabs_desc">நேரலை டிவியைப் போல, பக்கத்தின் பிரிவுகள் மேலே தாவல் வரிசையில் இருக்கும்.</string>
     <string name="launcher_settings_interface_size">இடைமுக அளவு</string>

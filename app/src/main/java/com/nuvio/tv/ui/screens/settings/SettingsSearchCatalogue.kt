@@ -224,6 +224,7 @@ internal fun settingsSearchCatalogue(
     }
     group(SettingsCategory.DEFAULT_LAUNCHER) {
         row(R.string.launcher_settings_home_button)
+        row(R.string.launcher_settings_clock_box, R.string.launcher_settings_clock_box_desc)
         row(R.string.app_action_pin_to_gear_panel, R.string.launcher_settings_gear_pins_desc)
         row(R.string.launcher_settings_apps_row_shown, R.string.launcher_settings_apps_row_shown_desc)
         row(R.string.launcher_settings_tile_style, R.string.launcher_settings_tile_style_desc)
@@ -333,7 +334,6 @@ internal fun settingsSearchCatalogue(
         row("Line Above Live TV", "The thin line between Nuvio's pages and the Live TV pages. Off: the pages sit a little closer together.")
         row(R.string.side_menu_line_above_nutube, R.string.side_menu_line_above_nutube_desc)
         row(R.string.side_menu_logo, R.string.side_menu_logo_desc)
-        row(R.string.side_menu_clock_box, R.string.side_menu_clock_box_desc)
         row("Shrink the Menu to Fit", "When there are more pages than fit on screen, the menu gets a little smaller so everything shows without scrolling. Off: the menu scrolls.")
     }
     group(SettingsCategory.CALENDAR) {
