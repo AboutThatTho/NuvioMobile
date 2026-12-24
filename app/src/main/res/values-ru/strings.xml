@@ -3042,7 +3042,6 @@
     <string name="sub_libass_render_mode_overlay_sub">"Выводит субтитры на отдельном слое. Сохраняет HDR. На некоторых устройствах тайминг может быть неточным."</string>
     <string name="autoplay_preload_next_episode">"Заранее искать источники следующего эпизода"</string>
     <string name="autoplay_preload_next_episode_sub">"Начинать поиск источников в фоне до появления кнопки следующего эпизода."</string>
-    <string name="layout_section_sidebar">"Боковая панель и навигация"</string>
     <string name="layout_section_card_depth_desc">"Подсветка краёв и блеск на карточках."</string>
     <string name="layout_section_custom_poster_desc">"Обложки из внешнего сервиса постеров."</string>
     <string name="layout_hide_calendar">"Скрыть календарь"</string>

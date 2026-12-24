@@ -1947,7 +1947,6 @@
     <string name="autoplay_next_episode_fallback_sub">"Automatski odaberi prvi dostupni stream ako binge grupa nije pronađena. Kada je isključeno, prikazuje izbor streama."</string>
     <string name="autoplay_reuse_binge_group">"Ponovno koristi binge grupu"</string>
     <string name="autoplay_reuse_binge_group_sub">"Zapamti i ponovo koristi zadnju binge grupu između sesija (Nastavi gledati, Detalji itd.)."</string>
-    <string name="layout_section_sidebar">"Bočna traka i navigacija"</string>
     <string name="layout_section_card_depth_desc">"Svjetlost ruba i sjaj na karticama sa slikama."</string>
     <string name="layout_section_custom_poster_desc">"Koristi grafike iz vanjske usluge za postere."</string>
     <string name="layout_hide_calendar">"Sakrij Kalendar"</string>

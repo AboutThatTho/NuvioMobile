@@ -1018,7 +1018,6 @@
     <string name="layout_hero_catalogs_sub">Selecciona uno o más catálogos para el contenido destacado.</string>
     <string name="layout_section_content">Contenido de Inicio</string>
     <string name="layout_section_content_desc">Controla lo que aparece en inicio y búsqueda.</string>
-    <string name="layout_section_sidebar">Barra lateral y navegación</string>
     <string name="layout_section_card_depth_desc">Iluminación de los bordes y brillo en las tarjetas de imágenes.</string>
     <string name="layout_section_custom_poster_desc">Usar imágenes de un servicio externo de pósters.</string>
     <string name="layout_collapse_sidebar">Contraer Barra Lateral</string>

@@ -1055,7 +1055,6 @@
     <string name="layout_hero_catalogs_sub">Izaberite jedan ili više kataloga za istaknuti sadržaj.</string>
     <string name="layout_section_content">Početni sadržaj</string>
     <string name="layout_section_content_desc">Kontrolišite šta se pojavljuje na početnoj stranici i u pretrazi.</string>
-    <string name="layout_section_sidebar">Bočna traka i navigacija</string>
     <string name="layout_section_card_depth_desc">Svetlo na ivicama i odsjaj na karticama sa slikama.</string>
     <string name="layout_section_custom_poster_desc">Koristi slike iz spoljne usluge za postere.</string>
     <string name="layout_collapse_sidebar">Skupi bočnu traku</string>

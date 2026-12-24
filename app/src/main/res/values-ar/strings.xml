@@ -922,7 +922,6 @@
     <string name="layout_hero_catalogs_sub">اختر قائمة واحدة أو أكثر للمحتوى المميز.</string>
     <string name="layout_section_content">محتوى الرئيسية</string>
     <string name="layout_section_content_desc">التحكم في ما يظهر في الرئيسية والبحث.</string>
-    <string name="layout_section_sidebar">الشريط الجانبي والتنقل</string>
     <string name="layout_section_card_depth_desc">إضاءة الحواف واللمعان على بطاقات الصور.</string>
     <string name="layout_section_custom_poster_desc">استخدام صور من خدمة ملصقات خارجية.</string>
     <string name="layout_collapse_sidebar">طي الشريط الجانبي</string>

@@ -1031,7 +1031,6 @@
     <string name="layout_hero_catalogs_sub">Válassz egy vagy több katalógust a kiemelt tartalomhoz.</string>
     <string name="layout_section_content">Kezdőlap tartalma</string>
     <string name="layout_section_content_desc">A kezdőlapon és a keresőben megjelenő tartalmak vezérlése.</string>
-    <string name="layout_section_sidebar">Oldalsáv és navigáció</string>
     <string name="layout_section_card_depth_desc">Szegélyfény és csillogás a tartalomképeken.</string>
     <string name="layout_section_custom_poster_desc">Külső szolgáltatástól származó poszterek használata.</string>
     <string name="layout_collapse_sidebar">Oldalsáv összecsukása</string>

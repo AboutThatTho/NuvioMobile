@@ -552,9 +552,9 @@
     <string name="ambient_mode_album_all">所有相片</string>
     <string name="ambient_mode_album_missing">找不到</string>
     <string name="side_menu_line_above_nutube">nuTube 上方的分隔線</string>
-    <string name="side_menu_line_above_nutube_desc">側邊選單中 nuTube 上方的細線。關閉後，各頁面排得更緊一些。</string>
+    <string name="side_menu_line_above_nutube_desc">"側邊選單中 nuTube 上方的細線。"</string>
     <string name="side_menu_logo">標誌</string>
-    <string name="side_menu_logo_desc">側邊選單頂端的 Nuvio Launcher 標誌，顏色與所選應用程式圖示相同。關閉後，各頁面填滿選單。</string>
+    <string name="side_menu_logo_desc">"側邊選單頂端的 Nuvio Launcher 標誌，顏色與所選應用程式圖示相同。"</string>
     <string name="launcher_settings_interface_size">介面大小</string>
     <string name="launcher_settings_interface_size_desc">首頁上所有內容的大小。越小，畫面能顯示的越多。您設定的應用程式圖塊和海報大小仍然有效。</string>
     <string name="launcher_settings_text_size">文字大小</string>
