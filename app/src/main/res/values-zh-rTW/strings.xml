@@ -3102,7 +3102,6 @@
     <string name="sub_libass_render_mode_overlay_sub">"在獨立圖層上算繪字幕。保留 HDR 輸出。部分裝置上的字幕時間可能不完全精準。"</string>
     <string name="autoplay_preload_next_episode">"預先載入下一集來源"</string>
     <string name="autoplay_preload_next_episode_sub">"在下一集按鈕出現前，於背景開始搜尋來源。"</string>
-    <string name="layout_section_sidebar">"側邊欄與導覽"</string>
     <string name="layout_section_card_depth_desc">"圖片卡片上的邊緣光效和光澤。"</string>
     <string name="layout_section_custom_poster_desc">"使用外部海報服務的圖片。"</string>
     <string name="layout_hide_calendar">"隱藏行事曆"</string>

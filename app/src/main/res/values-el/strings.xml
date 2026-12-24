@@ -901,7 +901,6 @@
   <string name="layout_hero_catalogs_sub">Επιλογή ενός ή περισσότερων καταλόγων για περιεχόμενο ηρωικής ενότητας.</string>
   <string name="layout_section_content">Περιεχόμενο αρχικής οθόνης</string>
   <string name="layout_section_content_desc">Έλεγχος τι εμφανίζεται στην αρχική οθόνη και στην αναζήτηση.</string>
-  <string name="layout_section_sidebar">Πλευρική μπάρα &amp; πλοήγηση</string>
   <string name="layout_section_card_depth_desc">Φωτισμός άκρων και λάμψη στις κάρτες εικόνων.</string>
   <string name="layout_section_custom_poster_desc">Χρήση εικόνων από εξωτερική υπηρεσία αφισών.</string>
   <string name="layout_collapse_sidebar">Σύμπτυξη πλευρικής μπάρας</string>
