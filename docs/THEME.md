@@ -163,7 +163,8 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
 - Tabs that share one bubble (Calendar's Agenda / Week / Month) are `NuvioTab`s with `restColor = Color.Transparent`
   on a `BackgroundCard` pill drawn behind them (not clipped, so the focused tab can lift). An icon-only button
   beside tabs (Refresh) is a `NuvioTabSurface` at `NUVIO_TAB_ROUND`.
-- Upstream's own tab strips (Settings top bar, season tabs, profile editor) are theirs: leave them as they are.
+- Upstream's own tab strips (Settings top bar, season tabs, profile editor) keep their layout; their colours, corners and
+  highlight are the theme's.
 - Music's pages are laid out a little smaller than the app; its tabs, buttons and cards come from `MusicControls.kt`
   (`music-tv/`), which draws Nuvio's pieces at Nuvio's own size.
 
@@ -288,10 +289,18 @@ ours. This includes a whole redesign (Music): keep its pages, order and features
    - hold-OK and options menus become `NuvioMenuDialog` and `NuvioMenuRow`, other pop-ups `NuvioDialog`;
    - tabs and filter chips become `NuvioTab` and `NuvioSubTab`; settings use Nuvio's settings rows;
    - cards take their size from section 8;
-   - it uses our helper where we have one (`docs/HELPERS.md`), and its copy is deleted.
+   - it uses our helper where we have one (`docs/HELPERS.md`), and its copy is deleted;
+   - it brings no second way to do what a page already does (nuTube had Channels beside Subscriptions): the owner picks one.
 3. **Text** goes into string resources, in all the app's languages, with no duplicate names.
-4. **It works everywhere:** remote (section 4), phone by touch upright and sideways, and for Home rows all three layouts.
-5. **Checks:** `scripts/check_hardcoded.py` with the baseline not raised, `scripts/gen_map.py --check`, both flavors
-   build, all unit tests pass, and screenshots of each changed page beside one of ours.
+4. **It works everywhere:** remote (section 4), phone by touch upright and sideways, and for Home rows all three layouts. The
+   phone's part comes in the same piece of work, not later.
+5. **People keep what they set.** A new default is for new users only: someone's top bar, page order, hidden pages and
+   theme stay. When a page or a choice goes, whoever used it lands on what replaced it, with a test
+   (`NuTubeChannelsTabTest`).
+6. **The what's-new list** (`docs/CHANGELOG.md`) gets one plain line for each thing people will notice. Lines the other branch
+   wrote about phones or tablets are left out while that version is unannounced.
+7. **Checks:** every script in the "Code map" and "Theme check" steps of `livetv-build.yml`, with no baseline raised (a new
+   file gets no allowance), `scripts/check_translations.py`, both flavors build, all unit tests pass, and each changed page is
+   looked at beside one of ours.
 
 Something that can't follow a rule is the owner's decision: ask, and write the exception down here.

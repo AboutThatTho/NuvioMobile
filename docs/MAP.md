@@ -1415,6 +1415,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/youtube
 
 - `NuTubeChannelRowsTest.kt`: NuTubeChannelRowsTest
+- `NuTubeChannelsTabTest.kt`: NuTubeChannelsTabTest
 - `NuTubeCommentsTest.kt`: NuTubeCommentsTest
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
