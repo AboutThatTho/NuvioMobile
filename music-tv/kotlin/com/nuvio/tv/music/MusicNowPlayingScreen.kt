@@ -137,7 +137,6 @@ internal fun MusicNowPlayingScreen(
     val liked by MusicLibrary.liked.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
     val downloads by MusicDownloads.state.collectAsState()
-    val artistBackground by MusicSettings.artistBackground.collectAsState()
     val scope = rememberCoroutineScope()
     val lyricsViewModel = androidx.lifecycle.viewmodel.compose.viewModel<MusicLyricsViewModel> { MusicLyricsViewModel() }
     val lyricsState by lyricsViewModel.state.collectAsState()
@@ -269,7 +268,6 @@ internal fun MusicNowPlayingScreen(
 
     Box(modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         if (station != null) RadioNowPlayingBackdrop(station) else NowPlayingBackdrop(tint)
-        if (artistBackground && song != null) MusicArtistBackdrop(song)
 
         Column(Modifier.fillMaxSize().padding(horizontal = sizes.sidePadding, vertical = 14.dp)) {
             Row(

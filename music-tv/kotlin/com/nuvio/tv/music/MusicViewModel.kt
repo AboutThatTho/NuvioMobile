@@ -782,7 +782,9 @@ class MusicViewModel @Inject constructor(
     fun openArtist(song: Song, onOpened: () -> Unit = {}) {
         val name = song.artist.trim()
         if (name.isEmpty()) return
-        val direct = song.knownArtistId
+        val direct = song.artistId?.takeIf { it.isNotBlank() }
+            ?: song.artists.firstOrNull { it.name.equals(name, ignoreCase = true) }
+                ?.browseId?.takeIf { it.isNotBlank() }
         if (direct != null) {
             openDetail(
                 browseId = direct,

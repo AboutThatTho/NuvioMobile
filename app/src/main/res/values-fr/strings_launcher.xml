@@ -667,8 +667,6 @@
     <string name="radio_settings_in_library_sub">Vos collections de radios apparaissent parmi vos playlists</string>
     <string name="radio_scrobble_title">Envoyer les titres de la radio à Last.fm</string>
     <string name="radio_scrobble_sub">Les titres annoncés par une station comptent comme écoutés sur votre compte Last.fm</string>
-    <string name="music_artist_background">Photo de l\'artiste en arrière-plan</string>
-    <string name="music_artist_background_desc">La photo de l\'artiste remplit l\'arrière-plan pendant la lecture d\'un titre, et aussi à la radio quand la station annonce le titre</string>
     <string name="side_menu_radio_sub">L\'onglet Radio de Musique comme page à part dans le menu</string>
     <string name="music_pin">Épingler</string>
     <string name="music_pinned">Épinglé</string>

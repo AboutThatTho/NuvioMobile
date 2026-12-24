@@ -664,8 +664,6 @@
     <string name="radio_settings_in_library_sub">Οι συλλογές ραδιοφώνου εμφανίζονται ανάμεσα στις λίστες αναπαραγωγής</string>
     <string name="radio_scrobble_title">Αποστολή τραγουδιών του ραδιοφώνου στο Last.fm</string>
     <string name="radio_scrobble_sub">Τα τραγούδια που ο σταθμός αναφέρει ότι παίζει μετρούν ως ακρόαση στον λογαριασμό σας Last.fm</string>
-    <string name="music_artist_background">Εικόνα καλλιτέχνη στο φόντο</string>
-    <string name="music_artist_background_desc">Η εικόνα του καλλιτέχνη γεμίζει το φόντο όσο παίζει ένα τραγούδι, και στο ραδιόφωνο όταν ο σταθμός αναφέρει το τραγούδι</string>
     <string name="side_menu_radio_sub">Η καρτέλα Ραδιόφωνο της Μουσικής ως ξεχωριστή σελίδα στο μενού</string>
     <string name="music_pin">Καρφίτσωμα</string>
     <string name="music_pinned">Καρφιτσωμένο</string>

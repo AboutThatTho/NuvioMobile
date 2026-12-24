@@ -319,7 +319,6 @@ internal fun settingsSearchCatalogue(
         row(R.string.music_settings_autoplay, R.string.music_settings_detail_radio)
         row(R.string.music_settings_track_transition, R.string.music_settings_detail_gapless)
         row(R.string.music_settings_skip_silence, R.string.music_settings_detail_skip_silence)
-        row(R.string.music_artist_background, R.string.music_artist_background_desc)
         row(R.string.music_settings_playback_speed, R.string.music_settings_detail_lyrics_speed)
         row(R.string.music_settings_equalizer)
         row(R.string.radio_settings_country, R.string.radio_settings_country_sub)

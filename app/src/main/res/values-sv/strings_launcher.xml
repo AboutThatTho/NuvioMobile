@@ -664,8 +664,6 @@
     <string name="radio_settings_in_library_sub">Dina radiosamlingar visas bland dina spellistor</string>
     <string name="radio_scrobble_title">Skicka radiolåtar till Last.fm</string>
     <string name="radio_scrobble_sub">Låtar som en station anger att den spelar räknas som spelade på ditt Last.fm-konto</string>
-    <string name="music_artist_background">Artistbild som bakgrund</string>
-    <string name="music_artist_background_desc">Artistens bild fyller bakgrunden medan en låt spelas, även på radio när stationen anger låten</string>
     <string name="side_menu_radio_sub">Fliken Radio i Musik som egen sida i menyn</string>
     <string name="music_pin">Fäst</string>
     <string name="music_pinned">Fäst</string>

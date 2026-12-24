@@ -667,8 +667,6 @@
     <string name="radio_settings_in_library_sub">Vaše radijske kolekcije prikazuju se među popisima</string>
     <string name="radio_scrobble_title">Šalji pjesme s radija na Last.fm</string>
     <string name="radio_scrobble_sub">Pjesme za koje postaja javi da ih pušta računaju se kao slušane na tvom Last.fm računu</string>
-    <string name="music_artist_background">Slika izvođača u pozadini</string>
-    <string name="music_artist_background_desc">Slika izvođača ispunjava pozadinu dok pjesma svira, i na radiju kada postaja navede pjesmu</string>
     <string name="side_menu_radio_sub">Kartica Radio iz Glazbe kao zasebna stranica u izborniku</string>
     <string name="music_pin">Prikvači</string>
     <string name="music_pinned">Prikvačeno</string>

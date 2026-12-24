@@ -575,8 +575,6 @@
     <string name="radio_settings_in_library_sub">Tus colecciones de radio aparecen entre tus playlists</string>
     <string name="radio_scrobble_title">Enviar canciones de la radio a Last.fm</string>
     <string name="radio_scrobble_sub">Las canciones que una estación dice que está transmitiendo cuentan como escuchadas en tu cuenta de Last.fm</string>
-    <string name="music_artist_background">Imagen del artista de fondo</string>
-    <string name="music_artist_background_desc">La imagen del artista llena el fondo mientras suena una canción, también en la radio cuando la estación indica la canción</string>
     <string name="side_menu_radio_sub">La pestaña Radio de Música como página propia en el menú</string>
     <string name="music_pin">Fijar</string>
     <string name="music_pinned">Fijado</string>

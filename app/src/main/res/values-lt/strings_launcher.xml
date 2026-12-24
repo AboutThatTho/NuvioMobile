@@ -670,8 +670,6 @@
     <string name="radio_settings_in_library_sub">Radijo kolekcijos rodomos tarp grojaraščių</string>
     <string name="radio_scrobble_title">Siųsti radijo dainas į Last.fm</string>
     <string name="radio_scrobble_sub">Dainos, apie kurias stotis praneša, kad jas groja, įskaitomos kaip išklausytos jūsų Last.fm paskyroje</string>
-    <string name="music_artist_background">Atlikėjo nuotrauka fone</string>
-    <string name="music_artist_background_desc">Kol groja daina, foną užpildo atlikėjo nuotrauka, taip pat ir klausantis radijo, kai stotis nurodo dainą</string>
     <string name="side_menu_radio_sub">„Muzikos“ skirtukas „Radijas“ kaip atskiras puslapis meniu</string>
     <string name="music_pin">Prisegti</string>
     <string name="music_pinned">Prisegta</string>

@@ -664,8 +664,6 @@
     <string name="radio_settings_in_library_sub">Radyo koleksiyonların çalma listelerinin arasında görünür</string>
     <string name="radio_scrobble_title">Radyo şarkılarını Last.fm\'e gönder</string>
     <string name="radio_scrobble_sub">Bir istasyonun çaldığını bildirdiği şarkılar Last.fm hesabınızda dinlenmiş sayılır</string>
-    <string name="music_artist_background">Arka planda sanatçı resmi</string>
-    <string name="music_artist_background_desc">Şarkı çalarken sanatçının resmi arka planı doldurur, istasyon şarkıyı bildirdiğinde radyoda da</string>
     <string name="side_menu_radio_sub">Müzik\'in Radyo sekmesi menüde ayrı bir sayfa olarak</string>
     <string name="music_pin">Sabitle</string>
     <string name="music_pinned">Sabitlendi</string>

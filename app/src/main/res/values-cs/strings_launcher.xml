@@ -670,8 +670,6 @@
     <string name="radio_settings_in_library_sub">Vaše kolekce rádií se zobrazují mezi playlisty</string>
     <string name="radio_scrobble_title">Posílat skladby z rádia na Last.fm</string>
     <string name="radio_scrobble_sub">Skladby, které stanice uvádí jako právě hrané, se na vašem účtu Last.fm počítají jako přehrané</string>
-    <string name="music_artist_background">Obrázek interpreta na pozadí</string>
-    <string name="music_artist_background_desc">Obrázek interpreta vyplní pozadí, když hraje skladba, i u rádia, pokud stanice skladbu uvádí</string>
     <string name="side_menu_radio_sub">Karta Rádio z Hudby jako samostatná stránka v nabídce</string>
     <string name="music_pin">Připnout</string>
     <string name="music_pinned">Připnuto</string>
