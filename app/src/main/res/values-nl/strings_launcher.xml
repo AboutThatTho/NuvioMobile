@@ -651,6 +651,8 @@
     <string name="radio_settings_country">Standaardland</string>
     <string name="radio_settings_country_sub">Het land waarmee het tabblad Radio altijd opent</string>
     <string name="radio_settings_country_last">Laatst gebruikt</string>
+    <string name="radio_settings_in_library">Collecties in Bibliotheek</string>
+    <string name="radio_settings_in_library_sub">Je radiocollecties staan tussen je afspeellijsten</string>
     <string name="radio_scrobble_title">Radionummers naar Last.fm sturen</string>
     <string name="radio_scrobble_sub">Nummers die een zender als nu spelend doorgeeft, tellen als afgespeeld in je Last.fm-account</string>
     <string name="side_menu_radio_sub">Het tabblad Radio van Muziek als eigen pagina in het menu</string>

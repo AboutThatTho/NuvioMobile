@@ -648,6 +648,8 @@
     <string name="radio_settings_country">默认国家/地区</string>
     <string name="radio_settings_country_sub">“广播”标签页每次打开时显示的国家/地区</string>
     <string name="radio_settings_country_last">上次使用的</string>
+    <string name="radio_settings_in_library">在媒体库中显示收藏夹</string>
+    <string name="radio_settings_in_library_sub">您的电台收藏夹会显示在播放列表之间</string>
     <string name="radio_scrobble_title">将广播歌曲发送到 Last.fm</string>
     <string name="radio_scrobble_sub">电台报告正在播放的歌曲会记为您 Last.fm 账户的播放记录</string>
     <string name="side_menu_radio_sub">将“音乐”的“广播”标签页作为菜单中的独立页面</string>

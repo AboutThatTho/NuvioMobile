@@ -806,6 +806,8 @@
     <string name="radio_settings_country">Standard Country</string>
     <string name="radio_settings_country_sub">The country the Radio tab always opens on</string>
     <string name="radio_settings_country_last">Last One Used</string>
+    <string name="radio_settings_in_library">Collections in Library</string>
+    <string name="radio_settings_in_library_sub">Your radio collections show between your playlists</string>
     <string name="radio_scrobble_title">Send Radio Songs to Last.fm</string>
     <string name="radio_scrobble_sub">Songs a station says it\'s playing count as played on your Last.fm account</string>
     <string name="side_menu_radio_sub">Music\'s Radio tab as its own page in the menu</string>

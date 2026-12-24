@@ -651,6 +651,8 @@
     <string name="radio_settings_country">Standardland</string>
     <string name="radio_settings_country_sub">Das Land, mit dem der Radio-Tab immer öffnet</string>
     <string name="radio_settings_country_last">Zuletzt verwendetes</string>
+    <string name="radio_settings_in_library">Sammlungen in der Bibliothek</string>
+    <string name="radio_settings_in_library_sub">Deine Radiosammlungen erscheinen zwischen deinen Playlists</string>
     <string name="radio_scrobble_title">Radiotitel an Last.fm senden</string>
     <string name="radio_scrobble_sub">Titel, die ein Sender als laufend meldet, zählen in deinem Last.fm-Konto als gehört</string>
     <string name="side_menu_radio_sub">Der Radio-Tab von Musik als eigene Seite im Menü</string>

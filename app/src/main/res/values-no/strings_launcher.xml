@@ -651,6 +651,8 @@
     <string name="radio_settings_country">Standardland</string>
     <string name="radio_settings_country_sub">Landet Radio-fanen alltid åpnes med</string>
     <string name="radio_settings_country_last">Sist brukte</string>
+    <string name="radio_settings_in_library">Samlinger i biblioteket</string>
+    <string name="radio_settings_in_library_sub">Radiosamlingene dine vises mellom spillelistene</string>
     <string name="radio_scrobble_title">Send radiosanger til Last.fm</string>
     <string name="radio_scrobble_sub">Sanger en stasjon oppgir at den spiller, telles som avspilt på Last.fm-kontoen din</string>
     <string name="side_menu_radio_sub">Radio-fanen i Musikk som egen side i menyen</string>

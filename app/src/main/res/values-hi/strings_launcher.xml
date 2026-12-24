@@ -651,6 +651,8 @@
     <string name="radio_settings_country">डिफ़ॉल्ट देश</string>
     <string name="radio_settings_country_sub">रेडियो टैब हमेशा जिस देश पर खुलता है</string>
     <string name="radio_settings_country_last">पिछली बार इस्तेमाल किया गया</string>
+    <string name="radio_settings_in_library">लाइब्रेरी में कलेक्शन</string>
+    <string name="radio_settings_in_library_sub">आपके रेडियो कलेक्शन आपकी प्लेलिस्ट के बीच दिखते हैं</string>
     <string name="radio_scrobble_title">रेडियो के गाने Last.fm पर भेजें</string>
     <string name="radio_scrobble_sub">स्टेशन जिन गानों को चलता हुआ बताता है, वे आपके Last.fm खाते में सुने गए गिने जाते हैं</string>
     <string name="side_menu_radio_sub">म्यूज़िक का रेडियो टैब मेनू में अलग पेज के रूप में</string>

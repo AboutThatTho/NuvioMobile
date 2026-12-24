@@ -651,6 +651,8 @@
     <string name="radio_settings_country">Alapértelmezett ország</string>
     <string name="radio_settings_country_sub">Az ország, amelyen a Rádió lap mindig megnyílik</string>
     <string name="radio_settings_country_last">A legutóbb használt</string>
+    <string name="radio_settings_in_library">Gyűjtemények a könyvtárban</string>
+    <string name="radio_settings_in_library_sub">A rádiógyűjtemények a lejátszási listák között jelennek meg</string>
     <string name="radio_scrobble_title">Rádiódalok küldése a Last.fm-re</string>
     <string name="radio_scrobble_sub">Az állomás által jelzett dalok lejátszottnak számítanak a Last.fm-fiókodban</string>
     <string name="side_menu_radio_sub">A Zene Rádió lapja saját oldalként a menüben</string>

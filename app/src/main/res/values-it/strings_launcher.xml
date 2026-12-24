@@ -654,6 +654,8 @@
     <string name="radio_settings_country">Paese predefinito</string>
     <string name="radio_settings_country_sub">Il Paese con cui si apre sempre la scheda Radio</string>
     <string name="radio_settings_country_last">L\'ultimo usato</string>
+    <string name="radio_settings_in_library">Raccolte nella libreria</string>
+    <string name="radio_settings_in_library_sub">Le tue raccolte radio compaiono tra le playlist</string>
     <string name="radio_scrobble_title">Invia i brani della radio a Last.fm</string>
     <string name="radio_scrobble_sub">I brani che una stazione dichiara di trasmettere contano come ascoltati nel tuo account Last.fm</string>
     <string name="side_menu_radio_sub">La scheda Radio di Musica come pagina a sé nel menu</string>

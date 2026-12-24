@@ -19,17 +19,30 @@ data class RadioCollection(val id: String, val name: String, val stations: List<
 object RadioCollections {
     private const val PREFS_NAME = "nuvio_radio_collections"
     private const val KEY_ALL = "all"
+    private const val KEY_NOT_IN_LIBRARY = "not_in_library"
 
     private val _all = MutableStateFlow<List<RadioCollection>>(emptyList())
     val all: StateFlow<List<RadioCollection>> = _all.asStateFlow()
 
-    private val prefs = MusicProfilePrefs(PREFS_NAME) { store -> _all.value = read(store.string(KEY_ALL)) }
+    /** Whether they show between the playlists of Music's Library (on unless turned off in Music's settings). */
+    private val _inLibrary = MutableStateFlow(true)
+    val inLibrary: StateFlow<Boolean> = _inLibrary.asStateFlow()
+
+    private val prefs = MusicProfilePrefs(PREFS_NAME) { store ->
+        _all.value = read(store.string(KEY_ALL))
+        _inLibrary.value = !store.boolean(KEY_NOT_IN_LIBRARY)
+    }
 
     fun init(context: Context) = prefs.init(context)
 
     fun reload() = prefs.reload()
 
     fun removeProfile(context: Context, id: Int) = prefs.removeProfile(context, id)
+
+    fun setInLibrary(on: Boolean) {
+        _inLibrary.value = on
+        prefs.put(KEY_NOT_IN_LIBRARY, !on)
+    }
 
     private fun read(saved: String?): List<RadioCollection> = runCatching {
         val array = JSONArray(saved ?: "[]")

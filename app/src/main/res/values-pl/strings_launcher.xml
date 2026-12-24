@@ -657,6 +657,8 @@
     <string name="radio_settings_country">Domyślny kraj</string>
     <string name="radio_settings_country_sub">Kraj, z którym zawsze otwiera się karta Radio</string>
     <string name="radio_settings_country_last">Ostatnio używany</string>
+    <string name="radio_settings_in_library">Kolekcje w bibliotece</string>
+    <string name="radio_settings_in_library_sub">Twoje kolekcje radiowe są widoczne wśród playlist</string>
     <string name="radio_scrobble_title">Wysyłaj utwory z radia do Last.fm</string>
     <string name="radio_scrobble_sub">Utwory, które stacja podaje jako grane, liczą się jako odsłuchane na Twoim koncie Last.fm</string>
     <string name="side_menu_radio_sub">Karta Radio z Muzyki jako osobna strona w menu</string>

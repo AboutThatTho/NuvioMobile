@@ -657,6 +657,8 @@
     <string name="radio_settings_country">Numatytoji šalis</string>
     <string name="radio_settings_country_sub">Šalis, su kuria visada atidaromas skirtukas „Radijas“</string>
     <string name="radio_settings_country_last">Paskiausiai naudota</string>
+    <string name="radio_settings_in_library">Kolekcijos bibliotekoje</string>
+    <string name="radio_settings_in_library_sub">Radijo kolekcijos rodomos tarp grojaraščių</string>
     <string name="radio_scrobble_title">Siųsti radijo dainas į Last.fm</string>
     <string name="radio_scrobble_sub">Dainos, apie kurias stotis praneša, kad jas groja, įskaitomos kaip išklausytos jūsų Last.fm paskyroje</string>
     <string name="side_menu_radio_sub">„Muzikos“ skirtukas „Radijas“ kaip atskiras puslapis meniu</string>

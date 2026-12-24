@@ -54,6 +54,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -64,6 +65,12 @@ import androidx.compose.ui.unit.Dp
 import com.nuvio.tv.mobile.mobileDp
 import com.nuvio.tv.mobile.mobileScrollX
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.radio.RadioCollection
+import com.nuvio.tv.radio.RadioCollectionMenu
+import com.nuvio.tv.radio.RadioCollectionNameDialog
+import com.nuvio.tv.radio.RadioCollectionPage
+import com.nuvio.tv.radio.RadioCollections
+import com.nuvio.tv.radio.prepareRadio
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.livetv.mui.MuiFocusBox
@@ -108,6 +115,8 @@ private class LibItem(
     val song: Song? = null,
     /** What Pin to Your Music pins from its menu. */
     val pin: MusicHomePin? = null,
+    /** A radio collection, listed between the playlists: its menu renames or deletes it. */
+    val radio: RadioCollection? = null,
 )
 
 private enum class SongListKind { LIKED, HISTORY }
@@ -129,6 +138,7 @@ internal fun MusicLibraryScreen(
     onOpenArtist: (Song) -> Unit,
     onOpenLocal: () -> Unit,
     onPlay: (List<Song>, Int) -> Unit,
+    onStationPlayed: () -> Unit,
     modifier: Modifier = Modifier,
     pageArt: MusicPageArt = remember { MusicPageArt() },
 ) {
@@ -140,6 +150,13 @@ internal fun MusicLibraryScreen(
     var menuFor by remember { mutableStateOf<LibItem?>(null) }
     var songMenu by remember { mutableStateOf<Song?>(null) }
     var sorting by remember { mutableStateOf(false) }
+    val context = LocalContext.current
+    remember(context) { prepareRadio(context) }
+    val radioCollections by RadioCollections.all.collectAsState()
+    val radioShown by RadioCollections.inLibrary.collectAsState()
+    var openRadio by rememberSaveable { mutableStateOf<String?>(null) }
+    var radioMenu by remember { mutableStateOf<RadioCollection?>(null) }
+    var renaming by remember { mutableStateOf<RadioCollection?>(null) }
 
     // Opening the page shows the saved library and reads the account again when it's a few minutes old
     // (no Refresh button). A read that is already running carries on.
@@ -183,10 +200,16 @@ internal fun MusicLibraryScreen(
         null -> Unit
     }
 
+    radioCollections.firstOrNull { it.id == openRadio }?.let { open ->
+        RadioCollectionPage(open, onBack = { openRadio = null }, onPlayed = onStationPlayed, pageArt = pageArt, modifier = modifier)
+        return
+    }
+
+    val radioLabel = stringResource(R.string.radio_nav_label)
     val playlistLabel = stringResource(R.string.music_lib_playlist)
     val albumLabel = stringResource(R.string.music_p2_album)
     val artistLabel = stringResource(R.string.music_p2_artist)
-    val items = remember(liked, accountLiked, playlists, accountPlaylists, downloaded, recents) {
+    val items = remember(liked, accountLiked, playlists, accountPlaylists, downloaded, recents, radioCollections, radioShown) {
         val recency = HashMap<String, Int>()
         recents.forEachIndexed { i, s -> recency.putIfAbsent(s.videoId, i) }
         val plays = runCatching { MusicListeningStore.topTracks(1000).associate { it.videoId to it.plays } }.getOrDefault(emptyMap())
@@ -198,6 +221,10 @@ internal fun MusicLibraryScreen(
             val songs = p.songs.map { it.toSong() }
             list += LibItem("pl:" + p.id, LibKind.PLAYLIST, p.name, "$playlistLabel · ${songs.size}", songs.firstOrNull()?.thumbnailUrl,
                 youtube = false, recency = rec(songs), plays = played(songs), open = { onOpenPlaylist(p) }, browse = { songs }, pin = MusicHomePin.of(p))
+        }
+        if (radioShown) radioCollections.forEach { c ->
+            list += LibItem("ra:" + c.id, LibKind.PLAYLIST, c.name, "$radioLabel · ${c.stations.size}", c.stations.firstOrNull()?.logoUrl,
+                youtube = false, recency = Int.MAX_VALUE - 1, plays = 0, open = { openRadio = c.id }, radio = c)
         }
         accountPlaylists.forEach { p ->
             list += LibItem("yt:" + p.id, LibKind.PLAYLIST, p.title, listOfNotNull(playlistLabel, p.count?.toString()).joinToString(" · "), p.thumbnailUrl,
@@ -301,6 +328,7 @@ internal fun MusicLibraryScreen(
                 val song = item.song
                 val long: (() -> Unit)? = when {
                     song != null -> ({ songMenu = song })
+                    item.radio != null -> ({ radioMenu = item.radio })
                     item.browse != null -> ({ menuFor = item })
                     else -> null
                 }
@@ -330,6 +358,10 @@ internal fun MusicLibraryScreen(
             pin = item.pin,
         )
     }
+    radioMenu?.let { c ->
+        RadioCollectionMenu(c, onRename = { radioMenu = null; renaming = c }, onClose = { radioMenu = null }, onOpen = { openRadio = c.id })
+    }
+    renaming?.let { RadioCollectionNameDialog(it, station = null, onDone = { renaming = null }) }
     songMenu?.let { song ->
         MusicSongMenu(
             song,

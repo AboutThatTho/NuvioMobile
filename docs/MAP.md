@@ -722,6 +722,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GearApps.kt`: RECENT_APPS_SHOWN, rememberMenuApps(), rememberGearPins(), WarmGearPins(), openGearPin(), isGearPanelOverApp(), rememberRecentApps(), RecentAppsLine(), GearTile(), GEAR_PINS_PER_ROW, +2
 - `GearNowPlayingTile.kt`: rememberGearNowPlaying(), NowPlayingBarSize, GearNowPlayingTile(), NowPlayingBar(), PANEL_CORNER
 - `GearPanelActivity.kt`: GearPanelActivity
+- `GearPinPages.kt`: GearPage, GearPinsEntryPoint, gearPinsEntryPoint(), ChannelGearPins, openGearPage()
 - `GearSleepTimer.kt`: sleepTimerTileValue(), GearSleepTimerMenu()
 - `HeroLanding.kt`: HeroPeek, LocalHeroPeek, LocalCentredRowPeek, centredUnderHero(), HERO_SLIDE_MS, HeroLanding, HeroLandingHost(), isSelectKey(), rowsHeroAlphaAt(), hiddenUnderHeroLanding()
 - `HeroLandingActions.kt`: HeroButton, HeroTitleActions, rememberHeroTitleActions(), HeroButtons, HeroLandingButtons(), heroRateMotion()
@@ -921,6 +922,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), PageRow(), PageChoice()
 - `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverThumbsPage()
+- `GearPinsSettings.kt`: GearPinsSettingsRow(), GearPinsDialog()
 - `HiddenAppsSettings.kt`: HiddenAppsSettingsRow()
 - `HomeRowDialogsMore.kt`: RowNamesDialog(), LiveTvHomeRowDialog()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
@@ -1325,6 +1327,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/home
 
 - `GearPanelLayoutTest.kt`: LayoutTestApp, GearPanelLayoutTest
+- `GearPinPagesTest.kt`: GearPinPagesTest
 - `HeroCentredRowTest.kt`: HeroCentredRowTest
 - `HeroDiscoverLineTest.kt`: HeroDiscoverLineTest
 - `HeroLandingKeysTest.kt`: HeroLandingKeysTest
@@ -1615,6 +1618,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `RadioActionBar.kt`: RadioActionBar()
 - `RadioBrowserApi.kt`: RadioCategory, RadioBrowserApi
+- `RadioCollectionPage.kt`: RadioCollectionPage()
 - `RadioCollections.kt`: RadioCollection, RadioCollections
 - `RadioGearPins.kt`: RadioGearPins
 - `RadioGlow.kt`: RadioGlow
@@ -1632,7 +1636,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioSettings.kt`: RadioSettingsRows()
 - `RadioSongLike.kt`: RadioSongLike
 - `RadioStation.kt`: RadioStation
-- `RadioTab.kt`: RadioTab(), RadioShelf(), prepareRadio(), toShelfItem(), RadioCountryPicker(), countryGenres()
+- `RadioTab.kt`: RadioTab(), RadioShelf(), prepareRadio(), toShelfItem(), RadioCountryPicker(), countriesMatching(), countryGenres()
 
 ## music-tv/test/com/nuvio/tv/music
 
@@ -3305,7 +3309,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ContinueWatchingNoNextUpSeeds.kt`: NO_NEXT_UP_RECHECK_MS, noNextUpRecheckAt(), isNoNextUpStillConfirmed()
 - `ContinueWatchingReleaseRefresh.kt`: withCurrentRelease(), CW_RELEASE_REFRESH_MAX_WAIT_MS, CW_RELEASE_REFRESH_MARGIN_MS, continueWatchingReleaseTimes(), nextContinueWatchingReleaseMs(), hasContinueWatchingReleaseSince(), observeContinueWatchingReleases(), refreshContinueWatchingIfReleased()
 - `ContinueWatchingRewatchClosePolicy.kt`: shouldHoldContinueWatchingDuringRewatchClose()
-- `GearPinPages.kt`: GearPage, GearPinsEntryPoint, gearPinsEntryPoint(), ChannelGearPins, openGearPage()
 - `GridHomeContent.kt`: GridHomeContent()
 - `HeroBackdropState.kt`: HeroBackdropState
 - `HomeCatalogPrefetcher.kt`: homeEagerCatalogCount, selectEagerHomeCatalogs(), HomeCatalogPrefetcher
@@ -3633,7 +3636,6 @@ shared helpers: `docs/HELPERS.md`.
 - `EssentialPlaybackSettingsContent.kt`: EssentialPlaybackSettingsContent()
 - `ExperienceModeConfirmationDialog.kt`: ExperienceModeConfirmationDialog()
 - `ExperienceModeSettingsViewModel.kt`: ExperienceModeSettingsViewModel
-- `GearPinsSettings.kt`: GearPinsSettingsRow(), GearPinsDialog()
 - `HexColorDialog.kt`: HexColorDialog(), HexColorEditor(), ShortButtonPadding
 - `LayoutCardSettings.kt`: LayoutContinueWatchingSection(), focusedPosterHasOptions(), LayoutFocusedPosterSection(), LayoutPosterCardSection(), LayoutCardDepthSection(), LayoutCustomPosterSection(), OptionRow(), PresetOption
 - `LayoutDetailSettings.kt`: LayoutDetailPageSection(), LayoutStreamsSection()

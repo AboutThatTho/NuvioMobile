@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.InputMode
@@ -20,6 +21,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.livetv.mui.MuiChrome
 import com.nuvio.tv.livetv.mui.NavChrome
 import com.nuvio.tv.music.MusicHomePins
+import com.nuvio.tv.music.MusicPageArt
 import com.nuvio.tv.music.MusicPlayerStore
 import com.nuvio.tv.music.MusicTab
 import com.nuvio.tv.music.MusicTextTheme
@@ -31,6 +33,8 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.coEvery
 import io.mockk.mockkObject
 import io.mockk.unmockkObject
+import java.util.Locale
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
@@ -136,5 +140,26 @@ class RadioLayoutTest {
     @Test
     fun `picking a country`() = check {
         RadioCountryPicker(listOf("GB", "US", "NL", "BO", "VC", "GS").map { RadioCategory(it, it, 5) }, "GB", {}, {})
+    }
+
+    @Test
+    fun `searching for a country finds it by its name here or in English`() {
+        val codes = listOf("NL", "BO", "DE")
+        val before = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale("nl", "NL"))
+            assertEquals(listOf("NL"), countriesMatching(codes, "nethe"))
+            assertEquals(listOf("NL"), countriesMatching(codes, " nederl "))
+            assertEquals(listOf("DE"), countriesMatching(codes, "duits"))
+        } finally {
+            Locale.setDefault(before)
+        }
+        assertEquals(codes, countriesMatching(codes, " "))
+        assertEquals(emptyList<String>(), countriesMatching(codes, "xyz"))
+    }
+
+    @Test
+    fun `an opened collection`() = check {
+        RadioCollectionPage(RadioCollection("c", "A Collection With Quite A Long Name For A Page", stations), {}, {}, remember { MusicPageArt() })
     }
 }

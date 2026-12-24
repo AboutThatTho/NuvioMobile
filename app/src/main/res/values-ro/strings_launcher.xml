@@ -654,6 +654,8 @@
     <string name="radio_settings_country">Țara standard</string>
     <string name="radio_settings_country_sub">Țara cu care se deschide mereu fila Radio</string>
     <string name="radio_settings_country_last">Ultima folosită</string>
+    <string name="radio_settings_in_library">Colecții în bibliotecă</string>
+    <string name="radio_settings_in_library_sub">Colecțiile tale radio apar printre playlisturi</string>
     <string name="radio_scrobble_title">Trimite melodiile de la radio la Last.fm</string>
     <string name="radio_scrobble_sub">Melodiile pe care un post le anunță ca redate se contorizează în contul tău Last.fm</string>
     <string name="side_menu_radio_sub">Fila Radio din Muzică, ca pagină proprie în meniu</string>

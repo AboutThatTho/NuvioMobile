@@ -332,7 +332,7 @@ internal fun DefaultLauncherSettingsContent(initialFocusRequester: FocusRequeste
         )
         }
 
-        Section("clock", R.string.launcher_settings_section_clock_weather, R.string.launcher_settings_section_clock_weather_desc, Icons.Default.Schedule) {
+        Section("clock", R.string.launcher_settings_section_clock_weather, R.string.launcher_settings_section_clock_weather_desc, Icons.Default.Settings) {
             LauncherClockWeatherSettings()
         }
 

@@ -159,6 +159,8 @@ Everything since 1.2.6-beta.1.
 - Fixed a possible crash when moving quickly between rows of songs or stations.
 - Radio: New Radio tab in Music with free stations from all over the world, by country and genre.
 - Radio: Favorite stations, make your own collections, and put them on Home.
+- Radio: Your collections also show between the playlists in Music's Library. Turn it off in Music's settings.
+- Radio: Search for a country in the country picker.
 - Radio: Rows for favorites, recently played and popular stations, plus an A to Z list of your country's 300 most liked stations.
 - Radio: See the song that's on, like it or add it to a playlist. Next and previous switch to another station in the same row.
 - Radio: Stations show up in Music search, with their own filter.

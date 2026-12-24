@@ -663,6 +663,8 @@
     <string name="radio_settings_country">البلد الافتراضي</string>
     <string name="radio_settings_country_sub">البلد الذي يُفتح عليه تبويب الراديو دائمًا</string>
     <string name="radio_settings_country_last">آخر بلد مستخدم</string>
+    <string name="radio_settings_in_library">المجموعات في المكتبة</string>
+    <string name="radio_settings_in_library_sub">تظهر مجموعات الراديو بين قوائم التشغيل</string>
     <string name="radio_scrobble_title">إرسال أغاني الراديو إلى Last.fm</string>
     <string name="radio_scrobble_sub">الأغاني التي تقول المحطة إنها تشغّلها تُحتسب مُشغَّلة في حسابك على Last.fm</string>
     <string name="side_menu_radio_sub">تبويب الراديو من الموسيقى كصفحة مستقلة في القائمة</string>

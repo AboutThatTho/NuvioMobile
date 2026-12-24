@@ -654,6 +654,8 @@
     <string name="radio_settings_country">Standardna zemlja</string>
     <string name="radio_settings_country_sub">Zemlja s kojom se kartica Radio uvijek otvara</string>
     <string name="radio_settings_country_last">Zadnja korištena</string>
+    <string name="radio_settings_in_library">Kolekcije u biblioteci</string>
+    <string name="radio_settings_in_library_sub">Tvoje radio kolekcije se prikazuju među plejlistama</string>
     <string name="radio_scrobble_title">Šalji pjesme s radija na Last.fm</string>
     <string name="radio_scrobble_sub">Pjesme za koje stanica navede da ih pušta računaju se kao preslušane na tvom Last.fm računu</string>
     <string name="side_menu_radio_sub">Kartica Radio iz Muzike kao zasebna stranica u meniju</string>

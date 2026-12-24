@@ -657,6 +657,8 @@
     <string name="radio_settings_country">Privzeta država</string>
     <string name="radio_settings_country_sub">Država, s katero se zavihek Radio vedno odpre</string>
     <string name="radio_settings_country_last">Nazadnje uporabljena</string>
+    <string name="radio_settings_in_library">Zbirke v knjižnici</string>
+    <string name="radio_settings_in_library_sub">Vaše radijske zbirke so prikazane med seznami predvajanja</string>
     <string name="radio_scrobble_title">Pošiljaj skladbe z radia v Last.fm</string>
     <string name="radio_scrobble_sub">Skladbe, za katere postaja sporoči, da jih predvaja, štejejo kot predvajane v vašem računu Last.fm</string>
     <string name="side_menu_radio_sub">Zavihek Radio iz Glasbe kot samostojna stran v meniju</string>
