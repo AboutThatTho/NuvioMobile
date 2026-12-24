@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.library
 
+import com.nuvio.tv.ui.components.NuvioRowCard
+import com.nuvio.tv.ui.components.NuvioActionButton
 import android.view.KeyEvent as AndroidKeyEvent
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
@@ -14,7 +16,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -38,11 +39,7 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Button
-import androidx.tv.material3.ButtonDefaults
 import androidx.tv.material3.Border
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ClickableSurfaceDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
@@ -237,18 +234,13 @@ internal fun CloudLibrarySearchRow(
         }
 
         if (query.isNotEmpty()) {
-            Button(
+            NuvioActionButton(
+                text = stringResource(R.string.cloud_library_search_clear),
                 onClick = {
                     onQueryChange("")
                     editing = false
-                },
-                colors = ButtonDefaults.colors(
-                    containerColor = NuvioTheme.colors.BackgroundCard,
-                    contentColor = NuvioTheme.colors.TextPrimary
-                )
-            ) {
-                Text(stringResource(R.string.cloud_library_search_clear))
-            }
+                }
+            )
         }
     }
 }
@@ -280,19 +272,11 @@ internal fun CloudLibraryCard(
     onClick: () -> Unit
 ) {
     val fileLine = cloudLibraryFileLine(item)
-    Card(
+    NuvioRowCard(
         onClick = { if (!isResolving) onClick() },
         modifier = Modifier.fillMaxWidth(),
-        shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.FocusBackground
-        ),
-        border = CardDefaults.border(
-            border = Border(border = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border), shape = RoundedCornerShape(10.dp)),
-            focusedBorder = Border(border = skinControlRing(NuvioTheme.spacing.xxs), shape = RoundedCornerShape(10.dp))
-        ),
-        scale = CardDefaults.scale(focusedScale = 1.02f)
+        edge = BorderStroke(NuvioTheme.spacing.hairline, NuvioTheme.colors.Border),
+        lift = true
     ) {
         Column(
             modifier = Modifier
@@ -400,15 +384,9 @@ internal fun CloudFilePickerDialog(
         ) {
             items(item.playableFiles, key = { it.stableKey }) { file ->
                 val resolving = resolvingFileKey == "${item.stableKey}:${file.stableKey}"
-                Card(
+                NuvioRowCard(
                     onClick = { if (!resolving) onPlay(file) },
-                    modifier = Modifier.fillMaxWidth(),
-                    colors = CardDefaults.colors(
-                        containerColor = NuvioTheme.colors.BackgroundCard,
-                        focusedContainerColor = NuvioTheme.colors.FocusBackground
-                    ),
-                    shape = CardDefaults.shape(RoundedCornerShape(10.dp)),
-                    scale = CardDefaults.scale(focusedScale = 1f)
+                    modifier = Modifier.fillMaxWidth()
                 ) {
                     Column(
                         modifier = Modifier
