@@ -649,6 +649,8 @@
     <string name="radio_settings_in_library_sub">Koleksi radio Anda muncul di antara playlist</string>
     <string name="radio_scrobble_title">Kirim Lagu Radio ke Last.fm</string>
     <string name="radio_scrobble_sub">Lagu yang disebut stasiun sedang diputar dihitung sebagai diputar di akun Last.fm Anda</string>
+    <string name="music_artist_background">Gambar Artis sebagai Latar Belakang</string>
+    <string name="music_artist_background_desc">Gambar artis memenuhi latar belakang saat lagu diputar, juga di radio jika stasiun menyebutkan lagunya</string>
     <string name="side_menu_radio_sub">Tab Radio pada Musik sebagai halaman tersendiri di menu</string>
     <string name="music_pin">Sematkan</string>
     <string name="music_pinned">Disematkan</string>

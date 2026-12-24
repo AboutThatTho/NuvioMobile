@@ -807,6 +807,8 @@
     <string name="radio_settings_in_library_sub">Your radio collections show between your playlists</string>
     <string name="radio_scrobble_title">Send Radio Songs to Last.fm</string>
     <string name="radio_scrobble_sub">Songs a station says it\'s playing count as played on your Last.fm account</string>
+    <string name="music_artist_background">Artist Picture Background</string>
+    <string name="music_artist_background_desc">The artist\'s picture fills the background while a song plays, on radio too when the station names the song</string>
     <string name="side_menu_radio_sub">Music\'s Radio tab as its own page in the menu</string>
     <string name="music_pin">Pin</string>
     <string name="music_pinned">Pinned</string>

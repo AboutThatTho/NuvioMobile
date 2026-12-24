@@ -652,6 +652,8 @@
     <string name="radio_settings_in_library_sub">Radiosamlingene dine vises mellom spillelistene</string>
     <string name="radio_scrobble_title">Send radiosanger til Last.fm</string>
     <string name="radio_scrobble_sub">Sanger en stasjon oppgir at den spiller, telles som avspilt på Last.fm-kontoen din</string>
+    <string name="music_artist_background">Artistbilde som bakgrunn</string>
+    <string name="music_artist_background_desc">Bildet av artisten fyller bakgrunnen mens en sang spilles, også på radio når stasjonen oppgir sangen</string>
     <string name="side_menu_radio_sub">Radio-fanen i Musikk som egen side i menyen</string>
     <string name="music_pin">Fest</string>
     <string name="music_pinned">Festet</string>

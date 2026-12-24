@@ -38,7 +38,7 @@ class MediaSharingTest {
         val groups = listOf(SharingCategory.MUSIC)
         assertTrue(SharingOrder.categories.containsAll(groups))
         val shown = groups.flatMap(SharingOrder::fields).filter(SharingOrder::shown)
-        assertEquals(8, shown.count { it.owner == music })
+        assertEquals(9, shown.count { it.owner == music })
         assertTrue(shown.none { it.owner == "live" })
         assertTrue(MediaSharing.fields.all { it.canCopy && it.canBridge && it.directBridge })
         for (field in shown) {

@@ -345,6 +345,7 @@ internal object SharingStrings {
         "media:music/fade_seconds" to R.string.sharing_music_fade_seconds,
         "media:music/equalizer_preset" to R.string.sharing_music_equalizer_preset,
         "media:music/prefer_addon_sources" to R.string.sharing_music_prefer_addon_sources,
+        "media:music/artist_background" to R.string.music_artist_background,
         "media:music/download_quality" to R.string.sharing_music_download_quality,
         "media:music/wifi_only_downloads" to R.string.sharing_music_wifi_only_downloads,
         "live/side_menu_line" to R.string.sharing_f_live_side_menu_line,

@@ -652,6 +652,8 @@
     <string name="radio_settings_in_library_sub">Koleksionet e radios shfaqen mes listave të tua</string>
     <string name="radio_scrobble_title">Dërgo këngët e radios te Last.fm</string>
     <string name="radio_scrobble_sub">Këngët që një stacion thotë se po luan numërohen si të luajtura në llogarinë tënde Last.fm</string>
+    <string name="music_artist_background">Fotoja e artistit në sfond</string>
+    <string name="music_artist_background_desc">Fotoja e artistit mbush sfondin ndërsa luhet një këngë, edhe në radio kur stacioni tregon këngën</string>
     <string name="side_menu_radio_sub">Skeda Radio e Muzikës si faqe më vete në meny</string>
     <string name="music_pin">Fikso</string>
     <string name="music_pinned">E fiksuar</string>

@@ -652,6 +652,8 @@
     <string name="radio_settings_in_library_sub">আপনার রেডিও কালেকশনগুলো প্লেলিস্টের মধ্যে দেখা যায়</string>
     <string name="radio_scrobble_title">রেডিওর গান Last.fm-এ পাঠান</string>
     <string name="radio_scrobble_sub">স্টেশন যে গান চলছে বলে জানায়, তা আপনার Last.fm অ্যাকাউন্টে শোনা হিসেবে গণ্য হয়</string>
+    <string name="music_artist_background">পটভূমিতে শিল্পীর ছবি</string>
+    <string name="music_artist_background_desc">গান চলার সময় শিল্পীর ছবি পুরো পটভূমি জুড়ে থাকে, স্টেশন গানের নাম জানালে রেডিওতেও</string>
     <string name="side_menu_radio_sub">মেনুতে আলাদা পেজ হিসেবে মিউজিকের রেডিও ট্যাব</string>
     <string name="music_pin">পিন করুন</string>
     <string name="music_pinned">পিন করা</string>
