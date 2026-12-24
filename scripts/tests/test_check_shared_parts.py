@@ -1,0 +1,36 @@
+from __future__ import annotations
+
+import unittest
+
+from check_hardcoded import grown
+from check_shared_parts import KINDS, OWN, counts
+
+BY_HAND = """
+@Composable
+fun MyButton(focused: Boolean) {
+    Button(onClick = {}, shape = ButtonDefaults.shape(RoundedCornerShape(9.dp))) { Text("x", fontFamily = Mine) }
+    Box(Modifier.border(skinControlRing(2.dp), CircleShape))
+}
+"""
+
+
+class SharedParts(unittest.TestCase):
+    def test_a_home_made_button_corner_font_and_ring_are_refused(self):
+        self.assertEqual({"highlights": 1, "buttons": 1, "corners": 1, "fonts": 1}, counts(BY_HAND))
+        self.assertEqual(1, len(grown({"New.kt": counts(BY_HAND)}, {}, KINDS)))
+
+    def test_the_shared_parts_are_fine(self):
+        code = 'NuvioActionButton("x", {})\nBox(Modifier.nuvioRowLook(true, RoundedCornerShape(NuvioTheme.radii.md)))\nfun Card(a: Int) = 1'
+        self.assertEqual(0, counts(code)["buttons"] - 1)  # "fun Card(" reads as one: a page has no part of that name
+        self.assertEqual((0, 0, 0), tuple(counts(code)[k] for k in ("highlights", "corners", "fonts")))
+
+    def test_comments_and_marked_lines_are_left_out(self):
+        self.assertFalse(any(counts("// Button(onClick)\nCard(onClick = x) // theme-check: ok: a sample").values()))
+
+    def test_only_the_parts_themselves_are_excused(self):
+        self.assertTrue(OWN.search("app/src/main/java/com/nuvio/tv/ui/components/NuvioTile.kt"))
+        self.assertFalse(OWN.search("app/src/main/java/com/nuvio/tv/livetv/mui/MuiKit.kt"))
+
+
+if __name__ == "__main__":
+    unittest.main()
