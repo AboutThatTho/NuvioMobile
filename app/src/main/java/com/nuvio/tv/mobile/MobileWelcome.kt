@@ -46,6 +46,7 @@ import com.nuvio.tv.ui.screens.setup.PromoSlogan
 import com.nuvio.tv.ui.screens.setup.promoCard
 import com.nuvio.tv.ui.theme.LocalNuvioColors
 import com.nuvio.tv.ui.theme.NuvioColorScheme
+import com.nuvio.tv.ui.theme.NuvioSkins
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.theme.ThemeColors
 import com.nuvio.tv.ui.util.spokenHeading
@@ -140,8 +141,8 @@ private fun Brand(room: Dp) {
  */
 @Composable
 internal fun WideTouchButton(text: String, primary: Boolean = false, onClick: () -> Unit) {
-    val skin = NuvioTheme.skin
-    val colors = if (primary) remember(skin) { NuvioColorScheme(ThemeColors.White, skin = skin) } else LocalNuvioColors.current
+    val skin = NuvioTheme.skin.id
+    val colors = if (primary) remember(skin) { NuvioColorScheme(ThemeColors.White, skin = NuvioSkins.of(skin, ThemeColors.White)) } else LocalNuvioColors.current
     CompositionLocalProvider(LocalNuvioColors provides colors) {
         NuvioButtonSurface(onClick, Modifier.fillMaxWidth(), primary = primary, contentPadding = PaddingValues(horizontal = 24.dp, vertical = 14.dp)) {
             Text(text, Modifier.weight(1f), textAlign = TextAlign.Center)
