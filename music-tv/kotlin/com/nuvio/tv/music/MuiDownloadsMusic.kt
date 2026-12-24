@@ -201,7 +201,7 @@ internal fun MuiDownloadsMusic(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        MusicArtwork(url = g.cover, modifier = Modifier.size(58.dp), cornerRadius = 8.dp, iconSize = 22.dp)
+                        MusicArtwork(url = g.cover, modifier = Modifier.size(58.dp), cornerRadius = 8.dp, iconSize = 22.dp, name = if (g.singles) singlesName else g.title)
                         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
                             MuiText(if (g.singles) singlesName else g.title, size = 15, strong = true)
                             MuiText(sub, size = 13, color = Mui.Dim)
@@ -285,7 +285,7 @@ private fun MusicGroupCard(
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         Row(horizontalArrangement = Arrangement.spacedBy(22.dp), verticalAlignment = Alignment.Bottom) {
-            MusicArtwork(url = group.cover, modifier = Modifier.size(180.dp), cornerRadius = 12.dp, artworkPx = 600)
+            MusicArtwork(url = group.cover, modifier = Modifier.size(180.dp), cornerRadius = 12.dp, artworkPx = 600, name = groupName)
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 MuiText(
                     stringResource(if (group.singles) R.string.dl_music_songs_label else R.string.dl_music_album).uppercase(),

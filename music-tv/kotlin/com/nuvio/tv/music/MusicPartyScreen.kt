@@ -515,7 +515,8 @@ private fun PartyNowPlaying(
             modifier = Modifier.size(92.dp),
             cornerRadius = 12.dp,
             iconSize = 30.dp,
-            artworkPx = 480
+            artworkPx = 480,
+            name = song?.title
         )
         Column(Modifier.weight(1f)) {
             Text(
@@ -607,7 +608,8 @@ private fun PartyPendingRow(
             modifier = Modifier.size(38.dp),
             cornerRadius = 7.dp,
             iconSize = 15.dp,
-            artworkPx = 160
+            artworkPx = 160,
+            name = request.song.title
         )
         Column(Modifier.weight(1f)) {
             Text(
@@ -667,7 +669,8 @@ private fun PartyQueueRow(
             modifier = Modifier.size(42.dp),
             cornerRadius = 7.dp,
             iconSize = 16.dp,
-            artworkPx = 160
+            artworkPx = 160,
+            name = song.title
         )
         Column(Modifier.weight(1f)) {
             Text(

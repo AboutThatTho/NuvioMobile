@@ -166,7 +166,7 @@ Everything since 1.2.6-beta.1.
 - Your Music: a row on Home and in Music with the songs, artists, albums, playlists and stations you pin.
 - Any playlist, including Liked Songs and YouTube playlists, can be a Home row, shuffled anew each time the app starts if you like.
 - Hold OK on a song, album, artist or playlist to like it, add it to a playlist or pin it.
-- Songs and stations without a picture get a colored music note tile instead of a grey icon.
+- Songs and stations without a picture get a colored music note tile instead of a grey icon, also on the Now Playing card, in Downloads, Navidrome and Listening Party.
 
 ### Playback
 

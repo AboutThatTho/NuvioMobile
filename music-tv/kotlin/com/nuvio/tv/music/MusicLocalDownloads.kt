@@ -218,7 +218,7 @@ private fun DownloadedLine(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        MusicArtwork(url = cover, modifier = Modifier.size(40.dp), cornerRadius = 7.dp, iconSize = 18.dp)
+        MusicArtwork(url = cover, modifier = Modifier.size(40.dp), cornerRadius = 7.dp, iconSize = 18.dp, name = title)
         Column(Modifier.weight(1f)) {
             Text(title, color = MusicPalette.text, fontSize = MusicType.Body, fontWeight = FontWeight.SemiBold, maxLines = 1, overflow = TextOverflow.Ellipsis)
             if (sub.isNotBlank()) Text(sub, color = MusicPalette.textSecondary, fontSize = MusicType.Small, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -249,7 +249,7 @@ private fun DownloadedCard(shown: Downloaded, onPlay: (List<Song>, Int) -> Unit,
         modifier.musicPanel(18.dp).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        MusicArtwork(url = first.song.thumbnailUrl, modifier = if (rememberIsMobileView()) Modifier.size(150.dp) else Modifier.fillMaxWidth().aspectRatio(1f), cornerRadius = 12.dp, artworkPx = 1200)
+        MusicArtwork(url = first.song.thumbnailUrl, modifier = if (rememberIsMobileView()) Modifier.size(150.dp) else Modifier.fillMaxWidth().aspectRatio(1f), cornerRadius = 12.dp, artworkPx = 1200, name = title)
         Text(title, color = MusicPalette.text, fontSize = MusicType.Large, fontWeight = FontWeight.Bold, maxLines = 2, overflow = TextOverflow.Ellipsis)
         Text(
             listOfNotNull(first.song.artist.takeIf { it.isNotBlank() }, first.song.albumName?.takeIf { shown !is DownloadedAlbum && it.isNotBlank() }).joinToString(" · "),
