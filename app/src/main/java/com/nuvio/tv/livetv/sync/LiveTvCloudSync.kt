@@ -843,7 +843,7 @@ class LiveTvCloudSync @Inject constructor(
 
     private fun failText(code: Int) = when (code) {
         401 -> text(R.string.iptv_status_sync_sign_in_again)
-        else -> text(R.string.iptv_status_sync_unreachable)
+        else -> text(R.string.iptv_status_sync_unreachable) + " ($code)" // It answered, but refused: the number says why
     }
 
     private fun putText(result: Put) = when (result) {
