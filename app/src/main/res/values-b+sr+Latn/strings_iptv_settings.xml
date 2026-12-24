@@ -793,7 +793,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Linija iznad Live TV-a"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Smanji meni da stane"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Kada ima više stranica nego što stane na ekran, meni postaje malo manji."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Vrati uobičajeni redosled"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Resetuj redosled"</string>
     <string name="iptv_side_menu_discover">Otkrijte</string>
     <string name="iptv_side_menu_on_home">"Na Početnoj"</string>
     <string name="iptv_side_menu_the_calendar">"Kalendar"</string>
@@ -920,7 +920,7 @@
     <string name="iptv_settings_pick_another_page_first">"Prvo izaberite drugu stranicu u Otvori aplikaciju na"</string>
     <string name="iptv_settings_search_subtitle">"Pretražite filmove, serije, kanale i On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Vaši sačuvani filmovi i serije"</string>
-    <string name="iptv_settings_discover_subtitle">"Pregledajte po žanru, mreži i više"</string>
+    <string name="iptv_settings_discover_subtitle">"Izbor po vašem ukusu, Miksevi i pregled po žanru."</string>
     <string name="iptv_settings_in_the_menu">"U meniju"</string>
     <string name="iptv_settings_inside_search">"Unutar pretrage"</string>
     <string name="iptv_settings_off">"Isključeno"</string>

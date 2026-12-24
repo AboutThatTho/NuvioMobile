@@ -827,7 +827,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Línea sobre Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Encoger el menú para que quepa"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Cuando hay más páginas de las que caben, el menú se reduce un poco."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Restaurar el orden habitual"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Restablecer orden"</string>
     <string name="iptv_side_menu_on_home">"En Inicio"</string>
     <string name="iptv_side_menu_the_calendar">"El Calendario"</string>
     <string name="iptv_side_menu_opens_in">"Se abre en"</string>

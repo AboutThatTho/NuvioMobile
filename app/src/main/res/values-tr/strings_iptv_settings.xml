@@ -795,7 +795,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Live TV Üstündeki Çizgi"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Menüyü Sığdırmak için Küçült"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Ekrana sığmayacak kadar çok sayfa olunca menü biraz küçülür."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Olağan Sırayı Geri Koy"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Sırayı Sıfırla"</string>
     <string name="iptv_side_menu_discover">Keşfet</string>
     <string name="iptv_side_menu_on_home">"Ana Sayfa\'da"</string>
     <string name="iptv_side_menu_the_calendar">"Takvim"</string>
@@ -922,7 +922,7 @@
     <string name="iptv_settings_pick_another_page_first">"Önce Uygulamayı Şurada Aç\'ta başka bir sayfa seç"</string>
     <string name="iptv_settings_search_subtitle">"Film, program, kanal ve On Demand ara"</string>
     <string name="iptv_settings_library_subtitle">"Kaydedilmiş filmlerin ve programların"</string>
-    <string name="iptv_settings_discover_subtitle">"Türe, kanala ve daha fazlasına göre göz at"</string>
+    <string name="iptv_settings_discover_subtitle">"Zevkinize göre seçimler, Karışımlar ve türe göre göz atma."</string>
     <string name="iptv_settings_in_the_menu">"Menüde"</string>
     <string name="iptv_settings_inside_search">"Arama içinde"</string>
     <string name="iptv_settings_off">"Kapalı"</string>

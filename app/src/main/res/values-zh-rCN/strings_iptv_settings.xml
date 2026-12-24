@@ -794,7 +794,7 @@
     <string name="iptv_side_menu_line_above_live_tv">Live TV 上方的线</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">缩小菜单以适配</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"当页面太多无法全部显示时，菜单会稍微缩小。"</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"恢复常用顺序"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"重置顺序"</string>
     <string name="iptv_side_menu_discover">发现</string>
     <string name="iptv_side_menu_on_home">在首页上</string>
     <string name="iptv_side_menu_the_calendar">日历</string>
@@ -921,7 +921,7 @@
     <string name="iptv_settings_pick_another_page_first">请先在“打开应用时显示”中选择其他页面</string>
     <string name="iptv_settings_search_subtitle">搜索电影、节目、频道和 On Demand</string>
     <string name="iptv_settings_library_subtitle">你保存的电影和节目</string>
-    <string name="iptv_settings_discover_subtitle">"按类型、频道等浏览"</string>
+    <string name="iptv_settings_discover_subtitle">"根据你的口味精选、混合，以及按类型浏览。"</string>
     <string name="iptv_settings_in_the_menu">在菜单中</string>
     <string name="iptv_settings_inside_search">在搜索内</string>
     <string name="iptv_settings_off">关闭</string>

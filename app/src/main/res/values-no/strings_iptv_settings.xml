@@ -792,7 +792,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Linje over Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Krymp menyen for å få plass"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Når det er flere sider enn det er plass til på skjermen, blir menyen litt mindre."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Sett tilbake den vanlige rekkefølgen"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Tilbakestill rekkefølgen"</string>
     <string name="iptv_side_menu_discover">Oppdagelse</string>
     <string name="iptv_side_menu_on_home">"På Hjem"</string>
     <string name="iptv_side_menu_the_calendar">"Kalenderen"</string>
@@ -919,7 +919,7 @@
     <string name="iptv_settings_pick_another_page_first">"Velg en annen side i Åpne appen på først"</string>
     <string name="iptv_settings_search_subtitle">"Søk i filmer, programmer, kanaler og On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Dine lagrede filmer og programmer"</string>
-    <string name="iptv_settings_discover_subtitle">"Bla etter sjanger, nettverk og mer"</string>
+    <string name="iptv_settings_discover_subtitle">"Utvalg etter din smak, Mikser og blaing etter sjanger."</string>
     <string name="iptv_settings_in_the_menu">"I menyen"</string>
     <string name="iptv_settings_inside_search">"Inne i Søk"</string>
     <string name="iptv_settings_off">"Av"</string>

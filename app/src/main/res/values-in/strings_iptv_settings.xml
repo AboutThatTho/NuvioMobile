@@ -794,7 +794,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Garis di Atas Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Kecilkan Menu agar Muat"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Saat halaman lebih banyak daripada yang muat di layar, menu jadi sedikit lebih kecil."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Kembalikan Urutan Biasa"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Atur Ulang Urutan"</string>
     <string name="iptv_side_menu_discover">Temukan</string>
     <string name="iptv_side_menu_on_home">"Di Beranda"</string>
     <string name="iptv_side_menu_the_calendar">"Kalender"</string>
@@ -921,7 +921,7 @@
     <string name="iptv_settings_pick_another_page_first">"Pilih dulu halaman lain di Buka Aplikasi Di"</string>
     <string name="iptv_settings_search_subtitle">"Cari film, acara, channel, dan On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Film dan acara yang kamu simpan"</string>
-    <string name="iptv_settings_discover_subtitle">"Jelajahi berdasarkan genre, jaringan, dan lainnya"</string>
+    <string name="iptv_settings_discover_subtitle">"Pilihan sesuai selera Anda, Campuran, dan penjelajahan menurut genre."</string>
     <string name="iptv_settings_in_the_menu">"Di menu"</string>
     <string name="iptv_settings_inside_search">"Di dalam Pencarian"</string>
     <string name="iptv_settings_off">"Mati"</string>

@@ -794,7 +794,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Đường kẻ trên Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Thu nhỏ menu cho vừa"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Khi có nhiều trang hơn vừa màn hình, menu sẽ nhỏ lại một chút."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Khôi phục thứ tự thường dùng"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Đặt lại thứ tự"</string>
     <string name="iptv_side_menu_discover">Khám phá</string>
     <string name="iptv_side_menu_on_home">"Trên Trang chính"</string>
     <string name="iptv_side_menu_the_calendar">"Lịch"</string>
@@ -921,7 +921,7 @@
     <string name="iptv_settings_pick_another_page_first">"Hãy chọn trang khác trong mục Mở ứng dụng trên trước"</string>
     <string name="iptv_settings_search_subtitle">"Tìm phim, chương trình, kênh và On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Phim và chương trình đã lưu của bạn"</string>
-    <string name="iptv_settings_discover_subtitle">"Duyệt theo thể loại, kênh truyền hình và hơn nữa"</string>
+    <string name="iptv_settings_discover_subtitle">"Lựa chọn theo gu của bạn, Bản trộn và duyệt theo thể loại."</string>
     <string name="iptv_settings_in_the_menu">"Trong menu"</string>
     <string name="iptv_settings_inside_search">"Trong Tìm kiếm"</string>
     <string name="iptv_settings_off">"Tắt"</string>

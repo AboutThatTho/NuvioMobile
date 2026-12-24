@@ -794,7 +794,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Linija virš Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Sumažinti meniu, kad tilptų"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Kai puslapių daugiau, nei telpa ekrane, meniu šiek tiek sumažėja."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Grąžinti įprastą tvarką"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Atkurti tvarką"</string>
     <string name="iptv_side_menu_discover">Atrasti</string>
     <string name="iptv_side_menu_on_home">"Pradžioje"</string>
     <string name="iptv_side_menu_the_calendar">"Kalendorius"</string>
@@ -921,7 +921,7 @@
     <string name="iptv_settings_pick_another_page_first">"Pirmiausia pasirinkite kitą puslapį skiltyje „Atidaryti programą ties“"</string>
     <string name="iptv_settings_search_subtitle">"Ieškoti filmų, laidų, kanalų ir On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Jūsų išsaugoti filmai ir laidos"</string>
-    <string name="iptv_settings_discover_subtitle">"Naršyti pagal žanrą, tinklą ir kt."</string>
+    <string name="iptv_settings_discover_subtitle">"Atranka pagal jūsų skonį, Miksai ir naršymas pagal žanrą."</string>
     <string name="iptv_settings_in_the_menu">"Meniu"</string>
     <string name="iptv_settings_inside_search">"Paieškos viduje"</string>
     <string name="iptv_settings_off">"Išjungta"</string>

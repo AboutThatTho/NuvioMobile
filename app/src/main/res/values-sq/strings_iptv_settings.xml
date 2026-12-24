@@ -792,7 +792,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Vija mbi Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Zvogëlo menynë që të futet"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Kur ka më shumë faqe sesa futen në ekran, menuja bëhet pak më e vogël."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Kthe rendin e zakonshëm"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Rivendos renditjen"</string>
     <string name="iptv_side_menu_discover">Zbulo</string>
     <string name="iptv_side_menu_on_home">"Në Ballinë"</string>
     <string name="iptv_side_menu_the_calendar">"Kalendari"</string>
@@ -919,7 +919,7 @@
     <string name="iptv_settings_pick_another_page_first">"Zgjidhni fillimisht një faqe tjetër te Hap aplikacionin te"</string>
     <string name="iptv_settings_search_subtitle">"Kërkoni filma, emisione, kanale dhe On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Filmat dhe emisionet tuaja të ruajtura"</string>
-    <string name="iptv_settings_discover_subtitle">"Shfletoni sipas zhanrit, rrjetit dhe më shumë"</string>
+    <string name="iptv_settings_discover_subtitle">"Zgjedhje sipas shijes sate, Kanalet dhe shfletim sipas zhanrit."</string>
     <string name="iptv_settings_in_the_menu">"Në menu"</string>
     <string name="iptv_settings_inside_search">"Brenda Kërkimit"</string>
     <string name="iptv_settings_off">"Fikur"</string>

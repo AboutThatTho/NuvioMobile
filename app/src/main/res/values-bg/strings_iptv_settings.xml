@@ -792,7 +792,7 @@
     <string name="iptv_side_menu_line_above_live_tv">Линия над Live TV</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">Свивай менюто, за да се побере</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Когато има повече страници, отколкото се побират на екрана, менюто става малко по-малко."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Върни обичайния ред"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Нулиране на реда"</string>
     <string name="iptv_side_menu_discover">Открийте</string>
     <string name="iptv_side_menu_on_home">В Начало</string>
     <string name="iptv_side_menu_the_calendar">Календарът</string>
@@ -919,7 +919,7 @@
     <string name="iptv_settings_pick_another_page_first">Първо изберете друга страница в Отваряй приложението на</string>
     <string name="iptv_settings_search_subtitle">Търсене на филми, предавания, канали и On Demand</string>
     <string name="iptv_settings_library_subtitle">Вашите запазени филми и предавания</string>
-    <string name="iptv_settings_discover_subtitle">"Разглеждане по жанр, мрежа и още"</string>
+    <string name="iptv_settings_discover_subtitle">"Подбрано по вашия вкус, Миксове и разглеждане по жанр."</string>
     <string name="iptv_settings_in_the_menu">В менюто</string>
     <string name="iptv_settings_inside_search">Вътре в Търсене</string>
     <string name="iptv_settings_off">Изкл.</string>
