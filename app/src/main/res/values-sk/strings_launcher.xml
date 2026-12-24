@@ -188,6 +188,9 @@
     <string name="wizard_make_home">"Nastaviť ako domovskú aplikáciu"</string>
     <string name="wizard_override_lost">"Aktualizácia vypla prevzatie tlačidla Home, takže Home môže znova otvárať spúšťač televízora. Zapnite ho nižšie."</string>
     <string name="wizard_skip">"Teraz nie, len používať aplikáciu"</string>
+    <string name="setup_skip_launcher">"Preskočiť nastavenie launchera"</string>
+    <string name="mobile_welcome_title">"Prihlásiť sa do Nuvio"</string>
+    <string name="mobile_welcome_body">"Preneste si doplnky, knižnicu a priebeh sledovania do tohto zariadenia."</string>
     <string name="wizard_status_home">"Domovská aplikácia"</string>
     <string name="wizard_status_override">"Prevzatie tlačidla Home"</string>
     <string name="wizard_turn_on_override">"Zapnúť prevzatie tlačidla Home"</string>

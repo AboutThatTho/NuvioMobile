@@ -67,7 +67,8 @@ object MobileMode {
     internal fun isHandheld(isTv: Boolean, shortSideDp: Int, touchTablet: () -> Boolean): Boolean =
         !isTv && shortSideDp > 0 && (shortSideDp < 600 || touchTablet()) // 0: the size is not known
 
-    private var touchscreen: Boolean? = null
+    /** Whether a touchscreen is connected, looked up once; a test sets it. */
+    internal var touchscreen: Boolean? = null
 
     private fun hasTouchscreen(c: Context): Boolean = touchscreen ?: (
         !c.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) &&

@@ -221,3 +221,4 @@ Everything since 1.2.6-beta.1.
 - The option to turn the TV's own launcher back on stays in Settings after you've removed that launcher.
 - Phones and tablets no longer get the TV's Home screen setup. They open on a matching welcome screen where you sign in to Nuvio or skip it, with no QR code.
 - Tablets now respond to touch when held sideways too, the same as phones.
+- The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.

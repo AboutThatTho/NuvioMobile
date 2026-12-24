@@ -182,6 +182,9 @@
     <string name="wizard_make_home">"Usar como app de inicio"</string>
     <string name="wizard_override_lost">"Una actualización desactivó el control del botón Inicio, así que Inicio puede volver a abrir el launcher de la TV. Actívalo de nuevo abajo."</string>
     <string name="wizard_skip">"Ahora no, solo usar la app"</string>
+    <string name="setup_skip_launcher">"Omitir configuración del launcher"</string>
+    <string name="mobile_welcome_title">"Iniciar sesión en Nuvio"</string>
+    <string name="mobile_welcome_body">"Trae tus complementos, tu biblioteca y tu progreso a este dispositivo."</string>
     <string name="wizard_status_home">"App de inicio"</string>
     <string name="wizard_status_override">"Control del botón Inicio"</string>
     <string name="wizard_turn_on_override">"Activar el control del botón Inicio"</string>

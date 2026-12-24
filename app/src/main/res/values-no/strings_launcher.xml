@@ -182,6 +182,9 @@
     <string name="wizard_make_home">"Gjør dette til startskjermappen"</string>
     <string name="wizard_override_lost">"En oppdatering slo av overtakelsen av Hjem-knappen, så Hjem kan åpne TV-ens egen launcher igjen. Slå den på igjen nedenfor."</string>
     <string name="wizard_skip">"Ikke nå, bare bruk appen"</string>
+    <string name="setup_skip_launcher">"Hopp over launcher-oppsett"</string>
+    <string name="mobile_welcome_title">"Logg på Nuvio"</string>
+    <string name="mobile_welcome_body">"Få med deg tillegg, bibliotek og visningsfremdrift på denne enheten."</string>
     <string name="wizard_status_home">"Startskjermapp"</string>
     <string name="wizard_status_override">"Overtakelse av Hjem-knappen"</string>
     <string name="wizard_turn_on_override">"Slå på overtakelse av Hjem-knappen"</string>

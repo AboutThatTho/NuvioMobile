@@ -187,6 +187,9 @@
     <string name="wizard_make_home">"Setează ca aplicație principală"</string>
     <string name="wizard_override_lost">"O actualizare a oprit preluarea butonului Home, așa că Home poate deschide din nou lansatorul TV-ului. Repornește-o mai jos."</string>
     <string name="wizard_skip">"Nu acum, folosesc doar aplicația"</string>
+    <string name="setup_skip_launcher">"Omite configurarea launcherului"</string>
+    <string name="mobile_welcome_title">"Conectează-te la Nuvio"</string>
+    <string name="mobile_welcome_body">"Adu-ți suplimentele, biblioteca și progresul vizionării pe acest dispozitiv."</string>
     <string name="wizard_status_home">"Aplicația principală"</string>
     <string name="wizard_status_override">"Preluarea butonului Home"</string>
     <string name="wizard_turn_on_override">"Activează preluarea butonului Home"</string>

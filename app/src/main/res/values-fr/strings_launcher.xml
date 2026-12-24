@@ -190,6 +190,9 @@
     <string name="wizard_make_home">"En faire l\'appli d\'accueil"</string>
     <string name="wizard_override_lost">"Une mise à jour a désactivé le remplacement du bouton Accueil, qui peut donc rouvrir le launcher de la TV. Réactivez-le ci-dessous."</string>
     <string name="wizard_skip">"Pas maintenant, juste utiliser l\'appli"</string>
+    <string name="setup_skip_launcher">"Ignorer la configuration du launcher"</string>
+    <string name="mobile_welcome_title">"Se connecter à Nuvio"</string>
+    <string name="mobile_welcome_body">"Retrouvez vos extensions, votre bibliothèque et votre progression sur cet appareil."</string>
     <string name="wizard_status_home">"Appli d\'accueil"</string>
     <string name="wizard_status_override">"Remplacement du bouton Accueil"</string>
     <string name="wizard_turn_on_override">"Activer le remplacement du bouton Accueil"</string>

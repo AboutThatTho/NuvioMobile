@@ -188,6 +188,9 @@
     <string name="wizard_make_home">"將此設為主畫面應用程式"</string>
     <string name="wizard_override_lost">"一次更新關閉了主畫面鍵接管，因此主畫面鍵可能會再次開啟電視內建的啟動器。請在下方重新開啟。"</string>
     <string name="wizard_skip">"暫時不用，只使用應用程式"</string>
+    <string name="setup_skip_launcher">"略過啟動器設定"</string>
+    <string name="mobile_welcome_title">"登入 Nuvio"</string>
+    <string name="mobile_welcome_body">"將你的外掛、媒體庫和觀看進度帶到這部裝置。"</string>
     <string name="wizard_status_home">"主畫面應用程式"</string>
     <string name="wizard_status_override">"主畫面鍵接管"</string>
     <string name="wizard_turn_on_override">"開啟主畫面鍵接管"</string>

@@ -186,6 +186,9 @@
     <string name="wizard_make_home">"Jadikan Aplikasi Beranda"</string>
     <string name="wizard_override_lost">"Pembaruan mematikan pengambilalihan tombol Beranda, jadi Beranda mungkin membuka launcher bawaan TV lagi. Nyalakan kembali di bawah."</string>
     <string name="wizard_skip">"Nanti Saja, Pakai Aplikasinya Dulu"</string>
+    <string name="setup_skip_launcher">"Lewati Penyiapan Launcher"</string>
+    <string name="mobile_welcome_title">"Masuk ke Nuvio"</string>
+    <string name="mobile_welcome_body">"Bawa add-on, pustaka, dan progres tontonan Anda ke perangkat ini."</string>
     <string name="wizard_status_home">"Aplikasi Beranda"</string>
     <string name="wizard_status_override">"Pengambilalihan tombol Beranda"</string>
     <string name="wizard_turn_on_override">"Nyalakan Pengambilalihan Tombol Beranda"</string>

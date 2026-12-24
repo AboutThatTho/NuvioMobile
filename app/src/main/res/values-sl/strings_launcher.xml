@@ -187,6 +187,9 @@
     <string name="wizard_make_home">"Nastavi kot začetni zaslon"</string>
     <string name="wizard_override_lost">"Posodobitev je izklopila prevzem gumba Domov, zato lahko Domov spet odpre zaganjalnik televizorja. Znova ga vklopite spodaj."</string>
     <string name="wizard_skip">"Ne zdaj, samo uporabi aplikacijo"</string>
+    <string name="setup_skip_launcher">"Preskoči nastavitev zaganjalnika"</string>
+    <string name="mobile_welcome_title">"Prijava v Nuvio"</string>
+    <string name="mobile_welcome_body">"Prenesite dodatke, knjižnico in napredek gledanja v to napravo."</string>
     <string name="wizard_status_home">"Aplikacija za začetni zaslon"</string>
     <string name="wizard_status_override">"Prevzem gumba Domov"</string>
     <string name="wizard_turn_on_override">"Vklopi prevzem gumba Domov"</string>
