@@ -88,7 +88,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 307 in 182 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 309 in 183 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -229,6 +229,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverSettingsContent.kt` ×2
   - `DriveFolderDialog.kt`
   - `ExperienceModeConfirmationDialog.kt`
+  - `GearPinsSettings.kt`
   - `HexColorDialog.kt`
   - `HiddenAppsSettings.kt` ×2
   - `HomeRowDialogsMore.kt` ×2
@@ -303,7 +304,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MusicPhoneLinkPanel.kt`
   - `MusicSettingsScreen.kt`
 - `radio/`
-  - `RadioTab.kt`
+  - `RadioTab.kt` ×2
 
 ## Menu rows
 
