@@ -176,11 +176,8 @@
     <string name="launcher_tool_restore">"Kthehu te launcher-i i televizorit"</string>
     <string name="launcher_tool_restore_desc">"Home hap sërish launcher-in me të cilin erdhi televizori. Bëje para se të çinstalosh Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Çaktivizo launcher-in e televizorit"</string>
-    <string name="launcher_tool_disable_stock_desc">"Atëherë Home ka vetëm Nuvio për të hapur. Nëse Home tregon ndonjëherë ekran të zi, riaktivizoje këtu."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Të çaktivizohet launcher-i i televizorit? Nëse Home tregon ndonjëherë ekran të zi, riaktivizoje te Cilësimet → Launcher-i → Zgjidhja e problemeve."</string>
     <string name="launcher_tool_uninstall_stock">"Hiq launcher-in e televizorit"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Si çaktivizimi, por mbetet i fikur edhe pas rinisjes (Chromecast e riaktivizon). Më i rrezikshëm për të njëjtën arsye."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Të hiqet launcher-i i televizorit për këtë përdorues? Nëse Home tregon ndonjëherë ekran të zi, riaktivizoje te Cilësimet → Launcher-i → Zgjidhja e problemeve."</string>
     <string name="launcher_tool_enable_stock">"Riaktivizo launcher-in e televizorit"</string>
     <string name="launcher_tool_enable_stock_desc">"I zhbën të dyja më sipër. Përdore nëse Home tregon ekran të zi."</string>
     <string name="launcher_tool_needs_pairing">"Këto mjete kërkojnë që konfigurimi me telefon të jetë kryer një herë në këtë televizor. Zgjidh Butoni Home më sipër, konfiguro me telefon, pastaj provo sërish."</string>

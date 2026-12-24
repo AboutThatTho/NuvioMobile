@@ -183,11 +183,8 @@
     <string name="launcher_tool_restore">"العودة إلى لانشر التلفزيون الأصلي"</string>
     <string name="launcher_tool_restore_desc">"يعود زر Home إلى فتح اللانشر الذي جاء مع تلفزيونك. افعل ذلك قبل إلغاء تثبيت Nuvio."</string>
     <string name="launcher_tool_disable_stock">"إيقاف لانشر التلفزيون الأصلي"</string>
-    <string name="launcher_tool_disable_stock_desc">"عندها لا يفتح Home سوى Nuvio. إذا ظهرت شاشة سوداء عند الضغط على Home، فأعد تشغيله من هنا."</string>
-    <string name="launcher_tool_disable_stock_confirm">"إيقاف لانشر التلفزيون الأصلي؟ إذا ظهرت شاشة سوداء عند الضغط على Home، فأعد تشغيله من الإعدادات ← اللانشر ← حل المشكلات."</string>
     <string name="launcher_tool_uninstall_stock">"إزالة لانشر التلفزيون الأصلي"</string>
     <string name="launcher_tool_uninstall_stock_desc">"مثل إيقافه، لكنه يبقى متوقفًا بعد إعادة التشغيل (جهاز Chromecast يعيد تشغيله). أكثر خطورة للسبب نفسه."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"إزالة لانشر التلفزيون الأصلي لهذا المستخدم؟ إذا ظهرت شاشة سوداء عند الضغط على Home، فأعد تشغيله من الإعدادات ← اللانشر ← حل المشكلات."</string>
     <string name="launcher_tool_enable_stock">"إعادة تشغيل لانشر التلفزيون الأصلي"</string>
     <string name="launcher_tool_enable_stock_desc">"يلغي كلا الخيارين أعلاه. استخدمه إذا ظهرت شاشة سوداء عند الضغط على Home."</string>
     <string name="launcher_tool_needs_pairing">"تحتاج هذه الأدوات إلى إجراء الإعداد بالهاتف مرة واحدة على هذا التلفزيون. اختر زر Home أعلاه، وأكمل الإعداد بهاتفك، ثم أعد المحاولة."</string>

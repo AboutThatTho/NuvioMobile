@@ -178,11 +178,8 @@
     <string name="launcher_tool_restore">"Επιστροφή στον εκκινητή της τηλεόρασης"</string>
     <string name="launcher_tool_restore_desc">"Το Home ανοίγει ξανά τον αρχικό εκκινητή της τηλεόρασης. Κάντε το πριν απεγκαταστήσετε το Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Απενεργοποίηση του εκκινητή της τηλεόρασης"</string>
-    <string name="launcher_tool_disable_stock_desc">"Τότε το Home έχει μόνο το Nuvio να ανοίξει. Αν το Home δείξει μαύρη οθόνη, ενεργοποιήστε τον ξανά εδώ."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Απενεργοποίηση του εκκινητή της τηλεόρασης; Αν το Home δείξει μαύρη οθόνη, ενεργοποιήστε τον ξανά στις Ρυθμίσεις → Εκκινητής → Αντιμετώπιση προβλημάτων."</string>
     <string name="launcher_tool_uninstall_stock">"Αφαίρεση του εκκινητή της τηλεόρασης"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Όπως η απενεργοποίηση, αλλά μένει ανενεργός και μετά από επανεκκίνηση (το Chromecast τον ενεργοποιεί ξανά). Πιο ριψοκίνδυνο για τον ίδιο λόγο."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Αφαίρεση του εκκινητή της τηλεόρασης για αυτόν τον χρήστη; Αν το Home δείξει μαύρη οθόνη, ενεργοποιήστε τον ξανά στις Ρυθμίσεις → Εκκινητής → Αντιμετώπιση προβλημάτων."</string>
     <string name="launcher_tool_enable_stock">"Επανενεργοποίηση του εκκινητή της τηλεόρασης"</string>
     <string name="launcher_tool_enable_stock_desc">"Αναιρεί και τα δύο παραπάνω. Χρησιμοποιήστε το αν το Home δείχνει μαύρη οθόνη."</string>
     <string name="launcher_tool_needs_pairing">"Αυτά τα εργαλεία χρειάζονται να έχει γίνει μία φορά η ρύθμιση από κινητό σε αυτή την τηλεόραση. Επιλέξτε Κουμπί Home παραπάνω, κάντε τη ρύθμιση με το κινητό και δοκιμάστε ξανά."</string>

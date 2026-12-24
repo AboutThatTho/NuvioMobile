@@ -178,11 +178,8 @@
     <string name="launcher_tool_restore">"恢復電視內建的啟動器"</string>
     <string name="launcher_tool_restore_desc">"主畫面鍵會重新開啟電視原本的啟動器。請在解除安裝 Nuvio 之前執行此操作。"</string>
     <string name="launcher_tool_disable_stock">"關閉電視內建的啟動器"</string>
-    <string name="launcher_tool_disable_stock_desc">"這樣主畫面鍵就只能開啟 Nuvio。如果主畫面出現黑屏，請在這裡重新開啟。"</string>
-    <string name="launcher_tool_disable_stock_confirm">"關閉電視內建的啟動器？如果主畫面出現黑屏，請從設定 → 啟動器 → 疑難排解中重新開啟。"</string>
     <string name="launcher_tool_uninstall_stock">"移除電視內建的啟動器"</string>
     <string name="launcher_tool_uninstall_stock_desc">"類似於關閉，但重新啟動後仍保持關閉（Chromecast 會重新開啟它）。基於同樣原因，風險更高。"</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"為此使用者移除電視內建的啟動器？如果主畫面出現黑屏，請從設定 → 啟動器 → 疑難排解中重新開啟。"</string>
     <string name="launcher_tool_enable_stock">"重新開啟電視內建的啟動器"</string>
     <string name="launcher_tool_enable_stock_desc">"復原以上兩項。如果主畫面出現黑屏，請使用此項。"</string>
     <string name="launcher_tool_needs_pairing">"這些工具需要先在此電視上完成一次手機設定。請選取上方的「主畫面鍵」，用手機完成設定，然後重試。"</string>

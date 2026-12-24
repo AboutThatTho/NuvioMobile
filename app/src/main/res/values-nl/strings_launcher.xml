@@ -182,11 +182,8 @@
     <string name="launcher_tool_restore">"Terug naar de eigen launcher van de tv"</string>
     <string name="launcher_tool_restore_desc">"Home opent weer de launcher die bij je tv hoorde. Doe dit voordat je Nuvio verwijdert."</string>
     <string name="launcher_tool_disable_stock">"De eigen launcher van de tv uitzetten"</string>
-    <string name="launcher_tool_disable_stock_desc">"Home kan dan alleen Nuvio openen. Toont Home ooit een zwart scherm, zet hem dan hier weer aan."</string>
-    <string name="launcher_tool_disable_stock_confirm">"De eigen launcher van de tv uitzetten? Toont Home ooit een zwart scherm, zet hem dan weer aan in Instellingen → Launcher → Problemen oplossen."</string>
     <string name="launcher_tool_uninstall_stock">"De eigen launcher van de tv verwijderen"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Net als uitzetten, maar het blijft zo na een herstart (een Chromecast zet hem weer aan). Om dezelfde reden riskanter."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"De eigen launcher van de tv verwijderen voor deze gebruiker? Toont Home ooit een zwart scherm, zet hem dan weer aan in Instellingen → Launcher → Problemen oplossen."</string>
     <string name="launcher_tool_enable_stock">"De eigen launcher van de tv weer aanzetten"</string>
     <string name="launcher_tool_enable_stock_desc">"Maakt beide bovenstaande opties ongedaan. Gebruik dit als Home een zwart scherm toont."</string>
     <string name="launcher_tool_needs_pairing">"Voor deze hulpmiddelen moet het instellen met de telefoon één keer op deze tv zijn gedaan. Selecteer hierboven Home-knop, stel in met je telefoon en probeer het opnieuw."</string>

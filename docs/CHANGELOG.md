@@ -194,3 +194,10 @@ Everything since 1.2.6-beta.1.
 - Button Mapper can open recent apps, and a normal Back press works when a long or double press is mapped.
 - Links that open Music, Live TV, nuTube or a search from other apps.
 - Updated to Nuvio 1.2.0-beta.9.
+- Turning off the TV's own launcher no longer risks a black screen: Google's setup app, which was taking over Home, is turned off with it, and if Home doesn't end up on Nuvio everything is turned back on.
+- Turning off the TV's own launcher now checks first that it won't take the TV off Wi-Fi, and tells you what to do if it would.
+- If you already turned your TV's launcher off, Nuvio turns off Google's setup app too, by itself or from a pop-up, so a restart no longer ends on a black screen.
+- After an update, Nuvio checks that the Home button still opens it, puts it back by itself when it can, and otherwise offers a quick fix.
+- Home opens Nuvio again when the TV turns its own launcher back on by itself, for example after a restart.
+- Go Back to the TV's Own Launcher now works when that launcher was turned off or removed, and Nuvio stops taking Home over afterwards.
+- The option to turn the TV's own launcher back on stays in Settings after you've removed that launcher.

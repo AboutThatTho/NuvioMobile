@@ -8,9 +8,9 @@ Read these before grepping; grep only inside the package they point to.
 
 | Task | Start in |
 |---|---|
-| Home key, Apps key, key handling | `core/launcher/LauncherHost.kt` (all `MainActivity` hooks), `LauncherAccessibilityService.kt` (Fire TV: `FireTvHomeCover.kt`), `HomeKeyGesture.kt`, focus lost after the TV wakes `WakeFocusRescue.kt` |
+| Home key, Apps key, key handling | `core/launcher/LauncherHost.kt` (all `MainActivity` hooks), `LauncherAccessibilityService.kt` (Fire TV: `FireTvHomeCover.kt`), `HomeKeyGesture.kt`, focus lost after the TV wakes `WakeFocusRescue.kt`; Home lost after an update or restart `HomeKeeper.kt` |
 | Button Mapper | `core/launcher/ButtonMapping*.kt`, `ButtonActionExecutor.kt`; UI `ui/screens/settings/ButtonMapper*` |
-| Phone / ADB setup, grants, compile | `core/launcher/LauncherSetupPage.kt` (phone page), `PhonePairingSession.kt`, `LocalAdbSetup.kt`; `src/full/.../LoopbackAdbSetup.kt` (Fire TV: `AdbTunnelVpnService`, since Fire OS refuses the TV's own connection) |
+| Phone / ADB setup, grants, compile | `core/launcher/LauncherSetupPage.kt` (phone page), `PhonePairingSession.kt`, `LocalAdbSetup.kt`; `src/full/.../LoopbackAdbSetup.kt` (Fire TV: `AdbTunnelVpnService`, since Fire OS refuses the TV's own connection); turning the TV's launcher off `StockLauncherSwitch.kt` |
 | Setup wizard | `ui/screens/setup/LauncherSetupWizard.kt` (stages; order set in `MainActivity` via `LauncherSetupGate`: sign-in first); QR first screen `PhoneSetupWelcome.kt` (phone signs in first: `SetupPhoneSignIn.kt`), drawn by `PhoneSetupPage.kt`, its "?" `SetupHelpDialog.kt`, the TV's debugging switches `PreflightChecklist.kt` (only when they stop the setup); TV-step fallback `SetupComputerSteps.kt`; end `SetupSuggestions.kt`, then `SetupFinish.kt` (optimize now or at standby: `core/launcher/LauncherIdleCompile.kt`); launcher tools in Settings `settings/LauncherDeviceTools.kt` |
 | Apps row, tiles, icon packs, backdrop | `ui/screens/home/ModernAppsRow.kt`, `AppsRowBackdrop.kt`; `core/apps/*`; `ui/components/InstalledAppCard*` |
 | Apps page | `ui/screens/apps/AppsScreen.kt` |

@@ -181,11 +181,8 @@
     <string name="launcher_tool_restore">"חזרה למסך הפתיחה של הטלוויזיה"</string>
     <string name="launcher_tool_restore_desc">"Home יפתח שוב את מסך הפתיחה שהגיע עם הטלוויזיה. עשו זאת לפני הסרת Nuvio."</string>
     <string name="launcher_tool_disable_stock">"כיבוי מסך הפתיחה של הטלוויזיה"</string>
-    <string name="launcher_tool_disable_stock_desc">"כך ל-Home יש רק את Nuvio לפתוח. אם Home מציג מסך שחור, הפעילו אותו שוב כאן."</string>
-    <string name="launcher_tool_disable_stock_confirm">"לכבות את מסך הפתיחה של הטלוויזיה? אם Home מציג מסך שחור, הפעילו אותו שוב בהגדרות ← מסך הפתיחה ← פתרון בעיות."</string>
     <string name="launcher_tool_uninstall_stock">"הסרת מסך הפתיחה של הטלוויזיה"</string>
     <string name="launcher_tool_uninstall_stock_desc">"כמו כיבוי, אבל נשאר כבוי גם אחרי הפעלה מחדש (Chromecast מפעיל אותו שוב). מסוכן יותר מאותה סיבה."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"להסיר את מסך הפתיחה של הטלוויזיה עבור המשתמש הזה? אם Home מציג מסך שחור, הפעילו אותו שוב בהגדרות ← מסך הפתיחה ← פתרון בעיות."</string>
     <string name="launcher_tool_enable_stock">"הפעלה מחדש של מסך הפתיחה של הטלוויזיה"</string>
     <string name="launcher_tool_enable_stock_desc">"מבטל את שתי הפעולות שלמעלה. השתמשו בזה אם Home מציג מסך שחור."</string>
     <string name="launcher_tool_needs_pairing">"הכלים האלה דורשים שההגדרה בטלפון תרוץ פעם אחת בטלוויזיה הזו. בחרו לחצן Home למעלה, הגדירו עם הטלפון ונסו שוב."</string>

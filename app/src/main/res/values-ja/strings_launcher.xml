@@ -177,11 +177,8 @@
     <string name="launcher_tool_restore">"テレビ標準のランチャーに戻す"</string>
     <string name="launcher_tool_restore_desc">"Homeで、テレビに元からあったランチャーが開くようになります。Nuvioをアンインストールする前に行ってください。"</string>
     <string name="launcher_tool_disable_stock">"テレビ標準のランチャーをオフにする"</string>
-    <string name="launcher_tool_disable_stock_desc">"Homeで開くのがNuvioだけになります。Homeで黒い画面になったら、ここでオンに戻してください。"</string>
-    <string name="launcher_tool_disable_stock_confirm">"テレビ標準のランチャーをオフにしますか？Homeで黒い画面になったら、設定 → ランチャー → トラブルシューティングでオンに戻してください。"</string>
     <string name="launcher_tool_uninstall_stock">"テレビ標準のランチャーを削除"</string>
     <string name="launcher_tool_uninstall_stock_desc">"オフと似ていますが、再起動後もオフのままです(Chromecastではオンに戻ります)。同じ理由でリスクは高めです。"</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"このユーザーからテレビ標準のランチャーを削除しますか？Homeで黒い画面になったら、設定 → ランチャー → トラブルシューティングでオンに戻してください。"</string>
     <string name="launcher_tool_enable_stock">"テレビ標準のランチャーをオンに戻す"</string>
     <string name="launcher_tool_enable_stock_desc">"上の2つを元に戻します。Homeで黒い画面になるときに使ってください。"</string>
     <string name="launcher_tool_needs_pairing">"これらのツールには、このテレビで一度スマホでの設定を済ませる必要があります。上の「Homeボタン」を選んでスマホで設定し、もう一度お試しください。"</string>

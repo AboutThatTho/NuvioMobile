@@ -179,11 +179,8 @@
     <string name="launcher_tool_restore">"Quay về trình khởi chạy của TV"</string>
     <string name="launcher_tool_restore_desc">"Nút Home sẽ lại mở trình khởi chạy có sẵn của TV. Hãy làm việc này trước khi gỡ Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Tắt trình khởi chạy của TV"</string>
-    <string name="launcher_tool_disable_stock_desc">"Khi đó Home chỉ còn Nuvio để mở. Nếu Home hiện màn hình đen, hãy bật lại ở đây."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Tắt trình khởi chạy của TV? Nếu Home hiện màn hình đen, hãy bật lại trong Cài đặt → Trình khởi chạy → Khắc phục sự cố."</string>
     <string name="launcher_tool_uninstall_stock">"Gỡ trình khởi chạy của TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"Giống như tắt, nhưng vẫn tắt sau khi khởi động lại (Chromecast sẽ bật lại). Rủi ro hơn vì cùng lý do."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Gỡ trình khởi chạy của TV cho người dùng này? Nếu Home hiện màn hình đen, hãy bật lại trong Cài đặt → Trình khởi chạy → Khắc phục sự cố."</string>
     <string name="launcher_tool_enable_stock">"Bật lại trình khởi chạy của TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Hoàn tác cả hai mục trên. Dùng khi Home hiện màn hình đen."</string>
     <string name="launcher_tool_needs_pairing">"Các công cụ này cần chạy thiết lập bằng điện thoại một lần trên TV này. Chọn Nút Home ở trên, thiết lập bằng điện thoại rồi thử lại."</string>

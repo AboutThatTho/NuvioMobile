@@ -15,8 +15,9 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
+import com.nuvio.tv.core.launcher.HomeKeeper
 import com.nuvio.tv.core.launcher.LauncherHost
-import com.nuvio.tv.core.launcher.LauncherSetup
+import com.nuvio.tv.core.launcher.LocalAdbSetupFactory
 import com.nuvio.tv.ui.navigation.Screen
 import com.nuvio.tv.ui.navigation.openParty
 import com.nuvio.tv.ui.screens.home.HomeViewModel
@@ -28,9 +29,8 @@ import com.nuvio.tv.ui.screens.home.HomeViewModel
 
 /**
  * The first-run setup (Home app, Home button, notifications), with Nuvio sign-in at its start when [needsSignIn]
- * ([onSignInFinished]: the caller's sign-in follow-up, which starts the account sync). An update can quietly
- * switch the Home button override off: if it was on and is off now, the setup reopens at the checklist with
- * a notice instead of leaving Home on the stock launcher.
+ * ([onSignInFinished]: the caller's sign-in follow-up, which starts the account sync). When an update
+ * took the Home button away and it couldn't be put back by itself, a pop-up offers to ([HomeKeeper]).
  *
  * Draws the wizard while it is needed and returns true; the caller shows nothing else then.
  */
@@ -43,13 +43,13 @@ fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignI
         return false
     }
     var showLauncherSetup by remember {
-        LauncherSetup.checkOverrideLost(activity)
         mutableStateOf(!LauncherSetupWizardPrefs.isDone(activity))
     }
     // Settings → Home Button opens the whole setup again (LauncherSetupWizardPrefs.openFromStart).
     // Only requests made after this point: an activity restart must not replay an old one.
     val handledRequests = remember { LauncherSetupWizardPrefs.openRequests.value }
     val openRequest by LauncherSetupWizardPrefs.openRequests.collectAsState()
+    LaunchedEffect(Unit) { HomeKeeper.start(activity) }
     LaunchedEffect(openRequest) { if (openRequest > handledRequests) showLauncherSetup = true }
     if (showLauncherSetup) {
         LauncherSetupWizard(
@@ -57,9 +57,21 @@ fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignI
             onSignInFinished = onSignInFinished,
             onFinished = {
                 LauncherSetupWizardPrefs.markDone(activity)
+                HomeKeeper.dismiss(activity)
                 showLauncherSetup = false
             }
         )
+    } else {
+        val problem by HomeKeeper.problem.collectAsState()
+        problem?.let {
+            HomeProblemDialog(
+                problem = it,
+                adbSetup = remember { LocalAdbSetupFactory.create(activity) },
+                onSetUpWithPhone = { LauncherSetupWizardPrefs.openFromStart(activity) },
+                onSetUpOnTv = { LauncherSetupWizardPrefs.reopen(activity) },
+                onDismiss = { HomeKeeper.dismiss(activity) }
+            )
+        }
     }
     return showLauncherSetup
 }

@@ -177,11 +177,8 @@
     <string name="launcher_tool_restore">"টিভির নিজের লঞ্চারে ফিরুন"</string>
     <string name="launcher_tool_restore_desc">"হোম আবার টিভির সঙ্গে আসা লঞ্চার খুলবে। Nuvio আনইনস্টল করার আগে এটি করুন।"</string>
     <string name="launcher_tool_disable_stock">"টিভির নিজের লঞ্চার বন্ধ করুন"</string>
-    <string name="launcher_tool_disable_stock_desc">"তখন হোমের খোলার জন্য শুধু Nuvio থাকে। হোমে কখনও কালো স্ক্রিন এলে এখানে এটি আবার চালু করুন।"</string>
-    <string name="launcher_tool_disable_stock_confirm">"টিভির নিজের লঞ্চার বন্ধ করবেন? হোমে কখনও কালো স্ক্রিন এলে সেটিংস → লঞ্চার → সমস্যা সমাধান থেকে এটি আবার চালু করুন।"</string>
     <string name="launcher_tool_uninstall_stock">"টিভির নিজের লঞ্চার সরান"</string>
     <string name="launcher_tool_uninstall_stock_desc">"বন্ধ করার মতোই, তবে রিস্টার্টের পরেও বন্ধ থাকে (Chromecast এটি আবার চালু করে)। একই কারণে ঝুঁকি বেশি।"</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"এই ব্যবহারকারীর জন্য টিভির নিজের লঞ্চার সরাবেন? হোমে কখনও কালো স্ক্রিন এলে সেটিংস → লঞ্চার → সমস্যা সমাধান থেকে এটি আবার চালু করুন।"</string>
     <string name="launcher_tool_enable_stock">"টিভির নিজের লঞ্চার আবার চালু করুন"</string>
     <string name="launcher_tool_enable_stock_desc">"উপরের দুটিই ফিরিয়ে নেয়। হোমে কালো স্ক্রিন দেখালে এটি ব্যবহার করুন।"</string>
     <string name="launcher_tool_needs_pairing">"এই টুলগুলোর জন্য এই টিভিতে একবার ফোন দিয়ে সেটআপ করা থাকতে হবে। উপরে হোম বোতাম বাছুন, ফোন দিয়ে সেট আপ করুন, তারপর আবার চেষ্টা করুন।"</string>

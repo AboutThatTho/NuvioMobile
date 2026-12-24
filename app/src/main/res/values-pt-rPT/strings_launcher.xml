@@ -176,11 +176,8 @@
     <string name="launcher_tool_restore">"Voltar ao launcher da TV"</string>
     <string name="launcher_tool_restore_desc">"Início volta a abrir o launcher que veio com a TV. Faça isto antes de desinstalar o Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Desligar o launcher da TV"</string>
-    <string name="launcher_tool_disable_stock_desc">"Assim, Início só tem o Nuvio para abrir. Se Início mostrar um ecrã preto, volte a ligá-lo aqui."</string>
-    <string name="launcher_tool_disable_stock_confirm">"Desligar o launcher da TV? Se Início mostrar um ecrã preto, volte a ligá-lo em Definições → Launcher → Resolução de problemas."</string>
     <string name="launcher_tool_uninstall_stock">"Remover o launcher da TV"</string>
     <string name="launcher_tool_uninstall_stock_desc">"É como desligá-lo, mas continua desligado após reiniciar (um Chromecast volta a ligá-lo). Mais arriscado pelo mesmo motivo."</string>
-    <string name="launcher_tool_uninstall_stock_confirm">"Remover o launcher da TV para este utilizador? Se Início mostrar um ecrã preto, volte a ligá-lo em Definições → Launcher → Resolução de problemas."</string>
     <string name="launcher_tool_enable_stock">"Voltar a ligar o launcher da TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Anula as duas opções acima. Use se Início mostrar um ecrã preto."</string>
     <string name="launcher_tool_needs_pairing">"Estas ferramentas precisam que a configuração pelo telemóvel tenha sido feita uma vez nesta TV. Selecione Botão Início acima, configure com o telemóvel e tente de novo."</string>
