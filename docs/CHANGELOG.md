@@ -169,6 +169,7 @@ Everything since 1.2.6-beta.1.
 - "Getting things set up" no longer appears every time the TV wakes.
 - Updates are checked when the TV wakes, and a downloaded one can install during standby.
 - "Leave Remote Buttons to the TV", for TVs where holding the volume button stops working.
+- The side menu no longer opens without a highlight, ignoring the remote, when Left and Right are pressed quickly.
 - Smooth Volume Buttons is on by default.
 - Button Mapper can open recent apps, and a normal Back press works when a long or double press is mapped.
 - Links that open Music, Live TV, nuTube or a search from other apps.
