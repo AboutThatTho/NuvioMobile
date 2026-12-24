@@ -25,6 +25,7 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import com.nuvio.tv.livetv.mui.MuiChrome
 import com.nuvio.tv.livetv.mui.NavChrome
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlin.math.roundToInt
@@ -36,6 +37,13 @@ import kotlin.math.roundToInt
  */
 @Composable
 internal fun rememberMenuPillAlways(): Boolean = rememberIsPhoneDevice() && !rememberUprightLayout()
+
+/** Whether the menu's pill shows on this page at all ([mobilePage]): the one of the page before is still there while they swap. */
+internal val LocalPageHasPill = compositionLocalOf { true }
+
+/** The menu's pill is on this page: always on a phone or tablet held sideways, on a TV with Modern Sidebar on. */
+@Composable
+private fun rememberPillHere(): Boolean = (rememberMenuPillAlways() || MuiChrome.reserveNavPill) && LocalPageHasPill.current
 
 /** Where the Back button beside the menu's pill ends, in px from the screen's start; 0 without one ([mobilePage]). */
 internal val LocalBackBesidePill = compositionLocalOf<IntState?> { null }
@@ -55,13 +63,13 @@ private fun LayoutCoordinates.startInRoot(rtl: Boolean): Int {
 }
 
 /**
- * A page's top row on a phone or tablet held sideways: it starts after the menu's pill and its middle is level with the
+ * A page's top row where the menu's pill shows: it starts after the menu's pill and its middle is level with the
  * pill's, as on Music and Live TV. What comes under the row starts below the pill. [top]: how far down the page the row is
  * without it. The pill's size is kept while the menu is open, so the row doesn't move under it.
  */
 @Composable
 internal fun Modifier.besideMenuPill(top: Dp, gap: Dp = NuvioTheme.spacing.sm): Modifier {
-    if (!rememberMenuPillAlways()) return this
+    if (!rememberPillHere()) return this
     val pill = remember { IntArray(3) } // Its end, middle and bottom
     val back = LocalBackBesidePill.current
     var rowStart by remember { mutableIntStateOf(0) }
@@ -87,9 +95,9 @@ internal fun Modifier.besideMenuPill(top: Dp, gap: Dp = NuvioTheme.spacing.sm): 
         }
 }
 
-/** Where a page without a top row starts: below the menu's pill when that is always there, else [usual]. */
+/** Where a page without a top row starts: below the menu's pill when it has one, else [usual]. */
 @Composable
-internal fun underMenuPill(usual: Dp): Dp = if (rememberMenuPillAlways()) maxOf(usual, 68.dp) else usual
+internal fun underMenuPill(usual: Dp): Dp = if (rememberPillHere()) maxOf(usual, 68.dp) else usual
 
 /** The side menu to draw, from the settings [modern] and [collapsed] (hidden until opened), in that order. */
 @Composable
