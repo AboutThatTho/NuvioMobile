@@ -376,7 +376,7 @@ internal fun activateNotification(context: Context, item: LauncherNotificationIt
 }
 
 /** The time a notification came in, in the launcher's 12 or 24-hour setting. */
-private fun formatPostTime(context: Context, postTime: Long): String = runCatching {
+internal fun formatPostTime(context: Context, postTime: Long): String = runCatching {
     DateTimeFormatter.ofPattern(if (LauncherClockFormat.is24(context)) "HH:mm" else "h:mm a")
         .withZone(ZoneId.systemDefault())
         .format(Instant.ofEpochMilli(postTime))

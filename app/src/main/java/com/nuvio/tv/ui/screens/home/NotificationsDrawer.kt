@@ -71,9 +71,6 @@ import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.quietTap
 import com.nuvio.tv.ui.util.spokenHeading
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 @Composable
 fun NotificationsDrawer(
@@ -430,7 +427,7 @@ private fun NotificationsDrawerContent(
                                         }
 
                                         Text(
-                                            text = formatPostTime(item.postTime),
+                                            text = formatPostTime(LocalContext.current, item.postTime),
                                             style = MaterialTheme.typography.labelSmall,
                                             color = Color.White.copy(alpha = 0.62f)
                                         )
@@ -500,13 +497,4 @@ private fun NotificationsDrawerContent(
             }
         }
     }
-}
-
-private fun formatPostTime(postTime: Long): String {
-    return runCatching {
-        val instant = Instant.ofEpochMilli(postTime)
-        DateTimeFormatter.ofPattern("HH:mm")
-            .withZone(ZoneId.systemDefault())
-            .format(instant)
-    }.getOrDefault("")
 }
