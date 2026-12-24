@@ -558,7 +558,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileGuidePanel.kt`: playingInGuide()
 - `MobileHold.kt`: mobileHold()
 - `MobileHomeHero.kt`: MobileHomeHeroActions(), LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
-- `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), TABLET_DP, rememberIsPhoneDevice()
+- `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice()
 - `MobileNoHighlight.kt`: noTouchHighlight()
 - `MobileOverlayList.kt`: OverlayTouch, MobileOverlayTouch(), overlayTap(), mobileTapBeside(), mobileTapWithin(), MobileMenuBackdrop()
 - `MobilePip.kt`: mobilePipFraction(), mobilePipDrag()
@@ -601,8 +601,9 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioOverlay.kt`: NUVIO_OVERLAY_HEIGHT, overlayShape(), overlayEdge(), NuvioOverlayButton()
 - `NuvioPageTop.kt`: NuvioPageTop()
 - `NuvioParts.kt`: NuvioSwitch(), NuvioGroupHeading(), NuvioMessage(), nuvioFieldLook(), nuvioRowLook(), LocalNuvioDensity, NuvioSectionHeading()
+- `NuvioSettingsDrop.kt`: SettingsButtonPlace, rememberSettingsButton(), NuvioSettingsDropDown(), endCircle()
 - `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, nuvioLift(), NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_HEIGHT, skinTabFill(), +3
-- `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioPosterRing(), nuvioPosterLift(), nuvioTileLook(), NuvioTile(), outsideOutline()
+- `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioPosterRing(), nuvioPosterLift(), nuvioCardGlow(), nuvioTileLook(), NuvioTile(), outsideOutline()
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale(), +1
 - `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), distanceToStart(), distanceToEnd()
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
@@ -936,7 +937,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings()
-- `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), NuTubePanel(), RecordEarlyPicker(), RecordLatePicker()
+- `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), NuTubePanel(), RecordEarlyPicker(), RecordLatePicker(), +2
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
@@ -1290,6 +1291,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioButtonsTest.kt`: NuvioButtonsTest
 - `NuvioMenuRowTest.kt`: NuvioMenuRowTest
 - `NuvioPartsTest.kt`: NuvioPartsTest
+- `NuvioSettingsDropTest.kt`: NuvioSettingsDropTest
 - `NuvioTileTest.kt`: NuvioTileTest
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
@@ -2709,7 +2711,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiProgramInfoDialog.kt`: MuiProgramInfoDialog()
 - `MuiRecordGame.kt`: muiLengthLabel(), MuiRecordGameDialog()
 - `MuiScheduleRecording.kt`: MuiScheduleRecording()
-- `MuiSearch.kt`: MuiSearchTab, tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchTabs(), MuiSearchSettingsPanel()
+- `MuiSearch.kt`: MuiSearchTab, tabsFor(), muiSearchStartTab(), MuiSearchModel, rememberMuiSearch(), MuiSearchTabs(), MuiSearchSettingsPanel(), after()
 - `MuiSports.kt`: CARD_W, CARD_H, MuiSportsScreen(), rightEdgeFade(), Note(), sportVector(), LeagueDisc(), rememberLeagueLogo(), rememberTeamLogoUrl(), MuiTeamLogo(), +26
 - `MuiSportsPanel.kt`: MuiSportsSidePanel(), PanelScoreBand()
 - `MuiTheme.kt`: MuiSyncColors(), MuiTheme(), MuiSound, muiKeySound(), MuiPlayingBars(), MuiMarks, MuiLeagueMark(), officialLeagueColor(), lighter(), deepen(), +12
@@ -2731,7 +2733,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MultiviewScreen.kt`: MultiviewScreen(), MultiviewReturn
 - `MultiviewSessionCore.kt`: MultiviewLayout, MultiviewBufferBudget, MultiviewPanePlayback, MultiviewPanePlayer, MultiviewAudioFocus, MultiviewSessionCore
 - `MultiviewSourcePolicy.kt`: MultiviewSourcePolicy
-- `MultiviewUiPolicy.kt`: MultiviewPaneBounds, MultiviewDirection, multiviewPaneBounds(), multiviewVisiblePane(), multiviewNextPane(), MULTIVIEW_OVERLAY_MS, multiviewOverlaysStay(), multiviewPaneKeepsLabel(), multiviewPaneUsesVideoWindow(), MULTIVIEW_MAX_GRID_WINDOWS, +11
+- `MultiviewUiPolicy.kt`: MultiviewPaneBounds, MultiviewDirection, multiviewPaneBounds(), multiviewVisiblePane(), multiviewNextPane(), MULTIVIEW_OVERLAY_MS, multiviewOverlaysStay(), multiviewPaneKeepsLabel(), multiviewPaneUsesVideoWindow(), MULTIVIEW_MAX_GRID_WINDOWS, +13
 - `MultiviewVideoWindows.kt`: MultiviewVideoWindows
 - `MultiviewViewModel.kt`: MultiviewViewModel
 
@@ -3134,7 +3136,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MonochromePosterPlaceholder.kt`: MonochromePosterPlaceholder()
 - `NuvioDialog.kt`: NuvioDialog()
 - `NuvioScrollDefaults.kt`: NuvioScrollDefaults
-- `NuvioSettingsDrop.kt`: SettingsButtonPlace, rememberSettingsButton(), NuvioSettingsDropDown(), endCircle()
 - `P2pConsentDialog.kt`: P2pConsentDialog()
 - `PlaceholderShimmer.kt`: rememberPlaceholderShimmerOffsetState(), placeholderCardShimmer()
 - `PlayManualOverrideDialog.kt`: PlayManualOverrideDialog()

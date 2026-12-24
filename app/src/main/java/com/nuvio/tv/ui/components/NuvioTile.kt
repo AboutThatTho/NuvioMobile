@@ -71,6 +71,10 @@ fun nuvioPosterLift(style: PosterCardStyle): Float =
 @Composable
 private fun nuvioTileGlow(): Color? = NuvioTheme.colors.FocusRing.takeIf { NuvioTheme.skin.glow && !PerformanceMode.active.value }
 
+/** The theme's glow round a highlighted card that draws its own border; none in a theme without it. */
+@Composable
+internal fun nuvioCardGlow(): Glow = nuvioTileGlow()?.let { Glow(it.copy(alpha = 0.65f), NuvioTheme.spacing.md) } ?: Glow.None
+
 /**
  * How a tile looks: clipped to [shape] and filled with [fill] (none for a picture), with [edge] round it at rest, and the
  * highlight while [focused]. It goes on the part that is highlighted: the whole card, or only its picture when the title
@@ -121,7 +125,6 @@ fun NuvioTile(
 ) {
     var width by remember { mutableStateOf(0.dp) }
     val density = LocalDensity.current
-    val glow = nuvioTileGlow()
     val phone = rememberIsPhoneDevice()
     Card(
         onClick = onClick,
@@ -140,9 +143,7 @@ fun NuvioTile(
         glow = CardDefaults.glow(
             focusedGlow = when {
                 phone -> Glow.None
-                ownGlow != null -> ownGlow
-                glow == null -> Glow.None
-                else -> Glow(glow.copy(alpha = 0.65f), NuvioTheme.spacing.md)
+                else -> ownGlow ?: nuvioCardGlow()
             }
         ),
         content = content

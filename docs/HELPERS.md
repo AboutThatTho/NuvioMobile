@@ -214,6 +214,7 @@ to change a line, change the KDoc.
   - `nuvioTileRing()`: The ring round a highlighted tile, for a card that draws its own border (LightweightCard).
   - `nuvioPosterRing()`: A Nuvio poster's ring and growth in the theme, for a card that draws itself; none where the page's [style] has none (a phone).
   - `nuvioPosterLift()`
+  - `nuvioCardGlow()`: The theme's glow round a highlighted card that draws its own border; none in a theme without it.
   - `nuvioTileLook()`: How a tile looks: clipped to [shape] and filled with [fill] (none for a picture), with [edge] round it at rest, and the highlight while [focused].
   - `NuvioTile()`: A tile that takes the remote (OK, hold OK) and the finger (tap, press and hold) itself.
   - `outsideOutline()`: [shape]'s outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric.

@@ -56,6 +56,8 @@ data class SkinParts(
     val fieldCorner: Dp = NuvioRadii.tokens.md,
     /** Buttons and cards over artwork (Home's top bar). */
     val overlayCorner: Dp = 10.dp,
+    /** The small outlined marks beside a title (its age rating, "Ended"). */
+    val badgeCorner: Dp = 6.dp,
     /** Dialogs and menus. */
     val dialogCorner: Dp = NuvioRadii.tokens.xl,
     /** The ring round a highlighted tile. */

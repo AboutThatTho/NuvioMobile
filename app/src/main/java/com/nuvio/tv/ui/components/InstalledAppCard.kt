@@ -58,6 +58,7 @@ import androidx.tv.material3.Border
 import androidx.tv.material3.Card
 import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.ExperimentalTvMaterial3Api
+import androidx.tv.material3.Glow
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.core.apps.InstalledApp
@@ -88,10 +89,8 @@ fun InstalledAppCard(
     quietFocus: Boolean = false,
     /** Applied to the whole tile (e.g. Modifier.animateItem() so a reorder slides it), not just its card. */
     rootModifier: Modifier = Modifier,
-    /** The same corner, focus ring and focus zoom as the poster cards, so an app tile is not bigger than its neighbours. */
+    /** The same corner as the poster cards; the ring, the growth and the glow are the theme's, as theirs. */
     cornerRadius: Dp = PosterCardDefaults.Style.cornerRadius,
-    focusedBorderWidth: Dp = PosterCardDefaults.Style.focusedBorderWidth,
-    focusedScale: Float = PosterCardDefaults.Style.focusedScale,
     /** The Apps page and gear panel: their own tile shape (Settings → Launcher), not the Home row's. */
     menu: Boolean = false,
     /** Width over height for a banner tile, when the row should be as tall as the poster cards (null: 16:9). */
@@ -163,11 +162,12 @@ fun InstalledAppCard(
                     else -> Border.None
                 },
                 focusedBorder = if (quietFocus) Border.None else Border(
-                    BorderStroke(if (moving) 4.dp else focusedBorderWidth, if (moving) NuvioTheme.colors.Secondary else NuvioTheme.colors.FocusRing),
+                    BorderStroke(if (moving) 4.dp else NuvioTheme.skin.parts.tileRing, if (moving) NuvioTheme.colors.Secondary else NuvioTheme.colors.FocusRing),
                     shape = cardShape
                 )
             ),
-            scale = CardDefaults.scale(focusedScale = if (quietFocus) 1f else if (moving) 1.14f else focusedScale)
+            scale = CardDefaults.scale(focusedScale = if (quietFocus) 1f else if (moving) 1.14f else nuvioTileLift(width, NuvioTheme.skin.parts.tileLift)),
+            glow = CardDefaults.glow(focusedGlow = if (quietFocus) Glow.None else nuvioCardGlow())
         ) {
             Box(Modifier.fillMaxSize().alpha(if (dimmed) DIMMED_ALPHA else 1f), contentAlignment = Alignment.Center) {
                 if (isPill) {

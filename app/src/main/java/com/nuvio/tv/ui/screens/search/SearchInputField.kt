@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.search
 
+import com.nuvio.tv.ui.components.skinShape
 import com.nuvio.tv.ui.util.isRtlLayout
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.os.SystemClock
@@ -23,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.focusGroup
@@ -107,11 +107,11 @@ internal fun SearchInputField(
                     .border(
                         width = if (isDiscoverButtonFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.hairline,
                         color = if (isDiscoverButtonFocused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border,
-                        shape = RoundedCornerShape(NuvioTheme.radii.md)
+                        shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
                     )
                     .background(
                         color = NuvioTheme.colors.BackgroundCard,
-                        shape = RoundedCornerShape(NuvioTheme.radii.md)
+                        shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
                     )
             ) {
                 Icon(
@@ -203,11 +203,11 @@ internal fun SearchInputField(
                         .border(
                             width = if (isVoiceButtonFocused || isVoiceListening) NuvioTheme.spacing.xxs else NuvioTheme.spacing.hairline,
                             color = if (isVoiceListening) themeAccent else if (isVoiceButtonFocused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border,
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
+                            shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
                         )
                         .background(
                             color = if (isVoiceListening) themeAccent.copy(alpha = 0.15f) else NuvioTheme.colors.BackgroundCard,
-                            shape = RoundedCornerShape(NuvioTheme.radii.md)
+                            shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
                         )
                 ) {
                     Icon(
@@ -309,7 +309,7 @@ internal fun SearchInputField(
                 }
             ),
             singleLine = true,
-            shape = RoundedCornerShape(NuvioTheme.radii.md),
+            shape = skinShape(NuvioTheme.skin.parts.fieldCorner),
             placeholder = {
                 Text(
                     text = placeholder,
@@ -349,11 +349,11 @@ internal fun SearchInputField(
                     .border(
                         width = if (isClearButtonFocused) NuvioTheme.spacing.xxs else NuvioTheme.spacing.hairline,
                         color = if (isClearButtonFocused) NuvioTheme.colors.FocusRing else NuvioTheme.colors.Border,
-                        shape = RoundedCornerShape(NuvioTheme.radii.md)
+                        shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
                     )
                     .background(
                         color = NuvioTheme.colors.BackgroundCard,
-                        shape = RoundedCornerShape(NuvioTheme.radii.md)
+                        shape = skinShape(NuvioTheme.skin.parts.fieldCorner)
                     )
             ) {
                 Icon(
