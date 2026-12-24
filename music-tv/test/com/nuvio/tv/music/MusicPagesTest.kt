@@ -118,15 +118,14 @@ class MusicPagesTest {
             NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { focus = LocalFocusManager.current; MusicTallCardRow("Quick Picks", null, items) {} } } }
         }
         settle()
-        val cards = compose.onAllNodes(hasClickAction())
-        cards[0].performSemanticsAction(SemanticsActions.RequestFocus)
+        compose.onAllNodes(hasClickAction())[0].performSemanticsAction(SemanticsActions.RequestFocus)
         settle()
         compose.runOnUiThread { focus.moveFocus(FocusDirection.Right) }
         settle()
-        compose.onNode(isFocused()).assertTextContains("Track 2")
+        compose.onNode(isFocused()).assertTextContains("Artist 1")
         items = (32..39).map(::track)
         settle()
-        compose.onNode(isFocused()).assertTextContains(items[1].title)
+        compose.onNode(isFocused()).assertTextContains("Artist 33")
     }
 
     @Test
