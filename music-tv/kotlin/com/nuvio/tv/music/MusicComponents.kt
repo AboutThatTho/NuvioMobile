@@ -115,6 +115,8 @@ import kotlinx.coroutines.launch
  * A row of cards that scrolls like the rows on Home: the highlighted card stays at the left edge and the row slides
  * under it, and coming into the row from above or below lands on the card you were last on (the first time: the first
  * card), never on whichever card happens to be under the highlight. Give the first card [first] as its modifier.
+ * Don't give a refreshed list's cards their song as key: the highlighted card would go with its song, and the highlight
+ * with it to the top of the page.
  */
 @Composable
 internal fun MusicCardRow(
@@ -449,12 +451,7 @@ internal fun MusicShelfRow(
         }
         Spacer(Modifier.height(10.dp))
         MusicCardRow(square = shelf.items.any { !it.isVideo }) { first ->
-            itemsIndexed(
-                items = shelf.items,
-                key = { index, item ->
-                    "${item.videoId ?: item.browseId ?: item.title}#$index"
-                }
-            ) { index, item ->
+            itemsIndexed(shelf.items) { index, item ->
                 MusicCard(
                     item = item,
                     modifier = if (index == 0) first else Modifier,
