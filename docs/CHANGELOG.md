@@ -182,6 +182,8 @@ Everything since 1.2.6-beta.1.
 - The Dolby Vision Profile 7 to 8.1 converter is back.
 - Better On Demand matching, including Fix Match.
 - On Demand: Tidy View's cards follow the card size and corners you choose for the page.
+- Playback stats show how many parallel connections are in use, and the speed and total data of each one.
+- Holding OK on a title's Play button goes straight to its sources, while a press starts playing (with auto-play on). A half-watched title also offers Start from Beginning.
 
 ### Quick Settings
 

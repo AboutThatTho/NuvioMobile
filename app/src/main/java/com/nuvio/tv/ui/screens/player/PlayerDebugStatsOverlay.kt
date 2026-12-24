@@ -77,6 +77,7 @@ internal data class DebugStat(
     )
 }
 
+@OptIn(UnstableApi::class)
 internal data class PlayerSnapshot(
     val aheadMs: Long,
     val videoBitrate: Int,
@@ -88,7 +89,8 @@ internal data class PlayerSnapshot(
     val playWhenReady: Boolean = false,
     val buffering: Boolean = false,
     val ready: Boolean = false,
-    val positionMs: Long = 0L
+    val positionMs: Long = 0L,
+    val connections: ParallelConnectionMeter? = null
 )
 
 @OptIn(UnstableApi::class)
@@ -99,9 +101,6 @@ internal fun PlayerDebugStatsOverlay(
 ) {
     val context = LocalContext.current
     val sampler = remember { DebugStatsSampler(context) }
-    val labelMeasurer = rememberTextMeasurer()
-    val density = LocalDensity.current
-    val labelStyle = LocalTextStyle.current.merge(LabelStyle)
     var stats by remember { mutableStateOf(emptyList<DebugStat>()) }
     var probedFileSize by remember { mutableStateOf<Long?>(null) }
 
@@ -140,7 +139,8 @@ internal fun PlayerDebugStatsOverlay(
                     playWhenReady = it.playWhenReady,
                     buffering = it.playbackState == Player.STATE_BUFFERING,
                     ready = it.playbackState == Player.STATE_READY,
-                    positionMs = it.currentPosition
+                    positionMs = it.currentPosition,
+                    connections = viewModel.getConnectionMeter()
                 )
             }
             val streamUrl = viewModel.getCurrentStreamUrl()
@@ -151,7 +151,14 @@ internal fun PlayerDebugStatsOverlay(
     }
 
     if (stats.isEmpty()) return
+    DebugStatsPanel(stats, modifier)
+}
 
+@Composable
+internal fun DebugStatsPanel(stats: List<DebugStat>, modifier: Modifier = Modifier) {
+    val labelMeasurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val labelStyle = LocalTextStyle.current.merge(LabelStyle)
     Column(
         modifier = modifier
             .clip(RoundedCornerShape(8.dp))
@@ -245,6 +252,7 @@ private class DebugStatsSampler(context: Context) {
     private var faultSamples = 0
     private var headroomMisses = 0
     private var usenetUrl: String? = null
+    private val connectionStats = ConnectionStats()
     private val providerBytes = mutableMapOf<Int, Long>()
     private val providerActiveAtMs = mutableMapOf<Int, Long>()
     private var lastProviderSampleAtMs = 0L
@@ -275,6 +283,7 @@ private class DebugStatsSampler(context: Context) {
         stalledStat(snapshot, live)?.let(::add)
         add(bitrateStat(snapshot))
         add(networkStat())
+        addAll(connectionStats.sample(snapshot?.connections, now))
         if (live != null) addAll(usenetStats(live, now))
         live?.let {
             lastMissing = it.missing

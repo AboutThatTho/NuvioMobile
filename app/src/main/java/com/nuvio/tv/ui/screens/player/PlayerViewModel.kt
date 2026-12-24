@@ -257,6 +257,9 @@ class PlayerViewModel @Inject constructor(
     internal fun getPlaybackMemorySnapshot(): PlaybackMemorySnapshot =
         controller.capturePlaybackMemorySnapshot()
 
+    @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
+    internal fun getConnectionMeter(): ParallelConnectionMeter? = controller.mediaSourceFactory.connectionMeter
+
     fun stopAndRelease() {
         postPlayRecommendationController.stop()
         // Let go of the picture before the player is shut down. On some boxes (Xiaomi and
