@@ -22,6 +22,7 @@ import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.ui.components.CatalogRowSection
 import com.nuvio.tv.ui.components.CollectionRowSection
 import com.nuvio.tv.ui.testing.asTelevision
+import com.nuvio.tv.ui.testing.TabletPill
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
@@ -39,7 +40,8 @@ import org.robolectric.annotation.GraphicsMode
 @Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class HomeRowTilesTest {
-    @get:Rule val compose = createComposeRule()
+    @get:Rule(order = 1) val compose = createComposeRule()
+    @get:Rule(order = 0) val tablet = TabletPill()
 
     private val pressed = mutableListOf<String>()
     private val folders = listOf(CollectionFolder("a", "Pixar", coverEmoji = "🎬"), CollectionFolder("b", "Studio Ghibli and friends"))
@@ -114,5 +116,14 @@ class HomeRowTilesTest {
     fun `nothing is cut off in the Grid`() {
         show { Grid() }
         compose.assertNothingCutOff { settle() }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun `on a tablet the Grid starts below the menu's pill`() {
+        tablet.touch()
+        show { tablet.Page { Grid() } }
+        settle()
+        tablet.assertClear(compose, "grid")
     }
 }

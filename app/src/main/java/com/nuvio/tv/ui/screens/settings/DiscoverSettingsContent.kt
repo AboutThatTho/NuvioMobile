@@ -338,7 +338,8 @@ private fun DiscoverLeaveOutDialog(
 @Composable
 internal fun DiscoverThumbsPage(
     entries: List<DiscoverRatingEntry>,
-    onRate: (DiscoverRatingEntry, DiscoverRating?) -> Unit
+    onRate: (DiscoverRatingEntry, DiscoverRating?) -> Unit,
+    titleModifier: Modifier = Modifier
 ) {
     var editing by remember { mutableStateOf<DiscoverRatingEntry?>(null) }
     val first = remember { FocusRequester() }
@@ -355,7 +356,8 @@ internal fun DiscoverThumbsPage(
     ) {
         SettingsDetailHeader(
             title = stringResource(R.string.discover_your_thumbs),
-            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.discover_your_thumbs_page_sub, R.string.touch_thumbs_sub))
+            subtitle = stringResource(com.nuvio.tv.mobile.touchHint(R.string.discover_your_thumbs_page_sub, R.string.touch_thumbs_sub)),
+            modifier = titleModifier
         )
         SettingsGroupCard(modifier = Modifier.fillMaxWidth().weight(1f)) {
             LazyColumn(

@@ -73,10 +73,11 @@ internal fun LibraryViewModeRow(
     primaryFocusRequester: FocusRequester,
     onSelected: (LibraryViewMode) -> Unit,
     /** Optional action pinned to the right of the tabs (used for the cloud refresh button). */
-    trailing: (@Composable () -> Unit)? = null
+    trailing: (@Composable () -> Unit)? = null,
+    modifier: Modifier = Modifier
 ) {
     com.nuvio.tv.ui.components.TabLine { Row( // Fork: Up lands on the tab you are on
-        modifier = Modifier.fillMaxWidth(),
+        modifier = modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = androidx.compose.ui.Alignment.CenterVertically
     ) {
