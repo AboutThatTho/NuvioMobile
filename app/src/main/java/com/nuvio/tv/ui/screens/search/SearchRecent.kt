@@ -109,7 +109,7 @@ internal fun RecentSearchesSection(
                     containerColor = NuvioTheme.colors.BackgroundCard,
                     contentColor = NuvioTheme.colors.TextPrimary,
                     focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                    focusedContentColor = NuvioTheme.colors.Primary
+                    focusedContentColor = NuvioTheme.colors.FocusContent
                 ),
                 shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))
             ) {
@@ -169,7 +169,7 @@ internal fun RecentSearchesSection(
                             containerColor = NuvioTheme.colors.BackgroundCard,
                             contentColor = NuvioTheme.colors.TextPrimary,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
+                            focusedContentColor = NuvioTheme.colors.FocusContent
                         ),
                         scale = ButtonDefaults.scale(focusedScale = 1f),
                         shape = ButtonDefaults.shape(RoundedCornerShape(NuvioTheme.radii.md))

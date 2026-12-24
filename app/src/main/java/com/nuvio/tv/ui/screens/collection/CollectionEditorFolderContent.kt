@@ -404,7 +404,7 @@ fun FolderEditorContent(
                             containerColor = if (coverMode == "none") NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
                             contentColor = if (coverMode == "none") NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
+                            focusedContentColor = NuvioTheme.colors.FocusContent
                         ),
                         border = ButtonDefaults.border(
                             border = if (coverMode == "none") Border(
@@ -434,7 +434,7 @@ fun FolderEditorContent(
                             containerColor = if (coverMode == "emoji") NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
                             contentColor = if (coverMode == "emoji") NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
+                            focusedContentColor = NuvioTheme.colors.FocusContent
                         ),
                         border = ButtonDefaults.border(
                             border = if (coverMode == "emoji") Border(
@@ -467,7 +467,7 @@ fun FolderEditorContent(
                             containerColor = if (coverMode == "image") NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
                             contentColor = if (coverMode == "image") NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
+                            focusedContentColor = NuvioTheme.colors.FocusContent
                         ),
                         border = ButtonDefaults.border(
                             border = if (coverMode == "image") Border(
@@ -676,7 +676,7 @@ fun FolderEditorContent(
                                 containerColor = if (isSelected) NuvioTheme.colors.Secondary.copy(alpha = 0.3f) else NuvioTheme.colors.BackgroundCard,
                                 contentColor = if (isSelected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextSecondary,
                                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.Primary
+                                focusedContentColor = NuvioTheme.colors.FocusContent
                             ),
                             border = ButtonDefaults.border(
                                 border = if (isSelected) Border(
@@ -959,7 +959,7 @@ fun FolderEditorContent(
                                 containerColor = NuvioTheme.colors.BackgroundElevated,
                                 contentColor = NuvioTheme.colors.TextSecondary,
                                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.Primary
+                                focusedContentColor = NuvioTheme.colors.FocusContent
                             ),
                             border = ButtonDefaults.border(
                                 focusedBorder = Border(
@@ -980,7 +980,7 @@ fun FolderEditorContent(
                             containerColor = if (isMoving) NuvioTheme.colors.Secondary else NuvioTheme.colors.BackgroundCard,
                             contentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.TextSecondary,
                             focusedContainerColor = if (isMoving) NuvioTheme.colors.SecondaryVariant else NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.Primary
+                            focusedContentColor = if (isMoving) NuvioTheme.colors.OnSecondary else NuvioTheme.colors.FocusContent
                         ),
                         border = ButtonDefaults.border(
                             focusedBorder = Border(

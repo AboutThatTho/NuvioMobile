@@ -539,7 +539,7 @@ private fun RatingOrderRow(
                             },
                             contentColor = NuvioTheme.colors.TextSecondary.copy(alpha = contentAlpha),
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary,
+                            focusedContentColor = NuvioTheme.colors.FocusContent,
                             disabledContainerColor = if (flat) {
                                 NuvioTheme.colors.BackgroundElevated.copy(alpha = 0.25f)
                             } else {

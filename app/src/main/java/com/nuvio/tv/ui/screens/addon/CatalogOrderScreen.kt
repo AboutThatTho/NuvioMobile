@@ -500,7 +500,7 @@ private fun CatalogOrderCard(
                             containerColor = NuvioTheme.colors.BackgroundCard,
                             contentColor = NuvioTheme.colors.TextSecondary,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
+                            focusedContentColor = NuvioTheme.colors.FocusContent
                         ),
                         border = ButtonDefaults.border(
                             focusedBorder = Border(
@@ -555,7 +555,7 @@ private fun CatalogOrderCard(
                             containerColor = NuvioTheme.colors.BackgroundCard,
                             contentColor = NuvioTheme.colors.TextSecondary,
                             focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                            focusedContentColor = NuvioTheme.colors.Primary
+                            focusedContentColor = NuvioTheme.colors.FocusContent
                         ),
                         border = ButtonDefaults.border(
                             focusedBorder = Border(
@@ -587,7 +587,7 @@ private fun CatalogOrderCard(
                                 containerColor = NuvioTheme.colors.BackgroundCard,
                                 contentColor = NuvioTheme.colors.TextSecondary,
                                 focusedContainerColor = NuvioTheme.colors.FocusBackground,
-                                focusedContentColor = NuvioTheme.colors.Primary
+                                focusedContentColor = NuvioTheme.colors.FocusContent
                             )
                         },
                         border = ButtonDefaults.border(
