@@ -563,6 +563,8 @@
     <string name="side_menu_line_above_nutube_desc">Тонка лінія над nuTube в бічному меню. Якщо вимкнено, сторінки розташовані трохи щільніше.</string>
     <string name="side_menu_logo">Логотип</string>
     <string name="side_menu_logo_desc">Логотип Nuvio Launcher угорі бічного меню в кольорі, вибраному для значка застосунку. Якщо вимкнено, сторінки заповнюють меню.</string>
+    <string name="side_menu_clock_box">Рамка навколо часу й погоди</string>
+    <string name="side_menu_clock_box_desc">Показує час і погоду на головній разом, у рамці як у бічного меню.</string>
     <string name="launcher_settings_interface_size">Розмір інтерфейсу</string>
     <string name="launcher_settings_interface_size_desc">Розмір усього на Головній. Менший вміщує більше на екрані. Розміри плиток застосунків і постерів усе одно враховуються.</string>
     <string name="launcher_settings_text_size">Розмір тексту</string>

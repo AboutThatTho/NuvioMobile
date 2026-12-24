@@ -554,6 +554,8 @@
     <string name="side_menu_line_above_nutube_desc">侧边菜单中 nuTube 上方的细线。关闭后，各页面排得更紧一些。</string>
     <string name="side_menu_logo">徽标</string>
     <string name="side_menu_logo_desc">侧边菜单顶部的 Nuvio Launcher 徽标，颜色与所选应用图标一致。关闭后，各页面填满菜单。</string>
+    <string name="side_menu_clock_box">时间和天气外框</string>
+    <string name="side_menu_clock_box_desc">在主页将时间和天气一起显示在与侧边菜单相同样式的框中。</string>
     <string name="launcher_settings_interface_size">界面大小</string>
     <string name="launcher_settings_interface_size_desc">首页上所有内容的大小。越小，屏幕能显示的越多。您设置的应用磁贴和海报大小仍然有效。</string>
     <string name="launcher_settings_text_size">文字大小</string>

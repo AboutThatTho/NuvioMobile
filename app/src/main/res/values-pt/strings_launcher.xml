@@ -560,6 +560,8 @@
     <string name="side_menu_line_above_nutube_desc">A linha fina acima do nuTube no menu lateral. Quando desativada, as páginas ficam um pouco mais próximas.</string>
     <string name="side_menu_logo">Logotipo</string>
     <string name="side_menu_logo_desc">O logotipo do Nuvio Launcher no topo do menu lateral, na cor escolhida para o ícone do app. Quando desativado, as páginas preenchem o menu.</string>
+    <string name="side_menu_clock_box">Caixa à volta da hora e do tempo</string>
+    <string name="side_menu_clock_box_desc">Mostra a hora e o tempo juntos no Início, numa caixa como a do menu lateral.</string>
     <string name="launcher_settings_interface_size">Tamanho da interface</string>
     <string name="launcher_settings_interface_size_desc">O tamanho de tudo no Início. Menor cabe mais na tela. Os tamanhos dos blocos de apps e pôsteres continuam valendo.</string>
     <string name="launcher_settings_text_size">Tamanho do texto</string>

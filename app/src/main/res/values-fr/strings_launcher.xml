@@ -560,6 +560,8 @@
     <string name="side_menu_line_above_nutube_desc">La fine ligne au-dessus de nuTube dans le menu latéral. Si désactivée, les pages sont un peu plus rapprochées.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Le logo Nuvio Launcher en haut du menu latéral, dans la couleur choisie pour l\'icône de l\'appli. Si désactivé, les pages remplissent le menu.</string>
+    <string name="side_menu_clock_box">Cadre autour de l\'heure et de la météo</string>
+    <string name="side_menu_clock_box_desc">Affiche l\'heure et la météo ensemble sur l\'accueil, dans un cadre comme celui du menu latéral.</string>
     <string name="launcher_settings_interface_size">Taille de l\'interface</string>
     <string name="launcher_settings_interface_size_desc">La taille de tout ce qui est sur l\'accueil. Plus petit, l\'écran en affiche davantage. Vos tailles de tuiles d\'applis et d\'affiches comptent toujours.</string>
     <string name="launcher_settings_text_size">Taille du texte</string>

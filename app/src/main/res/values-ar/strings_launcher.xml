@@ -569,6 +569,8 @@
     <string name="side_menu_line_above_nutube_desc">الخط الرفيع فوق nuTube في القائمة الجانبية. عند إيقافه، تتقارب الصفحات قليلًا.</string>
     <string name="side_menu_logo">الشعار</string>
     <string name="side_menu_logo_desc">شعار Nuvio Launcher أعلى القائمة الجانبية، باللون المختار لأيقونة التطبيق. عند إيقافه، تملأ الصفحات القائمة.</string>
+    <string name="side_menu_clock_box">إطار حول الوقت والطقس</string>
+    <string name="side_menu_clock_box_desc">يعرض الوقت والطقس معًا في الصفحة الرئيسية داخل إطار مثل القائمة الجانبية.</string>
     <string name="launcher_settings_interface_size">حجم الواجهة</string>
     <string name="launcher_settings_interface_size_desc">حجم كل ما في الرئيسية. الحجم الأصغر يتيح عرض المزيد على الشاشة. تظل أحجام مربعات التطبيقات والملصقات التي اخترتها سارية.</string>
     <string name="launcher_settings_text_size">حجم النص</string>

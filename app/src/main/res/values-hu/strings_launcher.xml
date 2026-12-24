@@ -557,6 +557,8 @@
     <string name="side_menu_line_above_nutube_desc">A vékony vonal a nuTube felett az oldalmenüben. Kikapcsolva az oldalak kicsit közelebb kerülnek egymáshoz.</string>
     <string name="side_menu_logo">Logó</string>
     <string name="side_menu_logo_desc">A Nuvio Launcher logója az oldalmenü tetején, az alkalmazásikonhoz választott színben. Kikapcsolva az oldalak töltik ki a menüt.</string>
+    <string name="side_menu_clock_box">Keret az idő és az időjárás körül</string>
+    <string name="side_menu_clock_box_desc">A kezdőlapon együtt mutatja az időt és az időjárást, az oldalsó menüéhez hasonló keretben.</string>
     <string name="launcher_settings_interface_size">Felület mérete</string>
     <string name="launcher_settings_interface_size_desc">Mekkora legyen minden a Kezdőlapon. A kisebb méretnél több fér a képernyőre. Az alkalmazáscsempék és poszterek mérete továbbra is érvényes.</string>
     <string name="launcher_settings_text_size">Szövegméret</string>

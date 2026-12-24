@@ -169,6 +169,34 @@ class HomeTopBarOrderTest {
         assertTrue(barGap(WEATHER, SETTINGS) < barGap(NOTIFICATIONS, SETTINGS))
     }
 
+    @Test fun `in a box the weather sits right beside the time, wherever it was`() {
+        @Suppress("UNCHECKED_CAST")
+        val reading = HomeWeather::class.java.getDeclaredField("_now").apply { isAccessible = true }.get(HomeWeather) as MutableStateFlow<HomeWeather.Now?>
+        try {
+            showBar(profile)
+            compose.runOnIdle { reading.value = HomeWeather.Now(4, Icons.Default.Cloud) }
+            compose.waitForIdle()
+            val weather = hasText("4°")
+            assertTrue(bounds(weather).right < bounds(settings).left)
+            compose.runOnIdle { LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.CLOCK_BOX, true) }
+            compose.waitForIdle()
+            assertTrue(bounds(settings).right < bounds(weather).left)
+            assertEquals(14f, (bounds(clock).left - bounds(weather).right).value, 1f)
+            // Only the weather, then only the time: still in the box, with nothing beside it.
+            compose.runOnIdle { LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.HOME_CLOCK, false) }
+            compose.waitForIdle()
+            compose.onNode(clock).assertDoesNotExist()
+            compose.onNode(weather).assertExists()
+            compose.runOnIdle {
+                LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.HOME_CLOCK, true)
+                LauncherClockVisibility.setShown(context, LauncherClockVisibility.Spot.HOME_WEATHER, false)
+            }
+            compose.waitForIdle()
+            compose.onNode(clock).assertExists()
+            compose.onNode(weather).assertDoesNotExist()
+        } finally { reading.value = null }
+    }
+
     @Test fun `with more than one profile the settings button is the profile's picture`() {
         showBar(profile)
         compose.onNode(settings and hasText("C")).assertExists()

@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 81 in 57 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 82 in 58 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -57,6 +57,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverDropDown.kt`
 - `ui/screens/home/`
   - `HomeSettingsDrawer.kt`
+  - `HomeTopBarHeader.kt`
 - `ui/screens/library/`
   - `LibraryListDialogs.kt`
 - `ui/screens/party/`
@@ -88,7 +89,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 307 in 182 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 308 in 182 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -303,7 +304,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `MusicPhoneLinkPanel.kt`
   - `MusicSettingsScreen.kt`
 - `radio/`
-  - `RadioTab.kt`
+  - `RadioTab.kt` ×2
 
 ## Menu rows
 
@@ -403,7 +404,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/player/`
   - `SubtitleSlots.kt` ×2
 - `ui/screens/settings/`
-  - `LiveTvSettingsParts.kt`
+  - `SettingsTabs.kt`
   - `ThemeSamplePage.kt` ×5
 - `youtube/`
   - `YouTubeScreenChips.kt`

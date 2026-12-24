@@ -560,6 +560,8 @@
     <string name="side_menu_line_above_nutube_desc">La linea sottile sopra nuTube nel menu laterale. Se disattivata, le pagine sono un po\' più vicine.</string>
     <string name="side_menu_logo">Logo</string>
     <string name="side_menu_logo_desc">Il logo di Nuvio Launcher in cima al menu laterale, nel colore scelto per l\'icona dell\'app. Se disattivato, le pagine riempiono il menu.</string>
+    <string name="side_menu_clock_box">Riquadro per ora e meteo</string>
+    <string name="side_menu_clock_box_desc">Mostra ora e meteo insieme nella Home, in un riquadro come quello del menu laterale.</string>
     <string name="launcher_settings_interface_size">Dimensione interfaccia</string>
     <string name="launcher_settings_interface_size_desc">Quanto è grande tutto nella Home. Più piccolo fa stare più cose sullo schermo. Le dimensioni di riquadri app e poster valgono comunque.</string>
     <string name="launcher_settings_text_size">Dimensione testo</string>

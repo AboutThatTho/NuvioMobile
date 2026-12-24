@@ -563,6 +563,8 @@
     <string name="side_menu_line_above_nutube_desc">הקו הדק מעל nuTube בתפריט הצד. כשכבוי, הדפים קרובים מעט יותר זה לזה.</string>
     <string name="side_menu_logo">לוגו</string>
     <string name="side_menu_logo_desc">הלוגו של Nuvio Launcher בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה. כשכבוי, הדפים ממלאים את התפריט.</string>
+    <string name="side_menu_clock_box">מסגרת סביב השעה ומזג האוויר</string>
+    <string name="side_menu_clock_box_desc">מציג את השעה ומזג האוויר יחד בדף הבית, במסגרת כמו של התפריט הצדדי.</string>
     <string name="launcher_settings_interface_size">גודל הממשק</string>
     <string name="launcher_settings_interface_size_desc">כמה גדול כל מה שבמסך הבית. קטן יותר מכניס יותר למסך. גודלי אריחי האפליקציות והפוסטרים עדיין תקפים.</string>
     <string name="launcher_settings_text_size">גודל הטקסט</string>

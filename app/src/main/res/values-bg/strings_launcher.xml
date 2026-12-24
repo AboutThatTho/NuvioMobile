@@ -557,6 +557,8 @@
     <string name="side_menu_line_above_nutube_desc">Тънката линия над nuTube в страничното меню. Когато е изключена, страниците са малко по-близо една до друга.</string>
     <string name="side_menu_logo">Лого</string>
     <string name="side_menu_logo_desc">Логото на Nuvio Launcher най-горе в страничното меню, в цвета, избран за иконата на приложението. Когато е изключено, страниците запълват менюто.</string>
+    <string name="side_menu_clock_box">Рамка около часа и времето</string>
+    <string name="side_menu_clock_box_desc">Показва часа и времето заедно на началния екран в рамка като на страничното меню.</string>
     <string name="launcher_settings_interface_size">Размер на интерфейса</string>
     <string name="launcher_settings_interface_size_desc">Колко голямо е всичко в Начало. По-малкият размер побира повече на екрана. Вашите размери на плочките на приложенията и плакатите пак важат.</string>
     <string name="launcher_settings_text_size">Размер на текста</string>
