@@ -123,7 +123,7 @@ private const val UPRIGHT = 0.88f
  */
 @Composable
 internal fun mobileMuiFactor(widthDp: Float, designWidthDp: Float): Float? = when {
-    !rememberIsPhoneDevice() -> null
+    !rememberIsCompact() -> null
     rememberIsMobileView() -> UPRIGHT
     else -> (widthDp / designWidthDp).coerceIn(SIDEWAYS_MIN, 1f)
 }

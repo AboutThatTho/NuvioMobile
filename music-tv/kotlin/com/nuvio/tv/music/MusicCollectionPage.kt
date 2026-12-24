@@ -57,7 +57,7 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.rememberIsMobileView
-import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.ui.util.spokenHeading
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -137,7 +137,7 @@ internal fun MusicCollectionHeader(
     actions: @Composable () -> Unit
 ) {
     val upright = rememberIsMobileView()
-    val art = if (rememberIsPhoneDevice()) 150.dp else 220.dp
+    val art = if (rememberIsCompact()) 150.dp else 220.dp
     val picture: @Composable () -> Unit = {
         if (cover != null) Box(
             Modifier.size(art).drawBehind {
@@ -305,7 +305,7 @@ internal data class MusicTrackColumns(val artist: Boolean, val album: Boolean)
 /** The columns [songs] fill, or null where there's no room for them (a phone) or nothing to put in them. */
 @Composable
 internal fun rememberTrackColumns(songs: List<Song>): MusicTrackColumns? {
-    if (rememberIsPhoneDevice()) return null
+    if (rememberIsCompact()) return null
     return remember(songs) {
         MusicTrackColumns(
             artist = songs.any { it.artist.isNotBlank() },

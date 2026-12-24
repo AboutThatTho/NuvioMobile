@@ -28,7 +28,7 @@ fun mobileHomeRowPadding(tv: Dp): Dp = if (rememberIsMobileView()) 16.dp else tv
 
 /** Home's title logo: big on the upright phone, small on one held sideways, where the TV's ran off the top. */
 @Composable
-fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsMobileView()) 130.dp else if (rememberIsPhoneDevice()) 64.dp else tv
+fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsMobileView()) 130.dp else if (rememberIsCompact()) 64.dp else tv
 
 /** Home on a phone: the share of the screen height the rows get (two rows show under the hero picture). */
 @Composable

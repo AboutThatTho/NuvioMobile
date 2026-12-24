@@ -603,7 +603,7 @@ internal fun ModernSidebarScaffold(
                 selectedDrawerRoute != Screen.Search.route
             ) {
                 // On a sideways phone the picture touched the title: closer to the edge there
-                val pillStart = if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
+                val pillStart = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.xs else NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs
                 CollapsedSidebarPill(
                     label = selectedDrawerItem.pillLabel ?: selectedDrawerItem.label,
                     iconRes = selectedDrawerItem.iconRes,

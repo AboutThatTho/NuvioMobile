@@ -70,7 +70,7 @@ import androidx.compose.ui.unit.sp
 import com.nuvio.tv.mobile.MobileTouchDialog as Dialog
 import com.nuvio.tv.mobile.mobileDialogMargin
 import com.nuvio.tv.mobile.mobileDialogScroll
-import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.rememberIsCompact
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.window.DialogProperties
 import androidx.tv.material3.Icon
@@ -961,7 +961,7 @@ internal fun SportsDialog(
         ) {
             header?.invoke()
             // The highlighted button grows by a share of its width: a wide pop-up needs more room at its sides.
-            val sides = if (rememberIsPhoneDevice()) NuvioTheme.spacing.xl else maxOf(NuvioTheme.spacing.xl, width * 0.05f + NuvioTheme.spacing.sm)
+            val sides = if (rememberIsCompact()) NuvioTheme.spacing.xl else maxOf(NuvioTheme.spacing.xl, width * 0.05f + NuvioTheme.spacing.sm)
             androidx.compose.runtime.CompositionLocalProvider(com.nuvio.tv.ui.components.LocalButtonRest provides NuvioTheme.colors.SurfaceVariant) {
                 Column(Modifier.padding(horizontal = sides, vertical = NuvioTheme.spacing.xl)) { content() }
             }

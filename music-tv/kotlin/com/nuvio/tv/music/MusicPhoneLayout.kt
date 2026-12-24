@@ -16,7 +16,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.mobile.rememberIsMobileView
-import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.rememberIsCompact
 
 /** The sizes Now Playing uses for the screen it is on. [scrolls]: the screen is too short, so its details scroll. */
 internal class NowPlayingSizes(val art: Dp, val sidePadding: Dp, val panel: Dp, val scrolls: Boolean)
@@ -24,7 +24,7 @@ internal class NowPlayingSizes(val art: Dp, val sidePadding: Dp, val panel: Dp, 
 @Composable
 internal fun rememberNowPlayingSizes(): NowPlayingSizes = when {
     rememberIsMobileView() -> NowPlayingSizes(art = 260.dp, sidePadding = 20.dp, panel = 300.dp, scrolls = true)
-    rememberIsPhoneDevice() -> NowPlayingSizes(art = 220.dp, sidePadding = 32.dp, panel = 160.dp, scrolls = true)
+    rememberIsCompact() -> NowPlayingSizes(art = 220.dp, sidePadding = 32.dp, panel = 160.dp, scrolls = true)
     else -> NowPlayingSizes(art = 300.dp, sidePadding = 40.dp, panel = 160.dp, scrolls = false)
 }
 

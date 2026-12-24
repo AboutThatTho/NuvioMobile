@@ -22,7 +22,7 @@ internal fun discoverEdge(): Dp = mobileDp(NuvioTheme.spacing.screen.overscanHor
 
 /** The page's edges at the top and bottom. */
 @Composable
-internal fun discoverEdgeTall(): Dp = if (rememberIsPhoneDevice()) NuvioTheme.spacing.md else NuvioTheme.spacing.screen.overscanVertical
+internal fun discoverEdgeTall(): Dp = if (rememberIsCompact()) NuvioTheme.spacing.md else NuvioTheme.spacing.screen.overscanVertical
 
 /** The part of the width text takes: a TV keeps the picture at the end clear, an upright phone has no room beside it. */
 @Composable
@@ -30,7 +30,7 @@ internal fun discoverWidth(tv: Float): Float = if (rememberIsMobileView()) 1f el
 
 /** A page that fits a TV's height scrolls on a phone, which is shorter sideways. */
 @Composable
-internal fun Modifier.mobilePageScroll(): Modifier = if (rememberIsPhoneDevice()) verticalScroll(rememberScrollState()) else this
+internal fun Modifier.mobilePageScroll(): Modifier = if (rememberIsCompact()) verticalScroll(rememberScrollState()) else this
 
 /** [start] and [end] beside each other, or one under the other on an upright phone. [fill]: start takes the room end leaves. */
 @Composable

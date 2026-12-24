@@ -47,7 +47,7 @@ import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.HomeShelf
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
-import com.nuvio.tv.mobile.rememberIsPhoneDevice
+import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 
@@ -221,7 +221,7 @@ private fun ArtistSongs(line: List<IndexedValue<Song>>, firstFocus: FocusRequest
         }
     }
     val page = Modifier.fillMaxWidth().padding(horizontal = 26.dp)
-    if (rememberIsPhoneDevice()) Column(page, verticalArrangement = Arrangement.spacedBy(8.dp)) { songs(Modifier) }
+    if (rememberIsCompact()) Column(page, verticalArrangement = Arrangement.spacedBy(8.dp)) { songs(Modifier) }
     else Row(page, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         songs(Modifier.weight(1f))
         repeat(ARTIST_SONG_COLUMNS - line.size) { Spacer(Modifier.weight(1f)) }

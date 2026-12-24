@@ -197,7 +197,7 @@ internal fun MuiLiveTvScreen(
     }
     val ui by vm.uiState.collectAsStateWithLifecycle()
     val pb by vm.playbackState.collectAsStateWithLifecycle()
-    val settings = vm.settings.collectAsStateWithLifecycle().value.let { if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) it.copy(smallHeader = true) else it } // A sideways phone is short
+    val settings = vm.settings.collectAsStateWithLifecycle().value.let { if (com.nuvio.tv.mobile.rememberIsCompact()) it.copy(smallHeader = true) else it } // A sideways phone is short
     val user by vm.userState.collectAsStateWithLifecycle()
     val programs by vm.programs.collectAsStateWithLifecycle()
     val now by vm.now.collectAsStateWithLifecycle()
