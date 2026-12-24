@@ -148,6 +148,10 @@ to change a line, change the KDoc.
   - `badgeStyle()`
   - `MemberBrandWordmark()`
   - `rememberMemberBadgeGradientBrush()`
+- `MenuReturn.kt`
+  - `PageHighlight`: The button, tab, tile or row the highlight is on, when it is one of the shared parts ([knownToMenu]).
+  - `knownToMenu()`: On a shared part: [menuReturn] can send the highlight back to it.
+  - `menuReturn()`: On a page's full-size container: closing the side menu puts the highlight back on what it was on when the menu opened.
 - `MonochromePosterPlaceholder.kt`
   - `MonochromePosterPlaceholder()`
 - `NuvioButtons.kt`
@@ -155,6 +159,7 @@ to change a line, change the KDoc.
   - `NuvioRoundButton()`: A round button with only an icon, as tall as a page's tabs.
   - `NUVIO_ROUND_ICON`: The icon in a round button.
   - `NuvioButtonSurface()`: What both buttons are drawn on.
+  - `LocalButtonRest`: A resting button's fill where the usual one is too close to what is behind it (a Sports pop-up); null: the usual one.
   - `nuvioButtonColors()`: A button's colours in the theme: [primary] in the accent, [selected] as the tab you are on, the highlight as everywhere.
   - `NuvioButtonLook()`: The button drawn only, for a bar whose page moves the highlight itself (the players' bars): it takes no focus and no press; the caller adds those.
 - `NuvioDialog.kt`
@@ -249,6 +254,10 @@ to change a line, change the KDoc.
   - `scrollArrowRoom()`: Keeps the strip where a scroll arrow sits empty: what runs past an edge with more behind it has faded out before it gets there, so the arrow never lies on text.
   - `distanceToStart()`: How far the list has scrolled from its start, in pixels, while its first item is in sight; without end after that.
   - `distanceToEnd()`: How far the list can still scroll, in pixels, once its last item is in sight; without end before that.
+- `SelectedTabFocus.kt`
+  - `LocalSelectedTab`: The tab of the [TabLine] around it that is selected attaches itself here (every shared tab does, by [selectedTabFocus]).
+  - `TabLine()`: A page's line of tabs, with its round buttons if they stand on the same line.
+  - `selectedTabFocus()`: On a shared tab: the selected one is where its [TabLine] sends the highlight.
 - `SevenBandEqualizerFaders.kt`
   - `SevenBandEqualizerFaders()`: TV-remote-friendly graphic EQ faders; Up/Down changes a band in 1 dB steps.
 - `Shimmer.kt`
