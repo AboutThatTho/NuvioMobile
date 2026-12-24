@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -423,11 +424,9 @@ internal fun MusicNowPlayingScreen(
                                     active = isLiked,
                                     onClick = { if (station != null) RadioSongLike.likeOnAir(context, station) else song?.let(MusicLikes::toggle) }
                                 )
-                                MusicPlayerButton(
-                                    icon = Icons.Default.PlaylistAdd,
-                                    label = stringResource(R.string.music_screen_playlist),
-                                    onClick = { if (song != null) panels.showPlaylistPicker = true }
-                                )
+                                MenuButton({ if (song != null) panels.showPlaylistPicker = true }) { place, open ->
+                                    Box(place) { MusicPlayerButton(Icons.Default.PlaylistAdd, stringResource(R.string.music_screen_playlist), open) }
+                                }
                                 song?.let { MusicNowPlayingPins(it) }
                                 if (song?.localUri == null) {
                                     MusicPlayerButton(

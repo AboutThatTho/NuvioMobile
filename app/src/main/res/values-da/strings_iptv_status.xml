@@ -35,8 +35,8 @@
     <string name="iptv_status_drive_unreachable">"Kunne ikke nå Google Drive (%1$s)."</string>
     <string name="iptv_status_drive_access_removed">"Adgang til Google Drive blev fjernet. Forbind igen for at fortsætte synkroniseringen."</string>
     <string name="iptv_status_google_detail">" Google siger: %1$s"</string>
-    <string name="iptv_status_google_invalid_client">\"Google genkender ikke denne builds login-klient. Tjek, at klient-id og hemmelighed er rigtige, og at dens type er \\\"TVs and Limited Input devices\\\".%1$s\"</string>
-    <string name="iptv_status_google_unauthorized_client">\"Denne login-klient må ikke bruge tv-login. Opret en af typen \\\"TVs and Limited Input devices\\\".%1$s\"</string>
+    <string name="iptv_status_google_invalid_client">"Google genkender ikke denne builds login-klient. Tjek, at klient-id og hemmelighed er rigtige, og at dens type er \"TVs and Limited Input devices\".%1$s"</string>
+    <string name="iptv_status_google_unauthorized_client">"Denne login-klient må ikke bruge tv-login. Opret en af typen \"TVs and Limited Input devices\".%1$s"</string>
     <string name="iptv_status_google_invalid_scope">"Google afviste Drive-tilladelsen til denne app.%1$s"</string>
     <string name="iptv_status_google_org_internal">"Denne app er begrænset til én organisation. Sæt målgruppen til Ekstern i Google Cloud.%1$s"</string>
     <string name="iptv_status_google_rate_limited">"For mange forsøg. Vent et minut og prøv igen."</string>

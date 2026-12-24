@@ -1409,7 +1409,7 @@ internal fun MuiTopRound(
         onLong = onLong, onClick = onClick,
     ) { focused ->
         val fg = muiButtonText(focused, selected)
-        val named = !iconOnly && (focused || showName)
+        val named = !iconOnly && (focused || showName || com.nuvio.tv.ui.components.LocalShowsName.current)
         Box {
             Row(
                 Modifier.height(MuiTopBarHeight).widthIn(min = MuiTopBarHeight).muiButton(focused, selected, Mui.Card)

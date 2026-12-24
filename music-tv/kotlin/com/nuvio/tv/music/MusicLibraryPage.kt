@@ -7,6 +7,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.youtube.focusSoon
 import com.nuvio.tv.ui.components.nuvioTileLook
 import androidx.activity.compose.BackHandler
@@ -253,10 +254,7 @@ internal fun MusicLibraryScreen(
                 }
             },
             actions = {
-                MusicButton(
-                    stringResource(sort.label), icon = Icons.Filled.SwapVert,
-                    onClick = { sorting = true },
-                )
+                MenuButton({ sorting = true }) { place, open -> MusicButton(stringResource(sort.label), open, place, icon = Icons.Filled.SwapVert) }
                 MusicRoundButton(
                     if (grid) Icons.AutoMirrored.Filled.ViewList else Icons.Filled.GridView,
                     stringResource(if (grid) R.string.music_lib_show_list else R.string.music_lib_show_grid),
@@ -554,7 +552,9 @@ private fun SongListPage(
                     MusicDownloadAllButton(list)
                 }
                 MusicRoundButton(Icons.Filled.Search, stringResource(R.string.music_lib_search), named = true, active = query.isNotBlank(), onClick = { searching = true })
-                MusicRoundButton(Icons.Filled.SwapVert, stringResource(R.string.music_lib_sort), named = true, onClick = { sorting = true })
+                MenuButton({ sorting = true }) { place, open ->
+                    MusicRoundButton(Icons.Filled.SwapVert, stringResource(R.string.music_lib_sort), open, place, named = true)
+                }
             }
         }
         item(key = "filters") {

@@ -60,7 +60,7 @@
     <string name="iptv_recui_delete_all_title">Odstrániť všetky z „%1$s“?</string>
     <string name="iptv_recui_delete_all_detail">Týmto sa odstráni všetkých %1$d epizód. Nedá sa to vrátiť späť.</string>
     <string name="iptv_recui_delete_all">Odstrániť všetko</string>
-    <string name="iptv_recui_delete_title">\"Vymazať \"%1$s\"?\"</string>
+    <string name="iptv_recui_delete_title">"Vymazať \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Stále sa nahráva. Týmto sa nahrávanie zastaví a odstráni to, čo sa doteraz nahralo.</string>
     <string name="iptv_recui_cant_undo">Nedá sa to vrátiť späť.</string>
     <string name="iptv_recui_today_date">Dnes · %1$s</string>

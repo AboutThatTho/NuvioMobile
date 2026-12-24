@@ -18,6 +18,7 @@ Everything since 1.2.6-beta.1.
 - Two new themes beside Classic: Glass, and Material, which is made of shades of your accent color.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
+- Menus that open from a button (sort, filters, length, country and more) drop down from it in one shape, like nuTube's settings menu.
 - Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
 - Highlighted rows in lists look the same on every page, including Live TV's groups and channels.
 - Page titles are the same size and in the same place on Music, Discover and On Demand's pages.
@@ -40,6 +41,7 @@ Everything since 1.2.6-beta.1.
 - Dates are written the way your region writes them ("Dec 24" in the US, "24 Dec" in the UK), on every page.
 - Going up to a page's tabs always lands on the tab you are on.
 - Closing the side menu on Live TV, Sports, Library, Apps, Discover, Search, Music, Calendar, Recordings and Downloads goes back to what you had highlighted.
+- Large titles in the Material theme are drawn in a cleaner, normal-width Roboto instead of the extra-wide heavy one.
 
 ### Home
 
@@ -188,6 +190,8 @@ Everything since 1.2.6-beta.1.
 - The Dolby Vision Profile 7 to 8.1 converter is back.
 - Better On Demand matching, including Fix Match.
 - On Demand: Tidy View's cards follow the card size and corners you choose for the page.
+- Playback stats show how many parallel connections are in use, and the speed and total data of each one.
+- Holding OK on a title's Play button goes straight to its sources, while a press starts playing (with auto-play on). A half-watched title also offers Start from Beginning.
 
 ### Quick Settings
 
@@ -200,12 +204,18 @@ Everything since 1.2.6-beta.1.
 - The last 6 apps you used are at the top of the panel's Apps drawer.
 - A Sleep Timer for everything (music, radio, Live TV, movies, other apps), up to 120 minutes, with the minutes left on its tile.
 - Watch Party is in Quick Settings now instead of in Settings: join with a code, see and invite members, change host settings, leave or end it.
+- Holding an app opens a shorter menu, with only what fits where you held it: Hide takes it off that place, Change Background shows only on Home, and Pin to Quick Settings only in Quick Settings. Open is gone, since pressing the app opens it.
+- "Pin App to Menu" is now called "Pin to Sidebar", in every language.
+- Long app names in Quick Settings' Apps list no longer break in the middle of a word.
 - Pin apps and radio stations to a new row of icons in Quick Settings. Hold OK on one to open, move or unpin it. The pins are separate from your side menu's, and sync to your other devices with the rest of the panel.
 
 ### Profiles and settings
 
 - nuTube's name in the Settings list is drawn like it is in the side menu.
 - On phones and tablets, the Sidebar page in Settings is called Sidebar, as on TV, and Sync Sidebar With TV says plainly what it does.
+- Settings › Sidebar is tidied into three groups (Pages, what the app starts on, and Look) with shorter descriptions, and Put Back the Usual Order is now Reset Order at the end of the page list.
+- The Sidebar, Launcher and Calendar settings pages fade out at the top and bottom, with an arrow when there is more to see.
+- In languages other than English, about 5,600 texts no longer show stray quote marks or backslashes.
 - Lock Add Profile, or a profile's Settings, with the main profile's PIN.
 - Return to Profile Picker on Standby (off by default).
 - Settings are reorganized, with clearer names, and each page's settings button opens a small panel.

@@ -252,7 +252,7 @@
     <string name="sportsui_league_standings">Poradie %1$s</string>
     <string name="sportsui_league_table" formatted="true">Tabuľka: %1$s</string>
     <string name="sportsui_leagues_found">Nájdených: %1$d</string>
-    <string name="sportsui_leagues_hidden">„%1$d skrytých“</string>
+    <string name="sportsui_leagues_hidden">"%1$d skrytých"</string>
     <string name="sportsui_lineups">Zostavy</string>
     <string name="sportsui_lineups_caps">ZOSTAVY</string>
     <string name="sportsui_listed_by_espn">%1$s uvedené v ESPN</string>

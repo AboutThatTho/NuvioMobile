@@ -778,7 +778,6 @@
     <string name="layout_hero_catalogs">"Catálogos do destaque principal"</string>
     <string name="layout_section_content">"Conteúdo do início"</string>
     <string name="layout_section_content_desc">"Controla o que aparece no início e na pesquisa."</string>
-    <string name="layout_section_sidebar">"Barra lateral e navegação"</string>
     <string name="layout_section_card_depth_desc">"Luz nas bordas e brilho nos cartões de imagem."</string>
     <string name="layout_section_custom_poster_desc">"Usar grafismo de um serviço externo de cartazes."</string>
     <string name="layout_collapse_sidebar">"Recolher barra lateral"</string>

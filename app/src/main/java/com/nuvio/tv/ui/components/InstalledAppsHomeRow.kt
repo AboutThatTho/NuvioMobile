@@ -157,7 +157,6 @@ fun InstalledAppsHomeRow(
         if (index < 0) actionsFor = null else InstalledAppActionsDialog(
             app = app,
             canMove = apps.size > 1,
-            onOpen = { viewModel.launch(app) },
             onMove = {
                 move.pickUp(app.packageName)
                 Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), Toast.LENGTH_SHORT).show()
@@ -171,6 +170,7 @@ fun InstalledAppsHomeRow(
             },
             onSetHiddenOnPage = null, // on Home, Hide means from Home
             onSetPinned = { viewModel.setPinned(app, it) },
+            canChangeBackground = true,
             onDismiss = { actionsFor = null }
         )
     }

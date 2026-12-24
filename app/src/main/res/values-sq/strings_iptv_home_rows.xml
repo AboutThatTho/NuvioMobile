@@ -65,7 +65,7 @@
     <string name="home_rows_sort_ending">Që mbarojnë më shpejt</string>
     <string name="home_rows_option_next">Shfaq çfarë vjen më pas</string>
     <string name="home_rows_option_hide_empty">Fshih kanalet pa udhëzues</string>
-    <string name="home_rows_option_hide_empty_hint">Lë jashtë kanalet që shfaqin \\\"Pa informacion\\\"</string>
+    <string name="home_rows_option_hide_empty_hint">Lë jashtë kanalet që shfaqin \"Pa informacion\"</string>
     <string name="home_rows_option_ok">Shtypja e OK</string>
     <string name="home_rows_option_ok_full">Luhet në ekran të plotë</string>
     <string name="home_rows_option_ok_guide">Hap udhëzuesin e programeve</string>
@@ -163,7 +163,7 @@
     <string name="home_rows_add_hint">Zgjidh çfarë shfaq rreshti.</string>
     <string name="home_rows_pick_sports_all_detail">Ndeshjet që po zhvillohen tani dhe kanë një kanal, pastaj ndeshjet që janë gati të fillojnë. Kur nuk ka asgjë, ndeshjet e ardhshme. Të njëjtat karta si faqja Sports.</string>
     <string name="home_rows_vod_continue_hint">Filmat dhe episodet nga ofruesi yt që i ke nisur dhe nuk i ke përfunduar, të shikuarat e fundit të parat. OK vazhdon aty ku e le</string>
-    <string name="home_rows_limit_all">\"Të gjitha\"</string>
+    <string name="home_rows_limit_all">"Të gjitha"</string>
     <string name="home_rows_sports_live_title">Direkt tani te Sportet</string>
     <string name="home_rows_started_at">Filloi %1$s</string>
 </resources>

@@ -17,6 +17,7 @@ to change a line, change the KDoc.
   - `clampedStep()`: Steps [index] by [delta] but never past either end, so a long step near the edge still moves.
 - `AutoResizeText.kt`
   - `AutoResizeText()`: Single-line text that shrinks its font size to fit the available width instead of truncating with an ellipsis.
+  - `WholeWordText()`: Text over a few lines that shrinks a little when a word is too long for its line, instead of breaking it in two ("Authenticato-r"); a longer word yet is cut...
 - `AutoScrollingText.kt`
   - `FixedMotionDurationScale`
   - `AutoScrollingText()`: Text clamped to [maxLines].
@@ -103,7 +104,7 @@ to change a line, change the KDoc.
 - `ImdbRatingSourceLabel.kt`
   - `ImdbRatingSourceLabel()`
 - `InstalledAppActionsDialog.kt`
-  - `InstalledAppActionsDialog()`: Long-press on an app: open it, move it (the Apps page and the Home row share one order; "Move" picks the app up and the D-pad carries it, like Projectivy), o...
+  - `InstalledAppActionsDialog()`: Long-press on an app (a plain press opens it): move it (the Apps page and the Home row share one order; "Move" picks the app up and the D-pad carries it, lik...
   - `appMenuButtonColors()`: The colours of those buttons, for the other dialogs of the Apps menus.
 - `InstalledAppCard.kt`
   - `InstalledAppCard()`: One app: its banner (or icon) with the name under it.
@@ -151,6 +152,10 @@ to change a line, change the KDoc.
   - `badgeStyle()`
   - `MemberBrandWordmark()`
   - `rememberMemberBadgeGradientBrush()`
+- `MenuButton.kt`
+  - `MenuButton()`: A button that opens a menu.
+  - `MenuButtonSpot`: Where a [MenuButton] is, and how to draw it again in the top of its menu.
+  - `LocalShowsName`: True in a menu's copy of a round button that was showing its name when it was pressed.
 - `MenuReturn.kt`
   - `PageHighlight`: The button, tab, tile or row the highlight is on, when it is one of the shared parts ([knownToMenu]).
   - `knownToMenu()`: On a shared part: [menuReturn] can send the highlight back to it.
@@ -171,13 +176,22 @@ to change a line, change the KDoc.
   - `NuvioButtonLook()`: The button drawn only, for a bar whose page moves the highlight itself (the players' bars): it takes no focus and no press; the caller adds those.
 - `NuvioDialog.kt`
   - `NuvioDialog()`
+- `NuvioDropDown.kt`
+  - `NuvioChoice`: One line of a [NuvioChoiceMenu]; [note] is a short line under it.
+  - `NuvioChoiceMenu()`: A list to pick one thing from (a sort order, a filter): the one in use has the tick, and the highlight when it opens.
+  - `LONG_MENU`: A menu with more rows than this builds them only as they scroll into view ([NuvioLongMenu]).
+  - `NuvioLongMenu()`: [NuvioMenuDialog] for a long list.
+  - `DropDownFrom()`: The menu of a [MenuButton].
+  - `DropDownRows()`: The rows of a menu, as wide as the panel; they scroll when there are more than fit.
+  - `DropDownPanel()`: The one shape: a panel round [button], which stays at its place on the screen ([anchor], in pixels).
+  - `DropDownPlace`: Where a drop-down goes on a screen of this size, all in pixels: [button] is the button's place on it.
 - `NuvioMenu.kt`
-  - `NuvioMenuDialog()`: A long-press menu.
+  - `NuvioMenuDialog()`: A menu of actions: over the page, or dropping down from the [MenuButton] that opened it.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
   - `MenuBar`: The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel.
-  - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture ([anchor], its place on the screen in pixel...
+  - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them ([anchor], its place on the screen in pixels).
 - `NuvioOverlay.kt`
   - `NUVIO_OVERLAY_HEIGHT`: How tall they all are.
   - `overlayShape()`: Their shape; [inside]: of a part that far inside one.
@@ -415,6 +429,8 @@ to change a line, change the KDoc.
   - `stopHeldLeft()`: Left held down stops at the first item in here instead of running on into the side menu; a fresh press goes on.
 - `HeroMetadataFormatter.kt`
   - `formatHeroRuntime()`
+- `IgnoreHeldSelect.kt`
+  - `ignoreHeldSelect()`: On a page opened by holding OK: the press still held down does nothing here, only a fresh one counts.
 - `ImeTeardownKeyBypass.kt`
   - `ImeTeardownKeyBypass`: Keeps D-pad keys away from a keyboard (IME) that the system is tearing down.
   - `imeTeardownKeyBypass()`: Applies [bypass] to D-pad keys while focus is anywhere inside this modifier.
@@ -586,7 +602,7 @@ to change a line, change the KDoc.
   - `DMSansFamily`
   - `InterFamily`
   - `OpenSansFamily`
-  - `RobotoFlexFamily`: Headings of the Material theme: Roboto Flex, wide and heavy as in Material 3 Expressive.
+  - `RobotoFlexFamily`: Headings of the Material theme: Roboto Flex at its normal width and the weight a heading asks for, but never lighter than medium: this cut is hairline thin b...
   - `withHeadings()`: These styles with [family] on the large titles and headings; running text keeps its own.
   - `getFontFamily()`
   - `NuvioTextStyleTokens`

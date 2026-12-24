@@ -32,7 +32,6 @@ fun LauncherSidebarAppMenu() {
     InstalledAppActionsDialog(
         app = app,
         canMove = true,
-        onOpen = { LauncherSidebarAppMenuRequest.close(); LauncherMenuActions.open(pkg) },
         onMove = { SidebarPageMenuRequest.pickUp(LauncherMenuOrder.appId(pkg), context) }, // as on the Apps row
         onAppInfo = { viewModel.openAppInfo(app) },
         onRename = { viewModel.rename(app, it) },

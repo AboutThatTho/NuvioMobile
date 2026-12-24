@@ -53,8 +53,8 @@
     <string name="app_background_default">"Dùng hình nền mặc định"</string>
     <string name="app_action_hide_from_home">"Ẩn khỏi Trang chủ"</string>
     <string name="app_action_hide_from_page">"Ẩn khỏi trang ứng dụng"</string>
-    <string name="app_action_pin_to_menu">"Ghim ứng dụng vào menu"</string>
-    <string name="app_action_unpin_from_menu">"Bỏ ghim ứng dụng khỏi menu"</string>
+    <string name="app_action_pin_to_sidebar">"Ghim vào thanh bên"</string>
+    <string name="app_action_unpin_from_sidebar">"Bỏ ghim khỏi thanh bên"</string>
     <string name="launcher_app_open_failed">"Không mở được ứng dụng đó"</string>
     <string name="app_action_info">"Chi tiết ứng dụng (gỡ cài đặt)"</string>
     <string name="app_action_move">"Di chuyển"</string>
@@ -552,9 +552,9 @@
     <string name="ambient_mode_album_all">Tất cả ảnh</string>
     <string name="ambient_mode_album_missing">Không tìm thấy</string>
     <string name="side_menu_line_above_nutube">Đường kẻ trên nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Đường kẻ mảnh phía trên nuTube trong menu bên. Khi tắt, các trang nằm sát nhau hơn một chút.</string>
+    <string name="side_menu_line_above_nutube_desc">"Đường kẻ mảnh phía trên nuTube trong menu bên."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Logo Nuvio Launcher ở đầu menu bên, theo màu đã chọn cho biểu tượng ứng dụng. Khi tắt, các trang lấp đầy menu.</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Launcher ở đầu menu bên, theo màu đã chọn cho biểu tượng ứng dụng."</string>
     <string name="launcher_settings_interface_size">Kích thước giao diện</string>
     <string name="launcher_settings_interface_size_desc">Độ lớn của mọi thứ trên Trang chủ. Nhỏ hơn thì màn hình chứa được nhiều hơn. Kích thước ô ứng dụng và áp phích bạn chọn vẫn được áp dụng.</string>
     <string name="launcher_settings_text_size">Cỡ chữ</string>

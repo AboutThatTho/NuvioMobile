@@ -56,8 +56,8 @@
     <string name="app_background_default">"Standaardachtergrond gebruiken"</string>
     <string name="app_action_hide_from_home">"Verbergen op Home"</string>
     <string name="app_action_hide_from_page">"Verbergen op de Apps-pagina"</string>
-    <string name="app_action_pin_to_menu">"App vastzetten in menu"</string>
-    <string name="app_action_unpin_from_menu">"App losmaken van menu"</string>
+    <string name="app_action_pin_to_sidebar">"Vastzetten in zijbalk"</string>
+    <string name="app_action_unpin_from_sidebar">"Losmaken van zijbalk"</string>
     <string name="launcher_app_open_failed">"Die app kan niet worden geopend"</string>
     <string name="app_action_info">"App-details (verwijderen)"</string>
     <string name="app_action_move">"Verplaatsen"</string>
@@ -555,9 +555,9 @@
     <string name="ambient_mode_album_all">Alle foto\'s</string>
     <string name="ambient_mode_album_missing">Niet gevonden</string>
     <string name="side_menu_line_above_nutube">Lijn boven nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">De dunne lijn boven nuTube in het zijmenu. Als dit uit staat, staan de pagina\'s iets dichter bij elkaar.</string>
+    <string name="side_menu_line_above_nutube_desc">"De dunne lijn boven nuTube in het zijmenu."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Het logo van Nuvio Launcher boven aan het zijmenu, in de kleur die voor het app-pictogram is gekozen. Als dit uit staat, vullen de pagina\'s het menu.</string>
+    <string name="side_menu_logo_desc">"Het logo van Nuvio Launcher boven aan het zijmenu, in de kleur die voor het app-pictogram is gekozen."</string>
     <string name="launcher_settings_interface_size">Interfacegrootte</string>
     <string name="launcher_settings_interface_size_desc">Hoe groot alles op Home is. Kleiner past meer op het scherm. Je formaten voor app-tegels en posters blijven gelden.</string>
     <string name="launcher_settings_text_size">Tekstgrootte</string>

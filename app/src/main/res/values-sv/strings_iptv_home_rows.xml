@@ -65,7 +65,7 @@
     <string name="home_rows_sort_ending">Slutar snartast</string>
     <string name="home_rows_option_next">Visa vad som kommer härnäst</string>
     <string name="home_rows_option_hide_empty">Dölj kanaler utan guide</string>
-    <string name="home_rows_option_hide_empty_hint">Utelämnar kanaler som visar \\\"No information\\\"</string>
+    <string name="home_rows_option_hide_empty_hint">Utelämnar kanaler som visar \"No information\"</string>
     <string name="home_rows_option_ok">Tryck på OK</string>
     <string name="home_rows_option_ok_full">Spelar i helskärm</string>
     <string name="home_rows_option_ok_guide">Öppnar guiden</string>
@@ -163,7 +163,7 @@
     <string name="home_rows_add_hint">Välj vad raden ska visa.</string>
     <string name="home_rows_pick_sports_all_detail">Matcher som går just nu och har en kanal, sedan matcher som snart börjar. När inget går, nästa kommande matcher. Samma kort som på Sport-sidan.</string>
     <string name="home_rows_vod_continue_hint">Filmerna och avsnitten från din leverantör som du börjat på och inte avslutat, senast sedda först. OK fortsätter där du slutade</string>
-    <string name="home_rows_limit_all">\"Alla\"</string>
+    <string name="home_rows_limit_all">"Alla"</string>
     <string name="home_rows_sports_live_title">Live nu i Sport</string>
     <string name="home_rows_started_at">Började %1$s</string>
 </resources>

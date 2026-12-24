@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.discover
 
+import com.nuvio.tv.ui.components.MenuButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.focusGroup
@@ -622,10 +623,10 @@ internal fun DiscoverTopRow(
             if (onAsk != null) {
                 NuvioRoundButton(Icons.Default.Mic, stringResource(R.string.discover_or_just_ask), onAsk, focus("ask"), selected = asking)
             }
-            Box {
-                NuvioRoundButton(Icons.Default.Schedule, stringResource(answers.time.labelRes), onLength, focus("word_length"), selected = answers.time != DiscoverTime.ANY)
-                if (lengthOpen) DiscoverLengthDropDown(answers, onChoose = onTime, onDismiss = { onTime(null) })
+            MenuButton(onLength) { place, open ->
+                NuvioRoundButton(Icons.Default.Schedule, stringResource(answers.time.labelRes), open, place.then(focus("word_length")), selected = answers.time != DiscoverTime.ANY)
             }
+            if (lengthOpen) DiscoverLengthMenu(answers, onChoose = onTime, onDismiss = { onTime(null) })
             NuvioRoundButton(Icons.Default.Insights, stringResource(R.string.discover_your_taste), onOpenTaste, focus(TAB_TASTE), selected = onTaste)
             val joined = profiles.filter { it.id in others }
             val active = profiles.firstOrNull { it.id == activeId }
@@ -639,7 +640,9 @@ internal fun DiscoverTopRow(
             val picture: (@Composable () -> Unit)? = active?.takeIf { !together }?.let { me ->
                 { ProfileAvatarCircle(me.name, me.avatarColorHex, size = NUVIO_TAB_ROUND - NuvioTheme.spacing.sm, avatarImageUrl = pictures[me.id]) }
             }
-            NuvioRoundButton(Icons.Default.Groups, who, onWho, focus("word_who").semantics { contentDescription = who }, selected = together, content = picture)
+            MenuButton(onWho) { place, open ->
+                NuvioRoundButton(Icons.Default.Groups, who, open, place.then(focus("word_who")).semantics { contentDescription = who }, selected = together, content = picture)
+            }
         }
     }
     val exits = Modifier.discoverRowExit(down = down)

@@ -246,7 +246,7 @@
     <string name="sportsui_league_standings">%1$s turnyrinė lentelė</string>
     <string name="sportsui_league_table" formatted="true">Lentelė: %1$s</string>
     <string name="sportsui_leagues_found">Rasta: %1$d</string>
-    <string name="sportsui_leagues_hidden">„%1$d paslėpta“</string>
+    <string name="sportsui_leagues_hidden">"%1$d paslėpta"</string>
     <string name="sportsui_lineups">Sudėtys</string>
     <string name="sportsui_lineups_caps">SUDĖTYS</string>
     <string name="sportsui_listed_by_espn">%1$s, išvardytas ESPN</string>
@@ -389,11 +389,11 @@
     <string name="sportsui_recording_set">Įrašas nustatytas</string>
     <string name="sportsui_referee">Teisėjas: %1$s</string>
     <string name="sportsui_region_au">Australija ir Naujoji Zelandija</string>
-    <string name="sportsui_region_australia_short">„Australija“</string>
-    <string name="sportsui_region_ca">„Kanada“</string>
+    <string name="sportsui_region_australia_short">"Australija"</string>
+    <string name="sportsui_region_ca">"Kanada"</string>
     <string name="sportsui_region_english_long">Anglų (JK, JAV, Airija, Kanada, Australija)</string>
     <string name="sportsui_region_explainer">Rodo tik to regiono kanalus kiekvienoms rungtynėms (patogu komentarams jūsų kalba). Priminimai ir „Žiūrėti dabar“ taip pat pirmiausia naudoja juos. Kiti – vienu paspaudimu.</string>
-    <string name="sportsui_region_ie">„Airija“</string>
+    <string name="sportsui_region_ie">"Airija"</string>
     <string name="sportsui_region_usa_short">JAV</string>
     <string name="sportsui_remind_me">Priminti man</string>
     <string name="sportsui_reminder_cancelled">Priminimas atšauktas</string>

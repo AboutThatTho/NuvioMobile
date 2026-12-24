@@ -61,7 +61,7 @@
     <string name="iptv_recui_delete_all_title">\"%1$s\" के सभी हटाएँ?</string>
     <string name="iptv_recui_delete_all_detail">इससे सभी %1$d एपिसोड हट जाएँगे। इसे वापस नहीं लाया जा सकता।</string>
     <string name="iptv_recui_delete_all">सभी हटाएँ</string>
-    <string name="iptv_recui_delete_title">\"\\\"%1$s\\\" हटाएँ?\"</string>
+    <string name="iptv_recui_delete_title">"\"%1$s\" हटाएँ?"</string>
     <string name="iptv_recui_delete_recording_detail">यह अभी रिकॉर्ड हो रहा है। इससे यह रुक जाएगा और जो रिकॉर्ड हुआ है वह हट जाएगा।</string>
     <string name="iptv_recui_cant_undo">इसे वापस नहीं लाया जा सकता।</string>
     <string name="iptv_recui_today_date">आज · %1$s</string>

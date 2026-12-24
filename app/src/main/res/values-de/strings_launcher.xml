@@ -48,8 +48,8 @@
     <string name="app_background_default">"Standardhintergrund verwenden"</string>
     <string name="app_action_hide_from_home">"Von der Startseite ausblenden"</string>
     <string name="app_action_hide_from_page">"Von der Apps-Seite ausblenden"</string>
-    <string name="app_action_pin_to_menu">"App ans Menü anpinnen"</string>
-    <string name="app_action_unpin_from_menu">"App vom Menü lösen"</string>
+    <string name="app_action_pin_to_sidebar">"An Seitenleiste anpinnen"</string>
+    <string name="app_action_unpin_from_sidebar">"Von Seitenleiste lösen"</string>
     <string name="launcher_app_open_failed">"Diese App lässt sich nicht öffnen"</string>
     <string name="app_action_info">"App-Details (Deinstallieren)"</string>
     <string name="app_action_move">"Verschieben"</string>
@@ -555,9 +555,9 @@
     <string name="ambient_mode_album_all">Alle Fotos</string>
     <string name="ambient_mode_album_missing">Nicht gefunden</string>
     <string name="side_menu_line_above_nutube">Linie über nuTube</string>
-    <string name="side_menu_line_above_nutube_desc">Die dünne Linie über nuTube im Seitenmenü. Wenn aus, rücken die Seiten etwas näher zusammen.</string>
+    <string name="side_menu_line_above_nutube_desc">"Die dünne Linie über nuTube im Seitenmenü."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">Das Nuvio-Launcher-Logo oben im Seitenmenü, in der für das App-Symbol gewählten Farbe. Wenn aus, füllen die Seiten das Menü.</string>
+    <string name="side_menu_logo_desc">"Das Nuvio-Launcher-Logo oben im Seitenmenü, in der für das App-Symbol gewählten Farbe."</string>
     <string name="launcher_settings_interface_size">Größe der Oberfläche</string>
     <string name="launcher_settings_interface_size_desc">Wie groß alles auf der Startseite ist. Kleiner passt mehr auf den Bildschirm. Deine Größen für App-Kacheln und Poster gelten weiterhin.</string>
     <string name="launcher_settings_text_size">Textgröße</string>
