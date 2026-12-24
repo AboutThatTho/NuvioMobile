@@ -32,7 +32,7 @@ private const val TABLET_HEIGHT_DP = 600
 internal fun rememberNowPlayingSizes(): NowPlayingSizes = when {
     rememberIsMobileView() -> NowPlayingSizes(art = 260.dp, sidePadding = 20.dp, panel = 300.dp, scrolls = true)
     rememberIsPhoneDevice() && LocalConfiguration.current.screenHeightDp >= TABLET_HEIGHT_DP ->
-        NowPlayingSizes(art = 440.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false, below = true)
+        NowPlayingSizes(art = 520.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false, below = true)
     rememberIsPhoneDevice() -> NowPlayingSizes(art = 220.dp, sidePadding = 32.dp, panel = 280.dp, scrolls = true)
     else -> NowPlayingSizes(art = 300.dp, sidePadding = 40.dp, panel = 160.dp, scrolls = false)
 }

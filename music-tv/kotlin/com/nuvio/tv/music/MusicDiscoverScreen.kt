@@ -20,7 +20,7 @@ import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.listTopFade
 
-/** The Discover tab: a card that opens New ([MusicNewScreen]), your mixes as large tiles, then new releases by artists you play and artists close to them ([MusicCurator]). */
+/** The Discover tab: your mixes as large tiles with the card that opens New ([MusicNewScreen]) among them, then new releases by artists you play and artists close to them ([MusicCurator]). */
 @Composable
 internal fun MusicDiscoverScreen(
     curation: MusicCuration,
@@ -34,7 +34,8 @@ internal fun MusicDiscoverScreen(
     newCover: String?,
     modifier: Modifier = Modifier
 ) {
-    val mixes = listOfNotNull(curation.discoverWeekly) + curation.dailyMixes
+    // New (null) comes right after Discover Weekly, before the mixes.
+    val tiles = listOfNotNull(curation.discoverWeekly) + null + curation.dailyMixes
     val listState = rememberLazyListState()
     val columns = if (rememberIsMobileView()) 1 else 3
     LazyColumn(
@@ -44,28 +45,15 @@ internal fun MusicDiscoverScreen(
         verticalArrangement = Arrangement.spacedBy(22.dp)
     ) {
         item(key = "discover-title") { MusicTabTitle(stringResource(R.string.music_tab_discover), stringResource(R.string.music_discover_subtitle)) }
-        item(key = "new") {
-            MusicTileGrid(listOf(newCover), columns = 1) { _, cover, width ->
-                MusicMixTile(
+        item(key = "mixes") {
+            MusicTileGrid(tiles, columns, gap = 14) { _, mix, width ->
+                if (mix == null) MusicMixTile(
                     title = stringResource(R.string.music_tab_new),
                     subtitle = stringResource(R.string.music_new_subtitle),
-                    imageUrl = cover,
+                    imageUrl = newCover,
                     modifier = width.focusRequester(newFocus),
                     onClick = onOpenNew
-                )
-            }
-        }
-        if (mixes.isEmpty() && curation.releaseRadar.isEmpty() && curation.fansAlsoLike.isEmpty()) item(key = "learning") {
-            val room = Modifier.fillMaxWidth().height(240.dp)
-            if (loading) MusicLoading(room) else MusicEmptyState(
-                title = stringResource(R.string.music_discover_learning),
-                message = stringResource(R.string.music_discover_subtitle),
-                modifier = room
-            )
-        }
-        if (mixes.isNotEmpty()) item(key = "mixes") {
-            MusicTileGrid(mixes, columns, gap = 14) { _, mix, width ->
-                MusicMixTile(
+                ) else MusicMixTile(
                     title = knownText(mix.name),
                     subtitle = mix.artists.take(3).joinToString(" · "),
                     imageUrl = mix.tracks.firstOrNull()?.thumbnailUrl,
@@ -73,6 +61,14 @@ internal fun MusicDiscoverScreen(
                     onClick = { onOpenMix(mix) }
                 )
             }
+        }
+        if (tiles.size == 1 && curation.releaseRadar.isEmpty() && curation.fansAlsoLike.isEmpty()) item(key = "learning") {
+            val room = Modifier.fillMaxWidth().height(240.dp)
+            if (loading) MusicLoading(room) else MusicEmptyState(
+                title = stringResource(R.string.music_discover_learning),
+                message = stringResource(R.string.music_discover_subtitle),
+                modifier = room
+            )
         }
         if (curation.releaseRadar.isNotEmpty()) item(key = "release-radar") {
             MusicShelfRow(
