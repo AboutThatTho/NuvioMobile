@@ -79,7 +79,9 @@ internal fun NavGraphBuilder.mobilePage(
     // Not over a video, which has its own.
     val back = nav != null && (opened || inner.open > 0) && inner.filling == 0 && !MobileMode.hold && bar?.fullScreen != true
     // Where the menu's pill shows, the Back button stands beside it, in the page's own top row.
-    val beside = rememberMenuPillAlways() && rememberPillShows(route, entry)
+    val pillAlways = rememberMenuPillAlways()
+    val pillPage = rememberPillShows(route, entry)
+    val beside = pillAlways && pillPage
     val backEnd = remember { mutableIntStateOf(0) }
     val top = status + if (back && !beside) MOBILE_BACK_ROW else 0.dp
     // Back from a page opened over another returns to that one; some menu pages opened the side menu instead.
@@ -99,7 +101,8 @@ internal fun NavGraphBuilder.mobilePage(
         Box(Modifier.padding(top = top - status), propagateMinConstraints = room == null) {
             CompositionLocalProvider(
                 LocalStatusBarRoom provides statusBarRoom, LocalMobileInnerPages provides inner, LocalOpenSidebar provides leave,
-                LocalBackBesidePill provides backEnd
+                LocalBackBesidePill provides backEnd,
+                LocalPageHasPill provides (pillPage && (pillAlways || route != "search")) // A TV has none on Search
             ) { page.content(entry) }
         }
         if (back) Box { MobileBackButton(if (beside) Modifier.backBesidePill(backEnd) else Modifier) } // Its own size, whatever the page's

@@ -233,6 +233,7 @@ Everything since 1.2.6-beta.1.
 - Tablets and phones: Every button in the quick settings panel takes taps, and a press and hold opens its menu. The same goes for the Notifications panel and the profile editor.
 - Tablets and phones held sideways: A menu button is always at the top left, so there's always something to tap to open the side menu.
 - Tablets and phones held sideways: Every page now makes room for the menu button in its top row, as Music and Live TV do. It used to cover nuTube's Search and touch Search's Discover button.
+- TV with Modern Sidebar on: nuTube, Discover, Library, Apps, On Demand's See All and the Classic and Grid Home layouts make room for the menu button too, so it no longer covers anything.
 - Tablets and phones held sideways: The back arrow stands beside the menu button, in line with the page's tabs, instead of under it.
 - Tablets and phones: Swiping in from the edge opens the side menu and it stays open; it used to flash and close.
 - Tablets: Settings at the bottom of the side menu is no longer under the tablet's own taskbar, where it couldn't be tapped.

@@ -603,7 +603,7 @@ private fun DownloadRow(
 
 /** A show's folder: its poster and buttons on the left, every downloaded episode on the right. */
 @Composable
-private fun DownloadShowPage(
+internal fun DownloadShowPage(
     show: DownloadedShow,
     playlistName: String?,
     onPlay: (VodDownload) -> Unit,

@@ -1,5 +1,13 @@
 package com.nuvio.tv.ui.screens.discover
 
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.rememberNavController
+import com.nuvio.tv.mobile.LocalPhoneNav
+import com.nuvio.tv.mobile.mobilePage
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.ui.Modifier
+import androidx.compose.runtime.LaunchedEffect
 import org.junit.Assert.assertFalse
 import com.nuvio.tv.domain.model.DiscoverTitle
 import com.nuvio.tv.domain.model.DiscoverRatingEntry
@@ -244,11 +252,18 @@ class DiscoverPagesTest {
                         ratings = ratings
                     )
                     }
-                    if (onTablet) tablet.Page(page) else page()
+                    if (fromSearch) FromSearch(page) else if (onTablet) tablet.Page(page) else page()
                 }
             }
         }
         settle(10)
+    }
+
+    @Test
+    fun `on a TV with Modern Sidebar the tabs stand beside the menu's pill`() {
+        onTablet = true
+        show()
+        tablet.assertClear(compose, "tv-discover", top = "Movies")
     }
 
     @Test
@@ -260,6 +275,41 @@ class DiscoverPagesTest {
         tablet.assertClear(compose, "discover", top = "Movies")
         openChannels()
         tablet.assertClear(compose, "discover-channels", top = "Movies")
+    }
+
+    private var fromSearch = false
+
+    /** [page] opened from Search, as the app does it: with the Back button. */
+    @androidx.compose.runtime.Composable
+    private fun FromSearch(page: @androidx.compose.runtime.Composable () -> Unit) {
+        val nav = rememberNavController()
+        CompositionLocalProvider(LocalPhoneNav provides nav) {
+            tablet.Page {
+                NavHost(nav, "home") {
+                    listOf("home", "search").forEach { route -> mobilePage(route) { Box(Modifier.fillMaxSize()) } }
+                    mobilePage("discover") { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { page() } }
+                }
+            }
+        }
+        LaunchedEffect(Unit) { nav.navigate("search"); nav.navigate("discover") }
+    }
+
+    @Test
+    @Config(qualifiers = "w1280dp-h800dp-land-mdpi")
+    fun `on a tablet Your Taste opened from Search has the menu, Back and the tabs on one line`() {
+        tablet.touch()
+        onTablet = true
+        fromSearch = true
+        taste.update { it.copy(summary = it.summary.copy(backdrops = listOf(art("bright", 1280, 720, 0xFFFFFFFF.toInt(), 0xFFE8E8E8.toInt())))) }
+        state.update { it.copy(tab = DiscoverTab.Taste) }
+        show()
+        tablet.assertClear(compose, "discover-taste", top = "Movies")
+        fun at(node: androidx.compose.ui.test.SemanticsNodeInteraction) = node.fetchSemanticsNode().boundsInRoot
+        val back = at(compose.onNodeWithContentDescription("Back", useUnmergedTree = true))
+        val all = at(compose.onNodeWithText("All"))
+        val title = at(compose.onNodeWithText("Your Taste"))
+        assertTrue("$back $all $title", back.left >= tablet.pill.right && all.left >= back.right && title.top >= all.bottom + 8f)
+        assertEquals(all.center.y, back.center.y, 3f)
     }
 
     private fun openChannels() {
