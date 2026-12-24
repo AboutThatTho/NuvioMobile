@@ -102,6 +102,7 @@ internal fun MuiTidyHeader(
     searchFocus: FocusRequester,
     onSettings: () -> Unit,
 ) {
+    val gear = com.nuvio.tv.ui.components.rememberSettingsButton(onSettings)
     val upright = com.nuvio.tv.mobile.rememberIsMobileView() // No room for the switch beside the buttons there
     MuiTopLine(tabs = {
         playlist?.invoke()
@@ -116,7 +117,7 @@ internal fun MuiTidyHeader(
         if (!upright) MuiTidySwitch(tidyOn, onTidy)
         MuiTopRound(Icons.Default.Search, stringResource(R.string.nav_search), iconOnly = true, requester = searchFocus, onClick = onSearch)
         // A plain round ⚙ like the other round buttons; its name shows beside it while highlighted.
-        MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_od_settings), iconOnly = true, onClick = onSettings)
+        MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_od_settings), iconOnly = true, modifier = gear.modifier, onClick = gear.onClick)
     })
 }
 

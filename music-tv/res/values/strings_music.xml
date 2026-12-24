@@ -45,7 +45,6 @@
     <string name="music_account_sign_out_youtube">Sign out of YouTube Music</string>
     <string name="music_account_qr">QR code to sign in</string>
     <string name="music_settings_screen_title">Music settings</string>
-    <string name="music_settings_subtitle">Playback, sound, downloads and timers</string>
     <string name="music_settings_hint">LEFT / RIGHT TO CHANGE</string>
     <string name="music_settings_audio_quality">Audio quality</string>
     <string name="music_settings_autoplay">Autoplay</string>
@@ -70,7 +69,7 @@
     <string name="music_p2_cancel">Cancel</string>
     <string name="music_p2_cancel_download">Cancel download</string>
     <string name="music_p2_canvas_lyrics">Canvas lyrics</string>
-    <string name="music_p2_catalogue_track">Catalogue track</string>
+    <string name="music_p2_catalogue_track">Catalog track</string>
     <string name="music_p2_choose_download_on_an_album">Choose Download on an album, playlist or track to keep it offline.</string>
     <string name="music_p2_close">Close</string>
     <string name="music_p2_collection">COLLECTION</string>
@@ -210,7 +209,7 @@
     <string name="music_p2_playing_from_source">PLAYING FROM %1$s</string>
     <string name="music_sources_lossless_needed">"Skipped: this source needs HDMI, USB or wired output."</string>
     <string name="music_sources_none_added">"None added"</string>
-    <string name="music_sources_none_help">"Add a catalogue that speaks the BitChord addon protocol and its tracks will appear first in Music search."</string>
+    <string name="music_sources_none_help">"Add a catalog that speaks the BitChord addon protocol and its tracks will appear first in Music search."</string>
     <string name="music_sources_substitution_on">"Addon substitution is on."</string>
     <string name="music_sources_checking">"Checking..."</string>
     <string name="music_sources_test_add">"Test &amp; add"</string>
@@ -232,7 +231,7 @@
     <string name="music_sources_added_name">"Added %1$s."</string>
     <string name="music_sources_none_subtitle">"Search still works through YouTube Music."</string>
     <string name="music_sources_add_title">"Add an addon"</string>
-    <string name="music_sources_subtitle">"Add BitChord-style addons to search their catalogues here."</string>
+    <string name="music_sources_subtitle">"Add BitChord-style addons to search their catalogs here."</string>
     <string name="music_sources_is_off">"%1$s is off."</string>
     <string name="music_sources_prefer_off_subtitle">"YouTube plays first; addons are only used in search results."</string>
     <string name="music_sources_added_count">"%1$d added"</string>
@@ -247,7 +246,7 @@
     <string name="music_integrations_lastfm_username">"Last.fm username"</string>
     <string name="music_integrations_connected_to">"Connected to %1$s"</string>
     <string name="music_integrations_close">"Close integrations"</string>
-    <string name="music_integrations_addons_help">"Add BitChord-style addons to search their catalogues."</string>
+    <string name="music_integrations_addons_help">"Add BitChord-style addons to search their catalogs."</string>
     <string name="music_integrations_link_navidrome">"Link Navidrome"</string>
     <string name="music_integrations_lastfm_help">"Log in with your Last.fm account to scrobble."</string>
     <string name="music_integrations_username">"Username"</string>
@@ -327,7 +326,7 @@
     <string name="music_party_no_network">"No network address"</string>
     <string name="music_party_step_scan_help">"Point a phone camera at the TV."</string>
     <string name="music_party_locked_status">"Additions locked"</string>
-    <string name="music_party_start_help">"Guests scan one QR code, search the music catalogue on their phone, and add songs to this TV's queue. No app or account needed."</string>
+    <string name="music_party_start_help">"Guests scan one QR code, search the music catalog on their phone, and add songs to this TV's queue. No app or account needed."</string>
     <string name="music_party_approve_decline">"Approve or decline"</string>
     <string name="music_party_scan_join">"Scan to Join"</string>
     <string name="music_party_skip">"Skip"</string>
@@ -357,10 +356,10 @@
     <string name="music_home_jump_back">"Jump Back In"</string>
     <string name="music_home_on_repeat">"On Repeat"</string>
     <string name="music_home_on_repeat_sub">"Songs you've played most this month"</string>
-    <string name="music_home_forgotten">"Forgotten Favourites"</string>
+    <string name="music_home_forgotten">"Forgotten Favorites"</string>
     <string name="music_home_forgotten_sub">"Songs you liked but haven't played in a while"</string>
     <string name="music_home_daily_mixes">"Your Daily Mixes"</string>
-    <string name="music_home_daily_mixes_sub">"Your favourite artists, blended with music like theirs"</string>
+    <string name="music_home_daily_mixes_sub">"Your favorite artists, blended with music like theirs"</string>
     <string name="music_home_your_playlists">"Your Playlists"</string>
     <string name="music_home_from_account">"From Your Account"</string>
     <string name="music_discover_weekly">"Discover Weekly"</string>

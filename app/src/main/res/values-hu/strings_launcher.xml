@@ -146,10 +146,10 @@
     <string name="preflight_ready_body">"Olvasd be a kódot a telefonoddal, a többit elintézi."</string>
     <string name="preflight_ready_body_fire">"Olvasd be a kódot a telefonoddal. Amikor a TV csatlakozási kérést, majd hibakeresési engedélyt mutat, mindegyiknél nyomd meg a Le, majd az OK gombot."</string>
     <string name="setup_flow_welcome_heading">"Állítsuk be"</string>
-    <string name="setup_home_body">"Az Android megkér, hogy válassz kezdőképernyő-alkalmazást. Válaszd a Nuvio TV Launchert, majd a Beállítás alapértelmezettként lehetőséget."</string>
+    <string name="setup_home_body">"Az Android megkér, hogy válassz kezdőképernyő-alkalmazást. Válaszd a Nuvio Launchert, majd a Beállítás alapértelmezettként lehetőséget."</string>
     <string name="setup_home_title">"Legyen a Nuvio a kezdőalkalmazásod"</string>
     <string name="setup_notifications_body">"A Nuvio így a TV értesítéseit a Kezdőlap csengője alatt mutathatja."</string>
-    <string name="setup_notifications_hint">"A megnyíló listában kapcsold be a Nuvio TV Launchert, majd nyomd meg a Vissza gombot."</string>
+    <string name="setup_notifications_hint">"A megnyíló listában kapcsold be a Nuvio Launchert, majd nyomd meg a Vissza gombot."</string>
     <string name="setup_notifications_title">"A TV értesítéseinek megjelenítése"</string>
     <string name="setup_override_blocked">"Az Android letiltja ezt a kapcsolót a nem a Play Áruházból telepített alkalmazásoknál, és ezen a TV-n nincs menü az engedélyezéséhez."</string>
     <string name="setup_override_body">"A Google TV előbb a saját kezdőképernyőjét nyitja meg. A Home gomb felülbírálásával a Nuvio átveheti a helyét."</string>
@@ -179,7 +179,7 @@
     <string name="launcher_tool_restore_desc">"A Home újra a TV eredeti indítóját nyitja meg. Ezt a Nuvio eltávolítása előtt tedd meg."</string>
     <string name="launcher_tool_disable_stock">"A TV saját indítójának kikapcsolása"</string>
     <string name="launcher_tool_uninstall_stock">"A TV saját indítójának eltávolítása"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Mint a kikapcsolás, de újraindítás után is kikapcsolva marad (a Chromecast visszakapcsolja). Ugyanezért kockázatosabb."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Olyan, mint a kikapcsolás, de újraindítás után is kikapcsolva marad (a Chromecast visszakapcsolja)."</string>
     <string name="launcher_tool_enable_stock">"A TV saját indítójának visszakapcsolása"</string>
     <string name="launcher_tool_enable_stock_desc">"Mindkét fentit visszavonja. Akkor használd, ha a Home fekete képernyőt mutat."</string>
     <string name="launcher_tool_needs_pairing">"Ezekhez egyszer végig kell menni a telefonos beállításon ezen a TV-n. Válaszd fent a Home gomb lehetőséget, állítsd be a telefonoddal, majd próbáld újra."</string>
@@ -188,6 +188,9 @@
     <string name="wizard_make_home">"Beállítás kezdőalkalmazásnak"</string>
     <string name="wizard_override_lost">"Egy frissítés kikapcsolta a Home gomb felülbírálását, így a Home újra a TV saját indítóját nyithatja meg. Lent visszakapcsolhatod."</string>
     <string name="wizard_skip">"Most nem, csak az appot használom"</string>
+    <string name="setup_skip_launcher">"Indító beállításának kihagyása"</string>
+    <string name="mobile_welcome_title">"Bejelentkezés a Nuvióba"</string>
+    <string name="mobile_welcome_body">"Hozd át a bővítményeidet, a könyvtáradat és a megtekintési előzményeidet erre az eszközre."</string>
     <string name="wizard_status_home">"Kezdőalkalmazás"</string>
     <string name="wizard_status_override">"Home gomb felülbírálása"</string>
     <string name="wizard_turn_on_override">"Home gomb felülbírálásának bekapcsolása"</string>
@@ -670,4 +673,21 @@
     <string name="radio_favorite">Kedvenc</string>
     <string name="radio_favorited">Kedvencekben</string>
     <string name="radio_stations">Rádióállomások</string>
+    <string name="launcher_tool_stock_off_desc">"A Home ekkor csak a Nuviót tudja megnyitni. Vele együtt a Google beállítóalkalmazása is kikapcsol, mert az átvenné a Home gombot. Ha a Home végül nem a Nuviót nyitja meg, minden visszakapcsol."</string>
+    <string name="launcher_tool_stock_off_confirm">"Kikapcsolod a TV saját indítóját és a Google beállítóalkalmazását? Az átküldés és a Google Home lehet, hogy nem működik, amíg vissza nem kapcsolod őket itt: Beállítások → Indító → Home gomb eszközei."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Eltávolítod a TV saját indítóját és a Google beállítóalkalmazását ennél a felhasználónál? Az átküldés és a Google Home lehet, hogy nem működik, amíg vissza nem kapcsolod őket itt: Beállítások → Indító → Home gomb eszközei."</string>
+    <string name="launcher_tool_stock_off">"Kész. A Home a Nuviót nyitja meg, a TV saját indítója ki van kapcsolva. Indítsd újra egyszer a TV-t, és nézd meg, hogy megjelenik-e a Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Nem történt meg, mert a TV elveszítené a Wi-Fi-t. A hálózatot a TV első beállításakor mentették, és a Google beállítóalkalmazásához tartozik. A TV beállításaiban töröld a Wi-Fi-hálózatot, csatlakozz újra, majd próbáld meg ismét."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Nem történt meg. A TV nem közölte, hogy a Wi-Fi-je a Google beállítóalkalmazásához tartozik-e, a kikapcsolása pedig megszakíthatja a Wi-Fi-t."</string>
+    <string name="launcher_tool_stock_undone">"A TV nem állította be a Nuviót kezdőalkalmazásnak, ezért a saját indítója visszakapcsolt."</string>
+    <string name="launcher_tool_stock_on">"A TV saját indítója be van kapcsolva."</string>
+    <string name="launcher_tool_no_other_launcher">"Ezen a TV-n nem található másik indító."</string>
+    <string name="home_problem_lost_title">"A Home már nem a Nuviót nyitja meg"</string>
+    <string name="home_problem_lost_body">"A frissítés visszaállította a TV Home gombját. Az újbóli beállítás körülbelül két perc."</string>
+    <string name="home_problem_fix_phone">"Beállítás telefonnal"</string>
+    <string name="home_problem_fix_tv">"Beállítás ezen a TV-n"</string>
+    <string name="home_problem_not_now">"Most nem"</string>
+    <string name="home_problem_setup_off">"A Google beállítóalkalmazásának kikapcsolása"</string>
+    <string name="home_problem_setup_title">"Újraindítás után fekete képernyő jelenhet meg"</string>
+    <string name="home_problem_setup_body">"A TV saját indítója ki van kapcsolva, és a Home gombon a Google beállítóképernyője vette át a helyét. Kapcsold ki azt is, és a Home a Nuviót nyitja meg."</string>
 </resources>

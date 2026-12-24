@@ -144,10 +144,10 @@
     <string name="preflight_ready_body">"Skano kodin me telefon dhe ai bën pjesën tjetër."</string>
     <string name="preflight_ready_body_fire">"Skano kodin me telefon. Kur televizori të tregojë një kërkesë lidhjeje dhe pastaj lejimin e korrigjimit, shtyp Poshtë, pastaj OK për secilën."</string>
     <string name="setup_flow_welcome_heading">"Le ta konfigurojmë"</string>
-    <string name="setup_home_body">"Android do të të kërkojë të zgjedhësh aplikacionin e ekranit kryesor. Zgjidh Nuvio TV Launcher, pastaj Cakto si parazgjedhje."</string>
+    <string name="setup_home_body">"Android do të të kërkojë të zgjedhësh aplikacionin e ekranit kryesor. Zgjidh Nuvio Launcher, pastaj Cakto si parazgjedhje."</string>
     <string name="setup_home_title">"Bëje Nuvio aplikacionin e ekranit kryesor"</string>
     <string name="setup_notifications_body">"Lejon që Nuvio të shfaqë njoftimet e televizorit nën zilen te Faqja kryesore."</string>
-    <string name="setup_notifications_hint">"Në listën që hapet, aktivizo Nuvio TV Launcher, pastaj shtyp Kthehu."</string>
+    <string name="setup_notifications_hint">"Në listën që hapet, aktivizo Nuvio Launcher, pastaj shtyp Kthehu."</string>
     <string name="setup_notifications_title">"Shfaq njoftimet e televizorit"</string>
     <string name="setup_override_blocked">"Android e bllokon këtë çelës për aplikacionet që nuk janë instaluar nga Play Store dhe ky televizor nuk ka menu për ta lejuar."</string>
     <string name="setup_override_body">"Google TV hap së pari ekranin e vet kryesor. Marrja e butonit Home e lejon Nuvio ta zëvendësojë."</string>
@@ -177,7 +177,7 @@
     <string name="launcher_tool_restore_desc">"Home hap sërish launcher-in me të cilin erdhi televizori. Bëje para se të çinstalosh Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Çaktivizo launcher-in e televizorit"</string>
     <string name="launcher_tool_uninstall_stock">"Hiq launcher-in e televizorit"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Si çaktivizimi, por mbetet i fikur edhe pas rinisjes (Chromecast e riaktivizon). Më i rrezikshëm për të njëjtën arsye."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Si çaktivizimi, por mbetet i çaktivizuar edhe pas rinisjes (një Chromecast e aktivizon sërish)."</string>
     <string name="launcher_tool_enable_stock">"Riaktivizo launcher-in e televizorit"</string>
     <string name="launcher_tool_enable_stock_desc">"I zhbën të dyja më sipër. Përdore nëse Home tregon ekran të zi."</string>
     <string name="launcher_tool_needs_pairing">"Këto mjete kërkojnë që konfigurimi me telefon të jetë kryer një herë në këtë televizor. Zgjidh Butoni Home më sipër, konfiguro me telefon, pastaj provo sërish."</string>
@@ -186,6 +186,9 @@
     <string name="wizard_make_home">"Bëje aplikacionin e ekranit kryesor"</string>
     <string name="wizard_override_lost">"Një përditësim e çaktivizoi marrjen e butonit Home, prandaj Home mund të hapë sërish launcher-in e televizorit. Riaktivizoje më poshtë."</string>
     <string name="wizard_skip">"Jo tani, vetëm përdor aplikacionin"</string>
+    <string name="setup_skip_launcher">"Kapërce konfigurimin e launcher-it"</string>
+    <string name="mobile_welcome_title">"Hyr në Nuvio"</string>
+    <string name="mobile_welcome_body">"Sill shtesat, bibliotekën dhe ecurinë e shikimit në këtë pajisje."</string>
     <string name="wizard_status_home">"Aplikacioni i ekranit kryesor"</string>
     <string name="wizard_status_override">"Marrja e butonit Home"</string>
     <string name="wizard_turn_on_override">"Aktivizo marrjen e butonit Home"</string>
@@ -670,4 +673,21 @@
     <string name="radio_favorite">Preferoje</string>
     <string name="radio_favorited">I preferuar</string>
     <string name="radio_stations">Stacione radioje</string>
+    <string name="launcher_tool_stock_off_desc">"Atëherë Home mund të hapë vetëm Nuvio. Bashkë me të çaktivizohet edhe aplikacioni i konfigurimit i Google, sepse do ta merrte butonin Home. Nëse në fund Home nuk hap Nuvio, gjithçka aktivizohet sërish."</string>
+    <string name="launcher_tool_stock_off_confirm">"Të çaktivizohen launcher-i i televizorit dhe aplikacioni i konfigurimit i Google? Transmetimi dhe Google Home mund të mos punojnë derisa t\'i aktivizosh sërish te Cilësimet → Launcher-i → Mjetet e butonit Home."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Të hiqen launcher-i i televizorit dhe aplikacioni i konfigurimit i Google për këtë përdorues? Transmetimi dhe Google Home mund të mos punojnë derisa t\'i aktivizosh sërish te Cilësimet → Launcher-i → Mjetet e butonit Home."</string>
+    <string name="launcher_tool_stock_off">"U krye. Home hap Nuvio dhe launcher-i i televizorit është i çaktivizuar. Rinise televizorin një herë për të parë nëse shfaqet Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Nuk u bë, sepse televizori do të mbetej pa Wi-Fi. Rrjeti u ruajt gjatë konfigurimit të parë të televizorit dhe i përket aplikacionit të konfigurimit të Google. Te cilësimet e televizorit, harroje rrjetin Wi-Fi, lidhu sërish dhe pastaj provo përsëri."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Nuk u bë. Televizori nuk tregoi nëse Wi-Fi i tij i përket aplikacionit të konfigurimit të Google, dhe çaktivizimi i tij mund ta lërë televizorin pa Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"Televizori nuk e bëri Nuvio aplikacionin Home, prandaj launcher-i i tij u aktivizua sërish."</string>
+    <string name="launcher_tool_stock_on">"Launcher-i i televizorit është aktiv."</string>
+    <string name="launcher_tool_no_other_launcher">"Nuk u gjet launcher tjetër në këtë televizor."</string>
+    <string name="home_problem_lost_title">"Home nuk e hap më Nuvio"</string>
+    <string name="home_problem_lost_body">"Përditësimi e rivendosi butonin Home të televizorit. Konfigurimi nga e para zgjat rreth dy minuta."</string>
+    <string name="home_problem_fix_phone">"Konfiguro me telefon"</string>
+    <string name="home_problem_fix_tv">"Konfiguro në këtë televizor"</string>
+    <string name="home_problem_not_now">"Jo tani"</string>
+    <string name="home_problem_setup_off">"Çaktivizo aplikacionin e konfigurimit të Google"</string>
+    <string name="home_problem_setup_title">"Pas rinisjes mund të shfaqet ekran i zi"</string>
+    <string name="home_problem_setup_body">"Launcher-i i televizorit është i çaktivizuar dhe ekrani i konfigurimit i Google ka zënë vendin e tij te butoni Home. Çaktivizoje edhe atë, dhe Home do të hapë Nuvio."</string>
 </resources>

@@ -33,6 +33,9 @@ internal fun musicVideoTarget(state: MusicPlayerStore.State, direction: Int): In
     }
 }
 
+/** Where a video is: the player's [atMs], but still [lastMs] while it loads, as the player says 0 until it has [played]. */
+internal fun musicVideoPlace(lastMs: Long, atMs: Long, played: Boolean): Long = if (atMs > 0L || played) atMs else lastMs
+
 /**
  * The playing song's music video, open in nuTube's player. The video starts where the song was, Previous and Next (and
  * the end of the video) move through Music's queue, and Back returns to Now Playing with the song carrying on from where
@@ -92,7 +95,7 @@ internal object MusicVideoSession {
     /** Where the video is. Enough of it counts as a listen, as a song does. */
     fun onProgress(videoId: String, atMs: Long, durationMs: Long, playing: Boolean) {
         val current = video?.takeIf { it.videoId == videoId } ?: return
-        positionMs = atMs
+        positionMs = musicVideoPlace(positionMs, atMs, played = playedMs > 0L)
         val now = SystemClock.elapsedRealtime()
         if (playing && lastTickMs > 0L) playedMs += (now - lastTickMs).coerceIn(0L, 2_000L)
         lastTickMs = if (playing) now else 0L

@@ -43,7 +43,6 @@
     <string name="music_account_qr">رمز QR لتسجيل الدخول</string>
     <string name="music_settings_title">الإعدادات</string>
     <string name="music_settings_screen_title">إعدادات الموسيقى</string>
-    <string name="music_settings_subtitle">التشغيل والصوت والتنزيلات والمؤقتات</string>
     <string name="music_settings_hint">يسار / يمين للتغيير</string>
     <string name="music_settings_audio_quality">جودة الصوت</string>
     <string name="music_settings_autoplay">التشغيل التلقائي</string>

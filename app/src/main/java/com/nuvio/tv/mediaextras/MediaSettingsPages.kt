@@ -30,12 +30,12 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
     // Keyed by their titles, which is what the shared list of options hands over.
     val tabs = rememberSettingsTabs(
         listOf(
+            stringResource(R.string.music_integrations_title),
             stringResource(R.string.music_mx_h_playback),
             stringResource(R.string.music_mx_h_sound),
             stringResource(R.string.radio_nav_label),
             stringResource(R.string.music_mx_h_home),
-            stringResource(R.string.music_mx_h_timer),
-            stringResource(R.string.music_integrations_title)
+            stringResource(R.string.music_mx_h_timer)
         ).map { it to it }
     )
     Column(
@@ -48,22 +48,33 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
         )
         SettingsTabRow(tabs, initialFocusRequester)
         // Opening Settings must not start the Music account, player or library.
-        val session = LocalMediaAccess.current?.music
+        val access = LocalMediaAccess.current
+        val session = access?.music
         if (session != null) {
+            // Last.fm, music sources and your own server, like the Music page's ⚙. They open on the Music page.
+            if (tabs.shows(stringResource(R.string.music_integrations_title))) SettingsGroupCard {
+                SettingsActionRow(
+                    title = stringResource(R.string.music_integrations_title),
+                    subtitle = stringResource(R.string.music_integrations_subtitle),
+                    modifier = tabs.firstRow(initialFocusRequester)?.let { Modifier.focusRequester(it) } ?: Modifier,
+                    onClick = {
+                        com.nuvio.tv.music.MusicLaunch.openIntegrations()
+                        access.openMusic?.invoke()
+                    }
+                )
+            }
             val open by MusicRuntime.open.collectAsStateWithLifecycle()
             val online = open?.takeIf { it.profile == session.profile }
             key(session) {
                 com.nuvio.tv.music.MusicSettingsBody(
                     profile = session.profile,
                     runtime = online,
-                    first = tabs.firstRow(initialFocusRequester),
-                    choice = { title, detail, options, selected, onSelect, focus ->
+                    choice = { title, detail, options, selected, onSelect ->
                         SettingsActionRow(
                             title = title,
                             subtitle = detail,
                             value = options.getOrElse(selected) { "" },
-                            onClick = { if (options.isNotEmpty()) onSelect((selected + 1) % options.size) },
-                            modifier = if (focus != null) Modifier.focusRequester(focus) else Modifier
+                            onClick = { if (options.isNotEmpty()) onSelect((selected + 1) % options.size) }
                         )
                     },
                     action = { title, detail, value, modifier, onClick ->
@@ -73,18 +84,6 @@ fun MusicSettingsCategoryContent(initialFocusRequester: FocusRequester? = null) 
                 )
             }
             // Where downloaded songs are saved: Settings › Playback › Downloads.
-            // Last.fm, music sources and your own server, like the Music page's ⚙. They open on the Music page.
-            val access = LocalMediaAccess.current
-            if (tabs.shows(stringResource(R.string.music_integrations_title))) SettingsGroupCard(title = stringResource(R.string.music_integrations_title)) {
-                SettingsActionRow(
-                    title = stringResource(R.string.music_integrations_title),
-                    subtitle = stringResource(R.string.music_integrations_subtitle),
-                    onClick = {
-                        com.nuvio.tv.music.MusicLaunch.openIntegrations()
-                        access?.openMusic?.invoke()
-                    }
-                )
-            }
         }
     }
 }

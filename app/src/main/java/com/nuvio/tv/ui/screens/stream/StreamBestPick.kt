@@ -95,7 +95,7 @@ internal fun StreamBestPickCard(
             Spacer(Modifier.width(12.dp))
             Column {
                 Text(stringResource(R.string.stream_play_best, describeSource(stream, current.streamQualityRules)), fontSize = 15.sp, color = LocalContentColor.current)
-                if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) Text(whyText(), fontSize = 12.sp, color = LocalContentColor.current.copy(alpha = 0.7f))
+                if (!com.nuvio.tv.mobile.rememberIsCompact()) Text(whyText(), fontSize = 12.sp, color = LocalContentColor.current.copy(alpha = 0.7f))
             }
         }
     }

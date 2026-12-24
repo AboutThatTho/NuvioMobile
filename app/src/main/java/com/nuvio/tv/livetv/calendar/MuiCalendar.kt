@@ -145,7 +145,8 @@ internal fun MuiCalendarChrome(
             tabs.forEach { t -> MuiTab(t.label, selected = t.selected, requester = t.requester, onClick = t.onClick) }
         }
         // A plain round ⚙, like the other round buttons; its name shows while highlighted.
-        val gear: @Composable () -> Unit = { MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_cal_settings), iconOnly = true, onClick = onSettings) }
+        val settings = com.nuvio.tv.ui.components.rememberSettingsButton(onSettings)
+        val gear: @Composable () -> Unit = { MuiTopRound(Icons.Default.Settings, stringResource(R.string.mui_cal_settings), iconOnly = true, modifier = settings.modifier, onClick = settings.onClick) }
         if (upright) MobileTopLine(Modifier.height(MuiTopBarRowHeight), buttons = gear, tabs = pageTabs)
         else TabLine { Row(Modifier.muiTopBarRow(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {
             Row(Modifier.weight(1f).muiTabStrip(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(MuiTopBarGap)) {

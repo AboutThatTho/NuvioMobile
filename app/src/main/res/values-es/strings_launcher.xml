@@ -148,10 +148,10 @@
     <string name="preflight_ready_body">"Escanea el código con el teléfono y él hace el resto."</string>
     <string name="preflight_ready_body_fire">"Escanea el código con el teléfono. Cuando la TV muestre una solicitud de conexión y luego Permitir depuración, pulsa Abajo y luego OK en cada una."</string>
     <string name="setup_flow_welcome_heading">"Vamos a configurarlo"</string>
-    <string name="setup_home_body">"Android te pedirá que elijas una app de inicio. Elige Nuvio TV Launcher y luego Establecer como predeterminada."</string>
+    <string name="setup_home_body">"Android te pedirá que elijas una app de inicio. Elige Nuvio Launcher y luego Establecer como predeterminada."</string>
     <string name="setup_home_title">"Haz de Nuvio tu app de inicio"</string>
     <string name="setup_notifications_body">"Permite que Nuvio muestre las notificaciones de tu TV bajo la campana de Inicio."</string>
-    <string name="setup_notifications_hint">"En la lista que se abre, activa Nuvio TV Launcher y pulsa Atrás."</string>
+    <string name="setup_notifications_hint">"En la lista que se abre, activa Nuvio Launcher y pulsa Atrás."</string>
     <string name="setup_notifications_title">"Muestra las notificaciones de tu TV"</string>
     <string name="setup_override_blocked">"Android bloquea este ajuste para apps que no se instalaron desde Play Store, y esta TV no tiene un menú para permitirlo."</string>
     <string name="setup_override_body">"Google TV abre primero su propia pantalla de inicio. El control del botón Inicio permite que Nuvio la sustituya."</string>
@@ -181,7 +181,7 @@
     <string name="launcher_tool_restore_desc">"Inicio vuelve a abrir el launcher que traía tu TV. Hazlo antes de desinstalar Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Desactivar el launcher propio de la TV"</string>
     <string name="launcher_tool_uninstall_stock">"Quitar el launcher propio de la TV"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Como desactivarlo, pero sigue así tras reiniciar (un Chromecast lo vuelve a activar). Más arriesgado por el mismo motivo."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Como desactivarlo, pero sigue desactivado después de reiniciar (un Chromecast lo vuelve a activar)."</string>
     <string name="launcher_tool_enable_stock">"Volver a activar el launcher propio de la TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Deshace las dos opciones anteriores. Úsalo si Inicio muestra una pantalla negra."</string>
     <string name="launcher_tool_needs_pairing">"Estas herramientas necesitan que la configuración con el teléfono se haya hecho una vez en esta TV. Selecciona Botón Inicio arriba, configúralo con el teléfono e inténtalo de nuevo."</string>
@@ -190,6 +190,9 @@
     <string name="wizard_make_home">"Usar como app de inicio"</string>
     <string name="wizard_override_lost">"Una actualización desactivó el control del botón Inicio, así que Inicio puede volver a abrir el launcher de la TV. Actívalo de nuevo abajo."</string>
     <string name="wizard_skip">"Ahora no, solo usar la app"</string>
+    <string name="setup_skip_launcher">"Omitir configuración del launcher"</string>
+    <string name="mobile_welcome_title">"Iniciar sesión en Nuvio"</string>
+    <string name="mobile_welcome_body">"Trae tus complementos, tu biblioteca y tu progreso a este dispositivo."</string>
     <string name="wizard_status_home">"App de inicio"</string>
     <string name="wizard_status_override">"Control del botón Inicio"</string>
     <string name="wizard_turn_on_override">"Activar el control del botón Inicio"</string>
@@ -673,4 +676,21 @@
     <string name="radio_favorite">Favorito</string>
     <string name="radio_favorited">En favoritos</string>
     <string name="radio_stations">Emisoras de radio</string>
+    <string name="launcher_tool_stock_off_desc">"Así, Inicio solo puede abrir Nuvio. La app de configuración de Google se desactiva también, porque se quedaría con Inicio. Si al final Inicio no abre Nuvio, todo se vuelve a activar."</string>
+    <string name="launcher_tool_stock_off_confirm">"¿Desactivar el launcher propio de la TV y la app de configuración de Google? Es posible que la transmisión y Google Home dejen de funcionar hasta que los vuelvas a activar en Ajustes → Launcher → Herramientas del botón Inicio."</string>
+    <string name="launcher_tool_stock_remove_confirm">"¿Quitar el launcher propio de la TV y la app de configuración de Google para este usuario? Es posible que la transmisión y Google Home dejen de funcionar hasta que los vuelvas a activar en Ajustes → Launcher → Herramientas del botón Inicio."</string>
+    <string name="launcher_tool_stock_off">"Listo. Inicio abre Nuvio y el launcher propio de la TV está desactivado. Reinicia la TV una vez para comprobar que aparece Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"No se hizo, porque dejaría la TV sin Wi-Fi. La red Wi-Fi se guardó durante la primera configuración de la TV y pertenece a la app de configuración de Google. En los ajustes de la TV, olvida la red Wi-Fi, vuelve a conectarte y luego inténtalo de nuevo."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"No se hizo. La TV no indicó si su Wi-Fi pertenece a la app de configuración de Google, y desactivarla podría dejar la TV sin Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"La TV no aceptó Nuvio como app de Inicio, así que se volvió a activar su propio launcher."</string>
+    <string name="launcher_tool_stock_on">"El launcher propio de la TV está activado."</string>
+    <string name="launcher_tool_no_other_launcher">"No se encontró otro launcher en esta TV."</string>
+    <string name="home_problem_lost_title">"Inicio dejó de abrir Nuvio"</string>
+    <string name="home_problem_lost_body">"La actualización restableció el botón Inicio de tu TV. Configurarlo de nuevo toma unos dos minutos."</string>
+    <string name="home_problem_fix_phone">"Configurar con el teléfono"</string>
+    <string name="home_problem_fix_tv">"Configurar en esta TV"</string>
+    <string name="home_problem_not_now">"Ahora no"</string>
+    <string name="home_problem_setup_off">"Desactivar la app de configuración de Google"</string>
+    <string name="home_problem_setup_title">"Al reiniciar podría aparecer una pantalla negra"</string>
+    <string name="home_problem_setup_body">"El launcher propio de la TV está desactivado y la pantalla de configuración de Google ocupó su lugar en el botón Inicio. Desactívala también para que Inicio abra Nuvio."</string>
 </resources>

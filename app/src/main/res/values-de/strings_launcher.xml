@@ -142,10 +142,10 @@
     <string name="preflight_ready_body">"Scanne den Code mit dem Handy, den Rest erledigt es."</string>
     <string name="preflight_ready_body_fire">"Scanne den Code mit dem Handy. Wenn der Fernseher eine Verbindungsanfrage und dann Debugging zulassen zeigt, drücke jeweils Runter, dann OK."</string>
     <string name="setup_flow_welcome_heading">"Los geht\'s mit der Einrichtung"</string>
-    <string name="setup_home_body">"Android bittet dich, eine Home-App zu wählen. Wähle Nuvio TV Launcher und dann Als Standard festlegen."</string>
+    <string name="setup_home_body">"Android bittet dich, eine Home-App zu wählen. Wähle Nuvio Launcher und dann Als Standard festlegen."</string>
     <string name="setup_home_title">"Mach Nuvio zu deiner Home-App"</string>
     <string name="setup_notifications_body">"Damit kann Nuvio die Benachrichtigungen deines Fernsehers unter der Glocke auf der Startseite zeigen."</string>
-    <string name="setup_notifications_hint">"Schalte in der Liste Nuvio TV Launcher ein und drücke dann Zurück."</string>
+    <string name="setup_notifications_hint">"Schalte in der Liste Nuvio Launcher ein und drücke dann Zurück."</string>
     <string name="setup_notifications_title">"Benachrichtigungen des Fernsehers anzeigen"</string>
     <string name="setup_override_blocked">"Android sperrt diesen Schalter für Apps, die nicht aus dem Play Store stammen, und dieser Fernseher hat kein Menü, um ihn zu erlauben."</string>
     <string name="setup_override_body">"Google TV öffnet zuerst seinen eigenen Startbildschirm. Mit der Übernahme der Home-Taste kann Nuvio das übernehmen."</string>
@@ -175,7 +175,7 @@
     <string name="launcher_tool_restore_desc">"Home öffnet wieder den mitgelieferten Launcher. Mach das, bevor du Nuvio deinstallierst."</string>
     <string name="launcher_tool_disable_stock">"Eigenen Launcher des Fernsehers ausschalten"</string>
     <string name="launcher_tool_uninstall_stock">"Eigenen Launcher des Fernsehers entfernen"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Wie das Ausschalten, bleibt aber nach einem Neustart so (ein Chromecast schaltet ihn wieder ein). Aus demselben Grund riskanter."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Wie Ausschalten, aber er bleibt auch nach einem Neustart aus (ein Chromecast schaltet ihn wieder ein)."</string>
     <string name="launcher_tool_enable_stock">"Eigenen Launcher des Fernsehers wieder einschalten"</string>
     <string name="launcher_tool_enable_stock_desc">"Macht beides rückgängig. Verwende das, wenn Home einen schwarzen Bildschirm zeigt."</string>
     <string name="launcher_tool_needs_pairing">"Für diese Werkzeuge muss die Einrichtung per Handy an diesem Fernseher einmal gelaufen sein. Wähle oben Home-Taste, richte sie mit dem Handy ein und versuche es erneut."</string>
@@ -184,6 +184,9 @@
     <string name="wizard_make_home">"Als Home-App festlegen"</string>
     <string name="wizard_override_lost">"Ein Update hat die Übernahme der Home-Taste ausgeschaltet, daher öffnet Home eventuell wieder den Launcher des Fernsehers. Schalte sie unten wieder ein."</string>
     <string name="wizard_skip">"Nicht jetzt, nur die App nutzen"</string>
+    <string name="setup_skip_launcher">"Launcher-Einrichtung überspringen"</string>
+    <string name="mobile_welcome_title">"Bei Nuvio anmelden"</string>
+    <string name="mobile_welcome_body">"Hol deine Add-ons, deine Bibliothek und deinen Wiedergabestand auf dieses Gerät."</string>
     <string name="wizard_status_home">"Home-App"</string>
     <string name="wizard_status_override">"Übernahme der Home-Taste"</string>
     <string name="wizard_turn_on_override">"Übernahme der Home-Taste einschalten"</string>
@@ -670,4 +673,21 @@
     <string name="radio_favorite">Favorit</string>
     <string name="radio_favorited">Favorisiert</string>
     <string name="radio_stations">Radiosender</string>
+    <string name="launcher_tool_stock_off_desc">"Home kann dann nur noch Nuvio öffnen. Googles Einrichtungs-App wird mit ausgeschaltet, weil sie Home sonst übernehmen würde. Wenn Home am Ende nicht Nuvio öffnet, wird alles wieder eingeschaltet."</string>
+    <string name="launcher_tool_stock_off_confirm">"Den eigenen Launcher des Fernsehers und Googles Einrichtungs-App ausschalten? Streamen auf den Fernseher und Google Home funktionieren möglicherweise nicht mehr, bis du sie unter Optionen → Launcher → Werkzeuge für die Home-Taste wieder einschaltest."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Den eigenen Launcher des Fernsehers und Googles Einrichtungs-App für diesen Nutzer entfernen? Streamen auf den Fernseher und Google Home funktionieren möglicherweise nicht mehr, bis du sie unter Optionen → Launcher → Werkzeuge für die Home-Taste wieder einschaltest."</string>
+    <string name="launcher_tool_stock_off">"Fertig. Home öffnet Nuvio, und der eigene Launcher des Fernsehers ist aus. Starte den Fernseher einmal neu, um zu prüfen, ob Nuvio erscheint."</string>
+    <string name="launcher_tool_stock_wifi">"Nicht ausgeführt, weil der Fernseher sonst sein WLAN verlieren würde. Das WLAN wurde bei der Ersteinrichtung gespeichert und gehört zu Googles Einrichtungs-App. Entferne das WLAN in den Einstellungen des Fernsehers, verbinde dich neu und versuche es dann noch einmal."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Nicht ausgeführt. Der Fernseher hat nicht mitgeteilt, ob sein WLAN zu Googles Einrichtungs-App gehört. Sie auszuschalten könnte die WLAN-Verbindung trennen."</string>
+    <string name="launcher_tool_stock_undone">"Der Fernseher hat Nuvio nicht als Home-App übernommen, deshalb wurde sein eigener Launcher wieder eingeschaltet."</string>
+    <string name="launcher_tool_stock_on">"Der eigene Launcher des Fernsehers ist an."</string>
+    <string name="launcher_tool_no_other_launcher">"Auf diesem Fernseher wurde kein anderer Launcher gefunden."</string>
+    <string name="home_problem_lost_title">"Home öffnet Nuvio nicht mehr"</string>
+    <string name="home_problem_lost_body">"Das Update hat die Home-Taste deines Fernsehers zurückgesetzt. Sie neu einzurichten dauert etwa zwei Minuten."</string>
+    <string name="home_problem_fix_phone">"Mit dem Handy einrichten"</string>
+    <string name="home_problem_fix_tv">"Auf diesem Fernseher einrichten"</string>
+    <string name="home_problem_not_now">"Nicht jetzt"</string>
+    <string name="home_problem_setup_off">"Googles Einrichtungs-App ausschalten"</string>
+    <string name="home_problem_setup_title">"Nach einem Neustart könnte der Bildschirm schwarz bleiben"</string>
+    <string name="home_problem_setup_body">"Der eigene Launcher deines Fernsehers ist aus, und Googles Einrichtungsbildschirm hat seinen Platz auf der Home-Taste übernommen. Schalte auch ihn aus, dann öffnet Home Nuvio."</string>
 </resources>

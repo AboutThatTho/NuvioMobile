@@ -27,6 +27,9 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.sync.CloudSyncQuestion
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
+import com.nuvio.tv.mobile.MobileSetupSync
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
@@ -38,9 +41,11 @@ private const val GIVE_UP_MS = 75_000L
 /**
  * Setup Sync, inside the first-run setup: shows the account's saved setup being brought to this TV, asks its question
  * here when both have one, and says how it went. It moves on only when the setup is on this TV, or the person says so.
+ * [onBack] null: nothing comes before it, so Back leaves it for later. A phone or tablet draws it as [MobileSetupSync].
  */
 @Composable
-internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: () -> Unit, onDone: () -> Unit) {
+internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone: () -> Unit) {
+    val finish = { sync.markAsked(); onDone() }
     val state by sync.state.collectAsStateWithLifecycle()
     var gaveUp by remember { mutableStateOf(false) }
     val working = (state.busy || !state.checked) && !gaveUp
@@ -55,10 +60,15 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: () -> Unit, onDone: ()
     var asked by remember { mutableStateOf(false) }
     LaunchedEffect(state) {
         if (state.prompt != null) asked = true
-        else if (asked && !state.busy && !state.enabled && state.message == null) { delay(500); onDone() }
+        else if (asked && !state.busy && !state.enabled && state.message == null) { delay(500); finish() }
     }
-    BackHandler { onBack() }
+    BackHandler { (onBack ?: finish)() }
     CloudSyncQuestion(sync)
+    val retry = { gaveUp = false; sync.turnOn() }
+    if (rememberIsMobileView() || rememberIsPhoneDevice()) {
+        MobileSetupSync(working || state.prompt != null, synced, state.message, onRetry = retry, onDone = finish)
+        return
+    }
 
     val primary = remember { FocusRequester() }
     LaunchedEffect(working, state.prompt) { if (state.prompt == null) primary.requestFocusAfterFrames() }
@@ -75,7 +85,7 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: () -> Unit, onDone: ()
                 Spacer(Modifier.height(16.dp))
                 Text(stringResource(R.string.setup_sync_working), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
                 Spacer(Modifier.height(28.dp))
-                OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth().focusRequester(primary)) {
+                OutlinedButton(onClick = finish, modifier = Modifier.fillMaxWidth().focusRequester(primary)) {
                     Text(stringResource(R.string.setup_sync_background))
                 }
             } else {
@@ -96,17 +106,19 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: () -> Unit, onDone: ()
                 )
                 Spacer(Modifier.height(28.dp))
                 if (!synced) {
-                    Button(onClick = { gaveUp = false; sync.turnOn() }, modifier = Modifier.fillMaxWidth().focusRequester(primary)) {
+                    Button(onClick = retry, modifier = Modifier.fillMaxWidth().focusRequester(primary)) {
                         Text(stringResource(R.string.setup_sync_retry))
                     }
                     Spacer(Modifier.height(10.dp))
-                    OutlinedButton(onClick = onDone, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.setup_sync_later)) }
+                    OutlinedButton(onClick = finish, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.setup_sync_later)) }
                 } else {
-                    Button(onClick = onDone, modifier = Modifier.fillMaxWidth().focusRequester(primary)) { Text(stringResource(R.string.setup_continue)) }
+                    Button(onClick = finish, modifier = Modifier.fillMaxWidth().focusRequester(primary)) { Text(stringResource(R.string.setup_continue)) }
                 }
             }
-            Spacer(Modifier.height(10.dp))
-            OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.setup_back)) }
+            if (onBack != null) {
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.setup_back)) }
+            }
         }
     )
 }

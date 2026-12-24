@@ -61,7 +61,7 @@ class CoroutineButtonGestureScheduler(
 }
 
 /**
- * Gesture detection and action resolution engine for Nuvio TV Launcher's Button Mapper.
+ * Gesture detection and action resolution engine for Nuvio Launcher's Button Mapper.
  *
  * Key responsibilities:
  * - Detects single-click, double-click (~450 ms window), and long-press (~600 ms threshold).

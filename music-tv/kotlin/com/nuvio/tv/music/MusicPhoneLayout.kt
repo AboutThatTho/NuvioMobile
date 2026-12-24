@@ -13,25 +13,36 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 
-/** The sizes Now Playing uses for the screen it is on. [scrolls]: the screen is too short, so its details scroll. */
-internal class NowPlayingSizes(val art: Dp, val sidePadding: Dp, val panel: Dp, val scrolls: Boolean)
+/**
+ * The sizes Now Playing uses for the screen it is on. [scrolls]: the screen is too short, so its details scroll.
+ * [below]: the song and its buttons go along the bottom, under the artwork and the lyrics (a tablet on its side).
+ */
+internal class NowPlayingSizes(val art: Dp, val sidePadding: Dp, val panel: Dp, val scrolls: Boolean, val below: Boolean = false)
+
+/** A phone on its side is never this tall, so there is room for the lyrics over the song. */
+private const val TABLET_HEIGHT_DP = 600
 
 @Composable
 internal fun rememberNowPlayingSizes(): NowPlayingSizes = when {
     rememberIsMobileView() -> NowPlayingSizes(art = 260.dp, sidePadding = 20.dp, panel = 300.dp, scrolls = true)
-    rememberIsPhoneDevice() -> NowPlayingSizes(art = 220.dp, sidePadding = 32.dp, panel = 160.dp, scrolls = true)
+    rememberIsPhoneDevice() && LocalConfiguration.current.screenHeightDp >= TABLET_HEIGHT_DP ->
+        NowPlayingSizes(art = 520.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false, below = true)
+    rememberIsCompact() -> NowPlayingSizes(art = 220.dp, sidePadding = 32.dp, panel = 280.dp, scrolls = true)
     else -> NowPlayingSizes(art = 300.dp, sidePadding = 40.dp, panel = 160.dp, scrolls = false)
 }
 
 /**
  * Now Playing's two halves. On a TV the song (its [artwork] over its [details]) is at the left and the [panel] (lyrics,
  * Up Next) takes the whole height at the right. An upright phone puts all three under each other and scrolls; a sideways
- * one is too short for the song's half, so only the artwork stays at the left there.
+ * one is too short for the song's half, so only the artwork stays at the left there. A tablet on its side has the
+ * height for the song along the bottom, with the artwork and the lyrics side by side over it.
  */
 @Composable
 internal fun NowPlayingHalves(
@@ -57,6 +68,13 @@ internal fun NowPlayingHalves(
                 details(Modifier.fillMaxWidth())
                 panel(under)
             }
+        }
+        sizes.below -> Column(modifier, verticalArrangement = Arrangement.spacedBy(20.dp)) {
+            Row(Modifier.weight(1f).fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(48.dp)) {
+                artwork(Modifier.weight(0.4f).fillMaxHeight())
+                panel(Modifier.weight(0.6f).fillMaxHeight())
+            }
+            details(Modifier.fillMaxWidth())
         }
         else -> Row(modifier, horizontalArrangement = Arrangement.spacedBy(48.dp)) {
             Column(Modifier.weight(0.46f).fillMaxHeight()) {

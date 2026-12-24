@@ -128,7 +128,6 @@
     <string name="music_account_sign_out_youtube">"Kijelentkezés a YouTube Musicból"</string>
     <string name="music_account_qr">"QR-kód a bejelentkezéshez"</string>
     <string name="music_settings_screen_title">"Zenebeállítások"</string>
-    <string name="music_settings_subtitle">"Lejátszás, hang, letöltések és időzítők"</string>
     <string name="music_settings_hint">"BALRA / JOBBRA A VÁLTÁSHOZ"</string>
     <string name="music_settings_audio_quality">"Hangminőség"</string>
     <string name="music_settings_autoplay">"Automatikus lejátszás"</string>

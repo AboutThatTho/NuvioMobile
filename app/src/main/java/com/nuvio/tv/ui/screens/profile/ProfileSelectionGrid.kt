@@ -134,7 +134,7 @@ internal fun ProfileSelectionMainContent(
     onAddProfileClick: () -> Unit
 ) {
     val phoneLook = com.nuvio.tv.mobile.rememberIsPhoneDevice() || com.nuvio.tv.mobile.rememberIsMobileView() // Nuvio's phone look: logo, one centred title, the profiles
-    val low = phoneLook && !com.nuvio.tv.mobile.rememberIsMobileView() // Held sideways there's little height: the names must still fit
+    val low = com.nuvio.tv.mobile.rememberIsCompact() && !com.nuvio.tv.mobile.rememberIsMobileView() // Held sideways there's little height: the names must still fit
     Column(
         modifier = Modifier
             .fillMaxSize()

@@ -113,7 +113,7 @@ class MusicArtistBackdropTest {
         compose.setContent {
             view = LocalView.current
             if (open) NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) {
-                MusicNowPlayingScreen(NowPlayingPanels(), {}, {}, { _, _ -> }, {}, {})
+                MusicNowPlayingScreen(NowPlayingPanels(), {}, {}, null, { _, _ -> }, {}, {})
             } } }
         }
         settle()
@@ -130,23 +130,25 @@ class MusicArtistBackdropTest {
     private fun assertPicture(shown: Boolean) = red().let { assertTrue("red by $it", if (shown) it > 50 else it < 30) }
 
     @Test fun `a song's artist is behind its player, and nothing is cut off`() {
+        MusicSettings.setArtistBackground(true)
         show(song)
         assertPicture(true)
         compose.assertNothingCutOff { settle() }
     }
 
-    @Test fun `switched off, the player keeps its plain background`() {
-        MusicSettings.setArtistBackground(false)
+    @Test fun `until it is switched on, the player keeps its plain background`() {
         show(song)
         assertPicture(false)
     }
 
     @Test fun `an artist without a page leaves the plain background`() {
+        MusicSettings.setArtistBackground(true)
         show(song.copy(artistId = null, artist = "Nobody"))
         assertPicture(false)
     }
 
     @Test fun `radio shows the artist on air, and its own background between songs`() {
+        MusicSettings.setArtistBackground(true)
         RadioSongLike.noteOnAir(station.videoId, "The Artist feat. Somebody - Song")
         show(station)
         assertPicture(true)

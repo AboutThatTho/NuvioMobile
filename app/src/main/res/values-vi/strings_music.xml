@@ -127,7 +127,6 @@
     <string name="music_account_sign_out_youtube">"Đăng xuất khỏi YouTube Music"</string>
     <string name="music_account_qr">"Mã QR để đăng nhập"</string>
     <string name="music_settings_screen_title">"Cài đặt nhạc"</string>
-    <string name="music_settings_subtitle">"Phát lại, âm thanh, tải xuống và hẹn giờ"</string>
     <string name="music_settings_hint">"TRÁI / PHẢI ĐỂ ĐỔI"</string>
     <string name="music_settings_audio_quality">"Chất lượng âm thanh"</string>
     <string name="music_settings_autoplay">"Tự động phát"</string>

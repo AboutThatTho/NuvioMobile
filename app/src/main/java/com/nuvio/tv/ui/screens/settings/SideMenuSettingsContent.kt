@@ -198,7 +198,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
     val first = tabs.firstRow(initialFocusRequester) ?: ownFirst
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
         SettingsDetailHeader(
-            title = stringResource(touchHint(R.string.iptv_side_menu_menu_features, R.string.phone_menu_title)),
+            title = stringResource(R.string.iptv_side_menu_menu_features),
             subtitle = stringResource(touchHint(R.string.iptv_side_menu_what_s_in_the_app_its_order_in, R.string.phone_menu_about))
         )
         SettingsTabRow(tabs, initialFocusRequester, listState)

@@ -126,7 +126,6 @@
     <string name="music_account_sign_out_youtube">"退出 YouTube Music"</string>
     <string name="music_account_qr">"登录二维码"</string>
     <string name="music_settings_screen_title">"音乐设置"</string>
-    <string name="music_settings_subtitle">"播放、声音、下载和定时"</string>
     <string name="music_settings_hint">"按左/右键更改"</string>
     <string name="music_settings_audio_quality">"音质"</string>
     <string name="music_settings_autoplay">"自动播放"</string>

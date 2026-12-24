@@ -6,5 +6,4 @@
     <string name="muisearch_opens_on_demand">オンデマンドからの検索で最初に開くタブ</string>
     <string name="muisearch_include_catalog">映画とシリーズを含める</string>
     <string name="muisearch_results_look">ライブTV結果の表示</string>
-    <string name="muisearch_results">結果</string>
 </resources>

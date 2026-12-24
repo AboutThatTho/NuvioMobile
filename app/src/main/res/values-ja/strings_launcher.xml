@@ -145,10 +145,10 @@
     <string name="preflight_ready_body">"スマホでコードをスキャンすれば、残りはスマホが行います。"</string>
     <string name="preflight_ready_body_fire">"スマホでコードをスキャンしてください。テレビに接続の要求、続いてデバッグの許可が表示されたら、それぞれ下、OKの順に押します。"</string>
     <string name="setup_flow_welcome_heading">"設定を始めましょう"</string>
-    <string name="setup_home_body">"Androidがホームアプリの選択を求めます。Nuvio TV Launcherを選び、「デフォルトに設定」を選んでください。"</string>
+    <string name="setup_home_body">"Androidがホームアプリの選択を求めます。Nuvio Launcherを選び、「デフォルトに設定」を選んでください。"</string>
     <string name="setup_home_title">"Nuvioをホームアプリにする"</string>
     <string name="setup_notifications_body">"テレビの通知を、ホーム画面のベルの下に表示できるようにします。"</string>
-    <string name="setup_notifications_hint">"開いたリストでNuvio TV Launcherをオンにし、戻るを押してください。"</string>
+    <string name="setup_notifications_hint">"開いたリストでNuvio Launcherをオンにし、戻るを押してください。"</string>
     <string name="setup_notifications_title">"テレビの通知を表示"</string>
     <string name="setup_override_blocked">"AndroidはPlay ストア以外のアプリにこのスイッチを許可せず、このテレビには許可するメニューがありません。"</string>
     <string name="setup_override_body">"Google TVは自分のホーム画面を先に開きます。Homeボタンを引き継ぐと、Nuvioが代わりに開きます。"</string>
@@ -178,7 +178,7 @@
     <string name="launcher_tool_restore_desc">"Homeで、テレビに元からあったランチャーが開くようになります。Nuvioをアンインストールする前に行ってください。"</string>
     <string name="launcher_tool_disable_stock">"テレビ標準のランチャーをオフにする"</string>
     <string name="launcher_tool_uninstall_stock">"テレビ標準のランチャーを削除"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"オフと似ていますが、再起動後もオフのままです(Chromecastではオンに戻ります)。同じ理由でリスクは高めです。"</string>
+    <string name="launcher_tool_uninstall_stock_desc">"オフにするのと同じですが、再起動後もオフのままです（Chromecastでは再びオンになります）。"</string>
     <string name="launcher_tool_enable_stock">"テレビ標準のランチャーをオンに戻す"</string>
     <string name="launcher_tool_enable_stock_desc">"上の2つを元に戻します。Homeで黒い画面になるときに使ってください。"</string>
     <string name="launcher_tool_needs_pairing">"これらのツールには、このテレビで一度スマホでの設定を済ませる必要があります。上の「Homeボタン」を選んでスマホで設定し、もう一度お試しください。"</string>
@@ -187,6 +187,9 @@
     <string name="wizard_make_home">"ホームアプリに設定"</string>
     <string name="wizard_override_lost">"アップデートでHomeボタンの引き継ぎがオフになったため、Homeでテレビ標準のランチャーが開くことがあります。下でオンに戻してください。"</string>
     <string name="wizard_skip">"今はしない、アプリだけ使う"</string>
+    <string name="setup_skip_launcher">"ランチャーの設定をスキップ"</string>
+    <string name="mobile_welcome_title">"Nuvioにログイン"</string>
+    <string name="mobile_welcome_body">"アドオン、ライブラリ、視聴の進み具合をこのデバイスでも使えます。"</string>
     <string name="wizard_status_home">"ホームアプリ"</string>
     <string name="wizard_status_override">"Homeボタンの引き継ぎ"</string>
     <string name="wizard_turn_on_override">"Homeボタンの引き継ぎをオンにする"</string>
@@ -667,4 +670,21 @@
     <string name="radio_favorite">お気に入り</string>
     <string name="radio_favorited">登録済み</string>
     <string name="radio_stations">ラジオ局</string>
+    <string name="launcher_tool_stock_off_desc">"Homeで開けるのはNuvioだけになります。Googleのセットアップアプリも、Homeを奪ってしまうため一緒にオフになります。最終的にHomeでNuvioが開かない場合は、すべて元に戻ります。"</string>
+    <string name="launcher_tool_stock_off_confirm">"テレビ標準のランチャーとGoogleのセットアップアプリをオフにしますか？設定 → ランチャー → Homeボタンのツールで再びオンにするまで、キャストとGoogle Homeが使えなくなることがあります。"</string>
+    <string name="launcher_tool_stock_remove_confirm">"このユーザーからテレビ標準のランチャーとGoogleのセットアップアプリを削除しますか？設定 → ランチャー → Homeボタンのツールで再びオンにするまで、キャストとGoogle Homeが使えなくなることがあります。"</string>
+    <string name="launcher_tool_stock_off">"完了しました。HomeでNuvioが開き、テレビ標準のランチャーはオフです。テレビを一度再起動して、Nuvioが表示されるか確認してください。"</string>
+    <string name="launcher_tool_stock_wifi">"テレビのWi-Fiが切れてしまうため、実行しませんでした。このWi-Fiはテレビの初回セットアップ時に保存され、Googleのセットアップアプリに属しています。テレビの設定でWi-Fiネットワークを削除して接続し直してから、もう一度お試しください。"</string>
+    <string name="launcher_tool_stock_wifi_unknown">"実行しませんでした。Wi-FiがGoogleのセットアップアプリに属しているかをテレビから確認できず、オフにするとWi-Fiが切れるおそれがあります。"</string>
+    <string name="launcher_tool_stock_undone">"テレビがNuvioをホームアプリにしなかったため、標準のランチャーをオンに戻しました。"</string>
+    <string name="launcher_tool_stock_on">"テレビ標準のランチャーはオンです。"</string>
+    <string name="launcher_tool_no_other_launcher">"このテレビに他のランチャーは見つかりませんでした。"</string>
+    <string name="home_problem_lost_title">"HomeでNuvioが開かなくなりました"</string>
+    <string name="home_problem_lost_body">"アップデートでテレビのHomeボタンがリセットされました。再設定には約2分かかります。"</string>
+    <string name="home_problem_fix_phone">"スマートフォンで設定"</string>
+    <string name="home_problem_fix_tv">"このテレビで設定"</string>
+    <string name="home_problem_not_now">"今はしない"</string>
+    <string name="home_problem_setup_off">"Googleのセットアップアプリをオフにする"</string>
+    <string name="home_problem_setup_title">"再起動すると黒い画面になる可能性があります"</string>
+    <string name="home_problem_setup_body">"テレビ標準のランチャーがオフになっていて、代わりにGoogleのセットアップ画面がHomeボタンに割り当てられています。それもオフにすると、HomeでNuvioが開きます。"</string>
 </resources>

@@ -27,7 +27,7 @@ import kotlinx.coroutines.withContext
  * SetupPhoneSignIn, so the account syncs while the rest runs), then walks through the switches while the TV runs the
  * rest; once it's done the TV moves on by itself ([onDone]). The TV's own switches are only brought up when they stop
  * the setup (PreflightChecklist). Everything for when it doesn't work, and the step-by-step TV flow, is behind the "?"
- * ([SetupHelpDialog]); "Not Now, Just Use the App" leaves the launcher features for later. Drawn by [PhoneSetupPage].
+ * ([SetupHelpDialog]); "Skip Launcher Setup" leaves the launcher features for later. Drawn by [PhoneSetupPage].
  */
 @Composable
 internal fun PhoneSetupWelcome(

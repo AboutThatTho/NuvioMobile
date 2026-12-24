@@ -128,7 +128,6 @@
     <string name="music_account_sign_out_youtube">"Deconectare de la YouTube Music"</string>
     <string name="music_account_qr">"Cod QR de conectare"</string>
     <string name="music_settings_screen_title">"Setări muzică"</string>
-    <string name="music_settings_subtitle">"Redare, sunet, descărcări și temporizatoare"</string>
     <string name="music_settings_hint">"STÂNGA / DREAPTA PENTRU SCHIMBARE"</string>
     <string name="music_settings_audio_quality">"Calitate audio"</string>
     <string name="music_settings_autoplay">"Redare automată"</string>

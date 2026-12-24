@@ -145,7 +145,7 @@ internal fun GuideHeader(
             LiveText(stringResource(R.string.iptv_guide_live_tv), size = LiveType.Title, weight = FontWeight.Bold, modifier = Modifier.spokenHeading().weight(1f))
             status?.let { LiveText(it, color = NuvioTheme.colors.TextSecondary, size = LiveType.Body) }
             Spacer(Modifier.width(16.dp))
-            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // No multiview on a phone
+            if (com.nuvio.tv.mobile.rememberMultiviewOffered()) {
                 GuideMultiviewButton(Modifier.focusRequester(multiviewFocus), onOpen = onMultiview, onDown = onGearDown)
                 Spacer(Modifier.width(6.dp))
             }
@@ -307,7 +307,7 @@ internal fun GuideHeader(
         }
         // Recordings (●) and the ⚙ for the guide's display settings, in the corner of the panel.
         Row {
-            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // No multiview on a phone
+            if (com.nuvio.tv.mobile.rememberMultiviewOffered()) {
                 GuideMultiviewButton(Modifier.focusRequester(multiviewFocus), onOpen = onMultiview, onDown = onGearDown)
                 Spacer(Modifier.width(6.dp))
             }

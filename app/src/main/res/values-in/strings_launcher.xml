@@ -144,10 +144,10 @@
     <string name="preflight_ready_body">"Pindai kode dengan ponsel, sisanya ditangani ponsel."</string>
     <string name="preflight_ready_body_fire">"Pindai kode dengan ponsel. Saat TV menampilkan permintaan koneksi lalu Izinkan proses debug, tekan Bawah, lalu OK pada masing-masing."</string>
     <string name="setup_flow_welcome_heading">"Mari kita siapkan"</string>
-    <string name="setup_home_body">"Android akan meminta Anda memilih aplikasi Beranda. Pilih Nuvio TV Launcher, lalu Setel sebagai default."</string>
+    <string name="setup_home_body">"Android akan meminta Anda memilih aplikasi Beranda. Pilih Nuvio Launcher, lalu Setel sebagai default."</string>
     <string name="setup_home_title">"Jadikan Nuvio aplikasi Beranda Anda"</string>
     <string name="setup_notifications_body">"Memungkinkan Nuvio menampilkan notifikasi TV di bawah lonceng pada layar Beranda."</string>
-    <string name="setup_notifications_hint">"Di daftar yang terbuka, nyalakan Nuvio TV Launcher, lalu tekan Kembali."</string>
+    <string name="setup_notifications_hint">"Di daftar yang terbuka, nyalakan Nuvio Launcher, lalu tekan Kembali."</string>
     <string name="setup_notifications_title">"Tampilkan notifikasi TV Anda"</string>
     <string name="setup_override_blocked">"Android memblokir tombol ini untuk aplikasi yang tidak dipasang dari Play Store, dan TV ini tidak punya menu untuk mengizinkannya."</string>
     <string name="setup_override_body">"Google TV membuka layar utamanya sendiri lebih dulu. Pengambilalihan tombol Beranda membuat Nuvio menggantikannya."</string>
@@ -177,7 +177,7 @@
     <string name="launcher_tool_restore_desc">"Beranda membuka lagi launcher bawaan TV Anda. Lakukan ini sebelum mencopot Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Matikan Launcher Bawaan TV"</string>
     <string name="launcher_tool_uninstall_stock">"Hapus Launcher Bawaan TV"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Seperti mematikannya, tetapi tetap mati setelah dimulai ulang (Chromecast menyalakannya lagi). Lebih berisiko karena alasan yang sama."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Seperti mematikannya, tetapi tetap mati setelah dimulai ulang (Chromecast menyalakannya lagi)."</string>
     <string name="launcher_tool_enable_stock">"Nyalakan Kembali Launcher Bawaan TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Membatalkan kedua hal di atas. Gunakan jika Beranda menampilkan layar hitam."</string>
     <string name="launcher_tool_needs_pairing">"Alat ini memerlukan penyiapan ponsel yang pernah dijalankan di TV ini. Pilih Tombol Beranda di atas, siapkan dengan ponsel, lalu coba lagi."</string>
@@ -186,6 +186,9 @@
     <string name="wizard_make_home">"Jadikan Aplikasi Beranda"</string>
     <string name="wizard_override_lost">"Pembaruan mematikan pengambilalihan tombol Beranda, jadi Beranda mungkin membuka launcher bawaan TV lagi. Nyalakan kembali di bawah."</string>
     <string name="wizard_skip">"Nanti Saja, Pakai Aplikasinya Dulu"</string>
+    <string name="setup_skip_launcher">"Lewati Penyiapan Launcher"</string>
+    <string name="mobile_welcome_title">"Masuk ke Nuvio"</string>
+    <string name="mobile_welcome_body">"Bawa add-on, pustaka, dan progres tontonan Anda ke perangkat ini."</string>
     <string name="wizard_status_home">"Aplikasi Beranda"</string>
     <string name="wizard_status_override">"Pengambilalihan tombol Beranda"</string>
     <string name="wizard_turn_on_override">"Nyalakan Pengambilalihan Tombol Beranda"</string>
@@ -667,4 +670,21 @@
     <string name="radio_favorite">Favorit</string>
     <string name="radio_favorited">Difavoritkan</string>
     <string name="radio_stations">Stasiun Radio</string>
+    <string name="launcher_tool_stock_off_desc">"Beranda lalu hanya bisa membuka Nuvio. Aplikasi penyiapan Google ikut dimatikan, karena akan mengambil alih Beranda. Jika Beranda akhirnya tidak membuka Nuvio, semuanya dinyalakan lagi."</string>
+    <string name="launcher_tool_stock_off_confirm">"Matikan launcher bawaan TV dan aplikasi penyiapan Google? Transmisi dan Google Home mungkin berhenti berfungsi sampai Anda menyalakannya lagi di Pengaturan → Launcher → Alat Tombol Beranda."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Hapus launcher bawaan TV dan aplikasi penyiapan Google untuk pengguna ini? Transmisi dan Google Home mungkin berhenti berfungsi sampai Anda menyalakannya lagi di Pengaturan → Launcher → Alat Tombol Beranda."</string>
+    <string name="launcher_tool_stock_off">"Selesai. Beranda membuka Nuvio, dan launcher bawaan TV sudah mati. Mulai ulang TV sekali untuk memastikan Nuvio muncul."</string>
+    <string name="launcher_tool_stock_wifi">"Tidak dilakukan, karena TV akan kehilangan Wi-Fi. Jaringan itu disimpan saat penyiapan pertama TV dan milik aplikasi penyiapan Google. Di setelan TV, lupakan jaringan Wi-Fi, sambungkan lagi, lalu coba ini kembali."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Tidak dilakukan. TV tidak memberi tahu apakah Wi-Fi-nya milik aplikasi penyiapan Google, dan mematikannya bisa memutus Wi-Fi TV."</string>
+    <string name="launcher_tool_stock_undone">"TV ini tidak menjadikan Nuvio aplikasi Beranda, jadi launcher bawaannya dinyalakan lagi."</string>
+    <string name="launcher_tool_stock_on">"Launcher bawaan TV menyala."</string>
+    <string name="launcher_tool_no_other_launcher">"Tidak ada launcher lain di TV ini."</string>
+    <string name="home_problem_lost_title">"Beranda Tidak Lagi Membuka Nuvio"</string>
+    <string name="home_problem_lost_body">"Pembaruan mereset tombol Beranda TV Anda. Menyiapkannya lagi butuh sekitar dua menit."</string>
+    <string name="home_problem_fix_phone">"Siapkan dengan Ponsel"</string>
+    <string name="home_problem_fix_tv">"Siapkan di TV Ini"</string>
+    <string name="home_problem_not_now">"Nanti Saja"</string>
+    <string name="home_problem_setup_off">"Matikan Aplikasi Penyiapan Google"</string>
+    <string name="home_problem_setup_title">"Layar Hitam Bisa Muncul Setelah Dimulai Ulang"</string>
+    <string name="home_problem_setup_body">"Launcher bawaan TV Anda mati, dan layar penyiapan Google mengambil tempatnya di tombol Beranda. Matikan itu juga, dan Beranda akan membuka Nuvio."</string>
 </resources>

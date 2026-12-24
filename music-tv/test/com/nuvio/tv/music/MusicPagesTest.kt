@@ -8,8 +8,15 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.InputMode
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.input.InputModeManager
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalInputModeManager
@@ -18,6 +25,12 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.assertTextContains
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.isFocused
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
 import com.music.bitchord.data.model.BrowseType
@@ -108,6 +121,25 @@ class MusicPagesTest {
     }
 
     @Test
+    fun `a row that refreshes keeps the highlight on the same place`() {
+        asTelevision()
+        var items by mutableStateOf(tracks.items)
+        lateinit var focus: FocusManager
+        compose.setContent {
+            NuvioTheme { MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { focus = LocalFocusManager.current; MusicTallCardRow("Quick Picks", null, items) {} } } }
+        }
+        settle()
+        compose.onAllNodes(hasClickAction())[0].performSemanticsAction(SemanticsActions.RequestFocus)
+        settle()
+        compose.runOnUiThread { focus.moveFocus(FocusDirection.Right) }
+        settle()
+        compose.onNode(isFocused()).assertTextContains("Artist 1")
+        items = (32..39).map(::track)
+        settle()
+        compose.onNode(isFocused()).assertTextContains("Artist 33")
+    }
+
+    @Test
     fun `home's moods and compact list`() = check {
         androidx.compose.foundation.layout.Column {
             MusicMoodRow(moods, {}, {})
@@ -115,8 +147,9 @@ class MusicPagesTest {
         }
     }
 
-    @Test fun new() = check { MusicNewScreen(MusicExploreState(loading = false, releases = listOf(albums), charts = listOf(tracks)), { _, _ -> }, {}) }
-    @Test fun discover() = check { MusicDiscoverScreen(curation, false, {}, {}, {}) }
+    @Test fun new() = check { MusicNewScreen(MusicExploreState(loading = false, releases = listOf(albums), charts = listOf(tracks)), {}, { _, _ -> }, {}) }
+    @Test fun discover() = check { MusicDiscoverScreen(curation, false, {}, {}, {}, {}, remember { FocusRequester() }, "https://example.invalid/cover") }
+    @Test fun `discover while it is still learning`() = check { MusicDiscoverScreen(MusicCuration(), false, {}, {}, {}, {}, remember { FocusRequester() }, null) }
     @Test fun moods() = check { MusicMoodBrowser(listOf(MoodGenreSection("Moods", moods), MoodGenreSection("Genres", moods)), {}) }
 
     private val songs = (1..5).map { song(it).copy(albumName = "Album $it", durationText = "3:0$it") }
@@ -144,7 +177,7 @@ class MusicPagesTest {
                 NuvioTheme(appFont = font) { MusicTextTheme { Column(Modifier.verticalScroll(rememberScrollState())) {
                     titles.forEach { title ->
                         val pick = MusicHeroPick(HomeShelf("Recently played", listOf(ShelfItem(title, "Artist", "https://a.invalid/1", "t1", null))), 0)
-                        Box(Modifier.testTag("hero")) { MusicHero(listOf(pick), MusicHeroState(), {}, {}) }
+                        Box(Modifier.testTag("hero")) { MusicHero(listOf(pick), MusicHeroState(), with(density) { HERO_MIN_HEIGHT.roundToPx() }, {}, {}, {}) }
                     }
                 } } }
             }

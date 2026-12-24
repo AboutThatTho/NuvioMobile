@@ -435,7 +435,7 @@ android.defaultConfig.versionCode = (findProperty("livetvVersionCode") as String
     android.defaultConfig.versionName = it
 }
 
-// Test builds (-PlivetvTestBuild=true) are their own app ("Nuvio + IPTV Test") on their own update track.
+// Test builds (-PlivetvTestBuild=true) are their own app ("Nuvio Launcher Test") on their own update track.
 // Version code: 200000000 + minutes since 2026, so every new test build is newer than the last.
 // Version name: "1.1.0-test.<minutes>+beta.9" (the Nuvio base after the "+"), which the updater compares
 // by the build number even when the Nuvio base changes.

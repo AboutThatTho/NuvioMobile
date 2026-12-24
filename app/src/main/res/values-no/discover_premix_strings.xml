@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">Eventyr med mye action for hele familien.</string>
     <string name="discover_premix_why_world">Komedier, krim og mer laget der, valgt for deg.</string>
 
-    <string name="discover_premix_own_sub">Velg noen ting. «Oppdagelse» velger seriene.</string>
     <string name="discover_premix_own_decade">Tiår</string>
-    <string name="discover_premix_own_kind">Type</string>
+    <string name="discover_premix_own_kind">Sjanger</string>
     <string name="discover_premix_own_mood">Stemning</string>
     <string name="discover_premix_own_from">Fra</string>
     <string name="discover_premix_own_blend">Tilpasning</string>
@@ -98,5 +97,5 @@
     <string name="discover_premix_too_few">Bare noen få serier passer. Prøv et annet tiår.</string>
     <string name="discover_premix_no_link_skipped">Ingen kilder for %1$s, så «Oppdagelse» valgte en annen episode.</string>
     <string name="discover_premix_no_link_stopped">Ingen kilder for de tre siste episodene. Trykk Spill av for å prøve denne, eller Miks på nytt.</string>
-    <string name="discover_premix_none">Ingenting passer til disse valgene. Prøv et annet tiår eller en annen type.</string>
+    <string name="discover_premix_none">Ingenting passer til disse valgene. Prøv et annet tiår eller en annen sjanger.</string>
 </resources>

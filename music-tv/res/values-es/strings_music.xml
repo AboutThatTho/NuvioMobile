@@ -39,7 +39,6 @@
     <string name="music_account_sign_out_youtube">Cerrar sesión de YouTube Music</string>
     <string name="music_account_qr">Código QR para iniciar sesión</string>
     <string name="music_settings_screen_title">Ajustes de música</string>
-    <string name="music_settings_subtitle">Reproducción, sonido, descargas y temporizadores</string>
     <string name="music_settings_hint">IZQUIERDA / DERECHA PARA CAMBIAR</string>
     <string name="music_settings_audio_quality">Calidad de audio</string>
     <string name="music_settings_autoplay">Reproducción automática</string>

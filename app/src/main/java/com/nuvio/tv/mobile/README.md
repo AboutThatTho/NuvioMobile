@@ -9,12 +9,15 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 |---|---|
 | `MobileMode.kt` | `MobileMode.isMobileView / isPortrait`, `rememberIsMobileView()`, `rememberIsPhoneDevice()` (a phone, or a tablet with a real touchscreen) |
 | `MobileWelcome.kt` | The first screen on a phone or tablet: sign in to Nuvio or skip, in the TV setup's look; the same form signs in from Settings |
+| `MobileSetupSync.kt` | Setup Sync's page after signing in, in the same look (`SetupSyncPage` calls it) |
 | `MobileScaffold.kt` | The bottom bar that replaces the side menu: Home, Search, Library, Live TV and one more (nuTube, or the first of Sports, Music and Calendar on the menu), then More for the rest, and the profile. Apps page left out; Search below the status bar |
 | `MobileTuning.kt` | `mobileTap` (finger tap and long press), `mobileScrub` (sliders), `mobileReorderDrag` (moving a picked-up row), `mobileScrollX`, `mobileRowScroll`, `mobileHomeRowPadding`, `mobileHomeRowsFraction` |
 | `MobileSemanticTap.kt` | Tap and press-and-hold for every TV button, either way up (`mobileSemanticTap`, `MobileTouch`) |
 | `MobileTouchDialog.kt` | `MobileTouchDialog` (import it `as Dialog`: a dialog is its own window and needs its own touch), `mobileDialogMargin`, `mobileDialogScroll` |
 | `MobileFullscreen.kt` | Players sideways, and the cover that hides the app while the phone turns back (`MobileOrientationHold`, `MobileRotationCover`) |
 | `MobileHold.kt` | `mobileHold`: press and hold on a card whose menu only answered the remote's OK key |
+| `MobileMenuPill.kt` | Held sideways: the side menu's floating pill is always there (`menuLook`), and the app keeps clear of Android's taskbar (`besideSystemButtons`) |
+| `MobileHeroSwipe.kt` | `mobileHeroSwipe`: a swipe turns Home's hero; `rememberTouchHome`: Home's hero and rows scroll as one page |
 | `MobileRowStart.kt` | `MobileRowShowsNewFirst`: Continue Watching goes to its start when a new card is first |
 | `MobileBarRoom.kt` | The room pages keep for the bottom bar (`LocalMobileBarRoom`) and the clock |
 | `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it) |
@@ -86,7 +89,9 @@ New phone code goes here. A file outside this package gets one line that calls i
 | `music/MusicScreen.kt`, `music/MusicHomeScreen.kt` | Phone: tab pill scrolls beside the buttons; smaller hero record; hero buttons wrap |
 | `mobile/MobileTuning.kt` | New `mobileSp(tv, mobile)` text-size helper |
 | `ui/screens/home/ModernHomeCarouselCard.kt` | No focus glow on a phone |
-| `ui/screens/home/ModernHomeContent.kt` | Swipe the phone hero to change title (watches touches in the hero area without consuming them) |
+| `ui/screens/home/ModernHomeContent.kt`, `HeroLanding.kt`, `ui/components/HeroCarousel.kt` | Either way up: swipe the hero to change title (`mobileHeroSwipe`); the hero scrolls away with the rows (`HeroPeek.touchScroll` for the full one) and its buttons take taps |
+| `ui/util/AccessibilitySemantics.kt` | `quietTap` / `tapBehind`: a panel's own tap gives way to the TV button under the finger |
+| `MainActivity.kt`, `MainSidebarModern.kt`, `ui/screens/settings/LayoutHomeSettings.kt` | Sideways: always the modern side menu with its pill, also on Search |
 | `ui/screens/detail/*Section.kt`, `HeroSection.kt` | Phone: 16dp side margins; Play button doesn't grow past the screen |
 | `livetv/ui/LiveTvGuideScreen.kt` | Phone: tap a channel or show to play; swipe the list; no "now" chip |
 | `livetv/sports/*` | Phone: tap opens details, hold plays in the window on All Events; Sports starts with nothing playing; hero swipe; Tables, League Networks and game page stack |

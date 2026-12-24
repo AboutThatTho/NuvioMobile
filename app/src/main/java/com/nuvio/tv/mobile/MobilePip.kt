@@ -13,7 +13,7 @@ import kotlin.math.sign
 @Composable
 internal fun mobilePipFraction(tv: Float): Float = when {
     rememberIsMobileView() -> (tv + 0.2f).coerceAtMost(0.7f)
-    rememberIsPhoneDevice() -> tv.coerceAtLeast(0.34f)
+    rememberIsCompact() -> tv.coerceAtLeast(0.34f)
     else -> tv
 }
 

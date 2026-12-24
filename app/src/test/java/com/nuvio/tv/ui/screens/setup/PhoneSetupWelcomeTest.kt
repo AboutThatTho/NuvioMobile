@@ -61,7 +61,7 @@ class PhoneSetupWelcomeTest {
     @Test fun `the focus starts on the help, with Not Now beside it`() {
         show()
         compose.onNode(help).assertIsFocused().performKeyInput { pressKey(Key.DirectionLeft) }
-        button("Not Now, Just Use the App").assertIsFocused().performKeyInput { pressKey(Key.DirectionCenter) }
+        button("Skip Launcher Setup").assertIsFocused().performKeyInput { pressKey(Key.DirectionCenter) }
         assertEquals(listOf("skip"), calls)
     }
 

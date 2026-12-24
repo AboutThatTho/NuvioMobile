@@ -129,7 +129,6 @@
     <string name="music_account_sign_out_youtube">"YouTube Music இல் இருந்து வெளியேறு"</string>
     <string name="music_account_qr">"உள்நுழைய QR குறியீடு"</string>
     <string name="music_settings_screen_title">"இசை அமைப்புகள்"</string>
-    <string name="music_settings_subtitle">"இயக்கம், ஒலி, பதிவிறக்கங்கள், டைமர்கள்"</string>
     <string name="music_settings_hint">"மாற்ற இடது / வலது"</string>
     <string name="music_settings_audio_quality">"ஒலித் தரம்"</string>
     <string name="music_settings_autoplay">"தானியங்கி இயக்கம்"</string>

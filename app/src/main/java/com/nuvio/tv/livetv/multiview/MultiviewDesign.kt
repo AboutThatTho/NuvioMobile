@@ -8,7 +8,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -58,6 +58,7 @@ import com.nuvio.tv.livetv.mui.muiPickerPanel
 import com.nuvio.tv.livetv.sports.SportsBadge
 import com.nuvio.tv.livetv.sports.SportsLook
 import com.nuvio.tv.livetv.ui.ChannelLogo
+import com.nuvio.tv.mobile.keyHintsShown
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.formatClock
 import com.nuvio.tv.livetv.ui.glass
@@ -123,6 +124,8 @@ internal fun MultiviewPane(
     audible: Boolean,
     modifier: Modifier,
     onClick: () -> Unit,
+    /** Hold OK, or press and hold with a finger. Null: nothing. */
+    onLongClick: (() -> Unit)? = null,
     logo: String? = null,
     show: EpgProgram? = null,
     now: Long = 0L,
@@ -163,7 +166,7 @@ internal fun MultiviewPane(
                 }
             }
             // The default focus indication darkens the video.
-            .clickable(role = Role.Button, interactionSource = null, indication = null, onClick = onClick)
+            .combinedClickable(role = Role.Button, interactionSource = null, indication = null, onClick = onClick, onLongClick = onLongClick)
     ) {
         if (pane.player != null) {
             // Panes are drawn like the rest of the screen, which shows a picture on every box (some
@@ -221,10 +224,10 @@ internal fun MultiviewPane(
                     pane.isBuffering -> stringResource(R.string.iptv_multiview_loading)
                     else -> stringResource(R.string.iptv_multiview_add_a_channel)
                 }, size = LiveType.Body, weight = FontWeight.Bold)
-                if (empty) LiveText(emptyHint, color = NuvioTheme.colors.TextSecondary, size = LiveType.Small)
+                if (empty && keyHintsShown) LiveText(emptyHint, color = NuvioTheme.colors.TextSecondary, size = LiveType.Small)
                 pane.error?.let { reason ->
                     LiveText(reason, color = NuvioTheme.colors.TextSecondary, size = LiveType.Small, maxLines = 3)
-                    LiveText(errorHint ?: stringResource(R.string.iptv_multiview_replace_or_retry), color = NuvioTheme.colors.TextPrimary,
+                    if (keyHintsShown) LiveText(errorHint ?: stringResource(R.string.iptv_multiview_replace_or_retry), color = NuvioTheme.colors.TextPrimary,
                         size = LiveType.Small, weight = FontWeight.SemiBold, maxLines = 2)
                 }
             }
@@ -282,7 +285,7 @@ internal fun MultiviewPane(
                         LiveText(it.title + " · " + multiviewShowTimes(it, use24h), size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
                         if (now > 0L) MultiviewProgress(it.progress(now), Modifier.padding(top = 3.dp))
                     }
-                    if (focused && hint != null) LiveText(hint, size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
+                    if (focused && hint != null && keyHintsShown) LiveText(hint, size = LiveType.Tiny, color = NuvioTheme.colors.TextSecondary)
                 }
             }
         }

@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.settings
 
 import androidx.compose.ui.platform.LocalContext
 import com.nuvio.tv.R
+import com.nuvio.tv.core.util.readAppLogoBytes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,7 +36,6 @@ import com.nuvio.tv.livetv.model.PlaylistSource
 import com.nuvio.tv.livetv.ui.LiveTvSettingsViewModel
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
-import com.nuvio.tv.ui.theme.brandWordmarkResource
 import kotlinx.coroutines.delay
 import java.text.DateFormat
 import java.util.Date
@@ -135,7 +135,6 @@ internal fun BackupPhoneDialog(
     val closeFocus = remember { FocusRequester() }
     var handle by remember { mutableStateOf<com.nuvio.tv.livetv.crash.BackupPhoneServer.Handle?>(null) }
     var noNetwork by remember { mutableStateOf(false) }
-    val logoRes = com.nuvio.tv.livetv.branding.LiveTvBranding.iptvWordmark(NuvioTheme.currentTheme.brandWordmarkResource)
     val accentArgb = NuvioTheme.colors.Secondary.toArgb()
     val tvName = remember(context) {
         runCatching { android.provider.Settings.Global.getString(context.contentResolver, "device_name") }
@@ -143,9 +142,7 @@ internal fun BackupPhoneDialog(
             ?: context.getString(R.string.iptv_settings_your_tv)
     }
     val phoneTexts = remember(context, tvName) { com.nuvio.tv.livetv.crash.BackupPhoneServer.Texts.from(context.resources, tvName) }
-    val logoBytes = remember(context, logoRes) {
-        runCatching { context.resources.openRawResource(logoRes).use { it.readBytes() } }.getOrNull()
-    }
+    val logoBytes = remember(context) { lazy { context.applicationContext.readAppLogoBytes() } }
     val checkTv = remember(context) { context.getString(R.string.iptv_backup_phone_check_tv) }
     val currentOnBackup by androidx.compose.runtime.rememberUpdatedState(onBackup)
     androidx.compose.runtime.DisposableEffect(phoneTexts, logoBytes, accentArgb, viewModel) {
@@ -153,7 +150,7 @@ internal fun BackupPhoneDialog(
         val h = com.nuvio.tv.livetv.crash.BackupPhoneServer.start(
             texts = phoneTexts,
             accent = String.format(java.util.Locale.US, "#%06X", accentArgb and 0xFFFFFF),
-            logo = { logoBytes },
+            logo = { logoBytes.value },
             backup = { runCatching { kotlinx.coroutines.runBlocking { viewModel.backupFile() } }.getOrNull() },
             onRestore = { b ->
                 main.post { currentOnBackup(b) }
@@ -225,7 +222,7 @@ internal fun BackupPhoneDialog(
     }
 }
 
-/** The backups saved on this TV (Downloads › Nuvio TV Launcher), newest first: pick one to restore. */
+/** The backups saved on this TV (Downloads › Nuvio Launcher), newest first: pick one to restore. */
 @Composable
 internal fun BackupsOnTvDialog(
     viewModel: LiveTvSettingsViewModel,
@@ -337,7 +334,6 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
     var handle by remember { mutableStateOf<com.nuvio.tv.livetv.crash.AddFromPhoneServer.Handle?>(null) }
     var noNetwork by remember { mutableStateOf(false) }
     var added by remember { mutableStateOf(listOf<String>()) }
-    val logoRes = com.nuvio.tv.livetv.branding.LiveTvBranding.iptvWordmark(NuvioTheme.currentTheme.brandWordmarkResource)
     val accentArgb = NuvioTheme.colors.Secondary.toArgb()
     val phoneLocale = context.settingsLocale
     val tvName = remember(context) {
@@ -348,9 +344,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
     val phoneTexts = remember(context, tvName) {
         com.nuvio.tv.livetv.crash.AddFromPhoneServer.Texts.from(context.resources, tvName)
     }
-    val logoBytes = remember(context, logoRes) {
-        runCatching { context.resources.openRawResource(logoRes).use { it.readBytes() } }.getOrNull()
-    }
+    val logoBytes = remember(context) { lazy { context.applicationContext.readAppLogoBytes() } }
     // The server holds immutable text/bytes only, so no Activity survives in its callbacks.
     val receiptTemplates = remember(context) {
         listOf(
@@ -373,7 +367,7 @@ internal fun AddFromPhoneDialog(viewModel: LiveTvSettingsViewModel, onDismiss: (
         val h = com.nuvio.tv.livetv.crash.AddFromPhoneServer.start(
             texts = phoneTexts,
             accent = String.format(java.util.Locale.US, "#%06X", accentArgb and 0xFFFFFF),
-            logo = { logoBytes }
+            logo = { logoBytes.value }
         ) { e ->
             val line = when (e.kind) {
                 "xtream" -> {

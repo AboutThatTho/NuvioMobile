@@ -128,7 +128,6 @@
     <string name="music_account_sign_out_youtube">"Terminar sessão no YouTube Music"</string>
     <string name="music_account_qr">"Código QR para iniciar sessão"</string>
     <string name="music_settings_screen_title">"Definições de música"</string>
-    <string name="music_settings_subtitle">"Reprodução, som, downloads e temporizadores"</string>
     <string name="music_settings_hint">"ESQUERDA / DIREITA PARA ALTERAR"</string>
     <string name="music_settings_audio_quality">"Qualidade de áudio"</string>
     <string name="music_settings_autoplay">"Reprodução automática"</string>

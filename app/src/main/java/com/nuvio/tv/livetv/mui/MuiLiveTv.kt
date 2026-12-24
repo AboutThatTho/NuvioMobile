@@ -197,7 +197,7 @@ internal fun MuiLiveTvScreen(
     }
     val ui by vm.uiState.collectAsStateWithLifecycle()
     val pb by vm.playbackState.collectAsStateWithLifecycle()
-    val settings = vm.settings.collectAsStateWithLifecycle().value.let { if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) it.copy(smallHeader = true) else it } // A sideways phone is short
+    val settings = vm.settings.collectAsStateWithLifecycle().value.let { if (com.nuvio.tv.mobile.rememberIsCompact()) it.copy(smallHeader = true) else it } // A sideways phone is short
     val user by vm.userState.collectAsStateWithLifecycle()
     val programs by vm.programs.collectAsStateWithLifecycle()
     val now by vm.now.collectAsStateWithLifecycle()
@@ -858,6 +858,7 @@ internal fun MuiLiveTvScreen(
             }
         }
         if (toolsOpen) {
+            val offered = com.nuvio.tv.mobile.rememberMultiviewOffered()
             MuiMenu(
                 title = stringResource(R.string.mui_live_tv), subtitle = stringResource(R.string.mui_tools), onClose = {
                     toolsOpen = false
@@ -872,7 +873,7 @@ internal fun MuiLiveTvScreen(
                     MuiItem(stringResource(R.string.mui_disp_title), hint = stringResource(R.string.mui_disp_hint), icon = Icons.Filled.Tune) { toolsOpen = false; displayOpen = true },
                     MuiItem(stringResource(R.string.mui_live_tv_settings)) { toolsOpen = false; onOpenSettings() },
                     MuiItem(stringResource(R.string.mui_recordings)) { toolsOpen = false; onOpenRecordings() },
-                    MuiItem(stringResource(R.string.mui_multiview)) { toolsOpen = false; onOpenMultiview() }.takeIf { !com.nuvio.tv.mobile.MobileMode.phoneDevice },
+                    MuiItem(stringResource(R.string.mui_multiview)) { toolsOpen = false; onOpenMultiview() }.takeIf { offered },
                     MuiItem(stringResource(R.string.mui_refresh_playlists_and_guide)) { toolsOpen = false; vm.refresh() },
                 ),
             )

@@ -314,6 +314,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.media_keep_video_playing, R.string.media_keep_video_playing_hint)
     }
     group(SettingsCategory.MUSIC) {
+        row(R.string.music_integrations_title, R.string.music_integrations_subtitle)
         row(R.string.music_settings_audio_quality)
         row(R.string.music_settings_autoplay, R.string.music_settings_detail_radio)
         row(R.string.music_settings_track_transition, R.string.music_settings_detail_gapless)
@@ -326,7 +327,6 @@ internal fun settingsSearchCatalogue(
         row(R.string.radio_scrobble_title, R.string.radio_scrobble_sub)
         row(R.string.music_settings_pin_library, R.string.music_settings_pin_library_detail)
         row(R.string.music_settings_sleep_timer, R.string.sleep_timer_desc)
-        row(R.string.music_integrations_title, R.string.music_integrations_subtitle)
     }
     group(SettingsCategory.SIDE_MENU) {
         if (com.nuvio.tv.mobile.MobileMode.phoneDevice) row(R.string.phone_same_menu, R.string.phone_same_menu_on)
@@ -467,10 +467,11 @@ internal fun settingsSearchCatalogue(
             row(R.string.layout_hero_description_auto_scroll, R.string.layout_hero_description_auto_scroll_sub)
     }
     if (!essentialMode) group(SettingsCategory.SIDE_MENU, label = string(R.string.layout_section_sidebar)) {
-            row(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
+            val touch = com.nuvio.tv.mobile.MobileMode.phoneDevice // As LayoutSidebarSection
+            if (!touch) row(R.string.layout_modern_sidebar, R.string.layout_modern_sidebar_sub)
             row(R.string.layout_modern_sidebar_blur, R.string.layout_modern_sidebar_blur_sub)
-            row(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
-            row(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
+            if (!touch) row(R.string.layout_hide_floating_pill, R.string.layout_hide_floating_pill_sub)
+            if (!touch) row(R.string.layout_collapse_sidebar, R.string.layout_collapse_sidebar_sub)
     }
     if (!essentialMode) layout(LayoutSection.CONTINUE_WATCHING) {
             row(R.string.layout_cw_enabled, R.string.layout_cw_enabled_sub)

@@ -11,6 +11,8 @@ import kotlinx.coroutines.flow.asStateFlow
 /** The rows Music can show above the YouTube feed. */
 enum class MusicHomeRow(@StringRes val labelRes: Int, val id: String) {
     PINS(R.string.home_rows_music_pins_title, "pins"),
+    /** Liked Songs first, then the playlists on this TV and the YouTube account's. */
+    PLAYLISTS(R.string.music_home_your_playlists, "playlists"),
     QUICK_PICKS(R.string.music_home_quick_picks, "quick"),
     DAILY_MIXES(R.string.music_home_daily_mixes, "mixes"),
     JUMP_BACK(R.string.music_home_jump_back, "jump_back"),
@@ -19,8 +21,6 @@ enum class MusicHomeRow(@StringRes val labelRes: Int, val id: String) {
     FORGOTTEN(R.string.music_home_forgotten, "forgotten"),
     GEMINI_TRACKS(R.string.music_gemini_picks_title, "gemini_tracks"),
     GEMINI_ALBUMS(R.string.music_gemini_albums_title, "gemini_albums"),
-    PLAYLISTS(R.string.music_home_your_playlists, "playlists"),
-    ACCOUNT_PLAYLISTS(R.string.music_home_from_account, "account_playlists"),
     RADIO(R.string.radio_music_home_row, "radio"),
     MOODS(R.string.music_home_find_mood, "moods");
 

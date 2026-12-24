@@ -43,7 +43,7 @@
     <string name="discover_mixes_play_now">Play now</string>
     <string name="discover_mixes_stop">Stop</string>
     <string name="discover_mixes_all_seen">You have seen every episode in this channel</string>
-    <string name="discover_mixes_all_seen_hint">Add a show to keep it going, or watch your favourites again.</string>
+    <string name="discover_mixes_all_seen_hint">Add a show to keep it going, or watch your favorites again.</string>
     <string name="discover_mixes_no_shows">This channel has no shows yet</string>
     <string name="discover_mixes_add_hint">Add more movies and shows from their long-press menu</string>
     <string name="discover_mixes_unavailable">Could not load any episodes</string>

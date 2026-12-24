@@ -128,7 +128,6 @@
     <string name="music_account_sign_out_youtube">"YouTube Music からサインアウト"</string>
     <string name="music_account_qr">"サインイン用QRコード"</string>
     <string name="music_settings_screen_title">"音楽の設定"</string>
-    <string name="music_settings_subtitle">"再生、音質、ダウンロード、タイマー"</string>
     <string name="music_settings_hint">"左右で変更"</string>
     <string name="music_settings_audio_quality">"音質"</string>
     <string name="music_settings_autoplay">"自動再生"</string>

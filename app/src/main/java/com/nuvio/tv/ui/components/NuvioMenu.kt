@@ -185,9 +185,18 @@ fun NuvioMenuRow(
     }
 }
 
+/** The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel. */
+internal class MenuBar(val place: Rect, val buttons: @Composable () -> Unit)
+
+/** [NuvioMenuDropDown] round a whole row of buttons ([bar]), which stay where they were; the [title] goes under them. */
+@Composable
+internal fun NuvioMenuDropDown(title: String, bar: MenuBar, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) =
+    NuvioMenuDropDown(title, bar.place, onDismiss, picture = bar.buttons, inRow = true, content = content)
+
 /**
  * A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture
  * ([anchor], its place on the screen in pixels), which stays where it was, now in the panel's top corner beside the [title].
+ * [inRow]: the picture is a row of buttons, drawn as they are, with the title under it.
  */
 @Composable
 internal fun NuvioMenuDropDown(
@@ -195,6 +204,7 @@ internal fun NuvioMenuDropDown(
     anchor: Rect,
     onDismiss: () -> Unit,
     picture: @Composable () -> Unit,
+    inRow: Boolean = false,
     content: @Composable ColumnScope.() -> Unit
 ) = AppColors {
     Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
@@ -210,10 +220,11 @@ internal fun NuvioMenuDropDown(
             val density = LocalDensity.current
             val gap = NuvioTheme.spacing.md
             val side = with(density) { anchor.width.toDp() }
+            val tall = with(density) { anchor.height.toDp() }
             val top = (with(density) { (anchor.top - screen.top).toDp() } - gap).coerceAtLeast(0.dp)
             val end = (with(density) { (if (rtl) anchor.left - screen.left else screen.right - anchor.right).toDp() } - gap).coerceAtLeast(0.dp)
             // Stays as wide as it has been: a row whose value gets shorter ("No Sound" to "Off") must not pull the panel in.
-            var widest by remember { mutableStateOf(280.dp) }
+            var widest by remember { mutableStateOf(maxOf(280.dp, side + gap * 2)) }
             val opened = remember { Animatable(0f) }
             LaunchedEffect(Unit) { opened.animateTo(1f, tween(NuvioMotion.tokens.durations.fast)) }
             Column(
@@ -225,16 +236,13 @@ internal fun NuvioMenuDropDown(
                         scaleX = 0.85f + 0.15f * opened.value
                         scaleY = scaleX
                     }
-                    .widthIn(min = widest, max = 460.dp)
+                    .widthIn(min = widest, max = maxOf(widest, 460.dp))
                     .width(IntrinsicSize.Max)
                     .onSizeChanged { widest = maxOf(widest, with(density) { it.width.toDp() }) }
-                    .skinPanel(RoundedCornerShape(side / 2 + gap), fill = NuvioTheme.colors.BackgroundElevated, borderWidth = NuvioTheme.spacing.hairline) // round the picture
+                    .skinPanel(RoundedCornerShape(tall / 2 + gap), fill = NuvioTheme.colors.BackgroundElevated, borderWidth = NuvioTheme.spacing.hairline) // round the picture
                     .padding(top = gap)
             ) {
-                Row(
-                    Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.xl, end = gap),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
+                val name: @Composable (Modifier) -> Unit = { room ->
                     Text(
                         sidebarLabelText(title),
                         inlineContent = sidebarLabelInline(NuvioTheme.colors.TextPrimary),
@@ -242,8 +250,17 @@ internal fun NuvioMenuDropDown(
                         color = NuvioTheme.colors.TextPrimary,
                         maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.spokenHeading().weight(1f).padding(end = NuvioTheme.spacing.md)
+                        modifier = room.spokenHeading()
                     )
+                }
+                if (inRow) {
+                    Box(Modifier.padding(horizontal = gap).align(Alignment.End).size(side, tall)) { picture() }
+                    name(Modifier.padding(start = NuvioTheme.spacing.xl, end = NuvioTheme.spacing.xl, top = NuvioTheme.spacing.md))
+                } else Row(
+                    Modifier.fillMaxWidth().padding(start = NuvioTheme.spacing.xl, end = gap),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    name(Modifier.weight(1f).padding(end = NuvioTheme.spacing.md))
                     Box(
                         Modifier.size(side).skinCard(CircleShape, NuvioTheme.colors.BackgroundCard).clip(CircleShape),
                         contentAlignment = Alignment.Center

@@ -148,10 +148,10 @@
     <string name="preflight_ready_body">"Scannez le code avec votre téléphone, il fait le reste."</string>
     <string name="preflight_ready_body_fire">"Scannez le code avec votre téléphone. Quand la TV affiche une demande de connexion puis Autoriser le débogage, appuyez sur Bas, puis OK à chaque fois."</string>
     <string name="setup_flow_welcome_heading">"Allons-y"</string>
-    <string name="setup_home_body">"Android vous demandera de choisir une appli d\'accueil. Choisissez Nuvio TV Launcher, puis Définir par défaut."</string>
+    <string name="setup_home_body">"Android vous demandera de choisir une appli d\'accueil. Choisissez Nuvio Launcher, puis Définir par défaut."</string>
     <string name="setup_home_title">"Faites de Nuvio votre appli d\'accueil"</string>
     <string name="setup_notifications_body">"Permet à Nuvio d\'afficher les notifications de votre TV sous la cloche de l\'accueil."</string>
-    <string name="setup_notifications_hint">"Dans la liste qui s\'ouvre, activez Nuvio TV Launcher, puis appuyez sur Retour."</string>
+    <string name="setup_notifications_hint">"Dans la liste qui s\'ouvre, activez Nuvio Launcher, puis appuyez sur Retour."</string>
     <string name="setup_notifications_title">"Afficher les notifications de votre TV"</string>
     <string name="setup_override_blocked">"Android bloque cette option pour les applis qui ne viennent pas du Play Store, et cette TV n\'a pas de menu pour l\'autoriser."</string>
     <string name="setup_override_body">"Google TV ouvre d\'abord son propre écran d\'accueil. Le remplacement du bouton Accueil permet à Nuvio de prendre le relais."</string>
@@ -181,7 +181,7 @@
     <string name="launcher_tool_restore_desc">"Accueil ouvre de nouveau le launcher fourni avec votre TV. À faire avant de désinstaller Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Désactiver le launcher d\'origine de la TV"</string>
     <string name="launcher_tool_uninstall_stock">"Supprimer le launcher d\'origine de la TV"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Comme le désactiver, mais cela persiste après un redémarrage (un Chromecast le réactive). Plus risqué pour la même raison."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Comme la désactivation, mais il reste désactivé après un redémarrage (un Chromecast le réactive)."</string>
     <string name="launcher_tool_enable_stock">"Réactiver le launcher d\'origine de la TV"</string>
     <string name="launcher_tool_enable_stock_desc">"Annule les deux options ci-dessus. À utiliser si Accueil affiche un écran noir."</string>
     <string name="launcher_tool_needs_pairing">"Ces outils nécessitent que la configuration par téléphone ait été faite une fois sur cette TV. Sélectionnez Bouton Accueil ci-dessus, configurez avec votre téléphone, puis réessayez."</string>
@@ -190,6 +190,9 @@
     <string name="wizard_make_home">"En faire l\'appli d\'accueil"</string>
     <string name="wizard_override_lost">"Une mise à jour a désactivé le remplacement du bouton Accueil, qui peut donc rouvrir le launcher de la TV. Réactivez-le ci-dessous."</string>
     <string name="wizard_skip">"Pas maintenant, juste utiliser l\'appli"</string>
+    <string name="setup_skip_launcher">"Ignorer la configuration du launcher"</string>
+    <string name="mobile_welcome_title">"Se connecter à Nuvio"</string>
+    <string name="mobile_welcome_body">"Retrouvez vos extensions, votre bibliothèque et votre progression sur cet appareil."</string>
     <string name="wizard_status_home">"Appli d\'accueil"</string>
     <string name="wizard_status_override">"Remplacement du bouton Accueil"</string>
     <string name="wizard_turn_on_override">"Activer le remplacement du bouton Accueil"</string>
@@ -673,4 +676,21 @@
     <string name="radio_favorite">Favori</string>
     <string name="radio_favorited">En favori</string>
     <string name="radio_stations">Stations de radio</string>
+    <string name="launcher_tool_stock_off_desc">"Accueil ne peut alors ouvrir que Nuvio. L\'application de configuration de Google est désactivée en même temps, car elle prendrait sa place. Si Accueil n\'ouvre finalement pas Nuvio, tout est réactivé."</string>
+    <string name="launcher_tool_stock_off_confirm">"Désactiver le launcher d\'origine de la TV et l\'application de configuration de Google ? La diffusion et Google Home peuvent cesser de fonctionner jusqu\'à ce que vous les réactiviez dans Paramètres → Launcher → Outils du bouton Accueil."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Supprimer le launcher d\'origine de la TV et l\'application de configuration de Google pour cet utilisateur ? La diffusion et Google Home peuvent cesser de fonctionner jusqu\'à ce que vous les réactiviez dans Paramètres → Launcher → Outils du bouton Accueil."</string>
+    <string name="launcher_tool_stock_off">"C\'est fait. Accueil ouvre Nuvio et le launcher d\'origine de la TV est désactivé. Redémarrez la TV une fois pour vérifier que Nuvio s\'affiche."</string>
+    <string name="launcher_tool_stock_wifi">"Rien n\'a été fait, car la TV aurait perdu le Wi-Fi. Le réseau a été enregistré lors de la première configuration de la TV et appartient à l\'application de configuration de Google. Dans les paramètres de la TV, oubliez le réseau Wi-Fi, reconnectez-vous, puis réessayez."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Rien n\'a été fait. La TV n\'a pas indiqué si son Wi-Fi appartient à l\'application de configuration de Google, et la désactiver pourrait couper le Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"La TV n\'a pas accepté Nuvio comme application d\'accueil, son propre launcher a donc été réactivé."</string>
+    <string name="launcher_tool_stock_on">"Le launcher d\'origine de la TV est activé."</string>
+    <string name="launcher_tool_no_other_launcher">"Aucun autre launcher n\'a été trouvé sur cette TV."</string>
+    <string name="home_problem_lost_title">"Accueil n\'ouvre plus Nuvio"</string>
+    <string name="home_problem_lost_body">"La mise à jour a réinitialisé le bouton Accueil de votre TV. Le reconfigurer prend environ deux minutes."</string>
+    <string name="home_problem_fix_phone">"Configurer avec le téléphone"</string>
+    <string name="home_problem_fix_tv">"Configurer sur cette TV"</string>
+    <string name="home_problem_not_now">"Pas maintenant"</string>
+    <string name="home_problem_setup_off">"Désactiver l\'application de configuration de Google"</string>
+    <string name="home_problem_setup_title">"Un redémarrage pourrait afficher un écran noir"</string>
+    <string name="home_problem_setup_body">"Le launcher d\'origine de votre TV est désactivé et l\'écran de configuration de Google a pris sa place sur le bouton Accueil. Désactivez-le aussi, et Accueil ouvrira Nuvio."</string>
 </resources>

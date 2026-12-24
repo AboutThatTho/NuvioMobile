@@ -265,7 +265,7 @@ class MusicNavidromeStore internal constructor(private val library: MusicRuntime
         val url = apiUrl(config, endpoint, params)
         val request = Request.Builder()
             .url(url)
-            .header("User-Agent", "NuvioOne/1.0")
+            .header("User-Agent", "NuvioLauncher/1.0")
             .build()
         client.newCall(request).execute().use { response ->
             require(response.isSuccessful) { "Navidrome returned HTTP ${response.code}." }

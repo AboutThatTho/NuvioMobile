@@ -65,9 +65,10 @@ object MobileMode {
      * TV and even claim touch, but have no touchscreen connected.
      */
     internal fun isHandheld(isTv: Boolean, shortSideDp: Int, touchTablet: () -> Boolean): Boolean =
-        !isTv && shortSideDp > 0 && (shortSideDp < 600 || touchTablet()) // 0: the size is not known
+        !isTv && shortSideDp > 0 && (shortSideDp < TABLET_DP || touchTablet()) // 0: the size is not known
 
-    private var touchscreen: Boolean? = null
+    /** Whether a touchscreen is connected, looked up once; a test sets it. */
+    internal var touchscreen: Boolean? = null
 
     private fun hasTouchscreen(c: Context): Boolean = touchscreen ?: (
         !c.packageManager.hasSystemFeature(PackageManager.FEATURE_LEANBACK) &&
@@ -84,6 +85,23 @@ fun rememberIsMobileView(): Boolean {
     val upright = LocalConfiguration.current.orientation == Configuration.ORIENTATION_PORTRAIT
     return MobileMode.heldView ?: upright
 }
+
+/**
+ * Whether the page is short of room: a phone held either way, or a tablet held upright. A tablet held sideways has a
+ * TV's room and gets the TV's sizes, with touch. For sizes and what is left out; [rememberIsPhoneDevice] is for touch.
+ */
+@Composable
+fun rememberIsCompact(): Boolean {
+    val mobile = rememberIsMobileView()
+    return rememberIsPhoneDevice() && (mobile || LocalConfiguration.current.smallestScreenWidthDp < TABLET_DP)
+}
+
+/** Multiview is offered on a TV and a tablet held sideways: a phone, or a tablet upright, is too small for several pictures. */
+@Composable
+fun rememberMultiviewOffered(): Boolean = !rememberIsCompact()
+
+/** From this short side up it is a tablet. */
+internal const val TABLET_DP = 600
 
 /**
  * The device is a phone or a tablet, whichever way it is held; the player runs in landscape on one and still needs touch.

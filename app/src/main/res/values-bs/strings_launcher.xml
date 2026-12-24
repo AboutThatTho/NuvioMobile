@@ -143,10 +143,10 @@
     <string name="preflight_ready_body">"Skeniraj kod telefonom i on će uraditi ostalo."</string>
     <string name="preflight_ready_body_fire">"Skeniraj kod telefonom. Kad TV prikaže zahtjev za povezivanje, pa dozvolu za otklanjanje grešaka, svaki put pritisni dolje, pa OK."</string>
     <string name="setup_flow_welcome_heading">"Hajde da podesimo"</string>
-    <string name="setup_home_body">"Android će tražiti da odabereš aplikaciju za početni ekran. Odaberi Nuvio TV Launcher, pa Postavi kao zadano."</string>
+    <string name="setup_home_body">"Android će tražiti da odabereš aplikaciju za početni ekran. Odaberi Nuvio Launcher, pa Postavi kao zadano."</string>
     <string name="setup_home_title">"Neka Nuvio bude aplikacija za početni ekran"</string>
     <string name="setup_notifications_body">"Omogućava da Nuvio prikaže obavještenja TV-a ispod zvona na Početnoj."</string>
-    <string name="setup_notifications_hint">"Na listi koja se otvori uključi Nuvio TV Launcher, pa pritisni Nazad."</string>
+    <string name="setup_notifications_hint">"Na listi koja se otvori uključi Nuvio Launcher, pa pritisni Nazad."</string>
     <string name="setup_notifications_title">"Prikaži obavještenja TV-a"</string>
     <string name="setup_override_blocked">"Android blokira ovaj prekidač za aplikacije koje nisu instalirane iz Play Storea, a ovaj TV nema meni da to dozvoli."</string>
     <string name="setup_override_body">"Google TV prvo otvara svoj početni ekran. Preuzimanje tipke Početna omogućava da ga Nuvio zamijeni."</string>
@@ -176,7 +176,7 @@
     <string name="launcher_tool_restore_desc">"Početna ponovo otvara launcher s kojim je TV došao. Uradi ovo prije deinstalacije Nuvia."</string>
     <string name="launcher_tool_disable_stock">"Isključi launcher TV-a"</string>
     <string name="launcher_tool_uninstall_stock">"Ukloni launcher TV-a"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Kao isključivanje, ali ostaje isključen i nakon ponovnog pokretanja (Chromecast ga ponovo uključi). Rizičnije iz istog razloga."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Kao isključivanje, ali ostaje isključen i nakon ponovnog pokretanja (Chromecast ga ponovo uključuje)."</string>
     <string name="launcher_tool_enable_stock">"Ponovo uključi launcher TV-a"</string>
     <string name="launcher_tool_enable_stock_desc">"Poništava oboje iznad. Koristi ako Početna prikazuje crni ekran."</string>
     <string name="launcher_tool_needs_pairing">"Za ove alate podešavanje telefonom mora jednom biti urađeno na ovom TV-u. Odaberi Tipka Početna iznad, podesi telefonom, pa pokušaj ponovo."</string>
@@ -185,6 +185,9 @@
     <string name="wizard_make_home">"Postavi kao početni ekran"</string>
     <string name="wizard_override_lost">"Ažuriranje je isključilo preuzimanje tipke Početna, pa Početna možda opet otvara launcher TV-a. Uključi ga ponovo ispod."</string>
     <string name="wizard_skip">"Ne sada, samo koristi aplikaciju"</string>
+    <string name="setup_skip_launcher">"Preskoči postavljanje pokretača"</string>
+    <string name="mobile_welcome_title">"Prijavi se na Nuvio"</string>
+    <string name="mobile_welcome_body">"Prenesi svoje dodatke, biblioteku i napredak gledanja na ovaj uređaj."</string>
     <string name="wizard_status_home">"Aplikacija za početni ekran"</string>
     <string name="wizard_status_override">"Preuzimanje tipke Početna"</string>
     <string name="wizard_turn_on_override">"Uključi preuzimanje tipke Početna"</string>
@@ -673,4 +676,21 @@
     <string name="radio_favorite">Omiljeno</string>
     <string name="radio_favorited">U omiljenima</string>
     <string name="radio_stations">Radio stanice</string>
+    <string name="launcher_tool_stock_off_desc">"Početna tada može otvoriti samo Nuvio. Uz to se isključuje i Google aplikacija za postavljanje, jer bi ona preuzela tipku Početna. Ako Početna na kraju ne otvara Nuvio, sve se ponovo uključuje."</string>
+    <string name="launcher_tool_stock_off_confirm">"Isključiti launcher TV-a i Google aplikaciju za postavljanje? Emitovanje i Google Home možda neće raditi dok ih ponovo ne uključiš u Postavke → Launcher → Alati za tipku Početna."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Ukloniti launcher TV-a i Google aplikaciju za postavljanje za ovog korisnika? Emitovanje i Google Home možda neće raditi dok ih ponovo ne uključiš u Postavke → Launcher → Alati za tipku Početna."</string>
+    <string name="launcher_tool_stock_off">"Gotovo. Početna otvara Nuvio, a launcher TV-a je isključen. Ponovo pokreni TV jednom da provjeriš pojavljuje li se Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Nije urađeno, jer bi TV ostao bez Wi-Fi veze. Wi-Fi je sačuvan pri prvom postavljanju TV-a i pripada Google aplikaciji za postavljanje. U postavkama TV-a zaboravi Wi-Fi mrežu i ponovo se poveži, pa pokušaj opet."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Nije urađeno. TV nije rekao pripada li njegov Wi-Fi Google aplikaciji za postavljanje, a njeno isključivanje moglo bi prekinuti Wi-Fi vezu."</string>
+    <string name="launcher_tool_stock_undone">"TV nije postavio Nuvio kao početnu aplikaciju, pa je njegov launcher ponovo uključen."</string>
+    <string name="launcher_tool_stock_on">"Launcher TV-a je uključen."</string>
+    <string name="launcher_tool_no_other_launcher">"Na ovom TV-u nije pronađen drugi launcher."</string>
+    <string name="home_problem_lost_title">"Početna više ne otvara Nuvio"</string>
+    <string name="home_problem_lost_body">"Ažuriranje je resetovalo tipku Početna na TV-u. Ponovno postavljanje traje oko dvije minute."</string>
+    <string name="home_problem_fix_phone">"Postavi pomoću telefona"</string>
+    <string name="home_problem_fix_tv">"Postavi na ovom TV-u"</string>
+    <string name="home_problem_not_now">"Ne sada"</string>
+    <string name="home_problem_setup_off">"Isključi Google aplikaciju za postavljanje"</string>
+    <string name="home_problem_setup_title">"Nakon ponovnog pokretanja može se pojaviti crni ekran"</string>
+    <string name="home_problem_setup_body">"Launcher TV-a je isključen, a Google ekran za postavljanje zauzeo je njegovo mjesto na tipki Početna. Isključi i njega, pa će Početna otvarati Nuvio."</string>
 </resources>

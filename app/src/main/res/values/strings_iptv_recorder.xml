@@ -67,7 +67,7 @@
     <string name="iptv_problem_carried_on">%1$s; it carried on from where it got to</string>
     <string name="iptv_problem_reconnected">%1$s; it reconnected where it could</string>
     <string name="iptv_problem_other_channel">%1$s while this box was playing another channel from the same provider (many accounts allow only one connection at a time)</string>
-    <string name="iptv_problem_archive_short">The portal archive download ended before the whole programme was saved.</string>
+    <string name="iptv_problem_archive_short">The portal archive download ended before the whole program was saved.</string>
     <string name="iptv_problem_unreadable">This channel\'s stream couldn\'t be read</string>
     <string name="iptv_problem_encrypted">This channel is encrypted and can\'t be recorded</string>
     <string name="iptv_problem_other_tv">The other TV stopped sending this before it finished, so it may stop early</string>

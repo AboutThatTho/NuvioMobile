@@ -21,6 +21,8 @@ import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
@@ -207,12 +209,10 @@ class DiscoverPagesTest {
     private fun press(key: Key) = press(listOf(key))
     private fun named(name: String) = compose.onNodeWithContentDescription(name)
 
-    /** From the row of moods: up to the kind's button, and open it. */
-    private fun openKinds() {
+    /** From the row of moods: up to the page's main tabs. */
+    private fun toKinds() {
         press(Key.DirectionUp)
         compose.onNodeWithText("All").assertIsFocused()
-        press(Key.DirectionCenter)
-        settle()
     }
 
     /** The window's own Back: a key sent to the page alone doesn't reach it. */
@@ -314,7 +314,7 @@ class DiscoverPagesTest {
     @Test
     fun `the country can be changed, also when it has nothing to show`() {
         show()
-        openKinds()
+        toKinds()
         compose.onNodeWithText("Regional").performSemanticsAction(SemanticsActions.RequestFocus)
         press(Key.DirectionCenter)
         settle(10)
@@ -332,39 +332,29 @@ class DiscoverPagesTest {
     }
 
     @Test
-    fun `the kinds slide out of one button, which takes the name of the one chosen`() {
+    fun `the kinds are the page's main tabs, and choosing one stays on it`() {
         show()
-        compose.onNodeWithText("Movies").assertDoesNotExist()
-        openKinds()
-        compose.onNodeWithText("Movies").assertIsFocused()
-        listOf("Series", "Anime", "Documentary", "Regional").forEach { press(Key.DirectionRight); compose.onNodeWithText(it).assertIsFocused() }
-        press(List(3) { Key.DirectionLeft } + Key.DirectionCenter)
+        toKinds()
+        listOf("Movies", "Series", "Anime", "Documentary", "Regional", "Channels").forEach { press(Key.DirectionRight); compose.onNodeWithText(it).assertIsFocused() }
+        press(List(4) { Key.DirectionLeft } + Key.DirectionCenter)
         settle()
         verify(exactly = 1) { picksModel.pressWatch(DiscoverWatch.SERIES) }
-        compose.onNodeWithText("Series").assertIsFocused()
-        compose.onNodeWithText("All").assertDoesNotExist()
-        compose.onNodeWithText("Movies").assertDoesNotExist()
-        press(Key.DirectionCenter)
-        settle()
-        compose.onNodeWithText("All").assertIsFocused()
-        compose.runOnIdle { back.onBackPressed() }
-        settle()
-        compose.onNodeWithText("Series").assertIsFocused()
-        compose.onNodeWithText("All").assertDoesNotExist()
-        press(listOf(Key.DirectionCenter, Key.DirectionDown))
-        settle()
+        compose.onNodeWithText("Series").assertIsFocused().assertIsSelected()
+        compose.onNodeWithText("All").assertIsNotSelected()
+        press(Key.DirectionDown)
         compose.onNodeWithText("For you").assertIsFocused()
-        compose.onNodeWithText("All").assertDoesNotExist()
+        press(Key.DirectionUp)
+        compose.onNodeWithText("Series").assertIsFocused()
     }
 
     @Test
-    fun `from Channels the kind's button goes back to its page as it was`() {
+    fun `from Channels a kind goes back to its page as it was`() {
         state.update { it.copy(answers = DiscoverAnswers(watch = DiscoverWatch.ANIME)) }
         show()
-        press(listOf(Key.DirectionUp, Key.DirectionRight, Key.DirectionCenter))
+        press(listOf(Key.DirectionUp) + List(3) { Key.DirectionRight } + Key.DirectionCenter)
         settle(10)
         compose.onNodeWithText("Classic TV").assertExists()
-        press(listOf(Key.DirectionLeft, Key.DirectionCenter))
+        press(List(3) { Key.DirectionLeft } + Key.DirectionCenter)
         settle(10)
         compose.onNodeWithText("Classic TV").assertDoesNotExist()
         compose.onNodeWithText("Anime").assertIsFocused()
@@ -372,9 +362,9 @@ class DiscoverPagesTest {
     }
 
     @Test
-    fun `Channels keeps the focus on its word and stands next to the kind`() {
+    fun `Channels keeps the focus on its word and stands after the kinds`() {
         show()
-        press(listOf(Key.DirectionUp, Key.DirectionRight, Key.DirectionCenter))
+        press(listOf(Key.DirectionUp) + List(6) { Key.DirectionRight } + Key.DirectionCenter)
         settle(10)
         compose.onNodeWithText("Channels").assertIsFocused()
         compose.onNodeWithText("Classic TV").assertExists()
@@ -528,15 +518,6 @@ class DiscoverPagesTest {
     fun `nothing on the picks page is cut off or covered when it is highlighted`() {
         show()
         compose.assertNothingCutOff { settle() }
-    }
-
-    @Test
-    fun `nothing is cut off or covered with the kinds slid out`() {
-        show()
-        openKinds()
-        // The rest of the page is covered by the test above; a highlight there closes the kinds.
-        val row = listOf("Movies", "Series", "Anime", "Documentary", "Regional", "Channels")
-        compose.assertNothingCutOff(skip = { it !in row }) { settle() }
     }
 
     @Test

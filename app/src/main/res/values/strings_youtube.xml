@@ -104,14 +104,14 @@
     <string name="nutube_changes_now">Changes show up right away</string>
     <string name="nutube_position">Position</string>
     <string name="nutube_size">Size</string>
-    <string name="nutube_text_colour">Text colour</string>
-    <string name="nutube_name_colour">Name colour</string>
+    <string name="nutube_text_colour">Text color</string>
+    <string name="nutube_name_colour">Name color</string>
     <string name="nutube_background">Background</string>
     <string name="nutube_pos_top_left">Top left</string>
     <string name="nutube_pos_top_center">Top middle</string>
     <string name="nutube_pos_top_right">Top right</string>
     <string name="nutube_pos_middle_left">Middle left</string>
-    <string name="nutube_pos_center">Centre</string>
+    <string name="nutube_pos_center">Center</string>
     <string name="nutube_pos_middle_right">Middle right</string>
     <string name="nutube_pos_bottom_left">Bottom left</string>
     <string name="nutube_pos_bottom_center">Bottom middle</string>
@@ -120,7 +120,7 @@
     <string name="nutube_size_medium">Medium</string>
     <string name="nutube_size_large">Large</string>
     <string name="nutube_colour_white">White</string>
-    <string name="nutube_colour_light_grey">Light grey</string>
+    <string name="nutube_colour_light_grey">Light gray</string>
     <string name="nutube_colour_yellow">Yellow</string>
     <string name="nutube_colour_cyan">Cyan</string>
     <string name="nutube_colour_green">Green</string>

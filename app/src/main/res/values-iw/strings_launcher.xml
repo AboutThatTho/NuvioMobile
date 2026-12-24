@@ -149,10 +149,10 @@
     <string name="preflight_ready_body">"סרקו את הקוד בטלפון והוא יעשה את השאר."</string>
     <string name="preflight_ready_body_fire">"סרקו את הקוד בטלפון. כשהטלוויזיה תציג בקשת חיבור ואז אישור ניפוי באגים, לחצו בכל אחת למטה ואז OK."</string>
     <string name="setup_flow_welcome_heading">"בואו נגדיר"</string>
-    <string name="setup_home_body">"Android יבקש לבחור אפליקציית מסך בית. בחרו Nuvio TV Launcher ואז הגדרה כברירת מחדל."</string>
+    <string name="setup_home_body">"Android יבקש לבחור אפליקציית מסך בית. בחרו Nuvio Launcher ואז הגדרה כברירת מחדל."</string>
     <string name="setup_home_title">"הפכו את Nuvio לאפליקציית מסך הבית"</string>
     <string name="setup_notifications_body">"מאפשר ל-Nuvio להציג את התראות הטלוויזיה מתחת לפעמון במסך הבית."</string>
-    <string name="setup_notifications_hint">"ברשימה שנפתחת, הפעילו את Nuvio TV Launcher ולחצו חזרה."</string>
+    <string name="setup_notifications_hint">"ברשימה שנפתחת, הפעילו את Nuvio Launcher ולחצו חזרה."</string>
     <string name="setup_notifications_title">"הצגת התראות הטלוויזיה"</string>
     <string name="setup_override_blocked">"Android חוסם את המתג הזה לאפליקציות שלא הותקנו מחנות Play, ובטלוויזיה הזו אין תפריט שמאפשר אותו."</string>
     <string name="setup_override_body">"Google TV פותח קודם את מסך הבית שלו. עקיפת לחצן Home מאפשרת ל-Nuvio לתפוס את מקומו."</string>
@@ -182,7 +182,7 @@
     <string name="launcher_tool_restore_desc">"Home יפתח שוב את מסך הפתיחה שהגיע עם הטלוויזיה. עשו זאת לפני הסרת Nuvio."</string>
     <string name="launcher_tool_disable_stock">"כיבוי מסך הפתיחה של הטלוויזיה"</string>
     <string name="launcher_tool_uninstall_stock">"הסרת מסך הפתיחה של הטלוויזיה"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"כמו כיבוי, אבל נשאר כבוי גם אחרי הפעלה מחדש (Chromecast מפעיל אותו שוב). מסוכן יותר מאותה סיבה."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"כמו כיבוי, אבל הוא נשאר כבוי גם אחרי הפעלה מחדש (Chromecast מפעיל אותו שוב)."</string>
     <string name="launcher_tool_enable_stock">"הפעלה מחדש של מסך הפתיחה של הטלוויזיה"</string>
     <string name="launcher_tool_enable_stock_desc">"מבטל את שתי הפעולות שלמעלה. השתמשו בזה אם Home מציג מסך שחור."</string>
     <string name="launcher_tool_needs_pairing">"הכלים האלה דורשים שההגדרה בטלפון תרוץ פעם אחת בטלוויזיה הזו. בחרו לחצן Home למעלה, הגדירו עם הטלפון ונסו שוב."</string>
@@ -191,6 +191,9 @@
     <string name="wizard_make_home">"הגדרה כאפליקציית מסך הבית"</string>
     <string name="wizard_override_lost">"עדכון כיבה את עקיפת לחצן Home, ולכן Home עשוי לפתוח שוב את מסך הפתיחה של הטלוויזיה. הפעילו אותה שוב למטה."</string>
     <string name="wizard_skip">"לא עכשיו, רק להשתמש באפליקציה"</string>
+    <string name="setup_skip_launcher">"דילוג על הגדרת הלאנצ׳ר"</string>
+    <string name="mobile_welcome_title">"התחברות ל-Nuvio"</string>
+    <string name="mobile_welcome_body">"העבירו למכשיר הזה את התוספים, הספרייה והתקדמות הצפייה שלכם."</string>
     <string name="wizard_status_home">"אפליקציית מסך הבית"</string>
     <string name="wizard_status_override">"עקיפת לחצן Home"</string>
     <string name="wizard_turn_on_override">"הפעלת עקיפת לחצן Home"</string>
@@ -676,4 +679,21 @@
     <string name="radio_favorite">מועדף</string>
     <string name="radio_favorited">במועדפים</string>
     <string name="radio_stations">תחנות רדיו</string>
+    <string name="launcher_tool_stock_off_desc">"כך Home יכול לפתוח רק את Nuvio. גם אפליקציית ההגדרה של Google מכובה, כי היא הייתה משתלטת על Home. אם בסוף Home לא פותח את Nuvio, הכול מופעל מחדש."</string>
+    <string name="launcher_tool_stock_off_confirm">"לכבות את מסך הפתיחה של הטלוויזיה ואת אפליקציית ההגדרה של Google? ייתכן שההעברה למסך ו-Google Home יפסיקו לעבוד עד שתפעילו אותם שוב דרך הגדרות → מסך הפתיחה → כלים ללחצן Home."</string>
+    <string name="launcher_tool_stock_remove_confirm">"להסיר את מסך הפתיחה של הטלוויזיה ואת אפליקציית ההגדרה של Google עבור המשתמש הזה? ייתכן שההעברה למסך ו-Google Home יפסיקו לעבוד עד שתפעילו אותם שוב דרך הגדרות → מסך הפתיחה → כלים ללחצן Home."</string>
+    <string name="launcher_tool_stock_off">"בוצע. Home פותח את Nuvio, ומסך הפתיחה של הטלוויזיה כבוי. הפעילו את הטלוויזיה מחדש פעם אחת כדי לוודא ש-Nuvio עולה."</string>
+    <string name="launcher_tool_stock_wifi">"לא בוצע, כי הטלוויזיה הייתה מתנתקת מה-Wi-Fi. הרשת נשמרה בהגדרה הראשונה של הטלוויזיה ושייכת לאפליקציית ההגדרה של Google. בהגדרות הטלוויזיה, שכחו את רשת ה-Wi-Fi, התחברו אליה מחדש ונסו שוב."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"לא בוצע. הטלוויזיה לא ציינה אם ה-Wi-Fi שלה שייך לאפליקציית ההגדרה של Google, וכיבוי האפליקציה עלול לנתק את הטלוויזיה מה-Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"הטלוויזיה לא הגדירה את Nuvio כאפליקציית Home, ולכן מסך הפתיחה שלה הופעל מחדש."</string>
+    <string name="launcher_tool_stock_on">"מסך הפתיחה של הטלוויזיה מופעל."</string>
+    <string name="launcher_tool_no_other_launcher">"לא נמצא מסך פתיחה אחר בטלוויזיה הזו."</string>
+    <string name="home_problem_lost_title">"Home הפסיק לפתוח את Nuvio"</string>
+    <string name="home_problem_lost_body">"העדכון איפס את לחצן Home בטלוויזיה. ההגדרה מחדש אורכת כשתי דקות."</string>
+    <string name="home_problem_fix_phone">"הגדרה באמצעות הטלפון"</string>
+    <string name="home_problem_fix_tv">"הגדרה בטלוויזיה הזו"</string>
+    <string name="home_problem_not_now">"לא עכשיו"</string>
+    <string name="home_problem_setup_off">"כיבוי אפליקציית ההגדרה של Google"</string>
+    <string name="home_problem_setup_title">"אחרי הפעלה מחדש עלול להופיע מסך שחור"</string>
+    <string name="home_problem_setup_body">"מסך הפתיחה של הטלוויזיה כבוי, ומסך ההגדרה של Google תפס את מקומו בלחצן Home. כבו גם אותו, ו-Home יפתח את Nuvio."</string>
 </resources>

@@ -239,13 +239,13 @@
 <string name="setup_check_tv">Check TV Settings</string>
 <string name="setup_flow_welcome_heading">Let\'s set it up</string>
     
-<string name="setup_home_body">Android will ask you to choose a Home app. Pick Nuvio TV Launcher, then Set as default.</string>
+<string name="setup_home_body">Android will ask you to choose a Home app. Pick Nuvio Launcher, then Set as default.</string>
     
 <string name="setup_home_title">Make Nuvio your Home app</string>
     
 <string name="setup_notifications_body">Lets Nuvio show your TV\'s notifications under the bell on the Home screen.</string>
     
-<string name="setup_notifications_hint">In the list that opens, switch on Nuvio TV Launcher, then press Back.</string>
+<string name="setup_notifications_hint">In the list that opens, switch on Nuvio Launcher, then press Back.</string>
     
 <string name="setup_notifications_title">Show your TV\'s notifications</string>
     
@@ -322,6 +322,7 @@
 <string name="wizard_override_lost">An update turned off the Home button override, so Home may open the TV\'s own launcher again. Turn it back on below.</string>
     
 <string name="wizard_skip">Not Now, Just Use the App</string>
+<string name="setup_skip_launcher">Skip Launcher Setup</string>
     
 <string name="wizard_start">Start</string>
     
@@ -462,7 +463,7 @@
 <string name="launcher_settings_row_size_desc">How big the apps on Home\'s Apps row are: the poster cards\' sizes, and a smaller one.</string>
 <string name="launcher_settings_size_small">Small</string>
 <string name="launcher_settings_background_custom">Custom</string>
-<string name="launcher_settings_background_glow_desc">Behind Home while an app is highlighted: a dim glow in your theme\'s colours.</string>
+<string name="launcher_settings_background_glow_desc">Behind Home while an app is highlighted: a dim glow in your theme\'s colors.</string>
 <string name="launcher_settings_background_artwork_desc">Behind Home while an app is highlighted: that app\'s own artwork, blurred.</string>
 <string name="launcher_settings_background_custom_desc">Behind Home while an app is highlighted: a picture of your own.</string>
 <string name="launcher_settings_wallpaper_desc">An image from your TV\'s storage or a USB drive.</string>

@@ -39,6 +39,19 @@ class MobileWelcomeTest {
         assertEquals(listOf("leave"), calls)
     }
 
+    @Test @Config(qualifiers = "w1280dp-h800dp-land") fun `a tablet held sideways answers a tap`() {
+        MobileMode.touchscreen = true
+        try {
+            show(firstRun = true)
+            button("Sign In").performClick()
+            button("Back").performScrollTo().performClick()
+            button("Not Now, Just Use the App").performClick()
+            assertEquals(listOf("leave"), calls)
+        } finally {
+            MobileMode.touchscreen = null
+        }
+    }
+
     @Test fun `Sign In opens the form, and Back closes it again`() {
         show(firstRun = true)
         button("Sign In").performScrollTo().performClick()

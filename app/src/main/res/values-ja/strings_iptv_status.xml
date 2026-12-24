@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"セットアップを保存"</string>
     <string name="iptv_setup_sync_not_now">"今はしない"</string>
     <string name="iptv_setup_sync_saved_title">"保存済みのLive TVセットアップがあります"</string>
-    <string name="iptv_setup_sync_saved_body">"このテレビにも独自のセットアップがあります。「両方を統合」では両方のプレイリストと番組表が残ります。「保存済みのセットアップを使う」ではこのテレビの内容が置き換えられます。"</string>
+    <string name="iptv_setup_sync_saved_body">"このデバイスにも独自のセットアップがあります。「両方を統合」では両方のプレイリストと番組表が残ります。「保存済みのセットアップを使う」ではこのデバイスの内容が置き換えられます。"</string>
     <string name="iptv_setup_sync_combine">"両方を統合"</string>
     <string name="iptv_setup_sync_use_saved">"保存済みのセットアップを使う"</string>
     <string name="iptv_live_notice_switched_backup">%1$sは今正常に動作していません。%3$sから%2$sに切り替えました。</string>

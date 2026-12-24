@@ -127,7 +127,6 @@
     <string name="music_account_sign_out_youtube">"YouTube Music से साइन आउट"</string>
     <string name="music_account_qr">"साइन इन के लिए QR कोड"</string>
     <string name="music_settings_screen_title">"संगीत सेटिंग्स"</string>
-    <string name="music_settings_subtitle">"प्लेबैक, ध्वनि, डाउनलोड और टाइमर"</string>
     <string name="music_settings_hint">"बदलने के लिए बाएँ / दाएँ"</string>
     <string name="music_settings_audio_quality">"ऑडियो क्वालिटी"</string>
     <string name="music_settings_autoplay">"ऑटोप्ले"</string>

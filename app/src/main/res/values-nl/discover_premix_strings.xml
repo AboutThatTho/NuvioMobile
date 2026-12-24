@@ -79,9 +79,8 @@
     <string name="discover_premix_why_action">Avonturen vol actie, voor het hele gezin.</string>
     <string name="discover_premix_why_world">Komedies, misdaad en meer die daar zijn gemaakt, voor jou gekozen.</string>
 
-    <string name="discover_premix_own_sub">Kies een paar dingen. “Ontdekken” kiest de series.</string>
     <string name="discover_premix_own_decade">Decennium</string>
-    <string name="discover_premix_own_kind">Soort</string>
+    <string name="discover_premix_own_kind">Genre</string>
     <string name="discover_premix_own_mood">Stemming</string>
     <string name="discover_premix_own_from">Herkomst</string>
     <string name="discover_premix_own_blend">Afstemming</string>
@@ -98,5 +97,5 @@
     <string name="discover_premix_too_few">Er passen maar weinig series. Probeer een ander decennium.</string>
     <string name="discover_premix_no_link_skipped">Geen bronnen voor %1$s, dus “Ontdekken” koos een andere aflevering.</string>
     <string name="discover_premix_no_link_stopped">Geen bronnen voor de laatste 3 afleveringen. Druk op Afspelen om deze te proberen, of op Opnieuw mixen.</string>
-    <string name="discover_premix_none">Niets past bij deze keuzes. Probeer een ander decennium of een andere soort.</string>
+    <string name="discover_premix_none">Niets past bij deze keuzes. Probeer een ander decennium of een ander genre.</string>
 </resources>

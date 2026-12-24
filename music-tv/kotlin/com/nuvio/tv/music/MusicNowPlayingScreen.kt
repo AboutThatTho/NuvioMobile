@@ -6,7 +6,7 @@
  */
 package com.nuvio.tv.music
 
-import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.mobile.behindStatusBar
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -40,7 +40,6 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.RepeatOne
@@ -48,8 +47,10 @@ import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Videocam
+import androidx.compose.material.icons.outlined.Radio
+import androidx.compose.material.icons.outlined.Videocam
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -68,6 +69,7 @@ import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
@@ -78,6 +80,8 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionOnScreen
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.stringResource
@@ -85,6 +89,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.toSize
 import androidx.tv.material3.Text
 import com.music.bitchord.data.YtMusicRepository
 import com.music.bitchord.data.model.Song
@@ -99,6 +104,11 @@ import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.rememberRadioLiked
+import com.nuvio.tv.ui.components.MenuBar
+import com.nuvio.tv.ui.components.NuvioTab
+import com.nuvio.tv.ui.components.NuvioTabRow
+import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.ui.screens.player.LocalControlLabelAbove
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -116,6 +126,8 @@ internal fun MusicNowPlayingScreen(
     panels: NowPlayingPanels,
     onClose: () -> Unit,
     onOpenSettings: () -> Unit,
+    /** Quick settings while they are open, given the top buttons they close round. */
+    settings: (@Composable (MenuBar) -> Unit)?,
     onOpenMusicVideo: (Song, Long) -> Unit,
     onOpenArtist: (Song) -> Unit,
     onOpenAlbum: (Song) -> Unit,
@@ -203,6 +215,58 @@ internal fun MusicNowPlayingScreen(
         }
     }
 
+    // The top right buttons, drawn again in the quick settings panel, which closes round them.
+    val topButtons: @Composable () -> Unit = {
+        MusicNuvioSize { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+            if (song != null && song.localUri.isNullOrBlank()) {
+                MusicRoundButton(
+                    icon = when {
+                        downloaded -> Icons.Default.DownloadDone
+                        downloadActive || downloadStarting -> Icons.Default.Close
+                        downloadEntry?.status == MusicDownloadStatus.FAILED ->
+                            Icons.Default.Refresh
+                        else -> Icons.Default.Download
+                    },
+                    label = when {
+                        downloaded -> stringResource(R.string.music_p2_downloaded)
+                        downloadActive || downloadStarting -> stringResource(R.string.music_p2_cancel_download)
+                        downloadEntry?.status == MusicDownloadStatus.FAILED ->
+                            stringResource(R.string.music_p2_retry_download)
+                        else -> stringResource(R.string.music_p2_download_this_track)
+                    },
+                    active = downloaded,
+                    progress = downloadProgress,
+                    onClick = {
+                        when {
+                            downloaded -> Unit
+                            downloadActive || downloadStarting ->
+                                MusicDownloads.cancel(song.videoId)
+                            downloadEntry?.status == MusicDownloadStatus.FAILED ->
+                                MusicDownloads.retry(downloadEntry)
+                            else -> MusicDownloads.download(song)
+                        }
+                    }
+                )
+            }
+            if (station == null) MusicRoundButton(
+                icon = if (panels.lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
+                label = if (panels.lyricsExpanded) stringResource(R.string.music_p2_exit_canvas) else stringResource(R.string.music_p2_canvas_lyrics),
+                active = panels.lyricsExpanded,
+                onClick = {
+                    panels.lyricsExpanded = !panels.lyricsExpanded
+                    if (panels.lyricsExpanded) nowTab = NowPlayingTab.LYRICS
+                }
+            )
+            MusicRoundButton(
+                icon = Icons.Default.Tune,
+                label = stringResource(R.string.music_settings_screen_title),
+                onClick = onOpenSettings
+            )
+        } }
+    }
+    var topButtonsAt by remember { mutableStateOf(Rect.Zero) }
+    settings?.invoke(MenuBar(topButtonsAt, topButtons))
+
     Box(modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         if (station != null) RadioNowPlayingBackdrop(station) else NowPlayingBackdrop(tint)
         if (artistBackground && song != null) MusicArtistBackdrop(song)
@@ -239,52 +303,7 @@ internal fun MusicNowPlayingScreen(
                     fontWeight = FontWeight.Bold
                 )
                 Spacer(Modifier.weight(1f))
-                if (song != null && song.localUri.isNullOrBlank()) {
-                    MusicRoundButton(
-                        icon = when {
-                            downloaded -> Icons.Default.DownloadDone
-                            downloadActive || downloadStarting -> Icons.Default.Close
-                            downloadEntry?.status == MusicDownloadStatus.FAILED ->
-                                Icons.Default.Refresh
-                            else -> Icons.Default.Download
-                        },
-                        label = when {
-                            downloaded -> stringResource(R.string.music_p2_downloaded)
-                            downloadActive || downloadStarting -> stringResource(R.string.music_p2_cancel_download)
-                            downloadEntry?.status == MusicDownloadStatus.FAILED ->
-                                stringResource(R.string.music_p2_retry_download)
-                            else -> stringResource(R.string.music_p2_download_this_track)
-                        },
-                        active = downloaded,
-                        progress = downloadProgress,
-                        onClick = {
-                            when {
-                                downloaded -> Unit
-                                downloadActive || downloadStarting ->
-                                    MusicDownloads.cancel(song.videoId)
-                                downloadEntry?.status == MusicDownloadStatus.FAILED ->
-                                    MusicDownloads.retry(downloadEntry)
-                                else -> MusicDownloads.download(song)
-                            }
-                        }
-                    )
-                    Spacer(Modifier.width(8.dp))
-                }
-                if (station == null) MusicRoundButton(
-                    icon = if (panels.lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
-                    label = if (panels.lyricsExpanded) stringResource(R.string.music_p2_exit_canvas) else stringResource(R.string.music_p2_canvas_lyrics),
-                    active = panels.lyricsExpanded,
-                    onClick = {
-                        panels.lyricsExpanded = !panels.lyricsExpanded
-                        if (panels.lyricsExpanded) nowTab = NowPlayingTab.LYRICS
-                    }
-                )
-                Spacer(Modifier.width(8.dp))
-                MusicRoundButton(
-                    icon = Icons.Default.Tune,
-                    label = stringResource(R.string.music_settings_screen_title),
-                    onClick = onOpenSettings
-                )
+                Box(Modifier.onGloballyPositioned { topButtonsAt = Rect(it.positionOnScreen(), it.size.toSize()) }) { topButtons() }
             }
 
             Spacer(Modifier.height(10.dp))
@@ -303,11 +322,12 @@ internal fun MusicNowPlayingScreen(
                     artwork = { width ->
                         androidx.compose.foundation.layout.BoxWithConstraints(
                             width,
-                            contentAlignment = Alignment.CenterStart
+                            // Beside the lyrics its top is level with their tabs.
+                            contentAlignment = if (sizes.scrolls) Alignment.CenterStart else Alignment.TopStart
                         ) {
                             // With a big Interface size the artwork shrinks to fit the height instead of
                             // being cut off; at normal sizes it stays as it is.
-                            val art = (if (constraints.hasBoundedHeight) minOf(sizes.art, maxHeight - 12.dp) else sizes.art).coerceAtLeast(140.dp)
+                            val art = (if (constraints.hasBoundedHeight) minOf(sizes.art, maxHeight - 12.dp, maxWidth / 1.07f) else sizes.art).coerceAtLeast(140.dp)
                             val f = art / 300.dp
                             Box(
                                 Modifier.size(art),
@@ -364,11 +384,12 @@ internal fun MusicNowPlayingScreen(
                                     )
                                 }
                             }
-                            Spacer(Modifier.height(10.dp))
-                            Row(
+                            // Room for the name over the highlighted button, clear of the artist.
+                            Spacer(Modifier.height(20.dp))
+                            CompositionLocalProvider(LocalControlLabelAbove provides true) { Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                modifier = Modifier.then(if (canOpenArtist) {
+                                horizontalArrangement = Arrangement.spacedBy(16.dp, if (onPhone) Alignment.CenterHorizontally else Alignment.Start),
+                                modifier = Modifier.fillMaxWidth().then(if (canOpenArtist) {
                                     Modifier.onPreviewKeyEvent { event ->
                                         if (event.type == KeyEventType.KeyDown &&
                                             event.key == Key.DirectionUp
@@ -383,35 +404,30 @@ internal fun MusicNowPlayingScreen(
                                     Modifier
                                 })
                             ) {
-                                MusicRoundButton(
-                                    named = true,
+                                MusicPlayerButton(
                                     icon = if (isLiked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                     label = if (isLiked) stringResource(R.string.music_p2_liked) else stringResource(R.string.music_p2_like),
-                                    modifier = Modifier.focusRequester(likeFocus),
+                                    focusRequester = likeFocus,
                                     active = isLiked,
                                     onClick = { if (station != null) RadioSongLike.toggleOnAir(context, station) else song?.let(MusicLikes::toggle) }
                                 )
-                                MusicRoundButton(
-                                    named = true,
+                                MusicPlayerButton(
                                     icon = Icons.Default.PlaylistAdd,
                                     label = stringResource(R.string.music_screen_playlist),
                                     onClick = { if (song != null) panels.showPlaylistPicker = true }
                                 )
                                 song?.let { MusicNowPlayingPins(it) }
                                 if (song?.localUri == null) {
-                                    MusicRoundButton(
-                                        named = true,
-                                        icon = Icons.Default.Radio,
+                                    MusicPlayerButton(
+                                        icon = Icons.Outlined.Radio,
                                         label = stringResource(R.string.music_p2_radio),
                                         onClick = { song?.let { MusicPlayer.startRadio(it) } }
                                     )
                                 }
                                 if (state.videoAvailable && state.videoSong != null && song?.localUri == null) {
-                                    MusicRoundButton(
-                                        named = true,
-                                        icon = Icons.Default.Videocam,
+                                    MusicPlayerButton(
+                                        icon = Icons.Outlined.Videocam,
                                         label = stringResource(R.string.music_p2_music_video),
-                                        active = false,
                                         onClick = {
                                             state.videoSong?.let { video ->
                                                 MusicPlayer.pause()
@@ -420,7 +436,7 @@ internal fun MusicNowPlayingScreen(
                                         }
                                     )
                                 }
-                            }
+                            } }
 
                             Spacer(Modifier.height(8.dp))
                             val duration = state.durationMs.coerceAtLeast(1L)
@@ -504,9 +520,11 @@ internal fun MusicNowPlayingScreen(
                     },
                     panel = { shape ->
                         Column(shape) {
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                tabs.forEach { tab ->
-                                    MusicSubTab(label = stringResource(tab.labelRes), selected = nowTab == tab, onClick = { nowTab = tab })
+                            MusicNuvioSize {
+                                NuvioTabRow(compact = onPhone) {
+                                    tabs.forEach { tab ->
+                                        NuvioTab(stringResource(tab.labelRes), selected = nowTab == tab, onClick = { nowTab = tab }, compact = onPhone)
+                                    }
                                 }
                             }
                             Box(Modifier.fillMaxWidth().weight(1f).padding(top = 14.dp)) {
@@ -514,7 +532,11 @@ internal fun MusicNowPlayingScreen(
                                     NowPlayingTab.LYRICS -> LyricsPanel(
                                         state = lyricsState,
                                         positionMs = state.positionMs,
-                                        size = if (sizes.scrolls) LyricsSize.SMALL else LyricsSize.SIDE,
+                                        size = when {
+                                            sizes.scrolls -> LyricsSize.SMALL
+                                            sizes.below -> LyricsSize.FULL // A tablet on its side has the room.
+                                            else -> LyricsSize.SIDE
+                                        },
                                         modifier = Modifier.fillMaxSize()
                                     )
                                     NowPlayingTab.QUEUE -> QueuePanel(state = state, playFocus = playFocus)
@@ -548,7 +570,7 @@ private fun NowPlayingBackdrop(tint: Color?) {
     val page = MusicPalette.background
     val colour by animateColorAsState(tint ?: MusicPalette.surfaceRaised, tween(600))
     Box(
-        Modifier.fillMaxSize().drawBehind {
+        Modifier.fillMaxSize().behindStatusBar().drawBehind {
             drawRect(Brush.linearGradient(listOf(lerp(colour, page, 0.45f), lerp(colour, page, 0.72f), lerp(colour, page, 0.9f))))
         }
     )

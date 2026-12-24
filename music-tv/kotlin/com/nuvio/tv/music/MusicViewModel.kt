@@ -42,7 +42,6 @@ import javax.inject.Inject
 /** The top tabs of the Music section. Library and Settings join these in a later wave. */
 enum class MusicTab(val title: String, @StringRes val titleRes: Int) {
     HOME("Home", R.string.music_tab_home),
-    NEW("New", R.string.music_tab_new),
     DISCOVER("Discover", R.string.music_tab_discover),
     LIBRARY("Library", R.string.music_tab_library),
     LOCAL("Local", R.string.music_tab_local),
@@ -275,22 +274,19 @@ class MusicViewModel @Inject constructor(
                 // Cache/fingerprint check: rebuild only when likes, playlists or seeds changed.
                 loadCuration()
             }
-            MusicTab.DISCOVER -> if (_state.value.home.curation.isEmpty &&
-                !_state.value.home.curationLoading
-            ) {
-                loadHome()
-            } else {
-                loadCuration()
+            MusicTab.DISCOVER -> {
+                if (_state.value.home.curation.isEmpty && !_state.value.home.curationLoading) loadHome() else loadCuration()
+                exploreOnce() // New's card shows a cover from it.
             }
             // The Search page shows the moods and genres.
-            MusicTab.NEW, MusicTab.SEARCH -> if (_state.value.explore.sections.isEmpty() &&
-                _state.value.explore.error == null
-            ) {
-                loadExplore()
-            }
+            MusicTab.SEARCH -> exploreOnce()
             MusicTab.LIBRARY -> loadAccountLibrary()
             MusicTab.LOCAL, MusicTab.RADIO -> Unit
         }
+    }
+
+    private fun exploreOnce() {
+        if (_state.value.explore.sections.isEmpty() && _state.value.explore.error == null) loadExplore()
     }
 
     // ---- home ----
@@ -930,6 +926,25 @@ class MusicViewModel @Inject constructor(
                 onFailure = {
                     _state.update { it.copy(detail = it.detail.copy(loadingMore = false)) }
                 }
+            )
+        }
+    }
+
+    /** A mix's page: its songs are here already. */
+    fun openMix(mix: MusicCuratedMix, title: String) {
+        detailJob?.cancel()
+        detailMoreJob?.cancel()
+        _state.update {
+            it.copy(
+                detail = MusicDetailState(
+                    open = true,
+                    browseId = "mix:${mix.id}",
+                    title = title,
+                    subtitle = mix.artists.joinToString(" · "),
+                    thumbnailUrl = mix.tracks.firstOrNull()?.thumbnailUrl,
+                    type = BrowseType.PLAYLIST,
+                    songs = mix.tracks
+                )
             )
         }
     }

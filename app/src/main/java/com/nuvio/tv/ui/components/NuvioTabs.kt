@@ -192,9 +192,14 @@ fun NuvioTabRow(modifier: Modifier = Modifier, compact: Boolean = false, content
  */
 @Composable
 fun NuvioSubTab(
-    text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, onLongClick: (() -> Unit)? = null, lift: Boolean = true
+    text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier, onLongClick: (() -> Unit)? = null, lift: Boolean = true,
+    leading: (@Composable () -> Unit)? = null
 ) {
     NuvioTabSurface(selected, onClick, modifier.height(NUVIO_SUB_TAB_HEIGHT), onLongClick = onLongClick, lift = lift, contentPadding = PaddingValues(horizontal = NuvioTheme.spacing.lg)) {
+        if (leading != null) {
+            leading()
+            Spacer(Modifier.width(NuvioTheme.spacing.sm))
+        }
         Text(text, maxLines = 1, overflow = TextOverflow.Ellipsis, style = androidx.tv.material3.MaterialTheme.typography.labelMedium)
     }
 }

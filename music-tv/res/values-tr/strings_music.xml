@@ -43,7 +43,6 @@
     <string name="music_account_qr">Oturum açmak için QR kodu</string>
     <string name="music_settings_title">Ayarlar</string>
     <string name="music_settings_screen_title">Müzik ayarları</string>
-    <string name="music_settings_subtitle">Oynatma, ses, indirmeler ve zamanlayıcılar</string>
     <string name="music_settings_hint">DEĞİŞTİRMEK İÇİN SOL / SAĞ</string>
     <string name="music_settings_audio_quality">Ses kalitesi</string>
     <string name="music_settings_autoplay">Otomatik oynatma</string>

@@ -43,7 +43,6 @@
     <string name="music_account_qr">QR-код для входа</string>
     <string name="music_settings_title">Настройки</string>
     <string name="music_settings_screen_title">Настройки музыки</string>
-    <string name="music_settings_subtitle">Воспроизведение, звук, загрузки и таймеры</string>
     <string name="music_settings_hint">ВЛЕВО / ВПРАВО ДЛЯ ИЗМЕНЕНИЯ</string>
     <string name="music_settings_audio_quality">Качество звука</string>
     <string name="music_settings_autoplay">Автовоспроизведение</string>

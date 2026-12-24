@@ -75,7 +75,7 @@ internal fun PhoneSetupPage(
             ScanCard(phoneUrl, body, status, tone)
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f), scale = OutlinedButtonDefaults.scale(focusedScale = 1.03f)) {
-                    Text(stringResource(R.string.wizard_skip), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
+                    Text(stringResource(R.string.setup_skip_launcher), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
                 }
                 val help = stringResource(R.string.setup_help_title)
                 OutlinedIconButton(onClick = onHelp, modifier = Modifier.focusRequester(helpFocus).semantics { contentDescription = help }) {

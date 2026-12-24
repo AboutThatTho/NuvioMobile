@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Behind the app icon's art, in every icon colour. Test builds draw a TEST band on it (src/livetvTest/res). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="#0D101D" />
+</shape>

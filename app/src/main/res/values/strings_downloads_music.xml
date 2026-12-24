@@ -8,7 +8,7 @@
     <string name="dl_music_download_rest">Download the rest (%d)</string>
     <string name="dl_music_shuffle">Shuffle</string>
     <string name="dl_music_downloading">Downloading songs · %d</string>
-    <string name="dl_music_hint">Grey songs aren\'t saved yet · OK on a grey song downloads it · Hold OK on a song for more</string>
+    <string name="dl_music_hint">Gray songs aren\'t saved yet · OK on a gray song downloads it · Hold OK on a song for more</string>
     <plurals name="dl_music_song_count">
         <item quantity="one">%d song</item>
         <item quantity="other">%d songs</item>

@@ -91,7 +91,7 @@ class MusicSettingsStore internal constructor(private val profile: Int, private 
     val preferAddonSources: StateFlow<Boolean> = _preferAddonSources.asStateFlow()
 
     /** The artist's picture behind Now Playing, for songs and radio. */
-    private val _artistBackground = MutableStateFlow(true)
+    private val _artistBackground = MutableStateFlow(false)
     val artistBackground: StateFlow<Boolean> = _artistBackground.asStateFlow()
 
     @Synchronized
@@ -132,7 +132,7 @@ class MusicSettingsStore internal constructor(private val profile: Int, private 
         }.getOrDefault(MusicAudioQuality.HIGH)
         _wifiOnlyDownloads.value = store(KEY_WIFI_ONLY_DOWNLOADS).getBoolean(KEY_WIFI_ONLY_DOWNLOADS, true)
         _preferAddonSources.value = store(KEY_PREFER_ADDON_SOURCES).getBoolean(KEY_PREFER_ADDON_SOURCES, false)
-        _artistBackground.value = store(KEY_ARTIST_BACKGROUND).getBoolean(KEY_ARTIST_BACKGROUND, true)
+        _artistBackground.value = store(KEY_ARTIST_BACKGROUND).getBoolean(KEY_ARTIST_BACKGROUND, false)
     }
 
     fun setAudioQuality(value: MusicAudioQuality) {

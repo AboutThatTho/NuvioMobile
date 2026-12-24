@@ -29,7 +29,7 @@ to change a line, change the KDoc.
   - `brandGradientBackground()`: The purple-to-black diagonal gradient the sign-in screen uses behind the Nuvio logo, so the launcher setup looks like the rest of first-run instead of a plai...
   - `promoGlowBackground()`: The launcher's promo art behind the setup's first screen: near-black violet, lit purple top left and teal bottom right.
 - `BrandWordmark.kt`
-  - `BrandWordmark()`
+  - `BrandWordmark()`: [LauncherLogo] in the colours picked under App Icon & Banner.
 - `CardDepthEffect.kt`
   - `LocalCardDepthStyle`
   - `nuvioCardDepth()`
@@ -77,7 +77,7 @@ to change a line, change the KDoc.
   - `buildErrorStateAnnotatedMessage()`
 - `FocusMarqueeText.kt`
   - `MarqueeIterations`
-  - `FocusMarqueeText()`: Single-line text that scrolls (marquees) horizontally while [focused] if the content overflows, and otherwise ellipsizes.
+  - `FocusMarqueeText()`: The same for a text with pictures in it, [inlineContent].
 - `FocusScrollingText.kt`
   - `DefaultFocusScrollStartDelayMillis`
   - `focusScrollDurationMillis()`
@@ -172,6 +172,7 @@ to change a line, change the KDoc.
   - `NuvioMenuHeading()`: A small heading over a group of rows.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
+  - `MenuBar`: The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel.
   - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture ([anchor], its place on the screen in pixel...
 - `NuvioOverlay.kt`
   - `NUVIO_OVERLAY_HEIGHT`: How tall they all are.
@@ -190,6 +191,11 @@ to change a line, change the KDoc.
   - `NuvioSectionHeading()`: The heading over a row or a section of a page, with an optional line under it.
 - `NuvioScrollDefaults.kt`
   - `NuvioScrollDefaults`
+- `NuvioSettingsDrop.kt`
+  - `SettingsButtonPlace`: A page's settings button that its panel drops down from: put [modifier] on the button and give it [onClick] ([rememberSettingsButton]).
+  - `rememberSettingsButton()`
+  - `NuvioSettingsDropDown()`: A page's settings panel, dropping down from the button that opened it; a plain menu when none did.
+  - `endCircle()`: The round end of a button that also shows its name; the button itself when it is round.
 - `NuvioTabs.kt`
   - `NuvioTab()`: Nuvio's tab, the look of Library's Saved / Cloud / Servers tabs (LibraryViewModeRow): a TV button, the selected tab in the focus-background colour, the other...
   - `NuvioTabSurface()`: [NuvioTab] with its inside left to the caller: an icon-only filter, a logo, a count.
@@ -209,6 +215,7 @@ to change a line, change the KDoc.
   - `nuvioTileRing()`: The ring round a highlighted tile, for a card that draws its own border (LightweightCard).
   - `nuvioPosterRing()`: A Nuvio poster's ring and growth in the theme, for a card that draws itself; none where the page's [style] has none (a phone).
   - `nuvioPosterLift()`
+  - `nuvioCardGlow()`: The theme's glow round a highlighted card that draws its own border; none in a theme without it.
   - `nuvioTileLook()`: How a tile looks: clipped to [shape] and filled with [fill] (none for a picture), with [edge] round it at rest, and the highlight while [focused].
   - `NuvioTile()`: A tile that takes the remote (OK, hold OK) and the finger (tap, press and hold) itself.
   - `outsideOutline()`: [shape]'s outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric.
@@ -371,6 +378,7 @@ to change a line, change the KDoc.
   - `spokenHeading()`: Marks a page or section title as a heading, so TalkBack can jump from one to the next.
   - `spokenButton()`: A drawn button that only answers a finger (`mobileTap`): what TalkBack calls it, in place of what is drawn in it.
   - `quietTap()`: A dialog's dim background, or the panel on it, taking a finger's tap.
+  - `tapBehind()`: A tap on what lies behind a panel's buttons ([quietTap] without the focus).
   - `spokenChosen()`: The chosen one of a list, for a row or card that shows it only with a colour or a tick.
   - `spokenActions()`: Offers what otherwise takes a press and hold, a drag or a key as named actions in TalkBack's menu.
   - `spokenMore()`: What a press and hold does, as TalkBack's "More actions".
@@ -630,7 +638,7 @@ to change a line, change the KDoc.
 - `AppLocaleContext.kt`
   - `withAppLocale()`: Resolves this context against the app's own language setting.
 - `AppLogo.kt`
-  - `readAppLogoBytes()`: Raw bytes of the app wordmark image, served to the web-config pages, or null when the resource cannot be read.
+  - `readAppLogoBytes()`: The launcher logo as a PNG for the web-config pages, or null when it can't be drawn.
 - `EpisodeReleaseDateParser.kt`
   - `parseEpisodeReleaseLocalDate()`: Converts timestamped episode releases into the viewer's local calendar date.
   - `isEpisodeReleaseAired()`: Returns whether a known release has been reached.

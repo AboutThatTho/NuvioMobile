@@ -149,10 +149,10 @@
     <string name="preflight_ready_body">"Zeskanuj kod telefonem, a on zrobi resztę."</string>
     <string name="preflight_ready_body_fire">"Zeskanuj kod telefonem. Gdy telewizor zapyta o połączenie, a potem Zezwolić na debugowanie, za każdym razem naciśnij Dół, a potem OK."</string>
     <string name="setup_flow_welcome_heading">"Zaczynamy konfigurację"</string>
-    <string name="setup_home_body">"Android poprosi o wybór aplikacji ekranu głównego. Wybierz Nuvio TV Launcher, a potem Ustaw jako domyślną."</string>
+    <string name="setup_home_body">"Android poprosi o wybór aplikacji ekranu głównego. Wybierz Nuvio Launcher, a potem Ustaw jako domyślną."</string>
     <string name="setup_home_title">"Ustaw Nuvio jako aplikację ekranu głównego"</string>
     <string name="setup_notifications_body">"Pozwala Nuvio pokazywać powiadomienia telewizora pod dzwonkiem na ekranie głównym."</string>
-    <string name="setup_notifications_hint">"Na liście, która się otworzy, włącz Nuvio TV Launcher, a potem naciśnij Wstecz."</string>
+    <string name="setup_notifications_hint">"Na liście, która się otworzy, włącz Nuvio Launcher, a potem naciśnij Wstecz."</string>
     <string name="setup_notifications_title">"Pokazuj powiadomienia telewizora"</string>
     <string name="setup_override_blocked">"Android blokuje ten przełącznik dla aplikacji spoza Sklepu Play, a ten telewizor nie ma menu, które na to pozwala."</string>
     <string name="setup_override_body">"Google TV najpierw otwiera własny ekran główny. Przejęcie przycisku Home pozwala Nuvio go zastąpić."</string>
@@ -182,7 +182,7 @@
     <string name="launcher_tool_restore_desc">"Home znów otworzy launcher dostarczony z telewizorem. Zrób to przed odinstalowaniem Nuvio."</string>
     <string name="launcher_tool_disable_stock">"Wyłącz własny launcher telewizora"</string>
     <string name="launcher_tool_uninstall_stock">"Usuń własny launcher telewizora"</string>
-    <string name="launcher_tool_uninstall_stock_desc">"Jak wyłączenie, ale zostaje po ponownym uruchomieniu (Chromecast włącza go z powrotem). Z tego samego powodu bardziej ryzykowne."</string>
+    <string name="launcher_tool_uninstall_stock_desc">"Jak wyłączenie, ale pozostaje wyłączony także po ponownym uruchomieniu (Chromecast włącza go z powrotem)."</string>
     <string name="launcher_tool_enable_stock">"Włącz ponownie własny launcher telewizora"</string>
     <string name="launcher_tool_enable_stock_desc">"Cofa obie powyższe opcje. Użyj, jeśli Home pokazuje czarny ekran."</string>
     <string name="launcher_tool_needs_pairing">"Te narzędzia wymagają, by konfiguracja telefonem była raz przeprowadzona na tym telewizorze. Wybierz powyżej Przycisk Home, skonfiguruj telefonem i spróbuj ponownie."</string>
@@ -191,6 +191,9 @@
     <string name="wizard_make_home">"Ustaw jako aplikację ekranu głównego"</string>
     <string name="wizard_override_lost">"Aktualizacja wyłączyła przejęcie przycisku Home, więc Home może znów otwierać launcher telewizora. Włącz je ponownie poniżej."</string>
     <string name="wizard_skip">"Nie teraz, tylko korzystaj z aplikacji"</string>
+    <string name="setup_skip_launcher">"Pomiń konfigurację launchera"</string>
+    <string name="mobile_welcome_title">"Zaloguj się do Nuvio"</string>
+    <string name="mobile_welcome_body">"Przenieś dodatki, bibliotekę i postęp oglądania na to urządzenie."</string>
     <string name="wizard_status_home">"Aplikacja ekranu głównego"</string>
     <string name="wizard_status_override">"Przejęcie przycisku Home"</string>
     <string name="wizard_turn_on_override">"Włącz przejęcie przycisku Home"</string>
@@ -676,4 +679,21 @@
     <string name="radio_favorite">Ulubione</string>
     <string name="radio_favorited">W ulubionych</string>
     <string name="radio_stations">Stacje radiowe</string>
+    <string name="launcher_tool_stock_off_desc">"Home może wtedy otworzyć tylko Nuvio. Razem z launcherem wyłączana jest aplikacja konfiguracyjna Google, bo przejęłaby ten przycisk. Jeśli Home ostatecznie nie otwiera Nuvio, wszystko zostaje włączone z powrotem."</string>
+    <string name="launcher_tool_stock_off_confirm">"Wyłączyć własny launcher telewizora i aplikację konfiguracyjną Google? Przesyłanie i Google Home mogą nie działać, dopóki nie włączysz ich ponownie w: Ustawienia → Launcher → Narzędzia przycisku Home."</string>
+    <string name="launcher_tool_stock_remove_confirm">"Usunąć własny launcher telewizora i aplikację konfiguracyjną Google dla tego użytkownika? Przesyłanie i Google Home mogą nie działać, dopóki nie włączysz ich ponownie w: Ustawienia → Launcher → Narzędzia przycisku Home."</string>
+    <string name="launcher_tool_stock_off">"Gotowe. Home otwiera Nuvio, a własny launcher telewizora jest wyłączony. Uruchom telewizor raz ponownie, aby sprawdzić, czy pojawia się Nuvio."</string>
+    <string name="launcher_tool_stock_wifi">"Nie wykonano, bo telewizor straciłby połączenie Wi-Fi. Sieć zapisano podczas pierwszej konfiguracji telewizora i należy do aplikacji konfiguracyjnej Google. W ustawieniach telewizora zapomnij sieć Wi-Fi, połącz się z nią ponownie i spróbuj jeszcze raz."</string>
+    <string name="launcher_tool_stock_wifi_unknown">"Nie wykonano. Telewizor nie podał, czy jego sieć Wi-Fi należy do aplikacji konfiguracyjnej Google, a jej wyłączenie może odłączyć go od Wi-Fi."</string>
+    <string name="launcher_tool_stock_undone">"Telewizor nie ustawił Nuvio jako aplikacji Home, więc jego własny launcher został ponownie włączony."</string>
+    <string name="launcher_tool_stock_on">"Własny launcher telewizora jest włączony."</string>
+    <string name="launcher_tool_no_other_launcher">"Nie znaleziono innego launchera na tym telewizorze."</string>
+    <string name="home_problem_lost_title">"Home przestał otwierać Nuvio"</string>
+    <string name="home_problem_lost_body">"Aktualizacja zresetowała przycisk Home telewizora. Ponowna konfiguracja trwa około dwóch minut."</string>
+    <string name="home_problem_fix_phone">"Skonfiguruj telefonem"</string>
+    <string name="home_problem_fix_tv">"Skonfiguruj na tym telewizorze"</string>
+    <string name="home_problem_not_now">"Nie teraz"</string>
+    <string name="home_problem_setup_off">"Wyłącz aplikację konfiguracyjną Google"</string>
+    <string name="home_problem_setup_title">"Po ponownym uruchomieniu może pojawić się czarny ekran"</string>
+    <string name="home_problem_setup_body">"Własny launcher telewizora jest wyłączony, a jego miejsce na przycisku Home zajął ekran konfiguracji Google. Wyłącz go także, a Home otworzy Nuvio."</string>
 </resources>

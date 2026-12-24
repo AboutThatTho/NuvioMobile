@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">保存我的设置</string>
     <string name="iptv_setup_sync_not_now">暂不</string>
     <string name="iptv_setup_sync_saved_title">你有一个已保存的 Nuvio 设置</string>
-    <string name="iptv_setup_sync_saved_body">本电视也有自己的设置。“合并”会保留两边的播放列表和节目单。“使用已保存的设置”会替换本电视上的设置。</string>
+    <string name="iptv_setup_sync_saved_body">本设备也有自己的设置。“合并”会保留两边的播放列表和节目单。“使用已保存的设置”会替换本设备上的设置。</string>
     <string name="iptv_setup_sync_combine">合并两者</string>
     <string name="iptv_setup_sync_use_saved">使用已保存的设置</string>
     <string name="iptv_live_notice_switched_backup">%1$s 目前无法使用。已从 %3$s 切换到 %2$s。</string>

@@ -223,7 +223,7 @@ internal fun NowPlayingChip(
     }
 }
 
-/** A player's button (play, skip, shuffle), the same as the video player's. [active]: it is on. */
+/** A player's button (play, skip, shuffle, like), the same as the video player's. [active]: it is on. */
 @Composable
 internal fun MusicPlayerButton(
     icon: ImageVector,
@@ -232,11 +232,13 @@ internal fun MusicPlayerButton(
     focusRequester: FocusRequester? = null,
     active: Boolean = false
 ) = MusicNuvioSize {
+    val own = focusRequester ?: remember { FocusRequester() }
     ControlButton(
         icon = icon,
         contentDescription = label,
         onClick = onClick,
-        focusRequester = focusRequester,
+        focusRequester = own,
+        onFocused = { MuiFocusMemory.last = own }, // Where a menu it opens gives the highlight back.
         contentColor = if (active) NuvioTheme.colors.Secondary else MusicLook.OnImage
     )
 }
