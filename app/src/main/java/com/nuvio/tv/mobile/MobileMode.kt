@@ -96,6 +96,10 @@ fun rememberIsCompact(): Boolean {
     return rememberIsPhoneDevice() && (mobile || LocalConfiguration.current.smallestScreenWidthDp < TABLET_DP)
 }
 
+/** Multiview is offered on a TV and a tablet held sideways: a phone, or a tablet upright, is too small for several pictures. */
+@Composable
+fun rememberMultiviewOffered(): Boolean = !rememberIsCompact()
+
 /** From this short side up it is a tablet. */
 internal const val TABLET_DP = 600
 

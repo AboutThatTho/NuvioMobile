@@ -424,7 +424,7 @@ internal fun SportsHub(
                 SportsScoresToggle(settings.hideScores, labelPadding = labelPadding) {
                     viewModel.repo.updateSettings { it.copy(hideScores = !it.hideScores) }
                 }
-                if (!com.nuvio.tv.mobile.MobileMode.phoneDevice) FilterIcon("", sportsText(R.string.sportsui_multiview), false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview) // No multiview on a phone
+                if (com.nuvio.tv.mobile.rememberMultiviewOffered()) FilterIcon("", sportsText(R.string.sportsui_multiview), false, labelPadding = labelPadding, vector = Icons.Outlined.GridView, labelOnFocus = true, onClick = onOpenMultiview)
                 // Follow Teams & Leagues, on every page.
                 FilterIcon("", sportsText(R.string.sportsui_follow_teams_leagues), false, labelPadding = labelPadding, vector = Icons.Outlined.Edit, labelOnFocus = true, onClick = onPick)
             }

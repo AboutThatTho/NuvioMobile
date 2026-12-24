@@ -67,6 +67,9 @@ import com.nuvio.tv.livetv.sports.SportsWatchViewModel
 import com.nuvio.tv.livetv.ui.guideBackdrop
 import com.nuvio.tv.livetv.ui.KeepScreenAwake
 import com.nuvio.tv.livetv.ui.LiveText
+import com.nuvio.tv.mobile.MobileFullscreenLandscape
+import com.nuvio.tv.mobile.mobileTap
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -86,6 +89,7 @@ fun MultiviewScreen(
     onOpenGame: (String) -> Unit = {},
     viewModel: MultiviewViewModel = hiltViewModel()
 ) {
+    MobileFullscreenLandscape()
     val context = LocalContext.current
     val profileId by viewModel.activeProfileId.collectAsStateWithLifecycle()
     val openingProfile = remember { profileId }
@@ -359,10 +363,13 @@ fun MultiviewScreen(
     // back to all panes is instant. Never saved: it is a temporary zoom, not a layout.
     var zoomedPane by remember { mutableStateOf<Int?>(null) }
     val fullPane = zoomedPane?.takeIf { it < state.layout.paneCount }
+    // A finger moves no highlight: what it does to a pane is worked out by [multiviewTap].
+    val touch = rememberIsPhoneDevice()
     fun makePrimary(pane: Int) {
         val primaryEvent = paneEvents[0]
         val selectedEvent = paneEvents[pane]
         if (!session.makePrimary(pane)) return
+        if (touch) session.focusPane(0)
         initialChannels.cancel(0)
         initialChannels.cancel(pane)
         if (primaryEvent == null) paneEvents.remove(pane) else paneEvents[pane] = primaryEvent
@@ -421,6 +428,7 @@ fun MultiviewScreen(
     var wakeKey by remember { mutableStateOf<Key?>(null) }
     fun showFullScreen(pane: Int?) {
         zoomedPane = pane
+        pane?.let(session::focusPane)
         overlaysDismissed = false
         barTick++
         (pane ?: state.focusedPane).let { paneFocus[it.coerceIn(0, state.layout.paneCount - 1)].requestFocus() }
@@ -443,6 +451,14 @@ fun MultiviewScreen(
             session.focusPane(paneId)
             editedPane = paneId
             editorOpen = true
+        }
+    }
+    fun paneTap(paneId: Int) {
+        val pane = state.panes.getOrNull(paneId)
+        when (multiviewTap(playing = pane?.channelKey != null && pane.error == null, hasSound = paneId == state.focusedPane, fullScreen = fullPane == paneId)) {
+            MultiviewTap.HIDE_OVERLAYS -> overlaysDismissed = true
+            MultiviewTap.TAKE_SOUND -> { session.focusPane(paneId); barTick++ }
+            MultiviewTap.OPEN_PICKER -> paneClick(paneId)
         }
     }
     val barAlpha by animateFloatAsState(if (overlaysShown) 1f else 0f, tween(450), label = "multiviewBar") // theme-check: ok (an animation label, never shown)
@@ -596,7 +612,8 @@ fun MultiviewScreen(
                                     true
                                 }
                             },
-                        onClick = { paneClick(pane.id) }
+                        onClick = { if (touch) paneTap(pane.id) else paneClick(pane.id) },
+                        onLongClick = { if (isFull || paneHasVideo(pane.id)) showFullScreen(if (isFull) null else pane.id) }.takeIf { touch },
                     )
                 }
             }
@@ -643,6 +660,8 @@ fun MultiviewScreen(
                 )
             }
         }
+        // By touch, the first tap only brings the bar back: a faded button must not be pressed unseen.
+        if (touch && !overlaysShown) Box(Modifier.fillMaxSize().mobileTap(onClick = { overlaysDismissed = false; barTick++ }))
         if (soundPaused) {
             LiveText(stringResource(R.string.iptv_multiview_playback_paused_select_a_pane_to_retry_sound), size = LiveType.Small,
                 color = NuvioTheme.colors.TextSecondary,

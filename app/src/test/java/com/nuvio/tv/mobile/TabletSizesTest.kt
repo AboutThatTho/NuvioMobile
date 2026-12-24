@@ -21,9 +21,11 @@ class TabletSizesTest {
 
     private fun check(touch: Boolean, compact: Boolean) {
         var got: Pair<Boolean, Boolean>? = null
-        compose.setContent { got = rememberIsPhoneDevice() to rememberIsCompact() }
+        var multiview = false
+        compose.setContent { got = rememberIsPhoneDevice() to rememberIsCompact(); multiview = rememberMultiviewOffered() }
         compose.waitForIdle()
         assertEquals(touch to compact, got)
+        assertEquals("multiview needs a big screen", !compact, multiview)
     }
 
     @Test @Config(qualifiers = "w1280dp-h800dp-land") fun `a tablet held sideways has touch and a TV's sizes`() = check(touch = true, compact = false)

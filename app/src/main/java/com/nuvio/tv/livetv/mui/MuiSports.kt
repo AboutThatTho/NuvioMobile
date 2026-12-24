@@ -486,7 +486,7 @@ internal fun MuiSportsScreen(
                     }
                 },
                 onArrange = { sportsRow.arranging = true },
-                onMultiview = if (com.nuvio.tv.mobile.MobileMode.phoneDevice) null else ({ onOpenMultiview(vm.prepareMultiview()) }),
+                onMultiview = if (com.nuvio.tv.mobile.rememberMultiviewOffered()) ({ onOpenMultiview(vm.prepareMultiview()) }) else null,
                 onFollow = { followTab = MuiFollowTab.TEAMS; followOpen = true },
                 onSettings = onOpenSettings,
             )
