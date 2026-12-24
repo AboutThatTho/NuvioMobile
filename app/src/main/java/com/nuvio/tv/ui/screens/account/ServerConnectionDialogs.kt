@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
 import com.nuvio.tv.mobile.mobileTap
@@ -87,23 +88,25 @@ internal fun ServerOptionsMenuHost(
     }
 
     if (trigger != null) trigger { expanded = true } else Box(modifier = modifier) {
-        IconButton(
-            onClick = { expanded = true },
-            modifier = Modifier.mobileTap(onClick = { expanded = true }).size(48.dp),
-            colors = IconButtonDefaults.colors(
-                containerColor = Color.Transparent,
-                focusedContainerColor = Color.Transparent,
-                contentColor = NuvioTheme.colors.TextSecondary,
-                focusedContentColor = NuvioTheme.colors.FocusRing
-            ),
-            scale = IconButtonDefaults.scale(focusedScale = 1.12f),
-            shape = IconButtonDefaults.shape(shape = CircleShape)
-        ) {
-            Icon(
-                imageVector = Icons.Default.MoreVert,
-                contentDescription = stringResource(R.string.server_options_content_description),
-                modifier = Modifier.size(24.dp)
-            )
+        MenuButton({ expanded = true }) { place, open ->
+            IconButton(
+                onClick = open,
+                modifier = place.mobileTap(onClick = open).size(48.dp),
+                colors = IconButtonDefaults.colors(
+                    containerColor = Color.Transparent,
+                    focusedContainerColor = Color.Transparent,
+                    contentColor = NuvioTheme.colors.TextSecondary,
+                    focusedContentColor = NuvioTheme.colors.FocusRing
+                ),
+                scale = IconButtonDefaults.scale(focusedScale = 1.12f),
+                shape = IconButtonDefaults.shape(shape = CircleShape)
+            ) {
+                Icon(
+                    imageVector = Icons.Default.MoreVert,
+                    contentDescription = stringResource(R.string.server_options_content_description),
+                    modifier = Modifier.size(24.dp)
+                )
+            }
         }
 
     }

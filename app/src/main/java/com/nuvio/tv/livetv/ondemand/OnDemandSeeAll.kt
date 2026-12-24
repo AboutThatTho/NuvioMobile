@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.MenuButton
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.pageBackground
@@ -184,5 +185,6 @@ internal fun OnDemandSeeAll(
 
 /** "Sort: A–Z" next to the group's name in See all. */
 @Composable
-private fun SortButton(label: String, onClick: () -> Unit) =
-    NuvioActionButton(stringResource(R.string.iptv_od_sort_button, label), onClick, icon = Icons.AutoMirrored.Filled.Sort)
+private fun SortButton(label: String, onClick: () -> Unit) = MenuButton(onClick) { place, open ->
+    NuvioActionButton(stringResource(R.string.iptv_od_sort_button, label), open, place, icon = Icons.AutoMirrored.Filled.Sort)
+}
