@@ -43,6 +43,7 @@ import com.nuvio.tv.ui.components.GridContentCard
 import com.nuvio.tv.ui.components.LoadingIndicator
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.fittedTo
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.distinctUntilChanged
 
@@ -124,7 +125,7 @@ internal fun OnDemandSeeAll(
     ) {
         NuvioPageTop(
             row?.catalogName ?: title ?: stringResource(R.string.home_rows_type_vod),
-            Modifier.padding(horizontal = NuvioTheme.spacing.xxxl),
+            Modifier.padding(horizontal = NuvioTheme.spacing.xxxl).besideMenuPill(NuvioTheme.spacing.xl),
             // Sort: Up from the first row of posters reaches it.
             beside = if (headerExtra == null && sortLabel == null) null else ({
                 headerExtra?.invoke()

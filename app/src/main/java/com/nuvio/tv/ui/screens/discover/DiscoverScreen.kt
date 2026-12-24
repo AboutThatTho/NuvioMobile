@@ -80,6 +80,7 @@ import com.nuvio.tv.livetv.mui.muiEdgeFade
 import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import com.nuvio.tv.ui.components.NuvioTabRow
@@ -232,7 +233,8 @@ fun DiscoverScreen(
         ) {
             DiscoverThumbsPage(
                 entries = taste.profile.ratings.values.sortedByDescending { it.ratedAt },
-                onRate = { entry, chosen -> tasteModel.setRating(entry.title, chosen) }
+                onRate = { entry, chosen -> tasteModel.setRating(entry.title, chosen) },
+                titleModifier = Modifier.besideMenuPill(com.nuvio.tv.mobile.discoverEdgeTall())
             )
         }
         return
@@ -278,14 +280,15 @@ fun DiscoverScreen(
         if (countryOpen) Box(Modifier.matchParentSize().pageBackground()) {
             DiscoverBackdrop(settledMixArt(countryState.focusedTitle?.pick?.let { it.backdrop ?: it.poster }))
         }
+        // The tabs stand as high as Music's and Live TV's.
+        val top = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.md else NuvioTheme.spacing.lg + NuvioTheme.spacing.xs
         BoxWithConstraints(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(
                     start = com.nuvio.tv.mobile.discoverEdge() - FOCUS_ROOM,
                     end = com.nuvio.tv.mobile.discoverEdge() - FOCUS_ROOM,
-                    // The tabs stand as high as Music's and Live TV's.
-                    top = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.md else NuvioTheme.spacing.lg + NuvioTheme.spacing.xs
+                    top = top
                 )
         ) {
         val phone = com.nuvio.tv.mobile.rememberIsCompact()
@@ -300,6 +303,7 @@ fun DiscoverScreen(
         val tabs = remember(builtTabs) { builtTabs }
         Column(Modifier.fillMaxSize()) {
             DiscoverTopRow(
+                modifier = Modifier.besideMenuPill(top, gap = NuvioTheme.spacing.none), // The tabs keep room of their own
                 answers = state.answers,
                 family = state.answers.family || state.kids,
                 others = state.others,
@@ -587,7 +591,8 @@ internal fun DiscoverTopRow(
     onMixes: () -> Unit,
     regional: Boolean,
     countryOn: Boolean,
-    onCountry: () -> Unit
+    onCountry: () -> Unit,
+    modifier: Modifier = Modifier
 ) {
     val upright = com.nuvio.tv.mobile.rememberIsMobileView()
     // The tabs begin where the row of moods below them does.
@@ -633,7 +638,7 @@ internal fun DiscoverTopRow(
     val exits = Modifier.discoverRowExit(down = down)
     com.nuvio.tv.ui.components.TabLine {
         if (upright) com.nuvio.tv.mobile.MobileTopLine(exits, buttons = icons) { NuvioTabRow(Modifier.padding(start = FOCUS_ROOM)) { tabs() } }
-        else Row(exits.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        else Row(modifier.then(exits).fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             val scroll = rememberScrollState()
             Box(
                 Modifier.weight(1f)

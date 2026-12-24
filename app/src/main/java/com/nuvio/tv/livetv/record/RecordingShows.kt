@@ -60,6 +60,7 @@ import com.nuvio.tv.livetv.ui.guideBackdrop
 import com.nuvio.tv.livetv.ui.liveCorner
 import com.nuvio.tv.livetv.ui.plainProblem
 import com.nuvio.tv.livetv.ui.spokenName
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import java.util.Locale
@@ -249,7 +250,7 @@ internal fun RecordedShowPage(
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 // Same height as the Episodes line across, so the thumbnail lines up with the first episode.
-                Box(Modifier.height(HEADER_LINE), contentAlignment = Alignment.CenterStart) {
+                Box(Modifier.besideMenuPill(32.dp).height(HEADER_LINE), contentAlignment = Alignment.CenterStart) {
                     LiveText(stringResource(R.string.iptv_recordings_breadcrumb, show.title), size = LiveType.Body, color = colors.TextSecondary)
                 }
                 ArtThumb(

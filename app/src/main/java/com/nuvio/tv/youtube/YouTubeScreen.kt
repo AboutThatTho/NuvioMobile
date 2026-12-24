@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.Image
@@ -332,7 +333,7 @@ fun YouTubeScreen(
         Column(Modifier.padding(bottom = HEADER_GAP).onFocusChanged { if (it.hasFocus) scrolledDown = false }) {
             // One line: Search, the tabs (only they scroll), then your YouTube profile on the far right.
             Row(
-                Modifier.fillMaxWidth().height(HEADER_LINE).padding(horizontal = CARD_EDGE - CHIP_FOCUS_GAP),
+                Modifier.fillMaxWidth().besideMenuPill(HEADER_TOP).height(HEADER_LINE).padding(horizontal = CARD_EDGE - CHIP_FOCUS_GAP),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp, Alignment.End)
             ) {
