@@ -1,4 +1,4 @@
-# Files already over 1500 lines (LAUNCHER_RULES.md section 4), with their size when recorded.
+# Files already over 1500 lines (docs/LAUNCHER_RULES.md section 4), with their size when recorded.
 # gen_map.py --check fails if one grows past it, or another file passes 1500. After a split, run
 # gen_map.py --sizes-update.
 4374 app/src/main/java/com/nuvio/tv/core/player/dvmkv/MatroskaExtractor.java

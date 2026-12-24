@@ -1,7 +1,7 @@
 # Index: start here to find code
 
 `tv/` = `app/src/main/java/com/nuvio/tv/`. **(L)** = launcher layer; the rest came from NuvioPlusIPTV (`UPSTREAM_BASE`), nuTube is our YouTube app on SmartTube's engine (hard fork: all of it is ours now).
-Every launcher file with its declarations: `docs/MAP.md` (generated). Gotchas and open notes: `LAUNCHER_RULES.md`.
+Every launcher file with its declarations: `docs/MAP.md` (generated). Gotchas and open notes: `docs/LAUNCHER_RULES.md`.
 Read these before grepping; grep only inside the package they point to.
 
 ## Common tasks
@@ -31,6 +31,10 @@ Read these before grepping; grep only inside the package they point to.
 | Links other apps open (`nuvio://…`) | `docs/LINKS.md` lists them; `core/deeplink/AreaLink.kt`, `DeepLinkParser.kt` read them, `launcher/AreaLinks.kt` opens them (`music/MusicLinks.kt`, `youtube/NuTubeLinks.kt`) |
 | Shuffle button on a show's page | `data/local/EpisodeShuffleStore.kt` (in memory: until the TV goes to sleep or the app closes), `ui/screens/detail/DetailEpisodeShuffle.kt`, `ui/screens/home/HomeEpisodeShuffle.kt` |
 | What changed since the last beta (one plain line per change, for the "everything new" page) | `docs/CHANGELOG.md` |
+| Built-in Usenet: how it works, trying the next source when one fails, sorting | `docs/BUILT_IN_USENET.md`, `docs/STREAM_FALLBACK.md`, `docs/USENET_SORTING.md` |
+| What every remote button does (update it when you change a key) | `guide/controls.md`; the other user guides are in `guide/` |
+| Checking the app by hand before a release | `docs/release_test_cases.csv` (a test list from the original Nuvio) |
+| TalkBack and screen reader names: what was checked, what is open | `docs/ACCESSIBILITY_HANDOVER.md` (notes from the original Nuvio, Oct 2026) |
 | Navigation routes | `ui/navigation/Screen.kt`, `NuvioNavHost.kt` |
 | A setting's stored value | `data/local/*DataStore.kt` (search the key name there) |
 | Strings | launcher `strings_launcher.xml` (+ `strings_button_mapper_more.xml`); Live TV `strings_iptv_*.xml`; Sports `strings_sports_*.xml`; phone `strings_mobile_touch_hints.xml`, `strings_iptv_phone.xml`; the rest `strings.xml` and its siblings. Composables use `stringResource`, Sports `sportsText`, other code `context.withAppLocale()` |

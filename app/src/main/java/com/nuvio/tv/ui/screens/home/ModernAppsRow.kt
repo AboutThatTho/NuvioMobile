@@ -28,7 +28,7 @@ import com.nuvio.tv.ui.components.rememberAppMoveState
 /**
  * The launcher's Apps row inside Modern Home, kept out of `ModernHomeRows.kt` so that file stays close to
  * Nuvio One's. `ModernRowSection` calls [rememberModernAppsRow] once, then [ModernAppsRowEffects], the
- * [moveKeysModifier] and [ModernAppsRowTile] at the places the row needs them (see LAUNCHER_RULES.md).
+ * [moveKeysModifier] and [ModernAppsRowTile] at the places the row needs them (see docs/LAUNCHER_RULES.md).
  */
 /** Where the row was scrolled to before an app moved, and the carried app's last seen index. */
 internal class AppMoveHolder {

@@ -249,3 +249,4 @@ Everything since 1.2.6-beta.1.
 - The temperature beside Home's clock is easier to read over bright pictures.
 - Music's phone pages (linking a service, Navidrome and Party) show the Nuvio Launcher logo and name; no page says "Nuvio One" anymore.
 - Emby and Navidrome now list the TV's Music as Nuvio Launcher instead of NuvioOne.
+- The project's front page on GitHub is tidier: the remote control guide now sits with the other guides, and the notes for developers are in the docs folder.

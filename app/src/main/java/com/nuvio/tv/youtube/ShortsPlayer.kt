@@ -102,7 +102,7 @@ import kotlin.math.pow
  * The Shorts screen, drawn like YouTube's own Shorts on TV: the Short in a portrait frame over a blurred colour taken
  * from its picture, with the title, channel, Subscribe and the Like / Comments / More buttons beside it.
  * Up and Down move to the previous and next Short, OK pauses, and each Short loops until you move on.
- * See CONTROLS.md, "NuTube Shorts".
+ * See guide/controls.md, "NuTube Shorts".
  */
 
 /** Which way the next Short slides in: from below (Down / next) or from above (Up / previous). */
@@ -384,7 +384,7 @@ internal fun ShortsPlayer(
         player.play()
     }
 
-    /** The remote while no panel is open (see CONTROLS.md, "NuTube Shorts"). */
+    /** The remote while no panel is open (see guide/controls.md, "NuTube Shorts"). */
     fun onRemote(k: KeyEvent): Boolean {
         val down = k.action == KeyEvent.ACTION_DOWN
         val fresh = down && k.repeatCount == 0
