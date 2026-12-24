@@ -1,5 +1,6 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.behindStatusBar
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
@@ -107,15 +108,14 @@ private fun washOf(tint: Color): Float = if (tint.luminance() > 0.5f) 0.18f else
 internal fun MusicPageBackdrop(art: MusicPageArt) {
     val there by animateFloatAsState(if (art.photo != null || art.tint != null) 1f else 0f, tween(220))
     val page = MusicPalette.background
-    Box(Modifier.graphicsLayer { alpha = there * art.shown }) {
-        if (art.photo != null) MusicPhotoBackdrop(art.photo)
-        else Crossfade(art.tint, animationSpec = tween(300)) { tint ->
-            Box(
-                Modifier.fillMaxWidth().height(WASH_HEIGHT).background(
-                    Brush.verticalGradient(listOf(tint?.let { lerp(page, it, washOf(it)) } ?: page, page))
-                )
+    val fading = Modifier.graphicsLayer { alpha = there * art.shown }
+    if (art.photo != null) MusicPhotoBackdrop(art.photo, fading)
+    else Crossfade(art.tint, Modifier.fillMaxWidth().height(WASH_HEIGHT).behindStatusBar().then(fading), animationSpec = tween(300)) { tint ->
+        Box(
+            Modifier.fillMaxSize().background(
+                Brush.verticalGradient(listOf(tint?.let { lerp(page, it, washOf(it)) } ?: page, page))
             )
-        }
+        )
     }
 }
 

@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.components.pageBackground
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
@@ -546,7 +547,7 @@ private fun NowPlayingBackdrop(tint: Color?) {
     val page = MusicPalette.background
     val colour by animateColorAsState(tint ?: MusicPalette.surfaceRaised, tween(600))
     Box(
-        Modifier.fillMaxSize().drawBehind {
+        Modifier.fillMaxSize().behindStatusBar().drawBehind {
             drawRect(Brush.linearGradient(listOf(lerp(colour, page, 0.45f), lerp(colour, page, 0.72f), lerp(colour, page, 0.9f))))
         }
     )

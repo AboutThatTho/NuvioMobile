@@ -1,5 +1,6 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.mobile.behindStatusBar
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -105,7 +106,7 @@ internal fun MusicPhotoBackdrop(picture: String?, modifier: Modifier = Modifier)
     val page = NuvioTheme.colors.Background
     val upright = rememberIsMobileView()
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    Box(modifier.fillMaxWidth().height(BACKDROP_HEIGHT)) {
+    Box(Modifier.fillMaxWidth().height(BACKDROP_HEIGHT).behindStatusBar().then(modifier)) {
         Crossfade(picture, animationSpec = tween(300)) { url ->
             Box(Modifier.fillMaxSize()) {
                 AsyncImage(
