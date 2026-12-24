@@ -949,6 +949,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsLockGate.kt`: SettingsLockGate()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
+- `SettingsTabs.kt`: SettingsTabsOption, LocalSettingsTabbed, SettingsTabs, rememberSettingsTabs(), SettingsTabRow(), SettingsTabStrip()
 - `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `TopBarEditor.kt`: TopBarEditor(), movedTo()
@@ -1570,6 +1571,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GeminiKeyStore.kt`: GeminiKeyStore
 - `InAppMusic.kt`: InAppMusic
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
+- `MusicArtistBackdrop.kt`: MusicArtistBackdrop(), artistNames()
 - `MusicBackdrop.kt`: MusicBackdrop, knownArtistId
 - `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), MusicPlayButtons(), MusicDownloadAllButton(), PlayingSong, rememberPlayingSong(), MusicTrackColumns, +4
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
@@ -1642,6 +1644,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## music-tv/test/com/nuvio/tv/music
 
+- `MusicArtistBackdropTest.kt`: MusicArtistBackdropTest
 - `MusicEmbyTest.kt`: MusicEmbyTest
 - `MusicGeminiClientTest.kt`: MusicGeminiClientTest
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest

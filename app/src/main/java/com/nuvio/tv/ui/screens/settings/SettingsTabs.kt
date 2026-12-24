@@ -88,7 +88,8 @@ internal class SettingsTabs(
 @Composable
 internal fun rememberSettingsTabs(all: List<Pair<String, String>>, start: String? = null): SettingsTabs {
     val section = LocalSettingsSearchJump.current?.destination?.section
-    val picked = rememberSaveable(section) { mutableStateOf(section ?: start) }
+    val picked = rememberSaveable { mutableStateOf(section ?: start) }
+    LaunchedEffect(section) { if (section != null) picked.value = section }
     return SettingsTabs(LocalSettingsTabbed.current, all, picked)
 }
 
@@ -102,13 +103,18 @@ internal fun SettingsTabRow(tabs: SettingsTabs, first: FocusRequester?, list: La
         if (selected != shown) list?.scrollToItem(0)
         shown = selected
     }
-    SettingsTabStrip(tabs.all, selected, first, tabs::select)
+    SettingsTabStrip(tabs.all, selected, first, tabs::select, searchable = true)
 }
 
-/** A row of tabs across the top of a settings page; moving onto one shows it. */
+/**
+ * A row of tabs across the top of a settings page; moving onto one shows it. [searchable]: a search result that is a
+ * whole section lands on its tab, as it does on the section's heading in a list.
+ */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-internal fun <T> SettingsTabStrip(tabs: List<Pair<T, String>>, selected: T, first: FocusRequester?, onSelect: (T) -> Unit) {
+internal fun <T> SettingsTabStrip(
+    tabs: List<Pair<T, String>>, selected: T, first: FocusRequester?, onSelect: (T) -> Unit, searchable: Boolean = false
+) {
     // Coming up from the page below lands on the tab you're on, not whichever one is nearest.
     // Only the tab you're on can take focus from outside the row; once focus is in the row, all can.
     var rowHasFocus by remember { mutableStateOf(false) }
@@ -133,6 +139,7 @@ internal fun <T> SettingsTabStrip(tabs: List<Pair<T, String>>, selected: T, firs
                     onClick = { onSelect(tab) },
                     modifier = Modifier
                         .then(if (on) Modifier.bringIntoViewRequester(selectedInView) else Modifier)
+                        .then(if (on && searchable) Modifier.settingsSearchTarget(title, enabled = true) else Modifier)
                         .then(if (on && first != null) Modifier.focusRequester(first) else Modifier)
                         .focusProperties { canFocus = on || rowHasFocus }
                         .onFocusChanged { if (it.isFocused) onSelect(tab) }

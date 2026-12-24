@@ -405,7 +405,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 - `ui/screens/player/`
   - `SubtitleSlots.kt` ×2
 - `ui/screens/settings/`
-  - `LiveTvSettingsParts.kt`
+  - `SettingsTabs.kt`
   - `ThemeSamplePage.kt` ×5
 - `youtube/`
   - `YouTubeScreenChips.kt`
