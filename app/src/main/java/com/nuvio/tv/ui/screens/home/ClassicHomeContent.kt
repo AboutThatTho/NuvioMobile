@@ -873,7 +873,7 @@ fun ClassicHomeContent(
                     null // Classic uses imperative requestFocus
                 },
             ),
-        contentPadding = PaddingValues(top = if (heroVisible) NuvioTheme.spacing.none else NuvioTheme.spacing.xl, bottom = NuvioTheme.spacing.xl),
+        contentPadding = PaddingValues(top = if (heroVisible) NuvioTheme.spacing.none else com.nuvio.tv.mobile.underMenuPill(NuvioTheme.spacing.xl), bottom = NuvioTheme.spacing.xl),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxl)
     ) {
         if (heroVisible) {

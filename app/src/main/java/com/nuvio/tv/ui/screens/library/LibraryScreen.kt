@@ -71,6 +71,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.mobile.besideMenuPill
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.localizedContentType
 import com.nuvio.tv.ui.util.localizedGenreLabel
@@ -316,6 +317,7 @@ fun LibraryScreen(
         // Fork: no page title, as on the other pages (the tabs below say where you are).
         item(span = { GridItemSpan(maxLineSpan) }) {
             LibraryViewModeRow(
+                modifier = Modifier.besideMenuPill(NuvioTheme.spacing.xl),
                 modes = viewModes,
                 selectedMode = viewMode,
                 primaryFocusRequester = primaryFocusRequester,

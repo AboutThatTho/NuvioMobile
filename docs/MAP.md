@@ -547,7 +547,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mobile
 
-- `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), MobileFillsPage(), needsBackButton(), rememberOpenedFromPage(), MobileBackButton()
+- `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), MobileFillsPage(), needsBackButton(), pillShowsOn(), rememberPillShows(), rememberOpenedFromPage(), MobileBackButton()
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
 - `MobileButton.kt`: MobileButton()
 - `MobileCameras.kt`: MobileCameras, MobileCamerasHost(), MobileCamerasDialog(), mobileSwipeAcross()
@@ -559,7 +559,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHeroSwipe.kt`: rememberTouchHome(), mobileHeroSwipe(), heroScrolledPx()
 - `MobileHold.kt`: mobileHold()
 - `MobileHomeHero.kt`: MobileHomeHeroActions(), LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
-- `MobileMenuPill.kt`: rememberMenuPillAlways(), menuLook(), besideSystemButtons(), systemButtonsHeight()
+- `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalBackBesidePill, backBesidePill(), besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), systemButtonsHeight()
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice()
 - `MobileNoHighlight.kt`: noTouchHighlight()
 - `MobileOverlayList.kt`: OverlayTouch, MobileOverlayTouch(), overlayTap(), mobileTapBeside(), mobileTapWithin(), MobileMenuBackdrop()
@@ -1006,6 +1006,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HeldLeftModifier.kt`: stopHeldLeft()
 - `RegionalDate.kt`: datePattern(), dateRange()
 - `SafePinning.kt`: SafePinnableContainer, SafePinning()
+- `TextBoxKeys.kt`: textBoxKeys()
 - `TryRequestFocus.kt`: tryRequestFocus()
 
 ## tv/youtube
@@ -1403,6 +1404,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RegionalDateTest.kt`: RegionalDateTest
 - `SafePinningTest.kt`: SafePinningTest
 - `SpokenSliderTargetTest.kt`: SpokenSliderTargetTest
+- `TextBoxKeysTest.kt`: TextBoxKeysTest
 
 ## app/src/test/java/com/nuvio/tv/updater
 
@@ -3795,7 +3797,6 @@ shared helpers: `docs/HELPERS.md`.
 - `RtlKeyUtils.kt`: RtlKeyUtils
 - `SmoothDownscaleTransformation.kt`: SmoothDownscaleTransformation
 - `StableHolders.kt`: StableMap, StableList, StableSet, asStable(), StableRef
-- `TextBoxKeys.kt`: textBoxKeys()
 - `TextDirectionUtils.kt`: contentTextDirection(), isContentRtl(), contentLayoutDirection(), toAbsoluteAlignment(), keepLtr()
 - `TypeLabelFormatter.kt`: formatAddonTypeLabel(), localizedContentType()
 
