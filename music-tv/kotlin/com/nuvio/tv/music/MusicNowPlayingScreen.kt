@@ -105,6 +105,7 @@ import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.rememberRadioLiked
 import com.nuvio.tv.ui.components.MenuBar
+import com.nuvio.tv.ui.components.LocalGlassButtons
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.NuvioTabRow
 import com.nuvio.tv.ui.components.pageBackground
@@ -216,7 +217,7 @@ internal fun MusicNowPlayingScreen(
 
     // The top right buttons, drawn again in the quick settings panel, which closes round them.
     val topButtons: @Composable () -> Unit = {
-        MusicNuvioSize { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        MusicNuvioSize { GlassButtons { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
             if (song != null && song.localUri.isNullOrBlank()) {
                 MusicRoundButton(
                     icon = when {
@@ -261,7 +262,7 @@ internal fun MusicNowPlayingScreen(
                 label = stringResource(R.string.music_settings_screen_title),
                 onClick = onOpenSettings
             )
-        } }
+        } } }
     }
     var topButtonsAt by remember { mutableStateOf(Rect.Zero) }
     settings?.invoke(MenuBar(topButtonsAt, topButtons))
@@ -274,12 +275,14 @@ internal fun MusicNowPlayingScreen(
                 Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                MusicRoundButton(
-                    icon = Icons.Default.KeyboardArrowDown,
-                    label = stringResource(R.string.music_p2_close),
-                    modifier = Modifier.focusProperties { down = playFocus },
-                    onClick = onClose
-                )
+                GlassButtons {
+                    MusicRoundButton(
+                        icon = Icons.Default.KeyboardArrowDown,
+                        label = stringResource(R.string.music_p2_close),
+                        modifier = Modifier.focusProperties { down = playFocus },
+                        onClick = onClose
+                    )
+                }
                 Spacer(Modifier.width(14.dp))
                 val source = song?.let {
                     state.playbackSource?.takeIf { name -> name.isNotBlank() }
@@ -298,9 +301,11 @@ internal fun MusicNowPlayingScreen(
                     color = MusicLook.OnImage.copy(alpha = 0.62f),
                     fontSize = MusicType.Small,
                     letterSpacing = MusicType.LabelSpacing,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.Bold,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f).padding(end = 14.dp)
                 )
-                Spacer(Modifier.weight(1f))
                 Box(Modifier.onGloballyPositioned { topButtonsAt = Rect(it.positionOnScreen(), it.size.toSize()) }) { topButtons() }
             }
 
@@ -436,7 +441,6 @@ internal fun MusicNowPlayingScreen(
                                 }
                             } }
 
-                            Spacer(Modifier.height(8.dp))
                             val duration = state.durationMs.coerceAtLeast(1L)
                             if (station != null) RadioLiveBar() else NowSeekBar(
                                 progress = (state.positionMs.toFloat() / duration).coerceIn(0f, 1f),
@@ -518,13 +522,13 @@ internal fun MusicNowPlayingScreen(
                     },
                     panel = { shape ->
                         Column(shape) {
-                            MusicNuvioSize {
+                            MusicNuvioSize { GlassButtons {
                                 NuvioTabRow(compact = onPhone) {
                                     tabs.forEach { tab ->
                                         NuvioTab(stringResource(tab.labelRes), selected = nowTab == tab, onClick = { nowTab = tab }, compact = onPhone)
                                     }
                                 }
-                            }
+                            } }
                             Box(Modifier.fillMaxWidth().weight(1f).padding(top = 14.dp)) {
                                 when (nowTab) {
                                     NowPlayingTab.LYRICS -> LyricsPanel(
@@ -561,6 +565,10 @@ internal fun MusicNowPlayingScreen(
         }
     }
 }
+
+/** Now Playing's buttons, as glass that takes on the song's colour ([LocalGlassButtons]). */
+@Composable
+private fun GlassButtons(content: @Composable () -> Unit) = CompositionLocalProvider(LocalGlassButtons provides true, content = content)
 
 /** The song's own colour behind its player, changing slowly from song to song. */
 @Composable

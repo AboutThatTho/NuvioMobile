@@ -34,8 +34,8 @@ internal fun MusicDiscoverScreen(
     newCover: String?,
     modifier: Modifier = Modifier
 ) {
-    // New (null) comes right after Discover Weekly, before the mixes.
-    val tiles = listOfNotNull(curation.discoverWeekly) + null + curation.dailyMixes
+    // New (null) comes right after Discover Weekly, before the mixes: two full lines of three.
+    val tiles = listOfNotNull(curation.discoverWeekly) + null + curation.dailyMixes.take(4)
     val listState = rememberLazyListState()
     val columns = if (rememberIsMobileView()) 1 else 3
     LazyColumn(
