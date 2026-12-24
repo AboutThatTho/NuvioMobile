@@ -1,5 +1,7 @@
 package com.nuvio.tv.ui.screens.home
 
+import com.nuvio.tv.ui.components.rememberArtworkBackedFocusGlow
+import com.nuvio.tv.ui.components.NuvioTile
 import androidx.compose.ui.graphics.SolidColor
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.livetv.home.LiveTvHomeDrawerHost
@@ -66,7 +68,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
-import androidx.tv.material3.Border
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -76,8 +77,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
-import androidx.tv.material3.Card
-import androidx.tv.material3.CardDefaults
 import androidx.tv.material3.Icon
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
@@ -102,7 +101,6 @@ import com.nuvio.tv.ui.components.PosterCardDefaults
 import com.nuvio.tv.ui.components.PosterCardStyle
 import com.nuvio.tv.ui.components.collectionFolderCardImageUrl
 import com.nuvio.tv.ui.components.nuvioCardDepth
-import com.nuvio.tv.ui.components.rememberArtworkBackedCardGlow
 import com.nuvio.tv.ui.components.rememberCollectionFolderCover
 import com.nuvio.tv.ui.util.spokenHeading
 import androidx.compose.runtime.collectAsState
@@ -1161,7 +1159,7 @@ private fun SeeAllGridCard(
     Column(
         modifier = modifier.then(if (globalLandscape) Modifier.fillMaxWidth() else Modifier.width(posterCardStyle.width))
     ) {
-        Card(
+        NuvioTile(
             onClick = onClick,
             modifier = Modifier
                 .then(
@@ -1170,22 +1168,7 @@ private fun SeeAllGridCard(
                 )
                 .onFocusChanged { if (it.isFocused) onFocused() }
                 .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier),
-            shape = CardDefaults.shape(
-                shape = seeAllCardShape
-            ),
-            colors = CardDefaults.colors(
-                containerColor = NuvioTheme.colors.BackgroundCard,
-                focusedContainerColor = NuvioTheme.colors.BackgroundCard
-            ),
-            border = CardDefaults.border(
-                focusedBorder = Border(
-                    border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
-                    shape = seeAllCardShape
-                )
-            ),
-            scale = CardDefaults.scale(
-                focusedScale = posterCardStyle.focusedScale
-            )
+            shape = seeAllCardShape
         ) {
             Box(
                 modifier = Modifier
@@ -1247,7 +1230,7 @@ private fun GridCollectionFolderCard(
     val activeImageUrl = collectionFolderCardImageUrl(folder, isFocused)
     val coverRequest = rememberCollectionFolderCover(activeImageUrl)
     val loadedCover = remember(activeImageUrl) { mutableStateOf<Image?>(null) }
-    val cardGlow = rememberArtworkBackedCardGlow(
+    val cardGlow = rememberArtworkBackedFocusGlow(
         cover = loadedCover.value,
         isFocused = isFocused,
         fallbackSeed = "$collectionTitle:${folder.title}:${folder.coverEmoji.orEmpty()}",
@@ -1258,7 +1241,7 @@ private fun GridCollectionFolderCard(
         PosterShape.SQUARE -> 1f
         PosterShape.POSTER -> posterCardStyle.aspectRatio
     }
-    Card(
+    NuvioTile(
         onClick = onClick,
         onLongClick = onLongClick,
         modifier = modifier
@@ -1269,19 +1252,8 @@ private fun GridCollectionFolderCard(
                 isFocused = it.isFocused
                 if (it.isFocused) onFocused()
             },
-        shape = CardDefaults.shape(shape = cardShape),
-        colors = CardDefaults.colors(
-            containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.BackgroundCard
-        ),
-        border = CardDefaults.border(
-            focusedBorder = Border(
-                border = NuvioTheme.focusRing.border(posterCardStyle.focusedBorderWidth),
-                shape = cardShape
-            )
-        ),
-        scale = CardDefaults.scale(focusedScale = posterCardStyle.focusedScale),
-        glow = cardGlow
+        shape = cardShape,
+        ownGlow = cardGlow.takeIf { focusGlowEnabled }
     ) {
         Box(
             modifier = Modifier

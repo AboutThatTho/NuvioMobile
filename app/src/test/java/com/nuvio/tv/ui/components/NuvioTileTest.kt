@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.assertHeightIsEqualTo
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.click
@@ -33,6 +34,7 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.pressKey
 import androidx.compose.ui.unit.dp
+import androidx.tv.material3.Border
 import androidx.tv.material3.Text
 import com.nuvio.tv.livetv.mui.MuiFocusBox
 import com.nuvio.tv.livetv.mui.MuiTopRound
@@ -67,6 +69,30 @@ class NuvioTileTest {
         assertEquals(1.02f, nuvioTileLift(126.dp), 0.0001f)
         assertEquals(1.02f, nuvioTileLift(320.dp), 0.0001f)
         assertTrue(900 * (nuvioTileLift(900.dp) - 1f) <= 8.01f)
+    }
+
+    @Test
+    fun `a Home poster takes its ring and growth from the theme, and has none where the page asks for none`() {
+        val seen = mutableListOf<Any>()
+        show {
+            val shape = RoundedCornerShape(8.dp)
+            seen += nuvioPosterRing(PosterCardDefaults.Style, shape) == nuvioTileRing(shape)
+            seen += nuvioPosterLift(PosterCardDefaults.Style)
+            seen += nuvioPosterRing(PosterCardStyle(focusedBorderWidth = 0.dp), shape) == Border.None
+            seen += nuvioPosterLift(PosterCardStyle(focusedScale = 1f))
+        }
+        compose.runOnIdle { assertEquals(listOf<Any>(true, 1.02f, true, 1f), seen) }
+    }
+
+    @Test
+    fun `the remote and a finger press a button over artwork, which is as tall as Home's bar`() {
+        var pressed = 0
+        show { NuvioOverlayButton({ pressed++ }, Modifier.testTag("bar")) { Text("Inputs") } }
+        compose.onNodeWithTag("bar").performSemanticsAction(SemanticsActions.RequestFocus)
+        compose.onNodeWithTag("bar").performKeyInput { pressKey(Key.DirectionCenter) }
+        compose.onNodeWithTag("bar").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("bar").assertHeightIsEqualTo(36.dp)
+        compose.runOnIdle { assertEquals(2, pressed) }
     }
 
     @Test

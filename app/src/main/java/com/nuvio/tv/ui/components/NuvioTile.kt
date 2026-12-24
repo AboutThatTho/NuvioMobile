@@ -58,6 +58,15 @@ fun nuvioTileLift(width: Dp, most: Float = TILE_LIFT): Float = if (width <= 0.dp
 @Composable
 fun nuvioTileRing(shape: Shape): Border = Border(NuvioTheme.focusRing.border(NuvioTheme.skin.parts.tileRing), shape = shape)
 
+/** A Nuvio poster's ring and growth in the theme, for a card that draws itself; none where the page's [style] has none (a phone). */
+@Composable
+fun nuvioPosterRing(style: PosterCardStyle, shape: Shape): Border =
+    if (style.focusedBorderWidth <= 0.dp) Border.None else nuvioTileRing(shape)
+
+@Composable
+fun nuvioPosterLift(style: PosterCardStyle): Float =
+    if (style.focusedScale <= 1f) 1f else nuvioTileLift(style.width, NuvioTheme.skin.parts.tileLift)
+
 /** The colour a highlighted tile glows in, or null in a theme without the glow and on a slow box. */
 @Composable
 private fun nuvioTileGlow(): Color? = NuvioTheme.colors.FocusRing.takeIf { NuvioTheme.skin.glow && !PerformanceMode.active.value }
@@ -106,6 +115,8 @@ fun NuvioTile(
     shape: Shape = RoundedCornerShape(NuvioComponents.tokens.posterCard.cornerRadius),
     onLongClick: (() -> Unit)? = null,
     fill: Color = NuvioTheme.colors.BackgroundCard,
+    /** The tile's own glow (a collection's, in its cover's colour) in place of the theme's. */
+    ownGlow: Glow? = null,
     content: @Composable ColumnScope.() -> Unit
 ) {
     var width by remember { mutableStateOf(0.dp) }
@@ -126,7 +137,14 @@ fun NuvioTile(
         ),
         border = CardDefaults.border(focusedBorder = if (phone) Border.None else nuvioTileRing(shape)),
         scale = CardDefaults.scale(focusedScale = if (phone) 1f else nuvioTileLift(width, NuvioTheme.skin.parts.tileLift)),
-        glow = CardDefaults.glow(focusedGlow = if (glow == null || phone) Glow.None else Glow(glow.copy(alpha = 0.65f), NuvioTheme.spacing.md)),
+        glow = CardDefaults.glow(
+            focusedGlow = when {
+                phone -> Glow.None
+                ownGlow != null -> ownGlow
+                glow == null -> Glow.None
+                else -> Glow(glow.copy(alpha = 0.65f), NuvioTheme.spacing.md)
+            }
+        ),
         content = content
     )
 }

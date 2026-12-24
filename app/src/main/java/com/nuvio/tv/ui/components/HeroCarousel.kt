@@ -230,7 +230,7 @@ fun HeroCarousel(
         // Indicator dots — optimized to minimize recompositions and layout passes
         val focusRingBrush = NuvioTheme.focusRing.brush()
         val dotColorInactive = remember { Color.White.copy(alpha = 0.3f) }
-        val dotShape = remember { RoundedCornerShape(3.dp) }
+        val dotShape = NuvioTheme.shapes.chip
         Row(
             modifier = Modifier
                 .align(Alignment.BottomCenter)
