@@ -31,7 +31,7 @@ import org.robolectric.annotation.GraphicsMode
 /** Settings with the remote: the search box in the rail, and where focus lands on each page. */
 @OptIn(ExperimentalTestApi::class)
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi", application = SettingsTestApp::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = SettingsTestApp::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class SettingsScreenTest {
     @get:Rule val compose = createAndroidComposeRule<androidx.activity.ComponentActivity>()

@@ -1,6 +1,11 @@
 package com.nuvio.tv.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -84,5 +89,32 @@ class NuvioPartsTest {
             }
         }
         compose.assertNothingCutOff { compose.mainClock.advanceTimeBy(600); compose.waitForIdle() }
+    }
+
+    @Test
+    fun `a section heading keeps its size on a page laid out at another scale`() {
+        show {
+            Column {
+                val screen = LocalDensity.current
+                NuvioSectionHeading("Live", Modifier.testTag("plain"))
+                CompositionLocalProvider(LocalNuvioDensity provides screen, LocalDensity provides Density(screen.density * 0.75f, screen.fontScale)) {
+                    NuvioSectionHeading("Live", Modifier.testTag("scaled"))
+                }
+            }
+        }
+        fun size(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().size
+        assertEquals(size("plain"), size("scaled"))
+        compose.onAllNodesWithText("Live")[0].assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading))
+    }
+
+    @Test
+    fun `a list row is the same size with and without the highlight`() {
+        show {
+            Column {
+                for (on in listOf(true, false)) Box(Modifier.testTag("row$on").nuvioRowLook(on).padding(NuvioTheme.spacing.md)) { NuvioGroupHeading("Row") }
+            }
+        }
+        fun size(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().size
+        assertEquals(size("rowtrue"), size("rowfalse"))
     }
 }

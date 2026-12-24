@@ -50,7 +50,7 @@ class LayoutTestApp : android.app.Application(), dagger.hilt.internal.GeneratedC
 
 /** Every button of the gear panel, its pinned row, Now Playing and their menus is in full view when highlighted. */
 @RunWith(RobolectricTestRunner::class)
-@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-xhdpi", application = LayoutTestApp::class)
+@Config(sdk = [34], qualifiers = "w960dp-h540dp-land-television-xhdpi", application = LayoutTestApp::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class GearPanelLayoutTest {
     @get:Rule val compose = createComposeRule()
