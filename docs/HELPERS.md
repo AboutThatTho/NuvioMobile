@@ -170,6 +170,11 @@ to change a line, change the KDoc.
   - `menuRowLift()`: The most a row [width] wide may grow with the highlight: its ends stay inside the room at a dialog's sides.
   - `NuvioMenuRow()`: One action: a Nuvio button.
   - `NuvioMenuDropDown()`: A page's quick settings, dropping down from the round picture that opens them: the panel closes round the picture ([anchor], its place on the screen in pixel...
+- `NuvioOverlay.kt`
+  - `NUVIO_OVERLAY_HEIGHT`: How tall they all are.
+  - `overlayShape()`: Their shape; [inside]: of a part that far inside one.
+  - `overlayEdge()`: The line round them.
+  - `NuvioOverlayButton()`: One button.
 - `NuvioPageTop.kt`
   - `NuvioPageTop()`: The top of a page that has a name instead of a row of tabs (docs/THEME.md, "Shared parts"): [leading] (Back, or the page's icon), the name with [subtitle] un...
 - `NuvioParts.kt`
@@ -199,6 +204,8 @@ to change a line, change the KDoc.
 - `NuvioTile.kt`
   - `nuvioTileLift()`: How much a highlighted tile [width] wide grows; [most] is the theme's (`SkinParts.tileLift`).
   - `nuvioTileRing()`: The ring round a highlighted tile, for a card that draws its own border (LightweightCard).
+  - `nuvioPosterRing()`: A Nuvio poster's ring and growth in the theme, for a card that draws itself; none where the page's [style] has none (a phone).
+  - `nuvioPosterLift()`
   - `nuvioTileLook()`: How a tile looks: clipped to [shape] and filled with [fill] (none for a picture), with [edge] round it at rest, and the highlight while [focused].
   - `NuvioTile()`: A tile that takes the remote (OK, hold OK) and the finger (tap, press and hold) itself.
   - `outsideOutline()`: [shape]'s outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric.
