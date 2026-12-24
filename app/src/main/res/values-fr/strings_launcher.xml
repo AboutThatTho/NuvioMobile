@@ -651,6 +651,8 @@
     <string name="radio_settings_country">Pays par défaut</string>
     <string name="radio_settings_country_sub">Le pays sur lequel l\'onglet Radio s\'ouvre toujours</string>
     <string name="radio_settings_country_last">Dernier utilisé</string>
+    <string name="radio_settings_in_library">Collections dans la bibliothèque</string>
+    <string name="radio_settings_in_library_sub">Vos collections de radios apparaissent parmi vos playlists</string>
     <string name="radio_scrobble_title">Envoyer les titres de la radio à Last.fm</string>
     <string name="radio_scrobble_sub">Les titres annoncés par une station comptent comme écoutés sur votre compte Last.fm</string>
     <string name="side_menu_radio_sub">L\'onglet Radio de Musique comme page à part dans le menu</string>

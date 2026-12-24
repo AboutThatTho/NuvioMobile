@@ -317,6 +317,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.music_settings_playback_speed, R.string.music_settings_detail_lyrics_speed)
         row(R.string.music_settings_equalizer)
         row(R.string.radio_settings_country, R.string.radio_settings_country_sub)
+        row(R.string.radio_settings_in_library, R.string.radio_settings_in_library_sub)
         row(R.string.radio_scrobble_title, R.string.radio_scrobble_sub)
         row(R.string.music_settings_pin_library, R.string.music_settings_pin_library_detail)
         row(R.string.music_settings_sleep_timer, R.string.sleep_timer_desc)

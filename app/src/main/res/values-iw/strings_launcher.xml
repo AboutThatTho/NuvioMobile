@@ -654,6 +654,8 @@
     <string name="radio_settings_country">מדינת ברירת מחדל</string>
     <string name="radio_settings_country_sub">המדינה שלשונית הרדיו תמיד נפתחת בה</string>
     <string name="radio_settings_country_last">האחרונה שהייתה בשימוש</string>
+    <string name="radio_settings_in_library">אוספים בספרייה</string>
+    <string name="radio_settings_in_library_sub">אוספי הרדיו שלך מופיעים בין רשימות ההשמעה</string>
     <string name="radio_scrobble_title">שליחת שירי רדיו ל-Last.fm</string>
     <string name="radio_scrobble_sub">שירים שתחנה מציינת שהיא משדרת נספרים כהאזנה בחשבון Last.fm שלכם</string>
     <string name="side_menu_radio_sub">לשונית הרדיו של מוזיקה כדף נפרד בתפריט</string>

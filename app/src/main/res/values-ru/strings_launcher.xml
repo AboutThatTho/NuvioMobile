@@ -654,6 +654,8 @@
     <string name="radio_settings_country">Страна по умолчанию</string>
     <string name="radio_settings_country_sub">Страна, с которой всегда открывается вкладка «Радио»</string>
     <string name="radio_settings_country_last">Последняя выбранная</string>
+    <string name="radio_settings_in_library">Коллекции в библиотеке</string>
+    <string name="radio_settings_in_library_sub">Ваши радиоколлекции показываются среди плейлистов</string>
     <string name="radio_scrobble_title">Отправлять песни с радио в Last.fm</string>
     <string name="radio_scrobble_sub">Песни, о которых сообщает станция, засчитываются как прослушанные в вашем аккаунте Last.fm</string>
     <string name="side_menu_radio_sub">Вкладка «Радио» из раздела «Музыка» отдельной страницей в меню</string>

@@ -645,6 +645,8 @@
     <string name="radio_settings_country">標準の国</string>
     <string name="radio_settings_country_sub">ラジオタブを開くときに常に表示する国</string>
     <string name="radio_settings_country_last">最後に使用した国</string>
+    <string name="radio_settings_in_library">ライブラリにコレクションを表示</string>
+    <string name="radio_settings_in_library_sub">ラジオのコレクションをプレイリストの中に表示します</string>
     <string name="radio_scrobble_title">ラジオの曲をLast.fmに送信</string>
     <string name="radio_scrobble_sub">放送局が再生中と伝える曲を、Last.fmアカウントの再生として記録します</string>
     <string name="side_menu_radio_sub">「音楽」のラジオタブをメニューの独立したページにする</string>

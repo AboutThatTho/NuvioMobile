@@ -1632,7 +1632,7 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioSettings.kt`: RadioSettingsRows()
 - `RadioSongLike.kt`: RadioSongLike
 - `RadioStation.kt`: RadioStation
-- `RadioTab.kt`: RadioTab(), RadioShelf(), prepareRadio(), toShelfItem(), RadioCountryPicker(), countryGenres()
+- `RadioTab.kt`: RadioTab(), RadioShelf(), prepareRadio(), toShelfItem(), RadioCountryPicker(), countriesMatching(), countryGenres()
 
 ## music-tv/test/com/nuvio/tv/music
 

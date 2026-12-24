@@ -648,6 +648,8 @@
     <string name="radio_settings_country">ডিফল্ট দেশ</string>
     <string name="radio_settings_country_sub">রেডিও ট্যাব সবসময় যে দেশ দিয়ে খোলে</string>
     <string name="radio_settings_country_last">সর্বশেষ ব্যবহৃত</string>
+    <string name="radio_settings_in_library">লাইব্রেরিতে কালেকশন</string>
+    <string name="radio_settings_in_library_sub">আপনার রেডিও কালেকশনগুলো প্লেলিস্টের মধ্যে দেখা যায়</string>
     <string name="radio_scrobble_title">রেডিওর গান Last.fm-এ পাঠান</string>
     <string name="radio_scrobble_sub">স্টেশন যে গান চলছে বলে জানায়, তা আপনার Last.fm অ্যাকাউন্টে শোনা হিসেবে গণ্য হয়</string>
     <string name="side_menu_radio_sub">মেনুতে আলাদা পেজ হিসেবে মিউজিকের রেডিও ট্যাব</string>

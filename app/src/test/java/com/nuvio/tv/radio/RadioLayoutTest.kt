@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.input.InputMode
@@ -20,6 +21,7 @@ import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.livetv.mui.MuiChrome
 import com.nuvio.tv.livetv.mui.NavChrome
 import com.nuvio.tv.music.MusicHomePins
+import com.nuvio.tv.music.MusicPageArt
 import com.nuvio.tv.music.MusicPlayerStore
 import com.nuvio.tv.music.MusicTab
 import com.nuvio.tv.music.MusicTextTheme
@@ -154,5 +156,10 @@ class RadioLayoutTest {
         }
         assertEquals(codes, countriesMatching(codes, " "))
         assertEquals(emptyList<String>(), countriesMatching(codes, "xyz"))
+    }
+
+    @Test
+    fun `an opened collection`() = check {
+        RadioCollectionPage(RadioCollection("c", "A Collection With Quite A Long Name For A Page", stations), {}, {}, remember { MusicPageArt() })
     }
 }

@@ -618,6 +618,7 @@ fun MusicScreen(
                         onOpenArtist = { song -> viewModel.openArtist(song) },
                         onOpenLocal = { selectTab(MusicTab.LOCAL) },
                         onPlay = { songs, index -> play(songs, index) },
+                        onStationPlayed = { showNowPlaying = true },
                         pageArt = pageArt,
                     )
                     state.tab == MusicTab.LOCAL -> MusicLocalScreen(

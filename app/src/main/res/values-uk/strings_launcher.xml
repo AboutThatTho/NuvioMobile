@@ -654,6 +654,8 @@
     <string name="radio_settings_country">Типова країна</string>
     <string name="radio_settings_country_sub">Країна, з якою завжди відкривається вкладка «Радіо»</string>
     <string name="radio_settings_country_last">Остання вибрана</string>
+    <string name="radio_settings_in_library">Колекції в бібліотеці</string>
+    <string name="radio_settings_in_library_sub">Ваші радіоколекції показуються серед плейлистів</string>
     <string name="radio_scrobble_title">Надсилати пісні з радіо в Last.fm</string>
     <string name="radio_scrobble_sub">Пісні, про які повідомляє станція, зараховуються як прослухані у вашому обліковому записі Last.fm</string>
     <string name="side_menu_radio_sub">Вкладка «Радіо» з розділу «Музика» окремою сторінкою в меню</string>

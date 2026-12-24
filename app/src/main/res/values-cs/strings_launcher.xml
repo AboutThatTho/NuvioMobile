@@ -654,6 +654,8 @@
     <string name="radio_settings_country">Výchozí země</string>
     <string name="radio_settings_country_sub">Země, se kterou se karta Rádio vždy otevře</string>
     <string name="radio_settings_country_last">Naposledy použitá</string>
+    <string name="radio_settings_in_library">Kolekce v knihovně</string>
+    <string name="radio_settings_in_library_sub">Vaše kolekce rádií se zobrazují mezi playlisty</string>
     <string name="radio_scrobble_title">Posílat skladby z rádia na Last.fm</string>
     <string name="radio_scrobble_sub">Skladby, které stanice uvádí jako právě hrané, se na vašem účtu Last.fm počítají jako přehrané</string>
     <string name="side_menu_radio_sub">Karta Rádio z Hudby jako samostatná stránka v nabídce</string>
