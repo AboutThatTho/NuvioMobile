@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.mui
 
+import com.nuvio.tv.ui.components.outsideOutline
 import com.nuvio.tv.ui.components.LocalNuvioDensity
 import androidx.compose.ui.graphics.compositeOver
 import com.nuvio.tv.mobile.pageBackground
@@ -744,18 +745,8 @@ private class PressState {
     var job: Job? = null
 }
 
-private fun growRound(r: androidx.compose.ui.geometry.RoundRect, by: Float): androidx.compose.ui.geometry.RoundRect {
-    fun g(c: androidx.compose.ui.geometry.CornerRadius) = androidx.compose.ui.geometry.CornerRadius(c.x + by, c.y + by)
-    return androidx.compose.ui.geometry.RoundRect(r.left - by, r.top - by, r.right + by, r.bottom + by, g(r.topLeftCornerRadius), g(r.topRightCornerRadius), g(r.bottomRightCornerRadius), g(r.bottomLeftCornerRadius))
-}
-
-/** The box's own outline pushed outwards by [by] px, corner radii growing with it so the curves stay concentric. */
-private fun outsideOutline(shape: Shape, size: Size, dir: androidx.compose.ui.unit.LayoutDirection, d: androidx.compose.ui.unit.Density, by: Float): androidx.compose.ui.graphics.Outline =
-    when (val o = shape.createOutline(size, dir, d)) {
-        is androidx.compose.ui.graphics.Outline.Rounded -> androidx.compose.ui.graphics.Outline.Rounded(growRound(o.roundRect, by))
-        is androidx.compose.ui.graphics.Outline.Rectangle -> androidx.compose.ui.graphics.Outline.Rounded(androidx.compose.ui.geometry.RoundRect(o.rect.inflate(by), androidx.compose.ui.geometry.CornerRadius(by)))
-        else -> o
-    }
+/** The lift's animation runs from 1 to this; a tile turns it into Nuvio's own growth for its width. */
+private const val TILE_LIFTED = 2f
 
 /**
  * One focusable thing: draws a focus ring, grows a little when focused (Motion "smooth"), and
@@ -773,8 +764,10 @@ internal fun MuiFocusBox(
     onLong: (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
     fill: Color? = null,
-    /** A card that can be dragged: no ring while it is carried. */
+    /** A tile (a poster, a picture, a match): lifts and glows as Nuvio's tiles do (NuvioTile.kt), whatever [scale] says. No ring while it is carried. */
     card: Boolean = false,
+    /** A row of a list: Nuvio's row highlight (nuvioRowLook), its fill behind and the ring on its inner edge; it never grows. */
+    row: Boolean = false,
     content: @Composable BoxScope.(focused: Boolean) -> Unit,
 ) {
     val drag = if (card) LocalSportsLanding.current?.dragging else null
@@ -783,13 +776,18 @@ internal fun MuiFocusBox(
     // The fill and the cursor bar are drawn from the same state in the same frame, so they can never disagree.
     val fillAlpha = if (focused) 1f else 0f
     val ringColor = Mui.Ring
+    val tileRing = NuvioTheme.focusRing.brush()
+    val rowRing = com.nuvio.tv.ui.components.skinControlRing(NuvioTheme.spacing.xxs)
+    val parts = NuvioTheme.skin.parts
+    val lit = fill ?: if (row) Mui.Focus else null
+    val nuvioDensity = com.nuvio.tv.ui.components.LocalNuvioDensity.current
     // Guide cells opt out of scaling. They don't need an animation or a graphics layer per cell.
-    val zoom = if (scale == 1f) Modifier else {
-        val s by animateFloatAsState(if (focused && ModernPrefs.scaleOn) scale else 1f,
+    val zoom = if (row || scale == 1f && !card) Modifier else {
+        val s by animateFloatAsState(if (!focused || !ModernPrefs.scaleOn) 1f else if (card) TILE_LIFTED else scale,
             tween(80, easing = androidx.compose.animation.core.LinearOutSlowInEasing), label = "muiFocus")  // theme-check: ok: an animation name, not shown
         // A button's lift is Nuvio's, less for a long name so it never covers its neighbour.
         Modifier.graphicsLayer {
-            val lifted = if (scale == MUI_BUTTON_LIFT) minOf(s, com.nuvio.tv.ui.components.nuvioLift(size.width.toDp())) else s
+            val lifted = if (card) 1f + (s - 1f) * (com.nuvio.tv.ui.components.nuvioTileLift(size.width.toDp(), parts.tileLift) - 1f) else if (scale == MUI_BUTTON_LIFT) minOf(s, com.nuvio.tv.ui.components.nuvioLift(size.width.toDp(), parts.buttonLift)) else s
             scaleX = lifted
             scaleY = lifted
         }
@@ -818,8 +816,8 @@ internal fun MuiFocusBox(
                 }
             }
             .drawBehind {
-                if (fill != null && fillAlpha > 0f) {
-                    drawOutline(shape.createOutline(size, layoutDirection, this), fill, alpha = fillAlpha)
+                if (lit != null && fillAlpha > 0f) {
+                    drawOutline(shape.createOutline(size, layoutDirection, this), lit, alpha = fillAlpha)
                 }
             }
             .drawWithContent {
@@ -828,6 +826,16 @@ internal fun MuiFocusBox(
                 // The ring sits ON the outside edge of the box: its inner edge is the box edge and its corners are
                 // concentric with the box's own (never inset into the pill, never a different radius). In the accent colour. Raised above neighbours by the zIndex above.
                 if (focused && ring && drag?.value != true) {
+                    if (card) {
+                        val w = (nuvioDensity ?: this).run { parts.tileRing.toPx() }
+                        drawOutline(outsideOutline(shape, size, layoutDirection, this, w / 2f), tileRing, style = Stroke(w))
+                        return@drawWithContent
+                    }
+                    if (row) {
+                        val w = (nuvioDensity ?: this).run { rowRing.width.toPx() }
+                        drawOutline(outsideOutline(shape, size, layoutDirection, this, -w / 2f), rowRing.brush, style = Stroke(w))
+                        return@drawWithContent
+                    }
                     val w = 2.dp.toPx()
                     drawOutline(outsideOutline(shape, size, layoutDirection, this, w / 2f), ringColor, style = Stroke(w))
                 }
@@ -883,9 +891,12 @@ internal fun muiButtonFill(focused: Boolean, selected: Boolean, off: Color): Col
 internal fun muiButtonText(focused: Boolean, selected: Boolean = false): Color =
     if (focused) Mui.OnButtonFocus else if (selected && Mui.outlinedTabs) Mui.Ring else Mui.Text
 
-internal fun Modifier.muiButton(focused: Boolean, selected: Boolean, off: Color): Modifier =
-    clip(RoundedCornerShape(50)).background(muiButtonFill(focused, selected, off))
-        .then(if (focused || Mui.ButtonRim == Color.Transparent) Modifier else Modifier.border(1.dp, if (selected && Mui.outlinedTabs) Mui.Ring else Mui.ButtonRim, RoundedCornerShape(50)))
+@Composable
+internal fun Modifier.muiButton(focused: Boolean, selected: Boolean, off: Color): Modifier {
+    val shape = com.nuvio.tv.ui.components.skinControlShape()
+    return clip(shape).background(muiButtonFill(focused, selected, off))
+        .then(if (focused || Mui.ButtonRim == Color.Transparent) Modifier else Modifier.border(1.dp, if (selected && Mui.outlinedTabs) Mui.Ring else Mui.ButtonRim, shape))
+}
 
 /** How much a focused button grows: the TV button's lift. */
 internal const val MUI_BUTTON_LIFT = 1.1f
@@ -948,7 +959,7 @@ internal fun MuiPill(
     }
     MuiFocusBox(
         modifier = modifier,
-        shape = RoundedCornerShape(50),
+        shape = com.nuvio.tv.ui.components.skinControlShape(),
         scale = MUI_BUTTON_LIFT,
         ring = false,
         requester = requester,
@@ -983,7 +994,7 @@ internal fun MuiRoundButton(
     onClick: () -> Unit,
 ) {
     val size = muiButtonHeight(small)
-    MuiFocusBox(modifier = modifier, shape = CircleShape, scale = MUI_BUTTON_LIFT, ring = false, onClick = onClick) { focused ->
+    MuiFocusBox(modifier = modifier, shape = com.nuvio.tv.ui.components.skinControlShape(), scale = MUI_BUTTON_LIFT, ring = false, onClick = onClick) { focused ->
         Box(Modifier.size(size).muiButton(focused, false, Mui.Card), contentAlignment = Alignment.Center) {
             Icon(vector, label, tint = muiButtonText(focused), modifier = Modifier.size(size * 0.42f))
         }
@@ -1330,7 +1341,7 @@ internal fun MuiTab(
     onClick: () -> Unit,
 ) {
     MuiFocusBox(
-        modifier, shape = RoundedCornerShape(50), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onFocusChange = onFocusChange,
+        modifier, shape = com.nuvio.tv.ui.components.skinControlShape(), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onFocusChange = onFocusChange,
         onLong = onLong, onClick = onClick,
     ) { focused ->
         Row(
@@ -1359,7 +1370,7 @@ internal fun MuiTopRound(
     onClick: () -> Unit,
 ) {
     MuiFocusBox(
-        modifier, shape = RoundedCornerShape(50), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onFocusChange = onFocusChange,
+        modifier, shape = com.nuvio.tv.ui.components.skinControlShape(), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onFocusChange = onFocusChange,
         onLong = onLong, onClick = onClick,
     ) { focused ->
         val fg = muiButtonText(focused, selected)
@@ -1404,7 +1415,7 @@ internal fun MuiActionRound(
 ) {
     val size = muiButtonHeight(small)
     MuiFocusBox(
-        modifier, shape = RoundedCornerShape(50), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onLong = onLong, onClick = onClick,
+        modifier, shape = com.nuvio.tv.ui.components.skinControlShape(), scale = MUI_BUTTON_LIFT, ring = false, requester = requester, onLong = onLong, onClick = onClick,
     ) { focused ->
         val fg = muiButtonText(focused, selected)
         Row(

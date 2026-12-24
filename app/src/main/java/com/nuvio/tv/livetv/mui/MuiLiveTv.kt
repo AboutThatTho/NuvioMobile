@@ -1454,8 +1454,8 @@ private fun CategoryRow(
     onLong: () -> Unit,
 ) {
     MuiFocusBox(
-        modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), scale = 1f, ring = false,
-        requester = requester, onClick = onOk, onLong = onLong, fill = Mui.Focus,
+        modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), row = true,
+        requester = requester, onClick = onOk, onLong = onLong,
     ) { focused ->
         val lit = selected || focused
         val accent = Mui.accent
@@ -1522,23 +1522,14 @@ private fun ChannelRow(
 ) {
     val cur = list?.firstOrNull { now >= it.startMs && now < it.stopMs }
     MuiFocusBox(
-        modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), scale = 1f, ring = false,
-        requester = requester, onClick = onOk, onLong = onLong, fill = Mui.Focus,
+        modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), row = true,
+        requester = requester, onClick = onOk, onLong = onLong,
         onFocusChange = { if (it) onFocus() },
     ) { focused ->
         val accent = Mui.accent
         Row(
             Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(14.dp))
                 .background(if (playing) accent.copy(alpha = 0.16f) else Color.Transparent)
-                .drawBehind {
-                    // The cursor: a bold accent bar at the row's edge while you browse channels.
-                    if (focused) {
-                        drawRoundRect(
-                            accent, Offset(0f, size.height * 0.18f), Size(5.dp.toPx(), size.height * 0.64f),
-                            androidx.compose.ui.geometry.CornerRadius(2.5.dp.toPx(), 2.5.dp.toPx()),
-                        )
-                    }
-                }
                 .padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
@@ -1759,8 +1750,8 @@ private fun MuiPlaylistHeading(
     onLong: (() -> Unit)? = null,
 ) {
     MuiFocusBox(
-        modifier.fillMaxWidth().padding(top = 6.dp), shape = RoundedCornerShape(12.dp), scale = 1f, ring = false,
-        requester = requester, onClick = onOk, onLong = onLong, fill = Mui.Focus,
+        modifier.fillMaxWidth().padding(top = 6.dp), shape = RoundedCornerShape(12.dp), row = true,
+        requester = requester, onClick = onOk, onLong = onLong,
     ) { focused ->
         Row(
             Modifier.fillMaxWidth().height(38.dp).padding(horizontal = 14.dp),

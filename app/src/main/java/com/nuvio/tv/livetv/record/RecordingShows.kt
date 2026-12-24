@@ -2,14 +2,13 @@
 
 package com.nuvio.tv.livetv.record
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.livetv.ui.LiveType
 import androidx.compose.foundation.focusGroup
 import com.nuvio.tv.R
-import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -375,16 +374,13 @@ private fun EpisodeRow(
     var focused by remember { mutableStateOf(false) }
     val colors = NuvioTheme.colors
     val shape = RoundedCornerShape(liveCorner())
-    val (bg, ring) = cardColors(focused)
     val fraction = state.resumeMs?.let { ms -> if (rec.durationSec > 0) (ms / 1000.0 / rec.durationSec).toFloat().coerceIn(0f, 1f) else null }
     val minutesLeft = state.resumeMs?.let { ms -> ((rec.durationSec * 1000 - ms) / 60_000).toInt().coerceAtLeast(1) }
     val failed = rec.status == RecordingStatus.FAILED
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(bg)
-            .border(2.dp, ring, shape)
+            .nuvioRowLook(focused, shape, com.nuvio.tv.livetv.ui.guideSurface(), androidx.compose.foundation.BorderStroke(1.dp, com.nuvio.tv.livetv.ui.GuideGlassEdge))
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e ->
                 if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onMenu(); true } else false

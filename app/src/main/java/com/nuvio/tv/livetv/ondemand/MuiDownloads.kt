@@ -490,14 +490,14 @@ private fun MuiDownloadRow(
             if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onMenu(); true } else false
         },
         shape = com.nuvio.tv.ui.components.pageCardShape(12.dp),
-        scale = 1f,
+        row = true,
         requester = requester,
         onFocusChange = { if (it) onFocus() },
         onLong = onMenu,
         onClick = onClick,
     ) { focused ->
         Column(
-            Modifier.fillMaxWidth().skinCard(com.nuvio.tv.ui.components.pageCardShape(12.dp), if (focused) Mui.Raised else Color.Transparent)
+            Modifier.fillMaxWidth().skinCard(com.nuvio.tv.ui.components.pageCardShape(12.dp), Color.Transparent)
                 .padding(horizontal = 14.dp).padding(bottom = if (focused) 10.dp else 0.dp),
         ) {
             // The line itself, the same height on every row.

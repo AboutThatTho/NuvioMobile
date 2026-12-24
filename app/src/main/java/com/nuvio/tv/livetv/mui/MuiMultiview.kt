@@ -84,7 +84,7 @@ internal fun MuiMiniPill(
 ) {
     MuiFocusBox(
         modifier = modifier,
-        shape = RoundedCornerShape(50),
+        shape = com.nuvio.tv.ui.components.skinControlShape(),
         scale = MUI_BUTTON_LIFT,
         ring = false,
         onClick = if (enabled) onClick else null,

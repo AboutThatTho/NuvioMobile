@@ -191,13 +191,13 @@ internal fun MuiDownloadsMusic(
                 MuiFocusBox(
                     modifier = Modifier.fillMaxWidth().then(if (g.key == groups.first().key) Modifier.focusRequester(firstRequester) else Modifier),
                     shape = RoundedCornerShape(14.dp),
-                    scale = 1f,
+                    row = true,
                     requester = req,
                     onFocusChange = { if (it) shownKey = g.key },
                     onClick = { runCatching { firstTrack.requestFocus() } },
                 ) { focused ->
                     Row(
-                        Modifier.fillMaxWidth().height(76.dp).skinCard(RoundedCornerShape(14.dp), if (focused || g.key == shown.key) Mui.Raised else Mui.Card).padding(horizontal = 9.dp),
+                        Modifier.fillMaxWidth().height(76.dp).skinCard(RoundedCornerShape(14.dp), if (focused) Color.Transparent else if (g.key == shown.key) Mui.Raised else Mui.Card).padding(horizontal = 9.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
@@ -335,7 +335,7 @@ private fun MusicGroupCard(
                 MuiFocusBox(
                     modifier = Modifier.fillMaxWidth().then(if (i == 0) Modifier.focusRequester(firstTrack) else Modifier),
                     shape = RoundedCornerShape(10.dp),
-                    scale = 1f,
+                    row = true,
                     // Hold OK: the song's menu (needs Music running for its downloads and likes).
                     onLong = if (live) ({ menuFor = r.song }) else null,
                     onClick = {

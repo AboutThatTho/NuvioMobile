@@ -99,9 +99,9 @@ internal fun MuiTables(
                 }
             }
             items(g.rows, key = { "r:${g.name}:${it.id}" }) { r ->
-                MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), scale = 1f, onClick = { onTeam(current, r, table) }) { focused ->
+                MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), row = true, onClick = { onTeam(current, r, table) }) { focused ->
                     Row(
-                        Modifier.fillMaxWidth().height(46.dp).skinCard(RoundedCornerShape(12.dp), if (focused) Mui.Raised else Mui.Card)
+                        Modifier.fillMaxWidth().height(46.dp).skinCard(RoundedCornerShape(12.dp), if (focused) Color.Transparent else Mui.Card)
                             .drawBehind { r.zone?.let { drawRect(Color(it.color), size = androidx.compose.ui.geometry.Size(4.dp.toPx(), size.height)) } }
                             .padding(horizontal = 14.dp),
                         verticalAlignment = Alignment.CenterVertically,

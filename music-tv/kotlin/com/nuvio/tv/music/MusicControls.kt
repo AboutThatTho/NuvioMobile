@@ -1,5 +1,6 @@
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.NuvioPageTop
 import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.LocalNuvioDensity
 import com.nuvio.tv.ui.components.NuvioRoundButton
@@ -267,37 +268,11 @@ internal fun MusicPageHeader(
     modifier: Modifier = Modifier,
     backFocus: FocusRequester? = null,
     actions: (@Composable () -> Unit)? = null
-) {
-    val upright = rememberIsMobileView()
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            MusicBackButton(onBack, if (backFocus != null) Modifier.focusRequester(backFocus) else Modifier)
-            Column(Modifier.weight(1f)) {
-                Text(
-                    text = title,
-                    color = MusicPalette.text,
-                    fontFamily = MusicDisplay,
-                    fontSize = if (upright) MusicType.Headline else MusicType.Display,
-                    lineHeight = MusicType.HeadingLine,
-                    fontWeight = FontWeight.Bold,
-                    modifier = Modifier.spokenHeading()
-                )
-                if (subtitle.isNotBlank()) {
-                    Spacer(Modifier.height(2.dp))
-                    Text(
-                        text = subtitle,
-                        color = MusicPalette.textMuted,
-                        fontSize = MusicType.Body,
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis
-                    )
-                }
-            }
-            if (!upright) actions?.invoke()
-        }
-        if (upright && actions != null) MusicActions { actions() }
-    }
-}
+) = NuvioPageTop(
+    title, modifier, subtitle,
+    leading = { MusicBackButton(onBack, if (backFocus != null) Modifier.focusRequester(backFocus) else Modifier) },
+    actions = actions?.let { { it() } }
+)
 
 /** A row of buttons; on an upright phone they wrap. */
 @Composable

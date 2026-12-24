@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.theme.AppColors
 import androidx.compose.animation.animateContentSize
@@ -39,8 +40,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.draw.drawWithContent
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusProperties
@@ -177,36 +176,13 @@ internal fun Modifier.sportsFrame(
     accent: Color,
     radius: Dp = 14.dp,
     background: Color = SportsLook.Card,
-    clipContent: Boolean = true,
     chosen: Boolean = false
-): Modifier {
-    val cardShape = RoundedCornerShape(radius)
-    val fill = if (chosen) lerp(background, NuvioTheme.colors.Secondary, 0.26f) else background
-    val ring = NuvioTheme.focusRing.brush()
-    val focusScale = if (focused && (!ModernLook.on || ModernPrefs.scaleOn)) 1.02f else 1f
-    val frame = if (clipContent) {
-        graphicsLayer {
-            scaleX = focusScale
-            scaleY = focusScale
-            shape = cardShape
-            clip = true
-        }.background(fill)
-    } else {
-        // The schedule row insets all its children. Only its background needs rounded corners.
-        scale(focusScale).background(fill, cardShape)
-    }
-    return frame
-        // The border on top of everything inside (team bands reach the edges).
-        .drawWithContent {
-            drawContent()
-            val w = (if (focused || playing) 2.dp else 1.dp).toPx()
-            val topLeft = Offset(w / 2, w / 2)
-            val box = Size(size.width - w, size.height - w)
-            val corner = CornerRadius((radius.toPx() - w / 2).coerceAtLeast(0f))
-            if (focused) drawRoundRect(ring, topLeft = topLeft, size = box, cornerRadius = corner, style = Stroke(w))
-            else drawRoundRect(if (playing) accent else SportsLook.Border, topLeft = topLeft, size = box, cornerRadius = corner, style = Stroke(w))
-        }
-}
+): Modifier = nuvioTileLook(
+    focused, RoundedCornerShape(radius),
+    fill = if (chosen) lerp(background, NuvioTheme.colors.Secondary, 0.26f) else background,
+    edge = if (playing) androidx.compose.foundation.BorderStroke(2.dp, accent) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border),
+    lift = !ModernLook.on || ModernPrefs.scaleOn
+)
 
 // ------------------------------------------------------------------ logos and marks
 
@@ -722,7 +698,7 @@ internal fun UpcomingRow(
         modifier
             .fillMaxWidth()
             .height(if (upright) 62.dp else 50.dp)
-            .sportsFrame(focused, false, accent, radius = 12.dp, clipContent = false)
+            .sportsFrame(focused, false, accent, radius = 12.dp)
             .onFocusChanged { focused = it.isFocused; GameFocus.changed(focusOwner, ev, it.isFocused) }
             .combinedClickable(
                 role = Role.Button,

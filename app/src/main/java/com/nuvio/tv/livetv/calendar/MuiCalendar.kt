@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.livetv.calendar
 
+import androidx.compose.ui.graphics.Color
 import com.nuvio.tv.livetv.mui.NuvioSize
 import com.nuvio.tv.livetv.mui.MuiRoundButton
 import com.nuvio.tv.ui.theme.faded
@@ -235,9 +236,9 @@ internal fun muiRow(e: CalendarEntry, st: CalendarLiveStatus, use24h: Boolean, o
 @Composable
 private fun MuiCalRowView(row: MuiCalRow, modifier: Modifier) {
     val shape = com.nuvio.tv.ui.components.pageCardShape(14.dp)
-    MuiFocusBox(modifier.fillMaxWidth(), shape = shape, scale = 1f, onClick = row.onOpen, onLong = row.onLong) { focused ->
+    MuiFocusBox(modifier.fillMaxWidth(), shape = shape, row = true, onClick = row.onOpen, onLong = row.onLong) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(72.dp).skinCard(shape, if (focused) Mui.Focus else Mui.Card).padding(horizontal = 14.dp),
+            Modifier.fillMaxWidth().height(72.dp).skinCard(shape, if (focused) Color.Transparent else Mui.Card).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp),
         ) {

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
@@ -457,10 +458,8 @@ private fun IconSquare(icon: androidx.compose.ui.graphics.vector.ImageVector, la
     Box(
         modifier = Modifier
             .size(34.dp)
-            .clip(RoundedCornerShape(8.dp))
-            .clickable(role = Role.Button, enabled = enabled, onClick = onClick)
-            .background(if (focused) colors.FocusBackground else LiveLook.Tint.copy(alpha = 0.08f))
-            .border(if (focused) com.nuvio.tv.ui.components.skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(2.dp, Color.Transparent), RoundedCornerShape(8.dp)),
+            .nuvioRowLook(focused, RoundedCornerShape(8.dp), LiveLook.Tint.copy(alpha = 0.08f))
+            .clickable(role = Role.Button, enabled = enabled, onClick = onClick),
         contentAlignment = Alignment.Center
     ) {
         Icon(

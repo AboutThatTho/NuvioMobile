@@ -1,5 +1,7 @@
 package com.nuvio.tv.livetv.ui
 
+import androidx.compose.ui.draw.alpha
+import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.theme.faded
 import androidx.compose.foundation.background
@@ -60,7 +62,6 @@ import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -785,14 +786,10 @@ internal fun RowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pillsFoc
                         val fg = if (focused) focusedTextColor(true) else if (isSel) colors.TextPrimary else colors.TextSecondary
                         Row(
                             Modifier
-                                .graphicsLayer { val sc = if (focused) 1.06f else 1f; scaleX = sc; scaleY = sc }
                                 .height(24.dp)
-                                .clip(shape)
-                                .background(cell.background)
-                                .border(
-                                    if (focused || isSel) 2.dp else 1.dp,
-                                    if (focused) cell.border else if (isSel) colors.Secondary else LiveLook.Tint.copy(alpha = 0.10f),
-                                    shape
+                                .nuvioTileLook(
+                                    focused, shape, cell.background,
+                                    if (isSel) androidx.compose.foundation.BorderStroke(2.dp, colors.Secondary) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.10f))
                                 )
                                 .padding(horizontal = 10.dp),
                             verticalAlignment = Alignment.CenterVertically
@@ -1005,14 +1002,12 @@ private fun RecentTile(
     val cell = liveCellColors(focused, LiveLook.Shade.copy(alpha = 0.45f))
     Box(
         modifier = Modifier
-            .graphicsLayer { val s = if (focused) 1.06f else 1f; scaleX = s; scaleY = s; alpha = if (dim) 0.6f else 1f }
             .width(width)
             .height(TILE_H)
-            .clip(shape)
+            .alpha(if (dim) 0.6f else 1f)
             // Dark, not white-tinted: stays readable over bright video regardless of what's
             // behind the (translucent) bar, instead of relying on contrast with the picture.
-            .background(cell.background)
-            .border(if (focused) 2.dp else 1.dp, if (focused) cell.border else LiveLook.Tint.copy(alpha = 0.12f), shape)
+            .nuvioTileLook(focused, shape, cell.background, androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.12f)))
     ) {
         Column(
             modifier = Modifier.fillMaxSize().padding(horizontal = 8.dp),

@@ -2,12 +2,13 @@
 
 package com.nuvio.tv.livetv.home
 
+import androidx.compose.foundation.BorderStroke
+import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.livetv.ui.LiveLook
 import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.livetv.calendar.keepFocusIn
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.focusGroup
 import androidx.compose.ui.focus.focusRestorer
@@ -40,7 +41,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.pluralStringResource
@@ -265,17 +265,8 @@ private fun ChannelsRow(
 
 /** A focusable card frame: the theme's highlight ring and a small lift when highlighted. */
 @Composable
-private fun Modifier.homeCardFrame(focused: Boolean, corner: Dp, background: Color): Modifier {
-    val shape = RoundedCornerShape(corner)
-    return this
-        .graphicsLayer { val s = if (focused) 1.04f else 1f; scaleX = s; scaleY = s }
-        .clip(shape)
-        .background(background)
-        .then(
-            if (focused) Modifier.border(2.dp, NuvioTheme.focusRing.brush(), shape)
-            else Modifier.border(1.dp, LiveLook.Tint.copy(alpha = 0.16f), shape)
-        )
-}
+private fun Modifier.homeCardFrame(focused: Boolean, corner: Dp, background: Color): Modifier =
+    nuvioTileLook(focused, RoundedCornerShape(corner), background, BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.16f)))
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable

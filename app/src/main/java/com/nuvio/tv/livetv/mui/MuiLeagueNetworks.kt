@@ -199,7 +199,7 @@ private fun NetworkRow(
         p?.second != null -> stringResource(R.string.msp_next_at, p.second!!.title, formatClock(p.second!!.startMs, use24h))
         else -> stringResource(R.string.msp_no_guide)
     }
-    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), scale = 1f, fill = Mui.Focus,
+    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), row = true,
         onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick) { focused ->
         Row(
             Modifier.fillMaxWidth().skinCard(RoundedCornerShape(16.dp), if (focused) Color.Transparent else Mui.Card)

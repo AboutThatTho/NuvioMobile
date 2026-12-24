@@ -176,7 +176,7 @@ internal fun MuiArchiveSheet(
 /** One past show: its start time, title, category and length, and the replay mark. */
 @Composable
 private fun PastShowRow(p: com.nuvio.tv.livetv.model.EpgProgram, use24h: Boolean, requester: androidx.compose.ui.focus.FocusRequester?, onFocus: () -> Unit, onLong: () -> Unit, onClick: () -> Unit) {
-    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), scale = 1f, requester = requester, fill = Mui.Focus,
+    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), row = true, requester = requester,
         onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick) { focused ->
         androidx.compose.foundation.layout.Row(
             Modifier.fillMaxWidth().height(54.dp).padding(horizontal = 14.dp),

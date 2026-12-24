@@ -2068,9 +2068,9 @@ private fun Modifier.jumpLeftTo(target: FocusRequester): Modifier = this.onPrevi
 /** One channel (or replay) that shows the game: logo tile, name, one line of detail, and a round play button. */
 @Composable
 internal fun ChannelPlayRow(m: ChannelMatch, tag: String?, tagColor: Color, requester: FocusRequester?, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    MuiFocusBox(Modifier.fillMaxWidth().then(modifier), shape = RoundedCornerShape(20.dp), scale = 1f, ring = false, requester = requester, onClick = onClick, fill = Mui.Raised) { focused ->
+    MuiFocusBox(Modifier.fillMaxWidth().then(modifier), shape = RoundedCornerShape(20.dp), row = true, requester = requester, onClick = onClick) { focused ->
         Row(
-            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(20.dp), Mui.Raised.faded(0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
+            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(20.dp), if (focused) Color.Transparent else Mui.Raised.faded(0.6f)).padding(horizontal = 14.dp, vertical = 10.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MuiLogo(m.channel.logo, 46.dp, name = m.channel.name)

@@ -855,7 +855,7 @@ private fun PlayRow(
     badges: @Composable () -> Unit = {},
     onClick: () -> Unit,
 ) {
-    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), scale = 1f, requester = requester, fill = Mui.Focus, onClick = onClick) { focused ->
+    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp), row = true, requester = requester, onClick = onClick) { focused ->
         Box(Modifier.fillMaxWidth()) {
             Row(
                 Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), if (focused) Color.Transparent else Mui.Raised.faded(0.55f))
@@ -1427,7 +1427,7 @@ private fun LazyListScope.tableTab(st: Standings?, cut: TableCut?, x: GameExtras
             g.rows.subList(from, to).forEach { r ->
                 item(key = "tb:r:${g.name}:${r.id}") {
                     val mine = r.id in cut.mine
-                    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp), scale = 1f, ring = false, fill = Mui.Focus) { focused ->
+                    MuiFocusBox(Modifier.fillMaxWidth(), shape = RoundedCornerShape(10.dp), row = true) { focused ->
                         Row(
                             Modifier.fillMaxWidth().height(42.dp).clip(RoundedCornerShape(10.dp))
                                 .background(if (focused) Color.Transparent else if (mine) Mui.accent.copy(alpha = 0.16f) else Color.Transparent)

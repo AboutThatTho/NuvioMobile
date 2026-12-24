@@ -176,7 +176,7 @@ fun DiscoverQuickStartScreen(onDone: () -> Unit, viewModel: DiscoverQuickStartVi
             .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
-        DiscoverPageTitle(stringResource(R.string.discover_picks_quick_title), inset = 0.dp) {
+        DiscoverPageTitle(stringResource(R.string.discover_picks_quick_title)) {
             Text(
                 stringResource(R.string.discover_picks_quick_count, state.chosen.size, DISCOVER_QUICK_START_COUNT),
                 style = MaterialTheme.typography.bodyLarge,
@@ -275,7 +275,7 @@ fun DiscoverWordsScreen(viewModel: DiscoverWordsViewModel = hiltViewModel()) {
             .padding(horizontal = com.nuvio.tv.mobile.discoverEdge(), vertical = com.nuvio.tv.mobile.discoverEdgeTall()),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)
     ) {
-        DiscoverPageTitle(stringResource(R.string.discover_picks_words_title), inset = 0.dp)
+        DiscoverPageTitle(stringResource(R.string.discover_picks_words_title))
         Panel(Modifier.fillMaxWidth()) {
             val text = editing
             if (text != null) {

@@ -6,6 +6,7 @@
  */
 package com.nuvio.tv.music
 
+import com.nuvio.tv.ui.components.NuvioPageTop
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -23,9 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.listTopFade
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.tv.material3.Text
 import com.music.bitchord.data.model.ShelfItem
 import com.music.bitchord.data.model.Song
 
@@ -57,22 +56,7 @@ internal fun MusicDiscoverScreen(
             verticalArrangement = Arrangement.spacedBy(18.dp)
         ) {
             item(key = "discover-header") {
-                Column(Modifier.padding(horizontal = 26.dp)) {
-                    Text(
-                        text = stringResource(R.string.music_discover_title),
-                        color = MusicPalette.text,
-                        fontFamily = MusicDisplay,
-                        fontSize = MusicType.Big,
-                        lineHeight = MusicType.HeadingLine,
-                        fontWeight = FontWeight.Bold
-                    )
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(R.string.music_discover_subtitle),
-                        color = MusicPalette.textSecondary,
-                        fontSize = MusicType.Tiny
-                    )
-                }
+                NuvioPageTop(stringResource(R.string.music_discover_title), Modifier.padding(horizontal = 26.dp), stringResource(R.string.music_discover_subtitle))
             }
 
             curation.discoverWeekly?.let { weekly ->

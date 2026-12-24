@@ -169,7 +169,7 @@ internal fun MuiProviderTitle(
                                     items(list, key = { it.id }) { ep ->
                                         MuiFocusBox(
                                             Modifier.width(262.dp).then(if (ep == list.firstOrNull()) Modifier.focusRequester(first) else Modifier),
-                                            shape = RoundedCornerShape(14.dp), scale = 1f, fill = Mui.Raised,
+                                            shape = RoundedCornerShape(14.dp), card = true,
                                             onLong = if (canDownload) ({ download(PlaylistDownloadPick(item.uid, ep.season, ep.episode, ep.id)) }) else null,
                                             onClick = {
                                                 scope.launch {

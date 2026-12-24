@@ -72,11 +72,11 @@ private fun StepRow(label: String, value: String, requester: FocusRequester? = n
                 else -> false
             }
         },
-        shape = RoundedCornerShape(14.dp), scale = 1f, ring = false, requester = requester, fill = Mui.Focus,
+        shape = RoundedCornerShape(14.dp), row = true, requester = requester,
         onClick = { onStep(1) },
-    ) { _ ->
+    ) { focused ->
         Row(
-            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), Mui.Raised.faded(0.6f)).padding(horizontal = 18.dp, vertical = 12.dp),
+            Modifier.fillMaxWidth().skinCard(RoundedCornerShape(14.dp), if (focused) androidx.compose.ui.graphics.Color.Transparent else Mui.Raised.faded(0.6f)).padding(horizontal = 18.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             MuiText(label, size = 17, color = Mui.Dim, weight = FontWeight.SemiBold, modifier = Modifier.width(150.dp))

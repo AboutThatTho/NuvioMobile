@@ -2,6 +2,8 @@
 
 package com.nuvio.tv.livetv.ondemand
 
+import com.nuvio.tv.ui.components.nuvioRowLook
+import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.livetv.ui.LiveType
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -48,7 +50,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -65,7 +66,6 @@ import com.nuvio.tv.livetv.record.PillButton
 import com.nuvio.tv.livetv.record.PosterThumb
 import com.nuvio.tv.livetv.record.ProgressLine
 import com.nuvio.tv.livetv.record.RecordingStorage
-import com.nuvio.tv.livetv.record.cardColors
 import com.nuvio.tv.livetv.ui.LiveText
 import com.nuvio.tv.livetv.ui.liveCorner
 import com.nuvio.tv.livetv.ui.okTapOrHold
@@ -631,7 +631,6 @@ private fun DownloadingNowCard(entry: VodDownload, onCancel: () -> Unit, onMenu:
     val colors = NuvioTheme.colors
     val shape = RoundedCornerShape(liveCorner())
     var focused by remember { mutableStateOf(false) }
-    val (bg, ring) = cardColors(focused)
     val sh = entry.shown()
     val label = if (sh.series) listOfNotNull(sh.episodeName.ifBlank { null }, sh.show, sh.number()).joinToString(" · ") else sh.show
     val progress = if (entry.total > 0) stringResource(R.string.iptv_od_progress, RecordingStorage.sizeLabel(context, entry.bytes), RecordingStorage.sizeLabel(context, entry.total), entry.percent())
@@ -640,9 +639,7 @@ private fun DownloadingNowCard(entry: VodDownload, onCancel: () -> Unit, onMenu:
         modifier = Modifier
             .fillMaxWidth()
             .height(68.dp)
-            .clip(shape)
-            .background(bg)
-            .border(2.dp, ring, shape)
+            .nuvioRowLook(focused, shape, com.nuvio.tv.livetv.ui.guideSurface(), androidx.compose.foundation.BorderStroke(1.dp, com.nuvio.tv.livetv.ui.GuideGlassEdge))
             .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -704,7 +701,7 @@ private fun DownloadPosterCard(
                     .padding(top = if (folder) 10.dp else 0.dp)
                     .fillMaxWidth()
                     .aspectRatio(2f / 3f)
-                    .border(2.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
+                    .nuvioTileLook(focused, shape)
             )
         }
         LiveText(title, size = LiveType.Body, weight = FontWeight.SemiBold, marquee = focused)
@@ -730,15 +727,12 @@ private fun DownloadRow(
     var focused by remember { mutableStateOf(false) }
     val colors = NuvioTheme.colors
     val shape = RoundedCornerShape(liveCorner())
-    val (bg, ring) = cardColors(focused)
     val failed = entry.status == VodDownloadStatus.FAILED
     val busy = entry.status == VodDownloadStatus.DOWNLOADING
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(bg)
-            .border(2.dp, ring, shape)
+            .nuvioRowLook(focused, shape, com.nuvio.tv.livetv.ui.guideSurface(), androidx.compose.foundation.BorderStroke(1.dp, com.nuvio.tv.livetv.ui.GuideGlassEdge))
             .onFocusChanged { focused = it.isFocused }
             .onPreviewKeyEvent { e ->
                 if (e.type == KeyEventType.KeyDown && e.key == Key.Menu) { onMenu(); true } else false

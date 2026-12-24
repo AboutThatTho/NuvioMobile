@@ -2,9 +2,9 @@
 
 package com.nuvio.tv.livetv.sports
 
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.rowEdgeFade
-import com.nuvio.tv.ui.components.skinCard
 import com.nuvio.tv.ui.components.skinControlRing
 import androidx.annotation.StringRes
 import com.nuvio.tv.ui.theme.NuvioColors
@@ -480,7 +480,7 @@ internal fun StandingsLine(
         modifier
             .fillMaxWidth()
             .height(height)
-            .skinCard(shape, SportsLook.Card)
+            .nuvioRowLook(focused, shape, SportsLook.Card, if (marked) androidx.compose.foundation.BorderStroke(1.5.dp, SportsLook.Gold) else null)
             .background(
                 when {
                     band != null -> Brush.horizontalGradient(
@@ -490,15 +490,7 @@ internal fun StandingsLine(
                     else -> Brush.horizontalGradient(listOf(Color.Transparent, Color.Transparent))
                 }
             )
-            // Your team (or the game's two, from a game page): a gold outline; the usual ring when focused.
-            .border(
-                when {
-                    focused -> NuvioTheme.focusRing.border(1.5.dp)
-                    marked -> androidx.compose.foundation.BorderStroke(1.5.dp, SportsLook.Gold)
-                    else -> androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent)
-                },
-                shape
-            )
+            // Your team (or the game's two, from a game page) has a gold outline; the usual ring when focused.
             .then(
                 if (selectable) Modifier
                     .onFocusChanged { focused = it.isFocused; if (it.isFocused) onFocus() }
@@ -929,9 +921,7 @@ private fun PlayerList(roster: Roster, first: FocusRequester, onPick: (Player) -
                 Row(
                     (if (p.id + p.name == firstId) Modifier.focusRequester(first) else Modifier)
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(8.dp))
-                        .background(if (focused) NuvioTheme.colors.FocusBackground.copy(alpha = 0.25f) else Color.Transparent)
-                        .border(if (focused) skinControlRing(2.dp) else androidx.compose.foundation.BorderStroke(0.dp, Color.Transparent), RoundedCornerShape(8.dp))
+                        .nuvioRowLook(focused, RoundedCornerShape(8.dp))
                         .onFocusChanged { focused = it.isFocused }
                         .clickable(role = Role.Button, interactionSource = remember { MutableInteractionSource() }, indication = null) { onPick(p) }
                         .padding(horizontal = 8.dp, vertical = 5.dp),

@@ -226,12 +226,12 @@ private fun teamLeaguesBySport(vm: SportsViewModel, settings: SportsSettings, fo
 @Composable
 private fun RailItem(icon: ImageVector, label: String, count: String?, selected: Boolean, requester: FocusRequester?, onPick: () -> Unit) {
     MuiFocusBox(
-        Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), scale = 1f, requester = requester,
+        Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), row = true, requester = requester,
         // Moving onto a sport shows it (the tabs of the game page work the same way).
         onFocusChange = { if (it) onPick() }, onClick = onPick,
     ) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(54.dp).skinCard(RoundedCornerShape(16.dp), if (focused) Mui.Focus else if (selected) Mui.Raised else Color.Transparent)
+            Modifier.fillMaxWidth().height(54.dp).skinCard(RoundedCornerShape(16.dp), if (focused) Color.Transparent else if (selected) Mui.Raised else Color.Transparent)
                 .drawBehind { if (selected) drawRect(Mui.accent, Offset(0f, size.height * 0.22f), Size(4.dp.toPx(), size.height * 0.56f)) }
                 .padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -321,7 +321,7 @@ private fun LazyListScope.teamGrid(columns: Int, prefix: String, list: List<Team
 @Composable
 private fun TeamCard(team: TeamInfo, followed: Boolean, outlined: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
-    MuiFocusBox(modifier, shape = shape, scale = 1f, onClick = onClick) { focused ->
+    MuiFocusBox(modifier, shape = shape, card = true, onClick = onClick) { focused ->
         Row(
             Modifier.fillMaxWidth().height(64.dp).skinCard(shape, when {
                         focused -> Mui.Focus
@@ -445,7 +445,7 @@ private fun PaneHeading(text: String, hint: String?) = NuvioSize { com.nuvio.tv.
 @Composable
 private fun FollowedLeagueCard(league: League, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
-    MuiFocusBox(modifier, shape = shape, scale = 1f, onClick = onClick) { focused ->
+    MuiFocusBox(modifier, shape = shape, card = true, onClick = onClick) { focused ->
         Row(
             Modifier.fillMaxWidth().height(64.dp).clip(shape).background(if (focused) Mui.Focus else Mui.accent.copy(alpha = 0.16f)).padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -465,7 +465,7 @@ private fun FollowedLeagueCard(league: League, modifier: Modifier, onClick: () -
 @Composable
 private fun WordCard(word: String, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(16.dp)
-    MuiFocusBox(modifier, shape = shape, scale = 1f, onClick = onClick) { focused ->
+    MuiFocusBox(modifier, shape = shape, card = true, onClick = onClick) { focused ->
         Row(
             Modifier.fillMaxWidth().height(64.dp).clip(shape).background(if (focused) Mui.Focus else Mui.accent.copy(alpha = 0.16f)).padding(horizontal = 16.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -527,9 +527,9 @@ private fun LeagueListPane(vm: SportsViewModel, sport: Sport, leagues: List<Leag
 @Composable
 private fun LeagueSwitchRow(league: League, on: Boolean, following: Boolean, onLong: () -> Unit, onClick: () -> Unit) {
     val shape = RoundedCornerShape(14.dp)
-    MuiFocusBox(Modifier.fillMaxWidth(), shape = shape, scale = 1f, onLong = onLong, onClick = onClick) { focused ->
+    MuiFocusBox(Modifier.fillMaxWidth(), shape = shape, row = true, onLong = onLong, onClick = onClick) { focused ->
         Row(
-            Modifier.fillMaxWidth().height(58.dp).clip(shape).background(if (focused) Mui.Focus else Color.Transparent).padding(horizontal = 14.dp),
+            Modifier.fillMaxWidth().height(58.dp).clip(shape).padding(horizontal = 14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val logo = rememberLeagueLogo(league)

@@ -1,5 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
+import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.theme.solidCardColor
 import androidx.compose.ui.graphics.SolidColor
@@ -574,8 +575,7 @@ private fun ModernRowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pil
                     t.title, size = 11.sp, weight = FontWeight.SemiBold,
                     color = if (isSel) colors.OnSecondary else colors.TextSecondary, marquee = focused,
                     modifier = Modifier.height(24.dp)
-                        .background(if (isSel) colors.Secondary else Color.White.copy(alpha = 0.08f), shape)
-                        .border(2.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
+                        .nuvioTileLook(focused, shape, if (isSel) colors.Secondary else Color.White.copy(alpha = 0.08f))
                         .padding(horizontal = 11.dp, vertical = 4.dp)
                         .widthIn(max = 170.dp)
                 ) }
@@ -591,14 +591,14 @@ private fun QuickTile(focused: Boolean, playing: Boolean, width: Dp, onTap: (() 
     Column(
         Modifier.width(width).height(50.dp)
             .then(if (onTap == null) Modifier else Modifier.mobileTap(onClick = onTap).spokenTap(androidx.compose.ui.semantics.Role.Button, onTap = onTap))
-            .background(
+            .nuvioTileLook(
+                focused, shape,
                 when {
                     focused -> colors.FocusBackground
                     playing -> colors.Secondary.copy(alpha = 0.22f)
                     else -> Color.White.copy(alpha = 0.08f)
-                }, shape
+                }
             )
-            .border(2.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
             .padding(horizontal = 11.dp),
         verticalArrangement = Arrangement.Center
     ) { content() }

@@ -18,6 +18,9 @@ Everything since 1.2.6-beta.1.
 - Two new themes beside Classic: Glass, and Material, which is made of shades of your accent color.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
+- Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
+- Highlighted rows in lists look the same on every page, including Live TV's groups and channels.
+- Page titles are the same size and in the same place on Music, Discover and On Demand's pages.
 - Card width and corner radius can be set for each page (Settings > Layout > Poster Card).
 - Less empty space between the side menu and the page on Home, Search, Library, Apps, Discover and On Demand, so more fits on screen.
 - Grids fit one more card per row when it nearly fits, in nuTube, Library, Apps, folders, See All pages and Grid Home.

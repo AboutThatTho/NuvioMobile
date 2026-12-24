@@ -54,14 +54,6 @@ internal fun SectionTitle(text: String, color: Color = NuvioTheme.colors.TextSec
 @Composable
 internal fun EmptyNote(text: String) = com.nuvio.tv.ui.components.NuvioMessage(null, text, Modifier.padding(top = 4.dp))
 
-/** A card's look: the guide's tile color, the theme's focus color and ring when highlighted. */
-@Composable
-internal fun cardColors(focused: Boolean): Pair<Color, Color> {
-    val colors = NuvioTheme.colors
-    return (if (focused) colors.FocusBackground else com.nuvio.tv.livetv.ui.guideSurface()) to
-        (if (focused) colors.FocusRing else com.nuvio.tv.livetv.ui.GuideGlassEdge)
-}
-
 /**
  * A recording's picture, like Nuvio's landscape cards: the show's backdrop with its title logo
  * over the bottom (or the title in text when there's no logo). With no backdrop found, the

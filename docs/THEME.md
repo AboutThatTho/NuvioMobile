@@ -106,6 +106,16 @@ One of each, in `ui/components`; pages and ported code call them and draw none o
   `musicHighlight` call it.
 - `NuvioSectionHeading`: the heading over a row or a section of a page, in two sizes (`small` for pages with many short
   rows). It keeps Nuvio's size on the pages that are laid out at another scale (`LocalNuvioDensity`).
+- `NuvioTile`: a poster, a picture or a card that takes OK, hold OK, tap and long press itself. A tile that handles its own
+  keys uses `Modifier.nuvioTileLook(focused, shape, fill, edge)` on the part that is highlighted, and the redesigned pages
+  `MuiFocusBox(card = true)`. All three draw the theme's ring and lift (`SkinParts`; Nuvio's posters': 1.02, at most 8 dp across) and Glass glow; none
+  on a phone. Never type a tile's ring or growth in a page. Its size and corners come from `PageCards.kt`.
+- `MuiFocusBox(row = true)`: a list row on the redesigned pages, with the look of `nuvioRowLook`. Keep the row's own fill
+  clear while it has the highlight. `nuvioRowLook(edge)` draws a line round a row that looks like a card.
+- `NuvioMenuRow`: a line of a menu or a choosing list: its name, what it is set to, a tick when it is the one picked.
+- `NuvioPageTop`: the top of a page that has a name instead of tabs: Back or an icon, the name, a line under it, what
+  belongs beside the name, and the page's buttons at the end (on an upright phone, under the name). `MusicPageHeader` and
+  `DiscoverPageTitle` call it. A page with tabs uses `MuiTopLine`.
 
 ### Tabs
 
@@ -143,7 +153,7 @@ A highlighted button grows. Whatever scrolls cuts off what passes its edges, and
   the top and bottom of a list whose rows grow. To keep the first button in line with the page, take the room off the page's own margin.
 - **A row longer than the screen** also scrolls its buttons well inside its edges, not just up to them:
   `CompositionLocalProvider(LocalBringIntoViewSpec provides NuvioScrollDefaults.smoothScrollSpec)`.
-- **Buttons side by side:** the lift is `nuvioLift(width)`: 10%, but at most 5 dp a side, so a long name can't reach the
+- **Buttons side by side:** the lift is `nuvioLift(width)`: the theme's, 10% in ours, but at most 5 dp a side, so a long name can't reach the
   button beside it. `NuvioTab`, `NuvioActionButton` and `MuiPill` do this themselves; a hand-made one uses it too, never a plain 1.1. Leave at
   least `NuvioTheme.spacing.sm` between them (`Arrangement.spacedBy`), also when the ones at rest have no background.
 - **`python scripts/check_clipping.py`** (CI runs it) finds rows that scroll sideways without that room. If nothing in the row grows,
@@ -151,6 +161,7 @@ A highlighted button grows. Whatever scrolls cuts off what passes its edges, and
 - **`compose.assertNothingCutOff { settle() }`** (`app/src/test/.../ui/testing/NothingCutOff.kt`) draws the page, highlights every button in turn and
   fails if one is cut off on any side, covers another or lies over text. Every new or changed page, menu, dialog and settings
   section gets a test that calls it; `DiscoverPagesTest` is the one to copy. Give it the longest names and enough items to fill the rows.
+  A phone highlights nothing: its test calls `compose.assertTapsFit { … }` instead, which checks what takes a tap.
 
 ## 5. Text and phones
 
@@ -208,6 +219,12 @@ it screen by screen, then `python scripts/check_hardcoded.py --update` lowers th
 let new hard-coding in. Meant on purpose (a QR code's white, a brand's colour): mark the line
 `// theme-check: ok: <why>`. A file that is a table of colours (team colours) has `theme-check: off` at the top.
 Run it before committing a UI change: `python scripts/check_hardcoded.py`.
+
+**Home-made parts** are checked the same way by `python scripts/check_shared_parts.py`, over the whole app with Music and
+Nuvio's own screens: a highlight drawn by hand, a TV `Button`, `Card` or `Surface` used as it comes, a corner typed in, a font
+picked in a page. The counts of today are `scripts/shared_parts_baseline.txt` and only go down; a new file gets none. It
+names the file and the shared part to use. After moving a page to the shared parts, lower it with `--update`. `scripts/` is
+ignored by git: add a new script with `git add -f`.
 
 Translations do not follow the English by themselves. After adding or rewording a text, and after a merge, run
 `python scripts/check_translations.py`: it names every text a language was left behind on.

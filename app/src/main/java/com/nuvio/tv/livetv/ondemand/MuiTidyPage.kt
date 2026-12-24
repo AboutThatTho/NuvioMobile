@@ -226,7 +226,7 @@ internal fun MuiTidyBody(
                             }
                             if (row.hasMore || row.items.size > 6) item(key = "seeall") {
                                 val key = "s:" + row.catalogId
-                                MuiFocusBox(requester = reqFor(key), shape = RoundedCornerShape(12.dp), onFocusChange = { if (it) MuiTidyFocus.key = key }, onClick = { seeAllIt(row.catalogId) }) { _ ->
+                                MuiFocusBox(requester = reqFor(key), card = true, shape = RoundedCornerShape(12.dp), onFocusChange = { if (it) MuiTidyFocus.key = key }, onClick = { seeAllIt(row.catalogId) }) { _ ->
                                     Box(Modifier.width(132.dp).height(198.dp).skinCard(RoundedCornerShape(12.dp), Mui.Card), contentAlignment = Alignment.Center) {
                                         MuiText(stringResource(R.string.iptv_od_see_all), size = 15, strong = true)
                                     }
@@ -302,7 +302,7 @@ private fun MuiFolderTile(
     onLong: (() -> Unit)?,
 ) {
     val shape = RoundedCornerShape(14.dp)
-    MuiFocusBox(shape = shape, requester = requester, onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick) { _ ->
+    MuiFocusBox(shape = shape, card = true, requester = requester, onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick) { _ ->
         val base = Modifier.width(180.dp).height(88.dp).clip(shape)
         if (f.textCardLocked) Row(
             base.border(1.dp, Mui.Line, shape).padding(horizontal = 16.dp),
@@ -333,7 +333,7 @@ private fun MuiDirector(
     onLong: (() -> Unit)?,
 ) {
     Column(Modifier.width(110.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        MuiFocusBox(shape = CircleShape, requester = requester, onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick) { _ ->
+        MuiFocusBox(shape = CircleShape, card = true, requester = requester, onFocusChange = { if (it) onFocus() }, onLong = onLong, onClick = onClick) { _ ->
             if (f.coverImageUrl != null) Box(Modifier.size(72.dp).clip(CircleShape).background(Mui.LogoBg)) {
                 AsyncImage(model = f.coverImageUrl, contentDescription = f.title, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
             } else Box(Modifier.size(72.dp).clip(CircleShape).background(Mui.accent.copy(alpha = 0.35f)), contentAlignment = Alignment.Center) {

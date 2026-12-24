@@ -7,6 +7,7 @@
 package com.nuvio.tv.music
 
 
+import com.nuvio.tv.ui.components.nuvioTileLook
 import com.nuvio.tv.ui.components.NuvioSectionHeading
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.nuvio.tv.ui.components.NuvioMessage
@@ -14,7 +15,6 @@ import com.nuvio.tv.ui.components.nuvioFieldLook
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -58,7 +58,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
@@ -69,7 +68,6 @@ import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.graphicsLayer
@@ -337,23 +335,11 @@ internal fun MusicCard(
     var focused by remember { mutableStateOf(false) }
     // Hold OK: the song's menu, or an album/playlist's (Open, Download all).
     val holdKeys = if (onHold != null) rememberHoldKeys(onHold) else rememberShelfItemHold(item.title, item.subtitle, item.thumbnailUrl, item.videoId, item.browseId, item.isVideo, onClick)
-    val cardScale by animateFloatAsState(
-        targetValue = if (focused) 1.035f else 1f,
-        animationSpec = tween(140),
-        label = "musicCardScale"
-    )
     val artShape = com.nuvio.tv.ui.components.pageCardShape(12.dp)
     val cover = rememberMusicCoverSize()
     Column(
         modifier
             .width(if (item.isVideo) rememberMusicVideoWidth() else cover)
-            // Drawn bigger, not resized: a resized focused card made the taller square cards in a mixed row
-            // count as "below" it, so Down jumped along the row instead of to the next row.
-            .drawWithContent {
-                scale(cardScale, cardScale, Offset(size.width / 2f, size.height / 2f)) {
-                    this@drawWithContent.drawContent()
-                }
-            }
             .onFocusChanged { focused = it.isFocused }
             .then(holdKeys)
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)
@@ -367,7 +353,9 @@ internal fun MusicCard(
             Modifier
                 .fillMaxWidth()
                 .aspectRatio(if (item.isVideo) 16f / 9f else 1f)
-                .clip(artShape)
+                // Only the picture lifts: a card that grew made the taller square cards in a mixed row count as
+                // "below" it, so Down jumped along the row instead of to the next row.
+                .nuvioTileLook(focused, artShape)
         ) {
             MusicArtwork(
                 url = item.thumbnailUrl,
@@ -375,14 +363,6 @@ internal fun MusicCard(
                 modifier = Modifier.fillMaxSize(),
                 cornerRadius = com.nuvio.tv.ui.components.pageCorner(12.dp)
             )
-            // Drawn after the artwork, which otherwise covers a border on the container.
-            if (focused) {
-                Box(
-                    Modifier
-                        .matchParentSize()
-                        .border(NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), artShape)
-                )
-            }
             // The mockup only reveals the play affordance on the focused card.
             if (item.videoId != null && focused) {
                 Box(

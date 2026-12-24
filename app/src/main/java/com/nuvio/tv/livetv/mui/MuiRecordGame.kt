@@ -84,11 +84,11 @@ internal fun MuiRecordGameDialog(
             list.forEachIndexed { i, m ->
                 val on = i == picked
                 MuiFocusBox(
-                    Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), scale = 1f, ring = false,
-                    requester = if (i == 0) first else null, fill = Mui.Focus, onClick = { picked = i },
-                ) { _ ->
+                    Modifier.fillMaxWidth(), shape = RoundedCornerShape(16.dp), row = true,
+                    requester = if (i == 0) first else null, onClick = { picked = i },
+                ) { focused ->
                     Row(
-                        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(16.dp), Mui.Raised.faded(0.6f))
+                        Modifier.fillMaxWidth().skinCard(RoundedCornerShape(16.dp), if (focused) Color.Transparent else Mui.Raised.faded(0.6f))
                             .padding(horizontal = 14.dp, vertical = 9.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {

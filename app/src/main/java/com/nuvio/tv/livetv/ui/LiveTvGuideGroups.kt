@@ -1,6 +1,6 @@
 package com.nuvio.tv.livetv.ui
 
-import com.nuvio.tv.ui.components.skinCard
+import com.nuvio.tv.ui.components.nuvioRowLook
 import com.nuvio.tv.ui.util.tryRequestFocus
 import com.nuvio.tv.R
 import androidx.compose.ui.res.stringResource
@@ -496,19 +496,9 @@ private fun GroupItem(
         modifier = modifier
             .fillMaxWidth()
             .height(tileHeight)
-            .skinCard(shape, colors.background)
-            .then(
-                if (modern) {
-                    if (focused) Modifier.border(2.dp, colors.border, shape) else Modifier
-                } else Modifier.border(
-                if (focused) 2.dp else 1.dp,
-                when {
-                    focused -> colors.border
-                    selected -> NuvioTheme.colors.Secondary.copy(alpha = 0.8f)
-                    else -> GuideGlassEdge
-                },
-                shape
-                )
+            .nuvioRowLook(
+                focused, shape, colors.background,
+                if (modern) null else androidx.compose.foundation.BorderStroke(1.dp, if (selected) NuvioTheme.colors.Secondary.copy(alpha = 0.8f) else GuideGlassEdge)
             )
             .onFocusChanged {
                 focused = it.isFocused
