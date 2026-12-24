@@ -65,7 +65,7 @@
     <string name="home_rows_sort_ending">Завършващи най-скоро</string>
     <string name="home_rows_option_next">Показване на следващото предаване</string>
     <string name="home_rows_option_hide_empty">Скриване на канали без програмен водач</string>
-    <string name="home_rows_option_hide_empty_hint">Пропуска канали, показващи \\\"Няма информация\\\"</string>
+    <string name="home_rows_option_hide_empty_hint">Пропуска канали, показващи \"Няма информация\"</string>
     <string name="home_rows_option_ok">Натискане на OK</string>
     <string name="home_rows_option_ok_full">Възпроизвежда на цял екран</string>
     <string name="home_rows_option_ok_guide">Отваря програмния водач</string>
@@ -163,7 +163,7 @@
     <string name="home_rows_add_hint">Изберете какво показва редът.</string>
     <string name="home_rows_pick_sports_all_detail">Мачове, които се излъчват в момента и имат канал, след това мачове, които предстои да започнат. Когато нищо не се излъчва, следващите предстоящи мачове. Същите карти като на страницата Спорт.</string>
     <string name="home_rows_vod_continue_hint">Филмите и епизодите от Вашия доставчик, които сте започнали и не сте завършили, последно гледаните първо. OK продължава оттам, откъдето сте спрели</string>
-    <string name="home_rows_limit_all">\"Всички\"</string>
+    <string name="home_rows_limit_all">"Всички"</string>
     <string name="home_rows_sports_live_title">На живо сега в Спорт</string>
     <string name="home_rows_started_at">Започна %1$s</string>
 </resources>

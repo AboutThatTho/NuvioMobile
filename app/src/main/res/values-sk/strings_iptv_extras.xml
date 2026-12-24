@@ -27,7 +27,7 @@
     <string name="iptv_backup_restore_confirm_button">Obnoviť</string>
     <string name="iptv_backup_not_a_backup">Toto nie je súbor zálohy Nuvio Launcher (.nptv).</string>
     <string name="iptv_backup_private_note">Súbor zálohy obsahuje prihlasovacie údaje k vašim playlistom. Uchovajte ho v súkromí.</string>
-    <string name="iptv_backup_phone_steps">1. Pripojte telefón k rovnakej sieti Wi-Fi ako tento televízor.\\n2. Naskenujte kód fotoaparátom telefónu.\\n3. Uložte zálohu alebo vyberte súbor zálohy na odoslanie sem.</string>
+    <string name="iptv_backup_phone_steps">1. Pripojte telefón k rovnakej sieti Wi-Fi ako tento televízor.\n2. Naskenujte kód fotoaparátom telefónu.\n3. Uložte zálohu alebo vyberte súbor zálohy na odoslanie sem.</string>
     <string name="iptv_backup_phone_check_tv">Odoslané. Na dokončenie vyberte v televízore možnosť Obnoviť.</string>
     <string name="iptv_backup_phone_title">Záloha Nuvio Launcher</string>
     <string name="iptv_backup_phone_save_heading">Uložiť zálohu</string>
@@ -305,8 +305,8 @@
     <string name="iptv_sports_replays_highlights">ZÁZNAMY A ZOSTRIHY</string>
     <string name="iptv_sports_looking_for_replays">Hľadám záznamy a zostrihy…</string>
     <string name="iptv_sports_replays_from_addons">Záznamy a zostrihy pochádzajú zo športových doplnkov, ktoré ich ponúkajú (HighFly Premium, StremVerse…). Žiadny z vašich doplnkov to zatiaľ nerobí: nainštalujte si jeden v časti Doplnky a zobrazia sa tu.</string>
-    <string name="iptv_sports_no_replay_in_addons">„Zatiaľ žiadny záznam tohto zápasu v %1$s. “</string>
-    <string name="iptv_sports_no_replay_yet">„Zatiaľ žiadny záznam tohto zápasu vo vašich športových doplnkoch. “</string>
+    <string name="iptv_sports_no_replay_in_addons">"Zatiaľ žiadny záznam tohto zápasu v %1$s. "</string>
+    <string name="iptv_sports_no_replay_yet">"Zatiaľ žiadny záznam tohto zápasu vo vašich športových doplnkoch. "</string>
     <string name="iptv_sports_replays_added_later">Často sa pridávajú pár hodín po skončení zápasu.</string>
     <string name="iptv_sports_your_channels">VAŠE KANÁLY</string>
     <string name="iptv_sports_none_in_region">Žiadny z vašich kanálov %1$s neuvádza tento zápas, takže tu sú všetky.</string>
@@ -315,8 +315,8 @@
     <string name="iptv_sports_looking_through_channels">Prezerám vaše kanály…</string>
     <string name="iptv_sports_no_playlist_add_one">Zatiaľ žiadny zoznam skladieb. Pridajte ho v Nastavenia › Live TV › Zoznamy skladieb a sprievodcovia.</string>
     <string name="iptv_sports_channels_checked_from">Vaše kanály sa pre tento zápas kontrolujú od %1$s. Ak chcete hľadať teraz, otvorte Opraviť kanál a vyberte Nájsť kanály.</string>
-    <string name="iptv_sports_not_found_yet">„Zatiaľ sa nenašiel vo vašich kanáloch. Kontroluje sa znova každú minútu, kým je táto stránka otvorená. “</string>
-    <string name="iptv_sports_not_in_guides">„Práve teraz nie je vo sprievodcoch vašich kanálov. Sprievodcovia sa počas dňa aktualizujú, takže to skontrolujte znova bližšie k začiatku. “</string>
+    <string name="iptv_sports_not_found_yet">"Zatiaľ sa nenašiel vo vašich kanáloch. Kontroluje sa znova každú minútu, kým je táto stránka otvorená. "</string>
+    <string name="iptv_sports_not_in_guides">"Práve teraz nie je vo sprievodcoch vašich kanálov. Sprievodcovia sa počas dňa aktualizujú, takže to skontrolujte znova bližšie k začiatku. "</string>
     <string name="iptv_sports_know_where_on">Viete, kde to vysielajú? Vyberte kanál a zapamätá sa.</string>
     <string name="iptv_sports_watch_live_channel">Sledovať živý kanál</string>
     <string name="iptv_sports_from_start">⏮  Od začiatku</string>
@@ -356,7 +356,7 @@
     <string name="iptv_sports_period_total">S</string>
     <string name="iptv_sports_saved_game_on_channel">Uložené: %1$s na %2$s</string>
     <string name="iptv_sports_use_channel_for_more">Použiť %1$s aj pre ďalšie zápasy?</string>
-    <string name="iptv_sports_game_is_on">„%1$s je na %2$s. “</string>
+    <string name="iptv_sports_game_is_on">"%1$s je na %2$s. "</string>
     <string name="iptv_sports_pick_network_or_team">Vyberte sieť alebo tím a ich zápasy budú odteraz používať aj %1$s (napríklad vlastný kanál tímu).</string>
     <string name="iptv_sports_yes_every_game">Áno, každý zápas %1$s</string>
     <string name="iptv_sports_saved_games_use_channel">Uložené: zápasy %1$s používajú %2$s</string>
@@ -872,7 +872,7 @@
     <string name="iptv_sports_network_hint_video">OK: prehrať tu, znova OK: celá obrazovka  ·  Podržte OK: iné kópie, vybrať kanál</string>
     <string name="iptv_sports_network_hint_watch">OK: sledovať  ·  Podržte OK: iné kópie, vybrať kanál</string>
     <string name="iptv_sports_network_plus_more">ešte +%1$d</string>
-    <string name="iptv_sports_network_other_copies_of">\"Ďalšie kópie %1$s\"</string>
+    <string name="iptv_sports_network_other_copies_of">"Ďalšie kópie %1$s"</string>
     <string name="iptv_sports_network_ok_uses_copy">OK použije túto kópiu.</string>
     <string name="iptv_sports_network_other_copies">Iné kópie…</string>
     <string name="iptv_sports_network_pick_different_channel">Vybrať iný kanál…</string>

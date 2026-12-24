@@ -204,6 +204,7 @@ Everything since 1.2.6-beta.1.
 - On phones and tablets, the Sidebar page in Settings is called Sidebar, as on TV, and Sync Sidebar With TV says plainly what it does.
 - Settings › Sidebar is tidied into three groups (Pages, what the app starts on, and Look) with shorter descriptions, and Put Back the Usual Order is now Reset Order at the end of the page list.
 - The Sidebar, Launcher and Calendar settings pages fade out at the top and bottom, with an arrow when there is more to see.
+- In languages other than English, about 5,600 texts no longer show stray quote marks or backslashes.
 - Lock Add Profile, or a profile's Settings, with the main profile's PIN.
 - Return to Profile Picker on Standby (off by default).
 - Settings are reorganized, with clearer names, and each page's settings button opens a small panel.

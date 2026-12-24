@@ -237,7 +237,7 @@
     <string name="sportsui_league_standings">%1$s-tabell</string>
     <string name="sportsui_league_table" formatted="true">Tabell %1$s</string>
     <string name="sportsui_leagues_found">%1$d funnet</string>
-    <string name="sportsui_leagues_hidden">«%1$d skjult»</string>
+    <string name="sportsui_leagues_hidden">"%1$d skjult"</string>
     <string name="sportsui_lineups">Lagoppstillinger</string>
     <string name="sportsui_lineups_caps">LAGOPPSTILLINGER</string>
     <string name="sportsui_listed_by_espn">%1$s oppført av ESPN</string>
@@ -383,12 +383,12 @@
     <string name="sportsui_recording_set">Opptak planlagt</string>
     <string name="sportsui_referee">Dommer: %1$s</string>
     <string name="sportsui_region_au">Australia og New Zealand</string>
-    <string name="sportsui_region_australia_short">«Australia»</string>
-    <string name="sportsui_region_ca">«Canada»</string>
+    <string name="sportsui_region_australia_short">"Australia"</string>
+    <string name="sportsui_region_ca">"Canada"</string>
     <string name="sportsui_region_english">Engelsk</string>
     <string name="sportsui_region_english_long">Engelsk (Storbritannia, USA, Irland, Canada, Australia)</string>
     <string name="sportsui_region_explainer">Viser bare den regionens kanaler for hver kamp (praktisk for kommentarer på ditt språk). Påminnelser og Se nå bruker dem først også. De andre er ett klikk unna.</string>
-    <string name="sportsui_region_ie">«Irland»</string>
+    <string name="sportsui_region_ie">"Irland"</string>
     <string name="sportsui_region_uk">Storbritannia</string>
     <string name="sportsui_region_us">USA</string>
     <string name="sportsui_remind_me">Påminn meg</string>

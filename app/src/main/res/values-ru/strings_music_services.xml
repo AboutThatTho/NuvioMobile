@@ -17,7 +17,7 @@
     <string name="music_spotify_cursor_off">"Курсор: выключен"</string>
     <string name="music_spotify_loading">"Загрузка Спотифай."</string>
     <string name="music_spotify_cursor_off_hint">"Курсор выключен. Нажмите «Назад» или «Отмена»."</string>
-    <string name="music_spotify_dpad_hint">"«D-pad перемещает курсор · ОК нажимает · Назад скрывает»"</string>
+    <string name="music_spotify_dpad_hint">"D-pad перемещает курсор · ОК нажимает · Назад скрывает"</string>
     <string name="music_spotify_waiting">"«Ожидание входа в Spotify»."</string>
     <string name="music_integrations_reading_playlist">"Чтение плейлиста…"</string>
     <string name="music_integrations_matched_tracks">"Совпало %1$d из %2$d треков…"</string>

@@ -60,7 +60,7 @@
     <string name="iptv_recui_delete_all_title">Eliminar tudo de \"%1$s\"?</string>
     <string name="iptv_recui_delete_all_detail">Isto elimina todos os %1$d episódios. Não pode ser anulado.</string>
     <string name="iptv_recui_delete_all">Eliminar tudo</string>
-    <string name="iptv_recui_delete_title">\"Eliminar \\\"%1$s\\\"?\"</string>
+    <string name="iptv_recui_delete_title">"Eliminar \"%1$s\"?"</string>
     <string name="iptv_recui_delete_recording_detail">Ainda está a gravar. Isto para a gravação e elimina o que já foi gravado.</string>
     <string name="iptv_recui_cant_undo">Não pode ser anulado.</string>
     <string name="iptv_recui_today_date">Hoje · %1$s</string>

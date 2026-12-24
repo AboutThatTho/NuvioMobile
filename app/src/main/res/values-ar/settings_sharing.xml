@@ -239,7 +239,7 @@
     <string name="sharing_f_live_show_group_counts">@string/iptv_settings_show_channel_counts</string>
     <string name="sharing_f_live_show_import_progress">إظهار تقدّم الاستيراد</string>
     <string name="sharing_f_live_show_in_search">إظهار Live TV في البحث</string>
-    <string name="sharing_f_live_show_now_line">إظهار خط \\\"الآن\\\"</string>
+    <string name="sharing_f_live_show_now_line">إظهار خط \"الآن\"</string>
     <string name="sharing_f_live_show_playlist_in_info">إظهار اسم قائمة التشغيل في المعلومات</string>
     <string name="sharing_f_live_show_posters">@string/iptv_settings_show_posters</string>
     <string name="sharing_f_live_show_preview">إظهار المعاينة</string>

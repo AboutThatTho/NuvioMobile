@@ -35,8 +35,8 @@
     <string name="iptv_status_drive_unreachable">"Google Drive-এ পৌঁছানো যায়নি (%1$s)।"</string>
     <string name="iptv_status_drive_access_removed">"Google Drive অ্যাক্সেস সরানো হয়েছে। সিঙ্ক চালিয়ে যেতে আবার সংযুক্ত করুন।"</string>
     <string name="iptv_status_google_detail">" Google বলছে: %1$s"</string>
-    <string name="iptv_status_google_invalid_client">\"Google এই বিল্ডের সাইন-ইন ক্লায়েন্ট চিনতে পারছে না। ক্লায়েন্ট ID ও সিক্রেট ঠিক আছে কিনা এবং এর টাইপ \\\"TVs and Limited Input devices\\\" কিনা দেখুন।%1$s\"</string>
-    <string name="iptv_status_google_unauthorized_client">\"এই সাইন-ইন ক্লায়েন্টকে টিভি সাইন-ইন ব্যবহারের অনুমতি দেওয়া হয়নি। \\\"TVs and Limited Input devices\\\" টাইপের একটি বানান।%1$s\"</string>
+    <string name="iptv_status_google_invalid_client">"Google এই বিল্ডের সাইন-ইন ক্লায়েন্ট চিনতে পারছে না। ক্লায়েন্ট ID ও সিক্রেট ঠিক আছে কিনা এবং এর টাইপ \"TVs and Limited Input devices\" কিনা দেখুন।%1$s"</string>
+    <string name="iptv_status_google_unauthorized_client">"এই সাইন-ইন ক্লায়েন্টকে টিভি সাইন-ইন ব্যবহারের অনুমতি দেওয়া হয়নি। \"TVs and Limited Input devices\" টাইপের একটি বানান।%1$s"</string>
     <string name="iptv_status_google_invalid_scope">"Google এই অ্যাপের জন্য Drive পারমিশন প্রত্যাখ্যান করেছে।%1$s"</string>
     <string name="iptv_status_google_org_internal">"এই অ্যাপ একটি অর্গানাইজেশনে সীমিত। Google Cloud-এ অডিয়েন্স External করুন।%1$s"</string>
     <string name="iptv_status_google_rate_limited">"অনেক বেশি চেষ্টা। এক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।"</string>
