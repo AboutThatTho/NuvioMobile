@@ -393,7 +393,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/home
 
 - `HomeAppRows.kt`: HomeAppRowActions, NuTubeHomeRows, nuTubeHomeCards()
-- `HomeMusicRowChoices.kt`: MusicRowSection, MusicRowChoice, rememberMusicRowChoices(), musicRowChoices(), musicRowOptions()
+- `HomeMusicRowChoices.kt`: MusicRowSection, MusicRowChoice, MusicRowChoices, MusicRowsHere, readMusicRowChoices(), rememberMusicRowChoices(), musicRowChoices(), musicRowOptions()
 - `HomeMusicRows.kt`: MusicHomeFeed, MusicCardActions, actionCard(), musicRowCards(), playMusicCard(), holdMusicCard()
 - `HomeRadioRows.kt`: radioRowCards()
 - `HomeRowDesc.kt`: homeRowDesc()
@@ -736,7 +736,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeNowPlayingCard.kt`: HomeNowPlayingCard(), NowPlayingArt(), NowPlayingCardButton()
 - `HomePlacedRows.kt`: HOME_PLACED_ROW_KEYS, isHomePlacedRowKey(), homePlacedRowKeysIn(), hiddenPlacedRowKeys()
 - `HomePosterOptionsDialog.kt`: HomePosterOptionsDialog()
-- `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), activeAudioOutputName()
+- `HomeQuickSettings.kt`: HomeQuickSettingsPanel(), audioOutputPickerIntent(), activeAudioOutputName()
 - `HomeQuickTiles.kt`: HomeQuickTile, HomeQuickTiles, rememberHomeQuickTiles()
 - `HomeSettingsDrawer.kt`: HomeSettingsDrawer(), HomeSidePanel()
 - `HomeShortRows.kt`: HomeShortRows
@@ -903,7 +903,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/screens/search
 
-- `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
+- `SearchAppRows.kt`: AppSearchResults, MusicSearchRow, rememberNuTubeSearch(), rememberMusicSearch(), withStations(), musicRows(), NuTubeSearchRows(), MusicSearchRows()
 - `SearchInputField.kt`: SearchInputField()
 - `SearchRecent.kt`: RecentSearchesSection()
 
@@ -1230,6 +1230,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/home
 
+- `HomeMusicRowChoicesTest.kt`: HomeMusicRowChoicesTest
 - `HomeMusicRowsTest.kt`: HomeMusicRowsTest
 - `LiveTvHomeDrawerTest.kt`: LiveTvHomeDrawerTest
 - `LogoContrastTest.kt`: LogoContrastTest
@@ -1314,6 +1315,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverPickerViewModelTest.kt`: DiscoverPickerViewModelTest
 - `DiscoverReadyTilesTest.kt`: DiscoverReadyTilesTest
 - `DiscoverRowTurnTest.kt`: DiscoverRowTurnTest
+- `DiscoverWhoDialogTest.kt`: DiscoverWhoDialogTest
 - `TasteRowSaverTest.kt`: TasteRowSaverTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover/ask
@@ -1349,6 +1351,10 @@ shared helpers: `docs/HELPERS.md`.
 - `Iec61937PackerTest.kt`: Iec61937PackerTest
 - `IecTrackReleaseTest.kt`: IecTrackReleaseTest
 - `TrueHdMatPackerTest.kt`: TrueHdMatPackerTest
+
+## app/src/test/java/com/nuvio/tv/ui/screens/search
+
+- `MusicSearchRowsTest.kt`: MusicSearchRowsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/settings
 

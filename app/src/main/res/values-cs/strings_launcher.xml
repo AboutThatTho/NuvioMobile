@@ -244,6 +244,8 @@
     <string name="launcher_settings_names_focused">"Při výběru"</string>
     <string name="launcher_settings_app_background">"Pozadí aplikace"</string>
     <string name="launcher_settings_background_glow">"Záře"</string>
+    <string name="launcher_settings_background_app_colour">"Barva aplikace"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: záře v hlavní barvě té aplikace, třeba červená pro YouTube."</string>
     <string name="launcher_settings_background_artwork">"Grafika aplikace"</string>
     <string name="launcher_settings_wallpaper">"Vlastní obrázek"</string>
     <string name="launcher_settings_home_desc_works">"Tlačítko Domů na ovladači otevírá Nuvio. Výběrem spustíte nastavení znovu."</string>

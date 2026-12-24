@@ -835,6 +835,10 @@ fun SearchScreen(
                                 onOpen = { page ->
                                     com.nuvio.tv.music.MusicLaunch.page.value = page
                                     onOpenMusic()
+                                },
+                                onStationPlayed = {
+                                    com.nuvio.tv.music.MusicLaunch.openNowPlaying()
+                                    onOpenMusic()
                                 }
                             )
                         }

@@ -30,6 +30,7 @@ import androidx.compose.ui.layout.ContentScale
 import com.nuvio.tv.core.apps.AppBackgroundStore
 import com.nuvio.tv.core.apps.AppsRowBackdropStore
 import com.nuvio.tv.core.apps.InstalledApp
+import com.nuvio.tv.core.apps.mainColour
 import com.nuvio.tv.ui.components.dimGlow
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.CompositingStrategy
@@ -40,8 +41,8 @@ import kotlinx.coroutines.flow.asStateFlow
 
 /**
  * While an app on the Home Apps row has the highlight, Home's background changes: a soft glow in the theme's
- * colours (the default), the app's own artwork blurred and dimmed, or the user's wallpaper. It fades away again
- * when the highlight leaves the row.
+ * colours (the default) or in the app's main colour, the app's own artwork blurred and dimmed, or the user's
+ * wallpaper. It fades away again when the highlight leaves the row.
  * Fork file. The two Apps-row tiles call [reportAppsRowFocus]; HomeScreen makes one call to [AppsRowBackdrop],
  * placed behind the rows.
  */
@@ -150,6 +151,7 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     val savedWallpaper by AppsRowBackdropStore.wallpaper.collectAsState()
     val ownBackgrounds by AppBackgroundStore.files.collectAsState()
     val showIcon = mode == com.nuvio.tv.core.apps.AppsBackdropMode.ARTWORK
+    val appColour = mode == com.nuvio.tv.core.apps.AppsBackdropMode.APP_COLOUR
     // Custom with no picture chosen yet shows the glow.
     val wallpaperName = savedWallpaper?.takeIf { mode == com.nuvio.tv.core.apps.AppsBackdropMode.CUSTOM }
     val active by AppsRowFocus.active.collectAsState()
@@ -172,23 +174,13 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     val current = shown
     // A background picked for this app (its long-press menu) wins over everything else.
     val ownName = current?.app?.packageName?.let { ownBackgrounds[it] }
-    if (ownName == null && !showIcon && wallpaperName == null) {
-        // Neither the app's artwork nor a picture: a dim version of the Live TV guide's glow in the theme's colours,
-        // instead of leaving the last show's picture behind the apps. Faded per draw so the fade needs no
-        // full-screen buffer. Built here, not with the guide's resolveBackdrop: that turns plain black on black themes.
-        val colors = com.nuvio.tv.ui.theme.NuvioTheme.colors
-        ReportCovering(alpha) // The glow's base colour is opaque
-        Box(
-            Modifier
-                .fillMaxSize()
-                .underSideMenu()
-                .graphicsLayer {
-                    this.alpha = alpha.value
-                    compositingStrategy = CompositingStrategy.ModulateAlpha
-                }
-                .dimGlow(colors.Secondary, colors.SecondaryVariant)
-        )
-        return
+    // Neither the app's artwork nor a picture: the glow, in the theme's colours, or with App Colour in the app's main
+    // colour (kept from the last app until the next one's is known; the theme's for grey art).
+    val glow = ownName == null && !showIcon && wallpaperName == null
+    val tint by produceState<Color?>(initialValue = null, current?.app?.packageName, current?.app?.iconKey, appColour) {
+        value = if (current != null && appColour) {
+            mainColourOf("${current.app.packageName}:${current.app.iconKey}") { current.loadImage(current.app) }
+        } else null
     }
     val picture by produceState<Bitmap?>(initialValue = null, ownName, wallpaperName) {
         value = (ownName ?: wallpaperName)?.let { AppsRowBackdropStore.loadWallpaper(context, it) }
@@ -196,12 +188,16 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
     val bitmap by produceState<Bitmap?>(initialValue = null, current?.app?.packageName, current?.app?.iconKey, showIcon, ownName) {
         value = if (current != null && showIcon && ownName == null) current.loadImage(current.app) else null
     }
-    // A picture (the app's own, or the Apps row's) replaces the app's artwork.
-    val art = picture ?: bitmap ?: return
-    if (coverHero) ReportCovering(alpha) // Opaque only over its black base
-    // No blur and no layers: on Android 12+ (Google TV) a full-screen blur, inside two full-screen alpha buffers, was
-    // redrawn every frame of the fade and of the page's scroll on and off the row, which the Onn's GPU can't keep up
-    // with (the slow move to and from the row). The enlarged artwork is soft already, as it always was on Android 11.
+    // A picture (the app's own, or the Apps row's) replaces the app's artwork. Until the next one has loaded, the
+    // last scene stays, so the fade goes straight from one to the other.
+    var scene by remember { mutableStateOf<BackdropScene?>(null) }
+    val art = picture ?: bitmap
+    val next = if (glow) BackdropScene.Glow(tint) else art?.let { BackdropScene.Picture(it) }
+    if (next != null) scene = next
+    val target = scene ?: return
+    // The glow's base colour is opaque; a picture only over its black base.
+    if (target is BackdropScene.Glow || coverHero) ReportCovering(alpha)
+    val colors = com.nuvio.tv.ui.theme.NuvioTheme.colors
     Box(
         Modifier
             .fillMaxSize()
@@ -210,24 +206,66 @@ private fun AppsRowBackdropLayer(coverHero: Boolean) {
                 this.alpha = alpha.value
                 compositingStrategy = CompositingStrategy.ModulateAlpha
             }
-            .then(if (coverHero) Modifier.background(Color.Black) else Modifier)
     ) {
-        Image(
-            bitmap = art.asImageBitmap(),
-            contentDescription = null,
-            contentScale = ContentScale.Crop,
-            alpha = 0.85f,
-            modifier = Modifier.fillMaxSize()
-        )
-        // Darker toward the bottom, where the rows and their names are.
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(
-                    Brush.verticalGradient(
-                        listOf(Color.Black.copy(alpha = 0.15f), Color.Black.copy(alpha = 0.6f))
+        // Another app's colour or picture fades in over the last one's, as the hero's film and series pictures do.
+        androidx.compose.animation.Crossfade(
+            targetState = target,
+            animationSpec = tween(com.nuvio.tv.ui.theme.NuvioMotion.tokens.durations.overlay),
+            label = "appsRowScene" // theme-check: ok: animation debug label
+        ) { shownScene ->
+            when (shownScene) {
+                is BackdropScene.Glow -> {
+                    val c = shownScene.tint
+                    val a = c ?: colors.Secondary
+                    val b = c?.let { androidx.compose.ui.graphics.lerp(it, Color.Black, 0.4f) } ?: colors.SecondaryVariant // theme-check: ok: darker shade of the app colour
+                    Box(Modifier.fillMaxSize().dimGlow(a, b))
+                }
+                // No blur and no extra layers: on Android 12+ (Google TV) a full-screen blur, inside two full-screen
+                // alpha buffers, was redrawn every frame of the fade and of the page's scroll on and off the row, which
+                // the Onn's GPU can't keep up with. The enlarged artwork is soft already, as it always was on Android 11.
+                is BackdropScene.Picture -> Box(
+                    Modifier
+                        .fillMaxSize()
+                        .then(if (coverHero) Modifier.background(Color.Black) else Modifier)
+                ) {
+                    Image(
+                        bitmap = shownScene.art.asImageBitmap(),
+                        contentDescription = null,
+                        contentScale = ContentScale.Crop,
+                        alpha = 0.85f,
+                        modifier = Modifier.fillMaxSize()
                     )
-                )
-        )
+                    // Darker toward the bottom, where the rows and their names are.
+                    Box(
+                        Modifier
+                            .fillMaxSize()
+                            .background(
+                                Brush.verticalGradient(
+                                    listOf(Color.Black.copy(alpha = 0.15f), Color.Black.copy(alpha = 0.6f))
+                                )
+                            )
+                    )
+                }
+            }
+        }
     }
+}
+
+/** What fills the background behind the Apps row: the glow (in [Glow.tint], or the theme's colours) or a picture. */
+private sealed interface BackdropScene {
+    data class Glow(val tint: Color?) : BackdropScene
+    data class Picture(val art: Bitmap) : BackdropScene
+}
+
+/** Main colours already worked out, by package and icon; [Color.Unspecified] for art that has none. */
+private val mainColours = java.util.concurrent.ConcurrentHashMap<String, Color>()
+
+/** The main colour of the art [load] gives, worked out once per [key]. Null for grey art, or art that didn't load. */
+private suspend fun mainColourOf(key: String, load: suspend () -> Bitmap?): Color? {
+    val colour = mainColours[key] ?: run {
+        val art = load() ?: return null
+        val found = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) { mainColour(art) }
+        (found ?: Color.Unspecified).also { mainColours[key] = it }
+    }
+    return colour.takeIf { it != Color.Unspecified }
 }

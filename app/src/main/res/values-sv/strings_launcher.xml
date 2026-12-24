@@ -240,6 +240,8 @@
     <string name="launcher_settings_names_focused">"När de är markerade"</string>
     <string name="launcher_settings_app_background">"Appbakgrund"</string>
     <string name="launcher_settings_background_glow">"Sken"</string>
+    <string name="launcher_settings_background_app_colour">"Appens färg"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Bakom Hem när en app är markerad: ett sken i appens huvudfärg, till exempel rött för YouTube."</string>
     <string name="launcher_settings_background_artwork">"Appens bild"</string>
     <string name="launcher_settings_wallpaper">"Egen bild"</string>
     <string name="launcher_settings_home_desc_works">"Home på fjärrkontrollen öppnar Nuvio. Välj för att köra inställningen igen."</string>

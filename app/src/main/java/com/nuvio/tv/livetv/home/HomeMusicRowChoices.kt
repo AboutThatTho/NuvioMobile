@@ -14,66 +14,108 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.music.InAppMusic
+import com.nuvio.tv.music.MusicAccountPlaylist
 import com.nuvio.tv.radio.RadioCollections
 import com.nuvio.tv.ui.screens.settings.SettingsToggleRow
-import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.async
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.withTimeoutOrNull
 
 /** Which list a [MusicRowChoice] is under. */
 internal enum class MusicRowSection(val title: Int) {
-    OWN(R.string.music_section_playlists), ACCOUNT(R.string.music_home_from_account), RADIO(R.string.radio_collections)
+    OWN(R.string.music_section_playlists), RADIO(R.string.radio_collections), ACCOUNT(R.string.music_home_from_account)
 }
 
 /** A playlist or radio collection a Home row can show. */
 internal data class MusicRowChoice(val source: String, val name: String, val count: Int?, val section: MusicRowSection)
 
-/** Your playlists, the YouTube Music account's and your radio collections, read once [wanted]; null while loading. */
+/** What Add a Row can offer so far. [loading]: the account's playlists are still coming; [failed]: they couldn't be read. */
+internal data class MusicRowChoices(val list: List<MusicRowChoice>, val loading: Boolean = false, val failed: Boolean = false)
+
+/** What this TV has: [own] playlists, and the account's as last [saved] here (null when not signed in). */
+internal class MusicRowsHere(val own: List<MusicRowChoice>, val saved: List<MusicRowChoice>?)
+
+/** How long a read may take before the list says it failed. */
+private const val READ_WAIT_MS = 30_000L
+
+/**
+ * What this TV has comes first, the account's playlists follow at the end, so nothing moves under the highlight. A read
+ * that hangs is left behind after [waitMs]: YouTube's own calls can't be stopped.
+ */
+internal fun readMusicRowChoices(
+    radio: List<MusicRowChoice>,
+    here: suspend () -> MusicRowsHere,
+    account: suspend () -> List<MusicRowChoice>,
+    waitMs: Long = READ_WAIT_MS
+): Flow<MusicRowChoices> = flow {
+    val reading = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    suspend fun <T> read(what: suspend () -> T): T? {
+        val task = reading.async { runCatching { what() }.onFailure { Log.w("HomeMusicRows", "couldn't list playlists", it) }.getOrNull() }
+        return withTimeoutOrNull(waitMs) { task.await() }
+    }
+    try {
+        val onTv = read(here)
+        val first = onTv?.own.orEmpty() + radio
+        val saved = onTv?.saved
+        if (onTv == null || saved == null) {
+            emit(MusicRowChoices(first, failed = onTv == null))
+            return@flow
+        }
+        emit(MusicRowChoices(first + saved, loading = saved.isEmpty()))
+        val now = read(account)
+        emit(MusicRowChoices(first + (now ?: saved), failed = now == null && saved.isEmpty()))
+    } finally {
+        reading.cancel()
+    }
+}
+
+/** Your playlists, your radio collections and the YouTube Music account's playlists, read once [wanted]. */
 @Composable
 @androidx.annotation.OptIn(androidx.media3.common.util.UnstableApi::class)
-internal fun rememberMusicRowChoices(wanted: Boolean): List<MusicRowChoice>? {
+internal fun rememberMusicRowChoices(wanted: Boolean): MusicRowChoices {
     val context = LocalContext.current.applicationContext
-    val choices by produceState<List<MusicRowChoice>?>(null, wanted) {
+    val choices by produceState(MusicRowChoices(emptyList(), loading = true), wanted) {
         if (!wanted) return@produceState
         RadioCollections.init(context)
         val radio = RadioCollections.all.value.map {
             MusicRowChoice(MusicHomeFeed.RADIO_COLLECTION + it.id, it.name, it.stations.size, MusicRowSection.RADIO)
         }
-        value = try {
-            val music = InAppMusic.open(context)
-            withContext(Dispatchers.IO) {
+        fun List<MusicAccountPlaylist>.choices() =
+            map { MusicRowChoice(MusicHomeFeed.ACCOUNT_PLAYLIST + it.id, it.title, it.count, MusicRowSection.ACCOUNT) }
+        readMusicRowChoices(
+            radio = radio,
+            here = {
+                val music = InAppMusic.open(context)
                 music.musicLibrary.init(context)
-                val own = music.musicLibrary.playlists.value.map {
-                    MusicRowChoice(MusicHomeFeed.PLAYLIST + it.id, it.name, it.songs.size, MusicRowSection.OWN)
-                }
-                val account = music.musicAccountRepository
-                account.init(context)
-                val signedIn = if (account.isSignedIn()) account.library().getOrNull()?.playlists.orEmpty() else emptyList()
-                own + signedIn.map { MusicRowChoice(MusicHomeFeed.ACCOUNT_PLAYLIST + it.id, it.title, it.count, MusicRowSection.ACCOUNT) } + radio
-            }
-        } catch (cancel: CancellationException) {
-            throw cancel
-        } catch (e: Exception) {
-            Log.w("HomeMusicRows", "couldn't list playlists", e)
-            radio
-        }
+                music.musicAccountRepository.init(context)
+                MusicRowsHere(
+                    own = music.musicLibrary.playlists.value.map {
+                        MusicRowChoice(MusicHomeFeed.PLAYLIST + it.id, it.name, it.songs.size, MusicRowSection.OWN)
+                    },
+                    saved = music.musicAccountRepository.takeIf { it.isSignedIn() }?.let { it.savedLibrary()?.playlists.orEmpty().choices() }
+                )
+            },
+            account = { InAppMusic.open(context).musicAccountRepository.playlists().getOrThrow().choices() }
+        ).collect { value = it }
     }
     return choices
 }
 
 /** Add a Row's list of playlists and radio collections. */
 internal fun LazyListScope.musicRowChoices(
-    choices: List<MusicRowChoice>?,
+    choices: MusicRowChoices,
     first: FocusRequester,
     onFocused: (Int, Int) -> Unit,
     onPick: (MusicRowChoice) -> Unit
 ) {
-    if (choices.isNullOrEmpty()) {
-        emptyNote { stringResource(if (choices == null) R.string.home_rows_pick_music_loading else R.string.home_rows_pick_music_none) }
-        return
-    }
-    choices.forEachIndexed { i, choice ->
-        if (i == 0 || choices[i - 1].section != choice.section) item(key = "h_${choice.section}") { Heading(stringResource(choice.section.title)) }
+    val list = choices.list
+    list.forEachIndexed { i, choice ->
+        if (i == 0 || list[i - 1].section != choice.section) item(key = "h_${choice.section}") { Heading(stringResource(choice.section.title)) }
         item(key = choice.source) {
             // The list opens before it's filled: the first choice takes the highlight when it arrives.
             if (i == 0) LaunchedEffect(Unit) { runCatching { first.requestFocus() } }
@@ -85,11 +127,18 @@ internal fun LazyListScope.musicRowChoices(
                     pluralStringResource(if (choice.section == MusicRowSection.RADIO) R.plurals.radio_collection_station_count else R.plurals.home_rows_music_songs_count, it, it)
                 },
                 modifier = if (i == 0) Modifier.focusRequester(first) else Modifier,
-                onFocused = { onFocused(i + 1, choices.size) },
+                onFocused = { onFocused(i + 1, list.size) },
                 onClick = { onPick(choice) }
             )
         }
     }
+    val note = when {
+        choices.loading -> R.string.home_rows_pick_music_loading
+        choices.failed -> R.string.nutube_playlists_failed
+        list.isEmpty() -> R.string.home_rows_pick_music_none
+        else -> return
+    }
+    emptyNote { stringResource(note) }
 }
 
 /** Whether a Music row can be shuffled: rows of songs and pins; not lists of playlists or mixes, nor stations. */

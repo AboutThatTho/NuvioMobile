@@ -246,6 +246,8 @@
     <string name="launcher_settings_names_focused">"Po podświetleniu"</string>
     <string name="launcher_settings_app_background">"Tło aplikacji"</string>
     <string name="launcher_settings_background_glow">"Poświata"</string>
+    <string name="launcher_settings_background_app_colour">"Kolor aplikacji"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Za ekranem głównym, gdy aplikacja jest podświetlona: poświata w głównym kolorze tej aplikacji, na przykład czerwona dla YouTube."</string>
     <string name="launcher_settings_background_artwork">"Grafika aplikacji"</string>
     <string name="launcher_settings_wallpaper">"Własny obraz"</string>
     <string name="launcher_settings_home_desc_works">"Home na pilocie otwiera Nuvio. Wybierz, aby powtórzyć konfigurację."</string>

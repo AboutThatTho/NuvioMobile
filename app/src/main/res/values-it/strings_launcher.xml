@@ -244,6 +244,8 @@
     <string name="launcher_settings_names_focused">"Quando evidenziata"</string>
     <string name="launcher_settings_app_background">"Sfondo dell\'app"</string>
     <string name="launcher_settings_background_glow">"Bagliore"</string>
+    <string name="launcher_settings_background_app_colour">"Colore dell\'app"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Dietro la Home mentre un\'app è evidenziata: un bagliore nel colore principale di quell\'app, ad esempio rosso per YouTube."</string>
     <string name="launcher_settings_background_artwork">"Grafica dell\'app"</string>
     <string name="launcher_settings_wallpaper">"Immagine personalizzata"</string>
     <string name="launcher_settings_home_desc_works">"Home sul telecomando apre Nuvio. Seleziona per ripetere la configurazione."</string>

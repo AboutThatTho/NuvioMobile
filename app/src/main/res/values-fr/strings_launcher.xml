@@ -245,6 +245,8 @@
     <string name="launcher_settings_names_focused">"Quand sélectionnée"</string>
     <string name="launcher_settings_app_background">"Arrière-plan de l\'appli"</string>
     <string name="launcher_settings_background_glow">"Lueur"</string>
+    <string name="launcher_settings_background_app_colour">"Couleur de l\'appli"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Derrière l\'accueil quand une appli est sélectionnée : une lueur dans la couleur principale de cette appli, comme le rouge pour YouTube."</string>
     <string name="launcher_settings_background_artwork">"Illustration de l\'appli"</string>
     <string name="launcher_settings_wallpaper">"Image personnelle"</string>
     <string name="launcher_settings_home_desc_works">"Accueil sur votre télécommande ouvre Nuvio. Sélectionnez pour relancer la configuration."</string>

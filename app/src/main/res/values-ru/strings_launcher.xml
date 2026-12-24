@@ -244,6 +244,8 @@
     <string name="launcher_settings_names_focused">"При выделении"</string>
     <string name="launcher_settings_app_background">"Фон приложения"</string>
     <string name="launcher_settings_background_glow">"Свечение"</string>
+    <string name="launcher_settings_background_app_colour">"Цвет приложения"</string>
+    <string name="launcher_settings_background_app_colour_desc">"За главной, пока выделено приложение: свечение в основном цвете этого приложения, например красное для YouTube."</string>
     <string name="launcher_settings_background_artwork">"Обложка приложения"</string>
     <string name="launcher_settings_wallpaper">"Своя картинка"</string>
     <string name="launcher_settings_home_desc_works">"«Домой» на пульте открывает Nuvio. Выберите, чтобы пройти настройку ещё раз."</string>

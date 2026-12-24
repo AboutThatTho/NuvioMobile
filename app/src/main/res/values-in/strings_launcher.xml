@@ -241,6 +241,8 @@
     <string name="launcher_settings_names_focused">"Saat disorot"</string>
     <string name="launcher_settings_app_background">"Latar Aplikasi"</string>
     <string name="launcher_settings_background_glow">"Cahaya"</string>
+    <string name="launcher_settings_background_app_colour">"Warna Aplikasi"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Di belakang Beranda saat aplikasi disorot: cahaya dalam warna utama aplikasi itu, misalnya merah untuk YouTube."</string>
     <string name="launcher_settings_background_artwork">"Gambar aplikasi"</string>
     <string name="launcher_settings_wallpaper">"Gambar Khusus"</string>
     <string name="launcher_settings_home_desc_works">"Tombol Beranda di remote membuka Nuvio. Pilih untuk menjalankan penyiapan lagi."</string>

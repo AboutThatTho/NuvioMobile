@@ -242,6 +242,8 @@
     <string name="launcher_settings_names_focused">"ফোকাসে থাকলে"</string>
     <string name="launcher_settings_app_background">"অ্যাপের ব্যাকগ্রাউন্ড"</string>
     <string name="launcher_settings_background_glow">"আভা"</string>
+    <string name="launcher_settings_background_app_colour">"অ্যাপের রঙ"</string>
+    <string name="launcher_settings_background_app_colour_desc">"অ্যাপ হাইলাইট থাকলে হোমের পিছনে: সেই অ্যাপের মূল রঙে আভা, যেমন YouTube-এর জন্য লাল।"</string>
     <string name="launcher_settings_background_artwork">"অ্যাপের ছবি"</string>
     <string name="launcher_settings_wallpaper">"কাস্টম ছবি"</string>
     <string name="launcher_settings_home_desc_works">"রিমোটের হোম Nuvio খোলে। আবার সেটআপ চালাতে নির্বাচন করুন।"</string>

@@ -236,6 +236,8 @@
     <string name="launcher_settings_names_focused">"Quando em foco"</string>
     <string name="launcher_settings_app_background">"Fundo do app"</string>
     <string name="launcher_settings_background_glow">"Brilho"</string>
+    <string name="launcher_settings_background_app_colour">"Cor do app"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Atrás do Início enquanto um app está destacado: um brilho na cor principal desse app, como vermelho para o YouTube."</string>
     <string name="launcher_settings_background_artwork">"Arte do app"</string>
     <string name="launcher_settings_wallpaper">"Imagem personalizada"</string>
     <string name="launcher_settings_home_desc_works">"O Home do seu controle abre o Nuvio. Selecione para fazer a configuração de novo."</string>
