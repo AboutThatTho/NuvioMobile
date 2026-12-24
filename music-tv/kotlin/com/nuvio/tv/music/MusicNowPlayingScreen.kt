@@ -40,7 +40,6 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.Radio
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Repeat
 import androidx.compose.material.icons.filled.RepeatOne
@@ -48,8 +47,10 @@ import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
-import androidx.compose.material.icons.filled.Videocam
+import androidx.compose.material.icons.outlined.Radio
+import androidx.compose.material.icons.outlined.Videocam
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -104,7 +105,10 @@ import com.nuvio.tv.radio.RadioSongLike
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.rememberRadioLiked
 import com.nuvio.tv.ui.components.MenuBar
+import com.nuvio.tv.ui.components.NuvioTab
+import com.nuvio.tv.ui.components.NuvioTabRow
 import com.nuvio.tv.ui.components.pageBackground
+import com.nuvio.tv.ui.screens.player.LocalControlLabelAbove
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.util.spokenHeading
 import com.nuvio.tv.ui.util.tryRequestFocus
@@ -316,7 +320,8 @@ internal fun MusicNowPlayingScreen(
                     artwork = { width ->
                         androidx.compose.foundation.layout.BoxWithConstraints(
                             width,
-                            contentAlignment = Alignment.CenterStart
+                            // Beside the lyrics its top is level with their tabs.
+                            contentAlignment = if (sizes.scrolls) Alignment.CenterStart else Alignment.TopStart
                         ) {
                             // With a big Interface size the artwork shrinks to fit the height instead of
                             // being cut off; at normal sizes it stays as it is.
@@ -377,11 +382,12 @@ internal fun MusicNowPlayingScreen(
                                     )
                                 }
                             }
-                            Spacer(Modifier.height(10.dp))
-                            Row(
+                            // Room for the name over the highlighted button, clear of the artist.
+                            Spacer(Modifier.height(20.dp))
+                            CompositionLocalProvider(LocalControlLabelAbove provides true) { Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                modifier = Modifier.then(if (canOpenArtist) {
+                                horizontalArrangement = Arrangement.spacedBy(16.dp, if (onPhone) Alignment.CenterHorizontally else Alignment.Start),
+                                modifier = Modifier.fillMaxWidth().then(if (canOpenArtist) {
                                     Modifier.onPreviewKeyEvent { event ->
                                         if (event.type == KeyEventType.KeyDown &&
                                             event.key == Key.DirectionUp
@@ -396,35 +402,30 @@ internal fun MusicNowPlayingScreen(
                                     Modifier
                                 })
                             ) {
-                                MusicRoundButton(
-                                    named = true,
+                                MusicPlayerButton(
                                     icon = if (isLiked) Icons.Default.Favorite else Icons.Default.FavoriteBorder,
                                     label = if (isLiked) stringResource(R.string.music_p2_liked) else stringResource(R.string.music_p2_like),
-                                    modifier = Modifier.focusRequester(likeFocus),
+                                    focusRequester = likeFocus,
                                     active = isLiked,
                                     onClick = { if (station != null) RadioSongLike.likeOnAir(context, station) else song?.let(MusicLikes::toggle) }
                                 )
-                                MusicRoundButton(
-                                    named = true,
+                                MusicPlayerButton(
                                     icon = Icons.Default.PlaylistAdd,
                                     label = stringResource(R.string.music_screen_playlist),
                                     onClick = { if (song != null) panels.showPlaylistPicker = true }
                                 )
                                 song?.let { MusicNowPlayingPins(it) }
                                 if (song?.localUri == null) {
-                                    MusicRoundButton(
-                                        named = true,
-                                        icon = Icons.Default.Radio,
+                                    MusicPlayerButton(
+                                        icon = Icons.Outlined.Radio,
                                         label = stringResource(R.string.music_p2_radio),
                                         onClick = { song?.let { MusicPlayer.startRadio(it) } }
                                     )
                                 }
                                 if (state.videoAvailable && state.videoSong != null && song?.localUri == null) {
-                                    MusicRoundButton(
-                                        named = true,
-                                        icon = Icons.Default.Videocam,
+                                    MusicPlayerButton(
+                                        icon = Icons.Outlined.Videocam,
                                         label = stringResource(R.string.music_p2_music_video),
-                                        active = false,
                                         onClick = {
                                             state.videoSong?.let { video ->
                                                 MusicPlayer.pause()
@@ -433,7 +434,7 @@ internal fun MusicNowPlayingScreen(
                                         }
                                     )
                                 }
-                            }
+                            } }
 
                             Spacer(Modifier.height(8.dp))
                             val duration = state.durationMs.coerceAtLeast(1L)
@@ -517,9 +518,11 @@ internal fun MusicNowPlayingScreen(
                     },
                     panel = { shape ->
                         Column(shape) {
-                            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                                tabs.forEach { tab ->
-                                    MusicSubTab(label = stringResource(tab.labelRes), selected = nowTab == tab, onClick = { nowTab = tab })
+                            MusicNuvioSize {
+                                NuvioTabRow(compact = onPhone) {
+                                    tabs.forEach { tab ->
+                                        NuvioTab(stringResource(tab.labelRes), selected = nowTab == tab, onClick = { nowTab = tab }, compact = onPhone)
+                                    }
                                 }
                             }
                             Box(Modifier.fillMaxWidth().weight(1f).padding(top = 14.dp)) {

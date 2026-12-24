@@ -1,10 +1,11 @@
 package com.nuvio.tv.music
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CreateNewFolder
 import androidx.compose.material.icons.filled.PushPin
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material.icons.outlined.CreateNewFolder
+import androidx.compose.material.icons.outlined.PushPin
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -35,15 +36,14 @@ internal fun MusicNowPlayingPins(song: Song) {
         // A station that has played is in Recently Played, with its country and genres.
         val station = remember(id, recents) { RadioLibrary.find(id) ?: RadioStation(id, song.title, song.localUri.orEmpty(), song.thumbnailUrl) }
         val saved = favorites.any { it.id == id }
-        MusicRoundButton(
-            named = true, active = saved,
+        MusicPlayerButton(
+            active = saved,
             icon = if (saved) Icons.Default.Star else Icons.Default.StarBorder,
             label = stringResource(if (saved) R.string.radio_favorited else R.string.radio_favorite),
             onClick = { RadioLibrary.toggleFavorite(station) }
         )
-        MusicRoundButton(
-            named = true,
-            icon = Icons.Default.CreateNewFolder,
+        MusicPlayerButton(
+            icon = Icons.Outlined.CreateNewFolder,
             label = stringResource(R.string.radio_collections),
             onClick = { collecting = true }
         )
@@ -51,9 +51,9 @@ internal fun MusicNowPlayingPins(song: Song) {
     }
     val pin = remember(song.videoId) { MusicHomePin.of(song) }
     val pinned = pins.any { it.key == pin.key }
-    MusicRoundButton(
-        named = true, active = pinned,
-        icon = Icons.Default.PushPin,
+    MusicPlayerButton(
+        active = pinned,
+        icon = if (pinned) Icons.Default.PushPin else Icons.Outlined.PushPin,
         label = stringResource(if (pinned) R.string.music_pinned else R.string.music_pin),
         onClick = { MusicHomePins.toggle(context, pin) }
     )
