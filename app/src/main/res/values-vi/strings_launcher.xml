@@ -258,6 +258,8 @@
     <string name="launcher_settings_row_orientation_desc">"Ô ứng dụng ngang hoặc dọc trên hàng ứng dụng của Trang chủ và trang ứng dụng, bất kể thẻ poster dùng kiểu nào."</string>
     <string name="launcher_settings_row_size_desc">"Kích cỡ ứng dụng trên hàng ứng dụng của Trang chủ, theo các cỡ của thẻ poster."</string>
     <string name="launcher_settings_background_glow_desc">"Phía sau Trang chủ khi chọn ứng dụng: ánh sáng mờ theo màu chủ đề."</string>
+    <string name="launcher_settings_background_app_colour">"Màu ứng dụng"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Phía sau Trang chủ khi chọn ứng dụng: ánh sáng theo màu chính của ứng dụng đó, như màu đỏ cho YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Phía sau Trang chủ khi chọn ứng dụng: hình của chính ứng dụng đó, làm mờ."</string>
     <string name="launcher_settings_background_custom_desc">"Phía sau Trang chủ khi chọn ứng dụng: hình của riêng bạn."</string>
     <string name="launcher_settings_wallpaper_desc">"Hình từ bộ nhớ của TV hoặc ổ USB."</string>

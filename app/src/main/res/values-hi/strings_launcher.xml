@@ -252,6 +252,8 @@
     <string name="launcher_settings_row_orientation_desc">"होम की ऐप्स रो और ऐप्स पेज पर आड़ी या खड़ी ऐप टाइलें, पोस्टर कार्ड चाहे जैसे हों।"</string>
     <string name="launcher_settings_row_size_desc">"होम की ऐप्स रो में ऐप्स कितने बड़े हैं, पोस्टर कार्ड के आकारों में।"</string>
     <string name="launcher_settings_background_glow_desc">"ऐप हाइलाइट होने पर होम के पीछे: आपकी थीम के रंगों में हल्की चमक।"</string>
+    <string name="launcher_settings_background_app_colour">"ऐप का रंग"</string>
+    <string name="launcher_settings_background_app_colour_desc">"ऐप हाइलाइट होने पर होम के पीछे: उस ऐप के मुख्य रंग में चमक, जैसे YouTube के लिए लाल।"</string>
     <string name="launcher_settings_background_artwork_desc">"ऐप हाइलाइट होने पर होम के पीछे: उस ऐप की अपनी तस्वीर, धुंधली।"</string>
     <string name="launcher_settings_background_custom_desc">"ऐप हाइलाइट होने पर होम के पीछे: आपकी अपनी तस्वीर।"</string>
     <string name="launcher_settings_wallpaper_desc">"टीवी के स्टोरेज या USB ड्राइव से एक तस्वीर।"</string>

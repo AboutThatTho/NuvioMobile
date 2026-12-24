@@ -35,7 +35,7 @@ internal fun MusicSongMenu(
     song: Song,
     onPlay: () -> Unit,
     onClose: () -> Unit,
-    /** From Home: opens Music. */
+    /** From Home: opens the song in Music's Now Playing. */
     onOpenMusic: (() -> Unit)? = null
 ) {
     val context = LocalContext.current

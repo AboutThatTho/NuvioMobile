@@ -261,6 +261,8 @@
     <string name="launcher_settings_row_orientation_desc">"Liggende of staande app-tegels in de Apps-rij en op de Apps-pagina, wat de posterkaarten ook gebruiken."</string>
     <string name="launcher_settings_row_size_desc">"Hoe groot de apps in de Apps-rij zijn, in de maten van de posterkaarten."</string>
     <string name="launcher_settings_background_glow_desc">"Achter Home als een app is gemarkeerd: een zachte gloed in de kleuren van je thema."</string>
+    <string name="launcher_settings_background_app_colour">"App-kleur"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Achter Home als een app is gemarkeerd: een gloed in de hoofdkleur van die app, zoals rood voor YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Achter Home als een app is gemarkeerd: de illustratie van die app, vervaagd."</string>
     <string name="launcher_settings_background_custom_desc">"Achter Home als een app is gemarkeerd: een eigen afbeelding."</string>
     <string name="launcher_settings_wallpaper_desc">"Een afbeelding uit de opslag van je tv of van een USB-schijf."</string>

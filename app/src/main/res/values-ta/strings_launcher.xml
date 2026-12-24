@@ -257,6 +257,8 @@
     <string name="launcher_settings_row_orientation_desc">"முகப்பின் ஆப்ஸ் வரிசையிலும் ஆப்ஸ் பக்கத்திலும் கிடைமட்ட அல்லது செங்குத்து டைல்கள், போஸ்டர் அட்டைகள் எப்படி இருந்தாலும்."</string>
     <string name="launcher_settings_row_size_desc">"முகப்பின் ஆப்ஸ் வரிசையில் ஆப்ஸ் எவ்வளவு பெரியவை, போஸ்டர் அட்டைகளின் அளவுகளில்."</string>
     <string name="launcher_settings_background_glow_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: உங்கள் தீம் நிறங்களில் மங்கலான ஒளிர்வு."</string>
+    <string name="launcher_settings_background_app_colour">"ஆப்பின் நிறம்"</string>
+    <string name="launcher_settings_background_app_colour_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: அந்த ஆப்பின் முக்கிய நிறத்தில் ஒளிர்வு, YouTube-க்கு சிவப்பு போல."</string>
     <string name="launcher_settings_background_artwork_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: அந்த ஆப்பின் சொந்தப் படம், மங்கலாக."</string>
     <string name="launcher_settings_background_custom_desc">"ஆப் தேர்வில் இருக்கும்போது முகப்பின் பின்னால்: உங்கள் சொந்தப் படம்."</string>
     <string name="launcher_settings_wallpaper_desc">"டிவியின் சேமிப்பகம் அல்லது USB டிரைவில் உள்ள படம்."</string>

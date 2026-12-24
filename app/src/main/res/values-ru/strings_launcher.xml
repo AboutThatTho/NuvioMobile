@@ -258,6 +258,8 @@
     <string name="launcher_settings_row_orientation_desc">"Горизонтальные или вертикальные плитки в ряду приложений на главной и на странице приложений, независимо от вида постеров."</string>
     <string name="launcher_settings_row_size_desc">"Размер приложений в ряду на главной, в размерах карточек-постеров."</string>
     <string name="launcher_settings_background_glow_desc">"За главной, пока выделено приложение: мягкое свечение в цветах темы."</string>
+    <string name="launcher_settings_background_app_colour">"Цвет приложения"</string>
+    <string name="launcher_settings_background_app_colour_desc">"За главной, пока выделено приложение: свечение в основном цвете этого приложения, например красное для YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"За главной, пока выделено приложение: размытая обложка этого приложения."</string>
     <string name="launcher_settings_background_custom_desc">"За главной, пока выделено приложение: ваша картинка."</string>
     <string name="launcher_settings_wallpaper_desc">"Картинка из памяти телевизора или с USB-накопителя."</string>

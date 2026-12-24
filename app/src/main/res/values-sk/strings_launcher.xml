@@ -257,6 +257,8 @@
     <string name="launcher_settings_row_orientation_desc">"Dlaždice na šírku alebo na výšku v riadku aplikácií na Domov a na stránke aplikácií, bez ohľadu na karty s plagátmi."</string>
     <string name="launcher_settings_row_size_desc">"Aké veľké sú aplikácie v riadku na Domov, vo veľkostiach kariet s plagátmi."</string>
     <string name="launcher_settings_background_glow_desc">"Za Domov, kým je aplikácia zvýraznená: jemná žiara vo farbách témy."</string>
+    <string name="launcher_settings_background_app_colour">"Farba aplikácie"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Za Domov, kým je aplikácia zvýraznená: žiara v hlavnej farbe tej aplikácie, napríklad červená pre YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Za Domov, kým je aplikácia zvýraznená: jej vlastná grafika, rozmazaná."</string>
     <string name="launcher_settings_background_custom_desc">"Za Domov, kým je aplikácia zvýraznená: váš vlastný obrázok."</string>
     <string name="launcher_settings_wallpaper_desc">"Obrázok z úložiska televízora alebo USB disku."</string>

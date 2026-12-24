@@ -262,6 +262,8 @@
     <string name="launcher_settings_row_orientation_desc">"مربعات تطبيقات أفقية أو عمودية في صف التطبيقات في الرئيسية وصفحة التطبيقات، أيًا كان شكل بطاقات الملصقات."</string>
     <string name="launcher_settings_row_size_desc">"حجم التطبيقات في صف التطبيقات في الرئيسية، بأحجام بطاقات الملصقات نفسها."</string>
     <string name="launcher_settings_background_glow_desc">"خلف الرئيسية أثناء تحديد تطبيق: توهّج خافت بألوان السمة."</string>
+    <string name="launcher_settings_background_app_colour">"لون التطبيق"</string>
+    <string name="launcher_settings_background_app_colour_desc">"خلف الرئيسية أثناء تحديد تطبيق: توهّج باللون الرئيسي لذلك التطبيق، مثل الأحمر لـ YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"خلف الرئيسية أثناء تحديد تطبيق: صورة ذلك التطبيق مموّهة."</string>
     <string name="launcher_settings_background_custom_desc">"خلف الرئيسية أثناء تحديد تطبيق: صورة من اختيارك."</string>
     <string name="launcher_settings_wallpaper_desc">"صورة من تخزين التلفزيون أو قرص USB."</string>

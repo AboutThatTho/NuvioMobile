@@ -253,6 +253,8 @@
     <string name="launcher_settings_row_orientation_desc">"App-Kacheln im Quer- oder Hochformat in der Apps-Reihe und auf der Apps-Seite, unabhängig von den Posterkarten."</string>
     <string name="launcher_settings_row_size_desc">"Wie groß die Apps in der Apps-Reihe sind, in den Größen der Posterkarten."</string>
     <string name="launcher_settings_background_glow_desc">"Hinter der Startseite, während eine App markiert ist: ein sanftes Leuchten in den Farben deines Designs."</string>
+    <string name="launcher_settings_background_app_colour">"App-Farbe"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Hinter der Startseite, während eine App markiert ist: ein Leuchten in der Hauptfarbe dieser App, zum Beispiel Rot bei YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Hinter der Startseite, während eine App markiert ist: das unscharfe Bild dieser App."</string>
     <string name="launcher_settings_background_custom_desc">"Hinter der Startseite, während eine App markiert ist: ein eigenes Bild."</string>
     <string name="launcher_settings_wallpaper_desc">"Ein Bild aus dem Speicher des Fernsehers oder von einem USB-Laufwerk."</string>

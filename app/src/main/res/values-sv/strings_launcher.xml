@@ -254,6 +254,8 @@
     <string name="launcher_settings_row_orientation_desc">"Liggande eller stående apprutor på Hems apprad och appsidan, oavsett vad omslagskorten använder."</string>
     <string name="launcher_settings_row_size_desc">"Hur stora apparna är på Hems apprad, i omslagskortens storlekar."</string>
     <string name="launcher_settings_background_glow_desc">"Bakom Hem när en app är markerad: ett svagt sken i temats färger."</string>
+    <string name="launcher_settings_background_app_colour">"Appens färg"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Bakom Hem när en app är markerad: ett sken i appens huvudfärg, till exempel rött för YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Bakom Hem när en app är markerad: appens egen bild, suddig."</string>
     <string name="launcher_settings_background_custom_desc">"Bakom Hem när en app är markerad: en egen bild."</string>
     <string name="launcher_settings_wallpaper_desc">"En bild från TV:ns lagring eller en USB-enhet."</string>

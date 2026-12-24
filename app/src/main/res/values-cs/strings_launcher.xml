@@ -258,6 +258,8 @@
     <string name="launcher_settings_row_orientation_desc">"Dlaždice aplikací na šířku nebo na výšku v řádku na domovské stránce a na stránce aplikací, bez ohledu na karty plakátů."</string>
     <string name="launcher_settings_row_size_desc">"Jak velké jsou aplikace v řádku na domovské stránce, ve velikostech karet plakátů."</string>
     <string name="launcher_settings_background_glow_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: tlumená záře v barvách motivu."</string>
+    <string name="launcher_settings_background_app_colour">"Barva aplikace"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: záře v hlavní barvě té aplikace, třeba červená pro YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: rozostřená grafika té aplikace."</string>
     <string name="launcher_settings_background_custom_desc">"Za domovskou stránkou, když je aplikace zvýrazněná: váš vlastní obrázek."</string>
     <string name="launcher_settings_wallpaper_desc">"Obrázek z úložiště TV nebo z USB disku."</string>

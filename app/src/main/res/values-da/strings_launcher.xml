@@ -254,6 +254,8 @@
     <string name="launcher_settings_row_orientation_desc">"Vandrette eller lodrette app-felter i apprækken på Hjem og på Apps-siden, uanset hvad plakatkortene bruger."</string>
     <string name="launcher_settings_row_size_desc">"Hvor store apps er i apprækken på Hjem, i plakatkortenes størrelser."</string>
     <string name="launcher_settings_background_glow_desc">"Bag Hjem, mens en app er fremhævet: en dæmpet glød i dit temas farver."</string>
+    <string name="launcher_settings_background_app_colour">"Appens farve"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Bag Hjem, mens en app er fremhævet: en glød i appens hovedfarve, f.eks. rød for YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Bag Hjem, mens en app er fremhævet: appens egen illustration, sløret."</string>
     <string name="launcher_settings_background_custom_desc">"Bag Hjem, mens en app er fremhævet: dit eget billede."</string>
     <string name="launcher_settings_wallpaper_desc">"Et billede fra tv\'ets lager eller et USB-drev."</string>

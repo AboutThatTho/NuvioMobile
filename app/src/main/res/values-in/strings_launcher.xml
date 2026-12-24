@@ -255,6 +255,8 @@
     <string name="launcher_settings_row_orientation_desc">"Ubin aplikasi mendatar atau tegak di baris Aplikasi Beranda dan halaman Aplikasi, apa pun yang dipakai kartu poster."</string>
     <string name="launcher_settings_row_size_desc">"Besar aplikasi di baris Aplikasi Beranda, sesuai ukuran kartu poster."</string>
     <string name="launcher_settings_background_glow_desc">"Di belakang Beranda saat aplikasi disorot: cahaya redup dalam warna tema Anda."</string>
+    <string name="launcher_settings_background_app_colour">"Warna Aplikasi"</string>
+    <string name="launcher_settings_background_app_colour_desc">"Di belakang Beranda saat aplikasi disorot: cahaya dalam warna utama aplikasi itu, misalnya merah untuk YouTube."</string>
     <string name="launcher_settings_background_artwork_desc">"Di belakang Beranda saat aplikasi disorot: gambar aplikasi itu sendiri, diburamkan."</string>
     <string name="launcher_settings_background_custom_desc">"Di belakang Beranda saat aplikasi disorot: gambar milik Anda."</string>
     <string name="launcher_settings_wallpaper_desc">"Gambar dari penyimpanan TV atau drive USB."</string>

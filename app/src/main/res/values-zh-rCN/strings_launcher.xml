@@ -257,6 +257,8 @@
     <string name="launcher_settings_row_orientation_desc">"首页应用行和应用页面使用横向或纵向应用磁贴，不受海报卡片影响。"</string>
     <string name="launcher_settings_row_size_desc">"首页应用行中应用的大小，与海报卡片的尺寸相同。"</string>
     <string name="launcher_settings_background_glow_desc">"应用高亮时首页背后：主题颜色的柔和光晕。"</string>
+    <string name="launcher_settings_background_app_colour">"应用颜色"</string>
+    <string name="launcher_settings_background_app_colour_desc">"应用高亮时首页背后：该应用主色的光晕，例如 YouTube 为红色。"</string>
     <string name="launcher_settings_background_artwork_desc">"应用高亮时首页背后：该应用自己的插图，经过模糊处理。"</string>
     <string name="launcher_settings_background_custom_desc">"应用高亮时首页背后：你自己的图片。"</string>
     <string name="launcher_settings_wallpaper_desc">"来自电视存储或 USB 驱动器的图片。"</string>

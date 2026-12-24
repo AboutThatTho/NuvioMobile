@@ -149,7 +149,7 @@ internal object LauncherSetup {
     }
 
     /** A phone (narrow screen) is never asked to become the launcher. */
-    private fun isPhone(context: Context): Boolean {
+    internal fun isPhone(context: Context): Boolean {
         val c = context.resources.configuration
         // A TV is never a phone: most 1080p TV boxes report a 540dp short side.
         return (c.uiMode and android.content.res.Configuration.UI_MODE_TYPE_MASK) != android.content.res.Configuration.UI_MODE_TYPE_TELEVISION &&

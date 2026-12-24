@@ -257,6 +257,8 @@
     <string name="launcher_settings_row_orientation_desc">"首頁應用程式列和應用程式頁面使用橫向或直向圖塊，不受海報卡片影響。"</string>
     <string name="launcher_settings_row_size_desc">"首頁應用程式列中應用程式的大小，與海報卡片的尺寸相同。"</string>
     <string name="launcher_settings_background_glow_desc">"應用程式醒目顯示時首頁後方：主題顏色的柔和光暈。"</string>
+    <string name="launcher_settings_background_app_colour">"應用程式顏色"</string>
+    <string name="launcher_settings_background_app_colour_desc">"應用程式醒目顯示時首頁後方：該應用程式主色的光暈，例如 YouTube 為紅色。"</string>
     <string name="launcher_settings_background_artwork_desc">"應用程式醒目顯示時首頁後方：該應用程式自己的圖像，經過模糊處理。"</string>
     <string name="launcher_settings_background_custom_desc">"應用程式醒目顯示時首頁後方：你自己的圖片。"</string>
     <string name="launcher_settings_wallpaper_desc">"來自電視儲存空間或 USB 隨身碟的圖片。"</string>
