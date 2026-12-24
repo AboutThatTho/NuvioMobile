@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"Ruaj konfigurimin tim"</string>
     <string name="iptv_setup_sync_not_now">"Jo tani"</string>
     <string name="iptv_setup_sync_saved_title">"Keni një konfigurim të ruajtur Live TV"</string>
-    <string name="iptv_setup_sync_saved_body">"Ky TV ka edhe konfigurimin e vet. Kombino i mban listat e luajtjes dhe udhëzuesit nga të dyja. Përdor konfigurimin e ruajtur zëvendëson çfarë është në këtë TV."</string>
+    <string name="iptv_setup_sync_saved_body">"Kjo pajisje ka edhe konfigurimin e vet. Kombino i mban listat e luajtjes dhe udhëzuesit nga të dyja. Përdor konfigurimin e ruajtur zëvendëson çfarë është në këtë pajisje."</string>
     <string name="iptv_setup_sync_combine">"Kombino të dyja"</string>
     <string name="iptv_setup_sync_use_saved">"Përdor konfigurimin e ruajtur"</string>
     <string name="iptv_live_notice_switched_backup">%1$s nuk po funksionon tani. U kalua te %2$s nga %3$s.</string>

@@ -224,3 +224,4 @@ Everything since 1.2.6-beta.1.
 - Create Your Own Channel: the line of text under the title is gone, so the top of the page has room to breathe.
 - Create Your Own Channel: the "Kind" row is now called "Genre", in every language.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
+- Setup Sync's page now shows after you sign in even if you skip the launcher setup, and on phones and tablets. If you were already signed in without syncing, it shows once the next time you open the app.

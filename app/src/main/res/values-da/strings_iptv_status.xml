@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"Gem min opsætning"</string>
     <string name="iptv_setup_sync_not_now">"Ikke nu"</string>
     <string name="iptv_setup_sync_saved_title">"Du har en gemt Live TV-opsætning"</string>
-    <string name="iptv_setup_sync_saved_body">"Dette tv har også sin egen opsætning. Kombiner beholder playlisterne og guiderne fra begge. Brug den gemte opsætning erstatter det, der er på dette tv."</string>
+    <string name="iptv_setup_sync_saved_body">"Denne enhed har også sin egen opsætning. Kombiner beholder playlisterne og guiderne fra begge. Brug den gemte opsætning erstatter det, der er på denne enhed."</string>
     <string name="iptv_setup_sync_combine">"Kombiner begge"</string>
     <string name="iptv_setup_sync_use_saved">"Brug den gemte opsætning"</string>
     <string name="iptv_live_notice_switched_backup">%1$s virker ikke lige nu. Skiftede til %2$s fra %3$s.</string>

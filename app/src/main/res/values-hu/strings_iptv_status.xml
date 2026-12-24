@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"Beállításom mentése"</string>
     <string name="iptv_setup_sync_not_now">"Most nem"</string>
     <string name="iptv_setup_sync_saved_title">"Van egy mentett Live TV beállításod"</string>
-    <string name="iptv_setup_sync_saved_body">"Ennek a tévének is van saját beállítása. Az Egyesítés megtartja mindkettő lejátszási listáit és műsorújságjait. A Mentett beállítás használata lecseréli azt, ami ezen a tévén van."</string>
+    <string name="iptv_setup_sync_saved_body">"Ennek az eszköznek is van saját beállítása. Az Egyesítés megtartja mindkettő lejátszási listáit és műsorújságjait. A Mentett beállítás használata lecseréli azt, ami ezen az eszközön van."</string>
     <string name="iptv_setup_sync_combine">"Mindkettő egyesítése"</string>
     <string name="iptv_setup_sync_use_saved">"Mentett beállítás használata"</string>
     <string name="iptv_live_notice_switched_backup">%1$s most nem működik. Átváltva a(z) %2$s csatornára innen: %3$s.</string>

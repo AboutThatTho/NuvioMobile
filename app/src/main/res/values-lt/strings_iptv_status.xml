@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">„Išsaugoti mano sąranką“</string>
     <string name="iptv_setup_sync_not_now">„Ne dabar“</string>
     <string name="iptv_setup_sync_saved_title">„Turite išsaugotą Nuvio sąranką“</string>
-    <string name="iptv_setup_sync_saved_body">„Šis televizorius taip pat turi savo sąranką. „Sujungti“ išlaiko grojaraščius ir programas iš abiejų. „Naudoti išsaugotą sąranką“ pakeičia tai, kas yra šiame televizoriuje.“</string>
+    <string name="iptv_setup_sync_saved_body">„Šis įrenginys taip pat turi savo sąranką. „Sujungti“ išlaiko grojaraščius ir programas iš abiejų. „Naudoti išsaugotą sąranką“ pakeičia tai, kas yra šiame įrenginyje.“</string>
     <string name="iptv_setup_sync_combine">„Sujungti abi“</string>
     <string name="iptv_setup_sync_use_saved">„Naudoti išsaugotą sąranką“</string>
     <string name="iptv_live_notice_switched_backup">%1$s šiuo metu neveikia. Perjungta į %2$s iš %3$s.</string>

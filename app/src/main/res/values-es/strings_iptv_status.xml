@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"Guardar mi ajuste"</string>
     <string name="iptv_setup_sync_not_now">"Ahora no"</string>
     <string name="iptv_setup_sync_saved_title">"Tienes una configuración de Live TV guardada"</string>
-    <string name="iptv_setup_sync_saved_body">"Este televisor también tiene su propia configuración. Combinar conserva las listas y guías de ambas. Usar la configuración guardada sustituye lo que hay en este televisor."</string>
+    <string name="iptv_setup_sync_saved_body">"Este dispositivo también tiene su propia configuración. Combinar conserva las listas y guías de ambas. Usar la configuración guardada sustituye lo que hay en este dispositivo."</string>
     <string name="iptv_setup_sync_combine">"Combinar ambas"</string>
     <string name="iptv_setup_sync_use_saved">"Usar la configuración guardada"</string>
     <string name="iptv_live_notice_switched_backup">%1$s no funciona ahora mismo. Cambiado a %2$s desde %3$s.</string>

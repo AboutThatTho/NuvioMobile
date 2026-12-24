@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"حفظ إعداداتي"</string>
     <string name="iptv_setup_sync_not_now">"ليس الآن"</string>
     <string name="iptv_setup_sync_saved_title">"لديك إعدادات Live TV محفوظة"</string>
-    <string name="iptv_setup_sync_saved_body">"لهذا التلفاز إعداداته الخاصة أيضًا. «دمج» يحتفظ بقوائم التشغيل والأدلة من كليهما. «استخدام الإعدادات المحفوظة» يستبدل ما على هذا التلفاز."</string>
+    <string name="iptv_setup_sync_saved_body">"لهذا الجهاز إعداداته الخاصة أيضًا. «دمج» يحتفظ بقوائم التشغيل والأدلة من كليهما. «استخدام الإعدادات المحفوظة» يستبدل ما على هذا الجهاز."</string>
     <string name="iptv_setup_sync_combine">"دمج الاثنين"</string>
     <string name="iptv_setup_sync_use_saved">"استخدام الإعدادات المحفوظة"</string>
     <string name="iptv_live_notice_switched_backup">%1$s لا يعمل الآن. تم التبديل إلى %2$s من %3$s.</string>

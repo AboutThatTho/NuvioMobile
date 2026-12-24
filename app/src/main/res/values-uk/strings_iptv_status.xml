@@ -65,7 +65,7 @@
     <string name="iptv_setup_sync_save">"Зберегти моє налаштування"</string>
     <string name="iptv_setup_sync_not_now">"Не зараз"</string>
     <string name="iptv_setup_sync_saved_title">"У вас є збережене налаштування Live TV"</string>
-    <string name="iptv_setup_sync_saved_body">"Цей ТБ теж має власне налаштування. Об\'єднання зберігає плейлисти та гіди з обох. «Використати збережене налаштування» замінює те, що є на цьому ТБ."</string>
+    <string name="iptv_setup_sync_saved_body">"Цей пристрій теж має власне налаштування. Об\'єднання зберігає плейлисти та гіди з обох. «Використати збережене налаштування» замінює те, що є на цьому пристрої."</string>
     <string name="iptv_setup_sync_combine">"Об\'єднати обидва"</string>
     <string name="iptv_setup_sync_use_saved">"Використати збережене налаштування"</string>
     <string name="iptv_live_notice_switched_backup">%1$s зараз не працює. Перемкнуто на %2$s з %3$s.</string>
