@@ -262,6 +262,7 @@ Everything since 1.2.6-beta.1.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
 - After you sign in, Setup Sync's page now shows even if you skipped the launcher setup. If you were already signed in without syncing, it shows once the next time you open the app.
 - The app is now called "Nuvio Launcher" everywhere, in every language, with a new app icon, TV banner and logo in all six icon colors.
+- Latin American Spanish, Brazilian Portuguese and Tamil: The last few texts with the old app name now say Nuvio Launcher too.
 - Backups now save in Downloads › Nuvio Launcher. Backups you made before still show up under Restore.
 - The settings menus on Music, Sports, Recordings, Downloads, Calendar, Search and On Demand are shorter and open right at the button, like nuTube's.
 - The temperature beside Home's clock is easier to read over bright pictures.
