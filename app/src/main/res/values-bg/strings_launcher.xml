@@ -298,6 +298,7 @@
     <string name="launcher_settings_keep_override">"Поддържане на поемането включено"</string>
     <string name="launcher_settings_sync_part">"Стартер, nuTube и Музика"</string>
     <string name="launcher_settings_sync_part_description">"Плочките с приложения и подредбата им, скритите и преименуваните приложения, часовникът, страничното меню и картите в Начало, както и настройките на nuTube и Музика. Входовете остават на всеки телевизор."</string>
+    <string name="discover_sync_part_description">"Вашите оценки, миксове, запазени въпроси и настройките на „Открийте“, за всеки профил. AI ключът остава на всяко устройство."</string>
     <string name="button_mapper_configured_remote_buttons">"Настроени бутони на дистанционното"</string>
     <string name="button_mapper_home_default_active">"Начало (активен по подразбиране)"</string>
     <string name="button_mapper_maintenance">"Поддръжка"</string>

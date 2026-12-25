@@ -297,6 +297,7 @@
     <string name="launcher_settings_keep_override">"Laikyti perėmimą įjungtą"</string>
     <string name="launcher_settings_sync_part">"Paleidiklis, nuTube ir Muzika"</string>
     <string name="launcher_settings_sync_part_description">"Programų plytelės ir jų tvarka, paslėptos ir pervardytos programos, laikrodis, šoninis meniu ir Pagrindinio kortelės, nuTube ir Muzikos nustatymai. Prisijungimai lieka kiekviename TV."</string>
+    <string name="discover_sync_part_description">"Jūsų įvertinimai, miksai, išsaugoti klausimai ir „Atrasti“ nustatymai kiekvienam profiliui. DI raktas lieka kiekviename įrenginyje."</string>
     <string name="button_mapper_configured_remote_buttons">"Sukonfigūruoti pultelio mygtukai"</string>
     <string name="button_mapper_home_default_active">"Pradžia (numatytai aktyvus)"</string>
     <string name="button_mapper_maintenance">"Priežiūra"</string>

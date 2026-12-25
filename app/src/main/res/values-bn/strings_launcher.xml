@@ -299,6 +299,7 @@
     <string name="launcher_settings_keep_override">"ওভাররাইড চালু রাখুন"</string>
     <string name="launcher_settings_sync_part">"লঞ্চার, nuTube ও মিউজিক"</string>
     <string name="launcher_settings_sync_part_description">"অ্যাপ টাইল ও তার ক্রম, লুকানো ও নাম বদলানো অ্যাপ, ঘড়ি, সাইড মেনু ও হোম কার্ড, এবং nuTube ও মিউজিকের সেটিংস। সাইন-ইন প্রতিটি টিভিতে আলাদা থাকে।"</string>
+    <string name="discover_sync_part_description">"প্রতিটি প্রোফাইলের জন্য আপনার রেটিং, আপনার তৈরি চ্যানেল, সংরক্ষিত প্রশ্ন ও ডিসকভারের সেটিংস। AI কী প্রতিটি ডিভাইসেই থাকে।"</string>
     <string name="button_mapper_configured_remote_buttons">"কনফিগার করা রিমোট বোতাম"</string>
     <string name="button_mapper_home_default_active">"হোম (ডিফল্টে সক্রিয়)"</string>
     <string name="button_mapper_maintenance">"রক্ষণাবেক্ষণ"</string>

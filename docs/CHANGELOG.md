@@ -33,6 +33,7 @@ Everything since 1.3.0-beta.1.
 - On Demand: movies and shows are sorted into genres from a full genre list again.
 - Setup Sync and backups now include the channels you pinned in nuTube and the nuTube rows you hid.
 - A backup file now also keeps your remote's button shortcuts and the navigation sounds choice.
+- Setup Sync and backups now include Discover: your ratings, the channels you made, saved questions and its settings, for each profile. What two devices have is combined, and Discover has its own switch in Setup Sync.
 
 ## 1.3.0-beta.1
 

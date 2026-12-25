@@ -299,6 +299,7 @@
     <string name="launcher_settings_keep_override">"Drži preuzimanje uključenim"</string>
     <string name="launcher_settings_sync_part">"Pokretač, nuTube i Glazba"</string>
     <string name="launcher_settings_sync_part_description">"Pločice aplikacija i njihov redoslijed, skrivene i preimenovane aplikacije, sat, kartice bočnog izbornika i Početne te postavke nuTubea i Glazbe. Prijave ostaju na svakom TV-u."</string>
+    <string name="discover_sync_part_description">"Tvoje ocjene, miksevi, spremljena pitanja i postavke za Otkrij, za svaki profil. AI ključ ostaje na svakom uređaju."</string>
     <string name="button_mapper_configured_remote_buttons">"Postavljene tipke daljinskog"</string>
     <string name="button_mapper_home_default_active">"Home (zadano aktivno)"</string>
     <string name="button_mapper_maintenance">"Održavanje"</string>

@@ -300,6 +300,7 @@
     <string name="launcher_settings_keep_override">"保持接管開啟"</string>
     <string name="launcher_settings_sync_part">"啟動器、nuTube 和音樂"</string>
     <string name="launcher_settings_sync_part_description">"應用程式圖塊及其順序、隱藏和重新命名的應用程式、時鐘、側邊選單和首頁卡片，以及 nuTube 和音樂的設定。登入資訊保留在各台電視上。"</string>
+    <string name="discover_sync_part_description">"每個個人檔案的評分、混合清單、已儲存的提問和「探索」的設定。AI 金鑰保留在各台裝置上。"</string>
     <string name="button_mapper_configured_remote_buttons">"已設定的遙控器按鈕"</string>
     <string name="button_mapper_home_default_active">"主畫面鍵（預設啟用）"</string>
     <string name="button_mapper_maintenance">"維護"</string>

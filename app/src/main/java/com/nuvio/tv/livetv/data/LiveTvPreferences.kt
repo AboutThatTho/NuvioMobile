@@ -1094,6 +1094,7 @@ class LiveTvPreferences @Inject internal constructor(
                 if (SyncParts.partOf(name) !in setOf(SyncPart.LOGINS, SyncPart.VPN)) current.put(name, data.get(name))
             }
         } else data
+        preferenceSettings.combineBackup(setup)
         val changed = importFromSync(com.nuvio.tv.livetv.sync.projectXtreamBackupHosts(setup, currentPlaylists()))
         DeviceSettingsBackup.networkFolder(device)?.let { folder ->
             check(kotlinx.coroutines.withContext(Dispatchers.IO) { NetworkFolderStore.restoreFromBackup(context, folder) }) {

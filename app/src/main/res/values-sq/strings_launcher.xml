@@ -298,6 +298,7 @@
     <string name="launcher_settings_keep_override">"Mbaje marrjen aktive"</string>
     <string name="launcher_settings_sync_part">"Launcher-i, nuTube dhe Muzika"</string>
     <string name="launcher_settings_sync_part_description">"Pllakat e aplikacioneve dhe renditja e tyre, aplikacionet e fshehura dhe të riemërtuara, ora, menuja anësore dhe kartat e Faqes kryesore, si dhe cilësimet e nuTube dhe të Muzikës. Hyrjet mbeten në çdo televizor."</string>
+    <string name="discover_sync_part_description">"Vlerësimet, kanalet që krijuat, pyetjet e ruajtura dhe cilësimet e Zbulo, për çdo profil. Çelësi AI mbetet në çdo pajisje."</string>
     <string name="button_mapper_configured_remote_buttons">"Butonat e konfiguruar të telekomandës"</string>
     <string name="button_mapper_home_default_active">"Home (aktiv si parazgjedhje)"</string>
     <string name="button_mapper_maintenance">"Mirëmbajtja"</string>

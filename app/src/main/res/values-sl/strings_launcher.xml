@@ -299,6 +299,7 @@
     <string name="launcher_settings_keep_override">"Ohrani prevzem vklopljen"</string>
     <string name="launcher_settings_sync_part">"Zaganjalnik, nuTube in Glasba"</string>
     <string name="launcher_settings_sync_part_description">"Ploščice aplikacij in njihov vrstni red, skrite in preimenovane aplikacije, ura, stranski meni in kartice na strani Domov ter nastavitve nuTube in Glasbe. Prijave ostanejo na vsakem televizorju."</string>
+    <string name="discover_sync_part_description">"Vaše ocene, miksi, shranjena vprašanja in nastavitve za Odkrij, za vsak profil. Ključ UI ostane na vsaki napravi."</string>
     <string name="button_mapper_configured_remote_buttons">"Nastavljeni gumbi daljinca"</string>
     <string name="button_mapper_home_default_active">"Domov (privzeto vklopljen)"</string>
     <string name="button_mapper_maintenance">"Vzdrževanje"</string>

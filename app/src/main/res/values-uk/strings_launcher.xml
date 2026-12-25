@@ -300,6 +300,7 @@
     <string name="launcher_settings_keep_override">"Тримати перехоплення ввімкненим"</string>
     <string name="launcher_settings_sync_part">"Лаунчер, nuTube і Музика"</string>
     <string name="launcher_settings_sync_part_description">"Плитки застосунків та їхній порядок, приховані й перейменовані застосунки, годинник, бічне меню та картки Головної, а також налаштування nuTube і Музики. Дані входу залишаються на кожному телевізорі."</string>
+    <string name="discover_sync_part_description">"Ваші оцінки, мікси, збережені запитання та налаштування Навігатора — для кожного профілю. Ключ ШІ залишається на кожному пристрої."</string>
     <string name="button_mapper_configured_remote_buttons">"Налаштовані кнопки пульта"</string>
     <string name="button_mapper_home_default_active">"Додому (стандартно активна)"</string>
     <string name="button_mapper_maintenance">"Обслуговування"</string>

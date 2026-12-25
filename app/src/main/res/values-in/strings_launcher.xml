@@ -298,6 +298,7 @@
     <string name="launcher_settings_keep_override">"Jaga Pengambilalihan Tetap Aktif"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube, dan Musik"</string>
     <string name="launcher_settings_sync_part_description">"Ubin aplikasi dan urutannya, aplikasi yang disembunyikan dan diganti namanya, jam, menu samping dan kartu Beranda, serta pengaturan nuTube dan Musik. Status masuk tetap di masing-masing TV."</string>
+    <string name="discover_sync_part_description">"Penilaian, campuran, pertanyaan tersimpan, dan pengaturan Penemuan Anda, untuk tiap profil. Kunci AI tetap di masing-masing perangkat."</string>
     <string name="button_mapper_configured_remote_buttons">"Tombol Remote yang Dikonfigurasi"</string>
     <string name="button_mapper_home_default_active">"Beranda (Aktif secara Default)"</string>
     <string name="button_mapper_maintenance">"Pemeliharaan"</string>

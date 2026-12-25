@@ -10,7 +10,7 @@ Nuvio One uses a Nuvio account for sign-in. Account authentication is handled by
 
 ## Live TV setup sync
 
-If you connect Google Drive for Setup Sync, the app stores your setup (playlist and EPG definitions, favorites, hidden groups, sports and calendar choices, look/layout settings, and VPN profiles if you turn that part on) in a private app folder in your own Google Drive. It goes from your device to Google and nowhere else. IPTV usernames and passwords are part of that setup unless you turn that part off. The app does not add encryption of its own to the file: it is protected by your Google account. You can choose what is synced, disconnect, or delete the saved copy at any time from Settings → Account & Profiles → Sync to your other devices.
+If you connect Google Drive for Setup Sync, the app stores your setup (playlist and EPG definitions, favorites, hidden groups, sports and calendar choices, look/layout settings, Discover ratings, channels you made there and saved questions, and VPN profiles if you turn that part on) in a private app folder in your own Google Drive. It goes from your device to Google and nowhere else. IPTV usernames and passwords are part of that setup unless you turn that part off. The app does not add encryption of its own to the file: it is protected by your Google account. You can choose what is synced, disconnect, or delete the saved copy at any time from Settings → Account & Profiles → Sync to your other devices.
 
 ## Google Drive (optional)
 

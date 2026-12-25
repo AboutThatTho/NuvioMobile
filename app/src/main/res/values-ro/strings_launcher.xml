@@ -299,6 +299,7 @@
     <string name="launcher_settings_keep_override">"Păstrează preluarea pornită"</string>
     <string name="launcher_settings_sync_part">"Lansator, nuTube și Muzică"</string>
     <string name="launcher_settings_sync_part_description">"Dalele de aplicații și ordinea lor, aplicațiile ascunse și redenumite, ceasul, cardurile din meniul lateral și din Acasă și setările nuTube și Muzică. Conectările rămân pe fiecare TV."</string>
+    <string name="discover_sync_part_description">"Evaluările, mixurile, întrebările salvate și setările Descoperă, pentru fiecare profil. Cheia AI rămâne pe fiecare dispozitiv."</string>
     <string name="button_mapper_configured_remote_buttons">"Butoane configurate ale telecomenzii"</string>
     <string name="button_mapper_home_default_active">"Home (activ implicit)"</string>
     <string name="button_mapper_maintenance">"Întreținere"</string>

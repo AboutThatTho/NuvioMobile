@@ -388,7 +388,7 @@ class LiveTvCloudSync @Inject constructor(
                     if (!prefs.syncHasSources(local) && !CloudPreferencePatch.hasChoices(parts.strip(local), false)) {
                         // A TV with nothing set up, signing in to an account that has a setup.
                         receiveSwitches(uid, remote.data)
-                        applyShared(uid, remote.data)
+                        applyShared(uid, DiscoverSync.withLocalItems(remote.data, local))
                         saved(uid, remote.data, emptySet())
                         setEnabled(uid, true)
                         _state.value = _state.value.copy(
@@ -570,7 +570,9 @@ class LiveTvCloudSync @Inject constructor(
         if (rules.switches.values.none { it.startsWith("L1") || it.startsWith("R1") }) return withSwitches(merged)
         fun json(data: JSONObject) = Json.parseToJsonElement(data.toString()) as JsonObject
         val result = AccountSwitches.enabledValues(rules, json(merged), json(local), json(remote)) { SyncParts.partOf(it)?.name }
-        return withSwitches(JSONObject(result.toString()))
+        val out = JSONObject(result.toString())
+        merged.keys().forEach { if (DiscoverSync.combines(it)) out.put(it, merged.get(it)) }
+        return withSwitches(out)
     }
 
     private fun initialUpload(local: JSONObject): JSONObject =

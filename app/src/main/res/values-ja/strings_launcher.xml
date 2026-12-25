@@ -299,6 +299,7 @@
     <string name="launcher_settings_keep_override">"引き継ぎをオンに保つ"</string>
     <string name="launcher_settings_sync_part">"ランチャー、nuTube、音楽"</string>
     <string name="launcher_settings_sync_part_description">"アプリタイルと並び順、非表示や名前を変えたアプリ、時計、サイドメニューとホームのカード、nuTubeと音楽の設定。ログインは各テレビに残ります。"</string>
+    <string name="discover_sync_part_description">"プロフィールごとの評価、ミックス、保存した質問、ディスカバーの設定。AIキーは各デバイスに残ります。"</string>
     <string name="button_mapper_configured_remote_buttons">"設定済みのリモコンボタン"</string>
     <string name="button_mapper_home_default_active">"Home(デフォルトで有効)"</string>
     <string name="button_mapper_maintenance">"メンテナンス"</string>

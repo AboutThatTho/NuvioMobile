@@ -294,6 +294,7 @@
     <string name="launcher_settings_keep_override">"Hold overtakelsen på"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube og Musikk"</string>
     <string name="launcher_settings_sync_part_description">"Appfliser og rekkefølgen deres, skjulte og omdøpte apper, klokken, sidemenyen og kort på Hjem, og innstillingene for nuTube og Musikk. Pålogginger blir på hver TV."</string>
+    <string name="discover_sync_part_description">"Vurderingene, miksene, de lagrede spørsmålene dine og innstillingene for Oppdagelse, for hver profil. KI-nøkkelen blir på hver enhet."</string>
     <string name="button_mapper_configured_remote_buttons">"Konfigurerte knapper på fjernkontrollen"</string>
     <string name="button_mapper_home_default_active">"Hjem (aktiv som standard)"</string>
     <string name="button_mapper_maintenance">"Vedlikehold"</string>

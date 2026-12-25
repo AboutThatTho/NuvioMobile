@@ -303,6 +303,7 @@
     <string name="launcher_settings_keep_override">"Utrzymuj przejęcie włączone"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube i Muzyka"</string>
     <string name="launcher_settings_sync_part_description">"Kafelki aplikacji i ich kolejność, ukryte i przemianowane aplikacje, zegar, menu boczne i karty ekranu głównego oraz ustawienia nuTube i Muzyki. Logowania zostają na każdym telewizorze."</string>
+    <string name="discover_sync_part_description">"Twoje oceny, miksy, zapisane pytania i ustawienia sekcji Odkrywaj, dla każdego profilu. Klucz AI zostaje na każdym urządzeniu."</string>
     <string name="button_mapper_configured_remote_buttons">"Skonfigurowane przyciski pilota"</string>
     <string name="button_mapper_home_default_active">"Home (domyślnie aktywny)"</string>
     <string name="button_mapper_maintenance">"Konserwacja"</string>

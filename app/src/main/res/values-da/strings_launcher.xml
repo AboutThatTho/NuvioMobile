@@ -297,6 +297,7 @@
     <string name="launcher_settings_keep_override">"Hold overtagelsen slået til"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube og Musik"</string>
     <string name="launcher_settings_sync_part_description">"App-felter og deres rækkefølge, skjulte og omdøbte apps, uret, sidemenuen og kort på Hjem samt indstillingerne for nuTube og Musik. Logins bliver på hvert tv."</string>
+    <string name="discover_sync_part_description">"Dine bedømmelser, miks, gemte spørgsmål og indstillingerne for Opdag, for hver profil. AI-nøglen bliver på hver enhed."</string>
     <string name="button_mapper_configured_remote_buttons">"Konfigurerede fjernbetjeningsknapper"</string>
     <string name="button_mapper_home_default_active">"Hjem (aktiv som standard)"</string>
     <string name="button_mapper_maintenance">"Vedligeholdelse"</string>

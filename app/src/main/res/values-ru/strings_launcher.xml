@@ -301,6 +301,7 @@
     <string name="launcher_settings_keep_override">"Не выключать перехват"</string>
     <string name="launcher_settings_sync_part">"Лаунчер, nuTube и Музыка"</string>
     <string name="launcher_settings_sync_part_description">"Плитки приложений и их порядок, скрытые и переименованные приложения, часы, карточки бокового меню и главной, настройки nuTube и Музыки. Входы в аккаунты остаются на каждом телевизоре."</string>
+    <string name="discover_sync_part_description">"Ваши оценки, миксы, сохранённые вопросы и настройки Навигатора — для каждого профиля. Ключ ИИ остаётся на каждом устройстве."</string>
     <string name="button_mapper_configured_remote_buttons">"Настроенные кнопки пульта"</string>
     <string name="button_mapper_home_default_active">"«Домой» (активна по умолчанию)"</string>
     <string name="button_mapper_maintenance">"Обслуживание"</string>

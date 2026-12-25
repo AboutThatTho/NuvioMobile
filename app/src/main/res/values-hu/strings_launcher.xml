@@ -300,6 +300,7 @@
     <string name="launcher_settings_keep_override">"Felülbírálás bekapcsolva tartása"</string>
     <string name="launcher_settings_sync_part">"Indító, nuTube és Zene"</string>
     <string name="launcher_settings_sync_part_description">"Alkalmazáscsempék és sorrendjük, rejtett és átnevezett alkalmazások, az óra, az oldalmenü és a Kezdőlap kártyái, valamint a nuTube és a Zene beállításai. A bejelentkezések TV-nként maradnak."</string>
+    <string name="discover_sync_part_description">"Az értékeléseid, mixeid, mentett kérdéseid és a Felfedezés beállításai, profilonként. Az AI-kulcs minden eszközön helyben marad."</string>
     <string name="button_mapper_configured_remote_buttons">"Beállított távirányítógombok"</string>
     <string name="button_mapper_home_default_active">"Home (alapból aktív)"</string>
     <string name="button_mapper_maintenance">"Karbantartás"</string>

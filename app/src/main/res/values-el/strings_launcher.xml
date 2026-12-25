@@ -300,6 +300,7 @@
     <string name="launcher_settings_keep_override">"Διατήρηση παράκαμψης ενεργής"</string>
     <string name="launcher_settings_sync_part">"Εκκινητής, nuTube και Μουσική"</string>
     <string name="launcher_settings_sync_part_description">"Πλακίδια εφαρμογών και η σειρά τους, κρυφές και μετονομασμένες εφαρμογές, το ρολόι, κάρτες πλευρικού μενού και Αρχικής και οι ρυθμίσεις του nuTube και της Μουσικής. Οι συνδέσεις μένουν σε κάθε τηλεόραση."</string>
+    <string name="discover_sync_part_description">"Οι βαθμολογίες, τα μείγματα, οι αποθηκευμένες ερωτήσεις σας και οι ρυθμίσεις της Ανακάλυψης, για κάθε προφίλ. Το κλειδί AI μένει σε κάθε συσκευή."</string>
     <string name="button_mapper_configured_remote_buttons">"Ρυθμισμένα κουμπιά τηλεχειριστηρίου"</string>
     <string name="button_mapper_home_default_active">"Home (ενεργό από προεπιλογή)"</string>
     <string name="button_mapper_maintenance">"Συντήρηση"</string>

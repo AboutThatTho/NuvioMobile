@@ -532,7 +532,9 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/livetv/sync
 
 - `DriveSetupFile.kt`: DriveSave, DriveCopy, DriveSetupFile
+- `LauncherDeviceBackup.kt`: LauncherDeviceBackup
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
+- `NuTubeListMerge.kt`: NuTubeListMerge
 
 ## tv/livetv/thumbs
 
@@ -1326,7 +1328,9 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/sync
 
 - `DriveSetupFileTest.kt`: DriveSetupFileTest
+- `LauncherDeviceBackupTest.kt`: LauncherDeviceBackupTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
+- `NuTubeListMergeTest.kt`: NuTubeListMergeTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/thumbs
 
@@ -3094,13 +3098,12 @@ shared helpers: `docs/HELPERS.md`.
 - `CloudSpotTags.kt`: CloudSpotTags
 - `CloudSyncHost.kt`: CloudSyncEntryPoint, CloudSyncHost(), rememberCloudSync(), CloudSyncQuestion()
 - `DeviceSettingsBackup.kt`: DeviceSettingsBackup
+- `DiscoverSync.kt`: DiscoverSync, DiscoverList
 - `DriveBackupRead.kt`: DriveBackupRead
 - `GuideBadgeSync.kt`: GuideBadgeSync
-- `LauncherDeviceBackup.kt`: LauncherDeviceBackup
 - `LiveTvBackupFile.kt`: LiveTvBackupFile
 - `LiveTvCloudSync.kt`: CloudSyncState, CloudPrompt, CloudChoice, LiveTvCloudSync
 - `LiveTvDriveSync.kt`: DriveSyncState, SignInPrompt, DriveAccount, LiveTvDriveSync
-- `NuTubeListMerge.kt`: NuTubeListMerge
 - `PlaybackSettingsBackup.kt`: PlaybackSettingsBackup
 - `SetupSyncProjection.kt`: SetupSyncProjection
 - `SportsFollowsSync.kt`: SportsFollowsSync

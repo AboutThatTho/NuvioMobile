@@ -302,6 +302,7 @@
     <string name="launcher_settings_keep_override">"Garder le remplacement actif"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube et Musique"</string>
     <string name="launcher_settings_sync_part_description">"Les tuiles d\'applis et leur ordre, les applis masquées et renommées, l\'horloge, le menu latéral et les cartes d\'accueil, ainsi que les réglages de nuTube et de Musique. Les connexions restent sur chaque TV."</string>
+    <string name="discover_sync_part_description">"Vos notes, vos mix, vos questions enregistrées et les réglages de Découvrir, pour chaque profil. La clé d\'IA reste sur chaque appareil."</string>
     <string name="button_mapper_configured_remote_buttons">"Boutons de télécommande configurés"</string>
     <string name="button_mapper_home_default_active">"Accueil (actif par défaut)"</string>
     <string name="button_mapper_maintenance">"Maintenance"</string>

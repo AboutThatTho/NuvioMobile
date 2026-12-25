@@ -305,6 +305,7 @@
     <string name="launcher_settings_keep_override">"إبقاء التجاوز مفعّلًا"</string>
     <string name="launcher_settings_sync_part">"اللانشر وnuTube والموسيقى"</string>
     <string name="launcher_settings_sync_part_description">"مربعات التطبيقات وترتيبها، والتطبيقات المخفية والمعاد تسميتها، والساعة، والقائمة الجانبية وبطاقات الرئيسية، وإعدادات nuTube والموسيقى. تبقى عمليات تسجيل الدخول على كل تلفزيون."</string>
+    <string name="discover_sync_part_description">"تقييماتك ومزيجاتك وأسئلتك المحفوظة وإعدادات الاستكشاف، لكل ملف شخصي. يبقى مفتاح الذكاء الاصطناعي على كل جهاز."</string>
     <string name="button_mapper_configured_remote_buttons">"أزرار جهاز التحكم المُعدّة"</string>
     <string name="button_mapper_home_default_active">"Home (مفعّل افتراضيًا)"</string>
     <string name="button_mapper_maintenance">"الصيانة"</string>

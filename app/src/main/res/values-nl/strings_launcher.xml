@@ -304,6 +304,7 @@
     <string name="launcher_settings_keep_override">"Overname aan houden"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube en Muziek"</string>
     <string name="launcher_settings_sync_part_description">"App-tegels en hun volgorde, verborgen en hernoemde apps, de klok, het zijmenu en de kaarten op Home, en de instellingen van nuTube en Muziek. Aanmeldingen blijven op elke tv."</string>
+    <string name="discover_sync_part_description">"Je beoordelingen, mixen, opgeslagen vragen en de instellingen van Ontdekken, per profiel. De AI-sleutel blijft op elk apparaat."</string>
     <string name="button_mapper_configured_remote_buttons">"Ingestelde knoppen"</string>
     <string name="button_mapper_home_default_active">"Home (standaard actief)"</string>
     <string name="button_mapper_maintenance">"Onderhoud"</string>

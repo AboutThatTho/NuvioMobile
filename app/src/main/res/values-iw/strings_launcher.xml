@@ -303,6 +303,7 @@
     <string name="launcher_settings_keep_override">"להשאיר את העקיפה פעילה"</string>
     <string name="launcher_settings_sync_part">"מסך הפתיחה, nuTube ומוזיקה"</string>
     <string name="launcher_settings_sync_part_description">"אריחי האפליקציות והסדר שלהם, אפליקציות מוסתרות ועם שם שונה, השעון, הכרטיסים בתפריט הצד ובמסך הבית, וההגדרות של nuTube ומוזיקה. ההתחברויות נשארות בכל טלוויזיה."</string>
+    <string name="discover_sync_part_description">"הדירוגים, המיקסים, השאלות השמורות וההגדרות של גילוי, לכל פרופיל. מפתח ה-AI נשאר בכל מכשיר."</string>
     <string name="button_mapper_configured_remote_buttons">"לחצני שלט שהוגדרו"</string>
     <string name="button_mapper_home_default_active">"Home (פעיל כברירת מחדל)"</string>
     <string name="button_mapper_maintenance">"תחזוקה"</string>

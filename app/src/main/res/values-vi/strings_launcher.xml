@@ -301,6 +301,7 @@
     <string name="launcher_settings_keep_override">"Luôn bật ghi đè"</string>
     <string name="launcher_settings_sync_part">"Trình khởi chạy, nuTube và Âm nhạc"</string>
     <string name="launcher_settings_sync_part_description">"Ô ứng dụng và thứ tự, ứng dụng đã ẩn và đổi tên, đồng hồ, thẻ ở menu bên và Trang chủ, cùng cài đặt của nuTube và Âm nhạc. Thông tin đăng nhập ở lại từng TV."</string>
+    <string name="discover_sync_part_description">"Đánh giá, bản trộn, câu hỏi đã lưu và cài đặt Khám phá của bạn, cho từng hồ sơ. Khóa AI ở lại trên từng thiết bị."</string>
     <string name="button_mapper_configured_remote_buttons">"Các nút điều khiển đã cấu hình"</string>
     <string name="button_mapper_home_default_active">"Home (mặc định đang bật)"</string>
     <string name="button_mapper_maintenance">"Bảo trì"</string>

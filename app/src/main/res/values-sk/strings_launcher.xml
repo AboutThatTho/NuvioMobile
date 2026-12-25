@@ -300,6 +300,7 @@
     <string name="launcher_settings_keep_override">"Udržiavať prevzatie zapnuté"</string>
     <string name="launcher_settings_sync_part">"Spúšťač, nuTube a Hudba"</string>
     <string name="launcher_settings_sync_part_description">"Dlaždice aplikácií a ich poradie, skryté a premenované aplikácie, hodiny, karty bočného menu a Domov a nastavenia nuTube a Hudby. Prihlásenia ostávajú na každom televízore."</string>
+    <string name="discover_sync_part_description">"Vaše hodnotenia, mixy, uložené otázky a nastavenia sekcie Objavovať, pre každý profil. Kľúč AI zostáva na každom zariadení."</string>
     <string name="button_mapper_configured_remote_buttons">"Nastavené tlačidlá ovládača"</string>
     <string name="button_mapper_home_default_active">"Home (predvolene aktívne)"</string>
     <string name="button_mapper_maintenance">"Údržba"</string>

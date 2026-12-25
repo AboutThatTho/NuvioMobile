@@ -297,6 +297,7 @@
     <string name="launcher_settings_keep_override">"Håll övertagandet på"</string>
     <string name="launcher_settings_sync_part">"Startapp, nuTube och Musik"</string>
     <string name="launcher_settings_sync_part_description">"Apprutor och deras ordning, dolda och omdöpta appar, klockan, kort i sidomenyn och på Hem samt inställningar för nuTube och Musik. Inloggningar stannar på varje TV."</string>
+    <string name="discover_sync_part_description">"Dina betyg, mixar, sparade frågor och inställningarna för Utforska, för varje profil. AI-nyckeln stannar på varje enhet."</string>
     <string name="button_mapper_configured_remote_buttons">"Inställda knappar på fjärrkontrollen"</string>
     <string name="button_mapper_home_default_active">"Home (aktiv som standard)"</string>
     <string name="button_mapper_maintenance">"Underhåll"</string>
