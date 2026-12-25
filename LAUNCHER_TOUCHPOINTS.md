@@ -33,6 +33,7 @@ To check whether a bug is ours or Nuvio TV's, build the upstream commit. If the 
 |---|---|
 | `MainActivity.kt` | About 60 lines: a `launcher` delegate property and calls to it from `onCreate`, `onResume`, `onNewIntent`, `onWindowFocusChanged`, `dispatchKeyEvent`; one `LauncherNavigationEffects` call; the setup-wizard gate; an Apps menu entry; Back never exits (two Back handlers, exit handler); the profile in the pill and in the collapsed rail |
 | `ModernSidebarBlurPanel.kt` | Nuvio TV Thor: the sidebar items sit in a scrolling column, so a long sidebar never spills over the profile or off the screen (the same change is in `MainActivity.kt`'s legacy sidebar) |
+| `ui/screens/player/PlayerScreen.kt` | Nuvio TV Thor: while Live TV's guide is open over a channel, the picture shrinks into the top-right corner (reusing the post-play window's animation), so you see what's playing while you browse |
 | `NuvioApplication.kt` | The services needed only after start-up are injected lazily and started off the main thread, so the accessibility service can bind early. The largest remaining hook |
 | `AndroidManifest.xml` | The six app icons are `activity-alias` entries (the Home and accessibility task must be shared) and `MainActivity` is `singleTask` |
 | `full/AndroidManifest.xml` | `WRITE_SECURE_SETTINGS`, for the on-device ADB setup (not in the Play Store flavor) |
