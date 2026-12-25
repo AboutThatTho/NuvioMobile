@@ -96,7 +96,7 @@ internal object ThemeWebPage {
   <input id="file" class="file" type="file" accept=".json,application/json">
   <label class="btn" for="file" style="margin-top:.75rem">${text(R.string.my_themes_web_choose)}</label>
   <h2>${text(R.string.my_themes_web_make)}</h2>
-  <p>${text(R.string.my_themes_web_make_about)}</p>
+  <p id="about">${text(R.string.my_themes_web_make_about)}</p>
   <div id="look"><div>
     <span class="on">${text(R.string.my_themes_web_menu)}</span>
     <span>${text(R.string.my_themes_web_card)}<small>${text(R.string.my_themes_web_quiet)}</small></span>
@@ -183,6 +183,7 @@ el('save').addEventListener('click', () => {
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 });
 start();
+if (window.NuvioApp) el('about').hidden = true; // It speaks of the TV
 </script>
 ${WebPageDirection.AUTO_DIRECTION_SCRIPT}
 </body>

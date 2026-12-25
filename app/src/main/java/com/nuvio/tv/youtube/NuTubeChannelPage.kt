@@ -272,6 +272,7 @@ internal fun NuTubeChannelHeader(
                 com.nuvio.tv.ui.screens.detail.PlayButton(
                     text = stringResource(R.string.nutube_channel_play_newest),
                     onClick = { viewModel.openCard(newest, state.rows.first { newest in it.items }.items, onPlay) },
+                    modifier = Modifier.weight(1f, fill = false), // As wide as a phone allows, with room for the two beside it
                     focusRequester = firstButton
                 )
             }

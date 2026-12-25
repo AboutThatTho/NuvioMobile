@@ -823,7 +823,7 @@ private fun NavigableList(
             verticalArrangement = Arrangement.spacedBy(if (entries.firstOrNull()?.comment != null) 0.dp else 8.dp)
         ) {
             itemsIndexed(entries) { index, entry ->
-                val isSelected = index == selected && !onHeader
+                val isSelected = index == selected && !onHeader && com.nuvio.tv.mobile.keyHintsShown // Touch has no highlight
                 // Phone: tap a row, or press and hold it (likes a comment)
                 val touch = Modifier.mobileTap(onClick = { selected = index; entry.onClick() }, onLongPress = { entry.onLongClick?.invoke() })
                     .spokenTap(Role.Button, onHold = entry.onLongClick) { selected = index; entry.onClick() }

@@ -58,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -516,6 +517,12 @@ internal fun ShortsPlayer(
                     Box(Modifier.fillMaxHeight().fillMaxWidth(progress).background(Color.White))
                 }
             }
+
+            // Upright they are over the picture: a shade under them, so they can be read on a bright one.
+            if (upright) Box(
+                Modifier.align(Alignment.BottomStart).fillMaxWidth().height(maxHeight * 0.4f)
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))))
+            )
 
             // Title, channel, Subscribe and the buttons, beside the Short (lower half, like YouTube).
             val about = info.info

@@ -7,7 +7,9 @@ One plain line per change, added in the commit that makes it. This is the source
 Everything since 1.3.0-beta.1.
 
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
-- Phones and tablets: Reorder Home Catalogs uses the full width, so long names fit.
+- Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
+- Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.
+- Phones and tablets: the title and buttons over a Short are easier to read on a bright video.
 - nuTube's channel, comment and Shorts buttons match the rest of the app and follow your theme.
 - The marks for the playing source, episode and speed in the player use your accent color instead of gray.
 

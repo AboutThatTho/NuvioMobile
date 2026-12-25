@@ -429,7 +429,7 @@ fun AddonManagerScreen(
                 .fillMaxSize()
                 .focusRestorer(deleteRestoreFallback ?: surfaceFocusRequester).settingsArrowRoom(addonOrderScrollState),
             scrollState = addonOrderScrollState,
-            contentPadding = PaddingValues(horizontal = 36.dp, vertical = 28.dp),
+            contentPadding = PaddingValues(horizontal = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.lg else 36.dp, vertical = 28.dp),
             header = {
                 Column(verticalArrangement = Arrangement.spacedBy(20.dp)) {
             Text(

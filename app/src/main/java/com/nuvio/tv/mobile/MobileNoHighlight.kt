@@ -71,6 +71,8 @@ private fun focusedBounds(view: View): Rect? {
 }
 
 private fun mayKeepFocus(view: View): Boolean {
+    // A web page has text boxes of its own, and is no longer most of the window once the keyboard is up.
+    if (view.findFocus() is android.webkit.WebView) return true
     val focused = focusedBounds(view) ?: return false
     if (focused.width >= view.width * PAGE_SHARE && focused.height >= view.height * PAGE_SHARE) return true
     val owner = findRoot(view)?.semanticsOwner ?: return false
