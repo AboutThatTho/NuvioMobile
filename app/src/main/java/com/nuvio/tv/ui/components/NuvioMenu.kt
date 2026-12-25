@@ -73,7 +73,7 @@ fun NuvioMenuDialog(
     // Opened by a button: it drops down from it.
     val from = remember { MenuButtonSpot.take() }
     if (from != null) return DropDownFrom(from, title, subtitle, onDismiss) {
-        if (details != null) Column(Modifier.padding(horizontal = NuvioTheme.spacing.xl), content = details)
+        if (details != null) Column(Modifier.padding(horizontal = NuvioTheme.skin.parts.panelRoom), content = details)
         DropDownRows(onKey, content)
     }
     NuvioDialog(
@@ -91,7 +91,7 @@ fun NuvioMenuDialog(
                 // Room for the focused button, which grows a little: the scroll clips at its edges.
                 .padding(vertical = NuvioTheme.spacing.sm)
                 .then(onKey),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
             content = content
         )
     }

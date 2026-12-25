@@ -666,7 +666,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 159 in 78 files.
+Other values of the theme (`NuvioTheme.skin`). 173 in 80 files.
 
 - `./`
   - `MainActivity.kt`
@@ -676,6 +676,7 @@ Other values of the theme (`NuvioTheme.skin`). 159 in 78 files.
 - `livetv/mui/`
   - `MuiGlass.kt` ×2
   - `MuiKit.kt`
+  - `MuiNuvioMenus.kt`
 - `livetv/ui/`
   - `LiveTvComponents.kt`
   - `LiveTvGearPanel.kt`
@@ -691,8 +692,9 @@ Other values of the theme (`NuvioTheme.skin`). 159 in 78 files.
   - `InstalledAppCard.kt` ×2
   - `LightweightCard.kt`
   - `NuvioButtons.kt` ×2
-  - `NuvioDialog.kt`
-  - `NuvioMenu.kt`
+  - `NuvioDialog.kt` ×2
+  - `NuvioDropDown.kt` ×10
+  - `NuvioMenu.kt` ×3
   - `NuvioOverlay.kt` ×6
   - `NuvioParts.kt` ×3
   - `NuvioPlayerParts.kt` ×3

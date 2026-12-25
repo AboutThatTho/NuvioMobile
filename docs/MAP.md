@@ -1262,6 +1262,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiSearchTabsLayoutTest.kt`: MuiSearchTabsLayoutTest
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
 - `MuiSportsBarTest.kt`: MuiSportsBarTest
+- `PageMenusTest.kt`: PageMenusTest, CopiesTestApp, PageMenusGermanTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
@@ -1401,6 +1402,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/testing
 
+- `MenuPage.kt`: MenuPage
 - `NothingCutOff.kt`: asTelevision(), assertNothingCutOff(), assertTapsFit()
 - `NothingCutOffTest.kt`: NothingCutOffTest
 - `TabletPill.kt`: TabletPill
@@ -1683,6 +1685,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicListenBrainzTest.kt`: MusicListenBrainzTest
 - `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest
+- `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest
 - `MusicPagesTest.kt`: MusicPagesTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest

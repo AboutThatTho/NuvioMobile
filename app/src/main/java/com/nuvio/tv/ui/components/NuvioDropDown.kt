@@ -151,7 +151,7 @@ internal fun NuvioLongMenu(
             modifier = Modifier.weight(1f, fill = false).then(modifier),
             // Room for the highlighted row, which grows a little.
             contentPadding = PaddingValues(horizontal = sides, vertical = NuvioTheme.spacing.sm),
-            verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+            verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
             content = rows,
         )
     }
@@ -159,8 +159,8 @@ internal fun NuvioLongMenu(
         header()
         list(NuvioTheme.spacing.sm)
     } else DropDownFrom(from, title, subtitle, onDismiss, width) {
-        Column(Modifier.padding(horizontal = NuvioTheme.spacing.xl), content = header)
-        list(NuvioTheme.spacing.xl)
+        Column(Modifier.padding(horizontal = NuvioTheme.skin.parts.panelRoom), content = header)
+        list(NuvioTheme.skin.parts.panelRoom)
     }
 }
 
@@ -177,7 +177,7 @@ internal fun DropDownFrom(
     val was = remember { from.bounds }
     DropDownPanel(
         title = title.takeUnless { from.field }.orEmpty(), subtitle = subtitle, anchor = was, onDismiss = onDismiss, width = width,
-        corner = if (from.field) FIELD_CORNER else null, button = { close -> from.Again(was, close) }, content = content,
+        corner = if (from.field) NuvioTheme.skin.parts.rowCorner else null, button = { close -> from.Again(was, close) }, content = content,
     )
 }
 
@@ -187,9 +187,9 @@ internal fun ColumnScope.DropDownRows(modifier: Modifier = Modifier, content: @C
     Modifier
         .weight(1f, fill = false)
         .verticalScroll(rememberScrollState())
-        .padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm)
+        .padding(horizontal = NuvioTheme.skin.parts.panelRoom, vertical = NuvioTheme.spacing.sm)
         .then(modifier),
-    verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+    verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap),
     content = content,
 )
 
@@ -273,11 +273,11 @@ internal fun DropDownPanel(
                     if (!subtitle.isNullOrBlank()) Text(
                         subtitle, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary,
                         // The room under it keeps rows that scroll away from being cut off right against the words.
-                        modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm),
+                        modifier = Modifier.padding(horizontal = NuvioTheme.skin.parts.panelRoom, vertical = NuvioTheme.spacing.sm),
                     )
                 }
                 if (place.up) {
-                    Box(Modifier.padding(start = NuvioTheme.spacing.xl, end = NuvioTheme.spacing.xl, top = NuvioTheme.spacing.lg)) { name() }
+                    Box(Modifier.padding(start = NuvioTheme.skin.parts.panelRoom, end = NuvioTheme.skin.parts.panelRoom, top = NuvioTheme.spacing.lg)) { name() }
                     more()
                     content()
                     DropDownHead(place, false, { button(close) }, {})
@@ -296,7 +296,7 @@ internal fun DropDownPanel(
 @Composable
 private fun DropDownHead(place: DropDownPlace, beside: Boolean, button: @Composable () -> Unit, title: @Composable () -> Unit) {
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
-    val side = with(LocalDensity.current) { NuvioTheme.spacing.xl.roundToPx() }
+    val side = with(LocalDensity.current) { NuvioTheme.skin.parts.panelRoom.roundToPx() }
     Layout(contents = listOf(button, title)) { (buttons, titles), constraints ->
         val gap = place.gap
         val shown = buttons.first().measure(Constraints(maxWidth = place.screenWidth))
@@ -386,5 +386,3 @@ private fun StillWindow(barHidden: Boolean) {
 private val LEAST_WIDTH = 280.dp
 private val MOST_WIDTH = 460.dp
 private val MOST_CORNER = 40.dp
-/** Library's boxes. */
-private val FIELD_CORNER = 14.dp

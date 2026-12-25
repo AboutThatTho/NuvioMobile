@@ -46,8 +46,8 @@ A `SkinSpec` holds values only, never code, so a theme can later be read from a 
   different.
 - **The page's light** is a `SkinPageLight`, and its heading font a `SkinFont`, one of the fonts in the app.
 
-Not a theme's to choose yet: the heights of tabs and buttons, and spacing (`NuvioTheme.spacing`), which pages are laid
-out around.
+`SkinParts` also has the room inside dialogs and menus (`panelRoom`, `menuGap`). Not a theme's to choose, so that nothing on a
+page moves with it: the heights of tabs and buttons, and the pages' own spacing (`NuvioTheme.spacing`).
 
 Every surface in that list changes with it. If the new theme needs something no theme has changed before, add a value to
 `SkinSpec` and `NuvioSkin` with Classic's look as its default, and read it in the shared part that draws it.

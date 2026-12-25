@@ -170,7 +170,7 @@ internal fun MuiMenu(
     }
     if (!listed) {
         NuvioMenuDialog(title = title, subtitle = subtitle, onDismiss = onClose) {
-            Column(sideKeys, verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            Column(sideKeys, verticalArrangement = Arrangement.spacedBy(NuvioTheme.skin.parts.menuGap)) {
                 items.forEachIndexed { i, item -> row(i, item) }
             }
         }

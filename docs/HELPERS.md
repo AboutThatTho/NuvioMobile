@@ -542,7 +542,7 @@ to change a line, change the KDoc.
   - `SkinPanel`: What a floating panel (dialog, menu, drawer, side menu) is made of; null in a [NuvioSkin] = the plain card.
   - `SkinNavEntry`: Fill and ink of a highlighted entry whose text changes colour with it (menus, the side menu).
   - `SkinPageColors`: The redesigned Live TV pages' greys ([com.nuvio.tv.livetv.mui.Mui]).
-  - `SkinParts`: Corners, rings and growth of the shared parts (ui/components/Nuvio*.kt).
+  - `SkinParts`: Corners, rings, growth and inner room of the shared parts (ui/components/Nuvio*.kt).
   - `NuvioSkin`: One theme, worked out for one colour theme.
   - `SkinFont`: A font a theme can put on its headings, by name: the ones in the app.
   - `SkinPaletteSpec`: The colours a theme puts in place of the colour theme's; null keeps its own.

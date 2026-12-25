@@ -45,7 +45,7 @@ class ThemeSamplePageTest {
 
     @Test
     fun `a trial theme with other corners and growth needs no page changed`() =
-        check(AppSkin.CLASSIC) { SkinSpec(parts = SkinParts(controlCorner = 6.dp, rowCorner = 4.dp, fieldCorner = 4.dp, overlayCorner = 0.dp, tileRing = 3.dp, tileLift = 1f, buttonLift = 1f)) }
+        check(AppSkin.CLASSIC) { SkinSpec(parts = SkinParts(controlCorner = 6.dp, rowCorner = 4.dp, fieldCorner = 4.dp, overlayCorner = 0.dp, tileRing = 3.dp, tileLift = 1f, buttonLift = 1f, panelRoom = 16.dp, menuGap = 6.dp)) }
 
     @Test
     fun `picking a theme here shows it`() {

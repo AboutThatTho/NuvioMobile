@@ -59,7 +59,7 @@ fun NuvioDialog(
     containerBorderColor: Color? = null,
     containerBorderWidth: Dp = NuvioTheme.spacing.hairline,
     containerCornerRadius: Dp = NuvioTheme.skin.parts.dialogCorner,
-    contentPadding: Dp = NuvioTheme.spacing.xl,
+    contentPadding: Dp = NuvioTheme.skin.parts.panelRoom,
     contentSpacing: Dp = NuvioTheme.spacing.lg,
     backgroundContent: @Composable BoxScope.() -> Unit = {},
     content: @Composable ColumnScope.() -> Unit

@@ -46,7 +46,7 @@ data class SkinNavEntry(val fill: Color, val content: Color)
 @Immutable
 data class SkinPageColors(val card: Color, val raised: Color, val focus: Color, val line: Color, val track: Color)
 
-/** Corners, rings and growth of the shared parts (ui/components/Nuvio*.kt). Left out: Nuvio's own, as in Classic. */
+/** Corners, rings, growth and inner room of the shared parts (ui/components/Nuvio*.kt). Left out: Nuvio's own, as in Classic. */
 @Immutable
 data class SkinParts(
     /** Buttons and tabs; [NuvioRadiusTokens.full]: round ends. */
@@ -64,7 +64,11 @@ data class SkinParts(
     val tileRing: Dp = NuvioComponents.tokens.posterCard.focusedBorderWidth,
     /** How much a highlighted tile and a highlighted button grow, at most; 1: not at all. */
     val tileLift: Float = NuvioComponents.tokens.posterCard.focusedScale,
-    val buttonLift: Float = 1.1f
+    val buttonLift: Float = 1.1f,
+    /** The room between a dialog's or a menu's edge and what is in it. */
+    val panelRoom: Dp = NuvioSpacing.tokens.xl,
+    /** Between the rows of a menu. */
+    val menuGap: Dp = NuvioSpacing.tokens.md
 )
 
 /** One theme, worked out for one colour theme. Everything left out is as in Classic. */
