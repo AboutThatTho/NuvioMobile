@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">VOD-csoportok kezelése</string>
     <string name="iptv_od_fix_scope">A plakátja, képei és adatai, és hogy mit nyit meg</string>
     <string name="iptv_od_all_playlists">Összes lejátszási lista</string>
-    <string name="iptv_od_show_from">ON DEMAND MEGJELENÍTÉSE INNEN</string>
+    <string name="iptv_od_show_from">On Demand megjelenítése innen</string>
     <string name="iptv_od_playlist">Lejátszási lista</string>
     <string name="iptv_od_pl_hidden">Ennél a profilnál rejtett</string>
     <string name="iptv_od_pl_both">Filmek és sorozatok</string>

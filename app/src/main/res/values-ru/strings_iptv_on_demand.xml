@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Управление группами VOD</string>
     <string name="iptv_od_fix_scope">Его постер, изображения и описание, а также что он открывает</string>
     <string name="iptv_od_all_playlists">Все плейлисты</string>
-    <string name="iptv_od_show_from">ПОКАЗЫВАТЬ ON DEMAND ИЗ</string>
+    <string name="iptv_od_show_from">Показывать On Demand из</string>
     <string name="iptv_od_playlist">Плейлист</string>
     <string name="iptv_od_pl_hidden">Скрыт для этого профиля</string>
     <string name="iptv_od_pl_both">Фильмы и сериалы</string>

@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Gestionar grupos VOD</string>
     <string name="iptv_od_fix_scope">Su póster, imágenes y detalles, y lo que abre</string>
     <string name="iptv_od_all_playlists">Todas las playlists</string>
-    <string name="iptv_od_show_from">MOSTRAR ON DEMAND DE</string>
+    <string name="iptv_od_show_from">Mostrar On Demand de</string>
     <string name="iptv_od_playlist">Playlist</string>
     <string name="iptv_od_pl_hidden">Oculta para este perfil</string>
     <string name="iptv_od_pl_both">Películas y series</string>

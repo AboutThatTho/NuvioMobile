@@ -567,6 +567,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()
 - `MobilePlayer.kt`: rememberMobilePictureInPicture(), MobilePlayerButtons()
 - `MobileRedesign.kt`: redesignedPage(), rememberUprightLayout(), RedesignedPage(), SportsPageHolder(), hiddenWhileTurning(), mobileMuiFactor(), MobileSportsTurn
+- `MobileRowDrag.kt`: MobileRowDrag, LocalRowDragHandle, rowDragHandle(), mobileRowDrag()
 - `MobileRowStart.kt`: MobileRowShowsNewFirst()
 - `MobileScaffold.kt`: MobileScaffold(), routesHoldingLandscape, routesBehindStatusBar
 - `MobileSemanticTap.kt`: mobileSemanticTap(), MobileTouch, findRoot(), mobileSemanticTapFork()
@@ -1261,6 +1262,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MuiSearchTabsLayoutTest.kt`: MuiSearchTabsLayoutTest
 - `MuiSearchTabsTest.kt`: MuiSearchTabsTest
 - `MuiSportsBarTest.kt`: MuiSportsBarTest
+- `PageMenusTest.kt`: PageMenusTest, CopiesTestApp, PageMenusGermanTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/ondemand
 
@@ -1294,6 +1296,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
+- `RowDragTest.kt`: RowDragTest
 - `TabletSizesTest.kt`: TabletSizesTest
 - `TabletTouchTest.kt`: TabletTouchTest
 - `TouchDescriptionTest.kt`: TouchDescriptionTest
@@ -1398,6 +1401,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/ui/testing
 
+- `MenuPage.kt`: MenuPage
 - `NothingCutOff.kt`: asTelevision(), assertNothingCutOff(), assertTapsFit()
 - `NothingCutOffTest.kt`: NothingCutOffTest
 - `TabletPill.kt`: TabletPill
@@ -1680,6 +1684,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicHomeRowConfigTest.kt`: MusicHomeRowConfigTest
 - `MusicListenBrainzTest.kt`: MusicListenBrainzTest
 - `MusicLyricsPanelTest.kt`: MusicLyricsPanelTest
+- `MusicMenusTest.kt`: MusicMenusTest, MusicMenusGermanTest
 - `MusicPagesTest.kt`: MusicPagesTest
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
@@ -2789,7 +2794,7 @@ shared helpers: `docs/HELPERS.md`.
 - `OnDemandAdultGuard.kt`: OnDemandAdultGuard
 - `OnDemandDatabase.kt`: VodKind, FL_SURE, FL_GUESS, DUP_KEY, VodSort, VodItem, TidyFilter, M3uEpisodeRow, VodCategory, OnDemandDatabase
 - `OnDemandHome.kt`: VodHomeState, VodGroupEntry, VodHomeIds, OnDemandHomeSettings, settingsOnly()
-- `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
+- `OnDemandHomeScreen.kt`: OnDemandHomeScreen(), FixMatchFor(), PlaylistPicker(), OnDemandTrailers, OnDemandHomeTab, KindTab(), OnDemandPlayerEntryPoint, OnDemandBackdropGuard, splitFixYear()
 - `OnDemandLanguages.kt`: OnDemandLanguages
 - `OnDemandPlay.kt`: OnDemandPlay, OnDemandVersionPicker(), VodTwins
 - `OnDemandProviderDialog.kt`: ProviderDetailDialog()

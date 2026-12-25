@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Menaxho grupet VOD</string>
     <string name="iptv_od_fix_scope">Posteri, pamjet dhe detajet e tij, dhe çfarë hap</string>
     <string name="iptv_od_all_playlists">Të gjitha listat</string>
-    <string name="iptv_od_show_from">SHFAQ ON DEMAND NGA</string>
+    <string name="iptv_od_show_from">Shfaq On Demand nga</string>
     <string name="iptv_od_playlist">Lista</string>
     <string name="iptv_od_pl_hidden">E fshehur për këtë profil</string>
     <string name="iptv_od_pl_both">Filma dhe seriale</string>

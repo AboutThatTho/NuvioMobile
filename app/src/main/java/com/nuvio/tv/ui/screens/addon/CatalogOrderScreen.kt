@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.components.NuvioSwitchButton
 import com.nuvio.tv.ui.components.pageBackground
@@ -479,6 +480,7 @@ private fun CatalogOrderCard(
                 } else {
                     NuvioRowButton(
                         onClick = if (isMoving) onConfirmMove else onStartMove,
+                        modifier = Modifier.rowDragHandle(),
                         enabled = isMoving || (item.canMove && actionsEnabled),
                         strong = isMoving
                     ) {

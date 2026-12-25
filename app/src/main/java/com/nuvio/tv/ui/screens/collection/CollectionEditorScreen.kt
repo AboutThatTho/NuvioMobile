@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.collection
 import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.components.NuvioRowCard
 import com.nuvio.tv.ui.components.NuvioActionButton
+import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -662,7 +663,7 @@ private fun FolderListItem(
                 NuvioRowButton(
                     onClick = if (isMoving) onConfirmMove else onStartMove,
                     enabled = isMoving || (canMove && actionsEnabled),
-                    modifier = Modifier.semantics {
+                    modifier = Modifier.rowDragHandle().semantics {
                         role = Role.Button
                     },
                     strong = isMoving
