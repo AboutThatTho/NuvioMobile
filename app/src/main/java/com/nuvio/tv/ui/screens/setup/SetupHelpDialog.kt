@@ -36,6 +36,7 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Surface
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
@@ -59,6 +60,7 @@ internal fun SetupHelpDialog(phoneUrl: String?, onCheckTv: () -> Unit, onTvInste
                 Text(stringResource(R.string.setup_help_open), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
                 Text(phoneUrl.removePrefix("http://"), style = MaterialTheme.typography.headlineLarge.copy(brush = Brush.horizontalGradient(PROMO_TEXT)))
             }
+            OpenLinkButton(phoneUrl)
         }
         Row(Modifier.fillMaxWidth().height(IntrinsicSize.Max), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
             HelpTile(

@@ -2,11 +2,12 @@
 
 package com.nuvio.tv.ui.screens.account
 
+import com.nuvio.tv.ui.components.openLinkLabel
+import com.nuvio.tv.ui.components.openLink
 import com.nuvio.tv.ui.theme.faded
 import com.nuvio.tv.ui.components.skinNavContent
 import com.nuvio.tv.ui.components.skinNavFill
 import com.nuvio.tv.mobile.MobileWelcome
-import com.nuvio.tv.mobile.mobileOpenLink
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.theme.NuvioTheme
 
@@ -396,62 +397,31 @@ private fun AuthQrLoginPane(
             verticalAlignment = Alignment.CenterVertically
         ) {
             if (isSignedIn || !useEmailLogin) {
-                Button(
-                    onClick = onRefreshOrSignOut,
-                    enabled = !uiState.isLoading,
-                    modifier = (if (focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier)
-                        .mobileTap(onClick = { if (!uiState.isLoading) onRefreshOrSignOut() }), // A finger tap in the mobile view
-                    colors = ButtonDefaults.colors(
-                        containerColor = AuthSecondaryButtonBackground,
-                        focusedContainerColor = skinNavFill(true, Color.White),
-                        contentColor = AuthTextPrimary,
-                        focusedContentColor = skinNavContent(true, Color.Black),
-                        disabledContainerColor = AuthSecondaryButtonBackground.copy(alpha = 0.45f)
-                    ),
-                    border = ButtonDefaults.border(
-                        border = androidx.tv.material3.Border(
-                            border = androidx.compose.foundation.BorderStroke(1.dp, AuthSecondaryButtonBorder),
-                            shape = RoundedCornerShape(16.dp)
-                        )
-                    )
-                ) {
-                    Text(
-                        when {
-                            isSignedIn -> stringResource(R.string.account_sign_out)
-                            uiState.isLoading -> stringResource(R.string.auth_qr_please_wait)
-                            else -> stringResource(R.string.auth_qr_refresh)
-                        }
-                    )
-                }
+                AuthPaneButton(
+                    when {
+                        isSignedIn -> stringResource(R.string.account_sign_out)
+                        uiState.isLoading -> stringResource(R.string.auth_qr_please_wait)
+                        else -> stringResource(R.string.auth_qr_refresh)
+                    },
+                    onRefreshOrSignOut,
+                    if (focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier,
+                    enabled = !uiState.isLoading
+                )
             }
-            Button(
-                onClick = onBackOrContinue,
-                modifier = (if (!focusEmail && !focusMainAction) {
-                    Modifier.focusRequester(initialFocusRequester)
+            val link = uiState.qrLoginUrl ?: uiState.qrLoginVerificationUri
+            if (!isSignedIn && !useEmailLogin && !link.isNullOrBlank()) {
+                val context = LocalContext.current
+                AuthPaneButton(openLinkLabel(), { context.openLink(link, uiState.qrLoginUserCode) })
+            }
+            AuthPaneButton(
+                if (isOnboardingMode) {
+                    if (isSignedIn) stringResource(R.string.auth_qr_continue) else stringResource(R.string.auth_qr_continue_without_account)
                 } else {
-                    Modifier
-                }).mobileTap(onBackOrContinue), // A finger tap in the mobile view
-                colors = ButtonDefaults.colors(
-                    containerColor = AuthSecondaryButtonBackground,
-                    focusedContainerColor = skinNavFill(true, Color.White),
-                    contentColor = AuthTextPrimary,
-                    focusedContentColor = skinNavContent(true, Color.Black)
-                ),
-                border = ButtonDefaults.border(
-                    border = androidx.tv.material3.Border(
-                        border = androidx.compose.foundation.BorderStroke(1.dp, AuthSecondaryButtonBorder),
-                        shape = RoundedCornerShape(16.dp)
-                    )
-                )
-            ) {
-                Text(
-                    if (isOnboardingMode) {
-                        if (isSignedIn) stringResource(R.string.auth_qr_continue) else stringResource(R.string.auth_qr_continue_without_account)
-                    } else {
-                        stringResource(R.string.auth_qr_back)
-                    }
-                )
-            }
+                    stringResource(R.string.auth_qr_back)
+                },
+                onBackOrContinue,
+                if (!focusEmail && !focusMainAction) Modifier.focusRequester(initialFocusRequester) else Modifier
+            )
         }
     }
 }
@@ -570,6 +540,29 @@ internal fun AuthEmailLoginForm(
     }
 }
 
+/** A button of the sign-in pane, in the page's own colours. */
+@Composable
+private fun AuthPaneButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        modifier = modifier.mobileTap(onClick = { if (enabled) onClick() }), // A finger tap in the mobile view
+        colors = ButtonDefaults.colors(
+            containerColor = AuthSecondaryButtonBackground,
+            focusedContainerColor = skinNavFill(true, Color.White),
+            contentColor = AuthTextPrimary,
+            focusedContentColor = skinNavContent(true, Color.Black),
+            disabledContainerColor = AuthSecondaryButtonBackground.copy(alpha = 0.45f)
+        ),
+        border = ButtonDefaults.border(
+            border = androidx.tv.material3.Border(
+                border = androidx.compose.foundation.BorderStroke(1.dp, AuthSecondaryButtonBorder),
+                shape = RoundedCornerShape(16.dp)
+            )
+        )
+    ) { Text(text) }
+}
+
 @Composable
 private fun AuthQrCodeBlock(
     uiState: AccountUiState
@@ -650,7 +643,6 @@ private fun AuthQrManualCodeDetails(
             Spacer(modifier = Modifier.height(18.dp))
             Text(
                 text = stringResource(R.string.auth_qr_manual_instruction, displayVerificationUri(displayUri)),
-                modifier = Modifier.mobileOpenLink(displayUri), // Tap opens the link in the mobile view
                 style = MaterialTheme.typography.bodyMedium,
                 color = AuthTextSecondary,
                 textAlign = TextAlign.Center

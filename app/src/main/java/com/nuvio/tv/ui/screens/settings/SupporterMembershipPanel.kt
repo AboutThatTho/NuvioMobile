@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.mobile.mobileTap
 import android.graphics.Bitmap
 import androidx.compose.animation.core.animateFloatAsState
@@ -129,6 +130,7 @@ internal fun SupporterMembershipPanel(
 
         MembershipPanelBack(
             qrBitmap = qrBitmap,
+            link = actionUrl,
             manageMembership = manageMembership,
             backFocusRequester = backFocusRequester,
             isVisible = showQr,
@@ -437,6 +439,7 @@ private fun MembershipPrimaryButton(
 @Composable
 private fun MembershipPanelBack(
     qrBitmap: Bitmap?,
+    link: String,
     manageMembership: Boolean,
     backFocusRequester: FocusRequester,
     isVisible: Boolean,
@@ -486,6 +489,8 @@ private fun MembershipPanelBack(
             )
         }
         Spacer(modifier = Modifier.height(18.dp))
+        OpenLinkButton(link, Modifier.focusProperties { canFocus = isVisible }, page = link)
+        Spacer(modifier = Modifier.height(NuvioTheme.spacing.sm))
         NuvioRowButton(
             onClick = onHideQr,
             modifier = Modifier

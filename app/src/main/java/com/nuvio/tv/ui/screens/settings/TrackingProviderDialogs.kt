@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.settings
 
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.ui.components.skinFocusFill
 import com.nuvio.tv.mobile.mobileTap
 import android.content.Intent
@@ -333,24 +334,8 @@ internal fun TrackingDeviceAuthContent(
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth()
             )
-            val phoneLink = com.nuvio.tv.mobile.rememberIsPhoneDevice() // On a phone, a link to tap instead of a QR code to scan
-            val linkContext = androidx.compose.ui.platform.LocalContext.current
-            if (phoneLink) {
-                Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                    SettingsDialogActionButton(
-                        text = androidx.compose.ui.res.stringResource(com.nuvio.tv.R.string.button_mapper_open_page, displayUrl?.takeIf { it.isNotBlank() } ?: providerName),
-                        onClick = {
-                            runCatching {
-                                linkContext.startActivity(
-                                    android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(qrUrl))
-                                        .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
-                                )
-                            }
-                        },
-                        primary = true
-                    )
-                }
-            } else if (qrBitmap != null) {
+            // A phone can't scan its own screen: only the button there.
+            if (!com.nuvio.tv.mobile.rememberIsPhoneDevice() && qrBitmap != null) {
                 Box(
                     modifier = Modifier.fillMaxWidth(),
                     contentAlignment = Alignment.Center
@@ -362,6 +347,9 @@ internal fun TrackingDeviceAuthContent(
                         contentScale = ContentScale.Fit
                     )
                 }
+            }
+            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                OpenLinkButton(qrUrl, page = displayUrl?.takeIf { it.isNotBlank() } ?: providerName, copy = userCode)
             }
             Column(
                 modifier = Modifier.fillMaxWidth(),

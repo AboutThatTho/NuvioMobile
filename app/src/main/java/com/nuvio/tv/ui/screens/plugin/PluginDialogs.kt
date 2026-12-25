@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.plugin
 
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.ui.theme.NuvioTheme
 import android.graphics.Bitmap
 import androidx.activity.compose.BackHandler
@@ -98,12 +99,7 @@ internal fun QrCodeOverlay(
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
 
             if (serverUrl != null) {
-                Text(
-                    text = serverUrl,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = NuvioTheme.colors.TextTertiary,
-                    textAlign = TextAlign.Center
-                )
+                OpenLinkButton(serverUrl, page = serverUrl)
             }
 
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.xl))

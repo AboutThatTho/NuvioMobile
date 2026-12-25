@@ -8,6 +8,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.compositeOver
 import androidx.tv.material3.ExperimentalTvMaterial3Api
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.darkColorScheme
@@ -175,7 +176,8 @@ private fun ProvideSkinColors(colors: SkinColors, content: @Composable () -> Uni
                 onSecondary = scheme.OnSecondary,
                 background = scheme.Background,
                 surface = scheme.Surface,
-                surfaceVariant = scheme.SurfaceVariant,
+                // The library's own buttons redraw this at 80%, which turns Glass's faint white into a light grey under white text.
+                surfaceVariant = scheme.SurfaceVariant.compositeOver(scheme.Background),
                 onBackground = scheme.TextPrimary,
                 onSurface = scheme.TextPrimary,
                 onSurfaceVariant = scheme.TextSecondary,

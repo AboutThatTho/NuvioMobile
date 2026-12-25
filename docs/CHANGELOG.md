@@ -34,6 +34,8 @@ Everything since 1.3.0-beta.1.
 - Setup Sync and backups now include the channels you pinned in nuTube and the nuTube rows you hid.
 - A backup file now also keeps your remote's button shortcuts and the navigation sounds choice.
 - Setup Sync and backups now include Discover: your ratings, the channels you made, saved questions and its settings, for each profile. What two devices have is combined, and Discover has its own switch in Setup Sync.
+- Every QR code now has a button that opens its page on the same device, on TVs, tablets and phones.
+- Buttons in the Glass theme are easier to read when they aren't highlighted.
 
 ## 1.3.0-beta.1
 

@@ -32,6 +32,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.ui.components.OpenLinkButton
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.mobile.MobileThemeMaker
@@ -95,7 +96,7 @@ private fun Code(state: ThemeUpload, onClose: () -> Unit, done: FocusRequester, 
                 var making by rememberSaveable { mutableStateOf(false) }
                 NuvioActionButton(stringResource(R.string.layout_open), { making = true }, primary = true)
                 if (making) MobileThemeMaker("http://127.0.0.1:${state.address.substringAfterLast(':')}", onClose = { making = false })
-            }
+            } else if (state.address != null) OpenLinkButton(state.address)
             NuvioActionButton(stringResource(R.string.collections_editor_done), onClose, Modifier.focusRequester(done))
         }
     }
