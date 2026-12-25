@@ -16,6 +16,7 @@ Everything since 1.2.6-beta.1.
 
 - A redesign of Live TV, Sports, Calendar, Music, On Demand, Downloads and Recordings, all in Nuvio's fonts, colors and buttons.
 - Two new themes beside Classic: Glass, and Material, which is made of shades of your accent color.
+- Make your own theme: open Settings, Appearance, Your Themes, scan the code, then pick colors and corners on your phone or computer. Your TV changes when you press Add, and you can save a theme as a file to share or add one someone else made.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
 - Menus that open from a button (sort, filters, length, country and more) drop down from it in one shape, like nuTube's settings menu.

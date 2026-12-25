@@ -36,7 +36,7 @@ Screens never ask which theme is on. They read `NuvioTheme.colors` and draw with
    in `app/src/test/resources/theme-pictures`. It fails when a shared part looks different. Meant to? Delete the picture, run the
    test to save a new one, look at it and commit it with the change.
 
-A `SkinSpec` holds values only, never code, so a theme can later be read from a file:
+A `SkinSpec` holds values only, never code, so a theme someone made is read from a file (`docs/THEME_FILES.md`), and is a `MyTheme` beside the built-in `AppSkin`s:
 
 - **Colours** are a `SkinTone`: typed in (`Fixed`), the accent (`Accent`) or its ring (`Ring`), a tone of its hue
   (`Hue`), a mix of two (`Mix`), or one of these at another strength (`Clear`). A panel's fill is a `SkinPaint`: one

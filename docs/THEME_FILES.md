@@ -1,5 +1,9 @@
 # Making a theme
 
+The easy way needs no file: Settings › Appearance › Your Themes › Add or Make a Theme shows a code. Scan it, or type its address on a
+computer, and pick the colours and corners on that page. The TV changes when you press Add; pressing it again under the same name
+changes the theme some more. Save to Share gives you the file described here, which anyone can add on the same page.
+
 A theme is one small text file (JSON). It changes how the app looks: colours, corners, panels and the highlight. It never moves
 anything on a page, and it holds settings only, so a theme from someone else can't do anything but look different.
 
@@ -56,5 +60,8 @@ A panel's fill can also run from one colour into others: `{"from": "top", "stops
 - Text stays readable: a surface too light for white text is darkened, and quiet text, the accent and the highlight are lightened
   until they stand out.
 
-For developers: `ThemeFile` reads and writes the file, `SkinReadable.kt` puts the colours right, and `ThemeFileTest` checks that the
+A profile can have 12 added themes. They are saved with its other appearance settings (`my_themes` in `ThemeDataStore`), so they sync
+with it. The same name and maker again is an update.
+
+For developers: `ThemeFile` reads and writes the file, `MyThemes` keeps them, `ThemeUploadServer` and `ThemeWebPage` are the page, `SkinReadable.kt` puts the colours right, and `ThemeFileTest` checks that the
 three built-in themes come back from a file unchanged.
