@@ -272,7 +272,8 @@ internal fun DropDownPanel(
                 val more: @Composable () -> Unit = {
                     if (!subtitle.isNullOrBlank()) Text(
                         subtitle, style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary,
-                        modifier = Modifier.padding(start = NuvioTheme.spacing.xl, end = NuvioTheme.spacing.xl, top = NuvioTheme.spacing.sm),
+                        // The room under it keeps rows that scroll away from being cut off right against the words.
+                        modifier = Modifier.padding(horizontal = NuvioTheme.spacing.xl, vertical = NuvioTheme.spacing.sm),
                     )
                 }
                 if (place.up) {

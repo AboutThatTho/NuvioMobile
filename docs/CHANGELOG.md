@@ -19,6 +19,7 @@ Everything since 1.2.6-beta.1.
 - The main tabs look the same on every page: same size, color and spacing, with just their names.
 - Buttons look and work the same across Live TV, Sports, Calendar, Music, Recordings, Downloads, On Demand and Discover.
 - Menus that open from a button (sort, filters, length, country and more) drop down from it in one shape, like nuTube's settings menu.
+- On Demand's playlist menu no longer has its title in all capitals.
 - Highlighted posters, cards and covers look the same on every page: the same outline, and they grow by the same amount.
 - Menus and the lists they open are all the same width, so the window no longer changes size as you go through them.
 - Library and a movie or show's page follow the theme you picked: their buttons, cards, tabs and lists.

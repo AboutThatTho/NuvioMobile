@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Quản lý nhóm VOD</string>
     <string name="iptv_od_fix_scope">Áp phích, hình ảnh, thông tin và nội dung nó mở</string>
     <string name="iptv_od_all_playlists">Tất cả danh sách phát</string>
-    <string name="iptv_od_show_from">HIỆN ON DEMAND TỪ</string>
+    <string name="iptv_od_show_from">Hiện On Demand từ</string>
     <string name="iptv_od_playlist">Danh sách phát</string>
     <string name="iptv_od_pl_hidden">Đã ẩn với hồ sơ này</string>
     <string name="iptv_od_pl_both">Phim và phim bộ</string>

@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Διαχείριση ομάδων VOD</string>
     <string name="iptv_od_fix_scope">Η αφίσα, οι εικόνες και οι λεπτομέρειές του και τι ανοίγει</string>
     <string name="iptv_od_all_playlists">Όλες οι λίστες</string>
-    <string name="iptv_od_show_from">ΕΜΦΑΝΙΣΗ ON DEMAND ΑΠΟ</string>
+    <string name="iptv_od_show_from">Εμφάνιση On Demand από</string>
     <string name="iptv_od_playlist">Λίστα</string>
     <string name="iptv_od_pl_hidden">Κρυφή για αυτό το προφίλ</string>
     <string name="iptv_od_pl_both">Ταινίες και σειρές</string>

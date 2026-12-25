@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">管理 VOD 分组</string>
     <string name="iptv_od_fix_scope">它的海报、图片和详情，以及打开的内容</string>
     <string name="iptv_od_all_playlists">所有播放列表</string>
-    <string name="iptv_od_show_from">ON DEMAND 内容来源</string>
+    <string name="iptv_od_show_from">On Demand 内容来源</string>
     <string name="iptv_od_playlist">播放列表</string>
     <string name="iptv_od_pl_hidden">此档案已隐藏</string>
     <string name="iptv_od_pl_both">电影和剧集</string>

@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">VOD グループを管理</string>
     <string name="iptv_od_fix_scope">ポスター、画像、詳細、開く先</string>
     <string name="iptv_od_all_playlists">すべてのプレイリスト</string>
-    <string name="iptv_od_show_from">ON DEMAND の表示元</string>
+    <string name="iptv_od_show_from">On Demand の表示元</string>
     <string name="iptv_od_playlist">プレイリスト</string>
     <string name="iptv_od_pl_hidden">このプロフィールでは非表示</string>
     <string name="iptv_od_pl_both">映画とシリーズ</string>

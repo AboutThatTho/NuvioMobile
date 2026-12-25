@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Administrer VOD-grupper</string>
     <string name="iptv_od_fix_scope">Plakaten, bildene og detaljene, og hva den åpner</string>
     <string name="iptv_od_all_playlists">Alle spillelister</string>
-    <string name="iptv_od_show_from">VIS ON DEMAND FRA</string>
+    <string name="iptv_od_show_from">Vis On Demand fra</string>
     <string name="iptv_od_playlist">Spilleliste</string>
     <string name="iptv_od_pl_hidden">Skjult for denne profilen</string>
     <string name="iptv_od_pl_both">Filmer og serier</string>
