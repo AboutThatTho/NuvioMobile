@@ -568,7 +568,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHomeHero.kt`: MobileHomeHeroActions(), LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
 - `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), systemButtonsHeight()
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice()
-- `MobileNoHighlight.kt`: noTouchHighlight()
+- `MobileNoHighlight.kt`: noTouchHighlight(), mayKeepFocus()
 - `MobileOverlayList.kt`: OverlayTouch, MobileOverlayTouch(), overlayTap(), mobileTapBeside(), mobileTapWithin(), MobileMenuBackdrop()
 - `MobilePip.kt`: mobilePipFraction(), mobilePipDrag()
 - `MobilePlayBar.kt`: PlayBarTouch, MobilePressable()

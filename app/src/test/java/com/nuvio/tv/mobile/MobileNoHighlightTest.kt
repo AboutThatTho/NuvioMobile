@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import android.view.View
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -12,7 +13,6 @@ import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.test.platform.app.InstrumentationRegistry
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -66,25 +66,20 @@ class MobileNoHighlightTest {
         assertFalse(buttonSeen)
     }
 
-    /** The keyboard takes half the window: the page made in the app is then no longer most of it. */
+    /**
+     * The keyboard takes half the window, and the page made in the app is then no longer most of it. Asked of the rule itself:
+     * Robolectric's WebView never takes the focus.
+     */
     @Test
-    fun `by touch a web page keeps the keyboard when it is small`() {
-        lateinit var page: android.webkit.WebView
-        compose.setContent {
-            Column(Modifier.fillMaxSize().mobileSemanticTap()) {
-                AndroidView({ android.webkit.WebView(it).apply { isFocusable = true; isFocusableInTouchMode = true; page = this } }, Modifier.size(300.dp, 200.dp))
-            }
+    fun `by touch a small web page keeps the keyboard, a small button doesn't`() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        fun windowOn(focused: View) = object : View(context) {
+            override fun findFocus() = focused
         }
-        compose.waitForIdle()
-        compose.mainClock.autoAdvance = false // The look-out while typing never ends
-        var took = false
-        compose.runOnUiThread {
-            page.layout(0, 0, 300, 200) // Robolectric leaves it without a size, and then it can't take the focus
-            took = page.requestFocus()
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            assertTrue(mayKeepFocus(windowOn(android.webkit.WebView(context))))
+            assertFalse(mayKeepFocus(windowOn(android.widget.Button(context))))
         }
-        assertTrue("the test's page can be typed in", took)
-        compose.mainClock.advanceTimeBy(300)
-        assertTrue(page.hasFocus())
     }
 
     @Test
