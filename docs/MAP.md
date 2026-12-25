@@ -44,6 +44,10 @@ shared helpers: `docs/HELPERS.md`.
 - `OfflineStream.kt`: OfflineStream
 - `QnnConfig.kt`: QnnConfig
 
+## app/src/main/java/com/nuvio/dailydose
+
+- `DailyDoseCore.kt`: Genres, Seen, Taste, RowRecipe, Found, RowBook, Feedback, DailyPlanner, DoseAi, DayPlan, +2
+
 ## tv
 
 - `LocaleCache.kt`: LocaleCache
@@ -413,6 +417,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ListChannelSourcePage.kt`: ListChannelSourcePage
 - `ListChannels.kt`: ListChannelsEntryPoint, ListChannelUnavailableException, ListItem, ListChannels
 - `ListChannelsHooks.kt`: attachListChannelsToProfile()
+- `NuvioChannels.kt`: NUVIO_CHANNELS_GROUP, NuvioChannels
 
 ## tv/livetv/model
 
@@ -593,6 +598,52 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuRow.kt`: SameMenuRow()
+
+## tv/thor
+
+- `ThorHub.kt`: ThorHub
+- `ThorRoutes.kt`: ThorRoutes
+
+## tv/thor/avatar
+
+- `Avatar3D.kt`: Outfit, Avatar3DLook, AvatarColors, AvatarCatalog, NuvitarStyle, NuvitarStages
+- `Avatar3DUi.kt`: faceOf(), AvatarStudio3D(), CredStore(), AvatarHome(), PartyLineup3D(), StageBackdrop(), StagePicker(), NuvitarFaceRefresh()
+- `AvatarArt.kt`: AvatarMood, AvatarPalette, Avatar()
+- `AvatarLook.kt`: AvatarLook, AvatarFeature
+- `AvatarStage.kt`: AvatarEngine, Framing, AvatarStage, AvatarPortraits, rememberNuvitar3D(), AvatarPicture(), Avatar3DView()
+- `AvatarStore.kt`: Badge, AvatarProfile, AvatarStore
+- `AvatarUi.kt`: AvatarOverlays(), CredChip(), AvatarStudio(), AvatarProfileContent(), AvatarOrPhoto(), avatarSettingsIcon()
+- `NuvitarFaces.kt`: NuvitarFaces, rememberNuvitarFace(), NuvitarHead(), NuvitarPresence()
+- `NuvitarHome.kt`: HomeDeps, HomeRoom, NuvitarHome()
+- `NuvitarRewards.kt`: NuvitarRewards
+- `NuvitarStudio.kt`: StudioCategory, framingFor(), NuvitarStudio()
+- `NuvitarSync.kt`: NuvitarSync
+- `PartyAvatars.kt`: PartyAvatars, PartyLounge()
+- `StudioDraft.kt`: StudioDraft
+
+## tv/thor/chat
+
+- `PartyChat.kt`: PartyChat
+- `PartyChatUi.kt`: PartyChatOverlay(), PartyChatCard()
+- `PhoneChatServer.kt`: PhoneChatServer
+
+## tv/thor/dose
+
+- `DoseData.kt`: DoseRow, DoseDetail, DoseData
+- `DoseScreen.kt`: DoseScreen()
+
+## tv/thor/live
+
+- `LiveClock.kt`: clockText(), rememberNow()
+
+## tv/thor/media
+
+- `AnimeData.kt`: Anime, AiringEpisode, AnimeData
+- `AnimeScreen.kt`: AnimeScreen()
+
+## tv/thor/ui/redesign
+
+- `ThorTv.kt`: Thor, ThorText(), Kicker(), ThorArt(), HeroScrim(), ThorHeader(), ThorButton(), ThorTab(), ThorPage(), Notice, +8
 
 ## tv/ui/components
 

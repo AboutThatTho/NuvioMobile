@@ -136,6 +136,7 @@
     <string name="thor_music_row_talk">Talk</string>
 
     <string name="thor_dose_title">Daily Dose</string>
+    <string name="thor_dose_today_picks">Today\'s Picks</string>
     <string name="thor_dose_loading">Picking tonight\'s film…</string>
     <string name="thor_dose_slot_tonight">Tonight\'s pick</string>
     <string name="thor_dose_slot_pace">A change of pace</string>

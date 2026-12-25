@@ -41,6 +41,9 @@ object ThorRoutes {
 
     @Composable
     private fun Root(content: @Composable () -> Unit) {
-        Box(Modifier.padding(start = LocalRootContentInset.current)) { content() }
+        // Nuvio Launcher's theme and page background, clear of the side menu.
+        com.nuvio.tv.thor.ui.redesign.ThorPage {
+            Box(Modifier.padding(start = LocalRootContentInset.current)) { content() }
+        }
     }
 }

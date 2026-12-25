@@ -169,7 +169,7 @@ fun AnimeScreen(nav: NavHostController) {
     }
 
     val listState = rememberLazyListState()
-    Box(Modifier.fillMaxSize().background(Thor.Ink)) {
+    Box(Modifier.fillMaxSize()) {
         LazyColumn(Modifier.fillMaxSize(), state = listState, contentPadding = PaddingValues(bottom = 40.dp)) {
             item(key = "hero") {
                 Hero(lead, now, note, memory, onResume = { r ->

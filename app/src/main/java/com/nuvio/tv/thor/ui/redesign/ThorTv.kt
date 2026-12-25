@@ -10,6 +10,7 @@ import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
@@ -63,29 +64,38 @@ import androidx.tv.material3.Text
 import coil3.compose.AsyncImage
 import coil3.request.ImageRequest
 import coil3.request.crossfade
+import com.nuvio.tv.livetv.mui.Mui
+import com.nuvio.tv.livetv.mui.MuiPill
+import com.nuvio.tv.livetv.mui.MuiSubTab
+import com.nuvio.tv.livetv.mui.MuiTheme
+import com.nuvio.tv.livetv.mui.muiScreenBackground
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.compositeOver
 import com.nuvio.tv.thor.live.clockText
 import com.nuvio.tv.thor.live.rememberNow
 import kotlinx.coroutines.delay
 
 /**
- * The Nuvio Thor TV look for its own sections (Sports, Anime, Music, Daily Dose): one visual system, with each
- * screen composing its own layout. Sized for a 960 × 540 dp canvas viewed from the couch.
+ * The look of Nuvio Launcher Thor's own pages (Daily Dose, Anime, Nuvitar), drawn with Nuvio Launcher's theme: every
+ * colour here follows the user's Appearance settings (Classic or Glass, AMOLED, the accent), read from the redesigned
+ * pages' [Mui] colours, which [ThorPage] keeps in step. Sized for a 960 × 540 dp canvas viewed from the couch.
  */
 object Thor {
-    val Ink = Color(0xFF090B10)
-    val Paper = Color(0xFFFFF2D7)
-    val Card = Color(0xFF1C212A)
-    val CardHi = Color(0xFF262C37)
-    val Muted = Color(0xFFD1D6DC)
-    val Dim = Color(0xFF8C939E)
-    val Line = Color.White.copy(alpha = 0.14f)
-    val Live = Color(0xFFFF3B3B)
+    val Ink: Color get() = Mui.Bg
+    /** Text on a focused (light) surface, and the focused fill: Nuvio's focused-button colours. */
+    val Paper: Color get() = Mui.ButtonFocus
+    val Card: Color get() = Mui.CardSolid
+    val CardHi: Color get() = Mui.Raised.compositeOver(Mui.Bg)
+    val Muted: Color get() = Mui.Text.copy(alpha = 0.82f)
+    val Dim: Color get() = Mui.Dim
+    val Line: Color get() = Mui.Line
+    val Live: Color get() = Mui.Live
 
-    /** One accent per section. */
-    val SportsAccent = Color(0xFFFF6A3D)
-    val AnimeAccent = Color(0xFFFF7329)
-    val MusicAccent = Color(0xFFFFB05E)
-    val DoseAccent = Color(0xFFEBCB7A)
+    /** The accent: the theme's, for every section. */
+    val SportsAccent: Color get() = Mui.accent
+    val AnimeAccent: Color get() = Mui.accent
+    val MusicAccent: Color get() = Mui.accent
+    val DoseAccent: Color get() = Mui.accent
 
     val Cut = RoundedCornerShape(10.dp)
     val Soft = RoundedCornerShape(16.dp)
@@ -130,7 +140,7 @@ fun ThorText(
         overflow = TextOverflow.Ellipsis,
         lineHeight = size * 1.15f,
         letterSpacing = tracking,
-        fontFamily = if (serif) FontFamily.Serif else null,
+        fontFamily = if (serif) FontFamily.Serif else androidx.tv.material3.MaterialTheme.typography.bodyMedium.fontFamily,
         style = if (tabular) Thor.Tabular else TextStyle.Default,
     )
 }
@@ -194,8 +204,7 @@ fun ThorHeader(title: String, modifier: Modifier = Modifier, subtitle: String? =
     }
 }
 
-/** A button: warm white with ink text when focused, card otherwise; [quiet] draws no box until focused. */
-@OptIn(ExperimentalFoundationApi::class)
+/** A button: Nuvio Launcher's own ([MuiPill]); [primary] is the selected look, [quiet] has no fill until focused. */
 @Composable
 fun ThorButton(
     label: String,
@@ -209,72 +218,34 @@ fun ThorButton(
     onLongClick: (() -> Unit)? = null,
     onClick: () -> Unit,
 ) {
-    var focused by remember { mutableStateOf(false) }
-    val bg by animateColorAsState(
-        when {
-            focused -> Thor.Paper
-            primary -> Thor.Paper.copy(alpha = 0.92f)
-            quiet -> Color.Transparent
-            else -> Thor.Card
-        },
-        tween(140), label = "btnBg",
+    MuiPill(
+        text = label,
+        selected = primary,
+        modifier = modifier
+            .alpha(if (enabled) 1f else 0.5f)
+            .semantics { state?.let { stateDescription = it } },
+        vector = icon,
+        onFocusChange = { if (it) onFocus() },
+        onLong = onLongClick,
+        onClick = { if (enabled) onClick() },
+        off = if (quiet) Color.Transparent else Mui.Card,
     )
-    val fg = if (focused || primary) Thor.Ink else Color.White
-    val scale by animateFloatAsState(if (focused) 1.04f else 1f, tween(140), label = "btnScale")
-    Row(
-        modifier
-            .heightIn(min = 46.dp)
-            .scale(scale)
-            .clip(Thor.Cut)
-            .background(bg.copy(alpha = if (enabled) bg.alpha else bg.alpha * 0.5f))
-            .border(if (focused) 2.dp else 1.dp, if (focused) Color.White else if (quiet || primary) Color.Transparent else Color.White.copy(alpha = 0.12f), Thor.Cut)
-            .onFocusChanged {
-                if (focused != it.isFocused) {
-                    focused = it.isFocused
-                    if (it.isFocused) onFocus()
-                }
-            }
-            .semantics {
-                role = Role.Button
-                contentDescription = label
-                state?.let { stateDescription = it }
-            }
-            .combinedClickable(enabled = enabled, onClick = onClick, onLongClick = onLongClick)
-            .padding(horizontal = 18.dp, vertical = 10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.Center,
-    ) {
-        if (icon != null) {
-            Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(20.dp))
-            Spacer(Modifier.width(10.dp))
-        }
-        ThorText(label, 17.sp, fg, FontWeight.Bold)
-    }
 }
 
-/** A tab with an underline when selected; selecting on focus is up to the caller. */
-@OptIn(ExperimentalFoundationApi::class)
+/** A tab: Nuvio Launcher's second-row tab ([MuiSubTab]); selecting on focus is up to the caller. */
 @Composable
 fun ThorTab(label: String, selected: Boolean, accent: Color, modifier: Modifier = Modifier, onFocus: () -> Unit = {}, onClick: () -> Unit) {
-    var focused by remember { mutableStateOf(false) }
-    Column(
-        modifier
-            .clip(Thor.Cut)
-            .background(if (focused) Thor.Paper else Color.Transparent)
-            .onFocusChanged {
-                if (focused != it.isFocused) {
-                    focused = it.isFocused
-                    if (it.isFocused) onFocus()
-                }
-            }
-            .semantics { role = Role.Tab; this.selected = selected; contentDescription = label }
-            .combinedClickable(onClick = onClick)
-            .padding(horizontal = 12.dp, vertical = 6.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        ThorText(label, 18.sp, when { focused -> Thor.Ink; selected -> Color.White; else -> Thor.Muted }, if (selected) FontWeight.Bold else FontWeight.SemiBold)
-        Spacer(Modifier.height(4.dp))
-        Box(Modifier.width(if (selected) 34.dp else 0.dp).height(3.dp).clip(RoundedCornerShape(2.dp)).background(if (focused) Thor.Ink else accent))
+    MuiSubTab(label, selected, modifier.semantics { role = Role.Tab }, onFocusChange = { if (it) onFocus() }, onClick = onClick)
+}
+
+/**
+ * A Thor page: Nuvio Launcher's theme ([MuiTheme]: colours, accent and font from Appearance) and its page
+ * background, so Daily Dose, Anime and Nuvitar sit in the app like its own pages.
+ */
+@Composable
+fun ThorPage(content: @Composable () -> Unit) {
+    MuiTheme {
+        Box(Modifier.fillMaxSize().muiScreenBackground()) { content() }
     }
 }
 
