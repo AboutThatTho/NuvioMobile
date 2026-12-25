@@ -431,14 +431,14 @@ android.defaultConfig.buildConfigField(
 val livetvBuildNumber = (findProperty("livetvBuildNumber") as String?)?.toIntOrNull() ?: 0
 android.defaultConfig.versionCode = (findProperty("livetvVersionCode") as String?)?.toInt()
     ?: ((android.defaultConfig.versionCode ?: 1) * 100 + livetvBuildNumber)
-(findProperty("livetvVersionName") as String?)?.takeIf { it.isNotBlank() }?.let {
-    android.defaultConfig.versionName = it
-}
+// The launcher's own version, shown in the app. The Release workflow passes the version typed there, so keep the two the same.
+val launcherVersion = "1.3.0-beta.1"
+android.defaultConfig.versionName = (findProperty("livetvVersionName") as String?)?.takeIf { it.isNotBlank() } ?: launcherVersion
 
 // Test builds (-PlivetvTestBuild=true) are their own app ("Nuvio Launcher Test") on their own update track.
 // Version code: 200000000 + minutes since 2026, so every new test build is newer than the last.
-// Version name: "1.1.0-test.<minutes>+beta.9" (the Nuvio base after the "+"), which the updater compares
-// by the build number even when the Nuvio base changes.
+// Version name: "1.3.0-test.<minutes>+beta.1" (the launcher's own beta after the "+"), which the updater compares
+// by the version and then the build number.
 // They update from the tester-only service, using the key in the LIVETV_TESTER_KEY secret (never in the code),
 // and show a TEST band on their icon and banner (src/livetvTest/res).
 val livetvIsTestBuild = (findProperty("livetvTestBuild") as String?)?.toBoolean() == true
@@ -460,8 +460,8 @@ if (livetvIsTestBuild) {
     if ((findProperty("livetvVersionName") as String?).isNullOrBlank()) {
         val base = android.defaultConfig.versionName ?: "0.0.0"
         val core = base.substringBefore('-').substringBefore('+')
-        val nuvioPart = base.substringAfter('-', "").substringBefore('+')
-        android.defaultConfig.versionName = "$core-test.$minutesSince2026" + if (nuvioPart.isNotEmpty()) "+$nuvioPart" else ""
+        val betaPart = base.substringAfter('-', "").substringBefore('+')
+        android.defaultConfig.versionName = "$core-test.$minutesSince2026" + if (betaPart.isNotEmpty()) "+$betaPart" else ""
     }
     android.sourceSets.getByName("release").res.srcDir("src/livetvTest/res")
 }
