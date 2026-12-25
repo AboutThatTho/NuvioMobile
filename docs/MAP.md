@@ -531,6 +531,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/sync
 
+- `DiscoverSync.kt`: DiscoverSync, DiscoverList
 - `DriveSetupFile.kt`: DriveSave, DriveCopy, DriveSetupFile
 - `LauncherDeviceBackup.kt`: LauncherDeviceBackup
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
@@ -1327,6 +1328,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/sync
 
+- `DiscoverSyncTest.kt`: DiscoverSyncTest
 - `DriveSetupFileTest.kt`: DriveSetupFileTest
 - `LauncherDeviceBackupTest.kt`: LauncherDeviceBackupTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
@@ -3098,7 +3100,6 @@ shared helpers: `docs/HELPERS.md`.
 - `CloudSpotTags.kt`: CloudSpotTags
 - `CloudSyncHost.kt`: CloudSyncEntryPoint, CloudSyncHost(), rememberCloudSync(), CloudSyncQuestion()
 - `DeviceSettingsBackup.kt`: DeviceSettingsBackup
-- `DiscoverSync.kt`: DiscoverSync, DiscoverList
 - `DriveBackupRead.kt`: DriveBackupRead
 - `GuideBadgeSync.kt`: GuideBadgeSync
 - `LiveTvBackupFile.kt`: LiveTvBackupFile
