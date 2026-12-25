@@ -33,7 +33,8 @@ internal fun MyThemesDialog(onDismiss: () -> Unit, viewModel: MyThemesViewModel 
                 qrBitmap = it.code,
                 serverUrl = it.address,
                 instruction = it.problem ?: stringResource(R.string.my_themes_scan),
-                onClose = viewModel::close
+                onClose = viewModel::close,
+                status = it.added?.let { name -> stringResource(R.string.my_themes_added, name) }
             )
         }
     }

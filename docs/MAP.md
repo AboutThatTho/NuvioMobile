@@ -264,6 +264,11 @@ shared helpers: `docs/HELPERS.md`.
 - `RatingLimit.kt`: RatingLimit, ratingRank(), usFilmCertification(), RatingLimitEntryPoint, ratingLimitGate(), ratingLimitGateOrNull(), ratingTitleKey()
 - `RatingLimitGate.kt`: TitleRating, RatingLimitGate
 
+## tv/core/server
+
+- `ThemeUploadServer.kt`: ThemeUploadServer
+- `ThemeWebPage.kt`: ThemeWebPage
+
 ## tv/core/tmdb
 
 - `TmdbMetadataEntity.kt`: fetchEntityBrowse(), fetchEntityHeader(), fetchEntityRailPage(), mapEntityDiscoverResult(), buildEntityMediaOrder(), normalizeEntitySourceType(), movieSortBy(), tvSortBy(), buildShowYearRange()
@@ -945,6 +950,8 @@ shared helpers: `docs/HELPERS.md`.
 - `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
 - `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
+- `MyThemesDialog.kt`: madeBy(), MyThemesDialog(), MyThemesMenu()
+- `MyThemesViewModel.kt`: ThemeUpload, MyThemesViewModel
 - `NowPlayingControlsDialog.kt`: NowPlayingControlsDialog()
 - `OrderEditor.kt`
 - `PageCardSettings.kt`: PageCardSettings()
@@ -999,6 +1006,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/ui/theme
 
+- `MyThemes.kt`: MyTheme, MyThemes
 - `NuvioButtonColors.kt`: NuvioButtonColors
 - `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, SkinParts, NuvioSkin, SkinFont, SkinPaletteSpec, SkinPanelSpec, SkinNavSpec, SkinPagesSpec, +2
 - `SeeThrough.kt`: faded(), solidCardColor
@@ -1195,6 +1203,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/core/player
 
 - `DiscoverMixSessionTest.kt`: DiscoverMixSessionTest
+
+## app/src/test/java/com/nuvio/tv/core/server
+
+- `ThemeUploadServerTest.kt`: ThemeUploadServerTest
 
 ## app/src/test/java/com/nuvio/tv/core/sync
 
@@ -1412,6 +1424,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/theme
 
 - `AppFontTest.kt`: AppFontTest
+- `MyThemesTest.kt`: MyThemesTest
 - `NuvioSkinTest.kt`: NuvioSkinTest
 - `SeeThroughTest.kt`: SeeThroughTest
 - `ThemeFileTest.kt`: ThemeFileTest
@@ -2043,8 +2056,6 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamBadgeWebPage.kt`: StreamBadgeWebPage
 - `SubtitleFontUploadServer.kt`: SubtitleFontUploadServer
 - `SubtitleFontWebPage.kt`: SubtitleFontWebPage
-- `ThemeUploadServer.kt`: ThemeUploadServer
-- `ThemeWebPage.kt`: ThemeWebPage
 - `UsenetRankingPhone.kt`: PhoneRankingPreset, PhoneFilterSettings, PhoneFilterEdit, PhoneFilterCategory, PhoneRanking, PhoneRankingLanguage, RankingPreviewSample, RankingPreviewRequest, RankingPreviewRow, RankingPreview, +1
 - `UsenetRankingWebPage.kt`: UsenetRankingWebPage
 - `UsenetSourcesConfigServer.kt`: UsenetPhoneSetup, UsenetSourcesConfigServer, PhoneSources, PhoneProvider, PhoneIndexer
@@ -3703,8 +3714,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaServersSettingsScreen.kt`: MediaServersSettingsContent(), ServerSignInRoute(), ServerSectionLabel(), statusText(), statusLabel(), serverLogoRes()
 - `MediaServersViewModel.kt`: ServerSignInState, MediaServersViewModel
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
-- `MyThemesDialog.kt`: madeBy(), MyThemesDialog(), MyThemesMenu()
-- `MyThemesViewModel.kt`: ThemeUpload, MyThemesViewModel
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
 - `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
@@ -3794,7 +3803,6 @@ shared helpers: `docs/HELPERS.md`.
 - `FocusRingStyle.kt`: NuvioFocusRingStyle, accentBrush(), createThemeBrush(), createFocusRingStyle()
 - `LayoutMediaTokens.kt`: NuvioLayoutTokens, NuvioMediaTokens, NuvioLayout, NuvioMedia
 - `MotionFocusTokens.kt`: NuvioMotionDurations, NuvioMotionEasings, NuvioMotionTokens, NuvioFocusTokens, NuvioMotion, NuvioFocus
-- `MyThemes.kt`: MyTheme, MyThemes
 - `PrimitiveTokens.kt`: NuvioPrimitives
 - `ShapeTokens.kt`: NuvioRadiusTokens, NuvioShapeTokens, NuvioRadii, NuvioShapes
 - `SizeTokens.kt`: NuvioIconSizes, NuvioButtonSizes, NuvioSidebarSizes, NuvioCardSizes, NuvioAvatarSizes, NuvioPlayerSizes, NuvioSettingsSizes, NuvioSizeTokens, NuvioSizes

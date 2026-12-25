@@ -38,14 +38,24 @@ class ThemeUploadServerTest {
     }
 
     @Test
-    fun `a saved sample can be sent back as a theme`() {
+    fun `a theme sent is added as it was made`() {
         for (skin in AppSkin.entries) {
-            val (code, file) = ask("/sample/${skin.name.lowercase()}.json")
+            val file = ThemeFile.write(UserTheme("My ${skin.name}", "Me", NuvioSkins.spec(skin)))
+            val (code, answer) = ask("/api/theme", file)
             assertEquals(200, code)
-            assertEquals(200, ask("/api/theme", file).first)
-            assertEquals(ThemeFile.write(UserTheme(got.last().name, "", NuvioSkins.spec(skin))), ThemeFile.write(got.last()))
+            assertTrue(answer, answer.contains("My ${skin.name}"))
+            assertEquals(file, ThemeFile.write(got.last()))
         }
-        assertEquals(404, ask("/sample/other.json").first)
+    }
+
+    /** The maker's script edits these by name. */
+    @Test
+    fun `the themes the maker starts from have the parts it changes`() {
+        for (skin in AppSkin.entries) {
+            val file = org.json.JSONObject(ThemeFile.write(UserTheme("x", "", NuvioSkins.spec(skin))))
+            for (part in listOf("colors", "menus", "controls", "effects", "shapes")) assertTrue("$skin $part", file.has(part))
+            for (corner in listOf("buttons", "rows", "dialogs")) assertTrue("$skin $corner", file.getJSONObject("shapes").has(corner))
+        }
     }
 
     @Test
@@ -63,6 +73,6 @@ class ThemeUploadServerTest {
     fun `the page has the samples and its texts`() {
         val (code, page) = ask("/")
         assertEquals(200, code)
-        for (part in listOf("Add a Theme", "/sample/glass.json", "/api/theme")) assertTrue(part, page.contains(part))
+        for (part in listOf("Add or Make a Theme", "Highlighted menu row", "id=\"c-background\"", "\"Glass\":{", "/api/theme")) assertTrue(part, page.contains(part))
     }
 }
