@@ -114,11 +114,13 @@ class SetupVault internal constructor(
 
     init {
         if (base != null) {
-            show(seat)
             // Signed out, or someone else signed in: their device, but not their setup. Signing back in carries on.
-            scope.launch { login.collect { now -> show(seat?.takeIf { now is AuthState.Loading || (now as? AuthState.FullAccount)?.userId == it.owner }) } }
+            show(seatFor(login.value))
+            scope.launch { login.collect { show(seatFor(it)) } }
         }
     }
+
+    private fun seatFor(now: AuthState): Seat? = seat?.takeIf { now is AuthState.Loading || (now as? AuthState.FullAccount)?.userId == it.owner }
 
     private fun show(seat: Seat?) {
         _state.update { it.copy(connected = seat != null, email = seat?.email) }

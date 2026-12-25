@@ -8,8 +8,7 @@
   "observability": { "enabled": false },
   "triggers": { "crons": ["41 * * * *"] },
   "vars": { "NUVIO_KEYS_URL": "https://api.nuvio.tv/auth/v1/.well-known/jwks.json" },
-  // database_id is filled in when the database is made (README.md, "First time")
-  "d1_databases": [{ "binding": "DB", "database_name": "nuvio-launcher-sync", "database_id": "", "migrations_dir": "migrations" }],
+  "d1_databases": [{ "binding": "DB", "database_name": "nuvio-launcher-sync", "database_id": "9a827156-25ee-40b8-b8ed-fe5f568b4d29", "migrations_dir": "migrations" }],
   "ratelimits": [
     { "name": "LIMIT", "namespace_id": "4101", "simple": { "limit": 120, "period": 60 } },
     { "name": "LOGIN_LIMIT", "namespace_id": "4102", "simple": { "limit": 10, "period": 60 } }
