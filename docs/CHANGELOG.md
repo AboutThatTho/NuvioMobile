@@ -160,6 +160,11 @@ Everything since 1.2.6-beta.1.
 - Now Playing's background is a soft, frosted blur of the album art, in the art's own colors.
 - Lyrics that don't follow the song fade out at the bottom instead of ending on half a line, and the artist's name lines up with the song title.
 - Music's and nuTube's quick settings grow smoothly out of the button that opens them, and the button no longer moves.
+- Now Playing's bottom row starts with Play/Pause, then Previous, Next, Shuffle and Repeat.
+- An artist's page in Music opens with their photo filling the top of the screen, like Home's carousel, with the face in view instead of cut off.
+- An artist's description is two larger lines. Select it to read all of it.
+- An artist's popular songs are one tidy list with bigger covers, their latest release is beside it, and See All shows the rest.
+- Now Playing's Info tab tells you about the artist, shows the song's album with its year, and lists more of their releases to open. It also names the right album now.
 - Now Playing's other buttons are see-through like the ones on Home's carousel, so they take on the song's color.
 - Music's new texts (the New page, welcome page, ListenBrainz and listening stats) are translated into all 38 languages.
 - Lyrics follow the song: the line being sung is large and bold in the middle and lights up as it goes, with two lines before it and two after it softly out of focus.
@@ -268,3 +273,4 @@ Everything since 1.2.6-beta.1.
 - The pages Music opens from a QR code (linking a service, Navidrome and Party) show the Nuvio Launcher logo and name.
 - Emby and Navidrome now list the TV's Music as Nuvio Launcher.
 - If Setup Sync fails, the message now shows an error number, so we can tell what went wrong.
+- Seek thumbnails can use ready-made pictures from Seekr, torrents included: add your own free Seekr key in Settings, Playback, Seek Thumbnails. Without a key, or where Seekr has nothing, the app makes its own as before.

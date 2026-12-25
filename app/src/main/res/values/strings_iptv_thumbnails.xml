@@ -41,4 +41,8 @@
     <string name="iptv_thumbs_msg_4k_off">4K thumbnails off in settings</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Seek thumbnails paused to keep playback smooth (low memory)</string>
 <string name="iptv_thumbs_msg_youtube">No thumbnails for YouTube videos</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API Key</string>
+    <string name="iptv_thumbs_seekr_key_desc">Shows ready-made pictures from seekr.tv where it has them, torrents included. Needs your own free key from seekr.tv. Seekr sees which titles you play</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr didn\'t accept this key, or couldn\'t be reached</string>
+    <string name="iptv_thumbs_seekr_key_hint" translatable="false">sk_live_…</string>
 </resources>

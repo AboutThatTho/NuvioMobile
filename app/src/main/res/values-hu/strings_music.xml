@@ -30,7 +30,6 @@
     <string name="music_p2_results">"Találatok"</string>
     <string name="music_p2_retry_download">"Letöltés újrapróbálása"</string>
     <string name="music_p2_shuffle">"Véletlen lejátszás"</string>
-    <string name="music_p2_source">"Forrás"</string>
     <string name="music_p2_stop">"Leállítás"</string>
     <string name="music_p2_this_device">"Ez az eszköz"</string>
     <string name="music_p2_up_next">"Következő"</string>
@@ -145,7 +144,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Engedélyezd fent a tárhely elérését a helyi zene megosztásához."</string>
     <string name="music_p2_artist">"Előadó"</string>
     <string name="music_p2_canvas_lyrics">"Canvas dalszöveg"</string>
-    <string name="music_p2_catalogue_track">"Katalógusbeli szám"</string>
     <string name="music_p2_choose_download_on_an_album">"Válaszd a Letöltés lehetőséget egy albumnál, listánál vagy számnál az offline hallgatáshoz."</string>
     <string name="music_p2_collection">"GYŰJTEMÉNY"</string>
     <string name="music_p2_copy_to_google_drive">"Másolás a Google Drive-ra"</string>
@@ -155,11 +153,9 @@
     <string name="music_p2_download_rest">"Többi letöltése"</string>
     <string name="music_p2_download_this_track">"Szám letöltése"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"Időtartam"</string>
     <string name="music_p2_exit_canvas">"Kilépés a canvasból"</string>
     <string name="music_p2_featured">"Kiemelt"</string>
     <string name="music_p2_finding_the_tv_s_network">"A TV hálózati címének keresése…"</string>
-    <string name="music_p2_format">"Formátum"</string>
     <string name="music_p2_google_drive_connected">"Google Drive csatlakoztatva"</string>
     <string name="music_p2_google_sign_in_qr_code">"Google bejelentkezési QR-kód"</string>
     <string name="music_p2_info">"Infó"</string>
@@ -180,7 +176,6 @@
     <string name="music_p2_no_music_yet">"Még nincs zene"</string>
     <string name="music_p2_no_results">"Nincs találat"</string>
     <string name="music_p2_no_songs_yet">"Még nincsenek számok"</string>
-    <string name="music_p2_not_liked">"Nincs kedvelve"</string>
     <string name="music_p2_nothing_downloaded_yet">"Még nincs letöltés"</string>
     <string name="music_p2_nothing_to_play">"Nincs mit lejátszani"</string>
     <string name="music_p2_now_playing">"MOST SZÓL"</string>
@@ -214,11 +209,9 @@
     <string name="music_p2_share_page_qr_code">"A megosztási oldal QR-kódja"</string>
     <string name="music_p2_shuffle_on">"Keverés bekapcsolva"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Bejelentkezés a YouTube Musicba"</string>
-    <string name="music_p2_single">"Kislemez"</string>
     <string name="music_p2_songs_you_like_on_youtube">"A YouTube Musicon kedvelt számaid itt jelennek meg."</string>
     <string name="music_p2_songs_you_like_will_appear">"A kedvelt számaid itt jelennek meg."</string>
     <string name="music_p2_stop_sharing">"Megosztás leállítása"</string>
-    <string name="music_p2_streaming">"Streaming"</string>
     <string name="music_p2_the_music_service_didn_t">"A zeneszolgáltatás nem küldött választ. Ellenőrizd a kapcsolatot, és próbáld újra."</string>
     <string name="music_p2_the_page_lists_every_local">"Az oldal felsorol minden helyi számot külön letöltési linkkel és egy Összes letöltése (.zip) gombbal. Átvitel közben maradjon a TV ezen a képernyőn."</string>
     <string name="music_p2_the_queue_starts_over_when">"Ennek a végén a sor elölről kezdődik."</string>
@@ -226,11 +219,9 @@
     <string name="music_p2_this_page_didn_t_list">"Ezen az oldalon nincsenek számok."</string>
     <string name="music_p2_tracks_you_play_will_appear">"A lejátszott számok itt jelennek meg."</string>
     <string name="music_p2_transfer_to_a_computer">"Átvitel számítógépre"</string>
-    <string name="music_p2_unknown_artist">"Ismeretlen előadó"</string>
     <string name="music_p2_upload">"Feltöltés"</string>
     <string name="music_p2_upload_local_music">"Helyi zene feltöltése"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"A helyi számokat a saját Drive-od „Nuvio Music” mappájába tölti fel."</string>
-    <string name="music_p2_video_upload">"Videó feltöltése"</string>
     <string name="music_p2_waiting">"Várakozás…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Wi-Fire vár. A letöltés nem forgalomkorlátos hálózaton folytatódik."</string>
     <string name="music_p2_working">"Folyamatban…"</string>

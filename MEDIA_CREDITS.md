@@ -83,6 +83,7 @@ affiliated with or endorsed by Google or YouTube.
 | JavaScript engine inside J2V8 | [V8 9.3.345.11](https://github.com/v8/v8/tree/9.3.345.11) by the V8 project authors. [Bundled notices](optional-videos/assets/licenses/mediaservicecore/j2v8/v8) include V8, fdlibm, Strongtalk, the Valgrind client header and the Wasm API |
 | I/O utilities | Apache Commons IO 2.8.0 by The Apache Software Foundation. [Apache 2.0](optional-videos/assets/licenses/mediaservicecore/commons-io-2.8.0/LICENSE.txt) and [NOTICE](optional-videos/assets/licenses/mediaservicecore/commons-io-2.8.0/NOTICE.txt) |
 | Playback, storage and network integration | [AndroidX Media3](https://github.com/androidx/media) and [AndroidX Security Crypto](https://developer.android.com/jetpack/androidx/releases/security) by the Android Open Source Project and contributors, [Ktor](https://github.com/ktorio/ktor) by JetBrains and contributors. [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
+| Seek pictures from Seekr | [Seekr Android SDK](https://github.com/AKhalil609/seekr-android-sdk) (seekr-core 0.6.0) by AKhalil609. [Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0) |
 
 ## Online services and contributed data
 

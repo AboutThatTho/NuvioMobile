@@ -30,7 +30,6 @@
     <string name="music_p2_results">"Hasil"</string>
     <string name="music_p2_retry_download">"Coba unduh lagi"</string>
     <string name="music_p2_shuffle">"Acak"</string>
-    <string name="music_p2_source">"Sumber"</string>
     <string name="music_p2_stop">"Berhenti"</string>
     <string name="music_p2_this_device">"Perangkat ini"</string>
     <string name="music_p2_up_next">"Berikutnya"</string>
@@ -139,7 +138,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Izinkan akses penyimpanan di atas untuk membagikan musik lokal."</string>
     <string name="music_p2_artist">"Artis"</string>
     <string name="music_p2_canvas_lyrics">"Lirik Canvas"</string>
-    <string name="music_p2_catalogue_track">"Lagu katalog"</string>
     <string name="music_p2_choose_download_on_an_album">"Pilih Unduh pada album, playlist, atau lagu agar tersimpan offline."</string>
     <string name="music_p2_collection">"KOLEKSI"</string>
     <string name="music_p2_copy_to_google_drive">"Salin ke Google Drive"</string>
@@ -149,11 +147,9 @@
     <string name="music_p2_download_rest">"Unduh sisanya"</string>
     <string name="music_p2_download_this_track">"Unduh lagu ini"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"Durasi"</string>
     <string name="music_p2_exit_canvas">"Keluar dari Canvas"</string>
     <string name="music_p2_featured">"Unggulan"</string>
     <string name="music_p2_finding_the_tv_s_network">"Mencari alamat jaringan TV…"</string>
-    <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive terhubung"</string>
     <string name="music_p2_google_sign_in_qr_code">"Kode QR masuk Google"</string>
     <string name="music_p2_info">"Info"</string>
@@ -174,7 +170,6 @@
     <string name="music_p2_no_music_yet">"Belum ada musik"</string>
     <string name="music_p2_no_results">"Tidak ada hasil"</string>
     <string name="music_p2_no_songs_yet">"Belum ada lagu"</string>
-    <string name="music_p2_not_liked">"Tidak disukai"</string>
     <string name="music_p2_nothing_downloaded_yet">"Belum ada unduhan"</string>
     <string name="music_p2_nothing_to_play">"Tidak ada yang bisa diputar"</string>
     <string name="music_p2_now_playing">"SEDANG DIPUTAR"</string>
@@ -208,11 +203,9 @@
     <string name="music_p2_share_page_qr_code">"Kode QR halaman berbagi"</string>
     <string name="music_p2_shuffle_on">"Acak aktif"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Masuk ke YouTube Music"</string>
-    <string name="music_p2_single">"Single"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Lagu yang Anda sukai di YouTube Music akan muncul di sini."</string>
     <string name="music_p2_songs_you_like_will_appear">"Lagu yang Anda sukai akan muncul di sini."</string>
     <string name="music_p2_stop_sharing">"Berhenti berbagi"</string>
-    <string name="music_p2_streaming">"Streaming"</string>
     <string name="music_p2_the_music_service_didn_t">"Layanan musik tidak mengirim apa pun. Periksa koneksi lalu coba lagi."</string>
     <string name="music_p2_the_page_lists_every_local">"Halaman ini mencantumkan semua lagu lokal dengan tautan unduhan masing-masing dan tombol Unduh semua (.zip). Biarkan TV di layar ini selama transfer."</string>
     <string name="music_p2_the_queue_starts_over_when">"Antrean mulai dari awal setelah ini selesai."</string>
@@ -220,11 +213,9 @@
     <string name="music_p2_this_page_didn_t_list">"Halaman ini tidak mencantumkan lagu apa pun."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Lagu yang Anda putar akan muncul di sini."</string>
     <string name="music_p2_transfer_to_a_computer">"Transfer ke komputer"</string>
-    <string name="music_p2_unknown_artist">"Artis tidak dikenal"</string>
     <string name="music_p2_upload">"Unggah"</string>
     <string name="music_p2_upload_local_music">"Unggah musik lokal"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Mengunggah lagu lokal ke folder “Nuvio Music” di Drive Anda."</string>
-    <string name="music_p2_video_upload">"Unggah video"</string>
     <string name="music_p2_waiting">"Menunggu…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Menunggu Wi-Fi. Unduhan dilanjutkan di jaringan tanpa kuota."</string>
     <string name="music_p2_working">"Memproses…"</string>

@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">Đã tắt hình thu nhỏ 4K trong cài đặt</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Đã tạm dừng hình thu nhỏ khi tua để phát lại mượt mà (bộ nhớ thấp)</string>
     <string name="iptv_thumbs_msg_youtube">Không có hình thu nhỏ cho video YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Mã khóa API của Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Hiển thị ảnh có sẵn từ seekr.tv khi có, kể cả cho torrent. Cần mã khóa miễn phí của riêng bạn từ seekr.tv. Seekr thấy bạn phát những nội dung nào</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr không chấp nhận mã khóa này hoặc không kết nối được</string>
 </resources>

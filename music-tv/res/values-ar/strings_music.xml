@@ -67,7 +67,6 @@
     <string name="music_p2_cancel">إلغاء</string>
     <string name="music_p2_cancel_download">إلغاء التنزيل</string>
     <string name="music_p2_canvas_lyrics">كلمات قماش</string>
-    <string name="music_p2_catalogue_track">مسار الكتالوج</string>
     <string name="music_p2_choose_download_on_an_album">اختر "تنزيل" في ألبوم أو قائمة تشغيل أو مقطع صوتي لإبقائه في وضع عدم الاتصال.</string>
     <string name="music_p2_close">إغلاق</string>
     <string name="music_p2_collection">المجموعة</string>
@@ -83,11 +82,9 @@
     <string name="music_p2_download_this_track">تنزيل هذا المقطع</string>
     <string name="music_p2_downloaded">تم التنزيل</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_duration">مدة</string>
     <string name="music_p2_exit_canvas">الخروج من القماش</string>
     <string name="music_p2_featured">مميز</string>
     <string name="music_p2_finding_the_tv_s_network">جارٍ البحث عن عنوان شبكة TV\...</string>
-    <string name="music_p2_format">شكل</string>
     <string name="music_p2_google_drive_connected">Google Drive متصل</string>
     <string name="music_p2_google_sign_in_qr_code">Google رمز تسجيل الدخول QR</string>
     <string name="music_p2_info">معلومات</string>
@@ -109,7 +106,6 @@
     <string name="music_p2_no_music_yet">لا توجد موسيقى بعد</string>
     <string name="music_p2_no_results">لا توجد نتائج</string>
     <string name="music_p2_no_songs_yet">لا توجد أغاني بعد</string>
-    <string name="music_p2_not_liked">لم يعجبني</string>
     <string name="music_p2_nothing_downloaded_yet">لم يتم تنزيل أي شيء حتى الآن</string>
     <string name="music_p2_nothing_playing">لا شيء يلعب</string>
     <string name="music_p2_nothing_to_play">لا يوجد شيء للتشغيل</string>
@@ -152,13 +148,10 @@
     <string name="music_p2_shuffle">عشوائي</string>
     <string name="music_p2_shuffle_on">عشوائي مفعّل</string>
     <string name="music_p2_sign_in_to_youtube_music">تسجيل الدخول إلى YouTube Music</string>
-    <string name="music_p2_single">أغنية فردية</string>
     <string name="music_p2_songs_you_like_on_youtube">ستظهر هنا الأغاني التي تعجبك على YouTube Music.</string>
     <string name="music_p2_songs_you_like_will_appear">ستظهر هنا الأغاني التي تعجبك.</string>
-    <string name="music_p2_source">مصدر</string>
     <string name="music_p2_stop">إيقاف</string>
     <string name="music_p2_stop_sharing">إيقاف المشاركة</string>
-    <string name="music_p2_streaming">بث</string>
     <string name="music_p2_the_music_service_didn_t">خدمة الموسيقى لم ترسل أي شيء. تحقق من الاتصال وحاول مرة أخرى.</string>
     <string name="music_p2_the_page_lists_every_local">تسرد الصفحة كل مسار محلي مع روابط تنزيل فردية وزر تنزيل الكل (.zip). احتفظ بـ TV على هذه الشاشة أثناء النقل.</string>
     <string name="music_p2_the_queue_starts_over_when">تبدأ قائمة الانتظار من جديد عندما ينتهي هذا.</string>
@@ -167,12 +160,10 @@
     <string name="music_p2_this_page_didn_t_list">هذه الصفحة لم تدرج أي مسارات.</string>
     <string name="music_p2_tracks_you_play_will_appear">ستظهر المسارات التي تقوم بتشغيلها هنا.</string>
     <string name="music_p2_transfer_to_a_computer">نقل إلى جهاز كمبيوتر</string>
-    <string name="music_p2_unknown_artist">فنان غير معروف</string>
     <string name="music_p2_up_next">التالي</string>
     <string name="music_p2_upload">رفع</string>
     <string name="music_p2_upload_local_music">رفع الموسيقى المحلية</string>
     <string name="music_p2_uploads_local_tracks_to_a">يقوم بتحميل المسارات المحلية إلى مجلد "Nuvio Music" في Drive الخاص بك.</string>
-    <string name="music_p2_video_upload">تحميل الفيديو</string>
     <string name="music_p2_waiting">جارٍ الانتظار…</string>
     <string name="music_p2_waiting_for_approval">في انتظار الموافقة…</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">في انتظار Wi-Fi. تستأنف التنزيلات على شبكة غير محدودة.</string>
@@ -563,4 +554,7 @@
     <string name="music_welcome_skip_hint">"يمكنك القيام بالأمرين لاحقًا من زرّي الحساب والإعدادات"</string>
     <string name="music_column_song">"الأغنية"</string>
     <string name="music_column_time">"المدة"</string>
+    <string name="music_latest_release">"أحدث إصدار"</string>
+    <string name="music_about_artist">"نبذة عن الفنان"</string>
+    <string name="music_more_from">"المزيد من %1$s"</string>
 </resources>

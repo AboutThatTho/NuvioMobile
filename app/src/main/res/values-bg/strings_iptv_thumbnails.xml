@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">4K миниатюрите са изключени в настройките</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Миниатюрите за търсене са спрени, за да остане възпроизвеждането гладко (малко памет)</string>
     <string name="iptv_thumbs_msg_youtube">Няма миниатюри за видеа от YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Ключ за API на Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Показва готови миниатюри от seekr.tv, когато има такива, включително за торенти. Нужен е ваш собствен безплатен ключ от seekr.tv. Seekr вижда кои заглавия пускате</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr не прие този ключ или не е достъпен</string>
 </resources>

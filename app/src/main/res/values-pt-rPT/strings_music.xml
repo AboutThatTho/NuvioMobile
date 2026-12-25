@@ -29,7 +29,6 @@
     <string name="music_p2_results">"Resultados"</string>
     <string name="music_p2_retry_download">"Tentar transferir novamente"</string>
     <string name="music_p2_shuffle">"Aleatório"</string>
-    <string name="music_p2_source">"Fonte"</string>
     <string name="music_p2_stop">"Parar"</string>
     <string name="music_p2_this_device">"Este dispositivo"</string>
     <string name="music_p2_up_next">"A seguir"</string>
@@ -145,7 +144,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Permita o acesso ao armazenamento acima para partilhar música local."</string>
     <string name="music_p2_artist">"Artista"</string>
     <string name="music_p2_canvas_lyrics">"Letra em canvas"</string>
-    <string name="music_p2_catalogue_track">"Faixa do catálogo"</string>
     <string name="music_p2_choose_download_on_an_album">"Escolha Transferir num álbum, playlist ou faixa para o manter offline."</string>
     <string name="music_p2_collection">"COLEÇÃO"</string>
     <string name="music_p2_copy_to_google_drive">"Copiar para o Google Drive"</string>
@@ -155,11 +153,9 @@
     <string name="music_p2_download_rest">"Transferir o resto"</string>
     <string name="music_p2_download_this_track">"Transferir esta faixa"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"Duração"</string>
     <string name="music_p2_exit_canvas">"Sair do canvas"</string>
     <string name="music_p2_featured">"Em destaque"</string>
     <string name="music_p2_finding_the_tv_s_network">"A procurar o endereço de rede da TV…"</string>
-    <string name="music_p2_format">"Formato"</string>
     <string name="music_p2_google_drive_connected">"Google Drive ligado"</string>
     <string name="music_p2_google_sign_in_qr_code">"Código QR de início de sessão Google"</string>
     <string name="music_p2_info">"Info"</string>
@@ -180,7 +176,6 @@
     <string name="music_p2_no_music_yet">"Ainda sem música"</string>
     <string name="music_p2_no_results">"Sem resultados"</string>
     <string name="music_p2_no_songs_yet">"Ainda sem músicas"</string>
-    <string name="music_p2_not_liked">"Sem gosto"</string>
     <string name="music_p2_nothing_downloaded_yet">"Ainda nada transferido"</string>
     <string name="music_p2_nothing_to_play">"Nada para reproduzir"</string>
     <string name="music_p2_now_playing">"A REPRODUZIR"</string>
@@ -214,11 +209,9 @@
     <string name="music_p2_share_page_qr_code">"Código QR da página de partilha"</string>
     <string name="music_p2_shuffle_on">"Aleatório ligado"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Iniciar sessão no YouTube Music"</string>
-    <string name="music_p2_single">"Single"</string>
     <string name="music_p2_songs_you_like_on_youtube">"As músicas de que gosta no YouTube Music aparecem aqui."</string>
     <string name="music_p2_songs_you_like_will_appear">"As músicas de que gosta aparecem aqui."</string>
     <string name="music_p2_stop_sharing">"Parar partilha"</string>
-    <string name="music_p2_streaming">"Streaming"</string>
     <string name="music_p2_the_music_service_didn_t">"O serviço de música não devolveu nada. Verifique a ligação e tente novamente."</string>
     <string name="music_p2_the_page_lists_every_local">"A página apresenta todas as faixas locais com links de download individuais e um botão Transferir tudo (.zip). Mantenha a TV neste ecrã durante a transferência."</string>
     <string name="music_p2_the_queue_starts_over_when">"A fila recomeça quando esta terminar."</string>
@@ -226,11 +219,9 @@
     <string name="music_p2_this_page_didn_t_list">"Esta página não apresentou nenhuma faixa."</string>
     <string name="music_p2_tracks_you_play_will_appear">"As faixas que reproduzir aparecem aqui."</string>
     <string name="music_p2_transfer_to_a_computer">"Transferir para um computador"</string>
-    <string name="music_p2_unknown_artist">"Artista desconhecido"</string>
     <string name="music_p2_upload">"Carregar"</string>
     <string name="music_p2_upload_local_music">"Carregar música local"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Carrega faixas locais para uma pasta “Nuvio Music” no seu próprio Drive."</string>
-    <string name="music_p2_video_upload">"Carregamento de vídeo"</string>
     <string name="music_p2_waiting">"A aguardar…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"A aguardar Wi-Fi. Os downloads são retomados numa rede sem limite de dados."</string>
     <string name="music_p2_working">"A processar…"</string>

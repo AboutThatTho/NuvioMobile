@@ -5,6 +5,7 @@ import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasClickAction
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
@@ -18,7 +19,9 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
 import com.nuvio.tv.domain.model.ExperienceMode
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import androidx.test.core.app.ApplicationProvider
 import com.nuvio.tv.launcher.SettingsCategoryLaunch
+import com.nuvio.tv.livetv.thumbs.SeekThumbSettings
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import org.junit.After
 import org.junit.Rule
@@ -164,5 +167,17 @@ class SettingsScreenTest {
     @Test fun `nothing in Downloads is cut off`() {
         open(SettingsCategory.PLAYBACK, section = PlaybackSection.DOWNLOADS)
         nothingCutOff()
+    }
+
+    @Test fun `nothing in Seek Thumbnails is cut off, nor in its Seekr key box`() {
+        SeekThumbSettings.update(ApplicationProvider.getApplicationContext()) { it.copy(enabled = true) }
+        open(SettingsCategory.PLAYBACK, section = PlaybackSection.SEEK_THUMBNAILS)
+        nothingCutOff()
+        compose.onNode(hasText("Seekr API Key") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(hasSetTextAction()).performTextInput("a-key") // The hint in the empty box lies under it on purpose
+        nothingCutOff()
+        compose.onNode(hasText("Cancel") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
+        compose.onNode(hasText("Seekr API Key") and hasClickAction()).assert(hasText("Not set"))
     }
 }

@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">4K-miniaturen uit in de instellingen</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Zoekminiaturen gepauzeerd om het afspelen soepel te houden (weinig geheugen)</string>
     <string name="iptv_thumbs_msg_youtube">Geen miniaturen voor YouTube-video\'s</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API-sleutel</string>
+    <string name="iptv_thumbs_seekr_key_desc">Toont kant-en-klare beelden van seekr.tv als die er zijn, ook bij torrents. Hiervoor heb je je eigen gratis sleutel van seekr.tv nodig. Seekr ziet welke titels je afspeelt</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr accepteerde deze sleutel niet of is niet bereikbaar</string>
 </resources>

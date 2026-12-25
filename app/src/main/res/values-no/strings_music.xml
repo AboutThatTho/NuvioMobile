@@ -89,10 +89,8 @@
     <string name="music_settings_reset_rows">"Tilbakestill rader på Hjem"</string>
     <string name="music_settings_reset_rows_detail">"Sett alle radene tilbake på vanlig plass"</string>
     <string name="music_p2_disconnect">"Koble fra"</string>
-    <string name="music_p2_source">"Kilde"</string>
     <string name="music_nav_label">"Musikk"</string>
     <string name="music_p2_pause">"Pause"</string>
-    <string name="music_p2_streaming">"Strømming"</string>
     <string name="music_p2_next">"Neste"</string>
     <string name="music_p2_working">"Jobber…"</string>
     <string name="music_share_previous">"Forrige"</string>
@@ -145,7 +143,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Gi tilgang til lagring over for å dele lokal musikk."</string>
     <string name="music_p2_artist">"Artist"</string>
     <string name="music_p2_canvas_lyrics">"Sangtekst med video"</string>
-    <string name="music_p2_catalogue_track">"Spor fra katalogen"</string>
     <string name="music_p2_choose_download_on_an_album">"Velg Last ned på et album, en spilleliste eller et spor for å ha det tilgjengelig frakoblet."</string>
     <string name="music_p2_collection">"SAMLING"</string>
     <string name="music_p2_copy_to_google_drive">"Kopier til Google Disk"</string>
@@ -155,11 +152,9 @@
     <string name="music_p2_download_rest">"Last ned resten"</string>
     <string name="music_p2_download_this_track">"Last ned sporet"</string>
     <string name="music_p2_drive">"Disk"</string>
-    <string name="music_p2_duration">"Varighet"</string>
     <string name="music_p2_exit_canvas">"Lukk video"</string>
     <string name="music_p2_featured">"Utvalgt"</string>
     <string name="music_p2_finding_the_tv_s_network">"Finner TV-ens nettverksadresse…"</string>
-    <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Disk er tilkoblet"</string>
     <string name="music_p2_google_sign_in_qr_code">"QR-kode for Google-innlogging"</string>
     <string name="music_p2_info">"Info"</string>
@@ -179,7 +174,6 @@
     <string name="music_p2_no_music_yet">"Ingen musikk ennå"</string>
     <string name="music_p2_no_results">"Ingen resultater"</string>
     <string name="music_p2_no_songs_yet">"Ingen sanger ennå"</string>
-    <string name="music_p2_not_liked">"Ikke likt"</string>
     <string name="music_p2_nothing_downloaded_yet">"Ingenting lastet ned ennå"</string>
     <string name="music_p2_nothing_to_play">"Ingenting å spille"</string>
     <string name="music_p2_now_playing">"SPILLES NÅ"</string>
@@ -214,7 +208,6 @@
     <string name="music_p2_share_page_qr_code">"QR-kode til delingssiden"</string>
     <string name="music_p2_shuffle_on">"Tilfeldig på"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Logg inn på YouTube Music"</string>
-    <string name="music_p2_single">"Singel"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Sanger du liker på YouTube Music, vises her."</string>
     <string name="music_p2_songs_you_like_will_appear">"Sanger du liker, vises her."</string>
     <string name="music_p2_stop_sharing">"Stopp deling"</string>
@@ -225,11 +218,9 @@
     <string name="music_p2_this_page_didn_t_list">"Siden viste ingen spor."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Spor du spiller, vises her."</string>
     <string name="music_p2_transfer_to_a_computer">"Overfør til datamaskin"</string>
-    <string name="music_p2_unknown_artist">"Ukjent artist"</string>
     <string name="music_p2_upload">"Last opp"</string>
     <string name="music_p2_upload_local_music">"Last opp lokal musikk"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Laster opp lokale spor til mappen «Nuvio Music» på din egen Disk."</string>
-    <string name="music_p2_video_upload">"Videoopplasting"</string>
     <string name="music_p2_waiting">"Venter…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Venter på Wi-Fi. Nedlastingene fortsetter på et nettverk uten datakvote."</string>
     <string name="music_p2_your_history">"DIN HISTORIKK"</string>

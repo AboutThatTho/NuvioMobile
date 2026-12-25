@@ -67,7 +67,6 @@
     <string name="music_p2_cancel">Annuleren</string>
     <string name="music_p2_cancel_download">Download annuleren</string>
     <string name="music_p2_canvas_lyrics">Canvas-teksten</string>
-    <string name="music_p2_catalogue_track">Catalogusnummer</string>
     <string name="music_p2_choose_download_on_an_album">Kies Downloaden op een album, afspeellijst of nummer om het offline te houden.</string>
     <string name="music_p2_close">Sluiten</string>
     <string name="music_p2_collection">VERZAMELING</string>
@@ -83,11 +82,9 @@
     <string name="music_p2_download_this_track">Dit nummer downloaden</string>
     <string name="music_p2_downloaded">Gedownload</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_duration">Duur</string>
     <string name="music_p2_exit_canvas">Verlaat het canvas</string>
     <string name="music_p2_featured">Uitgelicht</string>
     <string name="music_p2_finding_the_tv_s_network">Het netwerkadres van de TV vinden...</string>
-    <string name="music_p2_format">Formaat</string>
     <string name="music_p2_google_drive_connected">Google Drive verbonden</string>
     <string name="music_p2_google_sign_in_qr_code">Google aanmeldingscode QR</string>
     <string name="music_p2_info">Info</string>
@@ -109,7 +106,6 @@
     <string name="music_p2_no_music_yet">Nog geen muziek</string>
     <string name="music_p2_no_results">Geen resultaten</string>
     <string name="music_p2_no_songs_yet">Nog geen nummers</string>
-    <string name="music_p2_not_liked">Vind ik niet leuk</string>
     <string name="music_p2_nothing_downloaded_yet">Nog niets gedownload</string>
     <string name="music_p2_nothing_playing">Er speelt niets</string>
     <string name="music_p2_nothing_to_play">Niets om af te spelen</string>
@@ -152,13 +148,10 @@
     <string name="music_p2_shuffle">Willekeurig</string>
     <string name="music_p2_shuffle_on">Willekeurig aan</string>
     <string name="music_p2_sign_in_to_youtube_music">Log in op YouTube Music</string>
-    <string name="music_p2_single">Single</string>
     <string name="music_p2_songs_you_like_on_youtube">Nummers die je leuk vindt op YouTube Music verschijnen hier.</string>
     <string name="music_p2_songs_you_like_will_appear">Nummers die je leuk vindt, verschijnen hier.</string>
-    <string name="music_p2_source">Bron</string>
     <string name="music_p2_stop">Stop</string>
     <string name="music_p2_stop_sharing">Delen stoppen</string>
-    <string name="music_p2_streaming">Streaming</string>
     <string name="music_p2_the_music_service_didn_t">De muziekdienst heeft niets teruggestuurd. Controleer de verbinding en probeer het opnieuw.</string>
     <string name="music_p2_the_page_lists_every_local">Op de pagina wordt elke lokale track vermeld met individuele downloadlinks en een knop Alles downloaden (.zip). Houd de TV op dit scherm tijdens het overbrengen.</string>
     <string name="music_p2_the_queue_starts_over_when">Wanneer deze eindigt, begint de wachtrij opnieuw.</string>
@@ -167,12 +160,10 @@
     <string name="music_p2_this_page_didn_t_list">Deze pagina vermeldde geen nummers.</string>
     <string name="music_p2_tracks_you_play_will_appear">De nummers die je afspeelt, verschijnen hier.</string>
     <string name="music_p2_transfer_to_a_computer">Overbrengen naar een computer</string>
-    <string name="music_p2_unknown_artist">Onbekende artiest</string>
     <string name="music_p2_up_next">Volgende</string>
     <string name="music_p2_upload">Uploaden</string>
     <string name="music_p2_upload_local_music">Lokale muziek uploaden</string>
     <string name="music_p2_uploads_local_tracks_to_a">Uploadt lokale nummers naar een map “Nuvio Music” in uw eigen Drive.</string>
-    <string name="music_p2_video_upload">Video-upload</string>
     <string name="music_p2_waiting">Wachten…</string>
     <string name="music_p2_waiting_for_approval">Wachten op goedkeuring…</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">Wachten op wifi. Downloads worden hervat op een netwerk zonder limiet.</string>
@@ -563,4 +554,7 @@
     <string name="music_welcome_skip_hint">"Je kunt beide later doen met de account- en instellingenknoppen"</string>
     <string name="music_column_song">"Nummer"</string>
     <string name="music_column_time">"Duur"</string>
+    <string name="music_latest_release">"Nieuwste release"</string>
+    <string name="music_about_artist">"Over de artiest"</string>
+    <string name="music_more_from">"Meer van %1$s"</string>
 </resources>

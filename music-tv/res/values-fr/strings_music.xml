@@ -67,7 +67,6 @@
     <string name="music_p2_cancel">Annuler</string>
     <string name="music_p2_cancel_download">Annuler le téléchargement</string>
     <string name="music_p2_canvas_lyrics">Paroles de toile</string>
-    <string name="music_p2_catalogue_track">Piste du catalogue</string>
     <string name="music_p2_choose_download_on_an_album">Choisissez Télécharger sur un album, une playlist ou une piste pour le conserver hors ligne.</string>
     <string name="music_p2_close">Fermer</string>
     <string name="music_p2_collection">COLLECTION</string>
@@ -83,11 +82,9 @@
     <string name="music_p2_download_this_track">Télécharger ce morceau</string>
     <string name="music_p2_downloaded">Téléchargé</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_duration">Durée</string>
     <string name="music_p2_exit_canvas">Quitter le canevas</string>
     <string name="music_p2_featured">À la une</string>
     <string name="music_p2_finding_the_tv_s_network">Recherche de l\'adresse réseau du TV\…</string>
-    <string name="music_p2_format">Format</string>
     <string name="music_p2_google_drive_connected">Google Drive connecté</string>
     <string name="music_p2_google_sign_in_qr_code">Code de connexion Google QR</string>
     <string name="music_p2_info">Informations</string>
@@ -109,7 +106,6 @@
     <string name="music_p2_no_music_yet">Pas encore de musique</string>
     <string name="music_p2_no_results">Aucun résultat</string>
     <string name="music_p2_no_songs_yet">Pas encore de chansons</string>
-    <string name="music_p2_not_liked">Je n\'aime pas</string>
     <string name="music_p2_nothing_downloaded_yet">Rien de téléchargé pour l\'instant</string>
     <string name="music_p2_nothing_playing">Rien ne joue</string>
     <string name="music_p2_nothing_to_play">Rien à lire</string>
@@ -152,13 +148,10 @@
     <string name="music_p2_shuffle">Aléatoire</string>
     <string name="music_p2_shuffle_on">Aléatoire activé</string>
     <string name="music_p2_sign_in_to_youtube_music">Connectez-vous à YouTube Music</string>
-    <string name="music_p2_single">Single</string>
     <string name="music_p2_songs_you_like_on_youtube">Les chansons que vous aimez sur YouTube Music apparaîtront ici.</string>
     <string name="music_p2_songs_you_like_will_appear">Les chansons que vous aimez apparaîtront ici.</string>
-    <string name="music_p2_source">Source</string>
     <string name="music_p2_stop">Arrêter</string>
     <string name="music_p2_stop_sharing">Arrêter le partage</string>
-    <string name="music_p2_streaming">Streaming</string>
     <string name="music_p2_the_music_service_didn_t">Le service de musique n\'a rien renvoyé. Vérifiez la connexion et réessayez.</string>
     <string name="music_p2_the_page_lists_every_local">La page répertorie chaque piste locale avec des liens de téléchargement individuels et un bouton Télécharger tout (.zip). Gardez le TV sur cet écran pendant le transfert.</string>
     <string name="music_p2_the_queue_starts_over_when">La file d\'attente recommence à la fin.</string>
@@ -167,12 +160,10 @@
     <string name="music_p2_this_page_didn_t_list">Cette page ne répertorie aucune piste.</string>
     <string name="music_p2_tracks_you_play_will_appear">Les morceaux que vous écoutez apparaîtront ici.</string>
     <string name="music_p2_transfer_to_a_computer">Transfert vers un ordinateur</string>
-    <string name="music_p2_unknown_artist">Artiste inconnu</string>
     <string name="music_p2_up_next">À suivre</string>
     <string name="music_p2_upload">Importer</string>
     <string name="music_p2_upload_local_music">Importer de la musique locale</string>
     <string name="music_p2_uploads_local_tracks_to_a">Télécharge les pistes locales dans un dossier « Nuvio Music » dans votre propre Drive.</string>
-    <string name="music_p2_video_upload">Téléchargement vidéo</string>
     <string name="music_p2_waiting">En attente…</string>
     <string name="music_p2_waiting_for_approval">En attente d\'approbation…</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">En attente du Wi-Fi. Les téléchargements reprennent sur un réseau non limité.</string>
@@ -563,4 +554,7 @@
     <string name="music_welcome_skip_hint">"Vous pourrez faire les deux plus tard avec les boutons de compte et de paramètres"</string>
     <string name="music_column_song">"Titre"</string>
     <string name="music_column_time">"Durée"</string>
+    <string name="music_latest_release">"Dernière sortie"</string>
+    <string name="music_about_artist">"À propos de l’artiste"</string>
+    <string name="music_more_from">"Autres sorties de %1$s"</string>
 </resources>

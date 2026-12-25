@@ -16,6 +16,10 @@ If you turn on Setup Sync, the app stores your Live TV setup (playlist and EPG d
 
 If you connect Google Drive, the app stores a backup of the Live TV setup in a file the app creates in your own Google Drive, and Music uploads go to a folder the app creates in your Drive. Google OAuth tokens are kept on the device. You can disconnect Google Drive at any time; the files remain in your Drive until you delete them.
 
+## Seekr seek pictures (optional)
+
+If you add your own Seekr API key under Settings → Playback → Seek Thumbnails, the app asks Seekr (seekr.tv) for preview pictures of each movie or episode you play. Seekr receives your key, the title's ID, its season and episode, its length and how far in you are. The key is kept on the device. Without a key, nothing is sent to Seekr.
+
 ## Diagnostics
 
 The app may offer optional debug or playback reports to help diagnose problems. Those reports are only sent when you choose to send them. Nuvio One does not sell personal data.

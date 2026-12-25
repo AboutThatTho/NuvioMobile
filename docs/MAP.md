@@ -1433,6 +1433,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuTubeHeaderRowsTest.kt`: NuTubeHeaderRowsTest
 - `NuTubeOldNamesTest.kt`: NuTubeOldNamesTest
 - `NuTubePlaylistTest.kt`: NuTubePlaylistTest
+- `NuTubeQueueRowTest.kt`: NuTubeQueueRowTest
 - `NuTubeQueueTest.kt`: NuTubeQueueTest
 - `NuTubeRemoteKeysTest.kt`: NuTubeRemoteKeysTest
 - `NuTubeStartTest.kt`: NuTubeStartTest
@@ -1634,7 +1635,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodRow(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNewScreen.kt`: MusicNewScreen()
 - `MusicNoteTile.kt`: MusicNoteTile
-- `MusicNowPlayingPanels.kt`: QueuePanel(), NowInfoPanel()
+- `MusicNowPlayingPanels.kt`: QueuePanel()
 - `MusicNowPlayingPins.kt`: MusicNowPlayingPins()
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
 - `MusicPhonePage.kt`: musicPhonePage()
@@ -3058,6 +3059,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SeekThumbSettings.kt`: SeekThumbSettings
 - `SeekThumbs.kt`: usableThumbnail(), SeekThumbs
 - `SeekThumbsHls.kt`: SeekThumbsHls
+- `SeekrPictures.kt`: Seekr, seekrContent(), SeekrPictures
 
 ## tv/livetv/ui
 
@@ -3686,7 +3688,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LayoutSettingsViewModel.kt`: LayoutSettingsUiState, CatalogInfo, LayoutSettingsEvent, LayoutSettingsViewModel, StreamBadgeSettingsUiState, CustomPosterQrState
 - `LicensesAttributionsScreen.kt`: LicensesAttributionsScreen()
 - `LiveTvSettingsContent.kt`: settingsLocale, RecordingSettingsScreen(), LiveTvSettingsContent()
-- `MDBListSettingsScreen.kt`: MDBListSettingsContent(), MDBListSettingsBody()
+- `MDBListSettingsScreen.kt`: MDBListSettingsContent(), MDBListSettingsBody(), maskApiKey()
 - `MDBListSettingsViewModel.kt`: MDBListSettingsViewModel, MDBListSettingsUiState, MDBListSettingsEvent
 - `MainSettingsSearch.kt`: SettingsSearchDestination, SettingsSearchResult, SettingsSearchJump, LocalSettingsSearchJump, rememberSettingsSearchListState(), settingsSearchTarget(), MainSettingsSearch(), findSettings()
 - `MdbListAccountDialog.kt`: MdbListAccountDialog()

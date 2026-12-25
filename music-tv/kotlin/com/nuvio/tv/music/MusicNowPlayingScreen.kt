@@ -472,17 +472,6 @@ internal fun MusicNowPlayingScreen(
                                 horizontalArrangement = if (onPhone) Arrangement.Center else Arrangement.Start,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                if (station == null) {
-                                    MusicPlayerButton(
-                                        Icons.Default.Shuffle,
-                                        stringResource(if (state.shuffle) R.string.music_p2_shuffle_on else R.string.music_p2_shuffle),
-                                        onClick = { MusicPlayer.setShuffle(!state.shuffle) },
-                                        active = state.shuffle
-                                    )
-                                    Spacer(Modifier.width(16.dp))
-                                }
-                                MusicPlayerButton(Icons.Default.SkipPrevious, stringResource(R.string.music_p2_previous), onClick = { MusicPlayer.previous() })
-                                Spacer(Modifier.width(16.dp))
                                 MusicPlayerButton(
                                     if (state.isPlaying) Icons.Default.Pause else Icons.Default.PlayArrow,
                                     if (state.isPlaying) stringResource(R.string.music_p2_pause) else stringResource(R.string.music_action_play),
@@ -490,8 +479,17 @@ internal fun MusicNowPlayingScreen(
                                     focusRequester = playFocus
                                 )
                                 Spacer(Modifier.width(16.dp))
+                                MusicPlayerButton(Icons.Default.SkipPrevious, stringResource(R.string.music_p2_previous), onClick = { MusicPlayer.previous() })
+                                Spacer(Modifier.width(16.dp))
                                 MusicPlayerButton(Icons.Default.SkipNext, stringResource(R.string.music_p2_next), onClick = { MusicPlayer.next() })
                                 if (station == null) {
+                                    Spacer(Modifier.width(16.dp))
+                                    MusicPlayerButton(
+                                        Icons.Default.Shuffle,
+                                        stringResource(if (state.shuffle) R.string.music_p2_shuffle_on else R.string.music_p2_shuffle),
+                                        onClick = { MusicPlayer.setShuffle(!state.shuffle) },
+                                        active = state.shuffle
+                                    )
                                     Spacer(Modifier.width(16.dp))
                                     MusicPlayerButton(
                                         if (state.repeatMode == RepeatMode.ONE) Icons.Default.RepeatOne else Icons.Default.Repeat,
@@ -542,7 +540,9 @@ internal fun MusicNowPlayingScreen(
                                         modifier = Modifier.fillMaxSize()
                                     )
                                     NowPlayingTab.QUEUE -> QueuePanel(state = state, playFocus = playFocus)
-                                    NowPlayingTab.INFO -> if (station != null) RadioNowPlayingInfo(station) else NowInfoPanel(song = song, state = state, isLiked = isLiked)
+                                    NowPlayingTab.INFO -> if (station != null) RadioNowPlayingInfo(station) else NowInfoPanel(
+                                        song, albumId, albumName, onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, onOpenAlbum = onOpenAlbum
+                                    )
                                 }
                             }
                         }

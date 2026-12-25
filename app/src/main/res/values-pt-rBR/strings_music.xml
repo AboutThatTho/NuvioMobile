@@ -24,7 +24,6 @@
     <string name="music_p2_results">"Resultados"</string>
     <string name="music_p2_retry_download">"Tentar baixar de novo"</string>
     <string name="music_p2_shuffle">"Aleatório"</string>
-    <string name="music_p2_source">"Fonte"</string>
     <string name="music_p2_stop">"Parar"</string>
     <string name="music_p2_up_next">"A seguir"</string>
     <string name="music_p2_waiting_for_approval">"Aguardando aprovação…"</string>
@@ -131,7 +130,6 @@
     <string name="music_p2_allow_storage_access">"Permitir acesso ao armazenamento"</string>
     <string name="music_p2_artist">"Artista"</string>
     <string name="music_p2_canvas_lyrics">"Letras de Canvas"</string>
-    <string name="music_p2_catalogue_track">"Faixa de catálogo"</string>
     <string name="music_p2_collection">"COLEÇÃO"</string>
     <string name="music_p2_connect_google_drive">"Conectar o Google Drive"</string>
     <string name="music_p2_copy_to_google_drive">"Copiar para o Google Drive"</string>
@@ -142,11 +140,9 @@
     <string name="music_p2_download_this_track">"Baixar esta faixa"</string>
     <string name="music_p2_downloaded">"Baixado"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"Duração"</string>
     <string name="music_p2_exit_canvas">"Sair do canvas"</string>
     <string name="music_p2_featured">"Destaque"</string>
     <string name="music_p2_finding_the_tv_s_network">"Encontrando o endereço de rede da TV…"</string>
-    <string name="music_p2_format">"Formato"</string>
     <string name="music_p2_google_drive_connected">"Google Drive conectado"</string>
     <string name="music_p2_google_sign_in_qr_code">"QR code de login do Google"</string>
     <string name="music_p2_info">"Informações"</string>
@@ -164,7 +160,6 @@
     <string name="music_p2_no_music_yet">"Ainda não há música"</string>
     <string name="music_p2_no_results">"Nenhum resultado"</string>
     <string name="music_p2_no_songs_yet">"Ainda não há músicas"</string>
-    <string name="music_p2_not_liked">"Não curtida"</string>
     <string name="music_p2_nothing_downloaded_yet">"Nada baixado ainda"</string>
     <string name="music_p2_nothing_playing">"Nada tocando"</string>
     <string name="music_p2_nothing_to_play">"Nada para reproduzir"</string>
@@ -194,20 +189,16 @@
     <string name="music_p2_share_page_qr_code">"QR code da página de compartilhamento"</string>
     <string name="music_p2_shuffle_on">"Aleatório ativado"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Entrar no YouTube Music"</string>
-    <string name="music_p2_single">"Single"</string>
     <string name="music_p2_songs_you_like_will_appear">"As músicas que você gosta aparecerão aqui."</string>
     <string name="music_p2_stop_sharing">"Parar de compartilhar"</string>
-    <string name="music_p2_streaming">"Streaming"</string>
     <string name="music_p2_the_queue_starts_over_when">"A fila recomeça quando isso termina."</string>
     <string name="music_p2_this_device">"Este dispositivo"</string>
     <string name="music_p2_this_is_the_last_track">"Esta é a última faixa da fila."</string>
     <string name="music_p2_this_page_didn_t_list">"Esta página não listou nenhuma faixa."</string>
     <string name="music_p2_tracks_you_play_will_appear">"As faixas que você toca aparecerão aqui."</string>
     <string name="music_p2_transfer_to_a_computer">"Transferir para um computador"</string>
-    <string name="music_p2_unknown_artist">"Artista desconhecido"</string>
     <string name="music_p2_upload">"Enviar"</string>
     <string name="music_p2_upload_local_music">"Enviar música local"</string>
-    <string name="music_p2_video_upload">"Envio de vídeo"</string>
     <string name="music_p2_waiting">"Aguardando…"</string>
     <string name="music_p2_working">"Processando…"</string>
     <string name="music_p2_your_history">"SEU HISTÓRICO"</string>

@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">Miniaturas 4K desactivadas en ajustes</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Miniaturas de búsqueda en pausa para que la reproducción sea fluida (poca memoria)</string>
     <string name="iptv_thumbs_msg_youtube">Sin miniaturas para vídeos de YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Clave API de Seekr</string>
+    <string name="iptv_thumbs_seekr_key_desc">Muestra imágenes ya preparadas de seekr.tv cuando las tiene, también para torrents. Necesitas tu propia clave gratuita de seekr.tv. Seekr ve qué títulos reproduces</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr no ha aceptado esta clave o no se ha podido conectar</string>
 </resources>

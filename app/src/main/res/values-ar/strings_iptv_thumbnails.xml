@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">الصور المصغرة 4K متوقفة في الإعدادات</string>
     <string name="iptv_thumbs_notice_paused_low_memory">تم إيقاف الصور المصغرة للتقديم مؤقتًا للحفاظ على سلاسة التشغيل (ذاكرة منخفضة)</string>
     <string name="iptv_thumbs_msg_youtube">لا توجد صور مصغرة لفيديوهات YouTube</string>
+    <string name="iptv_thumbs_seekr_key">مفتاح Seekr API</string>
+    <string name="iptv_thumbs_seekr_key_desc">يعرض صورًا جاهزة من seekr.tv عند توفرها، بما في ذلك للتورنت. يتطلب مفتاحك المجاني الخاص من seekr.tv. يرى Seekr العناوين التي تشغّلها</string>
+    <string name="iptv_thumbs_seekr_key_refused">لم يقبل Seekr هذا المفتاح أو تعذّر الوصول إليه</string>
 </resources>

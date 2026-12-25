@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">4K náhľady vypnuté v nastaveniach</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Náhľady pri posúvaní pozastavené, aby prehrávanie zostalo plynulé (málo pamäte)</string>
     <string name="iptv_thumbs_msg_youtube">Žiadne náhľady pre videá YouTube</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API kľúč</string>
+    <string name="iptv_thumbs_seekr_key_desc">Zobrazuje hotové náhľady zo seekr.tv, ak ich má, aj pre torrenty. Potrebujete vlastný bezplatný kľúč zo seekr.tv. Seekr vidí, ktoré tituly prehrávate</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr tento kľúč neprijal alebo nie je dostupný</string>
 </resources>

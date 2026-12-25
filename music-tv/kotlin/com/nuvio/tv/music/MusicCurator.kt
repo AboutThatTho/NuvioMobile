@@ -12,7 +12,6 @@ import com.music.bitchord.data.model.BrowseType
 import com.music.bitchord.data.model.SearchFilter
 import com.music.bitchord.data.model.SearchResult
 import com.music.bitchord.data.model.Song
-import com.music.bitchord.data.model.durationMillis
 import com.nuvio.tv.music.MusicFilters.isUsable
 import com.nuvio.tv.music.MusicFilters.isYouTubeTrack
 import java.io.File
@@ -262,7 +261,6 @@ internal object MusicCurator {
         pageGate.withPermit {
             val id = knownId?.takeIf { it.startsWith("UC") } ?: artistIdFor(name) ?: return@withPermit null
             val page = YtMusicRepository.artistLanding(id).getOrNull() ?: return@withPermit null
-            val yearPattern = Regex("\\b(19|20)\\d{2}\\b")
             val releases = page.sections
                 .filter { shelf ->
                     val title = shelf.title.lowercase()
@@ -274,7 +272,7 @@ internal object MusicCurator {
                     MusicRelease(
                         title = item.title,
                         artist = name,
-                        year = yearPattern.find(item.subtitle)?.value?.toIntOrNull(),
+                        year = releaseYear(item.subtitle),
                         thumbnailUrl = item.thumbnailUrl,
                         browseId = browseId,
                         videoId = item.videoId

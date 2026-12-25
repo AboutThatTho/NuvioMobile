@@ -69,7 +69,6 @@
     <string name="music_p2_cancel">Cancel</string>
     <string name="music_p2_cancel_download">Cancel download</string>
     <string name="music_p2_canvas_lyrics">Canvas lyrics</string>
-    <string name="music_p2_catalogue_track">Catalog track</string>
     <string name="music_p2_choose_download_on_an_album">Choose Download on an album, playlist or track to keep it offline.</string>
     <string name="music_p2_close">Close</string>
     <string name="music_p2_collection">COLLECTION</string>
@@ -101,11 +100,9 @@
     <string name="music_p2_download_this_track">Download this track</string>
     <string name="music_p2_downloaded">Downloaded</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_duration">Duration</string>
     <string name="music_p2_exit_canvas">Exit canvas</string>
     <string name="music_p2_featured">Featured</string>
     <string name="music_p2_finding_the_tv_s_network">Finding the TV\'s network address…</string>
-    <string name="music_p2_format">Format</string>
     <string name="music_p2_google_drive_connected">Google Drive connected</string>
     <string name="music_p2_google_sign_in_qr_code">Google sign-in QR code</string>
     <string name="music_p2_info">Info</string>
@@ -127,7 +124,6 @@
     <string name="music_p2_no_music_yet">No music yet</string>
     <string name="music_p2_no_results">No results</string>
     <string name="music_p2_no_songs_yet">No songs yet</string>
-    <string name="music_p2_not_liked">Not liked</string>
     <string name="music_p2_nothing_downloaded_yet">Nothing downloaded yet</string>
     <string name="music_p2_nothing_playing">Nothing playing</string>
     <string name="music_p2_nothing_to_play">Nothing to play</string>
@@ -169,13 +165,10 @@
     <string name="music_p2_shuffle">Shuffle</string>
     <string name="music_p2_shuffle_on">Shuffle on</string>
     <string name="music_p2_sign_in_to_youtube_music">Sign in to YouTube Music</string>
-    <string name="music_p2_single">Single</string>
     <string name="music_p2_songs_you_like_on_youtube">Songs you like on YouTube Music will appear here.</string>
     <string name="music_p2_songs_you_like_will_appear">Songs you like will appear here.</string>
-    <string name="music_p2_source">Source</string>
     <string name="music_p2_stop">Stop</string>
     <string name="music_p2_stop_sharing">Stop sharing</string>
-    <string name="music_p2_streaming">Streaming</string>
     <string name="music_p2_the_music_service_didn_t">The music service didn\'t send anything back. Check the connection and try again.</string>
     <string name="music_p2_the_page_lists_every_local">The page lists every local track with individual download links and a Download all (.zip) button. Keep the TV on this screen while transferring.</string>
     <string name="music_p2_the_queue_starts_over_when">The queue starts over when this ends.</string>
@@ -184,12 +177,10 @@
     <string name="music_p2_this_page_didn_t_list">This page didn\'t list any tracks.</string>
     <string name="music_p2_tracks_you_play_will_appear">Tracks you play will appear here.</string>
     <string name="music_p2_transfer_to_a_computer">Transfer to a computer</string>
-    <string name="music_p2_unknown_artist">Unknown artist</string>
     <string name="music_p2_up_next">Up Next</string>
     <string name="music_p2_upload">Upload</string>
     <string name="music_p2_upload_local_music">Upload local music</string>
     <string name="music_p2_uploads_local_tracks_to_a">Uploads local tracks to a “Nuvio Music” folder in your own Drive.</string>
-    <string name="music_p2_video_upload">Video upload</string>
     <string name="music_p2_waiting">Waiting…</string>
     <string name="music_p2_waiting_for_approval">Waiting for approval…</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">Waiting for Wi-Fi. Downloads resume on an unmetered network.</string>
@@ -543,4 +534,7 @@
     <string name="music_settings_pin_library_detail">"Keep your playlists at the top of Home"</string>
     <string name="music_settings_reset_rows">"Reset Home Rows"</string>
     <string name="music_settings_reset_rows_detail">"Put every row back in its usual place"</string>
+    <string name="music_latest_release">Latest Release</string>
+    <string name="music_about_artist">About the Artist</string>
+    <string name="music_more_from">More From %1$s</string>
 </resources>

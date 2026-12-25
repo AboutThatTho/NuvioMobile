@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">Ayarlarda 4K küçük resimler kapalı</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Oynatmayı akıcı tutmak için arama küçük resimleri duraklatıldı (düşük bellek)</string>
     <string name="iptv_thumbs_msg_youtube">YouTube videoları için küçük resim yok</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API Key</string>
+    <string name="iptv_thumbs_seekr_key_desc">Varsa seekr.tv\'deki hazır resimleri gösterir, torrentler dahil. seekr.tv\'den kendi ücretsiz anahtarınız gerekir. Seekr hangi içerikleri oynattığınızı görür</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr bu anahtarı kabul etmedi veya ulaşılamıyor</string>
 </resources>
