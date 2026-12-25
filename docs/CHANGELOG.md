@@ -56,6 +56,8 @@ Everything since 1.3.0-beta.1.
 - Setup Sync and backups now include Discover: your ratings, the channels you made, saved questions and its settings, for each profile. What two devices have is combined, and Discover has its own switch in Setup Sync.
 - Music's quick settings open as one shape around the buttons at the top, like nuTube's.
 - Phones and tablets: you now sign in on Nuvio's own page in your browser with a short code, so your Nuvio password is never typed into this app.
+- Phones and tablets: signing in to Nuvio no longer fails with a connection error when you come back from the browser.
+- Setup Sync's screens say the same in far fewer words.
 - Developer settings no longer have a box for signing in with a Nuvio password.
 - Phones, and tablets held upright: Music's player has a new layout, with the artwork large in the middle, the line being sung under the song, and the player's buttons at the bottom.
 - Phones, and tablets held upright: Music's player keeps clear of the clock and the camera at the top of the screen.

@@ -21,7 +21,7 @@ import com.nuvio.tv.youtube.YouTubeAccountViewModel
 /**
  * Once [ready] (the Nuvio sign-in is done or skipped), offers [accounts] on the setup's phone page, one after the other, without anything on the TV: the phone says yes or
  * no ([PhoneAccountBridge]) and opens the service's own sign-in page, while the TV waits for the service's answer.
- * [onSync] gets the answer about Setup Sync: true once it's connected. Calls [onFinished] after the last one.
+ * [onSync] gets the answer about Setup Sync: true once it's connected, or with our own server as soon as the phone says yes. Calls [onFinished] after the last one.
  */
 @Composable
 internal fun SetupPhoneAccounts(
@@ -56,6 +56,16 @@ internal fun SetupPhoneAccounts(
 @Composable
 private fun SyncOffer(sync: LiveTvCloudSync, onNext: (Boolean) -> Unit) {
     val connection by sync.connection.collectAsStateWithLifecycle()
+    if (sync.vault != null) {
+        // Our own server has no page to open on the phone: a yes is all it takes. How it went, letting this TV in and the
+        // recovery code are for the TV alone (SetupSyncPage), as this page isn't private.
+        var yes by remember { mutableStateOf(false) }
+        AccountOffer(
+            account = PhoneAccount.SYNC, connected = yes || connection.connected, link = null, code = null, message = null, locked = true,
+            onStart = { sync.connect(); yes = true }, onCancel = {}, onNext = onNext
+        )
+        return
+    }
     AccountOffer(
         account = PhoneAccount.SYNC,
         connected = connection.connected,
@@ -93,6 +103,7 @@ internal fun AccountOffer(
     link: String?,
     code: String?,
     message: String?,
+    locked: Boolean = false,
     onStart: () -> Unit,
     onCancel: () -> Unit,
     onNext: (Boolean) -> Unit
@@ -109,7 +120,7 @@ internal fun AccountOffer(
     }
     LaunchedEffect(started, link, code, message) {
         PhoneAccountBridge.step.value =
-            if (started) PhoneAccountStep(account, true, link, code, message) else PhoneAccountStep(account)
+            if (started) PhoneAccountStep(account, true, link, code, message, locked) else PhoneAccountStep(account, locked = locked)
     }
     LaunchedEffect(connected) { if (connected) settle(true) }
     LaunchedEffect(Unit) {

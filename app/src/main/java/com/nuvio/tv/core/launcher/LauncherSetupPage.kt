@@ -198,12 +198,12 @@ function signIn(d){
  var b=el('signBtn');b.style.opacity=u?'1':'.5';b.style.pointerEvents=u?'auto':'none';if(u)b.href=u;
  b.textContent=u?'Sign in':(Date.now()-signSince>25000?'Sign in later in the TV\'s Settings':'Sign in')}
 // The optional accounts, one after the other: yes or no here, then the service's own page with the TV's code.
-var ACC={sync:{title:'Sync Your Setup?',body:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you ever reset this TV. They\'re saved in your own Google Drive.',yes:'Turn On Sync',no:'Not Now',open:'Copy Code and Open Google',hint:'Google asks for this code:'},
+var ACC={sync:{title:'Sync Your Setup?',body:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you ever reset this TV.',drive:' They\'re saved in your own Google Drive.',locked:' They\'re locked on this TV before they\'re saved, so only your own devices can open them.',yes:'Turn On Sync',no:'Not Now',open:'Copy Code and Open Google',hint:'Google asks for this code:'},
 youtube:{title:'Connect YouTube and Music?',body:'One Google sign-in for both. Brings your subscriptions, playlists and liked songs to your main profile; other profiles can sign in later on the TV. For Spotify, sign in later on the TV, in Music.',yes:'Connect YouTube',no:'Skip for Now',open:'Copy Code and Open YouTube',hint:'If YouTube asks for a code, enter this one:'}};
 function account(a){
  var t=ACC[a.id],ready=!!(a.started&&a.link&&a.code),busy=a.started&&!ready&&!a.message;show('account');
  if(accId!==a.id){accId=a.id;window.scrollTo(0,0)}
- el('accTitle').textContent=t.title;el('accBody').textContent=t.body;el('accCodeHint').textContent=t.hint;el('accCode').textContent=a.code||'';
+ el('accTitle').textContent=t.title;el('accBody').textContent=t.body+((a.locked?t.locked:t.drive)||'');el('accCodeHint').textContent=t.hint;el('accCode').textContent=a.code||'';
  el('accErr').textContent=ready?'':(a.message||'');
  el('accCodeBox').classList.toggle('hide',!ready);el('accOpen').classList.toggle('hide',!ready);el('accNote').classList.toggle('hide',!ready);
  var y=el('accYes');y.classList.toggle('hide',ready);y.disabled=busy;y.style.opacity=busy?'.5':'1';y.textContent=busy?'Getting your code':(a.message?'Try Again':t.yes);
