@@ -26,7 +26,7 @@
     <string name="setup_vault_code_saved">I\'ve Written It Down</string>
     <string name="setup_vault_turn_off">Turn Off Setup Sync</string>
     <string name="setup_vault_turn_off_note">This device stops syncing. Your saved setup stays for your other devices.</string>
-    <string name="setup_vault_removed">Setup Sync is off, because the saved setup was deleted. This device keeps its setup.</string>
+    <string name="setup_vault_removed">Setup Sync is off on this device, because the device was removed or the saved setup was deleted. This device keeps its setup.</string>
     <string name="setup_vault_replaced">Someone signed in to your Nuvio account started over with Setup Sync. This saved copy will be deleted on %1$s.</string>
     <string name="setup_vault_keep">Keep This Copy</string>
     <string name="setup_vault_delete_body">The saved copy is deleted, and Setup Sync turns off on all your devices. Each device keeps its setup.</string>
@@ -35,4 +35,15 @@
     <string name="setup_vault_moved_body">Your setup is saved in a new place, locked so that only your own devices can open it. Save a recovery code in case you lose them all.</string>
     <string name="setup_vault_let_in_title">Confirm This Device</string>
     <string name="setup_vault_let_in_body">Setup Sync now keeps your setup locked, so only your own devices can open it. Confirm this device once, from another device that already syncs.</string>
+    <string name="setup_vault_devices">Your Devices</string>
+    <string name="setup_vault_devices_note">See which devices sync, and remove one you lost</string>
+    <string name="setup_vault_devices_body">This device is %1$s. Choose another one to remove it.</string>
+    <string name="setup_vault_devices_alone">No other device syncs with your saved setup yet.</string>
+    <string name="setup_vault_devices_added">%1$s, added %2$s</string>
+    <string name="setup_vault_remove">Remove Device</string>
+    <string name="setup_vault_remove_title">Remove %1$s?</string>
+    <string name="setup_vault_remove_body">It can no longer open your saved setup. What is already on it stays there, so change any logins you worry about. Your recovery code stops working, so save a new one next.</string>
+    <string name="setup_vault_remove_done">%1$s can no longer open your saved setup. Save a new recovery code, because the old one no longer works.</string>
+    <string name="setup_vault_no_code">You have no recovery code. If you lose all your devices, nobody can open your saved setup, including us.</string>
+    <string name="setup_vault_approve_again">This device has to be approved again. Turn sync on, then approve it from a device that already syncs.</string>
 </resources>

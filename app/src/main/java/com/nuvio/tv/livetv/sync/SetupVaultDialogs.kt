@@ -5,7 +5,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.DisposableEffect
@@ -18,6 +21,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -138,6 +142,67 @@ internal fun SetupCodeDialog(vault: SetupVault, onClose: () -> Unit) {
                 }
             }
             MenuItem(stringResource(R.string.action_cancel)) { onClose() }
+        }
+    }
+}
+
+/** "Your Devices": which devices sync, and taking a lost one out. That ends the recovery code, so a new one is offered. */
+@Composable
+internal fun SetupDevicesDialog(vault: SetupVault, onClose: () -> Unit) {
+    var showingCode by remember { mutableStateOf(false) }
+    if (showingCode) return SetupCodeDialog(vault, onClose)
+    var devices by remember { mutableStateOf<List<SetupDevice>?>(null) }
+    var chosen by remember { mutableStateOf<SetupDevice?>(null) }
+    var removed by remember { mutableStateOf(false) }
+    var failed by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf(true) }
+    val scope = rememberCoroutineScope()
+    val first = remember { FocusRequester() }
+    LaunchedEffect(Unit) { devices = vault.devices(); failed = devices == null; busy = false }
+    LaunchedEffect(devices, chosen, removed, failed, busy) { delay(80); runCatching { first.requestFocus() } }
+    val one = chosen
+    val others = devices.orEmpty().filter { !it.here }
+    val syncing = stringResource(R.string.iptv_settings_syncing)
+    val unreachable = stringResource(R.string.iptv_status_sync_unreachable)
+    when {
+        one != null && removed -> SyncDialog(stringResource(R.string.setup_vault_devices), stringResource(R.string.setup_vault_remove_done, one.name), onDismiss = onClose) {
+            MenuItem(stringResource(R.string.setup_vault_code), Modifier.focusRequester(first)) { showingCode = true }
+            MenuItem(stringResource(R.string.action_close)) { onClose() }
+        }
+        one != null -> SyncDialog(
+            stringResource(R.string.setup_vault_remove_title, one.name),
+            if (busy) syncing else if (failed) unreachable else stringResource(R.string.setup_vault_remove_body),
+            // It can't be stopped halfway, and the recovery code comes after it.
+            onDismiss = { if (!busy) { chosen = null; failed = false } }, warning = failed && !busy
+        ) {
+            if (!busy) {
+                MenuItem(stringResource(R.string.action_cancel), Modifier.focusRequester(first)) { chosen = null; failed = false }
+                MenuItem(stringResource(R.string.setup_vault_remove)) {
+                    busy = true
+                    scope.launch { removed = vault.remove(one.id); failed = !removed; busy = false }
+                }
+            }
+        }
+        else -> SyncDialog(
+            stringResource(R.string.setup_vault_devices),
+            when {
+                busy -> syncing
+                failed -> unreachable
+                others.isEmpty() -> stringResource(R.string.setup_vault_devices_alone)
+                else -> stringResource(R.string.setup_vault_devices_body, devices.orEmpty().firstOrNull { it.here }?.name.orEmpty())
+            },
+            onDismiss = onClose, warning = failed
+        ) {
+            val dates = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, LocalConfiguration.current.locales[0])
+            Column(Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                others.forEachIndexed { i, device ->
+                    MenuItem(
+                        stringResource(R.string.setup_vault_devices_added, device.name, dates.format(java.util.Date(device.addedMs))),
+                        if (i == 0) Modifier.focusRequester(first) else Modifier
+                    ) { chosen = device }
+                }
+            }
+            MenuItem(stringResource(R.string.action_close), if (others.isEmpty()) Modifier.focusRequester(first) else Modifier) { onClose() }
         }
     }
 }

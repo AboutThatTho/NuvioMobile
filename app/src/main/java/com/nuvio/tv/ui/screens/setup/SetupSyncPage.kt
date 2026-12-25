@@ -74,13 +74,14 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
     if (showingCode && vault != null) SetupCodeDialog(vault) { showingCode = false }
     val about = stringResource(if (vault != null) R.string.setup_vault_about else R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on)
     val connectLabel = stringResource(if (vault != null) R.string.iptv_settings_turn_on else R.string.iptv_settings_connect_google_drive)
+    val noCode = vault?.hasCode?.collectAsStateWithLifecycle()?.value == false
     val joining = vault?.join?.collectAsStateWithLifecycle()?.value != null
     val retry = { gaveUp = false; sync.turnOn() }
     if (rememberIsMobileView() || rememberIsPhoneDevice()) {
         MobileSetupSync(
             working || state.prompt != null, synced, if (connected) state.message else connection.message,
             onRetry = retry, onDone = finish, onConnect = sync::connect.takeIf { !connected }, about = about, connectLabel = connectLabel,
-            onCode = { showingCode = true }.takeIf { vault != null }
+            onCode = { showingCode = true }.takeIf { vault != null }, noCode = noCode
         )
         return
     }
@@ -129,6 +130,10 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
                     style = MaterialTheme.typography.bodyLarge,
                     color = if (synced) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Warning
                 )
+                if (synced && noCode) {
+                    Spacer(Modifier.height(10.dp))
+                    Text(stringResource(R.string.setup_vault_no_code), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.Warning)
+                }
                 Spacer(Modifier.height(28.dp))
                 if (!synced) {
                     Button(onClick = retry, modifier = Modifier.fillMaxWidth().focusRequester(primary)) {

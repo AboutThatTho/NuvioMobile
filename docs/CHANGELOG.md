@@ -6,8 +6,10 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.1.
 
-- Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
-- Setup Sync on our own server (built, not switched on yet; it replaces Google Drive when it is): your setup is locked on your device before it is saved, so only your own devices can open it. Add a device by comparing a number, or with a recovery code. If you synced before, it carries on by itself.
+- Setup Sync works again, on our own server (the one it used before no longer accepts this app: error 410). Your setup is locked on your device before it is saved, so only your own devices can open it, and nobody else, including us. If you synced before, it carries on by itself on your first device; approve the others once by comparing a number.
+- Setup Sync: save a recovery code in Settings › Account & Profiles › Sync to your other devices. It opens your saved setup if you lose all your devices, and nothing else can. The page warns you while you have none.
+- Setup Sync: Your Devices shows which devices sync and removes one you lost, so it can no longer open your saved setup.
+- Setup Sync: changes from your other devices also arrive soon after you come back to the app or wake the TV.
 - Saving a backup while Setup Sync is updating this device no longer closes the app.
 - Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
 - Cloud Library: Real-Debrid and AllDebrid too. Connect them in Settings > Connected Services to browse and play the files in your cloud.

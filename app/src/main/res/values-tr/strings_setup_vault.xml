@@ -26,7 +26,7 @@
     <string name="setup_vault_code_saved">Yazdım</string>
     <string name="setup_vault_turn_off">Eşitlemeyi kapat</string>
     <string name="setup_vault_turn_off_note">Bu cihaz eşitlemeyi bırakır. Kayıtlı kurulumun diğer cihazların için kalır.</string>
-    <string name="setup_vault_removed">Kayıtlı kurulum silindiği için eşitleme kapalı. Bu cihaz kendi kurulumunu korur.</string>
+    <string name="setup_vault_removed">Cihaz kaldırıldığı veya kayıtlı kurulum silindiği için bu cihazda eşitleme kapalı. Bu cihaz kendi kurulumunu korur.</string>
     <string name="setup_vault_replaced">Nuvio hesabında oturum açmış biri eşitlemeyi baştan başlattı. Bu kayıtlı kopya %1$s tarihinde silinecek.</string>
     <string name="setup_vault_keep">Bu kopyayı koru</string>
     <string name="setup_vault_delete_body">Kayıtlı kopya silinir ve eşitleme tüm cihazlarında kapanır. Her cihaz kendi kurulumunu korur.</string>
@@ -35,4 +35,15 @@
     <string name="setup_vault_moved_body">Kurulumun yeni bir yere, yalnızca kendi cihazlarının açabileceği şekilde şifrelenerek kaydedilir. Hepsini kaybetme ihtimaline karşı bir kurtarma kodu sakla.</string>
     <string name="setup_vault_let_in_title">Bu cihazı doğrula</string>
     <string name="setup_vault_let_in_body">Kurulumun artık şifreli kaydediliyor, yalnızca kendi cihazların açabilir. Bu cihazı, zaten eşitlenen başka bir cihazdan bir kez onayla.</string>
+    <string name="setup_vault_devices">Cihazların</string>
+    <string name="setup_vault_devices_note">Hangi cihazların eşitlendiğini gör ve kaybettiğini kaldır</string>
+    <string name="setup_vault_devices_body">Bu cihaz: %1$s. Kaldırmak için başka birini seç.</string>
+    <string name="setup_vault_devices_alone">Kayıtlı kurulumunla henüz başka bir cihaz eşitlenmiyor.</string>
+    <string name="setup_vault_devices_added">%1$s, eklenme: %2$s</string>
+    <string name="setup_vault_remove">Cihazı kaldır</string>
+    <string name="setup_vault_remove_title">%1$s kaldırılsın mı?</string>
+    <string name="setup_vault_remove_body">Kayıtlı kurulumunu artık açamaz. Üzerinde olanlar orada kalır, bu yüzden endişelendiğin giriş bilgilerini değiştir. Kurtarma kodun çalışmaz olur, ardından yenisini kaydet.</string>
+    <string name="setup_vault_remove_done">%1$s artık kayıtlı kurulumunu açamaz. Eski kurtarma kodu çalışmadığı için yenisini kaydet.</string>
+    <string name="setup_vault_no_code">Kurtarma kodun yok. Tüm cihazlarını kaybedersen kayıtlı kurulumunu kimse açamaz, biz de açamayız.</string>
+    <string name="setup_vault_approve_again">Bu cihazın yeniden onaylanması gerekiyor. Eşitlemeyi aç, ardından zaten eşitlenen bir cihazdan onayla.</string>
 </resources>

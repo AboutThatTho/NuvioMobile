@@ -26,7 +26,7 @@
     <string name="setup_vault_code_saved">Já anotei</string>
     <string name="setup_vault_turn_off">Desativar a sincronização</string>
     <string name="setup_vault_turn_off_note">Este dispositivo para de sincronizar. Sua configuração salva continua disponível para os outros dispositivos.</string>
-    <string name="setup_vault_removed">A sincronização está desativada porque a configuração salva foi excluída. Este dispositivo mantém sua configuração.</string>
+    <string name="setup_vault_removed">A sincronização está desativada neste dispositivo porque ele foi removido ou a configuração salva foi excluída. Este dispositivo mantém sua configuração.</string>
     <string name="setup_vault_replaced">Alguém conectado à sua conta Nuvio recomeçou a sincronização do zero. Esta cópia salva será excluída em %1$s.</string>
     <string name="setup_vault_keep">Manter esta cópia</string>
     <string name="setup_vault_delete_body">A cópia salva é excluída, e a sincronização é desativada em todos os seus dispositivos. Cada dispositivo mantém sua configuração.</string>
@@ -35,4 +35,15 @@
     <string name="setup_vault_moved_body">Sua configuração é salva em um novo lugar, criptografada para que só os seus dispositivos possam abri-la. Guarde um código de recuperação caso perca todos eles.</string>
     <string name="setup_vault_let_in_title">Confirmar este dispositivo</string>
     <string name="setup_vault_let_in_body">Sua configuração agora é salva criptografada, então só os seus dispositivos podem abri-la. Confirme este dispositivo uma vez, em outro que já sincroniza.</string>
+    <string name="setup_vault_devices">Seus dispositivos</string>
+    <string name="setup_vault_devices_note">Veja quais dispositivos sincronizam e remova um que você perdeu</string>
+    <string name="setup_vault_devices_body">Este dispositivo é %1$s. Escolha outro para removê-lo.</string>
+    <string name="setup_vault_devices_alone">Nenhum outro dispositivo sincroniza com sua configuração salva ainda.</string>
+    <string name="setup_vault_devices_added">%1$s, adicionado em %2$s</string>
+    <string name="setup_vault_remove">Remover dispositivo</string>
+    <string name="setup_vault_remove_title">Remover %1$s?</string>
+    <string name="setup_vault_remove_body">Ele não poderá mais abrir sua configuração salva. O que já está nele continua lá, então troque os logins que preocupam você. Seu código de recuperação deixa de funcionar, então salve um novo em seguida.</string>
+    <string name="setup_vault_remove_done">%1$s não pode mais abrir sua configuração salva. Salve um novo código de recuperação, porque o antigo não funciona mais.</string>
+    <string name="setup_vault_no_code">Você não tem código de recuperação. Se perder todos os seus dispositivos, ninguém poderá abrir sua configuração salva, nem nós.</string>
+    <string name="setup_vault_approve_again">Este dispositivo precisa ser aprovado de novo. Ative a sincronização e aprove-o em um dispositivo que já sincroniza.</string>
 </resources>

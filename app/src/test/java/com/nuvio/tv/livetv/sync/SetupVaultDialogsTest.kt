@@ -37,9 +37,12 @@ class SetupVaultDialogsTest {
         override fun requestInputMode(inputMode: InputMode) = true
     }
 
-    private fun vault(join: SetupJoin? = null, approval: SetupApproval? = null) = mockk<SetupVault>(relaxed = true) {
+    private fun vault(join: SetupJoin? = null, approval: SetupApproval? = null, others: Int = 2, removes: Boolean = true) = mockk<SetupVault>(relaxed = true) {
         every { this@mockk.join } returns MutableStateFlow(join)
         every { this@mockk.approval } returns MutableStateFlow(approval)
+        coEvery { devices() } returns listOf(SetupDevice("a", "Fernseher im Wohnzimmer", 0, here = true)) +
+            List(others) { SetupDevice("b$it", "Fernseher im Schlafzimmer oben links $it", 1_766_000_000_000L) }
+        coEvery { remove(any()) } returns removes
         coEvery { newCode() } returns "ABCDE-FGHJK-MNPQR-STVWX-YZ012-3"
     }
 
@@ -69,5 +72,29 @@ class SetupVaultDialogsTest {
         settle()
         compose.onNode(hasText("ABCDE-FGHJK-MNPQR-STVWX-YZ012-3")).assertExists()
         compose.assertNothingCutOff { settle() }
+    }
+
+    private fun choose(text: String) {
+        compose.onNode(hasText(text, substring = true) and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        settle()
+        compose.assertNothingCutOff { settle() }
+    }
+
+    @Test fun `no other device yet`() = fits { SetupDevicesDialog(vault(others = 0)) {} }
+
+    @Test fun `removing a lost device, then a new recovery code`() {
+        fits { SetupDevicesDialog(vault()) {} }
+        choose("oben links 1")
+        choose("Ger\u00e4t entfernen")
+        choose("Wiederherstellungscode")
+        choose("Neuen Code anzeigen")
+        compose.onNode(hasText("ABCDE-FGHJK-MNPQR-STVWX-YZ012-3")).assertExists()
+    }
+
+    @Test fun `a device that couldn't be removed`() {
+        fits { SetupDevicesDialog(vault(removes = false)) {} }
+        choose("oben links 0")
+        choose("Ger\u00e4t entfernen")
+        compose.onNode(hasText("Ger\u00e4t entfernen") and hasClickAction()).assertExists()
     }
 }

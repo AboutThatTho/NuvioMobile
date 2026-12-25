@@ -65,4 +65,15 @@ class SetupLockTest {
     }
 
     private fun ByteArray.url() = joinToString("") { "%02x".format(it) }
+
+    @Test fun `a new key opens only for its device, at its turn, and when it comes from a device that had the old one`() {
+        val new = ByteArray(32) { 9 }
+        val box = SetupLock.newPair()
+        val sealed = SetupDevices.sealKey(key, new, 2, "phone", box.public)
+        assertArrayEquals(new, SetupDevices.openKey(key, sealed, 2, "phone", box))
+        assertThrows(Exception::class.java) { SetupDevices.openKey(ByteArray(32), sealed, 2, "phone", box) }
+        assertThrows(Exception::class.java) { SetupDevices.openKey(key, sealed, 3, "phone", box) }
+        assertThrows(Exception::class.java) { SetupDevices.openKey(key, sealed, 2, "tv", box) }
+        assertThrows(Exception::class.java) { SetupDevices.openKey(key, sealed, 2, "phone", SetupLock.newPair()) }
+    }
 }

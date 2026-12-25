@@ -171,4 +171,92 @@ class SetupVaultServerTest {
         assertNotEquals(0, asked)
         assertTrue(fork.join.value == null)
     }
+
+    private fun SetupVault.others() = runBlocking { devices() }!!.also { assertTrue(it.first().here) }.drop(1)
+
+    @Test fun `a lost device is taken out, and the others carry on by themselves`() {
+        val ann = person()
+        val storage = Storage(ann)
+        val tv = device("tv", ann).on()
+        tv.save(null, "first")
+        tv.save("1", "years of work")
+        val lost = device("lost", ann).also { letIn(tv, it) }
+        lost.value()
+        val lostId = tv.others().single().id
+        val stays = device("stays", ann, storage).also { letIn(tv, it) }
+        assertEquals("years of work", stays.value())
+        val code = runBlocking { tv.newCode() }!!
+        assertEquals(true, tv.hasCode.value)
+        assertEquals(2, tv.others().size)
+
+        assertTrue(runBlocking { tv.remove(lostId) })
+        assertEquals(false, tv.hasCode.value)
+        assertTrue(runCatching { lost.value() }.isFailure)
+        assertNull(lost.account.value)
+        assertNotNull(lost.state.value.message)
+        // The one that stays takes the new key, also after a restart, and what was saved is all there.
+        assertEquals("years of work", stays.value())
+        assertEquals("first", runBlocking { stays.earlierCopy() }?.getString("v"))
+        assertEquals(DriveSave.SAVED, stays.save("2", "third"))
+        assertEquals("third", device("stays", ann, storage).value())
+        assertEquals("third", tv.value())
+        assertTrue(tv.others().none { it.id == lostId })
+        assertTrue("already gone", runBlocking { tv.remove(lostId) })
+
+        val new = device("new", ann)
+        new.beginSignIn()
+        until("waiting") { new.join.value != null }
+        new.useCode(code)
+        until("the old code is refused") { new.join.value?.wrongCode == true }
+        new.useCode(runBlocking { stays.newCode() }!!)
+        until("in") { new.account.value != null }
+        assertEquals("third", new.value())
+    }
+
+    @Test fun `a save on the way isn't lost while a device is taken out`() {
+        val ann = person()
+        val tv = device("tv", ann).on()
+        tv.save(null, "before")
+        val phone = device("phone", ann).also { letIn(tv, it) }
+        val lost = device("lost", ann).also { letIn(tv, it) }
+        phone.value(); lost.value()
+        val known = tv.others().map { it.id }.toSet()
+        assertEquals(2, known.size)
+        val lostId = runBlocking { lost.devices() }!!.first().id
+        assertTrue(runBlocking { tv.remove(lostId) })
+        // The phone still has the old key: its save is refused as one from an old copy, and works the next time.
+        assertEquals(DriveSave.CONFLICT, phone.save("1", "from the phone"))
+        assertEquals("before", phone.value())
+        assertEquals(DriveSave.SAVED, phone.save("1", "from the phone"))
+        assertEquals("from the phone", tv.value())
+    }
+
+    @Test fun `a device that was away for two changes is approved again`() {
+        val ann = person()
+        val tv = device("tv", ann).on()
+        tv.save(null, "kept")
+        val away = device("away", ann).also { letIn(tv, it) }
+        away.value()
+        repeat(2) { n ->
+            val lost = device("lost$n", ann).also { letIn(tv, it) }
+            assertTrue(runBlocking { tv.remove(lost.devicesHere()) })
+        }
+        assertTrue(runCatching { away.value() }.isFailure)
+        assertNull(away.account.value)
+        assertNotNull(away.state.value.message)
+        letIn(tv, away)
+        assertEquals("kept", away.value())
+    }
+
+    private fun SetupVault.devicesHere() = runBlocking { devices() }!!.first().id
+
+    @Test fun `turning sync off takes a device off the list`() {
+        val ann = person()
+        val tv = device("tv", ann).on()
+        val phone = device("phone", ann).also { letIn(tv, it) }
+        phone.value()
+        assertEquals(1, tv.others().size)
+        phone.disconnect()
+        until("off the list") { tv.others().isEmpty() }
+    }
 }

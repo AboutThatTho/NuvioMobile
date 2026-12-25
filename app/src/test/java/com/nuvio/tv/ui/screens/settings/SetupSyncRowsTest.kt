@@ -57,6 +57,7 @@ class SetupSyncRowsTest {
         val vault = mockk<SetupVault>(relaxed = true) {
             every { join } returns MutableStateFlow(null)
             every { approval } returns MutableStateFlow(null)
+            every { hasCode } returns MutableStateFlow(if (on) false else null)
             every { erasedAt } returns MutableStateFlow(if (on) 1_766_000_000_000L else null)
         }
         every { this@mockk.vault } returns vault
@@ -108,7 +109,9 @@ class SetupSyncRowsTest {
         settingsRows(on = true)
         row(text(R.string.setup_vault_keep))
         row(text(R.string.setup_vault_add_note))
+        row(text(R.string.setup_vault_devices_note))
         row(text(R.string.setup_vault_code_note))
+        compose.onNode(hasText(text(R.string.setup_vault_no_code))).assertExists()
         row(text(R.string.setup_vault_turn_off_note))
     }
 

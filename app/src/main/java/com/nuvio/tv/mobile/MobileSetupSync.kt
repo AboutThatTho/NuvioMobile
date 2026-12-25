@@ -27,7 +27,9 @@ internal fun MobileSetupSync(
     about: String = stringResource(R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on),
     connectLabel: String = stringResource(R.string.iptv_settings_connect_google_drive),
     /** Shows a recovery code, once synced with our own server. */
-    onCode: (() -> Unit)? = null
+    onCode: (() -> Unit)? = null,
+    /** Synced, but nothing opens the saved setup once every device is lost. */
+    noCode: Boolean = false
 ) = MobilePromoPage {
     Column(Modifier.promoCard(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (working) LoadingIndicator(Modifier.size(56.dp)) else if (synced) AllSetCheck(56.dp)
@@ -50,6 +52,9 @@ internal fun MobileSetupSync(
         else if (onConnect != null) WideTouchButton(connectLabel, primary = true, onClick = onConnect)
         else if (!working) WideTouchButton(stringResource(R.string.setup_sync_retry), primary = true, onClick = onRetry)
     }
+    if (synced && noCode) Text(
+        stringResource(R.string.setup_vault_no_code), style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center, color = NuvioTheme.colors.Warning
+    )
     if (synced && onCode != null) WideTouchButton(stringResource(R.string.setup_vault_code), onClick = onCode)
     if (!synced) WideTouchButton(stringResource(if (working) R.string.setup_sync_background else R.string.setup_sync_later), onClick = onDone)
 }

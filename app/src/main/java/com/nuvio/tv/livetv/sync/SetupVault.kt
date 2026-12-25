@@ -33,6 +33,7 @@ import kotlinx.coroutines.withTimeoutOrNull
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
+import org.json.JSONArray
 import org.json.JSONObject
 
 /** This device asking to open the saved setup. [digits] once another device answered; [confirmed] once they matched here. */
@@ -69,9 +70,14 @@ class SetupVault internal constructor(
     )
 
     /** What this device holds once it is in. */
-    private class Seat(val owner: String, val email: String?, val device: String, val signKey: ByteArray, val key: ByteArray, val epoch: Long) {
+    private class Seat(
+        val owner: String, val email: String?, val device: String, val signKey: ByteArray, val key: ByteArray, val epoch: Long,
+        /** Opens a new key another device made when it removed one ([SetupDevices.sealKey]). */
+        val box: SetupLock.Pair = SetupLock.newPair()
+    ) {
         val private by lazy { SetupLock.privateKey(signKey) }
         val account get() = DriveAccount("vault_$device", email)
+        fun with(key: ByteArray, epoch: Long) = Seat(owner, email, device, signKey, key, epoch, box)
     }
 
     private fun text(@StringRes id: Int, vararg args: Any): String = context.withAppLocale().getString(id, *args)
@@ -98,6 +104,10 @@ class SetupVault internal constructor(
     /** Someone started over with this account: when the copy this device uses is deleted, unless it is kept ([keep]). */
     val erasedAt: StateFlow<Long?> = _erasedAt.asStateFlow()
 
+    private val _hasCode = MutableStateFlow<Boolean?>(null)
+    /** Whether a recovery code opens the saved setup; null while that isn't known. */
+    val hasCode: StateFlow<Boolean?> = _hasCode.asStateFlow()
+
     @Volatile private var seat: Seat? = if (base == null) null else load()
     private var joining: Job? = null
     private var approving: Job? = null
@@ -119,15 +129,24 @@ class SetupVault internal constructor(
 
     private fun load(): Seat? = runCatching {
         val o = JSONObject(secret.unlock(store.getString(KEY_SEAT, null) ?: return null))
-        Seat(o.getString("owner"), o.optString("email").ifEmpty { null }, o.getString("device"), o.getString("sign").fromUrl64(), o.getString("key").fromUrl64(), o.getLong("epoch"))
+        fun seat(box: SetupLock.Pair) = Seat(o.getString("owner"), o.optString("email").ifEmpty { null }, o.getString("device"), o.getString("sign").fromUrl64(), o.getString("key").fromUrl64(), o.getLong("epoch"), box)
+        if (o.has("box")) seat(SetupLock.Pair(SetupLock.privateKey(o.getString("box").fromUrl64()), o.getString("boxPublic").fromUrl64()))
+        else seat(SetupLock.newPair()).also(::write) // Got in before devices could be removed
     }.onFailure { Log.w(TAG, "This device's place in Setup Sync couldn't be read") }.getOrNull()
 
-    private fun take(new: Seat) {
+    private fun write(new: Seat) {
         val o = JSONObject().put("owner", new.owner).put("email", new.email.orEmpty()).put("device", new.device)
             .put("sign", new.signKey.url64()).put("key", new.key.url64()).put("epoch", new.epoch)
-        store.edit().clear().putString(KEY_SEAT, secret.lock(o.toString())).apply()
+            .put("box", new.box.private.encoded.url64()).put("boxPublic", new.box.public.url64())
+        store.edit().putString(KEY_SEAT, secret.lock(o.toString())).apply()
+    }
+
+    private fun take(new: Seat) {
+        store.edit().clear().apply()
+        write(new)
         seat = new
         _erasedAt.value = null
+        _hasCode.value = null
         _join.value = null
         _state.update { it.copy(busy = false, message = null) }
         onNewSignIn?.invoke(new.account)
@@ -139,6 +158,7 @@ class SetupVault internal constructor(
         seat = null
         stopApproving()
         _erasedAt.value = null
+        _hasCode.value = null
         _state.update { it.copy(busy = false, message = message) }
         show(null)
     }
@@ -152,6 +172,36 @@ class SetupVault internal constructor(
             if (e.error == "unknown-device" && seat === mine) forget(text(R.string.setup_vault_removed))
             throw e
         }
+    }
+
+    private val turning = Mutex()
+
+    /** What the server knows now. When another device changed the key, this one takes the new key first. */
+    private suspend fun refresh(): JSONObject = turning.withLock { look() }
+
+    private suspend fun look(): JSONObject {
+        val now = ask("GET", "/v1/state")
+        val here = checkNotNull(seat)
+        val epoch = now.getLong("epoch")
+        check(epoch >= here.epoch) { "The server went back to an older key" }
+        if (epoch > here.epoch) {
+            val key = runCatching { SetupDevices.openKey(here.key, now.getString("key").fromUrl64(), epoch, here.device, here.box) }.getOrNull()
+            if (key == null) {
+                // Not on the list of devices, or away while the key changed twice.
+                forget(text(R.string.setup_vault_approve_again))
+                throw SetupRefused(409, "new-key")
+            }
+            turn(here, key, epoch)
+        }
+        _erasedAt.value = if (now.isNull("eraseAt")) null else now.getLong("eraseAt")
+        _hasCode.value = now.optBoolean("hasCode")
+        return now
+    }
+
+    private fun turn(here: Seat, key: ByteArray, epoch: Long) {
+        val next = here.with(key, epoch)
+        write(next)
+        seat = next
     }
 
     // ------------------------------------------------------------------ getting in
@@ -408,7 +458,7 @@ class SetupVault internal constructor(
     }
 
     private suspend fun waitingDevices(): List<JSONObject> =
-        ask("GET", "/v1/state").getJSONArray("waiting").let { list -> List(list.length()) { list.getJSONObject(it) } }
+        refresh().getJSONArray("waiting").let { list -> List(list.length()) { list.getJSONObject(it) } }
 
     /** The numbers match: the new device gets the key. */
     fun approveVisitor() { agree?.invoke() }
@@ -425,41 +475,173 @@ class SetupVault internal constructor(
     // ------------------------------------------------------------------ recovery code
 
     /** A new recovery code, already working; the old one no longer does. Null: the server couldn't be reached. */
-    suspend fun newCode(): String? {
-        val here = seat ?: return null
+    suspend fun newCode(): String? = orNull("Recovery code") {
+        refresh()
+        val here = checkNotNull(seat)
         val typed = SetupLock.newCode()
         val code = checkNotNull(SetupLock.readCode(typed))
         val wrapped = SetupLock.seal(SetupLock.derive(code, "code"), here.key, "recovery ${here.epoch}")
-        return runCatching {
-            ask("PUT", "/v1/code", JSONObject().put("epoch", here.epoch).put("codeProof", SetupLock.derive(code, "code proof").url64()).put("wrappedKey", wrapped.url64()))
-            typed
-        }.getOrNull()
+        ask("PUT", "/v1/code", JSONObject().put("epoch", here.epoch).put("codeProof", SetupLock.derive(code, "code proof").url64()).put("wrappedKey", wrapped.url64()))
+        _hasCode.value = true
+        typed
+    }
+
+    private suspend fun <T : Any> orNull(what: String, work: suspend () -> T): T? = try {
+        work()
+    } catch (e: CancellationException) {
+        throw e
+    } catch (e: Exception) {
+        Log.w(TAG, "$what: ${e.message}")
+        null
+    }
+
+    // ------------------------------------------------------------------ the person's devices
+
+    /** The devices that sync, this one first. Null: the server couldn't be reached. */
+    suspend fun devices(): List<SetupDevice>? = orNull("Devices") {
+        enlist(refresh())
+        val here = checkNotNull(seat)
+        entries(here)?.second.orEmpty().map { SetupDevice(it.id, it.name, it.addedMs, it.id == here.device) }.sortedByDescending { it.here }
+    }
+
+    /** The list and its version, or null when there is none yet. */
+    private suspend fun entries(here: Seat): Pair<Long, List<SetupDevices.Entry>>? {
+        val saved = try {
+            send(here, "GET", "/v1/records/$DEVICES")
+        } catch (e: SetupRefused) {
+            if (e.error != "nothing-saved") throw e
+            return null
+        }
+        val version = saved.getLong("version")
+        check(seat !== here || version >= store.getLong(KEY_LISTED, 0)) { "The server gave an older list than before" }
+        return version to SetupDevices.read(open(here, DEVICES, saved))
+    }
+
+    private suspend fun send(here: Seat, method: String, path: String, body: JSONObject? = null) =
+        checkNotNull(server).ask(method, path, here.private, here.device, body)
+
+    /** Puts this device on the list, unless it is there: looked at again only once the list has changed. */
+    private suspend fun enlist(now: JSONObject) {
+        val here = checkNotNull(seat)
+        val records = now.getJSONArray("records")
+        val version = (0 until records.length()).map(records::getJSONObject).firstOrNull { it.getString("name") == DEVICES }?.getLong("version")
+        if (version != null && version == store.getLong(KEY_LISTED, 0)) return
+        val listed = relist(here) { list ->
+            if (list.any { it.id == here.device }) list else list + SetupDevices.Entry(here.device, deviceName(), System.currentTimeMillis(), here.box.public)
+        }
+        if (seat === here) store.edit().putLong(KEY_LISTED, listed).apply()
+    }
+
+    /** Saves the list as [change] makes it, also when another device saves it at the same moment. Returns its version. */
+    private suspend fun relist(here: Seat, change: (List<SetupDevices.Entry>) -> List<SetupDevices.Entry>): Long {
+        repeat(4) {
+            val (version, list) = entries(here) ?: (0L to emptyList())
+            val next = change(list)
+            if (next.size == list.size) return version
+            val body = SetupLock.sealRecord(here.key, SetupDevices.write(next), DEVICES, version + 1, here.epoch).url64()
+            try {
+                send(here, "PUT", "/v1/records/$DEVICES", JSONObject().put("from", version).put("version", version + 1).put("epoch", here.epoch).put("body", body))
+                return version + 1
+            } catch (e: SetupRefused) {
+                if (e.error != "changed") throw e
+            }
+        }
+        error("The list of devices kept changing")
+    }
+
+    private fun deviceName(): String =
+        runCatching { android.provider.Settings.Global.getString(context.contentResolver, "device_name") }.getOrNull()?.trim()?.take(60)?.ifEmpty { null } ?: Build.MODEL ?: "TV"
+
+    /**
+     * Takes a lost device out: everything is locked anew with a key it never gets. The recovery code stops working, as it
+     * opens the old key. False: it couldn't be done now, and nothing changed.
+     */
+    suspend fun remove(id: String): Boolean = orNull("Removing a device") {
+        turning.withLock {
+            var unanswered = false
+            repeat(5) {
+                try {
+                    if (removeOnce(id)) return@withLock true
+                } catch (e: SetupRefused) {
+                    if (e.error != "changed" && e.error != "nothing-saved") throw e // Another device saved meanwhile: from the top
+                } catch (e: java.io.IOException) {
+                    // It may have happened all the same; the next look tells.
+                    if (unanswered) throw e
+                    unanswered = true
+                }
+            }
+            false
+        }
+    } ?: false
+
+    /** False when the key changed while this read what is saved. */
+    private suspend fun removeOnce(id: String): Boolean {
+        val now = look()
+        val here = checkNotNull(seat)
+        require(id != here.device)
+        val (listVersion, list) = checkNotNull(entries(here))
+        if (list.none { it.id == id }) return true
+        val staying = list.filter { it.id != id && it.id != here.device }
+        val self = list.firstOrNull { it.id == here.device } ?: SetupDevices.Entry(here.device, deviceName(), System.currentTimeMillis(), here.box.public)
+        val key = SetupLock.random(32)
+        val epoch = here.epoch + 1
+        fun locked(name: String, version: Long, text: String) = SetupLock.sealRecord(key, text, name, version, epoch).url64()
+
+        val records = JSONArray()
+        records.put(JSONObject().put("name", DEVICES).put("version", listVersion + 1).put("body", locked(DEVICES, listVersion + 1, SetupDevices.write(listOf(self) + staying))))
+        val held = now.getJSONArray("records")
+        for (name in (0 until held.length()).map { held.getJSONObject(it).getString("name") }) {
+            val owner = name.removePrefix("device.").takeIf { it != name }
+            if (name == DEVICES || (owner != null && owner != here.device && staying.none { it.id == owner })) continue
+            val saved = ask("GET", "/v1/records/$name")
+            if (saved.getLong("epoch") != here.epoch) return false
+            val version = saved.getLong("version")
+            check(name != SHARED || version >= store.getLong(KEY_SEEN, 0)) { "The server gave an older setup than before" }
+            val sealedAs = if (name == PREVIOUS) SHARED else name // The server moved it there as it was
+            records.put(JSONObject().put("name", name).put("version", version).put("body", locked(sealedAs, version, open(here, sealedAs, saved))))
+        }
+        // For this device too: should the answer get lost, it finds the new key like the others do.
+        val keys = JSONObject()
+        for (one in staying) keys.put(one.id, SetupDevices.sealKey(here.key, key, epoch, one.id, one.box).url64())
+        keys.put(here.device, SetupDevices.sealKey(here.key, key, epoch, here.device, here.box.public).url64())
+        ask("POST", "/v1/key", JSONObject().put("epoch", here.epoch).put("change", now.getLong("change")).put("keyProof", proof(key)).put("keys", keys).put("records", records))
+        turn(here, key, epoch)
+        store.edit().putLong(KEY_LISTED, listVersion + 1).apply()
+        _hasCode.value = false
+        return true
     }
 
     // ------------------------------------------------------------------ the saved copy
 
     override suspend fun savedCopy(): DriveCopy? {
-        val now = ask("GET", "/v1/state")
-        _erasedAt.value = if (now.isNull("eraseAt")) null else now.getLong("eraseAt")
-        val last = store.getLong(KEY_SEEN, 0)
-        val saved = try {
-            ask("GET", "/v1/records/$SHARED")
-        } catch (e: SetupRefused) {
-            if (e.error != "nothing-saved") throw e
-            check(last == 0L) { "The saved setup is gone" }
-            return null
+        val now = refresh()
+        orNull("The list of devices") { enlist(now) } // Tried again next time: syncing doesn't wait for it
+        repeat(2) {
+            val last = store.getLong(KEY_SEEN, 0)
+            val saved = try {
+                ask("GET", "/v1/records/$SHARED")
+            } catch (e: SetupRefused) {
+                if (e.error != "nothing-saved") throw e
+                check(last == 0L) { "The saved setup is gone" }
+                return null
+            }
+            val here = checkNotNull(seat)
+            if (saved.getLong("epoch") == here.epoch) {
+                val version = saved.getLong("version")
+                check(version >= last) { "The server gave an older setup than before" }
+                val data = data(open(here, SHARED, saved))
+                store.edit().putLong(KEY_SEEN, version).apply()
+                return DriveCopy(version.toString(), data)
+            }
+            refresh() // Another device changed the key just now
         }
-        val version = saved.getLong("version")
-        check(version >= last) { "The server gave an older setup than before" }
-        val data = open(saved)
-        store.edit().putLong(KEY_SEEN, version).apply()
-        return DriveCopy(version.toString(), data)
+        error("The key kept changing")
     }
 
-    private fun open(saved: JSONObject): JSONObject {
-        val key = checkNotNull(seat).key
-        return JSONObject(SetupLock.openRecord(key, saved.getString("body").fromUrl64(), SHARED, saved.getLong("version"), saved.getLong("epoch"))).getJSONObject("data")
-    }
+    private fun open(here: Seat, name: String, saved: JSONObject): String =
+        SetupLock.openRecord(here.key, saved.getString("body").fromUrl64(), name, saved.getLong("version"), saved.getLong("epoch"))
+
+    private fun data(text: String): JSONObject = JSONObject(text).getJSONObject("data")
 
     override suspend fun saveCopy(from: String?, data: JSONObject): DriveSave {
         val here = checkNotNull(seat)
@@ -478,7 +660,9 @@ class SetupVault internal constructor(
     }
 
     override suspend fun earlierCopy(): JSONObject? = try {
-        open(ask("GET", "/v1/records/$SHARED.previous"))
+        refresh()
+        val saved = ask("GET", "/v1/records/$PREVIOUS")
+        data(open(checkNotNull(seat), SHARED, saved))
     } catch (e: SetupRefused) {
         if (e.error != "nothing-saved") throw e
         null
@@ -502,14 +686,21 @@ class SetupVault internal constructor(
     override fun disconnect() {
         val here = seat ?: return
         forget(null)
-        scope.launch { runCatching { checkNotNull(server).ask("POST", "/v1/leave", here.private, here.device) } }
+        scope.launch {
+            runCatching { relist(here) { list -> list.filter { it.id != here.device } } }
+            runCatching { send(here, "POST", "/v1/leave") }
+        }
     }
 
     private companion object {
         const val TAG = "SetupVault"
         const val KEY_SEAT = "seat"
         const val KEY_SEEN = "seen_version"
+        /** The version of the list of devices this one last found itself on. */
+        const val KEY_LISTED = "listed_version"
         const val SHARED = "shared"
+        const val PREVIOUS = "shared.previous"
+        const val DEVICES = "devices"
         const val POINT = 65
         const val REPLY = POINT + 32
         const val MAX_BODY = 1_900_000

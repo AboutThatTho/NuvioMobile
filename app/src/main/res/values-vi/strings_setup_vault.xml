@@ -26,7 +26,7 @@
     <string name="setup_vault_code_saved">Tôi đã ghi lại</string>
     <string name="setup_vault_turn_off">Tắt đồng bộ thiết lập</string>
     <string name="setup_vault_turn_off_note">Thiết bị này ngừng đồng bộ. Thiết lập đã lưu vẫn còn cho các thiết bị khác của bạn.</string>
-    <string name="setup_vault_removed">Đồng bộ đã tắt vì thiết lập đã lưu bị xóa. Thiết bị này giữ nguyên thiết lập của nó.</string>
+    <string name="setup_vault_removed">Đồng bộ đã tắt trên thiết bị này vì thiết bị bị gỡ hoặc thiết lập đã lưu bị xóa. Thiết bị này giữ nguyên thiết lập của nó.</string>
     <string name="setup_vault_replaced">Ai đó đăng nhập tài khoản Nuvio của bạn đã bắt đầu đồng bộ lại từ đầu. Bản đã lưu này sẽ bị xóa vào %1$s.</string>
     <string name="setup_vault_keep">Giữ bản này</string>
     <string name="setup_vault_delete_body">Bản đã lưu bị xóa và đồng bộ tắt trên mọi thiết bị của bạn. Mỗi thiết bị giữ nguyên thiết lập của nó.</string>
@@ -35,4 +35,15 @@
     <string name="setup_vault_moved_body">Thiết lập được lưu ở nơi mới, được khóa để chỉ thiết bị của bạn mở được. Hãy giữ mã khôi phục phòng khi bạn mất tất cả.</string>
     <string name="setup_vault_let_in_title">Xác nhận thiết bị này</string>
     <string name="setup_vault_let_in_body">Thiết lập giờ được lưu ở dạng khóa nên chỉ thiết bị của bạn mới mở được. Hãy xác nhận thiết bị này một lần từ một thiết bị khác đã đồng bộ.</string>
+    <string name="setup_vault_devices">Thiết bị của bạn</string>
+    <string name="setup_vault_devices_note">Xem thiết bị nào đang đồng bộ và gỡ thiết bị bạn làm mất</string>
+    <string name="setup_vault_devices_body">Thiết bị này là %1$s. Chọn thiết bị khác để gỡ.</string>
+    <string name="setup_vault_devices_alone">Chưa có thiết bị nào khác đồng bộ với thiết lập đã lưu của bạn.</string>
+    <string name="setup_vault_devices_added">%1$s, thêm ngày %2$s</string>
+    <string name="setup_vault_remove">Gỡ thiết bị</string>
+    <string name="setup_vault_remove_title">Gỡ %1$s?</string>
+    <string name="setup_vault_remove_body">Thiết bị đó không thể mở thiết lập đã lưu của bạn nữa. Những gì đã có trên đó vẫn còn, vì vậy hãy đổi các thông tin đăng nhập khiến bạn lo ngại. Mã khôi phục sẽ ngừng hoạt động, nên hãy lưu mã mới sau đó.</string>
+    <string name="setup_vault_remove_done">%1$s không thể mở thiết lập đã lưu của bạn nữa. Hãy lưu mã khôi phục mới vì mã cũ không còn dùng được.</string>
+    <string name="setup_vault_no_code">Bạn chưa có mã khôi phục. Nếu bạn mất tất cả thiết bị, không ai mở được thiết lập đã lưu của bạn, kể cả chúng tôi.</string>
+    <string name="setup_vault_approve_again">Thiết bị này cần được phê duyệt lại. Hãy bật đồng bộ, rồi phê duyệt từ một thiết bị đang đồng bộ.</string>
 </resources>
