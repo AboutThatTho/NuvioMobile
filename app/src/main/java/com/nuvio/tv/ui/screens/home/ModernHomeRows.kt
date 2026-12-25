@@ -989,8 +989,15 @@ internal fun ModernRowSection(
                     }
 
                     when (val payload = item.payload) {
-                        is ModernPayload.InstalledApp ->
-                            LauncherInstalledAppItem(launcherApps, payload.app, requester, isTargetItem, onFocused, posterCardCornerRadius) // Launcher
+                        is ModernPayload.InstalledApp -> { // Launcher
+                            val appSlot = remember(row.key, index) { TargetFocusStore.slotKey(row.key, index) }
+                            val appTarget = remember(appSlot) { mutableStateOf(targetFocusStore.isTarget(appSlot)) }
+                            androidx.compose.runtime.DisposableEffect(appSlot) {
+                                targetFocusStore.register(appSlot, appTarget)
+                                onDispose { targetFocusStore.unregister(appSlot, appTarget) }
+                            }
+                            LauncherInstalledAppItem(launcherApps, payload.app, requester, appTarget.value, onFocused, posterCardCornerRadius)
+                        }
                         is ModernPayload.ContinueWatching -> {
                             ModernContinueWatchingRowItem(
                                 payload = payload,

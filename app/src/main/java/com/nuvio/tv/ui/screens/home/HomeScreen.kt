@@ -436,7 +436,8 @@ fun HomeScreen(
             }
         }
 
-        LauncherHomeOverlay(scrollToTopTrigger, showTopBar = !showHomeLoader) // Launcher: top bar and its panels
+        val launcherScrollToTop by viewModel.scrollToTopTrigger.collectAsStateWithLifecycle() // Launcher
+        LauncherHomeOverlay(launcherScrollToTop, showTopBar = !showHomeLoader) // Launcher: top bar and its panels
     }
 
     val selectedPoster = posterOptionsTarget
