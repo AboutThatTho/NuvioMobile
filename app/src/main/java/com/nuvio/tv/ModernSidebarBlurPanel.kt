@@ -195,13 +195,18 @@ internal fun ModernSidebarBlurPanel(
                 .fillMaxWidth()
                 .weight(1f)
         ) {
+            // Every item fits without scrolling: the row padding and gaps shrink when the list is long.
+            val slot = (maxHeight - NuvioTheme.spacing.sm * 2) / drawerItems.size.coerceAtLeast(1)
+            val roomy = slot >= SidebarLeadingVisualSize + (NuvioTheme.spacing.sm + NuvioTheme.spacing.xxs) * 2 + NuvioTheme.spacing.sm
+            val fitPad = if (roomy) NuvioTheme.spacing.sm + NuvioTheme.spacing.xxs
+                else ((slot - SidebarLeadingVisualSize - 2.dp) / 2).coerceIn(1.dp, NuvioTheme.spacing.sm + NuvioTheme.spacing.xxs)
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
                     .verticalScroll(androidx.compose.foundation.rememberScrollState())
                     .heightIn(min = maxHeight)
                     .padding(vertical = NuvioTheme.spacing.sm),
-                verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm - NuvioTheme.spacing.xxs, Alignment.CenterVertically),
+                verticalArrangement = Arrangement.spacedBy(if (roomy) NuvioTheme.spacing.sm - NuvioTheme.spacing.xxs else 2.dp, Alignment.CenterVertically),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 drawerItems.forEachIndexed { index, item ->
@@ -220,6 +225,7 @@ internal fun ModernSidebarBlurPanel(
                                 }
                             },
                             onClick = { onDrawerItemClick(item.route) },
+                            verticalPadding = fitPad,
                             modifier = Modifier
                                 .fillMaxWidth(0.92f)
                                 .focusRequester(drawerItemFocusRequesters.getValue(item.route))
@@ -242,6 +248,7 @@ private fun SidebarNavigationItem(
     iconScale: Float,
     onFocusChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    verticalPadding: androidx.compose.ui.unit.Dp = NuvioTheme.spacing.sm + NuvioTheme.spacing.xxs,
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
@@ -327,7 +334,7 @@ private fun SidebarNavigationItem(
                     this.selected = selected
                 }
                 .fillMaxWidth()
-                .padding(horizontal = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, vertical = NuvioTheme.spacing.sm + NuvioTheme.spacing.xxs),
+                .padding(horizontal = NuvioTheme.spacing.lg - NuvioTheme.spacing.xxs, vertical = verticalPadding),
             verticalAlignment = Alignment.CenterVertically
         ) {
         Box(
@@ -389,6 +396,7 @@ private fun SidebarProfileItem(
     labelAlpha: Float,
     onFocusChanged: (Boolean) -> Unit,
     modifier: Modifier = Modifier,
+    verticalPadding: androidx.compose.ui.unit.Dp = NuvioTheme.spacing.sm + NuvioTheme.spacing.xxs,
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }

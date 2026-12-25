@@ -251,6 +251,9 @@ object ThorLinkTv {
     /** The player that's open now, if any. */
     internal val openPlayer: PlayerViewModel? get() = player
 
+    /** Closes the player (Live TV's sleep timer). */
+    fun stopPlayback() { closePlayer.trySend(Unit) }
+
     /** Swaps the open player for [route] (or opens it). */
     fun replacePlayer(route: String) {
         routes.trySend(route)

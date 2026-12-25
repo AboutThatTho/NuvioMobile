@@ -1778,13 +1778,17 @@ private fun LegacySidebarScaffold(
                             .fillMaxSize()
                             .padding(top = 30.dp + sidebarTokens.itemHeight + 14.dp)
                     ) {
+                    // Every item fits on screen: items shrink (down to a comfortable minimum) rather than scroll.
+                    val slot = (maxHeight - 16.dp) / drawerItems.size.coerceAtLeast(1)
+                    val fitHeight = minOf(sidebarTokens.itemHeight, slot - 2.dp).coerceAtLeast(30.dp)
+                    val fitGap = (slot - fitHeight).coerceIn(2.dp, 10.dp)
                     Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .verticalScroll(androidx.compose.foundation.rememberScrollState())
                             .heightIn(min = maxHeight)
                             .padding(vertical = 8.dp),
-                        verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+                        verticalArrangement = Arrangement.spacedBy(fitGap, Alignment.CenterVertically),
                         horizontalAlignment = Alignment.Start
                     ) {
                         drawerItems.forEach { item ->
@@ -1795,6 +1799,7 @@ private fun LegacySidebarScaffold(
                                     icon = item.icon,
                                     selected = selectedDrawerRoute == item.route,
                                     expanded = isExpanded,
+                                    height = fitHeight,
                                     onClick = {
                                         keyboardController?.hide()
                                         onNavigate(item.route)
@@ -1903,6 +1908,7 @@ private fun LegacySidebarButton(
     selected: Boolean,
     expanded: Boolean,
     modifier: Modifier = Modifier,
+    height: androidx.compose.ui.unit.Dp = NuvioComponents.tokens.sidebar.itemHeight,
     onClick: () -> Unit
 ) {
     var isFocused by remember { mutableStateOf(false) }
@@ -1947,7 +1953,7 @@ private fun LegacySidebarButton(
     Card(
         onClick = onClick,
         modifier = modifier
-            .height(NuvioComponents.tokens.sidebar.itemHeight)
+            .height(height)
             .graphicsLayer {
                 scaleX = itemScale
                 scaleY = itemScale

@@ -123,6 +123,9 @@ internal fun LiveGuideOverlay() {
                             Spacer(Modifier.width(14.dp))
                             ThorText(clockText(now), 16.sp, LiveLook.Soft, FontWeight.SemiBold, tabular = true)
                             Spacer(Modifier.weight(1f))
+                            val sleepAt by LiveZap.sleepAt.collectAsState()
+                            NowChip(sleepAt?.let { "Sleep in ${((it - System.currentTimeMillis()) / 60_000L + 1)} min" } ?: "Sleep timer") { LiveZap.cycleSleep() }
+                            Spacer(Modifier.width(10.dp))
                             NowChip("Player options") {
                                 LiveZap.closeGuide()
                                 ThorLinkTv.openPlayer?.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnToggleControls)

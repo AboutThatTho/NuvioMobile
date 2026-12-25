@@ -680,6 +680,11 @@ internal fun GuideGrid(
                                 note = null
                             },
                             onClick = { cell -> activate(c, cell) },
+                            // Hold OK: add the channel to your favourites (or take it out).
+                            onLongClick = {
+                                LiveRepository.toggleFavorite(c)
+                                note = if (LiveRepository.isFavorite(c)) "${c.title} is in your favourites" else "${c.title} left your favourites"
+                            },
                         )
                     }
                 }
@@ -760,6 +765,7 @@ private fun GuideRow(
     showNow: Boolean,
     onFocus: (GuideCell) -> Unit,
     onClick: (GuideCell) -> Unit,
+    onLongClick: () -> Unit = {},
 ) {
     val profile = ActiveProfile.id.toString()
     val density = androidx.compose.ui.platform.LocalDensity.current
@@ -800,7 +806,7 @@ private fun GuideRow(
                             contentDescription = "${c.title}, " + (p?.let { LiveTimes.label(it.startMs, now) + " " + it.title } ?: "no listing")
                             if (saved) stateDescription = "Reminder set"
                         }
-                        .combinedClickable(onClick = { onClick(cell) })
+                        .combinedClickable(onClick = { onClick(cell) }, onLongClick = onLongClick)
                         .padding(start = 11.dp + inset, end = 11.dp),
                     contentAlignment = Alignment.CenterStart,
                 ) {
@@ -833,6 +839,8 @@ private fun GuideFooter(c: LiveChannel?, p: LiveProgram?, cell: GuideCell?, play
     }
     Row(Modifier.fillMaxWidth().padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         KeyCap("← ↑ ↓ →"); ThorText("Browse", 14.sp, LiveLook.Soft)
+        Spacer(Modifier.width(22.dp))
+        KeyCap("Hold OK"); ThorText("Favourite", 14.sp, LiveLook.Soft)
         Spacer(Modifier.weight(1f))
         if (note != null) ThorText(note, 14.sp, LiveLook.Ivory, FontWeight.Bold)
         else if (prompt != null) { KeyCap("OK"); ThorText(prompt, 14.sp, Color(0xFFFFDFAA)) }

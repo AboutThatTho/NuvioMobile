@@ -350,9 +350,50 @@ object LiveZap {
             // Right on a live channel (controls hidden) opens Quick Switch; there's nothing ahead of live to seek to.
             KeyEvent.KEYCODE_DPAD_RIGHT -> if (down && event.repeatCount == 0) openStrip()
             KeyEvent.KEYCODE_INFO -> if (down) showBanner()
+            // Number keys tune by channel number, like a TV: type 9, 0, 0 for DBZ 24/7.
+            in KeyEvent.KEYCODE_0..KeyEvent.KEYCODE_9 -> if (down && event.repeatCount == 0) digit(code - KeyEvent.KEYCODE_0)
             else -> return false
         }
         return true
+    }
+
+    // ---------------------------------------------------------------- channel numbers and sleep
+
+    /** Digits typed so far, shown big in the corner until they tune. */
+    val typed = MutableStateFlow<String?>(null)
+    private val tuneTyped = Runnable {
+        val n = typed.value?.toIntOrNull()
+        typed.value = null
+        val c = n?.let { num -> channelList().firstOrNull { it.number == num } ?: LiveRepository.channels.value.firstOrNull { it.number == num } }
+        if (c != null) switchTo(c) else if (n != null) LiveReminders.flash("Channel $n", "There's no channel $n.")
+    }
+
+    private fun digit(d: Int) {
+        typed.value = ((typed.value ?: "") + d).takeLast(4)
+        main.removeCallbacks(tuneTyped)
+        main.postDelayed(tuneTyped, 1_600L)
+    }
+
+    /** When the sleep timer turns the TV off, or null. */
+    val sleepAt = MutableStateFlow<Long?>(null)
+    private val sleep = Runnable {
+        sleepAt.value = null
+        if (current.value != null) ThorLinkTv.stopPlayback()
+    }
+
+    /** Off, 30, 60, 90, 120 minutes, then off again. */
+    fun cycleSleep() {
+        val left = sleepAt.value?.let { ((it - System.currentTimeMillis()) / 60_000L).toInt() }
+        val next = when {
+            left == null -> 30
+            left < 30 -> 60
+            left < 60 -> 90
+            left < 90 -> 120
+            else -> null
+        }
+        main.removeCallbacks(sleep)
+        sleepAt.value = next?.let { System.currentTimeMillis() + it * 60_000L }
+        if (next != null) main.postDelayed(sleep, next * 60_000L)
     }
 }
 
@@ -363,6 +404,7 @@ object LiveZap {
 fun LiveZapOverlay() {
     val current by LiveZap.current.collectAsState()
     if (current == null) return
+    TypedNumber()
     Banner()
     ChannelList()
     LiveGuideOverlay()
@@ -602,6 +644,18 @@ private fun SwitchFailed() {
                 Spacer(Modifier.width(24.dp))
                 Hint("Back", "Stay here")
             }
+        }
+    }
+}
+
+/** The channel number being typed, big in the corner. */
+@Composable
+private fun TypedNumber() {
+    val typed by LiveZap.typed.collectAsState()
+    Box(Modifier.fillMaxSize().padding(top = 32.dp, end = 40.dp), contentAlignment = Alignment.TopEnd) {
+        AnimatedVisibility(typed != null, enter = fadeIn(), exit = fadeOut()) {
+            Text(typed.orEmpty(), color = Color.White, fontSize = 64.sp, fontWeight = FontWeight.Black,
+                modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(Color(0xD9101826)).padding(horizontal = 26.dp, vertical = 8.dp))
         }
     }
 }

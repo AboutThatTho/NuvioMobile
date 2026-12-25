@@ -254,7 +254,41 @@ internal object LiveNames {
 }
 
 /** One thing a station plays: an episode (or film) by its add-on video id, with the slot length it's scheduled for. */
-internal data class StationItem(val videoId: String, val season: Int?, val episode: Int?, val title: String, val durationMs: Long)
+internal data class StationItem(
+    val videoId: String,
+    val season: Int?,
+    val episode: Int?,
+    val title: String,
+    val durationMs: Long,
+    /** The show or film it belongs to, its IMDb id and add-on type ("series" or "movie"). */
+    val show: String = "",
+    val contentId: String = "",
+    val type: String = "series",
+    val year: Int? = null,
+)
+
+/** How a station lines up its shows. */
+internal object StationLineup {
+    /** Several shows taking turns, each in its own order, like a programming block (Toonami). Shorter shows start over. */
+    fun rotate(shows: List<List<StationItem>>): List<StationItem> {
+        val lists = shows.filter { it.isNotEmpty() }
+        if (lists.isEmpty()) return emptyList()
+        val rounds = lists.maxOf { it.size }
+        return (0 until rounds).flatMap { r -> lists.map { it[r % it.size] } }
+    }
+
+    /** A fixed shuffle that's the same on every device (a seeded Fisher–Yates). */
+    fun shuffled(items: List<StationItem>, seed: Long): List<StationItem> {
+        val out = items.toMutableList()
+        var x = seed xor 0x5DEECE66DL
+        for (i in out.indices.reversed()) {
+            x = (x * 6364136223846793005L + 1442695040888963407L)
+            val j = ((x ushr 33) % (i + 1)).toInt().let { if (it < 0) -it else it }
+            val t = out[i]; out[i] = out[j]; out[j] = t
+        }
+        return out
+    }
+}
 
 /**
  * A 24/7 station's schedule, worked out from the clock alone: the same answer on every TV and on the Thor, with

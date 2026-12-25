@@ -227,4 +227,20 @@ class LiveCoreTest {
         assertEquals("d", StationPicker.pick(listOf(dub, dub2), lastGroup = "x")?.key)
         assertNull(StationPicker.pick(listOf(japanese.copy(direct = false)), null))
     }
+
+    @Test
+    fun blocksTakeTurnsAndShortShowsStartOver() {
+        fun show(name: String, n: Int) = (1..n).map { StationItem("$name:$it", 1, it, "$name $it", 24 * min, show = name) }
+        val block = StationLineup.rotate(listOf(show("DBZ", 3), show("Bebop", 2), show("Gundam", 1)))
+        assertEquals(listOf("DBZ 1", "Bebop 1", "Gundam 1", "DBZ 2", "Bebop 2", "Gundam 1", "DBZ 3", "Bebop 1", "Gundam 1"), block.map { it.title })
+    }
+
+    @Test
+    fun shufflesAreTheSameEverywhere() {
+        val films = (1..20).map { StationItem("tt$it", null, null, "Film $it", 100 * min, type = "movie") }
+        val a = StationLineup.shuffled(films, 42L)
+        assertEquals(a, StationLineup.shuffled(films, 42L))
+        assertEquals(films.toSet(), a.toSet())
+        assertFalse(a == films)
+    }
 }
