@@ -21,6 +21,15 @@ Everything since 1.3.0-beta.1.
 - Button Mapper: holding Home shows Quick Settings as its default.
 - Keep Videos Playing When You Back Out moved from Music's settings to nuTube's.
 - Player: closing a video while Parallel Connections is still downloading frees all its memory.
+- Phones, and tablets held upright: Home's carousel shows the main part of the picture instead of a zoomed-in corner, and the picture ends where the rows start.
+- Phones, and tablets held upright: the carousel's text is centered and easy to read on bright pictures, and it follows your finger as you swipe.
+- Phones, and tablets held upright: the arrow that opens a whole row is at the right edge, and rows no longer go dark at the side.
+- Phones, and tablets held upright: Discover has no Back arrow at the top any more, so its picture reaches the top of the screen. Swipe back to leave it.
+- Phones, and tablets held upright: Discover's picture shows its subject at the top of the page, with the title and buttons under it instead of over it.
+- Phones, and tablets held upright: Your Taste shows its picture at the top, with your picks and Your Stats at the bottom of the page.
+- Phones, and tablets held upright: a title's page shows the main part of its picture across the top, with the name at its foot and everything else on the plain page below.
+- Phones, and tablets held upright: a title's buttons sit in even, centered rows, and its year, country and ratings go on to a second line instead of running off the screen.
+- Phones, and tablets held upright: the Back arrow on a title's page no longer covers the text when you scroll down.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
 - Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.
@@ -37,6 +46,7 @@ Everything since 1.3.0-beta.1.
 - Setup Sync and backups now include Discover: your ratings, the channels you made, saved questions and its settings, for each profile. What two devices have is combined, and Discover has its own switch in Setup Sync.
 - Every QR code now has a button that opens its page on the same device, on TVs, tablets and phones.
 - Buttons in the Glass theme are easier to read when they aren't highlighted.
+- Music's quick settings open as one shape around the buttons at the top, like nuTube's.
 
 ## 1.3.0-beta.1
 

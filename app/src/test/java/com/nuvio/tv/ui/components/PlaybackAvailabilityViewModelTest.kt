@@ -16,6 +16,7 @@ import com.nuvio.tv.core.usenet.UsenetSourceSettings
 import com.nuvio.tv.domain.model.ScraperInfo
 import com.nuvio.tv.domain.repository.AddonRepository
 import com.nuvio.tv.domain.repository.MetaRepository
+import com.nuvio.tv.parkMain
 import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
@@ -32,7 +33,6 @@ import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -170,7 +170,7 @@ class PlaybackAvailabilityViewModelTest {
     private fun TestScope.finish(store: ViewModelStore, job: Job?) {
         store.clear()
         settle { job?.isCompleted != false }
-        Dispatchers.resetMain()
+        parkMain()
     }
 
     /** The Usenet settings are read on Dispatchers.IO, outside the test scheduler: wait for them. */

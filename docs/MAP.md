@@ -577,17 +577,16 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/mobile
 
-- `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), MobileFillsPage(), needsBackButton(), pillShowsOn(), rememberPillShows(), rememberOpenedFromPage(), MobileBackButton()
+- `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), MobileFillsPage(), routesWithoutBackRow, needsBackButton(), pillShowsOn(), rememberPillShows(), rememberOpenedFromPage(), +1
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
 - `MobileCameras.kt`: MobileCameras, MobileCamerasHost(), MobileCamerasDialog(), mobileSwipeAcross()
-- `MobileDetailLoading.kt`: MobileDetailLoadingShade()
-- `MobileDiscover.kt`: discoverEdge(), discoverEdgeTall(), discoverWidth(), mobilePageScroll(), MobileTwoLines()
+- `MobileDiscover.kt`: discoverEdge(), discoverEdgeTall(), discoverWidth(), mobilePageScroll(), MobileDiscoverBackdrop(), MobileTwoLines()
 - `MobileFolderSeeAll.kt`: MobileFolderSeeAll()
 - `MobileFullscreen.kt`: MobileOrientationHold, MobileFullscreenLandscape(), MobileFullscreenFollowRotation(), mobileSwipeVertical(), MobileRotationCover(), MobileLeavingCover()
 - `MobileGuidePanel.kt`: playingInGuide()
 - `MobileHeroSwipe.kt`: rememberTouchHome(), mobileHeroSwipe(), heroScrolledPx()
 - `MobileHold.kt`: mobileHold()
-- `MobileHomeHero.kt`: MobileHomeHeroActions(), LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
+- `MobileHomeHero.kt`: MobileHeroRatings, MobileHomeHero()
 - `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), systemButtonsHeight()
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice()
 - `MobileNoHighlight.kt`: noTouchHighlight(), mayKeepFocus()
@@ -633,7 +632,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MenuReturn.kt`: PageHighlight, knownToMenu(), menuReturn()
 - `NuvioButtons.kt`: NuvioActionButton(), NuvioRoundButton(), NUVIO_ROUND_ICON, NuvioButtonSurface(), LocalButtonRest, LocalGlassButtons, GLASS_BUTTON_ALPHA, GLASS_SELECTED_ALPHA, buttonRest(), nuvioButtonColors(), +1
 - `NuvioDropDown.kt`: NuvioChoice, NuvioChoiceMenu(), LONG_MENU, NuvioLongMenu(), DropDownFrom(), DropDownRows(), DropDownPanel(), DropDownPlace
-- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), NuvioMenuRow(), NuvioMenuDropDown()
+- `NuvioMenu.kt`: NuvioMenuDialog(), NuvioMenuWidth, NuvioMenuHeading(), menuRowLift(), NuvioMenuRow(), MenuBar, NuvioMenuDropDown()
 - `NuvioOverlay.kt`: NUVIO_OVERLAY_HEIGHT, overlayShape(), overlayEdge(), NuvioOverlayButton()
 - `NuvioPageTop.kt`: NuvioPageTop()
 - `NuvioParts.kt`: NuvioSwitch(), NuvioGroupHeading(), NuvioMessage(), nuvioFieldLook(), nuvioRowLook(), LocalNuvioDensity, NuvioSectionHeading()
@@ -810,7 +809,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernHomeContentHelpers.kt`: ItemIdentitySnapshot, findRelocatedItemIndex(), ModernHeroSection(), IsolatedReadScope()
 - `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
 - `NotificationsDrawer.kt`: NotificationsDrawer(), NotificationAccessDialog(), NotificationsDrawerContent()
-- `PhoneHeroRow.kt`: rememberPhoneCatalogsLate(), pickPhoneHeroRow()
 - `SetupCompileCover.kt`: SetupCompileCover()
 
 ## tv/ui/screens/library
@@ -1365,6 +1363,10 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioLayoutTest.kt`: RadioLayoutTest
 - `RadioLibraryTest.kt`: RadioLibraryTest
 - `RadioStationTest.kt`: RadioStationTest
+
+## app/src/test/java/com/nuvio/tv/settings/sharing
+
+- `SharingTransactionsTest.kt`: SharingTransactionsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/components
 
@@ -3191,6 +3193,13 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
+## tv/mobile
+
+- `BackdropFocus.kt`: BackdropFocusProfile, SampledPixels, downsampleArgb(), BackdropFocusSampleWidth, analyzeBackdropFocus(), BackdropFocusCache, BackdropFocusState, rememberBackdropFocusState(), focusedAlignment(), revealAlpha
+- `MobileDetailPicture.kt`: MOBILE_DETAIL_NAME_ROOM, mobileDetailPictureHeight(), MobileDetailPicture(), MobileDetailShade()
+- `MobileHeroTurn.kt`: MobileHeroTurn, mobileHeroDrag()
+- `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
+
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3430,13 +3439,14 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeViewModelMdbListBatchPrefetch.kt`: onFocusedRowChangedForMdbBatch(), onCatalogRowItemsChanged(), batchFetchRatingsForRowAndNext(), batchFetchRatingsForItems()
 - `HomeViewModelPresentationPipeline.kt`: observeLayoutPreferencesPipeline(), observeModernHomePresentationPipeline(), observeExternalMetaPrefetchPreferencePipeline(), requestTrailerPreviewPipeline(), findVodCard(), onItemFocusPipeline(), preloadAdjacentItemPipeline(), updateCatalogItemsMdbListRatingsBatch(), updateCatalogItemImdbRating(), enrichHeroItemsPipeline(), +2
 - `ModernHomeContent.kt`: ModernHomeContent()
-- `ModernHomeHero.kt`: HeroBackdropSlotPlan, planHeroBackdropSlotTransition(), HeroBackdropSlotLoadState, isHeroBackdropReadyForTrailerRelease(), HeroBackdropSlotController, ModernHeroScene(), ModernHeroMediaLayer(), ModernHeroGradientLayer(), HeroTitleBlock(), HOME_HERO_TRAILER_OWNER
+- `ModernHomeHero.kt`: HeroBackdropSlotPlan, planHeroBackdropSlotTransition(), HeroBackdropSlotLoadState, isHeroBackdropReadyForTrailerRelease(), HeroBackdropSlotController, ModernHeroScene(), ModernHeroMediaLayer(), ModernHeroGradientLayer(), HeroTitleBlock(), HeroImdbMeta(), +1
 - `ModernHomeModels.kt`: YEAR_REGEX, MODERN_HERO_TEXT_WIDTH_FRACTION, MODERN_HERO_MEDIA_WIDTH_FRACTION, MODERN_TRAILER_OVERSCAN_ZOOM, MODERN_HERO_FOCUS_DEBOUNCE_MS, MODERN_ROW_TITLE_GAP, MODERN_CONTINUE_WATCHING_ROW_KEY, MODERN_YOUTUBE_ROW_KEY, MODERN_UPCOMING_ROW_KEY, MODERN_LANDSCAPE_LOGO_GRADIENT, +35
 - `ModernHomePlaceholderShimmer.kt`: showsPlaceholderShimmer()
 - `ModernHomePresentation.kt`: ModernHomePresentationInput, buildModernHomePresentation(), buildCarouselRowLookups()
 - `ModernHomeRows.kt`: MODERN_HORIZONTAL_FOCUS_DEBOUNCE_MS, LocalVerticalRowsScrolling, LocalFastScrollActive, ModernRowSection()
 - `ModernHomeRowsList.kt`: ModernHomeRowsList()
 - `ModernHomeStores.kt`: CardEnrichedArt, EnrichedCardArtStore, TargetFocusStore, FocusTargetClaimEffect(), rememberIsFocusTarget(), PLACEHOLDER_SHIMMER_DURATION_NANOS, PLACEHOLDER_SHIMMER_PARKED_OFFSET, computePlaceholderShimmerOffset(), PlaceholderShimmerClock, SharedPlaceholderShimmerDriver(), +1
+- `PhoneHero.kt`: PhoneHeroTitle, PHONE_HERO_TITLES, phoneHeroTitles(), heroPreviewWith(), PhoneHero(), rememberPhoneCatalogsLate(), pickPhoneHeroRow()
 - `RewatchRunNextUpSeeds.kt`: SERIES_CONTENT_TYPE, applyRewatchRunPositions(), mergeOptimisticRewatchRuns(), changedRewatchRunKeys(), accountCaughtUpWithOptimisticRun(), isAtOrPast(), withoutLiveRewatchDismissals(), runsLeadingTheirSeries(), isRewatchRunCard()
 - `SimklContinueWatchingDiagnostics.kt`: SimklCwDiagnosticOrigin, SimklCwDiagnosticFinding, SimklCwDiagnosticItemKind, SimklCwDiagnosticEpisode, SimklCwDisplayDiagnosticRecord, SimklCwDisplayDiagnosticReport, buildSimklCwDisplayDiagnosticReport(), SimklContinueWatchingDisplayLogger, logSimklAsyncNextUpResolution()
 

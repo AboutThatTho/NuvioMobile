@@ -23,6 +23,8 @@ class HomeKeeperTest {
     private var overrideOn = false
 
     @Before fun setUp() {
+        HomeKeeper.settleMs = 100
+        HomeKeeper.takesEffectMs = 100
         mockkObject(LauncherSetup, LauncherAccessibilityService.Companion, AccessibilityWatchdog)
         every { LauncherSetup.homePackage(any()) } answers { home }
         every { LauncherSetup.homeWorks(any()) } answers { home == context.packageName || overrideOn }
@@ -33,7 +35,11 @@ class HomeKeeperTest {
         LauncherSetup.preferences(context).edit().clear().commit()
     }
 
-    @After fun tearDown() = unmockkAll()
+    @After fun tearDown() {
+        HomeKeeper.settleMs = 8_000
+        HomeKeeper.takesEffectMs = 8_000
+        unmockkAll()
+    }
 
     /** Runs the check to its end: it always leaves the version it looked at. */
     private fun check(): HomeKeeper.Problem? {

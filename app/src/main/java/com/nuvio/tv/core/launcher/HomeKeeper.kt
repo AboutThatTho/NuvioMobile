@@ -4,6 +4,7 @@ import android.content.Context
 import android.net.ConnectivityManager
 import android.provider.Settings
 import android.util.Log
+import androidx.annotation.VisibleForTesting
 import com.nuvio.tv.BuildConfig
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -32,9 +33,11 @@ internal object HomeKeeper {
     private const val PROBLEM = "home_problem"
     private const val DISMISSED_VERSION = "home_problem_dismissed_version"
     /** Android can switch the override off a moment after an update has started. */
-    private const val SETTLE_MS = 8_000L
-    private const val TAKES_EFFECT_MS = 8_000L
     private const val NETWORK_WAIT_MS = 45_000L
+
+    /** How long the TV gets to settle after a start, and a repair to take effect. Only tests shorten them. */
+    @VisibleForTesting internal var settleMs = 8_000L
+    @VisibleForTesting internal var takesEffectMs = 8_000L
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)
     private val lock = Mutex()
@@ -81,7 +84,7 @@ internal object HomeKeeper {
     private suspend fun check(context: Context) {
         val updated = updatedSinceCheck(context)
         if (updated || setupScreenIsHome(context)) {
-            delay(SETTLE_MS)
+            delay(settleMs)
             if (setupScreenIsHome(context)) {
                 adb(context, DeviceAction.FIX_HOME)
                 takesEffect { !setupScreenIsHome(context) }
@@ -131,7 +134,7 @@ internal object HomeKeeper {
     }
 
     private suspend fun takesEffect(done: () -> Boolean): Boolean =
-        withTimeoutOrNull(TAKES_EFFECT_MS) { while (!done()) delay(500); true } == true
+        withTimeoutOrNull(takesEffectMs) { while (!done()) delay(500); true } == true
 
     /** Runs [action] on a TV that was paired by the phone setup; quietly nothing on any other. */
     private suspend fun adb(context: Context, action: DeviceAction) {

@@ -2,6 +2,8 @@ package com.nuvio.tv.ui.screens.detail
 
 import com.nuvio.tv.ui.components.nuvioTileRing
 import com.nuvio.tv.ui.components.skinControlShape
+import com.nuvio.tv.mobile.MOBILE_DETAIL_NAME_ROOM
+import com.nuvio.tv.mobile.mobileDetailPictureHeight
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.core.util.formatRuntimeMinutes
 import com.nuvio.tv.ui.theme.NuvioMotion
@@ -25,11 +27,15 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -110,6 +116,7 @@ import com.nuvio.tv.ui.util.spokenMore
 import java.util.Locale
 
 private const val MAX_VISIBLE_HERO_GENRES = 6
+private const val MAX_MOBILE_HERO_GENRES = 3
 /** Room for the first button's focus ring and growth inside the scrolling row. */
 private val ACTION_ROW_FOCUS_ROOM = 12.dp
 
@@ -222,15 +229,22 @@ fun HeroContentSection(
     // on screens taller than the hero (lower-density TV boxes).
     val screenHeight = LocalConfiguration.current.screenHeightDp.dp
     val mobileHero = com.nuvio.tv.mobile.rememberIsMobileView() // Fork
+    val mobilePicture = mobileDetailPictureHeight()
+    // A phone's hero starts at the foot of the picture and is as tall as what's in it.
+    val mobileTop by animateDpAsState(
+        targetValue = if (mobileHero && !isTrailerPlaying) mobilePicture - MOBILE_DETAIL_NAME_ROOM else 0.dp,
+        animationSpec = tween(600),
+        label = "heroMobileTop" // theme-check: ok: animation debug label
+    )
     val heroHeight by animateDpAsState(
-        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else if (mobileHero) screenHeight * 0.92f else 540.dp, // The phone's picture fills the top of the page
+        targetValue = if (isTrailerPlaying) maxOf(540.dp, screenHeight) else if (mobileHero) mobilePicture else 540.dp,
         animationSpec = tween(600),
         label = "heroHeight"
     )
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .height(heroHeight),
+            .then(if (mobileHero) Modifier.heightIn(min = heroHeight).padding(top = mobileTop) else Modifier.height(heroHeight)),
         verticalArrangement = Arrangement.Bottom
     ) {
         Column(
@@ -300,6 +314,7 @@ fun HeroContentSection(
                     label = "heroActionsAlpha" // theme-check: ok: animation debug label
                 ) { state -> if (state == EnterExitState.Visible) 1f else 0f }
                 Column(
+                    horizontalAlignment = if (mobileHero) Alignment.CenterHorizontally else Alignment.Start,
                     modifier = Modifier.graphicsLayer {
                         alpha = actionsAlpha
                         compositingStrategy = CompositingStrategy.ModulateAlpha
@@ -307,9 +322,9 @@ fun HeroContentSection(
                 ) {
                     if (mobileHero && meta.genres.isNotEmpty()) { // Genres sit centred under the logo
                         Text(
-                            text = meta.genres.take(MAX_VISIBLE_HERO_GENRES).joinToString(" • ") { localizedGenreLabel(context, it) },
-                            style = MaterialTheme.typography.bodyLarge,
-                            color = NuvioTheme.extendedColors.textSecondary,
+                            text = meta.genres.take(MAX_MOBILE_HERO_GENRES).joinToString(" • ") { localizedGenreLabel(context, it) },
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = NuvioTheme.colors.TextPrimary,
                             textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                             modifier = Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.md)
                         )
@@ -434,7 +449,7 @@ fun HeroContentSection(
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
                     if (mobileHero) { // Year, runtime and rating come right after the buttons, like the official app
-                        MetaInfoRow(meta = meta, hideImdbRating = hideMetaInfoImdb, showFullReleaseDate = showFullReleaseDate, tmdbRating = tmdbRating, hideGenres = true)
+                        MetaInfoRow(meta = meta, hideImdbRating = hideMetaInfoImdb, showFullReleaseDate = showFullReleaseDate, tmdbRating = tmdbRating, phone = true)
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
                     }
 
@@ -451,13 +466,14 @@ fun HeroContentSection(
                             color = NuvioTheme.extendedColors.textSecondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
+                            textAlign = if (mobileHero) androidx.compose.ui.text.style.TextAlign.Center else null,
                             modifier = Modifier.fillMaxWidth(if (mobileHero) 1f else 0.6f)
                         )
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
                     }
 
                     if (mdbListRatings?.isEmpty() == false) {
-                        MDBListRatingsRow(ratings = mdbListRatings, order = mdbListRatingOrder)
+                        MDBListRatingsRow(ratings = mdbListRatings, order = mdbListRatingOrder, wrap = mobileHero)
                         Spacer(modifier = Modifier.height(14.dp))
                     }
 
@@ -764,7 +780,7 @@ private fun MetaInfoRow(
     hideImdbRating: Boolean,
     showFullReleaseDate: Boolean = true,
     tmdbRating: Float? = null,
-    hideGenres: Boolean = false // The phone shows the genres under the logo instead
+    phone: Boolean = false // Centred lines that wrap, without the genres: those are under the logo there
 ) {
     val context = LocalContext.current
     val genresText = remember(meta.genres) {
@@ -828,14 +844,13 @@ private fun MetaInfoRow(
         }
     }
 
-    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+    Column(
+        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
+        horizontalAlignment = if (phone) Alignment.CenterHorizontally else Alignment.Start
+    ) {
         // Primary row: Genres, Release, Ratings
-        Row(
-            modifier = if (reserveImdbRatingHeight) Modifier.height(30.dp) else Modifier,
-            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            if (meta.genres.isNotEmpty() && !hideGenres) {
+        MetaLine(phone, if (reserveImdbRatingHeight && !phone) Modifier.height(30.dp) else Modifier) {
+            if (meta.genres.isNotEmpty() && !phone) {
                 Text(
                     text = genresText,
                     modifier = Modifier.weight(1f, fill = false),
@@ -845,7 +860,7 @@ private fun MetaInfoRow(
                     overflow = TextOverflow.Ellipsis
                 )
                 if (yearText != null || shouldShowImdbRating || shouldShowTmdbRating) {
-                    MetaInfoDivider()
+                    if (!phone) MetaInfoDivider()
                 }
             }
 
@@ -856,7 +871,7 @@ private fun MetaInfoRow(
                     color = NuvioTheme.extendedColors.textSecondary
                 )
                 if (shouldShowImdbRating || shouldShowTmdbRating) {
-                    MetaInfoDivider()
+                    if (!phone) MetaInfoDivider()
                 }
             }
 
@@ -902,10 +917,7 @@ private fun MetaInfoRow(
 
         // Secondary row: Runtime, Age Rating, Status, Country, Language
         if (ageRatingBadge != null || statusBadge != null || secondaryItems.isNotEmpty()) {
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
+            MetaLine(phone) {
                 if (ageRatingBadge != null && statusBadge != null) {
                     CombinedMetaBadge(
                         leftText = ageRatingBadge,
@@ -925,7 +937,7 @@ private fun MetaInfoRow(
                     }
                 }
                 if ((ageRatingBadge != null || statusBadge != null) && secondaryItems.isNotEmpty()) {
-                    MetaInfoDivider()
+                    if (!phone) MetaInfoDivider()
                 }
                 secondaryItems.forEachIndexed { index, value ->
                     Text(
@@ -934,12 +946,29 @@ private fun MetaInfoRow(
                         color = NuvioTheme.colors.TextPrimary
                     )
                     if (index < secondaryItems.lastIndex) {
-                        MetaInfoDivider()
+                        if (!phone) MetaInfoDivider()
                     }
                 }
             }
         }
     }
+}
+
+/** One line of [MetaInfoRow]; on a phone, what doesn't fit goes on to the next. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MetaLine(phone: Boolean, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
+    if (phone) FlowRow(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.CenterHorizontally),
+        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
+        itemVerticalAlignment = Alignment.CenterVertically
+    ) { content() } else Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+        verticalAlignment = Alignment.CenterVertically,
+        content = content
+    )
 }
 
 @Composable

@@ -17,6 +17,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.ui.util.spokenButton
@@ -25,13 +26,17 @@ import com.nuvio.tv.ui.util.spokenButton
 @Composable
 fun mobileHomeRowPadding(tv: Dp): Dp = if (rememberIsMobileView()) 16.dp else tv
 
-/** Home's title logo: big on the upright phone, small on one held sideways, where the TV's ran off the top. */
+/** Home's title logo: small on a phone held sideways, where the TV's ran off the top. Upright it is [MobileHomeHero]'s. */
 @Composable
-fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsMobileView()) 130.dp else if (rememberIsCompact()) 64.dp else tv
+fun mobileHeroLogoHeight(tv: Dp): Dp = if (rememberIsCompact()) 64.dp else tv
 
-/** Home on a phone: the share of the screen height the rows get (two rows show under the hero picture). */
+/** Home on a phone: the share of the screen height the rows get. Two rows show under the hero, one on a short phone, where the hero needs the room. */
 @Composable
-fun mobileHomeRowsFraction(tv: Float): Float = if (rememberIsMobileView()) 0.475f else tv
+fun mobileHomeRowsFraction(tv: Float): Float =
+    if (rememberIsMobileView()) minOf(0.475f, 1f - MIN_HERO_DP / LocalConfiguration.current.screenHeightDp).coerceAtLeast(0.3f) else tv
+
+/** [MobileHomeHero]'s text and button take about 270 dp; the rest is picture. */
+private const val MIN_HERO_DP = 420f
 
 /**
  * A finger tap on a TV card. The TV cards act on D-pad select and accessibility clicks only, so on a phone a tap did
@@ -132,8 +137,7 @@ fun MobileWrapRow(
     }
 }
 
-/** The detail page's buttons: a Row on a TV; on a phone they wrap, so Play can take a whole line and the rest sit below. */
-@OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+/** The detail page's buttons: a Row on a TV; on a phone Play takes a whole line and the rest sit centred below, on lines of about as many each. */
 @Composable
 fun MobileActionRow(
     horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal,
@@ -142,11 +146,24 @@ fun MobileActionRow(
     content: @Composable () -> Unit,
 ) {
     if (rememberIsMobileView()) {
-        androidx.compose.foundation.layout.FlowRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-            verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
-        ) { content() }
+        androidx.compose.ui.layout.Layout(content, Modifier.fillMaxWidth()) { measurables, constraints ->
+            val gap = 10.dp.roundToPx()
+            val placed = measurables.map { it.measure(constraints.copy(minWidth = 0, minHeight = 0)) }
+            val rest = placed.drop(1)
+            fun width(line: List<androidx.compose.ui.layout.Placeable>) = line.sumOf { it.width } + gap * (line.size - 1)
+            val lines = placed.take(1).map { listOf(it) } + (1..rest.size).map { count -> rest.chunked((rest.size + count - 1) / count) }
+                .firstOrNull { split -> split.all { width(it) <= constraints.maxWidth } }.orEmpty()
+            val height = lines.sumOf { line -> line.maxOf { it.height } } + gap * (lines.size - 1).coerceAtLeast(0)
+            layout(constraints.maxWidth, height) {
+                var y = 0
+                lines.forEach { line ->
+                    val tall = line.maxOf { it.height }
+                    var x = (constraints.maxWidth - width(line)) / 2
+                    line.forEach { it.placeRelative(x, y + (tall - it.height) / 2); x += it.width + gap }
+                    y += tall + gap
+                }
+            }
+        }
     } else {
         androidx.compose.foundation.layout.Row(
             modifier = tvModifier,

@@ -8,6 +8,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
@@ -103,10 +104,22 @@ open class MusicMenusTest {
     }
 
     @Test
+    fun `quick settings, round the top buttons`() {
+        var open by mutableStateOf(false)
+        page.show { MusicTextTheme { Box(Modifier.padding(8.dp)) {
+            MusicTopNavigation(
+                MusicTab.HOME, {}, MusicPlayerStore.State(), "Someone", null, false, {}, {}, {}, { open = true }, {}, {}, MusicBarButtons(),
+                remember { FocusRequester() }, settings = if (open) { { bar -> MusicSettingsScreen(bar, { open = false }, {}) } } else null
+            )
+        } } }
+        page.check(app.getString(R.string.music_settings_content_description), "$language music settings")
+    }
+
+    @Test
     fun `now playing's playlist`() {
         playing(Song("v1", long, "Artist 1", null))
         var shown by mutableStateOf(true)
-        page.show { if (shown) MusicTextTheme { MusicNowPlayingScreen(remember { NowPlayingPanels() }, {}, {}, { _, _ -> }, {}, {}) } }
+        page.show { if (shown) MusicTextTheme { MusicNowPlayingScreen(remember { NowPlayingPanels() }, {}, {}, null, { _, _ -> }, {}, {}) } }
         page.check(app.getString(R.string.music_screen_playlist), "$language now playing playlist")
         shown = false // It leaves the page before Music closes
         page.settle()

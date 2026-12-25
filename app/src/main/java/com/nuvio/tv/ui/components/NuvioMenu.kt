@@ -178,6 +178,16 @@ fun NuvioMenuRow(
     }
 }
 
+/** The row of top bar buttons a page's quick settings close round: its place on the screen in pixels, and the buttons again for the panel. */
+internal class MenuBar(val place: Rect, val buttons: @Composable () -> Unit)
+
+/** A drop-down round a whole row of buttons ([bar]), which stay where they were; the [title] goes under them. */
+@Composable
+internal fun NuvioMenuDropDown(title: String, bar: MenuBar, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) = DropDownPanel(
+    title, bar.place, onDismiss, titleUnder = true,
+    button = { with(LocalDensity.current) { Box(Modifier.size(bar.place.width.toDp(), bar.place.height.toDp())) { bar.buttons() } } },
+) { DropDownRows(content = content) }
+
 /** A page's quick settings, dropping down from the round picture that opens them ([anchor], its place on the screen in pixels). */
 @Composable
 internal fun NuvioMenuDropDown(

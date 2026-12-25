@@ -7,6 +7,7 @@ import com.nuvio.tv.ui.util.tryRequestFocus
 import androidx.compose.foundation.layout.Row
 import com.nuvio.tv.ui.components.ROW_FADE
 import com.nuvio.tv.ui.components.rowEdgeFade
+import androidx.compose.ui.text.style.TextOverflow
 import com.nuvio.tv.ui.theme.NuvioTheme
 
 import androidx.compose.animation.core.AnimationSpec
@@ -246,7 +247,9 @@ internal fun ModernRowSection(
                 text = rowTitle,
                 style = rowTitleStyleWithDir,
                 color = textColor,
-                modifier = Modifier.spokenHeading()
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = com.nuvio.tv.mobile.rememberIsMobileView()).spokenHeading() // The phone's ">" stands at the edge
             )
             com.nuvio.tv.mobile.MobileRowArrow(row.catalogId, row.addonId, row.apiType) // ">" opens the list as a grid on a phone
             // "Live TV ▲" hint when this is the top row.
@@ -605,7 +608,7 @@ internal fun ModernRowSection(
                 modifier = Modifier
                     .recompositionHighlighter()
                     .centredUnderHero(rowListState)
-                    .rowEdgeFade(rowListState, rowStartPadding)
+                    .then(if (com.nuvio.tv.mobile.rememberIsMobileView()) Modifier else Modifier.rowEdgeFade(rowListState, rowStartPadding)) // A phone's rows run off the screen, as phone apps' do
                     .then(appsRow.moveKeysModifier(rowListState))
                     .focusRequester(rowFocusRequester)
                     .focusProperties {

@@ -70,12 +70,12 @@ import com.nuvio.tv.ui.util.StableList
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.ui.util.StableRef
 import com.nuvio.tv.ui.util.asStable
-import com.nuvio.tv.ui.util.formatHeroRuntime
 import androidx.compose.ui.platform.LocalDensity
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import androidx.compose.runtime.mutableFloatStateOf
 import com.nuvio.tv.mobile.heroScrolledPx
+import com.nuvio.tv.mobile.mobileHeroDrag
 import com.nuvio.tv.mobile.mobileHeroSwipe
 
 // Height of the wide card as a fraction of its width, matching the 2.5:1 shape of the mobile card.
@@ -801,8 +801,9 @@ fun ModernHomeContent(
 
     val backgroundTrailerController = LocalBackgroundTrailerController.current
     val rootBackgroundColor = NuvioTheme.colors.Background
-    var phoneHeroIdx by remember { mutableIntStateOf(0) } // Which title the phone's hero shows (swipe to change)
-    var phoneHeroCount by remember { mutableIntStateOf(0) }
+    val phoneHero = remember { com.nuvio.tv.mobile.MobileHeroTurn() } // Which title the phone's hero shows (swipe to change)
+    val phoneHeroScope = rememberCoroutineScope()
+    val uprightHero = touchHero && !showingLive && com.nuvio.tv.mobile.rememberIsMobileView() // Upright has a hero of its own: MobileHomeHero
     val phoneNoHero = com.nuvio.tv.mobile.LocalMobileNoHero.current
     var touchHeroHeightPx by remember { mutableFloatStateOf(0f) }
     if (touchHome) ReportHomeContentScrolled(remember(verticalRowListState) { derivedStateOf { verticalRowListState.heroScrolledPx() > TOP_BAR_LEAVES_PX } }.value)
@@ -815,8 +816,9 @@ fun ModernHomeContent(
                     true
                 } else false
             }
-            .mobileHeroSwipe(touchHero && !phoneNoHero, bottomPx = { touchHeroHeightPx - verticalRowListState.heroScrolledPx() }) { forward ->
-                if (phoneHeroCount > 1) phoneHeroIdx = Math.floorMod(phoneHeroIdx + if (forward) 1 else -1, phoneHeroCount)
+            .mobileHeroDrag(phoneHero, uprightHero && !phoneNoHero, bottomPx = { touchHeroHeightPx - verticalRowListState.heroScrolledPx() })
+            .mobileHeroSwipe(touchHero && !uprightHero && !phoneNoHero, bottomPx = { touchHeroHeightPx - verticalRowListState.heroScrolledPx() }) { forward ->
+                if (phoneHero.count > 1) phoneHeroScope.launch { phoneHero.step(forward) }
             }
             .drawBehind {
                 if ((heroPeek == null || heroPeek.pastHero()) && backgroundTrailerController?.isRenderingFor(HOME_HERO_TRAILER_OWNER) != true) drawRect(rootBackgroundColor)
@@ -833,7 +835,7 @@ fun ModernHomeContent(
                     val row = if (phoneHeroRow != null) phoneHeroRow else if (activeKey == null) null
                     else rowByKey[activeKey]
                     
-                    val index = if (phoneHeroRow != null) phoneHeroIdx else activeItemIndex.intValue
+                    val index = if (phoneHeroRow != null) phoneHero.index else activeItemIndex.intValue
                     val clampedIdx = row?.let {
                         index.coerceIn(0, (it.items.size - 1).coerceAtLeast(0))
                     } ?: 0
@@ -876,34 +878,7 @@ fun ModernHomeContent(
                     // Fork: a song or station changes by itself (its artist's picture, the song on air), so its own card is the current one.
                     val musicCard = activeItemId != null && com.nuvio.tv.livetv.home.SavedHomeIds.isMusic(activeItemId)
                     val enrichedItem = activeItemId?.takeUnless { musicCard }?.let { enrichedPreviews.value[it] }
-                    val enrichedHero = if (enrichedItem != null) {
-                        HeroPreview(
-                            title = enrichedItem.name,
-                            logo = enrichedItem.logo,
-                            description = enrichedItem.description,
-                            contentTypeText = activeCarouselItem?.heroPreview?.contentTypeText,
-                            isSeries = isSeriesType(enrichedItem.apiType),
-                            yearText = extractYearText(enrichedItem.type, enrichedItem.releaseInfo, enrichedItem.released)
-                                ?: activeCarouselItem?.heroPreview?.yearText,
-                            runtimeText = formatHeroRuntime(enrichedItem.runtime)
-                                ?: activeCarouselItem?.heroPreview?.runtimeText,
-                            imdbText = enrichedItem.imdbRating
-                                ?.let { String.format(java.util.Locale.US, "%.1f", it) },
-                            ageRatingText = enrichedItem.ageRating,
-                            statusText = enrichedItem.status,
-                            countryText = enrichedItem.country,
-                            languageText = enrichedItem.language?.uppercase(),
-                            genres = enrichedItem.genres.take(3).asStable(),
-                            poster = enrichedItem.poster,
-                            backdrop = enrichedItem.backdropUrl,
-                            imageUrl = activeCarouselItem?.heroPreview?.imageUrl,
-                            mdbListRatings = enrichedItem.mdbListRatings,
-                            mdbListRatingOrder = enrichedItem.mdbListRatingOrder,
-                            frozenBackdropUrl = activeCarouselItem?.heroPreview?.frozenBackdropUrl,
-                            frozenLogoUrl = activeCarouselItem?.heroPreview?.frozenLogoUrl,
-                            discoverReason = activeCarouselItem?.heroPreview?.discoverReason
-                        )
-                    } else null
+                    val enrichedHero = enrichedItem?.let { activeCarouselItem.heroPreviewWith(it) }
 
                     val resolvedHero = when {
                         activeCarouselItem == null -> null
@@ -1173,7 +1148,7 @@ fun ModernHomeContent(
                 stopHeroTrailer.value = onTrailerEndedLambda
             }
 
-            if (!phoneNoHero) Box(Modifier.fillMaxSize().graphicsLayer { if (touchHero) translationY = -verticalRowListState.heroScrolledPx() }.hiddenUnderHeroLanding(heroPeek)) { // The phone's hero scrolls up and away with the rows
+            if (!phoneNoHero && !uprightHero) Box(Modifier.fillMaxSize().graphicsLayer { if (touchHero) translationY = -verticalRowListState.heroScrolledPx() }.hiddenUnderHeroLanding(heroPeek)) { // The phone's hero scrolls up and away with the rows
             if (livePreview?.active == true) {
                 com.nuvio.tv.livetv.home.HomePreviewSurface(
                     livePreview,
@@ -1372,27 +1347,21 @@ fun ModernHomeContent(
                     .onFocusChanged { contentHasFocus.value = it.hasFocus }
             )
 
-            if (touchHero && !phoneNoHero) { // View Details and the page dots, a phone or tablet (drawn upright only)
-                val heroRow = pickPhoneHeroRow(carouselRows.list, phoneCatalogsLate.value) ?: carouselRows.list.firstOrNull { it.key == activeRowKey.value }
-                val heroItem = heroRow?.items?.list?.getOrNull(phoneHeroIdx.coerceAtMost(heroRow.items.size - 1))?.takeIf { it.title.isNotBlank() } // Not a row still loading
-                phoneHeroCount = if (heroRow == null || heroRow.isLoading && heroItem == null) 0 else minOf(heroRow.items.list.size, 6)
-                LaunchedEffect(phoneHeroIdx, phoneHeroCount) { // The phone's hero moves on by itself, like Nuvio's (a swipe restarts the wait)
-                    if (phoneHeroCount > 1) {
-                        kotlinx.coroutines.delay(5_000L)
-                        phoneHeroIdx = (phoneHeroIdx + 1) % phoneHeroCount
-                    }
-                }
-                val catalogPayload = heroItem?.payload as? ModernPayload.Catalog
-                val cwPayload = heroItem?.payload as? ModernPayload.ContinueWatching
-                LaunchedEffect(heroItem?.metaPreview?.id) { heroItem?.metaPreview?.let { onItemFocus(it) } } // Nothing is focused by touch, so ask for the hero's artwork and logo
-                com.nuvio.tv.mobile.MobileHomeHeroActions(
-                    canOpen = catalogPayload != null || cwPayload != null,
-                    onOpen = { catalogPayload?.let { onNavigateToDetail(it.itemId, it.itemType, it.addonBaseUrl) } ?: cwPayload?.let { onNavigateToDetail(it.item.contentId(), it.item.contentType(), "") } },
-                    count = phoneHeroCount,
-                    index = phoneHeroIdx,
-                    modifier = Modifier.align(Alignment.BottomStart).fillMaxWidth().padding(bottom = rowsViewportHeight + NuvioTheme.spacing.lg - 48.dp).graphicsLayer { translationY = -verticalRowListState.heroScrolledPx() }
-                )
-            }
+            if (touchHero && !phoneNoHero) PhoneHero(
+                rows = carouselRows,
+                late = phoneCatalogsLate,
+                activeRowKey = activeRowKey,
+                turn = phoneHero,
+                uiState = uiState,
+                enrichedPreviews = enrichedPreviews,
+                failedEnrichmentIds = failedEnrichmentIds,
+                upright = uprightHero,
+                height = heroSpace,
+                onItemFocus = stableOnItemFocus,
+                onPreloadAdjacentItem = stableOnPreloadAdjacentItem,
+                onNavigateToDetail = onNavigateToDetail,
+                modifier = Modifier.graphicsLayer { translationY = -verticalRowListState.heroScrolledPx() }
+            )
     }
 
     val selectedOptionsItem = optionsItem.value

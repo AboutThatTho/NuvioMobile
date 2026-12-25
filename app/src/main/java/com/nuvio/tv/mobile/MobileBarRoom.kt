@@ -76,8 +76,8 @@ internal fun NavGraphBuilder.mobilePage(
     val inner = remember { MobileInnerPages() }
     val nav = LocalPhoneNav.current
     val opened = rememberOpenedFromPage(route, entry)
-    // Not over a video, which has its own.
-    val back = nav != null && (opened || inner.open > 0) && inner.filling == 0 && !MobileMode.hold && bar?.fullScreen != true
+    // Not over a video, which has its own, nor on a page left with the phone's back gesture.
+    val back = nav != null && (bar == null || baseOf(route) !in routesWithoutBackRow) && (opened || inner.open > 0) && inner.filling == 0 && !MobileMode.hold && bar?.fullScreen != true
     // Where the menu's pill shows, the Back button stands beside it, in the page's own top row.
     val pillAlways = rememberMenuPillAlways()
     val pillPage = rememberPillShows(route, entry)

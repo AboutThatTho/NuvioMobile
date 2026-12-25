@@ -27,8 +27,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.nuvio.tv.R
 import com.nuvio.tv.livetv.mui.MuiReturnFocusOnClose
+import com.nuvio.tv.ui.components.MenuBar
+import com.nuvio.tv.ui.components.NuvioMenuDropDown
 import com.nuvio.tv.ui.components.NuvioMenuRow
-import com.nuvio.tv.ui.components.NuvioSettingsDropDown
 import com.nuvio.tv.ui.screens.settings.AllSettingsRow
 import com.nuvio.tv.core.media.SleepTimer
 import com.nuvio.tv.core.media.rememberSleepTimerMinutesLeft
@@ -39,11 +40,11 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.flow.MutableStateFlow
 
 /**
- * What people change most in Music, in the small panel every page's settings button opens; the rest is in Settings › Music.
+ * What people change most in Music, dropping down round the top [bar]'s buttons, as nuTube's do; the rest is in Settings › Music.
  * Left/Right (or OK, or a tap) change a value, Up/Down move between rows, Back closes.
  */
 @Composable
-internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> Unit) = MusicNuvioSize {
+internal fun MusicSettingsScreen(bar: MenuBar, onClose: () -> Unit, onOpenIntegrations: () -> Unit) = MusicNuvioSize {
     val runtime = MusicRuntime.current ?: return@MusicNuvioSize
     val firstFocus = remember { FocusRequester() }
     MuiReturnFocusOnClose()
@@ -51,7 +52,7 @@ internal fun MusicSettingsScreen(onClose: () -> Unit, onOpenIntegrations: () -> 
         kotlinx.coroutines.delay(120)
         runCatching { firstFocus.requestFocus() }
     }
-    NuvioSettingsDropDown(title = stringResource(R.string.music_settings_screen_title), onDismiss = onClose) {
+    NuvioMenuDropDown(title = stringResource(R.string.music_settings_screen_title), bar = bar, onDismiss = onClose) {
         // Last.fm, music sources and your own server (Navidrome, WebDAV).
         NuvioMenuRow(
             stringResource(R.string.music_integrations_title), onClick = onOpenIntegrations,
@@ -93,7 +94,8 @@ private fun ChoiceRow(title: String, options: List<String>, selected: Int, onSel
         true
     }
     NuvioMenuRow(
-        title, onClick = { step(1) }, value = options.getOrElse(at) { "" }, modifier = keys,
+        title, onClick = { step(1) }, value = options.getOrElse(at) { "" },
+        modifier = keys,
     )
 }
 

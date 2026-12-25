@@ -25,6 +25,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import androidx.tv.material3.Icon
 import androidx.tv.material3.Text
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DirectDebridResolver
 import com.nuvio.tv.core.debrid.DirectDebridStreamFilter
@@ -71,7 +72,7 @@ data class SourceLine(val searching: Boolean, val text: String = "")
 /** Arc's source line: a spinner while searching, then a tick and the picked source. */
 @Composable
 internal fun SourceLineRow(line: SourceLine) {
-    Row(Modifier.fillMaxWidth(0.6f), verticalAlignment = Alignment.CenterVertically) {
+    Row(if (rememberIsMobileView()) Modifier else Modifier.fillMaxWidth(0.6f), verticalAlignment = Alignment.CenterVertically) {
         if (line.searching) {
             CircularProgressIndicator(Modifier.size(14.dp), color = Color.White.copy(alpha = 0.7f), strokeWidth = 2.dp)
         } else {

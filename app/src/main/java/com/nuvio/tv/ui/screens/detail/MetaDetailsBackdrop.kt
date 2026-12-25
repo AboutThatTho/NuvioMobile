@@ -1,6 +1,10 @@
 package com.nuvio.tv.ui.screens.detail
 
+import com.nuvio.tv.mobile.MobileDetailPicture
+import com.nuvio.tv.mobile.MobileDetailShade
 import com.nuvio.tv.mobile.mobileScrollX
+import com.nuvio.tv.mobile.rememberBackdropFocusState
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.ui.navigation.LocalDetailChildOverlayVisible
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -167,12 +171,17 @@ internal fun BackdropLayer(
     onTrailerProgressChanged: (Long, Long) -> Unit,
     onTrailerEnded: () -> Unit,
     isScrolledPastHero: Boolean,
+    pageScroll: () -> Int = { 0 },
     leftGradient: ImageBitmap,
     bottomGradient: ImageBitmap,
 ) {
     var showHeroBackdropUnderlay by remember(heroBackdropRequest, backdropRequest) {
         mutableStateOf(heroBackdropRequest != null)
     }
+    // Upright, the picture stands at the top of the page and moves up with it, so it needn't dim once the page is scrolled.
+    val upright = rememberIsMobileView()
+    val pictureDims = isScrolledPastHero && !upright
+    val focus = rememberBackdropFocusState(if (upright) backdropRequest.data as? String else null)
     val isBackgroundTrailerPaused =
         isBackgroundTrailerPlaying && pauseBackgroundTrailerOnScroll && isScrolledPastHero
     val isBackgroundTrailerVisible = isBackgroundTrailerPlaying && !isBackgroundTrailerPaused
@@ -194,7 +203,7 @@ internal fun BackdropLayer(
         targetValue = when {
             isTrailerPlaying && isTrailerShown -> 0f
             isBackgroundTrailerVisible && isTrailerShown -> 0f
-            isScrolledPastHero -> 0.15f
+            pictureDims -> 0.15f
             else -> 1f
         },
         animationSpec = tween(durationMillis = if (isScrolledPastHero) 300 else 800),
@@ -211,14 +220,21 @@ internal fun BackdropLayer(
         label = "trailerFade"
     )
     val gradientAlphaState = animateFloatAsState(
-        targetValue = if ((isTrailerPlaying && isTrailerShown) || isScrolledPastHero) 0f else 1f,
+        targetValue = if ((isTrailerPlaying && isTrailerShown) || pictureDims) 0f else 1f,
         animationSpec = tween(durationMillis = if (isScrolledPastHero) 300 else 800),
         label = "gradientFade"
     )
     Box(modifier = Modifier.fillMaxSize()) {
         // Show hero backdrop from previous screen as persistent underlay
         // to prevent flash/re-render during navigation transition
-        if (showHeroBackdropUnderlay && heroBackdropRequest != null) {
+        if (upright) {
+            val visible = { backdropAlphaState.value }
+            // The one from the page before stays until this one is framed.
+            if (heroBackdropRequest != null && (showHeroBackdropUnderlay || !focus.isResolved)) {
+                MobileDetailPicture(heroBackdropRequest, visible = visible, scroll = pageScroll)
+            }
+            MobileDetailPicture(backdropRequest, focus, visible, pageScroll, onLoaded = { showHeroBackdropUnderlay = false })
+        } else if (showHeroBackdropUnderlay && heroBackdropRequest != null) {
             AsyncImage(
                 model = heroBackdropRequest,
                 contentDescription = null,
@@ -232,7 +248,7 @@ internal fun BackdropLayer(
                 alignment = Alignment.TopEnd
             )
         }
-        AsyncImage(
+        if (!upright) AsyncImage(
             model = backdropRequest,
             contentDescription = null,
             modifier = Modifier
@@ -295,7 +311,8 @@ internal fun BackdropLayer(
                     }
             )
         }
-        Box(
+        if (upright) MobileDetailShade({ gradientAlphaState.value }, pageScroll)
+        else Box(
             modifier = Modifier
                 .fillMaxSize()
                 .drawWithCache {

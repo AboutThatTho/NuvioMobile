@@ -2,7 +2,9 @@ package com.nuvio.tv.ui.screens.discover
 
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.rememberNavController
+import com.nuvio.tv.mobile.LocalMobileBarRoom
 import com.nuvio.tv.mobile.LocalPhoneNav
+import com.nuvio.tv.mobile.MobileBarRoom
 import com.nuvio.tv.mobile.mobilePage
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -216,7 +218,7 @@ class DiscoverPagesTest {
 
     private val ratings = mockk<DiscoverRatingViewModel>(relaxed = true)
 
-    private fun settle(times: Int = 6) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(30); compose.waitForIdle() }
+    private fun settle(times: Int = 6) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(5); compose.waitForIdle() }
     private fun press(keys: List<Key>) = keys.forEach { key -> compose.onAllNodes(isRoot()).onLast().performKeyInput { pressKey(key) }; settle(3) }
     private fun press(key: Key) = press(listOf(key))
     private fun named(name: String) = compose.onNodeWithContentDescription(name)
@@ -279,13 +281,15 @@ class DiscoverPagesTest {
     }
 
     private var fromSearch = false
+    private var onPhone = false
 
     /** [page] opened from Search, as the app does it: with the Back button. */
     @androidx.compose.runtime.Composable
     private fun FromSearch(page: @androidx.compose.runtime.Composable () -> Unit) {
         val nav = rememberNavController()
-        CompositionLocalProvider(LocalPhoneNav provides nav) {
-            tablet.Page {
+        val frame: @androidx.compose.runtime.Composable (@androidx.compose.runtime.Composable () -> Unit) -> Unit = { if (onPhone) it() else tablet.Page(it) }
+        CompositionLocalProvider(LocalPhoneNav provides nav, LocalMobileBarRoom provides if (onPhone) MobileBarRoom(PHONE_BAR, top = 40.dp) else null) {
+            frame {
                 NavHost(nav, "home") {
                     listOf("home", "search").forEach { route -> mobilePage(route) { Box(Modifier.fillMaxSize()) } }
                     mobilePage("discover") { CompositionLocalProvider(LocalViewModelStoreOwner provides owner) { page() } }
@@ -640,4 +644,44 @@ class DiscoverPagesTest {
     @Test
     @Config(qualifiers = "sw800dp-w1280dp-h720dp-land-xhdpi")
     fun `Your Stats fits on one page on a tablet held sideways`() = statsFitTablet(top = "All Time")
+
+    /** An upright phone's Discover, opened from Search: under the clock, over the bottom bar. */
+    private fun phonePages(name: String) {
+        tablet.touch()
+        fromSearch = true
+        onPhone = true
+        taste.update { it.copy(summary = it.summary.copy(backdrops = listOf(backdrop))) }
+        show()
+        compose.onNodeWithContentDescription("Back", useUnmergedTree = true).assertDoesNotExist()
+        tablet.picture(compose, "$name-picks")
+        val page = compose.onAllNodes(isRoot()).onLast().getUnclippedBoundsInRoot().bottom - PHONE_BAR
+        assertTrue(named("Play").getUnclippedBoundsInRoot().top > page * .45f)
+        openChannels()
+        tablet.picture(compose, "$name-channels")
+        state.update { it.copy(tab = DiscoverTab.Taste) }
+        compose.runOnUiThread { back.onBackPressed() }
+        settle(10)
+        compose.onNodeWithContentDescription("Back", useUnmergedTree = true).assertDoesNotExist()
+        tablet.picture(compose, "$name-taste")
+        val stats = compose.onNodeWithText("Your Stats").getUnclippedBoundsInRoot()
+        if (name != "small") assertTrue("$stats ends at the page's end, $page", stats.bottom > page - 24.dp)
+        compose.onNodeWithText("Your Stats").performSemanticsAction(SemanticsActions.OnClick)
+        settle(10)
+        tablet.picture(compose, "$name-stats")
+    }
+
+    @Test
+    @Config(qualifiers = "w411dp-h924dp-port-xhdpi")
+    fun `an upright phone has no Back button on Discover and Your Stats at the bottom of Your Taste`() = phonePages("phone")
+
+    // It scrolls to Your Stats: the picture keeps some room.
+    @Test
+    @Config(qualifiers = "w360dp-h640dp-port-xhdpi")
+    fun `a small phone too`() = phonePages("small")
+
+    @Test
+    @Config(qualifiers = "sw800dp-w800dp-h1280dp-port-xhdpi")
+    fun `and a tablet held upright`() = phonePages("tablet")
 }
+
+private val PHONE_BAR = 84.dp

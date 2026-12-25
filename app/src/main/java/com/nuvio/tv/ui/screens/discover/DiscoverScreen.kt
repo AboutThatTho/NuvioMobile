@@ -131,6 +131,9 @@ private const val ROW_TILES = 4
 private const val STRIP_SHARE = .21f
 private val MOBILE_STRIP = 112.dp
 private val HERO_PLACE = BiasAlignment(-1f, 0f)
+/** How much of an upright phone's page the picture takes, from the top. */
+private const val PHONE_PICTURE = .66f
+private const val PHONE_PICTURE_TASTE = .52f
 
 /** Room for the focus edge. Goes inside a scroll modifier, which clips, and comes off the padding outside it. */
 internal val DiscoverFocusRoom = 20.dp
@@ -280,13 +283,14 @@ fun DiscoverScreen(
         // Mixes covers the whole page, so the picks backdrop under it is not drawn while it is open.
         if (!mixesOpen && !countryOpen) DiscoverBackdrop(
             picture = if (onTaste) taste?.summary?.backdrops?.firstOrNull() else state.hero?.pick?.backdrop,
-            wide = onTaste
+            wide = onTaste,
+            phoneShare = if (onTaste) PHONE_PICTURE_TASTE else PHONE_PICTURE
         )
         if (mixesOpen) Box(Modifier.matchParentSize().pageBackground()) {
-            DiscoverBackdrop(settledMixArt(readyState?.focusedTile?.art))
+            DiscoverBackdrop(settledMixArt(readyState?.focusedTile?.art), phoneShare = PHONE_PICTURE)
         }
         if (countryOpen) Box(Modifier.matchParentSize().pageBackground()) {
-            DiscoverBackdrop(settledMixArt(countryState.focusedTitle?.pick?.let { it.backdrop ?: it.poster }))
+            DiscoverBackdrop(settledMixArt(countryState.focusedTitle?.pick?.let { it.backdrop ?: it.poster }), phoneShare = PHONE_PICTURE)
         }
         // The tabs stand as high as Music's and Live TV's.
         val top = if (com.nuvio.tv.mobile.rememberIsCompact()) NuvioTheme.spacing.md else NuvioTheme.spacing.lg + NuvioTheme.spacing.xs
@@ -304,6 +308,8 @@ fun DiscoverScreen(
         val stripHeight = (this@page.maxHeight * STRIP_SHARE * cardScale).let { if (phone) it.coerceAtLeast(MOBILE_STRIP) else it }
         // Just under a quarter of the row each, so rounding never pushes the fourth tile past the end.
         val mixTileHeight = if (phone) stripHeight else (discoverTileHeight(maxWidth, ROW_TILES) - .5.dp) * cardScale
+        // An upright phone has the words under the picture's subject, not over it.
+        val heroPlace = if (com.nuvio.tv.mobile.rememberIsMobileView()) Alignment.BottomStart else HERO_PLACE
         val entry = { key: String -> requesters.getOrPut(key) { FocusRequester() } }
         val heroBox = Modifier.fillMaxWidth().padding(DiscoverRowRoom).padding(vertical = NuvioTheme.spacing.sm)
         // The same list instance while the tabs read the same, so the tab row can skip a rebuild.
@@ -376,7 +382,7 @@ fun DiscoverScreen(
                     onTab = readyModel::focusTab,
                     onOwn = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe(family = true).encode() else null) }
                 )
-                Box(heroBox.weight(1f), contentAlignment = HERO_PLACE) {
+                Box(heroBox.weight(1f), contentAlignment = heroPlace) {
                     DiscoverReadyHero(readyState, ::focus, onPlay = play, onSave = readyModel::save, onAdjust = { onMixOwn(if (state.kids) com.nuvio.tv.core.discover.DiscoverMixRecipe.decode(it)?.copy(family = true)?.encode() ?: it else it) })
                 }
                 DiscoverReadyTiles(readyState, mixTileHeight, ::focus, entry, onFocusMix = readyModel::focusMix, onOpen = open)
@@ -388,7 +394,7 @@ fun DiscoverScreen(
                     countryModel.choose(it)
                     choosing = null
                 })
-                Box(heroBox.weight(1f), contentAlignment = HERO_PLACE) {
+                Box(heroBox.weight(1f), contentAlignment = heroPlace) {
                     if (row != null && title != null) {
                         val pick = title.pick
                         DiscoverHeroBlock(
@@ -465,7 +471,7 @@ fun DiscoverScreen(
                         down = entry(DISCOVER_FOCUS_PLAY)
                     )
                 }
-                Box(heroBox.weight(1f), contentAlignment = HERO_PLACE) {
+                Box(heroBox.weight(1f), contentAlignment = heroPlace) {
                     val hero = state.hero
                     when {
                         state.askBusy -> DiscoverPageMessage(stringResource(R.string.discover_question_thinking, stringResource(R.string.nav_discover)))

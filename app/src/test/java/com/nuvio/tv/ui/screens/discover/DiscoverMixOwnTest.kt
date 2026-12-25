@@ -71,7 +71,7 @@ class DiscoverMixOwnTest {
         every { model.change(any()) } answers { state.update { it.copy(recipe = firstArg<(DiscoverMixRecipe) -> DiscoverMixRecipe>()(it.recipe)) } }
     }
 
-    private fun settle(times: Int = 6) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(30); compose.waitForIdle() }
+    private fun settle(times: Int = 6) = repeat(times) { compose.mainClock.advanceTimeBy(200); Thread.sleep(5); compose.waitForIdle() }
     private fun press(key: Key, times: Int = 1) = repeat(times) { compose.onNode(isRoot()).performKeyInput { pressKey(key) }; settle(3) }
     private fun bounds(text: String) = compose.onAllNodesWithText(text).onFirst().getUnclippedBoundsInRoot()
 
