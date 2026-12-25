@@ -3,11 +3,15 @@ package com.nuvio.tv.ui.screens.settings
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onFirst
 import androidx.compose.ui.test.onNodeWithText
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performSemanticsAction
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.ui.testing.asTelevision
 import com.nuvio.tv.ui.testing.assertNothingCutOff
@@ -33,6 +37,9 @@ class ThemeUploadPageTest {
 
     @Before fun tv() { asTelevision() }
 
+    /** OK on a row; a TV has no finger. */
+    private fun press(row: String) = compose.onAllNodes(hasText(row) and hasClickAction()).onFirst().performSemanticsAction(SemanticsActions.OnClick)
+
     @Test
     fun `the page says which theme arrived, and Done keeps the highlight`() {
         var state by mutableStateOf(ThemeUpload(address = "http://192.168.1.20:8114"))
@@ -55,9 +62,9 @@ class ThemeUploadPageTest {
         val removed = mutableListOf<MyTheme>()
         compose.setContent { NuvioTheme { MyThemesMenu(listOf(mine), onAdd = {}, onRemove = { removed += it }, onDismiss = {}) } }
         compose.onNodeWithText("By Sam", useUnmergedTree = true).assertIsDisplayed()
-        compose.onNodeWithText("Midnight", useUnmergedTree = true).performClick()
+        press("Midnight")
         assertEquals(emptyList<MyTheme>(), removed)
-        compose.onNodeWithText("Remove Midnight", useUnmergedTree = true).performClick()
+        press("Remove Midnight")
         compose.runOnIdle { assertEquals(listOf(mine), removed) }
     }
 }

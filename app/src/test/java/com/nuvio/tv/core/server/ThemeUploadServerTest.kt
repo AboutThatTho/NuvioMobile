@@ -17,7 +17,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(application = android.app.Application::class)
+@Config(sdk = [34], application = android.app.Application::class)
 class ThemeUploadServerTest {
     private val got = mutableListOf<UserTheme>()
     private var room = true

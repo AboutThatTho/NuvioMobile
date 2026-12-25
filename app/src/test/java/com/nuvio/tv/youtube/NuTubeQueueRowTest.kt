@@ -21,7 +21,7 @@ import org.robolectric.annotation.Config
 
 /** By touch, the first video queued brings the queue's row into view when the page is at its top. */
 @RunWith(RobolectricTestRunner::class)
-@Config(application = android.app.Application::class, qualifiers = "w400dp-h800dp-mdpi")
+@Config(sdk = [34], application = android.app.Application::class, qualifiers = "w400dp-h800dp-mdpi")
 class NuTubeQueueRowTest {
     @get:Rule
     val compose = createComposeRule()
