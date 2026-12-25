@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -228,6 +229,7 @@ internal fun Content(
               needsInitialFocus = false
           }
           KeepQueueFocus(queueRow, nav, firstCardFocus)
+          if (rememberIsMobileView()) ShowNewQueue(queueRow != null, rowsState)
           // The queue's row left while it had the focus: the page scrolls to its rows again.
           LaunchedEffect(queueRow == null) { if (queueRow == null && header == null) headerRowFocused.value = false }
           LaunchedEffect(headerRowFocused.value) {

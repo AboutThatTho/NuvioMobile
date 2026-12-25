@@ -4,6 +4,7 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
@@ -15,6 +16,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -125,6 +127,22 @@ internal fun KeepQueueFocus(row: YtRow?, nav: FeedNavigation, firstCard: FocusRe
     LaunchedEffect(size) {
         if (size < before[0] && nav.row == 0) focusSoon(firstCard)
         before[0] = size
+    }
+}
+
+/**
+ * By touch: the queue's row came in over the first one, which the list keeps in place, so it would sit out of sight above a
+ * page that looks scrolled to its top. Further down the page nothing moves.
+ */
+@Composable
+internal fun ShowNewQueue(queued: Boolean, rows: LazyListState) {
+    val before = remember(rows) { booleanArrayOf(queued) }
+    LaunchedEffect(queued) {
+        if (queued && !before[0]) {
+            withFrameNanos { }
+            if (rows.firstVisibleItemIndex == 1) rows.animateScrollToItem(0)
+        }
+        before[0] = queued
     }
 }
 
