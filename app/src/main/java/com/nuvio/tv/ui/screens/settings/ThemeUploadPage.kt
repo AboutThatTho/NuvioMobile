@@ -22,6 +22,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
@@ -31,6 +32,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.mobile.rememberIsCompact
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.NuvioActionButton
 import com.nuvio.tv.ui.components.NuvioButtonLook
 import com.nuvio.tv.ui.components.nuvioRowLook
@@ -83,7 +85,14 @@ private fun Code(state: ThemeUpload, onClose: () -> Unit, done: FocusRequester, 
             state.added?.let { stringResource(R.string.my_themes_added, it.theme.name) }.orEmpty(),
             style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center, minLines = 2, maxLines = 2
         )
-        NuvioActionButton(stringResource(R.string.collections_editor_done), onClose, Modifier.focusRequester(done))
+        Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
+            // A phone or tablet can't scan its own screen: its browser opens the page.
+            if (state.address != null && rememberIsPhoneDevice()) {
+                val browser = LocalUriHandler.current
+                NuvioActionButton(stringResource(R.string.layout_open), { runCatching { browser.openUri(state.address) } }, primary = true)
+            }
+            NuvioActionButton(stringResource(R.string.collections_editor_done), onClose, Modifier.focusRequester(done))
+        }
     }
 
 /** Drawn only: the parts that show a theme best. */

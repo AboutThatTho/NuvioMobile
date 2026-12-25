@@ -45,6 +45,12 @@ class ThemeUploadPageTest {
     }
 
     @Test
+    fun `a TV has no browser to open the page in`() {
+        compose.setContent { NuvioTheme { ThemeUploadPage(ThemeUpload(address = "http://192.168.1.20:8114"), onClose = {}) } }
+        compose.onNodeWithText("Open").assertDoesNotExist()
+    }
+
+    @Test
     fun `a theme is removed only after asking`() {
         val removed = mutableListOf<MyTheme>()
         compose.setContent { NuvioTheme { MyThemesMenu(listOf(mine), onAdd = {}, onRemove = { removed += it }, onDismiss = {}) } }
