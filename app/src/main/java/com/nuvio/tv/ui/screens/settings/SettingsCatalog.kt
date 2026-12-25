@@ -30,6 +30,7 @@ internal enum class SettingsCategory(val group: SettingsRailGroup) {
     MUSIC(SettingsRailGroup.PAGES),
     ON_DEMAND(SettingsRailGroup.PAGES), // Live TV fork
     CALENDAR(SettingsRailGroup.PAGES), // Live TV fork
+    NUVITAR(SettingsRailGroup.PAGES), // Nuvio Launcher Thor: your Nuvitar, Screen Cred and badges
     LAUNCHER_BUTTONS(SettingsRailGroup.SYSTEM), // Launcher
     VPN(SettingsRailGroup.SYSTEM),
     ADVANCED(SettingsRailGroup.SYSTEM),

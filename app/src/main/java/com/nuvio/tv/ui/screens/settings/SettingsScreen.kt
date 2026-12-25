@@ -54,6 +54,7 @@ import androidx.compose.material.icons.filled.EmojiEvents
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material.icons.filled.Movie
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.People
 import androidx.compose.material.icons.filled.Search
@@ -178,6 +179,7 @@ private fun settingsSectionSpec(category: SettingsCategory): SettingsSectionSpec
     SettingsCategory.MUSIC -> SettingsSectionSpec(category, stringResource(R.string.media_music_enabled), Icons.Default.MusicNote)
     SettingsCategory.SIDE_MENU -> SettingsSectionSpec(category, stringResource(R.string.iptv_side_menu_menu_features), Icons.Default.Menu)
     SettingsCategory.CALENDAR -> SettingsSectionSpec(category, "Calendar", Icons.Default.DateRange)
+    SettingsCategory.NUVITAR -> SettingsSectionSpec(category, stringResource(R.string.thor_avatar_settings_title), Icons.Default.Face) // Nuvio Launcher Thor
     SettingsCategory.EXPERIENCE -> SettingsSectionSpec(category, stringResource(R.string.settings_experience), Icons.Default.Tune)
 }
 
@@ -273,6 +275,7 @@ fun SettingsScreen(
             SettingsCategory.VPN to FocusRequester(),
             SettingsCategory.SIDE_MENU to FocusRequester(),
             SettingsCategory.CALENDAR to FocusRequester(),
+            SettingsCategory.NUVITAR to FocusRequester(),
             SettingsCategory.LAUNCHER_BUTTONS to FocusRequester(),
             SettingsCategory.YOUTUBE to FocusRequester(),
             SettingsCategory.PLAYBACK to FocusRequester(),

@@ -136,6 +136,7 @@
     <string name="thor_music_row_talk">Talk</string>
 
     <string name="thor_dose_title">Daily Dose</string>
+    <string name="thor_avatar_settings_title">Nuvitar &amp; Screen Cred</string>
     <string name="thor_dose_today_picks">Today\'s Picks</string>
     <string name="thor_dose_loading">Picking tonight\'s film…</string>
     <string name="thor_dose_slot_tonight">Tonight\'s pick</string>
@@ -224,7 +225,8 @@
     <string name="thor_music_add_preset">Add a preset</string>
     <string name="thor_music_add_preset_hint">Search stations</string>
 
-    <string name="thor_home_title">Nuvitar Home</string>
+    <string name="thor_home_title">Nuvitar</string>
+    <string name="thor_home_loft">Loft</string>
     <string name="thor_home_cinema_of">%1$s’s Cinema</string>
     <string name="thor_home_cinema">Your Cinema</string>
     <string name="thor_home_level_title">Level %1$d  ·  %2$s</string>

@@ -36,6 +36,7 @@ import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Pets
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Toll
+import androidx.compose.material.icons.filled.Weekend
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -100,13 +101,15 @@ internal object HomeRoom {
         context.getSharedPreferences("thor_home_p${com.nuvio.tv.core.profile.ActiveProfile.id}", Context.MODE_PRIVATE)
     fun pet(context: Context): Boolean = prefs(context).getBoolean("pet", true)
     fun setPet(context: Context, on: Boolean) = prefs(context).edit().putBoolean("pet", on).apply()
+    /** The Manhattan loft behind you (off: Nuvio Launcher's own page, with your Nuvitar on a lit stage). */
+    fun loft(context: Context): Boolean = prefs(context).getBoolean("loft", false)
+    fun setLoft(context: Context, on: Boolean) = prefs(context).edit().putBoolean("loft", on).apply()
 }
 
 /**
- * Nuvitar Home: your profile as a screening room in a Manhattan loft. Your name, level and title on the left, the
- * party action (Start a party, or Return to party in a session), your Nuvitar close up on the right (a seated pose
- * needs a seated rig: see the asset list), Jax the tabby asleep on the cushion, and Studio, Collection and Cred Store
- * along the bottom.
+ * Nuvitar Home, drawn as a Nuvio Launcher page: your name, level and title on the left with the party action (Start a
+ * party, or Return to party in a session) and Studio, Collection and Cred Store; your Nuvitar close up on the right on a
+ * lit stage. "Loft" puts the Manhattan screening room behind you instead, with Jax the tabby asleep on the cushion.
  */
 @Composable
 fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar3DLook) -> Unit)? = null, nameOverride: String? = null) {
@@ -122,16 +125,26 @@ fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar
         }.getOrNull()?.takeIf { it.isNotBlank() }
     }
     var pet by remember { mutableStateOf(HomeRoom.pet(context)) }
+    var loft by remember { mutableStateOf(HomeRoom.loft(context)) }
+    val accent = Thor.DoseAccent
     var collection by remember { mutableStateOf(false) }
     val lead = remember { FocusRequester() }
     LaunchedEffect(Unit) { delay(150); runCatching { lead.requestFocus() } }
     val motion = rememberHomeMotion()
     val now = rememberNow(15_000L)
 
-    BoxWithConstraints(Modifier.fillMaxSize().background(Thor.Ink)) {
+    BoxWithConstraints(Modifier.fillMaxSize()) {
         val w = maxWidth
         val h = maxHeight
-        Image(painterResource(R.drawable.nuvitar_loft), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        if (loft) {
+            Image(painterResource(R.drawable.nuvitar_loft), contentDescription = null, contentScale = ContentScale.Crop, modifier = Modifier.fillMaxSize())
+        } else {
+            // Nuvio Launcher's page with a stage: a soft light in the theme's accent, and the floor it lands on.
+            Box(Modifier.offset(x = w * 0.42f, y = h * 0.02f).size(w * 0.5f, h * 0.9f)
+                .background(Brush.radialGradient(listOf(accent.copy(alpha = 0.22f), accent.copy(alpha = 0.06f), Color.Transparent))))
+            Box(Modifier.offset(x = w * 0.5f, y = h * 0.78f).size(w * 0.34f, h * 0.09f).clip(CircleShape)
+                .background(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.10f), Color.Transparent))))
+        }
 
         // Your Nuvitar, close up on the right; its hips land on the sofa around 66% across, 76% down.
         Box(Modifier.offset(x = w * 0.43f, y = h * 0.04f).width(w * 0.46f).height(h * 0.80f)) {
@@ -146,27 +159,28 @@ fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar
                 profile.face != null -> FacePortrait(profile.face!!, Modifier.align(Alignment.Center).size(h * 0.42f))
             }
         }
-        if (pet) Jax(motion, Modifier.offset(x = w * 0.75f, y = h * 0.665f).size(w * 0.16f, h * 0.15f))
+        if (loft && pet) Jax(motion, Modifier.offset(x = w * 0.75f, y = h * 0.665f).size(w * 0.16f, h * 0.15f))
 
-        // The left stays dark for the text; the bottom darkens for the bar.
-        Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to Thor.Ink.copy(alpha = 0.94f), 0.3f to Thor.Ink.copy(alpha = 0.7f), 0.46f to Color.Transparent)))
-        Box(Modifier.fillMaxSize().background(Brush.verticalGradient(0.78f to Color.Transparent, 1f to Thor.Ink.copy(alpha = 0.95f))))
+        // In the loft, the left stays dark for the text.
+        if (loft) Box(Modifier.fillMaxSize().background(Brush.horizontalGradient(0f to Thor.Ink.copy(alpha = 0.94f), 0.3f to Thor.Ink.copy(alpha = 0.7f), 0.46f to Color.Transparent)))
 
         Column(Modifier.fillMaxSize()) {
             Row(Modifier.fillMaxWidth().padding(start = Thor.PageX, end = Thor.PageX, top = Thor.PageTop), verticalAlignment = Alignment.CenterVertically) {
-                Box(Modifier.size(22.dp).clip(RoundedCornerShape(5.dp)).background(Thor.MusicAccent), contentAlignment = Alignment.Center) {
-                    ThorText("N", 15.sp, Thor.Ink, FontWeight.Black)
-                }
-                Spacer(Modifier.width(10.dp))
-                ThorText(stringResource(R.string.thor_home_title), 18.sp, Color.White, FontWeight.Bold)
+                ThorText(stringResource(R.string.thor_home_title), 34.sp, Color.White, FontWeight.Black)
                 Spacer(Modifier.weight(1f))
-                ThorButton(
-                    stringResource(if (pet) R.string.thor_home_pet_on else R.string.thor_home_pet_off), icon = Icons.Default.Pets, quiet = true,
-                ) { pet = !pet; HomeRoom.setPet(context, pet) }
-                Spacer(Modifier.width(12.dp))
+                ThorButton(stringResource(R.string.thor_home_loft), icon = Icons.Default.Weekend, primary = loft, quiet = !loft) {
+                    loft = !loft; HomeRoom.setLoft(context, loft)
+                }
+                if (loft) {
+                    Spacer(Modifier.width(10.dp))
+                    ThorButton(
+                        stringResource(if (pet) R.string.thor_home_pet_on else R.string.thor_home_pet_off), icon = Icons.Default.Pets, quiet = true,
+                    ) { pet = !pet; HomeRoom.setPet(context, pet) }
+                }
+                Spacer(Modifier.width(16.dp))
                 ThorText(clockText(now), 19.sp, Color.White, FontWeight.SemiBold, tabular = true)
             }
-            Column(Modifier.padding(start = Thor.PageX, top = h * 0.1f).widthIn(max = w * 0.38f)) {
+            Column(Modifier.padding(start = Thor.PageX, top = h * 0.08f).widthIn(max = w * 0.42f)) {
                 Text(
                     name?.let { stringResource(R.string.thor_home_cinema_of, it) } ?: stringResource(R.string.thor_home_cinema),
                     color = Color.White, fontSize = 54.sp, fontFamily = androidx.tv.material3.MaterialTheme.typography.bodyMedium.fontFamily, fontWeight = FontWeight.Black, lineHeight = 56.sp, maxLines = 2,
@@ -174,7 +188,7 @@ fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar
                 Spacer(Modifier.height(8.dp))
                 Text(
                     stringResource(R.string.thor_home_level_title, profile.level, AvatarStore.displayTitle(profile)),
-                    color = Brass, fontSize = 19.sp, fontFamily = androidx.tv.material3.MaterialTheme.typography.bodyMedium.fontFamily, maxLines = 1,
+                    color = accent, fontSize = 19.sp, fontWeight = FontWeight.SemiBold, fontFamily = androidx.tv.material3.MaterialTheme.typography.bodyMedium.fontFamily, maxLines = 1,
                 )
                 Spacer(Modifier.height(10.dp))
                 val from = AvatarStore.xpForLevel(profile.level)
@@ -184,7 +198,7 @@ fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar
                     Modifier.width(230.dp).height(6.dp).clip(RoundedCornerShape(3.dp)).background(Color.White.copy(alpha = 0.18f))
                         .semantics { contentDescription = "${(progress * 100).toInt()}% to level ${profile.level + 1}" },
                 ) {
-                    Box(Modifier.fillMaxHeight().fillMaxWidth(progress).background(Brush.horizontalGradient(listOf(Brass, Thor.MusicAccent))))
+                    Box(Modifier.fillMaxHeight().fillMaxWidth(progress).background(accent))
                 }
                 Spacer(Modifier.height(22.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -197,8 +211,15 @@ fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar
                         nav?.navigate(Screen.WatchParty.createRoute(active?.code.orEmpty()))
                     }
                     if (profile.body == null && profile.look == null) {
-                        ThorButton(stringResource(R.string.thor_home_make), quiet = true) { AvatarStore.studioOpen.value = true }
+                        ThorButton(stringResource(R.string.thor_home_make)) { AvatarStore.studioOpen.value = true }
                     }
+                }
+                Spacer(Modifier.height(12.dp))
+                // Studio, Collection, Cred Store: the launcher's buttons, under the main one.
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    ThorButton(stringResource(R.string.thor_home_studio), icon = Icons.Default.Checkroom) { AvatarStore.studioStart.value = null; AvatarStore.studioOpen.value = true }
+                    ThorButton(stringResource(R.string.thor_home_collection), icon = Icons.Default.Layers) { collection = true }
+                    ThorButton(stringResource(R.string.thor_home_store), icon = Icons.Default.Toll) { AvatarStore.studioStart.value = "Store"; AvatarStore.studioOpen.value = true }
                 }
                 // The Wii Fit way: a line about you, not a stats page.
                 val lately = listOfNotNull(
@@ -221,7 +242,7 @@ fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar
                 val others = remember(household) { household.mapNotNull { (who, id) -> NuvitarFaces.faceOf(context, id)?.let { Triple(who, id, it) } } }
                 if (others.isNotEmpty()) {
                     Spacer(Modifier.height(26.dp))
-                    ThorText(stringResource(R.string.thor_home_household), 13.sp, Brass, FontWeight.Bold, tracking = 2.sp)
+                    ThorText(stringResource(R.string.thor_home_household), 13.sp, accent, FontWeight.Bold, tracking = 2.sp)
                     Spacer(Modifier.height(10.dp))
                     Row(horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                         others.take(5).forEach { (who, id, face) ->
@@ -229,24 +250,12 @@ fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar
                                 NuvitarFaces.decode(face)?.let { NuvitarHead(it, 52.dp, ring = Thor.Line) }
                                 Spacer(Modifier.height(6.dp))
                                 ThorText(who, 13.sp, Color.White, FontWeight.SemiBold)
-                                ThorText("Lv ${NuvitarFaces.levelOf(context, id)}", 11.sp, Brass, FontWeight.Bold)
+                                ThorText("Lv ${NuvitarFaces.levelOf(context, id)}", 11.sp, accent, FontWeight.Bold)
                             }
                         }
                     }
                 }
             }
-        }
-
-        // Studio, Collection, Cred Store.
-        Row(
-            Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(horizontal = w * 0.12f, vertical = 12.dp),
-            horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically,
-        ) {
-            ThorButton(stringResource(R.string.thor_home_studio), icon = Icons.Default.Checkroom, quiet = true) { AvatarStore.studioStart.value = null; AvatarStore.studioOpen.value = true }
-            Box(Modifier.width(1.dp).height(30.dp).background(Thor.Line))
-            ThorButton(stringResource(R.string.thor_home_collection), icon = Icons.Default.Layers, quiet = true) { collection = true }
-            Box(Modifier.width(1.dp).height(30.dp).background(Thor.Line))
-            ThorButton(stringResource(R.string.thor_home_store), icon = Icons.Default.Toll, quiet = true) { AvatarStore.studioStart.value = "Store"; AvatarStore.studioOpen.value = true }
         }
 
         AnimatedVisibility(collection, enter = fadeIn(), exit = fadeOut()) {

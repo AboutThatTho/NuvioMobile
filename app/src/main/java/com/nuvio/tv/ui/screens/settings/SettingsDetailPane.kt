@@ -244,6 +244,9 @@ internal fun SettingsDetailPane(
             },
             essentialMode = isEssentialMode
         )
+        SettingsCategory.NUVITAR -> com.nuvio.tv.thor.avatar.AvatarProfileContent( // Nuvio Launcher Thor
+            initialFocusRequester = if (allowDetailAutofocus) contentFocusRequesters[SettingsCategory.NUVITAR] else null
+        )
         SettingsCategory.CALENDAR -> CalendarSettingsContent(
             initialFocusRequester = if (allowDetailAutofocus) {
                 contentFocusRequesters[SettingsCategory.CALENDAR]
