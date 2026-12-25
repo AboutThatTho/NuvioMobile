@@ -194,7 +194,7 @@ internal fun SetupDevicesDialog(vault: SetupVault, onClose: () -> Unit) {
             onDismiss = onClose, warning = failed
         ) {
             val dates = java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM, LocalConfiguration.current.locales[0])
-            Column(Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+            Column(Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState()).padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 others.forEachIndexed { i, device ->
                     MenuItem(
                         stringResource(R.string.setup_vault_devices_added, device.name, dates.format(java.util.Date(device.addedMs))),
