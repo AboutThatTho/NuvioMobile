@@ -16,7 +16,7 @@ fun MyButton(focused: Boolean) {
 
 class SharedParts(unittest.TestCase):
     def test_a_home_made_button_corner_font_and_ring_are_refused(self):
-        self.assertEqual({"highlights": 1, "buttons": 1, "corners": 1, "fonts": 1, "dates": 0, "sizes": 0, "keysonly": 0, "textboxes": 0}, counts(BY_HAND))
+        self.assertEqual({"highlights": 1, "buttons": 1, "corners": 1, "fonts": 1, "dates": 0, "sizes": 0, "tiles": 0, "keysonly": 0, "textboxes": 0}, counts(BY_HAND))
         self.assertEqual(1, len(grown({"New.kt": counts(BY_HAND)}, {}, KINDS)))
 
     def test_the_shared_parts_are_fine(self):
@@ -29,6 +29,13 @@ class SharedParts(unittest.TestCase):
         self.assertEqual(1, counts("MuiPill(text, false, Modifier.size(width = 90.dp, height = 40.dp), onClick = {})")["sizes"])
         self.assertEqual(0, counts('NuvioTab("Saved", true, {})\nBox(Modifier.height(40.dp))')["sizes"])
         self.assertEqual(0, counts("NuvioTab(name, on, {}, Modifier.fillMaxWidth().weight(1f))")["sizes"])
+
+    def test_a_tile_with_a_size_of_its_own_is_refused(self):
+        self.assertEqual(1, counts("NuvioTile(onClick = open, modifier = Modifier.width(180.dp)) { Art() }")["tiles"])
+        self.assertEqual(1, counts("MuiFocusBox(Modifier.size(width = 182.dp, height = 74.dp), card = true, onClick = open) {}")["tiles"])
+        self.assertEqual(1, counts("Box(\n    Modifier.width(if (upright) 110.dp else 210.dp)\n        .nuvioTileLook(focused, shape)\n)")["tiles"])
+        self.assertEqual(0, counts("NuvioTile(onClick = open, modifier = Modifier.width(size.width)) { Icon(Modifier.size(24.dp)) }")["tiles"])
+        self.assertEqual(0, counts("MuiFocusBox(Modifier.size(40.dp), onClick = open) {}")["tiles"])
 
     def test_a_date_in_one_regions_order_is_refused(self):
         self.assertEqual(1, counts('SimpleDateFormat("EEE d MMM", locale)')["dates"])

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stops new home-made parts (docs/THEME.md, "Shared parts"): pages use the shared ones, which follow the theme.
 
-Eight things are counted in each Kotlin file of the app and of Music:
+Nine things are counted in each Kotlin file of the app and of Music:
   highlights  a highlight drawn by hand (skinControlRing, skinFocusFill, focusRing.border/brush) instead of nuvioRowLook,
               nuvioTileLook, nuvioFieldLook or a shared part that has one;
   buttons     a TV button, card or surface used as it comes (Button(...), Card(...), Surface(...)) instead of
@@ -11,6 +11,8 @@ Eight things are counted in each Kotlin file of the app and of Music:
   dates       a day and a month typed in one region's order ("EEE d MMM") instead of datePattern("EEEdMMM");
   sizes       a shared tab or button given a height or size by the page (NuvioTab(..., Modifier.height(40.dp))): they
               have the theme's own;
+  tiles       a tile or card (NuvioTile, nuvioTileLook, MuiFocusBox(card = true)) with a width or height typed in: a card's size
+              comes from the poster size setting (docs/THEME.md, section 8);
   keysonly    something the remote can stand on (.focusable()) with no tap for a finger near it: it needs mobileTap,
               clickable or an accessibility click (a plain TV button is fine, the phone presses it: MobileTouch);
   textboxes   a text box (BasicTextField, OutlinedTextField, TextField) without textBoxKeys(): some remotes get stuck in it.
@@ -38,13 +40,17 @@ PATTERNS = {
     "corners": re.compile(r"\bRoundedCornerShape\s*\([^()]*?\b\d+(?:\.\d+)?f?\.dp"),
     "fonts": re.compile(r"\bfontFamily\s*=(?!=)"),
 }
-KINDS = (*PATTERNS, "dates", "sizes", "keysonly", "textboxes")
+KINDS = (*PATTERNS, "dates", "sizes", "tiles", "keysonly", "textboxes")
 
 # In the text itself: the code has its strings blanked out. A line that is a comment doesn't count.
 DATE = re.compile(r"(?m)^(?!\s*(?://|/?\*)).*?\"[^\"\n]*\b(?:d MMMM?|MMMM? d)\b[^\"\n]*\"")
 
 PART = re.compile(r"(?<![\w.])(?:NuvioTab|NuvioSubTab|NuvioActionButton|NuvioRoundButton|NuvioButtonSurface|MuiTab|MuiSubTab|MuiTopRound|MuiPill|MuiRoundButton)\s*\(")
 SIZED = re.compile(r"\.\s*(?:height|size|requiredHeight|requiredSize)\s*\(\s*(?:width\s*=\s*[^,()]+,\s*)?(?:height\s*=\s*)?\d")
+TILE = re.compile(r"(?<![\w.])(?:NuvioTile|MuiFocusBox)\s*\(")
+TILE_LOOK = re.compile(r"\.\s*nuvioTileLook\s*\(")
+CARD = re.compile(r"\bcard\s*=\s*true")
+TYPED_SIZE = re.compile(r"\.\s*(?:requiredW|w|requiredH|h|requiredS|s)(?:idth|eight|ize)\s*\((?:[^()]|\([^()]*\))*?\d\s*\.dp")
 FOCUSABLE = re.compile(r"\.\s*focusable\s*\(")
 TOUCH = re.compile(r"\b(?:mobile(?:\w*Tap\w*|Scrub|ReorderDrag)|spokenTap|spokenSlider|verticalScroll|pointerInput|clickable|combinedClickable|accessibilityClick|onClick)\b")
 TEXT_BOX = re.compile(r"(?<![\w])(?:Basic|Outlined)?TextField\s*\(")
@@ -64,6 +70,28 @@ def arguments(code, start):
 def sized_parts(code):
     """Where a shared tab or button is called with a size of the page's own."""
     return [m.start() for m in PART.finditer(code) if SIZED.search(arguments(code, m.end()))]
+
+
+def call_around(code, at):
+    """What stands in the brackets round [at], or nothing when a brace is nearer."""
+    depth = 0
+    for i in range(at - 1, -1, -1):
+        if code[i] == ")":
+            depth += 1
+        elif code[i] == "(":
+            if depth == 0:
+                return arguments(code, i + 1)
+            depth -= 1
+        elif code[i] in "{}" and depth == 0:
+            return ""
+    return ""
+
+
+def sized_tiles(code):
+    """Where a tile or card is given a width or height of the page's own."""
+    calls = ((m, arguments(code, m.end())) for m in TILE.finditer(code))
+    tiles = [m.start() for m, a in calls if TYPED_SIZE.search(a) and (m[0].startswith("Nuvio") or CARD.search(a))]
+    return tiles + [m.start() for m in TILE_LOOK.finditer(code) if TYPED_SIZE.search(call_around(code, m.start()))]
 
 
 def keys_only(code):
@@ -88,7 +116,8 @@ def counts(text):
     n = {}
     found = {kind: [m.start() for m in pattern.finditer(code)] for kind, pattern in PATTERNS.items()}
     found["dates"] = [m.end() for m in DATE.finditer(text)]
-    found["sizes"], found["keysonly"], found["textboxes"] = sized_parts(code), keys_only(code), stuck_text_boxes(code)
+    found["sizes"], found["tiles"] = sized_parts(code), sized_tiles(code)
+    found["keysonly"], found["textboxes"] = keys_only(code), stuck_text_boxes(code)
     for kind in KINDS:
         at = (lines[code.count("\n", 0, i)] for i in found[kind])
         n[kind] = sum(1 for l in at if LINE_OK not in l and not l.startswith("import "))
@@ -110,7 +139,7 @@ if __name__ == "__main__":
         print("\n".join(found))
         print("Use nuvioRowLook / nuvioTileLook for a highlight; NuvioActionButton, NuvioRoundButton, NuvioTab, NuvioTile or "
               "NuvioMenuRow for\na button; NuvioTheme.radii, NuvioTheme.shapes or pageCorner() for a corner; MaterialTheme.typography for a font; datePattern() for a date;\n"
-              "no height or size on a shared tab or button; mobileTap or clickable on anything the remote can stand on; textBoxKeys() last on a text box.\n"
+              "no height or size on a shared tab or button; a card's size from PageCards, PosterCardStyle or rememberHomeWideCardSize; mobileTap or clickable on anything the remote can stand on; textBoxKeys() last on a text box.\n"
               "Meant on purpose: mark the line \"// theme-check: ok: <why>\". After moving a page over: --update.")
         sys.exit(1)
-    print("No new home-made highlights, buttons, corners, fonts, dates or sizes, and nothing new a finger can't use.")
+    print("No new home-made highlights, buttons, corners, fonts, dates, sizes or tile sizes, and nothing new a finger can't use.")

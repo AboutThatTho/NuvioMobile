@@ -32,6 +32,9 @@ Screens never ask which theme is on. They read `NuvioTheme.colors` and draw with
 3. Name and describe it: `theme_<name>` and `theme_<name>_desc` in `strings_launcher.xml`, used in
    `ThemePickerSettings.kt`. The compiler points at the places.
 4. Look at Settings › Debug › Theme samples on a TV and a phone, then walk through `docs/THEME_SURFACES.md`.
+5. Give it a picture: a line in `ThemePicturesTest`, which draws that page in every theme and compares it with the saved picture
+   in `app/src/test/resources/theme-pictures`. It fails when a shared part looks different. Meant to? Delete the picture, run the
+   test to save a new one, look at it and commit it with the change.
 
 A `SkinSpec` holds values only, never code, so a theme can later be read from a file:
 
