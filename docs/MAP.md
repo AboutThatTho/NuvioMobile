@@ -581,7 +581,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), MobileFillsPage(), routesWithoutBackRow, needsBackButton(), pillShowsOn(), rememberPillShows(), rememberOpenedFromPage(), +1
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
 - `MobileCameras.kt`: MobileCameras, MobileCamerasHost(), MobileCamerasDialog(), mobileSwipeAcross()
-- `MobileDetailLoading.kt`: MobileDetailLoadingShade()
+- `MobileDetailPicture.kt`: MOBILE_DETAIL_NAME_ROOM, mobileDetailPictureHeight(), MobileDetailPicture(), MobileDetailShade()
 - `MobileDiscover.kt`: discoverEdge(), discoverEdgeTall(), discoverWidth(), mobilePageScroll(), MobileDiscoverBackdrop(), MobileTwoLines()
 - `MobileFolderSeeAll.kt`: MobileFolderSeeAll()
 - `MobileFullscreen.kt`: MobileOrientationHold, MobileFullscreenLandscape(), MobileFullscreenFollowRotation(), mobileSwipeVertical(), MobileRotationCover(), MobileLeavingCover()
@@ -1349,6 +1349,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BackdropFocusTest.kt`: BackdropFocusTest
 - `MenuPillRoomTest.kt`: MenuPillRoomTest
+- `MobileDetailHeroTest.kt`: MobileDetailHeroTest
 - `MobileGuidePanelTest.kt`: MobileGuidePanelTest
 - `MobileHomeHeroTest.kt`: MobileHomeHeroTest
 - `MobileNoHighlightTest.kt`: MobileNoHighlightTest
