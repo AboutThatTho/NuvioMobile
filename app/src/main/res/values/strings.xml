@@ -1553,13 +1553,6 @@
     <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Enable BUFFER Logs</string>
     <string name="debug_buffer_logs_subtitle">Emit periodic player buffer diagnostics to logcat (disabled by default)</string>
-    <string name="debug_section_account">Account</string>
-    <string name="debug_manual_signin_title">Manual Sign In</string>
-    <string name="debug_manual_signin_subtitle">Sign in with email and password (Supabase auth)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Password</string>
-    <string name="debug_signing_in">Signing in\u2026</string>
-    <string name="debug_sign_in">Sign In</string>
     <string name="debug_error_dialog_title">Playback Error</string>
     <string name="debug_error_dialog_subtitle">An error occurred during playback.\n\nError: Test simulated error - this is not a real failure. Source returned HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Dismiss</string>
@@ -2422,7 +2415,6 @@
     <string name="cd_expand">Expand %1$s</string>
     <string name="cd_collapse">Collapse %1$s</string>
     <string name="cd_qr_login">QR login code</string>
-    <string name="debug_signin_success">Signed in successfully</string>
     <string name="debug_generate_description">Debug-generated %1$s item #%2$d</string>
     <string name="debug_generate_result_failed">Failed: %1$s</string>
     <string name="debug_generate_library_result_added">Added %1$d items to library</string>
@@ -3297,8 +3289,6 @@
     <string name="cw_dialog_not_today_desc">Back on Home tomorrow.</string>
     <string name="search_still_searching">Still searching…</string>
     <string name="search_looking_on_demand">Looking through your On Demand movies and series</string>
-    <string name="auth_qr_or">or</string>
-    <string name="auth_qr_sign_in_link">Sign In with Link</string>
     <string name="player_no_previous_video">No previous video</string>
     <string name="player_no_next_video">No next video</string>
     <string name="setup_adb_connect_intro">Use the pairing address and code from Developer options → Wireless debugging → Pair device with pairing code, then connect with the address on the main Wireless debugging screen (its port is different). Replace PORT below with that connection port.</string>

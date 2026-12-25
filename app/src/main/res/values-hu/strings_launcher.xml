@@ -192,6 +192,7 @@
     <string name="setup_skip_launcher">"Indító beállításának kihagyása"</string>
     <string name="mobile_welcome_title">"Bejelentkezés a Nuvióba"</string>
     <string name="mobile_welcome_body">"Hozd át a bővítményeidet, a könyvtáradat és a megtekintési előzményeidet erre az eszközre."</string>
+    <string name="mobile_link_private">A Nuvio saját oldalán jelentkezel be. Ez az alkalmazás soha nem látja a jelszavadat.</string>
     <string name="wizard_status_home">"Kezdőalkalmazás"</string>
     <string name="wizard_status_override">"Home gomb felülbírálása"</string>
     <string name="wizard_turn_on_override">"Home gomb felülbírálásának bekapcsolása"</string>

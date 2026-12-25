@@ -191,6 +191,7 @@
     <string name="setup_skip_launcher">"লঞ্চার সেটআপ এড়িয়ে যান"</string>
     <string name="mobile_welcome_title">"Nuvio-তে সাইন ইন করুন"</string>
     <string name="mobile_welcome_body">"আপনার অ্যাড-অন, লাইব্রেরি ও দেখার অগ্রগতি এই ডিভাইসে আনুন।"</string>
+    <string name="mobile_link_private">আপনি Nuvio-র নিজস্ব পৃষ্ঠায় সাইন ইন করেন। এই অ্যাপ কখনও আপনার পাসওয়ার্ড দেখে না।</string>
     <string name="wizard_status_home">"হোম অ্যাপ"</string>
     <string name="wizard_status_override">"হোম বোতাম ওভাররাইড"</string>
     <string name="wizard_turn_on_override">"হোম বোতাম ওভাররাইড চালু করুন"</string>

@@ -189,6 +189,7 @@
     <string name="setup_skip_launcher">"Spring launcher-opsætning over"</string>
     <string name="mobile_welcome_title">"Log ind på Nuvio"</string>
     <string name="mobile_welcome_body">"Få dine tilføjelser, dit bibliotek og din visningsstatus med på denne enhed."</string>
+    <string name="mobile_link_private">Du logger ind på Nuvios egen side. Denne app ser aldrig din adgangskode.</string>
     <string name="wizard_status_home">"Startskærmsapp"</string>
     <string name="wizard_status_override">"Overtagelse af Hjem-knappen"</string>
     <string name="wizard_turn_on_override">"Slå overtagelse af Hjem-knappen til"</string>

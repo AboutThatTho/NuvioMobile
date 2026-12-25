@@ -1055,13 +1055,6 @@
     <string name="debug_sync_code_subtitle">Показувати кнопки генерації/введення коду синхронізації в налаштуваннях акаунту</string>
     <string name="debug_buffer_logs_title">Увімкнути журнали BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Періодично виводити діагностику буфера плеєра в logcat (за замовчуванням вимкнено)</string>
-    <string name="debug_section_account">Акаунт</string>
-    <string name="debug_manual_signin_title">Ручний вхід</string>
-    <string name="debug_manual_signin_subtitle">Вхід з Email та паролем (Supabase auth)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Пароль</string>
-    <string name="debug_signing_in">Вхід до системи\u2026</string>
-    <string name="debug_sign_in">Увійти</string>
     <string name="debug_error_dialog_title">Помилка відтворення</string>
     <string name="debug_error_dialog_subtitle">Сталася помилка під час відтворення.\n\nПомилка: Тестова симуляція помилки — це не справжній збій. Джерело повернуло HTTP 503 (Сервіс недоступний).</string>
     <string name="debug_dismiss">Закрити</string>
@@ -1714,7 +1707,6 @@
     <string name="cd_collapse">Згорнути %1$s</string>
     <string name="cd_qr_login">QR-код входу</string>
 
-    <string name="debug_signin_success">Вхід успішно виконано</string>
     <string name="debug_generate_description">Згенерований налагодженням елемент %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Помилка: %1$s</string>
     <string name="debug_generate_library_result_added">Додано %1$d елементів до бібліотеки</string>
@@ -3386,8 +3378,6 @@
     <string name="cw_dialog_not_today_desc">Повернеться на головну завтра.</string>
     <string name="search_still_searching">Пошук триває…</string>
     <string name="search_looking_on_demand">Пошук серед ваших фільмів і серіалів On Demand</string>
-    <string name="auth_qr_or">або</string>
-    <string name="auth_qr_sign_in_link">Увійти за посиланням</string>
     <string name="player_no_previous_video">Немає попереднього відео</string>
     <string name="player_no_next_video">Немає наступного відео</string>
     <string name="setup_adb_connect_intro">Візьміть адресу та код сполучення в розділі «Параметри розробника» → «Налагодження по Wi-Fi» → «Під\'єднати за допомогою коду», потім під\'єднайтеся за адресою з головного екрана «Налагодження по Wi-Fi» (порт там інший). Замініть PORT нижче на цей порт підключення.</string>

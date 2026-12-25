@@ -200,12 +200,12 @@ function signIn(d){
  // Greyed out until the link arrives, so nothing moves under your finger.
  var b=el('signBtn');b.classList.toggle('off',!u);if(u)b.href=u}
 // The optional accounts, one after the other. The service's code is already here, so one tap copies it and opens the page.
-var ACC={sync:{title:'Sync This TV?',body:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re saved in your own Google Drive.',yes:'Turn On Sync'},
+var ACC={sync:{title:'Sync This TV?',body:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re saved in your own Google Drive.',locked:'Keeps your settings, playlists and logins the same on all your devices, and brings them back if you reset this TV. They\'re locked before they\'re saved, so only your own devices can open them.',yes:'Turn On Sync'},
 youtube:{title:'Connect YouTube and Music',body:'Brings your subscriptions, playlists and liked songs to nuTube and Music, with one Google sign-in. You can also do it later on the TV.',yes:'Connect'}};
 function account(a){
  var t=ACC[a.id],ready=!!(a.link&&a.code),busy=a.started&&!ready&&!a.message;accId=a.id;show('account');
  el('iconSync').classList.toggle('hide',a.id!=='sync');el('iconYoutube').classList.toggle('hide',a.id==='sync');
- el('accTitle').textContent=t.title;el('accBody').textContent=t.body;el('accErr').textContent=ready?'':(a.message||'');
+ el('accTitle').textContent=t.title;el('accBody').textContent=a.locked?t.locked:t.body;el('accErr').textContent=ready?'':(a.message||'');
  el('accCode').textContent=a.code||'';el('accCodeBox').style.visibility=ready?'visible':'hidden';
  var y=el('accYes');y.classList.toggle('off',busy);y.textContent=!ready&&a.message?'Try Again':t.yes;
  if(ready)y.href=a.link;else y.removeAttribute('href')}

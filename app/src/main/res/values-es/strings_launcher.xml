@@ -194,6 +194,7 @@
     <string name="setup_skip_launcher">"Omitir configuración del launcher"</string>
     <string name="mobile_welcome_title">"Iniciar sesión en Nuvio"</string>
     <string name="mobile_welcome_body">"Trae tus complementos, tu biblioteca y tu progreso a este dispositivo."</string>
+    <string name="mobile_link_private">Inicias sesión en la página de Nuvio. Esta aplicación nunca ve tu contraseña.</string>
     <string name="wizard_status_home">"App de inicio"</string>
     <string name="wizard_status_override">"Control del botón Inicio"</string>
     <string name="wizard_turn_on_override">"Activar el control del botón Inicio"</string>

@@ -192,6 +192,7 @@
     <string name="setup_skip_launcher">"跳过启动器设置"</string>
     <string name="mobile_welcome_title">"登录 Nuvio"</string>
     <string name="mobile_welcome_body">"将你的插件、媒体库和观看进度同步到此设备。"</string>
+    <string name="mobile_link_private">您在 Nuvio 自己的页面上登录。本应用绝不会看到您的密码。</string>
     <string name="wizard_status_home">"主屏幕应用"</string>
     <string name="wizard_status_override">"主页键接管"</string>
     <string name="wizard_turn_on_override">"打开主页键接管"</string>

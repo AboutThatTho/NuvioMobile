@@ -891,13 +891,6 @@
     <string name="debug_account_tab_subtitle">அமைப்புகள் வழிசெலுத்தலில் கணக்கு தாவலை காட்டு</string>
     <string name="debug_sync_code_title">ஒத்திசைவு குறியீட்டு அம்சங்கள்</string>
     <string name="debug_sync_code_subtitle">கணக்கு அமைப்புகளில் குறியீடு உருவாக்கு/உள்ளிடு பொத்தான்களை காட்டு</string>
-    <string name="debug_section_account">கணக்கு</string>
-    <string name="debug_manual_signin_title">கைமுறை உள்நுழைவு</string>
-    <string name="debug_manual_signin_subtitle">மின்னஞ்சல் மற்றும் கடவுச்சொல்லுடன் உள்நுழைக (சூப்பாபேஸ் அங்கீகாரம்)</string>
-    <string name="debug_email_placeholder">மின்னஞ்சல்</string>
-    <string name="debug_password_placeholder">கடவுச்சொல்</string>
-    <string name="debug_signing_in">உள்நுழைகிறது…</string>
-    <string name="debug_sign_in">உள்நுழை</string>
     <string name="debug_error_dialog_title">இயக்கப் பிழை</string>
     <string name="debug_error_dialog_subtitle">இயக்கத்தின் போது ஒரு பிழை ஏற்பட்டது.\n\nபிழை: சோதனைக்காக உருவாக்கப்பட்ட பிழை - இது உண்மையான தோல்வி அல்ல. மூலம் HTTP 503 (சேவை கிடைக்கவில்லை) என்பதை திருப்பியது.</string>
     <string name="debug_dismiss">மூடு</string>
@@ -1533,7 +1526,6 @@
     <string name="cd_qr_login">க்யூஆர் உள்நுழைவு குறியீடு</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">வெற்றிகரமாக உள்நுழைந்தது</string>
     <string name="debug_generate_description">டீபக் உருவாக்கிய %1$s உருப்பு #%2$d</string>
     <string name="debug_generate_result_failed">தோல்வி: %1$s</string>
     <string name="debug_generate_library_result_added">நூலகத்தில் %1$d உருப்படிகள் சேர்க்கப்பட்டன</string>
@@ -3380,8 +3372,6 @@
     <string name="cw_dialog_not_today_desc">நாளை மீண்டும் முகப்பில் வரும்.</string>
     <string name="search_still_searching">இன்னும் தேடுகிறது…</string>
     <string name="search_looking_on_demand">உங்கள் On Demand திரைப்படங்களும் தொடர்களும் தேடப்படுகின்றன</string>
-    <string name="auth_qr_or">அல்லது</string>
-    <string name="auth_qr_sign_in_link">இணைப்பு மூலம் உள்நுழை</string>
     <string name="player_no_previous_video">முந்தைய வீடியோ இல்லை</string>
     <string name="player_no_next_video">அடுத்த வீடியோ இல்லை</string>
     <string name="setup_adb_connect_intro">டெவலப்பர் விருப்பங்கள் → வயர்லெஸ் பிழைத்திருத்தம் → இணைத்தல் குறியீடு மூலம் சாதனத்தை இணை என்பதில் உள்ள இணைத்தல் முகவரியையும் குறியீட்டையும் பயன்படுத்தவும்; பிறகு வயர்லெஸ் பிழைத்திருத்தத்தின் முதன்மைத் திரையில் உள்ள முகவரியுடன் இணைக்கவும் (அதன் போர்ட் வேறு). கீழே PORT என்பதை அந்த இணைப்பு போர்ட்டால் மாற்றவும்.</string>

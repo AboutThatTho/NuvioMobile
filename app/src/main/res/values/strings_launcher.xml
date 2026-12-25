@@ -228,6 +228,7 @@
 <string name="setup_scan_body">We\'ll get you signed in to Nuvio and make Nuvio Launcher your device\'s home screen.</string>
 <string name="mobile_welcome_title">Sign In to Nuvio</string>
 <string name="mobile_welcome_body">Bring your add-ons, library and watch progress to this device.</string>
+<string name="mobile_link_private">You sign in on Nuvio\'s own page. This app never sees your password.</string>
 <string name="setup_failed_retry">Press Try Again on your phone, or choose ? for help.</string>
 <string name="setup_phone_late">Phone not connecting? Choose ? for help.</string>
 <string name="setup_help_title">Need Help?</string>

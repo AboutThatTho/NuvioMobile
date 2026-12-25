@@ -1577,13 +1577,6 @@
     <string name="debug_member_tier_two">Apoiador+</string>
     <string name="debug_buffer_logs_title">Ativar Logs de Buffer</string>
     <string name="debug_buffer_logs_subtitle">Envia relatórios periódicos de carregamento do vídeo para o sistema (logcat). Desativado por padrão.</string>
-    <string name="debug_section_account">Conta</string>
-    <string name="debug_manual_signin_title">Login Manual</string>
-    <string name="debug_manual_signin_subtitle">Entre com e-mail e senha (Supabase).</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Senha</string>
-    <string name="debug_signing_in">Entrando\u2026</string>
-    <string name="debug_sign_in">Entrar</string>
     <string name="debug_error_dialog_title">Erro de Reprodução</string>
     <string name="debug_error_dialog_subtitle">Ocorreu um erro durante a reprodução.\n\nErro: Teste simulado (não é uma falha real). A fonte retornou HTTP 503.</string>
     <string name="debug_dismiss">Fechar</string>
@@ -2492,7 +2485,6 @@
     <string name="cd_collapse">Recolher %1$s</string>
     <string name="cd_qr_login">Código QR de login</string>
 
-    <string name="debug_signin_success">Login realizado com sucesso</string>
     <string name="debug_generate_description">Item %1$s gerado em debug #%2$d</string>
     <string name="debug_generate_result_failed">Falha: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d itens adicionados à biblioteca</string>
@@ -3424,8 +3416,6 @@
     <string name="cw_dialog_not_today_desc">Volta ao Início amanhã.</string>
     <string name="search_still_searching">Ainda procurando…</string>
     <string name="search_looking_on_demand">Procurando nos seus filmes e séries On Demand</string>
-    <string name="auth_qr_or">ou</string>
-    <string name="auth_qr_sign_in_link">Entrar com link</string>
     <string name="player_no_previous_video">Não há vídeo anterior</string>
     <string name="player_no_next_video">Não há próximo vídeo</string>
     <string name="setup_adb_connect_intro">Use o endereço e o código de pareamento em Opções do desenvolvedor → Depuração por Wi-Fi → Parear dispositivo com código de pareamento e depois conecte usando o endereço da tela principal de Depuração por Wi-Fi (a porta é diferente). Substitua PORT abaixo por essa porta de conexão.</string>

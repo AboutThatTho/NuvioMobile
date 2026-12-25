@@ -167,9 +167,10 @@ fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignI
     fun phoneAccounts() = if (fromSettings) emptyList() else PhoneAccount.entries.filter {
         it != PhoneAccount.SYNC || (isSignedIn() && sync?.needsAsking() == true)
     }
-    // Said yes to Setup Sync on the phone: its page only shows when there's something to ask or tell.
+    // Said yes to Setup Sync on the phone: its page only shows when there's something to ask or tell. With our own server
+    // there always is, the recovery code.
     var syncOnPhone by remember { mutableStateOf(false) }
-    fun syncSettled() = syncOnPhone && sync?.state?.value?.let { it.enabled && !it.busy && it.prompt == null } == true
+    fun syncSettled() = syncOnPhone && sync?.vault == null && sync?.state?.value?.let { it.enabled && !it.busy && it.prompt == null } == true
     var beforeSync by remember { mutableStateOf(Stage.WELCOME) }
     var afterSync by remember { mutableStateOf<() -> Unit>({}) }
     /** Shows Setup Sync's page once, then goes on. Nothing about it without a Nuvio account ([isSignedIn]). */

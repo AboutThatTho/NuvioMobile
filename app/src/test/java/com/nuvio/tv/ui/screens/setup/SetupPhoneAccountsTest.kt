@@ -13,12 +13,14 @@ import com.nuvio.tv.core.launcher.PhoneAccountBridge
 import com.nuvio.tv.core.launcher.PhoneAccountStep
 import com.nuvio.tv.core.launcher.PhonePairingSession
 import com.nuvio.tv.core.launcher.SetupStep
+import com.nuvio.tv.livetv.sync.DriveSyncState
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import java.net.HttpURLConnection
 import java.net.URL
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.json.JSONObject
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -114,6 +116,21 @@ class SetupPhoneAccountsTest {
         compose.waitForIdle()
         assertEquals(listOf("finished"), calls)
         assertNull(PhoneAccountBridge.status())
+    }
+
+    @Test fun `with our own server a yes turns Setup Sync on and moves on, without a code on the phone`() {
+        val sync = mockk<LiveTvCloudSync>(relaxed = true) {
+            every { vault } returns mockk(relaxed = true)
+            every { connection } returns MutableStateFlow(DriveSyncState(available = true))
+        }
+        compose.setContent { SetupPhoneAccounts(true, { listOf(PhoneAccount.SYNC) }, sync, { calls += "sync $it" }, { calls += "finished" }) }
+        compose.waitForIdle()
+        assertEquals(PhoneAccountStep(PhoneAccount.SYNC, locked = true), PhoneAccountBridge.step.value)
+        PhoneAccountBridge.answer("sync", true)
+        compose.waitForIdle()
+        assertEquals(listOf("sync true", "finished"), calls)
+        verify(exactly = 1) { sync.connect() }
+        verify(exactly = 0) { sync.cancelConnect() }
     }
 
     @Test fun `Setup Sync's page shows only with a Nuvio account`() {

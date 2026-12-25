@@ -195,6 +195,7 @@
     <string name="setup_skip_launcher">"דילוג על הגדרת הלאנצ׳ר"</string>
     <string name="mobile_welcome_title">"התחברות ל-Nuvio"</string>
     <string name="mobile_welcome_body">"העבירו למכשיר הזה את התוספים, הספרייה והתקדמות הצפייה שלכם."</string>
+    <string name="mobile_link_private">ההתחברות מתבצעת בדף של Nuvio עצמו. האפליקציה הזו לעולם לא רואה את הסיסמה שלך.</string>
     <string name="wizard_status_home">"אפליקציית מסך הבית"</string>
     <string name="wizard_status_override">"עקיפת לחצן Home"</string>
     <string name="wizard_turn_on_override">"הפעלת עקיפת לחצן Home"</string>

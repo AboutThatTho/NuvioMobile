@@ -1369,13 +1369,6 @@
     <string name="debug_sync_code_subtitle">إظهار أزرار إنشاء/إدخال رمز المزامنة في إعدادات الحساب</string>
     <string name="debug_buffer_logs_title">تفعيل سجلات BUFFER</string>
     <string name="debug_buffer_logs_subtitle">إرسال تشخيصات دورية للمخزن المؤقت في المشغل إلى logcat (معطّل افتراضيًا)</string>
-    <string name="debug_section_account">الحساب</string>
-    <string name="debug_manual_signin_title">تسجيل دخول يدوي</string>
-    <string name="debug_manual_signin_subtitle">تسجيل الدخول بالبريد الإلكتروني وكلمة المرور (Supabase auth)</string>
-    <string name="debug_email_placeholder">البريد الإلكتروني</string>
-    <string name="debug_password_placeholder">كلمة المرور</string>
-    <string name="debug_signing_in">جارٍ تسجيل الدخول\u2026</string>
-    <string name="debug_sign_in">تسجيل الدخول</string>
     <string name="debug_error_dialog_title">خطأ في التشغيل</string>
     <string name="debug_error_dialog_subtitle">حدث خطأ أثناء التشغيل.\n\nخطأ: خطأ تجريبي محاكًى - هذا ليس فشلًا حقيقيًا. المصدر أعاد رمز HTTP 503 (الخدمة غير متوفرة).</string>
     <string name="debug_dismiss">إغلاق</string>
@@ -2207,7 +2200,6 @@
     <string name="cd_qr_login">رمز QR لتسجيل الدخول</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">تم تسجيل الدخول بنجاح</string>
     <string name="debug_generate_description">عنصر %1$s مُنشأ للتصحيح #%2$d</string>
     <string name="debug_generate_result_failed">فشل: %1$s</string>
     <string name="debug_generate_library_result_added">تمت إضافة %1$d عنصر إلى المكتبة</string>
@@ -3420,8 +3412,6 @@
     <string name="cw_dialog_not_today_desc">سيعود إلى الرئيسية غدًا.</string>
     <string name="search_still_searching">ما زال البحث جاريًا…</string>
     <string name="search_looking_on_demand">جارٍ البحث في أفلامك ومسلسلاتك في On Demand</string>
-    <string name="auth_qr_or">أو</string>
-    <string name="auth_qr_sign_in_link">تسجيل الدخول برابط</string>
     <string name="player_no_previous_video">لا يوجد فيديو سابق</string>
     <string name="player_no_next_video">لا يوجد فيديو تالٍ</string>
     <string name="setup_adb_connect_intro">استخدم عنوان الإقران ورمزه من خيارات المطوّرين ← تصحيح الأخطاء اللاسلكي ← إقران الجهاز باستخدام رمز الإقران، ثم اتصل بالعنوان الظاهر في الشاشة الرئيسية لتصحيح الأخطاء اللاسلكي (منفذه مختلف). استبدل PORT أدناه بمنفذ الاتصال هذا.</string>

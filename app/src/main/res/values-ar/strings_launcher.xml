@@ -197,6 +197,7 @@
     <string name="setup_skip_launcher">"تخطي إعداد المشغّل"</string>
     <string name="mobile_welcome_title">"تسجيل الدخول إلى Nuvio"</string>
     <string name="mobile_welcome_body">"انقل إضافاتك ومكتبتك وتقدّم مشاهدتك إلى هذا الجهاز."</string>
+    <string name="mobile_link_private">تسجّل الدخول على صفحة Nuvio نفسها. لا يرى هذا التطبيق كلمة مرورك أبدًا.</string>
     <string name="wizard_status_home">"تطبيق الشاشة الرئيسية"</string>
     <string name="wizard_status_override">"تجاوز زر Home"</string>
     <string name="wizard_turn_on_override">"تشغيل تجاوز زر Home"</string>

@@ -1542,13 +1542,6 @@
     <string name="debug_member_tier_two">Người tài trợ cao cấp</string>
     <string name="debug_buffer_logs_title">Bật nhật ký BỘ ĐỆM</string>
     <string name="debug_buffer_logs_subtitle">Ghi định kỳ thông tin chẩn đoán bộ đệm của trình phát vào logcat (đã tắt theo mặc định)</string>
-    <string name="debug_section_account">Tài khoản</string>
-    <string name="debug_manual_signin_title">Đăng nhập thủ công</string>
-    <string name="debug_manual_signin_subtitle">Đăng nhập bằng email và mật khẩu (Xác thực Supabase)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Mật khẩu</string>
-    <string name="debug_signing_in">Đang đăng nhập\u2026</string>
-    <string name="debug_sign_in">Đăng nhập</string>
     <string name="debug_error_dialog_title">Lỗi phát lại</string>
     <string name="debug_error_dialog_subtitle">Đã xảy ra lỗi trong quá trình phát lại.\n\nLỗi: Lỗi mô phỏng để kiểm tra - đây không phải lỗi thực. Nguồn trả về HTTP 503 (Dịch vụ không khả dụng).</string>
     <string name="debug_dismiss">Bỏ qua</string>
@@ -2403,7 +2396,6 @@
     <string name="cd_expand">Mở rộng %1$s</string>
     <string name="cd_collapse">Thu gọn %1$s</string>
     <string name="cd_qr_login">Mã QR đăng nhập</string>
-    <string name="debug_signin_success">Đăng nhập thành công</string>
     <string name="debug_generate_description">Mục %1$s được tạo để gỡ lỗi #%2$d</string>
     <string name="debug_generate_result_failed">Thất bại: %1$s</string>
     <string name="debug_generate_library_result_added">Đã thêm %1$d mục vào thư viện</string>
@@ -3259,8 +3251,6 @@
     <string name="cw_dialog_not_today_desc">Ngày mai sẽ trở lại Trang chủ.</string>
     <string name="search_still_searching">Vẫn đang tìm…</string>
     <string name="search_looking_on_demand">Đang xem qua phim và phim bộ On Demand của bạn</string>
-    <string name="auth_qr_or">hoặc</string>
-    <string name="auth_qr_sign_in_link">Đăng nhập bằng liên kết</string>
     <string name="player_no_previous_video">Không có video trước</string>
     <string name="player_no_next_video">Không có video tiếp theo</string>
     <string name="setup_adb_connect_intro">Dùng địa chỉ và mã ghép nối trong Tùy chọn cho nhà phát triển → Gỡ lỗi qua Wi-Fi → Ghép nối thiết bị bằng mã ghép nối, sau đó kết nối bằng địa chỉ trên màn hình chính của Gỡ lỗi qua Wi-Fi (cổng ở đó khác). Thay PORT bên dưới bằng cổng kết nối đó.</string>

@@ -533,11 +533,17 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/sync
 
+- `DeviceSecret.kt`: DeviceSecret, AndroidDeviceSecret
 - `DiscoverSync.kt`: DiscoverSync, DiscoverList
-- `DriveSetupFile.kt`: DriveSave, DriveCopy, DriveSetupFile
+- `DriveSetupFile.kt`: DriveSetupFile
 - `LauncherDeviceBackup.kt`: LauncherDeviceBackup
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
 - `NuTubeListMerge.kt`: NuTubeListMerge
+- `SetupLock.kt`: SetupLock
+- `SetupServer.kt`: SetupRefused, url64(), fromUrl64(), SetupServer
+- `SetupStore.kt`: DriveSave, DriveCopy, SetupStore
+- `SetupVault.kt`: SetupJoin, SetupApproval, SetupVault
+- `SetupVaultDialogs.kt`: SyncDialog(), SetupJoinDialog(), SetupApproveDialog(), SetupCodeDialog(), SetupMovedDialog()
 
 ## tv/livetv/thumbs
 
@@ -595,6 +601,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileHold.kt`: mobileHold()
 - `MobileHomeHero.kt`: MobileHeroRatings, MobileHomeHero()
 - `MobileHomeRows.kt`: LocalMobileSeeAll, MobileRowArrow(), LocalMobileNoHero, MobileFolderHeader()
+- `MobileLinkSignIn.kt`: MobileLinkSignIn()
 - `MobileMenuPill.kt`: rememberMenuPillAlways(), LocalPageHasPill, LocalBackBesidePill, backBesidePill(), besideMenuPill(), underMenuPill(), menuLook(), besideSystemButtons(), systemButtonsHeight()
 - `MobileMode.kt`: MobileMode, rememberIsMobileView(), rememberIsCompact(), rememberMultiviewOffered(), TABLET_DP, rememberIsPhoneDevice()
 - `MobileNoHighlight.kt`: noTouchHighlight(), mayKeepFocus()
@@ -1351,6 +1358,9 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherDeviceBackupTest.kt`: LauncherDeviceBackupTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
 - `NuTubeListMergeTest.kt`: NuTubeListMergeTest
+- `SetupLockTest.kt`: SetupLockTest
+- `SetupVaultDialogsTest.kt`: SetupVaultDialogsTest
+- `SetupVaultServerTest.kt`: SetupVaultServerTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/thumbs
 
@@ -1421,6 +1431,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/account
 
 - `AccountServerEntryTest.kt`: AccountServerEntryTest
+- `LinkSignInWaitTest.kt`: LinkSignInWaitTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/ambient
 
@@ -1482,6 +1493,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LongButtonNamesTest.kt`: LongButtonNamesTest
 - `SettingsScreenHarness.kt`: SettingsTestApp, SettingsScreenHarness
 - `SettingsScreenTest.kt`: SettingsScreenTest
+- `SetupSyncRowsTest.kt`: SetupSyncRowsTest
 - `ThemePicturesTest.kt`: ThemePicturesTest
 - `ThemeSamplePageTest.kt`: ThemeSamplePageTest
 - `ThemeUploadPageTest.kt`: ThemeUploadPageTest
@@ -3345,7 +3357,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AccountSignOutConfirmationDialog.kt`: AccountSignOutConfirmationDialog()
 - `AccountUiState.kt`: AccountConnectedStats, ProfileSyncStats, SyncOverview, AccountUiState
 - `AccountViewModel.kt`: AccountViewModel
-- `AuthQrSignInScreen.kt`: AuthQrSignInScreen(), MobileLinkSignIn(), AuthEmailLoginForm()
+- `AuthQrSignInScreen.kt`: AuthQrSignInScreen(), AuthEmailLoginForm(), AuthTermsAcknowledgement()
 - `InputField.kt`: InputField()
 - `ServerConnectionDialogs.kt`: ServerOptionsMenuHost()
 - `ServerConnectionViewModel.kt`: ServerConnectionUiState, ServerConnectionViewModel

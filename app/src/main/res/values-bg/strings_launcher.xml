@@ -190,6 +190,7 @@
     <string name="setup_skip_launcher">"Пропускане на настройката на стартовия екран"</string>
     <string name="mobile_welcome_title">"Вход в Nuvio"</string>
     <string name="mobile_welcome_body">"Пренесете добавките, библиотеката и напредъка си на това устройство."</string>
+    <string name="mobile_link_private">Влизате в собствената страница на Nuvio. Това приложение никога не вижда паролата ви.</string>
     <string name="wizard_status_home">"Приложение за начален екран"</string>
     <string name="wizard_status_override">"Поемане на бутона „Начало“"</string>
     <string name="wizard_turn_on_override">"Включване на поемането на бутона „Начало“"</string>

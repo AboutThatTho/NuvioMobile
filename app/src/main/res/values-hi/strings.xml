@@ -479,13 +479,6 @@
     <string name="debug_account_tab_subtitle">सेटिंग्स नेविगेशन में अकाउंट टैब दिखाएँ</string>
     <string name="debug_sync_code_title">सिंक कोड फीचर्स</string>
     <string name="debug_sync_code_subtitle">अकाउंट सेटिंग्स में Generate/Enter Sync Code बटन दिखाएँ</string>
-    <string name="debug_section_account">अकाउंट</string>
-    <string name="debug_manual_signin_title">मैन्युअल साइन इन</string>
-    <string name="debug_manual_signin_subtitle">ईमेल और पासवर्ड से साइन इन करें (Supabase auth)</string>
-    <string name="debug_email_placeholder">ईमेल</string>
-    <string name="debug_password_placeholder">पासवर्ड</string>
-    <string name="debug_signing_in">साइन इन हो रहा है\u2026</string>
-    <string name="debug_sign_in">साइन इन</string>
     <string name="debug_error_dialog_title">प्लेबैक एरर</string>
     <string name="debug_error_dialog_subtitle">प्लेबैक के दौरान एक त्रुटि हुई.\n\nError: टेस्ट सिम्युलेटेड एरर - यह वास्तविक विफलता नहीं है. सोर्स ने HTTP 503 (Service Unavailable) लौटाया.</string>
     <string name="debug_dismiss">बंद करें</string>
@@ -1863,7 +1856,6 @@
     <string name="qr_login_start_failed">"QR लॉगिन शुरू नहीं हो सका"</string>
     <string name="qr_login_signing_in">"आपको साइन इन किया जा रहा है…"</string>
     <string name="qr_login_success">"साइन इन हो गया"</string>
-    <string name="debug_signin_success">"साइन इन हो गया"</string>
     <string name="qr_login_exchange_failed">"QR साइन इन पूरा नहीं हो सका"</string>
     <string name="trakt_watch_progress_title">"देखने की प्रोग्रेस"</string>
     <string name="trakt_watch_progress_dialog_title">"देखने की प्रोग्रेस"</string>
@@ -3210,8 +3202,6 @@
     <string name="cw_dialog_not_today_desc">कल फिर होम पर दिखेगा।</string>
     <string name="search_still_searching">अभी भी खोज जारी है…</string>
     <string name="search_looking_on_demand">आपकी On Demand फ़िल्में और सीरीज़ देखी जा रही हैं</string>
-    <string name="auth_qr_or">या</string>
-    <string name="auth_qr_sign_in_link">लिंक से साइन इन करें</string>
     <string name="player_no_previous_video">कोई पिछला वीडियो नहीं</string>
     <string name="player_no_next_video">कोई अगला वीडियो नहीं</string>
     <string name="setup_adb_connect_intro">डेवलपर विकल्प → वायरलेस डीबगिंग → पेयरिंग कोड से डिवाइस पेयर करें में दिया पेयरिंग पता और कोड इस्तेमाल करें, फिर वायरलेस डीबगिंग की मुख्य स्क्रीन वाले पते से कनेक्ट करें (उसका पोर्ट अलग है)। नीचे PORT की जगह वह कनेक्शन पोर्ट लिखें।</string>

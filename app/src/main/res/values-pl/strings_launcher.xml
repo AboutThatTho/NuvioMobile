@@ -195,6 +195,7 @@
     <string name="setup_skip_launcher">"Pomiń konfigurację launchera"</string>
     <string name="mobile_welcome_title">"Zaloguj się do Nuvio"</string>
     <string name="mobile_welcome_body">"Przenieś dodatki, bibliotekę i postęp oglądania na to urządzenie."</string>
+    <string name="mobile_link_private">Logujesz się na stronie Nuvio. Ta aplikacja nigdy nie widzi Twojego hasła.</string>
     <string name="wizard_status_home">"Aplikacja ekranu głównego"</string>
     <string name="wizard_status_override">"Przejęcie przycisku Home"</string>
     <string name="wizard_turn_on_override">"Włącz przejęcie przycisku Home"</string>

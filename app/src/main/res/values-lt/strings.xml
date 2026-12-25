@@ -474,13 +474,6 @@
     <string name="debug_account_tab_subtitle">Rodyti „Paskyros“ (Account) skirtuką nustatymų navigacijoje</string>
     <string name="debug_sync_code_title">Sinchronizavimo kodo funkcijos</string>
     <string name="debug_sync_code_subtitle">Rodyti „Generuoti/Įvesti sinchronizavimo kodą“ mygtukus paskyros nustatymuose</string>
-    <string name="debug_section_account">Paskyra</string>
-    <string name="debug_manual_signin_title">Rankinis prisijungimas</string>
-    <string name="debug_manual_signin_subtitle">Prisijungti su el. paštu ir slaptažodžiu („Supabase auth“)</string>
-    <string name="debug_email_placeholder">El. paštas</string>
-    <string name="debug_password_placeholder">Slaptažodis</string>
-    <string name="debug_signing_in">Prisijungiama…</string>
-    <string name="debug_sign_in">Prisijungti</string>
     <string name="debug_error_dialog_title">Atkūrimo klaida</string>
     <string name="debug_error_dialog_subtitle">Atkūrimo metu įvyko klaida.\n\nKlaida: Bandomoji simuliuojama klaida — tai nėra tikras gedimas. Šaltinis grąžino HTTP 503 (Paslauga nepasiekiama).</string>
     <string name="debug_dismiss">Atmesti</string>
@@ -2225,7 +2218,6 @@
     <string name="cd_expand">Išskleisti %1$s</string>
     <string name="cd_collapse">Suskleisti %1$s</string>
     <string name="cd_qr_login">Prisijungimo QR kodas</string>
-    <string name="debug_signin_success">Sėkmingai prisijungta</string>
     <string name="debug_generate_description">Derinimo metu sukurtas %1$s elementas Nr. %2$d</string>
     <string name="debug_generate_result_failed">Nepavyko: %1$s</string>
     <string name="debug_generate_library_result_added">Į biblioteką pridėta elementų: %1$d</string>
@@ -3233,8 +3225,6 @@
     <string name="cw_dialog_not_today_desc">Rytoj vėl bus pradžios ekrane.</string>
     <string name="search_still_searching">Vis dar ieškoma…</string>
     <string name="search_looking_on_demand">Peržiūrimi jūsų „On Demand“ filmai ir serialai</string>
-    <string name="auth_qr_or">arba</string>
-    <string name="auth_qr_sign_in_link">Prisijungti su nuoroda</string>
     <string name="player_no_previous_video">Nėra ankstesnio vaizdo įrašo</string>
     <string name="player_no_next_video">Nėra kito vaizdo įrašo</string>
     <string name="setup_adb_connect_intro">Naudokite susiejimo adresą ir kodą iš „Kūrėjo parinktys“ → „Belaidis derinimas“ → „Susieti įrenginį naudojant susiejimo kodą“, tada prisijunkite adresu iš pagrindinio „Belaidžio derinimo“ ekrano (jo prievadas kitas). Toliau vietoj PORT įrašykite tą ryšio prievadą.</string>

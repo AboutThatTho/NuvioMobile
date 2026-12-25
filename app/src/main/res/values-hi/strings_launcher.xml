@@ -187,6 +187,7 @@
     <string name="setup_skip_launcher">"लॉन्चर सेटअप छोड़ें"</string>
     <string name="mobile_welcome_title">"Nuvio में साइन इन करें"</string>
     <string name="mobile_welcome_body">"अपने ऐड-ऑन, लाइब्रेरी और देखने की प्रगति इस डिवाइस पर लाएँ।"</string>
+    <string name="mobile_link_private">आप Nuvio के अपने पेज पर साइन इन करते हैं। यह ऐप आपका पासवर्ड कभी नहीं देखता।</string>
     <string name="wizard_status_home">"होम ऐप"</string>
     <string name="wizard_status_override">"होम बटन ओवरराइड"</string>
     <string name="wizard_turn_on_override">"होम बटन ओवरराइड चालू करें"</string>

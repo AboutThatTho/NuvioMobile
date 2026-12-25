@@ -1506,13 +1506,6 @@
     <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Activează jurnalele BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Trimite periodic diagnosticele de buffer ale playerului în logcat (dezactivat implicit)</string>
-    <string name="debug_section_account">Cont</string>
-    <string name="debug_manual_signin_title">Conectare manuală</string>
-    <string name="debug_manual_signin_subtitle">Conectează-te cu email și parolă (autentificare Supabase)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Parolă</string>
-    <string name="debug_signing_in">Se conectează\u2026</string>
-    <string name="debug_sign_in">Conectare</string>
     <string name="debug_error_dialog_title">Eroare de redare</string>
     <string name="debug_error_dialog_subtitle">A apărut o eroare în timpul redării.\n\nEroare: Eroare simulată de test - nu este o problemă reală. Sursa a returnat HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Închide</string>
@@ -2341,7 +2334,6 @@
     <string name="cd_expand">Extinde %1$s</string>
     <string name="cd_collapse">Restrânge %1$s</string>
     <string name="cd_qr_login">Cod QR de conectare</string>
-    <string name="debug_signin_success">Conectare reușită</string>
     <string name="debug_generate_description">Element %1$s generat pentru debug #%2$d</string>
     <string name="debug_generate_result_failed">Eșuat: %1$s</string>
     <string name="debug_generate_library_result_added">S-au adăugat %1$d elemente în bibliotecă</string>
@@ -3253,8 +3245,6 @@
     <string name="cw_dialog_not_today_desc">Revine mâine pe Acasă.</string>
     <string name="search_still_searching">Încă se caută…</string>
     <string name="search_looking_on_demand">Se caută în filmele și serialele dvs. On Demand</string>
-    <string name="auth_qr_or">sau</string>
-    <string name="auth_qr_sign_in_link">Autentificare cu link</string>
     <string name="player_no_previous_video">Niciun videoclip anterior</string>
     <string name="player_no_next_video">Niciun videoclip următor</string>
     <string name="setup_adb_connect_intro">Folosiți adresa și codul de asociere din Opțiuni pentru dezvoltatori → Depanare wireless → Asociați dispozitivul cu un cod de asociere, apoi conectați-vă cu adresa de pe ecranul principal Depanare wireless (portul este altul). Înlocuiți PORT de mai jos cu acel port de conectare.</string>

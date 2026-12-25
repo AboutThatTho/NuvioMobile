@@ -1554,13 +1554,6 @@
     <string name="debug_member_tier_two">Podupiratelj+</string>
     <string name="debug_buffer_logs_title">Omogući BUFFER zapise</string>
     <string name="debug_buffer_logs_subtitle">Periodički ispisuj dijagnostiku međuspremnika playera u logcat (isključeno prema zadanim postavkama)</string>
-    <string name="debug_section_account">Račun</string>
-    <string name="debug_manual_signin_title">Ručna prijava</string>
-    <string name="debug_manual_signin_subtitle">Prijava e-mailom i lozinkom (Supabase autentifikacija)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Lozinka</string>
-    <string name="debug_signing_in">Prijava\u2026</string>
-    <string name="debug_sign_in">Prijavi se</string>
     <string name="debug_error_dialog_title">Pogreška reprodukcije</string>
     <string name="debug_error_dialog_subtitle">Došlo je do pogreške tijekom reprodukcije.\n\nPogreška: testna simulirana pogreška – ovo nije stvarni kvar. Izvor je vratio HTTP 503 (Usluga nedostupna).</string>
     <string name="debug_dismiss">Odbaci</string>
@@ -2453,7 +2446,6 @@
     <string name="cd_collapse">Sažmi %1$s</string>
     <string name="cd_qr_login">QR kôd za prijavu</string>
 
-    <string name="debug_signin_success">Prijava uspješna</string>
     <string name="debug_generate_description">Debug-generirana stavka %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Neuspjelo: %1$s</string>
     <string name="debug_generate_library_result_added">U biblioteku dodano stavki: %1$d</string>
@@ -3364,8 +3356,6 @@
     <string name="cw_dialog_not_today_desc">Sutra se vraća na početni zaslon.</string>
     <string name="search_still_searching">Još tražim…</string>
     <string name="search_looking_on_demand">Pretraživanje vaših On Demand filmova i serija</string>
-    <string name="auth_qr_or">ili</string>
-    <string name="auth_qr_sign_in_link">Prijava poveznicom</string>
     <string name="player_no_previous_video">Nema prethodnog videozapisa</string>
     <string name="player_no_next_video">Nema sljedećeg videozapisa</string>
     <string name="setup_adb_connect_intro">Upotrijebite adresu i kod za uparivanje iz Opcije za razvojne programere → Bežično otklanjanje pogrešaka → Uparite uređaj pomoću koda za uparivanje, a zatim se povežite adresom s glavnog zaslona Bežičnog otklanjanja pogrešaka (priključak je drugačiji). Ispod zamijenite PORT tim priključkom za povezivanje.</string>

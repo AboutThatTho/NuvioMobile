@@ -1107,13 +1107,6 @@
     <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Aktivera BUFFER-loggning</string>
     <string name="debug_buffer_logs_subtitle">Skriv regelbundet diagnostik om spelarens buffert till logcat (av som standard).</string>
-    <string name="debug_section_account">Konto</string>
-    <string name="debug_manual_signin_title">Manuell inloggning</string>
-    <string name="debug_manual_signin_subtitle">Logga in med e-post och lösenord (Supabase-autentisering)</string>
-    <string name="debug_email_placeholder">E-post</string>
-    <string name="debug_password_placeholder">Lösenord</string>
-    <string name="debug_signing_in">Loggar in\u2026</string>
-    <string name="debug_sign_in">Logga in</string>
     <string name="debug_error_dialog_title">Uppspelningsfel</string>
     <string name="debug_error_dialog_subtitle">Ett fel uppstod under uppspelning.\n\nFel: Testsimulerat fel – detta är inte ett riktigt fel. Källan returnerade HTTP 503 (Tjänst ej tillgänglig).</string>
     <string name="debug_dismiss">Avfärda</string>
@@ -2838,7 +2831,6 @@
     <string name="cd_qr_login">QR-kod för inloggning</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Inloggad</string>
     <string name="debug_generate_description">Debug-genererat %1$s objekt #%2$d</string>
     <string name="debug_generate_result_failed">Misslyckades: %1$s</string>
     <string name="debug_generate_library_result_added">Lade till %1$d objekt i biblioteket</string>
@@ -4097,8 +4089,6 @@
     <string name="cw_dialog_not_today_desc">Tillbaka på startsidan i morgon.</string>
     <string name="search_still_searching">Söker fortfarande…</string>
     <string name="search_looking_on_demand">Går igenom dina On Demand-filmer och -serier</string>
-    <string name="auth_qr_or">eller</string>
-    <string name="auth_qr_sign_in_link">Logga in med länk</string>
     <string name="player_no_previous_video">Ingen tidigare video</string>
     <string name="player_no_next_video">Ingen nästa video</string>
     <string name="setup_adb_connect_intro">Använd parkopplingsadressen och koden under Utvecklaralternativ → Trådlös felsökning → Parkoppla enhet med parkopplingskod och anslut sedan med adressen på huvudskärmen för Trådlös felsökning (porten är en annan). Byt ut PORT nedan mot den anslutningsporten.</string>

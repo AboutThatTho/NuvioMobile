@@ -1326,13 +1326,6 @@
     <string name="debug_member_tier_two">সাপোর্টার+</string>
     <string name="debug_buffer_logs_title">BUFFER লগ চালু করুন</string>
     <string name="debug_buffer_logs_subtitle">লগক্যাটে পিরিয়ডিক প্লেয়ার বাফার ডায়াগনস্টিকস এমিট করুন (ডিফল্টভাবে বন্ধ থাকে)</string>
-    <string name="debug_section_account">অ্যাকাউন্ট</string>
-    <string name="debug_manual_signin_title">ম্যানুয়াল সাইন ইন</string>
-    <string name="debug_manual_signin_subtitle">ইমেইল এবং পাসওয়ার্ড দিয়ে সাইন ইন করুন (Supabase অথেন্টিকেশন)</string>
-    <string name="debug_email_placeholder">ইমেইল</string>
-    <string name="debug_password_placeholder">পাসওয়ার্ড</string>
-    <string name="debug_signing_in">সাইন ইন করা হচ্ছে…</string>
-    <string name="debug_sign_in">সাইন ইন</string>
     <string name="debug_error_dialog_title">প্লেব্যাক এরর</string>
     <string name="debug_error_dialog_subtitle">প্লেব্যাক চলাকালীন একটি সমস্যা হয়েছে।\n\nএরর: টেস্ট সিমুলেটেড এরর - এটি কোনো আসল সমস্যা নয়। সোর্স HTTP 503 (Service Unavailable) রিটার্ন করেছে।</string>
     <string name="debug_dismiss">ডিসমিস</string>
@@ -2066,7 +2059,6 @@
     <string name="cd_expand">%1$s সম্প্রসারিত করুন</string>
     <string name="cd_collapse">%1$s কোল্যাপ্স করুন</string>
     <string name="cd_qr_login">QR লগইন কোড</string>
-    <string name="debug_signin_success">সফলভাবে সাইন ইন হয়েছে</string>
     <string name="debug_generate_description">ডিবাগ-জেনারেটেড %1$s আইটেম #%2$d</string>
     <string name="debug_generate_result_failed">ব্যর্থ: %1$s</string>
     <string name="debug_generate_library_result_added">লাইব্রেরিতে %1$dটি আইটেম যোগ করা হয়েছে</string>
@@ -3170,8 +3162,6 @@
     <string name="cw_dialog_not_today_desc">কাল আবার হোমে আসবে।</string>
     <string name="search_still_searching">এখনও খোঁজা হচ্ছে…</string>
     <string name="search_looking_on_demand">আপনার On Demand মুভি ও সিরিজ দেখা হচ্ছে</string>
-    <string name="auth_qr_or">অথবা</string>
-    <string name="auth_qr_sign_in_link">লিঙ্ক দিয়ে সাইন ইন</string>
     <string name="player_no_previous_video">আগের কোনো ভিডিও নেই</string>
     <string name="player_no_next_video">পরের কোনো ভিডিও নেই</string>
     <string name="setup_adb_connect_intro">ডেভেলপার অপশন → ওয়্যারলেস ডিবাগিং → পেয়ারিং কোড দিয়ে ডিভাইস পেয়ার করুন থেকে পেয়ারিং ঠিকানা ও কোড ব্যবহার করুন, তারপর ওয়্যারলেস ডিবাগিং-এর মূল স্ক্রিনের ঠিকানা দিয়ে সংযুক্ত হন (এর পোর্ট আলাদা)। নিচে PORT-এর জায়গায় সেই সংযোগ পোর্ট বসান।</string>

@@ -1482,13 +1482,6 @@
     <string name="debug_member_tier_two">Apoiante+</string>
     <string name="debug_buffer_logs_title">Ativar registos de BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Emitir diagnósticos periódicos do buffer do leitor para o logcat (desativado por predefinição)</string>
-    <string name="debug_section_account">Conta</string>
-    <string name="debug_manual_signin_title">Iniciar sessão manualmente</string>
-    <string name="debug_manual_signin_subtitle">Iniciar sessão com e-mail e palavra-passe (autenticação Supabase)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Palavra-passe</string>
-    <string name="debug_signing_in">A iniciar sessão\u2026</string>
-    <string name="debug_sign_in">Iniciar sessão</string>
     <string name="debug_error_dialog_title">Erro de reprodução</string>
     <string name="debug_error_dialog_subtitle">Ocorreu um erro durante a reprodução.\n\nErro: Erro simulado de teste - esta não é uma falha real. A fonte devolveu HTTP 503 (Serviço Indisponível).</string>
     <string name="debug_dismiss">Ignorar</string>
@@ -2312,7 +2305,6 @@
     <string name="cd_expand">Expandir %1$s</string>
     <string name="cd_collapse">Recolher %1$s</string>
     <string name="cd_qr_login">Código de início de sessão por QR</string>
-    <string name="debug_signin_success">Sessão iniciada com sucesso</string>
     <string name="debug_generate_description">Item %1$s #%2$d gerado por depuração</string>
     <string name="debug_generate_result_failed">Falha: %1$s</string>
     <string name="debug_generate_library_result_added">Adicionados %1$d itens à biblioteca</string>
@@ -3261,8 +3253,6 @@
     <string name="cw_dialog_not_today_desc">Volta ao Início amanhã.</string>
     <string name="search_still_searching">Ainda a procurar…</string>
     <string name="search_looking_on_demand">A procurar nos seus filmes e séries On Demand</string>
-    <string name="auth_qr_or">ou</string>
-    <string name="auth_qr_sign_in_link">Iniciar sessão com ligação</string>
     <string name="player_no_previous_video">Não há vídeo anterior</string>
     <string name="player_no_next_video">Não há vídeo seguinte</string>
     <string name="setup_adb_connect_intro">Use o endereço e o código de emparelhamento em Opções de programador → Depuração sem fios → Emparelhar dispositivo com código de emparelhamento e depois ligue-se com o endereço do ecrã principal de Depuração sem fios (a porta é diferente). Substitua PORT abaixo por essa porta de ligação.</string>

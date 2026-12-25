@@ -1538,13 +1538,6 @@
     <string name="debug_member_tier_two">Támogató+</string>
     <string name="debug_buffer_logs_title">BUFFER naplók engedélyezése</string>
     <string name="debug_buffer_logs_subtitle">Időszakos lejátszó puffer diagnosztika küldése a logcat-be (alapértelmezés szerint kikapcsolva)</string>
-    <string name="debug_section_account">Fiók</string>
-    <string name="debug_manual_signin_title">Kézi bejelentkezés</string>
-    <string name="debug_manual_signin_subtitle">Bejelentkezés e-maillel és jelszóval (Supabase hitelesítés)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Jelszó</string>
-    <string name="debug_signing_in">Bejelentkezés...</string>
-    <string name="debug_sign_in">Bejelentkezés</string>
     <string name="debug_error_dialog_title">Lejátszási hiba</string>
     <string name="debug_error_dialog_subtitle">Hiba történt a lejátszás során.\n\nHiba: Szimulált teszthiba – ez nem valódi összeomlás. A forrás HTTP 503 (Service Unavailable) kódot küldött.</string>
     <string name="debug_dismiss">Bezárás</string>
@@ -2399,7 +2392,6 @@
     <string name="cd_expand">Kibontás: %1$s</string>
     <string name="cd_collapse">Összecsukás: %1$s</string>
     <string name="cd_qr_login">QR-kódos bejelentkezés</string>
-    <string name="debug_signin_success">Sikeres bejelentkezés</string>
     <string name="debug_generate_description">Debug-generált %1$s elem #%2$d</string>
     <string name="debug_generate_result_failed">Sikertelen: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d elem hozzáadva a könyvtárhoz</string>
@@ -3246,8 +3238,6 @@
     <string name="cw_dialog_not_today_desc">Holnap visszakerül a kezdőlapra.</string>
     <string name="search_still_searching">Még keresés folyik…</string>
     <string name="search_looking_on_demand">On Demand filmjeid és sorozataid átnézése</string>
-    <string name="auth_qr_or">vagy</string>
-    <string name="auth_qr_sign_in_link">Bejelentkezés linkkel</string>
     <string name="player_no_previous_video">Nincs előző videó</string>
     <string name="player_no_next_video">Nincs következő videó</string>
     <string name="setup_adb_connect_intro">Használd a párosítási címet és kódot a Fejlesztői beállítások → Vezeték nélküli hibakeresés → Eszköz párosítása párosítási kóddal menüből, majd csatlakozz a Vezeték nélküli hibakeresés főképernyőjén látható címmel (annak portja más). Lent a PORT helyére ezt a csatlakozási portot írd.</string>

@@ -192,6 +192,7 @@
     <string name="setup_skip_launcher">"Пропустити налаштування лаунчера"</string>
     <string name="mobile_welcome_title">"Увійти в Nuvio"</string>
     <string name="mobile_welcome_body">"Перенесіть додатки, бібліотеку та прогрес перегляду на цей пристрій."</string>
+    <string name="mobile_link_private">Ви входите на сторінці самого Nuvio. Цей застосунок ніколи не бачить ваш пароль.</string>
     <string name="wizard_status_home">"Головний застосунок"</string>
     <string name="wizard_status_override">"Перехоплення кнопки «Додому»"</string>
     <string name="wizard_turn_on_override">"Увімкнути перехоплення кнопки «Додому»"</string>

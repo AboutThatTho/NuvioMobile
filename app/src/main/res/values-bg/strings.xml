@@ -1392,13 +1392,6 @@
     <string name="debug_member_tier_two">Поддръжник+</string>
     <string name="debug_buffer_logs_title">Активиране на BUFFER Logs</string>
     <string name="debug_buffer_logs_subtitle">Изпращане на периодична диагностика на буфера на плейъра към logcat (по подразбиране е деактивирано)</string>
-    <string name="debug_section_account">Акаунт</string>
-    <string name="debug_manual_signin_title">Ръчно влизане</string>
-    <string name="debug_manual_signin_subtitle">Влезте с имейл и парола (Supabase auth)</string>
-    <string name="debug_email_placeholder">Имейл</string>
-    <string name="debug_password_placeholder">Парола</string>
-    <string name="debug_signing_in">Влизане\u2026</string>
-    <string name="debug_sign_in">Вход</string>
     <string name="debug_error_dialog_title">Грешка при възпроизвеждане</string>
     <string name="debug_error_dialog_subtitle">Възникна грешка по време на възпроизвеждане.\n\nГрешка: Тест, симулиран при грешка - това не е реална повреда. Източникът върна HTTP 503 (Услугата е недостъпна).</string>
     <string name="debug_dismiss">Отхвърляне</string>
@@ -2189,7 +2182,6 @@
     <string name="cd_expand">Разгъване на %1$s</string>
     <string name="cd_collapse">Свиване на %1$s</string>
     <string name="cd_qr_login">QR код за вход</string>
-    <string name="debug_signin_success">Влизането е осъществено успешно</string>
     <string name="debug_generate_description">Генериран от грешки %1$s елемент #%2$d</string>
     <string name="debug_generate_result_failed">Неуспешно: %1$s</string>
     <string name="debug_generate_library_result_added">Добавени са %1$d елемента към библиотеката</string>
@@ -3259,8 +3251,6 @@
     <string name="cw_dialog_not_today_desc">Утре пак ще е на началния екран.</string>
     <string name="search_still_searching">Все още се търси…</string>
     <string name="search_looking_on_demand">Преглеждат се вашите филми и сериали On Demand</string>
-    <string name="auth_qr_or">или</string>
-    <string name="auth_qr_sign_in_link">Вход с връзка</string>
     <string name="player_no_previous_video">Няма предишно видео</string>
     <string name="player_no_next_video">Няма следващо видео</string>
     <string name="setup_adb_connect_intro">Използвайте адреса и кода за сдвояване от Опции за програмисти → Отстраняване на грешки през Wi-Fi → Сдвояване на устройство с код за сдвояване, а после се свържете с адреса от главния екран на Отстраняване на грешки през Wi-Fi (портът е различен). Заменете PORT по-долу с този порт за връзка.</string>

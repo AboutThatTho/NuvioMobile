@@ -355,6 +355,51 @@ class SyncComparisonCacheRecoveryTest {
         assertEquals(0, server.saves)
     }
 
+    // ------------------------------------------------------------------ moving to our own server
+
+    private fun newVault(signedIn: Boolean = true, id: String? = "vault_a") = mockk<SetupVault>(relaxed = true) {
+        every { state } returns MutableStateFlow(DriveSyncState(available = true))
+        every { this@mockk.account } returns MutableStateFlow(id?.let { DriveAccount(it, null) })
+        every { this@mockk.signedIn } returns signedIn
+    }
+
+    @Test fun `an emptied device gets the last synced copy back before it saves anything new`() {
+        val cloud = LiveTvCloudSync(context, prefs, newDrive().also { every { it.account } returns MutableStateFlow(null) }, newVault()).also { owners += it }
+        cache(cloud).writeText(setup(listOf("mine", "removed"), listOf("my-guide")).toString())
+        cloudStore().edit().putString("base_user", "nuvio-account").commit()
+        local = setup(emptyList(), emptyList())
+        suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
+        assertEquals(setOf("mine"), ids(local, "playlists"))
+        assertEquals(1, applied.size)
+        suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
+        assertEquals("only once", 1, applied.size)
+    }
+
+    @Test fun `a device with a setup keeps it, and an old copy brings nothing back`() {
+        val cloud = LiveTvCloudSync(context, prefs, newDrive().also { every { it.account } returns MutableStateFlow(null) }, newVault()).also { owners += it }
+        cache(cloud).writeText(setup(listOf("long-gone"), emptyList()).toString())
+        cloudStore().edit().putString("base_user", "nuvio-account").commit()
+        suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
+        assertTrue(applied.isEmpty())
+    }
+
+    @Test fun `what other devices saved in Google Drive comes along, and Drive keeps its file`() {
+        val server = FakeDrive(remote())
+        val cloud = LiveTvCloudSync(context, prefs, newDrive(server), newVault()).also { owners += it }
+        cloudStore().edit().putBoolean("enabled_account-a", true).commit()
+        suspendInvoke<Unit>(cloud, "bringOlderCopy", "vault_a")
+        assertSourcesMerged(local)
+        assertEquals(0, server.saves)
+    }
+
+    @Test fun `only someone signed in who never synced is asked`() {
+        fun asks(signedIn: Boolean = true) = LiveTvCloudSync(context, prefs, newDrive(), newVault(signedIn, id = null)).also { owners += it }.needsAsking()
+        assertTrue(asks())
+        assertFalse(asks(signedIn = false))
+        cloudStore().edit().putBoolean("enabled_0b5e-nuvio", true).commit()
+        assertFalse(asks())
+    }
+
     private fun newDrive(server: FakeDrive = FakeDrive(null)): LiveTvDriveSync {
         driveStore().edit().putString("refresh_token", "synthetic-refresh-token").remove("file_id").commit()
         val real = LiveTvDriveSync(context, prefs, mockk<LiveTvRepository>())

@@ -196,6 +196,7 @@
     <string name="setup_skip_launcher">"Başlatıcı Kurulumunu Atla"</string>
     <string name="mobile_welcome_title">"Nuvio\'da Oturum Aç"</string>
     <string name="mobile_welcome_body">"Eklentilerini, kitaplığını ve izleme ilerlemeni bu cihaza getir."</string>
+    <string name="mobile_link_private">Oturumu Nuvio\'nun kendi sayfasında açarsınız. Bu uygulama şifrenizi asla görmez.</string>
     <string name="wizard_status_home">"Ana ekran uygulaması"</string>
     <string name="wizard_status_override">"Home tuşunu devralma"</string>
     <string name="wizard_turn_on_override">"Home Tuşunu Devralmayı Aç"</string>

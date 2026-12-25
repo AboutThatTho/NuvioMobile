@@ -191,6 +191,7 @@
     <string name="setup_skip_launcher">"ランチャーの設定をスキップ"</string>
     <string name="mobile_welcome_title">"Nuvioにログイン"</string>
     <string name="mobile_welcome_body">"アドオン、ライブラリ、視聴の進み具合をこのデバイスでも使えます。"</string>
+    <string name="mobile_link_private">サインインは Nuvio のページで行います。このアプリがパスワードを見ることはありません。</string>
     <string name="wizard_status_home">"ホームアプリ"</string>
     <string name="wizard_status_override">"Homeボタンの引き継ぎ"</string>
     <string name="wizard_turn_on_override">"Homeボタンの引き継ぎをオンにする"</string>

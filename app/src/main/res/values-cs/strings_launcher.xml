@@ -193,6 +193,7 @@
     <string name="setup_skip_launcher">"Přeskočit nastavení launcheru"</string>
     <string name="mobile_welcome_title">"Přihlásit se do Nuvio"</string>
     <string name="mobile_welcome_body">"Přeneste si doplňky, knihovnu a průběh sledování do tohoto zařízení."</string>
+    <string name="mobile_link_private">Přihlásíte se na vlastní stránce Nuvio. Tato aplikace vaše heslo nikdy neuvidí.</string>
     <string name="wizard_status_home">"Domovská aplikace"</string>
     <string name="wizard_status_override">"Převzetí tlačítka Domů"</string>
     <string name="wizard_turn_on_override">"Zapnout převzetí tlačítka Domů"</string>

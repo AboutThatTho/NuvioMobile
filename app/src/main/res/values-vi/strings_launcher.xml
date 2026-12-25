@@ -193,6 +193,7 @@
     <string name="setup_skip_launcher">"Bỏ qua thiết lập launcher"</string>
     <string name="mobile_welcome_title">"Đăng nhập Nuvio"</string>
     <string name="mobile_welcome_body">"Mang tiện ích, thư viện và tiến độ xem của bạn sang thiết bị này."</string>
+    <string name="mobile_link_private">Bạn đăng nhập trên trang của chính Nuvio. Ứng dụng này không bao giờ thấy mật khẩu của bạn.</string>
     <string name="wizard_status_home">"Ứng dụng màn hình chính"</string>
     <string name="wizard_status_override">"Ghi đè nút Home"</string>
     <string name="wizard_turn_on_override">"Bật ghi đè nút Home"</string>

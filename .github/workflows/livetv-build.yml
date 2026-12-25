@@ -56,6 +56,9 @@ jobs:
           SIMKL_APP_NAME: ${{ secrets.SIMKL_APP_NAME }}
           MDBLIST_CLIENT_ID: ${{ secrets.MDBLIST_CLIENT_ID }}
           GOOGLE_DRIVE_CLIENT_ID: ${{ secrets.GOOGLE_DRIVE_CLIENT_ID }}
+          # The sync server for test builds: their signing key is public, so they never reach the real one.
+          SETUP_SYNC_URL: ${{ inputs.test_build && vars.SETUP_SYNC_TEST_URL || '' }}${{ !inputs.test_build && vars.SETUP_SYNC_URL || '' }}
+          SETUP_SYNC_APP_KEY: ${{ inputs.test_build && secrets.SETUP_SYNC_TEST_APP_KEY || '' }}${{ !inputs.test_build && secrets.SETUP_SYNC_APP_KEY || '' }}
           GOOGLE_DRIVE_CLIENT_SECRET: ${{ secrets.GOOGLE_DRIVE_CLIENT_SECRET }}
           PREMIUMIZE_CLIENT_ID: ${{ secrets.PREMIUMIZE_CLIENT_ID }}
           # IMDb ratings (episode ratings and the rating on details pages) come from Nuvio's
@@ -91,6 +94,8 @@ jobs:
           add SIMKL_APP_NAME "$SIMKL_APP_NAME"
           add MDBLIST_CLIENT_ID "$MDBLIST_CLIENT_ID"
           add GOOGLE_DRIVE_CLIENT_ID "$GOOGLE_DRIVE_CLIENT_ID"
+          add SETUP_SYNC_URL "$SETUP_SYNC_URL"
+          add SETUP_SYNC_APP_KEY "$SETUP_SYNC_APP_KEY"
           add GOOGLE_DRIVE_CLIENT_SECRET "$GOOGLE_DRIVE_CLIENT_SECRET"
           add PREMIUMIZE_CLIENT_ID "$PREMIUMIZE_CLIENT_ID"
           add IMDB_RATINGS_API_BASE_URL "$IMDB_RATINGS_API_BASE_URL"

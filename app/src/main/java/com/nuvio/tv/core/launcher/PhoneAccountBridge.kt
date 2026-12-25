@@ -9,14 +9,16 @@ internal enum class PhoneAccount(val id: String) { SYNC("sync"), YOUTUBE("youtub
 
 /**
  * The offer the phone shows now. Once its sign-in is [started] it holds the service's own sign-in page ([link]) and the
- * [code] to enter there, or the [message] that says why that didn't work.
+ * [code] to enter there, or the [message] that says why that didn't work. [locked]: Setup Sync keeps the setup on our
+ * own server rather than in Google Drive, and the page says so.
  */
 internal data class PhoneAccountStep(
     val account: PhoneAccount,
     val started: Boolean = false,
     val link: String? = null,
     val code: String? = null,
-    val message: String? = null
+    val message: String? = null,
+    val locked: Boolean = false
 )
 
 /**
@@ -41,6 +43,6 @@ internal object PhoneAccountBridge {
 
     /** For the phone page's status; null when nothing is on offer. */
     fun status(): Map<String, Any?>? = step.value?.let {
-        mapOf("id" to it.account.id, "started" to it.started, "link" to it.link, "code" to it.code, "message" to it.message)
+        mapOf("id" to it.account.id, "started" to it.started, "link" to it.link, "code" to it.code, "message" to it.message, "locked" to it.locked)
     }
 }

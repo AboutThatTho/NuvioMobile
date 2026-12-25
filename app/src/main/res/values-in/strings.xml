@@ -997,13 +997,6 @@
     <string name="debug_account_tab_subtitle">Tampilkan tab Akun di navigasi Pengaturan</string>
     <string name="debug_sync_code_title">Fitur Kode Sinkronisasi</string>
     <string name="debug_sync_code_subtitle">Tampilkan tombol Buat/Masukkan Kode Sinkronisasi di pengaturan Akun</string>
-    <string name="debug_section_account">Akun</string>
-    <string name="debug_manual_signin_title">Masuk Manual</string>
-    <string name="debug_manual_signin_subtitle">Masuk dengan email dan kata sandi (autentikasi Supabase)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Kata Sandi</string>
-    <string name="debug_signing_in">Sedang masuk\u2026</string>
-    <string name="debug_sign_in">Masuk</string>
     <string name="debug_error_dialog_title">Error Pemutaran</string>
     <string name="debug_error_dialog_subtitle">Terjadi error saat pemutaran.\n\nError: Error simulasi pengujian - ini bukan kegagalan nyata. Sumber menghasilkan HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Tutup</string>
@@ -1676,7 +1669,6 @@
     <string name="cd_qr_login">Kode login QR</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Berhasil masuk</string>
     <string name="debug_generate_description">Item debug yang dibuat %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Gagal: %1$s</string>
     <string name="debug_generate_library_result_added">Menambahkan %1$d item ke pustaka</string>
@@ -3399,8 +3391,6 @@
     <string name="cw_dialog_not_today_desc">Kembali ke Beranda besok.</string>
     <string name="search_still_searching">Masih mencari…</string>
     <string name="search_looking_on_demand">Menelusuri film dan serial On Demand Anda</string>
-    <string name="auth_qr_or">atau</string>
-    <string name="auth_qr_sign_in_link">Masuk dengan tautan</string>
     <string name="player_no_previous_video">Tidak ada video sebelumnya</string>
     <string name="player_no_next_video">Tidak ada video berikutnya</string>
     <string name="setup_adb_connect_intro">Gunakan alamat dan kode penyambungan dari Opsi developer → Proses debug nirkabel → Sambungkan perangkat dengan kode penyambungan, lalu hubungkan dengan alamat di layar utama Proses debug nirkabel (port-nya berbeda). Ganti PORT di bawah dengan port koneksi itu.</string>

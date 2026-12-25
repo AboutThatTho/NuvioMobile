@@ -1245,13 +1245,6 @@
     <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Attiva log BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Emetti diagnostica periodica del buffer del player su logcat (disattivato per impostazione predefinita)</string>
-    <string name="debug_section_account">Account</string>
-    <string name="debug_manual_signin_title">Accesso manuale</string>
-    <string name="debug_manual_signin_subtitle">Accedi con email e password (autenticazione Supabase)</string>
-    <string name="debug_email_placeholder">Indirizzo email</string>
-    <string name="debug_password_placeholder">Password</string>
-    <string name="debug_signing_in">Accesso in corso\u2026</string>
-    <string name="debug_sign_in">Accedi</string>
     <string name="debug_error_dialog_title">Errore di riproduzione</string>
     <string name="debug_error_dialog_subtitle">Si è verificato un errore durante la riproduzione.\n\nErrore: Errore simulato di test - questo non è un vero guasto. La sorgente ha restituito HTTP 503 (Servizio non disponibile).</string>
     <string name="debug_dismiss">Chiudi</string>
@@ -2021,7 +2014,6 @@
     <string name="cd_expand">Espandi %1$s</string>
     <string name="cd_collapse">Riduci %1$s</string>
     <string name="cd_qr_login">Codice QR login</string>
-    <string name="debug_signin_success">Accesso eseguito correttamente</string>
     <string name="debug_generate_description">Debug-generato %1$s elemento #%2$d</string>
     <string name="debug_generate_result_failed">Fallito: %1$s</string>
     <string name="debug_generate_library_result_added">Aggiunti %1$d elementi alla libreria</string>
@@ -3256,8 +3248,6 @@
     <string name="cw_dialog_not_today_desc">Domani tornerà nella Home.</string>
     <string name="search_still_searching">Ricerca ancora in corso…</string>
     <string name="search_looking_on_demand">Controllo dei tuoi film e serie On Demand</string>
-    <string name="auth_qr_or">oppure</string>
-    <string name="auth_qr_sign_in_link">Accedi con un link</string>
     <string name="player_no_previous_video">Nessun video precedente</string>
     <string name="player_no_next_video">Nessun video successivo</string>
     <string name="setup_adb_connect_intro">Usa indirizzo e codice di accoppiamento in Opzioni sviluppatore → Debug wireless → Accoppia dispositivo con codice di accoppiamento, poi collegati con l\'indirizzo nella schermata principale di Debug wireless (la porta è diversa). Sostituisci PORT qui sotto con quella porta di connessione.</string>

@@ -61,7 +61,7 @@ class LiveTvDriveSync @Inject constructor(
     @ApplicationContext private val context: Context,
     private val prefs: LiveTvPreferences,
     private val repository: LiveTvRepository
-) {
+) : SetupStore {
     private fun text(@StringRes id: Int, vararg args: Any): String = context.withAppLocale().getString(id, *args)
 
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
@@ -78,7 +78,7 @@ class LiveTvDriveSync @Inject constructor(
     private val clientSecret = BuildConfig.GOOGLE_DRIVE_CLIENT_SECRET
 
     private val _state = MutableStateFlow(loadState())
-    val state: StateFlow<DriveSyncState> = _state.asStateFlow()
+    override val state: StateFlow<DriveSyncState> = _state.asStateFlow()
 
     private var signInJob: Job? = null
     // A late Drive response belongs only to the sign-in that started the operation.
@@ -92,8 +92,7 @@ class LiveTvDriveSync @Inject constructor(
     )
 
     private val _account = MutableStateFlow(savedAccount())
-    /** The connected account, or null. */
-    val account: StateFlow<DriveAccount?> = _account.asStateFlow()
+    override val account: StateFlow<DriveAccount?> = _account.asStateFlow()
 
     private fun savedAccount(): DriveAccount? {
         if (!_state.value.available || store.getString(KEY_REFRESH, null) == null) return null
@@ -101,12 +100,11 @@ class LiveTvDriveSync @Inject constructor(
         return DriveAccount("drive_" + sha(email ?: store.getString(KEY_NO_EMAIL_ID, null).orEmpty()).take(24), email)
     }
 
-    /** Called with the account when someone has just signed in here, before [account] changes. */
-    @Volatile var onNewSignIn: ((DriveAccount) -> Unit)? = null
+    @Volatile override var onNewSignIn: ((DriveAccount) -> Unit)? = null
 
     // ------------------------------------------------------------------ sign-in
 
-    fun beginSignIn() {
+    override fun beginSignIn() {
         if (!_state.value.available) return
         signInJob?.cancel()
         signInJob = scope.launch {
@@ -177,7 +175,7 @@ class LiveTvDriveSync @Inject constructor(
         }
     }
 
-    fun cancelSignIn() {
+    override fun cancelSignIn() {
         signInJob?.cancel()
         _state.value = _state.value.copy(signIn = null, busy = false)
     }
@@ -224,7 +222,7 @@ class LiveTvDriveSync @Inject constructor(
         _account.value = null
     }
 
-    fun disconnect() {
+    override fun disconnect() {
         val refresh = store.getString(KEY_REFRESH, null)
         cancelSignIn()
         resetConnection()
@@ -244,10 +242,9 @@ class LiveTvDriveSync @Inject constructor(
         send = ::send
     )
 
-    internal suspend fun savedCopy(): DriveCopy? = file.read()
+    override suspend fun savedCopy(): DriveCopy? = file.read()
 
-    /** Saves [data] over the copy [from]; false when another device saved since. */
-    internal suspend fun saveCopy(from: String?, data: JSONObject): DriveSave {
+    override suspend fun saveCopy(from: String?, data: JSONObject): DriveSave {
         val content = JSONObject()
             .put("format", 1)
             .put("savedAt", System.currentTimeMillis())
@@ -258,9 +255,9 @@ class LiveTvDriveSync @Inject constructor(
         return if (file.save(from, content)) DriveSave.SAVED else DriveSave.CONFLICT
     }
 
-    internal suspend fun earlierCopy(): JSONObject? = file.earlier()
+    override suspend fun earlierCopy(): JSONObject? = file.earlier()
 
-    internal suspend fun deleteCopy() = file.delete()
+    override suspend fun deleteCopy() = file.delete()
 
     /** Makes a Drive request with this connection's sign-in. A change of account meanwhile fails it. */
     private suspend fun send(request: Request.Builder): String {

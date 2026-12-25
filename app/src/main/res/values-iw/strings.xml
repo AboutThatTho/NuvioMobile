@@ -1567,13 +1567,6 @@
     <string name="debug_member_tier_two">תומך+</string>
     <string name="debug_buffer_logs_title">הפעלת לוגים של BUFFER</string>
     <string name="debug_buffer_logs_subtitle">שליחת אבחוני מאגר נגן תקופתיים ל-logcat (כבוי כברירת מחדל)</string>
-    <string name="debug_section_account">חשבון</string>
-    <string name="debug_manual_signin_title">כניסה ידנית</string>
-    <string name="debug_manual_signin_subtitle">התחברות עם אימייל וסיסמה (Supabase auth)</string>
-    <string name="debug_email_placeholder">אימייל</string>
-    <string name="debug_password_placeholder">סיסמה</string>
-    <string name="debug_signing_in">מתחבר…</string>
-    <string name="debug_sign_in">התחברות</string>
     <string name="debug_error_dialog_title">שגיאת הפעלה</string>
     <string name="debug_error_dialog_subtitle">אירעה שגיאה במהלך ההפעלה.\n\nשגיאה: שגיאה מדומה לבדיקה - זו אינה כשל אמיתי. המקור החזיר HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">סגירה</string>
@@ -2477,7 +2470,6 @@
     <string name="cd_collapse">כיווץ %1$s</string>
     <string name="cd_qr_login">קוד התחברות QR</string>
 
-    <string name="debug_signin_success">ההתחברות הצליחה</string>
     <string name="debug_generate_description">פריט %1$s שנוצר לצורכי דיבאג #%2$d</string>
     <string name="debug_generate_result_failed">נכשל: %1$s</string>
     <string name="debug_generate_library_result_added">נוספו %1$d פריטים לספרייה</string>
@@ -3390,8 +3382,6 @@
     <string name="cw_dialog_not_today_desc">יחזור למסך הבית מחר.</string>
     <string name="search_still_searching">עדיין מחפש…</string>
     <string name="search_looking_on_demand">מחפש בסרטים ובסדרות שלך ב-On Demand</string>
-    <string name="auth_qr_or">או</string>
-    <string name="auth_qr_sign_in_link">התחברות באמצעות קישור</string>
     <string name="player_no_previous_video">אין סרטון קודם</string>
     <string name="player_no_next_video">אין סרטון הבא</string>
     <string name="setup_adb_connect_intro">השתמשו בכתובת ובקוד ההתאמה מתוך אפשרויות למפתחים ← ניפוי באגים אלחוטי ← התאמת מכשיר באמצעות קוד התאמה, ואז התחברו עם הכתובת שבמסך הראשי של ניפוי באגים אלחוטי (היציאה שם שונה). החליפו את PORT למטה ביציאת החיבור הזו.</string>

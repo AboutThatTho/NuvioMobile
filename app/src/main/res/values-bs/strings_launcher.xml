@@ -189,6 +189,7 @@
     <string name="setup_skip_launcher">"Preskoči postavljanje pokretača"</string>
     <string name="mobile_welcome_title">"Prijavi se na Nuvio"</string>
     <string name="mobile_welcome_body">"Prenesi svoje dodatke, biblioteku i napredak gledanja na ovaj uređaj."</string>
+    <string name="mobile_link_private">Prijavljujete se na stranici Nuvija. Ova aplikacija nikada ne vidi vašu lozinku.</string>
     <string name="wizard_status_home">"Aplikacija za početni ekran"</string>
     <string name="wizard_status_override">"Preuzimanje tipke Početna"</string>
     <string name="wizard_turn_on_override">"Uključi preuzimanje tipke Početna"</string>

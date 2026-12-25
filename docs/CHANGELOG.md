@@ -7,6 +7,7 @@ One plain line per change, added in the commit that makes it. This is the source
 Everything since 1.3.0-beta.1.
 
 - Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
+- Setup Sync on our own server (built, not switched on yet; it replaces Google Drive when it is): your setup is locked on your device before it is saved, so only your own devices can open it. Add a device by comparing a number, or with a recovery code. If you synced before, it carries on by itself.
 - Saving a backup while Setup Sync is updating this device no longer closes the app.
 - Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
 - Cloud Library: Real-Debrid and AllDebrid too. Connect them in Settings > Connected Services to browse and play the files in your cloud.
@@ -66,6 +67,9 @@ Everything since 1.3.0-beta.1.
 - Every QR code now has a button that opens its page on the same device, on TVs, tablets and phones.
 - Buttons in the Glass theme are easier to read when they aren't highlighted.
 - Music's quick settings open as one shape around the buttons at the top, like nuTube's.
+- Phones and tablets: you now sign in on Nuvio's own page in your browser with a short code, so your Nuvio password is never typed into this app.
+- Phones and tablets: Nuvio's sign-in page opens by itself, and the app comes back once you've signed in, without a connection error.
+- Developer settings no longer have a box for signing in with a Nuvio password.
 - Phones, and tablets held upright: Music's player has a new layout, with the artwork large in the middle, the line being sung under the song, and the player's buttons at the bottom.
 - Phones and tablets: Music's player keeps clear of the clock and the camera at the top of the screen.
 - Phones, and tablets held upright: Lyrics, Up Next and Info open in place of the artwork, and Download, Pin, Radio, Open Artist, Open Album and Music Settings are behind the three dots.

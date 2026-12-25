@@ -192,6 +192,7 @@
     <string name="setup_skip_launcher">"லாஞ்சர் அமைப்பைத் தவிர்"</string>
     <string name="mobile_welcome_title">"Nuvio-இல் உள்நுழையவும்"</string>
     <string name="mobile_welcome_body">"உங்கள் துணை நிரல்கள், நூலகம், பார்த்த முன்னேற்றத்தை இந்தச் சாதனத்திற்குக் கொண்டு வாருங்கள்."</string>
+    <string name="mobile_link_private">நீங்கள் Nuvio-வின் சொந்தப் பக்கத்தில் உள்நுழைகிறீர்கள். இந்தச் செயலி உங்கள் கடவுச்சொல்லை ஒருபோதும் பார்க்காது.</string>
     <string name="wizard_status_home">"முகப்பு ஆப்"</string>
     <string name="wizard_status_override">"முகப்பு பொத்தான் மேலாணை"</string>
     <string name="wizard_turn_on_override">"முகப்பு பொத்தான் மேலாணையை இயக்கு"</string>

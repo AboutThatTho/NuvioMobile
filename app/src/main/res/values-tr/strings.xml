@@ -1513,13 +1513,6 @@
     <string name="debug_member_tier_two">Destekçi+</string>
     <string name="debug_buffer_logs_title">BUFFER Günlüklerini Etkinleştir</string>
     <string name="debug_buffer_logs_subtitle">Oynatıcı arabellek tanılamalarını düzenli olarak logcat\'e yazar (varsayılan olarak kapalıdır)</string>
-    <string name="debug_section_account">Hesap</string>
-    <string name="debug_manual_signin_title">Manuel Giriş Yap</string>
-    <string name="debug_manual_signin_subtitle">E-posta ve parola ile giriş yapın (Supabase yetkilendirmesi)</string>
-    <string name="debug_email_placeholder">E-Posta</string>
-    <string name="debug_password_placeholder">Şifre</string>
-    <string name="debug_signing_in">Giriş yapılıyor\u2026</string>
-    <string name="debug_sign_in">Giriş Yap</string>
     <string name="debug_error_dialog_title">Oynatma Hatası</string>
     <string name="debug_error_dialog_subtitle">Oynatma sırasında bir hata oluştu.\n\nHata: Test simülasyon hatası - bu gerçek bir hata değil. Kaynak HTTP 503 döndürdü (Hizmet Kullanılamıyor).</string>
     <string name="debug_dismiss">Kapat</string>
@@ -2645,7 +2638,6 @@
     <string name="cd_qr_login">QR giriş kodu</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Giriş başarılı</string>
     <string name="debug_generate_description">Hata ayıklama için %1$s öğesi oluşturuldu #%2$d</string>
     <string name="debug_generate_result_failed">Başarısız: %1$s</string>
     <string name="debug_generate_library_result_added">Kütüphaneye %1$d öğe eklendi</string>
@@ -3404,8 +3396,6 @@
     <string name="cw_dialog_not_today_desc">Yarın Ana Sayfa\'ya döner.</string>
     <string name="search_still_searching">Hâlâ aranıyor…</string>
     <string name="search_looking_on_demand">On Demand film ve dizilerinize bakılıyor</string>
-    <string name="auth_qr_or">veya</string>
-    <string name="auth_qr_sign_in_link">Bağlantıyla oturum aç</string>
     <string name="player_no_previous_video">Önceki video yok</string>
     <string name="player_no_next_video">Sonraki video yok</string>
     <string name="setup_adb_connect_intro">Geliştirici seçenekleri → Kablosuz hata ayıklama → Cihazı eşleme koduyla eşle bölümündeki eşleme adresini ve kodunu kullanın, ardından Kablosuz hata ayıklama ana ekranındaki adresle bağlanın (bağlantı noktası farklıdır). Aşağıda PORT yerine o bağlantı noktasını yazın.</string>

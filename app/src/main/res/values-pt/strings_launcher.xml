@@ -182,6 +182,7 @@
     <string name="setup_skip_launcher">"Pular configuração do launcher"</string>
     <string name="mobile_welcome_title">"Entrar no Nuvio"</string>
     <string name="mobile_welcome_body">"Traga seus complementos, sua biblioteca e seu progresso para este dispositivo."</string>
+    <string name="mobile_link_private">Inicia sessão na página do Nuvio. Esta aplicação nunca vê a sua palavra-passe.</string>
     <string name="wizard_status_home">"App de Início"</string>
     <string name="wizard_status_override">"Substituição do botão Home"</string>
     <string name="wizard_turn_on_override">"Ativar substituição do botão Home"</string>
