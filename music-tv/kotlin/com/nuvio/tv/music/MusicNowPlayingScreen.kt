@@ -90,6 +90,7 @@ import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.mui.MuiItem
 import com.nuvio.tv.livetv.mui.MuiMenu
 import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.radio.RadioNowPlayingBackdrop
 import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
@@ -330,7 +331,7 @@ internal fun MusicNowPlayingScreen(
                                 NowPlayingLink(
                                     song?.artist.orEmpty(), stringResource(R.string.music_p2_open_artist),
                                     Modifier.weight(1f, fill = false).then(if (canOpenArtist) Modifier.focusRequester(artistFocus) else Modifier),
-                                    onClick = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null
+                                    onClick = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, room = if (rememberIsPhoneDevice()) 8.dp else 2.dp
                                 )
                             }
                             // Room for the name over the highlighted button, clear of the artist.
