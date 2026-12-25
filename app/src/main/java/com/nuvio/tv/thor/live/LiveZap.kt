@@ -133,6 +133,13 @@ object LiveZap {
         watchJob?.cancel()
         val vm = ThorLinkTv.openPlayer ?: return
         watchJob = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main.immediate).launch {
+            // A station also follows the playback clock: to fetch the next episode ahead and spot the end.
+            launch {
+                vm.controller.playbackTimeline.collect {
+                    val c = current.value ?: return@collect
+                    if (Stations.isStation(c)) stationTick(c, vm, vm.controller.uiState.value)
+                }
+            }
             vm.controller.uiState.collect { ui ->
                 val c = current.value ?: return@collect
                 if (Stations.isStation(c)) stationTick(c, vm, ui)
@@ -274,12 +281,15 @@ object LiveZap {
     /** Joins at the clock's point, fetches the next episode ahead, and changes over when this one ends. */
     private fun stationTick(c: LiveChannel, vm: com.nuvio.tv.ui.screens.player.PlayerViewModel, ui: com.nuvio.tv.ui.screens.player.PlayerUiState) {
         val slot = stationSlot ?: return
-        if (!stationSeeked && ui.duration > 0 && !ui.isBuffering) {
+        val time = vm.controller.playbackTimeline.value
+        val duration = time?.duration ?: 0L
+        val position = time?.currentPosition ?: 0L
+        if (!stationSeeked && duration > 0 && !ui.isBuffering) {
             stationSeeked = true
             val offset = LiveClock.now() - slot.startMs
-            if (offset > 8_000L && offset < ui.duration - 15_000L) vm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(offset))
+            if (offset > 8_000L && offset < duration - 15_000L) vm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(offset))
         }
-        if (!stationPrefetched && ui.duration > 0 && ui.currentPosition > ui.duration - 120_000L) {
+        if (!stationPrefetched && duration > 0 && position > duration - 120_000L) {
             stationPrefetched = true
             Stations.prefetch(c, slot)
         }

@@ -150,10 +150,10 @@ object Stations {
     }
 
     /** A station ready to play: the player route, the slot it's for, and where in the episode the clock says we are. */
-    data class Tune(val route: String, val slot: StationSchedule.Slot, val stationId: String)
+    internal data class Tune(val route: String, val slot: StationSchedule.Slot, val stationId: String)
 
     /** What's on [c] right now, ready to play; null if no add-on has a stream for it. */
-    suspend fun tune(c: LiveChannel, at: Long = LiveClock.now()): Tune? {
+    internal suspend fun tune(c: LiveChannel, at: Long = LiveClock.now()): Tune? {
         val d = builtIn.firstOrNull { it.id == idOf(c) } ?: return null
         val s = schedules[d.id] ?: withContext(Dispatchers.IO) { runCatching { load(d) }; schedules[d.id] } ?: return null
         var slot = s.at(at) ?: return null
@@ -169,7 +169,7 @@ object Stations {
     }
 
     /** Finds the next episode's stream ahead of time, so the change-over is quick. */
-    fun prefetch(c: LiveChannel, after: StationSchedule.Slot) {
+    internal fun prefetch(c: LiveChannel, after: StationSchedule.Slot) {
         val d = builtIn.firstOrNull { it.id == idOf(c) } ?: return
         val s = schedules[d.id] ?: return
         val next = s.next(after)
@@ -178,7 +178,7 @@ object Stations {
     }
 
     /** The slot that follows [slot] on this channel's station. */
-    fun after(c: LiveChannel, slot: StationSchedule.Slot): StationSchedule.Slot? = schedules[idOf(c)]?.next(slot)
+    internal fun after(c: LiveChannel, slot: StationSchedule.Slot): StationSchedule.Slot? = schedules[idOf(c)]?.next(slot)
 
     private fun cached(id: String, slot: StationSchedule.Slot): Tune? {
         val key = "$id|${slot.index}|${slot.startMs}"
