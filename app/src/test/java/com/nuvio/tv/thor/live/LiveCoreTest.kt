@@ -187,4 +187,44 @@ class LiveCoreTest {
         assertEquals("Toonami Nights" to null, LiveNames.split("Toonami Nights")) // already fine
         assertEquals("Channel 9" to "AU", LiveNames.split("AU | CHANNEL 9"))
     }
+
+    // ------------------------------------------------------------ 24/7 stations
+
+    private fun dbz(n: Int) = StationSchedule((1..n).map { StationItem("tt0214341:1:$it", 1, it, "Episode $it", 24 * min) }, epochMs = 0L)
+
+    @Test
+    fun stationsRunOnTheClock() {
+        val s = dbz(10)
+        val slot = s.at(9 * 60 * min + 12 * min)!! // 9:12 into the day
+        // 552 min / 24 = 23 slots in: 23 % 10 = episode 4 (index 3), started at 552 - 552 % 24 = 552
+        assertEquals(3, slot.index)
+        assertEquals(552 * min, slot.startMs)
+        assertEquals(0L, slot.offsetAt(552 * min))
+        assertEquals(12 * min, s.at(564 * min)!!.offsetAt(564 * min))
+        // Every device asking at the same moment gets the same answer, and the lineup loops.
+        assertEquals(s.at(1_000 * min), dbz(10).at(1_000 * min))
+        assertEquals(s.at(5 * min)!!.index, s.at(5 * min + s.cycleMs)!!.index)
+    }
+
+    @Test
+    fun stationsListTheirSlotsForTheGuide() {
+        val s = dbz(3)
+        val slots = s.between(0, 2 * 60 * min)
+        assertEquals(5, slots.size) // 0, 24, 48, 72, 96 (120 is the end)
+        assertEquals(listOf(0, 1, 2, 0, 1), slots.map { it.index })
+        assertEquals(slots[0].endMs, slots[1].startMs)
+        assertEquals(s.next(slots[2]).index, 0)
+    }
+
+    @Test
+    fun stationsPreferAPlayableEnglishDub() {
+        val japanese = StationPicker.Option("a", "DBZ S01E05 1080p JPN", direct = true, torrent = false, quality = 1080, group = "x", cached = true)
+        val dub = StationPicker.Option("b", "Dragon Ball Z 05 720p English Dub", direct = true, torrent = false, quality = 720, group = "y", cached = true)
+        val torrent = StationPicker.Option("c", "DBZ 05 Dual Audio", direct = false, torrent = true, quality = 1080, group = null, cached = false)
+        assertEquals("b", StationPicker.pick(listOf(japanese, dub, torrent), null)?.key)
+        // A steady source wins ties, so episodes keep the same audio and quality.
+        val dub2 = dub.copy(key = "d", group = "x")
+        assertEquals("d", StationPicker.pick(listOf(dub, dub2), lastGroup = "x")?.key)
+        assertNull(StationPicker.pick(listOf(japanese.copy(direct = false)), null))
+    }
 }

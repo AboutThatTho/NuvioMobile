@@ -116,6 +116,8 @@ internal fun clockText(ms: Long): String = DateFormat.getTimeInstance(DateFormat
 
 /** Plays a Live TV channel in Nuvio's player. */
 fun playChannel(nav: NavHostController, c: LiveChannel, list: List<LiveChannel> = emptyList()) {
+    // A 24/7 station finds its episode's stream first, then opens the player at the clock's point.
+    if (Stations.isStation(c)) { LiveZap.playStation(c, list) { route -> nav.navigate(route) }; return }
     LiveZap.started(c, list)
     nav.navigate(channelRoute(c))
 }
@@ -202,7 +204,7 @@ fun LiveTvScreen(nav: NavHostController, startTab: Int? = null) {
     val channels by LiveRepository.channels.collectAsState()
     val setup by LiveRepository.setup.collectAsState()
     var tab by rememberSaveable {
-        mutableIntStateOf(startTab ?: if (LiveRepository.setup.value.playlists.isEmpty()) LIVE_SETUP else runCatching { LiveTabPref.get(context) }.getOrDefault(LIVE_ON_NOW))
+        mutableIntStateOf(startTab ?: if (LiveRepository.channels.value.isEmpty()) LIVE_SETUP else runCatching { LiveTabPref.get(context) }.getOrDefault(LIVE_ON_NOW))
     }
     val select = { t: Int -> if (t != tab) { tab = t; runCatching { LiveTabPref.set(context, t) } } }
     val header: @Composable () -> Unit = { LiveHeader(tab, select) }

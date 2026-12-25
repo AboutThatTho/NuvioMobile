@@ -252,3 +252,68 @@ internal object LiveNames {
         return sb.toString()
     }
 }
+
+/** One thing a station plays: an episode (or film) by its add-on video id, with the slot length it's scheduled for. */
+internal data class StationItem(val videoId: String, val season: Int?, val episode: Int?, val title: String, val durationMs: Long)
+
+/**
+ * A 24/7 station's schedule, worked out from the clock alone: the same answer on every TV and on the Thor, with
+ * nothing to sync. Items play back to back from [epochMs] and the lineup repeats when it runs out.
+ */
+internal class StationSchedule(val items: List<StationItem>, val epochMs: Long) {
+    data class Slot(val index: Int, val item: StationItem, val startMs: Long, val endMs: Long) {
+        fun offsetAt(t: Long) = (t - startMs).coerceIn(0L, endMs - startMs)
+    }
+
+    private val starts = LongArray(items.size + 1).also { a -> for (i in items.indices) a[i + 1] = a[i] + items[i].durationMs.coerceAtLeast(60_000L) }
+    val cycleMs: Long get() = starts[items.size]
+
+    /** What's on at [t]. */
+    fun at(t: Long): Slot? {
+        if (items.isEmpty() || cycleMs <= 0L) return null
+        val since = t - epochMs
+        val cycle = Math.floorDiv(since, cycleMs)
+        val pos = since - cycle * cycleMs
+        var lo = 0; var hi = items.size - 1
+        while (lo < hi) { val mid = (lo + hi + 1) / 2; if (starts[mid] <= pos) lo = mid else hi = mid - 1 }
+        val start = epochMs + cycle * cycleMs + starts[lo]
+        return Slot(lo, items[lo], start, start + (starts[lo + 1] - starts[lo]))
+    }
+
+    /** The slot after [slot], wrapping round to the start of the lineup. */
+    fun next(slot: Slot): Slot {
+        val i = (slot.index + 1) % items.size
+        return Slot(i, items[i], slot.endMs, slot.endMs + (starts[i + 1] - starts[i]))
+    }
+
+    /** Every slot that overlaps [from, to). */
+    fun between(from: Long, to: Long, max: Int = 400): List<Slot> {
+        var s = at(from) ?: return emptyList()
+        val out = ArrayList<Slot>()
+        while (s.startMs < to && out.size < max) { out += s; s = next(s) }
+        return out
+    }
+}
+
+/** Picks the stream a station plays, from what the add-ons offer: playable at once, English dub first, steady quality. */
+internal object StationPicker {
+    data class Option(val key: String, val text: String, val direct: Boolean, val torrent: Boolean, val quality: Int, val group: String?, val cached: Boolean)
+
+    private val dub = Regex("""(?i)\b(eng(lish)?[ ._-]?dub(bed)?|dub(bed)?|english|eng|dual[ ._-]?audio|multi[ ._-]?audio)\b""")
+    private val subOnly = Regex("""(?i)\b(jap(anese)?|jpn|raw|vostfr|subbed|sub[ ._-]?only)\b""")
+
+    fun score(o: Option, lastGroup: String?): Int {
+        var s = 0
+        if (o.direct) s += 20 else if (o.torrent) s += 2 else return Int.MIN_VALUE
+        if (o.cached) s += 6
+        if (dub.containsMatchIn(o.text)) s += 10
+        if (subOnly.containsMatchIn(o.text) && !dub.containsMatchIn(o.text)) s -= 12
+        if (lastGroup != null && o.group == lastGroup) s += 8
+        s += when (o.quality) { in 700..1100 -> 4; in 400..699 -> 2; in 1101..1600 -> 3; else -> 0 }
+        if (o.quality >= 2000) s -= 3 // 4K is heavy for a channel that never stops
+        return s
+    }
+
+    fun pick(options: List<Option>, lastGroup: String?): Option? =
+        options.map { it to score(it, lastGroup) }.filter { it.second > Int.MIN_VALUE }.maxByOrNull { it.second }?.first
+}

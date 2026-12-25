@@ -106,6 +106,11 @@ object LiveReminders {
         }
     }
 
+    /** A passing note from Live TV ("Tuning in to DBZ 24/7…"); [hold] keeps it up until [clear]. */
+    fun flash(kicker: String, text: String, hold: Boolean = false) { if (hold) note.value = Note(kicker, text) else show(Note(kicker, text)) }
+
+    fun clear() { note.value = null }
+
     private fun show(n: Note) {
         note.value = n
         scope.launch {

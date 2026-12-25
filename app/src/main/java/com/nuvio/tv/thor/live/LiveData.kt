@@ -95,11 +95,22 @@ object LiveRepository {
 
     private val mutableSetup = MutableStateFlow(Setup())
     val setup: StateFlow<Setup> = mutableSetup.asStateFlow()
+    /** The playlists' channels; [channels] adds Nuvio's own 24/7 stations in front of them. */
     private val mutableChannels = MutableStateFlow<List<LiveChannel>>(emptyList())
-    val channels: StateFlow<List<LiveChannel>> = mutableChannels.asStateFlow()
+    private val shownChannels = MutableStateFlow<List<LiveChannel>>(emptyList())
+    val channels: StateFlow<List<LiveChannel>> = shownChannels.asStateFlow()
     /** Guide listings by channel key, for roughly the last 2 hours to the next day. */
     private val mutablePrograms = MutableStateFlow<Map<String, List<LiveProgram>>>(emptyMap())
-    val programs: StateFlow<Map<String, List<LiveProgram>>> = mutablePrograms.asStateFlow()
+    private val shownPrograms = MutableStateFlow<Map<String, List<LiveProgram>>>(emptyMap())
+    val programs: StateFlow<Map<String, List<LiveProgram>>> = shownPrograms.asStateFlow()
+
+    /** Shows the playlists' channels and listings together with the stations'. */
+    @Synchronized private fun publish() {
+        shownChannels.value = Stations.channels.value + mutableChannels.value
+        shownPrograms.value = mutablePrograms.value + Stations.programs.value
+    }
+
+    internal fun stationsChanged() = publish()
     val status = MutableStateFlow("")
     val loading = MutableStateFlow(false)
     /** When the listings shown were loaded (0 = never); [guideFailed] when the last refresh couldn't replace them. */
@@ -122,6 +133,7 @@ object LiveRepository {
         mutableRecent.value = p.getString("recent", null)?.split('\n')?.filter { it.isNotBlank() }.orEmpty()
         guideUpdatedAt.value = p.getLong("guideAt", 0L)
         LiveReminders.init(context)
+        Stations.init(context)
         scope.launch {
             loadCache()
             val age = System.currentTimeMillis() - p.getLong("refreshed", 0L)
@@ -204,12 +216,12 @@ object LiveRepository {
     fun lastChannelKey(): String? = prefs?.getString("last", null) ?: previewLast
 
     /** The end of the last listing loaded: the guide's real horizon. */
-    fun guideHorizon(): Long? = mutablePrograms.value.values.maxOfOrNull { list -> list.maxOfOrNull { it.endMs } ?: 0L }?.takeIf { it > 0L }
+    fun guideHorizon(): Long? = shownPrograms.value.values.maxOfOrNull { list -> list.maxOfOrNull { it.endMs } ?: 0L }?.takeIf { it > 0L }
 
     /** The next showing of the same programme (same title, and episode when known) after [after], on any channel. */
     fun nextAiring(title: String, subtitle: String?, after: Long): Pair<LiveChannel, LiveProgram>? {
-        val byKey = mutableChannels.value.associateBy { it.key }
-        return mutablePrograms.value.asSequence()
+        val byKey = shownChannels.value.associateBy { it.key }
+        return shownPrograms.value.asSequence()
             .flatMap { (k, list) -> list.asSequence().map { k to it } }
             .filter { (_, p) -> p.startMs > after && p.title.equals(title, ignoreCase = true) && (subtitle.isNullOrBlank() || p.subtitle.equals(subtitle, ignoreCase = true)) }
             .mapNotNull { (k, p) -> byKey[k]?.let { it to p } }
@@ -222,6 +234,7 @@ object LiveRepository {
     fun previewWith(channels: List<LiveChannel>, programs: Map<String, List<LiveProgram>>, favorites: Set<String> = emptySet(), recent: List<String> = emptyList(), last: String? = null, playlists: Int = 1) {
         mutableChannels.value = channels
         mutablePrograms.value = programs
+        publish()
         mutableSetup.value = Setup(playlists = List(playlists) { LivePlaylist("preview$it", "Preview") }, favorites = favorites)
         mutableRecent.value = recent
         previewLast = last
@@ -230,7 +243,7 @@ object LiveRepository {
     }
 
     fun nowNext(c: LiveChannel, now: Long = LiveClock.now()): Pair<LiveProgram?, LiveProgram?> {
-        val list = mutablePrograms.value[c.key] ?: return null to null
+        val list = shownPrograms.value[c.key] ?: return null to null
         val i = list.indexOfFirst { now in it.startMs until it.endMs }
         return if (i >= 0) list[i] to list.getOrNull(i + 1) else null to list.firstOrNull { it.startMs > now }
     }
@@ -253,6 +266,7 @@ object LiveRepository {
                 channelsFailed.value = all.isEmpty() && failures > 0
                 if (all.isNotEmpty() || mutableSetup.value.playlists.isEmpty()) {
                     mutableChannels.value = all
+                    publish()
                     saveChannels(all)
                     prefs?.edit()?.putLong("refreshed", System.currentTimeMillis())?.apply()
                 }
@@ -432,6 +446,7 @@ object LiveRepository {
         }
         if (sorted.isNotEmpty()) {
             mutablePrograms.value = sorted
+            publish()
             saveGuide(sorted)
             guideUpdatedAt.value = System.currentTimeMillis()
             prefs?.edit()?.putLong("guideAt", guideUpdatedAt.value)?.apply()
@@ -505,5 +520,6 @@ object LiveRepository {
             }
         }
         status.value = if (mutableChannels.value.isEmpty()) "" else "${mutableChannels.value.size} channels"
+        publish()
     }
 }

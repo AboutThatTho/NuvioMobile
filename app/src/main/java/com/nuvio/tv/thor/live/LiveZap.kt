@@ -135,6 +135,7 @@ object LiveZap {
         watchJob = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.Main.immediate).launch {
             vm.controller.uiState.collect { ui ->
                 val c = current.value ?: return@collect
+                if (Stations.isStation(c)) stationTick(c, vm, ui)
                 if (ui.isPlaying && !ui.isBuffering) { lastGood = c; if (failed.value?.first == c) failed.value = null }
                 else if (ui.error != null) {
                     val back = lastGood
@@ -237,8 +238,67 @@ object LiveZap {
         failed.value = null
         if (c == current.value) return
         tunes++
+        if (Stations.isStation(c)) { playStation(c, list) { ThorLinkTv.replacePlayer(it) }; return }
         started(c, list)
         ThorLinkTv.replacePlayer(channelRoute(c))
+    }
+
+    // ---------------------------------------------------------------- 24/7 stations
+
+    private val stationScope = kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.SupervisorJob() + kotlinx.coroutines.Dispatchers.Main.immediate)
+    private var stationSlot: StationSchedule.Slot? = null
+    private var stationSeeked = false
+    private var stationPrefetched = false
+    private var stationAdvancing = false
+
+    /** Finds what's on [c] now, then [open]s the player there; the player then joins at the clock's point in the episode. */
+    fun playStation(c: LiveChannel, from: List<LiveChannel>, open: (String) -> Unit) {
+        LiveReminders.flash("Tuning in · ${c.number} ${c.title}", "Finding this episode's stream…", hold = true)
+        stationScope.launch {
+            val t = Stations.tune(c)
+            LiveReminders.clear()
+            if (t == null) {
+                LiveReminders.flash(c.title, "None of your add-ons has a stream for what's on right now.")
+                return@launch
+            }
+            LiveRepository.played(c)
+            started(c, from.ifEmpty { list })
+            stationSlot = t.slot
+            stationSeeked = false
+            stationPrefetched = false
+            stationAdvancing = false
+            open(t.route)
+        }
+    }
+
+    /** Joins at the clock's point, fetches the next episode ahead, and changes over when this one ends. */
+    private fun stationTick(c: LiveChannel, vm: com.nuvio.tv.ui.screens.player.PlayerViewModel, ui: com.nuvio.tv.ui.screens.player.PlayerUiState) {
+        val slot = stationSlot ?: return
+        if (!stationSeeked && ui.duration > 0 && !ui.isBuffering) {
+            stationSeeked = true
+            val offset = LiveClock.now() - slot.startMs
+            if (offset > 8_000L && offset < ui.duration - 15_000L) vm.onEvent(com.nuvio.tv.ui.screens.player.PlayerEvent.OnSeekTo(offset))
+        }
+        if (!stationPrefetched && ui.duration > 0 && ui.currentPosition > ui.duration - 120_000L) {
+            stationPrefetched = true
+            Stations.prefetch(c, slot)
+        }
+        if (ui.playbackEnded && !stationAdvancing) {
+            stationAdvancing = true
+            stationScope.launch {
+                // Ended early: the next episode from its start. Ended late: the next one at the clock's point.
+                val t = Stations.tune(c, at = maxOf(LiveClock.now(), slot.endMs + 1)) ?: run {
+                    LiveReminders.flash(c.title, "The next episode has no stream right now.")
+                    return@launch
+                }
+                started(c, list)
+                stationSlot = t.slot
+                stationSeeked = false
+                stationPrefetched = false
+                stationAdvancing = false
+                ThorLinkTv.replacePlayer(t.route)
+            }
+        }
     }
 
     fun channelList(): List<LiveChannel> = list.ifEmpty { LiveRepository.channels.value }
