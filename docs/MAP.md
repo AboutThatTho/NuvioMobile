@@ -513,6 +513,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/livetv/sync
 
+- `DriveSetupFile.kt`: DriveSave, DriveCopy, DriveSetupFile
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
 
 ## tv/livetv/thumbs
@@ -949,7 +950,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherDeviceTools.kt`: LauncherDeviceTools(), runDeviceTool()
 - `ListChannelsDialog.kt`: ListChannelsDialog()
 - `LiveTvPrivatePlaylistsSettings.kt`: PrivatePlaylistsRow()
-- `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +2
+- `LiveTvSettingsDialogs.kt`: GuideRow, guideRows(), guidesValue(), PlaylistProfilesDialog(), PlaylistGuidesDialog(), StalkerSourceDialog(), FormField, SourceFormDialog(), ActionListDialog(), ConfirmDeleteDialog(), +1
 - `LiveTvSettingsParts.kt`: LiveTvPage, LiveTabRow(), LocalLiveFlat, frameRateModes(), clockModes(), clockPositions(), padLabel(), clockSizes(), EPG_OFFSETS, dnsLabel(), +20
 - `LiveTvSettingsSync.kt`: LoadingLine(), DriveSignInDialog(), BackupPhoneDialog(), BackupsOnTvDialog(), AddFromAddonDialog(), AddFromPhoneDialog()
 - `MyThemesDialog.kt`: madeBy(), MyThemesDialog(), MyThemesMenu()
@@ -1295,6 +1296,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/livetv/sync
 
+- `DriveSetupFileTest.kt`: DriveSetupFileTest
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/thumbs
@@ -3065,7 +3067,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GuideBadgeSync.kt`: GuideBadgeSync
 - `LiveTvBackupFile.kt`: LiveTvBackupFile
 - `LiveTvCloudSync.kt`: CloudSyncState, CloudPrompt, CloudChoice, LiveTvCloudSync
-- `LiveTvDriveSync.kt`: DriveSyncState, SignInPrompt, LiveTvDriveSync
+- `LiveTvDriveSync.kt`: DriveSyncState, SignInPrompt, DriveAccount, LiveTvDriveSync
 - `PlaybackSettingsBackup.kt`: PlaybackSettingsBackup
 - `SetupSyncProjection.kt`: SetupSyncProjection
 - `SportsFollowsSync.kt`: SportsFollowsSync

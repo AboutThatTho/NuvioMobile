@@ -226,7 +226,7 @@ class RecordingStartTest {
                 every { settings } returns MutableStateFlow(com.nuvio.tv.livetv.sports.SportsSettings())
             }
             viewModel = LiveTvViewModel(repository, prefs, playback, LiveTvSession(repository, prefs), channels, mockk(relaxed = true),
-                mockk(relaxed = true), layout, mockk(relaxed = true), recorder, scheduler, mockk(relaxed = true), sports, mockk(relaxed = true), mockk(relaxed = true))
+                mockk(relaxed = true), layout, recorder, scheduler, mockk(relaxed = true), sports, mockk(relaxed = true), mockk(relaxed = true))
             store.put("recording", viewModel)
         }
     }

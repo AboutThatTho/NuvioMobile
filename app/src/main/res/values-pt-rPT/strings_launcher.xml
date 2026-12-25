@@ -413,11 +413,9 @@
     <string name="preflight_item_pairing">Emparelhamento do telemóvel</string>
     <string name="preflight_pairing_body">Vá a %1$s → Opções de programador → Depuração sem fios e escolha Emparelhar dispositivo com código de emparelhamento. Deixe o código no ecrã e escreva-o no telemóvel.</string>
     <string name="setup_sync_title">Sincronização da configuração</string>
-    <string name="setup_sync_body">A sua conta Nuvio traz a configuração do launcher, da TV em direto, da Música e do nuTube para esta TV e mantém iguais todas as TVs onde iniciar sessão.</string>
     <string name="setup_sync_working">A trazer a configuração para esta TV…</string>
     <string name="setup_sync_background">Continuar enquanto sincroniza</string>
     <string name="setup_sync_done">A sua configuração chegou</string>
-    <string name="setup_sync_done_body">A sincronização está ativada. As alterações feitas aqui são guardadas na sua conta.</string>
     <string name="setup_sync_not_done">Configuração ainda não sincronizada</string>
     <string name="setup_sync_not_done_body">Não foi possível confirmar que a configuração chegou a esta TV. Verifique a ligação à Internet da TV e tente novamente.</string>
     <string name="setup_sync_retry">Tentar novamente</string>

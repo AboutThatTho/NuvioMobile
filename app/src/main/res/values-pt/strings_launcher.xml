@@ -413,11 +413,9 @@
     <string name="preflight_item_pairing">Pareamento do celular</string>
     <string name="preflight_pairing_body">Vá em %1$s → Opções do desenvolvedor → Depuração por Wi-Fi e escolha Parear dispositivo com código de pareamento. Deixe o código na tela e digite-o no celular.</string>
     <string name="setup_sync_title">Sincronização da configuração</string>
-    <string name="setup_sync_body">Sua conta Nuvio traz a configuração do launcher, da TV ao vivo, do Música e do nuTube para esta TV e mantém iguais todas as TVs em que você entrar.</string>
     <string name="setup_sync_working">Trazendo sua configuração para esta TV…</string>
     <string name="setup_sync_background">Continuar enquanto sincroniza</string>
     <string name="setup_sync_done">Sua configuração chegou</string>
-    <string name="setup_sync_done_body">A sincronização está ativada. As mudanças feitas aqui são salvas na sua conta.</string>
     <string name="setup_sync_not_done">Configuração ainda não sincronizada</string>
     <string name="setup_sync_not_done_body">Não foi possível confirmar que a configuração chegou a esta TV. Verifique a internet da TV e tente de novo.</string>
     <string name="setup_sync_retry">Tentar novamente</string>

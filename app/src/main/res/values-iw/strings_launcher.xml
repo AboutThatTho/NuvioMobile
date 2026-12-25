@@ -416,11 +416,9 @@
     <string name="preflight_item_pairing">צימוד טלפון</string>
     <string name="preflight_pairing_body">עברו אל %1$s → אפשרויות למפתחים → ניפוי באגים אלחוטי ובחרו ״התאמת מכשיר באמצעות קוד התאמה״. השאירו את הקוד על המסך והקלידו אותו בטלפון.</string>
     <string name="setup_sync_title">סנכרון ההגדרות</string>
-    <string name="setup_sync_body">חשבון Nuvio מביא את הגדרות המשגר, הטלוויזיה החיה, המוזיקה ו-nuTube לטלוויזיה הזו ושומר על כל הטלוויזיות שבהן התחברתם זהות.</string>
     <string name="setup_sync_working">מביא את ההגדרות לטלוויזיה הזו…</string>
     <string name="setup_sync_background">המשך בזמן הסנכרון</string>
     <string name="setup_sync_done">ההגדרות שלכם כאן</string>
-    <string name="setup_sync_done_body">סנכרון ההגדרות פועל. שינויים כאן נשמרים בחשבון שלכם.</string>
     <string name="setup_sync_not_done">ההגדרות עדיין לא סונכרנו</string>
     <string name="setup_sync_not_done_body">לא ניתן לאשר שההגדרות הגיעו לטלוויזיה הזו. בדקו את החיבור לאינטרנט ונסו שוב.</string>
     <string name="setup_sync_retry">ניסיון נוסף</string>

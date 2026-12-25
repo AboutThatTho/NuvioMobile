@@ -692,7 +692,6 @@
     <string name="live_sync_shortcut_off">Sinhronizacija je isključena</string>
     <string name="live_sync_shortcut_opens">Otvara Podešavanja › Profili i sinhronizacija</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER prati boju ikone"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Uključi skrivene grupe</string>
     <string name="sharing_err_dest_removed">Odredišni profil je uklonjen. Ponovo izaberite odredišta.</string>
     <string name="sharing_err_profile_changed_review">Profil je promenjen. Ponovo pregledajte kopiju.</string>

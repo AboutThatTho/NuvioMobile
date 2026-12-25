@@ -138,7 +138,6 @@ private sealed interface LiveDialog {
     data object ListChannels : LiveDialog
     data object ChannelRow : LiveDialog
     data object BackupOrder : LiveDialog
-    data object ConfirmRestore : LiveDialog
     data object BackupPhone : LiveDialog
     data object BackupsOnTv : LiveDialog
     data class ConfirmRestoreBackup(val backup: com.nuvio.tv.livetv.sync.LiveTvBackupFile.Backup) : LiveDialog
@@ -198,7 +197,6 @@ internal fun LiveTvSettingsContent(
     /** The backup file section's last result ("Saved to …", "Restored"), shown as its summary. */
     var backupMessage by remember { mutableStateOf<String?>(null) }
     var dnsChoice by remember { mutableStateOf(com.nuvio.tv.livetv.data.ForkDns.choice) }
-    val drive by viewModel.driveSync.state.collectAsStateWithLifecycle()
     val cloud by viewModel.cloudSync.state.collectAsStateWithLifecycle()
     val developerToolsOn by com.nuvio.tv.livetv.model.DeveloperTools.enabled.collectAsStateWithLifecycle()
     val onDemandHas by viewModel.onDemand.hasContent.collectAsStateWithLifecycle()
@@ -271,7 +269,6 @@ internal fun LiveTvSettingsContent(
             if (show(LiveTvPage.MAIN) && onOpenSharing != null) item(key = "sync_shortcut") {
                 val syncStatus = when {
                     cloud.available && cloud.signedIn && cloud.enabled -> context.getString(R.string.live_sync_shortcut_on)
-                    !cloud.available && drive.connected -> context.getString(R.string.live_sync_shortcut_on)
                     else -> context.getString(R.string.live_sync_shortcut_off)
                 }
                 SettingsActionRow(
@@ -1945,10 +1942,6 @@ internal fun LiveTvSettingsContent(
         } // key(page)
     }
 
-    drive.signIn?.let { prompt ->
-        DriveSignInDialog(prompt = prompt, onCancel = { viewModel.driveSync.cancelSignIn() })
-    }
-
     // ---------------------------------------------------------------- dialogs
     val close = { dialog = null }
     when (val d = dialog) {
@@ -2342,23 +2335,6 @@ internal fun LiveTvSettingsContent(
             onConfirm = { d.action(); close() },
             confirmLabel = d.label
         )
-        LiveDialog.ConfirmRestore -> {
-            // When the saved copy was made, and on which TV: restoring an old copy puts back old
-            // playlists and logins (a provider's old address, an old password).
-            var loaded by remember { mutableStateOf(false) }
-            var info by remember { mutableStateOf<com.nuvio.tv.livetv.sync.LiveTvDriveSync.BackupInfo?>(null) }
-            LaunchedEffect(Unit) {
-                info = runCatching { viewModel.driveSync.backupInfo() }.getOrNull()
-                loaded = true
-            }
-            ConfirmDeleteDialog(
-                title = context.getString(R.string.iptv_settings_restore_from_google_drive),
-                message = restoreMessage(context, loaded, info, viewModel.driveSync.localChangedAt()),
-                onDismiss = close,
-                onConfirm = { viewModel.driveSync.restoreNow(); close() },
-                confirmLabel = context.getString(R.string.iptv_settings_restore)
-            )
-        }
         is LiveDialog.ConfirmDeletePlaylist -> ConfirmDeleteDialog(
             title = context.getString(R.string.iptv_settings_delete_1_s, d.source.name),
             message = context.getString(R.string.iptv_settings_its_1_s_channels_leave_the_guide_favorites, d.source.channelCount),

@@ -410,11 +410,9 @@
     <string name="preflight_item_pairing">Сдвояване на телефона</string>
     <string name="preflight_pairing_body">Отидете в %1$s → Опции за програмисти → Безжично отстраняване на грешки и изберете „Сдвояване на устройство с код“. Оставете кода на екрана и го въведете в телефона.</string>
     <string name="setup_sync_title">Синхронизиране на настройките</string>
-    <string name="setup_sync_body">Вашият профил в Nuvio пренася настройките на launcher, ТВ на живо, Музика и nuTube на този телевизор и поддържа еднакви всички телевизори, в които влезете.</string>
     <string name="setup_sync_working">Настройките ви се пренасят на този телевизор…</string>
     <string name="setup_sync_background">Продължаване по време на синхронизирането</string>
     <string name="setup_sync_done">Настройките ви са тук</string>
-    <string name="setup_sync_done_body">Синхронизирането е включено. Промените тук се запазват в профила ви.</string>
     <string name="setup_sync_not_done">Настройките още не са синхронизирани</string>
     <string name="setup_sync_not_done_body">Не може да се потвърди, че настройките са стигнали до този телевизор. Проверете интернета на телевизора и опитайте пак.</string>
     <string name="setup_sync_retry">Опитайте отново</string>

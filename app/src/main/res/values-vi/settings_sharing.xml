@@ -690,7 +690,6 @@
     <string name="live_sync_shortcut_off">Đồng bộ đang tắt</string>
     <string name="live_sync_shortcut_opens">Mở Cài đặt › Hồ sơ &amp; Đồng bộ</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER theo màu biểu tượng"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Bao gồm nhóm đã ẩn</string>
     <string name="sharing_err_dest_removed">Đã xóa một hồ sơ đích. Hãy chọn lại các đích.</string>
     <string name="sharing_err_profile_changed_review">Một hồ sơ đã thay đổi. Hãy xem lại bản sao.</string>

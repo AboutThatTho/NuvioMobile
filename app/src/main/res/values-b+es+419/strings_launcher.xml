@@ -406,7 +406,6 @@
     <string name="launcher_settings_starting">"Empezando"</string>
     <string name="button_mapper_previous">"Anterior"</string>
     <string name="preflight_checking">Verificando %1$s…</string>
-    <string name="setup_sync_body">Tu cuenta de Nuvio trae a esta TV tu configuración del launcher, la TV en vivo, Música y nuTube, y mantiene iguales todas las TV en las que inicies sesión.</string>
     <string name="setup_sync_not_done_body">No se pudo confirmar que tu configuración llegara a esta TV. Verifica la conexión a Internet de la TV y vuelve a intentarlo.</string>
     <string name="launcher_settings_top_bar_order_desc">"Elige qué se muestra arriba a la derecha de Inicio y en qué orden."</string>
     <string name="home_top_bar_weather">Clima</string>

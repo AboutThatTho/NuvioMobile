@@ -147,7 +147,6 @@ class LiveTvViewModel @Inject constructor(
     internal val posterResolver: com.nuvio.tv.livetv.data.LiveTvPosterResolver,
     internal val matcher247: com.nuvio.tv.livetv.data.LiveTv247Matcher,
     layoutPrefs: com.nuvio.tv.data.local.LayoutPreferenceDataStore,
-    driveSync: com.nuvio.tv.livetv.sync.LiveTvDriveSync,
     val recorder: com.nuvio.tv.livetv.record.LiveTvRecorder,
     val scheduler: com.nuvio.tv.livetv.record.LiveTvRecordingScheduler,
     internal val guideProbeProvider: javax.inject.Provider<com.nuvio.tv.livetv.sports.SportsProbeHost>,
@@ -155,11 +154,6 @@ class LiveTvViewModel @Inject constructor(
     internal val hooks: com.nuvio.tv.livetv.player.LiveTvPlayerHooks,
     internal val titleFixes: com.nuvio.tv.livetv.data.TitleMatchFixes
 ) : ViewModel(), com.nuvio.tv.livetv.player.LiveTvPlayerHooks.Owner {
-
-    init {
-        // Google Drive sync (if connected): pick up a newer setup from another TV.
-        driveSync.start()
-    }
 
     /** A user-facing text in the app's language (notices and recording messages). */
     internal fun string(resId: Int, vararg args: Any): String =

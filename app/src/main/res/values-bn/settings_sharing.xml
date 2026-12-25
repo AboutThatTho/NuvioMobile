@@ -691,7 +691,6 @@
     <string name="live_sync_shortcut_off">সিঙ্ক বন্ধ</string>
     <string name="live_sync_shortcut_opens">সেটিংস › প্রোফাইল ও সিঙ্ক খোলে</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER আইকনের রং অনুসরণ করে"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">লুকানো গ্রুপ অন্তর্ভুক্ত করুন</string>
     <string name="sharing_err_dest_removed">একটি গন্তব্য প্রোফাইল সরানো হয়েছে। আবার গন্তব্য বেছে নিন।</string>
     <string name="sharing_err_profile_changed_review">একটি প্রোফাইল বদলেছে। কপিটি আবার দেখে নিন।</string>

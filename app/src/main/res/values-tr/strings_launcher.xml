@@ -410,11 +410,9 @@
     <string name="preflight_item_pairing">Telefon eşleştirme</string>
     <string name="preflight_pairing_body">%1$s → Geliştirici seçenekleri → Kablosuz hata ayıklama yolunu izleyip Cihazı eşleme koduyla eşle\'yi seçin. Kod ekranda kalsın, telefonunuza yazın.</string>
     <string name="setup_sync_title">Kurulum eşitleme</string>
-    <string name="setup_sync_body">Nuvio hesabınız başlatıcı, Canlı TV, Müzik ve nuTube kurulumunuzu bu TV\'ye getirir ve giriş yaptığınız tüm TV\'leri aynı tutar.</string>
     <string name="setup_sync_working">Kurulumunuz bu TV\'ye getiriliyor…</string>
     <string name="setup_sync_background">Eşitlenirken devam et</string>
     <string name="setup_sync_done">Kurulumunuz burada</string>
-    <string name="setup_sync_done_body">Kurulum eşitleme açık. Burada yaptığınız değişiklikler hesabınıza kaydedilir.</string>
     <string name="setup_sync_not_done">Kurulum henüz eşitlenmedi</string>
     <string name="setup_sync_not_done_body">Kurulumunuzun bu TV\'ye ulaştığı doğrulanamadı. TV\'nin internet bağlantısını kontrol edip tekrar deneyin.</string>
     <string name="setup_sync_retry">Tekrar dene</string>

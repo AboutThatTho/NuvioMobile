@@ -691,7 +691,6 @@
     <string name="live_sync_shortcut_off">सिंक बंद है</string>
     <string name="live_sync_shortcut_opens">सेटिंग्स › प्रोफ़ाइल और सिंक खोलता है</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER आइकन के रंग के अनुसार"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">छिपे हुए समूह शामिल करें</string>
     <string name="sharing_err_dest_removed">एक गंतव्य प्रोफ़ाइल हटा दी गई। गंतव्य फिर से चुनें।</string>
     <string name="sharing_err_profile_changed_review">एक प्रोफ़ाइल बदल गई। कॉपी फिर से देखें।</string>

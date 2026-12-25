@@ -687,7 +687,6 @@
     <string name="sharing_section_choices_summary">Какие настройки общие для профилей и какие синхронизируются</string>
     <string name="sharing_more">Ещё</string>
     <string name="sharing_copy_choose_label">Настройки для копирования</string>
-    <string name="sharing_google_drive">Google Диск</string>
     <string name="sharing_drive_disconnect">Перестать использовать Google Диск</string>
     <string name="live_sync_shortcut_title">Синхронизация и резервные копии</string>
     <string name="live_sync_shortcut_on">Синхронизация включена</string>

@@ -691,7 +691,6 @@
     <string name="live_sync_shortcut_off">Ο συγχρονισμός είναι ανενεργός</string>
     <string name="live_sync_shortcut_opens">Ανοίγει Ρυθμίσεις › Προφίλ &amp; Συγχρονισμός</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"Το LAUNCHER ακολουθεί το χρώμα του εικονιδίου"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Συμπερίληψη κρυφών ομάδων</string>
     <string name="sharing_err_dest_removed">Ένα προφίλ προορισμού καταργήθηκε. Επιλέξτε ξανά τους προορισμούς.</string>
     <string name="sharing_err_profile_changed_review">Κάποιο προφίλ άλλαξε. Ελέγξτε ξανά το αντίγραφο.</string>

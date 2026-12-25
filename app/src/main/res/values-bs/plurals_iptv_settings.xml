@@ -45,19 +45,4 @@
         <item quantity="few">"%1$d sekunde"</item>
         <item quantity="other">"%1$d sekundi"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"prije %1$d dan"</item>
-        <item quantity="few">"prije %1$d dana"</item>
-        <item quantity="other">"prije %1$d dana"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"prije %1$d sedmicu"</item>
-        <item quantity="few">"prije %1$d sedmice"</item>
-        <item quantity="other">"prije %1$d sedmica"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"prije %1$d mjesec"</item>
-        <item quantity="few">"prije %1$d mjeseca"</item>
-        <item quantity="other">"prije %1$d mjeseci"</item>
-    </plurals>
 </resources>

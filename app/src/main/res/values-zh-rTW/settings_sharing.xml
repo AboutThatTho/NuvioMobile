@@ -684,7 +684,6 @@
     <string name="sharing_section_choices_summary">哪些設定在個人檔案間共用，哪些會同步</string>
     <string name="sharing_more">更多</string>
     <string name="sharing_copy_choose_label">要複製的設定</string>
-    <string name="sharing_google_drive">Google 雲端硬碟</string>
     <string name="sharing_drive_disconnect">停止使用 Google 雲端硬碟</string>
     <string name="live_sync_shortcut_title">同步和備份</string>
     <string name="live_sync_shortcut_on">同步已開啟</string>

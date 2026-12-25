@@ -687,7 +687,6 @@
     <string name="sharing_section_choices_summary">Která nastavení profily sdílejí a která se synchronizují</string>
     <string name="sharing_more">Více</string>
     <string name="sharing_copy_choose_label">Nastavení ke zkopírování</string>
-    <string name="sharing_google_drive">Disk Google</string>
     <string name="sharing_drive_disconnect">Přestat používat Disk Google</string>
     <string name="live_sync_shortcut_title">Synchronizace a zálohy</string>
     <string name="live_sync_shortcut_on">Synchronizace je zapnutá</string>

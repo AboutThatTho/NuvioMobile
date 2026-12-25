@@ -687,7 +687,6 @@
     <string name="sharing_section_choices_summary">Które ustawienia profile współdzielą, a które się synchronizują</string>
     <string name="sharing_more">Więcej</string>
     <string name="sharing_copy_choose_label">Ustawienia do skopiowania</string>
-    <string name="sharing_google_drive">Dysk Google</string>
     <string name="sharing_drive_disconnect">Przestań używać Dysku Google</string>
     <string name="live_sync_shortcut_title">Synchronizacja i kopie zapasowe</string>
     <string name="live_sync_shortcut_on">Synchronizacja jest włączona</string>

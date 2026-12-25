@@ -684,7 +684,6 @@
     <string name="sharing_section_choices_summary">プロフィール間で共有する設定と同期する設定</string>
     <string name="sharing_more">その他</string>
     <string name="sharing_copy_choose_label">コピーする設定</string>
-    <string name="sharing_google_drive">Google ドライブ</string>
     <string name="sharing_drive_disconnect">Google ドライブの使用をやめる</string>
     <string name="live_sync_shortcut_title">同期とバックアップ</string>
     <string name="live_sync_shortcut_on">同期はオンです</string>

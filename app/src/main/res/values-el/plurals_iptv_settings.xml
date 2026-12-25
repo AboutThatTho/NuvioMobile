@@ -36,16 +36,4 @@
         <item quantity="one">"%1$d δευτερόλεπτο"</item>
         <item quantity="other">"%1$d δευτερόλεπτα"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"Πριν από %1$d ημέρα"</item>
-        <item quantity="other">"Πριν από %1$d ημέρες"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"Πριν από %1$d εβδομάδα"</item>
-        <item quantity="other">"Πριν από %1$d εβδομάδες"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"Πριν από %1$d μήνα"</item>
-        <item quantity="other">"Πριν από %1$d μήνες"</item>
-    </plurals>
 </resources>

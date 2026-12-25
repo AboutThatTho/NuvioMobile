@@ -691,7 +691,6 @@
     <string name="live_sync_shortcut_off">Sinkronizimi është joaktiv</string>
     <string name="live_sync_shortcut_opens">Hap Cilësimet › Profilet &amp; Sinkronizimi</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER ndjek ngjyrën e ikonës"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Përfshi grupet e fshehura</string>
     <string name="sharing_err_dest_removed">Një profil destinacioni u hoq. Zgjidhni sërish destinacionet.</string>
     <string name="sharing_err_profile_changed_review">Një profil ndryshoi. Rishikoni kopjen sërish.</string>

@@ -410,11 +410,9 @@
     <string name="preflight_item_pairing">ফোন পেয়ারিং</string>
     <string name="preflight_pairing_body">%1$s → ডেভেলপার বিকল্প → ওয়্যারলেস ডিবাগিং-এ যান এবং \'পেয়ারিং কোড দিয়ে ডিভাইস পেয়ার করুন\' বেছে নিন। কোডটি স্ক্রিনে রেখে ফোনে টাইপ করুন।</string>
     <string name="setup_sync_title">সেটআপ সিঙ্ক</string>
-    <string name="setup_sync_body">আপনার Nuvio অ্যাকাউন্ট লঞ্চার, লাইভ টিভি, মিউজিক ও nuTube সেটআপ এই টিভিতে আনে এবং আপনার সাইন-ইন করা সব টিভি একই রাখে।</string>
     <string name="setup_sync_working">আপনার সেটআপ এই টিভিতে আনা হচ্ছে…</string>
     <string name="setup_sync_background">সিঙ্ক চলাকালে চালিয়ে যান</string>
     <string name="setup_sync_done">আপনার সেটআপ এসে গেছে</string>
-    <string name="setup_sync_done_body">সেটআপ সিঙ্ক চালু। এখানে করা পরিবর্তন আপনার অ্যাকাউন্টে সংরক্ষিত হয়।</string>
     <string name="setup_sync_not_done">সেটআপ এখনো সিঙ্ক হয়নি</string>
     <string name="setup_sync_not_done_body">সেটআপ এই টিভিতে পৌঁছেছে কি না নিশ্চিত করা যায়নি। টিভির ইন্টারনেট দেখে আবার চেষ্টা করুন।</string>
     <string name="setup_sync_retry">আবার চেষ্টা করুন</string>

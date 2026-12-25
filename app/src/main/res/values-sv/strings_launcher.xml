@@ -410,11 +410,9 @@
     <string name="preflight_item_pairing">Parkoppling med telefon</string>
     <string name="preflight_pairing_body">Gå till %1$s → Utvecklaralternativ → Trådlös felsökning och välj Parkoppla enhet med parkopplingskod. Låt koden vara kvar på skärmen och skriv in den i telefonen.</string>
     <string name="setup_sync_title">Synkronisering av inställningar</string>
-    <string name="setup_sync_body">Ditt Nuvio-konto hämtar inställningarna för launchern, live-tv, Musik och nuTube till den här tv:n och håller alla tv-apparater du loggar in på lika.</string>
     <string name="setup_sync_working">Hämtar dina inställningar till den här tv:n…</string>
     <string name="setup_sync_background">Fortsätt under synkroniseringen</string>
     <string name="setup_sync_done">Dina inställningar är här</string>
-    <string name="setup_sync_done_body">Synkroniseringen är på. Ändringar här sparas på ditt konto.</string>
     <string name="setup_sync_not_done">Inställningarna har inte synkats än</string>
     <string name="setup_sync_not_done_body">Kunde inte bekräfta att inställningarna kom fram till den här tv:n. Kontrollera tv:ns internetanslutning och försök igen.</string>
     <string name="setup_sync_retry">Försök igen</string>

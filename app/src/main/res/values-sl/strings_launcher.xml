@@ -416,11 +416,9 @@
     <string name="preflight_item_pairing">Seznanjanje telefona</string>
     <string name="preflight_pairing_body">Pojdite v %1$s → Možnosti za razvijalce → Brezžično odpravljanje napak in izberite Seznani napravo s kodo za seznanjanje. Kodo pustite na zaslonu in jo vnesite v telefon.</string>
     <string name="setup_sync_title">Sinhronizacija nastavitev</string>
-    <string name="setup_sync_body">Vaš račun Nuvio prenese nastavitve zaganjalnika, TV v živo, Glasbe in nuTube na ta televizor ter ohranja vse televizorje, kjer se prijavite, enake.</string>
     <string name="setup_sync_working">Prenašanje nastavitev na ta televizor…</string>
     <string name="setup_sync_background">Nadaljuj med sinhronizacijo</string>
     <string name="setup_sync_done">Vaše nastavitve so tu</string>
-    <string name="setup_sync_done_body">Sinhronizacija je vklopljena. Spremembe tukaj se shranijo v vaš račun.</string>
     <string name="setup_sync_not_done">Nastavitve še niso sinhronizirane</string>
     <string name="setup_sync_not_done_body">Ni bilo mogoče potrditi, da so nastavitve prispele na ta televizor. Preverite internetno povezavo televizorja in poskusite znova.</string>
     <string name="setup_sync_retry">Poskusi znova</string>

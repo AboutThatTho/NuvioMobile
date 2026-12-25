@@ -407,11 +407,9 @@
     <string name="preflight_item_pairing">スマホのペア設定</string>
     <string name="preflight_pairing_body">%1$s → 開発者向けオプション → ワイヤレスデバッグに進み、「ペア設定コードによるデバイスのペア設定」を選んでください。コードを画面に表示したまま、スマホに入力します。</string>
     <string name="setup_sync_title">設定の同期</string>
-    <string name="setup_sync_body">Nuvioアカウントにより、ランチャー、ライブTV、ミュージック、nuTubeの設定がこのテレビに引き継がれ、ログインするすべてのテレビで同じになります。</string>
     <string name="setup_sync_working">設定をこのテレビに引き継いでいます…</string>
     <string name="setup_sync_background">同期しながら続ける</string>
     <string name="setup_sync_done">設定が届きました</string>
-    <string name="setup_sync_done_body">設定の同期はオンです。ここでの変更はアカウントに保存されます。</string>
     <string name="setup_sync_not_done">設定はまだ同期されていません</string>
     <string name="setup_sync_not_done_body">設定がこのテレビに届いたことを確認できませんでした。テレビのインターネット接続を確認して、もう一度お試しください。</string>
     <string name="setup_sync_retry">再試行</string>

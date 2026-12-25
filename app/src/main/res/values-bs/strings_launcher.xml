@@ -413,11 +413,9 @@
     <string name="preflight_item_pairing">Uparivanje telefona</string>
     <string name="preflight_pairing_body">Idi na %1$s → Opcije za razvojne programere → Bežično otklanjanje grešaka i odaberi Upari uređaj kodom za uparivanje. Ostavi kod na ekranu i upiši ga na telefonu.</string>
     <string name="setup_sync_title">Sinkronizacija postavki</string>
-    <string name="setup_sync_body">Tvoj Nuvio račun donosi postavke pokretača, TV-a uživo, Muzike i nuTubea na ovaj TV i drži sve TV-e na kojima se prijaviš jednakima.</string>
     <string name="setup_sync_working">Prenošenje tvojih postavki na ovaj TV…</string>
     <string name="setup_sync_background">Nastavi dok se sinkronizira</string>
     <string name="setup_sync_done">Tvoje su postavke ovdje</string>
-    <string name="setup_sync_done_body">Sinkronizacija je uključena. Promjene ovdje spremaju se na tvoj račun.</string>
     <string name="setup_sync_not_done">Postavke još nisu sinkronizirane</string>
     <string name="setup_sync_not_done_body">Nije moguće potvrditi da su postavke stigle na ovaj TV. Provjeri internet vezu TV-a i pokušaj ponovo.</string>
     <string name="setup_sync_retry">Pokušaj ponovo</string>

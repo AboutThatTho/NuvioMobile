@@ -45,7 +45,6 @@ private enum class SharingView { MAIN, COPY, REVIEW }
 private sealed interface SyncDialog {
     data class Confirm(val title: String, val message: String, val label: String, val action: () -> Unit) : SyncDialog
     data class LoginPin(val then: () -> Unit) : SyncDialog
-    data object DriveRestore : SyncDialog
     data object BackupPhone : SyncDialog
     data object BackupsOnTv : SyncDialog
     data class RestoreBackup(val backup: com.nuvio.tv.livetv.sync.LiveTvBackupFile.Backup) : SyncDialog
@@ -162,16 +161,9 @@ internal fun SharingSettingsContent(
     }
     val syncStatus = when {
         cloud.available -> when {
-            !cloud.signedIn -> context.getString(R.string.iptv_settings_sign_in_to_nuvio_to_use_it)
             !cloud.enabled -> context.getString(R.string.playback_afr_off)
             cloud.busy -> context.getString(R.string.iptv_settings_syncing)
             cloud.lastSyncMs > 0 -> lastSynced(cloud.lastSyncMs)
-            else -> context.getString(R.string.iptv_settings_on)
-        }
-        drive.available -> when {
-            !drive.connected -> context.getString(R.string.playback_afr_off)
-            drive.busy -> context.getString(R.string.iptv_settings_syncing)
-            drive.lastSyncMs > 0 -> lastSynced(drive.lastSyncMs)
             else -> context.getString(R.string.iptv_settings_on)
         }
         else -> context.getString(R.string.iptv_settings_not_available_in_this_build)
@@ -254,7 +246,12 @@ internal fun SharingSettingsContent(
                     if (SharingSections.SYNC in open) {
                         if (cloud.available) {
                             when {
-                                !cloud.signedIn -> item(key = "cloud_sign_in") { SettingsNote(context.getString(R.string.iptv_settings_sign_in_to_your_nuvio_account_settings_account), indent) }
+                                !drive.connected -> {
+                                    item(key = "drive_about") { SettingsNote(context.getString(R.string.iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live), indent) }
+                                    item(key = "drive_connect") {
+                                        SettingsActionRow(context.getString(R.string.iptv_settings_connect_google_drive), context.getString(R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on), onClick = { live.cloudSync.connect() }, modifier = indent)
+                                    }
+                                }
                                 !cloud.enabled -> {
                                     item(key = "cloud_about") { SettingsNote(context.getString(R.string.iptv_settings_your_playlists_including_their_logins_guides_favorites_sports), indent) }
                                     item(key = "cloud_on") {
@@ -263,8 +260,8 @@ internal fun SharingSettingsContent(
                                 }
                                 else -> {
                                     item(key = "cloud_account") {
-                                        SettingsActionRow(context.getString(R.string.iptv_settings_account_2), context.getString(R.string.iptv_settings_the_nuvio_sign_in_this_setup_follows),
-                                            cloud.email ?: context.getString(R.string.iptv_settings_signed_in), onClick = {}, modifier = indent)
+                                        SettingsActionRow(context.getString(R.string.iptv_settings_account_2), context.getString(R.string.iptv_settings_the_google_account_your_live_tv_setup_is),
+                                            cloud.email ?: context.getString(R.string.iptv_settings_connected), onClick = {}, modifier = indent)
                                     }
                                     item(key = "parts_label") { SettingsSectionLabel(context.getString(R.string.iptv_settings_what_to_sync), indent) }
                                     items(SyncPart.values().toList(), key = { "part_" + it.name }) { p ->
@@ -282,59 +279,15 @@ internal fun SharingSettingsContent(
                                     }
                                 }
                             }
-                            if (cloud.signedIn && drive.available) item(key = "import_drive") {
-                                SettingsActionRow(context.getString(R.string.iptv_settings_import_from_google_drive_2), context.getString(R.string.iptv_settings_bring_your_google_drive_backup_over_to_this), modifier = indent, onClick = {
-                                    confirm(context.getString(R.string.iptv_settings_import_from_google_drive),
-                                        context.getString(if (drive.connected) R.string.iptv_settings_your_google_drive_backup_is_combined_with_this else R.string.iptv_settings_you_sign_in_to_google_with_a_code),
-                                        context.getString(R.string.iptv_settings_import)) { live.cloudSync.importFromDrive() }
-                                })
-                            }
-                            if (cloud.signedIn && cloud.enabled) {
-                                item(key = "cloud_off") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_turn_off_setup_sync), context.getString(R.string.iptv_settings_stop_syncing_on_this_tv_the_saved_copy), onClick = { live.cloudSync.turnOff() }, modifier = indent)
-                                }
-                                item(key = "cloud_delete") {
+                            if (drive.connected) {
+                                item(key = "drive_disconnect") { DriveDisconnectRow(indent) { confirm(context.getString(R.string.iptv_settings_disconnect_google_drive), context.getString(R.string.iptv_settings_this_tv_stops_syncing_your_backup_stays_in), context.getString(R.string.iptv_settings_disconnect)) { live.driveSync.disconnect() } } }
+                                if (cloud.enabled) item(key = "cloud_delete") {
                                     SettingsActionRow(context.getString(R.string.iptv_settings_delete_saved_setup), context.getString(R.string.iptv_settings_remove_the_saved_copy_and_stop_syncing), modifier = indent, onClick = {
                                         confirm(context.getString(R.string.iptv_settings_delete_the_saved_setup), context.getString(R.string.iptv_settings_the_saved_copy_is_deleted_and_this_tv), context.getString(R.string.action_delete)) { live.cloudSync.deleteCloudCopy() }
                                     })
                                 }
                             }
-                            cloud.message?.let { m -> item(key = "cloud_message") { SettingsNote(m, indent) } }
-                            // Still connected to Google Drive from before Setup Sync: say so, with a way to stop.
-                            if (drive.connected) {
-                                item(key = "drive_account") {
-                                    SettingsActionRow(context.getString(R.string.sharing_google_drive), context.getString(R.string.iptv_settings_the_google_account_your_live_tv_setup_is),
-                                        drive.email ?: context.getString(R.string.iptv_settings_connected), onClick = {}, modifier = indent)
-                                }
-                                item(key = "drive_disconnect") { DriveDisconnectRow(indent) { confirm(context.getString(R.string.iptv_settings_disconnect_google_drive), context.getString(R.string.iptv_settings_this_tv_stops_syncing_your_backup_stays_in), context.getString(R.string.iptv_settings_disconnect)) { live.driveSync.disconnect() } } }
-                            }
-                        } else if (drive.available) {
-                            // Builds without Setup Sync keep the Google Drive sync.
-                            if (!drive.connected) {
-                                item(key = "drive_about") { SettingsNote(context.getString(R.string.iptv_settings_your_playlists_guides_favorites_hidden_channels_and_live), indent) }
-                                item(key = "drive_connect") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_connect_google_drive), context.getString(R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on), onClick = { live.driveSync.beginSignIn() }, modifier = indent)
-                                }
-                            } else {
-                                item(key = "drive_account") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_account_2), context.getString(R.string.iptv_settings_the_google_account_your_live_tv_setup_is),
-                                        drive.email ?: context.getString(R.string.iptv_settings_connected), onClick = {}, modifier = indent)
-                                }
-                                item(key = "drive_auto") {
-                                    SettingsToggleRow(context.getString(R.string.iptv_settings_sync_automatically), context.getString(R.string.iptv_settings_back_up_changes_and_pick_up_changes_made),
-                                        drive.autoSync, { live.driveSync.setAutoSync(!drive.autoSync) }, modifier = indent)
-                                }
-                                item(key = "drive_backup") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_back_up_now_2), context.getString(R.string.iptv_settings_save_this_tv_s_setup_to_google_drive), modifier = indent, onClick = {
-                                        confirm(context.getString(R.string.iptv_settings_back_up_now), context.getString(R.string.iptv_settings_the_copy_in_your_google_drive_is_replaced), context.getString(R.string.iptv_settings_back_up)) { live.driveSync.backUpNow() }
-                                    })
-                                }
-                                item(key = "drive_restore") {
-                                    SettingsActionRow(context.getString(R.string.iptv_settings_restore_from_google_drive_2), context.getString(R.string.iptv_settings_replace_this_tv_s_setup_with_the_saved), onClick = { dialog = SyncDialog.DriveRestore }, modifier = indent)
-                                }
-                                item(key = "drive_disconnect") { DriveDisconnectRow(indent) { confirm(context.getString(R.string.iptv_settings_disconnect_google_drive), context.getString(R.string.iptv_settings_this_tv_stops_syncing_your_backup_stays_in), context.getString(R.string.iptv_settings_disconnect)) { live.driveSync.disconnect() } } }
-                            }
-                            drive.message?.let { m -> item(key = "drive_message") { SettingsNote(m, indent) } }
+                            (cloud.message ?: drive.message)?.let { m -> item(key = "cloud_message") { SettingsNote(m, indent) } }
                         } else {
                             item(key = "sync_unavailable") { SettingsNote(context.getString(R.string.iptv_settings_google_drive_sync_needs_to_be_set_up), indent) }
                         }
@@ -457,13 +410,6 @@ internal fun SharingSettingsContent(
                 else pinWrong = true
             }
         )
-        SyncDialog.DriveRestore -> {
-            var loaded by remember { mutableStateOf(false) }
-            var info by remember { mutableStateOf<com.nuvio.tv.livetv.sync.LiveTvDriveSync.BackupInfo?>(null) }
-            LaunchedEffect(Unit) { info = runCatching { live.driveSync.backupInfo() }.getOrNull(); loaded = true }
-            ConfirmDeleteDialog(title = context.getString(R.string.iptv_settings_restore_from_google_drive), message = restoreMessage(context, loaded, info, live.driveSync.localChangedAt()),
-                onDismiss = close, onConfirm = { live.driveSync.restoreNow(); close() }, confirmLabel = context.getString(R.string.iptv_settings_restore))
-        }
         SyncDialog.BackupPhone -> BackupPhoneDialog(viewModel = live, onBackup = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         SyncDialog.BackupsOnTv -> BackupsOnTvDialog(viewModel = live, onPick = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         is SyncDialog.RestoreBackup -> {

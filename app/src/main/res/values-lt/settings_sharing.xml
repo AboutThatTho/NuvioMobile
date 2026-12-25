@@ -687,7 +687,6 @@
     <string name="sharing_section_choices_summary">Kuriais nustatymais profiliai dalijasi ir kurie sinchronizuojami</string>
     <string name="sharing_more">Daugiau</string>
     <string name="sharing_copy_choose_label">Kopijuojami nustatymai</string>
-    <string name="sharing_google_drive">„Google“ diskas</string>
     <string name="sharing_drive_disconnect">Nebenaudoti „Google“ disko</string>
     <string name="live_sync_shortcut_title">Sinchronizavimas ir atsarginės kopijos</string>
     <string name="live_sync_shortcut_on">Sinchronizavimas įjungtas</string>

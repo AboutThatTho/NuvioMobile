@@ -410,11 +410,9 @@
     <string name="preflight_item_pairing">Çiftimi i telefonit</string>
     <string name="preflight_pairing_body">Shko te %1$s → Opsionet e zhvilluesit → Korrigjimi me valë dhe zgjidh “Çifto pajisjen me kod çiftimi”. Lëre kodin në ekran dhe shkruaje në telefon.</string>
     <string name="setup_sync_title">Sinkronizimi i konfigurimit</string>
-    <string name="setup_sync_body">Llogaria jote Nuvio sjell konfigurimin e nisësit, TV direkt, Muzikës dhe nuTube në këtë TV dhe i mban të njëjtë të gjithë TV-të ku hyn.</string>
     <string name="setup_sync_working">Po sillet konfigurimi në këtë TV…</string>
     <string name="setup_sync_background">Vazhdo ndërsa sinkronizohet</string>
     <string name="setup_sync_done">Konfigurimi yt është këtu</string>
-    <string name="setup_sync_done_body">Sinkronizimi është aktiv. Ndryshimet këtu ruhen në llogarinë tënde.</string>
     <string name="setup_sync_not_done">Konfigurimi ende nuk është sinkronizuar</string>
     <string name="setup_sync_not_done_body">Nuk u konfirmua dot që konfigurimi arriti në këtë TV. Kontrollo internetin e TV-së dhe provo sërish.</string>
     <string name="setup_sync_retry">Provo sërish</string>

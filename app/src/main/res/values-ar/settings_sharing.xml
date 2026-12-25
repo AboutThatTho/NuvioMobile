@@ -695,7 +695,6 @@
     <string name="live_sync_shortcut_off">المزامنة متوقفة</string>
     <string name="live_sync_shortcut_opens">يفتح الإعدادات › الملفات الشخصية والمزامنة</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER يتبع لون الأيقونة"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">تضمين المجموعات المخفية</string>
     <string name="sharing_err_dest_removed">أُزيل ملف وجهة. اختر الوجهات مجددًا.</string>
     <string name="sharing_err_profile_changed_review">تغيّر ملف تعريف. راجع النسخة مجددًا.</string>

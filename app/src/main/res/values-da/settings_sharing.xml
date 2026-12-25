@@ -685,7 +685,6 @@
     <string name="sharing_section_choices_summary">Hvilke indstillinger profiler deler, og hvilke der synkroniseres</string>
     <string name="sharing_more">Mere</string>
     <string name="sharing_copy_choose_label">Indstillinger, der skal kopieres</string>
-    <string name="sharing_google_drive">Google Drev</string>
     <string name="sharing_drive_disconnect">Stop med at bruge Google Drev</string>
     <string name="live_sync_shortcut_title">Synkronisering &amp; sikkerhedskopier</string>
     <string name="live_sync_shortcut_on">Synkronisering er slået til</string>

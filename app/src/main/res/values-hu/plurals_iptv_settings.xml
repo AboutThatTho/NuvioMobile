@@ -36,16 +36,4 @@
         <item quantity="one">"%1$d másodperc"</item>
         <item quantity="other">"%1$d másodperc"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"%1$d nappal ezelőtt"</item>
-        <item quantity="other">"%1$d nappal ezelőtt"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"%1$d héttel ezelőtt"</item>
-        <item quantity="other">"%1$d héttel ezelőtt"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"%1$d hónappal ezelőtt"</item>
-        <item quantity="other">"%1$d hónappal ezelőtt"</item>
-    </plurals>
 </resources>

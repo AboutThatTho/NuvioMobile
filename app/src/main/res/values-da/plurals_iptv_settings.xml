@@ -36,16 +36,4 @@
         <item quantity="one">"%1$d sekund"</item>
         <item quantity="other">"%1$d sekunder"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"%1$d dag siden"</item>
-        <item quantity="other">"%1$d dage siden"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"%1$d uge siden"</item>
-        <item quantity="other">"%1$d uger siden"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"%1$d måned siden"</item>
-        <item quantity="other">"%1$d måneder siden"</item>
-    </plurals>
 </resources>

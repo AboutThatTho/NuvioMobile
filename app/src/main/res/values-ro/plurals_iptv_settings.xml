@@ -45,19 +45,4 @@
         <item quantity="few">"%1$d secunde"</item>
         <item quantity="other">"%1$d de secunde"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"acum %1$d zi"</item>
-        <item quantity="few">"acum %1$d zile"</item>
-        <item quantity="other">"acum %1$d de zile"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"acum %1$d săptămână"</item>
-        <item quantity="few">"acum %1$d săptămâni"</item>
-        <item quantity="other">"acum %1$d de săptămâni"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"acum %1$d lună"</item>
-        <item quantity="few">"acum %1$d luni"</item>
-        <item quantity="other">"acum %1$d de luni"</item>
-    </plurals>
 </resources>

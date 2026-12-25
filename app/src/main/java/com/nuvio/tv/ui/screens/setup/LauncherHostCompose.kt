@@ -85,7 +85,7 @@ fun LauncherSetupGate(activity: ComponentActivity, needsSignIn: Boolean, onSignI
 }
 
 /**
- * Setup Sync's page for an account that never got it: the launcher setup was skipped, or a phone or tablet has none.
+ * Setup Sync's page for a device that never got it: the launcher setup was skipped, or a phone or tablet has none.
  * Decided once, before Home: a later sign-in from Settings must not take the pages away (CloudSyncHost asks there).
  */
 @Composable

@@ -36,16 +36,4 @@
         <item quantity="one">"%1$d सेकंड"</item>
         <item quantity="other">"%1$d सेकंड"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"%1$d दिन पहले"</item>
-        <item quantity="other">"%1$d दिन पहले"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"%1$d सप्ताह पहले"</item>
-        <item quantity="other">"%1$d सप्ताह पहले"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"%1$d महीना पहले"</item>
-        <item quantity="other">"%1$d महीने पहले"</item>
-    </plurals>
 </resources>

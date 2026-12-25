@@ -416,11 +416,9 @@
     <string name="preflight_item_pairing">Сопряжение с телефоном</string>
     <string name="preflight_pairing_body">Откройте %1$s → Для разработчиков → Отладка по Wi-Fi и выберите «Подключить устройство с помощью кода сопряжения». Оставьте код на экране и введите его на телефоне.</string>
     <string name="setup_sync_title">Синхронизация настроек</string>
-    <string name="setup_sync_body">Ваш аккаунт Nuvio переносит на этот телевизор настройки лаунчера, прямого эфира, Музыки и nuTube и поддерживает их одинаковыми на всех телевизорах с вашим входом.</string>
     <string name="setup_sync_working">Переносим настройки на этот телевизор…</string>
     <string name="setup_sync_background">Продолжить во время синхронизации</string>
     <string name="setup_sync_done">Настройки перенесены</string>
-    <string name="setup_sync_done_body">Синхронизация включена. Изменения сохраняются в вашем аккаунте.</string>
     <string name="setup_sync_not_done">Настройки ещё не синхронизированы</string>
     <string name="setup_sync_not_done_body">Не удалось подтвердить, что настройки дошли до этого телевизора. Проверьте интернет на телевизоре и повторите.</string>
     <string name="setup_sync_retry">Повторить</string>

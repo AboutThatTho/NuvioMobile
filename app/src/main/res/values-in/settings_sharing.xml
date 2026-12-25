@@ -690,7 +690,6 @@
     <string name="live_sync_shortcut_off">Sinkronisasi nonaktif</string>
     <string name="live_sync_shortcut_opens">Membuka Setelan › Profil &amp; Sinkronisasi</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER Mengikuti Warna Ikon"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Sertakan grup tersembunyi</string>
     <string name="sharing_err_dest_removed">Profil tujuan telah dihapus. Pilih lagi tujuannya.</string>
     <string name="sharing_err_profile_changed_review">Ada profil yang berubah. Periksa lagi salinannya.</string>

@@ -210,11 +210,9 @@
 <string name="preflight_item_pairing">Phone Pairing</string>
 <string name="preflight_pairing_body">Go to %1$s → Developer options → Wireless debugging and choose Pair device with pairing code. Leave the code on the screen and type it into your phone.</string>
 <string name="setup_sync_title">Setup Sync</string>
-<string name="setup_sync_body">Your Nuvio account brings your launcher, Live TV, Music and nuTube setup to this TV, and keeps every TV you sign in on the same.</string>
 <string name="setup_sync_working">Bringing Your Setup to This TV…</string>
 <string name="setup_sync_background">Carry On While It Syncs</string>
 <string name="setup_sync_done">Your Setup Is Here</string>
-<string name="setup_sync_done_body">Setup Sync is on. Changes you make here are saved to your account.</string>
 <string name="setup_sync_not_done">Setup Not Synced Yet</string>
 <string name="setup_sync_not_done_body">Couldn\'t confirm that your setup reached this TV. Check the TV\'s internet connection and try again.</string>
 <string name="setup_sync_retry">Try Again</string>

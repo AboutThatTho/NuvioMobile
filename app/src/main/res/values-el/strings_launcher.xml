@@ -410,11 +410,9 @@
     <string name="preflight_item_pairing">Σύζευξη τηλεφώνου</string>
     <string name="preflight_pairing_body">Μεταβείτε στο %1$s → Επιλογές προγραμματιστή → Ασύρματος εντοπισμός σφαλμάτων και επιλέξτε «Σύζευξη συσκευής με κωδικό σύζευξης». Αφήστε τον κωδικό στην οθόνη και πληκτρολογήστε τον στο τηλέφωνο.</string>
     <string name="setup_sync_title">Συγχρονισμός ρυθμίσεων</string>
-    <string name="setup_sync_body">Ο λογαριασμός Nuvio φέρνει τις ρυθμίσεις του launcher, της ζωντανής τηλεόρασης, της Μουσικής και του nuTube σε αυτή την τηλεόραση και κρατά ίδιες όλες τις τηλεοράσεις όπου συνδέεστε.</string>
     <string name="setup_sync_working">Μεταφορά των ρυθμίσεών σας σε αυτή την τηλεόραση…</string>
     <string name="setup_sync_background">Συνέχεια κατά τον συγχρονισμό</string>
     <string name="setup_sync_done">Οι ρυθμίσεις σας είναι εδώ</string>
-    <string name="setup_sync_done_body">Ο συγχρονισμός είναι ενεργός. Οι αλλαγές εδώ αποθηκεύονται στον λογαριασμό σας.</string>
     <string name="setup_sync_not_done">Οι ρυθμίσεις δεν συγχρονίστηκαν ακόμη</string>
     <string name="setup_sync_not_done_body">Δεν επιβεβαιώθηκε ότι οι ρυθμίσεις έφτασαν σε αυτή την τηλεόραση. Ελέγξτε τη σύνδεση στο διαδίκτυο και δοκιμάστε ξανά.</string>
     <string name="setup_sync_retry">Δοκιμή ξανά</string>
