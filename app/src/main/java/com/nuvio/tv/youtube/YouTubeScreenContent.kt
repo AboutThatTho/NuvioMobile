@@ -90,6 +90,7 @@ internal fun Content(
     viewModel: YouTubeViewModel,
     onPlay: (YtItem) -> Unit,
     onSignIn: () -> Unit,
+    onCheckSignIn: () -> Unit,
     onCancelSignIn: () -> Unit,
     pageStartInset: androidx.compose.ui.unit.Dp,
     pageEndInset: androidx.compose.ui.unit.Dp,
@@ -140,7 +141,7 @@ internal fun Content(
     when {
         // Fork: only on a page that needs your account. Live, Music, Gaming, News, Sports, Shorts, search and channel
         // pages work signed out, and a sign-in started on Subscriptions used to cover them too.
-        account.code != null && pageNeedsSignIn(state) -> SignInPanel(account, onCancelSignIn)
+        account.code != null && pageNeedsSignIn(state) -> SignInPanel(account, onCheckSignIn, onCancelSignIn)
 
         state.loading || com.nuvio.tv.launcher.NuTubeAutoSignInState.covering -> // Spinner until the sign-in card
             Box(Modifier.fillMaxSize(), Alignment.Center) { com.nuvio.tv.ui.components.LoadingIndicator() }

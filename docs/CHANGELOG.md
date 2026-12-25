@@ -39,6 +39,9 @@ Everything since 1.3.0-beta.1.
 - Phones, and tablets held upright: nuTube's Subscriptions has your channels in a row at the top, and a channel's page has its picture, name and Subscribe at the top.
 - Phones, and tablets held upright: nuTube's tabs come first, and Search opens across the whole top line.
 - Phones, and tablets held upright: tapping the nuTube tab you are on goes back to the top, and Back from a channel or playlist returns to where you were.
+- Phones and tablets: signing in to YouTube for nuTube or Music opens YouTube's page by itself with the code copied, no longer fails with a lost connection while you are away from the app, and brings you back when it's approved.
+- Setup on your phone: far less to read, with a new look and a bar that shows how far along you are.
+- Setup on your phone: one tap on Connect or Turn On Sync copies the code and opens the sign-in page.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
 - Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.

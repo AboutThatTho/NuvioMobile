@@ -49,11 +49,11 @@ class SetupPhoneAccountsTest {
     private var message by mutableStateOf<String?>(null)
     private var shown by mutableStateOf(true)
 
-    private fun show() {
+    private fun show(codeFirst: Boolean = true) {
         compose.setContent {
             if (shown) AccountOffer(
                 PhoneAccount.YOUTUBE, connected, code?.let { "https://example.com/$it" }, code, message,
-                onStart = { calls += "start" }, onCancel = { calls += "cancel" }, onNext = { calls += "next $it"; shown = false }
+                onStart = { calls += "start" }, onCancel = { calls += "cancel" }, onNext = { calls += "next $it"; shown = false }, codeFirst = codeFirst
             )
         }
         compose.waitForIdle()
@@ -61,11 +61,9 @@ class SetupPhoneAccountsTest {
 
     @After fun clear() { PhoneAccountBridge.step.value = null }
 
-    @Test fun `nothing starts before the phone says yes, and approving moves on`() {
+    @Test fun `the code is ready before the tap, and approving moves on`() {
         show()
-        assertEquals(PhoneAccountStep(PhoneAccount.YOUTUBE), PhoneAccountBridge.step.value)
-        assertTrue(PhoneAccountBridge.answer("youtube", true))
-        compose.waitForIdle()
+        assertEquals(PhoneAccountStep(PhoneAccount.YOUTUBE, true), PhoneAccountBridge.step.value)
         code = "ABC"
         compose.waitForIdle()
         assertEquals(PhoneAccountStep(PhoneAccount.YOUTUBE, true, "https://example.com/ABC", "ABC"), PhoneAccountBridge.step.value)
@@ -74,10 +72,16 @@ class SetupPhoneAccountsTest {
         assertEquals(listOf("start", "next true"), calls)
     }
 
+    @Test fun `without the code first, nothing starts before the phone says yes`() {
+        show(codeFirst = false)
+        assertEquals(PhoneAccountStep(PhoneAccount.YOUTUBE), PhoneAccountBridge.step.value)
+        assertTrue(PhoneAccountBridge.answer("youtube", true))
+        compose.waitForIdle()
+        assertEquals(listOf("start"), calls)
+    }
+
     @Test fun `skipping while the code waits stops the sign-in`() {
         show()
-        PhoneAccountBridge.answer("youtube", true)
-        compose.waitForIdle()
         PhoneAccountBridge.answer("youtube", false)
         compose.waitForIdle()
         assertEquals(listOf("start", "next false", "cancel"), calls)
@@ -85,8 +89,6 @@ class SetupPhoneAccountsTest {
 
     @Test fun `a failed sign-in tells the phone why and can be tried again`() {
         show()
-        PhoneAccountBridge.answer("youtube", true)
-        compose.waitForIdle()
         message = "No internet"
         compose.waitForIdle()
         assertEquals("No internet", PhoneAccountBridge.step.value?.message)
@@ -99,7 +101,7 @@ class SetupPhoneAccountsTest {
         show()
         assertFalse(PhoneAccountBridge.answer("sync", false))
         compose.waitForIdle()
-        assertTrue(calls.isEmpty())
+        assertEquals(listOf("start"), calls)
     }
 
     @Test fun `it waits for the Nuvio sign-in, and with nothing to offer it is over at once`() {
@@ -129,7 +131,7 @@ class SetupPhoneAccountsTest {
         try {
             val url = session.phoneUrl
             assumeNotNull(url) // A machine without a network has no page to open.
-            show()
+            show(codeFirst = false)
             assertEquals("youtube", JSONObject(URL("$url/api/status").readText()).getJSONObject("account").getString("id"))
             val post = URL("$url/api/account").openConnection() as HttpURLConnection
             post.requestMethod = "POST"

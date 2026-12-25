@@ -795,6 +795,7 @@ fun MusicScreen(
                 account = account,
                 onClose = { showAccount = false },
                 onSignIn = { accountViewModel.startSignIn() },
+                onCheckSignIn = accountViewModel::checkSignIn,
                 onCancelSignIn = { accountViewModel.cancelSignIn() },
                 onSelectAccount = { id ->
                     accountViewModel.selectAccount(id) { viewModel.reloadForAccount() }

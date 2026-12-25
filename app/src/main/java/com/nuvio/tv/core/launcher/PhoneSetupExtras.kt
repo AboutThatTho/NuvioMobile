@@ -86,15 +86,13 @@ internal object PhoneSetupChecks {
                 if (f.hdr10Plus) add("HDR10+")
                 if (f.hlg) add("HLG")
             }
-            "This TV plays " + (if (com.nuvio.tv.core.player.PlaybackDeviceSupport.decodes4k) "up to 4K" else "up to 1080p") +
-                (if (formats.isNotEmpty()) ", with " + formats.joinToString(", ") else "") +
-                ". Best quality picks streams this TV can play. Settings → Playback → Set up for this TV has the full check."
+            (listOf(if (com.nuvio.tv.core.player.PlaybackDeviceSupport.decodes4k) "4K" else "1080p") + formats).joinToString(" · ") { it.replace(' ', '\u00A0') }
         }.getOrNull()
         val speed = withTimeoutOrNull(30_000) {
             runCatching { com.nuvio.tv.core.network.LineSpeedTest.measureDownloadMbps(context) }.getOrNull()
         }?.takeIf { it > 0.0 }?.let { mbps ->
             com.nuvio.tv.core.player.StreamThroughputStore.saveBaseline(mbps)
-            "Your internet runs at about ${"%.0f".format(mbps)} Mbps, so Nuvio picks streams it can play smoothly."
+            "${"%.0f".format(mbps)} Mbps internet"
         }
         return listOfNotNull(plays, speed).joinToString("\n")
     }

@@ -85,7 +85,11 @@ private fun YouTubeOffer(viewModel: YouTubeAccountViewModel = hiltViewModel(), o
     )
 }
 
-/** One offer: [onStart] on a yes (again after a [message]), [onNext] with whether it's [connected] in the end. */
+/**
+ * One offer: [onNext] with whether it's [connected] in the end. [onStart] gets the service's code: with [codeFirst] as
+ * soon as the offer shows, so that one tap on the phone can open the service's page; otherwise on a yes. A yes after a
+ * [message] tries again.
+ */
 @Composable
 internal fun AccountOffer(
     account: PhoneAccount,
@@ -95,12 +99,13 @@ internal fun AccountOffer(
     message: String?,
     onStart: () -> Unit,
     onCancel: () -> Unit,
-    onNext: (Boolean) -> Unit
+    onNext: (Boolean) -> Unit,
+    codeFirst: Boolean = true
 ) {
     val start by rememberUpdatedState(onStart)
     val cancel by rememberUpdatedState(onCancel)
     val next by rememberUpdatedState(onNext)
-    var started by remember { mutableStateOf(false) }
+    var started by remember { mutableStateOf(codeFirst) }
     var settled by remember { mutableStateOf(false) }
     fun settle(on: Boolean) {
         if (settled) return
@@ -113,6 +118,7 @@ internal fun AccountOffer(
     }
     LaunchedEffect(connected) { if (connected) settle(true) }
     LaunchedEffect(Unit) {
+        if (codeFirst && !connected) start()
         PhoneAccountBridge.answers.collect { answer ->
             if (answer.account != account || settled) return@collect
             if (answer.yes) { started = true; start() } else settle(false)

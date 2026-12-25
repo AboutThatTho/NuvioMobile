@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.SharedFlow
 internal enum class PhoneAccount(val id: String) { SYNC("sync"), YOUTUBE("youtube") }
 
 /**
- * The offer the phone shows now. Once accepted ([started]) it holds the service's own sign-in page ([link]) and the
+ * The offer the phone shows now. Once its sign-in is [started] it holds the service's own sign-in page ([link]) and the
  * [code] to enter there, or the [message] that says why that didn't work.
  */
 internal data class PhoneAccountStep(
