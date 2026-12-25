@@ -75,7 +75,8 @@ internal fun MuiCalGameArt(e: CalendarEntry, mark: Dp) {
             }
             return@BoxWithConstraints
         }
-        val crest = tall * look.crest.toFloat()
+        // A narrow upright picture (the month's list) has less room across than down.
+        val crest = minOf(tall * look.crest.toFloat(), wide * 0.44f)
         val spread = look.cgap.toFloat() * 0.5f
         listOf(left to 0.5f - spread, right to 0.5f + spread).forEach { (team, at) ->
             Box(Modifier.align(Alignment.TopStart).offset(x = wide * at - crest / 2f, y = tall * 0.555f - crest / 2f)) {
