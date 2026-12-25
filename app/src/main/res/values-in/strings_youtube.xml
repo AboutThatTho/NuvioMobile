@@ -205,6 +205,7 @@
     <string name="nutube_code_hint">"Anda akan mendapat kode untuk dimasukkan di %1$s."</string>
     <string name="nutube_scan_code_hint">"Pindai dengan ponsel, atau kunjungi %1$s lalu ketik kode ini:"</string>
     <string name="nutube_phone_code_hint">"Kunjungi %1$s di ponsel atau komputer lalu ketik kode ini:"</string>
+    <string name="nutube_phone_code_copied">Kode sudah disalin. Tempel di halaman %1$s lalu setujui. Anda akan kembali ke sini setelah selesai.</string>
     <string name="nutube_delete_video_confirm">"Hapus “%1$s” dari akun YouTube Anda? Ini tidak dapat diurungkan."</string>
     <string name="nutube_chapters_recommendations">"Bab dan video lainnya"</string>
     <string name="nutube_save_to_playlist">"Simpan ke playlist"</string>

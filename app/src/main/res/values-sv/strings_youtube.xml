@@ -204,6 +204,7 @@
     <string name="nutube_code_hint">"Du får en kod att ange på %1$s."</string>
     <string name="nutube_scan_code_hint">"Skanna med telefonen, eller gå till %1$s och skriv in koden:"</string>
     <string name="nutube_phone_code_hint">"Gå till %1$s på en telefon eller dator och skriv in koden:"</string>
+    <string name="nutube_phone_code_copied">Koden är kopierad. Klistra in den på sidan för %1$s och godkänn. Du kommer tillbaka hit när det är klart.</string>
     <string name="nutube_delete_video_confirm">"Ta bort \"%1$s\" från ditt YouTube-konto? Det går inte att ångra."</string>
     <string name="nutube_chapters_recommendations">"Kapitel och fler videor"</string>
     <string name="nutube_save_to_playlist">"Spara i en spellista"</string>

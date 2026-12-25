@@ -5,8 +5,10 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -59,16 +61,23 @@ internal fun MobileSignIn(title: String, site: String, link: String?, code: Stri
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-        LoadingIndicator()
         Text(
             title, Modifier.spokenHeading(), style = MaterialTheme.typography.headlineSmall,
             color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center
+        )
+        Text(
+            stringResource(R.string.nutube_phone_code_copied, site), style = MaterialTheme.typography.bodyLarge,
+            color = NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center
         )
         Box(
             Modifier.fillMaxWidth().background(NuvioTheme.colors.BackgroundCard, NuvioTheme.shapes.button)
                 .border(1.dp, NuvioTheme.colors.Border, NuvioTheme.shapes.button).padding(16.dp),
             contentAlignment = Alignment.Center
         ) { Text(code, style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center) }
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+            LoadingIndicator(Modifier.size(20.dp))
+            Text(stringResource(R.string.nutube_waiting_approval), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary)
+        }
         WideTouchButton(stringResource(R.string.button_mapper_open_page, site), primary = true, onClick = open)
         WideTouchButton(stringResource(R.string.action_cancel), onClick = onCancel)
     }

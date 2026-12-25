@@ -65,6 +65,7 @@
     <string name="nutube_code_hint">Vous recevrez un code à saisir sur %1$s.</string>
     <string name="nutube_scan_code_hint">Scannez le code avec votre téléphone ou accédez à %1$s et saisissez :</string>
     <string name="nutube_phone_code_hint">Sur votre téléphone ou votre ordinateur, accédez à %1$s et saisissez :</string>
+    <string name="nutube_phone_code_copied">Le code est copié. Collez-le sur la page de %1$s et validez. Vous reviendrez ici une fois terminé.</string>
     <string name="nutube_delete_video_confirm">Supprimer « %1$s » de votre compte YouTube ? Cela ne peut pas être annulé.</string>
     <string name="nutube_chapters_recommendations">Chapitres et recommandations</string>
     <string name="nutube_save_to_playlist">Enregistrer dans la playlist</string>

@@ -65,6 +65,7 @@
     <string name="nutube_code_hint">Sie erhalten einen Code, den Sie unter %1$s eingeben müssen.</string>
     <string name="nutube_scan_code_hint">Scannen Sie den Code mit Ihrem Telefon oder gehen Sie zu %1$s und geben Sie Folgendes ein:</string>
     <string name="nutube_phone_code_hint">Gehen Sie auf Ihrem Telefon oder Computer zu %1$s und geben Sie Folgendes ein:</string>
+    <string name="nutube_phone_code_copied">Der Code ist kopiert. Fügen Sie ihn auf der Seite von %1$s ein und bestätigen Sie. Danach kommen Sie hierher zurück.</string>
     <string name="nutube_delete_video_confirm">„%1$s“ aus Ihrem YouTube-Konto löschen? Dies kann nicht rückgängig gemacht werden.</string>
     <string name="nutube_chapters_recommendations">Kapitel und Empfehlungen</string>
     <string name="nutube_save_to_playlist">In Playlist speichern</string>

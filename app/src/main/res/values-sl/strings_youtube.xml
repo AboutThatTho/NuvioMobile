@@ -213,6 +213,7 @@
     <string name="nutube_code_hint">"Prejeli boste kodo za vnos na %1$s."</string>
     <string name="nutube_scan_code_hint">"Skenirajte s telefonom ali obiščite %1$s in vnesite to kodo:"</string>
     <string name="nutube_phone_code_hint">"V telefonu ali računalniku obiščite %1$s in vnesite to kodo:"</string>
+    <string name="nutube_phone_code_copied">Koda je kopirana. Prilepite jo na strani %1$s in potrdite. Ko bo končano, se vrnete sem.</string>
     <string name="nutube_delete_video_confirm">"Izbrišem \"%1$s\" iz računa YouTube? Tega ni mogoče razveljaviti."</string>
     <string name="nutube_chapters_recommendations">"Poglavja in več videov"</string>
     <string name="nutube_related_videos">"Sorodni videi"</string>

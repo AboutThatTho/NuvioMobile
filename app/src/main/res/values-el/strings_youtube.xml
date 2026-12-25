@@ -204,6 +204,7 @@
     <string name="nutube_code_hint">"Θα λάβετε κωδικό για εισαγωγή στο %1$s."</string>
     <string name="nutube_scan_code_hint">"Σαρώστε με το τηλέφωνο ή επισκεφθείτε το %1$s και πληκτρολογήστε τον κωδικό:"</string>
     <string name="nutube_phone_code_hint">"Επισκεφθείτε το %1$s από τηλέφωνο ή υπολογιστή και πληκτρολογήστε τον κωδικό:"</string>
+    <string name="nutube_phone_code_copied">Ο κωδικός αντιγράφηκε. Επικολλήστε τον στη σελίδα του %1$s και εγκρίνετε. Θα επιστρέψετε εδώ μόλις ολοκληρωθεί.</string>
     <string name="nutube_delete_video_confirm">"Διαγραφή του \"%1$s\" από τον λογαριασμό σας YouTube; Δεν αναιρείται."</string>
     <string name="nutube_chapters_recommendations">"Κεφάλαια και άλλα βίντεο"</string>
     <string name="nutube_save_to_playlist">"Αποθήκευση σε λίστα"</string>

@@ -65,6 +65,7 @@
     <string name="nutube_code_hint">%1$s adresine girmeniz için bir kod alacaksınız.</string>
     <string name="nutube_scan_code_hint">Kodu telefonunuzla tarayın veya %1$s adresine gidin ve şunu girin:</string>
     <string name="nutube_phone_code_hint">Telefonunuzda veya bilgisayarınızda %1$s adresine gidin ve şunu girin:</string>
+    <string name="nutube_phone_code_copied">Kod kopyalandı. %1$s sayfasına yapıştırıp onaylayın. Bitince buraya dönersiniz.</string>
     <string name="nutube_delete_video_confirm">"%1$s" YouTube hesabınızdan silinsin mi? Bu geri alınamaz.</string>
     <string name="nutube_chapters_recommendations">Bölümler ve öneriler</string>
     <string name="nutube_save_to_playlist">Çalma listesine kaydet</string>

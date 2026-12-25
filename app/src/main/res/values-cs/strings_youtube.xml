@@ -202,6 +202,7 @@
     <string name="nutube_code_hint">"Zobrazí se kód, který zadáte na %1$s."</string>
     <string name="nutube_scan_code_hint">"Naskenujte telefonem nebo navštivte %1$s a zadejte tento kód:"</string>
     <string name="nutube_phone_code_hint">"Na telefonu nebo počítači navštivte %1$s a zadejte tento kód:"</string>
+    <string name="nutube_phone_code_copied">Kód je zkopírovaný. Vložte ho na stránce %1$s a potvrďte. Po dokončení se vrátíte sem.</string>
     <string name="nutube_delete_video_confirm">"Smazat „%1$s“ z vašeho účtu YouTube? Nelze to vrátit."</string>
     <string name="nutube_chapters_recommendations">"Kapitoly a další videa"</string>
     <string name="nutube_save_to_playlist">"Uložit do playlistu"</string>

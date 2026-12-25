@@ -213,6 +213,7 @@
     <string name="nutube_code_hint">"Du får en kode, der skal indtastes på %1$s."</string>
     <string name="nutube_scan_code_hint">"Scan med din telefon, eller besøg %1$s, og indtast denne kode:"</string>
     <string name="nutube_phone_code_hint">"Besøg %1$s på en telefon eller computer, og indtast denne kode:"</string>
+    <string name="nutube_phone_code_copied">Koden er kopieret. Indsæt den på siden hos %1$s, og godkend. Du kommer tilbage hertil, når det er gjort.</string>
     <string name="nutube_delete_video_confirm">"Slet \"%1$s\" fra din YouTube-konto? Det kan ikke fortrydes."</string>
     <string name="nutube_chapters_recommendations">"Kapitler og flere videoer"</string>
     <string name="nutube_related_videos">"Relaterede videoer"</string>
