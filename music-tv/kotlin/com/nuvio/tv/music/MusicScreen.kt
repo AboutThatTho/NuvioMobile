@@ -98,6 +98,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
 import com.nuvio.tv.livetv.mui.muiNavPillInset
 import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.NUVIO_TAB_ROUND
 import com.nuvio.tv.ui.components.NuvioTab
@@ -881,8 +882,8 @@ private fun MusicOverlayDialog(
     ) {
         // Remote presses here count as activity; Now playing also keeps the screen saver away while open.
         com.nuvio.tv.ui.screens.ambient.AmbientWatchingWindow(watching = holdScreenSaver)
-        // Upright, the clock and the camera's hole are at the top: the page's background goes behind them, the rest stays clear.
-        val top = if (rememberIsMobileView()) WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top) else WindowInsets(0)
+        // On a phone or tablet, held either way, the clock (and upright the camera's hole) is at the top: the page's background goes behind them, the rest stays clear.
+        val top = if (rememberIsMobileView() || rememberIsPhoneDevice()) WindowInsets.statusBars.union(WindowInsets.displayCutout).only(WindowInsetsSides.Top) else WindowInsets(0)
         val room = rememberUpdatedState(top.getTop(LocalDensity.current))
         CompositionLocalProvider(LocalStatusBarRoom provides remember { { room.value } }) {
             MusicTextTheme {
