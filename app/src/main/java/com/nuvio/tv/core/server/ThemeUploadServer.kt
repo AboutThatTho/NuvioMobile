@@ -48,9 +48,11 @@ class ThemeUploadServer(
         return json(Response.Status.OK, JSONObject().put("name", read.theme.name).put("changed", JSONArray(read.changed)))
     }
 
-    private fun refused(why: String) = json(Response.Status.BAD_REQUEST, JSONObject().put("error", why))
+    /** What was sent may not have been read to its end, so the connection closes: the rest would be taken for the next request. */
+    private fun Response.hangUp() = apply { closeConnection(true) }
+    private fun refused(why: String) = json(Response.Status.BAD_REQUEST, JSONObject().put("error", why)).hangUp()
     private fun json(status: Response.Status, body: JSONObject): Response = newFixedLengthResponse(status, "application/json; charset=utf-8", body.toString())
-    private fun notFound(): Response = newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
+    private fun notFound(): Response = newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found").hangUp()
 
     companion object {
         internal fun AppSkin.title() = name.lowercase().replaceFirstChar(Char::uppercase)

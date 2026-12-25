@@ -171,7 +171,7 @@ async function send(body) {
     else show(got.error === 'full' ? ${script(R.string.my_themes_full)} : ${script(R.string.my_themes_web_wrong)}, true);
   } catch (e) { show(${script(R.string.web_subtitle_font_connection_error)}, true); }
 }
-el('file').addEventListener('change', async () => { const f = el('file').files[0]; if (f) await send(f); el('file').value = ''; });
+el('file').addEventListener('change', async () => { const f = el('file').files[0]; if (f && f.size > ${ThemeFile.MAX_BYTES}) show(${script(R.string.my_themes_web_wrong)}, true); else if (f) await send(f); el('file').value = ''; });
 el('add').addEventListener('click', () => send(made()));
 el('save').addEventListener('click', () => {
   const a = document.createElement('a'), t = made();
