@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.components.pageBackground
 import com.nuvio.tv.ui.components.skinControlRing
@@ -574,6 +575,7 @@ private fun CatalogOrderCard(
                 } else {
                     Button(
                         onClick = if (isMoving) onConfirmMove else onStartMove,
+                        modifier = Modifier.rowDragHandle(),
                         enabled = isMoving || (item.canMove && actionsEnabled),
                         colors = if (isMoving) {
                             ButtonDefaults.colors(
