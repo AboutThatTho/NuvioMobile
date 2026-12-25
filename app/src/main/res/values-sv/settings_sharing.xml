@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Plugins</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Föredragen debridtjänst</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API-nyckel</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API-nyckel</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API-nyckel</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Plugin-förråd</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Scraper-inställningar</string>

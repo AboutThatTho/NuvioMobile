@@ -496,6 +496,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">"Addons"</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">"Servicio debrid preferido"</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">"Clave API de Premiumize"</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">"Clave API de AllDebrid"</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">"Clave API de Real-Debrid"</string>
     <string name="sharing_f_profile_plugin_settings_repositories">"Repositorios de plugins"</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">"Ajustes de scrapers"</string>

@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Shtojcat</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Shërbimi debrid i preferuar</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Çelësi API i Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Çelësi API i AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Çelësi API i Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Depot e shtojcave</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Cilësimet e scraper-ave</string>

@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Vtičniki</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Prednostna storitev debrid</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Ključ API za Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Ključ API za AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Ključ API za Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Repozitoriji vtičnikov</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Nastavitve strgalnikov</string>

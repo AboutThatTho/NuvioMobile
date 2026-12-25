@@ -560,11 +560,13 @@ fun LibraryScreen(
                     item = item,
                     isResolving = uiState.resolvingCloudFileKey?.startsWith(item.stableKey) == true,
                     onClick = {
-                        val playableFiles = item.playableFiles
-                        when (playableFiles.size) {
-                            0 -> viewModel.onCloudItemHasNoPlayableFiles()
-                            1 -> viewModel.resolveCloudPlayback(item, playableFiles.first(), routeCloudPlayback)
-                            else -> activeCloudItem = item
+                        viewModel.openCloudItem(item) { opened ->
+                            val playableFiles = opened.playableFiles
+                            when (playableFiles.size) {
+                                0 -> viewModel.onCloudItemHasNoPlayableFiles()
+                                1 -> viewModel.resolveCloudPlayback(opened, playableFiles.first(), routeCloudPlayback)
+                                else -> activeCloudItem = opened
+                            }
                         }
                     }
                 )

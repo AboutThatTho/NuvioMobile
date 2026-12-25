@@ -46,6 +46,7 @@ import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.core.debrid.DebridProviderAuthMethod
 import com.nuvio.tv.core.debrid.DebridProviders
+import com.nuvio.tv.core.debrid.resolvesStreams
 import com.nuvio.tv.domain.model.DebridStreamAudioChannel
 import com.nuvio.tv.domain.model.DebridStreamAudioTag
 import com.nuvio.tv.domain.model.DebridStreamEncode
@@ -162,7 +163,7 @@ fun DebridSettingsContent(
                             }
                         }
 
-                        if (!uiState.hasResolverProvider) {
+                        if (!uiState.hasAnyApiKey) {
                             item(key = "debrid_add_key_first") {
                                 DebridInfoText(text = stringResource(R.string.debrid_add_key_first))
                             }
@@ -176,7 +177,9 @@ fun DebridSettingsContent(
                             item(key = "debrid_${provider.id}_api_key") {
                                 SettingsActionRow(
                                     title = provider.displayName,
-                                    subtitle = if (provider.authMethod == DebridProviderAuthMethod.DeviceCode) {
+                                    subtitle = if (!provider.resolvesStreams) {
+                                        stringResource(R.string.debrid_provider_cloud_description, provider.displayName)
+                                    } else if (provider.authMethod == DebridProviderAuthMethod.DeviceCode) {
                                         stringResource(R.string.debrid_provider_device_description, provider.displayName)
                                     } else {
                                         stringResource(R.string.debrid_provider_description, provider.displayName)

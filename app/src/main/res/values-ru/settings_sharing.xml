@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Плагины</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Предпочтительный сервис Debrid</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">API-ключ Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">API-ключ AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">API-ключ Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Репозитории плагинов</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Настройки скрейперов</string>

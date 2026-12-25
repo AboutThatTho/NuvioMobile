@@ -8,6 +8,7 @@ Everything since 1.3.0-beta.1.
 
 - Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
 - Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
+- Cloud Library: Real-Debrid and AllDebrid too. Connect them in Settings > Connected Services to browse and play the files in your cloud.
 - OK on the Now Playing card, and Open in Music on a song on Home, open Music's player instead of the Music or Radio page.
 - An app with both a TV and a phone version opens its TV version from the Now Playing card, pinned apps and the remote button.
 - Quick Settings: Audio Output opens the TV's list of outputs again on Android 16, and pinned apps are in place as soon as it opens.

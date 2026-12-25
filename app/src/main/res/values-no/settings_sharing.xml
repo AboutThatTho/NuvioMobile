@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Programtillegg</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Foretrukket debrid-tjeneste</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API-nøkkel</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API-nøkkel</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API-nøkkel</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Plugin-kilder</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Skraperinnstillinger</string>

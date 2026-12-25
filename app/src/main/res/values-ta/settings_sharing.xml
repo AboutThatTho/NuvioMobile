@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">பிளகின்கள்</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">விருப்பமான debrid சேவை</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API விசை</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API விசை</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API விசை</string>
     <string name="sharing_f_profile_plugin_settings_repositories">செருகுநிரல் களஞ்சியங்கள்</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Scraper அமைப்புகள்</string>

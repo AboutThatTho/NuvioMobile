@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">外掛</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">首選 debrid 服務</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API 金鑰</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API 金鑰</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API 金鑰</string>
     <string name="sharing_f_profile_plugin_settings_repositories">外掛倉庫</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">刮削器設定</string>

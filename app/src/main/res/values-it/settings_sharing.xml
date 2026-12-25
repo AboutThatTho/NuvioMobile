@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Plugin</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Servizio debrid preferito</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Chiave API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Chiave API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Chiave API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Repository plugin</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Impostazioni scraper</string>

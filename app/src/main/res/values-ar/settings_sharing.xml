@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">الملحقات</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">خدمة Debrid المفضلة</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">مفتاح API لـ Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">مفتاح API لـ AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">مفتاح API لـ Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">مستودعات المكونات</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">إعدادات أدوات الجمع</string>
