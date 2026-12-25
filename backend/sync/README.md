@@ -18,7 +18,7 @@ Not deployed yet. The app uses it when it is built with `SETUP_SYNC_URL` (in `lo
 
 **Changing the app key:** put both in `APP_KEYS`, separated by a comma, ship an update with the new one, and take the old one out once few people still have the old version. The key is inside every APK, so it only keeps honest apps away. What keeps the load down are the limits below, and what keeps setups private is their own lock: neither depends on this key.
 
-Test builds use the test server only: their signing key is public in this repository.
+Test builds use the test server only, as their signing key is public in this repository: its address and key go in the variable `SETUP_SYNC_TEST_URL` and the secret `SETUP_SYNC_TEST_APP_KEY` (used by `livetv-build.yml` with "Test build" on). Every other build uses the two without `TEST`.
 
 ## What it knows
 
