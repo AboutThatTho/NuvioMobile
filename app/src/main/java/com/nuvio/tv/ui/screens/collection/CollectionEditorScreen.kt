@@ -1,5 +1,6 @@
 package com.nuvio.tv.ui.screens.collection
 
+import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioSwitch
 import com.nuvio.tv.ui.components.skinControlRing
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -719,7 +720,7 @@ private fun FolderListItem(
                 Button(
                     onClick = if (isMoving) onConfirmMove else onStartMove,
                     enabled = isMoving || (canMove && actionsEnabled),
-                    modifier = Modifier.semantics {
+                    modifier = Modifier.rowDragHandle().semantics {
                         role = Role.Button
                     },
                     colors = ButtonDefaults.colors(

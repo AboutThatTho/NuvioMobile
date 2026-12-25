@@ -626,7 +626,7 @@
     <string name="iptv_side_menu_how_the_menu_looks">"Como o menu aparece"</string>
     <string name="iptv_side_menu_line_above_live_tv">"Linha acima de TV ao vivo"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Encolher o menu para caber"</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Voltar à ordem usual"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Redefinir ordem"</string>
     <string name="iptv_side_menu_on_home">"Na Tela inicial"</string>
     <string name="iptv_side_menu_the_calendar">"O Calendário"</string>
     <string name="iptv_side_menu_opens_in">"Abre em"</string>
@@ -885,7 +885,7 @@
     <string name="iptv_settings_home_subtitle_open_elsewhere">"Para tirar a Tela inicial do menu, abra o app em outra página primeiro."</string>
     <string name="iptv_settings_home_subtitle">"Continuar assistindo, cartões de episódios novos e suas fileiras. Desligado: a Tela inicial sai do menu, e tudo que voltaria para a Tela inicial vai para a página em que o app abre."</string>
     <string name="iptv_settings_pick_another_page_first">"Escolha outra página em Abrir o app em primeiro"</string>
-    <string name="iptv_settings_discover_subtitle">"Navegar por gênero, rede e mais"</string>
+    <string name="iptv_settings_discover_subtitle">"Escolhas de acordo com seu gosto, Mixes e navegação por gênero."</string>
     <string name="iptv_settings_in_the_menu">"No menu"</string>
     <string name="iptv_settings_inside_search">"Dentro da Busca"</string>
     <string name="iptv_settings_off">"Desligado"</string>

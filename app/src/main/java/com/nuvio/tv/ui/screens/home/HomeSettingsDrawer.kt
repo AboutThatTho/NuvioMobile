@@ -199,7 +199,6 @@ fun HomeSettingsDrawer(
             if (index < 0) actionsFor = null else InstalledAppActionsDialog(
                 app = app,
                 canMove = apps.size > 1,
-                onOpen = { if (appsViewModel.launch(app)) onDismiss() },
                 onMove = {
                     move.pickUp(app.packageName)
                     android.widget.Toast.makeText(context, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
@@ -207,10 +206,12 @@ fun HomeSettingsDrawer(
                 onAppInfo = { appsViewModel.openAppInfo(app) },
             onRename = { appsViewModel.rename(app, it) },
                 iconChooser = appsViewModel.iconChooser(app),
-                onSetHidden = { appsViewModel.setHidden(app, it) },
-                onSetHiddenOnPage = { appsViewModel.setHiddenOnPage(app, it) },
+                // Here Hide means from this list; an app hidden elsewhere can be shown there again.
+                onSetHidden = if (app.hidden) { { appsViewModel.setHidden(app, it) } } else null,
+                onSetHiddenOnPage = if (app.hiddenOnPage) { { appsViewModel.setHiddenOnPage(app, it) } } else null,
                 onSetHiddenInGear = { appsViewModel.setHiddenInGear(app, it) },
                 onSetPinned = { appsViewModel.setPinned(app, it) },
+                canPinToGear = true,
                 onDismiss = { actionsFor = null },
                 onHome = onDismiss
             )

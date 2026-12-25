@@ -52,8 +52,8 @@
     <string name="app_background_default">"Використати стандартний фон"</string>
     <string name="app_action_hide_from_home">"Приховати з Головної"</string>
     <string name="app_action_hide_from_page">"Приховати зі сторінки застосунків"</string>
-    <string name="app_action_pin_to_menu">"Закріпити застосунок у меню"</string>
-    <string name="app_action_unpin_from_menu">"Відкріпити застосунок від меню"</string>
+    <string name="app_action_pin_to_sidebar">"Закріпити на бічній панелі"</string>
+    <string name="app_action_unpin_from_sidebar">"Відкріпити від бічної панелі"</string>
     <string name="launcher_app_open_failed">"Не вдається відкрити цей застосунок"</string>
     <string name="app_action_info">"Про застосунок (видалити)"</string>
     <string name="app_action_move">"Перемістити"</string>

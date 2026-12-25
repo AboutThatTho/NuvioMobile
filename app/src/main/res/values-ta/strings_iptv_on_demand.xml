@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">VOD குழுக்களை நிர்வகி</string>
     <string name="iptv_od_fix_scope">அதன் போஸ்டர், படங்கள், விவரங்கள் மற்றும் அது எதைத் திறக்கிறது</string>
     <string name="iptv_od_all_playlists">எல்லா பிளேலிஸ்ட்களும்</string>
-    <string name="iptv_od_show_from">ON DEMAND இதிலிருந்து காட்டு</string>
+    <string name="iptv_od_show_from">On Demand இதிலிருந்து காட்டு</string>
     <string name="iptv_od_playlist">பிளேலிஸ்ட்</string>
     <string name="iptv_od_pl_hidden">இந்தச் சுயவிவரத்தில் மறைக்கப்பட்டது</string>
     <string name="iptv_od_pl_both">திரைப்படங்களும் தொடர்களும்</string>

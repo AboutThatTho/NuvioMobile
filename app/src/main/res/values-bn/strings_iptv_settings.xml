@@ -792,7 +792,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Live TV-র উপরে লাইন"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"ধরাতে মেনু ছোট করুন"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"স্ক্রিনে ধরার চেয়ে বেশি পাতা থাকলে, মেনু একটু ছোট হয়।"</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"সাধারণ ক্রম ফিরিয়ে দিন"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"ক্রম রিসেট করুন"</string>
     <string name="iptv_side_menu_discover">ডিসকভার</string>
     <string name="iptv_side_menu_on_home">"হোমে"</string>
     <string name="iptv_side_menu_the_calendar">"ক্যালেন্ডার"</string>
@@ -919,7 +919,7 @@
     <string name="iptv_settings_pick_another_page_first">"প্রথমে অ্যাপ খুলবে-তে আরেকটি পাতা বেছে নিন"</string>
     <string name="iptv_settings_search_subtitle">"মুভি, শো, চ্যানেল ও On Demand সার্চ করুন"</string>
     <string name="iptv_settings_library_subtitle">"আপনার সেভ করা মুভি ও শো"</string>
-    <string name="iptv_settings_discover_subtitle">"জঁর, নেটওয়ার্ক ও আরও দিয়ে ব্রাউজ করুন"</string>
+    <string name="iptv_settings_discover_subtitle">"আপনার রুচি অনুযায়ী বাছাই, চ্যানেলগুলি ও জঁর অনুযায়ী ব্রাউজ।"</string>
     <string name="iptv_settings_in_the_menu">"মেনুতে"</string>
     <string name="iptv_settings_inside_search">"সার্চের ভেতরে"</string>
     <string name="iptv_settings_off">"বন্ধ"</string>

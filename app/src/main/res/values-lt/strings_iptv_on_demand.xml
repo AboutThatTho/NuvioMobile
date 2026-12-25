@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Tvarkyti VOD grupes</string>
     <string name="iptv_od_fix_scope">Jo plakatas, vaizdai ir informacija bei tai, ką jis atidaro</string>
     <string name="iptv_od_all_playlists">Visi grojaraščiai</string>
-    <string name="iptv_od_show_from">RODYTI ON DEMAND IŠ</string>
+    <string name="iptv_od_show_from">Rodyti On Demand iš</string>
     <string name="iptv_od_playlist">Grojaraštis</string>
     <string name="iptv_od_pl_hidden">Paslėptas šiam profiliui</string>
     <string name="iptv_od_pl_both">Filmai ir serialai</string>

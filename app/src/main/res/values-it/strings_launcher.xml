@@ -53,8 +53,8 @@
     <string name="app_background_default">"Usa lo sfondo predefinito"</string>
     <string name="app_action_hide_from_home">"Nascondi dalla Home"</string>
     <string name="app_action_hide_from_page">"Nascondi dalla pagina App"</string>
-    <string name="app_action_pin_to_menu">"Fissa l\'app al menu"</string>
-    <string name="app_action_unpin_from_menu">"Rimuovi l\'app dal menu"</string>
+    <string name="app_action_pin_to_sidebar">"Fissa nella barra laterale"</string>
+    <string name="app_action_unpin_from_sidebar">"Rimuovi dalla barra laterale"</string>
     <string name="launcher_app_open_failed">"Impossibile aprire quell\'app"</string>
     <string name="app_action_info">"Dettagli app (disinstalla)"</string>
     <string name="app_action_move">"Sposta"</string>

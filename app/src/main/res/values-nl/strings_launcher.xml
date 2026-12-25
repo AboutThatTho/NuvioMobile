@@ -56,8 +56,8 @@
     <string name="app_background_default">"Standaardachtergrond gebruiken"</string>
     <string name="app_action_hide_from_home">"Verbergen op Home"</string>
     <string name="app_action_hide_from_page">"Verbergen op de Apps-pagina"</string>
-    <string name="app_action_pin_to_menu">"App vastzetten in menu"</string>
-    <string name="app_action_unpin_from_menu">"App losmaken van menu"</string>
+    <string name="app_action_pin_to_sidebar">"Vastzetten in zijbalk"</string>
+    <string name="app_action_unpin_from_sidebar">"Losmaken van zijbalk"</string>
     <string name="launcher_app_open_failed">"Die app kan niet worden geopend"</string>
     <string name="app_action_info">"App-details (verwijderen)"</string>
     <string name="app_action_move">"Verplaatsen"</string>

@@ -795,7 +795,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Lijn boven Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Menu laten krimpen om te passen"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Als er meer pagina\'s zijn dan op het scherm passen, wordt het menu iets kleiner."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Zet de gebruikelijke volgorde terug"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Volgorde resetten"</string>
     <string name="iptv_side_menu_discover">Ontdekken</string>
     <string name="iptv_side_menu_on_home">"Op Home"</string>
     <string name="iptv_side_menu_the_calendar">"De Agenda"</string>
@@ -922,7 +922,7 @@
     <string name="iptv_settings_pick_another_page_first">"Kies eerst een andere pagina in Open de app op"</string>
     <string name="iptv_settings_search_subtitle">"Zoek films, programma\'s, zenders en On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Je opgeslagen films en programma\'s"</string>
-    <string name="iptv_settings_discover_subtitle">"Blader op genre, netwerk en meer"</string>
+    <string name="iptv_settings_discover_subtitle">"Keuzes op basis van jouw smaak, Mixen en bladeren op genre."</string>
     <string name="iptv_settings_in_the_menu">"In het menu"</string>
     <string name="iptv_settings_inside_search">"In Zoeken"</string>
     <string name="iptv_settings_off">"Uit"</string>

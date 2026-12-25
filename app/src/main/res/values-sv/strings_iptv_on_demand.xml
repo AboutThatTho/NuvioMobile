@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">Hantera VOD-grupper</string>
     <string name="iptv_od_fix_scope">Dess affisch, bilder och detaljer, och vad den öppnar</string>
     <string name="iptv_od_all_playlists">Alla spellistor</string>
-    <string name="iptv_od_show_from">VISA ON DEMAND FRÅN</string>
+    <string name="iptv_od_show_from">Visa On Demand från</string>
     <string name="iptv_od_playlist">Spellista</string>
     <string name="iptv_od_pl_hidden">Dold för den här profilen</string>
     <string name="iptv_od_pl_both">Filmer och serier</string>

@@ -792,7 +792,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Vonal a Live TV felett"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Menü zsugorítása a mérethez"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Amikor több oldal van, mint amennyi elfér a képernyőn, a menü egy kicsit kisebb lesz."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Szokásos sorrend visszaállítása"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Sorrend visszaállítása"</string>
     <string name="iptv_side_menu_discover">Felfedezés</string>
     <string name="iptv_side_menu_on_home">"A Kezdőlapon"</string>
     <string name="iptv_side_menu_the_calendar">"A Naptár"</string>
@@ -919,7 +919,7 @@
     <string name="iptv_settings_pick_another_page_first">"Előbb válassz egy másik oldalt az App megnyitása itt menüpontban"</string>
     <string name="iptv_settings_search_subtitle">"Filmek, műsorok, csatornák és On Demand keresése"</string>
     <string name="iptv_settings_library_subtitle">"A mentett filmjeid és műsoraid"</string>
-    <string name="iptv_settings_discover_subtitle">"Böngészés műfaj, csatorna és egyebek szerint"</string>
+    <string name="iptv_settings_discover_subtitle">"Ajánlások az ízlésed szerint, Mixek és böngészés műfaj szerint."</string>
     <string name="iptv_settings_in_the_menu">"A menüben"</string>
     <string name="iptv_settings_inside_search">"A Keresésben"</string>
     <string name="iptv_settings_off">"Ki"</string>

@@ -84,7 +84,6 @@ internal fun rememberModernAppsRow(row: HeroCarouselRow): ModernAppsRowState {
         if (appsViewModel == null || index < 0) contextMenuApp.value = null else InstalledAppActionsDialog(
             app = app,
             canMove = shown.size > 1,
-            onOpen = { appsViewModel.launch(app) },
             onMove = {
                 appMove.pickUp(app.packageName)
                 android.widget.Toast.makeText(appMoveContext, com.nuvio.tv.mobile.touchHint(R.string.app_move_hint, R.string.mobile_move_hint_touch), android.widget.Toast.LENGTH_SHORT).show()
@@ -98,6 +97,7 @@ internal fun rememberModernAppsRow(row: HeroCarouselRow): ModernAppsRowState {
             },
             onSetHiddenOnPage = null, // on Home, Hide means from Home
             onSetPinned = { appsViewModel.setPinned(app, it) },
+            canChangeBackground = true,
             onDismiss = { contextMenuApp.value = null }
         )
     }

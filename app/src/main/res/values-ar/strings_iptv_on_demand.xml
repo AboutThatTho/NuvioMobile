@@ -23,7 +23,7 @@
     <string name="iptv_od_manage_groups">إدارة مجموعات VOD</string>
     <string name="iptv_od_fix_scope">ملصقه وصوره وتفاصيله، وما يفتحه</string>
     <string name="iptv_od_all_playlists">كل قوائم التشغيل</string>
-    <string name="iptv_od_show_from">عرض ON DEMAND من</string>
+    <string name="iptv_od_show_from">عرض On Demand من</string>
     <string name="iptv_od_playlist">قائمة التشغيل</string>
     <string name="iptv_od_pl_hidden">مخفية لهذا الملف الشخصي</string>
     <string name="iptv_od_pl_both">أفلام ومسلسلات</string>

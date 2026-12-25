@@ -796,7 +796,7 @@
     <string name="iptv_side_menu_line_above_live_tv">"Ligne au-dessus de Live TV"</string>
     <string name="iptv_side_menu_shrink_the_menu_to_fit">"Réduire le menu pour qu\'il tienne"</string>
     <string name="iptv_side_menu_when_there_are_more_pages_than_fit_on">"Quand il y a plus de pages que l\'écran ne peut en contenir, le menu devient un peu plus petit."</string>
-    <string name="iptv_side_menu_put_back_the_usual_order">"Remettre l\'ordre habituel"</string>
+    <string name="iptv_side_menu_put_back_the_usual_order">"Réinitialiser l\'ordre"</string>
     <string name="iptv_side_menu_discover">Découvrir</string>
     <string name="iptv_side_menu_on_home">"Sur Accueil"</string>
     <string name="iptv_side_menu_the_calendar">"Le Calendrier"</string>
@@ -923,7 +923,7 @@
     <string name="iptv_settings_pick_another_page_first">"Choisissez d\'abord une autre page dans Ouvrir l\'appli sur"</string>
     <string name="iptv_settings_search_subtitle">"Rechercher des films, des émissions, des chaînes et On Demand"</string>
     <string name="iptv_settings_library_subtitle">"Vos films et émissions enregistrés"</string>
-    <string name="iptv_settings_discover_subtitle">"Parcourir par genre, réseau et plus"</string>
+    <string name="iptv_settings_discover_subtitle">"Sélections selon vos goûts, Mix et navigation par genre."</string>
     <string name="iptv_settings_in_the_menu">"Dans le menu"</string>
     <string name="iptv_settings_inside_search">"Dans Recherche"</string>
     <string name="iptv_settings_off">"Désactivé"</string>
