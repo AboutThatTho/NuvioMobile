@@ -26,9 +26,7 @@
     <string name="music_p2_results">"Rezultati"</string>
     <string name="music_p2_retry_download">"Znova poskusi prenos"</string>
     <string name="music_p2_shuffle">"Naključno"</string>
-    <string name="music_p2_source">"Vir"</string>
     <string name="music_p2_stop">"Ustavi"</string>
-    <string name="music_p2_streaming">"Pretočno predvajanje"</string>
     <string name="music_p2_this_device">"Ta naprava"</string>
     <string name="music_p2_up_next">"Naprej"</string>
     <string name="music_p2_waiting_for_approval">"Čakanje na odobritev…"</string>
@@ -145,7 +143,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Za deljenje lokalne glasbe zgoraj dovolite dostop do shrambe."</string>
     <string name="music_p2_artist">"Izvajalec"</string>
     <string name="music_p2_canvas_lyrics">"Besedilo na platnu"</string>
-    <string name="music_p2_catalogue_track">"Skladba iz kataloga"</string>
     <string name="music_p2_choose_download_on_an_album">"Izberite Prenos na albumu, seznamu ali skladbi, da jo ohranite brez povezave."</string>
     <string name="music_p2_collection">"ZBIRKA"</string>
     <string name="music_p2_copy_to_google_drive">"Kopiraj v Google Drive"</string>
@@ -155,11 +152,9 @@
     <string name="music_p2_download_rest">"Prenesi ostalo"</string>
     <string name="music_p2_download_this_track">"Prenesi to skladbo"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"Trajanje"</string>
     <string name="music_p2_exit_canvas">"Zapri platno"</string>
     <string name="music_p2_featured">"Izpostavljeno"</string>
     <string name="music_p2_finding_the_tv_s_network">"Iskanje omrežnega naslova televizorja …"</string>
-    <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive je povezan"</string>
     <string name="music_p2_google_sign_in_qr_code">"Koda QR za prijavo v Google"</string>
     <string name="music_p2_info">"Informacije"</string>
@@ -179,7 +174,6 @@
     <string name="music_p2_no_music_yet">"Glasbe še ni"</string>
     <string name="music_p2_no_results">"Ni zadetkov"</string>
     <string name="music_p2_no_songs_yet">"Pesmi še ni"</string>
-    <string name="music_p2_not_liked">"Ni všečkano"</string>
     <string name="music_p2_nothing_downloaded_yet">"Nič še ni preneseno"</string>
     <string name="music_p2_nothing_to_play">"Ni ničesar za predvajati"</string>
     <string name="music_p2_now_playing">"ZDAJ SE PREDVAJA"</string>
@@ -214,7 +208,6 @@
     <string name="music_p2_share_page_qr_code">"Koda QR strani za deljenje"</string>
     <string name="music_p2_shuffle_on">"Naključno vklopljeno"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Prijava v YouTube Music"</string>
-    <string name="music_p2_single">"Singel"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Tukaj se prikažejo pesmi, všečkane v YouTube Music."</string>
     <string name="music_p2_songs_you_like_will_appear">"Tukaj se prikažejo pesmi, ki so vam všeč."</string>
     <string name="music_p2_stop_sharing">"Ustavi deljenje"</string>
@@ -225,11 +218,9 @@
     <string name="music_p2_this_page_didn_t_list">"Ta stran ne navaja nobene skladbe."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Tukaj se prikažejo predvajane skladbe."</string>
     <string name="music_p2_transfer_to_a_computer">"Prenos v računalnik"</string>
-    <string name="music_p2_unknown_artist">"Neznan izvajalec"</string>
     <string name="music_p2_upload">"Naloži"</string>
     <string name="music_p2_upload_local_music">"Naloži lokalno glasbo"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Lokalne skladbe naloži v mapo »Nuvio Music« na vašem Drive."</string>
-    <string name="music_p2_video_upload">"Nalaganje videa"</string>
     <string name="music_p2_waiting">"Čakanje …"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Čakanje na Wi-Fi. Prenosi se nadaljujejo v neomejenem omrežju."</string>
     <string name="music_p2_your_history">"VAŠA ZGODOVINA"</string>

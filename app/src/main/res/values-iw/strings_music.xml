@@ -29,9 +29,7 @@
     <string name="music_p2_results">"תוצאות"</string>
     <string name="music_p2_retry_download">"ניסיון חוזר להורדה"</string>
     <string name="music_p2_shuffle">"ערבוב"</string>
-    <string name="music_p2_source">"מקור"</string>
     <string name="music_p2_stop">"עצירה"</string>
-    <string name="music_p2_streaming">"סטרימינג"</string>
     <string name="music_p2_this_device">"המכשיר הזה"</string>
     <string name="music_p2_up_next">"הבא בתור"</string>
     <string name="music_p2_waiting_for_approval">"ממתין לאישור…"</string>
@@ -145,7 +143,6 @@
     <string name="music_p2_allow_storage_access_above_to">"אשרו גישה לאחסון למעלה כדי לשתף מוזיקה מקומית."</string>
     <string name="music_p2_artist">"אמן"</string>
     <string name="music_p2_canvas_lyrics">"מילות שיר על ה-Canvas"</string>
-    <string name="music_p2_catalogue_track">"רצועה מהקטלוג"</string>
     <string name="music_p2_choose_download_on_an_album">"בחרו הורדה באלבום, ברשימת השמעה או ברצועה כדי לשמור אותם לא מקוון."</string>
     <string name="music_p2_collection">"אוסף"</string>
     <string name="music_p2_copy_to_google_drive">"העתקה ל-Google Drive"</string>
@@ -156,11 +153,9 @@
     <string name="music_p2_download_this_track">"הורדת הרצועה"</string>
     <string name="music_p2_downloaded">"הורד"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"משך"</string>
     <string name="music_p2_exit_canvas">"יציאה מ-Canvas"</string>
     <string name="music_p2_featured">"מומלצים"</string>
     <string name="music_p2_finding_the_tv_s_network">"מאתר את כתובת הרשת של הטלוויזיה…"</string>
-    <string name="music_p2_format">"פורמט"</string>
     <string name="music_p2_google_drive_connected">"Google Drive מחובר"</string>
     <string name="music_p2_google_sign_in_qr_code">"קוד QR להתחברות ל-Google"</string>
     <string name="music_p2_info">"מידע"</string>
@@ -180,7 +175,6 @@
     <string name="music_p2_no_music_yet">"אין עדיין מוזיקה"</string>
     <string name="music_p2_no_results">"אין תוצאות"</string>
     <string name="music_p2_no_songs_yet">"אין עדיין שירים"</string>
-    <string name="music_p2_not_liked">"לא סומן בלייק"</string>
     <string name="music_p2_nothing_downloaded_yet">"עדיין לא הורד דבר"</string>
     <string name="music_p2_nothing_to_play">"אין מה לנגן"</string>
     <string name="music_p2_now_playing">"מתנגן עכשיו"</string>
@@ -215,7 +209,6 @@
     <string name="music_p2_share_page_qr_code">"קוד QR לעמוד השיתוף"</string>
     <string name="music_p2_shuffle_on">"ערבוב פועל"</string>
     <string name="music_p2_sign_in_to_youtube_music">"התחברות ל-YouTube Music"</string>
-    <string name="music_p2_single">"סינגל"</string>
     <string name="music_p2_songs_you_like_on_youtube">"שירים שתסמנו בלייק ב-YouTube Music יופיעו כאן."</string>
     <string name="music_p2_songs_you_like_will_appear">"שירים שתאהבו יופיעו כאן."</string>
     <string name="music_p2_stop_sharing">"הפסקת השיתוף"</string>
@@ -226,11 +219,9 @@
     <string name="music_p2_this_page_didn_t_list">"העמוד הזה לא הציג רצועות."</string>
     <string name="music_p2_tracks_you_play_will_appear">"רצועות שתנגנו יופיעו כאן."</string>
     <string name="music_p2_transfer_to_a_computer">"העברה למחשב"</string>
-    <string name="music_p2_unknown_artist">"אמן לא ידוע"</string>
     <string name="music_p2_upload">"העלאה"</string>
     <string name="music_p2_upload_local_music">"העלאת מוזיקה מקומית"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"מעלה רצועות מקומיות לתיקייה “Nuvio Music” ב-Drive שלך."</string>
-    <string name="music_p2_video_upload">"העלאת וידאו"</string>
     <string name="music_p2_waiting">"ממתין…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"ממתין ל-Wi-Fi. ההורדות יתחדשו ברשת ללא הגבלת נתונים."</string>
     <string name="music_p2_working">"עובד…"</string>

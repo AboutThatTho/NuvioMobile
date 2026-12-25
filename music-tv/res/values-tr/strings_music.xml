@@ -67,7 +67,6 @@
     <string name="music_p2_cancel">İptal</string>
     <string name="music_p2_cancel_download">İndirmeyi iptal et</string>
     <string name="music_p2_canvas_lyrics">Kanvas şarkı sözleri</string>
-    <string name="music_p2_catalogue_track">Katalog izi</string>
     <string name="music_p2_choose_download_on_an_album">Çevrimdışı tutmak için bir albümde, çalma listesinde veya parçada İndir\'i seçin.</string>
     <string name="music_p2_close">Kapat</string>
     <string name="music_p2_collection">KOLEKSİYON</string>
@@ -83,11 +82,9 @@
     <string name="music_p2_download_this_track">Bu parçayı indir</string>
     <string name="music_p2_downloaded">İndirildi</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_duration">Süre</string>
     <string name="music_p2_exit_canvas">Tuvalden çık</string>
     <string name="music_p2_featured">Öne çıkan</string>
     <string name="music_p2_finding_the_tv_s_network">TV\'nin ağ adresi bulunuyor…</string>
-    <string name="music_p2_format">Biçim</string>
     <string name="music_p2_google_drive_connected">Google Drive bağlandı</string>
     <string name="music_p2_google_sign_in_qr_code">Google oturum açma QR kodu</string>
     <string name="music_p2_info">Bilgi</string>
@@ -109,7 +106,6 @@
     <string name="music_p2_no_music_yet">Henüz müzik yok</string>
     <string name="music_p2_no_results">Sonuç yok</string>
     <string name="music_p2_no_songs_yet">Henüz şarkı yok</string>
-    <string name="music_p2_not_liked">Beğenmedim</string>
     <string name="music_p2_nothing_downloaded_yet">Henüz indirilen bir şey yok</string>
     <string name="music_p2_nothing_playing">Hiçbir şey oynatılmıyor</string>
     <string name="music_p2_nothing_to_play">Oynatılacak bir şey yok</string>
@@ -152,13 +148,10 @@
     <string name="music_p2_shuffle">Karıştır</string>
     <string name="music_p2_shuffle_on">Karıştır açık</string>
     <string name="music_p2_sign_in_to_youtube_music">YouTube Music\'de oturum açın</string>
-    <string name="music_p2_single">Single</string>
     <string name="music_p2_songs_you_like_on_youtube">YouTube Music\'de beğendiğiniz şarkılar burada görünecek.</string>
     <string name="music_p2_songs_you_like_will_appear">Beğendiğiniz şarkılar burada görünecek.</string>
-    <string name="music_p2_source">Kaynak</string>
     <string name="music_p2_stop">Durdur</string>
     <string name="music_p2_stop_sharing">Paylaşımı durdur</string>
-    <string name="music_p2_streaming">Akış</string>
     <string name="music_p2_the_music_service_didn_t">Müzik servisi herhangi bir geri gönderme yapmadı. Bağlantıyı kontrol edip tekrar deneyin.</string>
     <string name="music_p2_the_page_lists_every_local">Sayfa, her yerel parçayı ayrı indirme bağlantıları ve Tümünü indir (.zip) düğmesiyle listeler. Aktarım sırasında TV\'yi bu ekranda tutun.</string>
     <string name="music_p2_the_queue_starts_over_when">Bu bittiğinde sıra yeniden başlar.</string>
@@ -167,12 +160,10 @@
     <string name="music_p2_this_page_didn_t_list">Bu sayfada herhangi bir parça listelenmedi.</string>
     <string name="music_p2_tracks_you_play_will_appear">Çaldığınız parçalar burada görünecek.</string>
     <string name="music_p2_transfer_to_a_computer">Bir bilgisayara aktarma</string>
-    <string name="music_p2_unknown_artist">Bilinmeyen sanatçı</string>
     <string name="music_p2_up_next">Sıradaki</string>
     <string name="music_p2_upload">Yükle</string>
     <string name="music_p2_upload_local_music">Yerel müzik yükle</string>
     <string name="music_p2_uploads_local_tracks_to_a">Yerel parçaları kendi Drive klasörünüzdeki “Nuvio Music” klasörüne yükler.</string>
-    <string name="music_p2_video_upload">Video yükleme</string>
     <string name="music_p2_waiting">Bekleniyor…</string>
     <string name="music_p2_waiting_for_approval">Onay bekleniyor…</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">Wi-Fi bekleniyor. İndirmeler sınırsız bir ağda devam eder.</string>
@@ -563,4 +554,7 @@
     <string name="music_welcome_skip_hint">"İkisini de daha sonra hesap ve ayarlar düğmeleriyle yapabilirsiniz"</string>
     <string name="music_column_song">"Şarkı"</string>
     <string name="music_column_time">"Süre"</string>
+    <string name="music_latest_release">"Son Çıkan"</string>
+    <string name="music_about_artist">"Sanatçı Hakkında"</string>
+    <string name="music_more_from">"%1$s: Daha Fazlası"</string>
 </resources>

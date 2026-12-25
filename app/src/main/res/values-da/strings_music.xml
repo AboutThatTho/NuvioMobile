@@ -27,7 +27,6 @@
     <string name="music_p2_results">"Resultater"</string>
     <string name="music_p2_retry_download">"Prøv download igen"</string>
     <string name="music_p2_shuffle">"Bland"</string>
-    <string name="music_p2_source">"Kilde"</string>
     <string name="music_p2_this_device">"Denne enhed"</string>
     <string name="music_p2_up_next">"Næste"</string>
     <string name="music_p2_waiting_for_approval">"Venter på godkendelse…"</string>
@@ -144,7 +143,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Tillad adgang til lageret ovenfor for at dele lokal musik."</string>
     <string name="music_p2_artist">"Kunstner"</string>
     <string name="music_p2_canvas_lyrics">"Canvas-sangtekster"</string>
-    <string name="music_p2_catalogue_track">"Katalognummer"</string>
     <string name="music_p2_choose_download_on_an_album">"Vælg Download på et album, en playliste eller et nummer for at have det offline."</string>
     <string name="music_p2_collection">"SAMLING"</string>
     <string name="music_p2_copy_to_google_drive">"Kopier til Google Drive"</string>
@@ -154,11 +152,9 @@
     <string name="music_p2_download_rest">"Download resten"</string>
     <string name="music_p2_download_this_track">"Download dette nummer"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"Varighed"</string>
     <string name="music_p2_exit_canvas">"Luk canvas"</string>
     <string name="music_p2_featured">"Udvalgte"</string>
     <string name="music_p2_finding_the_tv_s_network">"Finder tv\'ets netværksadresse…"</string>
-    <string name="music_p2_format">"Format"</string>
     <string name="music_p2_google_drive_connected">"Google Drive tilknyttet"</string>
     <string name="music_p2_google_sign_in_qr_code">"QR-kode til Google-login"</string>
     <string name="music_p2_info">"Info"</string>
@@ -178,7 +174,6 @@
     <string name="music_p2_no_music_yet">"Ingen musik endnu"</string>
     <string name="music_p2_no_results">"Ingen resultater"</string>
     <string name="music_p2_no_songs_yet">"Ingen sange endnu"</string>
-    <string name="music_p2_not_liked">"Ikke liket"</string>
     <string name="music_p2_nothing_downloaded_yet">"Intet downloadet endnu"</string>
     <string name="music_p2_nothing_to_play">"Intet at afspille"</string>
     <string name="music_p2_now_playing">"AFSPILLES NU"</string>
@@ -213,11 +208,9 @@
     <string name="music_p2_share_page_qr_code">"QR-kode til delingssiden"</string>
     <string name="music_p2_shuffle_on">"Bland til"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Log ind på YouTube Music"</string>
-    <string name="music_p2_single">"Single"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Sange, du synes om på YouTube Music, vises her."</string>
     <string name="music_p2_songs_you_like_will_appear">"Sange, du synes om, vises her."</string>
     <string name="music_p2_stop_sharing">"Stop deling"</string>
-    <string name="music_p2_streaming">"Streaming"</string>
     <string name="music_p2_the_music_service_didn_t">"Musiktjenesten sendte intet tilbage. Tjek forbindelsen, og prøv igen."</string>
     <string name="music_p2_the_page_lists_every_local">"Siden viser alle lokale numre med links til download hver for sig og en knap til Download alle (.zip). Lad tv\'et blive på denne skærm under overførslen."</string>
     <string name="music_p2_the_queue_starts_over_when">"Køen starter forfra, når dette slutter."</string>
@@ -225,11 +218,9 @@
     <string name="music_p2_this_page_didn_t_list">"Siden viste ingen numre."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Numre, du afspiller, vises her."</string>
     <string name="music_p2_transfer_to_a_computer">"Overfør til en computer"</string>
-    <string name="music_p2_unknown_artist">"Ukendt kunstner"</string>
     <string name="music_p2_upload">"Upload"</string>
     <string name="music_p2_upload_local_music">"Upload lokal musik"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Uploader lokale numre til mappen “Nuvio Music” på dit eget Drive."</string>
-    <string name="music_p2_video_upload">"Videoupload"</string>
     <string name="music_p2_waiting">"Venter…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Venter på wi-fi. Downloads genoptages på et netværk uden forbrugsafregning."</string>
     <string name="music_p2_your_history">"DIN HISTORIK"</string>

@@ -28,9 +28,7 @@
     <string name="music_p2_results">"Rezultatai"</string>
     <string name="music_p2_retry_download">"Bandyti atsisiųsti dar kartą"</string>
     <string name="music_p2_shuffle">"Atsitiktinės serijos"</string>
-    <string name="music_p2_source">"Šaltinis"</string>
     <string name="music_p2_stop">"Stabdyti"</string>
-    <string name="music_p2_streaming">"Transliacijos"</string>
     <string name="music_p2_this_device">"Šis įrenginys"</string>
     <string name="music_p2_up_next">"Toliau"</string>
     <string name="music_p2_waiting_for_approval">"Laukiama patvirtinimo…"</string>
@@ -144,7 +142,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Kad galėtumėte bendrinti vietinę muziką, viršuje leiskite prieigą prie saugyklos."</string>
     <string name="music_p2_artist">"Atlikėjas"</string>
     <string name="music_p2_canvas_lyrics">"Canvas žodžiai"</string>
-    <string name="music_p2_catalogue_track">"Katalogo kūrinys"</string>
     <string name="music_p2_choose_download_on_an_album">"Albume, grojaraštyje ar kūrinyje pasirinkite „Atsisiųsti“, kad turėtumėte neprisijungę."</string>
     <string name="music_p2_collection">"KOLEKCIJA"</string>
     <string name="music_p2_copy_to_google_drive">"Kopijuoti į Google diską"</string>
@@ -155,11 +152,9 @@
     <string name="music_p2_download_rest">"Atsisiųsti likusius"</string>
     <string name="music_p2_download_this_track">"Atsisiųsti šį kūrinį"</string>
     <string name="music_p2_drive">"Diskas"</string>
-    <string name="music_p2_duration">"Trukmė"</string>
     <string name="music_p2_exit_canvas">"Išeiti iš Canvas"</string>
     <string name="music_p2_featured">"Rekomenduojama"</string>
     <string name="music_p2_finding_the_tv_s_network">"Ieškoma televizoriaus tinklo adreso…"</string>
-    <string name="music_p2_format">"Formatas"</string>
     <string name="music_p2_google_drive_connected">"Google diskas prijungtas"</string>
     <string name="music_p2_google_sign_in_qr_code">"Prisijungimo prie Google QR kodas"</string>
     <string name="music_p2_info">"Informacija"</string>
@@ -180,7 +175,6 @@
     <string name="music_p2_no_music_yet">"Muzikos dar nėra"</string>
     <string name="music_p2_no_results">"Rezultatų nėra"</string>
     <string name="music_p2_no_songs_yet">"Dainų dar nėra"</string>
-    <string name="music_p2_not_liked">"Nepažymėta „Patinka“"</string>
     <string name="music_p2_nothing_downloaded_yet">"Dar nieko neatsisiųsta"</string>
     <string name="music_p2_nothing_to_play">"Nėra ką groti"</string>
     <string name="music_p2_now_playing">"DABAR LEIDŽIAMA"</string>
@@ -215,7 +209,6 @@
     <string name="music_p2_share_page_qr_code">"Bendrinimo puslapio QR kodas"</string>
     <string name="music_p2_shuffle_on">"Maišymas įjungtas"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Prisijunkite prie „YouTube Music“"</string>
-    <string name="music_p2_single">"Singlas"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Čia bus rodomos dainos, kurios jums patiko „YouTube Music“."</string>
     <string name="music_p2_songs_you_like_will_appear">"Čia bus rodomos jums patikusios dainos."</string>
     <string name="music_p2_stop_sharing">"Nebebendrinti"</string>
@@ -226,11 +219,9 @@
     <string name="music_p2_this_page_didn_t_list">"Šiame puslapyje nebuvo nė vieno kūrinio."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Čia bus rodomi jūsų klausyti kūriniai."</string>
     <string name="music_p2_transfer_to_a_computer">"Perkelti į kompiuterį"</string>
-    <string name="music_p2_unknown_artist">"Nežinomas atlikėjas"</string>
     <string name="music_p2_upload">"Įkelti"</string>
     <string name="music_p2_upload_local_music">"Įkelti vietinę muziką"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Įkelia vietinius kūrinius į aplanką „Nuvio Music“ jūsų diske."</string>
-    <string name="music_p2_video_upload">"Vaizdo įrašo įkėlimas"</string>
     <string name="music_p2_waiting">"Laukiama…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Laukiama Wi-Fi. Atsisiuntimai bus tęsiami neribojamo duomenų kiekio tinkle."</string>
     <string name="music_p2_working">"Vykdoma…"</string>

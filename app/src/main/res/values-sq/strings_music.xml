@@ -29,9 +29,7 @@
     <string name="music_p2_results">"Rezultatet"</string>
     <string name="music_p2_retry_download">"Riprovo shkarkimin"</string>
     <string name="music_p2_shuffle">"Përziej"</string>
-    <string name="music_p2_source">"Burimi"</string>
     <string name="music_p2_stop">"Ndalo"</string>
-    <string name="music_p2_streaming">"Transmetim"</string>
     <string name="music_p2_this_device">"Kjo pajisje"</string>
     <string name="music_p2_up_next">"Tjetra"</string>
     <string name="music_p2_waiting_for_approval">"Në pritje të miratimit…"</string>
@@ -142,7 +140,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Lejo më lart qasjen te memoria për të ndarë muzikën lokale."</string>
     <string name="music_p2_artist">"Artisti"</string>
     <string name="music_p2_canvas_lyrics">"Tekste Canvas"</string>
-    <string name="music_p2_catalogue_track">"Këngë nga katalogu"</string>
     <string name="music_p2_choose_download_on_an_album">"Zgjidh Shkarko te një album, listë ose këngë për ta mbajtur jashtë linje."</string>
     <string name="music_p2_collection">"KOLEKSIONI"</string>
     <string name="music_p2_copy_to_google_drive">"Kopjo te Google Drive"</string>
@@ -152,11 +149,9 @@
     <string name="music_p2_download_rest">"Shkarko të tjerat"</string>
     <string name="music_p2_download_this_track">"Shkarko këtë këngë"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"Kohëzgjatja"</string>
     <string name="music_p2_exit_canvas">"Dil nga Canvas"</string>
     <string name="music_p2_featured">"Të veçuara"</string>
     <string name="music_p2_finding_the_tv_s_network">"Po gjendet adresa e rrjetit të televizorit…"</string>
-    <string name="music_p2_format">"Formati"</string>
     <string name="music_p2_google_drive_connected">"Google Drive u lidh"</string>
     <string name="music_p2_google_sign_in_qr_code">"Kodi QR për hyrje në Google"</string>
     <string name="music_p2_info">"Info"</string>
@@ -177,7 +172,6 @@
     <string name="music_p2_no_music_yet">"S\'ka ende muzikë"</string>
     <string name="music_p2_no_results">"S\'ka rezultate"</string>
     <string name="music_p2_no_songs_yet">"S\'ka ende këngë"</string>
-    <string name="music_p2_not_liked">"Jo e pëlqyer"</string>
     <string name="music_p2_nothing_downloaded_yet">"S\'ka ende shkarkime"</string>
     <string name="music_p2_nothing_to_play">"S\'ka asgjë për të luajtur"</string>
     <string name="music_p2_now_playing">"PO LUHET"</string>
@@ -212,7 +206,6 @@
     <string name="music_p2_share_page_qr_code">"Kodi QR i faqes së ndarjes"</string>
     <string name="music_p2_shuffle_on">"Përzierja aktive"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Hyr në YouTube Music"</string>
-    <string name="music_p2_single">"Single"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Këtu do të shfaqen këngët që pëlqen në YouTube Music."</string>
     <string name="music_p2_songs_you_like_will_appear">"Këtu do të shfaqen këngët që pëlqen."</string>
     <string name="music_p2_stop_sharing">"Ndalo ndarjen"</string>
@@ -223,11 +216,9 @@
     <string name="music_p2_this_page_didn_t_list">"Kjo faqe nuk shfaqi asnjë këngë."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Këtu do të shfaqen këngët që luan."</string>
     <string name="music_p2_transfer_to_a_computer">"Transfero në kompjuter"</string>
-    <string name="music_p2_unknown_artist">"Artist i panjohur"</string>
     <string name="music_p2_upload">"Ngarko"</string>
     <string name="music_p2_upload_local_music">"Ngarko muzikë lokale"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Ngarkon këngët lokale te dosja \"Nuvio Music\" në Drive-in tënd."</string>
-    <string name="music_p2_video_upload">"Ngarkim videoje"</string>
     <string name="music_p2_waiting">"Po pritet…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Po pritet Wi-Fi. Shkarkimet vazhdojnë në një rrjet pa kufi të dhënash."</string>
     <string name="music_p2_working">"Po punon…"</string>

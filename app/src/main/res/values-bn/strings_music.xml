@@ -30,9 +30,7 @@
     <string name="music_p2_results">"রেজাল্ট"</string>
     <string name="music_p2_retry_download">"আবার ডাউনলোডের চেষ্টা করুন"</string>
     <string name="music_p2_shuffle">"এলোমেলো"</string>
-    <string name="music_p2_source">"সোর্স"</string>
     <string name="music_p2_stop">"থামান"</string>
-    <string name="music_p2_streaming">"স্ট্রিমিং"</string>
     <string name="music_p2_this_device">"এই ডিভাইস"</string>
     <string name="music_p2_up_next">"পরবর্তী পর্ব"</string>
     <string name="music_p2_waiting_for_approval">"অনুমোদনের অপেক্ষায়…"</string>
@@ -146,7 +144,6 @@
     <string name="music_p2_allow_storage_access_above_to">"লোকাল মিউজিক শেয়ার করতে ওপরে স্টোরেজ অনুমতি দিন।"</string>
     <string name="music_p2_artist">"শিল্পী"</string>
     <string name="music_p2_canvas_lyrics">"ক্যানভাস লিরিক্স"</string>
-    <string name="music_p2_catalogue_track">"ক্যাটালগ ট্র্যাক"</string>
     <string name="music_p2_choose_download_on_an_album">"অফলাইনে রাখতে কোনো অ্যালবাম, প্লেলিস্ট বা ট্র্যাকে ডাউনলোড বেছে নিন।"</string>
     <string name="music_p2_collection">"কালেকশন"</string>
     <string name="music_p2_copy_to_google_drive">"Google Drive-এ কপি করুন"</string>
@@ -156,11 +153,9 @@
     <string name="music_p2_download_rest">"বাকিগুলো ডাউনলোড"</string>
     <string name="music_p2_download_this_track">"এই ট্র্যাক ডাউনলোড করুন"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"সময়কাল"</string>
     <string name="music_p2_exit_canvas">"ক্যানভাস থেকে বেরোন"</string>
     <string name="music_p2_featured">"বিশেষ"</string>
     <string name="music_p2_finding_the_tv_s_network">"টিভির নেটওয়ার্ক ঠিকানা খোঁজা হচ্ছে…"</string>
-    <string name="music_p2_format">"ফরম্যাট"</string>
     <string name="music_p2_google_drive_connected">"Google Drive সংযুক্ত"</string>
     <string name="music_p2_google_sign_in_qr_code">"Google সাইন ইন QR কোড"</string>
     <string name="music_p2_info">"তথ্য"</string>
@@ -181,7 +176,6 @@
     <string name="music_p2_no_music_yet">"এখনও কোনো গান নেই"</string>
     <string name="music_p2_no_results">"কোনো ফলাফল নেই"</string>
     <string name="music_p2_no_songs_yet">"এখনও কোনো গান নেই"</string>
-    <string name="music_p2_not_liked">"লাইক করা নয়"</string>
     <string name="music_p2_nothing_downloaded_yet">"এখনও কিছু ডাউনলোড হয়নি"</string>
     <string name="music_p2_nothing_to_play">"চালানোর কিছু নেই"</string>
     <string name="music_p2_now_playing">"এখন বাজছে"</string>
@@ -215,7 +209,6 @@
     <string name="music_p2_share_page_qr_code">"শেয়ার পেজের QR কোড"</string>
     <string name="music_p2_shuffle_on">"শাফল চালু"</string>
     <string name="music_p2_sign_in_to_youtube_music">"YouTube Music-এ সাইন ইন"</string>
-    <string name="music_p2_single">"সিঙ্গেল"</string>
     <string name="music_p2_songs_you_like_on_youtube">"YouTube Music-এ আপনার লাইক করা গান এখানে দেখা যাবে।"</string>
     <string name="music_p2_songs_you_like_will_appear">"আপনার লাইক করা গান এখানে দেখা যাবে।"</string>
     <string name="music_p2_stop_sharing">"শেয়ার বন্ধ করুন"</string>
@@ -226,11 +219,9 @@
     <string name="music_p2_this_page_didn_t_list">"এই পেজে কোনো ট্র্যাক নেই।"</string>
     <string name="music_p2_tracks_you_play_will_appear">"আপনার চালানো ট্র্যাক এখানে দেখা যাবে।"</string>
     <string name="music_p2_transfer_to_a_computer">"কম্পিউটারে স্থানান্তর"</string>
-    <string name="music_p2_unknown_artist">"অজানা শিল্পী"</string>
     <string name="music_p2_upload">"আপলোড"</string>
     <string name="music_p2_upload_local_music">"লোকাল মিউজিক আপলোড"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"আপনার নিজের Drive-এর “Nuvio Music” ফোল্ডারে লোকাল ট্র্যাক আপলোড করে।"</string>
-    <string name="music_p2_video_upload">"ভিডিও আপলোড"</string>
     <string name="music_p2_waiting">"অপেক্ষা করছে…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Wi-Fi-এর অপেক্ষা। আনমিটার্ড নেটওয়ার্কে ডাউনলোড আবার শুরু হবে।"</string>
     <string name="music_p2_working">"কাজ চলছে…"</string>

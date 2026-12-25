@@ -67,7 +67,6 @@
     <string name="music_p2_cancel">Anuluj</string>
     <string name="music_p2_cancel_download">Anuluj pobieranie</string>
     <string name="music_p2_canvas_lyrics">Teksty na płótnie</string>
-    <string name="music_p2_catalogue_track">Ścieżka katalogowa</string>
     <string name="music_p2_choose_download_on_an_album">Wybierz opcję Pobierz na albumie, playliście lub utworze, aby zachować go w trybie offline.</string>
     <string name="music_p2_close">Zamknij</string>
     <string name="music_p2_collection">KOLEKCJA</string>
@@ -83,11 +82,9 @@
     <string name="music_p2_download_this_track">Pobierz ten utwór</string>
     <string name="music_p2_downloaded">Pobrano</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_duration">Czas trwania</string>
     <string name="music_p2_exit_canvas">Wyjdź z płótna</string>
     <string name="music_p2_featured">Polecane</string>
     <string name="music_p2_finding_the_tv_s_network">Znajdowanie adresu sieciowego TV\…</string>
-    <string name="music_p2_format">Format</string>
     <string name="music_p2_google_drive_connected">Google Drive połączony</string>
     <string name="music_p2_google_sign_in_qr_code">Google kod logowania QR</string>
     <string name="music_p2_info">Informacje</string>
@@ -109,7 +106,6 @@
     <string name="music_p2_no_music_yet">Jeszcze nie ma muzyki</string>
     <string name="music_p2_no_results">Brak wyników</string>
     <string name="music_p2_no_songs_yet">Nie ma jeszcze piosenek</string>
-    <string name="music_p2_not_liked">Nie lubię tego</string>
     <string name="music_p2_nothing_downloaded_yet">Jeszcze nic nie zostało pobrane</string>
     <string name="music_p2_nothing_playing">Nic nie gra</string>
     <string name="music_p2_nothing_to_play">Nic do odtworzenia</string>
@@ -152,13 +148,10 @@
     <string name="music_p2_shuffle">Losowo</string>
     <string name="music_p2_shuffle_on">Losowo włączone</string>
     <string name="music_p2_sign_in_to_youtube_music">Zaloguj się do YouTube Music</string>
-    <string name="music_p2_single">Singiel</string>
     <string name="music_p2_songs_you_like_on_youtube">Tutaj pojawią się utwory, które lubisz na YouTube Music.</string>
     <string name="music_p2_songs_you_like_will_appear">Tutaj pojawią się utwory, które Ci się podobają.</string>
-    <string name="music_p2_source">Źródło</string>
     <string name="music_p2_stop">Zatrzymaj</string>
     <string name="music_p2_stop_sharing">Przestań udostępniać</string>
-    <string name="music_p2_streaming">Streaming</string>
     <string name="music_p2_the_music_service_didn_t">Serwis muzyczny nic nie przesłał. Sprawdź połączenie i spróbuj ponownie.</string>
     <string name="music_p2_the_page_lists_every_local">Na stronie znajdują się wszystkie lokalne utwory z indywidualnymi linkami do pobrania i przyciskiem Pobierz wszystko (.zip). Podczas przesyłania trzymaj TV na tym ekranie.</string>
     <string name="music_p2_the_queue_starts_over_when">Kolejka zaczyna się od nowa, gdy ta się skończy.</string>
@@ -167,12 +160,10 @@
     <string name="music_p2_this_page_didn_t_list">Ta strona nie zawierała żadnych utworów.</string>
     <string name="music_p2_tracks_you_play_will_appear">Tutaj pojawią się odtwarzane utwory.</string>
     <string name="music_p2_transfer_to_a_computer">Przenieś na komputer</string>
-    <string name="music_p2_unknown_artist">Nieznany artysta</string>
     <string name="music_p2_up_next">Następny</string>
     <string name="music_p2_upload">Prześlij</string>
     <string name="music_p2_upload_local_music">Prześlij lokalną muzykę</string>
     <string name="music_p2_uploads_local_tracks_to_a">Przesyła lokalne utwory do folderu „Nuvio Music” w Twoim własnym Drive.</string>
-    <string name="music_p2_video_upload">Przesyłanie wideo</string>
     <string name="music_p2_waiting">Oczekiwanie…</string>
     <string name="music_p2_waiting_for_approval">Oczekiwanie na zatwierdzenie…</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">Oczekiwanie na Wi-Fi. Pobieranie wznowi się w sieci bez limitu.</string>
@@ -567,4 +558,7 @@
     <string name="music_welcome_skip_hint">"Obie rzeczy możesz zrobić później przyciskami konta i ustawień"</string>
     <string name="music_column_song">"Utwór"</string>
     <string name="music_column_time">"Czas"</string>
+    <string name="music_latest_release">"Najnowsze wydanie"</string>
+    <string name="music_about_artist">"O wykonawcy"</string>
+    <string name="music_more_from">"Więcej od: %1$s"</string>
 </resources>

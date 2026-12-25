@@ -30,9 +30,7 @@
     <string name="music_p2_results">"結果"</string>
     <string name="music_p2_retry_download">"ダウンロードを再試行"</string>
     <string name="music_p2_shuffle">"シャッフル"</string>
-    <string name="music_p2_source">"ソース"</string>
     <string name="music_p2_stop">"停止"</string>
-    <string name="music_p2_streaming">"ストリーミング"</string>
     <string name="music_p2_this_device">"この端末"</string>
     <string name="music_p2_up_next">"次のエピソード"</string>
     <string name="music_p2_downloading_pct">"ダウンロード中 · %1$d%%"</string>
@@ -145,7 +143,6 @@
     <string name="music_p2_allow_storage_access_above_to">"ローカルの音楽を共有するには、上でストレージへのアクセスを許可してください。"</string>
     <string name="music_p2_artist">"アーティスト"</string>
     <string name="music_p2_canvas_lyrics">"Canvas 歌詞"</string>
-    <string name="music_p2_catalogue_track">"カタログの曲"</string>
     <string name="music_p2_choose_download_on_an_album">"アルバム、プレイリスト、曲で「ダウンロード」を選ぶと、オフラインで利用できます。"</string>
     <string name="music_p2_collection">"コレクション"</string>
     <string name="music_p2_copy_to_google_drive">"Google ドライブにコピー"</string>
@@ -155,11 +152,9 @@
     <string name="music_p2_download_rest">"残りをダウンロード"</string>
     <string name="music_p2_download_this_track">"この曲をダウンロード"</string>
     <string name="music_p2_drive">"ドライブ"</string>
-    <string name="music_p2_duration">"再生時間"</string>
     <string name="music_p2_exit_canvas">"Canvas を終了"</string>
     <string name="music_p2_featured">"注目"</string>
     <string name="music_p2_finding_the_tv_s_network">"TVのネットワークアドレスを確認中…"</string>
-    <string name="music_p2_format">"形式"</string>
     <string name="music_p2_google_drive_connected">"Google ドライブに接続しました"</string>
     <string name="music_p2_google_sign_in_qr_code">"Google サインイン用QRコード"</string>
     <string name="music_p2_info">"情報"</string>
@@ -180,7 +175,6 @@
     <string name="music_p2_no_music_yet">"音楽はまだありません"</string>
     <string name="music_p2_no_results">"結果がありません"</string>
     <string name="music_p2_no_songs_yet">"曲はまだありません"</string>
-    <string name="music_p2_not_liked">"未評価"</string>
     <string name="music_p2_nothing_downloaded_yet">"ダウンロードした項目はまだありません"</string>
     <string name="music_p2_nothing_to_play">"再生する項目がありません"</string>
     <string name="music_p2_now_playing">"再生中"</string>
@@ -214,7 +208,6 @@
     <string name="music_p2_share_page_qr_code">"共有ページのQRコード"</string>
     <string name="music_p2_shuffle_on">"シャッフル オン"</string>
     <string name="music_p2_sign_in_to_youtube_music">"YouTube Music にサインイン"</string>
-    <string name="music_p2_single">"シングル"</string>
     <string name="music_p2_songs_you_like_on_youtube">"YouTube Music で高評価した曲がここに表示されます。"</string>
     <string name="music_p2_songs_you_like_will_appear">"高評価した曲がここに表示されます。"</string>
     <string name="music_p2_stop_sharing">"共有を停止"</string>
@@ -225,11 +218,9 @@
     <string name="music_p2_this_page_didn_t_list">"このページには曲がありませんでした。"</string>
     <string name="music_p2_tracks_you_play_will_appear">"再生した曲がここに表示されます。"</string>
     <string name="music_p2_transfer_to_a_computer">"パソコンに転送"</string>
-    <string name="music_p2_unknown_artist">"不明なアーティスト"</string>
     <string name="music_p2_upload">"アップロード"</string>
     <string name="music_p2_upload_local_music">"ローカルの音楽をアップロード"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"ローカルの曲を、ご自分のドライブの「Nuvio Music」フォルダにアップロードします。"</string>
-    <string name="music_p2_video_upload">"ビデオアップロード"</string>
     <string name="music_p2_waiting">"待機中…"</string>
     <string name="music_p2_waiting_for_approval">"承認を待っています…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Wi-Fiを待っています。従量制でないネットワークでダウンロードを再開します。"</string>
