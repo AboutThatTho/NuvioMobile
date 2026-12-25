@@ -630,6 +630,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuRow.kt`: SameMenuRow()
+- `SignInPage.kt`: SignInPage
 
 ## tv/ui/components
 
@@ -1541,6 +1542,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
 - `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
+- `YouTubeSignInWaitTest.kt`: YouTubeSignInWaitTest
 
 ## mediaservicecore/j2v8
 
@@ -3225,10 +3227,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaAccess.kt`: LocalMediaAccess, MediaAccess, rememberMediaAccess(), livePlayback(), MusicDestination()
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
-
-## tv/mobile
-
-- `SignInPage.kt`: SignInPage
 
 ## tv/settings/sharing
 

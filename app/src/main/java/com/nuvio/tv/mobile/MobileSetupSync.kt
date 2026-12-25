@@ -36,14 +36,15 @@ internal fun MobileSetupSync(
             style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center,
             modifier = Modifier.spokenHeading()
         )
-        if (working || !synced) Text(
+        Text(
             when {
                 working -> stringResource(R.string.iptv_settings_syncing)
+                synced -> stringResource(R.string.iptv_settings_changes_also_sync_by_themselves_a_few_seconds)
                 onConnect != null -> message ?: about
                 else -> message ?: stringResource(R.string.iptv_status_sync_unreachable)
             },
             style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
-            color = if (working || (onConnect != null && message == null)) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Warning
+            color = if (working || synced || (onConnect != null && message == null)) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Warning
         )
         if (synced) WideTouchButton(stringResource(R.string.setup_continue), primary = true, onClick = onDone)
         else if (onConnect != null) WideTouchButton(connectLabel, primary = true, onClick = onConnect)

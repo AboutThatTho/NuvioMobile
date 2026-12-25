@@ -123,10 +123,12 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
                     style = MaterialTheme.typography.headlineMedium,
                     color = NuvioTheme.colors.TextPrimary
                 )
-                if (!synced) {
-                    Spacer(Modifier.height(10.dp))
-                    Text(state.message ?: stringResource(R.string.setup_sync_not_done_body), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.Warning)
-                }
+                Spacer(Modifier.height(10.dp))
+                Text(
+                    state.message ?: stringResource(if (synced) R.string.iptv_settings_changes_also_sync_by_themselves_a_few_seconds else R.string.setup_sync_not_done_body),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = if (synced) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Warning
+                )
                 Spacer(Modifier.height(28.dp))
                 if (!synced) {
                     Button(onClick = retry, modifier = Modifier.fillMaxWidth().focusRequester(primary)) {

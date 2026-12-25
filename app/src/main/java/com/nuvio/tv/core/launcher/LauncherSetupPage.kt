@@ -188,7 +188,7 @@ function signIn(d){
  // Greyed out until the link arrives, so nothing moves under your finger.
  var b=el('signBtn');b.classList.toggle('off',!u);if(u)b.href=u}
 // The optional accounts, one after the other. The service's code is already here, so one tap copies it and opens the page.
-var ACC={sync:{title:'Sync This TV?',body:'Kept in your own Google Drive.',locked:'Only your devices can open it.',yes:'Turn On Sync'},
+var ACC={sync:{title:'Sync This TV?',body:'Kept in your own Google Drive.',locked:'Keeps your setup the same on all your devices. It\'s locked on this TV before it\'s saved, so only your own devices can open it.',yes:'Turn On Sync'},
 youtube:{title:'Connect YouTube and Music',body:'One sign-in for both.',yes:'Connect'}};
 function account(a){
  var t=ACC[a.id],ready=!!(a.link&&a.code),busy=a.started&&!ready&&!a.message;accId=a.id;show('account');
