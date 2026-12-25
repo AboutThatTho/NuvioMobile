@@ -34,7 +34,7 @@ import kotlin.math.sqrt
  *
  * [columns] holds the normalized saliency energy per sampled column.
  */
-internal class BackdropFocusProfile(val columns: FloatArray) {
+internal class BackdropFocusProfile(val columns: FloatArray, private val faces: List<BackdropFace> = emptyList()) {
 
     /**
      * Returns the horizontal bias (-1..1) that best frames the salient region
@@ -46,7 +46,12 @@ internal class BackdropFocusProfile(val columns: FloatArray) {
         val window = (visibleFraction * count).roundToInt().coerceIn(1, count)
         val maxStart = count - window
         if (maxStart <= 0) return 0f
+        val start = faces.wellInside(bestStart(window, maxStart), window, count).coerceIn(0, maxStart)
+        val bias = 2f * start / maxStart - 1f
+        return if (abs(bias) < BiasDeadZone) 0f else bias.coerceIn(-1f, 1f)
+    }
 
+    private fun bestStart(window: Int, maxStart: Int): Int {
         var sum = 0f
         for (i in 0 until window) sum += columns[i]
         var bestSum = sum
@@ -63,12 +68,11 @@ internal class BackdropFocusProfile(val columns: FloatArray) {
         var centerSum = 0f
         for (i in centerStart until centerStart + window) centerSum += columns[i]
         // Keep centered framing unless the best window is clearly better.
-        if (bestSum <= centerSum * CenterPreferenceRatio) return 0f
+        if (bestSum <= centerSum * CenterPreferenceRatio) return centerStart
 
         // Use the best window as is: scaling the bias towards the center slides the crop
         // edge into subjects standing near the image border.
-        val bias = 2f * bestStart / maxStart - 1f
-        return if (abs(bias) < BiasDeadZone) 0f else bias.coerceIn(-1f, 1f)
+        return bestStart
     }
 
     private companion object {
@@ -81,16 +85,17 @@ internal class BackdropFocusProfile(val columns: FloatArray) {
 /** Downsampled ARGB pixels of a loaded image. */
 internal class SampledPixels(val pixels: IntArray, val width: Int, val height: Int)
 
-/** A loaded picture as small ARGB pixels, about [targetWidth] wide. */
-private fun sampleBackdropPixels(image: Image, targetWidth: Int): SampledPixels? {
+/** Where a loaded picture's subject is, its faces counted in. */
+private fun focusOf(image: Image): BackdropFocusProfile? {
     val source = image.toBitmap()
     if (source.width <= 0 || source.height <= 0) return null
     val software = if (source.config == Bitmap.Config.HARDWARE) source.copy(Bitmap.Config.ARGB_8888, false) ?: return null else source
     val pixels = IntArray(software.width * software.height)
     software.getPixels(pixels, 0, software.width, 0, 0, software.width, software.height)
-    val sample = downsampleArgb(pixels, software.width, software.height, targetWidth)
+    val profile = analyzeBackdropFocus(downsampleArgb(pixels, software.width, software.height, BackdropFocusSampleWidth))
+        .withFaces(findBackdropFaces(software))
     if (software !== source) software.recycle()
-    return sample
+    return profile
 }
 
 /**
@@ -499,9 +504,7 @@ internal class BackdropFocusState(
         val image = pending ?: return
         val key = url ?: return
         val result = withContext(Dispatchers.Default) {
-            runCatching {
-                sampleBackdropPixels(image, BackdropFocusSampleWidth)?.let(::analyzeBackdropFocus)
-            }.getOrNull()
+            runCatching { focusOf(image) }.getOrNull()
         }
         pending = null
         if (result != null) {
