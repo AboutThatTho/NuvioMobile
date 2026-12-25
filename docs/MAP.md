@@ -3209,7 +3209,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SharingScopedStore.kt`: SharingScopedStore, SharingLiveStore
 - `SharingSnapshot.kt`: SharingSnapshot
 - `SharingStrings.kt`: SharingStrings
-- `SharingTransactions.kt`: SharingTransactions
+- `SharingTransactions.kt`: SettingsBusyException, SharingTransactions
 - `SharingTransfer.kt`: SharingTransfer
 - `SharingViewModel.kt`: SharingViewModel
 

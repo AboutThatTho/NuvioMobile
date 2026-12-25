@@ -997,7 +997,9 @@ class LiveTvPreferences @Inject internal constructor(
         }
     }
 
-    suspend fun exportForSync(): JSONObject {
+    suspend fun exportForSync(): JSONObject = com.nuvio.tv.settings.sharing.SharingTransactions.whenQuiet { exportForSyncOnce() }
+
+    private suspend fun exportForSyncOnce(): JSONObject {
         val sharingStamp=com.nuvio.tv.settings.sharing.SharingTransactions.snapshot()
         migrateLegacyUsenet()
         val p = rawStore.data.first()
@@ -1038,9 +1040,12 @@ class LiveTvPreferences @Inject internal constructor(
     }
 
     /** A deliberate backup also includes playback choices that automatic sync keeps on each TV. */
-    suspend fun exportForBackup(includeNetworkFolder: Boolean = true): JSONObject {
+    suspend fun exportForBackup(includeNetworkFolder: Boolean = true): JSONObject =
+        com.nuvio.tv.settings.sharing.SharingTransactions.whenQuiet { exportForBackupOnce(includeNetworkFolder) }
+
+    private suspend fun exportForBackupOnce(includeNetworkFolder: Boolean): JSONObject {
         val sharingStamp=com.nuvio.tv.settings.sharing.SharingTransactions.snapshot()
-        val data = exportForSync()
+        val data = exportForSyncOnce()
         val sharingValues=JSONObject();sharingExport(sharingValues,true)
         data.put(com.nuvio.tv.settings.sharing.SharingBackup.KEY,JSONObject(com.nuvio.tv.settings.sharing.SharingBackup.encode((kotlinx.serialization.json.Json.parseToJsonElement(sharingValues.toString()) as kotlinx.serialization.json.JsonObject)).toString()))
         data.put(com.nuvio.tv.settings.sharing.SharingPolicy.KEY,JSONObject().put("t","str").put("v",com.nuvio.tv.settings.sharing.SharingPolicy.current.encode()))
