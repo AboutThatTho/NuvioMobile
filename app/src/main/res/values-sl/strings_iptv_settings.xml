@@ -752,7 +752,7 @@
     <string name="phone_same_menu">"Sinhroniziraj stransko vrstico s TV"</string>
     <string name="phone_same_menu_on">"Ta naprava in televizor imata iste strani, vrstni red in začetno stran."</string>
     <string name="phone_same_menu_off">"Ta naprava ima svoje strani, vrstni red in začetno stran."</string>
-    <string name="phone_own_menu_bar">"Prvih pet strani sestavlja vrstico na dnu."</string>
+    <string name="phone_own_menu_bar">"Prve štiri strani sestavljajo vrstico na dnu."</string>
     <string name="phone_menu_about">"Strani v aplikaciji, njihov vrstni red in stran, na kateri se odpre. Izklopljena stran je izklopljena povsod."</string>
     <string name="phone_menu_pages_hint">"Tapnite stran, da jo vklopite ali izklopite. Puščici jo premakneta navzgor ali navzdol."</string>
     <string name="phone_menu_start_hint">"Aplikacija se bo ob naslednjem zagonu odprla na tej strani."</string>

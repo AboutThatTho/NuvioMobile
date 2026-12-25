@@ -22,15 +22,19 @@ import androidx.compose.ui.test.junit4.ComposeTestRule
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.livetv.mui.MuiChrome
 import com.nuvio.tv.livetv.mui.NavChrome
+import androidx.test.platform.app.InstrumentationRegistry
 import com.nuvio.tv.mobile.MobileMode
 import org.junit.Assert.assertEquals
 import org.junit.rules.ExternalResource
 import java.io.File
 
-/** A tablet with its touchscreen (or, without [touch], a TV with Modern Sidebar on), and the menu's pill where the app draws it ([TabletPill.Page]). */
-class TabletPill : ExternalResource() {
+/** A tablet with its touchscreen ([byFinger]: used by touch, so nothing is highlighted; or, without [touch], a TV with Modern Sidebar on), and the menu's pill where the app draws it ([TabletPill.Page]). */
+class TabletPill(private val byFinger: Boolean = false) : ExternalResource() {
     var pill = Rect.Zero
         private set
+
+    /** Before the window opens: it asks once whether the device is being touched. */
+    override fun before() { if (byFinger) InstrumentationRegistry.getInstrumentation().setInTouchMode(true) }
 
     override fun after() {
         MobileMode.touchscreen = null
@@ -72,10 +76,19 @@ class TabletPill : ExternalResource() {
     /** Saved in the folder TABLET_SHOTS names, to look at. */
     fun picture(compose: ComposeTestRule, name: String) {
         val folder = System.getenv("TABLET_SHOTS") ?: return
-        val view = (compose.onAllNodes(isRoot()).fetchSemanticsNodes().first().root as ViewRootForTest).view
+        // A menu or dialog is a window of its own, drawn over the page.
+        val views = compose.onAllNodes(isRoot()).fetchSemanticsNodes().map { (it.root as ViewRootForTest).view }
+        val view = views.first()
         compose.runOnUiThread {
             val bitmap = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-            view.draw(Canvas(bitmap))
+            val canvas = Canvas(bitmap)
+            views.forEach { window ->
+                val at = IntArray(2).also(window::getLocationOnScreen)
+                canvas.save()
+                canvas.translate(at[0].toFloat(), at[1].toFloat())
+                window.draw(canvas)
+                canvas.restore()
+            }
             File(folder, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 90, it) }
         }
     }

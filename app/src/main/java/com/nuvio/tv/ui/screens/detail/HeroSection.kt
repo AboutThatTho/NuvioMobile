@@ -3,6 +3,8 @@ package com.nuvio.tv.ui.screens.detail
 import com.nuvio.tv.ui.components.nuvioTileRing
 import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.mobile.MOBILE_DETAIL_NAME_ROOM
+import com.nuvio.tv.mobile.MobileDetailHero
+import com.nuvio.tv.mobile.mobileActions
 import com.nuvio.tv.mobile.mobileDetailPictureHeight
 import com.nuvio.tv.mobile.mobileTap
 import com.nuvio.tv.core.util.formatRuntimeMinutes
@@ -27,11 +29,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -116,7 +115,6 @@ import com.nuvio.tv.ui.util.spokenMore
 import java.util.Locale
 
 private const val MAX_VISIBLE_HERO_GENRES = 6
-private const val MAX_MOBILE_HERO_GENRES = 3
 /** Room for the first button's focus ring and growth inside the scrolling row. */
 private val ACTION_ROW_FOCUS_ROOM = 12.dp
 
@@ -313,33 +311,35 @@ fun HeroContentSection(
                     transitionSpec = { tween(NuvioMotion.tokens.durations.overlay) },
                     label = "heroActionsAlpha" // theme-check: ok: animation debug label
                 ) { state -> if (state == EnterExitState.Visible) 1f else 0f }
-                Column(
-                    horizontalAlignment = if (mobileHero) Alignment.CenterHorizontally else Alignment.Start,
-                    modifier = Modifier.graphicsLayer {
-                        alpha = actionsAlpha
-                        compositingStrategy = CompositingStrategy.ModulateAlpha
-                    }
+                val shown = Modifier.graphicsLayer {
+                    alpha = actionsAlpha
+                    compositingStrategy = CompositingStrategy.ModulateAlpha
+                }
+                if (mobileHero) MobileDetailHero(
+                    meta = meta, facts = remember(meta, showFullReleaseDate) { heroFacts(context, meta, showFullReleaseDate) },
+                    ratings = mdbListRatings ?: MDBListRatings(imdb = meta.imdbRating?.toDouble().takeIf { !hideMetaInfoImdb }, tmdb = tmdbRating?.toDouble()), ratingOrder = mdbListRatingOrder,
+                    actions = mobileActions(
+                        meta, openedWithId, isInLibrary, onToggleLibrary, onLibraryLongPress, canToggleWatched, isMovieWatched, isMovieWatchedPending, onToggleMovieWatched,
+                        ratingState, onRateClick, onTrailerClick.takeIf { trailerAvailable }, onDownloadMovie, onRandomEpisodeClick.takeIf { showRandomEpisodeButton }, episodeShuffle.enabled
+                    ),
+                    sourceLine = sourceLine, onShowFullDescription = onShowFullDescription, onTruncationChanged = onTruncationChanged, modifier = shown
                 ) {
-                    if (mobileHero && meta.genres.isNotEmpty()) { // Genres sit centred under the logo
-                        Text(
-                            text = meta.genres.take(MAX_MOBILE_HERO_GENRES).joinToString(" • ") { localizedGenreLabel(context, it) },
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = NuvioTheme.colors.TextPrimary,
-                            textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                            modifier = Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.md)
-                        )
-                    }
-                    com.nuvio.tv.mobile.MobileActionRow( // Play takes a whole line on a phone
+                    PlayButton(
+                        modifier = Modifier.fillMaxWidth(), text = if (isPlayEnabled) nextToWatch?.displayText else stringResource(R.string.playback_unavailable), enabled = isPlayEnabled,
+                        onClick = onPlayClick, onLongPress = onPlayLongPress, focusRequester = playButtonFocusRequester, restoreFocusToken = restorePlayFocusToken,
+                        onFocusRestored = { onHeroActionFocused(); onPlayFocusRestored() }
+                    )
+                } else Column(modifier = shown) {
+                    Row(
                         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
                         verticalAlignment = Alignment.CenterVertically,
                         // Discover's rating choices open in the row and can run past the screen's edge.
-                        tvModifier = Modifier
+                        modifier = Modifier
                             .offset(x = -ACTION_ROW_FOCUS_ROOM)
                             .horizontalScroll(rememberScrollState())
                             .padding(horizontal = ACTION_ROW_FOCUS_ROOM)
                     ) {
                         PlayButton(
-                            modifier = if (mobileHero) Modifier.fillMaxWidth() else Modifier,
                             text = if (isPlayEnabled) nextToWatch?.displayText else stringResource(R.string.playback_unavailable),
                             enabled = isPlayEnabled,
                             onClick = onPlayClick,
@@ -448,11 +448,6 @@ fun HeroContentSection(
 
                     Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
-                    if (mobileHero) { // Year, runtime and rating come right after the buttons, like the official app
-                        MetaInfoRow(meta = meta, hideImdbRating = hideMetaInfoImdb, showFullReleaseDate = showFullReleaseDate, tmdbRating = tmdbRating, phone = true)
-                        Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
-                    }
-
                     // When the next episode airs (and Record, when it's in your guide).
                     com.nuvio.tv.livetv.calendar.CalendarNextLine(meta = meta, onFocused = onHeroActionFocused)
 
@@ -466,14 +461,13 @@ fun HeroContentSection(
                             color = NuvioTheme.extendedColors.textSecondary,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            textAlign = if (mobileHero) androidx.compose.ui.text.style.TextAlign.Center else null,
-                            modifier = Modifier.fillMaxWidth(if (mobileHero) 1f else 0.6f)
+                            modifier = Modifier.fillMaxWidth(0.6f)
                         )
                         Spacer(modifier = Modifier.height(NuvioTheme.spacing.md))
                     }
 
                     if (mdbListRatings?.isEmpty() == false) {
-                        MDBListRatingsRow(ratings = mdbListRatings, order = mdbListRatingOrder, wrap = mobileHero)
+                        MDBListRatingsRow(ratings = mdbListRatings, order = mdbListRatingOrder)
                         Spacer(modifier = Modifier.height(14.dp))
                     }
 
@@ -488,12 +482,12 @@ fun HeroContentSection(
                             onFocused = onHeroActionFocused,
                             onTruncationChanged = onTruncationChanged,
                             modifier = Modifier
-                                .fillMaxWidth(if (mobileHero) 1f else 0.6f)
+                                .fillMaxWidth(0.6f)
                                 .padding(bottom = NuvioTheme.spacing.md)
                         )
                     }
 
-                    if (!mobileHero) MetaInfoRow(
+                    MetaInfoRow(
                         meta = meta,
                         hideImdbRating = hideMetaInfoImdb,
                         showFullReleaseDate = showFullReleaseDate,
@@ -779,8 +773,7 @@ private fun MetaInfoRow(
     meta: Meta,
     hideImdbRating: Boolean,
     showFullReleaseDate: Boolean = true,
-    tmdbRating: Float? = null,
-    phone: Boolean = false // Centred lines that wrap, without the genres: those are under the logo there
+    tmdbRating: Float? = null
 ) {
     val context = LocalContext.current
     val genresText = remember(meta.genres) {
@@ -789,16 +782,7 @@ private fun MetaInfoRow(
             .joinToString(" • ") { localizedGenreLabel(context, it) }
     }
     val runtimeText = remember(meta.runtime) { meta.runtime?.let { formatRuntime(it) } }
-    val yearText = remember(meta.releaseInfo, meta.released, meta.type, showFullReleaseDate) {
-        if (showFullReleaseDate && meta.type == ContentType.MOVIE) {
-            meta.released
-                ?.let { runCatching { java.time.OffsetDateTime.parse(it).toLocalDate() }.getOrNull() }
-                ?.let { val locale = java.util.Locale.getDefault(); java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy"), locale).format(java.util.Date(it.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli())) }
-                ?: formatYearRange(meta.releaseInfo)
-        } else {
-            formatYearRange(meta.releaseInfo)
-        }
-    }
+    val yearText = remember(meta.releaseInfo, meta.released, meta.type, showFullReleaseDate) { heroYear(meta, showFullReleaseDate) }
     val imdbRating = if (hideImdbRating) null else meta.imdbRating
     val reserveImdbRatingHeight = meta.imdbRating != null
     val shouldShowImdbRating = imdbRating != null
@@ -844,13 +828,14 @@ private fun MetaInfoRow(
         }
     }
 
-    Column(
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-        horizontalAlignment = if (phone) Alignment.CenterHorizontally else Alignment.Start
-    ) {
+    Column(verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
         // Primary row: Genres, Release, Ratings
-        MetaLine(phone, if (reserveImdbRatingHeight && !phone) Modifier.height(30.dp) else Modifier) {
-            if (meta.genres.isNotEmpty() && !phone) {
+        Row(
+            modifier = if (reserveImdbRatingHeight) Modifier.height(30.dp) else Modifier,
+            horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (meta.genres.isNotEmpty()) {
                 Text(
                     text = genresText,
                     modifier = Modifier.weight(1f, fill = false),
@@ -860,7 +845,7 @@ private fun MetaInfoRow(
                     overflow = TextOverflow.Ellipsis
                 )
                 if (yearText != null || shouldShowImdbRating || shouldShowTmdbRating) {
-                    if (!phone) MetaInfoDivider()
+                    MetaInfoDivider()
                 }
             }
 
@@ -871,7 +856,7 @@ private fun MetaInfoRow(
                     color = NuvioTheme.extendedColors.textSecondary
                 )
                 if (shouldShowImdbRating || shouldShowTmdbRating) {
-                    if (!phone) MetaInfoDivider()
+                    MetaInfoDivider()
                 }
             }
 
@@ -917,7 +902,10 @@ private fun MetaInfoRow(
 
         // Secondary row: Runtime, Age Rating, Status, Country, Language
         if (ageRatingBadge != null || statusBadge != null || secondaryItems.isNotEmpty()) {
-            MetaLine(phone) {
+            Row(
+                horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
                 if (ageRatingBadge != null && statusBadge != null) {
                     CombinedMetaBadge(
                         leftText = ageRatingBadge,
@@ -937,7 +925,7 @@ private fun MetaInfoRow(
                     }
                 }
                 if ((ageRatingBadge != null || statusBadge != null) && secondaryItems.isNotEmpty()) {
-                    if (!phone) MetaInfoDivider()
+                    MetaInfoDivider()
                 }
                 secondaryItems.forEachIndexed { index, value ->
                     Text(
@@ -946,29 +934,12 @@ private fun MetaInfoRow(
                         color = NuvioTheme.colors.TextPrimary
                     )
                     if (index < secondaryItems.lastIndex) {
-                        if (!phone) MetaInfoDivider()
+                        MetaInfoDivider()
                     }
                 }
             }
         }
     }
-}
-
-/** One line of [MetaInfoRow]; on a phone, what doesn't fit goes on to the next. */
-@OptIn(ExperimentalLayoutApi::class)
-@Composable
-private fun MetaLine(phone: Boolean, modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
-    if (phone) FlowRow(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-        itemVerticalAlignment = Alignment.CenterVertically
-    ) { content() } else Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md),
-        verticalAlignment = Alignment.CenterVertically,
-        content = content
-    )
 }
 
 @Composable
@@ -1057,6 +1028,17 @@ private fun isSelectOrMenuKey(keyCode: Int): Boolean {
     return isSelectKey(keyCode) || keyCode == AndroidKeyEvent.KEYCODE_MENU
 }
 
+
+/** When it came out: a film's whole date with [fullDate], otherwise the year or years. */
+private fun heroYear(meta: Meta, fullDate: Boolean): String? = meta.released?.takeIf { fullDate && meta.type == ContentType.MOVIE }
+    ?.let { runCatching { java.time.OffsetDateTime.parse(it).toLocalDate() }.getOrNull() }
+    ?.let { val locale = Locale.getDefault(); java.text.SimpleDateFormat(android.text.format.DateFormat.getBestDateTimePattern(locale, "dMMMMy"), locale).format(java.util.Date(it.atStartOfDay(java.time.ZoneId.systemDefault()).toInstant().toEpochMilli())) }
+    ?: formatYearRange(meta.releaseInfo)
+
+/** A phone's one line about a title: its genre, when it came out, how long it is and who it is for. */
+private fun heroFacts(context: android.content.Context, meta: Meta, fullDate: Boolean): List<String> = listOfNotNull(
+    meta.genres.firstOrNull()?.let { localizedGenreLabel(context, it) }, heroYear(meta, fullDate), meta.runtime?.let(::formatRuntime), meta.ageRating?.trim()
+).filter { it.isNotBlank() }
 
 private fun formatYearRange(releaseInfo: String?): String? {
     if (releaseInfo.isNullOrBlank()) return null

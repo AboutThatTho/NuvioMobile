@@ -54,6 +54,9 @@ What isn't: settings pages (Nuvio's settings rows), confirmations, text entry an
 full-screen pickers. The launcher's own panels (Change icon, the phone setup) are `NuvioDialog`s with
 `NuvioMenuRow` buttons; the old launcher panel look (`LauncherPanel.kt`) is gone.
 
+On an upright phone, a menu made for the phone (the bar's More, a title's More) slides up from the bottom instead:
+`MobileSheet` with `MobileSheetRow`, in `mobile/MobileSheet.kt`.
+
 Menu rules:
 
 - Every menu and pick list is `NuvioMenuWidth` wide, so the window never jumps between one and the next. Don't give

@@ -1,8 +1,6 @@
 package com.nuvio.tv.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
@@ -23,38 +21,29 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Dp
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MDBListRatingsRow(
     ratings: MDBListRatings,
     modifier: Modifier = Modifier,
     maxItems: Int = Int.MAX_VALUE,
     order: List<String> = MDBListSettings.DEFAULT_RATING_ORDER,
-    iconSize: Dp = NuvioTheme.spacing.xl,
-    /** The ones that don't fit go on a second line, all of it centred. */
-    wrap: Boolean = false
+    iconSize: Dp = NuvioTheme.spacing.xl
 ) {
     val orderedProviders = remember(ratings, maxItems, order) {
         order.filter { provider -> getRatingValue(ratings, provider) != null }
             .take(maxItems)
     }
 
-    val badges: @Composable () -> Unit = {
+    Row(
+        modifier = modifier,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         orderedProviders.forEach { provider ->
             val rating = getRatingValue(ratings, provider) ?: return@forEach
             RatingBadge(provider = provider, rating = rating, ratings = ratings, iconSize = iconSize)
         }
     }
-    if (wrap) FlowRow(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
-        verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
-        itemVerticalAlignment = Alignment.CenterVertically
-    ) { badges() } else Row(
-        modifier = modifier,
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalAlignment = Alignment.CenterVertically
-    ) { badges() }
 }
 
 @Composable

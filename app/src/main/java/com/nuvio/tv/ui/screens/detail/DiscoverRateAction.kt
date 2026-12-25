@@ -58,15 +58,21 @@ internal fun DiscoverDetailRating(
     onFocused: () -> Unit,
     viewModel: DiscoverRatingViewModel = hiltViewModel()
 ) {
-    if (!DiscoverFeature.available) return
+    val rate = rememberDetailRate(title, aliasId, viewModel) ?: return
+    DiscoverRateAction(rating = rate.rating, onRate = rate.set, onFocused = onFocused)
+}
+
+/** A title's Discover rating, and setting it. */
+internal class DetailRate(val rating: DiscoverRating?, val set: (DiscoverRating?) -> Unit)
+
+/** [DetailRate] for [title], also kept under [aliasId]; null when rating is off. */
+@Composable
+internal fun rememberDetailRate(title: DiscoverTitle, aliasId: String?, viewModel: DiscoverRatingViewModel = hiltViewModel()): DetailRate? {
+    if (!DiscoverFeature.available) return null
     val profile = viewModel.profile.collectAsStateWithLifecycle().value
-    if (!profile.settings.ratingsEnabled) return
+    if (!profile.settings.ratingsEnabled) return null
     val aliases = setOfNotNull(aliasId?.takeIf(String::isNotBlank)) - title.id
-    DiscoverRateAction(
-        rating = profile.rating(title.id) ?: aliases.firstNotNullOfOrNull(profile::rating),
-        onRate = { viewModel.setRatingMerging(title, aliases, it) },
-        onFocused = onFocused
-    )
+    return DetailRate(profile.rating(title.id) ?: aliases.firstNotNullOfOrNull(profile::rating)) { viewModel.setRatingMerging(title, aliases, it) }
 }
 
 private enum class RatePhase { CLOSED, OPENING, OPEN, CLOSING }

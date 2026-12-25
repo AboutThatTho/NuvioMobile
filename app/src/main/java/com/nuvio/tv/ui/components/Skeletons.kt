@@ -244,6 +244,11 @@ private fun MetaHeroSkeleton(shimmer: SkeletonShimmer) {
                 cornerRadius = NuvioTheme.spacing.md
             )
 
+            if (upright) {
+                MobileHeroLinesSkeleton(shimmer)
+                return@Column
+            }
+
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
 
             Row(
@@ -283,6 +288,23 @@ private fun MetaHeroSkeleton(shimmer: SkeletonShimmer) {
                 ShimmerBar(width = NuvioTheme.spacing.huge, height = NuvioTheme.spacing.md, shimmer = shimmer, cornerRadius = 10.dp)
             }
         }
+    }
+}
+
+/** What comes under the logo on an upright phone ([com.nuvio.tv.mobile.MobileDetailHero]): facts, Play, four buttons, the story. */
+@Composable
+private fun MobileHeroLinesSkeleton(shimmer: SkeletonShimmer) {
+    val line = 14.dp
+    Spacer(Modifier.height(NuvioTheme.spacing.md))
+    ShimmerBar(width = 0.6f, height = line, shimmer = shimmer, cornerRadius = 10.dp)
+    Spacer(Modifier.height(NuvioTheme.spacing.lg))
+    ShimmerBar(width = 1f, height = NuvioTheme.spacing.xxxl, shimmer = shimmer, cornerRadius = NuvioTheme.radii.full)
+    Row(Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xl), horizontalArrangement = Arrangement.SpaceAround) {
+        repeat(4) { ShimmerBar(width = 56.dp, height = NuvioTheme.spacing.xxl, shimmer = shimmer, cornerRadius = 10.dp) }
+    }
+    listOf(1f, 1f, 0.7f).forEach { width ->
+        Box(Modifier.fillMaxWidth()) { ShimmerBar(width = width, height = line, shimmer = shimmer, cornerRadius = 10.dp) }
+        Spacer(Modifier.height(NuvioTheme.spacing.sm))
     }
 }
 

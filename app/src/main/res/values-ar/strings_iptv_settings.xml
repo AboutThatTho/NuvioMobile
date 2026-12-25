@@ -757,7 +757,7 @@
     <string name="phone_same_menu">"مزامنة الشريط الجانبي مع التلفاز"</string>
     <string name="phone_same_menu_on">"يتشارك هذا الجهاز والتلفاز الصفحات نفسها وترتيبها وصفحة البدء."</string>
     <string name="phone_same_menu_off">"لهذا الجهاز صفحاته وترتيبها وصفحة بدء خاصة به."</string>
-    <string name="phone_own_menu_bar">"أول خمس صفحات هي الشريط السفلي."</string>
+    <string name="phone_own_menu_bar">"أول أربع صفحات هي الشريط السفلي."</string>
     <string name="phone_menu_about">"صفحات التطبيق وترتيبها والصفحة التي يفتح عليها. الصفحة المتوقفة تكون متوقفة في كل مكان."</string>
     <string name="phone_menu_pages_hint">"انقر على صفحة لتشغيلها أو إيقافها. الأسهم تنقلها إلى أعلى أو أسفل."</string>
     <string name="phone_menu_start_hint">"يفتح التطبيق على هذه الصفحة عند تشغيله في المرة التالية."</string>
