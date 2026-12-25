@@ -106,7 +106,7 @@ open class MusicMenusTest {
     fun `now playing's playlist`() {
         playing(Song("v1", long, "Artist 1", null))
         var shown by mutableStateOf(true)
-        page.show { if (shown) MusicTextTheme { MusicNowPlayingScreen(remember { NowPlayingPanels() }, {}, {}, null, { _, _ -> }, {}, {}) } }
+        page.show { if (shown) MusicTextTheme { MusicNowPlayingScreen(remember { NowPlayingPanels() }, {}, {}, { _, _ -> }, {}, {}) } }
         page.check(app.getString(R.string.music_screen_playlist), "$language now playing playlist")
         shown = false // It leaves the page before Music closes
         page.settle()
