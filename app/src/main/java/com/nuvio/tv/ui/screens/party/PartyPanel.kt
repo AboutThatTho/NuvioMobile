@@ -107,6 +107,7 @@ fun PartyPanel(
                 )
             }
             Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
+            state.party?.let { com.nuvio.tv.thor.avatar.PartyLounge(it); com.nuvio.tv.thor.chat.PartyChatCard() } // Nuvio Launcher Thor
             AnimatedContent(
                 targetState = state.party,
                 contentKey = { it != null },

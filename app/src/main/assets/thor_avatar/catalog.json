@@ -1,0 +1,1446 @@
+{
+ "Male/Adventurer": {
+  "pack": "Male",
+  "name": "Adventurer",
+  "parts": {
+   "body": {
+    "node": "Adventurer_Body",
+    "materials": [
+     "Skin",
+     "Green",
+     "LightGreen"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Green": "#47422a",
+     "LightGreen": "#595339"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Adventurer_Feet",
+    "materials": [
+     "Grey",
+     "Black"
+    ],
+    "colors": {
+     "Grey": "#414141",
+     "Black": "#292929"
+    }
+   },
+   "head": {
+    "node": "Adventurer_Head",
+    "materials": [
+     "Skin",
+     "Eyebrows",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Eyebrows": "#40372d",
+     "Hair": "#4b321e"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Adventurer_Legs",
+    "materials": [
+     "Brown",
+     "Brown2"
+    ],
+    "colors": {
+     "Brown": "#756442",
+     "Brown2": "#5c4f35"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Male/Beach": {
+  "pack": "Male",
+  "name": "Beach",
+  "parts": {
+   "body": {
+    "node": "Beach_Body",
+    "materials": [
+     "Skin",
+     "LightBrown"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "LightBrown": "#958f82"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Beach_Feet",
+    "materials": [
+     "Skin",
+     "Red_Dark"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Red_Dark": "#7c2b37"
+    }
+   },
+   "head": {
+    "node": "Beach_Head",
+    "materials": [
+     "Skin",
+     "Eyebrows",
+     "Hair",
+     "Earrings"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Eyebrows": "#40372d",
+     "Hair": "#4b321e",
+     "Earrings": "#ae864a"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Beach_Legs",
+    "materials": [
+     "Skin",
+     "Red_Dark",
+     "White"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Red_Dark": "#7c2b37",
+     "White": "#b3b3b3"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Male/Casual_2": {
+  "pack": "Male",
+  "name": "Casual_2",
+  "parts": {
+   "body": {
+    "node": "Casual2_Body",
+    "materials": [
+     "Skin",
+     "LightBrown"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "LightBrown": "#958f82"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Casual2_Feet",
+    "materials": [
+     "Red_Dark",
+     "White"
+    ],
+    "colors": {
+     "Red_Dark": "#7c2b37",
+     "White": "#b3b3b3"
+    }
+   },
+   "head": {
+    "node": "Casual2_Head",
+    "materials": [
+     "Skin",
+     "Hair",
+     "Eyebrows",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Hair": "#4b321e",
+     "Eyebrows": "#40372d"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Casual2_Legs",
+    "materials": [
+     "LightBlue"
+    ],
+    "colors": {
+     "LightBlue": "#364149"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Male/Casual_Hoodie": {
+  "pack": "Male",
+  "name": "Casual_Hoodie",
+  "parts": {
+   "body": {
+    "node": "Casual_Body",
+    "materials": [
+     "Skin",
+     "Purple"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Purple": "#493a5b"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Casual_Feet",
+    "materials": [
+     "Purple",
+     "White"
+    ],
+    "colors": {
+     "Purple": "#493a5b",
+     "White": "#b3b3b3"
+    }
+   },
+   "head": {
+    "node": "Casual_Head",
+    "materials": [
+     "Skin",
+     "Eyebrows",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Eyebrows": "#40372d",
+     "Hair": "#4b321e"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Casual_Legs",
+    "materials": [
+     "Skin",
+     "LightBlue"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "LightBlue": "#364149"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Male/Farmer": {
+  "pack": "Male",
+  "name": "Farmer",
+  "parts": {
+   "body": {
+    "node": "Farmer_Body",
+    "materials": [
+     "Skin",
+     "LightBlue",
+     "Brown",
+     "Beige"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "LightBlue": "#364149",
+     "Brown": "#756442",
+     "Beige": "#9b967b"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Farmer_Feet",
+    "materials": [
+     "Brown",
+     "Brown2"
+    ],
+    "colors": {
+     "Brown": "#756442",
+     "Brown2": "#5c4f35"
+    }
+   },
+   "head": {
+    "node": "Farmer_Head",
+    "materials": [
+     "Skin",
+     "Eyebrows",
+     "Beige",
+     "Red"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Eyebrows": "#40372d",
+     "Beige": "#9b967b",
+     "Red": "#7b1724"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Farmer_Pants",
+    "materials": [
+     "LightBlue"
+    ],
+    "colors": {
+     "LightBlue": "#364149"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Male/King": {
+  "pack": "Male",
+  "name": "King",
+  "parts": {
+   "body": {
+    "node": "King_Body",
+    "materials": [
+     "Skin",
+     "Blue",
+     "Metal",
+     "Beige",
+     "Metal_Dark"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Blue": "#414959",
+     "Metal": "#636463",
+     "Beige": "#9b967b",
+     "Metal_Dark": "#505150"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "King_Feet",
+    "materials": [
+     "Metal"
+    ],
+    "colors": {
+     "Metal": "#636463"
+    }
+   },
+   "head": {
+    "node": "King_Head",
+    "materials": [
+     "Skin",
+     "Hair",
+     "Gold"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Hair": "#c0c0c0",
+     "Gold": "#8f733b"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "King_Legs",
+    "materials": [
+     "DarkBrown",
+     "Metal",
+     "Metal_Dark"
+    ],
+    "colors": {
+     "DarkBrown": "#4c4039",
+     "Metal": "#636463",
+     "Metal_Dark": "#505150"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Male/Punk": {
+  "pack": "Male",
+  "name": "Punk",
+  "parts": {
+   "body": {
+    "node": "Punk_Body",
+    "materials": [
+     "Skin",
+     "White",
+     "Black"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "White": "#b3b3b3",
+     "Black": "#292929"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Punk_Feet",
+    "materials": [
+     "Skin",
+     "Black"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Black": "#292929"
+    }
+   },
+   "head": {
+    "node": "Punk_Head",
+    "materials": [
+     "Skin",
+     "Eyebrows",
+     "Hair",
+     "Hair",
+     "Earrings"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Eyebrows": "#40372d",
+     "Hair": "#7c2b37",
+     "Earrings": "#ae864a"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Punk_Legs",
+    "materials": [
+     "Skin",
+     "LightBlue"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "LightBlue": "#364149"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Male/Spacesuit": {
+  "pack": "Male",
+  "name": "Spacesuit",
+  "parts": {
+   "body": {
+    "node": "SpaceSuit_Body",
+    "materials": [
+     "SciFi_Light",
+     "SciFi_Light_Accent",
+     "SciFi_Main",
+     "SciFi_MainDark"
+    ],
+    "colors": {
+     "SciFi_Light": "#b1a6a1",
+     "SciFi_Light_Accent": "#a25e34",
+     "SciFi_Main": "#445553",
+     "SciFi_MainDark": "#333e41"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "SpaceSuit_Feet",
+    "materials": [
+     "SciFi_Light_Accent",
+     "SciFi_Light"
+    ],
+    "colors": {
+     "SciFi_Light_Accent": "#a25e34",
+     "SciFi_Light": "#b1a6a1"
+    }
+   },
+   "head": {
+    "node": "SpaceSuit_Head",
+    "materials": [
+     "SciFi_Light",
+     "SciFi_Light_Accent",
+     "Grey"
+    ],
+    "colors": {
+     "SciFi_Light": "#b1a6a1",
+     "SciFi_Light_Accent": "#a25e34",
+     "Grey": "#414141"
+    }
+   },
+   "legs": {
+    "node": "SpaceSuit_Legs",
+    "materials": [
+     "SciFi_Main",
+     "SciFi_Light",
+     "SciFi_Light_Accent",
+     "SciFi_MainDark"
+    ],
+    "colors": {
+     "SciFi_Main": "#445553",
+     "SciFi_Light": "#b1a6a1",
+     "SciFi_Light_Accent": "#a25e34",
+     "SciFi_MainDark": "#333e41"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Male/Suit": {
+  "pack": "Male",
+  "name": "Suit",
+  "parts": {
+   "body": {
+    "node": "Suit_Body",
+    "materials": [
+     "Skin",
+     "Tie",
+     "Suit",
+     "White"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Tie": "#4a505a",
+     "Suit": "#262c32",
+     "White": "#b3b3b3"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Suit_Feet",
+    "materials": [
+     "Black"
+    ],
+    "colors": {
+     "Black": "#292929"
+    }
+   },
+   "head": {
+    "node": "Suit_Head",
+    "materials": [
+     "Skin",
+     "Eyebrows",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Eyebrows": "#40372d",
+     "Hair": "#4b321e"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Suit_Legs",
+    "materials": [
+     "Suit"
+    ],
+    "colors": {
+     "Suit": "#262c32"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Male/Swat": {
+  "pack": "Male",
+  "name": "Swat",
+  "parts": {
+   "body": {
+    "node": "Swat_Body",
+    "materials": [
+     "Skin",
+     "Swat",
+     "Swat_Black"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Swat": "#50545a",
+     "Swat_Black": "#34322f"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Swat_Feet",
+    "materials": [
+     "Swat_Black"
+    ],
+    "colors": {
+     "Swat_Black": "#34322f"
+    }
+   },
+   "head": {
+    "node": "Swat_Head",
+    "materials": [
+     "Swat_Black",
+     "Swat",
+     "Visor"
+    ],
+    "colors": {
+     "Swat_Black": "#34322f",
+     "Swat": "#50545a",
+     "Visor": "#1c1c1c"
+    }
+   },
+   "legs": {
+    "node": "Swat_Legs",
+    "materials": [
+     "Swat",
+     "Swat_Black"
+    ],
+    "colors": {
+     "Swat": "#50545a",
+     "Swat_Black": "#34322f"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Male/Worker": {
+  "pack": "Male",
+  "name": "Worker",
+  "parts": {
+   "body": {
+    "node": "Worker_Body",
+    "materials": [
+     "Skin",
+     "Worker_Yellow",
+     "Worker_Vest",
+     "LightBrown"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Worker_Yellow": "#b3931a",
+     "Worker_Vest": "#b8642e",
+     "LightBrown": "#958f82"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Worker_Feet",
+    "materials": [
+     "Grey",
+     "Black"
+    ],
+    "colors": {
+     "Grey": "#414141",
+     "Black": "#292929"
+    }
+   },
+   "head": {
+    "node": "Worker_Head",
+    "materials": [
+     "Skin",
+     "Eyebrows",
+     "Worker_Yellow",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Eyebrows": "#40372d",
+     "Worker_Yellow": "#b3931a",
+     "Hair": "#70430c"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Worker_Legs",
+    "materials": [
+     "Brown",
+     "Brown2"
+    ],
+    "colors": {
+     "Brown": "#756442",
+     "Brown2": "#5c4f35"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Female/Adventurer": {
+  "pack": "Female",
+  "name": "Adventurer",
+  "parts": {
+   "body": {
+    "node": "Adventurer_Body",
+    "materials": [
+     "Skin",
+     "White",
+     "Brown2",
+     "LightGreen",
+     "Gold",
+     "Green"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "White": "#b3b3b3",
+     "Brown2": "#5c4f35",
+     "LightGreen": "#595339",
+     "Gold": "#ae864a",
+     "Green": "#47422a"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Adventurer_Feet",
+    "materials": [
+     "Brown_02",
+     "Brown2"
+    ],
+    "colors": {
+     "Brown_02": "#756442",
+     "Brown2": "#5c4f35"
+    }
+   },
+   "head": {
+    "node": "Adventurer_Head",
+    "materials": [
+     "Skin",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Hair": "#40372d"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Adventurer_Legs",
+    "materials": [
+     "Skin",
+     "Brown_02",
+     "White",
+     "Brown2",
+     "LightGreen",
+     "Gold"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Brown_02": "#756442",
+     "White": "#b3b3b3",
+     "Brown2": "#5c4f35",
+     "LightGreen": "#595339",
+     "Gold": "#ae864a"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Female/Casual": {
+  "pack": "Female",
+  "name": "Casual",
+  "parts": {
+   "body": {
+    "node": "Casual_Body",
+    "materials": [
+     "Skin",
+     "White"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "White": "#b3b3b3"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Casual_Feet",
+    "materials": [
+     "Skin",
+     "Grey"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Grey": "#414141"
+    }
+   },
+   "head": {
+    "node": "Casual_Head",
+    "materials": [
+     "Skin",
+     "Eyebrows",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Eyebrows": "#40372d",
+     "Hair": "#8a7548"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Casual_Legs",
+    "materials": [
+     "Orange"
+    ],
+    "colors": {
+     "Orange": "#9d623b"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Female/Formal": {
+  "pack": "Female",
+  "name": "Formal",
+  "parts": {
+   "head": {
+    "node": "Formad_Head",
+    "materials": [
+     "Skin",
+     "Eyebrows",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Eyebrows": "#352921",
+     "Hair": "#682714"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "body": {
+    "node": "Formal_Body",
+    "materials": [
+     "Skin",
+     "LimeGreen",
+     "Gold"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "LimeGreen": "#486845",
+     "Gold": "#ae864a"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Formal_Feet",
+    "materials": [
+     "Skin",
+     "Red"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Red": "#682714"
+    }
+   },
+   "legs": {
+    "node": "Formal_Legs",
+    "materials": [
+     "Skin",
+     "LimeGreen"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "LimeGreen": "#486845"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Female/Medieval": {
+  "pack": "Female",
+  "name": "Medieval",
+  "parts": {
+   "body": {
+    "node": "Medieval_Body",
+    "materials": [
+     "Skin",
+     "DarkBrown",
+     "Gold",
+     "LightBrown",
+     "Black",
+     "Metal"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "DarkBrown": "#4b321e",
+     "Gold": "#ae864a",
+     "LightBrown": "#6e4729",
+     "Black": "#34322f",
+     "Metal": "#737373"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Medieval_Feet",
+    "materials": [
+     "DarkBrown",
+     "LightBrown"
+    ],
+    "colors": {
+     "DarkBrown": "#4b321e",
+     "LightBrown": "#6e4729"
+    }
+   },
+   "head": {
+    "node": "Medieval_Head",
+    "materials": [
+     "Skin",
+     "Hair",
+     "DarkBrown",
+     "Black"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Hair": "#b3b3b3",
+     "DarkBrown": "#4b321e",
+     "Black": "#34322f"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Medieval_Legs",
+    "materials": [
+     "Black"
+    ],
+    "colors": {
+     "Black": "#34322f"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Female/Punk": {
+  "pack": "Female",
+  "name": "Punk",
+  "parts": {
+   "body": {
+    "node": "Punk_Body",
+    "materials": [
+     "Skin",
+     "Pink",
+     "Black"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Pink": "#682265",
+     "Black": "#34322f"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Punk_Feet",
+    "materials": [
+     "Black",
+     "Grey"
+    ],
+    "colors": {
+     "Black": "#34322f",
+     "Grey": "#414141"
+    }
+   },
+   "head": {
+    "node": "Punk_Head",
+    "materials": [
+     "Skin",
+     "Hair",
+     "Black",
+     "Eyebrows"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Hair": "#682265",
+     "Black": "#34322f",
+     "Eyebrows": "#40372d"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Punk_Legs",
+    "materials": [
+     "Skin",
+     "Black"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Black": "#34322f"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Female/SciFi": {
+  "pack": "Female",
+  "name": "SciFi",
+  "parts": {
+   "body": {
+    "node": "SciFi_Body",
+    "materials": [
+     "Skin",
+     "Black",
+     "Metal",
+     "LightBlue",
+     "Blue"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Black": "#34322f",
+     "Metal": "#737373",
+     "LightBlue": "#267a93",
+     "Blue": "#174f6c"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "SciFi_Feet",
+    "materials": [
+     "Black",
+     "Metal"
+    ],
+    "colors": {
+     "Black": "#34322f",
+     "Metal": "#737373"
+    }
+   },
+   "head": {
+    "node": "SciFi_Head",
+    "materials": [
+     "Skin",
+     "Black",
+     "Hair",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Black": "#34322f",
+     "Hair": "#2d2c2d"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "SciFi_Legs",
+    "materials": [
+     "Black",
+     "Metal",
+     "LightBlue"
+    ],
+    "colors": {
+     "Black": "#34322f",
+     "Metal": "#737373",
+     "LightBlue": "#267a93"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Female/Soldier": {
+  "pack": "Female",
+  "name": "Soldier",
+  "parts": {
+   "body": {
+    "node": "Soldier_Body",
+    "materials": [
+     "Black",
+     "Swat",
+     "Skin"
+    ],
+    "colors": {
+     "Black": "#34322f",
+     "Swat": "#50545a",
+     "Skin": "#cdac85"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Soldier_Feet",
+    "materials": [
+     "Grey",
+     "Black"
+    ],
+    "colors": {
+     "Grey": "#414141",
+     "Black": "#34322f"
+    }
+   },
+   "head": {
+    "node": "Soldier_Head",
+    "materials": [
+     "Skin",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Hair": "#40372d"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Soldier_Legs",
+    "materials": [
+     "Grey",
+     "Black",
+     "Swat"
+    ],
+    "colors": {
+     "Grey": "#414141",
+     "Black": "#34322f",
+     "Swat": "#50545a"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Female/Suit": {
+  "pack": "Female",
+  "name": "Suit",
+  "parts": {
+   "body": {
+    "node": "Suit_Body",
+    "materials": [
+     "Skin",
+     "Black",
+     "White"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Black": "#34322f",
+     "White": "#b3b3b3"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Suit_Feet",
+    "materials": [
+     "Skin",
+     "Black"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Black": "#34322f"
+    }
+   },
+   "head": {
+    "node": "Suit_Head",
+    "materials": [
+     "Skin",
+     "Eyebrows",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Eyebrows": "#40372d",
+     "Hair": "#8a7548"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Suit_Legs",
+    "materials": [
+     "Black"
+    ],
+    "colors": {
+     "Black": "#34322f"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Female/Witch": {
+  "pack": "Female",
+  "name": "Witch",
+  "parts": {
+   "body": {
+    "node": "Witch_Body",
+    "materials": [
+     "Skin",
+     "Brown2",
+     "Purple",
+     "Gold"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Brown2": "#5c4f35",
+     "Purple": "#441f68",
+     "Gold": "#ae864a"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Witch_Feet",
+    "materials": [
+     "Brown2"
+    ],
+    "colors": {
+     "Brown2": "#5c4f35"
+    }
+   },
+   "head": {
+    "node": "Witch_Head",
+    "materials": [
+     "Skin",
+     "Purple",
+     "Gold",
+     "Hair"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Purple": "#441f68",
+     "Gold": "#ae864a",
+     "Hair": "#2d2c2d"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Witch_Legs",
+    "materials": [
+     "Purple",
+     "Brown",
+     "Gold"
+    ],
+    "colors": {
+     "Purple": "#441f68",
+     "Brown": "#352921",
+     "Gold": "#ae864a"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ },
+ "Female/Worker": {
+  "pack": "Female",
+  "name": "Worker",
+  "parts": {
+   "body": {
+    "node": "Worker_Body",
+    "materials": [
+     "Skin",
+     "Worker_Vest",
+     "White",
+     "Worker_Yellow"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Worker_Vest": "#b8642e",
+     "White": "#b3b3b3",
+     "Worker_Yellow": "#b3931a"
+    },
+    "shadow": "Nuvitar_Shadow"
+   },
+   "feet": {
+    "node": "Worker_Feet",
+    "materials": [
+     "Skin",
+     "Black"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Black": "#34322f"
+    }
+   },
+   "head": {
+    "node": "Worker_Head",
+    "materials": [
+     "Skin",
+     "Hair",
+     "Worker_Yellow"
+    ],
+    "colors": {
+     "Skin": "#cdac85",
+     "Hair": "#4b321e",
+     "Worker_Yellow": "#b3931a"
+    },
+    "face": "Nuvitar_Face"
+   },
+   "legs": {
+    "node": "Worker_Legs",
+    "materials": [
+     "Brown_02",
+     "Brown2"
+    ],
+    "colors": {
+     "Brown_02": "#756442",
+     "Brown2": "#5c4f35"
+    }
+   }
+  },
+  "animations": [
+   "HitRecieve",
+   "Idle",
+   "Idle_Neutral",
+   "Interact",
+   "Punch_Right",
+   "Roll",
+   "Run",
+   "Walk",
+   "Wave"
+  ]
+ }
+}

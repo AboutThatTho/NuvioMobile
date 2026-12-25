@@ -1337,6 +1337,8 @@ open class MainActivity : ComponentActivity() {
                             pages.YOUTUBE -> if (id !in hiddenPages) DrawerItem(route = Screen.YouTube.route, label = NUTUBE_LABEL, iconRes = R.raw.sidebar_nutube, sectionStart = liveTvSettingsNow.sideMenuNuTubeLine, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.MUSIC -> if (id !in hiddenPages) DrawerItem(route = Screen.Music.route, label = strNavMusic, icon = Icons.Default.LibraryMusic, nowPlaying = launcherMenu.playingPage == id) else null
                             pages.RADIO -> if (id !in hiddenPages) DrawerItem(route = RADIO_MENU_ROUTE, label = strNavLive.radio, icon = Icons.Default.Radio, nowPlaying = launcherMenu.playingPage == id) else null
+                            // Nuvio Launcher Thor's pages: Daily Dose, Anime, Nuvitar.
+                            pages.DOSE, pages.ANIME, pages.NUVITAR -> if (id !in hiddenPages) com.nuvio.tv.thor.ThorRoutes.menuItem(id, pages.NAMES[id].orEmpty()) else null
                             else -> null
                         }
                         buildList {

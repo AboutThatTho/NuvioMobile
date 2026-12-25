@@ -163,6 +163,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         super.onCreate()
         com.nuvio.tv.core.launcher.StartupTiming.mark(this, "dependency graph ready (super.onCreate)")
         CustomInjection.inject(this)
+        com.nuvio.tv.thor.ThorHub.start(this) // Nuvio Launcher Thor: Daily Dose, Anime, Nuvitar
         com.nuvio.tv.settings.sharing.SharingPolicy.bindAccount(
             { sharingAuth.get().currentUserId.orEmpty() },
             { account -> sharingPrefs.getString(com.nuvio.tv.settings.sharing.SharingPolicy.KEY+"_"+account,null) },

@@ -146,6 +146,7 @@ fun NuvioNavHost(
                 }
                 DiscoverAskOverlay(navController)
                 PipWindowHost() // The picture-in-picture window (nuTube, Live TV, cameras) over every page
+                com.nuvio.tv.thor.avatar.AvatarOverlays() // Nuvio Launcher Thor: the Nuvitar studio and unlock pop-ups
             }
         }
     }
@@ -1474,5 +1475,6 @@ private fun PlaybackNavHost(
                 }
             )
         }
+        with(com.nuvio.tv.thor.ThorRoutes) { thorDestinations(navController) } // Nuvio Launcher Thor
     }
 }

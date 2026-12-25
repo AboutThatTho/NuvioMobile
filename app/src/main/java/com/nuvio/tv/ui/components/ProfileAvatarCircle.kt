@@ -32,8 +32,10 @@ fun ProfileAvatarCircle(
     size: Dp = 80.dp,
     isSelected: Boolean = false,
     avatarImageUrl: String? = null,
-    imageCrossfade: Boolean = true
+    imageCrossfade: Boolean = true,
+    nuvitarProfileId: Int? = null // Nuvio Launcher Thor: that profile's Nuvitar, when it has one
 ) {
+    val nuvitar = nuvitarProfileId?.let { com.nuvio.tv.thor.avatar.rememberNuvitarFace(it) }
     val avatarColor = runCatching { Color(android.graphics.Color.parseColor(colorHex)) }
         .getOrDefault(NuvioPrimitives.blue500)
     val initial = name.firstGraphemeOrNull()?.uppercase() ?: "?"
@@ -62,7 +64,14 @@ fun ProfileAvatarCircle(
             ),
         contentAlignment = Alignment.Center
     ) {
-        if (imageRequest != null) {
+        if (nuvitar != null) {
+            androidx.compose.foundation.Image(
+                nuvitar,
+                contentDescription = name,
+                modifier = Modifier.size(size).clip(CircleShape),
+                contentScale = ContentScale.Crop
+            )
+        } else if (imageRequest != null) {
             AsyncImage(
                 model = imageRequest,
                 contentDescription = name,

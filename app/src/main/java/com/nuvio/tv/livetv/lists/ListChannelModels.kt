@@ -44,6 +44,12 @@ sealed interface ListRef {
         override val key: String get() = "f|$collectionId|$folderId"
     }
 
+    /** A fixed lineup of titles: a built-in Nuvio channel's ([NuvioChannels]). Never saved. */
+    @Immutable
+    data class Titles(val id: String, override val title: String, val type: String, val picks: List<NuvioChannels.Pick>) : ListRef {
+        override val key: String get() = "t|$id"
+    }
+
     /** One of the viewer's library lists (watchlist, a personal or tracker list). */
     @Immutable
     data class Library(val listKey: String, override val title: String) : ListRef {
@@ -60,6 +66,8 @@ data class ListChannel(
     val name: String,
     val refs: List<ListRef>,
     val seed: Long,
+    /** Plays its items in the lists' own order instead of shuffled (the built-in Nuvio channels). */
+    val ordered: Boolean = false,
 )
 
 /** One scheduled programme of a list channel: what plays between [startMs] and [endMs]. */
@@ -152,6 +160,7 @@ internal class ListChannelStore(context: Context, profileId: Int) {
             .put("catalog", catalogId).apply { genre?.let { put("genre", it) } }
         is ListRef.Folder -> JSONObject().put("k", "f").put("title", title).put("collection", collectionId).put("folder", folderId)
         is ListRef.Library -> JSONObject().put("k", "l").put("title", title).put("list", listKey)
+        is ListRef.Titles -> JSONObject().put("k", "t").put("title", title).put("id", id)
     }
 
     private fun JSONObject.toRef(): ListRef? = when (optString("k")) {

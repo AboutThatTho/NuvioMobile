@@ -338,17 +338,22 @@ object SideMenuPages {
     private const val RADIO_ON = "radio_on"
     /** Every installed app (and the Apps row on Home). */
     const val APPS = "apps"
+    /** Nuvio Launcher Thor's own pages ([com.nuvio.tv.thor.ThorRoutes]). */
+    const val DOSE = "dose"
+    const val ANIME = "anime"
+    const val NUVITAR = "nuvitar"
     /** Settings is always at the bottom of the menu (not in the order); this only lets it be taken off the menu. */
     const val SETTINGS = "settings"
 
     val DEFAULT_ORDER = listOf(
-        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC, RADIO
+        HOME, DOSE, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, ANIME, YOUTUBE, MUSIC, RADIO, NUVITAR
     )
 
     val NAMES = mapOf(
         HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
         SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
-        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps"
+        DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps",
+        DOSE to "Daily Dose", ANIME to "Anime", NUVITAR to "Nuvitar"
     )
 
     /** The order as saved, with any page it doesn't mention in its usual place. */

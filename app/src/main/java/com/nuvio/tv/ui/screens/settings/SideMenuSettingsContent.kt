@@ -169,6 +169,10 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
         SideMenuPages.RADIO -> PageRow(
             stringResource(R.string.radio_nav_label), stringResource(R.string.side_menu_radio_sub), id !in hidden
         ) { setHidden(id, id !in hidden) }
+        // Nuvio Launcher Thor's pages.
+        SideMenuPages.DOSE, SideMenuPages.ANIME, SideMenuPages.NUVITAR -> PageRow(
+            SideMenuPages.NAMES[id].orEmpty(), "", id !in hidden
+        ) { setHidden(id, id !in hidden) }
         else -> PageRow(id, "", true) {}
     }
 

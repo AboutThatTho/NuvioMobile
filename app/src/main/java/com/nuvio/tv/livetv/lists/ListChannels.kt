@@ -199,8 +199,9 @@ internal object ListChannels {
         this.profileId = profileId
         val saved = ListChannelStore(app, profileId)
         val list = saved.channels()
+        NuvioChannels.init(app)
         val initialSlots = HashMap<String, List<ListSlot>>()
-        list.forEach { initialSlots[it.id] = saved.slots(it.id) }
+        (list + NuvioChannels.all).forEach { initialSlots[it.id] = saved.slots(it.id) }
         slotsById = initialSlots
         store = saved
         _channels.value = list
@@ -337,7 +338,24 @@ internal object ListChannels {
     }
 
     /** The channels as Live TV shows them: one per list channel, in their own category. */
-    fun liveChannels(): List<LiveChannel> = _channels.value.mapIndexed { index, channel ->
+    /** The viewer's channels and the built-in Nuvio ones: everything that is scheduled. */
+    private fun scheduled(): List<ListChannel> = _channels.value + NuvioChannels.all
+
+    fun liveChannels(): List<LiveChannel> = NuvioChannels.all.map { channel ->
+        LiveChannel(
+            key = listChannelGuideKey(channel.id),
+            sourceId = LIST_CHANNELS_SOURCE_ID,
+            sourceName = NUVIO_CHANNELS_GROUP,
+            name = channel.name,
+            tvgId = null,
+            tvgName = null,
+            logo = null,
+            groupId = NUVIO_CHANNELS_GROUP,
+            group = NUVIO_CHANNELS_GROUP,
+            number = NuvioChannels.numberOf(channel.id) ?: LIST_CHANNEL_NUMBER_BASE,
+            url = listChannelUrl(channel.id)
+        )
+    } + _channels.value.mapIndexed { index, channel ->
         LiveChannel(
             key = listChannelGuideKey(channel.id),
             sourceId = LIST_CHANNELS_SOURCE_ID,
@@ -438,7 +456,7 @@ internal object ListChannels {
 
     private suspend fun keepSchedulesCurrent() {
         val now = System.currentTimeMillis()
-        _channels.value.forEach { channel ->
+        scheduled().forEach { channel ->
             val last = slotsById[channel.id]?.lastOrNull()?.endMs ?: 0L
             if (last < now + HORIZON_MS / 2) {
                 try {
@@ -616,7 +634,7 @@ internal object ListChannels {
             }
             items.forEach { merged.putIfAbsent("${it.type}:${it.id}", it) }
         }
-        val shuffled = merged.values.toList().shuffled(java.util.Random(channel.seed))
+        val shuffled = merged.values.toList().let { if (channel.ordered) it else it.shuffled(java.util.Random(channel.seed)) }
         if (shuffled.isNotEmpty()) synchronized(poolCache) { poolCache[channel.id] = System.currentTimeMillis() to shuffled }
         return shuffled
     }
@@ -625,6 +643,7 @@ internal object ListChannels {
         val d = deps()
         return when (ref) {
             is ListRef.Catalog -> catalogItems(ref.addonId, ref.type, ref.catalogId, ref.genre, ref.title)
+            is ListRef.Titles -> NuvioChannels.items(ref)
             is ListRef.Library -> d.libraryRepository().libraryItems.first()
                 .filter { ref.listKey in it.listKeys }
                 .map { ListItem(it.id, it.type, it.name, it.poster, it.description) }
@@ -757,7 +776,7 @@ internal object ListChannels {
     private suspend fun resolveNow(channel: LiveChannel): LiveChannel {
         val id = listChannelIdOf(channel.url)
         val now = System.currentTimeMillis()
-        val definition = _channels.value.firstOrNull { it.id == id }
+        val definition = scheduled().firstOrNull { it.id == id }
             ?: throw ListChannelUnavailableException("The channel no longer exists")
         toast(R.string.live_tv_list_finding, definition.name)
         val slots = extend(definition, now)

@@ -1472,6 +1472,10 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
 - `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
 
+## app
+
+- `thor.gradle`
+
 ## mediaservicecore/j2v8
 
 - `build.gradle.kts`

@@ -176,6 +176,8 @@ class PlayerViewModel @Inject constructor(
         scope = viewModelScope
     )
 
+    init { com.nuvio.tv.thor.ThorHub.attachPlayer(this) } // Nuvio Launcher Thor: watching earns Nuvitar XP
+
     init {
         controller.bindParty()
     }
@@ -353,6 +355,7 @@ class PlayerViewModel @Inject constructor(
     }
 
     override fun onCleared() {
+        com.nuvio.tv.thor.ThorHub.detachPlayer(this) // Nuvio Launcher Thor
         postPlayRecommendationController.stop()
         controller.onCleared()
         // Allow the trailer player to be re-created when returning to home screen.

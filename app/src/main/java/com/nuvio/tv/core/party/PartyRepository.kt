@@ -284,6 +284,7 @@ class PartyRepository @Inject constructor(
         sessionJob = job
         sessionScope = session
         channel = partyChannel
+        com.nuvio.tv.thor.chat.PartyChat.attach(session, _state) { event, payload -> partyChannel.send(event, payload) } // Nuvio Launcher Thor
         localPresence = null
         ignoredWaiting.clear()
         waitStartedAt = null
@@ -309,6 +310,7 @@ class PartyRepository @Inject constructor(
         sessionJob?.cancel()
         sessionJob = null
         sessionScope = null
+        com.nuvio.tv.thor.chat.PartyChat.detach() // Nuvio Launcher Thor
         persistJob?.cancel()
         persistJob = null
         presenceJob = null
@@ -357,7 +359,8 @@ class PartyRepository @Inject constructor(
                 val current = _playback.value ?: return
                 runCatching { channel?.send("state", encodePlayback(current)) }
             }
-            "status" -> decode(payload, PartyPresence.serializer())?.let(::applyStatus)
+            "status" -> { com.nuvio.tv.thor.avatar.PartyAvatars.seen(null, payload); decode(payload, PartyPresence.serializer())?.let(::applyStatus) } // Nuvio Launcher Thor
+            com.nuvio.tv.thor.chat.PartyChat.EVENT -> com.nuvio.tv.thor.chat.PartyChat.received(payload) // Nuvio Launcher Thor
             "control" -> {
                 val hostOnly = (payload["host_only"] as? JsonPrimitive)?.booleanOrNull ?: return
                 if (party.hostOnly == hostOnly) return
@@ -395,6 +398,7 @@ class PartyRepository @Inject constructor(
         val left = leaves.keys.filter { it != party.memberId && it !in joins }
         presence -= left.toSet()
         joins.forEach { (key, value) ->
+            com.nuvio.tv.thor.avatar.PartyAvatars.seen(key, value.state) // Nuvio Launcher Thor
             if (key == party.memberId || key in presence) return@forEach
             val decoded = decode(value.state, PartyPresence.serializer()) ?: PartyPresence(memberId = key)
             presence[key] = decoded.copy(memberId = key)
@@ -676,7 +680,7 @@ class PartyRepository @Inject constructor(
         PartyApi.json.encodeToJsonElement(PartyPlayback.serializer(), playback).jsonObject
 
     private fun encodePresence(presence: PartyPresence): JsonObject =
-        PartyApi.json.encodeToJsonElement(PartyPresence.serializer(), presence).jsonObject
+        com.nuvio.tv.thor.avatar.PartyAvatars.withOwnAvatar(PartyApi.json.encodeToJsonElement(PartyPresence.serializer(), presence).jsonObject) // Nuvio Launcher Thor
 
     private fun <T> decode(element: JsonElement, serializer: KSerializer<T>): T? =
         runCatching { PartyApi.json.decodeFromJsonElement(serializer, element) }.getOrNull()
