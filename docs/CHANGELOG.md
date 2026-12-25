@@ -13,6 +13,7 @@ Everything since 1.3.0-beta.1.
 - Themes you add on one device are kept when another device on the same profile has themes of its own.
 - nuTube's channel, comment and Shorts buttons match the rest of the app and follow your theme.
 - The marks for the playing source, episode and speed in the player use your accent color instead of gray.
+- Typing a profile name on the TV: the keyboard's right arrow moves within the name instead of jumping to the pictures.
 
 ## 1.3.0-beta.1
 
