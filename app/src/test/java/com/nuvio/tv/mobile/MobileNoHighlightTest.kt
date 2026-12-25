@@ -77,7 +77,12 @@ class MobileNoHighlightTest {
         }
         compose.waitForIdle()
         compose.mainClock.autoAdvance = false // The look-out while typing never ends
-        compose.runOnUiThread { page.requestFocus() }
+        var took = false
+        compose.runOnUiThread {
+            page.layout(0, 0, 300, 200) // Robolectric leaves it without a size, and then it can't take the focus
+            took = page.requestFocus()
+        }
+        assertTrue("the test's page can be typed in", took)
         compose.mainClock.advanceTimeBy(300)
         assertTrue(page.hasFocus())
     }
