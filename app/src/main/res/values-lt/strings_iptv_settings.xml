@@ -578,16 +578,12 @@
     <string name="iptv_settings_setup_sync">"Nustatymų sinchronizavimas"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Jūsų grojaraščiai (įskaitant prisijungimus), gidai, mėgstami, Sports ir Calendar pasirinkimai bei Live TV nustatymai saugomi ir išlaikomi tie patys kiekviename įrenginyje, kuriame prisijungiate. Įjungę pasirinksite, kas įtraukta."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Išsaugokite šio TV nustatymus ir išlaikykite visus įrenginius vienodus"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Importuoti iš Google Drive"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Perkelkite Google Drive atsarginę kopiją į šį TV ir išsaugokite ją"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Išlaiko jūsų grojaraščius ir nustatymus tuos pačius kiekviename įrenginyje, kuriame prisijungiate."</string>
     <string name="iptv_settings_what_to_sync">"Ką sinchronizuoti"</string>
     <string name="iptv_settings_sync_now">"Sinchronizuoti dabar"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"Pakeitimai taip pat sinchronizuojami automatiškai praėjus kelioms sekundėms po atlikimo"</string>
     <string name="iptv_settings_restore_earlier_copy">"Atkurti ankstesnę kopiją"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Grįžti prie kopijos, išsaugotos prieš paskutinę"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Išjungti nustatymų sinchronizavimą"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Sustabdyti sinchronizavimą šiame TV (išsaugota kopija lieka)"</string>
     <string name="iptv_settings_delete_saved_setup">"Ištrinti išsaugotus nustatymus"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Pašalinti išsaugotą kopiją ir sustabdyti sinchronizavimą"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Nuskaitykite QR kodą telefonu arba eikite į %1$s, tada įveskite toliau nurodytą kodą ir leiskite prieigą."</string>
@@ -643,7 +639,6 @@
     <string name="iptv_settings_catchup_shift_value">"Pakartotinio žiūrėjimo laiko poslinkis: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Laiko poslinkis: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"Įjungta · paskutinį kartą sinchronizuota %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Nėra kameros? Įveskite tai telefone: %1$s"</string>
     <string name="iptv_settings_added_items">"Pridėta: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Grojaraštis „%1$s“ ir jo gidas"</string>

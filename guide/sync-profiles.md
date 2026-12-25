@@ -4,11 +4,10 @@
 
 ## Your setup, everywhere
 
-- **Setup Sync (Nuvio Account Sync):** sign in to Nuvio and your Live TV setup (playlists, guides, favorites, hidden and renamed channels, reminders, Sports and Calendar follows and settings) is restored and kept in sync on every TV and phone with that account. You can **choose what to sync**.
-- **A new TV in minutes:** sign in with the QR code and everything comes back by itself.
-- **Encrypted:** your saved setup, including your IPTV logins, is encrypted before it's stored. Nothing is written to Nuvio's own servers.
-- **In your control:** **Settings → Live TV → Setup Sync** has Sync Now, Restore Earlier Copy, Turn Off and Delete Saved Setup.
-- **Coming from Google Drive sync?** **Import from Google Drive** moves your Drive backup over in one step. Drive sync keeps working too.
+- **Setup Sync:** connect your own Google Drive and your setup (playlists, guides, favorites, hidden and renamed channels, reminders, Sports and Calendar follows and settings) is restored and kept in sync on every TV and phone connected to the same Google account. You can **choose what to sync**.
+- **A new TV in minutes:** connect Google Drive with a code on your phone and everything comes back by itself.
+- **Yours alone:** the saved setup, including your IPTV logins, is a file in your own Google Drive, protected by your Google account. No other server is involved.
+- **In your control:** **Launcher settings → Account & Profiles → Sync to your other devices** has Sync Now, Restore Earlier Copy, Disconnect and Delete Saved Setup.
 
 ---
 

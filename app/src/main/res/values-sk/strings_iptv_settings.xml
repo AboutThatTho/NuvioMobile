@@ -578,16 +578,12 @@
     <string name="iptv_settings_setup_sync">"Synchronizácia nastavenia"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Vaše playlisty (vrátane ich prihlásení), sprievodcovia, obľúbené, voľby Športu a Kalendára a nastavenia Live TV sa ukladajú a udržiavajú rovnaké na každom zariadení, na ktorom ste prihlásení. Keď je to zapnuté, vyberáte si, čo je zahrnuté."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Uložiť nastavenie tohto televízora a udržať všetky zariadenia rovnaké"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Importovať z Google Drive"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Preniesť vašu zálohu z Google Drive do tohto televízora a uložiť ju"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Udržiava vaše playlisty a nastavenia rovnaké na každom zariadení, na ktorom ste prihlásení."</string>
     <string name="iptv_settings_what_to_sync">"Čo synchronizovať"</string>
     <string name="iptv_settings_sync_now">"Synchronizovať teraz"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"Zmeny sa synchronizujú aj samy, niekoľko sekúnd po tom, ako ich urobíte"</string>
     <string name="iptv_settings_restore_earlier_copy">"Obnoviť staršiu kópiu"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Vrátiť sa ku kópii uloženej pred poslednou"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Vypnúť synchronizáciu nastavenia"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Zastaviť synchronizáciu na tomto televízore (uložená kópia zostane uložená)"</string>
     <string name="iptv_settings_delete_saved_setup">"Vymazať uložené nastavenie"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Odstrániť uloženú kópiu a zastaviť synchronizáciu"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Naskenujte QR kód telefónom alebo prejdite na %1$s, potom zadajte kód nižšie a povoľte prístup."</string>
@@ -643,7 +639,6 @@
     <string name="iptv_settings_catchup_shift_value">"Časový posun archívu: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Časový posun: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"Zapnuté · naposledy synchronizované %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Nemáte fotoaparát? Zadajte toto do telefónu: %1$s"</string>
     <string name="iptv_settings_added_items">"Pridané: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Playlist \"%1$s\" a jeho sprievodca"</string>

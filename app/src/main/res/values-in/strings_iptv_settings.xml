@@ -553,16 +553,12 @@
     <string name="iptv_settings_setup_sync">"Sinkronisasi Penyiapan"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Playlist (termasuk loginnya), panduan, favorit, pilihan Olahraga dan Kalender, serta pengaturan Live TV disimpan dan dijaga sama di setiap perangkat tempat Anda masuk. Setelah aktif, Anda memilih apa saja yang disertakan."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Simpan penyiapan TV ini dan jaga semua perangkat tetap sama"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Impor dari Google Drive"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Bawa cadangan Google Drive Anda ke TV ini dan simpan"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Menjaga playlist dan pengaturan sama di setiap perangkat tempat Anda masuk."</string>
     <string name="iptv_settings_what_to_sync">"Yang disinkronkan"</string>
     <string name="iptv_settings_sync_now">"Sinkronkan Sekarang"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"Perubahan juga tersinkron sendiri beberapa detik setelah Anda membuatnya"</string>
     <string name="iptv_settings_restore_earlier_copy">"Pulihkan Salinan Sebelumnya"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Kembali ke salinan yang disimpan sebelum yang terakhir"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Matikan Sinkronisasi Penyiapan"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Hentikan sinkronisasi di TV ini (salinan tersimpan tetap ada)"</string>
     <string name="iptv_settings_delete_saved_setup">"Hapus Penyiapan Tersimpan"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Hapus salinan tersimpan dan hentikan sinkronisasi"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Pindai kode QR dengan ponsel, atau buka %1$s, lalu masukkan kode di bawah dan izinkan akses."</string>
@@ -618,7 +614,6 @@
     <string name="iptv_settings_catchup_shift_value">"Pergeseran waktu siaran ulang: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Pergeseran waktu: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"Aktif · terakhir disinkronkan %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Tidak ada kamera? Ketik ini di ponsel: %1$s"</string>
     <string name="iptv_settings_added_items">"Ditambahkan: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Playlist \"%1$s\" dan panduannya"</string>

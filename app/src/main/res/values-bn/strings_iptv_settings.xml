@@ -578,16 +578,12 @@
     <string name="iptv_settings_setup_sync">"সেটআপ সিঙ্ক"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"আপনার প্লেলিস্ট (সেগুলোর লগিনসহ), গাইড, প্রিয়, স্পোর্টস ও ক্যালেন্ডারের পছন্দ এবং Live TV সেটিংস সেভ হয় এবং আপনি যে প্রতিটি ডিভাইসে সাইন ইন করেন সেখানে একই রাখা হয়। একবার চালু হলে, কী অন্তর্ভুক্ত হবে তা আপনি বেছে নেন।"</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"এই টিভির সেটআপ সেভ করুন এবং প্রতিটি ডিভাইস একই রাখুন"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Google Drive থেকে ইমপোর্ট করুন"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"আপনার Google Drive ব্যাকআপ এই টিভিতে আনুন এবং সেভ করুন"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"আপনি যে প্রতিটি ডিভাইসে সাইন ইন করেন সেখানে আপনার প্লেলিস্ট ও সেটিংস একই রাখে।"</string>
     <string name="iptv_settings_what_to_sync">"কী সিঙ্ক হবে"</string>
     <string name="iptv_settings_sync_now">"এখনই সিঙ্ক করুন"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"পরিবর্তন করার কয়েক সেকেন্ড পর সেগুলো নিজে থেকেও সিঙ্ক হয়"</string>
     <string name="iptv_settings_restore_earlier_copy">"আগের কপি রিস্টোর করুন"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"শেষটির আগে সেভ করা কপিতে ফিরে যান"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"সেটআপ সিঙ্ক বন্ধ করুন"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"এই টিভিতে সিঙ্ক বন্ধ করুন (সেভ করা কপি সেভই থাকে)"</string>
     <string name="iptv_settings_delete_saved_setup">"সেভ করা সেটআপ মুছুন"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"সেভ করা কপি সরান এবং সিঙ্ক বন্ধ করুন"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"আপনার ফোন দিয়ে QR কোড স্ক্যান করুন, অথবা %1$s-এ যান, তারপর নিচের কোডটি লিখুন এবং অ্যাক্সেস দিন।"</string>
@@ -643,7 +639,6 @@
     <string name="iptv_settings_catchup_shift_value">"ক্যাচ আপ টাইম শিফট: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"টাইম শিফট: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"চালু · শেষ সিঙ্ক %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"ক্যামেরা নেই? আপনার ফোনে এটি লিখুন: %1$s"</string>
     <string name="iptv_settings_added_items">"যোগ করা হয়েছে: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"প্লেলিস্ট \"%1$s\" এবং এর গাইড"</string>

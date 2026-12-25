@@ -1,6 +1,6 @@
 # Nuvio One Privacy Policy
 
-Last updated: November 13, 2026
+Last updated: December 24, 2026
 
 Nuvio One is a client application for playing media from sources you provide. It does not host, store or distribute media, and it ships with no channels, playlists or content sources.
 
@@ -10,11 +10,11 @@ Nuvio One uses a Nuvio account for sign-in. Account authentication is handled by
 
 ## Live TV setup sync
 
-If you turn on Setup Sync, the app stores your Live TV setup (playlist and EPG definitions, favorites, hidden groups, sports and calendar choices, and look/layout settings) in a Nuvio One sync service backed by Cloudflare D1. The data is encrypted at rest, keyed to your Nuvio account, and is only returned to a device signed in to the same account. IPTV usernames and passwords are part of that encrypted setup. You can stop syncing or delete the saved copy at any time from Settings → Live TV → Setup Sync.
+If you connect Google Drive for Setup Sync, the app stores your setup (playlist and EPG definitions, favorites, hidden groups, sports and calendar choices, look/layout settings, and VPN profiles if you turn that part on) in a private app folder in your own Google Drive. It goes from your device to Google and nowhere else. IPTV usernames and passwords are part of that setup unless you turn that part off. The app does not add encryption of its own to the file: it is protected by your Google account. You can choose what is synced, disconnect, or delete the saved copy at any time from Settings → Account & Profiles → Sync to your other devices.
 
 ## Google Drive (optional)
 
-If you connect Google Drive, the app stores a backup of the Live TV setup in a file the app creates in your own Google Drive, and Music uploads go to a folder the app creates in your Drive. Google OAuth tokens are kept on the device. You can disconnect Google Drive at any time; the files remain in your Drive until you delete them.
+If you connect Google Drive, the app keeps your setup there as described above, and Music uploads go to a folder the app creates in your Drive. Google OAuth tokens are kept on the device. You can disconnect Google Drive at any time; the files remain in your Drive until you delete them.
 
 ## Seekr seek pictures (optional)
 

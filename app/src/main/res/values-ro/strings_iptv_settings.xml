@@ -578,16 +578,12 @@
     <string name="iptv_settings_setup_sync">"Sincronizarea configurării"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Playlisturile tale (inclusiv autentificările lor), ghidurile, favoritele, alegerile Sports și Calendar și setările Live TV sunt salvate și menținute la fel pe fiecare dispozitiv pe care te conectezi. După ce îl activezi, alegi ce este inclus."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Salvează configurarea acestui televizor și menține fiecare dispozitiv la fel"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Importă din Google Drive"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Adu backupul din Google Drive pe acest televizor și salvează-l"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Menține playlisturile și setările tale la fel pe fiecare dispozitiv pe care te conectezi."</string>
     <string name="iptv_settings_what_to_sync">"Ce se sincronizează"</string>
     <string name="iptv_settings_sync_now">"Sincronizează acum"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"Modificările se sincronizează și singure, la câteva secunde după ce le faci"</string>
     <string name="iptv_settings_restore_earlier_copy">"Restaurează copia anterioară"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Revino la copia salvată înaintea celei mai recente"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Dezactivează sincronizarea configurării"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Oprește sincronizarea pe acest televizor (copia salvată rămâne salvată)"</string>
     <string name="iptv_settings_delete_saved_setup">"Șterge configurarea salvată"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Elimină copia salvată și oprește sincronizarea"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Scanează codul QR cu telefonul sau mergi la %1$s, apoi introdu codul de mai jos și permite accesul."</string>
@@ -643,7 +639,6 @@
     <string name="iptv_settings_catchup_shift_value">"Decalaj catch-up: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Decalaj orar: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"Activ · ultima sincronizare %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Nu ai cameră? Tastează asta pe telefon: %1$s"</string>
     <string name="iptv_settings_added_items">"Adăugat: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Playlistul \"%1$s\" și ghidul său"</string>

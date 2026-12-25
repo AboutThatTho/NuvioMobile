@@ -578,16 +578,12 @@
     <string name="iptv_settings_setup_sync">"Synkronisering av oppsett"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Spillelistene dine (inkludert innloggingene), guider, favoritter, Sports- og Kalender-valg og Live TV-innstillinger lagres og holdes like på hver enhet du logger inn på. Når det er på, velger du hva som skal inkluderes."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Lagre oppsettet på denne TV-en og hold hver enhet lik"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Importer fra Google Drive"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Hent Google Drive-sikkerhetskopien din til denne TV-en og lagre den"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Holder spillelistene og innstillingene dine like på hver enhet du logger inn på."</string>
     <string name="iptv_settings_what_to_sync">"Hva som skal synkroniseres"</string>
     <string name="iptv_settings_sync_now">"Synkroniser nå"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"Endringer synkroniseres også av seg selv noen sekunder etter at du gjør dem"</string>
     <string name="iptv_settings_restore_earlier_copy">"Gjenopprett tidligere kopi"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Gå tilbake til kopien lagret før den siste"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Slå av synkronisering av oppsett"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Stopp synkronisering på denne TV-en (den lagrede kopien forblir lagret)"</string>
     <string name="iptv_settings_delete_saved_setup">"Slett lagret oppsett"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Fjern den lagrede kopien og stopp synkronisering"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Skann QR-koden med telefonen, eller gå til %1$s, skriv deretter inn koden nedenfor og gi tilgang."</string>
@@ -643,7 +639,6 @@
     <string name="iptv_settings_catchup_shift_value">"Tidsforskyvning for catch-up: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Tidsforskyvning: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"På · sist synkronisert %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Ingen kamera? Skriv dette på telefonen: %1$s"</string>
     <string name="iptv_settings_added_items">"Lagt til: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Spilleliste \"%1$s\" og guiden dens"</string>

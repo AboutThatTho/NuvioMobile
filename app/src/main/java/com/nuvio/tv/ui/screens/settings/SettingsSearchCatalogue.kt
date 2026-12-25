@@ -44,11 +44,11 @@ internal fun settingsSearchCatalogue(
         row(R.string.profile_standby_title, R.string.profile_standby_subtitle)
     }
     group(SettingsCategory.SHARING, SharingSections.SYNC, string(R.string.sharing_group_sync)) {
+        row(R.string.iptv_settings_connect_google_drive, R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on)
         row(R.string.iptv_settings_turn_on, R.string.iptv_settings_save_this_tv_s_setup_and_keep_every)
         row(R.string.iptv_settings_sync_now, R.string.iptv_settings_changes_also_sync_by_themselves_a_few_seconds)
         row(R.string.iptv_settings_restore_earlier_copy, R.string.iptv_settings_go_back_to_the_copy_saved_before_the)
-        row(R.string.iptv_settings_import_from_google_drive_2, R.string.iptv_settings_bring_your_google_drive_backup_over_to_this)
-        row(R.string.iptv_settings_turn_off_setup_sync, R.string.iptv_settings_stop_syncing_on_this_tv_the_saved_copy)
+        row(R.string.sharing_drive_disconnect, R.string.iptv_settings_stop_syncing_on_this_tv_your_backup_stays)
         row(R.string.iptv_settings_delete_saved_setup, R.string.iptv_settings_remove_the_saved_copy_and_stop_syncing)
     }
     group(SettingsCategory.SHARING, SharingSections.BACKUPS, string(R.string.sharing_section_backups)) {

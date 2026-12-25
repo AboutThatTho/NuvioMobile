@@ -553,16 +553,12 @@
     <string name="iptv_settings_setup_sync">"مزامنة الإعداد"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"تُحفظ قوائم التشغيل (مع بيانات الدخول) والأدلة والمفضلة واختيارات الرياضة والتقويم وإعدادات Live TV وتبقى متطابقة على كل جهاز تسجّل الدخول عليه. بعد تفعيلها، تختار ما يُضمَّن."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"حفظ إعداد هذا التلفاز وإبقاء كل الأجهزة متطابقة"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"الاستيراد من Google Drive"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"نقل نسختك الاحتياطية من Google Drive إلى هذا التلفاز وحفظها"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"يُبقي قوائم التشغيل والإعدادات متطابقة على كل جهاز تسجّل الدخول عليه."</string>
     <string name="iptv_settings_what_to_sync">"ما يُزامَن"</string>
     <string name="iptv_settings_sync_now">"مزامنة الآن"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"تُزامَن التغييرات أيضًا تلقائيًا بعد ثوانٍ من إجرائها"</string>
     <string name="iptv_settings_restore_earlier_copy">"استعادة النسخة السابقة"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"العودة إلى النسخة المحفوظة قبل الأخيرة"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"إيقاف مزامنة الإعداد"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"إيقاف المزامنة على هذا التلفاز (تبقى النسخة المحفوظة)"</string>
     <string name="iptv_settings_delete_saved_setup">"حذف الإعداد المحفوظ"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"إزالة النسخة المحفوظة وإيقاف المزامنة"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"امسح رمز QR بهاتفك، أو اذهب إلى %1$s، ثم أدخل الرمز أدناه واسمح بالوصول."</string>
@@ -618,7 +614,6 @@
     <string name="iptv_settings_catchup_shift_value">"فرق توقيت إعادة المشاهدة: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"فرق التوقيت: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"مفعّلة · آخر مزامنة %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"لا توجد كاميرا؟ اكتب هذا على هاتفك: %1$s"</string>
     <string name="iptv_settings_added_items">"أُضيف: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"قائمة التشغيل \"%1$s\" ودليلها"</string>

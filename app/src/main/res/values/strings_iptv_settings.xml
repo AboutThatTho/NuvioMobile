@@ -552,16 +552,12 @@
     <string name="iptv_settings_setup_sync">"Setup Sync"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Your playlists (including their logins), guides, favorites, Sports and Calendar choices and Live TV settings are saved and kept the same on every device you sign in on. Once it\'s on, you choose what\'s included."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Save this TV\'s setup and keep every device the same"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Import from Google Drive"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Bring your Google Drive backup over to this TV and save it"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Keeps your playlists and settings the same on every device you sign in on."</string>
     <string name="iptv_settings_what_to_sync">"What to sync"</string>
     <string name="iptv_settings_sync_now">"Sync Now"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"Changes also sync by themselves a few seconds after you make them"</string>
     <string name="iptv_settings_restore_earlier_copy">"Restore Earlier Copy"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Go back to the copy saved before the last one"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Turn Off Setup Sync"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Stop syncing on this TV (the saved copy stays saved)"</string>
     <string name="iptv_settings_delete_saved_setup">"Delete Saved Setup"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Remove the saved copy and stop syncing"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Scan the QR code with your phone, or go to %1$s, then enter the code below and allow access."</string>
@@ -617,7 +613,6 @@
     <string name="iptv_settings_catchup_shift_value">"Catch-up time shift: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Time shift: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"On · last synced %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"No camera? Type this on your phone: %1$s"</string>
     <string name="iptv_settings_added_items">"Added: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Playlist \"%1$s\" and its guide"</string>

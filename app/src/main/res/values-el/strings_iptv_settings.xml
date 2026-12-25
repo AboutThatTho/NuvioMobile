@@ -578,16 +578,12 @@
     <string name="iptv_settings_setup_sync">"Συγχρονισμός ρύθμισης"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Οι λίστες αναπαραγωγής σας (μαζί με τις συνδέσεις τους), οι οδηγοί, τα αγαπημένα, οι επιλογές Sports και Ημερολογίου και οι ρυθμίσεις Live TV αποθηκεύονται και παραμένουν ίδιες σε κάθε συσκευή που συνδέεστε. Μόλις ενεργοποιηθεί, επιλέγετε τι περιλαμβάνεται."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Αποθήκευση της ρύθμισης αυτής της TV και διατήρηση όλων των συσκευών ίδιων"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Εισαγωγή από Google Drive"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Φέρτε το αντίγραφο ασφαλείας Google Drive σε αυτή την τηλεόραση και αποθηκεύστε το"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Διατηρεί τις λίστες αναπαραγωγής και τις ρυθμίσεις σας ίδιες σε κάθε συσκευή στην οποία συνδέεστε."</string>
     <string name="iptv_settings_what_to_sync">"Τι να συγχρονιστεί"</string>
     <string name="iptv_settings_sync_now">"Συγχρονισμός τώρα"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"Οι αλλαγές συγχρονίζονται και μόνες τους λίγα δευτερόλεπτα αφότου τις κάνετε"</string>
     <string name="iptv_settings_restore_earlier_copy">"Επαναφορά προηγούμενου αντιγράφου"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Επιστροφή στο αντίγραφο που αποθηκεύτηκε πριν από το τελευταίο"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Απενεργοποίηση Setup Sync"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Διακοπή συγχρονισμού σε αυτή την TV (το αποθηκευμένο αντίγραφο παραμένει αποθηκευμένο)"</string>
     <string name="iptv_settings_delete_saved_setup">"Διαγραφή αποθηκευμένης ρύθμισης"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Αφαίρεση του αποθηκευμένου αντιγράφου και διακοπή συγχρονισμού"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Σαρώστε τον κωδικό QR με το τηλέφωνό σας ή μεταβείτε στο %1$s, μετά εισάγετε τον κωδικό παρακάτω και επιτρέψτε την πρόσβαση."</string>
@@ -643,7 +639,6 @@
     <string name="iptv_settings_catchup_shift_value">"Μετατόπιση χρόνου catch-up: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Μετατόπιση χρόνου: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"Ενεργοποιημένο · τελευταίος συγχρονισμός %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Χωρίς κάμερα; Πληκτρολογήστε αυτό στο τηλέφωνό σας: %1$s"</string>
     <string name="iptv_settings_added_items">"Προστέθηκαν: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Λίστα αναπαραγωγής \"%1$s\" και ο οδηγός της"</string>

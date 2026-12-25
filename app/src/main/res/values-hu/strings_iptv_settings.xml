@@ -578,16 +578,12 @@
     <string name="iptv_settings_setup_sync">"Beállítások szinkronizálása"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"A lejátszási listáid (a bejelentkezéseikkel együtt), műsorújságaid, kedvenceid, Sport- és Naptárválasztásaid és Live TV-beállításaid mentődnek, és ugyanúgy maradnak minden eszközön, ahová bejelentkezel. Ha be van kapcsolva, te választod ki, mi legyen benne."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Ennek a TV-nek a beállításainak mentése, és minden eszköz ugyanúgy tartása"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Importálás a Google Drive-ról"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Hozd át a Google Drive-mentésedet erre a TV-re, és mentsd el"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Ugyanúgy tartja a lejátszási listáidat és beállításaidat minden eszközön, ahová bejelentkezel."</string>
     <string name="iptv_settings_what_to_sync">"Mit szinkronizáljon"</string>
     <string name="iptv_settings_sync_now">"Szinkronizálás most"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"A változások maguktól is szinkronizálódnak néhány másodperccel azután, hogy megteszed őket"</string>
     <string name="iptv_settings_restore_earlier_copy">"Korábbi másolat visszaállítása"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Visszatérés az utolsó előtti mentett másolathoz"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Beállítások szinkronizálásának kikapcsolása"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Szinkronizálás leállítása ezen a TV-n (a mentett másolat megmarad)"</string>
     <string name="iptv_settings_delete_saved_setup">"Mentett beállítások törlése"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"A mentett másolat eltávolítása és a szinkronizálás leállítása"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Olvasd be a QR-kódot a telefonoddal, vagy menj ide: %1$s, majd add meg az alábbi kódot, és engedélyezd a hozzáférést."</string>
@@ -643,7 +639,6 @@
     <string name="iptv_settings_catchup_shift_value">"Visszanézés időeltolása: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Időeltolás: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"Be · legutóbbi szinkronizálás: %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Nincs kamera? Írd be ezt a telefonodon: %1$s"</string>
     <string name="iptv_settings_added_items">"Hozzáadva: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Lejátszási lista: \"%1$s\" és a műsorújsága"</string>

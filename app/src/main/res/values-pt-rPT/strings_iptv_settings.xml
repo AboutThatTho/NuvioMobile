@@ -578,16 +578,12 @@
     <string name="iptv_settings_setup_sync">"Sincronização de Configuração"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"As suas playlists (incluindo os respetivos logins), guias, favoritos, escolhas de Desporto e Calendário e definições Live TV são guardadas e mantidas iguais em todos os dispositivos onde iniciar sessão. Depois de ligado, escolhe o que está incluído."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Guardar a configuração desta TV e manter todos os dispositivos iguais"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Importar do Google Drive"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Trazer a sua cópia de segurança do Google Drive para esta TV e guardá-la"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Mantém as suas playlists e definições iguais em todos os dispositivos onde iniciar sessão."</string>
     <string name="iptv_settings_what_to_sync">"O que sincronizar"</string>
     <string name="iptv_settings_sync_now">"Sincronizar Agora"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"As alterações também se sincronizam sozinhas alguns segundos depois de as fazer"</string>
     <string name="iptv_settings_restore_earlier_copy">"Restaurar Cópia Anterior"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Voltar à cópia guardada antes da última"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Desligar a Sincronização de Configuração"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Parar de sincronizar nesta TV (a cópia guardada fica guardada)"</string>
     <string name="iptv_settings_delete_saved_setup">"Eliminar Configuração Guardada"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Remover a cópia guardada e parar de sincronizar"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Leia o código QR com o seu telemóvel ou aceda a %1$s, depois introduza o código abaixo e permita o acesso."</string>
@@ -643,7 +639,6 @@
     <string name="iptv_settings_catchup_shift_value">"Compensação de horário de catch-up: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Compensação de horário: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"Ligado · última sincronização %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Sem câmara? Escreva isto no seu telemóvel: %1$s"</string>
     <string name="iptv_settings_added_items">"Adicionado: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Playlist \"%1$s\" e o seu guia"</string>

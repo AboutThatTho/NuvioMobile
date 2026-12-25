@@ -154,10 +154,10 @@ jobs:
           # Test builds from a fork without every Nuvio One key (Trakt, Supabase, Drive...): list the missing ones
           # instead of refusing, as release.yml does. Real releases still refuse.
           ALLOW_MISSING_RELEASE_KEYS: ${{ inputs.test_build == true && 'true' || 'false' }}
-          # The livetv-cloud service's key (Setup Sync, the sports files): build.gradle.kts, ForkService.kt.
+          # The livetv-cloud service's key (the sports files): build.gradle.kts, ForkService.kt.
           LIVETV_APP_KEY: ${{ secrets.LIVETV_APP_KEY }}
         run: |
-          if [ -z "$LIVETV_APP_KEY" ]; then echo "::warning::No LIVETV_APP_KEY secret: Setup Sync may not work in this build."; fi
+          if [ -z "$LIVETV_APP_KEY" ]; then echo "::warning::No LIVETV_APP_KEY secret: this build reads the public sports files."; fi
           chmod +x gradlew
           ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2 \
             -Dorg.gradle.jvmargs="-Xmx14336m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \

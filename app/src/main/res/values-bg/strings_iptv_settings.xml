@@ -578,16 +578,12 @@
     <string name="iptv_settings_setup_sync">"Синхронизация на настройката"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Вашите плейлисти (включително входовете им), водачи, любими, изборите за Спорт и Календар и настройките на Live TV се запазват и се поддържат еднакви на всяко устройство, в което влезете. След включване вие избирате какво да се включи."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Запазва настройката на този телевизор и поддържа всички устройства еднакви"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Импортиране от Google Drive"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Пренася резервното ви копие от Google Drive на този телевизор и го запазва"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Поддържа плейлистите и настройките ви еднакви на всяко устройство, в което влезете."</string>
     <string name="iptv_settings_what_to_sync">"Какво да се синхронизира"</string>
     <string name="iptv_settings_sync_now">"Синхронизирай сега"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"Промените се синхронизират и сами няколко секунди след като ги направите"</string>
     <string name="iptv_settings_restore_earlier_copy">"Възстановяване на по-ранно копие"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Връщане към копието, запазено преди последното"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Изключване на синхронизацията на настройката"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Спира синхронизацията на този телевизор (запазеното копие остава)"</string>
     <string name="iptv_settings_delete_saved_setup">"Изтриване на запазената настройка"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Премахва запазеното копие и спира синхронизацията"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Сканирайте QR кода с телефона си или отидете на %1$s, след което въведете кода по-долу и разрешете достъпа."</string>
@@ -643,7 +639,6 @@
     <string name="iptv_settings_catchup_shift_value">"Времево изместване на Catch-up: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Времево изместване: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"Вкл. · последна синхронизация %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Нямате камера? Въведете това на телефона си: %1$s"</string>
     <string name="iptv_settings_added_items">"Добавено: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Плейлист „%1$s“ и неговият програмен водач"</string>

@@ -578,16 +578,12 @@
     <string name="iptv_settings_setup_sync">"Sinkronizacija postavki"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Tvoji popisi (uključujući prijave), vodiči, Omiljeno, odabiri za Sport i Kalendar i postavke za Live TV spremaju se i ostaju isti na svakom uređaju na koji se prijaviš. Kad je uključeno, ti biraš što je uključeno."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Spremi postavke ovog TV-a i drži sve uređaje istima"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Uvezi s Google Drivea"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Prenesi sigurnosnu kopiju s Google Drivea na ovaj TV i spremi je"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Drži tvoje popise i postavke istima na svakom uređaju na koji se prijaviš."</string>
     <string name="iptv_settings_what_to_sync">"Što sinkronizirati"</string>
     <string name="iptv_settings_sync_now">"Sinkroniziraj sada"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"Promjene se također same sinkroniziraju nekoliko sekundi nakon što ih napraviš"</string>
     <string name="iptv_settings_restore_earlier_copy">"Vrati raniju kopiju"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Vrati se na kopiju spremljenu prije zadnje"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Isključi sinkronizaciju postavki"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Zaustavi sinkronizaciju na ovom TV-u (spremljena kopija ostaje spremljena)"</string>
     <string name="iptv_settings_delete_saved_setup">"Izbriši spremljene postavke"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Ukloni spremljenu kopiju i zaustavi sinkronizaciju"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"Skeniraj QR kod telefonom ili idi na %1$s, zatim unesi kod ispod i dopusti pristup."</string>
@@ -643,7 +639,6 @@
     <string name="iptv_settings_catchup_shift_value">"Pomak vremena za Sustigni: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Pomak vremena: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"Uključeno · zadnja sinkronizacija %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Nemaš kameru? Upiši ovo na telefonu: %1$s"</string>
     <string name="iptv_settings_added_items">"Dodano: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"Popis \"%1$s\" i njegov vodič"</string>

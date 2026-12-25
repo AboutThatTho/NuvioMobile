@@ -553,16 +553,12 @@
     <string name="iptv_settings_setup_sync">"Kurulum eşitleme"</string>
     <string name="iptv_settings_your_playlists_including_their_logins_guides_favorites_sports">"Oynatma listelerin (girişleri dahil), rehberlerin, favorilerin, Spor ve Takvim seçimlerin ve Canlı TV ayarların kaydedilir ve giriş yaptığın her cihazda aynı tutulur. Açtıktan sonra neyin dahil olacağını seçersin."</string>
     <string name="iptv_settings_save_this_tv_s_setup_and_keep_every">"Bu TV’nin kurulumunu kaydet ve tüm cihazları aynı tut"</string>
-    <string name="iptv_settings_import_from_google_drive_2">"Google Drive’dan içe aktar"</string>
-    <string name="iptv_settings_bring_your_google_drive_backup_over_to_this">"Google Drive yedeğini bu TV’ye getir ve kaydet"</string>
     <string name="iptv_settings_keeps_your_playlists_and_settings_the_same_on">"Oynatma listelerini ve ayarlarını giriş yaptığın her cihazda aynı tutar."</string>
     <string name="iptv_settings_what_to_sync">"Neler eşitlenecek"</string>
     <string name="iptv_settings_sync_now">"Şimdi eşitle"</string>
     <string name="iptv_settings_changes_also_sync_by_themselves_a_few_seconds">"Değişiklikler, yaptıktan birkaç saniye sonra kendiliğinden de eşitlenir"</string>
     <string name="iptv_settings_restore_earlier_copy">"Önceki kopyayı geri yükle"</string>
     <string name="iptv_settings_go_back_to_the_copy_saved_before_the">"Sonuncudan önce kaydedilen kopyaya dön"</string>
-    <string name="iptv_settings_turn_off_setup_sync">"Kurulum eşitlemeyi kapat"</string>
-    <string name="iptv_settings_stop_syncing_on_this_tv_the_saved_copy">"Bu TV’de eşitlemeyi durdur (kayıtlı kopya saklı kalır)"</string>
     <string name="iptv_settings_delete_saved_setup">"Kayıtlı kurulumu sil"</string>
     <string name="iptv_settings_remove_the_saved_copy_and_stop_syncing">"Kayıtlı kopyayı kaldır ve eşitlemeyi durdur"</string>
     <string name="iptv_settings_scan_the_qr_code_with_your_phone_or">"QR kodu telefonunla tara ya da %1$s adresine git, sonra aşağıdaki kodu gir ve erişime izin ver."</string>
@@ -618,7 +614,6 @@
     <string name="iptv_settings_catchup_shift_value">"Catch-up saat kaydırması: %1$s"</string>
     <string name="iptv_settings_time_shift_value">"Saat kaydırması: %1$s"</string>
     <string name="iptv_settings_last_synced_at">"Açık · son eşitleme %1$s"</string>
-    <string name="iptv_settings_drive_status">"Google Drive · %1$s"</string>
     <string name="iptv_settings_phone_address">"Kamera yok mu? Bunu telefonuna yaz: %1$s"</string>
     <string name="iptv_settings_added_items">"Eklendi: %1$s"</string>
     <string name="iptv_settings_added_playlist_guide">"\"%1$s\" oynatma listesi ve rehberi"</string>

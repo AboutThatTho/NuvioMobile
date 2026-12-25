@@ -36,7 +36,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import kotlinx.coroutines.delay
 
-/** Longer than the sync service's own time limits, so this only ends a wait that nothing else would. */
+/** Longer than Google Drive's own time limits, so this only ends a wait that nothing else would. */
 private const val GIVE_UP_MS = 75_000L
 
 /**
