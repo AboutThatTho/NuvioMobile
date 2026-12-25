@@ -44,6 +44,9 @@ internal object LauncherSettingsSync {
         Store("launcher_menu_logo"),
         Store("launcher_home_size"),
         Store("youtube_settings", local = setOf("last_tab")),
+        // These two combine item by item (NuTubeListMerge).
+        Store("nutube_pinned_channels"),
+        Store("nutube_hidden_rows"),
         Store("launcher_pip"),
         // Music's playback settings travel with their own switches (settings/sharing/MediaSharing).
         Store("nuvio_music_home_rows"),
@@ -200,6 +203,8 @@ internal object LauncherSettingsSync {
         com.nuvio.tv.ui.screens.home.HomeSportsScores.reload(context)
         com.nuvio.tv.ui.screens.profile.ProfileIdleStore.reload(context)
         com.nuvio.tv.youtube.YouTubeSettings.reload()
+        com.nuvio.tv.youtube.NuTubePinnedChannels.reload()
+        com.nuvio.tv.youtube.NuTubeHiddenRows.reload()
         com.nuvio.tv.music.MusicHomeRows.reload()
         com.nuvio.tv.music.MusicHomePins.reload()
         com.nuvio.tv.radio.RadioLibrary.reload()

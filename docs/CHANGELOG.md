@@ -31,6 +31,8 @@ Everything since 1.3.0-beta.1.
 - Sports: when the usual sources for scores, team colors or wrestling can't be reached, the app now asks a spare of our own.
 - Sports: players and team colors show again for many teams.
 - On Demand: movies and shows are sorted into genres from a full genre list again.
+- Setup Sync and backups now include the channels you pinned in nuTube and the nuTube rows you hid.
+- A backup file now also keeps your remote's button shortcuts and the navigation sounds choice.
 
 ## 1.3.0-beta.1
 

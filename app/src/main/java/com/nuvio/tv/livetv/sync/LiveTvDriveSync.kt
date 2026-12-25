@@ -333,6 +333,7 @@ class LiveTvDriveSync @Inject constructor(
             // one side's list replacing the other's: signing in on a TV that already had groups
             // used to lose them (or the saved copy's) on the first sync.
             HashSet<String>().apply { local.keys().forEach { add(it) }; remote.keys().forEach { add(it) } }.forEach { k ->
+                NuTubeListMerge.merge(k, null, local, remote)?.let { out.put(k, it) }
                 if (k.replace(PROFILE_SUFFIX, "") !in ITEM_KEYS) return@forEach
                 val l = local.optJSONObject(k); val r = remote.optJSONObject(k)
                 if (l == null || r == null) { (l ?: r)?.let { out.put(k, it) }; return@forEach }
@@ -346,6 +347,7 @@ class LiveTvDriveSync @Inject constructor(
             base.keys().forEach { add(it) }
         }
         keys.forEach { k ->
+            NuTubeListMerge.merge(k, base, local, remote)?.let { out.put(k, it); return@forEach }
             if (UsenetBackup.isKey(k) || PlaybackSettingsBackup.isKey(k) || TvSharedSettingsSync.isFamily(k) || k == DeviceSettingsBackup.KEY) {
                 // An older app omits settings it cannot store. Explicit empty source
                 // configurations reset them; absence alone is never a credential deletion.
