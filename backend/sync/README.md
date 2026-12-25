@@ -2,7 +2,7 @@
 
 A small Cloudflare Worker with one D1 database. It keeps each person's setup **locked on their own device before it is sent**, and passes the key between their devices without being able to open it. A copy of the whole database shows no playlist, login, setting, profile name or device name.
 
-Not deployed yet. The app uses it when it is built with `SETUP_SYNC_URL` (in `local.properties`); without it, Setup Sync stays on Google Drive. The app's side is `livetv/sync/SetupVault.kt` and `SetupLock.kt`.
+The app uses it when it is built with `SETUP_SYNC_URL` (in `local.properties`); without it, Setup Sync stays on Google Drive. The app's side is `livetv/sync/SetupVault.kt` and `SetupLock.kt`.
 
 - **Test:** `npm test` (needs Node 22.13 or newer, nothing to install)
 - **Test the app against it:** `node tools/serve.js`, then `SETUP_SYNC_TEST_URL=http://127.0.0.1:8799 ./gradlew :app:testFullDebugUnitTest --tests '*SetupVaultServerTest'` (skipped without that address)
@@ -10,9 +10,11 @@ Not deployed yet. The app uses it when it is built with `SETUP_SYNC_URL` (in `lo
 
 ## First time
 
+The test server comes first, step by step in [CONNECT.md](CONNECT.md). For the live one, the same without `test`:
+
 1. `npx wrangler@4 login`
-2. `npx wrangler@4 d1 create nuvio-launcher-sync`, and put the ID it prints in `wrangler.jsonc`. The same for `nuvio-launcher-sync-test`.
-3. `npx wrangler@4 secret put OWNER_SECRET` (and again with `--env test`): 40 or more random characters. **Keep a copy in a password manager.** Without the same secret no account finds its saved setup again when it adds a device.
+2. `npx wrangler@4 d1 create nuvio-launcher-sync`, and put the ID it prints in the first `database_id` in `wrangler.jsonc`.
+3. `npx wrangler@4 secret put OWNER_SECRET`: a new one, 40 or more random characters. **Keep a copy in a password manager.** Without the same secret no account finds its saved setup again when it adds a device.
 4. `npx wrangler@4 secret put APP_KEYS`: a long random key our builds send, so other apps can't use this server. The same key goes in the repository's secret `SETUP_SYNC_APP_KEY`, never in the code. Without `APP_KEYS` every app is let in.
 5. `npm run deploy`, then put the address it prints in the repository's variable `SETUP_SYNC_URL`.
 
