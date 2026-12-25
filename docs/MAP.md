@@ -581,6 +581,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileBackRow.kt`: LocalPhoneNav, MobileInnerPages, LocalMobileInnerPages, MobileInnerPage(), MobileFillsPage(), routesWithoutBackRow, needsBackButton(), pillShowsOn(), rememberPillShows(), rememberOpenedFromPage(), +1
 - `MobileBarRoom.kt`: MOBILE_BACK_ROW, baseOf(), hasBottomBar(), MobileBarRoom, LocalMobileBarRoom, mobilePage()
 - `MobileCameras.kt`: MobileCameras, MobileCamerasHost(), MobileCamerasDialog(), mobileSwipeAcross()
+- `MobileDetailHero.kt`: MobileAction, MobileDetailHero(), mobileActions()
 - `MobileDetailPicture.kt`: MOBILE_DETAIL_NAME_ROOM, mobileDetailPictureHeight(), MobileDetailPicture(), MobileDetailShade()
 - `MobileDiscover.kt`: discoverEdge(), discoverEdgeTall(), discoverWidth(), mobilePageScroll(), MobileDiscoverBackdrop(), MobileTwoLines()
 - `MobileFolderSeeAll.kt`: MobileFolderSeeAll()
@@ -606,8 +607,10 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSettingsList.kt`: MobileSettingsEntry, MobileSettingsList(), MobileSettingsTitle, MobileSettingsBackTitle(), MobileSettingsHeader()
 - `MobileSetupSync.kt`: MobileSetupSync()
 - `MobileSharedPages.kt`: LocalPhonePages, AppPagesSetup, rememberPhonePages(), AppPages()
+- `MobileSheet.kt`: MobileSheet(), MobileSheetRow()
 - `MobileSignIn.kt`: MobileSignIn()
 - `MobileSourcesLayout.kt`: MobileSourcesLayout(), mobileSourcesPadding()
+- `MobileStatusBar.kt`: rememberStatusBarShown(), KeepStatusBar()
 - `MobileStatusBarRoom.kt`: LocalStatusBarRoom, behindStatusBar(), pageBackground()
 - `MobileThemeMaker.kt`: MobileThemeMaker()
 - `MobileTopLine.kt`: MobileTopLine()
@@ -746,6 +749,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverTasteScreen.kt`: genreName(), countryName(), decadeName(), DISCOVER_ROW_TITLES, DISCOVER_ROW_DIRECTORS, DISCOVER_ROW_ACTORS, DiscoverTastePage(), TASTE_STATS_KEY, DiscoverTasteDialogs(), DiscoverTrack()
 - `DiscoverTasteViewModel.kt`: TasteRowChoice, TasteRowSaver, saveTasteRow(), DiscoverShapingTitle, discoverShapingTitles(), DiscoverTasteState, DiscoverTasteViewModel
 - `DiscoverViewModel.kt`: DiscoverShownPick, DiscoverTab, DiscoverScreenState, nextRowTurn(), DISCOVER_FOCUS_FOR_YOU, DISCOVER_FOCUS_THREE_MORE, discoverEpisodeFits(), DiscoverViewModel
+- `PhoneMixOwn.kt`: PhoneMixOwn()
 
 ## tv/ui/screens/discover/ask
 
@@ -1350,6 +1354,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `BackdropFocusTest.kt`: BackdropFocusTest
 - `MenuPillRoomTest.kt`: MenuPillRoomTest
+- `MobileBottomBarTest.kt`: MobileBottomBarTest
 - `MobileDetailHeroTest.kt`: MobileDetailHeroTest
 - `MobileGuidePanelTest.kt`: MobileGuidePanelTest
 - `MobileHomeHeroTest.kt`: MobileHomeHeroTest
@@ -1358,6 +1363,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileSetupSyncTest.kt`: MobileSetupSyncTest
 - `MobileSharedPagesTest.kt`: MobileSharedPagesTest
 - `MobileStatusBarRoomTest.kt`: MobileStatusBarRoomTest
+- `MobileStatusBarTest.kt`: MobileStatusBarTest
 - `MobileWelcomeTest.kt`: MobileWelcomeTest
 - `PhoneMenuPageTest.kt`: MenuPageTestApp, PhoneMenuPageTest
 - `PhonePagesLeaveRoomTest.kt`: PhonePagesLeaveRoomTest
@@ -1419,6 +1425,7 @@ shared helpers: `docs/HELPERS.md`.
 - `DiscoverReadyTilesTest.kt`: DiscoverReadyTilesTest
 - `DiscoverRowTurnTest.kt`: DiscoverRowTurnTest
 - `DiscoverWhoDialogTest.kt`: DiscoverWhoDialogTest
+- `PhoneMixOwnTest.kt`: PhoneMixOwnTest
 - `TasteRowSaverTest.kt`: TasteRowSaverTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover/ask
@@ -2687,12 +2694,13 @@ shared helpers: `docs/HELPERS.md`.
 - `CalendarLists.kt`: AirFilter, CalendarPeriods, rememberCalendarKindEntries(), rememberCalendarPeriods(), rememberCalendarAiring(), rememberCalendarWeekDays(), calendarWhenOf()
 - `CalendarLiveBell.kt`: LiveBell, rememberLiveBell()
 - `CalendarLiveMenu.kt`: MenuAction, LiveMenuHandlers, liveActions(), whenLabel(), LiveBadges(), CalendarMenu(), ChannelPicker(), SwitchMark(), ShowChannelPicker(), LiveMenuState, +5
-- `CalendarModels.kt`: CalendarFollow, CalendarFollowing, CalendarHidden, CalendarKind, CalendarTag, CalendarGuideHit, CalendarTeam, CalendarPlan, CalendarLiveStatus, CalendarReason, +7
+- `CalendarModels.kt`: CalendarFollow, CalendarFollowing, CalendarHidden, CalendarKind, CalendarTag, CalendarGuideHit, CalendarPlan, CalendarLiveStatus, CalendarReason, CalendarEntry, +6
 - `CalendarNav.kt`: CalendarNav
 - `CalendarRepository.kt`: CalendarRepository
 - `CalendarScreen.kt`: focusRing(), homeMark(), cardFocus(), keepFocusIn(), CalendarScreen()
 - `CalendarSources.kt`: CalendarSources
 - `CalendarViewModel.kt`: CalendarViewModel
+- `MuiCalGamePicture.kt`: muiGameTitle(), MuiCalGameArt()
 - `MuiCalendar.kt`: MuiCalFilter, MuiCalTabItem, MuiCalRow, MuiCalSection, MuiCalendarChrome(), MuiCalEmpty(), muiAirTime(), muiTag(), muiSubtitle(), muiRow(), +14
 
 ## tv/livetv/crash
@@ -3202,12 +3210,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaSettingsPages.kt`: MusicSettingsCategoryContent()
 - `MusicSession.kt`: MusicSession
 
-## tv/mobile
-
-- `MobileDetailHero.kt`: MobileAction, MobileDetailHero(), mobileActions()
-- `MobileSheet.kt`: MobileSheet(), MobileSheetRow()
-- `MobileStatusBar.kt`: rememberStatusBarShown(), KeepStatusBar()
-
 ## tv/settings/sharing
 
 - `AccountSwitches.kt`: AccountSwitches
@@ -3418,10 +3420,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SeriesWatchedBadgeSync.kt`: SeriesWatchedBadge, SeriesWatchedBadgeSync
 - `SharedTrailerOverlay.kt`: TrailerSeekOverlayState, SharedTrailerOverlay(), TrailerSeekOverlayHost(), TrailerSeekOverlay(), formatPlaybackTime()
 - `TrailerSection.kt`: TrailerSection()
-
-## tv/ui/screens/discover
-
-- `PhoneMixOwn.kt`: PhoneMixOwn()
 
 ## tv/ui/screens/home
 

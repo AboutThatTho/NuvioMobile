@@ -19,7 +19,6 @@ import com.nuvio.tv.livetv.calendar.CalendarRepository.CalendarBuildDeferred
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Candidate
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.MAX_MOVIES
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.MAX_SHOWS
-import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.readableColor
 import com.nuvio.tv.livetv.calendar.CalendarRepository.Companion.tvmazeOf
 import androidx.annotation.StringRes
 
@@ -337,15 +336,8 @@ internal fun CalendarRepository.gameEntries(): List<CalendarEntry> {
                 league = league?.name,
                 score = score.takeIf { now },
                 live = now && ev.state == com.nuvio.tv.livetv.sports.GameState.LIVE,
-                teams = if (sides.size == 2) sides.map { sd ->
-                    CalendarTeam(
-                        name = sd.team.name,
-                        abbr = sd.team.abbr.ifBlank { null },
-                        logo = sd.team.logo,
-                        color = readableColor(sd.team.color, sd.team.altColor),
-                        score = sd.score.takeIf { !ss.hideScores && ev.hasScore && ev.state != com.nuvio.tv.livetv.sports.GameState.PRE }
-                    )
-                } else emptyList()
+                leagueId = ev.leagueId,
+                teams = if (sides.size == 2) sides.map { it.team } else emptyList()
             )
         }
     }

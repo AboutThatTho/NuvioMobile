@@ -38,6 +38,7 @@ Everything since 1.3.0-beta.1.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
 - Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.
+- Calendar: games look as they do on Sports, with the teams' colors blended, bigger logos, the league's logo and full team names. They follow the card design picked in Sports settings.
 - nuTube: the tab you are on is always in view when the page opens, also when it is far along the row.
 - Phones, and tablets held upright: Cloud Library's Refresh is an icon, so the Downloads button beside it fits.
 - Phones, and tablets held upright: the message about a playlist or guide that couldn't update fits the screen.
