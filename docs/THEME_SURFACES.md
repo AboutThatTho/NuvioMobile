@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 79 in 55 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 79 in 56 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -41,7 +41,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvPlayerScreen.kt` ×3
 - `mobile/`
   - `MobileCameras.kt`
-  - `MobileScaffold.kt` ×2
+  - `MobileScaffold.kt`
+  - `MobileSheet.kt`
 - `ui/components/`
   - `NuvioDialog.kt`
   - `NuvioDropDown.kt`
@@ -303,7 +304,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 196 in 51 files.
+`NuvioMenuRow`. 197 in 52 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -343,6 +344,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverMixScreen.kt` ×5
   - `DiscoverPageParts.kt`
   - `DiscoverScreenDialogs.kt`
+  - `PhoneMixOwn.kt`
 - `ui/screens/home/`
   - `GearSleepTimer.kt`
   - `HomeMixMenu.kt` ×5
@@ -501,7 +503,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 106 in 56 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 107 in 57 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -554,6 +556,7 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `DiscoverMixOwnScreen.kt`
   - `DiscoverStatsPage.kt` ×3
   - `DiscoverTasteScreen.kt` ×2
+  - `PhoneMixOwn.kt`
 - `ui/screens/party/`
   - `PartyUi.kt`
 - `ui/screens/player/`

@@ -137,12 +137,11 @@ fun MobileWrapRow(
     }
 }
 
-/** The detail page's buttons: a Row on a TV; on a phone Play takes a whole line and the rest sit centred below, on lines of about as many each. */
+/** A page's buttons: a Row on a TV; on a phone the first takes a whole line and the rest sit centred below, on lines of about as many each. */
 @Composable
 fun MobileActionRow(
     horizontalArrangement: androidx.compose.foundation.layout.Arrangement.Horizontal,
     verticalAlignment: androidx.compose.ui.Alignment.Vertical,
-    tvModifier: Modifier = Modifier,
     content: @Composable () -> Unit,
 ) {
     if (rememberIsMobileView()) {
@@ -166,7 +165,6 @@ fun MobileActionRow(
         }
     } else {
         androidx.compose.foundation.layout.Row(
-            modifier = tvModifier,
             horizontalArrangement = horizontalArrangement,
             verticalAlignment = verticalAlignment,
         ) { content() }

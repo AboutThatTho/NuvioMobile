@@ -14,9 +14,9 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.test.getUnclippedBoundsInRoot
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.DpRect
 import androidx.compose.ui.unit.dp
@@ -68,7 +68,7 @@ import java.io.File
 @Config(sdk = [34], qualifiers = "w411dp-h924dp-port-xhdpi", application = android.app.Application::class)
 class MobileDetailHeroTest {
     @get:Rule(order = 1) val compose = createComposeRule()
-    @get:Rule(order = 0) val touch = TabletPill()
+    @get:Rule(order = 0) val touch = TabletPill(byFinger = true)
 
     @Before fun touchscreen() = touch.touch()
 
@@ -138,12 +138,12 @@ class MobileDetailHeroTest {
         touch.picture(compose, "$name-movie")
         // The name is long enough to wrap; the lines under it stay in order, in the middle, and on the page.
         val play = at("Resume")
-        val lines = listOf(at("The Shop Around"), at("Adventure"), play, at("1940"), at("Julie Plec"), at("In a place where"))
+        val lines = listOf(at("The Shop Around"), at("1940"), play, at("Library"), at("In a place where"))
         lines.zipWithNext { above, below -> assertTrue("$above is over $below", below.top >= above.bottom - 1.dp) }
         lines.forEach { assertTrue("$it", it.left >= 0.dp && it.right <= wide.dp) }
         listOf(lines[0], lines[1], play).forEach { assertEquals(wide / 2, (it.left + it.right).value / 2, 2f) }
         val before = lines[0].top
-        compose.onRoot().performTouchInput { down(Offset(wide, 1000f)); repeat(8) { moveBy(Offset(0f, -60f), 16) }; up() }
+        compose.onRoot().performTouchInput { down(Offset(wide, 1000f)); repeat(8) { moveBy(Offset(0f, -30f), 100) }; up() }
         settle()
         assertTrue(at("The Shop Around").top < before)
         touch.picture(compose, "$name-scrolled")
@@ -160,10 +160,16 @@ class MobileDetailHeroTest {
     fun `on a tablet held upright`() = check("tablet", 800f)
 
     @Test
-    fun `a series has a button more, and none runs off the page`() {
+    fun `four buttons under Play, and the rest behind More`() {
         open(series = true)
         touch.picture(compose, "phone-series")
-        assertTrue(compose.onNodeWithContentDescription("Play Trailer", useUnmergedTree = true, ignoreCase = true).getUnclippedBoundsInRoot().right <= 411.dp)
+        assertTrue(at("More").right <= 411.dp)
+        compose.onNodeWithText("Shuffle").assertDoesNotExist()
+        compose.onNodeWithText("More").performClick()
+        settle(20)
+        touch.picture(compose, "phone-more")
+        compose.onNodeWithText("Shuffle").assertExists()
+        compose.onNodeWithText("Trailer", substring = true, ignoreCase = true).assertExists()
     }
 
     @Test

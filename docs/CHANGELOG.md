@@ -28,7 +28,12 @@ Everything since 1.3.0-beta.1.
 - Phones, and tablets held upright: Discover's picture shows its subject at the top of the page, with the title and buttons under it instead of over it.
 - Phones, and tablets held upright: Your Taste shows its picture at the top, with your picks and Your Stats at the bottom of the page.
 - Phones, and tablets held upright: a title's page shows the main part of its picture across the top, with the name at its foot and everything else on the plain page below.
-- Phones, and tablets held upright: a title's buttons sit in even, centered rows, and its year, country and ratings go on to a second line instead of running off the screen.
+- Phones, and tablets held upright: a title's page is much simpler. One line of facts, Play, up to four named buttons, three ratings and a short description; everything else is behind More.
+- Phones, and tablets held upright: the bar at the bottom has four pages and More, each with its name under it.
+- Phones, and tablets held upright: More slides up from the bottom, with your profile and Settings at the top and the rest of the pages under them.
+- Phones: opening a menu or a pop-up no longer hides the clock and moves the page up, so a menu opens right over its button. Nothing in it looks picked until you tap it.
+- Phones, and tablets held upright: Create Your Own Channel has one row for each choice, which opens as a menu, instead of five tight rows of buttons.
+- Phones, and tablets held upright: on Discover's Channels page the kinds of channel are in one menu, next to Create Your Own Channel.
 - Phones, and tablets held upright: the Back arrow on a title's page no longer covers the text when you scroll down.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.

@@ -71,6 +71,7 @@ import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.mobile.MobileTwoLines
 import com.nuvio.tv.mobile.mobilePageScroll
 import com.nuvio.tv.mobile.rememberIsCompact
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.youtube.tabStripEdgeFade
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -91,7 +92,7 @@ private const val SETTLE_MS = 500L
 private const val LINE_PREFIX = "own_"
 private const val FOCUS_MIX_IT = "own_mix_it"
 private val LABEL_MAX_WIDTH = 180.dp
-private val POSTER_HEIGHT = 186.dp
+internal val POSTER_HEIGHT = 186.dp
 
 data class DiscoverMixOwnState(
     val recipe: DiscoverMixRecipe = DiscoverMixRecipe(),
@@ -174,7 +175,7 @@ class DiscoverMixOwnViewModel @Inject constructor(
 internal fun discoverFamilyRecipe(recipe: DiscoverMixRecipe): DiscoverMixRecipe =
     recipe.copy(family = true, feel = if (recipe.feel in DISCOVER_NOT_FAMILY_FEELS) DiscoverMixFeel.ANY else recipe.feel)
 
-private data class OwnLine(val key: String, val label: Int, val options: List<Pair<String, Int>>, val chosen: String, val apply: (DiscoverMixRecipe, String) -> DiscoverMixRecipe)
+internal class OwnLine(val key: String, val label: Int, val options: List<Pair<String, Int>>, val chosen: String, val apply: (DiscoverMixRecipe, String) -> DiscoverMixRecipe)
 
 private fun ownLines(recipe: DiscoverMixRecipe): List<OwnLine> = listOf(
     OwnLine("decade", R.string.discover_premix_own_decade, DiscoverMixDecade.entries.map { it.code to it.labelRes }, recipe.decade.code) { r, c ->
@@ -245,12 +246,21 @@ fun DiscoverMixOwnScreen(
     fun requester(key: String) = requesters.getOrPut(key) { FocusRequester() }
     BackHandler { onBack() }
     LaunchedEffect(Unit) { viewModel.made.collect { onMade(it) } }
-    LaunchedEffect(Unit) { requester(LINE_PREFIX + "decade_" + state.recipe.decade.code).requestFocusAfterFrames() }
+    val upright = rememberIsMobileView()
+    LaunchedEffect(Unit) { if (!upright) requester(LINE_PREFIX + "decade_" + state.recipe.decade.code).requestFocusAfterFrames() }
 
     val recipe = state.recipe
     val picks = state.preview?.picks.orEmpty().take(DISCOVER_READY_SHOWS)
     val name = ownMixName(recipe)
     val lines = ownLines(recipe)
+    if (upright) {
+        PhoneMixOwn(
+            lines, picks, ownNote(state), canCreate = picks.isNotEmpty() && !state.making,
+            onChoose = { line, code -> viewModel.change { line.apply(it, code) } }, onCreate = { viewModel.mixIt(name) },
+            onStartOver = viewModel::startOver.takeIf { recipe != DiscoverMixRecipe(family = recipe.family) }
+        )
+        return
+    }
     val labelStyle = MaterialTheme.typography.titleMedium.copy(fontWeight = FontWeight.SemiBold)
     val labelWidth = ownLabelWidth(lines.map { stringResource(it.label) }, labelStyle)
     val scrolls = rememberIsCompact()

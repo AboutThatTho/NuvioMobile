@@ -753,7 +753,7 @@
     <string name="phone_same_menu">"Zijbalk synchroniseren met tv"</string>
     <string name="phone_same_menu_on">"Dit apparaat en je tv delen dezelfde pagina's, volgorde en openingspagina."</string>
     <string name="phone_same_menu_off">"Dit apparaat heeft eigen pagina's, een eigen volgorde en openingspagina."</string>
-    <string name="phone_own_menu_bar">"De eerste vijf pagina's vormen de balk onderaan."</string>
+    <string name="phone_own_menu_bar">"De eerste vier pagina's vormen de balk onderaan."</string>
     <string name="phone_menu_about">"De pagina\'s in de app, hun volgorde en de pagina waarop de app opent. Een pagina die uit staat, staat overal uit."</string>
     <string name="phone_menu_pages_hint">"Tik op een pagina om die aan of uit te zetten. De pijlen verplaatsen die omhoog of omlaag."</string>
     <string name="phone_menu_start_hint">"De app opent de volgende keer op deze pagina."</string>

@@ -750,7 +750,7 @@
     <string name="phone_same_menu">"साइडबार को टीवी से सिंक करें"</string>
     <string name="phone_same_menu_on">"इस डिवाइस और आपके टीवी पर एक जैसे पेज, क्रम और शुरुआती पेज रहते हैं।"</string>
     <string name="phone_same_menu_off">"इस डिवाइस के अपने पेज, क्रम और शुरुआती पेज हैं।"</string>
-    <string name="phone_own_menu_bar">"पहले पाँच पेज सबसे नीचे वाली बार में दिखते हैं।"</string>
+    <string name="phone_own_menu_bar">"पहले चार पेज सबसे नीचे वाली बार में दिखते हैं।"</string>
     <string name="phone_menu_about">"ऐप के पेज, उनका क्रम और वह पेज जिस पर ऐप खुलता है। बंद किया गया पेज हर जगह बंद रहता है।"</string>
     <string name="phone_menu_pages_hint">"किसी पेज को चालू या बंद करने के लिए उस पर टैप करें। तीर उसे ऊपर या नीचे ले जाते हैं।"</string>
     <string name="phone_menu_start_hint">"अगली बार शुरू होने पर ऐप इसी पेज पर खुलेगा।"</string>

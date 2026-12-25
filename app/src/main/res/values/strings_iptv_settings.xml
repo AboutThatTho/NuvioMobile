@@ -757,7 +757,7 @@
     <string name="phone_same_menu">"Sync Sidebar With TV"</string>
     <string name="phone_same_menu_on">"This device and your TV share the same pages, order and opening page."</string>
     <string name="phone_same_menu_off">"This device has its own pages, order and opening page."</string>
-    <string name="phone_own_menu_bar">"The first five pages are the bar at the bottom."</string>
+    <string name="phone_own_menu_bar">"The first four pages are the bar at the bottom."</string>
     <string name="phone_menu_about">"The pages in the app, their order, and the page it opens on. A page that's off is off everywhere."</string>
     <string name="phone_menu_pages_hint">"Tap a page to turn it on or off. The arrows move it up or down."</string>
     <string name="phone_menu_start_hint">"The app opens on this page the next time it starts."</string>
