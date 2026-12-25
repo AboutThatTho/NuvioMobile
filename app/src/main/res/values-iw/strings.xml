@@ -492,7 +492,6 @@
     <string name="settings_layout">תצוגה</string>
     <string name="settings_content_discovery">תוכן וגילוי</string>
     <string name="settings_content_discovery_subtitle">תוספים, פלאגינים, קטלוגים ומקורות גילוי</string>
-    <string name="settings_content_discovery_addons_subtitle">ניהול תוספים, סדר קטלוג ואוספים</string>
     <string name="settings_content_discovery_plugins_subtitle">ניהול מאגרים וספקי מקורות</string>
     <string name="settings_plugins">פלאגינים</string>
     <string name="settings_plugins_subtitle">מאגרים וספקים</string>
@@ -3266,7 +3265,6 @@
 
     <!-- Contributor role badges -->
     <string name="contributor_role_translator">תרגום</string>
-    <string name="contributor_role_maintainer">תחזוקה</string>
 
     <!-- Network / safe API errors -->
     <string name="network_error_empty_response_body">גוף תגובה ריק</string>
