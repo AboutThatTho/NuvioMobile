@@ -972,6 +972,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
 - `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
+- `ThemeUploadPage.kt`: ThemeUploadPage()
 - `TopBarEditor.kt`: TopBarEditor(), movedTo()
 - `VpnIptvOutsideRow.kt`: VpnIptvOutsideRow()
 - `VpnPhoneDialog.kt`: VpnPhoneDialog()
@@ -1415,6 +1416,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsScreenTest.kt`: SettingsScreenTest
 - `ThemePicturesTest.kt`: ThemePicturesTest
 - `ThemeSamplePageTest.kt`: ThemeSamplePageTest
+- `ThemeUploadPageTest.kt`: ThemeUploadPageTest
 - `TopBarEditorTest.kt`: TopBarEditorTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/setup
@@ -3770,7 +3772,6 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemeColorPicker.kt`: ThemeColorPicker()
 - `ThemeSettingsScreen.kt`: ThemeSettingsScreen(), ThemeSettingsContent()
 - `ThemeSettingsViewModel.kt`: ThemeSettingsUiState, ThemeSettingsEvent, ThemeSettingsViewModel
-- `ThemeUploadPage.kt`: ThemeUploadPage()
 - `TmdbSettingsScreen.kt`: TmdbSettingsScreen(), TmdbSettingsContent()
 - `TmdbSettingsViewModel.kt`: TmdbSettingsViewModel, TmdbSettingsUiState, TmdbSettingsEvent
 - `TrackingProviderDialogs.kt`: TraktAccountDialog(), SimklAccountDialog(), TrackingDeviceAuthContent(), ConnectedTrackingAccountDialog(), ConnectedTrackingAccountContent(), TrackingDialogBrand, formatTrackingDuration(), SimklRewatchUpgradeDialog()
