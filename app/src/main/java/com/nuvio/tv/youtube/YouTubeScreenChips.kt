@@ -1,5 +1,9 @@
 package com.nuvio.tv.youtube
 
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.withFrameNanos
 import com.nuvio.tv.ui.components.NuvioRoundButton
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.ScrollState
@@ -66,7 +70,14 @@ internal fun TabChip(
     // A hold is the OK key's long-press repeat; its release must not also select the tab.
     var held by remember { mutableStateOf(false) }
     var longFired by remember { mutableStateOf(false) }
+    // The open tab can be past the strip's edge as the page opens (nuTube remembers it), or after a tap in a menu.
+    val inView = remember { BringIntoViewRequester() }
+    if (selected) LaunchedEffect(Unit) {
+        withFrameNanos { }
+        inView.bringIntoView()
+    }
     val wired = modifier
+            .bringIntoViewRequester(inView)
             .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .focusProperties {
                 if (upFocusRequester != null) up = upFocusRequester

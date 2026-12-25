@@ -399,8 +399,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `DiscoverStatsPage.kt` ×2
   - `DiscoverTasteScreen.kt` ×3
 - `ui/screens/library/`
-  - `LibraryScreen.kt` ×2
-  - `LibrarySelectors.kt`
+  - `LibraryScreen.kt`
+  - `LibrarySelectors.kt` ×2
 - `ui/screens/player/`
   - `SubtitleSlots.kt` ×2
 - `ui/screens/settings/`

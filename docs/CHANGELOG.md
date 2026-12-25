@@ -33,6 +33,10 @@ Everything since 1.3.0-beta.1.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
 - Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.
+- nuTube: the tab you are on is always in view when the page opens, also when it is far along the row.
+- Phones, and tablets held upright: Cloud Library's Refresh is an icon, so the Downloads button beside it fits.
+- Phones, and tablets held upright: the message about a playlist or guide that couldn't update fits the screen.
+- Phones, and tablets held upright: Discover's tabs are easier to read over a bright picture.
 - Phones and tablets: the title and buttons over a Short are easier to read on a bright video.
 - Themes you add on one device are kept when another device on the same profile has themes of its own.
 - nuTube's channel, comment and Shorts buttons match the rest of the app and follow your theme.

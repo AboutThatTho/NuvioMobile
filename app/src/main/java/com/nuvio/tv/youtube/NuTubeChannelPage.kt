@@ -224,7 +224,7 @@ internal fun NuTubeChannelHeader(
         NuTubePinnedChannels.isPinned(context, channel.id)
     }
     Column(
-        Modifier.fillMaxWidth().padding(start = CARD_EDGE, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.lg).fillMaxWidth(0.6f),
+        Modifier.fillMaxWidth().padding(start = CARD_EDGE, end = CARD_EDGE, top = NuvioTheme.spacing.xs, bottom = NuvioTheme.spacing.lg),
         verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.lg)) {
