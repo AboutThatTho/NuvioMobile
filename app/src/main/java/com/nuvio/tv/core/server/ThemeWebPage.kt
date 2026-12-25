@@ -158,6 +158,7 @@ function made() {
     if (k === 'background') { delete t.pageLight; t.effects.litPages = false; }
     if (k === 'card') { delete t.colors.inset; delete t.pages; }
   });
+  if (picked.accent || picked.card) t.colors.highlight = 'mix(' + el('c-card').value + ', accent, 20)'; // A highlighted row
   CORNERS.filter(k => picked[k]).forEach(k => { const v = +el('r-' + k).value; t.shapes[k] = v === 40 && k !== 'dialogs' ? 'round' : v; });
   t.effects.glow = el('glow').checked;
   return JSON.stringify(t, null, 2);
