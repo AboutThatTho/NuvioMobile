@@ -2,6 +2,7 @@
 
 package com.nuvio.tv.ui.screens.addon
 
+import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rowDragHandle
 import com.nuvio.tv.ui.components.NuvioRowButton
 import com.nuvio.tv.ui.components.NuvioSwitchButton
@@ -130,6 +131,7 @@ fun CatalogOrderScreen(
         }
         Spacer(modifier = Modifier.height(NuvioTheme.spacing.lg))
     }
+    val side = if (rememberIsCompact()) NuvioTheme.spacing.lg else NuvioTheme.spacing.xxxl
     val pinToMoveNotice = stringResource(R.string.catalog_order_pin_to_move_toast)
     var pinnedNoticeMessage by remember { mutableStateOf<String?>(null) }
     var pinnedNoticeNonce by remember { mutableIntStateOf(0) }
@@ -155,7 +157,7 @@ fun CatalogOrderScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.xl),
+                        .padding(horizontal = side, vertical = NuvioTheme.spacing.xl),
                 ) {
                     CatalogOrderHeader(
                         followAddonsOrder = uiState.followAddonsOrder,
@@ -177,7 +179,7 @@ fun CatalogOrderScreen(
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
-                        .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.xl),
+                        .padding(horizontal = side, vertical = NuvioTheme.spacing.xl),
                 ) {
                     CatalogOrderHeader(
                         followAddonsOrder = uiState.followAddonsOrder,
@@ -211,8 +213,8 @@ fun CatalogOrderScreen(
                     modifier = Modifier.fillMaxSize().settingsArrowRoom(reorderScrollState),
                     scrollState = reorderScrollState,
                     contentPadding = PaddingValues(
-                        start = NuvioTheme.spacing.xxxl,
-                        end = NuvioTheme.spacing.xxxl,
+                        start = side,
+                        end = side,
                         top = NuvioTheme.spacing.xl,
                         bottom = NuvioTheme.spacing.xxxl,
                     ),
@@ -259,7 +261,7 @@ fun CatalogOrderScreen(
             exit = fadeOut(),
             modifier = Modifier
                 .align(Alignment.BottomCenter)
-                .padding(horizontal = NuvioTheme.spacing.xxxl, vertical = NuvioTheme.spacing.xl),
+                .padding(horizontal = side, vertical = NuvioTheme.spacing.xl),
         ) {
             val visibleMessage = pinnedNoticeMessage ?: return@AnimatedVisibility
             Surface(

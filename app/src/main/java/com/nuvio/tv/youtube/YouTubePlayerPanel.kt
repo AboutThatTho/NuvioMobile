@@ -575,7 +575,7 @@ private fun RecommendationCard(
                 }
             } else Modifier)
             .width(220.dp)
-            .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg)
+            .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg) // theme-check: ok: a card in the player's panel
             .nuTubeHoldOk(onHold)
             .mobileHold(onHold)
             .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
@@ -643,7 +643,7 @@ private fun ChannelRecommendationCard(
                 }
             } else Modifier)
             .width(220.dp)
-            .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg)
+            .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg) // theme-check: ok: a card in the player's panel
             .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
             .focusable(interactionSource = interaction)
     ) {
