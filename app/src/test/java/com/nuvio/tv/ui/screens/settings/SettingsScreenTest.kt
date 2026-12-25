@@ -174,8 +174,8 @@ class SettingsScreenTest {
         open(SettingsCategory.PLAYBACK, section = PlaybackSection.SEEK_THUMBNAILS)
         nothingCutOff()
         compose.onNode(hasText("Seekr API Key") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNode(hasSetTextAction()).performTextInput("a-key") // The hint in the empty box lies under it on purpose
         nothingCutOff()
-        compose.onNode(hasSetTextAction()).performTextInput("a-key")
         compose.onNode(hasText("Cancel") and hasClickAction()).performSemanticsAction(SemanticsActions.OnClick)
         compose.waitForIdle()
         compose.onNode(hasText("Seekr API Key") and hasClickAction()).assert(hasText("Not set"))

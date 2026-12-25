@@ -123,7 +123,7 @@ private fun SeekrKeyRow(enabled: Boolean) {
     SettingsActionRow(
         title = stringResource(R.string.iptv_thumbs_seekr_key),
         subtitle = stringResource(R.string.iptv_thumbs_seekr_key_desc),
-        value = stringResource(if (key.isEmpty()) R.string.sub_not_set else R.string.web_source_added),
+        value = maskApiKey(key, stringResource(R.string.mdblist_not_set)),
         enabled = enabled,
         leadingIcon = Icons.Default.Key,
         onClick = { editing = true }
