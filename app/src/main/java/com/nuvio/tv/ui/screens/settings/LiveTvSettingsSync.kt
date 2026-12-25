@@ -261,7 +261,7 @@ internal fun BackupsOnTvDialog(
         }
         if (!list.isNullOrEmpty()) {
             LazyColumn(
-                modifier = Modifier.heightIn(max = 360.dp),
+                modifier = Modifier.weight(1f, fill = false).heightIn(max = 360.dp), // Close keeps its room under a full list
                 verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xxs)
             ) {
                 itemsIndexed(list, key = { _, s -> s.ref }) { i, s ->
