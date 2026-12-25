@@ -69,12 +69,17 @@ jobs:
         run: |
           set -o pipefail
           chmod +x gradlew
-          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2 \
-            -Dorg.gradle.jvmargs="-Xmx14336m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
-            -Pkotlin.compiler.execution.strategy=in-process \
-            -PlivetvVersionName="${{ steps.version.outputs.version }}" \
-            -PlivetvVersionCode="${{ steps.version.outputs.code }}" \
-            -PlivetvUpdateRepo=AboutThatTho/NuvioMobile 2>&1 | tee build.log
+          # Two runs (as Nuvio Launcher builds), so the compiler's memory is given back before R8 shrinks the app.
+          build() {
+            ./gradlew --console=plain "$@" --stacktrace --no-daemon --build-cache \
+              -Dorg.gradle.jvmargs="-Xmx11g -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
+              -Pkotlin.compiler.execution.strategy=in-process \
+              -PlivetvVersionName="${{ steps.version.outputs.version }}" \
+              -PlivetvVersionCode="${{ steps.version.outputs.code }}" \
+              -PlivetvUpdateRepo=AboutThatTho/NuvioMobile
+          }
+          { build --max-workers=2 :app:transformFullReleaseClassesWithAsm :app:mergeFullReleaseJavaResource :app:lintVitalFullRelease \
+              && build --max-workers=1 :app:assembleFullRelease; } 2>&1 | tee build.log
 
       - name: Show compile errors
         if: failure()
