@@ -349,7 +349,7 @@ internal object ListChannels {
             name = channel.name,
             tvgId = null,
             tvgName = null,
-            logo = null,
+            logo = NuvioChannels.logoOf(channel.id),
             groupId = NUVIO_CHANNELS_GROUP,
             group = NUVIO_CHANNELS_GROUP,
             number = NuvioChannels.numberOf(channel.id) ?: LIST_CHANNEL_NUMBER_BASE,

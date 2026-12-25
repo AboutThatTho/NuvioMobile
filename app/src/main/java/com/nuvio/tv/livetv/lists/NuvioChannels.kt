@@ -232,8 +232,69 @@ object NuvioChannels {
     private val http by lazy { OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build() }
     private var prefs: SharedPreferences? = null
 
+    private var logoDir: java.io.File? = null
+
     internal fun init(context: Context) {
         if (prefs == null) prefs = context.applicationContext.getSharedPreferences("nuvio_channels", Context.MODE_PRIVATE)
+        if (logoDir == null) {
+            val dir = java.io.File(context.applicationContext.filesDir, "nuvio_channel_logos/$LOGO_VERSION").also { it.mkdirs() }
+            logoDir = dir
+            Thread({ defs.forEach { d -> runCatching { drawLogo(d, java.io.File(dir, "${d.id}.png")) } } }, "nuvio-channel-logos").start()
+        }
+    }
+
+    /** The channel's logo (drawn on the TV the first time: its short name on a colour of its own), once it exists. */
+    fun logoOf(id: String): String? {
+        val file = java.io.File(logoDir ?: return null, id.removePrefix(ID_PREFIX) + ".png")
+        return if (file.exists()) android.net.Uri.fromFile(file).toString() else null
+    }
+
+    private const val LOGO_VERSION = "v1"
+
+    /** Short marks for the logos; the others use the channel's initials. */
+    private val marks = mapOf(
+        "dbz247" to "DBZ", "toonami" to "TOONAMI", "dbgt" to "GT", "daima" to "DAIMA", "dbsuper" to "SUPER", "dbmovies" to "DB\nMOVIES",
+        "mha" to "MHA", "demonslayer" to "DEMON\nSLAYER", "ghibli" to "GHIBLI", "marvel" to "MARVEL", "lucy" to "LUCY", "twilightzone" to "TWILIGHT\nZONE",
+        "unsolved" to "UNSOLVED", "kungfu" to "KUNG\nFU", "dawsons" to "DAWSON'S", "nick" to "NICK", "snick" to "SNICK", "cartoonnetwork" to "CN",
+        "tgif" to "TGIF", "saturday" to "SAT\nAM", "anime90s" to "90s\nANIME", "adultswim" to "[as]", "blacksitcoms" to "CLASSIC\nSITCOMS",
+        "martin" to "MARTIN", "freshprince" to "FRESH\nPRINCE", "seinfeld" to "SEINFELD", "simpsons" to "SIMPSONS", "futurama" to "FUTURAMA",
+        "xfiles" to "X", "truecrime" to "TRUE\nCRIME", "forensic" to "FORENSIC\nFILES", "mob" to "MOB", "hood" to "HOOD\nCLASSICS",
+        "sopranos" to "SOPRANOS", "thewire" to "THE\nWIRE", "lawandorder" to "L&O", "starwars" to "STAR\nWARS", "kaiju" to "KAIJU",
+        "batman" to "BATMAN", "spiderman" to "SPIDEY", "horror" to "HORROR", "unexplained" to "?", "twinpeaks" to "TWIN\nPEAKS",
+        "pokemon" to "POKÉ", "naruto" to "NARUTO", "onepiece" to "ONE\nPIECE", "tarantino" to "QT", "friends" to "FRIENDS", "boondocks" to "BOON\nDOCKS",
+    )
+
+    private fun drawLogo(d: Def, file: java.io.File) {
+        if (file.exists()) return
+        val size = 256
+        val bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.ARGB_8888)
+        val c = android.graphics.Canvas(bmp)
+        val hue = ((d.id.hashCode() and 0x7fffffff) % 360).toFloat()
+        val top = android.graphics.Color.HSVToColor(floatArrayOf(hue, 0.72f, 0.78f))
+        val bottom = android.graphics.Color.HSVToColor(floatArrayOf((hue + 28f) % 360f, 0.85f, 0.42f))
+        val bg = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            shader = android.graphics.LinearGradient(0f, 0f, size.toFloat(), size.toFloat(), top, bottom, android.graphics.Shader.TileMode.CLAMP)
+        }
+        c.drawRoundRect(android.graphics.RectF(8f, 8f, size - 8f, size - 8f), 44f, 44f, bg)
+        val lines = (marks[d.id] ?: d.name.split(' ').filter { it.isNotBlank() }.take(2).joinToString("") { it.take(1) }.uppercase()).split('\n')
+        val text = android.graphics.Paint(android.graphics.Paint.ANTI_ALIAS_FLAG).apply {
+            color = android.graphics.Color.WHITE
+            typeface = android.graphics.Typeface.create(android.graphics.Typeface.SANS_SERIF, android.graphics.Typeface.BOLD)
+            textAlign = android.graphics.Paint.Align.CENTER
+            setShadowLayer(6f, 0f, 2f, 0x66000000)
+        }
+        // As big as fits: the widest line fills 80% of the badge.
+        var px = 120f
+        fun widest(): Float { text.textSize = px; return lines.maxOf { text.measureText(it) } }
+        while (px > 20f && (widest() > size * 0.8f || px * lines.size * 1.05f > size * 0.7f)) px -= 4f
+        text.textSize = px
+        val lineH = px * 1.02f
+        val firstBase = size / 2f - (lineH * (lines.size - 1)) / 2f + px * 0.36f
+        lines.forEachIndexed { i, l -> c.drawText(l, size / 2f, firstBase + i * lineH, text) }
+        val tmp = java.io.File(file.parentFile, file.name + ".tmp")
+        tmp.outputStream().use { bmp.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, it) }
+        tmp.renameTo(file)
+        bmp.recycle()
     }
 
     /** A Titles list's items: each pick found on Cinemeta, in the lineup's order. Picks that can't be found are left out. */
