@@ -65,6 +65,7 @@ internal fun YouTubeSettingsContent(
     var volumeOffset by remember { mutableStateOf(YouTubeSettings.volumeOffsetDb(context)) }
     var hiddenTabs by remember { mutableStateOf(YouTubeSettings.hiddenTabs(context)) }
     var autoplay by remember { mutableStateOf(YouTubeSettings.autoplayNext(context)) }
+    var keepPlaying by remember { mutableStateOf(YouTubeSettings.keepPlayingOnBack(context)) }
     var autoSubtitles by remember { mutableStateOf(YouTubeSettings.autoSubtitles(context)) }
     var preview by remember { mutableStateOf(YouTubeSettings.previewMode(context)) }
     var sponsorNotice by remember { mutableStateOf(YouTubeSettings.sponsorNotice(context)) }
@@ -193,6 +194,15 @@ internal fun YouTubeSettingsContent(
                 onToggle = {
                     autoplay = !autoplay
                     YouTubeSettings.setAutoplayNext(context, autoplay)
+                }
+            )
+            SettingsToggleRow(
+                title = stringResource(R.string.media_keep_video_playing),
+                subtitle = stringResource(R.string.media_keep_video_playing_hint),
+                checked = keepPlaying,
+                onToggle = {
+                    keepPlaying = !keepPlaying
+                    YouTubeSettings.setKeepPlayingOnBack(context, keepPlaying)
                 }
             )
             com.nuvio.tv.youtube.NuTubeStillWatchingSettingRow() // "Are you still watching?"

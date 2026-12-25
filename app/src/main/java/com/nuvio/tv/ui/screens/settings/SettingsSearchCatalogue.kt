@@ -306,9 +306,11 @@ internal fun settingsSearchCatalogue(
         row(R.string.dls_song_quality, R.string.dls_song_quality_hint)
         row(R.string.dls_drive, R.string.dls_drive_hint)
     }
+    group(SettingsCategory.YOUTUBE) {
+        row(R.string.media_keep_video_playing, R.string.media_keep_video_playing_hint)
+    }
     group(SettingsCategory.MUSIC) {
         row(R.string.music_integrations_title, R.string.music_integrations_subtitle)
-        row(R.string.media_keep_video_playing, R.string.media_keep_video_playing_hint)
         row(R.string.music_settings_audio_quality)
         row(R.string.music_settings_autoplay, R.string.music_settings_detail_radio)
         row(R.string.music_settings_track_transition, R.string.music_settings_detail_gapless)
