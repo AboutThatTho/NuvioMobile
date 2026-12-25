@@ -280,6 +280,13 @@ class AuthManager @Inject constructor(
         }
     }
 
+    /** The Nuvio login as a server can check it, or null when signed out. [renew] gets a new one first. */
+    suspend fun accessToken(renew: Boolean): String? {
+        val session = auth.currentSessionOrNull() ?: return null
+        if (renew) refreshCurrentSessionSerialized(observedRefreshToken = session.refreshToken, reason = "Login refused")
+        return auth.currentSessionOrNull()?.accessToken
+    }
+
     suspend fun refreshSessionIfJwtExpired(error: Throwable): Boolean {
         if (!error.isJwtExpiredAuthError()) return false
         val refreshToken = auth.currentSessionOrNull()?.refreshToken?.takeIf { it.isNotBlank() }

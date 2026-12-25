@@ -249,6 +249,16 @@ export async function keep(ask) {
   return {};
 }
 
+/** A device stops syncing. The saved copy stays for the others, or for the recovery code. */
+export async function leave(ask) {
+  const { db, device } = ask;
+  await db.batch([
+    db.prepare("DELETE FROM records WHERE vault = ? AND name = ?").bind(device.vault, "device." + device.id),
+    db.prepare("DELETE FROM devices WHERE id = ?").bind(device.id),
+  ]);
+  return {};
+}
+
 const eraseSteps = (db, where, ...values) => [
   db.prepare(`DELETE FROM records WHERE vault IN (SELECT id FROM vaults WHERE ${where})`).bind(...values),
   db.prepare(`DELETE FROM devices WHERE vault IN (SELECT id FROM vaults WHERE ${where})`).bind(...values),

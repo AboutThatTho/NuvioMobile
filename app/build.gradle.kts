@@ -422,6 +422,15 @@ android.defaultConfig.buildConfigField(
     "String", "GOOGLE_DRIVE_CLIENT_SECRET", "\"${localProperties.getProperty("GOOGLE_DRIVE_CLIENT_SECRET", "")}\""
 )
 
+// Our own Setup Sync server (backend/sync). Empty: Setup Sync keeps the setup in Google Drive.
+android.defaultConfig.buildConfigField(
+    "String", "SETUP_SYNC_URL", "\"${localProperties.getProperty("SETUP_SYNC_URL", "")}\""
+)
+// The key that server asks for (its APP_KEYS secret), so other apps don't use it. Never commit it.
+android.defaultConfig.buildConfigField(
+    "String", "SETUP_SYNC_APP_KEY", "\"${localProperties.getProperty("SETUP_SYNC_APP_KEY", "")}\""
+)
+
 // The Nuvio version this fork is built on ("1.1.0-beta.4"), before the fork's own build number is
 // added: addons and their proxies see exactly what official Nuvio sends ("Nuvio/1.1.0-beta.4").
 android.defaultConfig.buildConfigField(

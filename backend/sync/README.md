@@ -2,9 +2,10 @@
 
 A small Cloudflare Worker with one D1 database. It keeps each person's setup **locked on their own device before it is sent**, and passes the key between their devices without being able to open it. A copy of the whole database shows no playlist, login, setting, profile name or device name.
 
-Not deployed yet, and the app doesn't use it yet.
+Not deployed yet. The app uses it when it is built with `SETUP_SYNC_URL` (in `local.properties`); without it, Setup Sync stays on Google Drive. The app's side is `livetv/sync/SetupVault.kt` and `SetupLock.kt`.
 
 - **Test:** `npm test` (needs Node 22.13 or newer, nothing to install)
+- **Test the app against it:** `node tools/serve.js`, then `SETUP_SYNC_TEST_URL=http://127.0.0.1:8799 ./gradlew :app:testFullDebugUnitTest --tests '*SetupVaultServerTest'` (skipped without that address)
 - **Deploy:** `npm run deploy`; for test builds of the app, `npm run deploy:test`
 
 ## First time
@@ -12,7 +13,10 @@ Not deployed yet, and the app doesn't use it yet.
 1. `npx wrangler@4 login`
 2. `npx wrangler@4 d1 create nuvio-launcher-sync`, and put the ID it prints in `wrangler.jsonc`. The same for `nuvio-launcher-sync-test`.
 3. `npx wrangler@4 secret put OWNER_SECRET` (and again with `--env test`): 40 or more random characters. **Keep a copy in a password manager.** Without the same secret no account finds its saved setup again when it adds a device.
-4. `npm run deploy`
+4. `npx wrangler@4 secret put APP_KEYS`: a long random key our builds send, so other apps can't use this server. The same key goes in the repository's secret `SETUP_SYNC_APP_KEY`, never in the code. Without `APP_KEYS` every app is let in.
+5. `npm run deploy`, then put the address it prints in the repository's variable `SETUP_SYNC_URL`.
+
+**Changing the app key:** put both in `APP_KEYS`, separated by a comma, ship an update with the new one, and take the old one out once few people still have the old version. The key is inside every APK, so it only keeps honest apps away. What keeps the load down are the limits below, and what keeps setups private is their own lock: neither depends on this key.
 
 Test builds use the test server only: their signing key is public in this repository.
 
@@ -39,7 +43,7 @@ x-time
 base64url(SHA-256(body))
 ```
 
-Devices the server knows also send `x-device`. The two rows marked *login* send `Authorization: Bearer <Nuvio access token>` instead. Everything binary is base64url without `=`. A refusal is `{"error": "..."}`; `clock` also has `now`, for a TV whose clock is wrong.
+Every request has our app's key in `x-app`. Devices the server knows also send `x-device`. The two rows marked *login* send `Authorization: Bearer <Nuvio access token>` instead. Everything binary is base64url without `=`. A refusal is `{"error": "..."}`; `clock` also has `now`, for a TV whose clock is wrong.
 
 | Request | Who | Sends | Gets |
 |---|---|---|---|
@@ -58,6 +62,7 @@ Devices the server knows also send `x-device`. The two rows marked *login* send 
 | `PUT /v1/code` | in | `epoch`, `codeProof`, `wrappedKey` | |
 | `POST /v1/key` | in | `epoch`, `change`, `keyProof`, `codeProof`?, `wrappedKey`?, `keys`, `records` | takes out every device not in `keys` |
 | `POST /v1/keep` | in | | undoes someone's Start Over |
+| `POST /v1/leave` | in | | this device stops syncing; the rest stays |
 | `DELETE /v1/vault` | in | | erases everything now |
 
 Records: `shared` (the setup, up to 1.9 million characters; the copy before the last save is `shared.previous`), `devices` (the list of devices), and `device.<id>` (one device's own choices, up to 200,000).
@@ -69,11 +74,10 @@ The server can't check these, and the promise rests on them.
 - **Key:** 32 random bytes made on the first device. From it, with HKDF-SHA-256 and a different label each: the record key and `keyProof` (32 bytes).
 - **Recovery code:** 128 random bits. From it, the same way: the key that wraps the sync key, and `codeProof`. Never let someone pick their own code.
 - **Records:** compress, pad to a fixed step, then AES-256-GCM with a new random nonce. Bind the record's name, version and epoch into it, and refuse a record whose version is lower than the last one seen.
-- **Adding by QR code:** the waiting device shows its ID, its public key for receiving, and 32 random bytes that never go to the server. The phone seals the key for that public key together with those bytes, so neither side can be fooled by the server.
-- **Adding from TV to TV:** `hello` is a hash of the new device's public key and a random number. `reply` is the other TV's public key and its own random number. Only then `reveal` opens the hash. Both show six digits made from all four, and the person compares them. The approving TV checks `reveal` against `hello` first.
-- **Changing the key** (removing a device): take the other devices' public keys from the locked `devices` record, **never from the server**, which could add one of its own. Lock the new key with the old one inside the seal, so the others know it came from a device of theirs.
+- **Adding a device:** `hello` is a hash of the new device's public key and a random number. `reply` is the other TV's public key and its own random number. Only then `reveal` opens the hash. Both show six digits made from all four, and the person confirms on **both** that they match: the new device uses no key before that, since the server could have sent its own. The approving TV checks `reveal` against `hello` first.
+- **Changing the key** (removing a lost device; the app can't do this yet): take the other devices' public keys from the locked `devices` record, **never from the server**, which could add one of its own. Lock the new key with the old one inside the seal, so the others know it came from a device of theirs.
 - **After a Nuvio password change or a new login:** nothing. Sync doesn't depend on either.
 
 ## Limits
 
-20 devices, 3 waiting at a time for 10 minutes, and 3 Start Overs in seven days. A Nuvio login is checked against Nuvio's published key and must be unexpired. While it is valid, someone who had taken over this server could use a login sent at that moment, so the app sends it only for the two *login* requests.
+120 requests a minute from one address and from one device, 10 with a Nuvio login. 20 devices, 3 waiting at a time for 10 minutes, and 3 Start Overs in seven days. A Nuvio login is checked against Nuvio's published key and must be unexpired. While it is valid, someone who had taken over this server could use a login sent at that moment, so the app sends it only for the two *login* requests.

@@ -1,5 +1,5 @@
 // Setup Sync's server. It keeps what a person saves, locked on their own device, and can't open it (see README.md).
-import { checkSignature, nuvioOwner, Refused } from "./auth.js";
+import { checkSignature, nuvioOwner, Refused, sha256 } from "./auth.js";
 import * as vault from "./vault.js";
 
 const MAX_REQUEST = 8_000_000;
@@ -29,14 +29,24 @@ const routes = [
   ["PUT", /^\/v1\/code$/, "joined", vault.setCode],
   ["POST", /^\/v1\/key$/, "joined", vault.changeKey],
   ["POST", /^\/v1\/keep$/, "joined", vault.keep],
+  ["POST", /^\/v1\/leave$/, "joined", vault.leave],
   ["DELETE", /^\/v1\/vault$/, "joined", vault.erase],
 ];
+
+/** Whether our app is asking. It keeps other apps from using this server; it protects nobody's data, as it is in every APK. */
+async function ourApp(request, env) {
+  const keys = (env.APP_KEYS ?? "").split(",").map((k) => k.trim()).filter(Boolean);
+  if (!keys.length) return true;
+  const given = await sha256(request.headers.get("x-app") ?? "");
+  return (await Promise.all(keys.map(sha256))).includes(given);
+}
 
 async function handle(request, env, now) {
   const url = new URL(request.url);
   const route = routes.find(([method, path]) => method === request.method && path.test(url.pathname));
   if (!route) throw new Refused(404, "not-here");
   const [, path, who, action] = route;
+  if (!(await ourApp(request, env))) throw new Refused(403, "app");
   if (Number(request.headers.get("content-length") ?? 0) > MAX_REQUEST) throw new Refused(413, "too-big");
   // The address is only counted, by Cloudflare, to stop floods. It isn't kept.
   await limit(who === "login" ? env.LOGIN_LIMIT : env.LIMIT, request.headers.get("cf-connecting-ip") ?? "unknown");
@@ -60,6 +70,7 @@ async function handle(request, env, now) {
     ask.device = await vault.findDevice(env.DB, request.headers.get("x-device"), now);
     if (!ask.device) throw new Refused(401, "unknown-device");
     await checkSignature(request, url, text, ask.device.sign_key, now);
+    await limit(env.LIMIT, ask.device.id); // and each device, wherever it asks from
     if (ask.device.joined !== (who === "joined" ? 1 : 0)) throw new Refused(403, "not-now");
   }
   return answer(await action(ask));

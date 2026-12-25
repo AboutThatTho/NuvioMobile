@@ -286,6 +286,24 @@ test("Delete Saved Setup leaves nothing", async () => {
   assert.deepEqual(["vaults", "devices", "records"].flatMap(rows), []);
 });
 
+test("only our app is let in, with the old key and the new one while it changes", async () => {
+  env.APP_KEYS = "old-key, new-key";
+  const from = (key) => worker.fetch(new Request("https://sync.test/v1/state", { headers: key ? { "x-app": key } : {} }), env).then((r) => r.json());
+  for (const key of [undefined, "other", "old-key, new-key"]) assert.equal((await from(key)).error, "app");
+  for (const key of ["old-key", "new-key"]) assert.equal((await from(key)).error, "unknown-device");
+});
+
+test("a device that leaves is out, and the others keep the setup", async () => {
+  const tv = await start();
+  await save(tv, "shared", 0, 1, "one");
+  const phone = await join();
+  await ask(phone, "POST", "/v1/join/finish", { keyProof: await proof("key1") });
+  await save(phone, "device." + phone.id, 0, 1, "mine");
+  assert.equal((await ask(phone, "POST", "/v1/leave", {})).status, 200);
+  assert.equal((await ask(phone, "GET", "/v1/state")).error, "unknown-device");
+  assert.deepEqual((await ask(tv, "GET", "/v1/state")).records, [{ name: "shared", version: 1, epoch: 1 }]);
+});
+
 test("floods are turned away, and strange requests answered plainly", async () => {
   const tv = await start();
   env.LIMIT = { limit: async () => ({ success: false }) };
