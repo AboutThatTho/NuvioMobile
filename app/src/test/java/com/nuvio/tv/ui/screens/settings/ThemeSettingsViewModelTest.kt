@@ -42,6 +42,7 @@ class ThemeSettingsViewModelTest {
         every { amoledMode } returns flowOf(false)
         every { amoledSurfacesMode } returns flowOf(false)
         every { skins } returns flowOf(AppSkin.CLASSIC to AppSkin.CLASSIC)
+        every { myThemes } returns flowOf(emptyList())
         every { settingsUiStyle } returns flowOf(SettingsUiStyle.CLASSIC)
         coEvery { setCustomTheme(any()) } coAnswers {
             selection.value = ThemeSelection(AppTheme.CUSTOM, firstArg())

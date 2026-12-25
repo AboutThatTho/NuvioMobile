@@ -9,6 +9,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.nuvio.tv.domain.model.AppSkin
+import com.nuvio.tv.domain.model.ThemeChoice
 
 /*
  * Themes (docs/THEMES.md): everything that differs between Classic, Glass, Material and any later theme is in a
@@ -208,6 +209,11 @@ object NuvioSkins {
     fun of(id: AppSkin, palette: ThemeColorPalette): NuvioSkin = resolve(id, spec(id), palette)
 
     fun classic(palette: ThemeColorPalette) = of(AppSkin.CLASSIC, palette)
+
+    fun of(choice: ThemeChoice, base: ThemeColorPalette): NuvioSkin = when (choice) {
+        is MyTheme -> resolve(AppSkin.CLASSIC, choice.theme.spec, base, checked = true)
+        else -> of(choice as? AppSkin ?: AppSkin.CLASSIC, base)
+    }
 
     /** [spec] worked out for one colour theme. [checked]: someone else's theme, whose colours are moved until they can be read. */
     fun resolve(id: AppSkin, spec: SkinSpec, base: ThemeColorPalette, checked: Boolean = false): NuvioSkin {

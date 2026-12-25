@@ -98,6 +98,7 @@ fun ThemeSettingsContent(
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val appIconState by viewModel.appIconState.collectAsStateWithLifecycle()
     var showFontDialog by remember { mutableStateOf(false) }
+    var showMyThemes by remember { mutableStateOf(false) }
     var showLanguageDialog by remember { mutableStateOf(false) }
     var showAppIconDialog by remember { mutableStateOf(false) }
     var showCustomThemeDialog by remember(uiState.customThemeGradientEnabled) { mutableStateOf(false) }
@@ -266,7 +267,14 @@ fun ThemeSettingsContent(
                 SkinPickerRow(
                     title = stringResource(R.string.appearance_launcher_theme),
                     selected = uiState.launcherSkin,
+                    mine = uiState.myThemes,
                     onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectLauncherSkin(it)) }
+                )
+                SettingsActionRow(
+                    title = stringResource(R.string.my_themes),
+                    subtitle = stringResource(R.string.my_themes_about),
+                    value = uiState.myThemes.size.takeIf { it > 0 }?.toString(),
+                    onClick = { showMyThemes = true }
                 )
             }
 
@@ -309,6 +317,7 @@ fun ThemeSettingsContent(
                 SkinPickerRow(
                     title = stringResource(R.string.appearance_settings_theme),
                     selected = uiState.settingsSkin,
+                    mine = uiState.myThemes,
                     onSelect = { viewModel.onEvent(ThemeSettingsEvent.SelectSettingsSkin(it)) }
                 )
             }
@@ -366,6 +375,7 @@ fun ThemeSettingsContent(
         )
     }
 
+    if (showMyThemes) MyThemesDialog(onDismiss = { showMyThemes = false })
     if (showFontDialog) {
         SettingsSingleChoiceDialog(
             title = stringResource(R.string.appearance_font_dialog_title),

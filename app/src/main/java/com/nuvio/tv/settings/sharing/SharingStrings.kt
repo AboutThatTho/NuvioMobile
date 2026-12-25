@@ -148,6 +148,7 @@ internal object SharingStrings {
         "profile:theme_settings/selected_font" to R.string.sharing_f_profile_theme_settings_selected_font,
         "profile:theme_settings/launcher_skin" to R.string.sharing_f_profile_theme_settings_launcher_skin,
         "profile:theme_settings/settings_skin" to R.string.sharing_f_profile_theme_settings_settings_skin,
+        "profile:theme_settings/my_themes" to R.string.my_themes,
         "profile:theme_settings/settings_ui_style" to R.string.sharing_f_profile_theme_settings_settings_ui_style,
         "live/auto_backup_channel" to R.string.sharing_f_live_auto_backup_channel,
         "live/auto_play_last" to R.string.sharing_f_live_auto_play_last,

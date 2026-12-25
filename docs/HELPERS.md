@@ -536,6 +536,9 @@ to change a line, change the KDoc.
   - `NuvioFocusTokens`
   - `NuvioMotion`
   - `NuvioFocus`
+- `MyThemes.kt`
+  - `MyTheme`: A theme someone made (docs/THEME_FILES.md), added to this profile.
+  - `MyThemes`: A profile's added themes as one saved text, which syncs with the rest of its appearance settings.
 - `NuvioButtonColors.kt`
   - `NuvioButtonColors`: Fork: the colours of a Nuvio button (docs/THEME.md section 2): the card colour at rest, white with dark text when focused.
 - `NuvioSkin.kt`

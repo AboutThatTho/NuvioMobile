@@ -11,10 +11,12 @@ import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CosmeticEntitlements
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import com.nuvio.tv.domain.model.ThemeChoice
 import com.nuvio.tv.domain.model.availableAppThemes
 import com.nuvio.tv.domain.model.resolveAppTheme
 import com.nuvio.tv.domain.model.resolveCustomThemeColors
 import com.nuvio.tv.launcher.AppIconManager
+import com.nuvio.tv.ui.theme.MyTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,8 +29,9 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class ThemeSettingsUiState(
-    val launcherSkin: AppSkin = AppSkin.CLASSIC,
-    val settingsSkin: AppSkin = AppSkin.CLASSIC,
+    val launcherSkin: ThemeChoice = AppSkin.CLASSIC,
+    val settingsSkin: ThemeChoice = AppSkin.CLASSIC,
+    val myThemes: List<MyTheme> = emptyList(),
     val themesLoaded: Boolean = false,
     val selectedTheme: AppTheme = AppTheme.WHITE,
     val customThemeColors: CustomThemeColors = CustomThemeColors.solid(CustomThemeColors.Default.second),
@@ -43,8 +46,8 @@ data class ThemeSettingsUiState(
 )
 
 sealed class ThemeSettingsEvent {
-    data class SelectLauncherSkin(val skin: AppSkin) : ThemeSettingsEvent()
-    data class SelectSettingsSkin(val skin: AppSkin) : ThemeSettingsEvent()
+    data class SelectLauncherSkin(val skin: ThemeChoice) : ThemeSettingsEvent()
+    data class SelectSettingsSkin(val skin: ThemeChoice) : ThemeSettingsEvent()
     data class SelectTheme(val theme: AppTheme) : ThemeSettingsEvent()
     data class SaveCustomTheme(val colors: CustomThemeColors) : ThemeSettingsEvent()
     data class SelectFont(val font: AppFont) : ThemeSettingsEvent()
@@ -79,6 +82,7 @@ class ThemeSettingsViewModel @Inject constructor(
                 _uiState.update { it.copy(launcherSkin = launcher, settingsSkin = settings) }
             }
         }
+        viewModelScope.launch { themeDataStore.myThemes.collectLatest { mine -> _uiState.update { it.copy(myThemes = mine) } } }
         viewModelScope.launch {
             combine(
                 themeDataStore.themeSelection,

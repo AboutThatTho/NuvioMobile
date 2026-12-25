@@ -66,6 +66,7 @@ internal object SharingCatalog {
         SharingField("profile:theme_settings","selected_font","Font",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
         SharingField("profile:theme_settings","launcher_skin","Launcher theme",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
         SharingField("profile:theme_settings","settings_skin","Settings theme",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
+        SharingField("profile:theme_settings","my_themes","Your themes",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
         SharingField("profile:theme_settings","settings_ui_style","Settings style",SharingCategory.APPEARANCE,"Theme, colors & language",true,false,null,emptyList(),false,"theme_settings","str",false),
         SharingField("live","auto_backup_channel","Switch to a backup channel automatically",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","auto_play_last","Play last channel on start",SharingCategory.CHANNELS,"Channels, groups & favorites",true,true,null,emptyList(),true,null,"b",false),

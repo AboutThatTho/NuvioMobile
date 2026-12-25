@@ -50,7 +50,9 @@ object ThemeFile {
         return ReadTheme(UserTheme(name, file.words("author"), reader.spec()), reader.changed)
     }
 
-    fun write(theme: UserTheme): String = json.encodeToString(JsonElement.serializer(), ThemeWriter(theme.spec).file(theme, MARK, VERSION))
+    fun write(theme: UserTheme): String = json.encodeToString(JsonElement.serializer(), toJson(theme))
+
+    fun toJson(theme: UserTheme): JsonObject = ThemeWriter(theme.spec).file(theme, MARK, VERSION)
 
     private fun JsonObject.words(key: String): String =
         (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content.orEmpty()

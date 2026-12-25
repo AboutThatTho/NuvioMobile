@@ -324,7 +324,7 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/domain/model
 
-- `AppSkin.kt`: AppSkin
+- `AppSkin.kt`: ThemeChoice, AppSkin
 - `Discover.kt`: DiscoverFeature, DiscoverRating, DiscoverTitle, DiscoverRatingEntry, limitImported(), DISCOVER_IMPORTED_SEEDS, DISCOVER_IMPORTED_TASTE_TITLES, DISCOVER_IMPORTED_WEIGHT, DiscoverSettings, DiscoverProfile, +6
 - `DiscoverMix.kt`: DiscoverMixes, DiscoverMixShow, DiscoverMix, DiscoverMixEpisodes, movieMixEpisodes(), keptTo(), DiscoverMixPick, pickDiscoverMixEpisode(), DiscoverMixNameWords, suggestDiscoverMixName(), +9
 - `DiscoverPicks.kt`: DISCOVER_POOL_SIZE, DISCOVER_MAX_SEEDS, DISCOVER_MAX_NEGATIVE_SEEDS, DISCOVER_MIN_SEEDS, DISCOVER_REFRESH_MS, DISCOVER_MIN_REBUILD_GAP_MS, DISCOVER_POOL_VERSION, DiscoverPick, DiscoverBecause, DiscoverPool, +11
@@ -1002,7 +1002,9 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioButtonColors.kt`: NuvioButtonColors
 - `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, SkinParts, NuvioSkin, SkinFont, SkinPaletteSpec, SkinPanelSpec, SkinNavSpec, SkinPagesSpec, +2
 - `SeeThrough.kt`: faded(), solidCardColor
+- `SkinReadable.kt`: contrast(), asSurface(), readable(), ReadableOn
 - `SkinTone.kt`: SkinTone, SkinPaint, SkinPageLight, SkinToneMixer, readable(), hue(), isGrey()
+- `ThemeFile.kt`: UserTheme, ReadTheme, ThemeFile, ToneWords
 
 ## tv/ui/util
 
@@ -1412,6 +1414,7 @@ shared helpers: `docs/HELPERS.md`.
 - `AppFontTest.kt`: AppFontTest
 - `NuvioSkinTest.kt`: NuvioSkinTest
 - `SeeThroughTest.kt`: SeeThroughTest
+- `ThemeFileTest.kt`: ThemeFileTest
 
 ## app/src/test/java/com/nuvio/tv/ui/util
 
@@ -2040,6 +2043,8 @@ shared helpers: `docs/HELPERS.md`.
 - `StreamBadgeWebPage.kt`: StreamBadgeWebPage
 - `SubtitleFontUploadServer.kt`: SubtitleFontUploadServer
 - `SubtitleFontWebPage.kt`: SubtitleFontWebPage
+- `ThemeUploadServer.kt`: ThemeUploadServer
+- `ThemeWebPage.kt`: ThemeWebPage
 - `UsenetRankingPhone.kt`: PhoneRankingPreset, PhoneFilterSettings, PhoneFilterEdit, PhoneFilterCategory, PhoneRanking, PhoneRankingLanguage, RankingPreviewSample, RankingPreviewRequest, RankingPreviewRow, RankingPreview, +1
 - `UsenetRankingWebPage.kt`: UsenetRankingWebPage
 - `UsenetSourcesConfigServer.kt`: UsenetPhoneSetup, UsenetSourcesConfigServer, PhoneSources, PhoneProvider, PhoneIndexer
@@ -3698,6 +3703,8 @@ shared helpers: `docs/HELPERS.md`.
 - `MediaServersSettingsScreen.kt`: MediaServersSettingsContent(), ServerSignInRoute(), ServerSectionLabel(), statusText(), statusLabel(), serverLogoRes()
 - `MediaServersViewModel.kt`: ServerSignInState, MediaServersViewModel
 - `MemoryBudget.kt`: MemoryBudget, MemoryUsageStatus
+- `MyThemesDialog.kt`: madeBy(), MyThemesDialog(), MyThemesMenu()
+- `MyThemesViewModel.kt`: ThemeUpload, MyThemesViewModel
 - `NetworkFolderDialog.kt`: NetworkFolderDialog()
 - `NetworkSettingsScreen.kt`: AdvancedSettingsContent()
 - `PlaybackAudioSettings.kt`: PlaybackAudioSection(), audioLanguageLabel(), decoderPriorityLabel(), AudioSettingsDialogs(), DecoderPriorityDialog()
@@ -3787,16 +3794,15 @@ shared helpers: `docs/HELPERS.md`.
 - `FocusRingStyle.kt`: NuvioFocusRingStyle, accentBrush(), createThemeBrush(), createFocusRingStyle()
 - `LayoutMediaTokens.kt`: NuvioLayoutTokens, NuvioMediaTokens, NuvioLayout, NuvioMedia
 - `MotionFocusTokens.kt`: NuvioMotionDurations, NuvioMotionEasings, NuvioMotionTokens, NuvioFocusTokens, NuvioMotion, NuvioFocus
+- `MyThemes.kt`: MyTheme, MyThemes
 - `PrimitiveTokens.kt`: NuvioPrimitives
 - `ShapeTokens.kt`: NuvioRadiusTokens, NuvioShapeTokens, NuvioRadii, NuvioShapes
 - `SizeTokens.kt`: NuvioIconSizes, NuvioButtonSizes, NuvioSidebarSizes, NuvioCardSizes, NuvioAvatarSizes, NuvioPlayerSizes, NuvioSettingsSizes, NuvioSizeTokens, NuvioSizes
-- `SkinReadable.kt`: contrast(), asSurface(), readable(), ReadableOn
 - `SpacingTokens.kt`: NuvioScreenSpacing, NuvioRailSpacing, NuvioPanelSpacing, NuvioSpacingTokens, NuvioSpacing
 - `StrokeElevationEffectTokens.kt`: NuvioStrokeTokens, NuvioElevationTokens, NuvioEffectTokens, NuvioStrokes, NuvioElevations, NuvioEffects
 - `SupporterThemeColors.kt`: SupporterThemeColors
 - `Theme.kt`: NuvioExtendedColors, LocalNuvioColors, LocalAppColors, AppColors(), LocalNuvioExtendedColors, LocalNuvioTextStyles, LocalAppTheme, LocalThemePalette, LocalSettingsUiStyle, LocalNuvioFocusRingStyle, +4
 - `ThemeColors.kt`: ThemeColorPalette, ThemeColors
-- `ThemeFile.kt`: UserTheme, ReadTheme, ThemeFile, ToneWords
 - `Type.kt`: DMSansFamily, InterFamily, OpenSansFamily, RobotoFlexFamily, withHeadings(), getFontFamily(), NuvioTextStyleTokens, buildNuvioTypography(), NuvioTypography, buildNuvioTextStyles(), +1
 
 ## tv/ui/util

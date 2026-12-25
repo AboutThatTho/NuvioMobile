@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themes people make and add (docs/THEME_FILES.md) -->
+<resources>
+    <string name="my_themes">Your Themes</string>
+    <string name="my_themes_about">Themes you or someone else made, kept with this profile</string>
+    <string name="my_themes_add">Add a Theme</string>
+    <string name="my_themes_yours">Your own theme</string>
+    <string name="my_themes_by">By %1$s</string>
+    <string name="my_themes_scan">Scan with your phone, or open this address on a computer on the same network</string>
+    <string name="my_themes_full">That\'s as many themes as a profile can have. Remove one first.</string>
+    <string name="my_themes_remove_about">If it\'s in use, Classic takes its place.</string>
+    <string name="my_themes_web_about">Choose a theme file to add it to Nuvio.</string>
+    <string name="my_themes_web_choose">Choose a Theme File</string>
+    <string name="my_themes_web_wrong">That isn\'t a theme file.</string>
+    <string name="my_themes_web_start">Make Your Own</string>
+    <string name="my_themes_web_start_about">Save one of these, change it in a text editor, then add it here.</string>
+</resources>

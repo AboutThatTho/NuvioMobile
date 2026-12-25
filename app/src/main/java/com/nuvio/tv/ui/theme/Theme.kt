@@ -16,6 +16,7 @@ import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.AppTheme
 import com.nuvio.tv.domain.model.CustomThemeColors
 import com.nuvio.tv.domain.model.SettingsUiStyle
+import com.nuvio.tv.domain.model.ThemeChoice
 
 data class NuvioExtendedColors(
     val backgroundElevated: Color,
@@ -98,8 +99,8 @@ fun NuvioTheme(
     amoledSurfacesMode: Boolean = false,
     settingsUiStyle: SettingsUiStyle = SettingsUiStyle.CLASSIC,
     customThemeColors: CustomThemeColors = CustomThemeColors.Default,
-    launcherSkin: AppSkin = AppSkin.CLASSIC,
-    settingsSkin: AppSkin = launcherSkin,
+    launcherSkin: ThemeChoice = AppSkin.CLASSIC,
+    settingsSkin: ThemeChoice = launcherSkin,
     content: @Composable () -> Unit
 ) {
     val palette = remember(appTheme, customThemeColors) { ThemeColors.getColorPalette(appTheme, customThemeColors) }

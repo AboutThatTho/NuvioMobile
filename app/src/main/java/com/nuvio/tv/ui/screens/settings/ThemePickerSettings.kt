@@ -29,39 +29,46 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppSkin
+import com.nuvio.tv.domain.model.ThemeChoice
+import com.nuvio.tv.ui.theme.MyTheme
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.NuvioRowCard
 
 /** The themes to pick from, for the launcher or for Settings, side by side in a settings card. [title] finds it in Search Settings. */
 @Composable
-internal fun SkinPickerRow(title: String, selected: AppSkin, onSelect: (AppSkin) -> Unit) {
-    val focusRequesters = remember { AppSkin.entries.associateWith { FocusRequester() } }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .padding(NuvioTheme.spacing.xs)
-            .settingsSearchTarget(title, enabled = true)
-            .settingsOptionRow(focusRequesters.getValue(selected)),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        AppSkin.entries.forEach { skin ->
-            SettingsOptionCard(
-                title = skin.localizedName(),
-                description = skin.localizedDescription(),
-                isSelected = skin == selected,
-                onClick = { onSelect(skin) },
-                modifier = Modifier
-                    .weight(1f)
-                    .fillMaxHeight()
-                    .focusRequester(focusRequesters.getValue(skin))
-            )
+internal fun SkinPickerRow(title: String, selected: ThemeChoice, mine: List<MyTheme>, onSelect: (ThemeChoice) -> Unit) {
+    // The built-in ones first, then the profile's own under them, as wide.
+    (AppSkin.entries + mine).chunked(AppSkin.entries.size).forEachIndexed { index, choices ->
+        val focusRequesters = remember(choices.map { it.key }) { choices.associate { it.key to FocusRequester() } }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
+                .padding(NuvioTheme.spacing.xs)
+                .settingsSearchTarget(title, enabled = index == 0)
+                .settingsOptionRow(focusRequesters[selected.key] ?: focusRequesters.values.first()),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            choices.forEach { choice ->
+                SettingsOptionCard(
+                    title = if (choice is MyTheme) choice.theme.name else (choice as AppSkin).localizedName(),
+                    description = if (choice is MyTheme) choice.madeBy() else (choice as AppSkin).localizedDescription(),
+                    isSelected = choice.key == selected.key,
+                    onClick = { onSelect(choice) },
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .focusRequester(focusRequesters.getValue(choice.key))
+                )
+            }
+            repeat(AppSkin.entries.size - choices.size) { Spacer(Modifier.weight(1f)) }
         }
     }
 }
@@ -122,7 +129,8 @@ internal fun SettingsOptionCard(
                     style = MaterialTheme.typography.labelLarge,
                     color = if (isFocused || isSelected) NuvioTheme.colors.TextPrimary else NuvioTheme.colors.TextSecondary,
                     maxLines = 1,
-                    modifier = Modifier.align(Alignment.CenterStart)
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.align(Alignment.CenterStart).padding(end = if (isSelected) 20.dp else 0.dp)
                 )
                 if (isSelected) {
                     Icon(
@@ -142,7 +150,8 @@ internal fun SettingsOptionCard(
                 text = description,
                 style = MaterialTheme.typography.bodySmall,
                 color = NuvioTheme.colors.TextTertiary,
-                maxLines = 3
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
