@@ -115,6 +115,7 @@
     <string name="self_setup_step_notifications">"Đang cho phép thông báo…"</string>
     <string name="self_setup_step_checks">"Đang kiểm tra khả năng phát của TV và tốc độ internet…"</string>
     <string name="self_setup_step_signin">"Đăng nhập Nuvio trên điện thoại hoặc bỏ qua bước đó tại đấy."</string>
+    <string name="self_setup_step_accounts">"Kết nối các tài khoản của bạn trên điện thoại hoặc bỏ qua tại đấy."</string>
     <string name="self_setup_needs_code">"Nhập mã ghép nối trên điện thoại."</string>
     <string name="self_setup_done">"Xong. Nhấn Home để thử."</string>
     <string name="self_setup_failed">"Thiết lập không thành công: %1$s"</string>

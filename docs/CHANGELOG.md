@@ -64,6 +64,10 @@ Everything since 1.3.0-beta.1.
 - Phones, and tablets held upright: Liked Songs, albums and playlists have one line at the top, with Back first, instead of three buttons under each other.
 - Phones, and tablets held upright: Music's filter rows fade out at the edge instead of being cut off.
 - Music's player shows only the artist under the song's name. The album is in Info, and on phones at the top.
+- First-time setup: one scan now covers everything. After the Nuvio sign-in, your phone asks if you want to turn on Setup Sync and connect YouTube and Music. Each one can be skipped.
+- First-time setup: one Google sign-in on your phone connects nuTube and Music together, for your main profile.
+- Setup Sync is only offered to people signed in to Nuvio. Skip both the launcher setup and the Nuvio sign-in, and you go straight to Home.
+- First-time setup: in languages with long texts, the buttons under the QR code are no longer squashed.
 
 ## 1.3.0-beta.1
 

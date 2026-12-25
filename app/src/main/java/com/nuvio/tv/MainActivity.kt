@@ -856,7 +856,7 @@ open class MainActivity : ComponentActivity() {
                     }
                     if (!surfaceContentReady) {
                         // Still loading auth state; nothing to show yet.
-                    } else if (LauncherSetupGate(this@MainActivity, needsOnboardingSignIn, finishOnboardingSignIn)) {
+                    } else if (LauncherSetupGate(this@MainActivity, needsOnboardingSignIn, { authManager.authState.value is AuthState.FullAccount }, finishOnboardingSignIn)) {
                         startupDestination = StartupDestination.Setup
                     } else if (needsOnboardingSignIn) {
                         startupDestination = StartupDestination.Setup

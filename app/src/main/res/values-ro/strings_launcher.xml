@@ -113,6 +113,7 @@
     <string name="self_setup_step_notifications">"Se permit notificările…"</string>
     <string name="self_setup_step_checks">"Se verifică ce poate reda acest TV și viteza internetului…"</string>
     <string name="self_setup_step_signin">"Conectează-te la Nuvio pe telefon sau omite pasul de acolo."</string>
+    <string name="self_setup_step_accounts">"Conectează-ți conturile pe telefon sau omite pasul de acolo."</string>
     <string name="self_setup_needs_code">"Introdu codul de asociere pe telefon."</string>
     <string name="self_setup_done">"Gata. Apasă Home ca să încerci."</string>
     <string name="self_setup_failed">"Configurarea nu a reușit: %1$s"</string>

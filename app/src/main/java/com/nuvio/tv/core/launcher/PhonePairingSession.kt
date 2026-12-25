@@ -201,7 +201,9 @@ internal class PhonePairingSession(
             "debugName" to DebuggingStatus.debuggingName(appContext),
             "debugPath" to DebuggingStatus.debuggingPath(appContext),
             "signInPending" to PhoneSignInBridge.pending.value,
-            "signInUrl" to PhoneSignInBridge.url.value
+            "signInUrl" to PhoneSignInBridge.url.value,
+            "accountsPending" to PhoneAccountBridge.pending.value,
+            "account" to PhoneAccountBridge.status()
         )
         val state = when (val s = mutableState.value) {
             State.Idle -> mapOf("state" to "idle")
@@ -230,6 +232,10 @@ internal class PhonePairingSession(
             session.method == Method.POST && session.uri == "/api/setup" -> handleSetup(session)
             session.method == Method.POST && session.uri == "/api/skip-signin" ->
                 json(Response.Status.OK, mapOf("ok" to PhoneSignInBridge.skip()))
+            session.method == Method.POST && session.uri == "/api/account" -> {
+                runCatching { session.parseBody(HashMap()) }
+                json(Response.Status.OK, mapOf("ok" to PhoneAccountBridge.answer(session.parms["id"], session.parms["yes"] == "1")))
+            }
             else -> newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
         }
 

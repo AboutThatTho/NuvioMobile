@@ -113,6 +113,7 @@
     <string name="self_setup_step_notifications">"通知を許可しています…"</string>
     <string name="self_setup_step_checks">"このテレビの再生能力とインターネット速度を確認中…"</string>
     <string name="self_setup_step_signin">"スマホでNuvioにログインするか、スマホでスキップしてください。"</string>
+    <string name="self_setup_step_accounts">"スマホでアカウントを連携するか、スマホでスキップしてください。"</string>
     <string name="self_setup_needs_code">"スマホにペア設定コードを入力してください。"</string>
     <string name="self_setup_done">"完了しました。Homeを押して試してください。"</string>
     <string name="self_setup_failed">"設定できませんでした：%1$s"</string>

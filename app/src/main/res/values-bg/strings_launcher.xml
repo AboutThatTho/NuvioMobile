@@ -112,6 +112,7 @@
     <string name="self_setup_step_notifications">"Разрешаване на известията…"</string>
     <string name="self_setup_step_checks">"Проверка какво може да пуска този телевизор и колко бърз е интернетът ви…"</string>
     <string name="self_setup_step_signin">"Влезте в Nuvio от телефона си или го пропуснете там."</string>
+    <string name="self_setup_step_accounts">"Свържете акаунтите си от телефона или ги пропуснете там."</string>
     <string name="self_setup_needs_code">"Въведете кода за сдвояване на телефона си."</string>
     <string name="self_setup_done">"Готово. Натиснете „Начало“, за да опитате."</string>
     <string name="self_setup_failed">"Настройването не успя: %1$s"</string>

@@ -114,6 +114,7 @@
     <string name="self_setup_step_notifications">"அறிவிப்புகளை அனுமதிக்கிறது…"</string>
     <string name="self_setup_step_checks">"இந்த டிவி எதை இயக்கும், இணைய வேகம் என்ன எனச் சரிபார்க்கிறது…"</string>
     <string name="self_setup_step_signin">"மொபைலில் Nuvio-இல் உள்நுழையவும் அல்லது அங்கேயே தவிர்க்கவும்."</string>
+    <string name="self_setup_step_accounts">"மொபைலில் உங்கள் கணக்குகளை இணைக்கவும் அல்லது அங்கேயே தவிர்க்கவும்."</string>
     <string name="self_setup_needs_code">"இணைப்புக் குறியீட்டை மொபைலில் உள்ளிடவும்."</string>
     <string name="self_setup_done">"முடிந்தது. முயல முகப்பு பொத்தானை அழுத்தவும்."</string>
     <string name="self_setup_failed">"அமைக்க முடியவில்லை: %1$s"</string>

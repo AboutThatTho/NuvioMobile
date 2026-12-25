@@ -112,6 +112,7 @@
     <string name="self_setup_step_notifications">"Po lejohen njoftimet…"</string>
     <string name="self_setup_step_checks">"Po kontrollohet çfarë luan ky televizor dhe shpejtësia e internetit…"</string>
     <string name="self_setup_step_signin">"Hyr në Nuvio në telefon ose kapërceje atje."</string>
+    <string name="self_setup_step_accounts">"Lidh llogaritë e tua në telefon ose kapërceji atje."</string>
     <string name="self_setup_needs_code">"Fut kodin e çiftimit në telefon."</string>
     <string name="self_setup_done">"U krye. Shtyp Home për ta provuar."</string>
     <string name="self_setup_failed">"Konfigurimi dështoi: %1$s"</string>

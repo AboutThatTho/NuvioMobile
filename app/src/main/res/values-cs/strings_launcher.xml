@@ -115,6 +115,7 @@
     <string name="self_setup_step_notifications">"Povolování oznámení…"</string>
     <string name="self_setup_step_checks">"Kontrola toho, co tato TV přehraje, a rychlosti internetu…"</string>
     <string name="self_setup_step_signin">"Přihlaste se k Nuvio v telefonu, nebo to tam přeskočte."</string>
+    <string name="self_setup_step_accounts">"Připojte své účty v telefonu, nebo je tam přeskočte."</string>
     <string name="self_setup_needs_code">"Zadejte párovací kód v telefonu."</string>
     <string name="self_setup_done">"Hotovo. Vyzkoušejte tlačítko Domů."</string>
     <string name="self_setup_failed">"Nastavení selhalo: %1$s"</string>

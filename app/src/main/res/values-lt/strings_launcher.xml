@@ -111,6 +111,7 @@
     <string name="self_setup_step_notifications">"Leidžiami pranešimai…"</string>
     <string name="self_setup_step_checks">"Tikrinama, ką šis TV gali leisti ir koks jūsų interneto greitis…"</string>
     <string name="self_setup_step_signin">"Prisijunkite prie Nuvio telefone arba praleiskite tai ten."</string>
+    <string name="self_setup_step_accounts">"Susiekite savo paskyras telefone arba praleiskite tai ten."</string>
     <string name="self_setup_needs_code">"Įveskite susiejimo kodą telefone."</string>
     <string name="self_setup_done">"Atlikta. Paspauskite pradžios mygtuką ir išbandykite."</string>
     <string name="self_setup_failed">"Nustatyti nepavyko: %1$s"</string>

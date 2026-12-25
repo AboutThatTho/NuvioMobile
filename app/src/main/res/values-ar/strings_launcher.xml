@@ -119,6 +119,7 @@
     <string name="self_setup_step_notifications">"جارٍ السماح بالإشعارات…"</string>
     <string name="self_setup_step_checks">"جارٍ فحص ما يستطيع هذا التلفزيون تشغيله وسرعة الإنترنت لديك…"</string>
     <string name="self_setup_step_signin">"سجّل الدخول إلى Nuvio على هاتفك أو تخطَّ ذلك من هناك."</string>
+    <string name="self_setup_step_accounts">"اربط حساباتك على هاتفك أو تخطَّ ذلك من هناك."</string>
     <string name="self_setup_needs_code">"أدخل رمز الاقتران على هاتفك."</string>
     <string name="self_setup_done">"تم. اضغط Home لتجربته."</string>
     <string name="self_setup_failed">"فشل الإعداد: %1$s"</string>

@@ -113,6 +113,7 @@
     <string name="self_setup_step_notifications">"Dopuštam obavijesti…"</string>
     <string name="self_setup_step_checks">"Provjeravam što ovaj TV može reproducirati i brzinu interneta…"</string>
     <string name="self_setup_step_signin">"Prijavi se u Nuvio na mobitelu ili to ondje preskoči."</string>
+    <string name="self_setup_step_accounts">"Poveži svoje račune na mobitelu ili ih ondje preskoči."</string>
     <string name="self_setup_needs_code">"Unesi kod za uparivanje na mobitelu."</string>
     <string name="self_setup_done">"Gotovo. Pritisni Home i isprobaj."</string>
     <string name="self_setup_failed">"Postavljanje nije uspjelo: %1$s"</string>

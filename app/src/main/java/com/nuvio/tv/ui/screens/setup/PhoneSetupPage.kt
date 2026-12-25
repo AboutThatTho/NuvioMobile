@@ -8,9 +8,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -72,7 +74,8 @@ internal fun PhoneSetupPage(
             PromoSlogan(MaterialTheme.typography.displayLarge)
         }
         Column(Modifier.width(360.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            ScanCard(phoneUrl, body, status, tone)
+            // Long texts make the QR code smaller, never the buttons.
+            ScanCard(phoneUrl, body, status, tone, Modifier.weight(1f, fill = false))
             Row(horizontalArrangement = Arrangement.spacedBy(16.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedButton(onClick = onSkip, modifier = Modifier.weight(1f), scale = OutlinedButtonDefaults.scale(focusedScale = 1.03f)) {
                     Text(stringResource(R.string.setup_skip_launcher), textAlign = TextAlign.Center, modifier = Modifier.fillMaxWidth())
@@ -100,9 +103,9 @@ internal fun Modifier.promoCard(): Modifier =
     fillMaxWidth().background(CARD_FILL, CARD_SHAPE).border(1.dp, CARD_BORDER, CARD_SHAPE).padding(horizontal = 24.dp, vertical = 20.dp)
 
 @Composable
-private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: PhoneSetupTone) {
+private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: PhoneSetupTone, modifier: Modifier) {
     Column(
-        Modifier.promoCard(),
+        modifier.promoCard(),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -117,7 +120,8 @@ private fun ScanCard(phoneUrl: String?, body: String, status: String, tone: Phon
             Image(
                 bitmap = qr.asImageBitmap(),
                 contentDescription = stringResource(R.string.self_setup_scan_phone),
-                modifier = Modifier.size(184.dp).clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp) // theme-check: ok: a QR code's white
+                modifier = Modifier.weight(1f, fill = false).heightIn(max = 184.dp).aspectRatio(1f, matchHeightConstraintsFirst = true)
+                    .clip(RoundedCornerShape(16.dp)).background(Color.White).padding(10.dp) // theme-check: ok: a QR code's white
             )
             Spacer(Modifier.height(16.dp))
         }
