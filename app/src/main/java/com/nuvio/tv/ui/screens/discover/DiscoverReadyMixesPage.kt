@@ -7,11 +7,16 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.layout.layoutId
@@ -35,6 +40,9 @@ import com.nuvio.tv.core.discover.discoverNameList
 import com.nuvio.tv.core.discover.discoverRegion
 import com.nuvio.tv.core.discover.suitsFamily
 import com.nuvio.tv.data.local.DiscoverMixStore
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.NuvioChoice
+import com.nuvio.tv.ui.components.NuvioChoiceMenu
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import com.nuvio.tv.ui.theme.NuvioTheme
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -286,7 +294,12 @@ internal fun DiscoverReadyTabs(
     onTab: (DiscoverReadyTab) -> Unit,
     onOwn: () -> Unit
 ) {
-    val tabs = DiscoverReadyTab.entries.map { DiscoverTabItem(READY_TAB_PREFIX + it.name, stringResource(it.labelRes), it == state.tab) } +
+    val upright = rememberIsMobileView()
+    var choosing by remember { mutableStateOf(false) }
+    // An upright phone has the kinds in a menu: a row of six was one more to slide.
+    val kinds = if (upright) listOf(DiscoverTabItem(READY_TAB_PREFIX + state.tab.name, stringResource(state.tab.labelRes), true, Icons.Default.ExpandMore, menu = true))
+        else DiscoverReadyTab.entries.map { DiscoverTabItem(READY_TAB_PREFIX + it.name, stringResource(it.labelRes), it == state.tab) }
+    val tabs = kinds +
         DiscoverTabItem(READY_FOCUS_OWN, stringResource(R.string.discover_premix_own), false, Icons.Default.Add)
     DiscoverTabs(
         items = tabs,
@@ -294,8 +307,12 @@ internal fun DiscoverReadyTabs(
         entry = { entry(it.key) },
         focus = focus,
         onFocused = { item -> DiscoverReadyTab.entries.firstOrNull { READY_TAB_PREFIX + it.name == item.key }?.let(onTab) },
-        onClick = { if (it.key == READY_FOCUS_OWN) onOwn() },
+        onClick = { if (it.key == READY_FOCUS_OWN) onOwn() else if (upright) choosing = true },
         down = entry(READY_FOCUS_PLAY)
+    )
+    if (choosing) NuvioChoiceMenu(
+        "", DiscoverReadyTab.entries.map { NuvioChoice(it, stringResource(it.labelRes)) }, state.tab, // The button in its top says it
+        onPick = { choosing = false; onTab(it) }, onDismiss = { choosing = false }
     )
 }
 

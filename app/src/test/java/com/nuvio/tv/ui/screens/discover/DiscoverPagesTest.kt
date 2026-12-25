@@ -43,6 +43,7 @@ import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocusable
 import androidx.compose.ui.test.isRoot
 import androidx.compose.ui.test.onLast
+import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performKeyInput
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.pressKey
@@ -658,6 +659,14 @@ class DiscoverPagesTest {
         assertTrue(named("Play").getUnclippedBoundsInRoot().top > page * .45f)
         openChannels()
         tablet.picture(compose, "$name-channels")
+        // The kinds of channel are a menu there, over its button.
+        compose.onNodeWithText("Moods").assertDoesNotExist()
+        compose.onNodeWithText("Classic TV").performClick()
+        settle(10)
+        tablet.picture(compose, "$name-channels-menu")
+        compose.onNodeWithText("Moods").assertExists()
+        compose.onNodeWithText("Around the World").performClick()
+        settle(10)
         state.update { it.copy(tab = DiscoverTab.Taste) }
         compose.runOnUiThread { back.onBackPressed() }
         settle(10)

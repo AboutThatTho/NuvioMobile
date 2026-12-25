@@ -72,6 +72,9 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
+import com.nuvio.tv.mobile.KeepStatusBar
+import com.nuvio.tv.mobile.mobileSemanticTap
+import com.nuvio.tv.mobile.rememberStatusBarShown
 import com.nuvio.tv.sidebarLabelInline
 import com.nuvio.tv.sidebarLabelText
 import com.nuvio.tv.ui.screens.ambient.AmbientDialogEffect
@@ -213,16 +216,19 @@ internal fun DropDownPanel(
 ) = AppColors {
     val page = LocalView.current
     val barHidden = remember(page) { ViewCompat.getRootWindowInsets(page)?.isVisible(WindowInsetsCompat.Type.statusBars()) == false }
+    val barShown = rememberStatusBarShown()
     // Back, or a tap on the button or beside the panel: it shrinks back into the button first.
     var closing by remember { mutableStateOf(false) }
     val close = remember { { closing = true } }
     Dialog(onDismissRequest = close, properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         StillWindow(barHidden)
+        KeepStatusBar(barShown)
         AmbientDialogEffect(onDismiss)
         // The dialog's own place on the screen, to line the panel up with the page under it.
         var window by remember { mutableStateOf<Rect?>(null) }
         Box(
             Modifier.fillMaxSize()
+                .mobileSemanticTap() // A window of its own: by touch nothing in it is highlighted either
                 .onGloballyPositioned { window = Rect(it.positionOnScreen(), it.size.toSize()) }
                 .pointerInput(Unit) { detectTapGestures { close() } } // Beside the panel
         ) {

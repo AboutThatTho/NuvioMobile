@@ -11,6 +11,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileWelcome.kt` | The first screen on a phone or tablet: sign in to Nuvio or skip, in the TV setup's look; the same form signs in from Settings |
 | `MobileSetupSync.kt` | Setup Sync's page after signing in, in the same look (`SetupSyncPage` calls it) |
 | `MobileScaffold.kt` | The bottom bar that replaces the side menu: four pages with their names (Home, Search, Library, Live TV; nuTube, Sports, Music or Calendar step in for one that is off the menu), then More (`MobileMoreSheet`): the profile with Settings, and the other pages. Apps page left out; Search below the status bar |
+| `MobileStatusBar.kt` | A menu or dialog leaves the status bar as the page has it (`rememberStatusBarShown`, `KeepStatusBar`): use both in every new kind of window |
 | `MobileSheet.kt` | A menu that slides up from the bottom (`MobileSheet`, `MobileSheetRow`): the look for a phone's menus |
 | `MobileDetailHero.kt` | What stands under a title's logo on a phone, kept short: facts, Play, four named buttons, three ratings, three lines of the story; the rest behind More (`mobileActions`) |
 | `MobileRowDrag.kt` | `mobileRowDrag` and `rowDragHandle`: dragging a row of a `TvReorderList` by the lines at its end |

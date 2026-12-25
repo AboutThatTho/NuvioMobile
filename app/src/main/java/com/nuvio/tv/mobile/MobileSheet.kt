@@ -42,6 +42,7 @@ import kotlinx.coroutines.launch
 internal fun MobileSheet(onDismiss: () -> Unit, content: @Composable ColumnScope.(close: (then: () -> Unit) -> Unit) -> Unit) {
     val state = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val scope = rememberCoroutineScope()
+    val barShown = rememberStatusBarShown()
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = state,
@@ -49,6 +50,7 @@ internal fun MobileSheet(onDismiss: () -> Unit, content: @Composable ColumnScope
         dragHandle = null,
         contentWindowInsets = { WindowInsets(0) }, // The panel itself goes down behind the phone's own bar
     ) {
+        KeepStatusBar(barShown)
         Column(
             Modifier
                 .fillMaxWidth()
