@@ -135,21 +135,6 @@ class AccountViewModel @Inject constructor(
         }
     }
 
-    fun signUp(email: String, password: String) {
-        viewModelScope.launch {
-            _uiState.update { it.copy(isLoading = true, error = null) }
-            authManager.signUpWithEmail(email, password).fold(
-                onSuccess = {
-                    pushLocalDataToRemote()
-                    _uiState.update { it.copy(isLoading = false) }
-                },
-                onFailure = { e ->
-                    _uiState.update { it.copy(isLoading = false, error = userFriendlyError(e)) }
-                }
-            )
-        }
-    }
-
     fun signIn(email: String, password: String) {
         viewModelScope.launch {
             _uiState.update { it.copy(isLoading = true, error = null) }
@@ -351,11 +336,11 @@ class AccountViewModel @Inject constructor(
         }
     }
 
-    fun pollQrLogin() {
-        viewModelScope.launch {
-            Log.d(TAG, "QR_LOGIN[${activeQrLoginTraceId ?: "-"}] manual poll requested")
-            pollQrLoginOnce()
-        }
+    /** Back from Nuvio's page in the browser: goes on asking for the answer, which stops when a request fails out there. */
+    fun resumeQrLogin() {
+        if (_uiState.value.qrLoginCode == null || qrLoginExchangeInFlight || qrLoginPollJob?.isActive == true) return
+        _uiState.update { it.copy(error = null) }
+        startQrLoginPolling()
     }
 
     fun exchangeQrLogin() {

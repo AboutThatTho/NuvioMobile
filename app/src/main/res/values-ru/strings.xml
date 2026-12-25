@@ -782,13 +782,6 @@
     <string name="debug_member_tier_none">Нет</string>
     <string name="debug_member_tier_one">Спонсор</string>
     <string name="debug_member_tier_two">Спонсор+</string>
-    <string name="debug_section_account">Аккаунт</string>
-    <string name="debug_manual_signin_title">Ручной вход</string>
-    <string name="debug_manual_signin_subtitle">Вход с Email и паролем (Supabase auth)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Пароль</string>
-    <string name="debug_signing_in">Вход в систему\u2026</string>
-    <string name="debug_sign_in">Войти</string>
     <string name="debug_error_dialog_title">Ошибка воспроизведения</string>
     <string name="debug_error_dialog_subtitle">Произошла ошибка во время воспроизведения.\n\nОшибка: Тестовая симуляция ошибки - это не настоящий сбой. Источник вернул HTTP 503 (Сервис недоступен).</string>
     <string name="debug_dismiss">Закрыть</string>
@@ -1450,7 +1443,6 @@
     <string name="cd_qr_login">QR-код входа</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Вход успешно выполнен</string>
     <string name="debug_generate_description">Сгенерированный отладкой элемент %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Ошибка: %1$s</string>
 
@@ -3364,8 +3356,6 @@
     <string name="cw_dialog_not_today_desc">Вернётся на главную завтра.</string>
     <string name="search_still_searching">Поиск продолжается…</string>
     <string name="search_looking_on_demand">Поиск среди ваших фильмов и сериалов On Demand</string>
-    <string name="auth_qr_or">или</string>
-    <string name="auth_qr_sign_in_link">Войти по ссылке</string>
     <string name="player_no_previous_video">Нет предыдущего видео</string>
     <string name="player_no_next_video">Нет следующего видео</string>
     <string name="setup_adb_connect_intro">Возьмите адрес и код сопряжения в разделе «Для разработчиков» → «Отладка по Wi-Fi» → «Подключить с помощью кода», затем подключитесь по адресу с главного экрана «Отладки по Wi-Fi» (порт там другой). Замените PORT ниже на этот порт подключения.</string>

@@ -1543,13 +1543,6 @@
     <string name="debug_member_tier_two">Supporter+</string>
     <string name="debug_buffer_logs_title">Activer les journaux BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Émettre périodiquement les diagnostics de la mémoire tampon du lecteur dans logcat (désactivé par défaut).</string>
-    <string name="debug_section_account">Compte</string>
-    <string name="debug_manual_signin_title">Connexion manuelle</string>
-    <string name="debug_manual_signin_subtitle">Se connecter avec une adresse e-mail et un mot de passe (authentification Supabase).</string>
-    <string name="debug_email_placeholder">Adresse e-mail</string>
-    <string name="debug_password_placeholder">Mot de passe</string>
-    <string name="debug_signing_in">Connexion en cours…</string>
-    <string name="debug_sign_in">Se connecter</string>
     <string name="debug_error_dialog_title">Erreur de lecture</string>
     <string name="debug_error_dialog_subtitle">Une erreur est survenue pendant la lecture.\n\nErreur&#160;: erreur simulée de test, il ne s’agit pas d’une vraie panne. La source a renvoyé HTTP 503 (service indisponible).</string>
     <string name="debug_dismiss">Fermer</string>
@@ -2404,7 +2397,6 @@
     <string name="cd_expand">Développer %1$s</string>
     <string name="cd_collapse">Réduire %1$s</string>
     <string name="cd_qr_login">Code QR de connexion</string>
-    <string name="debug_signin_success">Connexion réussie</string>
     <string name="debug_generate_description">Élément %1$s n°&#160;%2$d généré en mode débogage.</string>
     <string name="debug_generate_result_failed">Échec&#160;: %1$s</string>
     <string name="debug_generate_library_result_added">Éléments ajoutés à la bibliothèque&#160;: %1$d</string>
@@ -3259,8 +3251,6 @@
     <string name="cw_dialog_not_today_desc">De retour sur l\'accueil demain.</string>
     <string name="search_still_searching">Recherche toujours en cours…</string>
     <string name="search_looking_on_demand">Parcours de vos films et séries à la demande</string>
-    <string name="auth_qr_or">ou</string>
-    <string name="auth_qr_sign_in_link">Se connecter avec un lien</string>
     <string name="player_no_previous_video">Aucune vidéo précédente</string>
     <string name="player_no_next_video">Aucune vidéo suivante</string>
     <string name="setup_adb_connect_intro">Utilisez l\'adresse et le code d\'association dans Options pour les développeurs → Débogage sans fil → Associer l\'appareil avec un code d\'association, puis connectez-vous avec l\'adresse de l\'écran principal Débogage sans fil (son port est différent). Remplacez PORT ci-dessous par ce port de connexion.</string>

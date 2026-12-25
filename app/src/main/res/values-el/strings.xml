@@ -1417,13 +1417,6 @@
   <string name="debug_member_tier_none">Κανένα</string>
   <string name="debug_member_tier_one">Υποστηρικτής</string>
   <string name="debug_member_tier_two">Υποστηρικτής+</string>
-  <string name="debug_section_account">Λογαριασμός</string>
-  <string name="debug_manual_signin_title">Χειροκίνητη σύνδεση</string>
-  <string name="debug_manual_signin_subtitle">Σύνδεση με email και κωδικό πρόσβασης (Supabase auth)</string>
-  <string name="debug_email_placeholder">Ηλεκτρονικό ταχυδρομείο</string>
-  <string name="debug_password_placeholder">Κωδικός πρόσβασης</string>
-  <string name="debug_signing_in">Σύνδεση…</string>
-  <string name="debug_sign_in">Σύνδεση</string>
   <string name="debug_error_dialog_title">Σφάλμα αναπαραγωγής</string>
   <string name="debug_error_dialog_subtitle">Προέκυψε σφάλμα κατά την αναπαραγωγή.\n\nΣφάλμα: Προσομοιωμένο σφάλμα δοκιμής – δεν είναι πραγματικό σφάλμα. Η πηγή επέστρεψε HTTP 503 (Service Unavailable).</string>
   <string name="debug_dismiss">Κλείσιμο</string>
@@ -2277,7 +2270,6 @@
   <string name="cd_collapse">Σύμπτυξη %1$s</string>
   <string name="cd_qr_login">Κωδικός σύνδεσης QR</string>
   <!-- Debug -->
-  <string name="debug_signin_success">Η σύνδεση ολοκληρώθηκε με επιτυχία</string>
   <string name="debug_generate_description">Δημιουργήθηκε δοκιμαστικά στοιχείο %1$s #%2$d</string>
   <string name="debug_generate_result_failed">Αποτυχία: %1$s</string>
   <string name="debug_generate_library_result_added">Προστέθηκαν %1$d στοιχεία στη βιβλιοθήκη</string>
@@ -3295,8 +3287,6 @@
     <string name="cw_dialog_not_today_desc">Θα επιστρέψει αύριο στην Αρχική.</string>
     <string name="search_still_searching">Γίνεται ακόμη αναζήτηση…</string>
     <string name="search_looking_on_demand">Αναζήτηση στις ταινίες και σειρές On Demand</string>
-    <string name="auth_qr_or">ή</string>
-    <string name="auth_qr_sign_in_link">Σύνδεση με σύνδεσμο</string>
     <string name="player_no_previous_video">Δεν υπάρχει προηγούμενο βίντεο</string>
     <string name="player_no_next_video">Δεν υπάρχει επόμενο βίντεο</string>
     <string name="setup_adb_connect_intro">Χρησιμοποιήστε τη διεύθυνση και τον κωδικό σύζευξης από τις Επιλογές για προγραμματιστές → Ασύρματος εντοπισμός σφαλμάτων → Σύζευξη συσκευής με κωδικό σύζευξης και μετά συνδεθείτε με τη διεύθυνση της κύριας οθόνης του Ασύρματου εντοπισμού σφαλμάτων (η θύρα είναι διαφορετική). Αντικαταστήστε το PORT παρακάτω με αυτή τη θύρα σύνδεσης.</string>

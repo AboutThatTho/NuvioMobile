@@ -8,6 +8,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import com.nuvio.tv.ui.screens.account.AccountUiState
+import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -27,8 +28,8 @@ class MobileWelcomeTest {
     @get:Rule val compose = createComposeRule()
     private val calls = mutableListOf<String>()
 
-    private fun show(firstRun: Boolean) = compose.setContent {
-        NuvioTheme { MobileWelcome(AccountUiState(), firstRun, false, { _, _ -> }, { calls += "link" }, {}, { calls += "leave" }) }
+    private fun show(firstRun: Boolean, state: AccountUiState = AccountUiState(), emailLogin: Boolean = false) = compose.setContent {
+        NuvioTheme { MobileWelcome(state, firstRun, emailLogin, { _, _ -> }, { calls += "link" }, {}, { calls += "cancel" }, { calls += "leave" }) }
     }
 
     private fun button(text: String) = compose.onNode(hasText(text) and hasClickAction())
@@ -46,26 +47,45 @@ class MobileWelcomeTest {
             button("Sign In").performClick()
             button("Back").performScrollTo().performClick()
             button("Not Now, Just Use the App").performClick()
-            assertEquals(listOf("leave"), calls)
+            assertEquals(listOf("link", "cancel", "leave"), calls)
         } finally {
             MobileMode.touchscreen = null
         }
     }
 
-    @Test fun `Sign In opens the form, and Back closes it again`() {
-        show(firstRun = true)
+    @Test fun `Sign In asks for a code, never a password, and Back closes it again`() {
+        show(firstRun = true, AccountUiState(qrLoginUserCode = "ABCD1234"))
         button("Sign In").performScrollTo().performClick()
-        compose.onNodeWithText("Password").performScrollTo().assertIsDisplayed()
-        button("Sign In with Link").performScrollTo().performClick()
+        compose.onNodeWithText("ABCD1234").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Password").assertDoesNotExist()
+        button("Open nuvio.tv/link").assertExists()
         button("Back").performScrollTo().performClick()
         button("Not Now, Just Use the App").assertExists()
-        assertEquals(listOf("link"), calls)
+        assertEquals(listOf("link", "cancel"), calls)
     }
 
-    @Test fun `from Settings it opens on the form`() {
+    @Test fun `from Settings it opens on the code`() {
         show(firstRun = false)
         button("Back").performScrollTo().performClick()
-        assertEquals(listOf("leave"), calls)
+        assertEquals(listOf("link", "leave"), calls)
+    }
+
+    @Test @Config(qualifiers = "el-w320dp-h640dp-port") fun `nothing on the code page is cut off on a small phone`() {
+        show(firstRun = false, AccountUiState(qrLoginUserCode = "ABCD1234"))
+        compose.assertTapsFit()
+    }
+
+    @Test fun `a failed sign-in says why and can be tried again`() {
+        show(firstRun = false, AccountUiState(error = "No connection"))
+        compose.onNodeWithText("No connection").performScrollTo().assertIsDisplayed()
+        button("Retry").performScrollTo().performClick()
+        assertEquals(listOf("link", "link"), calls)
+    }
+
+    @Test fun `only someone's own server asks for a password`() {
+        show(firstRun = false, emailLogin = true)
+        compose.onNodeWithText("Password").performScrollTo().assertIsDisplayed()
+        assertEquals(emptyList<String>(), calls)
     }
 
     @Test fun `phones and tablets are handheld, TVs and TV boxes are not`() {

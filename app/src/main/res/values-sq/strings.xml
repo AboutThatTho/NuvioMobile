@@ -1161,13 +1161,6 @@
     <string name="debug_member_tier_two">Mbështetës+</string>
     <string name="debug_buffer_logs_title">Aktivizo regjistrat BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Shkruaj periodikisht diagnostikime të buffer-it të luajtësit në logcat (çaktivizuar si parazgjedhje)</string>
-    <string name="debug_section_account">Llogaria</string>
-    <string name="debug_manual_signin_title">Hyrje manuale</string>
-    <string name="debug_manual_signin_subtitle">Hyr me email dhe fjalëkalim (autentifikim Supabase)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Fjalëkalimi</string>
-    <string name="debug_signing_in">Duke u kyçur\u2026</string>
-    <string name="debug_sign_in">Hyr</string>
     <string name="debug_error_dialog_title">Gabim riprodhimi</string>
     <string name="debug_error_dialog_subtitle">Ndodhi një gabim gjatë riprodhimit.\n\nGabim: Gabim testues i simuluar - ky nuk është një dështim real. Burimi ktheu HTTP 503 (Shërbimi nuk është i disponueshëm).</string>
     <string name="debug_dismiss">Mbyll</string>
@@ -1860,7 +1853,6 @@
     <string name="cd_expand">Zgjero %1$s</string>
     <string name="cd_collapse">Palos %1$s</string>
     <string name="cd_qr_login">Kodi i hyrjes QR</string>
-    <string name="debug_signin_success">U kyçët me sukses</string>
     <string name="debug_generate_description">Artikulli %1$s #%2$d i gjeneruar për debug</string>
     <string name="debug_generate_result_failed">Dështoi: %1$s</string>
     <string name="debug_generate_library_result_added">U shtuan %1$d artikuj në bibliotekë</string>
@@ -3249,8 +3241,6 @@
     <string name="cw_dialog_not_today_desc">Nesër kthehet te Kreu.</string>
     <string name="search_still_searching">Ende po kërkohet…</string>
     <string name="search_looking_on_demand">Po shihen filmat dhe serialet e tua On Demand</string>
-    <string name="auth_qr_or">ose</string>
-    <string name="auth_qr_sign_in_link">Hyr me lidhje</string>
     <string name="player_no_previous_video">Nuk ka video të mëparshme</string>
     <string name="player_no_next_video">Nuk ka video tjetër</string>
     <string name="setup_adb_connect_intro">Përdor adresën dhe kodin e çiftimit te Opsionet e zhvilluesit → Korrigjimi me valë → Çifto pajisjen me kod çiftimi, pastaj lidhu me adresën në ekranin kryesor të Korrigjimit me valë (porta është tjetër). Zëvendëso PORT më poshtë me atë portë lidhjeje.</string>

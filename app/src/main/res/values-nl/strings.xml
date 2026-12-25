@@ -1524,13 +1524,6 @@
     <string name="debug_member_tier_two">Ondersteuner+</string>
     <string name="debug_buffer_logs_title">BUFFER-logs inschakelen</string>
     <string name="debug_buffer_logs_subtitle">Stuur periodiek bufferdiagnostiek van de speler naar logcat (standaard uitgeschakeld)</string>
-    <string name="debug_section_account">Account</string>
-    <string name="debug_manual_signin_title">Handmatig aanmelden</string>
-    <string name="debug_manual_signin_subtitle">Aanmelden met e-mailadres en wachtwoord (Supabase-auth)</string>
-    <string name="debug_email_placeholder">E-mailadres</string>
-    <string name="debug_password_placeholder">Wachtwoord</string>
-    <string name="debug_signing_in">Aanmelden\u2026</string>
-    <string name="debug_sign_in">Aanmelden</string>
     <string name="debug_error_dialog_title">Afspeelfout</string>
     <string name="debug_error_dialog_subtitle">Er is een fout opgetreden tijdens het afspelen.\n\nFout: Gesimuleerde testfout - dit is geen echte storing. Bron gaf HTTP 503 (Service Unavailable) terug.</string>
     <string name="debug_dismiss">Sluiten</string>
@@ -2385,7 +2378,6 @@
     <string name="cd_expand">%1$s uitvouwen</string>
     <string name="cd_collapse">%1$s samenvouwen</string>
     <string name="cd_qr_login">QR-aanmeldcode</string>
-    <string name="debug_signin_success">Aanmelden gelukt</string>
     <string name="debug_generate_description">Door debug gegenereerd %1$s-item #%2$d</string>
     <string name="debug_generate_result_failed">Mislukt: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d items toegevoegd aan de bibliotheek</string>
@@ -3241,8 +3233,6 @@
     <string name="cw_dialog_not_today_desc">Morgen weer op Home.</string>
     <string name="search_still_searching">Nog aan het zoeken…</string>
     <string name="search_looking_on_demand">Je On Demand-films en -series doorzoeken</string>
-    <string name="auth_qr_or">of</string>
-    <string name="auth_qr_sign_in_link">Aanmelden met link</string>
     <string name="player_no_previous_video">Geen vorige video</string>
     <string name="player_no_next_video">Geen volgende video</string>
     <string name="setup_adb_connect_intro">Gebruik het koppelingsadres en de code via Ontwikkelaarsopties → Foutopsporing via wifi → Apparaat koppelen met koppelingscode en maak daarna verbinding met het adres op het hoofdscherm van Foutopsporing via wifi (de poort is anders). Vervang PORT hieronder door die verbindingspoort.</string>

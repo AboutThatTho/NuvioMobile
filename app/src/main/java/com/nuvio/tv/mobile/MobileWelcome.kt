@@ -41,7 +41,6 @@ import com.nuvio.tv.ui.components.NuvioButtonSurface
 import com.nuvio.tv.ui.components.promoGlowBackground
 import com.nuvio.tv.ui.screens.account.AccountUiState
 import com.nuvio.tv.ui.screens.account.AuthEmailLoginForm
-import com.nuvio.tv.ui.screens.account.MobileLinkSignIn
 import com.nuvio.tv.ui.screens.setup.PromoSlogan
 import com.nuvio.tv.ui.screens.setup.promoCard
 import com.nuvio.tv.ui.theme.LocalNuvioColors
@@ -60,9 +59,11 @@ import com.nuvio.tv.ui.util.spokenHeading
 internal fun MobileWelcome(
     uiState: AccountUiState,
     firstRun: Boolean,
-    linkRequested: Boolean,
+    /** Someone's own server that signs in with an email address and a password; a Nuvio account uses Nuvio's page. */
+    emailLogin: Boolean,
     onSignIn: (String, String) -> Unit,
     onStartLink: () -> Unit,
+    onReturn: () -> Unit,
     onCancelLink: () -> Unit,
     onLeave: () -> Unit
 ) {
@@ -77,8 +78,8 @@ internal fun MobileWelcome(
                 color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center, modifier = Modifier.spokenHeading()
             )
             if (form) {
-                AuthEmailLoginForm(uiState, onSignIn, remember { FocusRequester() })
-                MobileLinkSignIn(uiState, linkRequested, onStartLink, onCancelLink)
+                if (emailLogin) AuthEmailLoginForm(uiState, onSignIn, remember { FocusRequester() })
+                else MobileLinkSignIn(uiState, onStartLink, onReturn)
             } else {
                 Text(stringResource(R.string.mobile_welcome_body), style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextSecondary, textAlign = TextAlign.Center)
                 WideTouchButton(stringResource(R.string.auth_email_sign_in), primary = true) { form = true }

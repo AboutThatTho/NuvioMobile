@@ -1009,13 +1009,6 @@
     <string name="debug_account_tab_subtitle">Zobraziť kartu Účet v navigácii Nastavenia</string>
     <string name="debug_sync_code_title">Funkcie Sync kódu</string>
     <string name="debug_sync_code_subtitle">Zobraziť tlačidlá Generovať/Zadať Sync kód v nastaveniach účtu</string>
-    <string name="debug_section_account">Účet</string>
-    <string name="debug_manual_signin_title">Manuálne prihlásenie</string>
-    <string name="debug_manual_signin_subtitle">Prihlásiť sa e-mailom a heslom (Supabase auth)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Heslo</string>
-    <string name="debug_signing_in">Prihlasovanie…</string>
-    <string name="debug_sign_in">Prihlásiť sa</string>
     <string name="debug_error_dialog_title">Chyba prehrávania</string>
     <string name="debug_error_dialog_subtitle">Počas prehrávania sa vyskytla chyba.\n\nChyba: Testovaná simulovaná chyba – nejde o reálne zlyhanie. Zdroj vrátil HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Zavrieť</string>
@@ -1688,7 +1681,6 @@
     <string name="cd_qr_login">QR prihlasovací kód</string>
 
     
-    <string name="debug_signin_success">Úspešne prihlásený</string>
     <string name="debug_generate_description">Debugom vygenerovaná položka %1$s #%2$d</string>
     <string name="debug_generate_result_failed">Zlyhalo: %1$s</string>
     <string name="debug_generate_library_result_added">Do knižnice bolo pridaných %1$d položiek</string>
@@ -3431,8 +3423,6 @@
     <string name="cw_dialog_not_today_desc">Zajtra sa vráti na domovskú obrazovku.</string>
     <string name="search_still_searching">Stále sa hľadá…</string>
     <string name="search_looking_on_demand">Prehľadávajú sa vaše filmy a seriály On Demand</string>
-    <string name="auth_qr_or">alebo</string>
-    <string name="auth_qr_sign_in_link">Prihlásiť sa odkazom</string>
     <string name="player_no_previous_video">Žiadne predchádzajúce video</string>
     <string name="player_no_next_video">Žiadne ďalšie video</string>
     <string name="setup_adb_connect_intro">Použite párovaciu adresu a kód v ponuke Pre vývojárov → Bezdrôtové ladenie → Spárovať zariadenie pomocou párovacieho kódu a potom sa pripojte cez adresu na hlavnej obrazovke Bezdrôtového ladenia (port je iný). Nižšie nahraďte PORT týmto portom pripojenia.</string>

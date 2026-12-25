@@ -1060,13 +1060,6 @@
     <string name="debug_sync_code_subtitle">Vis knapper til at generere/indtaste sync-kode i kontoindstillinger</string>
     <string name="debug_buffer_logs_title">Aktivér BUFFER-logs</string>
     <string name="debug_buffer_logs_subtitle">Udsend periodiske buffer-diagnostik til logcat (deaktiveret som standard)</string>
-    <string name="debug_section_account">Konto</string>
-    <string name="debug_manual_signin_title">Manuel log ind</string>
-    <string name="debug_manual_signin_subtitle">Log ind med e-mail og adgangskode (Supabase-godkendelse)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Adgangskode</string>
-    <string name="debug_signing_in">Logger ind\u2026</string>
-    <string name="debug_sign_in">Log ind</string>
     <string name="debug_error_dialog_title">Afspilningsfejl</string>
     <string name="debug_error_dialog_subtitle">Der opstod en fejl under afspilning.\n\nFejl: Test-simuleret fejl – dette er ikke en reel fejl. Kilden returnerede HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Luk</string>
@@ -1719,7 +1712,6 @@
     <string name="cd_collapse">Skjul %1$s</string>
     <string name="cd_qr_login">QR-loginkode</string>
 
-    <string name="debug_signin_success">Logget ind</string>
     <string name="debug_generate_description">Debug-genereret %1$s element nr. %2$d</string>
     <string name="debug_generate_result_failed">Mislykkedes: %1$s</string>
     <string name="debug_generate_library_result_added">Tilføjede %1$d elementer til bibliotek</string>
@@ -3376,8 +3368,6 @@
     <string name="cw_dialog_not_today_desc">Tilbage på startsiden i morgen.</string>
     <string name="search_still_searching">Søger stadig…</string>
     <string name="search_looking_on_demand">Gennemgår dine On Demand-film og -serier</string>
-    <string name="auth_qr_or">eller</string>
-    <string name="auth_qr_sign_in_link">Log ind med link</string>
     <string name="player_no_previous_video">Ingen forrige video</string>
     <string name="player_no_next_video">Ingen næste video</string>
     <string name="setup_adb_connect_intro">Brug parringsadressen og koden under Udviklerindstillinger → Trådløs fejlretning → Par enhed med parringskode, og opret derefter forbindelse med adressen på hovedskærmen for Trådløs fejlretning (porten er en anden). Erstat PORT nedenfor med den forbindelsesport.</string>

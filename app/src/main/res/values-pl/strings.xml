@@ -646,13 +646,6 @@
     <string name="debug_account_tab_subtitle">Pokaż zakładkę Konto w nawigacji ustawień</string>
     <string name="debug_sync_code_title">Funkcje kodu synchronizacji</string>
     <string name="debug_sync_code_subtitle">Pokaż przyciski Generuj/Wprowadź kod synchronizacji w ustawieniach konta</string>
-    <string name="debug_section_account">Konto</string>
-    <string name="debug_manual_signin_title">Ręczne logowanie</string>
-    <string name="debug_manual_signin_subtitle">Zaloguj się e-mailem i hasłem (uwierzytelnianie Supabase)</string>
-    <string name="debug_email_placeholder">E-mail</string>
-    <string name="debug_password_placeholder">Hasło</string>
-    <string name="debug_signing_in">Logowanie\u2026</string>
-    <string name="debug_sign_in">Zaloguj się</string>
     <string name="debug_error_dialog_title">Błąd odtwarzania</string>
     <string name="debug_error_dialog_subtitle">Wystąpił błąd podczas odtwarzania.\n\nBłąd: Symulowany błąd testowy - to nie jest prawdziwa awaria. Źródło zwróciło HTTP 503 (Service Unavailable).</string>
     <string name="debug_dismiss">Zamknij</string>
@@ -1278,7 +1271,6 @@
     <string name="cd_collapse">Zwiń %1$s</string>
     <string name="cd_qr_login">Kod QR logowania</string>
     <string name="account_error_signin_required">Najpierw zaloguj się na konto.</string>
-    <string name="debug_signin_success">Zalogowano pomyślnie</string>
     <string name="debug_generate_description">Element wygenerowany przez debug %1$s nr %2$d</string>
     <string name="debug_generate_result_failed">Błąd: %1$s</string>
     <string name="error_network_required">Połącz się z Wi-Fi lub Ethernet, aby użyć tej funkcji</string>
@@ -3294,8 +3286,6 @@
     <string name="cw_dialog_not_today_desc">Jutro wróci na ekran główny.</string>
     <string name="search_still_searching">Nadal szukam…</string>
     <string name="search_looking_on_demand">Przeszukiwanie Twoich filmów i seriali On Demand</string>
-    <string name="auth_qr_or">lub</string>
-    <string name="auth_qr_sign_in_link">Zaloguj się linkiem</string>
     <string name="player_no_previous_video">Brak poprzedniego wideo</string>
     <string name="player_no_next_video">Brak następnego wideo</string>
     <string name="setup_adb_connect_intro">Użyj adresu i kodu parowania z Opcje programisty → Debugowanie bezprzewodowe → Sparuj urządzenie przy użyciu kodu parowania, a potem połącz się z adresem z głównego ekranu Debugowania bezprzewodowego (port jest inny). Zastąp PORT poniżej tym portem połączenia.</string>

@@ -54,6 +54,8 @@ Everything since 1.3.0-beta.1.
 - A backup file now also keeps your remote's button shortcuts and the navigation sounds choice.
 - Setup Sync and backups now include Discover: your ratings, the channels you made, saved questions and its settings, for each profile. What two devices have is combined, and Discover has its own switch in Setup Sync.
 - Music's quick settings open as one shape around the buttons at the top, like nuTube's.
+- Phones and tablets: you now sign in on Nuvio's own page in your browser with a short code, so your Nuvio password is never typed into this app.
+- Developer settings no longer have a box for signing in with a Nuvio password.
 
 ## 1.3.0-beta.1
 

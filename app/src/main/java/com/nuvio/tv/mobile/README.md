@@ -8,7 +8,8 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | File here | What it holds |
 |---|---|
 | `MobileMode.kt` | `MobileMode.isMobileView / isPortrait`, `rememberIsMobileView()`, `rememberIsPhoneDevice()` (a phone, or a tablet with a real touchscreen) |
-| `MobileWelcome.kt` | The first screen on a phone or tablet: sign in to Nuvio or skip, in the TV setup's look; the same form signs in from Settings |
+| `MobileWelcome.kt` | The first screen on a phone or tablet: sign in to Nuvio or skip, in the TV setup's look; the same page signs in from Settings |
+| `MobileLinkSignIn.kt` | The sign-in itself: a short code, approved on Nuvio's page in the browser, so the password never reaches the app |
 | `MobileSetupSync.kt` | Setup Sync's page after signing in, in the same look (`SetupSyncPage` calls it) |
 | `MobileScaffold.kt` | The bottom bar that replaces the side menu: four pages with their names (Home, Search, Library, Live TV; nuTube, Sports, Music or Calendar step in for one that is off the menu), then More (`MobileMoreSheet`): the profile with Settings, and the other pages. Apps page left out; Search below the status bar |
 | `MobileStatusBar.kt` | A menu or dialog leaves the status bar as the page has it (`rememberStatusBarShown`, `KeepStatusBar`): use both in every new kind of window |
@@ -127,7 +128,7 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `youtube/YouTubeScreenPanels.kt` (`SignInPanel`), `music/MusicAccountScreen.kt` | Phone: sign-in shows code boxes and a tappable link (`MobileSignIn`) instead of a QR code |
 | `youtube/YouTubeSettings.kt` | Phone: nuTube grids and rows are two posters wide |
 | `ui/screens/collection/FolderDetailScreen.kt` | Phone: a folder row's ">" opens that row's items as a grid (`MobileFolderSeeAll`) |
-| `ui/screens/account/AuthQrSignInScreen.kt` | Phone and tablet: `MobileWelcome` (email and password, or a link) instead of the QR code |
+| `ui/screens/account/AuthQrSignInScreen.kt` | Phone and tablet: `MobileWelcome` (a code approved on Nuvio's page in the browser; a password only for someone's own server) instead of the QR code |
 | `mobile/MobileScaffold.kt` | Phone: floating back button on menu pages with none of their own |
 | `mobile/MobileScaffold.kt` | Phone: menu pages (Live TV, Music, nuTube, Sports, About, ...) sit below the status bar |
 | `ui/screens/player/PlayerScreen.kt` | Phone: player locks to landscape and restores the orientation on exit; touch (tap, seek, back) works in landscape too (`rememberIsPhoneDevice`) |

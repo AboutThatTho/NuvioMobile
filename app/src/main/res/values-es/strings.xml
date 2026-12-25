@@ -1547,13 +1547,6 @@
     <string name="debug_member_tier_two">Apoyador+</string>
     <string name="debug_buffer_logs_title">Habilitar registros de BUFFER</string>
     <string name="debug_buffer_logs_subtitle">Emite diagnósticos periódicos del búfer del reproductor en logcat (deshabilitado por defecto)</string>
-    <string name="debug_section_account">Cuenta</string>
-    <string name="debug_manual_signin_title">Iniciar sesión manual</string>
-    <string name="debug_manual_signin_subtitle">Inicia sesión con correo electrónico y contraseña (autenticación Supabase)</string>
-    <string name="debug_email_placeholder">Correo electrónico</string>
-    <string name="debug_password_placeholder">Contraseña</string>
-    <string name="debug_signing_in">Iniciando sesión\u2026</string>
-    <string name="debug_sign_in">Iniciar sesión</string>
     <string name="debug_error_dialog_title">Error de reproducción</string>
     <string name="debug_error_dialog_subtitle">Un error ocurrió durante la reproducción.\n\nError: Error simulado de prueba - esto no es una falla real. La fuente devolvió HTTP 503 (Servicio no disponible).</string>
     <string name="debug_dismiss">Descartar</string>
@@ -2409,7 +2402,6 @@
     <string name="cd_expand">Expandir %1$s</string>
     <string name="cd_collapse">Contraer %1$s</string>
     <string name="cd_qr_login">Código QR de inicio de sesión</string>
-    <string name="debug_signin_success">Sesión iniciada correctamente</string>
     <string name="debug_generate_description">Elemento %1$s #%2$d generado para depuración</string>
     <string name="debug_generate_result_failed">Error: %1$s</string>
     <string name="debug_generate_library_result_added">Se añadieron %1$d elementos a la biblioteca</string>
@@ -3268,8 +3260,6 @@
     <string name="cw_dialog_not_today_desc">Volverá a Inicio mañana.</string>
     <string name="search_still_searching">Seguimos buscando…</string>
     <string name="search_looking_on_demand">Revisando tus películas y series de On Demand</string>
-    <string name="auth_qr_or">o</string>
-    <string name="auth_qr_sign_in_link">Iniciar sesión con enlace</string>
     <string name="player_no_previous_video">No hay vídeo anterior</string>
     <string name="player_no_next_video">No hay vídeo siguiente</string>
     <string name="setup_adb_connect_intro">Usa la dirección y el código de vinculación de Opciones de desarrollador → Depuración inalámbrica → Vincular dispositivo con código de vinculación y después conéctate con la dirección de la pantalla principal de Depuración inalámbrica (su puerto es distinto). Sustituye PORT abajo por ese puerto de conexión.</string>

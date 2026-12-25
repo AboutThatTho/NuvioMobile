@@ -641,13 +641,6 @@
     <string name="debug_account_tab_subtitle">Prikaži Račun tab u navigaciji postavki</string>
     <string name="debug_sync_code_title">Sync Code Opcije</string>
     <string name="debug_sync_code_subtitle">Prikaži dugmad za Generiši/Unesi Sync Code u postavkama Računa</string>
-    <string name="debug_section_account">Račun</string>
-    <string name="debug_manual_signin_title">Ručna Prijava</string>
-    <string name="debug_manual_signin_subtitle">Prijavi se sa emailom i lozinkom (Supabase auth)</string>
-    <string name="debug_email_placeholder">Email</string>
-    <string name="debug_password_placeholder">Lozinka</string>
-    <string name="debug_signing_in">Prijavljivanje…</string>
-    <string name="debug_sign_in">Prijavi se</string>
     <string name="debug_error_dialog_title">Greška Reprodukcije</string>
     <string name="debug_error_dialog_subtitle">Došlo je do greške tokom reprodukcije.\n\nGreška: Simulirana test greška - ovo nije stvarni kvar. Izvor je vratio HTTP 503 (Servis Nedostupan).</string>
     <string name="debug_dismiss">Zatvori</string>
@@ -1191,7 +1184,6 @@
     <string name="cd_qr_login">QR kod za prijavu</string>
 
     <!-- Debug -->
-    <string name="debug_signin_success">Uspješno prijavljeno</string>
     <string name="debug_generate_description">Debug generisana stavka %1$s broj %2$d</string>
     <string name="debug_generate_result_failed">Nije uspjelo: %1$s</string>
 
@@ -3325,8 +3317,6 @@
     <string name="cw_dialog_not_today_desc">Sutra se vraća na početni ekran.</string>
     <string name="search_still_searching">Još tražim…</string>
     <string name="search_looking_on_demand">Pretraživanje vaših On Demand filmova i serija</string>
-    <string name="auth_qr_or">ili</string>
-    <string name="auth_qr_sign_in_link">Prijava linkom</string>
     <string name="player_no_previous_video">Nema prethodnog videa</string>
     <string name="player_no_next_video">Nema sljedećeg videa</string>
     <string name="setup_adb_connect_intro">Upotrijebite adresu i kod za uparivanje iz Opcije za programere → Bežično otklanjanje grešaka → Upari uređaj pomoću koda za uparivanje, a zatim se povežite adresom s glavnog ekrana Bežičnog otklanjanja grešaka (port je drugačiji). Ispod zamijenite PORT tim portom za povezivanje.</string>

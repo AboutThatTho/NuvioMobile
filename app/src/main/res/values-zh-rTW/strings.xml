@@ -1337,13 +1337,6 @@
     <string name="debug_member_tier_two">支持者+</string>
     <string name="debug_buffer_logs_title">啟用 BUFFER 日誌</string>
     <string name="debug_buffer_logs_subtitle">將週期性播放器緩衝診斷輸出到 logcat (預設為停用)</string>
-    <string name="debug_section_account">帳戶</string>
-    <string name="debug_manual_signin_title">手動登入</string>
-    <string name="debug_manual_signin_subtitle">使用電子郵件和密碼登入 (Supabase 驗證)</string>
-    <string name="debug_email_placeholder">電子郵件</string>
-    <string name="debug_password_placeholder">密碼</string>
-    <string name="debug_signing_in">登入中…</string>
-    <string name="debug_sign_in">登入</string>
     <string name="debug_error_dialog_title">播放錯誤</string>
     <string name="debug_error_dialog_subtitle">播放期間發生錯誤。\n\n錯誤：測試模擬錯誤 - 這不是真正的失敗。來源回傳 HTTP 503 (服務無法使用)。</string>
     <string name="debug_dismiss">關閉</string>
@@ -2147,7 +2140,6 @@
     <string name="cd_collapse">摺疊 %1$s</string>
     <string name="cd_qr_login">QR 碼登入</string>
 
-    <string name="debug_signin_success">登入成功</string>
     <string name="debug_generate_description">除錯產生的 %1$s 項目 #%2$d</string>
     <string name="debug_generate_result_failed">失敗：%1$s</string>
     <string name="debug_generate_library_result_added">已將 %1$d 個項目新增至媒體庫</string>
@@ -3379,8 +3371,6 @@
     <string name="cw_dialog_not_today_desc">明天會回到首頁。</string>
     <string name="search_still_searching">仍在搜尋…</string>
     <string name="search_looking_on_demand">正在查找你的隨選電影和影集</string>
-    <string name="auth_qr_or">或</string>
-    <string name="auth_qr_sign_in_link">使用連結登入</string>
     <string name="player_no_previous_video">沒有上一部影片</string>
     <string name="player_no_next_video">沒有下一部影片</string>
     <string name="setup_adb_connect_intro">使用「開發人員選項 → 無線偵錯 → 使用配對碼配對裝置」中的配對位址和配對碼，然後用無線偵錯主畫面上的位址連線（連接埠不同）。將下方的 PORT 換成該連線連接埠。</string>

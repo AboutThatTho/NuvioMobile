@@ -866,13 +866,6 @@
     <string name="debug_account_tab_subtitle">Prikaži zavihek Račun v nastavitvah navigacije</string>
     <string name="debug_sync_code_title">Funkcije kode za sinhronizacijo</string>
     <string name="debug_sync_code_subtitle">Prikaži gumbe za generiranje/vnos kode za sinhronizacijo v nastavitvah računa</string>
-    <string name="debug_section_account">Račun</string>
-    <string name="debug_manual_signin_title">Ročna prijava</string>
-    <string name="debug_manual_signin_subtitle">Prijava z e-pošto in geslom (Supabase auth)</string>
-    <string name="debug_email_placeholder">E-pošta</string>
-    <string name="debug_password_placeholder">Geslo</string>
-    <string name="debug_signing_in">Prijava\u2026</string>
-    <string name="debug_sign_in">Prijava</string>
     <string name="debug_error_dialog_title">Napaka pri predvajanju</string>
     <string name="debug_error_dialog_subtitle">Prišlo je do napake med predvajanjem.\n\nNapaka: Testna simulirana napaka - to ni resnična napaka. Vir je vrnil HTTP 503 (Storitev ni na voljo).</string>
     <string name="debug_dismiss">Opusti</string>
@@ -1448,7 +1441,6 @@
     <string name="cd_collapse">Strni %1$s</string>
     <string name="cd_qr_login">QR koda za prijavo</string>
 	<!-- Debug -->			  
-	<string name="debug_signin_success">Prijava uspešna</string>
     <string name="debug_generate_description">Sistem debug je ustvaril %1$s element #%2$d</string>
     <string name="debug_generate_result_failed">Ni uspelo: %1$s</string>																   
 	<string name="debug_generate_library_result_added">V knjižnico je bilo dodanih toliko elementov: %1$d</string>
@@ -3323,8 +3315,6 @@
     <string name="cw_dialog_not_today_desc">Jutri bo spet na začetnem zaslonu.</string>
     <string name="search_still_searching">Še vedno iščem…</string>
     <string name="search_looking_on_demand">Pregledovanje vaših filmov in serij On Demand</string>
-    <string name="auth_qr_or">ali</string>
-    <string name="auth_qr_sign_in_link">Prijava s povezavo</string>
     <string name="player_no_previous_video">Ni prejšnjega videa</string>
     <string name="player_no_next_video">Ni naslednjega videa</string>
     <string name="setup_adb_connect_intro">Uporabite naslov in kodo za seznanjanje v Možnosti za razvijalce → Brezžično odpravljanje napak → Seznani napravo s kodo za seznanjanje, nato se povežite z naslovom na glavnem zaslonu brezžičnega odpravljanja napak (vrata so drugačna). Spodaj zamenjajte PORT s temi vrati za povezavo.</string>

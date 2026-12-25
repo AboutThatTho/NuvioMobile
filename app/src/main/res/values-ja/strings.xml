@@ -1577,13 +1577,6 @@
     <string name="debug_member_tier_two">サポーター+</string>
     <string name="debug_buffer_logs_title">BUFFERログを有効にする</string>
     <string name="debug_buffer_logs_subtitle">プレーヤーバッファ診断をlogcatに定期的に出力します(デフォルト無効)</string>
-    <string name="debug_section_account">アカウント</string>
-    <string name="debug_manual_signin_title">手動サインイン</string>
-    <string name="debug_manual_signin_subtitle">メールとパスワードでサインイン(Supabase認証)</string>
-    <string name="debug_email_placeholder">メール</string>
-    <string name="debug_password_placeholder">パスワード</string>
-    <string name="debug_signing_in">サインイン中\u2026</string>
-    <string name="debug_sign_in">サインイン</string>
     <string name="debug_error_dialog_title">再生エラー</string>
     <string name="debug_error_dialog_subtitle">再生中にエラーが発生しました。\n\nエラー: テストシミュレーションエラー - 実際の障害ではありません。ソースがHTTP 503(サービス利用不可)を返しました</string>
     <string name="debug_dismiss">閉じる</string>
@@ -2492,7 +2485,6 @@
     <string name="cd_collapse">%1$sを折りたたむ</string>
     <string name="cd_qr_login">QRログインコード</string>
 
-    <string name="debug_signin_success">サインイン成功</string>
     <string name="debug_generate_description">デバッグ生成 %1$s アイテム #%2$d</string>
     <string name="debug_generate_result_failed">失敗: %1$s</string>
     <string name="debug_generate_library_result_added">%1$d個のアイテムをライブラリに追加しました</string>
@@ -3388,8 +3380,6 @@
     <string name="cw_dialog_not_today_desc">明日またホームに表示されます。</string>
     <string name="search_still_searching">まだ検索中…</string>
     <string name="search_looking_on_demand">オンデマンドの映画とシリーズを確認しています</string>
-    <string name="auth_qr_or">または</string>
-    <string name="auth_qr_sign_in_link">リンクでサインイン</string>
     <string name="player_no_previous_video">前の動画はありません</string>
     <string name="player_no_next_video">次の動画はありません</string>
     <string name="setup_adb_connect_intro">開発者向けオプション → ワイヤレスデバッグ → ペア設定コードによるデバイスのペア設定 に表示されるアドレスとコードを使い、その後ワイヤレスデバッグのメイン画面のアドレスで接続してください（ポートが異なります）。下のPORTはその接続ポートに置き換えてください。</string>
