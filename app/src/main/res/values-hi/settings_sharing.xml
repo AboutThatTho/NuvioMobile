@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">प्लगइन्स</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">पसंदीदा debrid सेवा</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API कुंजी</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API कुंजी</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API कुंजी</string>
     <string name="sharing_f_profile_plugin_settings_repositories">प्लगइन रिपॉज़िटरी</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">स्क्रेपर सेटिंग्स</string>
@@ -691,7 +692,6 @@
     <string name="live_sync_shortcut_off">सिंक बंद है</string>
     <string name="live_sync_shortcut_opens">सेटिंग्स › प्रोफ़ाइल और सिंक खोलता है</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER आइकन के रंग के अनुसार"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">छिपे हुए समूह शामिल करें</string>
     <string name="sharing_err_dest_removed">एक गंतव्य प्रोफ़ाइल हटा दी गई। गंतव्य फिर से चुनें।</string>
     <string name="sharing_err_profile_changed_review">एक प्रोफ़ाइल बदल गई। कॉपी फिर से देखें।</string>

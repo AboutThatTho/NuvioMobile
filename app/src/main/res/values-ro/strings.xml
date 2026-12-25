@@ -2057,16 +2057,6 @@
     <string name="account_sign_out_confirm_title">Te deconectezi?</string>
     <string name="account_sign_out_confirm_subtitle">Va trebui să te conectezi din nou pentru a sincroniza Biblioteca, progresul de vizionare, addon-urile și plugin-urile pe acest dispozitiv.</string>
     <string name="account_error_signin_required">Conectează-te mai întâi cu un cont.</string>
-    <string name="account_signin_create_title">Conectare / Creare cont</string>
-    <string name="account_signin_create_desc">Folosește e-mailul și parola pentru a crea un cont sau a te conecta.</string>
-    <string name="account_generate_sync_desc">Creează un cod pe acest dispozitiv pentru ca alte dispozitive să se poată asocia cu el.</string>
-    <string name="account_enter_sync_desc">Asociază acest dispozitiv cu un alt dispozitiv folosind un cod de sincronizare.</string>
-    <string name="account_signed_in_as">Conectat ca</string>
-    <string name="account_generate_sync_signed_in_desc">Creează un cod pentru ca alte dispozitive să se sincronizeze cu acest cont.</string>
-    <string name="account_unknown_device">Dispozitiv necunoscut</string>
-    <string name="auth_signin_title">Conectare</string>
-    <string name="auth_signin_tv_disabled">Introducerea e-mailului și a parolei pe TV este dezactivată. Continuă cu conectarea prin QR.</string>
-    <string name="auth_signin_qr_btn">Continuă cu QR</string>
     <string name="auth_email_hint">Conectează-te direct cu contul de pe serverul tău găzduit propriu.</string>
     <string name="auth_email_instruction">Introdu e-mailul și parola pentru a continua.</string>
     <string name="auth_email_placeholder">Adresă de e-mail</string>
@@ -2129,24 +2119,6 @@
     <string name="auth_qr_back">Înapoi</string>
     <string name="auth_qr_terms_prefix">Prin înregistrare / conectare, sunt de acord cu</string>
     <string name="auth_qr_terms_link">Termenii</string>
-    <string name="sync_generate_title">Generează cod de sincronizare</string>
-    <string name="sync_generate_subtitle">Creează un PIN pentru a proteja codul de sincronizare. Distribuie codul pe celelalte dispozitive ale tale.</string>
-    <string name="sync_generate_code_label">Codul tău de sincronizare</string>
-    <string name="sync_generate_instruction">Introdu acest cod și PIN-ul pe celălalt dispozitiv pentru a le asocia.</string>
-    <string name="sync_generate_done">Gata</string>
-    <string name="sync_generate_pin_label">Alege un PIN (4-8 caractere)</string>
-    <string name="sync_generate_pin_placeholder">Introdu PIN-ul</string>
-    <string name="sync_generate_generating">Se generează\u2026</string>
-    <string name="sync_generate_code_btn">Generează cod</string>
-    <string name="sync_claim_title">Asociază dispozitiv</string>
-    <string name="sync_claim_subtitle">Introdu codul de sincronizare și PIN-ul de pe celălalt dispozitiv pentru a-l asocia pe acesta.</string>
-    <string name="sync_claim_success">Dispozitiv asociat cu succes! Addon-urile și plugin-urile tale se vor sincroniza acum.</string>
-    <string name="sync_claim_done">Gata</string>
-    <string name="sync_claim_code_label">Cod de sincronizare</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Introdu PIN-ul</string>
-    <string name="sync_claim_linking">Se asociază\u2026</string>
     <string name="plugin_readonly_notice">Se folosesc plugin-urile profilului principal și nu pot fi modificate</string>
     <string name="plugin_repositories_section">Repository-uri (%1$d)</string>
     <string name="plugin_providers_section">Furnizori (%1$d)</string>
@@ -2223,13 +2195,6 @@
     <string name="update_latest_version">Folosești cea mai recentă versiune.</string>
     <string name="update_unknown_sources">Permite instalările din surse necunoscute pentru a continua.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Cont</string>
-    <string name="account_sign_in_description">Conectează-te pentru a sincroniza biblioteca, progresul de vizionare, addon-urile și plugin-urile între dispozitive. Sincronizarea bibliotecii folosește Nuvio Sync când Trakt nu este conectat, iar progresul de vizionare poate folosi fie Trakt, fie Nuvio Sync.</string>
-    <string name="account_sync_code_title">Cod de sincronizare</string>
-    <string name="account_sync_code_description">Sincronizează între dispozitive fără să creezi un cont.</string>
-    <string name="account_linked_devices">Dispozitive asociate (%1$d)</string>
-    <string name="account_no_linked_devices">Niciun dispozitiv asociat</string>
-    <string name="account_unlink">Dezasociază</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Se încarcă notele episoadelor...</string>
     <string name="ratings_unavailable">Notele episoadelor nu sunt disponibile.</string>
@@ -2253,7 +2218,6 @@
     <string name="nav_series">Seriale</string>
     <string name="nav_settings">Setări</string>
     <string name="action_select">Selectează</string>
-    <string name="settings_rounded_ui">Interfață rotunjită</string>
     <string name="update_waiting_for_stable">Vei primi următoarea versiune stabilă când va fi disponibilă</string>
     <string name="update_download_complete">Descărcare completă. Gata de instalare.</string>
     <string name="update_ready_closes">Descărcare completă. Aplicația se închide în timp ce se instalează actualizarea, ceea ce poate dura un minut. Deschide-o din nou după aceea.</string>
@@ -2366,7 +2330,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Controale trailer</string>
     <string name="cd_seek_bar">Bară de derulare</string>
-    <string name="cd_unlink">Dezasociază</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR activare Trakt</string>

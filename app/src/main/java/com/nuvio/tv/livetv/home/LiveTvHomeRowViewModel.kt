@@ -45,7 +45,6 @@ class LiveTvHomeRowViewModel @Inject constructor(
     private val session: LiveTvSession,
     channelStore: com.nuvio.tv.livetv.data.LiveTvChannelStore,
     private val recorder: com.nuvio.tv.livetv.record.LiveTvRecorder,
-    driveSync: com.nuvio.tv.livetv.sync.LiveTvDriveSync,
     @dagger.hilt.android.qualifiers.ApplicationContext private val appContext: android.content.Context,
     // Created with Home, so the player's settings and memory are in place before anything plays.
     @Suppress("unused") private val hooks: com.nuvio.tv.livetv.player.LiveTvPlayerHooks
@@ -88,8 +87,6 @@ class LiveTvHomeRowViewModel @Inject constructor(
                 }.orEmpty())
             }
         }
-        // Google Drive sync (if connected): pick up a newer setup from another TV.
-        driveSync.start()
         repository.ensureLoaded(updateCheckDelayMs = 20_000)
         repository.refreshIfStale()
         viewModelScope.launch(Dispatchers.Default) {

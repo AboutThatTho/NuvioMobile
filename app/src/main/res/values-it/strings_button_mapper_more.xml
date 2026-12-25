@@ -52,7 +52,7 @@
     <string name="button_mapper_x_loading_apps">"Caricamento delle applicazioni installate…"</string>
     <string name="button_mapper_x_no_apps_match">"Nessuna applicazione installata corrisponde a \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"La mappatura di Home è stata rimossa. Seleziona per ripristinare le assegnazioni predefinite del tasto Home."</string>
-    <string name="button_mapper_x_home_defaults">"Singola: inizio della Home • Doppia: cambia profilo • Lunga: non assegnata"</string>
+    <string name="button_mapper_x_home_defaults">"Singola: inizio della Home • Doppia: cambia profilo • Lunga: apri le impostazioni rapide"</string>
     <string name="button_mapper_x_mapper_disabled">"Mappatura disattivata"</string>
     <string name="button_mapper_x_factory_default">"Impostazione di fabbrica"</string>
     <string name="button_mapper_x_single_double_long">"Singola: %1$s • Doppia: %2$s • Lunga: %3$s"</string>

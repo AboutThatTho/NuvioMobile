@@ -7,9 +7,11 @@ import android.content.IntentFilter
 import androidx.activity.ComponentActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 
 /**
@@ -24,6 +26,9 @@ object LauncherInFront {
 
     /** False while the TV is in standby. */
     val screenIsOn: StateFlow<Boolean> = screenOn
+
+    /** Whether the launcher is what's on screen: it turns true when someone comes back to it or wakes the TV. */
+    val onScreen: Flow<Boolean> = combine(activityStarted, screenOn) { started, on -> started && on }.distinctUntilChanged()
 
     /** Waits while another app is in front of the launcher (and the screen is on). */
     suspend fun await() {

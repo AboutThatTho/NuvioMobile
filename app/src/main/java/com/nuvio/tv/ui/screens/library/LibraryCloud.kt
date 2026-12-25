@@ -317,7 +317,7 @@ internal fun CloudLibraryCard(
                         cloudLibraryPlayableLabel(item)
                     },
                     style = MaterialTheme.typography.labelMedium,
-                    color = if (item.playableFiles.isEmpty()) NuvioTheme.colors.TextTertiary else NuvioTheme.colors.Primary
+                    color = if (item.playableFiles.isEmpty() && !item.filesPending) NuvioTheme.colors.TextTertiary else NuvioTheme.colors.Primary
                 )
             }
         }
@@ -326,7 +326,7 @@ internal fun CloudLibraryCard(
 
 @Composable
 private fun cloudLibraryFileLine(item: CloudLibraryItem): String? =
-    when (val count = item.playableFiles.size) {
+    if (item.filesPending) null else when (val count = item.playableFiles.size) {
         0 -> stringResource(R.string.cloud_library_no_playable_files)
         1 -> item.playableFiles.first().name.takeIf { it != item.name }
         else -> stringResource(R.string.cloud_library_playable_file_count, count)
@@ -334,7 +334,7 @@ private fun cloudLibraryFileLine(item: CloudLibraryItem): String? =
 
 @Composable
 private fun cloudLibraryPlayableLabel(item: CloudLibraryItem): String =
-    when (val count = item.playableFiles.size) {
+    if (item.filesPending) stringResource(R.string.cloud_library_play_file) else when (val count = item.playableFiles.size) {
         0 -> stringResource(R.string.cloud_library_no_playable_files)
         1 -> stringResource(R.string.cloud_library_one_playable_file)
         else -> stringResource(R.string.cloud_library_playable_file_count, count)

@@ -421,6 +421,27 @@ class LibraryViewModel @Inject constructor(
         setError(context.getString(R.string.cloud_library_no_playable_files))
     }
 
+    /** Hands [onReady] the item with its files, reading them first when the service only gives them per item. */
+    fun openCloudItem(item: CloudLibraryItem, onReady: (CloudLibraryItem) -> Unit) {
+        if (!item.filesPending) return onReady(item)
+        if (_uiState.value.resolvingCloudFileKey != null) return
+        viewModelScope.launch {
+            _uiState.update { it.copy(resolvingCloudFileKey = item.stableKey, errorMessage = null) }
+            val loaded = try {
+                cloudLibraryRepository.loadFiles(item, ::setError)
+            } finally {
+                _uiState.update { it.copy(resolvingCloudFileKey = null) }
+            } ?: return@launch
+            _uiState.update { state ->
+                val providers = state.cloudLibrary.providers.map { provider ->
+                    provider.copy(items = provider.items.map { if (it.stableKey == loaded.stableKey) loaded else it })
+                }
+                state.copy(cloudLibrary = state.cloudLibrary.copy(providers = providers)).withVisibleCloudItems()
+            }
+            onReady(loaded)
+        }
+    }
+
     fun resolveCloudPlayback(
         item: CloudLibraryItem,
         file: CloudLibraryFile,
@@ -455,6 +476,7 @@ class LibraryViewModel @Inject constructor(
                 CloudLibraryPlaybackResult.MissingCredentials -> {
                     setError(context.getString(R.string.cloud_library_connect_message))
                 }
+                CloudLibraryPlaybackResult.SignInEnded -> setError(cloudLibraryRepository.signInEndedText(item.providerName))
                 CloudLibraryPlaybackResult.NotPlayable -> {
                     setError(context.getString(R.string.cloud_library_no_playable_files))
                 }

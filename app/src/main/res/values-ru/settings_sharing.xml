@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Плагины</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Предпочтительный сервис Debrid</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">API-ключ Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">API-ключ AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">API-ключ Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Репозитории плагинов</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Настройки скрейперов</string>
@@ -687,7 +688,6 @@
     <string name="sharing_section_choices_summary">Какие настройки общие для профилей и какие синхронизируются</string>
     <string name="sharing_more">Ещё</string>
     <string name="sharing_copy_choose_label">Настройки для копирования</string>
-    <string name="sharing_google_drive">Google Диск</string>
     <string name="sharing_drive_disconnect">Перестать использовать Google Диск</string>
     <string name="live_sync_shortcut_title">Синхронизация и резервные копии</string>
     <string name="live_sync_shortcut_on">Синхронизация включена</string>

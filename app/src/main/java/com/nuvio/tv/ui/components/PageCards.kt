@@ -14,7 +14,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.livetv.ui.HomeCardSizeEntryPoint
 import com.nuvio.tv.ui.navigation.Screen
 import dagger.hilt.android.EntryPointAccessors
-import kotlin.math.roundToInt
 import org.json.JSONObject
 
 /**
@@ -101,10 +100,6 @@ internal fun pageCardShape(elsewhere: Dp): RoundedCornerShape = RoundedCornerSha
 /** How much bigger or smaller than usual a page's own size makes cards that are fitted to the screen; 1 without one. */
 @Composable
 internal fun pageCardScale(): Float = LocalPageCards.current?.takeIf { it.ownWidth }?.let { it.width / HOME_POSTER_WIDTH.toFloat() } ?: 1f
-
-/** [usual] columns, more or fewer when the page has its own size. */
-@Composable
-internal fun pageColumns(usual: Int): Int = (usual / pageCardScale()).roundToInt().coerceAtLeast(1)
 
 private const val HOME_POSTER_WIDTH = 126
 private const val HOME_POSTER_RADIUS = 12

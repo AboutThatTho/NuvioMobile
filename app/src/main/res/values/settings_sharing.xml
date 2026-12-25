@@ -72,7 +72,6 @@
     <string name="sharing_section_choices_summary">Which settings profiles share, and which ones sync</string>
     <string name="sharing_more">More</string>
     <string name="sharing_copy_choose_label">Settings to copy</string>
-    <string name="sharing_google_drive">Google Drive</string>
     <string name="sharing_drive_disconnect">Stop using Google Drive</string>
     <string name="live_sync_shortcut_title">Sync &amp; backups</string>
     <string name="live_sync_shortcut_on">Sync is on</string>
@@ -620,6 +619,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Plugins</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Preferred debrid service</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API key</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API key</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API key</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Plugin repositories</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Scraper settings</string>

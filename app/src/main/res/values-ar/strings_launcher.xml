@@ -305,6 +305,7 @@
     <string name="launcher_settings_keep_override">"إبقاء التجاوز مفعّلًا"</string>
     <string name="launcher_settings_sync_part">"اللانشر وnuTube والموسيقى"</string>
     <string name="launcher_settings_sync_part_description">"مربعات التطبيقات وترتيبها، والتطبيقات المخفية والمعاد تسميتها، والساعة، والقائمة الجانبية وبطاقات الرئيسية، وإعدادات nuTube والموسيقى. تبقى عمليات تسجيل الدخول على كل تلفزيون."</string>
+    <string name="discover_sync_part_description">"تقييماتك ومزيجاتك وأسئلتك المحفوظة وإعدادات الاستكشاف، لكل ملف شخصي. يبقى مفتاح الذكاء الاصطناعي على كل جهاز."</string>
     <string name="button_mapper_configured_remote_buttons">"أزرار جهاز التحكم المُعدّة"</string>
     <string name="button_mapper_home_default_active">"Home (مفعّل افتراضيًا)"</string>
     <string name="button_mapper_maintenance">"الصيانة"</string>
@@ -422,11 +423,9 @@
     <string name="preflight_item_pairing">إقران الهاتف</string>
     <string name="preflight_pairing_body">انتقل إلى %1$s ← خيارات المطوّرين ← تصحيح الأخطاء اللاسلكي واختر «إقران الجهاز باستخدام رمز الإقران». اترك الرمز على الشاشة واكتبه في هاتفك.</string>
     <string name="setup_sync_title">مزامنة الإعداد</string>
-    <string name="setup_sync_body">يجلب حساب Nuvio إعداد المشغّل والبث المباشر والموسيقى وnuTube إلى هذا التلفزيون، ويبقي كل تلفزيون تسجل الدخول فيه متطابقًا.</string>
     <string name="setup_sync_working">جارٍ جلب إعدادك إلى هذا التلفزيون…</string>
     <string name="setup_sync_background">المتابعة أثناء المزامنة</string>
     <string name="setup_sync_done">إعدادك هنا</string>
-    <string name="setup_sync_done_body">مزامنة الإعداد مفعّلة. تُحفظ التغييرات التي تجريها هنا في حسابك.</string>
     <string name="setup_sync_not_done">لم تتم مزامنة الإعداد بعد</string>
     <string name="setup_sync_not_done_body">تعذر التأكد من وصول إعدادك إلى هذا التلفزيون. تحقق من اتصال التلفزيون بالإنترنت وحاول مجددًا.</string>
     <string name="setup_sync_retry">إعادة المحاولة</string>

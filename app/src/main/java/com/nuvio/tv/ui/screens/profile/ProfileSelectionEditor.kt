@@ -826,6 +826,7 @@ private fun ProfileNameField(
                     val native = event.nativeKeyEvent
                     if (rightFocusRequester != null &&
                         native.action == AndroidKeyEvent.ACTION_DOWN &&
+                        native.flags and AndroidKeyEvent.FLAG_SOFT_KEYBOARD == 0 && // The keyboard's own arrow moves in the name
                         native.keyCode == moveToAvatarsKey
                     ) {
                         rightFocusRequester.requestFocus()

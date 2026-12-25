@@ -496,6 +496,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">"Plugins"</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">"Serviço debrid preferido"</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">"Chave de API do Premiumize"</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">"Chave de API do AllDebrid"</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">"Chave de API do Real-Debrid"</string>
     <string name="sharing_f_profile_plugin_settings_repositories">"Repositórios de plugins"</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">"Configurações de scrapers"</string>
@@ -591,7 +592,6 @@
     <string name="sharing_page_subtitle">"Perfis nesta TV, sincronização com outros dispositivos e backups, tudo em um só lugar."</string>
     <string name="sharing_section_profiles_summary">"Gerencie perfis e copie configurações entre eles"</string>
     <string name="sharing_section_choices_summary">"Quais configurações os perfis compartilham e quais sincronizam"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_dev_authorize_this_connection_in_its_account_setting">"Autorize esta conexão nas configurações da conta."</string>
     <string name="sharing_dev_manage_source_connections_in_their_own_settings">"Gerencie as conexões de fontes nas configurações de cada uma."</string>
     <string name="sharing_dev_manage_the_pin_in_parental_controls_its_existing">"Gerencie o PIN em Controle parental. A sincronização protegida existente continua responsável."</string>

@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">الملحقات</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">خدمة Debrid المفضلة</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">مفتاح API لـ Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">مفتاح API لـ AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">مفتاح API لـ Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">مستودعات المكونات</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">إعدادات أدوات الجمع</string>
@@ -695,7 +696,6 @@
     <string name="live_sync_shortcut_off">المزامنة متوقفة</string>
     <string name="live_sync_shortcut_opens">يفتح الإعدادات › الملفات الشخصية والمزامنة</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER يتبع لون الأيقونة"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">تضمين المجموعات المخفية</string>
     <string name="sharing_err_dest_removed">أُزيل ملف وجهة. اختر الوجهات مجددًا.</string>
     <string name="sharing_err_profile_changed_review">تغيّر ملف تعريف. راجع النسخة مجددًا.</string>

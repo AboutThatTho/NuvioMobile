@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Priključci (Plugins)</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Željeni debrid servis</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API ključ</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API ključ</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API ključ</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Repozitorijumi dodataka</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Podešavanja skrejpera</string>
@@ -692,7 +693,6 @@
     <string name="live_sync_shortcut_off">Sinhronizacija je isključena</string>
     <string name="live_sync_shortcut_opens">Otvara Podešavanja › Profili i sinhronizacija</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER prati boju ikone"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Uključi skrivene grupe</string>
     <string name="sharing_err_dest_removed">Odredišni profil je uklonjen. Ponovo izaberite odredišta.</string>
     <string name="sharing_err_profile_changed_review">Profil je promenjen. Ponovo pregledajte kopiju.</string>

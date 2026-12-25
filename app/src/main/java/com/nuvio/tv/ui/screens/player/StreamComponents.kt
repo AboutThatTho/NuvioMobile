@@ -121,7 +121,7 @@ internal fun StreamItem(
                 } else false
             } else Modifier),
         fill = NuvioTheme.colors.BackgroundElevated,
-        edge = BorderStroke(NuvioTheme.spacing.hairline, if (isCurrentStream) NuvioTheme.colors.Primary.copy(alpha = 0.65f) else Color.Transparent),
+        edge = BorderStroke(NuvioTheme.spacing.hairline, if (isCurrentStream) NuvioTheme.colors.Secondary.copy(alpha = 0.65f) else Color.Transparent),
         lift = 1.04f
     ) {
         Row(
@@ -162,13 +162,13 @@ internal fun StreamItem(
                             Box(
                                 modifier = Modifier
                                     .clip(CircleShape)
-                                    .background(NuvioTheme.colors.Primary.copy(alpha = 0.2f))
+                                    .background(NuvioTheme.colors.Secondary.copy(alpha = 0.2f))
                                     .padding(horizontal = NuvioTheme.spacing.sm, vertical = NuvioTheme.spacing.xs)
                             ) {
                                 Text(
                                     text = stringResource(R.string.sources_playing),
                                     style = MaterialTheme.typography.labelSmall,
-                                    color = NuvioTheme.colors.Primary
+                                    color = NuvioTheme.colors.Secondary
                                 )
                             }
                         }

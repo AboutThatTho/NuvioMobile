@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">プラグイン</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">優先 Debrid サービス</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API キー</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API キー</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API キー</string>
     <string name="sharing_f_profile_plugin_settings_repositories">プラグインリポジトリ</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">スクレイパー設定</string>
@@ -684,7 +685,6 @@
     <string name="sharing_section_choices_summary">プロフィール間で共有する設定と同期する設定</string>
     <string name="sharing_more">その他</string>
     <string name="sharing_copy_choose_label">コピーする設定</string>
-    <string name="sharing_google_drive">Google ドライブ</string>
     <string name="sharing_drive_disconnect">Google ドライブの使用をやめる</string>
     <string name="live_sync_shortcut_title">同期とバックアップ</string>
     <string name="live_sync_shortcut_on">同期はオンです</string>

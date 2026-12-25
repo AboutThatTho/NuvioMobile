@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Trình mở rộng</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Dịch vụ debrid ưu tiên</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Mã khóa API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Khóa API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Khóa API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Kho plugin</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Cài đặt scraper</string>
@@ -690,7 +691,6 @@
     <string name="live_sync_shortcut_off">Đồng bộ đang tắt</string>
     <string name="live_sync_shortcut_opens">Mở Cài đặt › Hồ sơ &amp; Đồng bộ</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER theo màu biểu tượng"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Bao gồm nhóm đã ẩn</string>
     <string name="sharing_err_dest_removed">Đã xóa một hồ sơ đích. Hãy chọn lại các đích.</string>
     <string name="sharing_err_profile_changed_review">Một hồ sơ đã thay đổi. Hãy xem lại bản sao.</string>

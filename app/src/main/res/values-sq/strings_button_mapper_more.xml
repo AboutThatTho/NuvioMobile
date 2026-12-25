@@ -50,7 +50,7 @@
     <string name="button_mapper_x_loading_apps">"Po ngarkohen aplikacionet e instaluara…"</string>
     <string name="button_mapper_x_no_apps_match">"Asnjë aplikacion i instaluar nuk përputhet me \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"Veprimet e butonit Home u hoqën. Zgjidh për të rikthyer parazgjedhjet."</string>
-    <string name="button_mapper_x_home_defaults">"Një herë: te kreu i Faqes kryesore • Dy herë: ndërrimi i profilit • Gjatë: pa caktuar"</string>
+    <string name="button_mapper_x_home_defaults">"Një herë: te kreu i Faqes kryesore • Dy herë: ndërrimi i profilit • Gjatë: hap cilësimet e shpejta"</string>
     <string name="button_mapper_x_mapper_disabled">"Caktimi është çaktivizuar"</string>
     <string name="button_mapper_x_factory_default">"Parazgjedhja e fabrikës"</string>
     <string name="button_mapper_x_single_double_long">"Një herë: %1$s • Dy herë: %2$s • Gjatë: %3$s"</string>

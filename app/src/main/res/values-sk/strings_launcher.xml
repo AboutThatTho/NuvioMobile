@@ -300,6 +300,7 @@
     <string name="launcher_settings_keep_override">"Udržiavať prevzatie zapnuté"</string>
     <string name="launcher_settings_sync_part">"Spúšťač, nuTube a Hudba"</string>
     <string name="launcher_settings_sync_part_description">"Dlaždice aplikácií a ich poradie, skryté a premenované aplikácie, hodiny, karty bočného menu a Domov a nastavenia nuTube a Hudby. Prihlásenia ostávajú na každom televízore."</string>
+    <string name="discover_sync_part_description">"Vaše hodnotenia, mixy, uložené otázky a nastavenia sekcie Objavovať, pre každý profil. Kľúč AI zostáva na každom zariadení."</string>
     <string name="button_mapper_configured_remote_buttons">"Nastavené tlačidlá ovládača"</string>
     <string name="button_mapper_home_default_active">"Home (predvolene aktívne)"</string>
     <string name="button_mapper_maintenance">"Údržba"</string>
@@ -416,11 +417,9 @@
     <string name="preflight_item_pairing">Párovanie telefónu</string>
     <string name="preflight_pairing_body">Prejdite do %1$s → Možnosti pre vývojárov → Bezdrôtové ladenie a zvoľte Spárovať zariadenie pomocou párovacieho kódu. Nechajte kód na obrazovke a zadajte ho do telefónu.</string>
     <string name="setup_sync_title">Synchronizácia nastavenia</string>
-    <string name="setup_sync_body">Váš účet Nuvio prenesie nastavenie launchera, živej TV, Hudby a nuTube na tento televízor a udržiava všetky prihlásené televízory rovnaké.</string>
     <string name="setup_sync_working">Prenášame vaše nastavenie na tento televízor…</string>
     <string name="setup_sync_background">Pokračovať počas synchronizácie</string>
     <string name="setup_sync_done">Vaše nastavenie je tu</string>
-    <string name="setup_sync_done_body">Synchronizácia je zapnutá. Zmeny urobené tu sa ukladajú do vášho účtu.</string>
     <string name="setup_sync_not_done">Nastavenie ešte nie je synchronizované</string>
     <string name="setup_sync_not_done_body">Nepodarilo sa overiť, že nastavenie dorazilo na tento televízor. Skontrolujte pripojenie televízora k internetu a skúste to znova.</string>
     <string name="setup_sync_retry">Skúsiť znova</string>

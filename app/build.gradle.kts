@@ -445,9 +445,8 @@ val livetvIsTestBuild = (findProperty("livetvTestBuild") as String?)?.toBoolean(
 val livetvTesterKey = if (livetvIsTestBuild) {
     (System.getenv("LIVETV_TESTER_KEY") ?: localProperties.getProperty("LIVETV_TESTER_KEY", "")).trim()
 } else ""
-// Our own builds carry the app key (GitHub secret LIVETV_APP_KEY, never in the code), which our
-// livetv-cloud service asks for before it hands out cloud sync and the sports files. Builds
-// without it fall back to the old public addresses.
+// The app key (GitHub secret LIVETV_APP_KEY, never in the code), which the livetv-cloud service asks for
+// before it hands out the sports files. Builds without it read the public files.
 val livetvAppKey = (System.getenv("LIVETV_APP_KEY") ?: localProperties.getProperty("LIVETV_APP_KEY", "")).trim()
 android.defaultConfig.buildConfigField("String", "LIVETV_APP_KEY", buildConfigString(livetvAppKey))
 android.defaultConfig.buildConfigField("String", "NUVIO_CHANNEL", "\"${if (livetvIsTestBuild) "test" else "stable"}\"")
@@ -455,7 +454,9 @@ android.defaultConfig.buildConfigField("String", "TEST_UPDATES_URL", "\"https://
 android.defaultConfig.buildConfigField("String", "TESTER_KEY", buildConfigString(livetvTesterKey))
 if (livetvIsTestBuild) {
     // 1767225600 = 2026-01-01 00:00 UTC, in seconds.
-    val minutesSince2026: Int = ((System.currentTimeMillis() / 1000L - 1767225600L) / 60L).toInt()
+    // The workflow passes one time to both of its Gradle runs, so the second doesn't compile everything again.
+    val minutesSince2026: Int = (findProperty("livetvTestMinutes") as String?)?.toIntOrNull()
+        ?: ((System.currentTimeMillis() / 1000L - 1767225600L) / 60L).toInt()
     android.defaultConfig.versionCode = 200_000_000 + minutesSince2026
     if ((findProperty("livetvVersionName") as String?).isNullOrBlank()) {
         val base = android.defaultConfig.versionName ?: "0.0.0"

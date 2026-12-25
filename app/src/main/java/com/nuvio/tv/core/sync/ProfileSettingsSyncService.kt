@@ -12,6 +12,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
+import com.nuvio.tv.ui.theme.MyThemes
 import com.nuvio.tv.core.auth.AuthManager
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.data.local.AmbientModeDataStore
@@ -157,7 +158,8 @@ private val credentialProfileSettingsKeys = mapOf(
     "debrid_settings" to setOf(
         "torbox_api_key",
         "premiumize_api_key",
-        "real_debrid_api_key"
+        "real_debrid_api_key",
+        "all_debrid_api_key"
     ),
     "mdblist_settings" to setOf("mdblist_api_key"),
     "animeskip_settings" to setOf("animeskip_client_id")
@@ -271,7 +273,7 @@ class ProfileSettingsSyncService @Inject constructor(
                     return@withLock Result.success(inheritedPluginSettingsApplied)
                 }
 
-                applySettingsBlob(profileId, featuresJson, remoteSignature)
+                applySettingsBlob(profileId, featuresJson, remoteSignature, keepOwnThemes = true)
                 Log.d(TAG, "Applied remote profile settings blob for profile $profileId")
                 Result.success(true)
             } catch (e: Exception) {
@@ -447,10 +449,11 @@ class ProfileSettingsSyncService @Inject constructor(
         profileId: Int,
         featuresJson: JsonObject,
         signature: String,
-        matchSource:Int?=null
+        matchSource:Int?=null,
+        keepOwnThemes: Boolean = false
     ) {
         val isActiveProfile = profileManager.activeProfileId.value == profileId
-        importSettingsBlob(profileId, featuresJson,matchSource)
+        importSettingsBlob(profileId, featuresJson,matchSource,keepOwnThemes)
         if (isActiveProfile) {
             skipNextPushSignature = signature
         }
@@ -518,7 +521,7 @@ class ProfileSettingsSyncService @Inject constructor(
         }
     }
 
-    private suspend fun importSettingsBlob(profileId:Int,featuresJson:JsonObject,matchSource:Int?=null) {
+    private suspend fun importSettingsBlob(profileId:Int,featuresJson:JsonObject,matchSource:Int?=null,keepOwnThemes:Boolean=false) {
         val sharingTransaction=com.nuvio.tv.settings.sharing.SharingTransactions.begin()
         try {
 
@@ -541,6 +544,9 @@ class ProfileSettingsSyncService @Inject constructor(
                             runCatching { DiscoverLocation.valueOf(it) }.getOrNull()
                         }?.takeIf { it != DiscoverLocation.OFF }
                     } else null
+
+                    val themesKey = stringPreferencesKey("my_themes")
+                    val ownThemes = if (keepOwnThemes && feature == "theme_settings") mutablePrefs[themesKey] else null
 
                     mutablePrefs.clear()
                     val hasWellFormedNewDiscoverKey = feature == "layout_settings" &&
@@ -576,6 +582,8 @@ class ProfileSettingsSyncService @Inject constructor(
                         applyEncodedPreference(mutablePrefs, keyName, encodedValue)
                     }
 
+                    // What this device adds differs from the signature just applied, so it is sent to the account in turn.
+                    if (ownThemes != null) MyThemes.merge(mutablePrefs[themesKey], ownThemes)?.let { mutablePrefs[themesKey] = it }
                     restorePreferenceEntries(mutablePrefs, preservedEntries)
                     policyEntries.forEach { (key,value) ->
                         @Suppress("UNCHECKED_CAST")

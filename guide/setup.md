@@ -42,7 +42,7 @@ Requires **Android 7.0 or newer** (Fire OS 6 or later). It has its own app ID (`
    - turn on the **home screen row**
    - choose where recordings are saved under **Recordings**
    - set a parental **PIN**
-   - turn on **Setup Sync** (signed in to Nuvio)
+   - turn on **Setup Sync** (connect Google Drive)
 7. In **Sports**, press **Follow Teams & Leagues** to pick your teams. Set your region and reminders under **Settings → Sports**.
 8. Open **Calendar** and ring the bell on the shows you watch.
 

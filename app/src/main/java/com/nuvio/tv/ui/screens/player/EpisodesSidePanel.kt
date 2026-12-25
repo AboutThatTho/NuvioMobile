@@ -927,7 +927,7 @@ private fun EpisodeItem(
                         Icon(
                             imageVector = Icons.Default.Visibility,
                             contentDescription = stringResource(R.string.cd_current),
-                            tint = NuvioTheme.colors.Primary,
+                            tint = NuvioTheme.colors.Secondary,
                             modifier = Modifier.size(14.dp)
                         )
                     }
@@ -944,7 +944,7 @@ private fun EpisodeItem(
                         Icon(
                             imageVector = Icons.Default.Check,
                             contentDescription = stringResource(R.string.episodes_cd_watched),
-                            tint = NuvioTheme.colors.Primary,
+                            tint = NuvioTheme.colors.Secondary,
                             modifier = Modifier.size(14.dp)
                         )
                     }

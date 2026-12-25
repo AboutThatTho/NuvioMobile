@@ -588,6 +588,7 @@ internal object SharingStrings {
         "profile:plugin_settings/plugins_enabled" to R.string.sharing_f_profile_plugin_settings_plugins_enabled,
         "profile:debrid_settings/preferred_resolver_provider_id" to R.string.sharing_f_profile_debrid_settings_preferred_resolver_provider_id,
         "profile:debrid_settings/premiumize_api_key" to R.string.sharing_f_profile_debrid_settings_premiumize_api_key,
+        "profile:debrid_settings/all_debrid_api_key" to R.string.sharing_f_profile_debrid_settings_all_debrid_api_key,
         "profile:debrid_settings/real_debrid_api_key" to R.string.sharing_f_profile_debrid_settings_real_debrid_api_key,
         "profile:plugin_settings/repositories" to R.string.sharing_f_profile_plugin_settings_repositories,
         "profile:plugin_settings/scraper_settings" to R.string.sharing_f_profile_plugin_settings_scraper_settings,

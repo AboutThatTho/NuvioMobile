@@ -32,8 +32,33 @@ object MyThemes {
         }.distinctBy { it.id }.take(MOST)
     }
 
-    fun encode(themes: List<MyTheme>): String =
-        JsonArray(themes.map { t -> buildJsonObject { put("id", t.id); put("theme", ThemeFile.toJson(t.theme)) } }).let { Json.encodeToString(JsonElement.serializer(), it) }
+    /** [removed]: the ids of themes taken away, kept in the same text ([decode] passes over them) so no other device brings them back. */
+    fun encode(themes: List<MyTheme>, removed: Set<String> = emptySet()): String = JsonArray(
+        themes.map { t -> buildJsonObject { put("id", t.id); put("theme", ThemeFile.toJson(t.theme)) } } +
+            removed.map { id -> buildJsonObject { put("id", id); put("removed", true) } }
+    ).let { Json.encodeToString(JsonElement.serializer(), it) }
+
+    /** The ids of the themes that were taken away, from the same saved text. */
+    fun removed(saved: String?): Set<String> {
+        val list = saved?.let { runCatching { Json.parseToJsonElement(it) }.getOrNull() } as? JsonArray ?: return emptySet()
+        return list.mapNotNull { e ->
+            (e as? JsonObject)?.takeIf { (it["removed"] as? JsonPrimitive)?.content == "true" }?.let { (it["id"] as? JsonPrimitive)?.content }
+        }.toSet()
+    }
+
+    /**
+     * What an account's copy ([remote]) and this device's ([local]) hold together, so a theme made on one device isn't lost to the
+     * other's list. The account's version of a theme wins, and one removed on either is gone. Exactly [remote] when this device
+     * has nothing to add: a different text would be sent back, and round again.
+     */
+    fun merge(remote: String?, local: String?): String? {
+        val theirs = decode(remote)
+        val known = theirs.map { it.id }.toSet()
+        val goneThere = removed(remote)
+        val gone = goneThere + removed(local)
+        val all = (theirs + decode(local).filterNot { it.id in known }).filterNot { it.id in gone }.take(MOST)
+        return if (gone == goneThere && all.map { it.id } == theirs.map { it.id }) remote else encode(all, gone)
+    }
 
     /**
      * [themes] with [new] in it, and the entry it became. One of the same name and maker is an update: it keeps its place, and

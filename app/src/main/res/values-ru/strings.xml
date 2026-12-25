@@ -1171,9 +1171,6 @@
     <string name="account_sign_out_confirm_subtitle">Вам потребуется снова войти в аккаунт, чтобы синхронизировать библиотеку, прогресс просмотра, аддоны и плагины на этом устройстве.</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Войти</string>
-    <string name="auth_signin_tv_disabled">Ввод Email/пароля на ТВ отключен. Продолжите с помощью QR-кода.</string>
-    <string name="auth_signin_qr_btn">Продолжить по QR</string>
     <string name="auth_email_hint">Войдите напрямую с помощью аккаунта на вашем сервере.</string>
     <string name="auth_email_instruction">Введите email и пароль, чтобы продолжить.</string>
     <string name="auth_email_placeholder">Адрес электронной почты</string>
@@ -1240,23 +1237,8 @@
     <string name="auth_qr_terms_link">Условиями использования</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Генерация кода синхронизации</string>
-    <string name="sync_generate_subtitle">Создайте PIN-код для защиты вашего кода синхронизации. Поделитесь кодом с вашими другими устройствами.</string>
-    <string name="sync_generate_code_label">Ваш код синхронизации</string>
-    <string name="sync_generate_instruction">Введите этот код и ваш PIN-код на другом устройстве для их связи.</string>
-    <string name="sync_generate_done">Готово</string>
-    <string name="sync_generate_pin_label">Выберите PIN (4-8 символов)</string>
-    <string name="sync_generate_pin_placeholder">Введите PIN</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Связать устройство</string>
-    <string name="sync_claim_subtitle">Введите код синхронизации и PIN-код с другого устройства, чтобы привязать это устройство.</string>
-    <string name="sync_claim_success">Устройство успешно связано! Ваши аддоны и плагины теперь будут синхронизироваться.</string>
-    <string name="sync_claim_done">Готово</string>
-    <string name="sync_claim_code_label">Код синхронизации</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Введите PIN</string>
 
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Используются плагины основного профиля, их нельзя изменить</string>
@@ -1327,13 +1309,6 @@
     <string name="update_latest_version">У вас установлена последняя версия.</string>
     <string name="update_unknown_sources">Разрешите установку из неизвестных источников для продолжения.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Аккаунт</string>
-    <string name="account_sign_in_description">Войдите, чтобы синхронизировать вашу библиотеку, прогресс, аддоны и плагины между устройствами. Синхронизация библиотеки использует Nuvio Sync, когда Trakt не подключен, а для прогресса просмотра можно использовать Trakt или Nuvio Sync.</string>
-    <string name="account_sync_code_title">Код синхронизации</string>
-    <string name="account_sync_code_description">Синхронизируйтесь между устройствами без создания аккаунта.</string>
-    <string name="account_linked_devices">Связанные устройства (%1$d)</string>
-    <string name="account_no_linked_devices">Нет связанных устройств</string>
-    <string name="account_unlink">Отвязать</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Загрузка рейтингов эпизода...</string>
@@ -1364,7 +1339,6 @@
     <string name="nav_search">Поиск</string>
     <string name="nav_library">Библиотека</string>
     <string name="nav_settings">Настройки</string>
-    <string name="settings_rounded_ui">Скругленный интерфейс</string>
 
     <string name="update_waiting_for_stable">Вы получите следующий стабильный релиз, как только он станет доступен</string>
     <string name="update_download_complete">Скачивание завершено. Готово к установке.</string>
@@ -1380,18 +1354,8 @@
     <string name="profile_pin_incorrect">Текущий PIN неверен.</string>
 
     <!-- Account Screen -->
-    <string name="account_signin_create_title">Вход / Создать аккаунт</string>
-    <string name="account_signin_create_desc">Используйте email и пароль для создания аккаунта или входа.</string>
-    <string name="account_generate_sync_desc">Создайте код на этом устройстве, чтобы другие устройства могли привязаться к нему.</string>
-    <string name="account_enter_sync_desc">Привяжите это устройство к другому устройству с помощью кода синхронизации.</string>
-    <string name="account_signed_in_as">Вы вошли как</string>
-    <string name="account_generate_sync_signed_in_desc">Создайте код, чтобы другие устройства могли синхронизироваться с этим аккаунтом.</string>
-    <string name="account_unknown_device">Неизвестное устройство</string>
 
     <!-- Sync screens -->
-    <string name="sync_claim_linking">Связывание\u2026</string>
-    <string name="sync_generate_generating">Генерация\u2026</string>
-    <string name="sync_generate_code_btn">Сгенерировать код</string>
 
     <!-- Search -->
     <string name="search_no_results_title">Нет результатов</string>
@@ -1473,7 +1437,6 @@
     <string name="cd_remove">Удалить</string>
     <string name="cd_preview">Предпросмотр</string>
     <string name="cd_test">Тест</string>
-    <string name="cd_unlink">Отвязать</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Логотип Trakt</string>
     <string name="cd_trakt_qr">QR-код активации Trakt</string>

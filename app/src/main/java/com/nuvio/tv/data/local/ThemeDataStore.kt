@@ -117,7 +117,7 @@ class ThemeDataStore @Inject constructor(
         var added: MyTheme? = null
         store().edit { prefs ->
             val (all, entry) = MyThemes.add(MyThemes.decode(prefs[myThemesKey]), theme, UUID.randomUUID().toString().take(8)) ?: return@edit
-            prefs[myThemesKey] = MyThemes.encode(all)
+            prefs[myThemesKey] = MyThemes.encode(all, MyThemes.removed(prefs[myThemesKey]))
             added = entry
         }
         return added
@@ -126,7 +126,8 @@ class ThemeDataStore @Inject constructor(
     /** What used it goes back to Classic. */
     suspend fun removeTheme(theme: MyTheme) {
         store().edit { prefs ->
-            prefs[myThemesKey] = MyThemes.encode(MyThemes.decode(prefs[myThemesKey]).filterNot { it.id == theme.id })
+            val saved = prefs[myThemesKey]
+            prefs[myThemesKey] = MyThemes.encode(MyThemes.decode(saved).filterNot { it.id == theme.id }, MyThemes.removed(saved) + theme.id)
             for (key in listOf(launcherSkinKey, settingsSkinKey)) if (prefs[key] == theme.key) prefs.remove(key)
         }
     }

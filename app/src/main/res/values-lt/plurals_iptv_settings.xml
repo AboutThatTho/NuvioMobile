@@ -54,22 +54,4 @@
         <item quantity="many">"%1$d sekundės"</item>
         <item quantity="other">"%1$d sekundžių"</item>
     </plurals>
-    <plurals name="iptv_settings_days_ago">
-        <item quantity="one">"Prieš %1$d dieną"</item>
-        <item quantity="few">"Prieš %1$d dienas"</item>
-        <item quantity="many">"Prieš %1$d dienas"</item>
-        <item quantity="other">"Prieš %1$d dienų"</item>
-    </plurals>
-    <plurals name="iptv_settings_weeks_ago">
-        <item quantity="one">"Prieš %1$d savaitę"</item>
-        <item quantity="few">"Prieš %1$d savaites"</item>
-        <item quantity="many">"Prieš %1$d savaites"</item>
-        <item quantity="other">"Prieš %1$d savaičių"</item>
-    </plurals>
-    <plurals name="iptv_settings_months_ago">
-        <item quantity="one">"Prieš %1$d mėnesį"</item>
-        <item quantity="few">"Prieš %1$d mėnesius"</item>
-        <item quantity="many">"Prieš %1$d mėnesius"</item>
-        <item quantity="other">"Prieš %1$d mėnesių"</item>
-    </plurals>
 </resources>

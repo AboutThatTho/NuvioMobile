@@ -48,7 +48,7 @@
     <string name="button_mapper_x_loading_apps">"Carregando aplicativos instalados…"</string>
     <string name="button_mapper_x_no_apps_match">"Nenhum aplicativo instalado corresponde a \"%1$s\"."</string>
     <string name="button_mapper_x_home_removed">"O mapeamento do botão Home foi removido. Selecione para restaurar as atribuições padrão."</string>
-    <string name="button_mapper_x_home_defaults">"Um toque: ir ao topo do Início • Dois toques: trocar perfil • Segurar: não atribuído"</string>
+    <string name="button_mapper_x_home_defaults">"Um toque: ir ao topo do Início • Dois toques: trocar perfil • Segurar: abrir configurações rápidas"</string>
     <string name="button_mapper_x_mapper_disabled">"Mapeador desativado"</string>
     <string name="button_mapper_x_factory_default">"Padrão de fábrica"</string>
     <string name="button_mapper_x_single_double_long">"Um toque: %1$s • Dois toques: %2$s • Segurar: %3$s"</string>

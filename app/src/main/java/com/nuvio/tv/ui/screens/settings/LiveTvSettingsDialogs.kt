@@ -35,8 +35,6 @@ import com.nuvio.tv.ui.components.NuvioDialog
 import com.nuvio.tv.ui.screens.collection.NuvioTextField
 import com.nuvio.tv.ui.theme.NuvioTheme
 import kotlinx.coroutines.delay
-import java.text.DateFormat
-import java.util.Date
 import androidx.compose.material.icons.filled.Download
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
@@ -413,34 +411,6 @@ internal fun ConfirmDeleteDialog(
             SettingsDialogActionButton(text = confirmLabel, onClick = onConfirm, primary = true)
         }
     }
-}
-
-/** The restore prompt's text: what's replaced, when the saved copy was made and where, and a warning when it's old. */
-internal fun restoreMessage(context: Context, loaded: Boolean, info: com.nuvio.tv.livetv.sync.LiveTvDriveSync.BackupInfo?, localChangedAt: Long): String {
-    val base = context.getString(R.string.iptv_settings_this_tv_s_live_tv_setup_playlists_guides)
-    if (!loaded) return context.getString(R.string.iptv_settings_1_s_checking_when_it_was_saved, base)
-    if (info == null || info.savedAtMs <= 0L) return base
-    val now = System.currentTimeMillis()
-    val days = ((now - info.savedAtMs) / (24 * 60 * 60_000L)).toInt()
-    val ago = when {
-        now - info.savedAtMs < 60 * 60_000L -> context.getString(R.string.iptv_settings_less_than_an_hour_ago)
-        days < 1 -> context.getString(R.string.iptv_settings_today)
-        days == 1 -> context.getString(R.string.iptv_settings_yesterday)
-        days < 14 -> context.resources.getQuantityString(R.plurals.iptv_settings_days_ago, days, days)
-        days < 60 -> context.resources.getQuantityString(R.plurals.iptv_settings_weeks_ago, days / 7, days / 7)
-        else -> context.resources.getQuantityString(R.plurals.iptv_settings_months_ago, days / 30, days / 30)
-    }
-    val stamp = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, context.settingsLocale).format(java.util.Date(info.savedAtMs))
-    val where = if (info.fromThisTv) context.getString(R.string.iptv_settings_this_tv) else info.device
-    val saved = context.getString(R.string.iptv_settings_saved_1_s_on_2_s_3_s, stamp, where, ago)
-    val warning = when {
-        localChangedAt > info.savedAtMs + 60_000L ->
-            context.getString(R.string.iptv_settings_this_tv_has_changes_made_after_that_copy)
-        days >= 7 ->
-            context.getString(R.string.iptv_settings_that_copy_is_1_s_if_your_playlists, ago)
-        else -> null
-    }
-    return listOfNotNull(base, saved, warning).joinToString("\n\n")
 }
 
 @Composable

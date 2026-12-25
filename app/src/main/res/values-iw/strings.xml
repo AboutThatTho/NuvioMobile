@@ -2157,17 +2157,7 @@
     <string name="account_sign_out_confirm_title">להתנתק?</string>
     <string name="account_sign_out_confirm_subtitle">יהיה צורך להתחבר מחדש כדי לסנכרן את הספרייה, התקדמות הצפייה, התוספים והפלאגינים במכשיר זה.</string>
     <string name="account_error_signin_required">יש להתחבר עם חשבון תחילה.</string>
-    <string name="account_signin_create_title">התחברות / יצירת חשבון</string>
-    <string name="account_signin_create_desc">יש להשתמש באימייל וסיסמה כדי ליצור חשבון או להתחבר אליו.</string>
-    <string name="account_generate_sync_desc">יש ליצור קוד במכשיר זה כדי שמכשירים אחרים יוכלו להתחבר אליו.</string>
-    <string name="account_enter_sync_desc">יש לחבר מכשיר זה למכשיר אחר באמצעות קוד סנכרון.</string>
-    <string name="account_signed_in_as">מחוברים בתור</string>
-    <string name="account_generate_sync_signed_in_desc">יצירת קוד כדי שמכשירים אחרים יוכלו להסתנכרן עם החשבון הזה.</string>
-    <string name="account_unknown_device">מכשיר לא ידוע</string>
 
-    <string name="auth_signin_title">התחברות</string>
-    <string name="auth_signin_tv_disabled">הזנת אימייל/סיסמה בטלוויזיה מושבתת. יש להמשיך עם כניסת קוד QR.</string>
-    <string name="auth_signin_qr_btn">המשך עם קוד QR</string>
     <string name="auth_email_hint">יש להתחבר ישירות עם החשבון בשרת שלך.</string>
     <string name="auth_email_instruction">יש להזין את האימייל והסיסמה שלך כדי להמשיך.</string>
     <string name="auth_email_placeholder">כתובת אימייל</string>
@@ -2232,25 +2222,7 @@
     <string name="auth_qr_terms_prefix">בהרשמה / התחברות, ניתנת הסכמה ל</string>
     <string name="auth_qr_terms_link">תנאי השימוש</string>
 
-    <string name="sync_generate_title">יצירת קוד סנכרון</string>
-    <string name="sync_generate_subtitle">יש ליצור סיסמה להגנה על קוד הסנכרון. ניתן לשתף את הקוד עם המכשירים האחרים.</string>
-    <string name="sync_generate_code_label">קוד הסנכרון שלך</string>
-    <string name="sync_generate_instruction">יש להזין קוד זה ואת הסיסמה שלך במכשיר האחר כדי לקשר אותם.</string>
-    <string name="sync_generate_done">סיום</string>
-    <string name="sync_generate_pin_label">בחירת סיסמה (4-8 תווים)</string>
-    <string name="sync_generate_pin_placeholder">סיסמה</string>
-    <string name="sync_generate_generating">יוצר…</string>
-    <string name="sync_generate_code_btn">יצירת קוד</string>
 
-    <string name="sync_claim_title">קישור מכשיר</string>
-    <string name="sync_claim_subtitle">הזנת קוד הסנכרון והסיסמה מהמכשיר האחר שלך, לקישור מכשיר זה.</string>
-    <string name="sync_claim_success">המכשיר קושר בהצלחה! התוספים והפלאגינים שלך יסונכרנו עכשיו.</string>
-    <string name="sync_claim_done">סיום</string>
-    <string name="sync_claim_code_label">קוד סנכרון</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">סיסמה</string>
-    <string name="sync_claim_pin_placeholder">סיסמה</string>
-    <string name="sync_claim_linking">מקשר…</string>
 
     <string name="plugin_readonly_notice">הפרופיל משתמש בפלאגינים של הפרופיל הראשי ולא ניתן לשנותם</string>
     <string name="plugin_repositories_section">מאגרים (%1$d)</string>
@@ -2333,13 +2305,6 @@
     <string name="update_latest_version">הגרסה המותקנת אצלך היא העדכנית ביותר.</string>
     <string name="update_unknown_sources">יש לאפשר התקנות ממקורות לא ידועים כדי להמשיך.</string>
     <!-- AccountScreen -->
-    <string name="account_title">חשבון</string>
-    <string name="account_sign_in_description">התחברות לסנכרון הספרייה, התקדמות הצפייה, התוספים והפלאגינים בין מכשירים. סנכרון הספרייה משתמש ב-Nuvio Sync כאשר Trakt לא מחובר, והתקדמות הצפייה יכולה להשתמש ב-Trakt או ב-Nuvio Sync.</string>
-    <string name="account_sync_code_title">קוד סנכרון</string>
-    <string name="account_sync_code_description">סנכרון בין מכשירים ללא יצירת חשבון.</string>
-    <string name="account_linked_devices">מכשירים מקושרים (%1$d)</string>
-    <string name="account_no_linked_devices">אין מכשירים מקושרים</string>
-    <string name="account_unlink">ביטול קישור</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">טוען דירוגי פרקים…</string>
@@ -2369,7 +2334,6 @@
     <string name="nav_series">סדרות</string>
     <string name="nav_settings">הגדרות</string>
     <string name="action_select">בחירה</string>
-    <string name="settings_rounded_ui">ממשק מעוגל</string>
 
     <string name="update_waiting_for_stable">הגרסה היציבה הבאה תתקבל כשתהיה זמינה</string>
     <string name="update_download_complete">ההורדה הושלמה. מוכן להתקנה.</string>
@@ -2501,7 +2465,6 @@
     <string name="cd_emoji_option">אימוג׳י %1$s</string>
     <string name="cd_trailer_controls">פקדי טריילר</string>
     <string name="cd_seek_bar">סרגל הדילוג</string>
-    <string name="cd_unlink">ביטול קישור</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">לוגו Trakt</string>
     <string name="cd_trakt_qr">קוד QR להפעלת Trakt</string>

@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Pluginy</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Preferovaná služba debrid</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Klíč API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Klíč API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Klíč API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Repozitáře pluginů</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Nastavení scraperů</string>
@@ -687,7 +688,6 @@
     <string name="sharing_section_choices_summary">Která nastavení profily sdílejí a která se synchronizují</string>
     <string name="sharing_more">Více</string>
     <string name="sharing_copy_choose_label">Nastavení ke zkopírování</string>
-    <string name="sharing_google_drive">Disk Google</string>
     <string name="sharing_drive_disconnect">Přestat používat Disk Google</string>
     <string name="live_sync_shortcut_title">Synchronizace a zálohy</string>
     <string name="live_sync_shortcut_on">Synchronizace je zapnutá</string>

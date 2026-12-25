@@ -1,5 +1,9 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.screens.detail.heroActionRing
+import com.nuvio.tv.ui.screens.detail.heroActionFocusInk
+import com.nuvio.tv.ui.screens.detail.heroActionFocusFill
+import com.nuvio.tv.ui.components.skinControlShape
 import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.background
@@ -46,7 +50,6 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewModelScope
-import androidx.tv.material3.Border
 import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
@@ -269,6 +272,7 @@ internal fun NuTubeChannelHeader(
                 com.nuvio.tv.ui.screens.detail.PlayButton(
                     text = stringResource(R.string.nutube_channel_play_newest),
                     onClick = { viewModel.openCard(newest, state.rows.first { newest in it.items }.items, onPlay) },
+                    modifier = Modifier.weight(1f, fill = false), // As wide as a phone allows, with room for the two beside it
                     focusRequester = firstButton
                 )
             }
@@ -297,7 +301,7 @@ internal fun NuTubeChannelHeader(
     }
 }
 
-/** A round icon button, the details page's (Library, Watched): the card colour, the accent when focused, the ring. */
+/** A round icon button, drawn as the details page's own (Library, Watched), beside its Play button. */
 @Composable
 private fun ChannelIconButton(
     icon: ImageVector,
@@ -317,14 +321,13 @@ private fun ChannelIconButton(
             .semantics { contentDescription = description; this.selected = selected },
         colors = IconButtonDefaults.colors(
             containerColor = NuvioTheme.colors.BackgroundCard,
-            focusedContainerColor = NuvioTheme.colors.Secondary,
+            focusedContainerColor = heroActionFocusFill(),
             contentColor = NuvioTheme.colors.TextPrimary,
-            focusedContentColor = NuvioTheme.colors.OnSecondary
+            focusedContentColor = heroActionFocusInk()
         ),
-        border = IconButtonDefaults.border(
-            focusedBorder = Border(border = NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs), shape = CircleShape)
-        ),
-        shape = IconButtonDefaults.shape(shape = CircleShape)
+        border = IconButtonDefaults.border(focusedBorder = heroActionRing()),
+        shape = IconButtonDefaults.shape(shape = skinControlShape()),
+        scale = IconButtonDefaults.scale(focusedScale = NuvioTheme.skin.parts.buttonLift)
     ) {
         Icon(icon, contentDescription = null, modifier = Modifier.size(22.dp))
     }

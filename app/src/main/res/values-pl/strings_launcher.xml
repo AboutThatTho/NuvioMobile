@@ -303,6 +303,7 @@
     <string name="launcher_settings_keep_override">"Utrzymuj przejęcie włączone"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube i Muzyka"</string>
     <string name="launcher_settings_sync_part_description">"Kafelki aplikacji i ich kolejność, ukryte i przemianowane aplikacje, zegar, menu boczne i karty ekranu głównego oraz ustawienia nuTube i Muzyki. Logowania zostają na każdym telewizorze."</string>
+    <string name="discover_sync_part_description">"Twoje oceny, miksy, zapisane pytania i ustawienia sekcji Odkrywaj, dla każdego profilu. Klucz AI zostaje na każdym urządzeniu."</string>
     <string name="button_mapper_configured_remote_buttons">"Skonfigurowane przyciski pilota"</string>
     <string name="button_mapper_home_default_active">"Home (domyślnie aktywny)"</string>
     <string name="button_mapper_maintenance">"Konserwacja"</string>
@@ -416,11 +417,9 @@
     <string name="preflight_item_pairing">Parowanie telefonu</string>
     <string name="preflight_pairing_body">Otwórz %1$s → Opcje programisty → Debugowanie bezprzewodowe i wybierz „Sparuj urządzenie za pomocą kodu”. Zostaw kod na ekranie i wpisz go w telefonie.</string>
     <string name="setup_sync_title">Synchronizacja konfiguracji</string>
-    <string name="setup_sync_body">Konto Nuvio przenosi na ten telewizor konfigurację launchera, TV na żywo, Muzyki i nuTube i utrzymuje ją taką samą na wszystkich telewizorach, na których się zalogujesz.</string>
     <string name="setup_sync_working">Przenoszenie konfiguracji na ten telewizor…</string>
     <string name="setup_sync_background">Kontynuuj podczas synchronizacji</string>
     <string name="setup_sync_done">Twoja konfiguracja jest tutaj</string>
-    <string name="setup_sync_done_body">Synchronizacja jest włączona. Zmiany tutaj zapisują się na koncie.</string>
     <string name="setup_sync_not_done">Konfiguracja jeszcze niezsynchronizowana</string>
     <string name="setup_sync_not_done_body">Nie udało się potwierdzić, że konfiguracja dotarła na ten telewizor. Sprawdź internet w telewizorze i spróbuj ponownie.</string>
     <string name="setup_sync_retry">Spróbuj ponownie</string>

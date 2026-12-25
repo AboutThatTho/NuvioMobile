@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Plugins</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Service Debrid préféré</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Clé API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Clé API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Clé API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Dépôts de plugins</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Paramètres des scrapers</string>
@@ -692,7 +693,6 @@
     <string name="live_sync_shortcut_off">La synchronisation est désactivée</string>
     <string name="live_sync_shortcut_opens">Ouvre Paramètres › Profils et synchronisation</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER suit la couleur de l\'icône"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Inclure les groupes masqués</string>
     <string name="sharing_err_dest_removed">Un profil de destination a été supprimé. Choisissez à nouveau les destinations.</string>
     <string name="sharing_err_profile_changed_review">Un profil a changé. Vérifiez à nouveau la copie.</string>

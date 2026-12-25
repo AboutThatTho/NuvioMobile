@@ -299,6 +299,7 @@
     <string name="launcher_settings_keep_override">"Păstrează preluarea pornită"</string>
     <string name="launcher_settings_sync_part">"Lansator, nuTube și Muzică"</string>
     <string name="launcher_settings_sync_part_description">"Dalele de aplicații și ordinea lor, aplicațiile ascunse și redenumite, ceasul, cardurile din meniul lateral și din Acasă și setările nuTube și Muzică. Conectările rămân pe fiecare TV."</string>
+    <string name="discover_sync_part_description">"Evaluările, mixurile, întrebările salvate și setările Descoperă, pentru fiecare profil. Cheia AI rămâne pe fiecare dispozitiv."</string>
     <string name="button_mapper_configured_remote_buttons">"Butoane configurate ale telecomenzii"</string>
     <string name="button_mapper_home_default_active">"Home (activ implicit)"</string>
     <string name="button_mapper_maintenance">"Întreținere"</string>
@@ -413,11 +414,9 @@
     <string name="preflight_item_pairing">Asocierea telefonului</string>
     <string name="preflight_pairing_body">Mergi la %1$s → Opțiuni dezvoltator → Depanare wireless și alege Asociază dispozitivul cu codul de asociere. Lasă codul pe ecran și introdu-l pe telefon.</string>
     <string name="setup_sync_title">Sincronizarea configurării</string>
-    <string name="setup_sync_body">Contul tău Nuvio aduce pe acest TV configurarea launcherului, a TV în direct, a Muzicii și a nuTube și păstrează la fel toate TV-urile în care te conectezi.</string>
     <string name="setup_sync_working">Se aduce configurarea pe acest TV…</string>
     <string name="setup_sync_background">Continuă în timpul sincronizării</string>
     <string name="setup_sync_done">Configurarea ta e aici</string>
-    <string name="setup_sync_done_body">Sincronizarea este activată. Modificările de aici se salvează în contul tău.</string>
     <string name="setup_sync_not_done">Configurarea nu e sincronizată încă</string>
     <string name="setup_sync_not_done_body">Nu s-a putut confirma că setările au ajuns pe acest TV. Verifică internetul TV-ului și încearcă din nou.</string>
     <string name="setup_sync_retry">Reîncearcă</string>

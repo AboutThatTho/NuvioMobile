@@ -2172,17 +2172,7 @@
     <string name="account_sign_out_confirm_title">Sair da conta?</string>
     <string name="account_sign_out_confirm_subtitle">Você precisará entrar de novo para sincronizar biblioteca, progresso, addons e plugins neste aparelho.</string>
     <string name="account_error_signin_required">Faça login com uma conta primeiro.</string>
-    <string name="account_signin_create_title">Entrar / Criar conta</string>
-    <string name="account_signin_create_desc">Use seu e-mail e senha para criar ou acessar sua conta.</string>
-    <string name="account_generate_sync_desc">Gere um código neste dispositivo para conectar outros aparelhos a ele.</string>
-    <string name="account_enter_sync_desc">Conecte este dispositivo a outro aparelho usando um código de sincronização.</string>
-    <string name="account_signed_in_as">Conectado como</string>
-    <string name="account_generate_sync_signed_in_desc">Gere um código para sincronizar outros dispositivos com esta conta.</string>
-    <string name="account_unknown_device">Dispositivo desconhecido</string>
 
-    <string name="auth_signin_title">Fazer Login</string>
-    <string name="auth_signin_tv_disabled">Login por e-mail/senha na TV está desativado. Continue com o login pelo QR Code.</string>
-    <string name="auth_signin_qr_btn">Continuar com QR Code</string>
     <string name="auth_email_hint">Entre diretamente com a conta do seu servidor self‑hosted.</string>
     <string name="auth_email_instruction">Digite seu e‑mail e senha para continuar.</string>
     <string name="auth_email_placeholder">Endereço de e‑mail</string>
@@ -2247,25 +2237,7 @@
     <string name="auth_qr_terms_prefix">Ao se cadastrar ou entrar, você concorda com os</string>
     <string name="auth_qr_terms_link">Termos</string>
 
-    <string name="sync_generate_title">Gerar Código de Sincronização</string>
-    <string name="sync_generate_subtitle">Crie um PIN e compartilhe para sincronizar seus aparelhos.</string>
-    <string name="sync_generate_code_label">Seu Código de Sincronização</string>
-    <string name="sync_generate_instruction">Digite este código e seu PIN no outro aparelho para vinculá-los.</string>
-    <string name="sync_generate_done">Concluído</string>
-    <string name="sync_generate_pin_label">Crie um PIN (4-8 caracteres)</string>
-    <string name="sync_generate_pin_placeholder">Digite o PIN</string>
-    <string name="sync_generate_generating">Gerando\u2026</string>
-    <string name="sync_generate_code_btn">Gerar Código</string>
 
-    <string name="sync_claim_title">Vincular Aparelho</string>
-    <string name="sync_claim_subtitle">Insira o código e o PIN gerados no outro aparelho.</string>
-    <string name="sync_claim_success">Aparelho vinculado! Seus addons e plugins serão sincronizados.</string>
-    <string name="sync_claim_done">Concluído</string>
-    <string name="sync_claim_code_label">Código de Sincronização</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Digite o PIN</string>
-    <string name="sync_claim_linking">Vinculando\u2026</string>
 
     <string name="plugin_readonly_notice">Usando plugins do perfil principal (somente leitura)</string>
     <string name="plugin_repositories_section">Repositórios (%1$d)</string>
@@ -2348,13 +2320,6 @@
     <string name="update_latest_version">Você está usando a versão mais recente.</string>
     <string name="update_unknown_sources">Permita a instalação de fontes desconhecidas para continuar.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Conta</string>
-    <string name="account_sign_in_description">Acesse sua conta para manter sua biblioteca, progresso e addons sempre sincronizados entre os dispositivos. O Nuvio Sync gerencia sua biblioteca quando o Trakt não está conectado, e o progresso pode usar tanto o Trakt quanto o Nuvio Sync.</string>
-    <string name="account_sync_code_title">Código de Sincronia</string>
-    <string name="account_sync_code_description">Sincronize entre dispositivos sem precisar criar uma conta.</string>
-    <string name="account_linked_devices">Aparelhos Vinculados (%1$d)</string>
-    <string name="account_no_linked_devices">Nenhum aparelho vinculado</string>
-    <string name="account_unlink">Desvincular</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Carregando avaliações…</string>
@@ -2384,7 +2349,6 @@
     <string name="nav_series">Séries</string>
     <string name="nav_settings">Ajustes</string>
     <string name="action_select">Selecionar</string>
-    <string name="settings_rounded_ui">Interface Arredondada</string>
 
     <string name="update_waiting_for_stable">Você vai receber a próxima versão estável assim que estiver disponível</string>
     <string name="update_download_complete">Download concluído. Pronto para instalar.</string>
@@ -2516,7 +2480,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Controles do trailer</string>
     <string name="cd_seek_bar">Barra de reprodução</string>
-    <string name="cd_unlink">Desvincular</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR de ativação Trakt</string>

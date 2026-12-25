@@ -21,6 +21,7 @@ import com.nuvio.tv.livetv.home.HomeRowOptionsDialog
 import com.nuvio.tv.livetv.home.HomeRowsSetupViewModel
 import com.nuvio.tv.livetv.home.MusicHomeFeed
 import com.nuvio.tv.livetv.home.MusicRowChoice
+import com.nuvio.tv.livetv.home.MusicRowChoices
 import com.nuvio.tv.livetv.home.MusicRowSection
 import com.nuvio.tv.livetv.home.musicRowChoices
 import com.nuvio.tv.livetv.model.LiveTvSettings
@@ -100,7 +101,7 @@ class HomeRowDialogsLayoutTest {
         NuvioDialog(onDismiss = {}, title = "Playlists", width = 680.dp) {
             LazyColumn(Modifier.height(430.dp)) {
                 musicRowChoices(
-                    MusicRowSection.entries.flatMap { section -> (1..4).map { MusicRowChoice("$section$it", "A Playlist With A Name That Goes On And On $it", 1200, section) } },
+                    MusicRowChoices(MusicRowSection.entries.flatMap { section -> (1..4).map { MusicRowChoice("$section$it", "A Playlist With A Name That Goes On And On $it", 1200, section) } }),
                     FocusRequester(), { _, _ -> }, {}
                 )
             }

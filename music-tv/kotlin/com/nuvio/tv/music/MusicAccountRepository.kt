@@ -222,6 +222,13 @@ class MusicAccountRepositoryStore internal constructor(private val library: Musi
         return loadAllGroupItems(this, pages).mapNotNull { it.toSong() }.distinctBy { it.videoId }
     }
 
+    /** Just the account's playlists, without the liked songs [library] also pages through. */
+    fun playlists(): Result<List<MusicAccountPlaylist>> {
+        fun read() = runCatching { loadPlaylists().filterNot { it.id == LIKED_MUSIC_ID } }
+        val first = read()
+        return if (first.isSuccess || !recoverSession()) first else read()
+    }
+
     fun playlistSongs(playlistId: String): Result<List<Song>> {
         val first = loadPlaylistSongs(playlistId)
         if (first.isSuccess && !first.getOrNull().isNullOrEmpty()) {

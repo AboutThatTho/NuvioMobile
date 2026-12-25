@@ -111,6 +111,19 @@ internal fun DriveSignInDialog(prompt: com.nuvio.tv.livetv.sync.SignInPrompt, on
             modifier = Modifier.fillMaxWidth()
         )
         SettingsDialogActionRow(horizontalAlignment = Alignment.CenterHorizontally) {
+            // On a phone there is no second screen to scan it with: open Google's page here, with the code ready to paste.
+            if (com.nuvio.tv.mobile.rememberIsPhoneDevice()) {
+                SettingsDialogActionButton(text = context.getString(R.string.app_action_open), onClick = {
+                    runCatching {
+                        context.getSystemService(android.content.ClipboardManager::class.java)
+                            ?.setPrimaryClip(android.content.ClipData.newPlainText(prompt.userCode, prompt.userCode))
+                        context.startActivity(
+                            android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(prompt.qrUrl))
+                                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)
+                        )
+                    }
+                })
+            }
             androidx.compose.foundation.layout.Box(Modifier.focusRequester(cancelFocus)) {
                 SettingsDialogActionButton(text = context.getString(R.string.action_cancel), onClick = onCancel)
             }

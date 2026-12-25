@@ -297,6 +297,7 @@
     <string name="launcher_settings_keep_override">"Hold overtagelsen slået til"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube og Musik"</string>
     <string name="launcher_settings_sync_part_description">"App-felter og deres rækkefølge, skjulte og omdøbte apps, uret, sidemenuen og kort på Hjem samt indstillingerne for nuTube og Musik. Logins bliver på hvert tv."</string>
+    <string name="discover_sync_part_description">"Dine bedømmelser, miks, gemte spørgsmål og indstillingerne for Opdag, for hver profil. AI-nøglen bliver på hver enhed."</string>
     <string name="button_mapper_configured_remote_buttons">"Konfigurerede fjernbetjeningsknapper"</string>
     <string name="button_mapper_home_default_active">"Hjem (aktiv som standard)"</string>
     <string name="button_mapper_maintenance">"Vedligeholdelse"</string>
@@ -410,11 +411,9 @@
     <string name="preflight_item_pairing">Parring med telefon</string>
     <string name="preflight_pairing_body">Gå til %1$s → Udviklerindstillinger → Trådløs fejlfinding, og vælg Par enhed med parringskode. Lad koden blive på skærmen, og skriv den på din telefon.</string>
     <string name="setup_sync_title">Synkronisering af opsætning</string>
-    <string name="setup_sync_body">Din Nuvio-konto henter din opsætning af launcher, live-tv, Musik og nuTube til dette tv og holder alle tv, du logger ind på, ens.</string>
     <string name="setup_sync_working">Henter din opsætning til dette tv…</string>
     <string name="setup_sync_background">Fortsæt, mens der synkroniseres</string>
     <string name="setup_sync_done">Din opsætning er her</string>
-    <string name="setup_sync_done_body">Synkronisering er slået til. Ændringer her gemmes på din konto.</string>
     <string name="setup_sync_not_done">Opsætningen er ikke synkroniseret endnu</string>
     <string name="setup_sync_not_done_body">Kunne ikke bekræfte, at din opsætning nåede frem til dette tv. Tjek tv\'ets internetforbindelse, og prøv igen.</string>
     <string name="setup_sync_retry">Prøv igen</string>

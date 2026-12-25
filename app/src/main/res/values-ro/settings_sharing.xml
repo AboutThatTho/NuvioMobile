@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Plugin-uri</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Serviciu debrid preferat</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Cheie API Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">Cheie API AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Cheie API Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Repository-uri plugin-uri</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Setări scraper-e</string>
@@ -692,7 +693,6 @@
     <string name="live_sync_shortcut_off">Sincronizarea este oprită</string>
     <string name="live_sync_shortcut_opens">Deschide Setări › Profiluri și sincronizare</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER urmează culoarea pictogramei"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Include grupurile ascunse</string>
     <string name="sharing_err_dest_removed">Un profil de destinație a fost eliminat. Alege din nou destinațiile.</string>
     <string name="sharing_err_profile_changed_review">Un profil s-a schimbat. Verifică din nou copia.</string>

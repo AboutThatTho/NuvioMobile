@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">פלאגינים</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">שירות Debrid מועדף</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">מפתח API של Premiumize</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">מפתח API של AllDebrid</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">מפתח API של Real-Debrid</string>
     <string name="sharing_f_profile_plugin_settings_repositories">מאגרי תוספים</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">הגדרות מגרדים</string>
@@ -692,7 +693,6 @@
     <string name="live_sync_shortcut_off">הסנכרון כבוי</string>
     <string name="live_sync_shortcut_opens">פותח את הגדרות › פרופילים וסנכרון</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER לפי צבע הסמל"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">כלול קבוצות מוסתרות</string>
     <string name="sharing_err_dest_removed">פרופיל יעד הוסר. בחרו שוב את היעדים.</string>
     <string name="sharing_err_profile_changed_review">פרופיל השתנה. בדקו שוב את העותק.</string>

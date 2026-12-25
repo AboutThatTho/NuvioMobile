@@ -73,7 +73,7 @@ internal object ButtonMapperExtraActions {
         }
     }
 
-    /** Nuvio's own audio (Music, a nuTube video carried on as sound): its page or video again. */
+    /** Nuvio's own audio (Music, a nuTube video carried on as sound): its Now Playing or video again. */
     fun openInAppNowPlaying(): Boolean {
         val now = NowPlaying.card.value ?: NowPlaying.current.value ?: return false
         if (now.source == NowPlayingSource.EXTERNAL) return false

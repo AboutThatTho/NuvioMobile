@@ -302,6 +302,7 @@
     <string name="launcher_settings_keep_override">"Mantener el control activado"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube y Música"</string>
     <string name="launcher_settings_sync_part_description">"Los iconos de apps y su orden, las apps ocultas y renombradas, el reloj, el menú lateral y las tarjetas de Inicio, y los ajustes de nuTube y Música. Las sesiones iniciadas se quedan en cada TV."</string>
+    <string name="discover_sync_part_description">"Tus valoraciones, mezclas, preguntas guardadas y los ajustes de Descubrir, para cada perfil. La clave de IA se queda en cada dispositivo."</string>
     <string name="button_mapper_configured_remote_buttons">"Botones del mando configurados"</string>
     <string name="button_mapper_home_default_active">"Inicio (activo por defecto)"</string>
     <string name="button_mapper_maintenance">"Mantenimiento"</string>
@@ -413,11 +414,9 @@
     <string name="preflight_item_pairing">Vinculación del teléfono</string>
     <string name="preflight_pairing_body">Ve a %1$s → Opciones para desarrolladores → Depuración inalámbrica y elige «Vincular dispositivo mediante código de vinculación». Deja el código en pantalla y escríbelo en tu teléfono.</string>
     <string name="setup_sync_title">Sincronización de la configuración</string>
-    <string name="setup_sync_body">Tu cuenta de Nuvio trae a esta TV tu configuración del launcher, la TV en directo, Música y nuTube, y mantiene iguales todas las TV en las que inicies sesión.</string>
     <string name="setup_sync_working">Trayendo tu configuración a esta TV…</string>
     <string name="setup_sync_background">Continuar mientras se sincroniza</string>
     <string name="setup_sync_done">Tu configuración ya está aquí</string>
-    <string name="setup_sync_done_body">La sincronización está activada. Los cambios que hagas aquí se guardan en tu cuenta.</string>
     <string name="setup_sync_not_done">Configuración aún sin sincronizar</string>
     <string name="setup_sync_not_done_body">No se pudo confirmar que tu configuración llegara a esta TV. Comprueba la conexión a Internet de la TV y vuelve a intentarlo.</string>
     <string name="setup_sync_retry">Reintentar</string>

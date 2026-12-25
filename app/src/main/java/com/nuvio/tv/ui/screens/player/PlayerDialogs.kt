@@ -499,7 +499,7 @@ private fun DiscTitleItem(
                 Icon(
                     imageVector = Icons.Default.Check,
                     contentDescription = null,
-                    tint = NuvioTheme.colors.Primary,
+                    tint = NuvioTheme.colors.Secondary,
                     modifier = Modifier.size(20.dp)
                 )
             }
@@ -536,7 +536,7 @@ private fun SpeedItem(
             Text(
                 text = if (speed == 1f) stringResource(R.string.player_speed_normal) else "${speed}x",
                 style = MaterialTheme.typography.bodyLarge,
-                color = if (isSelected) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary
+                color = if (isSelected) NuvioTheme.colors.Secondary else NuvioTheme.colors.TextPrimary
             )
 
             if (isSelected) {

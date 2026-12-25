@@ -52,7 +52,7 @@
     <string name="button_mapper_x_loading_apps">"インストール済みアプリを読み込み中…"</string>
     <string name="button_mapper_x_no_apps_match">"「%1$s」に一致するインストール済みアプリはありません。"</string>
     <string name="button_mapper_x_home_removed">"Homeボタンの設定を削除しました。選択するとデフォルトの割り当てに戻ります。"</string>
-    <string name="button_mapper_x_home_defaults">"1回：ホームの一番上 • 2回：プロフィール切り替え • 長押し：未割り当て"</string>
+    <string name="button_mapper_x_home_defaults">"1回：ホームの一番上 • 2回：プロフィール切り替え • 長押し：クイック設定を開く"</string>
     <string name="button_mapper_x_mapper_disabled">"設定は無効"</string>
     <string name="button_mapper_x_factory_default">"出荷時のデフォルト"</string>
     <string name="button_mapper_x_single_double_long">"1回：%1$s • 2回：%2$s • 長押し：%3$s"</string>

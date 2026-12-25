@@ -48,7 +48,7 @@
     <string name="button_mapper_x_loading_apps">"Nalaganje nameščenih aplikacij…"</string>
     <string name="button_mapper_x_no_apps_match">"Nobena nameščena aplikacija se ne ujema z »%1$s«."</string>
     <string name="button_mapper_x_home_removed">"Dejanja gumba Domov so odstranjena. Izberite za obnovitev privzetih."</string>
-    <string name="button_mapper_x_home_defaults">"Enkrat: na vrh strani Domov • Dvakrat: preklop profila • Dolgo: ni dodeljeno"</string>
+    <string name="button_mapper_x_home_defaults">"Enkrat: na vrh strani Domov • Dvakrat: preklop profila • Dolgo: odpri hitre nastavitve"</string>
     <string name="button_mapper_x_mapper_disabled">"Razporeditev je izklopljena"</string>
     <string name="button_mapper_x_factory_default">"Tovarniško privzeto"</string>
     <string name="button_mapper_x_single_double_long">"Enkrat: %1$s • Dvakrat: %2$s • Dolgo: %3$s"</string>

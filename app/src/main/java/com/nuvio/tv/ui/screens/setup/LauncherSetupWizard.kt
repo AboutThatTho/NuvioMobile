@@ -164,9 +164,9 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
     var syncShown by remember { mutableStateOf(fromSettings) }
     var beforeSync by remember { mutableStateOf(Stage.WELCOME) }
     var afterSync by remember { mutableStateOf<() -> Unit>({}) }
-    /** Shows Setup Sync's page once, when an account is signed in, then goes on. */
+    /** Shows Setup Sync's page once, then goes on. */
     fun throughSync(then: () -> Unit) {
-        if (syncShown || sync?.accountSignedIn() != true) return then()
+        if (syncShown || sync?.canSetUp() != true) return then()
         syncShown = true
         beforeSync = if (stage == Stage.SIGN_IN) Stage.WELCOME else stage
         afterSync = then

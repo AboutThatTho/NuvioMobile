@@ -96,7 +96,7 @@ internal object ThemeWebPage {
   <input id="file" class="file" type="file" accept=".json,application/json">
   <label class="btn" for="file" style="margin-top:.75rem">${text(R.string.my_themes_web_choose)}</label>
   <h2>${text(R.string.my_themes_web_make)}</h2>
-  <p>${text(R.string.my_themes_web_make_about)}</p>
+  <p id="about">${text(R.string.my_themes_web_make_about)}</p>
   <div id="look"><div>
     <span class="on">${text(R.string.my_themes_web_menu)}</span>
     <span>${text(R.string.my_themes_web_card)}<small>${text(R.string.my_themes_web_quiet)}</small></span>
@@ -175,13 +175,17 @@ async function send(body) {
 el('file').addEventListener('change', async () => { const f = el('file').files[0]; if (f && f.size > ${ThemeFile.MAX_BYTES}) show(${script(R.string.my_themes_web_wrong)}, true); else if (f) await send(f); el('file').value = ''; });
 el('add').addEventListener('click', () => send(made()));
 el('save').addEventListener('click', () => {
-  const a = document.createElement('a'), t = made();
+  const a = document.createElement('a'), t = made(), name = JSON.parse(t).name.replace(/[\\/:*?"<>|.]/g, ' ').trim() + '.json';
+  if (window.NuvioApp) return NuvioApp.save(name, t); // Opened inside the app (MobileThemeMaker)
   a.href = URL.createObjectURL(new Blob([t], { type: 'application/json' }));
-  a.download = JSON.parse(t).name.replace(/[\\/:*?"<>|.]/g, ' ').trim() + '.json';
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 });
+// The keyboard took half the page: the box typed in goes back in view, above the bar.
+addEventListener('resize', () => { const at = document.activeElement; if (at && at.type === 'text') at.scrollIntoView({ block: 'center' }); });
 start();
+if (window.NuvioApp) el('about').hidden = true; // It speaks of the TV
 </script>
 ${WebPageDirection.AUTO_DIRECTION_SCRIPT}
 </body>

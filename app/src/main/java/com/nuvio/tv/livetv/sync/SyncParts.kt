@@ -8,7 +8,7 @@ import org.json.JSONObject
 
 /** Groups of eligible settings controlled by Setup Sync. */
 enum class SyncPart(val label: String, val description: String, val defaultOn: Boolean) {
-    LOGINS("Playlists and logins", "Your IPTV links, usernames and passwords. Stored encrypted.", true),
+    LOGINS("Playlists and logins", "Your IPTV links, usernames and passwords.", true),
     VPN("VPN profiles and protection", "VPN configurations, selected profile and automatic protection scope.", true),
     FAVORITES("Favorites and groups", "Favorite channels, hidden channels and group order.", true),
     HOME_ROWS("Home rows", "Live TV, Sports and On Demand rows you added to Home. Shared with your phone too.", true),
@@ -16,7 +16,8 @@ enum class SyncPart(val label: String, val description: String, val defaultOn: B
     CALENDAR("Calendar", "Followed and hidden shows.", true),
     BEHAVIOR("Behavior and options", "Playback and seek preview settings, guide refresh, recording, sorting, search and Calendar. Compatible options are shared with your phone.", true),
     LOOK("Look and layout", "Themes, menu, card styles and other visual options, kept the same on your TVs. Turn off to keep each TV its own.", true),
-    LAUNCHER("Launcher, nuTube and Music", "App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and nuTube's and Music's settings. Sign-ins stay on each TV.", true)
+    LAUNCHER("Launcher, nuTube and Music", "App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and nuTube's and Music's settings. Sign-ins stay on each TV.", true),
+    DISCOVER("Discover", "Your ratings, the channels you made, saved questions and Discover's settings, for each profile. The AI key stays on each device.", true)
 }
 
 /** Account switches take precedence over old device-local preferences.
@@ -109,7 +110,7 @@ internal class SyncParts(private val store: SharedPreferences) {
         local.keys().forEach { k ->
             if (DeviceSettingsBackup.isRecordingOptimization(k)) return@forEach
             val base = k.replace(PROFILE_SUFFIX, "")
-            val takeSaved = base != "playlists" && base != "epg_sources" &&
+            val takeSaved = !DiscoverSync.combines(k) && base != "playlists" && base != "epg_sources" &&
                 partOf(k)?.let { it in fresh } == true && remote.has(k)
             out.put(k, when {
                 !takeSaved -> local.get(k)
@@ -193,6 +194,7 @@ internal class SyncParts(private val store: SharedPreferences) {
             return when {
                 DeviceSettingsBackup.isRecordingOptimization(key) -> null
                 LauncherSettingsSync.isKey(key) -> SyncPart.LAUNCHER
+                DiscoverSync.isKey(key) -> SyncPart.DISCOVER
                 base == AccountSwitches.KEY -> null
                 base == "vpn_profiles_v1" -> SyncPart.VPN
                 base in ALWAYS_KEYS -> null

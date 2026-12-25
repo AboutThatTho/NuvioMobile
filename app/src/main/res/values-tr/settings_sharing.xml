@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Uzantılar</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Tercih edilen debrid hizmeti</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API anahtarı</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API anahtarı</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API anahtarı</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Eklenti depoları</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Kazıyıcı ayarları</string>
@@ -691,7 +692,6 @@
     <string name="live_sync_shortcut_off">Senkronizasyon kapalı</string>
     <string name="live_sync_shortcut_opens">Ayarlar › Profiller ve Senkronizasyon açılır</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER Simge Rengini İzlesin"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Gizli grupları dahil et</string>
     <string name="sharing_err_dest_removed">Bir hedef profil kaldırıldı. Hedefleri yeniden seç.</string>
     <string name="sharing_err_profile_changed_review">Bir profil değişti. Kopyayı yeniden gözden geçir.</string>

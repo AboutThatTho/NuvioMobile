@@ -210,11 +210,9 @@
 <string name="preflight_item_pairing">Phone Pairing</string>
 <string name="preflight_pairing_body">Go to %1$s → Developer options → Wireless debugging and choose Pair device with pairing code. Leave the code on the screen and type it into your phone.</string>
 <string name="setup_sync_title">Setup Sync</string>
-<string name="setup_sync_body">Your Nuvio account brings your launcher, Live TV, Music and nuTube setup to this TV, and keeps every TV you sign in on the same.</string>
 <string name="setup_sync_working">Bringing Your Setup to This TV…</string>
 <string name="setup_sync_background">Carry On While It Syncs</string>
 <string name="setup_sync_done">Your Setup Is Here</string>
-<string name="setup_sync_done_body">Setup Sync is on. Changes you make here are saved to your account.</string>
 <string name="setup_sync_not_done">Setup Not Synced Yet</string>
 <string name="setup_sync_not_done_body">Couldn\'t confirm that your setup reached this TV. Check the TV\'s internet connection and try again.</string>
 <string name="setup_sync_retry">Try Again</string>
@@ -511,6 +509,7 @@
 <string name="launcher_settings_starting">Starting</string>
     <string name="launcher_settings_sync_part">Launcher, nuTube and Music</string>
     <string name="launcher_settings_sync_part_description">App tiles and their order, hidden and renamed apps, the clock, side menu and Home cards, and nuTube\'s and Music\'s settings. Sign-ins stay on each TV.</string>
+    <string name="discover_sync_part_description">Your ratings, the channels you made, saved questions and Discover\'s settings, for each profile. The AI key stays on each device.</string>
     <string name="button_mapper_configured_remote_buttons">"Configured Remote Buttons"</string>
     <string name="button_mapper_home_default_active">"Home (Default Active)"</string>
     <string name="button_mapper_maintenance">"Maintenance"</string>

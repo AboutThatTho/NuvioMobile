@@ -296,6 +296,7 @@
     <string name="launcher_settings_keep_override">"Übernahme eingeschaltet halten"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube und Musik"</string>
     <string name="launcher_settings_sync_part_description">"App-Kacheln und ihre Reihenfolge, ausgeblendete und umbenannte Apps, die Uhr, das Seitenmenü und die Karten der Startseite sowie die Einstellungen von nuTube und Musik. Anmeldungen bleiben auf jedem Fernseher."</string>
+    <string name="discover_sync_part_description">"Deine Bewertungen, Mixe, gespeicherten Fragen und die Einstellungen von Entdecken, für jedes Profil. Der KI-Schlüssel bleibt auf jedem Gerät."</string>
     <string name="button_mapper_configured_remote_buttons">"Eingerichtete Tasten"</string>
     <string name="button_mapper_home_default_active">"Home (standardmäßig aktiv)"</string>
     <string name="button_mapper_maintenance">"Wartung"</string>
@@ -410,11 +411,9 @@
     <string name="preflight_item_pairing">Handy-Kopplung</string>
     <string name="preflight_pairing_body">Gehe zu %1$s → Entwickleroptionen → Debugging über WLAN und wähle „Gerät mit Kopplungscode koppeln“. Lass den Code auf dem Bildschirm und gib ihn auf deinem Handy ein.</string>
     <string name="setup_sync_title">Setup-Synchronisierung</string>
-    <string name="setup_sync_body">Dein Nuvio-Konto bringt dein Setup für Launcher, Live TV, Musik und nuTube auf diesen TV und hält alle angemeldeten TVs gleich.</string>
     <string name="setup_sync_working">Dein Setup wird auf diesen TV übertragen…</string>
     <string name="setup_sync_background">Während der Synchronisierung weitermachen</string>
     <string name="setup_sync_done">Dein Setup ist da</string>
-    <string name="setup_sync_done_body">Die Setup-Synchronisierung ist an. Änderungen hier werden in deinem Konto gespeichert.</string>
     <string name="setup_sync_not_done">Setup noch nicht synchronisiert</string>
     <string name="setup_sync_not_done_body">Es konnte nicht bestätigt werden, dass dein Setup auf diesem TV angekommen ist. Prüfe die Internetverbindung des TVs und versuche es erneut.</string>
     <string name="setup_sync_retry">Erneut versuchen</string>

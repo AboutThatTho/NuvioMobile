@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import android.view.View
 import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -63,6 +64,22 @@ class MobileNoHighlightTest {
         compose.waitForIdle()
         assertFalse(buttonOn)
         assertFalse(buttonSeen)
+    }
+
+    /**
+     * The keyboard takes half the window, and the page made in the app is then no longer most of it. Asked of the rule itself:
+     * Robolectric's WebView never takes the focus.
+     */
+    @Test
+    fun `by touch a small web page keeps the keyboard, a small button doesn't`() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        fun windowOn(focused: View) = object : View(context) {
+            override fun findFocus() = focused
+        }
+        InstrumentationRegistry.getInstrumentation().runOnMainSync {
+            assertTrue(mayKeepFocus(windowOn(android.webkit.WebView(context))))
+            assertFalse(mayKeepFocus(windowOn(android.widget.Button(context))))
+        }
     }
 
     @Test

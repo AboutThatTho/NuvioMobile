@@ -7,14 +7,9 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.res.Configuration
 import android.content.res.Resources
-import com.nuvio.tv.core.auth.AuthManager
-import com.nuvio.tv.domain.model.ServerCapabilities
-import com.nuvio.tv.domain.model.ServerConfiguration
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.vpn.android.VpnBackup
-import io.github.jan.supabase.auth.Auth
-import io.github.jan.supabase.auth.user.UserSession
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.every
@@ -31,6 +26,7 @@ import java.security.MessageDigest
 import kotlin.coroutines.intrinsics.suspendCoroutineUninterceptedOrReturn
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.cancel
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.runBlocking
 import okhttp3.OkHttpClient
 import okhttp3.Protocol
@@ -64,7 +60,7 @@ class SyncComparisonCacheRecoveryTest {
     private val owners = mutableListOf<Any>()
     private val clients = mutableListOf<OkHttpClient>()
     private var cryptoMocked = false
-    private var sessionOwner = "account-a"
+    private val account = MutableStateFlow<DriveAccount?>(DriveAccount("account-a", null))
     private val removed = setOf("removed", "removed-guide", "readded", "readded-guide")
 
     @Before fun setUp() {
@@ -102,98 +98,29 @@ class SyncComparisonCacheRecoveryTest {
         resetCrypto()
     }
 
-    @Test fun `a confirmed empty Drive after account change creates the first backup once`() {
-        val drive = newDrive()
-        prepareDrive(drive)
-        driveStore().edit().putLong("last_sync", 42L).putString("last_hash", "previous").commit()
-        every { prefs.canRestoreBackup(any()) } returns true
-        coEvery { prefs.exportForBackup(includeNetworkFolder = false) } answers { copy(local) }
-        val writes = mutableListOf<String>()
-        transport(drive) { request ->
-            if (request.method == "GET") {
-                check(request.url.encodedPath.endsWith("/files"))
-                JSONObject("""{"files":[]}""")
-            } else {
-                writes.add(request.method)
-                JSONObject().put("id", "new-file")
-            }
-        }
-        suspendInvoke<Unit>(drive, "onSignedIn", JSONObject()
-            .put("refresh_token", "replacement").put("access_token", "offline"))
-        assertEquals(listOf("POST"), writes)
-        assertEquals("new-file", driveStore().getString("file_id", null))
-        assertTrue(driveStore().getLong("last_sync", 0L) > 42L)
-    }
-
-
-    @Test fun `a failed first Drive restore never falls through to an upload`() {
-        val drive = newDrive()
-        val attempts = mutableListOf<String>()
-        every { prefs.canRestoreBackup(any()) } returns true
-        coEvery { prefs.exportForBackup(includeNetworkFolder = false) } answers { copy(local) }
-        transport(drive) { request ->
-            when {
-                request.method != "GET" -> { attempts.add(request.method); JSONObject() }
-                request.url.encodedPath.endsWith("/files") -> JSONObject("""{"files":[{"id":"new-file"}]}""")
-                else -> {
-                    attempts.add("GET")
-                    if (attempts.size == 1) throw IOException("Interrupted restore")
-                    envelope(copy(local))
-                }
-            }
-        }
-        suspendInvoke<Unit>(drive, "onSignedIn", JSONObject()
-            .put("refresh_token", "fixture").put("access_token", "offline"))
-        assertEquals(listOf("GET"), attempts)
-        assertFalse(driveStore().contains("last_sync"))
-        assertFalse(drive.state.value.busy)
-    }
-
-    @Test fun `disconnect during a Drive restore discards the delayed result`() {
-        val drive = newDrive()
-        prepareDrive(drive)
-        transport(drive) { request ->
-            if (request.method == "GET") {
-                drive.disconnect()
-                envelope(remote())
-            } else JSONObject()
-        }
-        suspendInvoke<Boolean>(drive, "pull", true, true)
-        assertTrue(applied.isEmpty())
-        assertFalse(driveStore().contains("last_sync"))
-        assertFalse(drive.state.value.connected)
-        assertFalse(drive.state.value.busy)
-    }
-
-
     @Test fun `missing and valid legacy caches retain existing account boundaries`() {
         val drive = newDrive()
         val cloud = newCloud(drive)
         cloudStore().edit().putString("base_user", "account-a").commit()
-        assertNull(read(drive))
         assertNull(read(cloud, "account-a"))
         val legacy = setup(listOf("saved"), listOf("saved-guide"))
             .put("usenet_sources_v1_p2", entry("legacy-synthetic-configuration"))
-        cache(drive).writeText(legacy.toString())
         cache(cloud).writeText(legacy.toString())
-        assertEquals(legacy.toString(), read(drive).toString())
         assertEquals(legacy.toString(), read(cloud, "account-a").toString())
         assertNull(read(cloud, "account-b"))
     }
 
-    @Test fun `corrupt JSON and damaged ciphertext become absent caches in both owners`() {
+    @Test fun `corrupt JSON and damaged ciphertext become absent caches`() {
         val drive = newDrive()
         val cloud = newCloud(drive)
         cloudStore().edit().putString("base_user", "account-a").commit()
         for (damaged in listOf("not JSON", """{"usenet_sources_v1_p2":{"localEncrypted":"damaged","iv":"AAAA"}}""")) {
-            cache(drive).writeText(damaged)
             cache(cloud).writeText(damaged)
-            assertNull(read(drive))
             assertNull(read(cloud, "account-a"))
         }
     }
 
-    @Test fun `an unavailable keystore key does not escape either cache reader`() {
+    @Test fun `an unavailable keystore key does not escape the cache reader`() {
         val drive = newDrive()
         val cloud = newCloud(drive)
         cloudStore().edit().putString("base_user", "account-a").commit()
@@ -201,9 +128,7 @@ class SyncComparisonCacheRecoveryTest {
         cryptoMocked = true
         every { VpnBackup.openCache(any<String>()) } throws IOException("Synthetic cache key unavailable")
         val sealed = """{"usenet_sources_v1_p2":{"localEncrypted":"opaque","iv":"opaque"}}"""
-        cache(drive).writeText(sealed)
         cache(cloud).writeText(sealed)
-        assertNull(read(drive))
         assertNull(read(cloud, "account-a"))
     }
 
@@ -229,41 +154,18 @@ class SyncComparisonCacheRecoveryTest {
         val drive = newDrive()
         val cloud = newCloud(drive)
         cloudStore().edit().putString("base_user", "account-a").commit()
-        for (owner in listOf(drive, cloud)) {
-            cache(owner).mkdir()
-            File(cache(owner), "occupied").writeText("keep") // Also refuses best-effort deletion.
-        }
-        assertNull(read(drive))
+        cache(cloud).mkdir()
+        File(cache(cloud), "occupied").writeText("keep") // Also refuses best-effort deletion.
         assertNull(read(cloud, "account-a"))
-        invoke(drive, "writeBase", copy(local))
         suspendInvoke<Unit>(cloud, "saved", "account-a", copy(local), removed)
-        assertNull(read(drive))
         assertNull(read(cloud, "account-a"))
-        assertFalse(driveStore().getBoolean("base_valid", true))
         assertFalse(cloudStore().contains("base_user"))
         assertSuccessfulCloudBookkeeping()
         coVerify(exactly = 1) { prefs.forgetRemovedSources(removed) }
     }
 
-    @Test fun `failed Drive sealing invalidates undeletable old cache across reopen and can recover`() {
-        val drive = newDrive()
-        val old = setup(listOf("old"), listOf("old-guide"))
-        cache(drive).writeText(old.toString())
-        every { drive["baseFile"]() } returns UndeletableFile(cache(drive))
-        failSealing()
-        invoke(drive, "writeBase", copy(local))
-        assertEquals(old.toString(), cache(drive).readText())
-        assertNull(read(drive))
-        val reopened = newDrive()
-        assertNull(read(reopened))
-        resetCrypto()
-        invoke(reopened, "writeBase", copy(local))
-        assertEquals(local.toString(), read(reopened).toString())
-        assertEquals(local.toString(), read(newDrive()).toString())
-    }
-
     @Test fun `failed Cloud sealing never relabels an undeletable cache from another account`() {
-        sessionOwner = "current-account"
+        account.value = DriveAccount("current-account", null)
         val drive = newDrive()
         val cloud = newCloud(drive)
         val old = setup(listOf("previous-account"), emptyList())
@@ -285,87 +187,14 @@ class SyncComparisonCacheRecoveryTest {
         assertNull(read(newCloud(drive), "previous-account"))
     }
 
-    @Test fun `a failed remote read never authorizes an automatic Drive upload`() {
-        for (malformed in listOf(false, true)) {
-            val drive = newDrive()
-            prepareDrive(drive)
-            val methods = mutableListOf<String>()
-            transport(drive) { request ->
-                methods.add(request.method)
-                if (!malformed) throw IOException("Interrupted read")
-                JSONObject().put("data", "wrong type")
-            }
-            suspendInvoke<Unit>(drive, "push", false, false)
-            assertEquals(listOf("GET"), methods)
-            assertFalse(driveStore().contains("last_sync"))
-            assertFalse(driveStore().contains("last_hash"))
-            assertFalse(drive.state.value.busy)
-            assertNotNull(drive.state.value.message)
-        }
-        coVerify(exactly = 0) { prefs.forgetRemovedSources(any()) }
-    }
-
-    @Test fun `automatic Drive push merges and completes despite unreadable and unwritable cache`() {
-        val drive = newDrive()
-        prepareDrive(drive)
-        cache(drive).writeText("damaged comparison cache")
-        failSealing()
-        var uploaded: JSONObject? = null
-        transport(drive) { request ->
-            when (request.method) {
-                "GET" -> envelope(remote())
-                "PATCH" -> { uploaded = body(request).getJSONObject("data"); JSONObject() }
-                else -> error("Unexpected in-memory request: ${request.method}")
-            }
-        }
-        suspendInvoke<Unit>(drive, "push", false, false)
-        assertSourcesMerged(checkNotNull(uploaded))
-        assertSourcesMerged(applied.single())
-        assertTrue(driveStore().contains("last_sync"))
-        assertEquals(sha(checkNotNull(uploaded).toString()), driveStore().getString("last_hash", null))
-        assertFalse(drive.state.value.busy)
-        assertNull(drive.state.value.message)
-        assertNull(read(drive))
-        coVerify(exactly = 1) { prefs.forgetRemovedSources(removed) }
-    }
-
-    @Test fun `automatic Drive pull applies the first-time union despite cache failures`() {
-        val drive = newDrive()
-        prepareDrive(drive)
-        val remote = remote()
-        cache(drive).writeText("damaged comparison cache")
-        failSealing()
-        transport(drive) { request ->
-            check(request.method == "GET")
-            envelope(remote)
-        }
-        assertTrue(suspendInvoke(drive, "pull", false, false))
-        (field(drive, "scope") as CoroutineScope).cancel() // Cancel its intentional delayed push.
-        assertSourcesMerged(applied.single())
-        assertFalse(drive.state.value.busy)
-        assertTrue(driveStore().contains("last_sync"))
-        assertEquals(sha(remote.toString()), driveStore().getString("last_hash", null))
-        assertNull(read(drive))
-    }
-
     @Test fun `account VPN toggle pushes current selection and keeps edits private while off`() {
         val key = "vpn_profiles_v1"
         fun profile(id: String) = entry("""{"profiles":[{"protocol":"OPENVPN","id":"$id"}],"selected":"$id"}""")
         fun select(rules: SharingRules) = SharingPolicy.install(rules.encode()) { true }
         val prior = SharingPolicy.current
-        var snapshot = copy(local).put(key, profile("old"))
-        var revision = 1
+        val server = FakeDrive(copy(local).put(key, profile("old")))
         fun sync() {
-            val cloud = newCloud(newDrive())
-            transport(cloud) { request ->
-                if (request.method == "PUT") {
-                    val payload = body(request)
-                    assertEquals(revision, payload.getInt("baseRevision"))
-                    snapshot = payload.getJSONObject("data")
-                    revision++
-                }
-                JSONObject().put("revision", revision).put("data", snapshot)
-            }
+            val cloud = newCloud(newDrive(server))
             suspendInvoke<Unit>(cloud, "reconcileAndReport", "account-a", null)
             assertFalse(local.has(AccountSwitches.KEY))
         }
@@ -373,30 +202,30 @@ class SyncComparisonCacheRecoveryTest {
             select(AccountSwitches.choosePart(SharingRules(), "VPN", true))
             local.put(key, profile("new"))
             sync()
-            assertEquals(profile("new").getString("v"), snapshot.getJSONObject(key).getString("v"))
+            assertEquals(profile("new").getString("v"), server.data.getJSONObject(key).getString("v"))
             val enabled = SharingPolicy.current
             // Model a second edit after an ordinary successful sync. Seed the agreed copy
             // explicitly because this host does not have a production Android Keystore.
-            cache(newCloud(newDrive())).writeText(snapshot.toString())
+            cache(newCloud(newDrive())).writeText(server.data.toString())
             cloudStore().edit().putString("base_user", "account-a").commit()
             local.put(key, profile("updated"))
             sync()
-            assertEquals(profile("updated").getString("v"), snapshot.getJSONObject(key).getString("v"))
+            assertEquals(profile("updated").getString("v"), server.data.getJSONObject(key).getString("v"))
             select(AccountSwitches.choosePart(enabled, "VPN", false))
             local.put(key, profile("private"))
             sync()
-            assertEquals(profile("updated").getString("v"), snapshot.getJSONObject(key).getString("v"))
+            assertEquals(profile("updated").getString("v"), server.data.getJSONObject(key).getString("v"))
             val disabled = SharingPolicy.current
             select(enabled)
             local.put(key, profile("offline"))
             sync()
             assertEquals(false, AccountSwitches.part(SharingPolicy.current, "VPN"))
             assertEquals(profile("offline").getString("v"), local.getJSONObject(key).getString("v"))
-            assertEquals(profile("updated").getString("v"), snapshot.getJSONObject(key).getString("v"))
+            assertEquals(profile("updated").getString("v"), server.data.getJSONObject(key).getString("v"))
             local.put(key, profile("private"))
             select(AccountSwitches.choosePart(disabled, "VPN", true))
             sync()
-            assertEquals(profile("private").getString("v"), snapshot.getJSONObject(key).getString("v"))
+            assertEquals(profile("private").getString("v"), server.data.getJSONObject(key).getString("v"))
 
             // A peer that was offline for the off/on cycle must take the newly shared value.
             select(enabled)
@@ -404,28 +233,22 @@ class SyncComparisonCacheRecoveryTest {
             cloudStore().edit().clear().commit()
             sync()
             assertEquals(profile("private").getString("v"), local.getJSONObject(key).getString("v"))
-            assertEquals(profile("private").getString("v"), snapshot.getJSONObject(key).getString("v"))
+            assertEquals(profile("private").getString("v"), server.data.getJSONObject(key).getString("v"))
         } finally {
             select(prior)
         }
     }
 
     @Test fun `automatic Cloud reconciliation completes merge and acknowledgments after cache failures`() {
-        val drive = newDrive()
+        val server = FakeDrive(remote())
+        val drive = newDrive(server)
         val cloud = newCloud(drive)
         cloudStore().edit().putString("base_user", "account-a").commit()
         cache(cloud).writeText("damaged comparison cache")
         failSealing()
-        var uploaded: JSONObject? = null
-        transport(cloud) { request ->
-            when (request.method) {
-                "GET" -> JSONObject().put("revision", 7).put("data", remote())
-                "PUT" -> { uploaded = body(request).getJSONObject("data"); JSONObject().put("revision", 8) }
-                else -> error("Unexpected in-memory request: ${request.method}")
-            }
-        }
         suspendInvoke<Unit>(cloud, "reconcileAndReport", "account-a", null)
-        assertSourcesMerged(checkNotNull(uploaded))
+        assertEquals(1, server.saves)
+        assertSourcesMerged(server.data)
         assertSourcesMerged(applied.single())
         assertSuccessfulCloudBookkeeping()
         assertFalse(cloud.state.value.busy)
@@ -446,24 +269,11 @@ class SyncComparisonCacheRecoveryTest {
             .put("seek_thumbs_storage_mb", JSONObject().put("t", "i").put("v", 250))
             .put("vpn_profiles_v1", entry("""{"profiles":[]}"""))
         val choices = CloudPreferencePatch.onlyChoices(local)
-        var snapshot = JSONObject()
-        var revision = 0
-        var saves = 0
-        fun cloud(): LiveTvCloudSync = newCloud(newDrive()).also { client ->
-            transport(client) { request ->
-                if (request.method == "PUT") {
-                    val payload = body(request)
-                    assertEquals(revision, payload.getInt("baseRevision"))
-                    snapshot = payload.getJSONObject("data")
-                    saves++
-                    revision++
-                }
-                JSONObject().put("revision", revision).put("data", snapshot)
-            }
-        }
+        val server = FakeDrive(null)
+        fun cloud() = newCloud(newDrive(server))
         suspendInvoke<Unit>(cloud(), "decideFirstTime", "account-a", true)
-        assertEquals(choices.toString(), snapshot.toString())
-        assertEquals(1, saves)
+        assertEquals(choices.toString(), server.data.toString())
+        assertEquals(1, server.saves)
 
         cloudStore().edit().clear().commit()
         local = JSONObject().put("group_playlist_headings", JSONObject().put("t", "b").put("v", true))
@@ -473,38 +283,87 @@ class SyncComparisonCacheRecoveryTest {
             assertEquals(choices.get(key).toString(), applied.single().get(key).toString())
         }
         assertTrue(applied.single().has("group_playlist_headings"))
-        assertEquals(1, saves)
+        assertEquals(1, server.saves)
         assertNull(fresh.state.value.prompt)
     }
 
-    @Test fun `forced first Drive upload omits compression while explicit backup carries it`() {
-        every { prefs.canRestoreBackup(any()) } returns true
-        for (explicitBackup in listOf(false, true)) {
-            val backup = copy(local).put(DeviceSettingsBackup.KEY, DeviceSettingsBackup.encode(
-                JSONObject().put("recording_optimization", entry("HEVC")).put("aspect_mode", entry("FIT")), JSONObject()))
-            coEvery { prefs.exportForBackup(includeNetworkFolder = explicitBackup) } answers { copy(backup) }
-            val drive = newDrive()
-            prepareDrive(drive)
-            var uploaded: JSONObject? = null
-            transport(drive) { request ->
-                when (request.method) {
-                    "GET" -> envelope(copy(local))
-                    "PATCH" -> { uploaded = body(request).getJSONObject("data"); JSONObject() }
-                    else -> error("Unexpected in-memory request: ${request.method}")
-                }
-            }
-            suspendInvoke<Unit>(drive, "push", true, explicitBackup)
-            assertNotNull(uploaded)
-            val live = DeviceSettingsBackup.decode(uploaded!!)!!.getJSONObject("liveTv")
-            assertEquals(explicitBackup, live.has("recording_optimization"))
-            assertEquals("FIT", live.getJSONObject("aspect_mode").getString("v"))
-            if (explicitBackup) assertEquals("HEVC", live.getJSONObject("recording_optimization").getString("v"))
+    @Test fun `a failed or damaged read never leads to a save`() {
+        for (damage in listOf<(FakeDrive) -> Unit>({ it.failReads = true }, { it.damaged = true })) {
+            val server = FakeDrive(remote()).also(damage)
+            val cloud = newCloud(newDrive(server))
+            suspendInvoke<Unit>(cloud, "reconcileAndReport", "account-a", null)
+            assertEquals(0, server.saves)
+            assertTrue(applied.isEmpty())
+            assertFalse(cloudStore().contains("last_sync"))
+            assertFalse(cloud.state.value.busy)
+            assertNotNull(cloud.state.value.message)
         }
+        coVerify(exactly = 0) { prefs.forgetRemovedSources(any()) }
     }
 
-    private fun newDrive(): LiveTvDriveSync {
-        val owner = spyk(LiveTvDriveSync(context, prefs, mockk<LiveTvRepository>()), recordPrivateCalls = true)
+    @Test fun `a device that saved in between is combined with, not replaced`() {
+        val server = FakeDrive(remote())
+        server.beforeSave = { server.replace(setup(listOf("other-tv"), listOf("other-guide"))) }
+        val cloud = newCloud(newDrive(server))
+        suspendInvoke<Unit>(cloud, "reconcileAndReport", "account-a", null)
+        assertTrue("other-tv" in ids(server.data, "playlists"))
+        assertTrue("local" in ids(server.data, "playlists"))
+        assertTrue("other-guide" in ids(local, "epg_sources"))
+    }
+
+    @Test fun `changing accounts while the setup request is in flight discards the response`() {
+        val server = FakeDrive(remote())
+        val drive = newDrive(server)
+        val cloud = newCloud(drive)
+        server.onRequest = { account.value = DriveAccount("account-b", null) }
+        suspendInvoke<Unit>(cloud, "reconcileAndReport", "account-a", null)
+        assertTrue(applied.isEmpty())
+        assertEquals(0, server.saves)
+        assertFalse(cloudStore().contains("base_user"))
+        assertFalse(cloudStore().contains("last_sync"))
+        coVerify(exactly = 0) { prefs.forgetRemovedSources(any()) }
+        assertNull(read(cloud, "account-b"))
+    }
+
+    @Test fun `coming back to the app checks once, and a failed check is tried again`() {
+        val server = FakeDrive(remote())
+        val cloud = newCloud(newDrive(server))
+        setField(cloud, "userId", "account-a")
+        cloudStore().edit().putBoolean("enabled_account-a", true).commit()
+        server.failReads = true
+        runBlocking { cloud.checkOnReturn(retryAfterMs = 0) }
+        assertTrue(applied.isEmpty())
+        server.failReads = false
+        runBlocking { cloud.checkOnReturn(retryAfterMs = 0) }
+        assertEquals(1, applied.size)
+        assertSourcesMerged(local)
+        // Checked a moment ago: coming back again asks Drive nothing.
+        server.onRequest = { fail("Drive was asked again") }
+        val before = cloudStore().getLong("last_sync", -1)
+        runBlocking { cloud.checkOnReturn(retryAfterMs = 0) }
+        assertEquals(before, cloudStore().getLong("last_sync", -1))
+        assertNull(cloud.state.value.message?.takeIf { it.startsWith("Couldn") })
+    }
+
+    @Test fun `coming back to the app checks nothing while syncing is off`() {
+        val server = FakeDrive(remote())
+        val cloud = newCloud(newDrive(server))
+        setField(cloud, "userId", "account-a")
+        cloudStore().edit().putBoolean("enabled_account-a", false).commit()
+        runBlocking { cloud.checkOnReturn(retryAfterMs = 0) }
+        assertTrue(applied.isEmpty())
+        assertEquals(0, server.saves)
+    }
+
+    private fun newDrive(server: FakeDrive = FakeDrive(null)): LiveTvDriveSync {
+        driveStore().edit().putString("refresh_token", "synthetic-refresh-token").remove("file_id").commit()
+        val real = LiveTvDriveSync(context, prefs, mockk<LiveTvRepository>())
+        setField(real, "accessToken", "synthetic-access-token")
+        setField(real, "accessTokenExpiresAt", System.currentTimeMillis() + 3_600_000L)
+        transport(real, server)
+        val owner = spyk(real, recordPrivateCalls = true)
         owners += owner
+        every { owner.account } returns account
         coEvery { owner.applyLocally(any(), any()) } answers {
             copy(firstArg<JSONObject>()).also { applied += it; local = it }
             Unit
@@ -512,53 +371,53 @@ class SyncComparisonCacheRecoveryTest {
         return owner
     }
 
-    @Test fun `changing accounts while the setup request is in flight discards the response`() {
-        val cloud = newCloud(newDrive())
-        val requests = mutableListOf<String>()
-        transport(cloud) { request ->
-            requests += request.method
-            assertEquals("Bearer fixture-account-a", request.header("Authorization"))
-            sessionOwner = "account-b"
-            JSONObject().put("revision", 1).put("data", setup(listOf("remote"), emptyList()))
-        }
-        suspendInvoke<Unit>(cloud, "reconcileAndReport", "account-a", null)
-        assertEquals(listOf("GET"), requests)
-        assertTrue(applied.isEmpty())
-        assertFalse(cloudStore().contains("base_user"))
-        assertFalse(cloudStore().contains("last_sync"))
-        coVerify(exactly = 0) { prefs.forgetRemovedSources(any()) }
-        assertNull(read(cloud, "account-b"))
-    }
+    private fun newCloud(drive: LiveTvDriveSync): LiveTvCloudSync =
+        spyk(LiveTvCloudSync(context, prefs, drive), recordPrivateCalls = true).also { owners += it }
 
-    private fun newCloud(drive: LiveTvDriveSync): LiveTvCloudSync {
-        val auth = mockk<Auth>()
-        every { auth.currentSessionOrNull() } answers {
-            val owner = sessionOwner
-            mockk<UserSession> {
-                every { user } returns mockk { every { id } returns owner }
-                every { accessToken } returns "fixture-$owner"
-            }
-        }
-        val configuration = ServerConfiguration("https://api.nuvio.tv", "synthetic-key", ServerCapabilities(true, true), false)
-        return spyk(LiveTvCloudSync(context, prefs, drive, mockk<AuthManager>(), auth, configuration), recordPrivateCalls = true)
-            .also { owners += it }
-    }
-
-    private fun prepareDrive(drive: LiveTvDriveSync) {
-        driveStore().edit().putString("refresh_token", "synthetic-refresh-token")
-            .putString("file_id", "synthetic-file").putString("device_id", "local-device").commit()
-        setField(drive, "accessToken", "synthetic-access-token")
-        setField(drive, "accessTokenExpiresAt", System.currentTimeMillis() + 3_600_000L)
-    }
-
-    /** Application interceptors return every response directly; no socket/DNS/provider call occurs. */
-    private fun transport(owner: Any, respond: (Request) -> JSONObject) {
+    /** Answers every request in memory; no socket, DNS or Google call happens. */
+    private fun transport(owner: Any, server: FakeDrive) {
         val client = OkHttpClient.Builder().addInterceptor { chain ->
             Response.Builder().request(chain.request()).protocol(Protocol.HTTP_1_1).code(200).message("OK")
-                .body(respond(chain.request()).toString().toResponseBody("application/json".toMediaType())).build()
+                .body(server.answer(chain.request()).toResponseBody("application/json".toMediaType())).build()
         }.build()
         clients += client
         setField(owner, "http", client)
+    }
+
+    /** One file in a pretend Google Drive ([DriveSetupFileTest] covers the file's own rules). */
+    private inner class FakeDrive(start: JSONObject?) {
+        private var content: JSONObject? = start?.let { envelope(it) }
+        private var version = 1
+        val data: JSONObject get() = checkNotNull(content).getJSONObject("data")
+        var saves = 0
+        var failReads = false
+        var damaged = false
+        var beforeSave: (() -> Unit)? = null
+        var onRequest: () -> Unit = {}
+        private var reads = 0
+
+        fun replace(data: JSONObject) { content = envelope(data); version++ }
+
+        fun answer(request: Request): String {
+            onRequest()
+            val path = request.url.encodedPath
+            if (request.method != "GET") {
+                val sent = Buffer().also { request.body!!.writeTo(it) }.readUtf8()
+                content = JSONObject(if (request.method == "POST") sent.substring(sent.indexOf("{\"format\"")).substringBeforeLast("}") + "}" else sent)
+                version++; saves++
+                return """{"id":"file"}"""
+            }
+            if (failReads) throw IOException("Interrupted read")
+            return when {
+                path.endsWith("/files") -> if (content == null) """{"files":[]}""" else """{"files":[{"id":"file"}]}"""
+                request.url.queryParameter("alt") == "media" -> if (damaged) """{"data":"wrong type"}""" else content.toString()
+                else -> {
+                    // The second look at the version is the one just before a save.
+                    if (++reads == 2) beforeSave?.invoke()
+                    """{"headRevisionId":"$version"}"""
+                }
+            }
+        }
     }
 
     private fun assertSuccessfulCloudBookkeeping() {
@@ -581,11 +440,10 @@ class SyncComparisonCacheRecoveryTest {
     private fun copy(data: JSONObject) = JSONObject(data.toString())
     private fun ids(data: JSONObject, key: String): Set<String> = data.optJSONObject(key)?.optString("v")
         ?.takeIf { it.isNotBlank() }?.let { raw -> JSONArray(raw).let { array -> (0 until array.length()).map { array.getJSONObject(it).getString("id") }.toSet() } }.orEmpty()
-    private fun cache(owner: Any) = File(context.filesDir, if (owner is LiveTvDriveSync) "livetv_drive_base.json" else "livetv_cloud_base.json")
+    private fun cache(@Suppress("UNUSED_PARAMETER") owner: LiveTvCloudSync) = File(context.filesDir, "livetv_cloud_base.json")
     private fun driveStore() = context.getSharedPreferences("livetv_drive_sync", Context.MODE_PRIVATE)
     private fun cloudStore() = context.getSharedPreferences("livetv_cloud_sync", Context.MODE_PRIVATE)
     private fun read(owner: Any, vararg arguments: Any?) = invoke(owner, "readBase", *arguments) as JSONObject?
-    private fun body(request: Request) = JSONObject(Buffer().also { request.body!!.writeTo(it) }.readUtf8())
     private fun sha(value: String) = MessageDigest.getInstance("SHA-256").digest(value.toByteArray()).joinToString("") { "%02x".format(it) }
 
     private fun failSealing() {

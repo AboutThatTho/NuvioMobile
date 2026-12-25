@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Bővítmények</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Preferált debrid szolgáltatás</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API-kulcs</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API-kulcs</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API-kulcs</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Bővítménytárolók</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Scraper beállítások</string>
@@ -691,7 +692,6 @@
     <string name="live_sync_shortcut_off">A szinkronizálás ki van kapcsolva</string>
     <string name="live_sync_shortcut_opens">Megnyitja: Beállítások › Profilok és szinkronizálás</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"A LAUNCHER az ikon színét követi"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Rejtett csoportok bevonása</string>
     <string name="sharing_err_dest_removed">Egy célprofilt eltávolítottak. Válaszd ki újra a célokat.</string>
     <string name="sharing_err_profile_changed_review">Egy profil megváltozott. Nézd át újra a másolatot.</string>

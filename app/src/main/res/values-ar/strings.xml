@@ -1944,18 +1944,8 @@
     <string name="account_loading_sync">جارٍ تحميل بيانات المزامنة…</string>
     <string name="account_sign_out">تسجيل الخروج</string>
     <string name="account_error_signin_required">سجّل الدخول بحساب أولًا.</string>
-    <string name="account_signin_create_title">تسجيل الدخول / إنشاء حساب</string>
-    <string name="account_signin_create_desc">أنشئ حسابًا أو سجّل الدخول باستخدام البريد الإلكتروني وكلمة المرور.</string>
-    <string name="account_generate_sync_desc">إنشاء رمز لربط الأجهزة الأخرى بهذا الجهاز.</string>
-    <string name="account_enter_sync_desc">ربط هذا الجهاز بجهاز آخر عبر رمز المزامنة.</string>
-    <string name="account_signed_in_as">مسجَّل الدخول باسم</string>
-    <string name="account_generate_sync_signed_in_desc">إنشاء رمز لمزامنة الأجهزة الأخرى مع هذا الحساب.</string>
-    <string name="account_unknown_device">جهاز غير معروف</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">تسجيل الدخول</string>
-    <string name="auth_signin_tv_disabled">إدخال البريد الإلكتروني وكلمة المرور على التلفاز معطّل. تابع عبر رمز QR.</string>
-    <string name="auth_signin_qr_btn">المتابعة عبر QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">جارٍ إنهاء تسجيل الدخول…</string>
@@ -1973,26 +1963,8 @@
     <string name="auth_qr_back">رجوع</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">إنشاء رمز مزامنة</string>
-    <string name="sync_generate_subtitle">أنشئ رمز حماية لرمز المزامنة، وشارك الرمز مع أجهزتك الأخرى.</string>
-    <string name="sync_generate_code_label">رمز المزامنة</string>
-    <string name="sync_generate_instruction">أدخل هذا الرمز ورمز الحماية على جهازك الآخر لربطهما.</string>
-    <string name="sync_generate_done">تم</string>
-    <string name="sync_generate_pin_label">اختر رمز حماية (من 4 إلى 8 خانات)</string>
-    <string name="sync_generate_pin_placeholder">أدخل رمز الحماية</string>
-    <string name="sync_generate_generating">جارٍ إنشاء الرمز…</string>
-    <string name="sync_generate_code_btn">إنشاء الرمز</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">ربط الجهاز</string>
-    <string name="sync_claim_subtitle">أدخل رمز المزامنة ورمز الحماية من جهازك الآخر لربط هذا الجهاز.</string>
-    <string name="sync_claim_success">تم ربط الجهاز بنجاح! ستتم الآن مزامنة إضافاتك وملحقاتك.</string>
-    <string name="sync_claim_done">تم</string>
-    <string name="sync_claim_code_label">رمز المزامنة</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">رمز حماية</string>
-    <string name="sync_claim_pin_placeholder">أدخل رمز حماية</string>
-    <string name="sync_claim_linking">جارٍ الربط…</string>
 
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">تُستخدم ملحقات الملف الرئيسي ولا يمكن تغييرها</string>
@@ -2076,13 +2048,6 @@
     <string name="update_downloading_ellipsis">جارٍ التنزيل…</string>
     <string name="update_unknown_sources">اسمح بتثبيت التطبيقات من مصادر غير معروفة للمتابعة.</string>
     <!-- AccountScreen -->
-    <string name="account_title">الحساب</string>
-    <string name="account_sign_in_description">سجّل دخولك لمزامنة مكتبتك وتقدّم مشاهدتك وإضافاتك وملحقاتك عبر أجهزتك. تعتمد مزامنة المكتبة على Nuvio Sync عند عدم اتصال Trakt، بينما يمكن مزامنة تقدّم المشاهدة عبر Trakt أو Nuvio Sync.</string>
-    <string name="account_sync_code_title">رمز المزامنة</string>
-    <string name="account_sync_code_description">المزامنة عبر الأجهزة دون إنشاء حساب.</string>
-    <string name="account_linked_devices">الأجهزة المرتبطة (%1$d)</string>
-    <string name="account_no_linked_devices">لا توجد أجهزة مرتبطة</string>
-    <string name="account_unlink">إلغاء الارتباط</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">جارٍ تحميل تقييمات الحلقة…</string>
@@ -2108,7 +2073,6 @@
     <string name="nav_series">مسلسلات</string>
     <string name="nav_settings">الإعدادات</string>
     <string name="action_select">اختيار</string>
-    <string name="settings_rounded_ui">واجهة مستديرة</string>
 
     <string name="update_waiting_for_stable">ستتلقى الإصدار المستقر التالي عندما يتوفر</string>
     <string name="update_download_complete">اكتمل التنزيل. جاهز للتثبيت.</string>
@@ -2231,7 +2195,6 @@
     <string name="cd_emoji_option">إيموجي %1$s</string>
     <string name="cd_trailer_controls">عناصر تحكم الإعلان</string>
     <string name="cd_seek_bar">شريط التقدم</string>
-    <string name="cd_unlink">إلغاء الارتباط</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">شعار Trakt</string>
     <string name="cd_trakt_qr">رمز QR لتفعيل Trakt</string>

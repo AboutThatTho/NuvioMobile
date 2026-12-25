@@ -302,6 +302,7 @@
     <string name="launcher_settings_keep_override">"Garder le remplacement actif"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube et Musique"</string>
     <string name="launcher_settings_sync_part_description">"Les tuiles d\'applis et leur ordre, les applis masquées et renommées, l\'horloge, le menu latéral et les cartes d\'accueil, ainsi que les réglages de nuTube et de Musique. Les connexions restent sur chaque TV."</string>
+    <string name="discover_sync_part_description">"Vos notes, vos mix, vos questions enregistrées et les réglages de Découvrir, pour chaque profil. La clé d\'IA reste sur chaque appareil."</string>
     <string name="button_mapper_configured_remote_buttons">"Boutons de télécommande configurés"</string>
     <string name="button_mapper_home_default_active">"Accueil (actif par défaut)"</string>
     <string name="button_mapper_maintenance">"Maintenance"</string>
@@ -413,11 +414,9 @@
     <string name="preflight_item_pairing">Appairage du téléphone</string>
     <string name="preflight_pairing_body">Allez dans %1$s → Options pour les développeurs → Débogage sans fil et choisissez « Associer l\'appareil avec un code d\'association ». Laissez le code à l\'écran et saisissez-le sur votre téléphone.</string>
     <string name="setup_sync_title">Synchronisation de la configuration</string>
-    <string name="setup_sync_body">Votre compte Nuvio apporte votre configuration du lanceur, de la TV en direct, de Musique et de nuTube sur cette TV, et garde toutes vos TV connectées identiques.</string>
     <string name="setup_sync_working">Transfert de votre configuration sur cette TV…</string>
     <string name="setup_sync_background">Continuer pendant la synchronisation</string>
     <string name="setup_sync_done">Votre configuration est là</string>
-    <string name="setup_sync_done_body">La synchronisation est activée. Les changements faits ici sont enregistrés sur votre compte.</string>
     <string name="setup_sync_not_done">Configuration pas encore synchronisée</string>
     <string name="setup_sync_not_done_body">Impossible de confirmer que votre configuration est arrivée sur cette TV. Vérifiez la connexion Internet de la TV et réessayez.</string>
     <string name="setup_sync_retry">Réessayer</string>

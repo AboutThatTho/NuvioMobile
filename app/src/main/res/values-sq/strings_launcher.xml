@@ -298,6 +298,7 @@
     <string name="launcher_settings_keep_override">"Mbaje marrjen aktive"</string>
     <string name="launcher_settings_sync_part">"Launcher-i, nuTube dhe Muzika"</string>
     <string name="launcher_settings_sync_part_description">"Pllakat e aplikacioneve dhe renditja e tyre, aplikacionet e fshehura dhe të riemërtuara, ora, menuja anësore dhe kartat e Faqes kryesore, si dhe cilësimet e nuTube dhe të Muzikës. Hyrjet mbeten në çdo televizor."</string>
+    <string name="discover_sync_part_description">"Vlerësimet, kanalet që krijuat, pyetjet e ruajtura dhe cilësimet e Zbulo, për çdo profil. Çelësi AI mbetet në çdo pajisje."</string>
     <string name="button_mapper_configured_remote_buttons">"Butonat e konfiguruar të telekomandës"</string>
     <string name="button_mapper_home_default_active">"Home (aktiv si parazgjedhje)"</string>
     <string name="button_mapper_maintenance">"Mirëmbajtja"</string>
@@ -410,11 +411,9 @@
     <string name="preflight_item_pairing">Çiftimi i telefonit</string>
     <string name="preflight_pairing_body">Shko te %1$s → Opsionet e zhvilluesit → Korrigjimi me valë dhe zgjidh “Çifto pajisjen me kod çiftimi”. Lëre kodin në ekran dhe shkruaje në telefon.</string>
     <string name="setup_sync_title">Sinkronizimi i konfigurimit</string>
-    <string name="setup_sync_body">Llogaria jote Nuvio sjell konfigurimin e nisësit, TV direkt, Muzikës dhe nuTube në këtë TV dhe i mban të njëjtë të gjithë TV-të ku hyn.</string>
     <string name="setup_sync_working">Po sillet konfigurimi në këtë TV…</string>
     <string name="setup_sync_background">Vazhdo ndërsa sinkronizohet</string>
     <string name="setup_sync_done">Konfigurimi yt është këtu</string>
-    <string name="setup_sync_done_body">Sinkronizimi është aktiv. Ndryshimet këtu ruhen në llogarinë tënde.</string>
     <string name="setup_sync_not_done">Konfigurimi ende nuk është sinkronizuar</string>
     <string name="setup_sync_not_done_body">Nuk u konfirmua dot që konfigurimi arriti në këtë TV. Kontrollo internetin e TV-së dhe provo sërish.</string>
     <string name="setup_sync_retry">Provo sërish</string>

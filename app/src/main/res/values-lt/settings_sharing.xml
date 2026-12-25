@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Įskiepiai</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Pageidaujama debrid paslauga</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API raktas</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API raktas</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API raktas</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Įskiepių saugyklos</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Scraper nustatymai</string>
@@ -687,7 +688,6 @@
     <string name="sharing_section_choices_summary">Kuriais nustatymais profiliai dalijasi ir kurie sinchronizuojami</string>
     <string name="sharing_more">Daugiau</string>
     <string name="sharing_copy_choose_label">Kopijuojami nustatymai</string>
-    <string name="sharing_google_drive">„Google“ diskas</string>
     <string name="sharing_drive_disconnect">Nebenaudoti „Google“ disko</string>
     <string name="live_sync_shortcut_title">Sinchronizavimas ir atsarginės kopijos</string>
     <string name="live_sync_shortcut_on">Sinchronizavimas įjungtas</string>

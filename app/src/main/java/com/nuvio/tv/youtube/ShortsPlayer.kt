@@ -7,6 +7,9 @@
  */
 package com.nuvio.tv.youtube
 
+import androidx.compose.runtime.CompositionLocalProvider
+import com.nuvio.tv.ui.components.LocalGlassButtons
+import com.nuvio.tv.ui.components.NuvioButtonLook
 import android.content.Context
 import android.view.KeyEvent
 import android.view.WindowManager
@@ -55,6 +58,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -514,6 +518,12 @@ internal fun ShortsPlayer(
                 }
             }
 
+            // Upright they are over the picture: a shade under them, so they can be read on a bright one.
+            if (upright) Box(
+                Modifier.align(Alignment.BottomStart).fillMaxWidth().height(maxHeight * 0.4f)
+                    .background(Brush.verticalGradient(listOf(Color.Transparent, Color.Black.copy(alpha = 0.8f))))
+            )
+
             // Title, channel, Subscribe and the buttons, beside the Short (lower half, like YouTube).
             val about = info.info
             Column(
@@ -621,24 +631,13 @@ internal fun ShortsPlayer(
     }
 }
 
-/** A Shorts button: a round pill with an icon, and a label unless [iconOnly]. */
+/** A Shorts button over the video: the shared button, drawn only, as the page moves the highlight. Its name unless [iconOnly]. */
 @Composable
-private fun ShortsButton(icon: ImageVector?, label: String, onPress: () -> Unit, focused: Boolean, on: Boolean = false, iconOnly: Boolean = false) {
-    val colors = NuvioTheme.colors
-    val shape = RoundedCornerShape(22.dp)
-    val bg = if (focused) colors.FocusBackground else Color.White.copy(alpha = 0.12f)
-    val tint = if (on) Mui.Live else colors.TextPrimary
-    Row(
-        Modifier.height(44.dp)
-            .mobileTap(onClick = onPress)
-            .spokenTap(Role.Button, onTap = onPress)
-            .background(bg, shape)
-            .border(if (focused) 2.dp else 0.dp, if (focused) colors.FocusRing else Color.Transparent, shape)
-            .padding(horizontal = if (iconOnly) 11.dp else 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-        if (icon != null) Icon(icon, contentDescription = if (iconOnly) label else null, tint = tint, modifier = Modifier.size(22.dp))
-        if (!iconOnly) LiveText(label, size = 14.sp, weight = if (focused) FontWeight.Bold else FontWeight.SemiBold, color = colors.TextPrimary)
+private fun ShortsButton(icon: ImageVector?, label: String, onPress: () -> Unit, focused: Boolean, on: Boolean = false, iconOnly: Boolean = false) =
+    CompositionLocalProvider(LocalGlassButtons provides true) {
+        NuvioButtonLook(
+            label.takeUnless { iconOnly }, focused,
+            Modifier.mobileTap(onClick = onPress).spokenTap(Role.Button, onTap = onPress),
+            icon = icon, iconTint = if (on) Mui.Live else null, spoken = label.takeIf { iconOnly }
+        )
     }
-}

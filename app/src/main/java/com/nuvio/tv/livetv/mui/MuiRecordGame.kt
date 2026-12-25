@@ -24,7 +24,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.FiberManualRecord
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -126,7 +125,7 @@ internal fun MuiRecordGameDialog(
         }
         Spacer(Modifier.height(22.dp))
         MuiDialogButtons {
-            MuiPill(stringResource(R.string.livetv_backups_record), selected = true, vector = Icons.Filled.FiberManualRecord, onClick = {
+            MuiPill(stringResource(R.string.livetv_backups_record), selected = true, onClick = {
                 list.getOrNull(picked)?.let { LiveTvNotice.show(vm.record(ev, it, minutes)) }
                 onClose()
                 onRecorded()

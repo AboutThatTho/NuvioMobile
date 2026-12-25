@@ -51,7 +51,7 @@
     <string name="button_mapper_x_loading_apps">"Yüklü uygulamalar yükleniyor…"</string>
     <string name="button_mapper_x_no_apps_match">"\"%1$s\" ile eşleşen yüklü uygulama yok."</string>
     <string name="button_mapper_x_home_removed">"Home eşlemesi kaldırıldı. Varsayılan Home tuşu atamalarını geri yüklemek için seç."</string>
-    <string name="button_mapper_x_home_defaults">"Tek: Ana Sayfanın Başına Git • Çift: Profil Değiştirici • Uzun: Atanmadı"</string>
+    <string name="button_mapper_x_home_defaults">"Tek: Ana Sayfanın Başına Git • Çift: Profil Değiştirici • Uzun: Hızlı Ayarlar'ı Aç"</string>
     <string name="button_mapper_x_mapper_disabled">"Eşleyici Kapalı"</string>
     <string name="button_mapper_x_factory_default">"Fabrika Ayarı"</string>
     <string name="button_mapper_x_single_double_long">"Tek: %1$s • Çift: %2$s • Uzun: %3$s"</string>

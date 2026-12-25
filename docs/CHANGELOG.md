@@ -2,6 +2,39 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
+## 1.3.0-beta.2
+
+Everything since 1.3.0-beta.1.
+
+- Setup Sync now uses your own Google Drive, because the server it used before no longer accepts this app (error 410). Connect once on each device in Settings › Account & Profiles › Sync to your other devices. Changes from your other devices also arrive soon after you come back to the app or wake the TV.
+- Sports: games your add-ons list only by short names ("EDM vs CGY") are now found, and add-ons are asked less often, so they turn fewer requests away.
+- Cloud Library: Real-Debrid and AllDebrid too. Connect them in Settings > Connected Services to browse and play the files in your cloud.
+- OK on the Now Playing card, and Open in Music on a song on Home, open Music's player instead of the Music or Radio page.
+- An app with both a TV and a phone version opens its TV version from the Now Playing card, pinned apps and the remote button.
+- Quick Settings: Audio Output opens the TV's list of outputs again on Android 16, and pinned apps are in place as soon as it opens.
+- Radio: pressing the heart again takes the song back out of Liked Songs.
+- Add a Row: your music playlists show without waiting for all your liked songs.
+- Discover: Who Is Watching is clearer with the remote, with a Done button when there are more profiles.
+- Reorder Home Catalogs: a row you switched off no longer squeezes its text.
+- Debrid & Cloud: going back up shows the top of the page again.
+- Button Mapper: holding Home shows Quick Settings as its default.
+- Keep Videos Playing When You Back Out moved from Music's settings to nuTube's.
+- Player: closing a video while Parallel Connections is still downloading frees all its memory.
+- Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
+- Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
+- Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.
+- Phones and tablets: the title and buttons over a Short are easier to read on a bright video.
+- Themes you add on one device are kept when another device on the same profile has themes of its own.
+- nuTube's channel, comment and Shorts buttons match the rest of the app and follow your theme.
+- The marks for the playing source, episode and speed in the player use your accent color instead of gray.
+- Typing a profile name on the TV: the keyboard's right arrow moves within the name instead of jumping to the pictures.
+- Sports: when the usual sources for scores, team colors or wrestling can't be reached, the app now asks a spare of our own.
+- Sports: players and team colors show again for many teams.
+- On Demand: movies and shows are sorted into genres from a full genre list again.
+- Setup Sync and backups now include the channels you pinned in nuTube and the nuTube rows you hid.
+- A backup file now also keeps your remote's button shortcuts and the navigation sounds choice.
+- Setup Sync and backups now include Discover: your ratings, the channels you made, saved questions and its settings, for each profile. What two devices have is combined, and Discover has its own switch in Setup Sync.
+
 ## 1.3.0-beta.1
 
 Everything since 1.2.6-beta.1.

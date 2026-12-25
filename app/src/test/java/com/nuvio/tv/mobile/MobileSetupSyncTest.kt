@@ -8,10 +8,10 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ApplicationProvider
-import com.nuvio.tv.core.auth.AuthManager
-import com.nuvio.tv.domain.model.AuthState
-import com.nuvio.tv.domain.model.ServerConfiguration
+import com.nuvio.tv.livetv.sync.DriveAccount
+import com.nuvio.tv.livetv.sync.DriveSyncState
 import com.nuvio.tv.livetv.sync.LiveTvCloudSync
+import com.nuvio.tv.livetv.sync.LiveTvDriveSync
 import com.nuvio.tv.ui.theme.NuvioTheme
 import io.mockk.every
 import io.mockk.mockk
@@ -26,7 +26,7 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Setup Sync's page on a phone or tablet, by touch, and which accounts still have to see it. */
+/** Setup Sync's page on a phone or tablet, by touch, and which devices still have to see it. */
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [34], qualifiers = "w360dp-h740dp-port", application = android.app.Application::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
@@ -48,23 +48,33 @@ class MobileSetupSyncTest {
         assertEquals(listOf("done", "retry", "done", "done"), calls)
     }
 
-    @Test fun `an account is asked about once, signed in and unsynced`() {
-        val auth = MutableStateFlow<AuthState>(AuthState.SignedOut)
-        val server = mockk<ServerConfiguration>(relaxed = true) {
-            every { isCustom } returns false
-            every { backendUrl } returns "https://api.nuvio.tv"
+    @Test fun `before Google Drive is connected it offers that, or doing it later`() {
+        val calls = mutableListOf<String>()
+        compose.setContent { NuvioTheme { MobileSetupSync(false, false, null, { calls += "retry" }, { calls += "done" }, onConnect = { calls += "connect" }) } }
+        fun tap(text: String) = compose.onNode(hasText(text) and hasClickAction()).performScrollTo().performClick()
+        tap("Connect Google Drive")
+        tap("Do It Later")
+        assertEquals(listOf("connect", "done"), calls)
+    }
+
+    @Test fun `a device is asked once, while it isn't connected and never said no`() {
+        val account = MutableStateFlow<DriveAccount?>(null)
+        val drive = mockk<LiveTvDriveSync>(relaxed = true) {
+            every { state } returns MutableStateFlow(DriveSyncState(available = true))
+            every { this@mockk.account } returns account
         }
-        val manager = mockk<AuthManager>(relaxed = true) { every { authState } returns auth }
         val context = ApplicationProvider.getApplicationContext<Context>()
-        val sync = LiveTvCloudSync(context, mockk(relaxed = true), mockk(relaxed = true), manager, mockk(relaxed = true), server)
+        val store = context.getSharedPreferences("livetv_cloud_sync", Context.MODE_PRIVATE)
+        val sync = LiveTvCloudSync(context, mockk(relaxed = true), drive)
+        assertTrue(sync.needsAsking())
+        account.value = DriveAccount("a", "a@example.com")
         assertFalse(sync.needsAsking())
-        auth.value = AuthState.FullAccount("a", "a@example.com")
+        account.value = null
+        store.edit().putBoolean("declined_b", true).commit()
+        assertFalse(sync.needsAsking())
+        store.edit().putBoolean("declined_b", false).commit()
         assertTrue(sync.needsAsking())
         sync.markAsked()
-        assertFalse(sync.needsAsking())
-        auth.value = AuthState.FullAccount("b", "b@example.com")
-        assertTrue(sync.needsAsking())
-        context.getSharedPreferences("livetv_cloud_sync", Context.MODE_PRIVATE).edit().putBoolean("declined_b", true).commit()
         assertFalse(sync.needsAsking())
     }
 }

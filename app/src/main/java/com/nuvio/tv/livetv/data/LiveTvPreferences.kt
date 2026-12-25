@@ -21,6 +21,7 @@ import com.nuvio.tv.livetv.sync.SetupSyncProjection
 import com.nuvio.tv.livetv.sync.UsenetBackup
 import com.nuvio.tv.livetv.record.NetworkFolderStore
 import com.nuvio.tv.livetv.sync.DeviceSettingsBackup
+import com.nuvio.tv.livetv.sync.LauncherDeviceBackup
 import com.nuvio.tv.livetv.sync.PlaybackSettingsBackup
 import com.nuvio.tv.livetv.sync.SyncPart
 import com.nuvio.tv.livetv.sync.TvSharedSettingsSync
@@ -1065,7 +1066,7 @@ class LiveTvPreferences @Inject internal constructor(
             }
         }
         com.nuvio.tv.settings.sharing.SharingTransactions.verify(sharingStamp)
-        return data.put(DeviceSettingsBackup.KEY, DeviceSettingsBackup.encode(local, playbackBackup.exportDeviceSettings()))
+        return data.put(DeviceSettingsBackup.KEY, DeviceSettingsBackup.encode(local, playbackBackup.exportDeviceSettings(), LauncherDeviceBackup.export(context)))
     }
 
     /** Explicit settings-only backups are valid too; automatic sync retains its empty-source guard. */
@@ -1093,6 +1094,7 @@ class LiveTvPreferences @Inject internal constructor(
                 if (SyncParts.partOf(name) !in setOf(SyncPart.LOGINS, SyncPart.VPN)) current.put(name, data.get(name))
             }
         } else data
+        preferenceSettings.combineBackup(setup)
         val changed = importFromSync(com.nuvio.tv.livetv.sync.projectXtreamBackupHosts(setup, currentPlaylists()))
         DeviceSettingsBackup.networkFolder(device)?.let { folder ->
             check(kotlinx.coroutines.withContext(Dispatchers.IO) { NetworkFolderStore.restoreFromBackup(context, folder) }) {
@@ -1114,6 +1116,7 @@ class LiveTvPreferences @Inject internal constructor(
             }
         }
         device?.let {
+            it.optJSONObject("launcher")?.let { saved -> LauncherDeviceBackup.restore(context, saved) }
             playbackBackup.restoreDeviceSettings(TvSharedSettingsSync.legacyPlaybackChoices(it.getJSONObject("playback"), data))
         }
         data.optJSONObject(com.nuvio.tv.settings.sharing.SharingPolicy.KEY)?.optString("v")?.let { policy ->

@@ -509,7 +509,10 @@ fun DiscoverScreen(
     }
 
     if (state.pinFor == null && choosing == CHOOSING_WHO) {
-        DiscoverWhoDialog(state, profiles, pictures, activeId, viewModel, onDismiss = { choosing = null })
+        DiscoverWhoDialog(
+            state.others, state.answers.family, state.kids, profiles, pictures, activeId,
+            onProfile = viewModel::pressProfile, onFamily = viewModel::pressFamily, onDismiss = { choosing = null }
+        )
     }
 
     val optionsState by posterOptions.controller.state.collectAsState()

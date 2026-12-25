@@ -299,6 +299,7 @@
     <string name="launcher_settings_keep_override">"引き継ぎをオンに保つ"</string>
     <string name="launcher_settings_sync_part">"ランチャー、nuTube、音楽"</string>
     <string name="launcher_settings_sync_part_description">"アプリタイルと並び順、非表示や名前を変えたアプリ、時計、サイドメニューとホームのカード、nuTubeと音楽の設定。ログインは各テレビに残ります。"</string>
+    <string name="discover_sync_part_description">"プロフィールごとの評価、ミックス、保存した質問、ディスカバーの設定。AIキーは各デバイスに残ります。"</string>
     <string name="button_mapper_configured_remote_buttons">"設定済みのリモコンボタン"</string>
     <string name="button_mapper_home_default_active">"Home(デフォルトで有効)"</string>
     <string name="button_mapper_maintenance">"メンテナンス"</string>
@@ -407,11 +408,9 @@
     <string name="preflight_item_pairing">スマホのペア設定</string>
     <string name="preflight_pairing_body">%1$s → 開発者向けオプション → ワイヤレスデバッグに進み、「ペア設定コードによるデバイスのペア設定」を選んでください。コードを画面に表示したまま、スマホに入力します。</string>
     <string name="setup_sync_title">設定の同期</string>
-    <string name="setup_sync_body">Nuvioアカウントにより、ランチャー、ライブTV、ミュージック、nuTubeの設定がこのテレビに引き継がれ、ログインするすべてのテレビで同じになります。</string>
     <string name="setup_sync_working">設定をこのテレビに引き継いでいます…</string>
     <string name="setup_sync_background">同期しながら続ける</string>
     <string name="setup_sync_done">設定が届きました</string>
-    <string name="setup_sync_done_body">設定の同期はオンです。ここでの変更はアカウントに保存されます。</string>
     <string name="setup_sync_not_done">設定はまだ同期されていません</string>
     <string name="setup_sync_not_done_body">設定がこのテレビに届いたことを確認できませんでした。テレビのインターネット接続を確認して、もう一度お試しください。</string>
     <string name="setup_sync_retry">再試行</string>

@@ -918,9 +918,6 @@
     <string name="account_loading_sync">Ładowanie danych synchronizacji\u2026</string>
     <string name="account_sign_out">Wyloguj się</string>
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Zaloguj się</string>
-    <string name="auth_signin_tv_disabled">Wprowadzanie e-maila i hasła na TV jest wyłączone. Kontynuuj logowanie przez QR.</string>
-    <string name="auth_signin_qr_btn">Kontynuuj przez QR</string>
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Kończenie logowania\u2026</string>
     <string name="auth_qr_expires">Wygasa za %1$s</string>
@@ -936,22 +933,7 @@
     <string name="auth_qr_continue">Kontynuuj</string>
     <string name="auth_qr_back">Wstecz</string>
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Generuj kod synchronizacji</string>
-    <string name="sync_generate_subtitle">Utwórz PIN, aby zabezpieczyć kod synchronizacji. Udostępnij kod innym urządzeniom.</string>
-    <string name="sync_generate_code_label">Twój kod synchronizacji</string>
-    <string name="sync_generate_instruction">Wprowadź ten kod i PIN na innym urządzeniu, aby je połączyć.</string>
-    <string name="sync_generate_done">Gotowe</string>
-    <string name="sync_generate_pin_label">Wybierz PIN (4-8 znaków)</string>
-    <string name="sync_generate_pin_placeholder">Wprowadź PIN</string>
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Połącz urządzenie</string>
-    <string name="sync_claim_subtitle">Wprowadź kod synchronizacji i PIN z innego urządzenia, aby je połączyć.</string>
-    <string name="sync_claim_success">Urządzenie połączone! Twoje dodatki i wtyczki będą teraz synchronizowane.</string>
-    <string name="sync_claim_done">Gotowe</string>
-    <string name="sync_claim_code_label">Kod synchronizacji</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Wprowadź PIN</string>
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Używasz wtyczek profilu głównego - nie można ich zmienić</string>
     <string name="plugin_repositories_section">Repozytoria (%1$d)</string>
@@ -1009,13 +991,6 @@
     <string name="update_downloading_ellipsis">Pobieranie…</string>
     <string name="update_unknown_sources">Zezwól na instalację z nieznanych źródeł, aby kontynuować.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Konto</string>
-    <string name="account_sign_in_description">Zaloguj sie, aby synchronizowac biblioteke, postep ogladania, dodatki i wtyczki miedzy urzadzeniami. Synchronizacja biblioteki i postepu dziala tylko gdy Trakt nie jest podlaczony.</string>
-    <string name="account_sync_code_title">Kod synchronizacji</string>
-    <string name="account_sync_code_description">Synchronizuj miedzy urzadzeniami bez tworzenia konta.</string>
-    <string name="account_linked_devices">Polaczone urzadzenia (%1$d)</string>
-    <string name="account_no_linked_devices">Brak polaczonych urzadzen</string>
-    <string name="account_unlink">Odlacz</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Ladowanie ocen odcinkow...</string>
     <string name="ratings_unavailable">Oceny odcinkow sa niedostepne.</string>
@@ -1041,7 +1016,6 @@
     <string name="nav_calendar">Kalendarz</string>
     <string name="nav_addons">Dodatki</string>
     <string name="nav_settings">Ustawienia</string>
-    <string name="settings_rounded_ui">Zaokrąglony interfejs</string>
     <string name="action_close">Zamknij</string>
     <string name="supporters_contributors_back_button">Wróć do szczegółów</string>
     <string name="supporters_tab">Wspierający</string>
@@ -1293,7 +1267,6 @@
     <string name="cd_remove_recent_search">Usuń %1$s z ostatnich wyszukiwań</string>
     <string name="cd_preview">Podgląd</string>
     <string name="cd_test">Test</string>
-    <string name="cd_unlink">Odłącz</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Kod QR aktywacji Trakt</string>
@@ -1304,13 +1277,6 @@
     <string name="cd_expand">Rozwiń %1$s</string>
     <string name="cd_collapse">Zwiń %1$s</string>
     <string name="cd_qr_login">Kod QR logowania</string>
-    <string name="account_signin_create_title">Zaloguj się / Utwórz konto</string>
-    <string name="account_signin_create_desc">Użyj adresu e-mail i hasła, aby utworzyć lub zalogować się na konto.</string>
-    <string name="account_generate_sync_desc">Utwórz kod na tym urządzeniu, aby inne urządzenia mogły się z nim połączyć.</string>
-    <string name="account_enter_sync_desc">Połącz to urządzenie z innym urządzeniem za pomocą kodu synchronizacji.</string>
-    <string name="account_signed_in_as">Zalogowano jako</string>
-    <string name="account_generate_sync_signed_in_desc">Utwórz kod, aby inne urządzenia mogły synchronizować się z tym kontem.</string>
-    <string name="account_unknown_device">Nieznane urządzenie</string>
     <string name="account_error_signin_required">Najpierw zaloguj się na konto.</string>
     <string name="debug_signin_success">Zalogowano pomyślnie</string>
     <string name="debug_generate_description">Element wygenerowany przez debug %1$s nr %2$d</string>
@@ -1346,9 +1312,6 @@
     <string name="search_error_no_catalogs">Nie znaleziono katalogów z możliwością wyszukiwania w zainstalowanych dodatkach</string>
     <string name="stream_episode_label">S%1$d E%2$d</string>
     <string name="subtitle_style_weight">Grubość</string>
-    <string name="sync_claim_linking">Łączenie\u2026</string>
-    <string name="sync_generate_generating">Generowanie\u2026</string>
-    <string name="sync_generate_code_btn">Generuj kod</string>
     <string name="trakt_error_code_expired">Kod urządzenia wygasł. Zacznij od nowa.</string>
     <string name="trakt_error_code_used">Kod urządzenia już użyty. Zacznij od nowa.</string>
     <string name="trakt_error_denied">Autoryzacja odrzucona w Trakt.</string>

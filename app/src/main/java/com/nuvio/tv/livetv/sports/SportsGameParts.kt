@@ -176,7 +176,7 @@ private fun StripCard(ev: SportsEvent, open: Boolean, hideScores: Boolean, use24
         modifier
             .width(164.dp)
             .height(50.dp)
-            .nuvioTileLook(
+            .nuvioTileLook( // theme-check: ok: a small score button
                 focused, shape, if (open) accent.copy(alpha = 0.16f) else SportsLook.Card,
                 if (open) androidx.compose.foundation.BorderStroke(1.5.dp, accent) else androidx.compose.foundation.BorderStroke(1.dp, SportsLook.Border)
             )

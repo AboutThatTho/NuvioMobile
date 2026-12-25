@@ -21,6 +21,9 @@ object NuTubePinnedChannels {
     var changes by mutableIntStateOf(0)
         private set
 
+    /** After a sync or restore wrote the file. */
+    fun reload() { changes++ }
+
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     fun all(ctx: Context): List<Pin> =
@@ -57,6 +60,9 @@ object NuTubeHiddenRows {
 
     var changes by mutableIntStateOf(0)
         private set
+
+    /** After a sync or restore wrote the file. */
+    fun reload() { changes++ }
 
     private fun prefs(ctx: Context) = ctx.applicationContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 

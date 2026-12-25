@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Plug-ins</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Voorkeurs-debridservice</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API-sleutel</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API-sleutel</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API-sleutel</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Plug-inrepositories</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Scraperinstellingen</string>
@@ -691,7 +692,6 @@
     <string name="live_sync_shortcut_off">Synchronisatie is uit</string>
     <string name="live_sync_shortcut_opens">Opent Instellingen › Profielen &amp; synchronisatie</string>
     <string name="sharing_f_shared_livetv_app_icon_launcher_colour">"LAUNCHER volgt de pictogramkleur"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_f_live_sports_includehiddengroups">Verborgen groepen meenemen</string>
     <string name="sharing_err_dest_removed">Er is een bestemmingsprofiel verwijderd. Kies de bestemmingen opnieuw.</string>
     <string name="sharing_err_profile_changed_review">Een profiel is gewijzigd. Controleer de kopie opnieuw.</string>

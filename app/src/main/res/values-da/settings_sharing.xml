@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">Plugins</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">Foretrukken debrid-tjeneste</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API-nøgle</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API-nøgle</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API-nøgle</string>
     <string name="sharing_f_profile_plugin_settings_repositories">Plugin-arkiver</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">Scraper-indstillinger</string>
@@ -685,7 +686,6 @@
     <string name="sharing_section_choices_summary">Hvilke indstillinger profiler deler, og hvilke der synkroniseres</string>
     <string name="sharing_more">Mere</string>
     <string name="sharing_copy_choose_label">Indstillinger, der skal kopieres</string>
-    <string name="sharing_google_drive">Google Drev</string>
     <string name="sharing_drive_disconnect">Stop med at bruge Google Drev</string>
     <string name="live_sync_shortcut_title">Synkronisering &amp; sikkerhedskopier</string>
     <string name="live_sync_shortcut_on">Synkronisering er slået til</string>

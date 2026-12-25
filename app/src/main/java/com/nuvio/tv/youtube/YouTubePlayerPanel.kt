@@ -575,7 +575,7 @@ private fun RecommendationCard(
                 }
             } else Modifier)
             .width(220.dp)
-            .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg)
+            .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg) // theme-check: ok: a card in the player's panel
             .nuTubeHoldOk(onHold)
             .mobileHold(onHold)
             .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
@@ -643,7 +643,7 @@ private fun ChannelRecommendationCard(
                 }
             } else Modifier)
             .width(220.dp)
-            .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg)
+            .nuvioTileLook(focused, RowShape, if (focused) RowFocusedBg else RowBg) // theme-check: ok: a card in the player's panel
             .clickable(role = Role.Button, interactionSource = interaction, indication = null, onClick = onClick)
             .focusable(interactionSource = interaction)
     ) {
@@ -823,7 +823,7 @@ private fun NavigableList(
             verticalArrangement = Arrangement.spacedBy(if (entries.firstOrNull()?.comment != null) 0.dp else 8.dp)
         ) {
             itemsIndexed(entries) { index, entry ->
-                val isSelected = index == selected && !onHeader
+                val isSelected = index == selected && !onHeader && com.nuvio.tv.mobile.keyHintsShown // Touch has no highlight
                 // Phone: tap a row, or press and hold it (likes a comment)
                 val touch = Modifier.mobileTap(onClick = { selected = index; entry.onClick() }, onLongPress = { entry.onLongClick?.invoke() })
                     .spokenTap(Role.Button, onHold = entry.onLongClick) { selected = index; entry.onClick() }

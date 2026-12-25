@@ -1919,16 +1919,6 @@
     <string name="account_sign_out_confirm_title">Излизане?</string>
     <string name="account_sign_out_confirm_subtitle">Ще трябва да влезете отново, за да синхронизирате библиотеката, да гледате напредъка, добавките и плъгините на това устройство.</string>
     <string name="account_error_signin_required">Първо влезте с акаунт.</string>
-    <string name="account_signin_create_title">Вход / Създаване на акаунт</string>
-    <string name="account_signin_create_desc">Използвайте имейл и парола, за да създадете или влезете в профила си.</string>
-    <string name="account_generate_sync_desc">Създайте код на това устройство, за да могат други устройства да се свържат с него.</string>
-    <string name="account_enter_sync_desc">Свържете това устройство с друго устройство, използвайки код за синхронизация.</string>
-    <string name="account_signed_in_as">Влезли сте като</string>
-    <string name="account_generate_sync_signed_in_desc">Създайте код, за да могат други устройства да се синхронизират с този акаунт.</string>
-    <string name="account_unknown_device">Неизвестно устройство</string>
-    <string name="auth_signin_title">Вход</string>
-    <string name="auth_signin_tv_disabled">Въвеждането на имейл/парола на телевизора е деактивирано. Продължете с влизане с QR код.</string>
-    <string name="auth_signin_qr_btn">Продължете с QR</string>
     <string name="auth_email_hint">Влезте директно с акаунта на вашия самостоятелно хостван сървър.</string>
     <string name="auth_email_instruction">Въведете имейл адреса и паролата си, за да продължите.</string>
     <string name="auth_email_placeholder">Имейл адрес</string>
@@ -1991,24 +1981,6 @@
     <string name="auth_qr_back">Назад</string>
     <string name="auth_qr_terms_prefix">С регистрацията / влизането си, приемам</string>
     <string name="auth_qr_terms_link">Условия</string>
-    <string name="sync_generate_title">Генериране на код за синхронизация</string>
-    <string name="sync_generate_subtitle">Създайте ПИН код, за да защитите кода си за синхронизация. Споделете кода с другите си устройства.</string>
-    <string name="sync_generate_code_label">Вашият код за синхронизация</string>
-    <string name="sync_generate_instruction">Въведете този код и вашия ПИН код на другото си устройство, за да ги свържете.</string>
-    <string name="sync_generate_done">Готово</string>
-    <string name="sync_generate_pin_label">Изберете ПИН код (4-8 знака)</string>
-    <string name="sync_generate_pin_placeholder">Въведете ПИН код</string>
-    <string name="sync_generate_generating">Генериране\u2026</string>
-    <string name="sync_generate_code_btn">Генериране на код</string>
-    <string name="sync_claim_title">Свързване на устройство</string>
-    <string name="sync_claim_subtitle">Въведете кода за синхронизация и ПИН кода от другото си устройство, за да свържете това устройство.</string>
-    <string name="sync_claim_success">Устройството е свързано успешно! Вашите добавки и плъгини вече ще се синхронизират.</string>
-    <string name="sync_claim_done">Готово</string>
-    <string name="sync_claim_code_label">Код за синхронизация</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">ПИН</string>
-    <string name="sync_claim_pin_placeholder">Въведете ПИН код</string>
-    <string name="sync_claim_linking">Свързване\u2026</string>
     <string name="plugin_readonly_notice">Използват се плъгините на основния профил и не могат да бъдат променяни</string>
     <string name="plugin_repositories_section">Хранилища (%1$d)</string>
     <string name="plugin_providers_section">Доставчици (%1$d)</string>
@@ -2084,13 +2056,6 @@
     <string name="update_latest_version">Използвате най-новата версия.</string>
     <string name="update_unknown_sources">Разрешаване на инсталиранията от неизвестни източници.</string>
     <!-- AccountScreen --> 
-    <string name="account_title">Акаунт</string>
-    <string name="account_sign_in_description">Влезте, за да синхронизирате библиотеката си, напредъка си в гледането, добавките и плъгините на различни устройства. Синхронизирането на библиотеката използва Nuvio Sync, когато Trakt не е свързан, а напредъкът в гледането може да използва Trakt или Nuvio Sync.</string>
-    <string name="account_sync_code_title">Код за синхронизация</string>
-    <string name="account_sync_code_description">Синхронизирайте между устройства без създаване на акаунт.</string>
-    <string name="account_linked_devices">Свързани устройства (%1$d)</string>
-    <string name="account_no_linked_devices">Няма свързани устройства</string>
-    <string name="account_unlink">Прекратяване на връзката</string>
     <!-- EpisodeRatingsSection --> 
     <string name="ratings_loading">Зареждане на оценките на епизодите...</string>
     <string name="ratings_unavailable">Рейтингите на епизодите не са налични.</string>
@@ -2111,7 +2076,6 @@
     <string name="nav_library">Библиотека</string>
     <string name="nav_settings">Настройки</string>
     <string name="action_select">Избери</string>
-    <string name="settings_rounded_ui">Заоблен потребителски интерфейс</string>
     <string name="update_waiting_for_stable">Ще получите следващата стабилна версия, когато стане достъпна</string>
     <string name="update_download_complete">Изтеглянето е завършено. Готово за инсталиране.</string>
     <string name="update_installed_automatically">Актуализира се автоматично, докато устройството е било неактивно</string>
@@ -2214,7 +2178,6 @@
     <string name="cd_emoji_option">Емотикон %1$s</string>
     <string name="cd_trailer_controls">Управление на трейлъра</string>
     <string name="cd_seek_bar">Лента за търсене</string>
-    <string name="cd_unlink">Прекратяване на връзката</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Лого на Trakt</string>
     <string name="cd_trakt_qr">QR код за активиране на Trakt</string>

@@ -58,7 +58,6 @@
     <string name="sharing_section_choices">"Opciones de cada ajuste"</string>
     <string name="sharing_more">"Más"</string>
     <string name="sharing_copy_choose_label">"Ajustes que copiar"</string>
-    <string name="sharing_google_drive">"Google Drive"</string>
     <string name="sharing_drive_disconnect">"Dejar de usar Google Drive"</string>
     <string name="live_sync_shortcut_title">"Sincronización y copias de seguridad"</string>
     <string name="live_sync_shortcut_on">"La sincronización está activada"</string>
@@ -497,6 +496,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">"Addons"</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">"Servicio debrid preferido"</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">"Clave API de Premiumize"</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">"Clave API de AllDebrid"</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">"Clave API de Real-Debrid"</string>
     <string name="sharing_f_profile_plugin_settings_repositories">"Repositorios de plugins"</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">"Ajustes de scrapers"</string>

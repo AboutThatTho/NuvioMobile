@@ -301,6 +301,7 @@
     <string name="launcher_settings_keep_override">"Udržovat převzetí zapnuté"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube a Hudba"</string>
     <string name="launcher_settings_sync_part_description">"Dlaždice aplikací a jejich pořadí, skryté a přejmenované aplikace, hodiny, boční nabídka a karty na domovské stránce a nastavení nuTube a Hudby. Přihlášení zůstávají na každé TV."</string>
+    <string name="discover_sync_part_description">"Vaše hodnocení, mixy, uložené otázky a nastavení sekce Objevovat, pro každý profil. Klíč AI zůstává na každém zařízení."</string>
     <string name="button_mapper_configured_remote_buttons">"Nastavená tlačítka ovladače"</string>
     <string name="button_mapper_home_default_active">"Domů (ve výchozím stavu aktivní)"</string>
     <string name="button_mapper_maintenance">"Údržba"</string>
@@ -416,11 +417,9 @@
     <string name="preflight_item_pairing">Párování telefonu</string>
     <string name="preflight_pairing_body">Přejděte do %1$s → Možnosti pro vývojáře → Bezdrátové ladění a zvolte Spárovat zařízení pomocí párovacího kódu. Nechte kód na obrazovce a zadejte ho do telefonu.</string>
     <string name="setup_sync_title">Synchronizace nastavení</string>
-    <string name="setup_sync_body">Váš účet Nuvio přenese nastavení launcheru, živé TV, Hudby a nuTube na tuto TV a udržuje všechny přihlášené TV stejné.</string>
     <string name="setup_sync_working">Přenášíme vaše nastavení na tuto TV…</string>
     <string name="setup_sync_background">Pokračovat během synchronizace</string>
     <string name="setup_sync_done">Vaše nastavení je tady</string>
-    <string name="setup_sync_done_body">Synchronizace je zapnutá. Změny provedené zde se ukládají do vašeho účtu.</string>
     <string name="setup_sync_not_done">Nastavení zatím nesynchronizováno</string>
     <string name="setup_sync_not_done_body">Nepodařilo se ověřit, že nastavení dorazilo na tuto TV. Zkontrolujte připojení TV k internetu a zkuste to znovu.</string>
     <string name="setup_sync_retry">Zkusit znovu</string>

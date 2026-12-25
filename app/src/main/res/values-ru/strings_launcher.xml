@@ -301,6 +301,7 @@
     <string name="launcher_settings_keep_override">"Не выключать перехват"</string>
     <string name="launcher_settings_sync_part">"Лаунчер, nuTube и Музыка"</string>
     <string name="launcher_settings_sync_part_description">"Плитки приложений и их порядок, скрытые и переименованные приложения, часы, карточки бокового меню и главной, настройки nuTube и Музыки. Входы в аккаунты остаются на каждом телевизоре."</string>
+    <string name="discover_sync_part_description">"Ваши оценки, миксы, сохранённые вопросы и настройки Навигатора — для каждого профиля. Ключ ИИ остаётся на каждом устройстве."</string>
     <string name="button_mapper_configured_remote_buttons">"Настроенные кнопки пульта"</string>
     <string name="button_mapper_home_default_active">"«Домой» (активна по умолчанию)"</string>
     <string name="button_mapper_maintenance">"Обслуживание"</string>
@@ -416,11 +417,9 @@
     <string name="preflight_item_pairing">Сопряжение с телефоном</string>
     <string name="preflight_pairing_body">Откройте %1$s → Для разработчиков → Отладка по Wi-Fi и выберите «Подключить устройство с помощью кода сопряжения». Оставьте код на экране и введите его на телефоне.</string>
     <string name="setup_sync_title">Синхронизация настроек</string>
-    <string name="setup_sync_body">Ваш аккаунт Nuvio переносит на этот телевизор настройки лаунчера, прямого эфира, Музыки и nuTube и поддерживает их одинаковыми на всех телевизорах с вашим входом.</string>
     <string name="setup_sync_working">Переносим настройки на этот телевизор…</string>
     <string name="setup_sync_background">Продолжить во время синхронизации</string>
     <string name="setup_sync_done">Настройки перенесены</string>
-    <string name="setup_sync_done_body">Синхронизация включена. Изменения сохраняются в вашем аккаунте.</string>
     <string name="setup_sync_not_done">Настройки ещё не синхронизированы</string>
     <string name="setup_sync_not_done_body">Не удалось подтвердить, что настройки дошли до этого телевизора. Проверьте интернет на телевизоре и повторите.</string>
     <string name="setup_sync_retry">Повторить</string>

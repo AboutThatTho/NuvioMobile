@@ -56,6 +56,7 @@ fun BoxScope.LauncherHomeOverlays(
         )
     }
     if (!showHomeLoader) HomeMusicPill(onOpenMusic)
+    if (!showHomeLoader && !showSettingsDrawer) WarmGearPins()
     if (showSettingsDrawer) {
         HomeSettingsDrawer(
             onDismiss = { showSettingsDrawer = false; settingsDrawerInApps = false },

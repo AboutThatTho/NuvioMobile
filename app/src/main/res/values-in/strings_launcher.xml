@@ -298,6 +298,7 @@
     <string name="launcher_settings_keep_override">"Jaga Pengambilalihan Tetap Aktif"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube, dan Musik"</string>
     <string name="launcher_settings_sync_part_description">"Ubin aplikasi dan urutannya, aplikasi yang disembunyikan dan diganti namanya, jam, menu samping dan kartu Beranda, serta pengaturan nuTube dan Musik. Status masuk tetap di masing-masing TV."</string>
+    <string name="discover_sync_part_description">"Penilaian, campuran, pertanyaan tersimpan, dan pengaturan Penemuan Anda, untuk tiap profil. Kunci AI tetap di masing-masing perangkat."</string>
     <string name="button_mapper_configured_remote_buttons">"Tombol Remote yang Dikonfigurasi"</string>
     <string name="button_mapper_home_default_active">"Beranda (Aktif secara Default)"</string>
     <string name="button_mapper_maintenance">"Pemeliharaan"</string>
@@ -407,11 +408,9 @@
     <string name="preflight_item_pairing">Penyandingan Ponsel</string>
     <string name="preflight_pairing_body">Buka %1$s → Opsi developer → Proses debug nirkabel lalu pilih Sambungkan perangkat dengan kode penyambungan. Biarkan kode di layar dan ketik di ponsel.</string>
     <string name="setup_sync_title">Sinkronisasi Penyiapan</string>
-    <string name="setup_sync_body">Akun Nuvio membawa penyiapan launcher, TV Langsung, Musik, dan nuTube ke TV ini, serta menjaga setiap TV tempat Anda masuk tetap sama.</string>
     <string name="setup_sync_working">Membawa Penyiapan Anda ke TV Ini…</string>
     <string name="setup_sync_background">Lanjutkan Selagi Sinkronisasi</string>
     <string name="setup_sync_done">Penyiapan Anda Sudah Ada</string>
-    <string name="setup_sync_done_body">Sinkronisasi aktif. Perubahan di sini disimpan ke akun Anda.</string>
     <string name="setup_sync_not_done">Penyiapan Belum Tersinkron</string>
     <string name="setup_sync_not_done_body">Tidak bisa memastikan penyiapan sudah sampai di TV ini. Periksa koneksi internet TV lalu coba lagi.</string>
     <string name="setup_sync_retry">Coba Lagi</string>

@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.ui.components.NuvioTabLook
 import com.nuvio.tv.ui.components.skinCard
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
@@ -179,10 +180,9 @@ private fun DrawScope.threadTo(path: Path, x: Float, from: Float, y: Float, end:
 
 private fun DrawScope.mirrored(x: Float) = if (layoutDirection == LayoutDirection.Rtl) size.width - x else x
 
-/** The "Top / Newest" choice above the comments: the picked one in a highlighted tab's white. */
+/** The "Top / Newest" choice above the comments: the tabs of every page. */
 @Composable
 internal fun CommentsSortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit = {}) {
-    val scheme = MaterialTheme.colorScheme
     Row(
         Modifier.fillMaxWidth().padding(vertical = NuvioTheme.spacing.xs),
         horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm),
@@ -191,17 +191,9 @@ internal fun CommentsSortBar(sort: Int, focused: Boolean, onTap: (Int) -> Unit =
         Text(stringResource(R.string.nutube_sort_by), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)
         listOf(R.string.nutube_top, R.string.nutube_newest).forEachIndexed { index, label ->
             val picked = index == sort
-            Text(
-                stringResource(label),
-                style = MaterialTheme.typography.labelLarge,
-                color = if (picked) scheme.inverseOnSurface else NuvioTheme.colors.TextPrimary,
-                modifier = Modifier
-                    .border(if (picked && focused) NuvioTheme.focusRing.border(NuvioTheme.spacing.xxs) else BorderStroke(NuvioTheme.spacing.xxs, Color.Transparent), CircleShape)
-                    .padding(CHIP_FOCUS_GAP)
-                    .skinCard(CircleShape, if (picked) scheme.onSurface else NuvioTheme.colors.BackgroundCard)
-                    .padding(horizontal = NuvioTheme.spacing.lg, vertical = NuvioTheme.spacing.sm)
-                    .mobileTap(onClick = { onTap(index) })
-                    .spokenTap(Role.Tab, chosen = picked) { onTap(index) }
+            NuvioTabLook(
+                stringResource(label), selected = picked, focused = picked && focused,
+                modifier = Modifier.mobileTap(onClick = { onTap(index) }).spokenTap(Role.Tab, chosen = picked) { onTap(index) }
             )
         }
         if (focused && com.nuvio.tv.mobile.keyHintsShown) Text(stringResource(R.string.nutube_switch_hint), style = MaterialTheme.typography.bodySmall, color = NuvioTheme.colors.TextSecondary)

@@ -134,7 +134,7 @@ class LiveTvSettingsViewModel @Inject constructor(
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.nuvio.tv.livetv.sync.LiveTvBackupFile.read(context, saved) }
 
     /**
-     * Replaces this TV's Live TV setup with [backup] (like restoring from Google Drive): playlists
+     * Replaces this TV's Live TV setup with [backup]: playlists
      * and guides that changed download again. With Setup Sync on, the other TVs follow.
      */
     fun restoreBackup(backup: com.nuvio.tv.livetv.sync.LiveTvBackupFile.Backup, onDone: (Boolean) -> Unit) = viewModelScope.launch {
@@ -174,7 +174,6 @@ class LiveTvSettingsViewModel @Inject constructor(
 
     init {
         repository.ensureLoaded()
-        driveSync.start()
         cloudSync.start()
     }
 

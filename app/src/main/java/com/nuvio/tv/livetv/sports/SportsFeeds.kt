@@ -43,6 +43,7 @@ internal class SportsFeeds(
 ) {
 
     private val scoreboardRefusals = SportsScoreRefusals()
+    internal val spare = SportsBackend()
 
     internal fun get(url: String, scoreLeague: League? = null): String {
         val req = Request.Builder().url(url)
@@ -137,21 +138,21 @@ internal class SportsFeeds(
      * The wrestling schedule (WWE, AEW…): a file a daily GitHub job makes from TheSportsDB, so
      * the app never asks TheSportsDB itself.
      */
-    fun wrestlingRaw(): String = get(WRESTLING_URL)
+    fun wrestlingRaw(): String = spare.orElse(WRESTLING_URL, ::get)
 
     /**
      * Every sport from TheSportsDB (the same GitHub job, from its leagues.txt): the leagues and
      * their teams. The sportsdb folder; the older football folder while that's all there is.
      */
     fun footballIndexRaw(): String =
-        runCatching { get(DATA_URL + "sportsdb/index.json").also { tsdbFolder = "sportsdb/" } }.getOrElse {
+        runCatching { spare.orElse(DATA_URL + "sportsdb/index.json", ::get).also { tsdbFolder = "sportsdb/" } }.getOrElse {
             get(DATA_URL + "football/index.json").also { tsdbFolder = "football/" }
         }
 
     /** One league's games or events (a few weeks back to the end of the season). */
     fun footballLeagueRaw(tsdbId: String): String {
         val first = tsdbFolder
-        return runCatching { get(DATA_URL + first + "$tsdbId.json") }.getOrElse { e ->
+        return runCatching { spare.orElse(DATA_URL + first + "$tsdbId.json", ::get) }.getOrElse { e ->
             if (e !is java.io.IOException || e.message?.startsWith("HTTP 404") != true) throw e
             val other = if (first == "sportsdb/") "football/" else "sportsdb/"
             get(DATA_URL + other + "$tsdbId.json").also { tsdbFolder = other }
@@ -163,18 +164,18 @@ internal class SportsFeeds(
     /** Every game of the next week with its TV channels by country (TheSportsDB's TV listings, kept by the nuvio-data job). */
     fun tvListingsRaw(): String = get(DATA_URL + "sportsdb/tv.json")
 
-    /** Team colours from TheSportsDB for every team-sport league in nuvio-data (re-read weekly by its job). */
-    fun teamColorsRaw(): String = get(DATA_URL + "sportsdb/colors.json")
+    /** The teams' colours in Nuvio One's files, by ESPN's leagues. */
+    fun teamColorsRaw(): String = spare.orElse(DATA_URL + "colors.json", ::get)
 
-    /** TheSportsDB's rugby games on now, with the match minute (the nuvio-data scores job, every few minutes). */
-    fun rugbyLiveRaw(): String = get(DATA_URL + "sportsdb/rugby-live.json")
+    /** The rugby games on now, with the match minute. */
+    fun rugbyLiveRaw(): String = spare.orElse(DATA_URL + "rugby-live.json", ::get)
 
     /** A TheSportsDB game's goals, cards, stats and line-ups (the nuvio-data job writes them). */
     /** The list of teams that have players (kept by the nuvio-data job). */
-    fun playersIndexRaw(): String = get(DATA_URL + "sportsdb/players/index.json")
+    fun playersIndexRaw(): String = get(DATA_URL + "players/index.json")
 
-    /** One team's players, by TheSportsDB's team id. */
-    fun playersRaw(teamId: String): String = get(DATA_URL + "sportsdb/players/$teamId.json")
+    /** One team's players, by its id in that list. */
+    fun playersRaw(teamId: String): String = get(DATA_URL + "players/$teamId.json")
 
     fun tsdbGameRaw(tsdbEventId: String): String = get(DATA_URL + "sportsdb/games/$tsdbEventId.json")
 

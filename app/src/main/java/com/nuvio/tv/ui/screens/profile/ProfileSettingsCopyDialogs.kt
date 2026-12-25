@@ -306,7 +306,7 @@ private fun CopyChoiceRow(
         ) {
             Text(
                 text = text,
-                color = if (selected) NuvioTheme.colors.Primary else NuvioTheme.colors.TextPrimary,
+                color = NuvioTheme.colors.TextPrimary,
                 style = MaterialTheme.typography.bodyLarge,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,

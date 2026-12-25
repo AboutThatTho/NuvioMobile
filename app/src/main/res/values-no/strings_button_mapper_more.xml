@@ -49,7 +49,7 @@
     <string name="button_mapper_x_loading_apps">"Laster inn installerte apper…"</string>
     <string name="button_mapper_x_no_apps_match">"Ingen installerte apper samsvarer med «%1$s»."</string>
     <string name="button_mapper_x_home_removed">"Tilordningen for Hjem-knappen er fjernet. Velg for å gjenopprette standardtilordningene."</string>
-    <string name="button_mapper_x_home_defaults">"Enkelt: til toppen av Hjem • Dobbelt: profilbytter • Langt: ikke tilordnet"</string>
+    <string name="button_mapper_x_home_defaults">"Enkelt: til toppen av Hjem • Dobbelt: profilbytter • Langt: åpne hurtiginnstillingene"</string>
     <string name="button_mapper_x_mapper_disabled">"Knappetilordning av"</string>
     <string name="button_mapper_x_factory_default">"Fabrikkstandard"</string>
     <string name="button_mapper_x_single_double_long">"Enkelt: %1$s • Dobbelt: %2$s • Langt: %3$s"</string>

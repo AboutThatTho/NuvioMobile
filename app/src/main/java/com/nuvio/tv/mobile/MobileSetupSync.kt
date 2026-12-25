@@ -20,24 +20,30 @@ import com.nuvio.tv.ui.util.spokenHeading
 
 /** Setup Sync's page on a phone or tablet, in [MobileWelcome]'s look; SetupSyncPage decides what it shows. */
 @Composable
-internal fun MobileSetupSync(working: Boolean, synced: Boolean, message: String?, onRetry: () -> Unit, onDone: () -> Unit) = MobilePromoPage {
+internal fun MobileSetupSync(
+    working: Boolean, synced: Boolean, message: String?, onRetry: () -> Unit, onDone: () -> Unit,
+    /** Set while Google Drive isn't connected yet. */
+    onConnect: (() -> Unit)? = null
+) = MobilePromoPage {
     Column(Modifier.promoCard(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
         if (working) LoadingIndicator(Modifier.size(56.dp)) else if (synced) AllSetCheck(56.dp)
         Text(
-            stringResource(if (working) R.string.setup_sync_title else if (synced) R.string.setup_sync_done else R.string.setup_sync_not_done),
+            stringResource(if (working || onConnect != null) R.string.setup_sync_title else if (synced) R.string.setup_sync_done else R.string.setup_sync_not_done),
             style = MaterialTheme.typography.headlineMedium, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center,
             modifier = Modifier.spokenHeading()
         )
         Text(
             when {
                 working -> stringResource(R.string.iptv_settings_syncing)
-                synced -> stringResource(R.string.setup_sync_done_body)
+                synced -> stringResource(R.string.iptv_settings_changes_also_sync_by_themselves_a_few_seconds)
+                onConnect != null -> message ?: stringResource(R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on)
                 else -> message ?: stringResource(R.string.iptv_status_sync_unreachable)
             },
             style = MaterialTheme.typography.bodyMedium, textAlign = TextAlign.Center,
-            color = if (working || synced) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Warning
+            color = if (working || synced || (onConnect != null && message == null)) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Warning
         )
         if (synced) WideTouchButton(stringResource(R.string.setup_continue), primary = true, onClick = onDone)
+        else if (onConnect != null) WideTouchButton(stringResource(R.string.iptv_settings_connect_google_drive), primary = true, onClick = onConnect)
         else if (!working) WideTouchButton(stringResource(R.string.setup_sync_retry), primary = true, onClick = onRetry)
     }
     if (!synced) WideTouchButton(stringResource(if (working) R.string.setup_sync_background else R.string.setup_sync_later), onClick = onDone)

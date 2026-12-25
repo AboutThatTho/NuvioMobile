@@ -301,6 +301,7 @@
     <string name="launcher_settings_keep_override">"Luôn bật ghi đè"</string>
     <string name="launcher_settings_sync_part">"Trình khởi chạy, nuTube và Âm nhạc"</string>
     <string name="launcher_settings_sync_part_description">"Ô ứng dụng và thứ tự, ứng dụng đã ẩn và đổi tên, đồng hồ, thẻ ở menu bên và Trang chủ, cùng cài đặt của nuTube và Âm nhạc. Thông tin đăng nhập ở lại từng TV."</string>
+    <string name="discover_sync_part_description">"Đánh giá, bản trộn, câu hỏi đã lưu và cài đặt Khám phá của bạn, cho từng hồ sơ. Khóa AI ở lại trên từng thiết bị."</string>
     <string name="button_mapper_configured_remote_buttons">"Các nút điều khiển đã cấu hình"</string>
     <string name="button_mapper_home_default_active">"Home (mặc định đang bật)"</string>
     <string name="button_mapper_maintenance">"Bảo trì"</string>
@@ -407,11 +408,9 @@
     <string name="preflight_item_pairing">Ghép nối điện thoại</string>
     <string name="preflight_pairing_body">Vào %1$s → Tùy chọn cho nhà phát triển → Gỡ lỗi không dây và chọn Ghép nối thiết bị bằng mã ghép nối. Để mã trên màn hình và nhập trên điện thoại.</string>
     <string name="setup_sync_title">Đồng bộ thiết lập</string>
-    <string name="setup_sync_body">Tài khoản Nuvio đưa thiết lập trình khởi chạy, TV trực tiếp, Nhạc và nuTube sang TV này và giữ mọi TV bạn đăng nhập giống nhau.</string>
     <string name="setup_sync_working">Đang đưa thiết lập sang TV này…</string>
     <string name="setup_sync_background">Tiếp tục trong khi đồng bộ</string>
     <string name="setup_sync_done">Thiết lập của bạn đã có</string>
-    <string name="setup_sync_done_body">Đồng bộ thiết lập đang bật. Thay đổi ở đây được lưu vào tài khoản của bạn.</string>
     <string name="setup_sync_not_done">Thiết lập chưa được đồng bộ</string>
     <string name="setup_sync_not_done_body">Không xác nhận được thiết lập đã đến TV này. Kiểm tra kết nối internet của TV rồi thử lại.</string>
     <string name="setup_sync_retry">Thử lại</string>

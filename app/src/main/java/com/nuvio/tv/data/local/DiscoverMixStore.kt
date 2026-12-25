@@ -29,7 +29,7 @@ private val HIDDEN_SEASONS = stringPreferencesKey("hidden_seasons")
 private const val HIDDEN_KEEP = 20
 private const val NO_SOURCES_DAYS = 7L
 
-/** Each profile's mixes, on this device only. */
+/** Each profile's mixes. The viewer's own travel with Setup Sync and backups (DiscoverSync). */
 @Singleton
 class DiscoverMixStore @Inject constructor(
     private val factory: ProfileDataStoreFactory,

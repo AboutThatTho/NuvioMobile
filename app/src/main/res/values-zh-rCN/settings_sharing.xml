@@ -596,6 +596,7 @@
     <string name="sharing_f_profile_plugin_settings_plugins_enabled">插件</string>
     <string name="sharing_f_profile_debrid_settings_preferred_resolver_provider_id">首选 debrid 服务</string>
     <string name="sharing_f_profile_debrid_settings_premiumize_api_key">Premiumize API 密钥</string>
+    <string name="sharing_f_profile_debrid_settings_all_debrid_api_key">AllDebrid API 密钥</string>
     <string name="sharing_f_profile_debrid_settings_real_debrid_api_key">Real-Debrid API 密钥</string>
     <string name="sharing_f_profile_plugin_settings_repositories">插件仓库</string>
     <string name="sharing_f_profile_plugin_settings_scraper_settings">刮削器设置</string>
@@ -684,7 +685,6 @@
     <string name="sharing_section_choices_summary">哪些设置在个人资料间共享，哪些会同步</string>
     <string name="sharing_more">更多</string>
     <string name="sharing_copy_choose_label">要复制的设置</string>
-    <string name="sharing_google_drive">Google 云端硬盘</string>
     <string name="sharing_drive_disconnect">停止使用 Google 云端硬盘</string>
     <string name="live_sync_shortcut_title">同步和备份</string>
     <string name="live_sync_shortcut_on">同步已开启</string>

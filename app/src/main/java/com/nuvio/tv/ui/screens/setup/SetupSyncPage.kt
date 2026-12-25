@@ -31,15 +31,16 @@ import com.nuvio.tv.mobile.MobileSetupSync
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.LoadingIndicator
+import com.nuvio.tv.ui.screens.settings.DriveSignInDialog
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.screens.detail.requestFocusAfterFrames
 import kotlinx.coroutines.delay
 
-/** Longer than the sync service's own time limits, so this only ends a wait that nothing else would. */
+/** Longer than Google Drive's own time limits, so this only ends a wait that nothing else would. */
 private const val GIVE_UP_MS = 75_000L
 
 /**
- * Setup Sync, inside the first-run setup: shows the account's saved setup being brought to this TV, asks its question
+ * Setup Sync, inside the first-run setup: connects Google Drive, shows the saved setup being brought to this TV, asks its question
  * here when both have one, and says how it went. It moves on only when the setup is on this TV, or the person says so.
  * [onBack] null: nothing comes before it, so Back leaves it for later. A phone or tablet draws it as [MobileSetupSync].
  */
@@ -48,7 +49,9 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
     val finish = { sync.markAsked(); onDone() }
     val state by sync.state.collectAsStateWithLifecycle()
     var gaveUp by remember { mutableStateOf(false) }
-    val working = (state.busy || !state.checked) && !gaveUp
+    val connection by sync.connection.collectAsStateWithLifecycle()
+    val connected = connection.connected
+    val working = connected && (state.busy || !state.checked) && !gaveUp
     // Turned on: this TV and the account now hold the same setup.
     val synced = !working && state.enabled
     LaunchedEffect(working) {
@@ -64,23 +67,37 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
     }
     BackHandler { (onBack ?: finish)() }
     CloudSyncQuestion(sync)
+    connection.signIn?.let { DriveSignInDialog(it, onCancel = sync::cancelConnect) }
     val retry = { gaveUp = false; sync.turnOn() }
     if (rememberIsMobileView() || rememberIsPhoneDevice()) {
-        MobileSetupSync(working || state.prompt != null, synced, state.message, onRetry = retry, onDone = finish)
+        MobileSetupSync(
+            working || state.prompt != null, synced, if (connected) state.message else connection.message,
+            onRetry = retry, onDone = finish, onConnect = sync::connect.takeIf { !connected }
+        )
         return
     }
 
     val primary = remember { FocusRequester() }
-    LaunchedEffect(working, state.prompt) { if (state.prompt == null) primary.requestFocusAfterFrames() }
+    LaunchedEffect(working, state.prompt, connected, connection.signIn) { if (state.prompt == null && connection.signIn == null) primary.requestFocusAfterFrames() }
 
     TwoPaneLayout(
         left = {
             Text(stringResource(R.string.setup_sync_title), style = MaterialTheme.typography.displaySmall, color = NuvioTheme.colors.TextPrimary)
             Spacer(Modifier.height(20.dp))
-            Text(stringResource(R.string.setup_sync_body), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
+            Text(stringResource(R.string.iptv_settings_keeps_your_live_tv_setup_the_same_on), style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.TextSecondary)
         },
         right = {
-            if (working || state.prompt != null) {
+            if (!connected) {
+                connection.message?.let {
+                    Text(it, style = MaterialTheme.typography.bodyLarge, color = NuvioTheme.colors.Warning)
+                    Spacer(Modifier.height(20.dp))
+                }
+                Button(onClick = sync::connect, modifier = Modifier.fillMaxWidth().focusRequester(primary)) { // theme-check: ok: the setup's own buttons
+                    Text(stringResource(R.string.iptv_settings_connect_google_drive))
+                }
+                Spacer(Modifier.height(10.dp))
+                OutlinedButton(onClick = finish, modifier = Modifier.fillMaxWidth()) { Text(stringResource(R.string.setup_sync_later)) } // theme-check: ok: the setup's own buttons
+            } else if (working || state.prompt != null) {
                 LoadingIndicator(modifier = Modifier.size(56.dp))
                 Spacer(Modifier.height(16.dp))
                 Text(stringResource(R.string.setup_sync_working), style = MaterialTheme.typography.titleMedium, color = NuvioTheme.colors.TextPrimary)
@@ -100,7 +117,7 @@ internal fun SetupSyncPage(sync: LiveTvCloudSync, onBack: (() -> Unit)?, onDone:
                 )
                 Spacer(Modifier.height(10.dp))
                 Text(
-                    state.message ?: stringResource(if (synced) R.string.setup_sync_done_body else R.string.setup_sync_not_done_body),
+                    state.message ?: stringResource(if (synced) R.string.iptv_settings_changes_also_sync_by_themselves_a_few_seconds else R.string.setup_sync_not_done_body),
                     style = MaterialTheme.typography.bodyLarge,
                     color = if (synced) NuvioTheme.colors.TextSecondary else NuvioTheme.colors.Warning
                 )

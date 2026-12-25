@@ -337,6 +337,7 @@ internal fun syncPartLabels(context: Context, part: com.nuvio.tv.livetv.sync.Syn
         com.nuvio.tv.livetv.sync.SyncPart.BEHAVIOR -> R.string.iptv_settings_sync_behavior to R.string.iptv_settings_sync_behavior_description
         com.nuvio.tv.livetv.sync.SyncPart.LOOK -> R.string.iptv_settings_sync_look to R.string.iptv_settings_sync_look_description
         com.nuvio.tv.livetv.sync.SyncPart.LAUNCHER -> R.string.launcher_settings_sync_part to R.string.launcher_settings_sync_part_description
+        com.nuvio.tv.livetv.sync.SyncPart.DISCOVER -> R.string.nav_discover to R.string.discover_sync_part_description
     }
     return context.getString(title) to context.getString(description)
 }

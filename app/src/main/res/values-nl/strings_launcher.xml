@@ -304,6 +304,7 @@
     <string name="launcher_settings_keep_override">"Overname aan houden"</string>
     <string name="launcher_settings_sync_part">"Launcher, nuTube en Muziek"</string>
     <string name="launcher_settings_sync_part_description">"App-tegels en hun volgorde, verborgen en hernoemde apps, de klok, het zijmenu en de kaarten op Home, en de instellingen van nuTube en Muziek. Aanmeldingen blijven op elke tv."</string>
+    <string name="discover_sync_part_description">"Je beoordelingen, mixen, opgeslagen vragen en de instellingen van Ontdekken, per profiel. De AI-sleutel blijft op elk apparaat."</string>
     <string name="button_mapper_configured_remote_buttons">"Ingestelde knoppen"</string>
     <string name="button_mapper_home_default_active">"Home (standaard actief)"</string>
     <string name="button_mapper_maintenance">"Onderhoud"</string>
@@ -410,11 +411,9 @@
     <string name="preflight_item_pairing">Telefoon koppelen</string>
     <string name="preflight_pairing_body">Ga naar %1$s → Ontwikkelaarsopties → Draadloos debuggen en kies Apparaat koppelen met koppelingscode. Laat de code op het scherm staan en typ hem op je telefoon.</string>
     <string name="setup_sync_title">Configuratie synchroniseren</string>
-    <string name="setup_sync_body">Je Nuvio-account brengt je configuratie van launcher, Live TV, Muziek en nuTube naar deze tv en houdt alle tv\'s waarop je inlogt gelijk.</string>
     <string name="setup_sync_working">Je configuratie naar deze tv halen…</string>
     <string name="setup_sync_background">Doorgaan tijdens het synchroniseren</string>
     <string name="setup_sync_done">Je configuratie is er</string>
-    <string name="setup_sync_done_body">Synchroniseren staat aan. Wijzigingen hier worden in je account opgeslagen.</string>
     <string name="setup_sync_not_done">Configuratie nog niet gesynchroniseerd</string>
     <string name="setup_sync_not_done_body">Kan niet bevestigen dat je configuratie op deze tv is aangekomen. Controleer de internetverbinding van de tv en probeer het opnieuw.</string>
     <string name="setup_sync_retry">Opnieuw proberen</string>

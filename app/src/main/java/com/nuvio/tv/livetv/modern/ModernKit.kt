@@ -347,7 +347,7 @@ internal fun ModernMatchCard(
     Box(
         modifier
             .then(if (fill) Modifier.fillMaxSize() else Modifier.height(150.dp))
-            .nuvioTileLook(focused, shape, ModernLook.Card, if (playing) BorderStroke(2.dp, accent) else null, lift = ModernPrefs.scaleOn)
+            .nuvioTileLook(focused, shape, ModernLook.Card, if (playing) BorderStroke(2.dp, accent) else null, lift = ModernPrefs.scaleOn) // theme-check: ok: a match card, not a poster
             // The pinned-score strip (fill): the design's card, 135° from one team's colour through a dark blend to the other's.
             .then(if (fill) Modifier.matchGradient(
                 com.nuvio.tv.livetv.mui.measuredTeamColor(sides[0].team.name) ?: teamColor(sides[0].team),

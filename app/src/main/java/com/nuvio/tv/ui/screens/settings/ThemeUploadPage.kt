@@ -16,13 +16,16 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.style.TextAlign
@@ -31,6 +34,7 @@ import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
 import com.nuvio.tv.domain.model.AppSkin
+import com.nuvio.tv.mobile.MobileThemeMaker
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 import com.nuvio.tv.ui.components.NuvioActionButton
@@ -86,10 +90,11 @@ private fun Code(state: ThemeUpload, onClose: () -> Unit, done: FocusRequester, 
             style = MaterialTheme.typography.bodyMedium, color = NuvioTheme.colors.TextPrimary, textAlign = TextAlign.Center, minLines = 2, maxLines = 2
         )
         Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)) {
-            // A phone or tablet can't scan its own screen: its browser opens the page.
+            // A phone or tablet can't scan its own screen: the page opens in the app.
             if (state.address != null && rememberIsPhoneDevice()) {
-                val browser = LocalUriHandler.current
-                NuvioActionButton(stringResource(R.string.layout_open), { runCatching { browser.openUri(state.address) } }, primary = true)
+                var making by rememberSaveable { mutableStateOf(false) }
+                NuvioActionButton(stringResource(R.string.layout_open), { making = true }, primary = true)
+                if (making) MobileThemeMaker("http://127.0.0.1:${state.address.substringAfterLast(':')}", onClose = { making = false })
             }
             NuvioActionButton(stringResource(R.string.collections_editor_done), onClose, Modifier.focusRequester(done))
         }

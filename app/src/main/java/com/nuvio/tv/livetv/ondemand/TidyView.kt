@@ -813,7 +813,7 @@ class TidyViewSource @Inject constructor(
         const val CANDIDATES = 80
         const val MAX_DIRECTORS = 40
         /** nuvio-data's genre file (through our own service in our builds). */
-        const val GENRE_URL = "https://raw.githubusercontent.com/homelessbrian/nuvio-data/main/genres/"
+        const val GENRE_URL = "https://raw.githubusercontent.com/Br0ck25/NuvioTVLauncher/data/genres/"
         const val GENRE_CHECK_MS = 12 * 60 * 60 * 1000L
         const val GENRE_RETRY_MS = 60 * 60 * 1000L
     }

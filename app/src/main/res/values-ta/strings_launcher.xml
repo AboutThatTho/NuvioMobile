@@ -299,6 +299,7 @@
     <string name="launcher_settings_keep_override">"மேலாணையை இயக்கத்தில் வை"</string>
     <string name="launcher_settings_sync_part">"லாஞ்சர், nuTube, இசை"</string>
     <string name="launcher_settings_sync_part_description">"ஆப் டைல்களும் வரிசையும், மறைத்த மற்றும் பெயர் மாற்றிய ஆப்ஸ், கடிகாரம், பக்க மெனு, முகப்பு அட்டைகள், nuTube மற்றும் இசை அமைப்புகள். உள்நுழைவுகள் அந்தந்த டிவியிலேயே இருக்கும்."</string>
+    <string name="discover_sync_part_description">"ஒவ்வொரு சுயவிவரத்திற்கும் உங்கள் மதிப்பீடுகள், நீங்கள் உருவாக்கிய சேனல்கள், சேமித்த கேள்விகள் மற்றும் கண்டறிதல் அமைப்புகள். AI விசை ஒவ்வொரு சாதனத்திலேயே இருக்கும்."</string>
     <string name="button_mapper_configured_remote_buttons">"அமைத்த ரிமோட் பொத்தான்கள்"</string>
     <string name="button_mapper_home_default_active">"முகப்பு (இயல்பாக இயக்கம்)"</string>
     <string name="button_mapper_maintenance">"பராமரிப்பு"</string>
@@ -410,11 +411,9 @@
     <string name="preflight_item_pairing">ஃபோன் இணைத்தல்</string>
     <string name="preflight_pairing_body">%1$s → டெவலப்பர் விருப்பங்கள் → வயர்லெஸ் பிழைத்திருத்தம் சென்று \'இணைத்தல் குறியீட்டுடன் சாதனத்தை இணை\' என்பதைத் தேர்ந்தெடுக்கவும். குறியீட்டைத் திரையில் வைத்து ஃபோனில் தட்டச்சு செய்யவும்.</string>
     <string name="setup_sync_title">அமைவு ஒத்திசைவு</string>
-    <string name="setup_sync_body">உங்கள் Nuvio கணக்கு லாஞ்சர், நேரலை டிவி, இசை, nuTube அமைவை இந்த டிவிக்குக் கொண்டுவந்து, நீங்கள் உள்நுழைந்த எல்லா டிவிகளையும் ஒரே போல் வைக்கும்.</string>
     <string name="setup_sync_working">உங்கள் அமைவு இந்த டிவிக்குக் கொண்டுவரப்படுகிறது…</string>
     <string name="setup_sync_background">ஒத்திசையும்போது தொடர்</string>
     <string name="setup_sync_done">உங்கள் அமைவு வந்துவிட்டது</string>
-    <string name="setup_sync_done_body">அமைவு ஒத்திசைவு இயக்கத்தில். இங்கு செய்யும் மாற்றங்கள் உங்கள் கணக்கில் சேமிக்கப்படும்.</string>
     <string name="setup_sync_not_done">அமைவு இன்னும் ஒத்திசையவில்லை</string>
     <string name="setup_sync_not_done_body">அமைவு இந்த டிவியை அடைந்ததா என உறுதிப்படுத்த முடியவில்லை. டிவியின் இணையத்தைச் சரிபார்த்து மீண்டும் முயலவும்.</string>
     <string name="setup_sync_retry">மீண்டும் முயல்</string>
