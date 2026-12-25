@@ -89,6 +89,9 @@ import coil3.request.ImageRequest
 import coil3.request.crossfade
 import com.nuvio.tv.R
 import com.nuvio.tv.core.image.sizedHomeArtworkUrl
+import com.nuvio.tv.mobile.MobileDiscoverBackdrop
+import com.nuvio.tv.mobile.behindStatusBar
+import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.components.NuvioScrollDefaults
 import com.nuvio.tv.ui.screens.home.MODERN_LANDSCAPE_LOGO_GRADIENT
 import com.nuvio.tv.livetv.mui.MUI_BUTTON_LIFT
@@ -101,9 +104,18 @@ internal const val DISCOVER_BACKDROP_WIDTH = 1920
 internal const val DISCOVER_TILE_IMAGE_WIDTH = 780
 private const val DISCOVER_POSTER_IMAGE_WIDTH = 342
 
-/** The picture behind the whole page, darkened where words sit on it. Wide darkens further across, for charts. */
+/**
+ * The picture behind the whole page, darkened where words sit on it. Wide darkens further across, for charts.
+ * With [phoneShare] an upright phone has it across that part of the page's top only, framed on its subject.
+ */
 @Composable
-internal fun BoxScope.DiscoverBackdrop(picture: String?, wide: Boolean = false) {
+internal fun BoxScope.DiscoverBackdrop(picture: String?, wide: Boolean = false, phoneShare: Float? = null) {
+    val upright = rememberIsMobileView()
+    if (upright && phoneShare != null) {
+        MobileDiscoverBackdrop(picture?.let { sizedHomeArtworkUrl(it, DISCOVER_BACKDROP_WIDTH) }, phoneShare)
+        return
+    }
+    val room = if (upright) Modifier.behindStatusBar() else Modifier
     val context = LocalContext.current
     val page = NuvioTheme.colors.Background
     val rtl = LocalLayoutDirection.current == LayoutDirection.Rtl
@@ -115,7 +127,7 @@ internal fun BoxScope.DiscoverBackdrop(picture: String?, wide: Boolean = false) 
         contentDescription = null,
         contentScale = ContentScale.Crop,
         alignment = BiasAlignment(0f, -.4f),
-        modifier = Modifier.matchParentSize()
+        modifier = Modifier.matchParentSize().then(room)
     )
     val across = if (wide) {
         listOf(0f to page.copy(alpha = .98f), .56f to page.copy(alpha = .93f), .74f to page.copy(alpha = .55f), .92f to page.copy(alpha = .08f), 1f to page.copy(alpha = .08f))
@@ -126,6 +138,7 @@ internal fun BoxScope.DiscoverBackdrop(picture: String?, wide: Boolean = false) 
     Box(
         Modifier
             .matchParentSize()
+            .then(room)
             .background(Brush.horizontalGradient(*stops.toTypedArray()))
             .background(Brush.verticalGradient(0f to page.copy(alpha = .86f), .09f to page.copy(alpha = .5f), .19f to Color.Transparent))
             .background(Brush.verticalGradient(.5f to Color.Transparent, .78f to page.copy(alpha = .88f), 1f to page))

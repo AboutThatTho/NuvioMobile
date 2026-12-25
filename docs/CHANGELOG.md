@@ -23,6 +23,9 @@ Everything since 1.3.0-beta.1.
 - Phones, and tablets held upright: Home's carousel shows the main part of the picture instead of a zoomed-in corner, and the picture ends where the rows start.
 - Phones, and tablets held upright: the carousel's text is centered and easy to read on bright pictures, and it follows your finger as you swipe.
 - Phones, and tablets held upright: the arrow that opens a whole row is at the right edge, and rows no longer go dark at the side.
+- Phones, and tablets held upright: Discover has no Back arrow at the top any more, so its picture reaches the top of the screen. Swipe back to leave it.
+- Phones, and tablets held upright: Discover's picture shows its subject at the top of the page, with the title and buttons under it instead of over it.
+- Phones, and tablets held upright: Your Taste shows its picture at the top, with your picks and Your Stats at the bottom of the page.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
 - Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.

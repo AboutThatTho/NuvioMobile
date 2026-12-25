@@ -25,7 +25,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobileHeroSwipe.kt` | `mobileHeroSwipe`: a swipe turns Home's hero (sideways); `rememberTouchHome`: Home's hero and rows scroll as one page |
 | `MobileRowStart.kt` | `MobileRowShowsNewFirst`: Continue Watching goes to its start when a new card is first |
 | `MobileBarRoom.kt` | The room pages keep for the bottom bar (`LocalMobileBarRoom`) and the clock |
-| `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it); beside the menu's pill where that shows |
+| `MobileBackRow.kt` | The Back button above every page opened from another one, and above a page inside a page (`MobileInnerPage()`, one line in it); beside the menu's pill where that shows. Upright, Discover has none (`routesWithoutBackRow`) |
 | `MobileTopLine.kt` | The top of every page upright: tabs that slide, the page's buttons fixed at the end, no page name |
 | `MobileStatusBarRoom.kt` | `behindStatusBar()` and `pageBackground()`: a page's picture and colours reach up behind the clock |
 | `MobileDetailLoading.kt` | The title page's shading while it loads |

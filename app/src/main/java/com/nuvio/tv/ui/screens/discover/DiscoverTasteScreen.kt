@@ -97,6 +97,7 @@ private val FACE_NAME_ROOM = 40.dp
 private val FACE_SMALLEST = 56.dp
 private val FACE_SLOT = 84.dp
 private val PHONE_ROW = 146.dp
+private val PHONE_PICTURE_CLEAR = 104.dp
 private val LEARN_HEIGHT = 104.dp
 private val LEARN_BUTTONS = 440.dp
 private const val LEARN_FILL = .55f
@@ -147,6 +148,11 @@ internal fun DiscoverTastePage(
         answered = false
     }
     Column(modifier.mobilePageScroll(), verticalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
+        // Upright, the picture has the top of the page and everything else stands at the bottom, down to Your Stats.
+        if (com.nuvio.tv.mobile.rememberIsMobileView()) {
+            Spacer(Modifier.weight(1f))
+            Spacer(Modifier.height(PHONE_PICTURE_CLEAR)) // A small phone scrolls rather than have words over a face
+        }
         val first = if (state.profile.settings.ratingsEnabled) TASTE_THUMBS_KEY else TASTE_FRESH_KEY
         val tidy: @Composable () -> Unit = {
             if (state.thumbs > 0) Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {

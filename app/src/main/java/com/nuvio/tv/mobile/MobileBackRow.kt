@@ -29,7 +29,7 @@ import com.nuvio.tv.ui.theme.NuvioTheme
 
 /*
  * A phone has no Back key, so every page opened from another one has a Back button above it, and so has a page inside
- * a page (a nuTube channel, a game, Discover's lists). It does what the phone's own back gesture does.
+ * a page (a nuTube channel, a game). It does what the phone's own back gesture does. Not on [routesWithoutBackRow].
  */
 
 /** The app's page stack, on a phone only ([AppPages]); null on a TV, which has the Back key. */
@@ -68,6 +68,9 @@ private val routesWithOwnBack = routesHoldingLandscape + setOf(
     "home", "detail", "stream", "folder_detail", "catalog_see_all", "settings",
     "profile_selection", "experience_mode_selection", "layout_selection",
 )
+
+/** Upright, these have no Back button: a picture fills the top of the page, and the phone's back gesture leaves it (John, Dec 25). */
+internal val routesWithoutBackRow = setOf("discover")
 
 /** The menu's pages: reached with the bottom bar or the side menu, they only have a Back button over another page. */
 private val menuRoutes = setOf(
