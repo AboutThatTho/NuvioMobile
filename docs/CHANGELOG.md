@@ -2,7 +2,7 @@
 
 One plain line per change, added in the commit that makes it. This is the source for each beta's "Everything new" page.
 
-## 1.2.6 (next beta)
+## 1.3.0-beta.1
 
 Everything since 1.2.6-beta.1.
 
