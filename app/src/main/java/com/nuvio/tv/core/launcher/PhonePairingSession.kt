@@ -133,8 +133,8 @@ internal class PhonePairingSession(
         fun notifications() = com.nuvio.tv.core.notification.LauncherNotificationListenerService.isAccessGranted(appContext)
         kotlinx.coroutines.withTimeoutOrNull(VERIFY_MS) { while (!home() || !notifications()) delay(500) }
         if (!home()) return State.Failed("The TV was reached, but Home still opens its own launcher.")
-        val message = if (notifications()) "Press Home on your remote to try it."
-        else "Home is ready. Notifications didn't switch on: the TV shows that step next."
+        val message = if (notifications()) "Press Home on your remote."
+        else "One step left. It's on your TV."
         return State.Done(listOf(message, checks).filter { it.isNotEmpty() }.joinToString("\n\n"), incomplete = !notifications())
     }
 
@@ -201,7 +201,9 @@ internal class PhonePairingSession(
             "debugName" to DebuggingStatus.debuggingName(appContext),
             "debugPath" to DebuggingStatus.debuggingPath(appContext),
             "signInPending" to PhoneSignInBridge.pending.value,
-            "signInUrl" to PhoneSignInBridge.url.value
+            "signInUrl" to PhoneSignInBridge.url.value,
+            "accountsPending" to PhoneAccountBridge.pending.value,
+            "account" to PhoneAccountBridge.status()
         )
         val state = when (val s = mutableState.value) {
             State.Idle -> mapOf("state" to "idle")
@@ -230,6 +232,10 @@ internal class PhonePairingSession(
             session.method == Method.POST && session.uri == "/api/setup" -> handleSetup(session)
             session.method == Method.POST && session.uri == "/api/skip-signin" ->
                 json(Response.Status.OK, mapOf("ok" to PhoneSignInBridge.skip()))
+            session.method == Method.POST && session.uri == "/api/account" -> {
+                runCatching { session.parseBody(HashMap()) }
+                json(Response.Status.OK, mapOf("ok" to PhoneAccountBridge.answer(session.parms["id"], session.parms["yes"] == "1")))
+            }
             else -> newFixedLengthResponse(Response.Status.NOT_FOUND, MIME_PLAINTEXT, "Not found")
         }
 

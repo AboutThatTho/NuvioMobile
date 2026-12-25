@@ -111,6 +111,7 @@
     <string name="self_setup_step_notifications">"Tillåter aviseringar…"</string>
     <string name="self_setup_step_checks">"Kontrollerar vad TV:n kan spela och hur snabbt ditt internet är…"</string>
     <string name="self_setup_step_signin">"Logga in på Nuvio i telefonen, eller hoppa över det där."</string>
+    <string name="self_setup_step_accounts">"Anslut dina konton i telefonen, eller hoppa över dem där."</string>
     <string name="self_setup_needs_code">"Ange parkopplingskoden i telefonen."</string>
     <string name="self_setup_done">"Klart. Tryck på Home och prova."</string>
     <string name="self_setup_failed">"Det gick inte att ställa in: %1$s"</string>

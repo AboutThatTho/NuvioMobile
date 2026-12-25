@@ -118,6 +118,7 @@
     <string name="self_setup_step_notifications">"Meldingen toestaan…"</string>
     <string name="self_setup_step_checks">"Controleren wat deze tv kan afspelen en hoe snel je internet is…"</string>
     <string name="self_setup_step_signin">"Meld je op je telefoon aan bij Nuvio, of sla het daar over."</string>
+    <string name="self_setup_step_accounts">"Koppel je accounts op je telefoon, of sla ze daar over."</string>
     <string name="self_setup_needs_code">"Voer de koppelingscode in op je telefoon."</string>
     <string name="self_setup_done">"Klaar. Druk op Home om het te proberen."</string>
     <string name="self_setup_failed">"Instellen mislukt: %1$s"</string>

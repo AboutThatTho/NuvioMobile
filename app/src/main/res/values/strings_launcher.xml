@@ -140,6 +140,7 @@
 <string name="self_setup_step_notifications">Allowing notifications…</string>
 <string name="self_setup_step_checks">Checking what this TV can play and your internet speed…</string>
 <string name="self_setup_step_signin">Sign in to Nuvio on your phone, or skip it there.</string>
+<string name="self_setup_step_accounts">Connect your accounts on your phone, or skip them there.</string>
 <string name="self_setup_needs_code">Enter the pairing code on your phone.</string>
 <string name="self_setup_done">Done. Press Home to try it.</string>
     

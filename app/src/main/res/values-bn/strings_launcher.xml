@@ -113,6 +113,7 @@
     <string name="self_setup_step_notifications">"নোটিফিকেশনের অনুমতি দেওয়া হচ্ছে…"</string>
     <string name="self_setup_step_checks">"এই টিভি কী চালাতে পারে ও ইন্টারনেটের গতি দেখা হচ্ছে…"</string>
     <string name="self_setup_step_signin">"ফোনে Nuvio-তে সাইন ইন করুন, অথবা সেখানেই এড়িয়ে যান।"</string>
+    <string name="self_setup_step_accounts">"ফোনে আপনার অ্যাকাউন্টগুলো সংযুক্ত করুন, অথবা সেখানেই এড়িয়ে যান।"</string>
     <string name="self_setup_needs_code">"ফোনে পেয়ারিং কোড দিন।"</string>
     <string name="self_setup_done">"হয়ে গেছে। পরীক্ষা করতে হোম চাপুন।"</string>
     <string name="self_setup_failed">"সেটআপ ব্যর্থ: %1$s"</string>

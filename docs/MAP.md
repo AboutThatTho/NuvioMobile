@@ -209,11 +209,12 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSelfSetup.kt`: LauncherSelfSetupStatus, LauncherSelfSetup
 - `LauncherSetup.kt`: LauncherSetup
 - `LauncherSetupCommands.kt`: SetupCommand, SetupSection, LauncherSetupCommands
-- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, timer, done
+- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, ACC, timer, done
 - `LauncherVolumeKeys.kt`: LauncherVolumeKeys
 - `LauncherWatchedGameAlerts.kt`: WatchedGameAlertsEntryPoint, LauncherWatchedGameAlerts
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
 - `NavigationSounds.kt`: NavigationSounds
+- `PhoneAccountBridge.kt`: PhoneAccount, PhoneAccountStep, PhoneAccountBridge
 - `PhonePairingSession.kt`: PhonePairingSession, friendlyError()
 - `PhoneSetupExtras.kt`: PhoneSetupHost, PhoneSignInBridge, PhoneSetupChecks
 - `StartPageReturn.kt`: StartPageReturn
@@ -624,6 +625,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MobileWelcome.kt`: MobileWelcome(), MobilePromoPage(), WideTouchButton()
 - `PhoneOwnMenu.kt`: OwnMenu, PhoneOwnMenu
 - `SameMenuRow.kt`: SameMenuRow()
+- `SignInPage.kt`: SignInPage
 
 ## tv/ui/components
 
@@ -1014,7 +1016,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/setup
 
 - `HomeProblemDialog.kt`: HomeProblemDialog()
-- `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
+- `LauncherHostCompose.kt`: LauncherSetupGate(), SetupSyncGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
 - `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage(), PromoSlogan(), promoCard(), PROMO_TEXT
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
@@ -1022,6 +1024,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SetupComputerSteps.kt`: SetupComputerStepsDialog()
 - `SetupFinish.kt`: canOptimizeNow(), SetupFinish()
 - `SetupHelpDialog.kt`: SetupHelpDialog(), PROMO_PANEL, PROMO_EDGE
+- `SetupPhoneAccounts.kt`: SetupPhoneAccounts(), AccountOffer()
 - `SetupPhoneSignIn.kt`: SetupPhoneSignIn()
 - `SetupSuggestions.kt`: SetupSuggestions()
 - `SetupSyncPage.kt`: SetupSyncPage()
@@ -1488,6 +1491,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `HomeProblemDialogTest.kt`: HomeProblemDialogTest
 - `PhoneSetupWelcomeTest.kt`: PhoneSetupWelcomeTest
+- `SetupPhoneAccountsTest.kt`: SetupPhoneAccountsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/testing
 
@@ -1537,6 +1541,7 @@ shared helpers: `docs/HELPERS.md`.
 - `YouTubeContinueWatchingSelectionTest.kt`: YouTubeContinueWatchingSelectionTest
 - `YouTubeFeedKeyTest.kt`: YouTubeFeedKeyTest
 - `YouTubeProgressProfileStoreTest.kt`: YouTubeProgressProfileStoreTest
+- `YouTubeSignInWaitTest.kt`: YouTubeSignInWaitTest
 
 ## mediaservicecore/j2v8
 

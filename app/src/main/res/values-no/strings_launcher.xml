@@ -108,6 +108,7 @@
     <string name="self_setup_step_notifications">"Tillater varsler…"</string>
     <string name="self_setup_step_checks">"Sjekker hva denne TV-en kan spille av, og internetthastigheten din…"</string>
     <string name="self_setup_step_signin">"Logg på Nuvio på telefonen, eller hopp over det der."</string>
+    <string name="self_setup_step_accounts">"Koble til kontoene dine på telefonen, eller hopp over det der."</string>
     <string name="self_setup_needs_code">"Skriv inn sammenkoblingskoden på telefonen."</string>
     <string name="self_setup_done">"Ferdig. Trykk Hjem for å prøve."</string>
     <string name="self_setup_failed">"Oppsettet mislyktes: %1$s"</string>

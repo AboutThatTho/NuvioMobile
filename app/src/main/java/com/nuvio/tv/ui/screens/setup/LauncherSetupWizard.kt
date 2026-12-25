@@ -57,6 +57,7 @@ import com.nuvio.tv.core.launcher.LauncherAccessibilityService
 import com.nuvio.tv.core.launcher.LauncherSetup
 import com.nuvio.tv.core.launcher.LauncherSelfSetup
 import com.nuvio.tv.core.launcher.LauncherSetupCommands
+import com.nuvio.tv.core.launcher.PhoneAccount
 import com.nuvio.tv.core.notification.LauncherNotificationListenerService
 import com.nuvio.tv.core.server.DeviceIpAddress
 import com.nuvio.tv.ui.components.LauncherLogo
@@ -136,13 +137,13 @@ private val PaneBorder = Color.White.copy(alpha = 0.07f)
 
 /**
  * First run: makes this app the TV's Home screen. Nuvio sign-in comes first ([needsSignIn]; [onSignInFinished] starts
- * the account sync, so it runs while the rest of the setup does): on the phone route the setup's one QR code does both,
- * on the TV route Nuvio's sign-in screen shows before the steps. Progress is read from the real system state, so it is
+ * the account sync, so it runs while the rest of the setup does): on the phone route the setup's one QR code does both
+ * and offers Setup Sync, YouTube and Music ([SetupPhoneAccounts]); on the TV route Nuvio's sign-in screen shows before the steps. Progress is read from the real system state, so it is
  * always right after a restart or a trip to Settings. Everything is optional and can be done later from Settings →
  * Launcher; "Skip Launcher Setup" leaves it all for later.
  */
 @Composable
-fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFinished: () -> Unit) {
+fun LauncherSetupWizard(needsSignIn: Boolean, isSignedIn: () -> Boolean, onSignInFinished: () -> Unit, onFinished: () -> Unit) {
     val context = LocalContext.current
     // After a restart (or coming back from Settings) skip the first screen when setup is already under way:
     // either it was started before, or some of the system state is already in place.
@@ -162,11 +163,18 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
     val sync = rememberCloudSync()
     LaunchedEffect(Unit) { runCatching { sync?.start(duringSetup = true) } }
     var syncShown by remember { mutableStateOf(fromSettings) }
+    // The setup's one QR code asks for these too (not when it was opened from Settings, for the launcher's part only).
+    fun phoneAccounts() = if (fromSettings) emptyList() else PhoneAccount.entries.filter {
+        it != PhoneAccount.SYNC || (isSignedIn() && sync?.needsAsking() == true)
+    }
+    // Said yes to Setup Sync on the phone: its page only shows when there's something to ask or tell.
+    var syncOnPhone by remember { mutableStateOf(false) }
+    fun syncSettled() = syncOnPhone && sync?.state?.value?.let { it.enabled && !it.busy && it.prompt == null } == true
     var beforeSync by remember { mutableStateOf(Stage.WELCOME) }
     var afterSync by remember { mutableStateOf<() -> Unit>({}) }
-    /** Shows Setup Sync's page once, then goes on. */
+    /** Shows Setup Sync's page once, then goes on. Nothing about it without a Nuvio account ([isSignedIn]). */
     fun throughSync(then: () -> Unit) {
-        if (syncShown || sync?.canSetUp() != true) return then()
+        if (syncShown || !isSignedIn() || sync?.canSetUp() != true || syncSettled()) return then()
         syncShown = true
         beforeSync = if (stage == Stage.SIGN_IN) Stage.WELCOME else stage
         afterSync = then
@@ -201,6 +209,9 @@ fun LauncherSetupWizard(needsSignIn: Boolean, onSignInFinished: () -> Unit, onFi
                         session = phone,
                         needsSignIn = needsSignIn,
                         onSignInFinished = onSignInFinished,
+                        accounts = ::phoneAccounts,
+                        sync = sync,
+                        onSync = { on -> if (on) syncOnPhone = true else { sync?.markAsked(); syncShown = true } },
                         onTvInstead = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); begin() },
                         onSkip = { com.nuvio.tv.core.launcher.PhoneSetupHost.stop(); onFinished() },
                         onDone = { incomplete ->

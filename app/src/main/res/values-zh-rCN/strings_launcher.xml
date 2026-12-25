@@ -114,6 +114,7 @@
     <string name="self_setup_step_notifications">"正在允许通知…"</string>
     <string name="self_setup_step_checks">"正在检查此电视能播放的内容和你的网速…"</string>
     <string name="self_setup_step_signin">"在手机上登录 Nuvio，或在那里跳过。"</string>
+    <string name="self_setup_step_accounts">"在手机上连接你的账号，或在那里跳过。"</string>
     <string name="self_setup_needs_code">"在手机上输入配对码。"</string>
     <string name="self_setup_done">"完成。按主页键试试。"</string>
     <string name="self_setup_failed">"设置失败：%1$s"</string>

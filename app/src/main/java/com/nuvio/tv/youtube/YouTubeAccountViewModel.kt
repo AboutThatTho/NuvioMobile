@@ -127,16 +127,23 @@ class YouTubeAccountViewModel @Inject constructor(
                 { code -> _state.update { it.copy(code = code) } },
                 { e ->
                     Log.e(TAG, "sign-in failed", e)
+                    com.nuvio.tv.mobile.SignInPage.comeBack(context)
                     _state.update { it.copy(code = null, error = com.nuvio.tv.livetv.ui.plainError(context, e, context.withAppLocale().getString(R.string.nutube_sign_in_start_failed))) }
                 },
                 {
                     // Approved on the other device. The new account is in this part's own set; keep a saved copy of it.
+                    com.nuvio.tv.mobile.SignInPage.comeBack(context)
                     _state.update { it.copy(code = null) }
                     runCatching { YouTubeAccountScopes.save(context, scope) }
                         .onFailure { Log.e(TAG, "couldn't save the new sign-in", it) }
                     refresh()
                 }
             )
+    }
+
+    /** Back in the app while the code waits: see at once whether it was approved. */
+    fun checkSignIn() {
+        com.liskovsoft.youtubeapi.auth.V2.AuthService.instance().checkNow()
     }
 
     fun cancelSignIn() {

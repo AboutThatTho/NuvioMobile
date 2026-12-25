@@ -114,6 +114,7 @@
     <string name="self_setup_step_notifications">"Παραχώρηση ειδοποιήσεων…"</string>
     <string name="self_setup_step_checks">"Έλεγχος τι μπορεί να παίξει η τηλεόραση και της ταχύτητας internet…"</string>
     <string name="self_setup_step_signin">"Συνδεθείτε στο Nuvio από το κινητό ή παραλείψτε το εκεί."</string>
+    <string name="self_setup_step_accounts">"Συνδέστε τους λογαριασμούς σας από το κινητό ή παραλείψτε τους εκεί."</string>
     <string name="self_setup_needs_code">"Πληκτρολογήστε τον κωδικό σύζευξης στο κινητό."</string>
     <string name="self_setup_done">"Έτοιμο. Πατήστε Home για να το δοκιμάσετε."</string>
     <string name="self_setup_failed">"Η ρύθμιση απέτυχε: %1$s"</string>
