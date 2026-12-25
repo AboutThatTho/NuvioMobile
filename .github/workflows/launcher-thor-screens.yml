@@ -1,0 +1,77 @@
+name: Nuvio Launcher Thor screenshots
+
+# Renders Nuvio Launcher Thor's own pages (Daily Dose, Anime, Nuvitar) on the JVM with sample data and placeholder art,
+# and attaches the pictures to the launcher-thor-screens release, to check the look before a build goes out.
+on:
+  push:
+    branches: [launcher-thor]
+    paths:
+      - "app/src/main/java/com/nuvio/tv/thor/**"
+      - "app/src/test/java/com/nuvio/tv/thor/**"
+      - "app/src/main/res/values/strings_thor.xml"
+      - "app/thor.gradle"
+      - ".github/workflows/launcher-thor-screens.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: launcher-thor-screens-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Set up the Android build
+        uses: ./.github/actions/android-setup
+
+      - name: Local properties
+        run: |
+          : > local.properties
+          cp local.properties local.dev.properties
+
+      - name: Give the build headroom
+        run: |
+          sudo fallocate -l 8G /thor-swap && sudo chmod 600 /thor-swap && sudo mkswap /thor-swap && sudo swapon /thor-swap || true
+
+      - name: Render the pages
+        timeout-minutes: 100
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          for attempt in 1 2 3; do
+            if ./gradlew --console=plain :app:testFullDebugUnitTest --tests 'com.nuvio.tv.thor.ThorScreenshots' --no-daemon --max-workers=2 \
+              -Droborazzi.test.record=true \
+              -Dorg.gradle.jvmargs="-Xmx12288m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
+              -Pkotlin.compiler.execution.strategy=in-process 2>&1 | tee screens.log; then break; fi
+            grep -q "429\|IOException" screens.log || exit 1
+            [ "$attempt" = 3 ] && exit 1
+            sleep 60
+          done
+
+      - name: Show what failed
+        if: failure()
+        run: |
+          grep -E "^e: |error:|What went wrong|FAILED|Exception|at com.nuvio" -A4 screens.log | head -150 || true
+
+      - name: Publish the pictures
+        run: |
+          mkdir -p shots
+          for f in app/build/thor-screens/*.png; do cp "$f" "shots/screen-$(basename "$f")"; done
+          ls -la shots
+          printf 'Nuvio Launcher Thor page pictures, built from %s. Not an app release.\n' "$GITHUB_SHA" > notes.md
+          if gh release view launcher-thor-screens >/dev/null 2>&1; then
+            gh release upload launcher-thor-screens shots/*.png --clobber
+            gh release edit launcher-thor-screens --notes-file notes.md --prerelease --latest=false
+          else
+            gh release create launcher-thor-screens shots/*.png --target "$GITHUB_SHA" --title "Nuvio Launcher Thor screens" --notes-file notes.md --prerelease --latest=false
+          fi

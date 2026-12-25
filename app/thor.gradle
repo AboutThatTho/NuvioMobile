@@ -18,3 +18,14 @@ dependencies {
     implementation "com.google.android.filament:filament-android:1.75.1"
     implementation "com.google.android.filament:gltfio-android:1.75.1"
 }
+
+// Pictures of the Thor pages, rendered on the JVM (ThorScreenshots, run by .github/workflows/launcher-thor-screens.yml).
+dependencies {
+    testImplementation "io.github.takahirom.roborazzi:roborazzi:1.43.0"
+    testImplementation "io.github.takahirom.roborazzi:roborazzi-compose:1.43.0"
+    testImplementation "io.coil-kt.coil3:coil-test:3.3.0"
+}
+tasks.withType(Test).configureEach {
+    systemProperty("roborazzi.test.record", System.getProperty("roborazzi.test.record") ?: "false")
+    systemProperty("robolectric.graphicsMode", "NATIVE")
+}
