@@ -510,6 +510,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
 
+## tv/livetv/thumbs
+
+- `SeekrPictures.kt`: Seekr, seekrContent(), SeekrPictures
+
 ## tv/livetv/ui
 
 - `GuideBackdropColors.kt`: GuideBackdropColors
@@ -1271,6 +1275,10 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/livetv/sync
 
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
+
+## app/src/test/java/com/nuvio/tv/livetv/thumbs
+
+- `SeekrPicturesTest.kt`: SeekrPicturesTest
 
 ## app/src/test/java/com/nuvio/tv/livetv/ui
 
@@ -3667,7 +3675,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LayoutSettingsViewModel.kt`: LayoutSettingsUiState, CatalogInfo, LayoutSettingsEvent, LayoutSettingsViewModel, StreamBadgeSettingsUiState, CustomPosterQrState
 - `LicensesAttributionsScreen.kt`: LicensesAttributionsScreen()
 - `LiveTvSettingsContent.kt`: settingsLocale, RecordingSettingsScreen(), LiveTvSettingsContent()
-- `MDBListSettingsScreen.kt`: MDBListSettingsContent(), MDBListSettingsBody()
+- `MDBListSettingsScreen.kt`: MDBListSettingsContent(), MDBListSettingsBody(), maskApiKey()
 - `MDBListSettingsViewModel.kt`: MDBListSettingsViewModel, MDBListSettingsUiState, MDBListSettingsEvent
 - `MainSettingsSearch.kt`: SettingsSearchDestination, SettingsSearchResult, SettingsSearchJump, LocalSettingsSearchJump, rememberSettingsSearchListState(), settingsSearchTarget(), MainSettingsSearch(), findSettings()
 - `MdbListAccountDialog.kt`: MdbListAccountDialog()
