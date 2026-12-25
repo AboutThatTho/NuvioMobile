@@ -189,7 +189,7 @@ jobs:
         run: |
           if [ -z "$LIVETV_APP_KEY" ]; then echo "::warning::No LIVETV_APP_KEY secret: Setup Sync may not work in this build."; fi
           chmod +x gradlew
-          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2             -Dorg.gradle.jvmargs="-Xmx10240m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"             -Pkotlin.compiler.execution.strategy=in-process \
+          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2             -Dorg.gradle.jvmargs="-Xmx14336m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8"             -Pkotlin.compiler.execution.strategy=in-process \
             -PlivetvBuildNumber=${{ github.run_number }} \
             -PlivetvVersionName=${{ inputs.version }}
 
