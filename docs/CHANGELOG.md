@@ -81,7 +81,7 @@ Everything since 1.2.6-beta.1.
 - Your Stats, one press below Your Taste: your watch time, genres, a calendar of your month, most watched shows, decades and countries, for all time, this month or this week.
 - Leave a genre out of your picks, or let it back in, right from the genre list in Your Stats.
 - Discover's rows fade out at the end instead of being cut off, and line up with the buttons above them.
-- Channels' and Your Taste's small headings match the coloured line in Home's carousel.
+- Channels' and Your Taste's small headings match the colored line in Home's carousel.
 - Create Your Own Channel: the choices sit right beside their category instead of across a big gap.
 - Create Your Own Channel: the show posters along the bottom are whole, not cut off at the top and bottom.
 - Create Your Own Channel: pressing Down from the last row goes to Create Channel first, and choices at the edge of the screen fade out instead of being cut.
