@@ -117,6 +117,7 @@
     <string name="self_setup_step_notifications">"מאפשרים התראות…"</string>
     <string name="self_setup_step_checks">"בודקים מה הטלוויזיה יכולה לנגן ומה מהירות האינטרנט…"</string>
     <string name="self_setup_step_signin">"התחברו ל-Nuvio בטלפון, או דלגו על זה שם."</string>
+    <string name="self_setup_step_accounts">"חברו את החשבונות שלכם בטלפון, או דלגו עליהם שם."</string>
     <string name="self_setup_needs_code">"הזינו את קוד הצימוד בטלפון."</string>
     <string name="self_setup_done">"סיימנו. לחצו Home כדי לנסות."</string>
     <string name="self_setup_failed">"ההגדרה נכשלה: %1$s"</string>

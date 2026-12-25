@@ -114,6 +114,7 @@
     <string name="self_setup_step_notifications">"Povoľujú sa upozornenia…"</string>
     <string name="self_setup_step_checks">"Zisťuje sa, čo televízor dokáže prehrať, a rýchlosť internetu…"</string>
     <string name="self_setup_step_signin">"Prihláste sa do Nuvia v telefóne alebo to tam preskočte."</string>
+    <string name="self_setup_step_accounts">"Pripojte svoje účty v telefóne alebo ich tam preskočte."</string>
     <string name="self_setup_needs_code">"Zadajte párovací kód v telefóne."</string>
     <string name="self_setup_done">"Hotovo. Stlačte Home a vyskúšajte to."</string>
     <string name="self_setup_failed">"Nastavenie zlyhalo: %1$s"</string>

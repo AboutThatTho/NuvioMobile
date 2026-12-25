@@ -114,6 +114,7 @@
     <string name="self_setup_step_notifications">"Értesítések engedélyezése…"</string>
     <string name="self_setup_step_checks">"Annak ellenőrzése, mit tud lejátszani a TV, és milyen gyors a neted…"</string>
     <string name="self_setup_step_signin">"Jelentkezz be a Nuvióba a telefonodon, vagy ott hagyd ki."</string>
+    <string name="self_setup_step_accounts">"Csatlakoztasd a fiókjaidat a telefonodon, vagy ott hagyd ki."</string>
     <string name="self_setup_needs_code">"Írd be a párosítási kódot a telefonodon."</string>
     <string name="self_setup_done">"Kész. Nyomd meg a Home gombot, és próbáld ki."</string>
     <string name="self_setup_failed">"A beállítás nem sikerült: %1$s"</string>

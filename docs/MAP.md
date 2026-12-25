@@ -209,7 +209,7 @@ shared helpers: `docs/HELPERS.md`.
 - `LauncherSelfSetup.kt`: LauncherSelfSetupStatus, LauncherSelfSetup
 - `LauncherSetup.kt`: LauncherSetup
 - `LauncherSetupCommands.kt`: SetupCommand, SetupSection, LauncherSetupCommands
-- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, timer, done
+- `LauncherSetupPage.kt`: LauncherSetupPage, signTab, ACC, timer, done
 - `LauncherVolumeKeys.kt`: LauncherVolumeKeys
 - `LauncherWatchedGameAlerts.kt`: WatchedGameAlertsEntryPoint, LauncherWatchedGameAlerts
 - `LocalAdbSetup.kt`: SetupStep, PairingCodeNeededException, LocalAdbSetup
@@ -1011,7 +1011,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/setup
 
 - `HomeProblemDialog.kt`: HomeProblemDialog()
-- `LauncherHostCompose.kt`: LauncherSetupGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
+- `LauncherHostCompose.kt`: LauncherSetupGate(), SetupSyncGate(), LauncherNavigationEffects(), LauncherProfileSwitchEffect()
 - `LauncherSetupWizard.kt`: LauncherSetupWizardPrefs, LauncherSetupWizard(), TwoPaneLayout()
 - `PhoneSetupPage.kt`: PhoneSetupTone, PhoneSetupPage(), PromoSlogan(), promoCard(), PROMO_TEXT
 - `PhoneSetupWelcome.kt`: PhoneSetupWelcome()
@@ -1717,9 +1717,11 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodRow(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNewScreen.kt`: MusicNewScreen()
 - `MusicNoteTile.kt`: MusicNoteTile
+- `MusicNowPlayingControls.kt`: playingFrom(), SongDownload, rememberSongDownload(), ShuffleButton(), RepeatButton(), NowPlayingProgress()
 - `MusicNowPlayingInfo.kt`: NowInfoPanel()
 - `MusicNowPlayingPanels.kt`: QueuePanel()
 - `MusicNowPlayingPins.kt`: MusicNowPlayingPins()
+- `MusicNowPlayingUpright.kt`: NowPlayingUpright(), MusicMiniPlayer()
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
 - `MusicPhonePage.kt`: musicPhonePage()
 - `MusicProfilePrefs.kt`: MusicProfilePrefs
@@ -1775,6 +1777,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicSearchBarTest.kt`: MusicSearchBarTest
 - `MusicSpotifyMatchKeyTest.kt`: MusicSpotifyMatchKeyTest
 - `MusicSpotifyPageTest.kt`: MusicSpotifyPageTest
+- `MusicUprightTest.kt`: MusicUprightTest, MusicUprightSmallTest, MusicUprightTabletTest
 - `MusicVideoSessionTest.kt`: MusicVideoSessionTest
 - `SpotifyLibraryTest.kt`: SpotifyLibraryTest
 
@@ -1973,6 +1976,10 @@ shared helpers: `docs/HELPERS.md`.
 - `PlaybackImageCache.kt`: PlaybackImageCache, PlaybackImageCacheBudget
 - `RememberImageRevalidationKey.kt`: rememberImageRevalidationKey()
 - `StaleWhileRevalidateCacheStrategy.kt`: StaleWhileRevalidateCacheStrategy, BoundedArtworkRevalidation, cachedResponseCanRevalidate(), StaleRevalidationResult, classifyRevalidationResponse()
+
+## tv/core/launcher
+
+- `PhoneAccountBridge.kt`: PhoneAccount, PhoneAccountStep, PhoneAccountBridge
 
 ## tv/core/logging
 
@@ -3840,6 +3847,10 @@ shared helpers: `docs/HELPERS.md`.
 - `UsenetStatsCard.kt`: usenetStatsCardItems(), SearchYield, searchYield(), averageResponseMs(), completion(), averageFirstByteMs(), StatsBarSource, StatsBar, statsBars()
 - `VpnOpenedFile.kt`: VpnOpenedFile
 - `VpnSettingsContent.kt`: VpnSettingsContent()
+
+## tv/ui/screens/setup
+
+- `SetupPhoneAccounts.kt`: SetupPhoneAccounts(), AccountOffer()
 
 ## tv/ui/screens/stream
 

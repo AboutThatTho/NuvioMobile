@@ -47,7 +47,7 @@ class PhoneSetupWelcomeTest {
 
     private fun show() {
         compose.setContent {
-            NuvioTheme { PhoneSetupWelcome(session, false, {}, { calls += "tv" }, { calls += "skip" }, { calls += "done" }) }
+            NuvioTheme { PhoneSetupWelcome(session, false, {}, { emptyList() }, null, {}, { calls += "tv" }, { calls += "skip" }, { calls += "done" }) }
         }
         compose.mainClock.advanceTimeBy(500)
         compose.waitForIdle()

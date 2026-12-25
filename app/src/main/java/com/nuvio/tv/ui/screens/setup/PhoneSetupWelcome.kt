@@ -13,10 +13,12 @@ import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.nuvio.tv.R
+import com.nuvio.tv.core.launcher.PhoneAccount
 import com.nuvio.tv.core.launcher.PhonePairingSession
 import com.nuvio.tv.core.launcher.PhoneSignInBridge
 import com.nuvio.tv.core.launcher.SetupStep
 import com.nuvio.tv.core.player.ExternalPlaybackKeepAliveService
+import com.nuvio.tv.livetv.sync.LiveTvCloudSync
 import com.nuvio.tv.ui.util.tryRequestFocus
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -24,8 +26,8 @@ import kotlinx.coroutines.withContext
 
 /**
  * Launcher first run: the setup starts with the phone's QR code. The phone signs in to Nuvio first ([needsSignIn]:
- * SetupPhoneSignIn, so the account syncs while the rest runs), then walks through the switches while the TV runs the
- * rest; once it's done the TV moves on by itself ([onDone]). The TV's own switches are only brought up when they stop
+ * SetupPhoneSignIn, so the account syncs while the rest runs), is offered the other [accounts] ([SetupPhoneAccounts]:
+ * Setup Sync, YouTube and Music), then walks through the switches while the TV runs the rest; once it's done the TV moves on by itself ([onDone]). The TV's own switches are only brought up when they stop
  * the setup (PreflightChecklist). Everything for when it doesn't work, and the step-by-step TV flow, is behind the "?"
  * ([SetupHelpDialog]); "Skip Launcher Setup" leaves the launcher features for later. Drawn by [PhoneSetupPage].
  */
@@ -34,6 +36,9 @@ internal fun PhoneSetupWelcome(
     session: PhonePairingSession,
     needsSignIn: Boolean,
     onSignInFinished: () -> Unit,
+    accounts: () -> List<PhoneAccount>,
+    sync: LiveTvCloudSync?,
+    onSync: (Boolean) -> Unit,
     onTvInstead: () -> Unit,
     onSkip: () -> Unit,
     onDone: (incomplete: Boolean) -> Unit
@@ -41,6 +46,8 @@ internal fun PhoneSetupWelcome(
     val context = LocalContext.current
     // Kept running under the dialogs too.
     if (needsSignIn) SetupPhoneSignIn(onFinished = onSignInFinished)
+    var accountsPending by remember { mutableStateOf(true) }
+    if (accountsPending) SetupPhoneAccounts(ready = !needsSignIn, accounts, sync, onSync, onFinished = { accountsPending = false })
     val signInPending by PhoneSignInBridge.pending.collectAsStateWithLifecycle()
     // While the user is in the TV's Settings flipping switches, the TV can freeze Nuvio in the background.
     DisposableEffect(Unit) {
@@ -58,11 +65,11 @@ internal fun PhoneSetupWelcome(
     val phoneSeen by session.phoneSeen.collectAsStateWithLifecycle()
     var checkTv by remember { mutableStateOf(false) }
     var help by remember { mutableStateOf(false) }
-    // The phone is here (and signed in, or skipped it) but can't get on, or a run failed: when that's because this TV's
-    // debugging is off, say so here with the way to switch it on. Once for each time it gets stuck.
-    LaunchedEffect(phoneSeen, signInPending, state) {
+    // The phone is here (done with the sign-ins, or skipped them) but can't get on, or a run failed: when that's because
+    // this TV's debugging is off, say so here with the way to switch it on. Once for each time it gets stuck.
+    LaunchedEffect(phoneSeen, signInPending, accountsPending, state) {
         val stuck = state is PhonePairingSession.State.Idle || state is PhonePairingSession.State.Failed
-        if (!phoneSeen || signInPending || !stuck) return@LaunchedEffect
+        if (!phoneSeen || signInPending || accountsPending || !stuck) return@LaunchedEffect
         delay(SWITCH_CHECK_MS)
         if (!withContext(Dispatchers.IO) { session.readSwitches() }.debugging) { help = false; checkTv = true }
     }
@@ -99,6 +106,7 @@ internal fun PhoneSetupWelcome(
             when {
                 phoneLate -> R.string.setup_phone_late
                 signInPending && phoneSeen -> R.string.self_setup_step_signin
+                accountsPending && phoneSeen -> R.string.self_setup_step_accounts
                 else -> R.string.self_setup_waiting
             }
         )

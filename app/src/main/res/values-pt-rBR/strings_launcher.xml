@@ -107,6 +107,7 @@
     <string name="self_setup_step_notifications">"Permitindo notificações…"</string>
     <string name="self_setup_step_checks">"Verificando o que esta TV reproduz e a velocidade da sua internet…"</string>
     <string name="self_setup_step_signin">"Entre no Nuvio pelo celular ou pule essa etapa por lá."</string>
+    <string name="self_setup_step_accounts">"Conecte suas contas pelo celular ou pule essa etapa por lá."</string>
     <string name="self_setup_needs_code">"Digite o código de pareamento no celular."</string>
     <string name="self_setup_done">"Pronto. Pressione Home para testar."</string>
     <string name="self_setup_failed">"A configuração falhou: %1$s"</string>

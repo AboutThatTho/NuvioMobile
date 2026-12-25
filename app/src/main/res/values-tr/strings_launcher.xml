@@ -118,6 +118,7 @@
     <string name="self_setup_step_notifications">"Bildirimlere izin veriliyor…"</string>
     <string name="self_setup_step_checks">"Bu TV\'nin neleri oynatabildiği ve internet hızın kontrol ediliyor…"</string>
     <string name="self_setup_step_signin">"Telefonundan Nuvio\'ya giriş yap veya orada atla."</string>
+    <string name="self_setup_step_accounts">"Hesaplarını telefonundan bağla veya orada atla."</string>
     <string name="self_setup_needs_code">"Eşleştirme kodunu telefonuna gir."</string>
     <string name="self_setup_done">"Bitti. Denemek için Home\'a bas."</string>
     <string name="self_setup_failed">"Kurulum başarısız: %1$s"</string>

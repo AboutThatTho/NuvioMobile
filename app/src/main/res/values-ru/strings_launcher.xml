@@ -115,6 +115,7 @@
     <string name="self_setup_step_notifications">"Разрешаем уведомления…"</string>
     <string name="self_setup_step_checks">"Проверяем, что умеет воспроизводить телевизор, и скорость интернета…"</string>
     <string name="self_setup_step_signin">"Войдите в Nuvio на телефоне или пропустите это там же."</string>
+    <string name="self_setup_step_accounts">"Подключите свои аккаунты на телефоне или пропустите это там же."</string>
     <string name="self_setup_needs_code">"Введите код подключения на телефоне."</string>
     <string name="self_setup_done">"Готово. Нажмите «Домой», чтобы проверить."</string>
     <string name="self_setup_failed">"Настройка не удалась: %1$s"</string>

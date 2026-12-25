@@ -110,6 +110,7 @@
     <string name="self_setup_step_notifications">"Benachrichtigungen werden erlaubt…"</string>
     <string name="self_setup_step_checks">"Es wird geprüft, was dieser Fernseher abspielen kann und wie schnell dein Internet ist…"</string>
     <string name="self_setup_step_signin">"Melde dich auf dem Handy bei Nuvio an oder überspringe es dort."</string>
+    <string name="self_setup_step_accounts">"Verbinde deine Konten auf dem Handy oder überspringe sie dort."</string>
     <string name="self_setup_needs_code">"Gib den Kopplungscode auf deinem Handy ein."</string>
     <string name="self_setup_done">"Fertig. Drücke Home, um es auszuprobieren."</string>
     <string name="self_setup_failed">"Einrichtung fehlgeschlagen: %1$s"</string>
