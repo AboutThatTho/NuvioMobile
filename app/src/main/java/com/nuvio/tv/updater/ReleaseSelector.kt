@@ -5,6 +5,7 @@ import com.nuvio.tv.data.remote.dto.GitHubReleaseDto
 
 internal object ReleaseSelector {
     private const val RETURN_PREFIX = "stable-return-"
+    private const val THOR_TAG = "nlthor-"
     private val publicBeta = Regex("""(\d+)\.(\d+)\.(\d+)-beta\.([1-9]\d{0,2})""")
 
     // A return is a re-signed copy of the published Stable APK. Only
@@ -37,6 +38,9 @@ internal object ReleaseSelector {
     ): List<GitHubReleaseDto> = releases
         .asSequence()
         .filterNot(GitHubReleaseDto::draft)
+        // Nuvio Launcher Thor: only its own releases ("nlthor-<version>"), read as plain versions. The other apps
+        // published from the same repository (Nuvio TV Thor, the Thor app) never parse these tags, and this one skips theirs.
+        .mapNotNull { r -> r.tagName?.takeIf { it.startsWith(THOR_TAG) }?.let { r.copy(tagName = it.removePrefix(THOR_TAG)) } }
         .mapNotNull { published ->
             // Older apps opted everyone into prereleases. Only the new updater
             // understands test-* tags. Keep titles non-versioned for the same reason.
@@ -56,7 +60,7 @@ internal object ReleaseSelector {
                 prerelease = isPrerelease(release, version)
             )
         }
-        .filter { candidate -> channel == UpdateChannel.BETA || !candidate.prerelease }
+        // Nuvio Launcher Thor has one track: every build is offered on either channel.
         .sortedByDescending(ReleaseCandidate::version)
         .map(ReleaseCandidate::release)
         .toList()

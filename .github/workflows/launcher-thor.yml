@@ -1,0 +1,117 @@
+name: Build Nuvio Launcher Thor
+
+# Nuvio Launcher Thor: Brock's Nuvio Launcher with Nuvio TV Thor's sections (Nuvio channels in Live TV, Daily Dose,
+# Anime, Nuvitar, Watch Together extras). Its own app (com.nuvio.launcher.thor) and its own update track: releases
+# tagged "nlthor-<version>", which only this app's updater reads (app/src/main/java/com/nuvio/tv/updater/ReleaseSelector.kt).
+# Also published as the fixed "launcher-thor-latest" release, whose NuvioLauncherThor.apk link never changes.
+on:
+  push:
+    branches: [launcher-thor]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: launcher-thor-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive # SmartTube's engine, pinned
+
+      - name: Version
+        id: version
+        run: |
+          base=$(tr -d '[:space:]' < .github/launcher-thor/base-version)
+          version="$base.thor.$GITHUB_RUN_NUMBER"
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "code=$((120000000 + GITHUB_RUN_NUMBER))" >> "$GITHUB_OUTPUT"
+          echo "Building Nuvio Launcher Thor $version" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Set up the Android build
+        uses: ./.github/actions/android-setup
+
+      - name: App keys
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: |
+          : > local.properties
+          if [ -n "$TMDB_API_KEY" ]; then printf 'TMDB_API_KEY=%s\n' "$TMDB_API_KEY" >> local.properties; fi
+          printf 'INTRODB_API_URL=https://api.introdb.app/\n' >> local.properties
+          cp local.properties local.dev.properties
+
+      - name: Signing (the same key every build, so updates install over each other)
+        run: |
+          {
+            echo "NUVIO_RELEASE_STORE_FILE=$GITHUB_WORKSPACE/.github/launcher-thor/thor.keystore"
+            echo "NUVIO_RELEASE_KEY_ALIAS=androiddebugkey"
+            echo "NUVIO_RELEASE_KEY_PASSWORD=android"
+            echo "NUVIO_RELEASE_STORE_PASSWORD=android"
+          } >> "$GITHUB_ENV"
+
+      - name: Give the build headroom
+        run: |
+          sudo fallocate -l 8G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+          free -h
+
+      - name: Build the APKs
+        timeout-minutes: 110
+        env:
+          ALLOW_MISSING_RELEASE_KEYS: "true"
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --console=plain :app:assembleFullRelease --stacktrace --no-daemon --build-cache --max-workers=2 \
+            -Dorg.gradle.jvmargs="-Xmx14336m -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
+            -Pkotlin.compiler.execution.strategy=in-process \
+            -PlivetvVersionName="${{ steps.version.outputs.version }}" \
+            -PlivetvVersionCode="${{ steps.version.outputs.code }}" \
+            -PlivetvUpdateRepo=AboutThatTho/NuvioMobile 2>&1 | tee build.log
+
+      - name: Show compile errors
+        if: failure()
+        run: |
+          grep -E "^e: |error:|What went wrong" -A3 build.log | head -120 || true
+
+      - name: Package OpenVPN 2 corresponding source
+        run: python3 vpn-android/ci/package-openvpn2-sources.py --output vpn-android/build/openvpn2-corresponding-source.tar.gz
+
+      - name: Collect the APKs
+        run: |
+          mkdir -p out
+          find app/build/outputs/apk/full/release -name "*.apk" -exec cp {} out/ \;
+          cp vpn-android/build/openvpn2-corresponding-source.tar.gz out/
+          universal=$(ls out/*universal*.apk 2>/dev/null | head -1)
+          [ -n "$universal" ] || universal=$(ls -S out/*.apk | head -1)
+          cp "$universal" out/NuvioLauncherThor.apk
+          ls -la out
+
+      - name: Publish this version (for the in-app updater)
+        run: |
+          v="${{ steps.version.outputs.version }}"
+          printf 'Nuvio Launcher Thor %s: Nuvio Launcher with Nuvio channels, Daily Dose, Anime and Nuvitar.\n\nBuilt from %s.\n' "$v" "$GITHUB_SHA" > notes.md
+          gh release create "nlthor-$v" $(ls out/*.apk | grep -v NuvioLauncherThor.apk) out/openvpn2-corresponding-source.tar.gz \
+            --target "$GITHUB_SHA" --title "Nuvio Launcher Thor $v" --notes-file notes.md --prerelease --latest=false
+          # Keep the last five versions.
+          gh release list --limit 100 --json tagName,createdAt -q 'sort_by(.createdAt) | reverse | .[].tagName' | grep -E '^nlthor-' | tail -n +6 | while read -r old; do
+            gh release delete "$old" --yes --cleanup-tag || true
+          done
+
+      - name: Publish the fixed download link
+        run: |
+          v="${{ steps.version.outputs.version }}"
+          printf 'Nuvio Launcher Thor %s.\n\nAlways the newest build: https://github.com/%s/releases/download/launcher-thor-latest/NuvioLauncherThor.apk\n' "$v" "$GITHUB_REPOSITORY" > latest.md
+          if gh release view launcher-thor-latest >/dev/null 2>&1; then
+            gh release upload launcher-thor-latest out/NuvioLauncherThor.apk --clobber
+            gh release edit launcher-thor-latest --title "Nuvio Launcher Thor (latest: $v)" --notes-file latest.md --latest=false
+          else
+            gh release create launcher-thor-latest out/NuvioLauncherThor.apk --title "Nuvio Launcher Thor (latest: $v)" --notes-file latest.md --prerelease --latest=false
+          fi

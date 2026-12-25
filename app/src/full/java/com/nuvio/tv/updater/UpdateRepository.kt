@@ -31,7 +31,8 @@ class UpdateRepository @Inject constructor(
             val owner = BuildConfig.GITHUB_OWNER
             val repo = BuildConfig.GITHUB_REPO
 
-            val releases = when (channel) {
+            // Nuvio Launcher Thor: one track, read from the release list on either channel (see ReleaseSelector).
+            val releases = when (UpdateChannel.BETA) {
                 UpdateChannel.STABLE -> {
                     val response = gitHubReleaseApi.getLatestRelease(owner = owner, repo = repo)
                     if (response.code() == 404) throw NoEligibleUpdateException(channel)

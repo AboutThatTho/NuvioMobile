@@ -1,0 +1,20 @@
+// Nuvio Launcher Thor: what differs from Nuvio Launcher, applied after launcher.gradle (so its values win).
+// Its own app id, so it installs next to Nuvio Launcher and Nuvio TV Thor; its own update track (releases tagged
+// "nlthor-<version>" in AboutThatTho/NuvioMobile, see updater/ReleaseSelector.kt); the 3D Nuvitar libraries.
+// The version and the update repository come from the build workflow (-PlivetvVersionName, -PlivetvVersionCode,
+// -PlivetvUpdateRepo=AboutThatTho/NuvioMobile).
+
+androidComponents.onVariants(androidComponents.selector().withBuildType("release")) { variant ->
+    def isPlaystore = variant.productFlavors.any { it.second == "playstore" }
+    if (!isPlaystore) variant.applicationId.set("com.nuvio.launcher.thor")
+}
+androidComponents.onVariants(androidComponents.selector().withBuildType("debug")) { variant ->
+    def isPlaystore = variant.productFlavors.any { it.second == "playstore" }
+    if (!isPlaystore) variant.applicationId.set("com.nuvio.launcher.thor.debug")
+}
+
+dependencies {
+    // 3D Nuvitars. (1.76+ needs compileSdk 37.)
+    implementation "com.google.android.filament:filament-android:1.75.1"
+    implementation "com.google.android.filament:gltfio-android:1.75.1"
+}
