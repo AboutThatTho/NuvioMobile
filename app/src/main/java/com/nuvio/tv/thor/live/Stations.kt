@@ -137,6 +137,113 @@ object Stations {
             ),
             "Shaw Brothers, Bruce Lee, Jackie Chan and more", "Movies", shuffle = true, fallbackMinutes = 100,
         ),
+        series("dawsons", "Dawson's Creek 24/7", 970, Pick("Dawson's Creek", 1998), "Dawson's Creek, around the clock", "Series"),
+        series("martin", "Martin 24/7", 979, Pick("Martin", 1992), "Martin, around the clock", "Series"),
+        series("freshprince", "Fresh Prince 24/7", 980, Pick("The Fresh Prince of Bel-Air", 1990), "The Fresh Prince of Bel-Air, around the clock", "Series"),
+        series("seinfeld", "Seinfeld 24/7", 981, Pick("Seinfeld", 1989), "Seinfeld, around the clock", "Series"),
+        series("simpsons", "The Simpsons 24/7", 982, Pick("The Simpsons", 1989), "The Simpsons, around the clock", "Series"),
+        series("futurama", "Futurama 24/7", 983, Pick("Futurama", 1999), "Futurama, around the clock", "Series"),
+        series("xfiles", "The X-Files 24/7", 984, Pick("The X-Files", 1993), "The X-Files, around the clock", "Series"),
+        series("forensic", "Forensic Files 24/7", 986, Pick("Forensic Files", 1996), "Forensic Files, around the clock", "Series"),
+        series("sopranos", "The Sopranos 24/7", 989, Pick("The Sopranos", 1999), "The Sopranos, around the clock", "Series"),
+        series("thewire", "The Wire 24/7", 990, Pick("The Wire", 2002), "The Wire, around the clock", "Series"),
+        series("lawandorder", "Law & Order 24/7", 991, Pick("Law & Order", 1990), "Law & Order, around the clock", "Series"),
+        series("twinpeaks", "Twin Peaks 24/7", 998, Pick("Twin Peaks", 1990), "Twin Peaks, around the clock", "Series"),
+        series("pokemon", "Pokémon 24/7", 999, Pick("Pokémon", 1997), "Pokémon, around the clock", "Series"),
+        series("naruto", "Naruto 24/7", 1000, Pick("Naruto", 2002), "Naruto, around the clock", "Series"),
+        series("onepiece", "One Piece 24/7", 1001, Pick("One Piece", 1999), "One Piece, around the clock", "Series"),
+        series("friends", "Friends 24/7", 1003, Pick("Friends", 1994), "Friends, around the clock", "Series"),
+        series("boondocks", "The Boondocks 24/7", 1004, Pick("The Boondocks", 2005), "The Boondocks, around the clock", "Series"),
+        Def(
+            "nick", "Classic Nickelodeon", 971, Kind.BLOCK,
+            listOf(Pick("Rugrats", 1991), Pick("Doug", 1991), Pick("The Ren & Stimpy Show", 1991), Pick("Rocko's Modern Life", 1993), Pick("Aaahh!!! Real Monsters", 1994), Pick("Hey Arnold!", 1996), Pick("The Angry Beavers", 1997), Pick("CatDog", 1998), Pick("The Wild Thornberrys", 1998), Pick("SpongeBob SquarePants", 1999), Pick("Invader Zim", 2001), Pick("The Fairly OddParents", 2001), Pick("Danny Phantom", 2004), Pick("Avatar: The Last Airbender", 2005)),
+            "Classic Nickelodeon, around the clock", "Series",
+        ),
+        Def(
+            "snick", "SNICK", 972, Kind.BLOCK,
+            listOf(Pick("All That", 1994), Pick("Kenan & Kel", 1996), Pick("Are You Afraid of the Dark?", 1990), Pick("Clarissa Explains It All", 1991), Pick("The Adventures of Pete & Pete", 1993), Pick("Salute Your Shorts", 1991), Pick("The Secret World of Alex Mack", 1994), Pick("Drake & Josh", 2004)),
+            "SNICK, around the clock", "Series",
+        ),
+        Def(
+            "cartoonnetwork", "Classic Cartoon Network", 973, Kind.BLOCK,
+            listOf(Pick("Dexter's Laboratory", 1996), Pick("Johnny Bravo", 1997), Pick("Cow and Chicken", 1997), Pick("The Powerpuff Girls", 1998), Pick("Ed, Edd n Eddy", 1999), Pick("Courage the Cowardly Dog", 1999), Pick("I Am Weasel", 1997), Pick("Samurai Jack", 2001), Pick("The Grim Adventures of Billy & Mandy", 2001), Pick("Codename: Kids Next Door", 2002), Pick("Teen Titans", 2003), Pick("Foster's Home for Imaginary Friends", 2004)),
+            "Classic Cartoon Network, around the clock", "Series",
+        ),
+        Def(
+            "tgif", "TGIF", 974, Kind.BLOCK,
+            listOf(Pick("Full House", 1987), Pick("Family Matters", 1989), Pick("Step by Step", 1991), Pick("Boy Meets World", 1993), Pick("Perfect Strangers", 1986), Pick("Hangin' with Mr. Cooper", 1992), Pick("Dinosaurs", 1991), Pick("Sabrina the Teenage Witch", 1996)),
+            "TGIF, around the clock", "Series",
+        ),
+        Def(
+            "saturday", "Saturday Morning Cartoons", 975, Kind.BLOCK,
+            listOf(Pick("X-Men: The Animated Series", 1992), Pick("Spider-Man: The Animated Series", 1994), Pick("Teenage Mutant Ninja Turtles", 1987), Pick("Batman: The Animated Series", 1992), Pick("Mighty Morphin Power Rangers", 1993), Pick("Captain Planet and the Planeteers", 1990), Pick("Garfield and Friends", 1988), Pick("DuckTales", 1987), Pick("Darkwing Duck", 1991), Pick("Animaniacs", 1993), Pick("Gargoyles", 1994), Pick("Saved by the Bell", 1989)),
+            "Saturday Morning Cartoons, around the clock", "Series",
+        ),
+        Def(
+            "anime90s", "90's Anime", 976, Kind.BLOCK,
+            listOf(Pick("Neon Genesis Evangelion", 1995), Pick("Cowboy Bebop", 1998), Pick("Trigun", 1998), Pick("Yu Yu Hakusho", 1992), Pick("Rurouni Kenshin", 1996), Pick("Outlaw Star", 1998), Pick("Sailor Moon", 1992), Pick("Slam Dunk", 1993), Pick("Great Teacher Onizuka", 1999), Pick("Hunter x Hunter", 1999), Pick("Berserk", 1997), Pick("Serial Experiments Lain", 1998), Pick("Mobile Suit Gundam Wing", 1995), Pick("Ranma ½", 1989), Pick("Digimon Adventure", 1999)),
+            "90's Anime, around the clock", "Series",
+        ),
+        Def(
+            "adultswim", "Adult Swim Classics", 977, Kind.BLOCK,
+            listOf(Pick("Space Ghost Coast to Coast", 1994), Pick("Aqua Teen Hunger Force", 2000), Pick("Harvey Birdman, Attorney at Law", 2000), Pick("Sealab 2021", 2000), Pick("The Venture Bros.", 2003), Pick("The Boondocks", 2005), Pick("Robot Chicken", 2005), Pick("Metalocalypse", 2006)),
+            "Adult Swim Classics, around the clock", "Series",
+        ),
+        Def(
+            "blacksitcoms", "Classic Black Sitcoms", 978, Kind.BLOCK,
+            listOf(Pick("Martin", 1992), Pick("The Fresh Prince of Bel-Air", 1990), Pick("Living Single", 1993), Pick("A Different World", 1987), Pick("Moesha", 1996), Pick("The Wayans Bros.", 1995), Pick("Sister, Sister", 1994), Pick("The Jamie Foxx Show", 1996), Pick("The Bernie Mac Show", 2001), Pick("Everybody Hates Chris", 2005)),
+            "Classic Black Sitcoms, around the clock", "Series",
+        ),
+        Def(
+            "truecrime", "True Crime", 985, Kind.BLOCK,
+            listOf(Pick("Forensic Files", 1996), Pick("The First 48", 2004), Pick("Cold Case Files", 1999), Pick("American Justice", 1992), Pick("The New Detectives", 1996), Pick("Snapped", 2004), Pick("I (Almost) Got Away With It", 2010), Pick("The FBI Files", 1998)),
+            "True Crime, around the clock", "Series",
+        ),
+        Def(
+            "mob", "Mob Movies", 987, Kind.MOVIES,
+            listOf(Pick("The Godfather", 1972), Pick("The Godfather Part II", 1974), Pick("Mean Streets", 1973), Pick("Scarface", 1983), Pick("Once Upon a Time in America", 1984), Pick("Goodfellas", 1990), Pick("King of New York", 1990), Pick("A Bronx Tale", 1993), Pick("Carlito's Way", 1993), Pick("Casino", 1995), Pick("Donnie Brasco", 1997), Pick("The Departed", 2006), Pick("American Gangster", 2007), Pick("The Irishman", 2019)),
+            "Mob Movies, around the clock", "Movies", shuffle = true, fallbackMinutes = 110,
+        ),
+        Def(
+            "hood", "Hood Classics", 988, Kind.MOVIES,
+            listOf(Pick("Boyz n the Hood", 1991), Pick("New Jack City", 1991), Pick("Juice", 1992), Pick("Menace II Society", 1993), Pick("Poetic Justice", 1993), Pick("Above the Rim", 1994), Pick("Friday", 1995), Pick("Dead Presidents", 1995), Pick("Set It Off", 1996), Pick("Belly", 1998), Pick("Training Day", 2001), Pick("Baby Boy", 2001), Pick("Paid in Full", 2002), Pick("ATL", 2006)),
+            "Hood Classics, around the clock", "Movies", shuffle = true, fallbackMinutes = 110,
+        ),
+        Def(
+            "starwars", "Star Wars Saga", 992, Kind.MOVIES,
+            listOf(Pick("Star Wars", 1977), Pick("The Empire Strikes Back", 1980), Pick("Return of the Jedi", 1983), Pick("Star Wars: Episode I - The Phantom Menace", 1999), Pick("Star Wars: Episode II - Attack of the Clones", 2002), Pick("Star Wars: Episode III - Revenge of the Sith", 2005), Pick("Star Wars: The Force Awakens", 2015), Pick("Rogue One: A Star Wars Story", 2016), Pick("Star Wars: The Last Jedi", 2017), Pick("Solo: A Star Wars Story", 2018), Pick("Star Wars: The Rise of Skywalker", 2019)),
+            "Star Wars Saga, around the clock", "Movies", fallbackMinutes = 110,
+        ),
+        Def(
+            "kaiju", "Godzilla & Kaiju", 993, Kind.MOVIES,
+            listOf(Pick("Godzilla", 1954), Pick("King Kong vs. Godzilla", 1962), Pick("Mothra vs. Godzilla", 1964), Pick("Ghidorah, the Three-Headed Monster", 1964), Pick("Destroy All Monsters", 1968), Pick("Godzilla vs. Mechagodzilla", 1974), Pick("Godzilla vs. Destoroyah", 1995), Pick("Pacific Rim", 2013), Pick("Godzilla", 2014), Pick("Shin Godzilla", 2016), Pick("Godzilla: King of the Monsters", 2019), Pick("Godzilla vs. Kong", 2021), Pick("Godzilla Minus One", 2023)),
+            "Godzilla & Kaiju, around the clock", "Movies", shuffle = true, fallbackMinutes = 110,
+        ),
+        Def(
+            "batman", "Batman Movies", 994, Kind.MOVIES,
+            listOf(Pick("Batman", 1989), Pick("Batman Returns", 1992), Pick("Batman: Mask of the Phantasm", 1993), Pick("Batman Forever", 1995), Pick("Batman & Robin", 1997), Pick("Batman Begins", 2005), Pick("The Dark Knight", 2008), Pick("The Dark Knight Rises", 2012), Pick("The Batman", 2022)),
+            "Batman Movies, around the clock", "Movies", fallbackMinutes = 110,
+        ),
+        Def(
+            "spiderman", "Spider-Man Movies", 995, Kind.MOVIES,
+            listOf(Pick("Spider-Man", 2002), Pick("Spider-Man 2", 2004), Pick("Spider-Man 3", 2007), Pick("The Amazing Spider-Man", 2012), Pick("The Amazing Spider-Man 2", 2014), Pick("Spider-Man: Into the Spider-Verse", 2018), Pick("Spider-Man: Across the Spider-Verse", 2023)),
+            "Spider-Man Movies, around the clock", "Movies", fallbackMinutes = 110,
+        ),
+        Def(
+            "horror", "Horror Classics", 996, Kind.MOVIES,
+            listOf(Pick("Night of the Living Dead", 1968), Pick("The Exorcist", 1973), Pick("The Texas Chain Saw Massacre", 1974), Pick("Halloween", 1978), Pick("Friday the 13th", 1980), Pick("The Shining", 1980), Pick("The Evil Dead", 1981), Pick("The Thing", 1982), Pick("Poltergeist", 1982), Pick("A Nightmare on Elm Street", 1984), Pick("Hellraiser", 1987), Pick("Child's Play", 1988), Pick("Candyman", 1992), Pick("Scream", 1996)),
+            "Horror Classics, around the clock", "Movies", shuffle = true, fallbackMinutes = 110,
+        ),
+        Def(
+            "unexplained", "The Unexplained", 997, Kind.BLOCK,
+            listOf(Pick("In Search of...", 1977), Pick("Unsolved Mysteries", 1987), Pick("MonsterQuest", 2007), Pick("Destination Truth", 2007), Pick("Ghost Adventures", 2008), Pick("Ancient Aliens", 2009), Pick("Mysteries at the Museum", 2010), Pick("Paranormal Witness", 2011)),
+            "The Unexplained, around the clock", "Series",
+        ),
+        Def(
+            "tarantino", "Tarantino", 1002, Kind.MOVIES,
+            listOf(Pick("Reservoir Dogs", 1992), Pick("Pulp Fiction", 1994), Pick("Jackie Brown", 1997), Pick("Kill Bill: Vol. 1", 2003), Pick("Kill Bill: Vol. 2", 2004), Pick("Death Proof", 2007), Pick("Inglourious Basterds", 2009), Pick("Django Unchained", 2012), Pick("The Hateful Eight", 2015), Pick("Once Upon a Time... in Hollywood", 2019)),
+            "Tarantino, around the clock", "Movies", fallbackMinutes = 110,
+        ),
     )
 
     private val mutableChannels = MutableStateFlow<List<LiveChannel>>(emptyList())
