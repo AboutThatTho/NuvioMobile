@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.mobile.mobileScrollX
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -88,7 +89,7 @@ internal fun SearchFilterChips(
     downFocus: FocusRequester?,
     onPick: (YtSearchFilter) -> Unit
 ) = Row(
-    Modifier.fillMaxWidth().focusGroup().padding(bottom = HEADER_GAP, start = CARD_EDGE),
+    Modifier.fillMaxWidth().focusGroup().mobileScrollX().padding(bottom = HEADER_GAP, start = CARD_EDGE, end = CARD_EDGE),
     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.md)
 ) {
     YtSearchFilter.entries.forEach { filter ->

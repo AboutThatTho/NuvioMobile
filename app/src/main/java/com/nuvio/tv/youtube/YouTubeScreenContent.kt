@@ -1,5 +1,6 @@
 package com.nuvio.tv.youtube
 
+import com.nuvio.tv.mobile.MobileNuTubePages
 import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.ui.theme.NuvioTheme
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +35,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -67,11 +69,11 @@ import com.nuvio.tv.ui.components.fittedCardWidth
 private fun itemKey(item: YtItem): String = item.uniqueKey()
 
 /** The keys for a feed's rows, made unique where two rows share a title. */
-private fun rowKeys(rows: List<YtRow>): List<String> =
+internal fun rowKeys(rows: List<YtRow>): List<String> =
     uniqueKeys(rows.map { row -> row.group?.params?.takeIf { it.isNotBlank() } ?: row.title })
 
 /** [keys] with a repeat made unique by its order ("key#2"), as a lazy list needs. */
-private fun uniqueKeys(keys: List<String>): List<String> {
+internal fun uniqueKeys(keys: List<String>): List<String> {
     val seen = HashMap<String, Int>()
     return keys.map { base ->
         val n = (seen[base] ?: 0) + 1
@@ -101,7 +103,9 @@ internal fun Content(
      * rows, the page opens on [tabsFocus] (its first button), and while it or the first row has the focus the list
      * stays at its top, so the whole header shows.
      */
-    header: (@Composable () -> Unit)? = null
+    header: (@Composable () -> Unit)? = null,
+    /** Goes up when the tab you're on is tapped: an upright phone's page scrolls to its top. */
+    phoneTopTick: Int = 0
 ) {
     val (state, queueRow) = rememberWithQueue(page)
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -131,6 +135,8 @@ internal fun Content(
     val firstRowIndex = state.rows.indexOfFirst { it.items.isNotEmpty() }.takeIf { it >= 0 } ?: 0
     val firstGridCardIndex = state.grid.indexOfFirst { it.kind == YtKind.VIDEO }.takeIf { it >= 0 }
         ?: if (state.grid.isNotEmpty()) 0 else -1
+    val upright = rememberIsMobileView()
+    val phonePages = rememberSaveableStateHolder()
     when {
         // Fork: only on a page that needs your account. Live, Music, Gaming, News, Sports, Shorts, search and channel
         // pages work signed out, and a sign-in started on Subscriptions used to cover them too.
@@ -179,6 +185,8 @@ internal fun Content(
             needsInitialFocus = true
             viewModel.retryPage()
         }
+
+        upright -> MobileNuTubePages(phonePages, page, queueRow, viewModel, onPlay, phoneTopTick, header)
 
         state.rows.isNotEmpty() -> {
           // As Home does: the next row's first cards are composed ahead, a few frames at a time, so a row arriving
@@ -229,7 +237,6 @@ internal fun Content(
               needsInitialFocus = false
           }
           KeepQueueFocus(queueRow, nav, firstCardFocus)
-          if (rememberIsMobileView()) ShowNewQueue(queueRow != null, rowsState)
           // The queue's row left while it had the focus: the page scrolls to its rows again.
           LaunchedEffect(queueRow == null) { if (queueRow == null && header == null) headerRowFocused.value = false }
           LaunchedEffect(headerRowFocused.value) {

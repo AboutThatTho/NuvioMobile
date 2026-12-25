@@ -38,6 +38,7 @@ anything a finger does. On a TV every hook below does nothing. All mobile code l
 | `MobilePlayBar.kt`, `MobileOverlayList.kt` | Touch for Live TV's play bar and for its channel list over the video, whose highlight is drawn by hand (`PlayBarTouch`, `overlayTap`, `mobileTapBeside`) |
 | `MobilePip.kt` | The picture-in-picture window's size and moving it with a finger |
 | `MobileCameras.kt` | Cameras from the phone's Settings, and a swipe to the next camera |
+| `MobileNuTubeFeed.kt`, `MobileNuTubeCards.kt` | nuTube's pages upright, laid out as the YouTube app's: one large video under the other (`MobileNuTubePages`), Shorts and channels in rows, a channel's top (`MobileNuTubeChannel`). What a page lists is worked out in `youtube/NuTubePhoneFeed.kt` |
 | `MobileDiscover.kt` | Margins, scrolling and the two-line top row of the Discover pages |
 
 New phone code goes here. A file outside this package gets one line that calls in.
@@ -107,7 +108,7 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `livetv/sports/SportsMyTeams.kt` | Phone: player sits under the hero card at full width |
 | `livetv/sports/SportsPicker.kt` | Phone: stacked header, sports as a chip row, 2-wide team grid, status-bar padding |
 | `livetv/ui/LiveTvGuideScreen.kt`, `LiveTvGuideGrid.kt`, `LiveTvGuideScale.kt` | Phone: logos-only channel column, small header, no preview, 90-minute window |
-| `youtube/YouTubeScreen.kt` | Phone: header is mark + search/settings/account; no clock, bug button or scroll arrows |
+| `youtube/YouTubeScreen.kt`, `YouTubeScreenContent.kt` | Upright: the tabs, then Search and the profile on one line; Search opens over it; the page is `MobileNuTubePages` |
 | `music/MusicScreen.kt`, `music/MusicHomeScreen.kt` | Phone: tab pill scrolls beside the buttons; smaller hero record; hero buttons wrap |
 | `mobile/MobileTuning.kt` | New `mobileSp(tv, mobile)` text-size helper |
 | `ui/screens/home/ModernHomeCarouselCard.kt` | No focus glow on a phone |

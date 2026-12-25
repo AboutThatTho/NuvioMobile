@@ -199,6 +199,7 @@ private fun YouTubeViewModel.subscriptionsFeed(): Feed {
     val everyone = runCatching { content.subscribedChannelsByNameObserve.blockingFirst() }
         .onFailure { Log.w(TAG, "subscribed channels read failed", it) }
         .getOrNull()?.mediaItems.orEmpty().mapNotNull { i -> toItem(i)?.copy(hasNew = i.hasNewContent()) }
+    everyone.forEach { NuTubeChannelPictures.put(context, it.title, it.channelId, it.thumbnail) }
     fun merged(fromPage: List<YtItem>): List<YtItem> {
         val byKey = LinkedHashMap<String, YtItem>()
         everyone.forEach { byKey.putIfAbsent(key(it), it) }

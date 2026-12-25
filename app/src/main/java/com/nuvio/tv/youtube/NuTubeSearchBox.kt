@@ -95,6 +95,9 @@ internal class NuTubeSearchState {
         if (suggestionsOpen && suggestions.isNotEmpty()) firstSuggestion else page
 }
 
+/** How wide the search box opens. */
+internal val SEARCH_WIDTH = 420.dp
+
 /** The magnifier at the start of a header, which opens into a text box with a microphone beside it. */
 @Composable
 internal fun NuTubeSearchBox(
@@ -105,7 +108,7 @@ internal fun NuTubeSearchBox(
     onSuggest: (String) -> Unit,
     onSearch: (String) -> Unit,
     @StringRes label: Int = R.string.nutube_search,
-    openWidth: Dp = 420.dp,
+    openWidth: Dp = SEARCH_WIDTH,
     iconModifier: Modifier = Modifier
 ) {
     val keyboard = LocalSoftwareKeyboardController.current
