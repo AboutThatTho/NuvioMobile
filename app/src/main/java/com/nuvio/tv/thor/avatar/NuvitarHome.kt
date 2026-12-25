@@ -169,12 +169,12 @@ fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar
             Column(Modifier.padding(start = Thor.PageX, top = h * 0.1f).widthIn(max = w * 0.38f)) {
                 Text(
                     name?.let { stringResource(R.string.thor_home_cinema_of, it) } ?: stringResource(R.string.thor_home_cinema),
-                    color = Thor.Paper, fontSize = 56.sp, fontFamily = FontFamily.Serif, fontWeight = FontWeight.SemiBold, lineHeight = 56.sp, maxLines = 2,
+                    color = Color.White, fontSize = 54.sp, fontFamily = androidx.tv.material3.MaterialTheme.typography.bodyMedium.fontFamily, fontWeight = FontWeight.Black, lineHeight = 56.sp, maxLines = 2,
                 )
                 Spacer(Modifier.height(8.dp))
                 Text(
                     stringResource(R.string.thor_home_level_title, profile.level, AvatarStore.displayTitle(profile)),
-                    color = Brass, fontSize = 19.sp, fontFamily = FontFamily.Serif, maxLines = 1,
+                    color = Brass, fontSize = 19.sp, fontFamily = androidx.tv.material3.MaterialTheme.typography.bodyMedium.fontFamily, maxLines = 1,
                 )
                 Spacer(Modifier.height(10.dp))
                 val from = AvatarStore.xpForLevel(profile.level)
