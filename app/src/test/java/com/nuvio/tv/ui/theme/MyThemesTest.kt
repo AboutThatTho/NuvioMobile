@@ -57,6 +57,35 @@ class MyThemesTest {
     }
 
     @Test
+    fun `two devices keep each other's themes`() {
+        val phone = MyThemes.encode(listOf(MyTheme("p", theme("Phone"))))
+        val tv = MyThemes.encode(listOf(MyTheme("t", theme("TV"))))
+        val both = MyThemes.merge(remote = tv, local = phone)
+        assertEquals(listOf("t", "p"), MyThemes.decode(both).map { it.id })
+        assertEquals("the TV has nothing to add, so nothing is sent back", both, MyThemes.merge(both, tv))
+        assertEquals(phone, MyThemes.merge(phone, null))
+        assertEquals(phone, MyThemes.merge(phone, phone))
+        assertEquals(listOf("p"), MyThemes.decode(MyThemes.merge(null, phone)).map { it.id })
+        assertNull(MyThemes.merge(null, "[]"))
+    }
+
+    @Test
+    fun `a theme removed on one device doesn't come back from the other`() {
+        val both = MyThemes.encode(listOf(MyTheme("p", theme("Phone")), MyTheme("t", theme("TV"))))
+        val less = MyThemes.encode(listOf(MyTheme("p", theme("Phone"))), removed = setOf("t"))
+        assertEquals(setOf("t"), MyThemes.removed(less))
+        assertEquals("the phone gets the removal", less, MyThemes.merge(remote = less, local = both))
+        assertEquals("a removal not sent yet holds", less, MyThemes.merge(remote = both, local = less))
+        assertEquals(less, MyThemes.merge(less, less))
+    }
+
+    @Test
+    fun `the account's version of a theme wins`() {
+        val newer = MyThemes.encode(listOf(MyTheme("a", theme("One", spec = SkinSpec()))))
+        assertEquals(newer, MyThemes.merge(newer, MyThemes.encode(listOf(MyTheme("a", theme("One"))))))
+    }
+
+    @Test
     fun `an added theme is drawn, with its colours checked`() {
         val white = MyTheme("a", UserTheme("Bright", "", SkinSpec(palette = SkinPaletteSpec(card = SkinTone.Fixed(androidx.compose.ui.graphics.Color.White)))))
         val base = ThemeColors.getColorPalette(AppTheme.OCEAN)
