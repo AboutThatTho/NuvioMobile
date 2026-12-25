@@ -647,6 +647,8 @@ dependencies {
     implementation(libs.okhttp)
     // Bounded-time matching for native stream profile rules.
     implementation(libs.re2j)
+    // Seek thumbnails: Seekr's ready-made pictures (seekr.tv), with the user's own key.
+    implementation(libs.seekr.core)
     implementation(libs.okhttp.logging)
     // Live TV: recording to a network folder (NAS / shared folder on a computer)
     implementation(libs.smbj)

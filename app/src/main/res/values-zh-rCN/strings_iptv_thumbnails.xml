@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">设置中已关闭 4K 缩略图</string>
     <string name="iptv_thumbs_notice_paused_low_memory">为保持播放流畅已暂停进度缩略图（内存不足）</string>
     <string name="iptv_thumbs_msg_youtube">YouTube 视频没有缩略图</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API 密钥</string>
+    <string name="iptv_thumbs_seekr_key_desc">有现成图片时显示来自 seekr.tv 的预览图,种子也适用。需要您自己在 seekr.tv 获取的免费密钥。Seekr 会看到您播放的影片</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr 未接受此密钥,或无法连接</string>
 </resources>

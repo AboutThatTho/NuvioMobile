@@ -275,3 +275,4 @@ Everything since 1.2.6-beta.1.
 - Emby and Navidrome now list the TV's Music as Nuvio Launcher.
 - The project's front page on GitHub is tidier: the remote control guide now sits with the other guides, and the notes for developers are in the docs folder.
 - A sync error now shows its number, so we can tell what went wrong.
+- Seek thumbnails can use ready-made pictures from Seekr, torrents included: add your own free Seekr key in Settings, Playback, Seek Thumbnails. Without a key, or where Seekr has nothing, the app makes its own as before.

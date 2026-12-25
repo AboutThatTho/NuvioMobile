@@ -41,4 +41,7 @@
     <string name="iptv_thumbs_msg_4k_off">4K sličice isključene u podešavanjima</string>
     <string name="iptv_thumbs_notice_paused_low_memory">Sličice za premotavanje pauzirane da bi reprodukcija bila glatka (malo memorije)</string>
     <string name="iptv_thumbs_msg_youtube">Nema sličica za YouTube videe</string>
+    <string name="iptv_thumbs_seekr_key">Seekr API Ključ</string>
+    <string name="iptv_thumbs_seekr_key_desc">Prikazuje gotove sličice sa seekr.tv kad ih ima, i za torente. Potreban je vaš besplatni ključ sa seekr.tv. Seekr vidi koje naslove puštate</string>
+    <string name="iptv_thumbs_seekr_key_refused">Seekr nije prihvatio ovaj ključ ili nije dostupan</string>
 </resources>
