@@ -69,6 +69,14 @@ class ThemeUploadServerTest {
         assertTrue(ask("/api/theme", good).second.contains("full"))
     }
 
+    /** The page inside the app (MobileThemeMaker) hands a theme to be saved to `NuvioApp`; a browser downloads it. */
+    @Test
+    fun `saving asks the app first, then downloads`() {
+        val page = ask("/").second
+        val app = page.indexOf("if (window.NuvioApp) return NuvioApp.save(name, t);")
+        assertTrue(app > 0 && app < page.indexOf("a.download = name;"))
+    }
+
     @Test
     fun `the page has the samples and its texts`() {
         val (code, page) = ask("/")
