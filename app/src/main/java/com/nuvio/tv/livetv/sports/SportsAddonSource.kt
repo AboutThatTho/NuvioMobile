@@ -140,7 +140,10 @@ class SportsAddonSource @Inject constructor(
         var found = use.map { c -> async { gamesOf(a, c, emptyMap(), LIVE_TTL).filter { gameScore(ev, it, false) > 0 } } }
             .awaitAll().flatten()
         if (found.isEmpty()) {
-            found = use.filter { supportsSearch(it) }
+            // The sport's own lists when there are some: add-ons on the internet limit how often they're asked
+            // (PenguPlay: 15 a minute), and searching every list for both teams soon used that up.
+            val own = use.filter { sportsNamed(" " + words(it.id + " " + it.name) + " ").isNotEmpty() }
+            found = own.ifEmpty { use }.filter { supportsSearch(it) }
                 .map { c -> async { searched(a, c, emptyMap(), ev, false, LIVE_TTL) } }.awaitAll().flatten()
         }
         val games = found.distinctBy { it.id }.take(3)
@@ -513,7 +516,8 @@ class SportsAddonSource @Inject constructor(
             val out = HashSet<Sport>()
             // Longer names first, and taken out once found, so "american football" isn't also football.
             for ((w, s) in SPORT_NAMES) {
-                if (t.contains(" $w ")) {
+                // Every time it's named: "american football american football" must not leave a "football" behind.
+                while (t.contains(" $w ")) {
                     out += s
                     t = t.replace(" $w ", " ")
                 }
@@ -675,6 +679,12 @@ class SportsAddonSource @Inject constructor(
             return teamNames(t).any { n -> n == side || (s.length >= 4 && n.contains(side)) || side.contains(n) }
         }
 
+        /** One side of an addon's title is just this team's short name ("🔴 LIVE: EDM vs CGY"). */
+        private fun sideIsShort(t: TeamInfo, side: String): Boolean {
+            val abbr = SportsCatalog.norm(t.abbr).trim()
+            return abbr.length in 2..4 && side.trim().removePrefix("live ") == abbr
+        }
+
         /**
          * How well an addon's game fits [ev]: 0 = not the same game. Two-team games need both teams
          * and the start time (within 5 hours; 36 for replays, which are often posted later); other
@@ -691,7 +701,11 @@ class SportsAddonSource @Inject constructor(
             if (away != null && home != null) {
                 val sides = SIDE_SPLIT.split(g.nameNorm.trim().let { " $it " }).map { " ${it.trim()} " }
                 teamsOk = if (sides.size == 2) {
-                    (sideIs(away, sides[0]) && sideIs(home, sides[1])) || (sideIs(away, sides[1]) && sideIs(home, sides[0]))
+                    (sideIs(away, sides[0]) && sideIs(home, sides[1])) || (sideIs(away, sides[1]) && sideIs(home, sides[0])) ||
+                        // Short names are shared between sports (BOS, TOR…), so the addon must also say it's this one.
+                        (SportsCatalog.league(ev.leagueId)?.sport?.let { it in sportsNamed(" " + words(g.text) + " ") } == true &&
+                            ((sideIsShort(away, sides[0]) && sideIsShort(home, sides[1])) ||
+                                (sideIsShort(away, sides[1]) && sideIsShort(home, sides[0]))))
                 } else {
                     teamNames(away).any { g.nameNorm.contains(it) } && teamNames(home).any { g.nameNorm.contains(it) }
                 }
