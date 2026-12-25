@@ -59,7 +59,7 @@ internal fun RadioActionBar(countryCode: String, playing: RadioStation?, onPickC
     var picking by remember { mutableStateOf(false) }
 
     Row(
-        Modifier.fillMaxWidth().mobileScrollX().padding(horizontal = 26.dp),
+        Modifier.fillMaxWidth().mobileScrollX(fade = true).padding(horizontal = 26.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {

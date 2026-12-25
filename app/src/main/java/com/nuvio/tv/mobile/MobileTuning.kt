@@ -1,5 +1,6 @@
 package com.nuvio.tv.mobile
 
+import com.nuvio.tv.youtube.tabStripEdgeFade
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
@@ -53,10 +54,13 @@ fun Modifier.mobileTap(onClick: () -> Unit, onLongPress: (() -> Unit)? = null): 
     }
 }
 
-/** A row that does not fit the narrow screen scrolls sideways (the TV row just runs off the edge). */
+/** A row that does not fit the narrow screen scrolls sideways (the TV row just runs off the edge). [fade]: it fades out at an end there is more beyond. */
 @Composable
-fun Modifier.mobileScrollX(): Modifier =
-    if (rememberIsMobileView()) horizontalScroll(rememberScrollState()) else this
+fun Modifier.mobileScrollX(fade: Boolean = false): Modifier {
+    if (!rememberIsMobileView()) return this
+    val scroll = rememberScrollState()
+    return (if (fade) tabStripEdgeFade(scroll) else this).horizontalScroll(scroll) // clip-check: ok: upright phones only, where a tapped button keeps its size
+}
 
 /** [mobileScrollX] for a phone held either way: a player's row of buttons is wider than the phone sideways too. */
 @Composable

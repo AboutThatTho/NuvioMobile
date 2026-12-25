@@ -60,6 +60,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
 import androidx.tv.material3.IconButton
@@ -223,6 +224,9 @@ internal fun ReportControlButton(
 /** True for a row above the seek bar: its buttons name themselves above the icon, not below it. */
 internal val LocalControlLabelAbove = androidx.compose.runtime.compositionLocalOf { false }
 
+/** An icon's share of its button's size: 28 of 48 dp. */
+private const val CONTROL_ICON = 28f / 48f
+
 @Composable
 internal fun ControlButton(
     icon: ImageVector,
@@ -239,6 +243,9 @@ internal fun ControlButton(
     onDownKey: (() -> Unit)? = null,
     onFocused: (() -> Unit)? = null,
     contentColor: Color = Color.White,
+    /** What it stands on at rest (Music's Play on a phone); nothing for the others. */
+    containerColor: Color = Color.Transparent,
+    size: Dp = NuvioTheme.spacing.xxxl,
     /** nuTube: a picture to show in place of the icon, drawn as a circle and not tinted. */
     avatarUrl: String? = null
 ) {
@@ -253,7 +260,7 @@ internal fun ControlButton(
         onClick = onClick,
         enabled = enabled,
         modifier = Modifier
-            .size(NuvioTheme.spacing.xxxl)
+            .size(size)
             .mobileTap(onClick = { if (enabled) onClick() }, onLongPress = onLongClick) // A finger tap in the mobile view
             .spokenMore(onLongClick)
             .then(
@@ -336,7 +343,7 @@ internal fun ControlButton(
                 if (it.isFocused) onFocused?.invoke()
             },
         colors = IconButtonDefaults.colors(
-            containerColor = Color.Transparent,
+            containerColor = containerColor,
             focusedContainerColor = skinNavFill(true, Color.White),
             contentColor = contentColor,
             focusedContentColor = skinNavContent(true, Color.Black)
@@ -362,13 +369,13 @@ internal fun ControlButton(
             Icon(
                 imageVector = icon,
                 contentDescription = contentDescription,
-                modifier = Modifier.size(28.dp)
+                modifier = Modifier.size(size * CONTROL_ICON)
             )
         }
     }
     if (isFocused && contentDescription.isNotBlank() && !com.nuvio.tv.youtube.LocalNuTubeUpright.current) { // No room in the small upright video
         val labelGap = NuvioTheme.spacing.xs
-        val buttonHeight = NuvioTheme.spacing.xxxl
+        val buttonHeight = size
         val labelAbove = LocalControlLabelAbove.current
         Text(
             contentDescription,

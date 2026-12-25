@@ -44,7 +44,7 @@
     <string name="music_account_close">Close account panel</string>
     <string name="music_account_sign_out_youtube">Sign out of YouTube Music</string>
     <string name="music_account_qr">QR code to sign in</string>
-    <string name="music_settings_screen_title">Music settings</string>
+    <string name="music_settings_screen_title">Music Settings</string>
     <string name="music_settings_hint">LEFT / RIGHT TO CHANGE</string>
     <string name="music_settings_audio_quality">Audio quality</string>
     <string name="music_settings_autoplay">Autoplay</string>
@@ -59,7 +59,7 @@
     <string name="music_nav_label">Music</string>
     <string name="music_p2_0_mb">0 MB</string>
     <string name="music_p2_add_songs_from_now_playing">Add songs from Now Playing → Playlist.</string>
-    <string name="music_p2_add_to_playlist">Add to playlist</string>
+    <string name="music_p2_add_to_playlist">Add to Playlist</string>
     <string name="music_p2_album">Album</string>
     <string name="music_p2_allow_access">Allow access</string>
     <string name="music_p2_allow_storage_access">Allow storage access</string>
@@ -67,8 +67,8 @@
     <string name="music_p2_artist">Artist</string>
     <string name="music_p2_back">Back</string>
     <string name="music_p2_cancel">Cancel</string>
-    <string name="music_p2_cancel_download">Cancel download</string>
-    <string name="music_p2_canvas_lyrics">Canvas lyrics</string>
+    <string name="music_p2_cancel_download">Cancel Download</string>
+    <string name="music_p2_canvas_lyrics">Canvas Lyrics</string>
     <string name="music_p2_choose_download_on_an_album">Choose Download on an album, playlist or track to keep it offline.</string>
     <string name="music_p2_close">Close</string>
     <string name="music_p2_collection">COLLECTION</string>
@@ -97,7 +97,7 @@
     <string name="music_column_time">Time</string>
     <string name="music_p2_download_all">Download All</string>
     <string name="music_p2_download_rest">Download Rest</string>
-    <string name="music_p2_download_this_track">Download this track</string>
+    <string name="music_p2_download_this_track">Download This Track</string>
     <string name="music_p2_downloaded">Downloaded</string>
     <string name="music_p2_drive">Drive</string>
     <string name="music_p2_exit_canvas">Exit canvas</string>
@@ -117,7 +117,7 @@
     <string name="music_p2_manage_downloads_retry_failures_and">Manage downloads, retry failures and free space in the Downloads screen.</string>
     <string name="music_p2_music_on_this_tv_usb">Music on this TV, USB drives and your network share.</string>
     <string name="music_p2_music_playlist">Music playlist</string>
-    <string name="music_p2_music_video">Music video</string>
+    <string name="music_p2_music_video">Music Video</string>
     <string name="music_p2_next">Next</string>
     <string name="music_p2_no_downloads_yet">No downloads yet</string>
     <string name="music_p2_no_music_found">No music found</string>
@@ -132,8 +132,8 @@
     <string name="music_p2_offline">OFFLINE</string>
     <string name="music_p2_on_your_computer_open">On your computer, open:</string>
     <string name="music_p2_open">Open</string>
-    <string name="music_p2_open_album">Open album</string>
-    <string name="music_p2_open_artist">Open artist</string>
+    <string name="music_p2_open_album">Open Album</string>
+    <string name="music_p2_open_artist">Open Artist</string>
     <string name="music_p2_open_first">Open first</string>
     <string name="music_p2_open_the_address_in_a">Open the address in a browser on the same Wi-Fi or Ethernet network.</string>
     <string name="music_p2_pause">Pause</string>
@@ -152,7 +152,7 @@
     <string name="music_p2_repeat_one">Repeat one</string>
     <string name="music_p2_results">Results</string>
     <string name="music_p2_resume_all">Resume all</string>
-    <string name="music_p2_retry_download">Retry download</string>
+    <string name="music_p2_retry_download">Retry Download</string>
     <string name="music_p2_save_albums_and_playlists_for">Save albums and playlists for offline listening.</string>
     <string name="music_p2_scan">Scan</string>
     <string name="music_p2_scan_again">Scan again</string>

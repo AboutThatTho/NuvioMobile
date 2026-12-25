@@ -46,6 +46,8 @@ import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
 import com.nuvio.tv.mobile.mobileHold
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.listEdgeFade
 import com.nuvio.tv.ui.components.listTopFade
 import com.nuvio.tv.ui.util.tryRequestFocus
 
@@ -72,7 +74,7 @@ internal fun QueuePanel(
     val listState = rememberLazyListState()
     LazyColumn(
         state = listState,
-        modifier = Modifier.fillMaxSize().listTopFade(listState),
+        modifier = Modifier.fillMaxSize().then(if (rememberIsMobileView()) Modifier.listEdgeFade(listState) else Modifier.listTopFade(listState)),
         contentPadding = PaddingValues(bottom = 8.dp),
         verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {

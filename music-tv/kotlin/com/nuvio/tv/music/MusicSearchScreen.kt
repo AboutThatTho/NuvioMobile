@@ -103,7 +103,7 @@ internal fun MusicSearchScreen(
     Column(modifier.fillMaxSize()) {
         Row(
             // Up from the filters goes back to the magnifier.
-            Modifier.padding(start = 26.dp, end = 26.dp, top = 12.dp).focusProperties { if (searchFocus != null) up = searchFocus }.mobileScrollX(),
+            Modifier.padding(start = 26.dp, end = 26.dp, top = 12.dp).focusProperties { if (searchFocus != null) up = searchFocus }.mobileScrollX(fade = true),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {

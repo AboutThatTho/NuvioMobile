@@ -19,12 +19,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.nuvio.tv.mobile.rememberIsMobileView
 import com.nuvio.tv.mobile.rememberIsCompact
 import com.nuvio.tv.mobile.rememberIsPhoneDevice
 
 /**
- * The sizes Now Playing uses for the screen it is on. [scrolls]: the screen is too short, so its details scroll.
+ * The sizes Now Playing uses for the screen it is on (but for an upright phone's, [NowPlayingUpright]). [scrolls]: the screen is too short, so its details scroll.
  * [below]: the song and its buttons go along the bottom, under the artwork and the lyrics (a tablet on its side).
  */
 internal class NowPlayingSizes(val art: Dp, val sidePadding: Dp, val panel: Dp, val scrolls: Boolean, val below: Boolean = false)
@@ -34,7 +33,6 @@ private const val TABLET_HEIGHT_DP = 600
 
 @Composable
 internal fun rememberNowPlayingSizes(): NowPlayingSizes = when {
-    rememberIsMobileView() -> NowPlayingSizes(art = 260.dp, sidePadding = 20.dp, panel = 300.dp, scrolls = true)
     rememberIsPhoneDevice() && !rememberIsCompact() && LocalConfiguration.current.screenHeightDp >= TABLET_HEIGHT_DP ->
         NowPlayingSizes(art = 440.dp, sidePadding = 40.dp, panel = 0.dp, scrolls = false, below = true)
     rememberIsCompact() -> NowPlayingSizes(art = 220.dp, sidePadding = 32.dp, panel = 280.dp, scrolls = true)
@@ -43,7 +41,7 @@ internal fun rememberNowPlayingSizes(): NowPlayingSizes = when {
 
 /**
  * Now Playing's two halves. On a TV the song (its [artwork] over its [details]) is at the left and the [panel] (lyrics,
- * Up Next) takes the whole height at the right. An upright phone puts all three under each other and scrolls; a sideways
+ * Up Next) takes the whole height at the right. An upright phone has a layout of its own ([NowPlayingUpright]); a sideways
  * one is too short for the song's half, so only the artwork stays at the left there. A tablet on its side has the
  * height for the song along the bottom, with the artwork and the lyrics side by side over it.
  */
@@ -58,12 +56,6 @@ internal fun NowPlayingHalves(
     val scroll = rememberScrollState()
     val under = Modifier.fillMaxWidth().height(sizes.panel)
     when {
-        rememberIsMobileView() -> Column(modifier.verticalScroll(scroll)) {
-            artwork(Modifier.fillMaxWidth())
-            Spacer(Modifier.height(24.dp))
-            details(Modifier.fillMaxWidth())
-            panel(under)
-        }
         sizes.scrolls -> Row(modifier, horizontalArrangement = Arrangement.spacedBy(48.dp), verticalAlignment = Alignment.CenterVertically) {
             // A little wider than the artwork: the record peeks out at its side.
             artwork(Modifier.width(sizes.art * 1.07f).fillMaxHeight())
