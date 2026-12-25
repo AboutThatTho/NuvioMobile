@@ -175,9 +175,10 @@ async function send(body) {
 el('file').addEventListener('change', async () => { const f = el('file').files[0]; if (f && f.size > ${ThemeFile.MAX_BYTES}) show(${script(R.string.my_themes_web_wrong)}, true); else if (f) await send(f); el('file').value = ''; });
 el('add').addEventListener('click', () => send(made()));
 el('save').addEventListener('click', () => {
-  const a = document.createElement('a'), t = made();
+  const a = document.createElement('a'), t = made(), name = JSON.parse(t).name.replace(/[\\/:*?"<>|.]/g, ' ').trim() + '.json';
+  if (window.NuvioApp) return NuvioApp.save(name, t); // Opened inside the app (MobileThemeMaker)
   a.href = URL.createObjectURL(new Blob([t], { type: 'application/json' }));
-  a.download = JSON.parse(t).name.replace(/[\\/:*?"<>|.]/g, ' ').trim() + '.json';
+  a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 });
