@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 82 in 57 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 83 in 58 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -77,6 +77,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `SettingsDesignSystem.kt` ×2
   - `SupportersContributorsScreen.kt`
   - `ThemeSamplePage.kt`
+  - `ThemeUploadPage.kt`
 - `ui/screens/stream/`
   - `StreamScreenCard.kt`
 - `youtube/`
@@ -668,7 +669,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 173 in 80 files.
+Other values of the theme (`NuvioTheme.skin`). 175 in 81 files.
 
 - `./`
   - `MainActivity.kt`
@@ -760,6 +761,7 @@ Other values of the theme (`NuvioTheme.skin`). 173 in 80 files.
   - `ThemeColorPicker.kt`
   - `ThemePickerSettings.kt`
   - `ThemeSamplePage.kt`
+  - `ThemeUploadPage.kt` ×2
   - `TopBarEditor.kt` ×6
 - `ui/theme/`
   - `NuvioButtonColors.kt` ×2

@@ -614,7 +614,7 @@ to change a line, change the KDoc.
   - `LocalNuvioFocusRingStyle`
   - `NuvioTheme()`
   - `SettingsTheme()`: Settings pages and everything that opens from them use the theme picked for Settings (docs/THEMES.md).
-  - `SkinPreview()`: [content] in the theme [spec] with the accent in use, whatever theme is on: for the sample page.
+  - `SkinPreview()`: [content] in the theme [choice], whatever theme is on.
   - `NuvioTheme`
 - `ThemeColors.kt`
   - `ThemeColorPalette`

@@ -515,6 +515,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `LauncherSettingsSync.kt`: LauncherSettingsSync
 
+## tv/livetv/thumbs
+
+- `SeekrPictures.kt`: Seekr, seekrContent(), SeekrPictures
+
 ## tv/livetv/ui
 
 - `GuideBackdropColors.kt`: GuideBackdropColors
@@ -1294,6 +1298,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `MusicHomeRowsSyncTest.kt`: MusicHomeRowsSyncTest
 
+## app/src/test/java/com/nuvio/tv/livetv/thumbs
+
+- `SeekrPicturesTest.kt`: SeekrPicturesTest
+
 ## app/src/test/java/com/nuvio/tv/livetv/ui
 
 - `PlainErrorTest.kt`: PlainErrorTest
@@ -1622,6 +1630,7 @@ shared helpers: `docs/HELPERS.md`.
 - `GeminiKeyStore.kt`: GeminiKeyStore
 - `InAppMusic.kt`: InAppMusic
 - `MusicArtColors.kt`: MusicArtColors, rememberArtTint()
+- `MusicArtistSongs.kt`: releaseYear(), releasesOf(), latestRelease(), popularShown(), ArtistPopular(), ARTIST_ROW_INSET, ARTIST_COLUMN_GAP, RELEASE_WIDTH, ArtistPageRow
 - `MusicBackdrop.kt`: MusicBackdrop
 - `MusicCollectionPage.kt`: MusicPageArt, Show(), MusicPageBackdrop(), MusicCollectionHeader(), MusicCollectionCover(), MusicPlayButtons(), MusicDownloadAllButton(), PlayingSong, rememberPlayingSong(), MusicTrackColumns, +4
 - `MusicControls.kt`: MusicNuvioSize(), rememberMusicCoverSize(), rememberMusicVideoWidth(), MusicButton(), MusicRoundButton(), MusicBackButton(), NowPlayingChip(), MusicPlayerButton(), MusicSubTab(), musicHighlight(), +7
@@ -1651,6 +1660,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MusicMoods.kt`: MusicMoodBrowser(), MusicMoodRow(), MusicMoodTile(), MusicMoodScreen()
 - `MusicNewScreen.kt`: MusicNewScreen()
 - `MusicNoteTile.kt`: MusicNoteTile
+- `MusicNowPlayingInfo.kt`: NowInfoPanel()
 - `MusicNowPlayingPanels.kt`: QueuePanel()
 - `MusicNowPlayingPins.kt`: MusicNowPlayingPins()
 - `MusicPhoneLayout.kt`: NowPlayingSizes, rememberNowPlayingSizes(), NowPlayingHalves()
@@ -3075,7 +3085,6 @@ shared helpers: `docs/HELPERS.md`.
 - `SeekThumbSettings.kt`: SeekThumbSettings
 - `SeekThumbs.kt`: usableThumbnail(), SeekThumbs
 - `SeekThumbsHls.kt`: SeekThumbsHls
-- `SeekrPictures.kt`: Seekr, seekrContent(), SeekrPictures
 
 ## tv/livetv/ui
 
@@ -3761,6 +3770,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ThemeColorPicker.kt`: ThemeColorPicker()
 - `ThemeSettingsScreen.kt`: ThemeSettingsScreen(), ThemeSettingsContent()
 - `ThemeSettingsViewModel.kt`: ThemeSettingsUiState, ThemeSettingsEvent, ThemeSettingsViewModel
+- `ThemeUploadPage.kt`: ThemeUploadPage()
 - `TmdbSettingsScreen.kt`: TmdbSettingsScreen(), TmdbSettingsContent()
 - `TmdbSettingsViewModel.kt`: TmdbSettingsViewModel, TmdbSettingsUiState, TmdbSettingsEvent
 - `TrackingProviderDialogs.kt`: TraktAccountDialog(), SimklAccountDialog(), TrackingDeviceAuthContent(), ConnectedTrackingAccountDialog(), ConnectedTrackingAccountContent(), TrackingDialogBrand, formatTrackingDuration(), SimklRewatchUpgradeDialog()

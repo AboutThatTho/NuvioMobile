@@ -30,7 +30,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 
 /** The code to scan, or why there is none, and the theme sent last. */
-data class ThemeUpload(val code: Bitmap? = null, val address: String? = null, val problem: String? = null, val added: String? = null)
+data class ThemeUpload(val code: Bitmap? = null, val address: String? = null, val problem: String? = null, val added: MyTheme? = null)
 
 /** Your Themes: the profile's added themes, and the page they are sent from. */
 @HiltViewModel
@@ -78,7 +78,7 @@ class MyThemesViewModel @Inject constructor(
     /** Added and put on. The page stays open, so whoever is making a theme sees each change on the TV. The server waits for the answer. */
     private fun added(theme: UserTheme): Boolean {
         val mine = runBlocking { store.addTheme(theme)?.also { store.setLauncherSkin(it) } } ?: return false
-        shown.update { it?.copy(added = mine.theme.name) }
+        shown.update { it?.copy(added = mine) }
         return true
     }
 

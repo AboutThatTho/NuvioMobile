@@ -13,7 +13,6 @@ import com.nuvio.tv.R
 import com.nuvio.tv.mobile.MobileTouchDialog
 import com.nuvio.tv.ui.components.NuvioMenuDialog
 import com.nuvio.tv.ui.components.NuvioMenuRow
-import com.nuvio.tv.ui.screens.addon.QrCodeOverlay
 import com.nuvio.tv.ui.theme.MyTheme
 
 /** Who made it, on its card and in the list. */
@@ -29,13 +28,7 @@ internal fun MyThemesDialog(onDismiss: () -> Unit, viewModel: MyThemesViewModel 
     MyThemesMenu(themes ?: return, onAdd = viewModel::open, onRemove = viewModel::remove, onDismiss = onDismiss)
     upload?.let {
         MobileTouchDialog(onDismissRequest = viewModel::close, properties = DialogProperties(usePlatformDefaultWidth = false)) {
-            QrCodeOverlay(
-                qrBitmap = it.code,
-                serverUrl = it.address,
-                instruction = it.problem ?: stringResource(R.string.my_themes_scan),
-                onClose = viewModel::close,
-                status = it.added?.let { name -> stringResource(R.string.my_themes_added, name) }
-            )
+            ThemeUploadPage(it, onClose = viewModel::close)
         }
     }
 }

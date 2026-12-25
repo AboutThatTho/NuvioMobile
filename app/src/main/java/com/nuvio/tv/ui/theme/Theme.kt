@@ -136,9 +136,17 @@ fun SettingsTheme(content: @Composable () -> Unit) {
 
 /** [content] in the theme [spec] with the accent in use, whatever theme is on: for the sample page. Pure Black is left out. */
 @Composable
-internal fun SkinPreview(id: AppSkin, spec: SkinSpec = NuvioSkins.spec(id), content: @Composable () -> Unit) {
+internal fun SkinPreview(id: AppSkin, spec: SkinSpec, content: @Composable () -> Unit) {
     val palette = LocalPlainPalette.current
     val colors = remember(palette, id, spec) { SkinColors(palette, amoledMode = false, amoledSurfacesMode = false, NuvioSkins.resolve(id, spec, palette)) }
+    ProvideSkinColors(colors, content)
+}
+
+/** [content] in the theme [choice], whatever theme is on. */
+@Composable
+internal fun SkinPreview(choice: ThemeChoice, content: @Composable () -> Unit) {
+    val palette = LocalPlainPalette.current
+    val colors = remember(palette, choice) { SkinColors(palette, amoledMode = false, amoledSurfacesMode = false, NuvioSkins.of(choice, palette)) }
     ProvideSkinColors(colors, content)
 }
 
