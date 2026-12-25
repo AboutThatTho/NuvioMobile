@@ -263,6 +263,7 @@ Everything since 1.2.6-beta.1.
 - The first TV setup screen's skip button now says "Skip Launcher Setup", so it is clear you can still sign in to Nuvio.
 - Setup Sync's page now shows after you sign in even if you skip the launcher setup, and on phones and tablets. If you were already signed in without syncing, it shows once the next time you open the app.
 - The app is now called "Nuvio Launcher" everywhere, in every language, including the name under its icon. Test builds are called "Nuvio Launcher Test".
+- Latin American Spanish, Brazilian Portuguese and Tamil: The last few texts with the old app name now say Nuvio Launcher too.
 - New app icon on phones and tablets: the Nuvio logo with "Launcher" under it, filling the whole icon, in all six icon colors.
 - New TV banner with the new logo, in all six icon colors.
 - The new logo replaces the old one in About, on the sign-in screen and on every page your phone opens, in the color you picked for the app icon.
