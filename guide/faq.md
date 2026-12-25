@@ -115,7 +115,7 @@ Make sure both are connected to the same Google account in **Launcher settings â
 <details>
 <summary><b>What does Setup Sync store, and where?</b></summary>
 
-Your setup (playlists, guides, logins, favorites and settings), in a private app folder in your own Google Drive that only this app can see. The app adds no encryption of its own: the file is protected by your Google account. Turn off **Playlists and logins** under **What to sync** to keep logins out of it. **Delete Saved Setup** removes it at any time. See the [privacy policy](../PRIVACY.md).
+Your setup (playlists, guides, logins, favorites and settings), on our own server. It is locked on your device before it is sent, and only your own devices have the key: nobody else can open it, including us. That also means we can't recover it, so save a **Recovery Code** in case you lose all your devices. Turn off **Playlists and logins** under **What to sync** to keep logins out of it. **Delete Saved Setup** removes it at any time. See the [privacy policy](../PRIVACY.md).
 </details>
 
 ---
