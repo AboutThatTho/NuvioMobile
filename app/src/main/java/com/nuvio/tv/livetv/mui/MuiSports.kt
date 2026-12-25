@@ -39,7 +39,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.focus.focusProperties
-import androidx.compose.ui.draw.blur
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -112,7 +111,6 @@ import com.nuvio.tv.livetv.sports.SportsLookPrefs
 import com.nuvio.tv.livetv.sports.SportsPosters
 import com.nuvio.tv.livetv.sports.SportsRows
 import com.nuvio.tv.livetv.sports.SportsLogoImage
-import com.nuvio.tv.livetv.sports.SportsMatchMarks
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.LaunchedEffect
@@ -918,7 +916,7 @@ private fun LeagueHeader(league: League, onTable: ((String) -> Unit)?) {
 private fun LeagueTile(l: League, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val base = officialLeagueColor(l)
     val logo = rememberLeagueLogo(l)
-    MuiFocusBox(modifier.size(width = 182.dp, height = 74.dp), shape = RoundedCornerShape(18.dp), scale = 1f, card = true, onClick = onClick) { _ ->
+    MuiFocusBox(modifier.size(width = 182.dp, height = 74.dp), shape = RoundedCornerShape(18.dp), scale = 1f, card = true, onClick = onClick) { _ -> // theme-check: ok: a league's badge, not a poster
         Box(
             Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp))
                 .leagueCircleGradient(l),
@@ -1918,14 +1916,6 @@ private fun StatusChip(text: String, color: Color) {
     }
 }
 
-/** Left (the key toward the side where the buttons wait) moves the focus to [target] instead of nowhere. */
-private fun Modifier.jumpLeftTo(target: FocusRequester): Modifier = this.onPreviewKeyEvent { e ->
-    if (e.key == Key.DirectionLeft) {
-        if (e.type == KeyEventType.KeyDown) runCatching { target.requestFocus() }
-        true
-    } else false
-}
-
 /** One channel (or replay) that shows the game: logo tile, name, one line of detail, and a round play button. */
 @Composable
 internal fun ChannelPlayRow(m: ChannelMatch, tag: String?, tagColor: Color, requester: FocusRequester?, modifier: Modifier = Modifier, onClick: () -> Unit) {
@@ -1977,64 +1967,6 @@ private fun MuiLeagues(
     MuiLeagueList(shown, single = sportName != null, onMenu = onMenu, onOpen = onOpen)
 }
 
-/** A drop shadow in a logo's own shape, directly behind it (zero degrees, no offset), tinted black. */
-@Composable
-internal fun MatchCardLeagueMark(
-    league: League,
-    fallbackLogoUrl: String?,
-    size: Dp,
-    modifier: Modifier = Modifier,
-) {
-    val ctx = LocalContext.current
-    LaunchedEffect(league.id) {
-        SportsMatchMarks.preload(ctx, listOf(league.id))
-    }
-    val markFile by produceState(SportsMatchMarks.peekFile(ctx, league.id), league.id) {
-        if (value == null) value = SportsMatchMarks.getOrBuild(ctx, league.id)
-    }
-    val f = markFile
-    if (f != null) {
-        Box(modifier.size(size), contentAlignment = Alignment.Center) {
-            // The shadow is the mark itself, black and blurred, drawn at the same size in the same place,
-            // so it can only sit directly behind the mark.
-            val markBitmap by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(null, f.absolutePath) {
-                value = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { android.graphics.BitmapFactory.decodeFile(f.path) }.getOrNull() }
-            }
-            val bmp = markBitmap
-            if (bmp != null) {
-                androidx.compose.foundation.Image(
-                    bitmap = bmp.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Fit,
-                    colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Color.Black, androidx.compose.ui.graphics.BlendMode.SrcIn),
-                    alpha = 0.28f,
-                    modifier = Modifier.fillMaxSize().blur(3.dp),
-                )
-                androidx.compose.foundation.Image(
-                    bitmap = bmp.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Fit,
-                    modifier = Modifier.fillMaxSize(),
-                )
-            }
-        }
-    } else if (fallbackLogoUrl != null) {
-        Box(modifier.size(size), contentAlignment = Alignment.Center) {
-            // Same rule for the fallback logo: the shadow is its own symbol, black and blurred, at the same size.
-            val sym by androidx.compose.runtime.produceState<android.graphics.Bitmap?>(MuiMarks.peek(fallbackLogoUrl), fallbackLogoUrl) {
-                if (value == null) value = MuiMarks.symbol(fallbackLogoUrl)
-            }
-            val s = sym
-            if (s != null && !MuiMarks.isRejected(s) && !MuiMarks.isFilled(s)) {
-                androidx.compose.foundation.Image(
-                    bitmap = s.asImageBitmap(), contentDescription = null, contentScale = ContentScale.Fit,
-                    colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Color.Black, androidx.compose.ui.graphics.BlendMode.SrcIn),
-                    alpha = 0.28f,
-                    modifier = Modifier.fillMaxSize().blur(3.dp),
-                )
-            }
-            MuiLeagueMark(fallbackLogoUrl, size, Modifier, fallbackText = league.short, skeleton = true)
-        }
-    } else {
-        MuiText(league.short, size = 13, weight = FontWeight.Black, modifier = modifier)
-    }
-}
 
 /** The game whose card had the highlight when a video was opened from Sports; the card gets it back when Sports returns. */
 private object ReturnCard { @Volatile var id: String? = null }

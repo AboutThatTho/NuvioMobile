@@ -2122,16 +2122,6 @@
     <string name="account_sign_out_confirm_title">¿Cerrar sesión?</string>
     <string name="account_sign_out_confirm_subtitle">Necesitarás iniciar sesión de nuevo para sincronizar biblioteca, progreso de visualización, complementos y complementos en este dispositivo.</string>
     <string name="account_error_signin_required">Inicia sesión con una cuenta primero.</string>
-    <string name="account_signin_create_title">Iniciar sesión / Crear cuenta</string>
-    <string name="account_signin_create_desc">Usa correo electrónico y contraseña para crear tu cuenta o iniciar sesión en ella.</string>
-    <string name="account_generate_sync_desc">Crea un código en este dispositivo para que otros dispositivos puedan vincularse a él.</string>
-    <string name="account_enter_sync_desc">Vincula este dispositivo a otro dispositivo usando un código de sincronización.</string>
-    <string name="account_signed_in_as">Conectado como</string>
-    <string name="account_generate_sync_signed_in_desc">Crea un código para que otros dispositivos se sincronicen con esta cuenta.</string>
-    <string name="account_unknown_device">Dispositivo desconocido</string>
-    <string name="auth_signin_title">Iniciar sesión</string>
-    <string name="auth_signin_tv_disabled">La entrada de correo electrónico/contraseña en TV está deshabilitada. Continúa con el inicio de sesión QR.</string>
-    <string name="auth_signin_qr_btn">Continuar con QR</string>
     <string name="auth_email_hint">Inicia sesión directamente con la cuenta de tu servidor autoalojado.</string>
     <string name="auth_email_instruction">Introduce tu correo electrónico y contraseña para continuar.</string>
     <string name="auth_email_placeholder">Correo electrónico</string>
@@ -2194,24 +2184,6 @@
     <string name="auth_qr_back">Atrás</string>
     <string name="auth_qr_terms_prefix">Al registrarme / iniciar sesión, acepto los</string>
     <string name="auth_qr_terms_link">Términos</string>
-    <string name="sync_generate_title">Generar código de sincronización</string>
-    <string name="sync_generate_subtitle">Crea un PIN para proteger tu código de sincronización. Comparte el código con tus otros dispositivos.</string>
-    <string name="sync_generate_code_label">Tu código de sincronización</string>
-    <string name="sync_generate_instruction">Introduce este código y tu PIN en tu otro dispositivo para vincularlos.</string>
-    <string name="sync_generate_done">Hecho</string>
-    <string name="sync_generate_pin_label">Elige un PIN (4-8 caracteres)</string>
-    <string name="sync_generate_pin_placeholder">Introduce PIN</string>
-    <string name="sync_generate_generating">Generando\u2026</string>
-    <string name="sync_generate_code_btn">Generar código</string>
-    <string name="sync_claim_title">Vincular dispositivo</string>
-    <string name="sync_claim_subtitle">Introduce el código de sincronización y PIN de tu otro dispositivo para vincular este dispositivo.</string>
-    <string name="sync_claim_success">¡Dispositivo vinculado con éxito! Tus complementos y complementos ahora se sincronizarán.</string>
-    <string name="sync_claim_done">Hecho</string>
-    <string name="sync_claim_code_label">Código de sincronización</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Introduce PIN</string>
-    <string name="sync_claim_linking">Vinculando\u2026</string>
     <string name="plugin_readonly_notice">Se están usando los complementos del perfil principal y no se pueden cambiar</string>
     <string name="plugin_repositories_section">Repositorios (%1$d)</string>
     <string name="plugin_providers_section">Proveedores (%1$d)</string>
@@ -2288,13 +2260,6 @@
     <string name="update_latest_version">Estás usando la última versión.</string>
     <string name="update_unknown_sources">Permite instalaciones de fuentes desconocidas para continuar.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Cuenta</string>
-    <string name="account_sign_in_description">Inicia sesión para sincronizar tu biblioteca, progreso de visualización, complementos y complementos en dispositivos. La sincronización de biblioteca y progreso de visualización solo ocurre cuando Trakt no está conectado.</string>
-    <string name="account_sync_code_title">Código de sincronización</string>
-    <string name="account_sync_code_description">Sincroniza entre dispositivos sin crear una cuenta.</string>
-    <string name="account_linked_devices">Dispositivos vinculados (%1$d)</string>
-    <string name="account_no_linked_devices">Sin dispositivos vinculados</string>
-    <string name="account_unlink">Desvincular</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Cargando calificaciones de episodios...</string>
     <string name="ratings_unavailable">Las calificaciones de episodios no están disponibles.</string>
@@ -2319,7 +2284,6 @@
     <string name="nav_series">Series</string>
     <string name="nav_settings">Ajustes</string>
     <string name="action_select">Seleccionar</string>
-    <string name="settings_rounded_ui">Interfaz redondeada</string>
     <string name="update_waiting_for_stable">Recibirás la próxima versión estable cuando esté disponible</string>
     <string name="update_download_complete">Descarga completada. Listo para instalar.</string>
     <string name="update_ready_closes">Descarga completada. La aplicación se cierra mientras se instala la actualización, lo que puede tardar un minuto. Vuelve a abrirla después.</string>
@@ -2434,7 +2398,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Controles del tráiler</string>
     <string name="cd_seek_bar">Barra de progreso</string>
-    <string name="cd_unlink">Desvincular</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logotipo de Trakt</string>
     <string name="cd_trakt_qr">Código QR de activación de Trakt</string>

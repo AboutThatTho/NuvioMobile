@@ -2112,16 +2112,6 @@
     <string name="account_sign_out_confirm_title">Kijelentkezel?</string>
     <string name="account_sign_out_confirm_subtitle">Újra be kell majd jelentkezned, hogy a könyvtár, a megtekintési előrehaladás, a kiegészítők és a bővítmények szinkronizálódjanak ezen az eszközön.</string>
     <string name="account_error_signin_required">Előbb jelentkezz be egy fiókkal.</string>
-    <string name="account_signin_create_title">Bejelentkezés / Fiók létrehozása</string>
-    <string name="account_signin_create_desc">Használd az e-mail címed és jelszavad a bejelentkezéshez vagy új fiók létrehozásához.</string>
-    <string name="account_generate_sync_desc">Hozz létre egy kódot ezen az eszközön, hogy más eszközök csatlakozhassanak hozzá.</string>
-    <string name="account_enter_sync_desc">Kapcsold össze ezt az eszközt egy másikkal szinkronizációs kód segítségével.</string>
-    <string name="account_signed_in_as">Bejelentkezve mint</string>
-    <string name="account_generate_sync_signed_in_desc">Hozz létre egy kódot, hogy más eszközök is szinkronizálhassanak ezzel a fiókkal.</string>
-    <string name="account_unknown_device">Ismeretlen eszköz</string>
-    <string name="auth_signin_title">Bejelentkezés</string>
-    <string name="auth_signin_tv_disabled">Az e-mail és jelszó megadása TV-n le van tiltva. Folytasd a bejelentkezést QR-kóddal.</string>
-    <string name="auth_signin_qr_btn">Folytatás QR-kóddal</string>
     <string name="auth_email_hint">Jelentkezz be közvetlenül a saját üzemeltetésű szervereden lévő fiókkal.</string>
     <string name="auth_email_instruction">A folytatáshoz add meg az e-mail címed és a jelszavad.</string>
     <string name="auth_email_placeholder">E-mail cím</string>
@@ -2184,24 +2174,6 @@
     <string name="auth_qr_back">Vissza</string>
     <string name="auth_qr_terms_prefix">A regisztrációval / bejelentkezéssel elfogadom a</string>
     <string name="auth_qr_terms_link">Felhasználási feltételeket</string>
-    <string name="sync_generate_title">Szinkronizációs kód generálása</string>
-    <string name="sync_generate_subtitle">Hozz létre egy PIN-kódot a szinkronizációs kód védelméhez. Oszd meg a kódot más eszközökkel.</string>
-    <string name="sync_generate_code_label">A te szinkronizációs kódod</string>
-    <string name="sync_generate_instruction">Add meg ezt a kódot és a PIN-t a másik eszközön az összekapcsoláshoz.</string>
-    <string name="sync_generate_done">Kész</string>
-    <string name="sync_generate_pin_label">Válassz PIN-kódot (4-8 karakter)</string>
-    <string name="sync_generate_pin_placeholder">PIN-kód megadása</string>
-    <string name="sync_generate_generating">Generálás...</string>
-    <string name="sync_generate_code_btn">Kód generálása</string>
-    <string name="sync_claim_title">Eszköz összekapcsolása</string>
-    <string name="sync_claim_subtitle">Add meg a másik eszközről származó szinkronizációs kódot és PIN-t az összekapcsoláshoz.</string>
-    <string name="sync_claim_success">Eszköz összekapcsolva! A kiegészítők és bővítmények mostantól szinkronizálva lesznek.</string>
-    <string name="sync_claim_done">Kész</string>
-    <string name="sync_claim_code_label">Szinkronizációs kód</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">PIN-kód megadása</string>
-    <string name="sync_claim_linking">Összekapcsolás...</string>
     <string name="plugin_readonly_notice">Az elsődleges profil bővítményeit használod – ezek nem módosíthatók</string>
     <string name="plugin_repositories_section">Tárolók (%1$d)</string>
     <string name="plugin_providers_section">Szolgáltatók (%1$d)</string>
@@ -2278,13 +2250,6 @@
     <string name="update_latest_version">A legfrissebb verziót használod.</string>
     <string name="update_unknown_sources">A folytatáshoz engedélyezd a telepítést ismeretlen forrásokból.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Fiók</string>
-    <string name="account_sign_in_description">Jelentkezz be a könyvtár, a megtekintési előrehaladás, a kiegészítők és a bővítmények eszközök közötti szinkronizálásához. Ha a Trakt nincs csatlakoztatva, a könyvtár a Nuvio Synccel szinkronizálódik, a megtekintési előrehaladáshoz pedig a Trakt és a Nuvio Sync is használható.</string>
-    <string name="account_sync_code_title">Szinkronizációs kód</string>
-    <string name="account_sync_code_description">Szinkronizálás az eszközök között fiók létrehozása nélkül.</string>
-    <string name="account_linked_devices">Összekapcsolt eszközök (%1$d)</string>
-    <string name="account_no_linked_devices">Nincsenek összekapcsolt eszközök</string>
-    <string name="account_unlink">Leválasztás</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Epizódértékelések betöltése...</string>
     <string name="ratings_unavailable">Az epizódértékelések nem érhetők el.</string>
@@ -2309,7 +2274,6 @@
     <string name="nav_series">Sorozatok</string>
     <string name="nav_settings">Beállítások</string>
     <string name="action_select">Kiválasztás</string>
-    <string name="settings_rounded_ui">Lekerekített felület</string>
     <string name="update_waiting_for_stable">Amint megjelenik a következő stabil kiadás, megkapod</string>
     <string name="update_download_complete">A letöltés befejeződött. Telepítésre kész.</string>
     <string name="update_ready_closes">A letöltés befejeződött. Az alkalmazás bezárul, amíg a frissítés települ, ez egy percig is tarthat. Utána nyisd meg újra.</string>
@@ -2424,7 +2388,6 @@
     <string name="cd_emoji_option">Hangulatjel: %1$s</string>
     <string name="cd_trailer_controls">Előzetes vezérlői</string>
     <string name="cd_seek_bar">Lejátszási pozíció csúszkája</string>
-    <string name="cd_unlink">Leválasztás</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Trakt logó</string>
     <string name="cd_trakt_qr">Trakt aktivációs QR-kód</string>

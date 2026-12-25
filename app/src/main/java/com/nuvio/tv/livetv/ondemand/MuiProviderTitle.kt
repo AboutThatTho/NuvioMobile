@@ -170,7 +170,7 @@ internal fun MuiProviderTitle(
                                 val list = episodes.filter { it.season == current }
                                 LazyRow(Modifier.keepFocusIn(right = true), contentPadding = PaddingValues(horizontal = side), horizontalArrangement = Arrangement.spacedBy(14.dp)) {
                                     items(list, key = { it.id }) { ep ->
-                                        MuiFocusBox(
+                                        MuiFocusBox( // theme-check: ok: an episode's card, with its text
                                             Modifier.width(262.dp).then(if (ep == list.firstOrNull()) Modifier.focusRequester(first) else Modifier),
                                             shape = RoundedCornerShape(NuvioTheme.radii.lg), card = true,
                                             onLong = if (canDownload) ({ download(PlaylistDownloadPick(item.uid, ep.season, ep.episode, ep.id)) }) else null,

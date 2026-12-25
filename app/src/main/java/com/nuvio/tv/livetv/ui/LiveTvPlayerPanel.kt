@@ -338,7 +338,7 @@ internal fun RowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pillsFoc
                         Row(
                             Modifier
                                 .height(24.dp)
-                                .nuvioTileLook(
+                                .nuvioTileLook( // theme-check: ok: a pill in the player
                                     focused, shape, cell.background,
                                     if (isSel) androidx.compose.foundation.BorderStroke(2.dp, colors.Secondary) else androidx.compose.foundation.BorderStroke(1.dp, LiveLook.Tint.copy(alpha = 0.10f))
                                 )

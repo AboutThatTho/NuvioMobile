@@ -812,9 +812,6 @@
     <string name="account_sign_out">Logg ut</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Logg inn</string>
-    <string name="auth_signin_tv_disabled">E-post/passordoppføring på TV er deaktivert. Fortsett med QR-innlogging.</string>
-    <string name="auth_signin_qr_btn">Fortsett med QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Avslutter pålogging\u2026</string>
@@ -831,23 +828,8 @@
     <string name="auth_qr_back">Tilbake</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Generer synkkode</string>
-    <string name="sync_generate_subtitle">Opprett en PIN for å beskytte synkkoden. Del koden med de andre enhetene dine.</string>
-    <string name="sync_generate_code_label">Din synkkode</string>
-    <string name="sync_generate_instruction">Skriv inn denne koden og PIN-en din på den andre enheten for å koble dem.</string>
-    <string name="sync_generate_done">Ferdig</string>
-    <string name="sync_generate_pin_label">Velg en PIN (4-8 tegn)</string>
-    <string name="sync_generate_pin_placeholder">Skriv inn PIN</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Kobling av enhet</string>
-    <string name="sync_claim_subtitle">Skriv inn synkkoden og PIN-en fra den andre enheten din for å koble denne enheten.</string>
-    <string name="sync_claim_success">Enhet koblet sammen! Tillegg og programtillegg vil nå synkroniseres.</string>
-    <string name="sync_claim_done">Ferdig</string>
-    <string name="sync_claim_code_label">Synkkode</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Skriv inn PIN</string>
 
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Bruker primær profilens programtillegg og kan ikke endres</string>
@@ -908,13 +890,6 @@
     <string name="update_downloading_ellipsis">Laster ned…</string>
     <string name="update_unknown_sources">Tillat installasjon fra ukjente kilder for å fortsette.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Konto</string>
-    <string name="account_sign_in_description">Logg inn for å synkronisere biblioteket, seeframgang, tillegg og programtillegg på tvers av enheter. Biblioteksynk bruker Nuvio Sync når Trakt ikke er tilkoblet, og seeframgang kan bruke enten Trakt eller Nuvio Sync.</string>
-    <string name="account_sync_code_title">Synkkode</string>
-    <string name="account_sync_code_description">Synkroniser på tvers av enheter uten å opprette en konto.</string>
-    <string name="account_linked_devices">Koblede enheter (%1$d)</string>
-    <string name="account_no_linked_devices">Ingen koblede enheter</string>
-    <string name="account_unlink">Koble fra</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Laster episodevurderinger...</string>
@@ -945,7 +920,6 @@
     <string name="nav_search">Søk</string>
     <string name="nav_library">Bibliotek</string>
     <string name="nav_settings">Innstillinger</string>
-    <string name="settings_rounded_ui">Avrundet brukergrensesnitt</string>
 
     <string name="update_download_complete">Nedlasting ferdig. Klar til å installere.</string>
     <string name="update_close">Lukk</string>
@@ -2380,13 +2354,6 @@
     <string name="account_sign_out_confirm_title">"Logge ut?"</string>
     <string name="account_sign_out_confirm_subtitle">"Du må logge inn igjen for å synkronisere bibliotek, seerfremdrift, tillegg og programtillegg på denne enheten."</string>
     <string name="account_error_signin_required">"Logg inn med en konto først."</string>
-    <string name="account_signin_create_title">"Logg inn / opprett konto"</string>
-    <string name="account_signin_create_desc">"Bruk e-post og passord for å opprette eller logge inn på kontoen."</string>
-    <string name="account_generate_sync_desc">"Lag en kode på denne enheten så andre enheter kan koble til den."</string>
-    <string name="account_enter_sync_desc">"Koble denne enheten til en annen med en synkroniseringskode."</string>
-    <string name="account_signed_in_as">"Innlogget som"</string>
-    <string name="account_generate_sync_signed_in_desc">"Lag en kode så andre enheter kan synkronisere med denne kontoen."</string>
-    <string name="account_unknown_device">"Ukjent enhet"</string>
     <string name="auth_email_hint">"Logg inn direkte med kontoen på din egen server."</string>
     <string name="auth_email_instruction">"Skriv inn e-post og passord for å fortsette."</string>
     <string name="auth_email_placeholder">"E-postadresse"</string>
@@ -2436,9 +2403,6 @@
     <string name="auth_qr_manual_instruction">"Eller gå til %1$s og skriv inn"</string>
     <string name="auth_qr_terms_prefix">"Ved å registrere meg / logge inn godtar jeg"</string>
     <string name="auth_qr_terms_link">"Vilkår"</string>
-    <string name="sync_generate_generating">"Genererer\u2026"</string>
-    <string name="sync_generate_code_btn">"Generer kode"</string>
-    <string name="sync_claim_linking">"Kobler til\u2026"</string>
     <string name="plugin_enable_plugins_title">"Slå på programtilleggsleverandører globalt"</string>
     <string name="plugin_enable_plugins_subtitle">"Bruk programtilleggsleverandører ved søk etter strømmer"</string>
     <string name="plugin_group_by_repository_title">"Grupper programtilleggsleverandører etter depot"</string>
@@ -2546,7 +2510,6 @@
     <string name="cd_emoji_option">"Emoji %1$s"</string>
     <string name="cd_trailer_controls">"Trailerkontroller"</string>
     <string name="cd_seek_bar">"Søkelinje"</string>
-    <string name="cd_unlink">"Koble fra"</string>
     <string name="cd_nuvio_logo">"Nuvio Launcher"</string>
     <string name="cd_trakt_logo">"Trakt-logo"</string>
     <string name="cd_trakt_qr">"QR for Trakt-aktivering"</string>

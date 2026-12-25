@@ -82,41 +82,6 @@ internal fun rememberGameExtras(ev: SportsEvent, viewModel: SportsViewModel): Ga
 /** One panel: a key (for the layout) and what's in it. */
 internal class ExtrasPanel(val key: String, val onClick: (() -> Unit)? = null, val content: @Composable () -> Unit)
 
-/** The panels for this game, most useful first (up to three). */
-@Composable
-internal fun gameExtrasPanels(
-    ev: SportsEvent,
-    x: GameExtras?,
-    settings: SportsSettings,
-    /** OK on the Table panel: the league's whole table (see SportsTables). */
-    onTable: (() -> Unit)? = null,
-    viewModel: SportsViewModel? = null
-): List<ExtrasPanel> {
-    if (x == null) return emptyList()
-    val sport = SportsCatalog.league(ev.leagueId)?.sport ?: Sport.OTHER
-    val sides = ev.ordered(sport)
-    val awayColor = teamColor(ev.away, NuvioPrimitives.blue300)
-    val homeColor = teamColor(ev.home, NuvioPrimitives.red300)
-    val us = SportsCatalog.regionOf(settings) == "US"
-    val info = if (x.hasMatchInfo || (x.hasOdds && !settings.hideScores)) ExtrasPanel("info") { InfoPanel(ev, x, us, showOdds = !settings.hideScores, awayColor, homeColor) } else null
-    if (settings.hideScores) return listOfNotNull(info)
-
-    val out = ArrayList<ExtrasPanel>()
-    val form = if (x.form.isNotEmpty() || x.meetings.isNotEmpty()) ExtrasPanel("form") { FormPanel(x) } else null
-    val table = if (x.table.isNotEmpty()) ExtrasPanel("table", onTable) { TablePanel(x, opens = onTable != null) } else null
-    if (ev.state == GameState.PRE) {
-        listOfNotNull(form, info, table).forEach { out += it }
-    } else {
-        if (x.stats.isNotEmpty()) out += ExtrasPanel("stats") { StatsPanel(x, sides, awayColor, homeColor) }
-        when {
-            x.performers.isNotEmpty() -> out += ExtrasPanel("leaders") { TopPlayersPanel(x, ev, sides, awayColor, homeColor, viewModel) }
-            x.lineups.isNotEmpty() -> out += ExtrasPanel("lineups") { LineupsPanel(x) }
-        }
-        if (x.winHistory.size >= 2 || x.hasOdds) out += ExtrasPanel("chance") { ChancePanel(ev, x, awayColor, homeColor) }
-        listOfNotNull(table, info, form).forEach { if (out.size < 3) out += it }
-    }
-    return out.take(3)
-}
 
 /**
  * Every panel this game has, as the game page's tabs (name and panel), most useful first. The
@@ -182,14 +147,6 @@ internal fun RowScope.ExtrasBox(panel: ExtrasPanel, weight: Float = 1f) {
     }
 }
 
-/** Panels side by side in [modifier]'s space. */
-@Composable
-internal fun ExtrasRow(panels: List<ExtrasPanel>, modifier: Modifier) {
-    if (panels.isEmpty()) return
-    Row(modifier, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        panels.forEach { ExtrasBox(it) }
-    }
-}
 
 @Composable
 private fun PanelTitle(text: String) {

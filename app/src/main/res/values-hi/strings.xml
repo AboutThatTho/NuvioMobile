@@ -673,9 +673,6 @@
     <string name="account_loading_sync">सिंक डेटा लोड हो रहा है\u2026</string>
     <string name="account_sign_out">साइन आउट</string>
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">साइन इन</string>
-    <string name="auth_signin_tv_disabled">टीवी पर ईमेल/पासवर्ड एंट्री बंद है। QR साइन इन जारी रखें।</string>
-    <string name="auth_signin_qr_btn">QR से जारी रखें</string>
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">साइन इन पूरा किया जा रहा है\u2026</string>
     <string name="auth_qr_expires">%1$s में समाप्त</string>
@@ -690,22 +687,7 @@
     <string name="auth_qr_continue">जारी रखें</string>
     <string name="auth_qr_back">वापस</string>
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">सिंक कोड बनाएँ</string>
-    <string name="sync_generate_subtitle">अपने सिंक कोड की सुरक्षा के लिए एक PIN बनाएँ। यह कोड अपने अन्य डिवाइसों के साथ साझा करें।</string>
-    <string name="sync_generate_code_label">आपका सिंक कोड</string>
-    <string name="sync_generate_instruction">डिवाइस लिंक करने के लिए अपने दूसरे डिवाइस पर यह कोड और PIN दर्ज करें।</string>
-    <string name="sync_generate_done">पूरा</string>
-    <string name="sync_generate_pin_label">PIN चुनें (4-8 अक्षर)</string>
-    <string name="sync_generate_pin_placeholder">PIN दर्ज करें</string>
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">डिवाइस लिंक करें</string>
-    <string name="sync_claim_subtitle">इस डिवाइस को लिंक करने के लिए दूसरे डिवाइस का सिंक कोड और PIN दर्ज करें।</string>
-    <string name="sync_claim_success">डिवाइस सफलतापूर्वक लिंक हो गया! आपके ऐड-ऑन और प्लगइन अब सिंक होंगे।</string>
-    <string name="sync_claim_done">पूरा</string>
-    <string name="sync_claim_code_label">सिंक कोड</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">PIN दर्ज करें</string>
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">प्राइमरी प्रोफाइल के प्लगइन उपयोग हो रहे हैं और इन्हें बदला नहीं जा सकता</string>
     <string name="plugin_repositories_section">रिपॉजिटरी (%1$d)</string>
@@ -757,13 +739,6 @@
     <string name="update_downloading_ellipsis">डाउनलोड हो रहा है…</string>
     <string name="update_unknown_sources">जारी रखने के लिए अज्ञात स्रोत से इंस्टॉल की अनुमति दें।</string>
     <!-- AccountScreen -->
-    <string name="account_title">अकाउंट</string>
-    <string name="account_sign_in_description">डिवाइसों के बीच अपनी लाइब्रेरी, वॉच प्रोग्रेस, ऐड-ऑन और प्लगइन सिंक करने के लिए साइन इन करें। लाइब्रेरी और वॉच प्रोग्रेस केवल तब सिंक होते हैं जब Trakt कनेक्ट नहीं होता।</string>
-    <string name="account_sync_code_title">सिंक कोड</string>
-    <string name="account_sync_code_description">अकाउंट बनाए बिना डिवाइसों के बीच सिंक करें।</string>
-    <string name="account_linked_devices">लिंक किए गए डिवाइस (%1$d)</string>
-    <string name="account_no_linked_devices">कोई लिंक्ड डिवाइस नहीं</string>
-    <string name="account_unlink">अनलिंक</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">एपिसोड रेटिंग लोड हो रही हैं...</string>
     <string name="ratings_unavailable">एपिसोड रेटिंग उपलब्ध नहीं हैं।</string>
@@ -787,7 +762,6 @@
     <string name="nav_search">खोज</string>
     <string name="nav_library">लाइब्रेरी</string>
     <string name="nav_settings">सेटिंग्स</string>
-    <string name="settings_rounded_ui">राउंडेड UI</string>
     <string name="update_close">बंद करें</string>
     <string name="update_open_settings">सेटिंग्स खोलें</string>
     <string name="update_install">इंस्टॉल</string>
@@ -1921,7 +1895,6 @@
     <string name="debug_generate_library_placeholder">"आइटम की संख्या"</string>
     <string name="debug_generate_library_button">"बनाएँ"</string>
     <string name="debug_generating_library">"बन रहा है\u2026"</string>
-    <string name="sync_generate_generating">"बन रहा है\u2026"</string>
     <string name="profile_edit_header">"प्रोफ़ाइल बदलें"</string>
     <string name="profile_custom_avatar_web_panel_note">"कस्टम अवतार URL Nuvio वेब पैनल से कॉन्फ़िगर किए जा सकते हैं।"</string>
     <string name="profile_editor_tab_avatar">"अवतार"</string>
@@ -2315,13 +2288,6 @@
     <string name="account_sign_out_confirm_title">"साइन आउट करें?"</string>
     <string name="account_sign_out_confirm_subtitle">"इस डिवाइस पर लाइब्रेरी, देखने की प्रोग्रेस, ऐड-ऑन और प्लगइन सिंक करने के लिए आपको फिर साइन इन करना होगा।"</string>
     <string name="account_error_signin_required">"पहले किसी अकाउंट से साइन इन करें।"</string>
-    <string name="account_signin_create_title">"साइन इन / अकाउंट बनाएँ"</string>
-    <string name="account_signin_create_desc">"ईमेल और पासवर्ड से अकाउंट बनाएँ या साइन इन करें।"</string>
-    <string name="account_generate_sync_desc">"इस डिवाइस पर कोड बनाएँ ताकि दूसरे डिवाइस इससे जुड़ सकें।"</string>
-    <string name="account_enter_sync_desc">"सिंक कोड से इस डिवाइस को दूसरे डिवाइस से जोड़ें।"</string>
-    <string name="account_signed_in_as">"साइन इन हैं"</string>
-    <string name="account_generate_sync_signed_in_desc">"कोड बनाएँ ताकि दूसरे डिवाइस इस अकाउंट से सिंक कर सकें।"</string>
-    <string name="account_unknown_device">"अज्ञात डिवाइस"</string>
     <string name="auth_email_hint">"अपने सेल्फ़-होस्टेड सर्वर के अकाउंट से सीधे साइन इन करें।"</string>
     <string name="auth_email_instruction">"जारी रखने के लिए अपना ईमेल और पासवर्ड डालें।"</string>
     <string name="auth_email_placeholder">"ईमेल पता"</string>
@@ -2371,8 +2337,6 @@
     <string name="auth_qr_manual_instruction">"या %1$s पर जाएँ और डालें"</string>
     <string name="auth_qr_terms_prefix">"साइन अप / लॉग इन करके, मैं सहमत हूँ"</string>
     <string name="auth_qr_terms_link">"शर्तें"</string>
-    <string name="sync_generate_code_btn">"कोड बनाएँ"</string>
-    <string name="sync_claim_linking">"जोड़ा जा रहा है\u2026"</string>
     <string name="plugin_enable_plugins_title">"प्लगइन प्रदाता हर जगह चालू करें"</string>
     <string name="plugin_enable_plugins_subtitle">"स्ट्रीम खोजते समय प्लगइन प्रदाता इस्तेमाल करें"</string>
     <string name="plugin_group_by_repository_title">"प्लगइन प्रदाताओं को रिपॉज़िटरी के हिसाब से समूहित करें"</string>
@@ -2484,7 +2448,6 @@
     <string name="cd_emoji_option">"इमोजी %1$s"</string>
     <string name="cd_trailer_controls">"ट्रेलर कंट्रोल"</string>
     <string name="cd_seek_bar">"सीक बार"</string>
-    <string name="cd_unlink">"अनलिंक करें"</string>
     <string name="cd_nuvio_logo">"Nuvio Launcher"</string>
     <string name="cd_trakt_logo">"Trakt लोगो"</string>
     <string name="cd_trakt_qr">"Trakt सक्रियण QR"</string>

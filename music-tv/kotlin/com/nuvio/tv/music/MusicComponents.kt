@@ -216,24 +216,6 @@ internal fun MusicVinyl(
     }
 }
 
-/** A soft two-colour wash for the hero and the Now Playing screen. */
-@Composable
-internal fun MusicAuroraBackground(
-    modifier: Modifier = Modifier
-) {
-    val (first, second) = musicAuroraColors()
-    Box(
-        modifier.background(
-            Brush.linearGradient(
-                colors = listOf(
-                    first.copy(alpha = 0.20f),
-                    MusicPalette.background,
-                    second.copy(alpha = 0.13f)
-                )
-            )
-        )
-    )
-}
 
 /**
  * Service metadata often arrives as "Playlist • YouTube Music". The app is called Nuvio,

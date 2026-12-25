@@ -668,9 +668,6 @@
     <string name="account_loading_sync">Įkeliami sinchronizavimo duomenys…</string>
     <string name="account_sign_out">Atsijungti</string>
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Prisijungti</string>
-    <string name="auth_signin_tv_disabled">El. pašto ir slaptažodžio įvedimas televizoriuje išjungtas. Prisijunkite naudodami QR kodą.</string>
-    <string name="auth_signin_qr_btn">Prisijungti per QR</string>
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Užbaigiama…</string>
     <string name="auth_qr_expires">Kodas baigsis po %1$s</string>
@@ -685,22 +682,7 @@
     <string name="auth_qr_continue">Tęsti</string>
     <string name="auth_qr_back">Atgal</string>
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Generuoti kodą</string>
-    <string name="sync_generate_subtitle">Sukurkite PIN kodą sinchronizavimo kodui apsaugoti. Pasidalykite kodu su kitais savo įrenginiais.</string>
-    <string name="sync_generate_code_label">Sinchronizavimo kodas</string>
-    <string name="sync_generate_instruction">Įveskite šį ir PIN kodą kitame įrenginyje, kad juos susietumėte.</string>
-    <string name="sync_generate_done">Atlikta</string>
-    <string name="sync_generate_pin_label">Pasirinkite PIN kodą (4–8 simboliai)</string>
-    <string name="sync_generate_pin_placeholder">Įveskite PIN</string>
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Prijungti įrenginį</string>
-    <string name="sync_claim_subtitle">Įveskite sinchronizavimo ir PIN kodus iš kito įrenginio, kad susietumėte šį įrenginį.</string>
-    <string name="sync_claim_success">Įrenginys susietas! Dabar bus sinchronizuojami jūsų priedai ir įskiepiai.</string>
-    <string name="sync_claim_done">Atlikta</string>
-    <string name="sync_claim_code_label">Sinchronizavimo kodas</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Įveskite PIN kodą</string>
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Naudojami pagrindinio profilio įskiepiai; jų pakeisti negalima</string>
     <string name="plugin_repositories_section">Repozitorijos (%1$d)</string>
@@ -752,13 +734,6 @@
     <string name="update_downloading_ellipsis">Atsiunčiama…</string>
     <string name="update_unknown_sources">Leisti diegti iš nežinomų šaltinių</string>
     <!-- AccountScreen -->
-    <string name="account_title">Paskyra</string>
-    <string name="account_sign_in_description">Prisijunkite, kad sinchronizuotumėte biblioteką, žiūrėjimo pažangą, priedus ir įskiepius tarp įrenginių. Kai „Trakt“ neprijungta, biblioteka sinchronizuojama per „Nuvio Sync“. Žiūrėjimo pažangą galima sinchronizuoti per „Trakt“ arba „Nuvio Sync“.</string>
-    <string name="account_sync_code_title">Sinchronizavimo kodas</string>
-    <string name="account_sync_code_description">Sinchronizuokite įrenginius nesukurdami paskyros.</string>
-    <string name="account_linked_devices">Susieti įrenginiai (%1$d)</string>
-    <string name="account_no_linked_devices">Susietų įrenginių nėra</string>
-    <string name="account_unlink">Atsieti</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Įkeliami įvertinimai…</string>
     <string name="ratings_unavailable">Įvertinimai neprieinami</string>
@@ -782,7 +757,6 @@
     <string name="nav_search">Paieška</string>
     <string name="nav_library">Biblioteka</string>
     <string name="nav_settings">Nustatymai</string>
-    <string name="settings_rounded_ui">Suapvalinta sąsaja</string>
     <string name="update_close">Uždaryti</string>
     <string name="update_open_settings">Atidaryti nustatymus</string>
     <string name="update_install">Įdiegti</string>
@@ -2080,13 +2054,6 @@
     <string name="account_sign_out_confirm_title">Atsijungti?</string>
     <string name="account_sign_out_confirm_subtitle">Norėdami šiame įrenginyje sinchronizuoti biblioteką, žiūrėjimo pažangą, priedus ir įskiepius, turėsite vėl prisijungti.</string>
     <string name="account_error_signin_required">Pirmiausia prisijunkite prie paskyros.</string>
-    <string name="account_signin_create_title">Prisijungti / sukurti paskyrą</string>
-    <string name="account_signin_create_desc">Sukurkite paskyrą arba prisijunkite el. paštu ir slaptažodžiu.</string>
-    <string name="account_generate_sync_desc">Sukurkite kodą šiame įrenginyje, kad kiti įrenginiai galėtų su juo susisieti.</string>
-    <string name="account_enter_sync_desc">Susiekite šį įrenginį su kitu naudodami sinchronizavimo kodą.</string>
-    <string name="account_signed_in_as">Prisijungta kaip</string>
-    <string name="account_generate_sync_signed_in_desc">Sukurkite kodą, kad kiti įrenginiai galėtų sinchronizuotis su šia paskyra.</string>
-    <string name="account_unknown_device">Nežinomas įrenginys</string>
     <string name="auth_email_hint">Prisijunkite tiesiogiai prie savo serverio paskyros.</string>
     <string name="auth_email_instruction">Norėdami tęsti, įveskite el. paštą ir slaptažodį.</string>
     <string name="auth_email_placeholder">El. pašto adresas</string>
@@ -2137,9 +2104,6 @@
     <string name="auth_qr_manual_instruction">Arba eikite į %1$s ir įveskite</string>
     <string name="auth_qr_terms_prefix">Registruodamiesi ar prisijungdami sutinkate su</string>
     <string name="auth_qr_terms_link">sąlygomis</string>
-    <string name="sync_generate_generating">Generuojama…</string>
-    <string name="sync_generate_code_btn">Generuoti kodą</string>
-    <string name="sync_claim_linking">Susiejama…</string>
     <string name="plugin_enable_plugins_title">Įjungti įskiepių teikėjus visur</string>
     <string name="plugin_enable_plugins_subtitle">Naudoti įskiepių teikėjus ieškant srautų</string>
     <string name="plugin_group_by_repository_title">Grupuoti įskiepių teikėjus pagal repozitoriją</string>
@@ -2250,7 +2214,6 @@
     <string name="cd_emoji_option">Jaustukas %1$s</string>
     <string name="cd_trailer_controls">Anonso valdikliai</string>
     <string name="cd_seek_bar">Persukimo juosta</string>
-    <string name="cd_unlink">Atsieti</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">„Trakt“ logotipas</string>
     <string name="cd_trakt_qr">„Trakt“ aktyvavimo QR kodas</string>

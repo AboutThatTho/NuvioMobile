@@ -1485,17 +1485,7 @@
     <string name="account_loading_sync">Indlæser synkroniseringsdata\u2026</string>
     <string name="account_sign_out">Log ud</string>
     <string name="account_error_signin_required">Log ind med en konto først.</string>
-    <string name="account_signin_create_title">Log ind / Opret konto</string>
-    <string name="account_signin_create_desc">Brug e-mail og adgangskode til at oprette eller logge ind på din konto.</string>
-    <string name="account_generate_sync_desc">Opret en kode på denne enhed, så andre enheder kan tilknytte sig.</string>
-    <string name="account_enter_sync_desc">Tilknyt denne enhed til en anden enhed ved hjælp af en synkroniseringskode.</string>
-    <string name="account_signed_in_as">Logget ind som</string>
-    <string name="account_generate_sync_signed_in_desc">Opret en kode, så andre enheder kan synkronisere med denne konto.</string>
-    <string name="account_unknown_device">Ukendt enhed</string>
 
-    <string name="auth_signin_title">Log ind</string>
-    <string name="auth_signin_tv_disabled">Indtastning af e-mail/adgangskode på TV er deaktiveret. Fortsæt med QR-login.</string>
-    <string name="auth_signin_qr_btn">Fortsæt med QR</string>
 
     <string name="auth_qr_finishing">Afslutter login\u2026</string>
     <string name="auth_qr_expires">Udløber om %1$s</string>
@@ -1510,25 +1500,7 @@
     <string name="auth_qr_continue">Fortsæt</string>
     <string name="auth_qr_back">Tilbage</string>
 
-    <string name="sync_generate_title">Generer synkroniseringskode</string>
-    <string name="sync_generate_subtitle">Opret en PIN-kode for at beskytte din synkroniseringskode. Del koden med dine andre enheder.</string>
-    <string name="sync_generate_code_label">Din synkroniseringskode</string>
-    <string name="sync_generate_instruction">Indtast denne kode og din PIN-kode på din anden enhed for at tilknytte dem.</string>
-    <string name="sync_generate_done">Udført</string>
-    <string name="sync_generate_pin_label">Vælg en PIN-kode (4-8 tegn)</string>
-    <string name="sync_generate_pin_placeholder">Indtast PIN-kode</string>
-    <string name="sync_generate_generating">Genererer\u2026</string>
-    <string name="sync_generate_code_btn">Generer kode</string>
 
-    <string name="sync_claim_title">Tilknyt enhed</string>
-    <string name="sync_claim_subtitle">Indtast synkroniseringskoden og PIN-koden fra din anden enhed for at tilknytte denne enhed.</string>
-    <string name="sync_claim_success">Enhed tilknyttet! Dine addons og plugins synkroniseres nu.</string>
-    <string name="sync_claim_done">Udført</string>
-    <string name="sync_claim_code_label">Synkroniseringskode</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN-kode</string>
-    <string name="sync_claim_pin_placeholder">Indtast PIN-kode</string>
-    <string name="sync_claim_linking">Tilknytter\u2026</string>
 
     <string name="plugin_readonly_notice">Bruger primær profils plugins og kan ikke ændres</string>
     <string name="plugin_repositories_section">Repositories (%1$d)</string>
@@ -1604,13 +1576,6 @@
     <string name="update_downloading_ellipsis">Downloader…</string>
     <string name="update_unknown_sources">Tillad installationer fra ukendte kilder for at fortsætte.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Konto</string>
-    <string name="account_sign_in_description">Log ind for at synkronisere dit bibliotek, se-fremskridt, addons og plugins på tværs af enheder. Bibliotekssynkronisering bruger Nuvio Sync, når Trakt ikke er tilsluttet, og se-fremskridt kan bruge enten Trakt eller Nuvio Sync.</string>
-    <string name="account_sync_code_title">Synkroniseringskode</string>
-    <string name="account_sync_code_description">Synkroniser på tværs af enheder uden at oprette en konto.</string>
-    <string name="account_linked_devices">Tilknyttede enheder (%1$d)</string>
-    <string name="account_no_linked_devices">Ingen tilknyttede enheder</string>
-    <string name="account_unlink">Fjern tilknytning</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Indlæser episodebedømmelser...</string>
@@ -1636,7 +1601,6 @@
     <string name="nav_library">Bibliotek</string>
     <string name="nav_settings">Indstillinger</string>
     <string name="action_select">Vælg</string>
-    <string name="settings_rounded_ui">Afrundet UI</string>
 
     <string name="update_download_complete">Download færdig. Klar til installation.</string>
     <string name="update_close">Luk</string>
@@ -1744,7 +1708,6 @@
     <string name="cd_remove">Fjern</string>
     <string name="cd_preview">Forhåndsvisning</string>
     <string name="cd_test">Test</string>
-    <string name="cd_unlink">Fjern tilknytning</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Trakt-logo</string>
     <string name="cd_trakt_qr">Trakt-aktiverings-QR</string>

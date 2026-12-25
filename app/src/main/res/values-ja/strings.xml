@@ -2172,17 +2172,7 @@
     <string name="account_sign_out_confirm_title">サインアウトしますか？</string>
     <string name="account_sign_out_confirm_subtitle">このデバイスでライブラリ、視聴進行状況、アドオン、プラグインを同期するには再度サインインする必要があります。</string>
     <string name="account_error_signin_required">最初にアカウントでサインインしてください。</string>
-    <string name="account_signin_create_title">サインイン / アカウント作成</string>
-    <string name="account_signin_create_desc">メールとパスワードを使用してアカウントを作成またはサインインします。</string>
-    <string name="account_generate_sync_desc">このデバイスでコードを生成し、他のデバイスがリンクできるようにします。</string>
-    <string name="account_enter_sync_desc">同期コードを使用してこのデバイスを別のデバイスにリンクします。</string>
-    <string name="account_signed_in_as">サインイン中のユーザー</string>
-    <string name="account_generate_sync_signed_in_desc">他のデバイスがこのアカウントと同期できるようにコードを作成します。</string>
-    <string name="account_unknown_device">不明なデバイス</string>
 
-    <string name="auth_signin_title">サインイン</string>
-    <string name="auth_signin_tv_disabled">TVでのメール/パスワード入力は無効です。QRサインインで続けてください</string>
-    <string name="auth_signin_qr_btn">QRで続ける</string>
     <string name="auth_email_hint">セルフホストサーバーのアカウントで直接サインインします。</string>
     <string name="auth_email_instruction">続けるにはメールアドレスとパスワードを入力してください。</string>
     <string name="auth_email_placeholder">メールアドレス</string>
@@ -2247,25 +2237,7 @@
     <string name="auth_qr_terms_prefix">サインアップ/ログインすることにより、以下に同意します:</string>
     <string name="auth_qr_terms_link">利用規約</string>
 
-    <string name="sync_generate_title">同期コードを生成</string>
-    <string name="sync_generate_subtitle">同期コードを保護するPINを作成してください。他のデバイスとコードを共有します</string>
-    <string name="sync_generate_code_label">同期コード</string>
-    <string name="sync_generate_instruction">このコードとPINを他のデバイスで入力してリンクしてください</string>
-    <string name="sync_generate_done">完了</string>
-    <string name="sync_generate_pin_label">PINを選択(4〜8文字)</string>
-    <string name="sync_generate_pin_placeholder">PINを入力</string>
-    <string name="sync_generate_generating">生成中\u2026</string>
-    <string name="sync_generate_code_btn">コードを生成</string>
 
-    <string name="sync_claim_title">デバイスをリンク</string>
-    <string name="sync_claim_subtitle">他のデバイスの同期コードとPINを入力してこのデバイスをリンクしてください</string>
-    <string name="sync_claim_success">デバイスのリンクに成功しました！アドオンとプラグインが同期されます</string>
-    <string name="sync_claim_done">完了</string>
-    <string name="sync_claim_code_label">同期コード</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">PINを入力</string>
-    <string name="sync_claim_linking">リンク中\u2026</string>
 
     <string name="plugin_readonly_notice">プライマリプロフィールのプラグインを使用しており、変更できません</string>
     <string name="plugin_repositories_section">リポジトリ (%1$d)</string>
@@ -2348,13 +2320,6 @@
     <string name="update_latest_version">最新バージョンを使用しています。</string>
     <string name="update_unknown_sources">続けるには不明なソースからのインストールを許可してください</string>
     <!-- AccountScreen -->
-    <string name="account_title">アカウント</string>
-    <string name="account_sign_in_description">サインインしてデバイス間でライブラリ、視聴進行状況、アドオン、プラグインを同期。ライブラリ同期はTraktが接続されていない場合はNuvio Syncを使用し、視聴進行状況はTraktまたはNuvio Syncのどちらかを使用できます</string>
-    <string name="account_sync_code_title">同期コード</string>
-    <string name="account_sync_code_description">アカウントを作成せずにデバイス間で同期</string>
-    <string name="account_linked_devices">リンク済みデバイス (%1$d)</string>
-    <string name="account_no_linked_devices">リンク済みデバイスなし</string>
-    <string name="account_unlink">リンク解除</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">エピソード評価を読み込み中...</string>
@@ -2384,7 +2349,6 @@
     <string name="nav_series">シリーズ</string>
     <string name="nav_settings">設定</string>
     <string name="action_select">選択</string>
-    <string name="settings_rounded_ui">丸みのあるUI</string>
 
     <string name="update_waiting_for_stable">次回の安定版リリースが利用可能になった時点で受け取ります</string>
     <string name="update_download_complete">ダウンロード完了。インストールの準備ができました</string>
@@ -2516,7 +2480,6 @@
     <string name="cd_emoji_option">絵文字 %1$s</string>
     <string name="cd_trailer_controls">予告編コントロール</string>
     <string name="cd_seek_bar">シークバー</string>
-    <string name="cd_unlink">リンク解除</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Traktロゴ</string>
     <string name="cd_trakt_qr">Trakt認証QR</string>

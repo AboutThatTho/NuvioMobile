@@ -1431,9 +1431,6 @@
     <string name="account_sign_out">Odhlásiť sa</string>
 
     
-    <string name="auth_signin_title">Prihlásiť sa</string>
-    <string name="auth_signin_tv_disabled">Zadávanie e-mailu/hesla na TV je vypnuté. Pokračujte prihlásením cez QR.</string>
-    <string name="auth_signin_qr_btn">Pokračovať cez QR</string>
 
     
     <string name="auth_qr_finishing">Dokončuje sa prihlásenie…</string>
@@ -1450,23 +1447,8 @@
     <string name="auth_qr_back">Späť</string>
 
     
-    <string name="sync_generate_title">Vygenerovať synchronizačný kód</string>
-    <string name="sync_generate_subtitle">Vytvorte PIN na ochranu synchronizačného kódu. Zdieľajte kód s ostatnými zariadeniami.</string>
-    <string name="sync_generate_code_label">Váš synchronizačný kód</string>
-    <string name="sync_generate_instruction">Zadajte tento kód a svoj PIN na druhom zariadení, aby ste ich prepojili.</string>
-    <string name="sync_generate_done">Hotovo</string>
-    <string name="sync_generate_pin_label">Vyberte PIN (4–8 znakov)</string>
-    <string name="sync_generate_pin_placeholder">Zadajte PIN</string>
 
     
-    <string name="sync_claim_title">Prepojiť zariadenie</string>
-    <string name="sync_claim_subtitle">Zadajte synchronizačný kód a PIN z druhého zariadenia, aby ste prepojili toto zariadenie.</string>
-    <string name="sync_claim_success">Zariadenie bolo úspešne prepojené! Vaše doplnky a pluginy sa teraz budú synchronizovať.</string>
-    <string name="sync_claim_done">Hotovo</string>
-    <string name="sync_claim_code_label">Synchronizačný kód</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Zadajte PIN</string>
 
     
     <string name="plugin_readonly_notice">Používajú sa pluginy primárneho profilu a nemožno ich meniť</string>
@@ -1538,13 +1520,6 @@
     <string name="update_downloading_ellipsis">Sťahuje sa…</string>
     <string name="update_unknown_sources">Povoľte inštalácie z neznámych zdrojov, aby ste mohli pokračovať.</string>
     
-    <string name="account_title">Účet</string>
-    <string name="account_sign_in_description">Prihláste sa, aby sa synchronizovala vaša knižnica, postup sledovania, doplnky a pluginy medzi zariadeniami. Synchronizácia knižnice používa Nuvio Sync, keď Trakt nie je pripojený, a postup sledovania môže používať Trakt alebo Nuvio Sync.</string>
-    <string name="account_sync_code_title">Synchronizačný kód</string>
-    <string name="account_sync_code_description">Synchronizujte medzi zariadeniami bez vytvorenia účtu.</string>
-    <string name="account_linked_devices">Prepojené zariadenia (%1$d)</string>
-    <string name="account_no_linked_devices">Žiadne prepojené zariadenia</string>
-    <string name="account_unlink">Odpojiť</string>
 
     
     <string name="ratings_loading">Načítavajú sa hodnotenia epizód...</string>
@@ -1576,7 +1551,6 @@
     <string name="nav_library">Knižnica</string>
     <string name="nav_settings">Nastavenia</string>
     <string name="action_select">Vybrať</string>
-    <string name="settings_rounded_ui">Zaoblené UI</string>
 
     <string name="update_download_complete">Sťahovanie dokončené. Pripravené na inštaláciu.</string>
     <string name="update_close">Zavrieť</string>
@@ -1592,18 +1566,8 @@
     <string name="profile_pin_current_required">Tento profil už má PIN. Zadajte aktuálny PIN pre jeho zmenu.</string>
 
     
-    <string name="account_signin_create_title">Prihlásiť sa / Vytvoriť účet</string>
-    <string name="account_signin_create_desc">Použite e-mail a heslo na vytvorenie alebo prihlásenie do účtu.</string>
-    <string name="account_generate_sync_desc">Vytvorte kód na tomto zariadení, aby sa k nemu mohli pripojiť ďalšie zariadenia.</string>
-    <string name="account_enter_sync_desc">Prepojte toto zariadenie s iným zariadením pomocou synchronizačného kódu.</string>
-    <string name="account_signed_in_as">Prihlásený ako</string>
-    <string name="account_generate_sync_signed_in_desc">Vytvorte kód, aby sa ďalšie zariadenia mohli synchronizovať s týmto účtom.</string>
-    <string name="account_unknown_device">Neznáme zariadenie</string>
 
     
-    <string name="sync_claim_linking">Prepája sa…</string>
-    <string name="sync_generate_generating">Generuje sa…</string>
-    <string name="sync_generate_code_btn">Generovať kód</string>
 
     
     <string name="search_no_results_title">Žiadne výsledky</string>
@@ -1712,7 +1676,6 @@
     <string name="cd_remove">Odstrániť</string>
     <string name="cd_preview">Náhľad</string>
     <string name="cd_test">Testovať</string>
-    <string name="cd_unlink">Odpojiť</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Trakt aktivačné QR</string>

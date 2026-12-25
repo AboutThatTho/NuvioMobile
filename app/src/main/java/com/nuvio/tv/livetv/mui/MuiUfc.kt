@@ -166,7 +166,7 @@ internal fun MuiUfcPage(
             // The hero at the top of the page: the event's wide picture behind, its poster, name, date and Watch.
             // The focus box wraps the clipped box (not the other way round): the ring is drawn outside the hero, and
             // a clip on the outside would cut it off, so a focused hero showed no ring at all.
-            MuiFocusBox(Modifier.fillMaxWidth().padding(end = if (rememberIsMobileView()) UPRIGHT_EDGE else 48.dp).height(236.dp), shape = RoundedCornerShape(24.dp), scale = 1f, card = true, onClick = { onOpen(next) }) { _ ->
+            MuiFocusBox(Modifier.fillMaxWidth().padding(end = if (rememberIsMobileView()) UPRIGHT_EDGE else 48.dp).height(236.dp), shape = RoundedCornerShape(24.dp), scale = 1f, card = true, onClick = { onOpen(next) }) { _ -> // theme-check: ok: the page's full-width picture
                 Box(
                     Modifier.fillMaxSize().clip(RoundedCornerShape(24.dp)).background(Brush.horizontalGradient(listOf(deepen(base), Mui.Card))),
                 ) {

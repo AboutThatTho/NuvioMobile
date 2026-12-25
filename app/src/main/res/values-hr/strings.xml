@@ -2148,17 +2148,7 @@
     <string name="account_sign_out_confirm_title">Odjaviti se?</string>
     <string name="account_sign_out_confirm_subtitle">Morat ćeš se ponovno prijaviti za sinkronizaciju biblioteke, napretka gledanja, dodataka i pluginova na ovom uređaju.</string>
     <string name="account_error_signin_required">Najprije se prijavi računom.</string>
-    <string name="account_signin_create_title">Prijava / stvaranje računa</string>
-    <string name="account_signin_create_desc">Koristi e-mail i lozinku za stvaranje računa ili prijavu.</string>
-    <string name="account_generate_sync_desc">Stvori kôd na ovom uređaju kako bi se drugi uređaji mogli povezati s njim.</string>
-    <string name="account_enter_sync_desc">Poveži ovaj uređaj s drugim uređajem pomoću koda za sinkronizaciju.</string>
-    <string name="account_signed_in_as">Prijava kao</string>
-    <string name="account_generate_sync_signed_in_desc">Stvori kôd kako bi se drugi uređaji mogli sinkronizirati s ovim računom.</string>
-    <string name="account_unknown_device">Nepoznati uređaj</string>
 
-    <string name="auth_signin_title">Prijava</string>
-    <string name="auth_signin_tv_disabled">Unos e-maila/lozinke na TV-u je onemogućen. Nastavi s QR prijavom.</string>
-    <string name="auth_signin_qr_btn">Nastavi s QR-om</string>
     <string name="auth_email_hint">Prijavi se izravno računom na svom vlastitom poslužitelju.</string>
     <string name="auth_email_instruction">Unesi e-mail i lozinku za nastavak.</string>
     <string name="auth_email_placeholder">E-mail adresa</string>
@@ -2223,25 +2213,7 @@
     <string name="auth_qr_terms_prefix">Registracijom / prijavom prihvaćam</string>
     <string name="auth_qr_terms_link">Uvjete</string>
 
-    <string name="sync_generate_title">Generiraj kôd za sinkronizaciju</string>
-    <string name="sync_generate_subtitle">Stvori PIN za zaštitu koda za sinkronizaciju. Podijeli kôd sa svojim drugim uređajima.</string>
-    <string name="sync_generate_code_label">Tvoj kôd za sinkronizaciju</string>
-    <string name="sync_generate_instruction">Za povezivanje unesi ovaj kôd i svoj PIN na drugom uređaju.</string>
-    <string name="sync_generate_done">Gotovo</string>
-    <string name="sync_generate_pin_label">Odaberi PIN (4-8 znakova)</string>
-    <string name="sync_generate_pin_placeholder">Unesi PIN</string>
-    <string name="sync_generate_generating">Generiranje\u2026</string>
-    <string name="sync_generate_code_btn">Generiraj kôd</string>
 
-    <string name="sync_claim_title">Poveži uređaj</string>
-    <string name="sync_claim_subtitle">Za povezivanje ovog uređaja unesi kôd za sinkronizaciju i PIN s drugog uređaja.</string>
-    <string name="sync_claim_success">Uređaj je uspješno povezan! Tvoji dodaci i pluginovi sada će se sinkronizirati.</string>
-    <string name="sync_claim_done">Gotovo</string>
-    <string name="sync_claim_code_label">Kôd za sinkronizaciju</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Unesi PIN</string>
-    <string name="sync_claim_linking">Povezivanje\u2026</string>
 
     <string name="plugin_readonly_notice">Koriste se pluginovi primarnog profila i ne mogu se mijenjati</string>
     <string name="plugin_repositories_section">Repozitoriji (%1$d)</string>
@@ -2324,13 +2296,6 @@
     <string name="update_latest_version">Koristiš najnoviju verziju.</string>
     <string name="update_unknown_sources">Dopusti instalacije iz nepoznatih izvora za nastavak.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Račun</string>
-    <string name="account_sign_in_description">Prijavi se za sinkronizaciju biblioteke, napretka gledanja, dodataka i pluginova na svim uređajima. Sinkronizacija biblioteke koristi Nuvio Sync kada Trakt nije povezan, a napredak gledanja može koristiti Trakt ili Nuvio Sync.</string>
-    <string name="account_sync_code_title">Kôd za sinkronizaciju</string>
-    <string name="account_sync_code_description">Sinkroniziraj uređaje bez stvaranja računa.</string>
-    <string name="account_linked_devices">Povezani uređaji (%1$d)</string>
-    <string name="account_no_linked_devices">Nema povezanih uređaja</string>
-    <string name="account_unlink">Odspoji</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Učitavanje ocjena epizoda...</string>
@@ -2356,7 +2321,6 @@
     <string name="nav_series">Serije</string>
     <string name="nav_settings">Postavke</string>
     <string name="action_select">Odaberi</string>
-    <string name="settings_rounded_ui">Zaobljeno sučelje</string>
 
     <string name="update_waiting_for_stable">Dobit ćeš sljedeće stabilno izdanje kada postane dostupno</string>
     <string name="update_download_complete">Preuzimanje dovršeno. Spremno za instalaciju.</string>
@@ -2477,7 +2441,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Kontrole trailera</string>
     <string name="cd_seek_bar">Traka za premotavanje</string>
-    <string name="cd_unlink">Odspoji</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Trakt logo</string>
     <string name="cd_trakt_qr">QR za aktivaciju Trakta</string>

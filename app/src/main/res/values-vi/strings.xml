@@ -2116,16 +2116,6 @@
     <string name="account_sign_out_confirm_title">Đăng xuất?</string>
     <string name="account_sign_out_confirm_subtitle">Bạn sẽ cần đăng nhập lại để đồng bộ thư viện, tiến trình xem, tiện ích và trình mở rộng trên thiết bị này.</string>
     <string name="account_error_signin_required">Đăng nhập bằng tài khoản trước.</string>
-    <string name="account_signin_create_title">Đăng nhập / Tạo tài khoản</string>
-    <string name="account_signin_create_desc">Sử dụng email và mật khẩu để tạo hoặc đăng nhập vào tài khoản.</string>
-    <string name="account_generate_sync_desc">Tạo một mã trên thiết bị này để các thiết bị khác bằng nó.</string>
-    <string name="account_enter_sync_desc">Liên kết thiết bị này với một thiết bị khác bằng mã đồng bộ.</string>
-    <string name="account_signed_in_as">Đã đăng nhập bằng</string>
-    <string name="account_generate_sync_signed_in_desc">Tạo một mã để các thiết bị khác có thể đồng bộ với tài khoản này.</string>
-    <string name="account_unknown_device">Thiết bị không rõ</string>
-    <string name="auth_signin_title">Đăng nhập</string>
-    <string name="auth_signin_tv_disabled">Tính năng nhập email/mật khẩu trên TV đã bị tắt. Tiếp tục bằng cách đăng nhập qua mã QR.</string>
-    <string name="auth_signin_qr_btn">Tiếp tục bằng mã QR</string>
     <string name="auth_email_hint">Đăng nhập trực tiếp bằng tài khoản trên máy chủ riêng của bạn.</string>
     <string name="auth_email_instruction">Nhập email và mật khẩu để tiếp tục.</string>
     <string name="auth_email_placeholder">Địa chỉ email</string>
@@ -2188,24 +2178,6 @@
     <string name="auth_qr_back">Quay lại</string>
     <string name="auth_qr_terms_prefix">Bằng việc đăng ký / đăng nhập, tôi đồng ý với</string>
     <string name="auth_qr_terms_link">Điều khoản sử dụng</string>
-    <string name="sync_generate_title">Tạo mã đồng bộ</string>
-    <string name="sync_generate_subtitle">Tạo mã PIN để bảo vệ mã đồng bộ. Chia sẻ mã với các thiết bị khác.</string>
-    <string name="sync_generate_code_label">Mã đồng bộ của bạn</string>
-    <string name="sync_generate_instruction">Nhập mã này và PIN trên thiết bị khác để liên kết chúng.</string>
-    <string name="sync_generate_done">Xong</string>
-    <string name="sync_generate_pin_label">Chọn mã PIN (4-8 ký tự)</string>
-    <string name="sync_generate_pin_placeholder">Nhập mã PIN</string>
-    <string name="sync_generate_generating">Đang tạo\u2026</string>
-    <string name="sync_generate_code_btn">Tạo mã</string>
-    <string name="sync_claim_title">Liên kết thiết bị</string>
-    <string name="sync_claim_subtitle">Nhập mã đồng bộ và mã PIN từ thiết bị khác của bạn để liên kết thiết bị này.</string>
-    <string name="sync_claim_success">Liên kết thiết bị thành công! Tiện ích và trình mở rộng của bạn sẽ đồng bộ ngay bây giờ.</string>
-    <string name="sync_claim_done">Xong</string>
-    <string name="sync_claim_code_label">Mã đồng bộ</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">Mã PIN</string>
-    <string name="sync_claim_pin_placeholder">Nhập mã PIN</string>
-    <string name="sync_claim_linking">Đang liên kết\u2026</string>
     <string name="plugin_readonly_notice">Đang dùng trình mở rộng của hồ sơ chính và không thể thay đổi</string>
     <string name="plugin_repositories_section">Kho lưu trữ (%1$d)</string>
     <string name="plugin_providers_section">Nhà cung cấp (%1$d)</string>
@@ -2282,13 +2254,6 @@
     <string name="update_latest_version">Bạn đang sử dụng phiên bản mới nhất.</string>
     <string name="update_unknown_sources">Cho phép cài đặt từ nguồn không xác định để tiếp tục.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Tài khoản</string>
-    <string name="account_sign_in_description">Đăng nhập để đồng bộ thư viện, tiến trình xem, tiện ích và trình mở rộng trên các thiết bị. Tính năng đồng bộ thư viện sử dụng Đồng bộ Nuvio khi chưa kết nối Trakt, còn tiến trình xem có thể sử dụng Trakt hoặc Đồng bộ Nuvio.</string>
-    <string name="account_sync_code_title">Mã đồng bộ</string>
-    <string name="account_sync_code_description">Đồng bộ giữa các thiết bị mà không cần tạo tài khoản.</string>
-    <string name="account_linked_devices">Thiết bị đã liên kết (%1$d)</string>
-    <string name="account_no_linked_devices">Không có thiết bị đã liên kết</string>
-    <string name="account_unlink">Hủy liên kết</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Đang tải điểm đánh giá các tập phim...</string>
     <string name="ratings_unavailable">Điểm đánh giá tập phim không có sẵn.</string>
@@ -2313,7 +2278,6 @@
     <string name="nav_series">Loạt phim</string>
     <string name="nav_settings">Cài đặt</string>
     <string name="action_select">Chọn</string>
-    <string name="settings_rounded_ui">Giao diện bo góc</string>
     <string name="update_waiting_for_stable">Bạn sẽ nhận bản phát hành ổn định tiếp theo khi có sẵn</string>
     <string name="update_download_complete">Tải xuống hoàn tất. Sẵn sàng cài đặt.</string>
     <string name="update_ready_closes">Tải xuống hoàn tất. Ứng dụng sẽ đóng trong khi cài đặt bản cập nhật, quá trình này có thể mất một phút. Vui lòng mở lại ứng dụng sau đó.</string>
@@ -2428,7 +2392,6 @@
     <string name="cd_emoji_option">Biểu tượng cảm xúc %1$s</string>
     <string name="cd_trailer_controls">Nút điều khiển trailer</string>
     <string name="cd_seek_bar">Thanh tua</string>
-    <string name="cd_unlink">Hủy liên kết</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Mã QR kích hoạt Trakt</string>

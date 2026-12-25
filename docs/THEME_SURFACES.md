@@ -7,7 +7,7 @@ Beside these, every screen's plain colours (`NuvioTheme.colors`, `Mui`) follow t
 
 ## Panels
 
-The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 83 in 58 files.
+The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV panels built on it). 79 in 55 files.
 
 - `./`
   - `MainSidebarLegacy.kt`
@@ -48,10 +48,6 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `P2pConsentDialog.kt`
   - `RewatchPromptOverlay.kt`
   - `TrackingAddonConsentDialog.kt`
-- `ui/screens/account/`
-  - `AuthSignInScreen.kt`
-  - `SyncCodeClaimScreen.kt`
-  - `SyncCodeGenerateScreen.kt`
 - `ui/screens/home/`
   - `HomeSettingsDrawer.kt`
 - `ui/screens/library/`
@@ -74,7 +70,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `ProfileSelectionEditor.kt` ×2
 - `ui/screens/settings/`
   - `LicensesAttributionsScreen.kt`
-  - `SettingsDesignSystem.kt` ×2
+  - `SettingsDesignSystem.kt`
   - `SupportersContributorsScreen.kt`
   - `ThemeSamplePage.kt`
   - `ThemeUploadPage.kt`
@@ -504,7 +500,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 109 in 57 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 106 in 56 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -546,7 +542,6 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `InstalledAppActionsDialog.kt`
   - `NuvioMenu.kt`
   - `NuvioTile.kt`
-  - `SidebarNavigation.kt`
   - `Skeletons.kt`
 - `ui/screens/calendar/`
   - `CalendarDayPanel.kt` ×2
@@ -571,12 +566,12 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `ProfileSelectionEditor.kt` ×2
 - `ui/screens/settings/`
   - `ButtonCaptureDialog.kt` ×2
-  - `SettingsDesignSystem.kt` ×2
+  - `SettingsDesignSystem.kt`
   - `SettingsPickerDialogs.kt`
   - `SettingsValueRows.kt`
 - `youtube/`
   - `NuTubeChannelPage.kt`
-  - `NuTubeComments.kt` ×2
+  - `NuTubeComments.kt`
   - `NuTubeSubscriptions.kt`
   - `NuTubeUprightPage.kt` ×2
   - `YouTubePlayerPanel.kt`
@@ -669,7 +664,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 175 in 81 files.
+Other values of the theme (`NuvioTheme.skin`). 176 in 82 files.
 
 - `./`
   - `MainActivity.kt`
@@ -765,6 +760,8 @@ Other values of the theme (`NuvioTheme.skin`). 175 in 81 files.
   - `TopBarEditor.kt` ×6
 - `ui/theme/`
   - `NuvioButtonColors.kt` ×2
+- `youtube/`
+  - `NuTubeChannelPage.kt`
 - `music/`
   - `MusicControls.kt` ×2
   - `MusicSpotifyCard.kt`

@@ -575,7 +575,7 @@ private fun ModernRowHeader(lists: List<PanelRowTab>, selected: PanelRowTab, pil
                     t.title, size = 11.sp, weight = FontWeight.SemiBold,
                     color = if (isSel) colors.OnSecondary else colors.TextSecondary, marquee = focused,
                     modifier = Modifier.height(24.dp)
-                        .nuvioTileLook(focused, shape, if (isSel) colors.Secondary else Color.White.copy(alpha = 0.08f))
+                        .nuvioTileLook(focused, shape, if (isSel) colors.Secondary else Color.White.copy(alpha = 0.08f)) // theme-check: ok: a pill in the player's bar
                         .padding(horizontal = 11.dp, vertical = 4.dp)
                         .widthIn(max = 170.dp)
                 ) }
@@ -591,7 +591,7 @@ private fun QuickTile(focused: Boolean, playing: Boolean, width: Dp, onTap: (() 
     Column(
         Modifier.width(width).height(50.dp)
             .then(if (onTap == null) Modifier else Modifier.mobileTap(onClick = onTap).spokenTap(androidx.compose.ui.semantics.Role.Button, onTap = onTap))
-            .nuvioTileLook(
+            .nuvioTileLook( // theme-check: ok: a pill in the player's bar
                 focused, shape,
                 when {
                     focused -> colors.FocusBackground

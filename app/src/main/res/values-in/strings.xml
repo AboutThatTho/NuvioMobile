@@ -1419,9 +1419,6 @@
     <string name="account_sign_out">Keluar</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Masuk</string>
-    <string name="auth_signin_tv_disabled">Entri email/kata sandi di TV dinonaktifkan. Lanjutkan dengan masuk QR.</string>
-    <string name="auth_signin_qr_btn">Lanjutkan dengan QR</string>
 
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Menyelesaikan masuk\u2026</string>
@@ -1438,23 +1435,8 @@
     <string name="auth_qr_back">Kembali</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Buat Kode Sinkronisasi</string>
-    <string name="sync_generate_subtitle">Buat PIN untuk melindungi kode sinkronisasi Anda. Bagikan kode tersebut ke perangkat lain Anda.</string>
-    <string name="sync_generate_code_label">Kode Sinkronisasi Anda</string>
-    <string name="sync_generate_instruction">Masukkan kode ini dan PIN Anda di perangkat lain untuk menautkannya.</string>
-    <string name="sync_generate_done">Selesai</string>
-    <string name="sync_generate_pin_label">Pilih PIN (4-8 karakter)</string>
-    <string name="sync_generate_pin_placeholder">Masukkan PIN</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Tautkan Perangkat</string>
-    <string name="sync_claim_subtitle">Masukkan kode sinkronisasi dan PIN dari perangkat lain Anda untuk menautkan perangkat ini.</string>
-    <string name="sync_claim_success">Perangkat berhasil ditautkan! Addon dan plugin Anda akan disinkronkan sekarang.</string>
-    <string name="sync_claim_done">Selesai</string>
-    <string name="sync_claim_code_label">Kode Sinkronisasi</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Masukkan PIN</string>
 
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Menggunakan plugin profil utama dan tidak dapat diubah</string>
@@ -1526,13 +1508,6 @@
     <string name="update_downloading_ellipsis">Mengunduh…</string>
     <string name="update_unknown_sources">Izinkan pemasangan dari sumber tidak dikenal untuk melanjutkan.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Akun</string>
-    <string name="account_sign_in_description">Masuk untuk menyinkronkan pustaka, progres tonton, addon, dan plugin di semua perangkat. Sinkronisasi pustaka menggunakan Nuvio Sync saat Trakt tidak terhubung, dan progres tonton dapat menggunakan Trakt atau Nuvio Sync.</string>
-    <string name="account_sync_code_title">Kode Sinkronisasi</string>
-    <string name="account_sync_code_description">Sinkronkan di semua perangkat tanpa membuat akun.</string>
-    <string name="account_linked_devices">Perangkat Tertaut (%1$d)</string>
-    <string name="account_no_linked_devices">Tidak ada perangkat tertaut</string>
-    <string name="account_unlink">Putuskan Tautan</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Memuat rating episode...</string>
@@ -1564,7 +1539,6 @@
     <string name="nav_library">Pustaka</string>
     <string name="nav_settings">Pengaturan</string>
     <string name="action_select">Pilih</string>
-    <string name="settings_rounded_ui">UI Membulat</string>
 
     <string name="update_download_complete">Unduhan selesai. Siap dipasang.</string>
     <string name="update_close">Tutup</string>
@@ -1580,18 +1554,8 @@
     <string name="profile_pin_current_required">Profil ini sudah memiliki PIN. Masukkan PIN saat ini untuk mengubahnya.</string>
 
     <!-- Account Screen -->
-    <string name="account_signin_create_title">Masuk / Buat Akun</string>
-    <string name="account_signin_create_desc">Gunakan email dan kata sandi untuk membuat atau masuk ke akun Anda.</string>
-    <string name="account_generate_sync_desc">Buat kode di perangkat ini agar perangkat lain dapat ditautkan.</string>
-    <string name="account_enter_sync_desc">Tautkan perangkat ini ke perangkat lain menggunakan kode sinkronisasi.</string>
-    <string name="account_signed_in_as">Masuk sebagai</string>
-    <string name="account_generate_sync_signed_in_desc">Buat kode agar perangkat lain dapat disinkronkan dengan akun ini.</string>
-    <string name="account_unknown_device">Perangkat Tidak Dikenal</string>
 
     <!-- Sync screens -->
-    <string name="sync_claim_linking">Menautkan\u2026</string>
-    <string name="sync_generate_generating">Membuat\u2026</string>
-    <string name="sync_generate_code_btn">Buat Kode</string>
 
     <!-- Search -->
     <string name="search_no_results_title">Tidak Ada Hasil</string>
@@ -1700,7 +1664,6 @@
     <string name="cd_remove">Hapus</string>
     <string name="cd_preview">Pratinjau</string>
     <string name="cd_test">Tes</string>
-    <string name="cd_unlink">Putuskan Tautan</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR aktivasi Trakt</string>

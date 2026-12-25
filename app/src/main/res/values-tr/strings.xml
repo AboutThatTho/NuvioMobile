@@ -2082,9 +2082,6 @@
     <string name="account_sign_out_confirm_subtitle">Bu cihazda kütüphane, izleme ilerlemesi, eklenti ve uzantıları eşitlemek için tekrar giriş yapman gerekir.</string>
 
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Oturum Aç</string>
-    <string name="auth_signin_tv_disabled">TV\'de E-Posta / Parola girişi devre dışı. QR ile Giriş sekmesinden devam edin.</string>
-    <string name="auth_signin_qr_btn">QR Kod ile Devam Et</string>
     <string name="auth_email_hint">Kendi sunucundaki hesabınla doğrudan giriş yap.</string>
     <string name="auth_email_instruction">Devam etmek için e-posta ve şifreni gir.</string>
     <string name="auth_email_placeholder">E-posta adresi</string>
@@ -2151,23 +2148,8 @@
     <string name="auth_qr_terms_link">Şartlar</string>
 
     <!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Senkronizasyon Kodu Oluştur</string>
-    <string name="sync_generate_subtitle">Senkronizasyon kodunuzu korumak için bir PIN oluşturun. Parolanızı diğer cihazlarda kullanabilirsiniz.</string>
-    <string name="sync_generate_code_label">Cihaz Eşleştirme Kodunuz</string>
-    <string name="sync_generate_instruction">Eşleştirme adresinden diğer cihazınızı bağlamak için bu kodu ve kendinize ait PIN\'i kullanın.</string>
-    <string name="sync_generate_done">Bitti</string>
-    <string name="sync_generate_pin_label">Bir PIN Belirleyin (4 ile 8 karakter arasında)</string>
-    <string name="sync_generate_pin_placeholder">PIN girin</string>
 
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Cihazı Bağla</string>
-    <string name="sync_claim_subtitle">Cihazınızı eşleştirmek için diğer cihazdan aldığınız senkronizasyon kodunu ve PIN\'i girin.</string>
-    <string name="sync_claim_success">Cihaz eşleştirildi. Eklenti ve uzantılarınız arka planda kopyalanacak.</string>
-    <string name="sync_claim_done">Bitti</string>
-    <string name="sync_claim_code_label">Senkronizasyon Kodu</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">PIN numarasını gir</string>
 
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Birincil profilin uzantıları eşleştirildi. Başka değişiklik yapmanız kısıtlanmıştır</string>
@@ -2245,13 +2227,6 @@
     <string name="update_latest_version">En güncel sürümü kullanıyorsun.</string>
     <string name="update_unknown_sources">Nuvio\'nun indirdiği eklentileri yüklayabilmek adına `Bilinmeyen kaynaklar` veya `Dışarıdan yükleme` iznine ihtiyaç var.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Hesap</string>
-    <string name="account_sign_in_description">Kütüphanenizi, izleme ilerlemenizi, eklenti ve uzantılarınızı cihazlar arasında eşleyin. Trakt bağlı değilken Nuvio Sync kullanılır.</string>
-    <string name="account_sync_code_title">Eşleştirme Kodu</string>
-    <string name="account_sync_code_description">Hesap oluşturmadan cihazlarınızı eşleyin.</string>
-    <string name="account_linked_devices">Bağlı Cihazlar (%1$d)</string>
-    <string name="account_no_linked_devices">Bağlı cihaz yok</string>
-    <string name="account_unlink">Bağlantıyı Kes</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Bölüm puanları yükleniyor...</string>
@@ -2283,7 +2258,6 @@
     <string name="nav_library">Kütüphanem</string>
     <string name="nav_settings">Ayarlar</string>
     <string name="action_select">Seç</string>
-    <string name="settings_rounded_ui">Yuvarlak Arayüz</string>
 
     <string name="update_waiting_for_stable">Sonraki kararlı sürüm yayınlandığında alacaksınız</string>
     <string name="update_download_complete">İndirme tamamlandı. Kurulum için hazır.</string>
@@ -2521,18 +2495,8 @@
     <string name="profile_pin_lock_removed_for_profile">%1$s için PIN kilidi kaldırıldı.</string>
 
     <!-- Account Screen -->
-    <string name="account_signin_create_title">Giriş Yap / Hesap Oluştur</string>
-    <string name="account_signin_create_desc">E-posta ve şifre ile hesabınıza giriş yapın ya da yeni hesap oluşturun.</string>
-    <string name="account_generate_sync_desc">Bu cihazda bir kod oluşturun, diğer cihazlar buna bağlansın.</string>
-    <string name="account_enter_sync_desc">Bir senkronizasyon koduyla bu cihazı başka bir cihaza bağlayın.</string>
-    <string name="account_signed_in_as">Giriş yapılan hesap</string>
-    <string name="account_generate_sync_signed_in_desc">Diğer cihazların bu hesapla senkronize olması için bir kod oluşturun.</string>
-    <string name="account_unknown_device">Bilinmeyen Cihaz</string>
 
     <!-- Sync screens -->
-    <string name="sync_claim_linking">Bağlanıyor...</string>
-    <string name="sync_generate_generating">Oluşturuluyor...</string>
-    <string name="sync_generate_code_btn">Kod Oluştur</string>
 
     <!-- Search -->
     <string name="search_no_results_title">Sonuç yok</string>
@@ -2666,7 +2630,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Fragman kontrolleri</string>
     <string name="cd_seek_bar">İlerleme çubuğu</string>
-    <string name="cd_unlink">Bağlantıyı kes</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Trakt logosu</string>
     <string name="cd_trakt_qr">Trakt etkinleştirme QR kodu</string>

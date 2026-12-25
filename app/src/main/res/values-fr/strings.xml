@@ -2117,16 +2117,6 @@
     <string name="account_sign_out_confirm_title">Se déconnecter&#160;?</string>
     <string name="account_sign_out_confirm_subtitle">Vous devrez vous reconnecter pour synchroniser la bibliothèque, la progression de visionnage, les addons et les plugins sur cet appareil.</string>
     <string name="account_error_signin_required">Connectez-vous d’abord avec un compte.</string>
-    <string name="account_signin_create_title">Se connecter / Créer un compte</string>
-    <string name="account_signin_create_desc">Utilisez votre adresse e-mail et votre mot de passe pour créer un compte ou vous y connecter.</string>
-    <string name="account_generate_sync_desc">Créez un code sur cet appareil pour que d’autres appareils puissent s’y associer.</string>
-    <string name="account_enter_sync_desc">Associez cet appareil à un autre à l’aide d’un code de synchronisation.</string>
-    <string name="account_signed_in_as">Connecté en tant que</string>
-    <string name="account_generate_sync_signed_in_desc">Créez un code pour que d’autres appareils puissent se synchroniser avec ce compte.</string>
-    <string name="account_unknown_device">Appareil inconnu</string>
-    <string name="auth_signin_title">Connexion</string>
-    <string name="auth_signin_tv_disabled">La saisie de l’adresse e-mail et du mot de passe sur TV est désactivée. Continuez avec la connexion par code QR.</string>
-    <string name="auth_signin_qr_btn">Continuer avec un code QR</string>
     <string name="auth_email_hint">Connectez-vous directement avec le compte de votre serveur auto-hébergé.</string>
     <string name="auth_email_instruction">Saisissez votre adresse e-mail et votre mot de passe pour continuer.</string>
     <string name="auth_email_placeholder">Adresse e-mail</string>
@@ -2189,24 +2179,6 @@
     <string name="auth_qr_back">Retour</string>
     <string name="auth_qr_terms_prefix">En m’inscrivant ou en me connectant, j’accepte les</string>
     <string name="auth_qr_terms_link">Conditions d’utilisation</string>
-    <string name="sync_generate_title">Générer un code de synchronisation</string>
-    <string name="sync_generate_subtitle">Créez un code PIN pour protéger votre code de synchronisation. Partagez ensuite ce code avec vos autres appareils.</string>
-    <string name="sync_generate_code_label">Votre code de synchronisation</string>
-    <string name="sync_generate_instruction">Saisissez ce code et votre code PIN sur votre autre appareil pour les associer.</string>
-    <string name="sync_generate_done">Terminé</string>
-    <string name="sync_generate_pin_label">Choisissez un code PIN (4 à 8 caractères)</string>
-    <string name="sync_generate_pin_placeholder">Saisir le code PIN</string>
-    <string name="sync_generate_generating">Génération en cours…</string>
-    <string name="sync_generate_code_btn">Générer le code</string>
-    <string name="sync_claim_title">Associer un appareil</string>
-    <string name="sync_claim_subtitle">Saisissez le code de synchronisation et le code PIN de votre autre appareil pour y associer celui-ci.</string>
-    <string name="sync_claim_success">Appareil associé avec succès&#160;! Vos addons et vos plugins seront désormais synchronisés.</string>
-    <string name="sync_claim_done">Terminé</string>
-    <string name="sync_claim_code_label">Code de synchronisation</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">Code PIN</string>
-    <string name="sync_claim_pin_placeholder">Saisir le code PIN</string>
-    <string name="sync_claim_linking">Association en cours…</string>
     <string name="plugin_readonly_notice">Utilise les plugins du profil principal et ne peut pas être modifié.</string>
     <string name="plugin_repositories_section">Dépôts (%1$d)</string>
     <string name="plugin_providers_section">Fournisseurs (%1$d)</string>
@@ -2283,13 +2255,6 @@
     <string name="update_latest_version">Vous utilisez la dernière version.</string>
     <string name="update_unknown_sources">Autorisez les installations depuis des sources inconnues pour continuer.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Compte</string>
-    <string name="account_sign_in_description">Connectez-vous pour synchroniser votre bibliothèque, votre progression de visionnage, vos addons et vos plugins entre vos appareils. La bibliothèque est synchronisée via Nuvio Sync lorsque Trakt n’est pas connecté, et la progression de visionnage peut utiliser Trakt ou Nuvio Sync.</string>
-    <string name="account_sync_code_title">Code de synchronisation</string>
-    <string name="account_sync_code_description">Synchronisez vos appareils sans créer de compte.</string>
-    <string name="account_linked_devices">Appareils associés (%1$d)</string>
-    <string name="account_no_linked_devices">Aucun appareil associé.</string>
-    <string name="account_unlink">Dissocier</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Chargement des notes des épisodes…</string>
     <string name="ratings_unavailable">Les notes des épisodes ne sont pas disponibles.</string>
@@ -2314,7 +2279,6 @@
     <string name="nav_series">Séries</string>
     <string name="nav_settings">Paramètres</string>
     <string name="action_select">Sélectionner</string>
-    <string name="settings_rounded_ui">Interface arrondie</string>
     <string name="update_waiting_for_stable">Vous recevrez la prochaine version stable dès qu’elle sera disponible.</string>
     <string name="update_download_complete">Téléchargement terminé. Prêt à installer.</string>
     <string name="update_ready_closes">Téléchargement terminé. L’application se ferme pendant l’installation de la mise à jour, ce qui peut prendre une minute. Rouvrez-la ensuite.</string>
@@ -2429,7 +2393,6 @@
     <string name="cd_emoji_option">Émoji %1$s</string>
     <string name="cd_trailer_controls">Commandes de la bande-annonce</string>
     <string name="cd_seek_bar">Barre de progression</string>
-    <string name="cd_unlink">Dissocier</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Code QR d’activation Trakt</string>

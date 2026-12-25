@@ -1224,9 +1224,6 @@
     <string name="account_loading_sync">Nalaganje podatkov o sinhronizaciji\u2026</string>
     <string name="account_sign_out">Odjava</string>
     <!-- AuthSignInScreen -->
-    <string name="auth_signin_title">Prijava</string>
-    <string name="auth_signin_tv_disabled">Vnos e-pošte/gesla na TV je onemogočen. Nadaljujte s prijavo QR.</string>
-    <string name="auth_signin_qr_btn">Nadaljuj s QR</string>
     <!-- AuthQrSignInScreen -->
     <string name="auth_qr_finishing">Dokončanje prijave\u2026</string>
     <string name="auth_qr_expires">Poteče v %1$s</string>
@@ -1241,22 +1238,7 @@
     <string name="auth_qr_continue">Nadaljuj</string>
     <string name="auth_qr_back">Nazaj</string>																															
 	<!-- SyncCodeGenerateScreen -->
-    <string name="sync_generate_title">Generiraj kodo za sinhronizacijo</string>
-    <string name="sync_generate_subtitle">Ustvarite PIN za zaščito vaše kode za sinhronizacijo. Delite kodo s svojimi drugimi napravami.</string>
-    <string name="sync_generate_code_label">Vaša koda za sinhronizacijo</string>
-    <string name="sync_generate_instruction">Vnesite to kodo in svoj PIN na drugi napravi, da ju povežete.</string>
-    <string name="sync_generate_done">Končano</string>
-    <string name="sync_generate_pin_label">Izberite PIN (4-8 znakov)</string>
-    <string name="sync_generate_pin_placeholder">Vnesite PIN</string>
     <!-- SyncCodeClaimScreen -->
-    <string name="sync_claim_title">Poveži napravo</string>
-    <string name="sync_claim_subtitle">Vnesite kodo za sinhronizacijo in PIN iz vaše druge naprave, da povežete to napravo.</string>
-    <string name="sync_claim_success">Naprava uspešno povezana! Vaši dodatki in vtičniki se bodo zdaj sinhronizirali.</string>
-    <string name="sync_claim_done">Končano</string>
-    <string name="sync_claim_code_label">Koda za sinhronizacijo</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Vnesite PIN</string>
     <!-- PluginScreen -->
     <string name="plugin_readonly_notice">Uporaba vtičnikov glavnega profila in se jih ne da spremeniti</string>
     <string name="plugin_repositories_section">Repozitoriji (%1$d)</string>
@@ -1322,13 +1304,6 @@
     <string name="update_downloading_ellipsis">Prenašanje…</string>																																																													  
 	<string name="update_unknown_sources">Dovolite namestitve iz neznanih virov za nadaljevanje.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Račun</string>
-    <string name="account_sign_in_description">Prijavite se za sinhronizacijo knjižnice, napredka gledanja, dodatkov in vtičnikov v vseh napravah. Knjižnica in napredek se sinhronizirata le, če Trakt ni povezan.</string>
-    <string name="account_sync_code_title">Koda za sinhronizacijo</string>
-    <string name="account_sync_code_description">Sinhronizirajte na več napravah brez ustvarjanja računa.</string>
-    <string name="account_linked_devices">Povezane naprave (%1$d)</string>
-    <string name="account_no_linked_devices">Ni povezanih naprav</string>
-    <string name="account_unlink">Odveži</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Nalaganje ocen epizod...</string>
     <string name="ratings_unavailable">Ocene epizod niso na voljo.</string>
@@ -1354,7 +1329,6 @@
     <string name="nav_library">Knjižnica</string>
 	<string name="nav_settings">Nastavitve</string>
 	<string name="action_select">Izberi</string>											
-	<string name="settings_rounded_ui">Zaobljen vmesnik</string>													  
     <string name="update_download_complete">Prenos je končan. Pripravljeno na namestitev.</string>
     <string name="update_close">Zapri</string>
     <string name="update_open_settings">Odpri nastavitve</string>
@@ -1369,17 +1343,7 @@
     <string name="profile_pin_current_required">Ta profil že ima kodo PIN. Za spremembo vnesite trenutno kodo PIN.</string>
 	
 	<!-- Account Screen -->					   
-	<string name="account_signin_create_title">Prijava / Ustvari račun</string>
-    <string name="account_signin_create_desc">Uporabite e-poštni naslov in geslo za ustvarjanje računa ali prijavo vanj.</string>
-    <string name="account_generate_sync_desc">Ustvarite kodo v tej napravi, da se lahko druge naprave povežejo z njo.</string>
-    <string name="account_enter_sync_desc">Povežite to napravo z drugo napravo z uporabo kode za sinhronizacijo.</string>
-    <string name="account_signed_in_as">Prijavljeni kot</string>
-    <string name="account_generate_sync_signed_in_desc">Ustvarite kodo, da se lahko druge naprave sinhronizirajo s tem računom.</string>
-    <string name="account_unknown_device">Neznana naprava</string>
 	<!-- Sync screens -->																												
-	<string name="sync_claim_linking">Povezovanje\u2026</string>
-    <string name="sync_generate_generating">Ustvarjanje\u2026</string>
-    <string name="sync_generate_code_btn">Ustvari kodo</string>
 	<!-- Search -->																													   
 	<string name="search_no_results_title">Ni rezultatov</string>
     <string name="search_no_results_subtitle">Poskusite iskati z drugimi ključnimi besedami</string>
@@ -1473,7 +1437,6 @@
     <string name="cd_remove">Odstrani</string>
     <string name="cd_preview">Predogled</string>
     <string name="cd_test">Preizkus</string>
-    <string name="cd_unlink">Odstrani povezavo</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logotip Trakt</string>
     <string name="cd_trakt_qr">QR za aktivacijo Trakt</string>

@@ -2029,16 +2029,6 @@
     <string name="account_sign_out_confirm_title">Terminar sessão?</string>
     <string name="account_sign_out_confirm_subtitle">Precisarás de iniciar sessão novamente para sincronizar a biblioteca, o progresso de visualização, as extensões e os plugins neste dispositivo.</string>
     <string name="account_error_signin_required">Inicie sessão com uma conta primeiro.</string>
-    <string name="account_signin_create_title">Iniciar sessão / Criar conta</string>
-    <string name="account_signin_create_desc">Use o e-mail e a palavra-passe para criar ou iniciar sessão na sua conta.</string>
-    <string name="account_generate_sync_desc">Crie um código neste dispositivo para que outros dispositivos se possam ligar a ele.</string>
-    <string name="account_enter_sync_desc">Ligue este dispositivo a outro dispositivo utilizando um código de sincronização.</string>
-    <string name="account_signed_in_as">Com sessão iniciada como</string>
-    <string name="account_generate_sync_signed_in_desc">Crie um código para que outros dispositivos possam sincronizar com esta conta.</string>
-    <string name="account_unknown_device">Dispositivo desconhecido</string>
-    <string name="auth_signin_title">Iniciar sessão</string>
-    <string name="auth_signin_tv_disabled">A introdução de e-mail/palavra-passe na TV está desativada. Continua com o início de sessão por QR.</string>
-    <string name="auth_signin_qr_btn">Continuar com QR</string>
     <string name="auth_email_hint">Inicie sessão diretamente com a conta no seu servidor autoalojado.</string>
     <string name="auth_email_instruction">Introduza o seu e-mail e palavra-passe para continuar.</string>
     <string name="auth_email_placeholder">Endereço de e-mail</string>
@@ -2101,24 +2091,6 @@
     <string name="auth_qr_back">Voltar</string>
     <string name="auth_qr_terms_prefix">Ao registar-me / iniciar sessão, concordo com os</string>
     <string name="auth_qr_terms_link">Termos</string>
-    <string name="sync_generate_title">Gerar código de sincronização</string>
-    <string name="sync_generate_subtitle">Crie um PIN para proteger o seu código de sincronização. Partilhe o código com os seus outros dispositivos.</string>
-    <string name="sync_generate_code_label">O seu código de sincronização</string>
-    <string name="sync_generate_instruction">Introduza este código e o seu PIN no seu outro dispositivo para os ligar.</string>
-    <string name="sync_generate_done">Concluído</string>
-    <string name="sync_generate_pin_label">Escolha um PIN (4 a 8 carateres)</string>
-    <string name="sync_generate_pin_placeholder">Introduzir PIN</string>
-    <string name="sync_generate_generating">A gerar\u2026</string>
-    <string name="sync_generate_code_btn">Gerar código</string>
-    <string name="sync_claim_title">Ligar dispositivo</string>
-    <string name="sync_claim_subtitle">Introduza o código de sincronização e o PIN do seu outro dispositivo para ligar este dispositivo.</string>
-    <string name="sync_claim_success">Dispositivo ligado com sucesso! As suas extensões e plugins serão agora sincronizados.</string>
-    <string name="sync_claim_done">Concluído</string>
-    <string name="sync_claim_code_label">Código de sincronização</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Introduzir PIN</string>
-    <string name="sync_claim_linking">A ligar\u2026</string>
     <string name="plugin_readonly_notice">A usar os plugins do perfil principal, não é possível alterar</string>
     <string name="plugin_repositories_section">Repositórios (%1$d)</string>
     <string name="plugin_providers_section">Fornecedores (%1$d)</string>
@@ -2195,13 +2167,6 @@
     <string name="update_latest_version">Está a utilizar a versão mais recente.</string>
     <string name="update_unknown_sources">Permite instalações de fontes desconhecidas para continuar.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Conta</string>
-    <string name="account_sign_in_description">Inicie sessão para sincronizar a sua biblioteca, progresso de visualização, extensões e plugins entre dispositivos. A sincronização da biblioteca usa a Sincronização Nuvio quando o Trakt não está ligado, e o progresso de visualização pode usar o Trakt ou a Sincronização Nuvio.</string>
-    <string name="account_sync_code_title">Código de sincronização</string>
-    <string name="account_sync_code_description">Sincroniza entre dispositivos sem criar uma conta.</string>
-    <string name="account_linked_devices">Dispositivos ligados (%1$d)</string>
-    <string name="account_no_linked_devices">Nenhum dispositivo ligado</string>
-    <string name="account_unlink">Desligar</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">A carregar classificações dos episódios...</string>
     <string name="ratings_unavailable">As classificações dos episódios estão indisponíveis.</string>
@@ -2222,7 +2187,6 @@
     <string name="nav_library">Biblioteca</string>
     <string name="nav_settings">Definições</string>
     <string name="action_select">Selecionar</string>
-    <string name="settings_rounded_ui">IU arredondada</string>
     <string name="update_waiting_for_stable">Receberás a próxima versão estável assim que estiver disponível</string>
     <string name="update_download_complete">Transferência concluída. Pronto a instalar.</string>
     <string name="update_ready_closes">Transferência concluída. A aplicação vai fechar enquanto a atualização é instalada, o que pode demorar cerca de um minuto. Abre-a novamente a seguir.</string>
@@ -2337,7 +2301,6 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Controlos do trailer</string>
     <string name="cd_seek_bar">Barra de progresso</string>
-    <string name="cd_unlink">Desligar</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logótipo do Trakt</string>
     <string name="cd_trakt_qr">QR de ativação do Trakt</string>

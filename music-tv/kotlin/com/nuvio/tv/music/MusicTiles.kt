@@ -62,7 +62,7 @@ internal fun MusicTallCard(item: ShelfItem, modifier: Modifier = Modifier, onCli
         modifier
             // The cover follows the poster size setting, as every Music card does.
             .width(rememberMusicCoverSize() + 20.dp)
-            .nuvioTileLook(focused, shape)
+            .nuvioTileLook(focused, shape) // theme-check: ok: its size comes from the poster size setting, or it is a wide card of text
             .onFocusChanged { focused = it.isFocused }
             .then(hold)
             .background(Brush.verticalGradient(listOf(lerp(tint, page, 0.35f), lerp(tint, page, 0.8f))))
@@ -187,7 +187,7 @@ internal fun MusicMixTile(title: String, subtitle: String, imageUrl: String?, mo
     Row(
         modifier
             .height(132.dp)
-            .nuvioTileLook(focused, shape)
+            .nuvioTileLook(focused, shape) // theme-check: ok: its size comes from the poster size setting, or it is a wide card of text
             .onFocusChanged { focused = it.isFocused }
             .background(Brush.horizontalGradient(listOf(lerp(tint, page, 0.5f), lerp(tint, page, 0.75f))))
             .clickable(interactionSource = null, indication = null, role = Role.Button, onClick = onClick)

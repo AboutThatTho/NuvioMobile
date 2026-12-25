@@ -1855,17 +1855,7 @@
     <string name="account_sign_out_confirm_title">登出？</string>
     <string name="account_sign_out_confirm_subtitle">您需要重新登录才能在此设备上同步媒体库、观看进度、扩展和插件。</string>
     <string name="account_error_signin_required">请先登录账户。</string>
-    <string name="account_signin_create_title">登录／创建账户</string>
-    <string name="account_signin_create_desc">使用电子邮件和密码创建或登录您的账户。</string>
-    <string name="account_generate_sync_desc">在此设备上创建代码，让其他设备可以链接到此设备。</string>
-    <string name="account_enter_sync_desc">使用同步码将此设备链接至其他设备。</string>
-    <string name="account_signed_in_as">已登录为</string>
-    <string name="account_generate_sync_signed_in_desc">创建代码，让其他设备可以与此账户同步。</string>
-    <string name="account_unknown_device">未知设备</string>
 
-    <string name="auth_signin_title">登录</string>
-    <string name="auth_signin_tv_disabled">电视上的电子邮件/密码输入已禁用。请继续使用 QR 码登录。</string>
-    <string name="auth_signin_qr_btn">继续使用 QR</string>
     <string name="auth_email_hint">直接使用您自托管服务器上的账户登录。</string>
     <string name="auth_email_instruction">输入您的电子邮件和密码以继续。</string>
     <string name="auth_email_placeholder">电子邮件地址</string>
@@ -1930,25 +1920,7 @@
     <string name="auth_qr_terms_prefix">注册/登录即表示我同意</string>
     <string name="auth_qr_terms_link">服务条款</string>
 
-    <string name="sync_generate_title">生成同步码</string>
-    <string name="sync_generate_subtitle">创建 PIN 以保护您的同步码。与其他设备分享此代码。</string>
-    <string name="sync_generate_code_label">您的同步码</string>
-    <string name="sync_generate_instruction">在其他设备上输入此代码和您的 PIN 以链接它们。</string>
-    <string name="sync_generate_done">完成</string>
-    <string name="sync_generate_pin_label">选择 PIN (4-8 个字符)</string>
-    <string name="sync_generate_pin_placeholder">输入 PIN</string>
-    <string name="sync_generate_generating">生成中…</string>
-    <string name="sync_generate_code_btn">生成代码</string>
 
-    <string name="sync_claim_title">链接设备</string>
-    <string name="sync_claim_subtitle">输入其他设备的同步码和 PIN 以链接此设备。</string>
-    <string name="sync_claim_success">设备链接成功！您的扩展和插件现在将同步。</string>
-    <string name="sync_claim_done">完成</string>
-    <string name="sync_claim_code_label">同步码</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">输入 PIN</string>
-    <string name="sync_claim_linking">链接中…</string>
 
     <string name="plugin_readonly_notice">使用主要用户的插件，无法更改</string>
     <string name="plugin_repositories_section">仓库 (%1$d)</string>
@@ -2030,13 +2002,6 @@
     <string name="update_latest_version">您正在使用最新版本。</string>
     <string name="update_unknown_sources">允许从未知来源安装以继续。</string>
     <!-- AccountScreen -->
-    <string name="account_title">账户</string>
-    <string name="account_sign_in_description">登录以在设备间同步您的媒体库、观看进度、扩展和插件。当 Trakt 未连接时，媒体库同步使用 Nuvio Sync，观看进度可使用 Trakt 或 Nuvio Sync。</string>
-    <string name="account_sync_code_title">同步码</string>
-    <string name="account_sync_code_description">无需创建账户即可跨设备同步。</string>
-    <string name="account_linked_devices">已链接的设备 (%1$d)</string>
-    <string name="account_no_linked_devices">没有已链接的设备</string>
-    <string name="account_unlink">取消链接</string>
 
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">正在加载剧集评分…</string>
@@ -2062,7 +2027,6 @@
     <string name="nav_library">媒体库</string>
     <string name="nav_settings">设置</string>
     <string name="action_select">选择</string>
-    <string name="settings_rounded_ui">圆角 UI</string>
 
     <string name="update_waiting_for_stable">下一个稳定版本发布时您将收到通知</string>
     <string name="update_download_complete">下载完成。准备安装。</string>
@@ -2171,7 +2135,6 @@
     <string name="cd_remove">移除</string>
     <string name="cd_preview">预览</string>
     <string name="cd_test">测试</string>
-    <string name="cd_unlink">取消链接</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Trakt 标志</string>
     <string name="cd_trakt_qr">Trakt 启用 QR</string>

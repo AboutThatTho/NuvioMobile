@@ -1607,16 +1607,6 @@
     <string name="account_sign_out_confirm_title">Të dalësh nga llogaria?</string>
     <string name="account_sign_out_confirm_subtitle">Do të duhet të hysh përsëri për të sinkronizuar bibliotekën, progresin e shikimit, shtesat dhe shtojcat në këtë pajisje.</string>
     <string name="account_error_signin_required">Hyr fillimisht me një llogari.</string>
-    <string name="account_signin_create_title">Hyr / Krijo llogari</string>
-    <string name="account_signin_create_desc">Përdor emailin dhe fjalëkalimin për të krijuar ose për t’u kyçur në llogari.</string>
-    <string name="account_generate_sync_desc">Krijo një kod në këtë pajisje që pajisjet e tjera të mund të lidhen me të.</string>
-    <string name="account_enter_sync_desc">Lidh këtë pajisje me një pajisje tjetër duke përdorur një kod sinkronizimi.</string>
-    <string name="account_signed_in_as">I kyçur si</string>
-    <string name="account_generate_sync_signed_in_desc">Krijo një kod që pajisjet e tjera të mund të sinkronizohen me këtë llogari.</string>
-    <string name="account_unknown_device">Pajisje e panjohur</string>
-    <string name="auth_signin_title">Hyr</string>
-    <string name="auth_signin_tv_disabled">Futja e emailit/fjalëkalimit në TV është çaktivizuar. Vazhdo me hyrjen QR.</string>
-    <string name="auth_signin_qr_btn">Vazhdo me QR</string>
     <string name="auth_email_hint">Hyr drejtpërdrejt me llogarinë në serverin tënd të vetë-hostuar.</string>
     <string name="auth_email_instruction">Shkruaj emailin dhe fjalëkalimin për të vazhduar.</string>
     <string name="auth_email_placeholder">Adresa e emailit</string>
@@ -1678,24 +1668,6 @@
     <string name="auth_qr_back">Kthehu</string>
     <string name="auth_qr_terms_prefix">Duke u regjistruar / kyçur, pajtohem me</string>
     <string name="auth_qr_terms_link">Kushtet</string>
-    <string name="sync_generate_title">Gjenero kod sinkronizimi</string>
-    <string name="sync_generate_subtitle">Krijo një PIN për të mbrojtur kodin e sinkronizimit. Ndaje kodin me pajisjet e tjera.</string>
-    <string name="sync_generate_code_label">Kodi yt i sinkronizimit</string>
-    <string name="sync_generate_instruction">Shkruaj këtë kod dhe PIN-in në pajisjen tjetër për t’i lidhur.</string>
-    <string name="sync_generate_done">U krye</string>
-    <string name="sync_generate_pin_label">Zgjidh një PIN (4-8 karaktere)</string>
-    <string name="sync_generate_pin_placeholder">Shkruaj PIN-in</string>
-    <string name="sync_generate_generating">Duke gjeneruar\u2026</string>
-    <string name="sync_generate_code_btn">Gjenero kodin</string>
-    <string name="sync_claim_title">Lidh pajisjen</string>
-    <string name="sync_claim_subtitle">Shkruaj kodin e sinkronizimit dhe PIN-in nga pajisja tjetër për ta lidhur këtë pajisje.</string>
-    <string name="sync_claim_success">Pajisja u lidh me sukses! Shtesat dhe shtojcat tani do të sinkronizohen.</string>
-    <string name="sync_claim_done">U krye</string>
-    <string name="sync_claim_code_label">Kodi i sinkronizimit</string>
-    <string name="sync_claim_code_placeholder">XXXX-XXXX-XXXX-XXXX-XXXX</string>
-    <string name="sync_claim_pin_label">PIN</string>
-    <string name="sync_claim_pin_placeholder">Shkruaj PIN-in</string>
-    <string name="sync_claim_linking">Duke lidhur\u2026</string>
     <string name="plugin_readonly_notice">Përdor shtojcat e profilit kryesor dhe nuk mund të ndryshohet</string>
     <string name="plugin_repositories_section">Depot (%1$d)</string>
     <string name="plugin_providers_section">Ofruesit (%1$d)</string>
@@ -1771,13 +1743,6 @@
     <string name="update_latest_version">Po përdor versionin më të fundit.</string>
     <string name="update_unknown_sources">Lejo instalimet nga burime të panjohura për të vazhduar.</string>
     <!-- AccountScreen -->
-    <string name="account_title">Llogaria</string>
-    <string name="account_sign_in_description">Hyr për të sinkronizuar bibliotekën, progresin e shikimit, shtesat dhe shtojcat në të gjitha pajisjet. Sinkronizimi i bibliotekës përdor Nuvio Sync kur Trakt nuk është i lidhur, ndërsa progresi i shikimit mund të përdorë Trakt ose Nuvio Sync.</string>
-    <string name="account_sync_code_title">Kodi i sinkronizimit</string>
-    <string name="account_sync_code_description">Sinkronizo ndërmjet pajisjeve pa krijuar llogari.</string>
-    <string name="account_linked_devices">Pajisjet e lidhura (%1$d)</string>
-    <string name="account_no_linked_devices">Nuk ka pajisje të lidhura</string>
-    <string name="account_unlink">Shkëput</string>
     <!-- EpisodeRatingsSection -->
     <string name="ratings_loading">Duke ngarkuar vlerësimet e episodeve...</string>
     <string name="ratings_unavailable">Vlerësimet e episodeve nuk janë të disponueshme.</string>
@@ -1796,7 +1761,6 @@
     <string name="nav_library">Biblioteka</string>
     <string name="nav_settings">Cilësimet</string>
     <string name="action_select">Zgjidh</string>
-    <string name="settings_rounded_ui">Ndërfaqe e rrumbullakosur</string>
     <string name="update_download_complete">Shkarkimi përfundoi. Gati për instalim.</string>
     <string name="update_close">Mbyll</string>
     <string name="update_open_settings">Hap Cilësimet</string>
@@ -1885,7 +1849,6 @@
     <string name="cd_remove">Hiq</string>
     <string name="cd_preview">Pamje paraprake</string>
     <string name="cd_test">Testo</string>
-    <string name="cd_unlink">Shkëput</string>
     <string name="cd_nuvio_logo">Nuvio Launcher</string>
     <string name="cd_trakt_logo">Logoja e Trakt</string>
     <string name="cd_trakt_qr">QR-ja e aktivizimit Trakt</string>
