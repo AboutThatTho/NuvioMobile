@@ -10,13 +10,9 @@ import com.nuvio.tv.ui.components.MenuButton
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.focusable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
-import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -31,9 +27,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Close
-import androidx.compose.material.icons.filled.Download
-import androidx.compose.material.icons.filled.DownloadDone
 import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material.icons.filled.Fullscreen
@@ -42,11 +35,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.Pause
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.PlaylistAdd
-import androidx.compose.material.icons.filled.Refresh
-import androidx.compose.material.icons.filled.Repeat
-import androidx.compose.material.icons.filled.RepeatOne
 import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Shuffle
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.SkipPrevious
 import androidx.compose.material.icons.outlined.Radio
@@ -61,7 +50,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
@@ -72,19 +60,16 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
-import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionOnScreen
@@ -94,6 +79,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.toSize
 import androidx.tv.material3.Text
@@ -103,9 +89,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.util.knownText
 import com.nuvio.tv.livetv.mui.MuiItem
 import com.nuvio.tv.livetv.mui.MuiMenu
-import com.nuvio.tv.livetv.ui.spokenSeekBar
 import com.nuvio.tv.mobile.behindStatusBar
-import com.nuvio.tv.radio.RadioLiveBar
 import com.nuvio.tv.radio.RadioNowPlayingBackdrop
 import com.nuvio.tv.radio.RadioNowPlayingInfo
 import com.nuvio.tv.radio.RadioSongLike
@@ -125,7 +109,7 @@ import kotlin.coroutines.cancellation.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private enum class NowPlayingTab(@androidx.annotation.StringRes val labelRes: Int) {
+internal enum class NowPlayingTab(@androidx.annotation.StringRes val labelRes: Int) {
     LYRICS(R.string.music_p2_lyrics),
     QUEUE(R.string.music_p2_up_next),
     INFO(R.string.music_p2_info)
@@ -146,7 +130,6 @@ internal fun MusicNowPlayingScreen(
     val state by MusicPlayer.state.collectAsState()
     val liked by MusicLibrary.liked.collectAsState()
     val playlists by MusicLibrary.playlists.collectAsState()
-    val downloads by MusicDownloads.state.collectAsState()
     val scope = rememberCoroutineScope()
     val lyricsViewModel = androidx.lifecycle.viewmodel.compose.viewModel<MusicLyricsViewModel> { MusicLyricsViewModel() }
     val lyricsState by lyricsViewModel.state.collectAsState()
@@ -155,22 +138,7 @@ internal fun MusicNowPlayingScreen(
     val station = song?.takeIf { RadioStation.isRadio(it) }
     val context = LocalContext.current
     val isLiked = if (station != null) rememberRadioLiked(station) else song?.videoId?.let { id -> liked.any { it.videoId == id } } == true
-    val downloadEntry = song?.videoId?.let { downloads.entry(it) }
-    val downloadStarting = song?.videoId?.let { downloads.starting.containsKey(it) } == true
-    val downloadActive = downloadStarting ||
-        downloadEntry?.status == MusicDownloadStatus.DOWNLOADING ||
-        downloadEntry?.status == MusicDownloadStatus.QUEUED ||
-        downloadEntry?.status == MusicDownloadStatus.PAUSED
-    val downloaded = downloadEntry?.status == MusicDownloadStatus.COMPLETE
-    val downloadProgress: Float? = when {
-        downloaded -> 1f
-        downloadStarting -> 0f
-        downloadEntry?.status == MusicDownloadStatus.DOWNLOADING ||
-            downloadEntry?.status == MusicDownloadStatus.QUEUED ||
-            downloadEntry?.status == MusicDownloadStatus.PAUSED ->
-            downloadEntry.progress
-        else -> null
-    }
+    val download = rememberSongDownload(song)
     val sizes = rememberNowPlayingSizes()
     val onPhone = com.nuvio.tv.mobile.rememberIsMobileView()
     val playFocus = remember { FocusRequester() }
@@ -193,9 +161,6 @@ internal fun MusicNowPlayingScreen(
     }
     val albumId = song?.albumId?.takeIf { it.isNotBlank() } ?: albumInfo?.first
     val albumName = song?.albumName?.takeIf { it.isNotBlank() } ?: albumInfo?.second
-    val canOpenAlbum = albumId != null && song?.localUri == null
-    val albumLabel = albumName?.takeIf { it.isNotBlank() }
-        ?: if (canOpenAlbum) stringResource(R.string.music_p2_album) else null
     val windowInfo = LocalWindowInfo.current
     val (tint, onArt) = rememberArtTint(song?.thumbnailUrl)
     val colors = tint?.let { lerp(it, MusicPalette.background, 0.6f) to it } ?: musicAuroraColors()
@@ -224,39 +189,18 @@ internal fun MusicNowPlayingScreen(
         }
     }
 
+    val like: () -> Unit = { if (station != null) RadioSongLike.toggleOnAir(context, station) else song?.let(MusicLikes::toggle) }
+    val openVideo: (() -> Unit)? = state.videoSong?.takeIf { state.videoAvailable && song?.localUri == null }?.let { video ->
+        {
+            MusicPlayer.pause()
+            onOpenMusicVideo(video, MusicPlayer.videoStartPositionMs())
+        }
+    }
+
     // The top right buttons, drawn again in the quick settings panel, which closes round them.
     val topButtons: @Composable () -> Unit = {
         MusicNuvioSize { GlassButtons { Row(horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)) {
-            if (song != null && song.localUri.isNullOrBlank()) {
-                MusicRoundButton(
-                    icon = when {
-                        downloaded -> Icons.Default.DownloadDone
-                        downloadActive || downloadStarting -> Icons.Default.Close
-                        downloadEntry?.status == MusicDownloadStatus.FAILED ->
-                            Icons.Default.Refresh
-                        else -> Icons.Default.Download
-                    },
-                    label = when {
-                        downloaded -> stringResource(R.string.music_p2_downloaded)
-                        downloadActive || downloadStarting -> stringResource(R.string.music_p2_cancel_download)
-                        downloadEntry?.status == MusicDownloadStatus.FAILED ->
-                            stringResource(R.string.music_p2_retry_download)
-                        else -> stringResource(R.string.music_p2_download_this_track)
-                    },
-                    active = downloaded,
-                    progress = downloadProgress,
-                    onClick = {
-                        when {
-                            downloaded -> Unit
-                            downloadActive || downloadStarting ->
-                                MusicDownloads.cancel(song.videoId)
-                            downloadEntry?.status == MusicDownloadStatus.FAILED ->
-                                MusicDownloads.retry(downloadEntry)
-                            else -> MusicDownloads.download(song)
-                        }
-                    }
-                )
-            }
+            download?.let { MusicRoundButton(it.icon, it.label, it.onClick, active = it.active, progress = it.progress) }
             if (station == null) MusicRoundButton(
                 icon = if (panels.lyricsExpanded) Icons.Default.FullscreenExit else Icons.Default.Fullscreen,
                 label = if (panels.lyricsExpanded) stringResource(R.string.music_p2_exit_canvas) else stringResource(R.string.music_p2_canvas_lyrics),
@@ -274,12 +218,23 @@ internal fun MusicNowPlayingScreen(
         } } }
     }
     var topButtonsAt by remember { mutableStateOf(Rect.Zero) }
-    settings?.invoke(MenuBar(topButtonsAt, topButtons))
+    var phoneButton by remember { mutableStateOf<(@Composable () -> Unit)?>(null) } // An upright phone has one button there.
+    settings?.invoke(MenuBar(topButtonsAt, phoneButton.takeIf { onPhone } ?: topButtons))
 
     Box(modifier.fillMaxSize().pageBackground(NuvioTheme.colors.Page)) {
         if (station != null) RadioNowPlayingBackdrop(station) else NowPlayingBackdrop(tint, song?.thumbnailUrl)
 
-        Column(Modifier.fillMaxSize().padding(horizontal = sizes.sidePadding, vertical = 14.dp)) {
+        if (onPhone) NowPlayingUpright(
+            state = state, lyrics = lyricsState, panels = panels, station = station,
+            album = albumName, liked = isLiked, download = download, playFocus = playFocus, onArt = onArt,
+            onLike = like, onClose = onClose, onOpenVideo = openVideo, onOpenSettings = onOpenSettings, onSettingsAt = { button, at -> phoneButton = button; topButtonsAt = at },
+            onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null,
+            onOpenAlbum = if (albumId != null && song?.localUri == null) ({ song?.let { onOpenAlbum(it.copy(albumId = albumId, albumName = albumName)) } }) else null,
+            info = {
+                if (station != null) RadioNowPlayingInfo(station)
+                else NowInfoPanel(song, albumId, albumName, onOpenArtist = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null, onOpenAlbum = onOpenAlbum)
+            }
+        ) else Column(Modifier.fillMaxSize().padding(horizontal = sizes.sidePadding, vertical = 14.dp)) {
             Row(
                 Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
@@ -293,20 +248,8 @@ internal fun MusicNowPlayingScreen(
                     )
                 }
                 Spacer(Modifier.width(14.dp))
-                val source = song?.let {
-                    state.playbackSource?.takeIf { name -> name.isNotBlank() }
-                        ?: when {
-                            station != null -> stringResource(R.string.radio_nav_label)
-                            it.videoId.startsWith("webdav:") -> stringResource(R.string.music_integrations_webdav)
-                            it.videoId.startsWith("navidrome:") -> stringResource(R.string.music_integrations_navidrome)
-                            it.videoId.startsWith(MusicEmbyStore.PREFIX) -> stringResource(R.string.music_emby_name)
-                            it.localUri != null || it.videoId.startsWith("local:") -> stringResource(R.string.music_p2_this_device)
-                            else -> "YouTube"
-                        }
-                }
                 Text(
-                    text = source?.let { stringResource(R.string.music_p2_playing_from_source, it.uppercase()) }
-                        ?: stringResource(R.string.music_p2_now_playing),
+                    text = playingFrom(state),
                     color = MusicLook.OnImage.copy(alpha = 0.62f),
                     fontSize = MusicType.Small,
                     letterSpacing = MusicType.LabelSpacing,
@@ -389,19 +332,12 @@ internal fun MusicNowPlayingScreen(
                                     Modifier.weight(1f, fill = false).then(if (canOpenArtist) Modifier.focusRequester(artistFocus) else Modifier),
                                     onClick = if (canOpenArtist) ({ song?.let(onOpenArtist) }) else null
                                 )
-                                albumLabel?.let { name ->
-                                    Text(" · ", color = MusicLook.OnImage.copy(alpha = 0.44f), fontSize = MusicType.Title)
-                                    NowPlayingLink(
-                                        name, stringResource(R.string.music_p2_open_album), Modifier.weight(1f, fill = false),
-                                        onClick = if (canOpenAlbum) ({ song?.let { onOpenAlbum(it.copy(albumId = albumId, albumName = name)) } }) else null
-                                    )
-                                }
                             }
                             // Room for the name over the highlighted button, clear of the artist.
                             Spacer(Modifier.height(20.dp))
                             CompositionLocalProvider(LocalControlLabelAbove provides true) { Row(
                                 verticalAlignment = Alignment.CenterVertically,
-                                horizontalArrangement = Arrangement.spacedBy(16.dp, if (onPhone) Alignment.CenterHorizontally else Alignment.Start),
+                                horizontalArrangement = Arrangement.spacedBy(16.dp),
                                 modifier = Modifier.fillMaxWidth().then(if (canOpenArtist) {
                                     Modifier.onPreviewKeyEvent { event ->
                                         if (event.type == KeyEventType.KeyDown &&
@@ -422,7 +358,7 @@ internal fun MusicNowPlayingScreen(
                                     label = if (isLiked) stringResource(R.string.music_p2_liked) else stringResource(R.string.music_p2_like),
                                     focusRequester = likeFocus,
                                     active = isLiked,
-                                    onClick = { if (station != null) RadioSongLike.toggleOnAir(context, station) else song?.let(MusicLikes::toggle) }
+                                    onClick = like
                                 )
                                 MenuButton({ if (song != null) panels.showPlaylistPicker = true }) { place, open ->
                                     Box(place) { MusicPlayerButton(Icons.Default.PlaylistAdd, stringResource(R.string.music_screen_playlist), open) }
@@ -435,49 +371,13 @@ internal fun MusicNowPlayingScreen(
                                         onClick = { song?.let { MusicPlayer.startRadio(it) } }
                                     )
                                 }
-                                if (state.videoAvailable && state.videoSong != null && song?.localUri == null) {
-                                    MusicPlayerButton(
-                                        icon = Icons.Outlined.Videocam,
-                                        label = stringResource(R.string.music_p2_music_video),
-                                        onClick = {
-                                            state.videoSong?.let { video ->
-                                                MusicPlayer.pause()
-                                                onOpenMusicVideo(video, MusicPlayer.videoStartPositionMs())
-                                            }
-                                        }
-                                    )
-                                }
+                                openVideo?.let { MusicPlayerButton(Icons.Outlined.Videocam, stringResource(R.string.music_p2_music_video), it) }
                             } }
 
-                            val duration = state.durationMs.coerceAtLeast(1L)
-                            if (station != null) RadioLiveBar() else NowSeekBar(
-                                progress = (state.positionMs.toFloat() / duration).coerceIn(0f, 1f),
-                                onSeekFraction = { fraction ->
-                                    MusicPlayer.seekTo((fraction * duration).toLong())
-                                },
-                                modifier = Modifier.fillMaxWidth().spokenSeekBar(state.positionMs, state.durationMs) { MusicPlayer.seekTo(it) }
-                            )
-                            Spacer(Modifier.height(4.dp))
-                            if (station == null) Row(
-                                Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Text(
-                                    text = formatMusicTime(state.positionMs),
-                                    color = MusicLook.OnImage.copy(alpha = 0.6f),
-                                    fontSize = MusicType.Tiny
-                                )
-                                Text(
-                                    text = formatMusicTime(state.durationMs),
-                                    color = MusicLook.OnImage.copy(alpha = 0.6f),
-                                    fontSize = MusicType.Tiny
-                                )
-                            }
-
+                            NowPlayingProgress(state, live = station != null)
                             Spacer(Modifier.height(4.dp))
                             Row(
                                 Modifier.fillMaxWidth(),
-                                horizontalArrangement = if (onPhone) Arrangement.Center else Arrangement.Start,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
                                 MusicPlayerButton(
@@ -492,25 +392,9 @@ internal fun MusicNowPlayingScreen(
                                 MusicPlayerButton(Icons.Default.SkipNext, stringResource(R.string.music_p2_next), onClick = { MusicPlayer.next() })
                                 if (station == null) {
                                     Spacer(Modifier.width(16.dp))
-                                    MusicPlayerButton(
-                                        Icons.Default.Shuffle,
-                                        stringResource(if (state.shuffle) R.string.music_p2_shuffle_on else R.string.music_p2_shuffle),
-                                        onClick = { MusicPlayer.setShuffle(!state.shuffle) },
-                                        active = state.shuffle
-                                    )
+                                    ShuffleButton(state)
                                     Spacer(Modifier.width(16.dp))
-                                    MusicPlayerButton(
-                                        if (state.repeatMode == RepeatMode.ONE) Icons.Default.RepeatOne else Icons.Default.Repeat,
-                                        stringResource(
-                                            when (state.repeatMode) {
-                                                RepeatMode.OFF -> R.string.music_p2_repeat
-                                                RepeatMode.ALL -> R.string.music_p2_repeat_all
-                                                RepeatMode.ONE -> R.string.music_p2_repeat_one
-                                            }
-                                        ),
-                                        onClick = { MusicPlayer.cycleRepeat() },
-                                        active = state.repeatMode != RepeatMode.OFF
-                                    )
+                                    RepeatButton(state)
                                 }
                             }
 
@@ -529,9 +413,9 @@ internal fun MusicNowPlayingScreen(
                     panel = { shape ->
                         Column(shape) {
                             MusicNuvioSize { GlassButtons {
-                                NuvioTabRow(compact = onPhone) {
+                                NuvioTabRow {
                                     tabs.forEach { tab ->
-                                        NuvioTab(stringResource(tab.labelRes), selected = nowTab == tab, onClick = { nowTab = tab }, compact = onPhone)
+                                        NuvioTab(stringResource(tab.labelRes), selected = nowTab == tab, onClick = { nowTab = tab })
                                     }
                                 }
                             } }
@@ -609,88 +493,17 @@ private fun NowPlayingBackdrop(tint: Color?, cover: String?) {
     }
 }
 
-private val LINK_ROOM = 6.dp
+internal val LINK_ROOM = 6.dp
 
-/** The song's artist or album: opens their page when there is one ([onClick]). */
+/** The song's artist: opens their page when there is one ([onClick]). [room]: above and below the name, in the highlight and for a finger. */
 @Composable
-private fun NowPlayingLink(name: String, opens: String, modifier: Modifier, onClick: (() -> Unit)?) {
+internal fun NowPlayingLink(name: String, opens: String, modifier: Modifier, onClick: (() -> Unit)?, room: Dp = 2.dp) {
     var focused by remember { mutableStateOf(false) }
     val color = if (focused) MusicPalette.accent else MusicLook.OnImage.copy(alpha = 0.78f)
     val link = if (onClick == null) Modifier else Modifier
         .musicHighlight(focused, RoundedCornerShape(8.dp))
         .onFocusChanged { focused = it.isFocused }
         .clickable(role = Role.Button, onClickLabel = opens, onClick = onClick)
-        .padding(horizontal = LINK_ROOM, vertical = 2.dp)
+        .padding(horizontal = LINK_ROOM, vertical = room)
     Text(name, color = color, fontSize = MusicType.Title, maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = modifier.then(link))
-}
-
-@Composable
-private fun NowSeekBar(
-    progress: Float,
-    onSeekFraction: (Float) -> Unit,
-    modifier: Modifier = Modifier
-) {
-    val seek by rememberUpdatedState(onSeekFraction)
-    val accent = MusicPalette.accent
-    var focused by remember { mutableStateOf(false) }
-    Canvas(
-        modifier
-            .fillMaxWidth()
-            .height(24.dp)
-            .onFocusChanged { focused = it.isFocused }
-            .onPreviewKeyEvent { event ->
-                if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
-                when (event.key) {
-                    Key.DirectionLeft -> {
-                        onSeekFraction((progress - 0.015f).coerceIn(0f, 1f))
-                        true
-                    }
-                    Key.DirectionRight -> {
-                        onSeekFraction((progress + 0.015f).coerceIn(0f, 1f))
-                        true
-                    }
-                    else -> false
-                }
-            }
-            .pointerInput(Unit) {
-                detectTapGestures { offset -> if (size.width > 0) seek((offset.x / size.width).coerceIn(0f, 1f)) }
-            }
-            .pointerInput(Unit) {
-                detectHorizontalDragGestures { change, _ ->
-                    change.consume()
-                    if (size.width > 0) seek((change.position.x / size.width).coerceIn(0f, 1f))
-                }
-            }
-            .focusable()
-    ) {
-        val centerY = size.height / 2f
-        val clamped = progress.coerceIn(0f, 1f)
-        val knobX = (size.width * clamped).coerceIn(7.dp.toPx(), size.width - 7.dp.toPx())
-        drawLine(
-            color = MusicLook.OnImage.copy(alpha = 0.16f),
-            start = Offset(0f, centerY),
-            end = Offset(size.width, centerY),
-            strokeWidth = 4.dp.toPx(),
-            cap = StrokeCap.Round
-        )
-        drawLine(
-            color = MusicLook.OnImage.copy(alpha = if (focused) 1f else 0.92f),
-            start = Offset(0f, centerY),
-            end = Offset(knobX, centerY),
-            strokeWidth = 4.dp.toPx(),
-            cap = StrokeCap.Round
-        )
-        if (focused) {
-            drawCircle(
-                color = accent.copy(alpha = 0.28f),
-                radius = 12.dp.toPx(),
-                center = Offset(knobX, centerY)
-            )
-        }
-        drawCircle(
-            color = MusicLook.OnImage,
-            radius = 6.dp.toPx(),
-            center = Offset(knobX, centerY)
-        )
-    }
 }

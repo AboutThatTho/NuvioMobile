@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import com.music.bitchord.data.model.Song
@@ -21,9 +22,12 @@ import com.nuvio.tv.radio.RadioLibrary
 import com.nuvio.tv.radio.RadioStation
 import com.nuvio.tv.radio.prepareRadio
 
-/** Now Playing's Pin button, and for a radio [song] its station's Favorite and Collections buttons before it. */
+/** Now Playing's Pin button, and for a radio [song] its station's Favorite and Collections buttons before it. [button] draws one: its icon, name and whether it is on. */
 @Composable
-internal fun MusicNowPlayingPins(song: Song) {
+internal fun MusicNowPlayingPins(
+    song: Song,
+    button: @Composable (ImageVector, String, Boolean, () -> Unit) -> Unit = { icon, label, on, onClick -> MusicPlayerButton(icon, label, onClick, active = on) }
+) {
     val context = LocalContext.current
     remember(context) { MusicHomePins.init(context) }
     val pins by MusicHomePins.pins.collectAsState()
@@ -36,25 +40,11 @@ internal fun MusicNowPlayingPins(song: Song) {
         // A station that has played is in Recently Played, with its country and genres.
         val station = remember(id, recents) { RadioLibrary.find(id) ?: RadioStation(id, song.title, song.localUri.orEmpty(), song.thumbnailUrl) }
         val saved = favorites.any { it.id == id }
-        MusicPlayerButton(
-            active = saved,
-            icon = if (saved) Icons.Default.Star else Icons.Default.StarBorder,
-            label = stringResource(if (saved) R.string.radio_favorited else R.string.radio_favorite),
-            onClick = { RadioLibrary.toggleFavorite(station) }
-        )
-        MusicPlayerButton(
-            icon = Icons.Outlined.CreateNewFolder,
-            label = stringResource(R.string.radio_collections),
-            onClick = { collecting = true }
-        )
+        button(if (saved) Icons.Default.Star else Icons.Default.StarBorder, stringResource(if (saved) R.string.radio_favorited else R.string.radio_favorite), saved) { RadioLibrary.toggleFavorite(station) }
+        button(Icons.Outlined.CreateNewFolder, stringResource(R.string.radio_collections), false) { collecting = true }
         if (collecting) RadioCollectionsMenu(station, onClose = { collecting = false })
     }
     val pin = remember(song.videoId) { MusicHomePin.of(song) }
     val pinned = pins.any { it.key == pin.key }
-    MusicPlayerButton(
-        active = pinned,
-        icon = if (pinned) Icons.Default.PushPin else Icons.Outlined.PushPin,
-        label = stringResource(if (pinned) R.string.music_pinned else R.string.music_pin),
-        onClick = { MusicHomePins.toggle(context, pin) }
-    )
+    button(if (pinned) Icons.Default.PushPin else Icons.Outlined.PushPin, stringResource(if (pinned) R.string.music_pinned else R.string.music_pin), pinned) { MusicHomePins.toggle(context, pin) }
 }

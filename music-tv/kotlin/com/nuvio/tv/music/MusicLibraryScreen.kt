@@ -48,7 +48,7 @@ internal fun MusicLocalPlaylistScreen(
     val backFocus = remember { FocusRequester() }
     val (tint, onArt) = rememberArtTint(songs.firstNotNullOfOrNull { it.thumbnailUrl })
     val listState = rememberLazyListState()
-    pageArt.Show(photo = null, tint = tint, list = listState)
+    pageArt.Show(photo = null, tint = tint, list = listState, onBack = onBack)
 
     LaunchedEffect(playlist.id) {
         focusSoon(if (songs.isEmpty()) backFocus else playFocus)

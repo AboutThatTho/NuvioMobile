@@ -109,7 +109,7 @@ One app, three layouts. Only `MobileMode.kt` decides which, so no screen works i
 | `livetv/sports/SportsPicker.kt` | Phone: stacked header, sports as a chip row, 2-wide team grid, status-bar padding |
 | `livetv/ui/LiveTvGuideScreen.kt`, `LiveTvGuideGrid.kt`, `LiveTvGuideScale.kt` | Phone: logos-only channel column, small header, no preview, 90-minute window |
 | `youtube/YouTubeScreen.kt`, `YouTubeScreenContent.kt` | Upright: the tabs, then Search and the profile on one line; Search opens over it; the page is `MobileNuTubePages` |
-| `music/MusicScreen.kt`, `music/MusicHomeScreen.kt` | Phone: tab pill scrolls beside the buttons; smaller hero record; hero buttons wrap |
+| `music/MusicScreen.kt`, `music/MusicHomeScreen.kt` | Phone: tabs scroll beside the buttons (Back in their place on an album, playlist or list), what is playing along the bottom; Now Playing's window keeps clear of the clock and camera; smaller hero record; hero buttons wrap |
 | `mobile/MobileTuning.kt` | New `mobileSp(tv, mobile)` text-size helper |
 | `ui/screens/home/ModernHomeCarouselCard.kt` | No focus glow on a phone |
 | `ui/screens/home/ModernHomeContent.kt`, `HeroLanding.kt`, `ui/components/HeroCarousel.kt` | Either way up: swipe the hero to change title (`mobileHeroSwipe`); the hero scrolls away with the rows (`HeroPeek.touchScroll` for the full one) and its buttons take taps |

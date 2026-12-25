@@ -225,6 +225,22 @@ class MusicPagesTest {
         check { MusicListenBrainzCard {} }
     }
 
+    @Test fun `now playing, with only the artist under the name`() {
+        val field = MusicPlayerStore::class.java.getDeclaredField("_state").apply { isAccessible = true }
+        @Suppress("UNCHECKED_CAST")
+        (field.get(MusicPlayer) as kotlinx.coroutines.flow.MutableStateFlow<MusicPlayerStore.State>).value =
+            MusicPlayerStore.State(song = song(3).copy(albumId = "MPRE3", albumName = "The Album"), queue = (3..9).map(::song), index = 0, isPlaying = true, positionMs = 22_000, durationMs = 225_000)
+        var shown by mutableStateOf(true)
+        asTelevision()
+        compose.setContent { NuvioTheme { if (shown) MusicTextTheme { CompositionLocalProvider(LocalInputModeManager provides remote) { MusicNowPlayingScreen(remember { NowPlayingPanels() }, {}, {}, null, { _, _ -> }, {}, {}) } } } }
+        settle()
+        compose.picture("tv now playing")
+        assertEquals(0, compose.onAllNodes(hasText("The Album")).fetchSemanticsNodes().size)
+        compose.onNodeWithText("Artist 3").assertExists()
+        shown = false // It leaves the page before Music closes
+        settle()
+    }
+
     @Test
     fun `the hero takes its picks from the first shelves in turn, each once`() {
         val again = HomeShelf("Again", listOf(album(0), album(9)))

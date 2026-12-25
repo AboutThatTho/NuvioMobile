@@ -54,6 +54,13 @@ Everything since 1.3.0-beta.1.
 - A backup file now also keeps your remote's button shortcuts and the navigation sounds choice.
 - Setup Sync and backups now include Discover: your ratings, the channels you made, saved questions and its settings, for each profile. What two devices have is combined, and Discover has its own switch in Setup Sync.
 - Music's quick settings open as one shape around the buttons at the top, like nuTube's.
+- Phones, and tablets held upright: Music's player has a new layout, with the artwork large in the middle, the line being sung under the song, and the player's buttons at the bottom.
+- Phones, and tablets held upright: Music's player keeps clear of the clock and the camera at the top of the screen.
+- Phones, and tablets held upright: Lyrics, Up Next and Info open in place of the artwork, and Download, Pin, Radio, Open Artist, Open Album and Music Settings are behind the three dots.
+- Phones, and tablets held upright: what is playing is a bar at the bottom of Music's pages, with Play and Pause, instead of a button at the top left.
+- Phones, and tablets held upright: Liked Songs, albums and playlists have one line at the top, with Back first, instead of three buttons under each other.
+- Phones, and tablets held upright: Music's filter rows fade out at the edge instead of being cut off.
+- Music's player shows only the artist under the song's name. The album is in Info, and on phones at the top.
 
 ## 1.3.0-beta.1
 
