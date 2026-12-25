@@ -642,6 +642,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioSettingsDrop.kt`: SettingsButtonPlace, rememberSettingsButton(), NuvioSettingsDropDown(), endCircle()
 - `NuvioTabs.kt`: NuvioTab(), NuvioTabSurface(), NuvioTabLook(), NUVIO_TAB_LIFT_ROOM, NUVIO_TAB_ROUND, nuvioLift(), NuvioTabRow(), NuvioSubTab(), NUVIO_SUB_TAB_HEIGHT, skinTabFill(), +3
 - `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioPosterRing(), nuvioPosterLift(), nuvioCardGlow(), nuvioTileLook(), NuvioTile(), NuvioRowCard(), outsideOutline()
+- `OpenLink.kt`: openLink(), OpenLinkButton(), openLinkLabel(), shownLink()
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale()
 - `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), distanceToStart(), distanceToEnd()
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
@@ -1376,6 +1377,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioRowPartsTest.kt`: NuvioRowPartsTest
 - `NuvioSettingsDropTest.kt`: NuvioSettingsDropTest
 - `NuvioTileTest.kt`: NuvioTileTest
+- `OpenLinkTest.kt`: OpenLinkTest
 - `PageCardChoicesTest.kt`: PageCardChoicesTest
 - `ScrollEdgeFadeTest.kt`: ScrollEdgeFadeTest
 
@@ -3248,7 +3250,6 @@ shared helpers: `docs/HELPERS.md`.
 - `MonochromePosterPlaceholder.kt`: MonochromePosterPlaceholder()
 - `NuvioDialog.kt`: NuvioDialog()
 - `NuvioScrollDefaults.kt`: NuvioScrollDefaults
-- `OpenLink.kt`: openLink(), OpenLinkButton(), openLinkLabel(), shownLink()
 - `P2pConsentDialog.kt`: P2pConsentDialog()
 - `PlaceholderShimmer.kt`: rememberPlaceholderShimmerOffsetState(), placeholderCardShimmer()
 - `PlayManualOverrideDialog.kt`: PlayManualOverrideDialog()

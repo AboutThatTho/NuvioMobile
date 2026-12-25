@@ -129,7 +129,7 @@ class CrashReportActivity : Activity() {
             gravity = Gravity.END
             setPadding(0, dp(12), 0, 0)
             server?.url?.let { link ->
-                addView(Button(this@CrashReportActivity).apply {
+                addView(Button(this@CrashReportActivity).apply { // theme-check: ok: the crash screen stands without the app's theme
                     text = getString(R.string.app_action_open)
                     setOnClickListener { openLink(link) }
                 })

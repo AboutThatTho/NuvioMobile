@@ -303,11 +303,11 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 195 in 51 files.
+`NuvioMenuRow`. 196 in 51 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
-  - `CamerasPanel.kt` ×16
+  - `CamerasPanel.kt` ×17
 - `launcher/`
   - `SidebarPageMenu.kt` ×2
 - `livetv/calendar/`
@@ -594,7 +594,7 @@ Light edge of a small control at rest (`skinControlBorder`). 4 in 4 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 37 in 13 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 35 in 13 files.
 
 - `./`
   - `MainSidebarLegacy.kt` ×3
@@ -602,7 +602,7 @@ Highlighted entry (`skinNavFill`, `skinNavContent`). 37 in 13 files.
 - `ui/components/`
   - `NuvioPlayerParts.kt` ×2
 - `ui/screens/account/`
-  - `AuthQrSignInScreen.kt` ×8
+  - `AuthQrSignInScreen.kt` ×6
 - `ui/screens/detail/`
   - `EpisodesSeasonTabs.kt` ×2
 - `ui/screens/party/`
