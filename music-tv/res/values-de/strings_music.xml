@@ -67,7 +67,6 @@
     <string name="music_p2_cancel">Abbrechen</string>
     <string name="music_p2_cancel_download">Download abbrechen</string>
     <string name="music_p2_canvas_lyrics">Leinwandtexte</string>
-    <string name="music_p2_catalogue_track">Katalogtitel</string>
     <string name="music_p2_choose_download_on_an_album">Wählen Sie „Herunterladen“ für ein Album, eine Wiedergabeliste oder einen Titel, um es offline zu halten.</string>
     <string name="music_p2_close">Schließen</string>
     <string name="music_p2_collection">SAMMLUNG</string>
@@ -83,11 +82,9 @@
     <string name="music_p2_download_this_track">Diesen Titel herunterladen</string>
     <string name="music_p2_downloaded">Heruntergeladen</string>
     <string name="music_p2_drive">Drive</string>
-    <string name="music_p2_duration">Dauer</string>
     <string name="music_p2_exit_canvas">Leinwand verlassen</string>
     <string name="music_p2_featured">Empfohlen</string>
     <string name="music_p2_finding_the_tv_s_network">Die Netzwerkadresse des TV wird ermittelt…</string>
-    <string name="music_p2_format">Format</string>
     <string name="music_p2_google_drive_connected">Google Drive verbunden</string>
     <string name="music_p2_google_sign_in_qr_code">Google Anmeldecode QR</string>
     <string name="music_p2_info">Info</string>
@@ -109,7 +106,6 @@
     <string name="music_p2_no_music_yet">Noch keine Musik</string>
     <string name="music_p2_no_results">Keine Ergebnisse</string>
     <string name="music_p2_no_songs_yet">Noch keine Lieder</string>
-    <string name="music_p2_not_liked">Gefällt mir nicht</string>
     <string name="music_p2_nothing_downloaded_yet">Noch nichts heruntergeladen</string>
     <string name="music_p2_nothing_playing">Nichts spielt</string>
     <string name="music_p2_nothing_to_play">Nichts zum Abspielen</string>
@@ -152,13 +148,10 @@
     <string name="music_p2_shuffle">Zufallswiedergabe</string>
     <string name="music_p2_shuffle_on">Zufallswiedergabe an</string>
     <string name="music_p2_sign_in_to_youtube_music">Melden Sie sich bei YouTube Music an</string>
-    <string name="music_p2_single">Single</string>
     <string name="music_p2_songs_you_like_on_youtube">Songs, die Ihnen auf YouTube Music gefallen, werden hier angezeigt.</string>
     <string name="music_p2_songs_you_like_will_appear">Songs, die Ihnen gefallen, werden hier angezeigt.</string>
-    <string name="music_p2_source">Quelle</string>
     <string name="music_p2_stop">Stopp</string>
     <string name="music_p2_stop_sharing">Freigabe beenden</string>
-    <string name="music_p2_streaming">Streaming</string>
     <string name="music_p2_the_music_service_didn_t">Der Musikdienst hat nichts zurückgeschickt. Überprüfen Sie die Verbindung und versuchen Sie es erneut.</string>
     <string name="music_p2_the_page_lists_every_local">Die Seite listet jeden lokalen Titel mit individuellen Download-Links und einer Schaltfläche „Alle herunterladen“ (.zip) auf. Lassen Sie TV während der Übertragung auf diesem Bildschirm.</string>
     <string name="music_p2_the_queue_starts_over_when">Wenn dieser endet, beginnt die Warteschlange von vorne.</string>
@@ -167,12 +160,10 @@
     <string name="music_p2_this_page_didn_t_list">Auf dieser Seite wurden keine Titel aufgelistet.</string>
     <string name="music_p2_tracks_you_play_will_appear">Die von Ihnen abgespielten Titel werden hier angezeigt.</string>
     <string name="music_p2_transfer_to_a_computer">Auf einen Computer übertragen</string>
-    <string name="music_p2_unknown_artist">Unbekannter Künstler</string>
     <string name="music_p2_up_next">Als nächstes</string>
     <string name="music_p2_upload">Hochladen</string>
     <string name="music_p2_upload_local_music">Lokale Musik hochladen</string>
     <string name="music_p2_uploads_local_tracks_to_a">Lädt lokale Titel in einen Ordner „Nuvio Music“ in Ihrem eigenen Drive hoch.</string>
-    <string name="music_p2_video_upload">Video-Upload</string>
     <string name="music_p2_waiting">Warten…</string>
     <string name="music_p2_waiting_for_approval">Warten auf Genehmigung…</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">Warten auf Wi-Fi. Downloads werden in einem nicht getakteten Netz fortgesetzt.</string>
@@ -563,4 +554,7 @@
     <string name="music_welcome_skip_hint">"Beides geht später über die Konto- und Einstellungstasten"</string>
     <string name="music_column_song">"Song"</string>
     <string name="music_column_time">"Dauer"</string>
+    <string name="music_latest_release">"Neueste Veröffentlichung"</string>
+    <string name="music_about_artist">"Über den Künstler"</string>
+    <string name="music_more_from">"Mehr von %1$s"</string>
 </resources>

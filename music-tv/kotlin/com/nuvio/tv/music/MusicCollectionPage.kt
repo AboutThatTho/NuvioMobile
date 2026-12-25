@@ -1,7 +1,5 @@
 package com.nuvio.tv.music
 
-import com.nuvio.tv.mobile.behindStatusBar
-import androidx.compose.ui.graphics.luminance
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -46,22 +44,28 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Icon
+import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.music.bitchord.data.model.Song
 import com.nuvio.tv.R
-import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.mobile.behindStatusBar
 import com.nuvio.tv.mobile.rememberIsCompact
+import com.nuvio.tv.mobile.rememberIsMobileView
+import com.nuvio.tv.ui.components.SynopsisDescription
+import com.nuvio.tv.ui.components.SynopsisOverlay
 import com.nuvio.tv.ui.util.spokenHeading
+import kotlin.math.roundToInt
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import kotlin.math.roundToInt
 
 /*
  * The pieces every page about one collection shares (an album, a playlist, an artist, Liked Songs, History): its
@@ -109,7 +113,7 @@ internal fun MusicPageBackdrop(art: MusicPageArt) {
     val there by animateFloatAsState(if (art.photo != null || art.tint != null) 1f else 0f, tween(220))
     val page = MusicPalette.background
     val fading = Modifier.graphicsLayer { alpha = there * art.shown }
-    if (art.photo != null) MusicPhotoBackdrop(art.photo, fading)
+    if (art.photo != null) MusicPhotoBackdrop(art.photo, fading, whole = !rememberIsMobileView(), person = true)
     else Crossfade(art.tint, Modifier.fillMaxWidth().height(WASH_HEIGHT).behindStatusBar().then(fading), animationSpec = tween(300)) { tint ->
         Box(
             Modifier.fillMaxSize().background(
@@ -138,6 +142,8 @@ internal fun MusicCollectionHeader(
 ) {
     val upright = rememberIsMobileView()
     val art = if (rememberIsCompact()) 150.dp else 220.dp
+    var reading by remember(title) { mutableStateOf(false) }
+    if (reading) MusicNuvioSize { SynopsisOverlay(title, description, onDismiss = { reading = false }) }
     val picture: @Composable () -> Unit = {
         if (cover != null) Box(
             Modifier.size(art).drawBehind {
@@ -174,14 +180,9 @@ internal fun MusicCollectionHeader(
             }
             if (description.isNotBlank()) {
                 Spacer(Modifier.height(8.dp))
-                Text(
-                    text = description,
-                    color = MusicPalette.textSecondary,
-                    fontSize = MusicType.Small,
-                    lineHeight = MusicType.SmallLine,
-                    maxLines = 3,
-                    overflow = TextOverflow.Ellipsis
-                )
+                MusicNuvioSize {
+                    SynopsisDescription(description, onShowFullDescription = { reading = true }, maxLines = 2, style = MaterialTheme.typography.bodyLarge)
+                }
             }
             Spacer(Modifier.height(18.dp))
             MusicActions(actions)
@@ -189,10 +190,11 @@ internal fun MusicCollectionHeader(
     }
     Column(modifier.fillMaxWidth().padding(horizontal = 26.dp)) {
         MusicBackButton(onBack, Modifier.focusRequester(backFocus))
-        Spacer(Modifier.height(if (cover == null && !upright) 84.dp else 14.dp))
+        // An artist's name stands under the face, a fifth of the way down the page.
+        Spacer(Modifier.height(if (cover == null) (LocalConfiguration.current.screenHeightDp * 0.2f).dp else 14.dp))
         if (upright || cover == null) Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             picture()
-            words(Modifier.fillMaxWidth(if (upright) 1f else 0.62f))
+            words(Modifier.fillMaxWidth(if (upright) 1f else 0.52f))
         } else Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(30.dp)) {
             picture()
             words(Modifier.weight(1f))

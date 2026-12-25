@@ -29,9 +29,7 @@
     <string name="music_p2_repeat">"Lặp lại"</string>
     <string name="music_p2_results">"Kết quả"</string>
     <string name="music_p2_retry_download">"Thử tải lại"</string>
-    <string name="music_p2_source">"Nguồn"</string>
     <string name="music_p2_stop">"Dừng"</string>
-    <string name="music_p2_streaming">"Phát trực tuyến"</string>
     <string name="music_p2_this_device">"Thiết bị này"</string>
     <string name="music_p2_up_next">"Tập tiếp theo"</string>
     <string name="music_p2_waiting_for_approval">"Đang chờ phê duyệt…"</string>
@@ -144,7 +142,6 @@
     <string name="music_p2_allow_storage_access_above_to">"Cho phép truy cập bộ nhớ ở trên để chia sẻ nhạc trên máy."</string>
     <string name="music_p2_artist">"Nghệ sĩ"</string>
     <string name="music_p2_canvas_lyrics">"Lời bài hát trên canvas"</string>
-    <string name="music_p2_catalogue_track">"Bài hát trong danh mục"</string>
     <string name="music_p2_choose_download_on_an_album">"Chọn Tải xuống trên album, danh sách phát hoặc bài hát để nghe ngoại tuyến."</string>
     <string name="music_p2_collection">"BỘ SƯU TẬP"</string>
     <string name="music_p2_copy_to_google_drive">"Sao chép vào Google Drive"</string>
@@ -154,11 +151,9 @@
     <string name="music_p2_download_rest">"Tải phần còn lại"</string>
     <string name="music_p2_download_this_track">"Tải bài này"</string>
     <string name="music_p2_drive">"Drive"</string>
-    <string name="music_p2_duration">"Thời lượng"</string>
     <string name="music_p2_exit_canvas">"Thoát canvas"</string>
     <string name="music_p2_featured">"Nổi bật"</string>
     <string name="music_p2_finding_the_tv_s_network">"Đang tìm địa chỉ mạng của TV…"</string>
-    <string name="music_p2_format">"Định dạng"</string>
     <string name="music_p2_google_drive_connected">"Đã kết nối Google Drive"</string>
     <string name="music_p2_google_sign_in_qr_code">"Mã QR đăng nhập Google"</string>
     <string name="music_p2_info">"Thông tin"</string>
@@ -179,7 +174,6 @@
     <string name="music_p2_no_music_yet">"Chưa có nhạc"</string>
     <string name="music_p2_no_results">"Không có kết quả"</string>
     <string name="music_p2_no_songs_yet">"Chưa có bài hát"</string>
-    <string name="music_p2_not_liked">"Chưa thích"</string>
     <string name="music_p2_nothing_downloaded_yet">"Chưa tải gì xuống"</string>
     <string name="music_p2_nothing_to_play">"Không có gì để phát"</string>
     <string name="music_p2_now_playing">"ĐANG PHÁT"</string>
@@ -214,7 +208,6 @@
     <string name="music_p2_shuffle">"Trộn bài"</string>
     <string name="music_p2_shuffle_on">"Đang trộn bài"</string>
     <string name="music_p2_sign_in_to_youtube_music">"Đăng nhập YouTube Music"</string>
-    <string name="music_p2_single">"Đĩa đơn"</string>
     <string name="music_p2_songs_you_like_on_youtube">"Bài hát bạn thích trên YouTube Music sẽ hiện ở đây."</string>
     <string name="music_p2_songs_you_like_will_appear">"Bài hát bạn thích sẽ hiện ở đây."</string>
     <string name="music_p2_stop_sharing">"Dừng chia sẻ"</string>
@@ -225,11 +218,9 @@
     <string name="music_p2_this_page_didn_t_list">"Trang này không liệt kê bài hát nào."</string>
     <string name="music_p2_tracks_you_play_will_appear">"Bài hát bạn phát sẽ hiện ở đây."</string>
     <string name="music_p2_transfer_to_a_computer">"Chuyển sang máy tính"</string>
-    <string name="music_p2_unknown_artist">"Nghệ sĩ không xác định"</string>
     <string name="music_p2_upload">"Tải lên"</string>
     <string name="music_p2_upload_local_music">"Tải nhạc trên máy lên"</string>
     <string name="music_p2_uploads_local_tracks_to_a">"Tải các bài trên máy lên thư mục “Nuvio Music” trong Drive của bạn."</string>
-    <string name="music_p2_video_upload">"Tải video lên"</string>
     <string name="music_p2_waiting">"Đang chờ…"</string>
     <string name="music_p2_waiting_for_wi_fi_downloads">"Đang chờ Wi-Fi. Việc tải sẽ tiếp tục khi có mạng không giới hạn dung lượng."</string>
     <string name="music_p2_working">"Đang xử lý…"</string>

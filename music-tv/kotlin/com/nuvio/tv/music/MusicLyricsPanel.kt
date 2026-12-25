@@ -164,8 +164,8 @@ private fun ColumnScope.UntimedLyrics(lines: List<LyricLine>, size: LyricsSize) 
         item(key = "lyrics-untimed") {
             Text(
                 text = stringResource(R.string.music_p2_lyrics_aren_t_time_synced),
-                color = MusicPalette.textMuted,
-                fontSize = MusicType.Tiny
+                color = MusicLook.OnImage.copy(alpha = 0.6f),
+                fontSize = MusicType.Small
             )
         }
         itemsIndexed(lines, key = { index, _ -> index }) { _, line ->
