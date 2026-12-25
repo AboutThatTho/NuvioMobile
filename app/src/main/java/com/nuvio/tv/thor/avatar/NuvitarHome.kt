@@ -180,7 +180,7 @@ fun NuvitarHome(nav: NavHostController?, portrait: (@Composable BoxScope.(Avatar
                 Spacer(Modifier.width(16.dp))
                 ThorText(clockText(now), 19.sp, Color.White, FontWeight.SemiBold, tabular = true)
             }
-            Column(Modifier.padding(start = Thor.PageX, top = h * 0.08f).widthIn(max = w * 0.42f)) {
+            Column(Modifier.padding(start = Thor.PageX, top = h * 0.08f).widthIn(max = w * 0.52f)) {
                 Text(
                     name?.let { stringResource(R.string.thor_home_cinema_of, it) } ?: stringResource(R.string.thor_home_cinema),
                     color = Color.White, fontSize = 54.sp, fontFamily = androidx.tv.material3.MaterialTheme.typography.bodyMedium.fontFamily, fontWeight = FontWeight.Black, lineHeight = 56.sp, maxLines = 2,
