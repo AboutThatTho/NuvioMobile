@@ -33,15 +33,15 @@ import com.nuvio.tv.core.qr.QrCodeGenerator
 import com.nuvio.tv.ui.util.spokenHeading
 
 @Composable
-internal fun SignInPanel(account: YouTubeAccountState, onCancel: () -> Unit) {
+internal fun SignInPanel(account: YouTubeAccountState, onReturn: () -> Unit, onCancel: () -> Unit) {
     val qr = remember(account.activateLink) {
         account.activateLink?.let { link ->
             runCatching { QrCodeGenerator.generate(link, 480, margin = 1).asImageBitmap() }.getOrNull()
         }
     }
-    if (com.nuvio.tv.mobile.rememberIsMobileView()) { // Code boxes and a tappable link on a phone, no QR
+    if (com.nuvio.tv.mobile.rememberIsMobileView() || com.nuvio.tv.mobile.rememberIsPhoneDevice()) { // YouTube's page opens by itself on a phone, no QR
         Box(Modifier.fillMaxSize(), Alignment.Center) {
-            com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.nutube_sign_in_title), stringResource(R.string.nutube_phone_code_hint, account.url), account.url, account.activateLink, account.code.orEmpty(), stringResource(R.string.nutube_waiting_approval), stringResource(R.string.action_cancel), onCancel)
+            com.nuvio.tv.mobile.MobileSignIn(stringResource(R.string.nutube_sign_in_title), "YouTube", account.activateLink, account.code.orEmpty(), onReturn, onCancel)
         }
         return
     }

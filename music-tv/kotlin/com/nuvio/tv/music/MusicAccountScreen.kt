@@ -74,6 +74,7 @@ internal fun MusicAccountScreen(
     account: YouTubeAccountState,
     onClose: () -> Unit,
     onSignIn: () -> Unit,
+    onCheckSignIn: () -> Unit,
     onCancelSignIn: () -> Unit,
     onSelectAccount: (Int) -> Unit,
     onAddAccount: () -> Unit,
@@ -106,7 +107,7 @@ internal fun MusicAccountScreen(
             Spacer(Modifier.height(18.dp))
 
             when {
-                account.code != null -> SignInCodePanel(account, onCancelSignIn, firstActionFocus)
+                account.code != null -> SignInCodePanel(account, onCheckSignIn, onCancelSignIn, firstActionFocus)
                 account.signedIn -> AccountsPanel(
                     account = account,
                     onSelectAccount = onSelectAccount,
@@ -123,6 +124,7 @@ internal fun MusicAccountScreen(
 @Composable
 private fun SignInCodePanel(
     account: YouTubeAccountState,
+    onReturn: () -> Unit,
     onCancel: () -> Unit,
     firstActionFocus: FocusRequester
 ) {
@@ -133,18 +135,12 @@ private fun SignInCodePanel(
     }
 
     if (rememberIsPhoneDevice()) {
-        MobileSignIn(
-            title = stringResource(R.string.music_p2_sign_in_to_youtube_music),
-            hint = stringResource(R.string.music_account_go_and_enter, account.url),
-            linkLabel = account.url,
-            link = account.activateLink ?: account.url,
-            code = account.code.orEmpty(),
-            waiting = stringResource(R.string.music_account_waiting_approve),
-            cancelLabel = stringResource(R.string.action_cancel),
-            onCancel = onCancel,
-            textColor = MusicPalette.text,
-            mutedColor = MusicPalette.textMuted
-        )
+        Box(Modifier.fillMaxWidth(), Alignment.TopCenter) {
+            MobileSignIn(
+                title = stringResource(R.string.music_p2_sign_in_to_youtube_music), site = "YouTube", link = account.activateLink,
+                code = account.code.orEmpty(), onReturn = onReturn, onCancel = onCancel
+            )
+        }
         return
     }
 

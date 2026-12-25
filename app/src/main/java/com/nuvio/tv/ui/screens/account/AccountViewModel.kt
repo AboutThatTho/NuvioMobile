@@ -366,6 +366,7 @@ class AccountViewModel @Inject constructor(
                 authManager.exchangeTvLoginSession(code = code, deviceNonce = nonce, traceId = traceId).fold(
                     onSuccess = {
                         Log.d(TAG, "QR_LOGIN[${traceId ?: "-"}] exchange ok elapsedMs=${SystemClock.elapsedRealtime() - startedAtMs}")
+                        com.nuvio.tv.mobile.SignInPage.comeBack(context)
                         pullRemoteData().onFailure { e ->
                             Log.e(TAG, "QR_LOGIN[${traceId ?: "-"}] exchange pullRemoteData failed, continuing error=${e.diagnosticSummary()}", e)
                         }
@@ -379,6 +380,7 @@ class AccountViewModel @Inject constructor(
                             if (activeQrLoginTraceId == traceId) startQrLoginPolling()
                             return@fold
                         }
+                        com.nuvio.tv.mobile.SignInPage.comeBack(context)
                         _uiState.update {
                             it.copy(
                                 isLoading = false,
@@ -643,6 +645,7 @@ class AccountViewModel @Inject constructor(
                     "expired", "used", "cancelled" -> {
                         Log.w(TAG, "QR_LOGIN[${traceId ?: "-"}] poll attempt=$attempt terminal status=$normalizedStatus")
                         cancelQrLoginPolling()
+                        com.nuvio.tv.mobile.SignInPage.comeBack(context)
                     }
                 }
             },
@@ -651,6 +654,7 @@ class AccountViewModel @Inject constructor(
                 // A phone app loses its connection while the browser is in front: only an answer from Nuvio ends the wait.
                 if (e is IOException) return@fold
                 cancelQrLoginPolling()
+                com.nuvio.tv.mobile.SignInPage.comeBack(context)
                 _uiState.update { it.copy(error = userFriendlyError(e)) }
             }
         )

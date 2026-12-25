@@ -19,6 +19,12 @@
         <intent>
             <action android:name="android.settings.SETTINGS" />
         </intent>
+        <!-- The person's browser, for sign-in pages on phones (mobile/SignInPage). -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
     </queries>
 
     <uses-permission android:name="android.permission.INTERNET" />

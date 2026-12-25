@@ -10,7 +10,9 @@ import androidx.compose.ui.test.performScrollTo
 import com.nuvio.tv.ui.screens.account.AccountUiState
 import com.nuvio.tv.ui.testing.assertTapsFit
 import com.nuvio.tv.ui.theme.NuvioTheme
+import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
+import org.robolectric.Shadows.shadowOf
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Rule
@@ -68,6 +70,15 @@ class MobileWelcomeTest {
         show(firstRun = false)
         button("Back").performScrollTo().performClick()
         assertEquals(listOf("link", "leave"), calls)
+    }
+
+    @Test fun `Nuvio's page opens by itself, once, and the button opens it again`() {
+        fun opened() = generateSequence { shadowOf(ApplicationProvider.getApplicationContext<android.app.Application>()).nextStartedActivity }.map { it.dataString }.toList()
+        show(firstRun = false, AccountUiState(qrLoginUserCode = "ABCD1234", qrLoginUrl = "https://example.com/link?code=ABCD1234"))
+        compose.waitForIdle()
+        assertEquals(listOf("https://example.com/link?code=ABCD1234"), opened())
+        button("Open nuvio.tv/link").performScrollTo().performClick()
+        assertEquals(1, opened().size)
     }
 
     @Test @Config(qualifiers = "el-w320dp-h640dp-port") fun `nothing on the code page is cut off on a small phone`() {
