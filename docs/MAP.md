@@ -1381,6 +1381,10 @@ shared helpers: `docs/HELPERS.md`.
 - `RadioLibraryTest.kt`: RadioLibraryTest
 - `RadioStationTest.kt`: RadioStationTest
 
+## app/src/test/java/com/nuvio/tv/thor
+
+- `ThorScreenshots.kt`: ThorScreenshots
+
 ## app/src/test/java/com/nuvio/tv/ui/components
 
 - `CardFitTest.kt`: CardFitTest
