@@ -20,7 +20,7 @@ const val NUVIO_CHANNELS_GROUP = "Nuvio Channels"
  * synced or edited: the lineups live here. Titles are found on Cinemeta by IMDb id, or by name and year (the answer
  * is remembered on the TV).
  */
-internal object NuvioChannels {
+object NuvioChannels {
     /** A show or film on a channel: found by its IMDb id, or on Cinemeta by name and year. */
     data class Pick(val title: String, val year: Int? = null, val imdb: String? = null)
 
@@ -124,12 +124,12 @@ internal object NuvioChannels {
     private val http by lazy { OkHttpClient.Builder().connectTimeout(15, TimeUnit.SECONDS).readTimeout(30, TimeUnit.SECONDS).build() }
     private var prefs: SharedPreferences? = null
 
-    fun init(context: Context) {
+    internal fun init(context: Context) {
         if (prefs == null) prefs = context.applicationContext.getSharedPreferences("nuvio_channels", Context.MODE_PRIVATE)
     }
 
     /** A Titles list's items: each pick found on Cinemeta, in the lineup's order. Picks that can't be found are left out. */
-    suspend fun items(ref: ListRef.Titles): List<ListItem> = withContext(Dispatchers.IO) {
+    internal suspend fun items(ref: ListRef.Titles): List<ListItem> = withContext(Dispatchers.IO) {
         ref.picks.mapNotNull { pick ->
             runCatching { idFor(pick, ref.type) }.getOrNull()?.let { id ->
                 ListItem(id, ref.type, pick.title, "https://images.metahub.space/poster/medium/$id/img", null)
