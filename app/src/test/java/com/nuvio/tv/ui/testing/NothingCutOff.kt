@@ -75,7 +75,8 @@ fun ComposeContentTestRule.assertTapsFit(page: () -> Boolean = { false }) {
     val problems = linkedSetOf<String>()
     var checked = 0
     do {
-        val all = onAllNodes(tappable).fetchSemanticsNodes(atLeastOneRootRequired = false).filter { it.boundsInRoot.height > SLACK }
+        val all = onAllNodes(tappable).fetchSemanticsNodes(atLeastOneRootRequired = false)
+            .filter { it.layoutInfo.isPlaced && it.boundsInRoot.height > SLACK } // A list keeps a row or two it has scrolled away, for reuse
         for (node in all) {
             checked++
             val whole = node.drawn(cut = false)

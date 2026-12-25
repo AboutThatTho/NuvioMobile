@@ -289,16 +289,19 @@ internal fun NuTubeChannelHeader(
                 stringResource(if (pinned) R.string.nutube_channel_pinned else R.string.nutube_channel_pin),
                 selected = pinned,
                 focus = if (newest == null) firstButton else null // Pin is always there
-            ) {
-                val now = NuTubePinnedChannels.toggle(context, channel.id, channel.name)
-                android.widget.Toast.makeText(
-                    context,
-                    if (now) R.string.nutube_channel_pinned_toast else R.string.nutube_channel_unpinned_toast,
-                    android.widget.Toast.LENGTH_SHORT
-                ).show()
-            }
+            ) { toggleChannelPin(context, channel) }
         }
     }
+}
+
+/** Pins the channel to the top of nuTube, or takes it off, and says so. */
+internal fun toggleChannelPin(context: android.content.Context, channel: NuTubeChannel) {
+    val now = NuTubePinnedChannels.toggle(context, channel.id, channel.name)
+    android.widget.Toast.makeText(
+        context,
+        if (now) R.string.nutube_channel_pinned_toast else R.string.nutube_channel_unpinned_toast,
+        android.widget.Toast.LENGTH_SHORT
+    ).show()
 }
 
 /** A round icon button, drawn as the details page's own (Library, Watched), beside its Play button. */

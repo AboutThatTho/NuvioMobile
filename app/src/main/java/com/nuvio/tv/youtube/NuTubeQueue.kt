@@ -4,7 +4,7 @@ import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.runtime.Composable
@@ -135,12 +135,12 @@ internal fun KeepQueueFocus(row: YtRow?, nav: FeedNavigation, firstCard: FocusRe
  * page that looks scrolled to its top. Further down the page nothing moves.
  */
 @Composable
-internal fun ShowNewQueue(queued: Boolean, rows: LazyListState) {
-    val before = remember(rows) { booleanArrayOf(queued) }
+internal fun ShowNewQueue(queued: Boolean, page: LazyGridState) {
+    val before = remember(page) { booleanArrayOf(queued) }
     LaunchedEffect(queued) {
         if (queued && !before[0]) {
             withFrameNanos { }
-            if (rows.firstVisibleItemIndex == 1) rows.animateScrollToItem(0)
+            if (page.firstVisibleItemIndex == 1) page.animateScrollToItem(0)
         }
         before[0] = queued
     }

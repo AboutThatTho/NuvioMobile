@@ -35,6 +35,11 @@ Everything since 1.3.0-beta.1.
 - Phones, and tablets held upright: Create Your Own Channel has one row for each choice, which opens as a menu, instead of five tight rows of buttons.
 - Phones, and tablets held upright: on Discover's Channels page the kinds of channel are in one menu, next to Create Your Own Channel.
 - Phones, and tablets held upright: the Back arrow on a title's page no longer covers the text when you scroll down.
+- Phones, and tablets held upright: nuTube shows one large video under the other, edge to edge, with the channel's picture, name and views under each. A tablet has two across.
+- Phones, and tablets held upright: nuTube's Home is now one long list of recommendations, with a row of Shorts near the top. Recently Uploaded and the other rows follow at the end.
+- Phones, and tablets held upright: nuTube's Subscriptions has your channels in a row at the top, and a channel's page has its picture, name and Subscribe at the top.
+- Phones, and tablets held upright: nuTube's tabs come first, and Search opens across the whole top line.
+- Phones, and tablets held upright: tapping the nuTube tab you are on goes back to the top, and Back from a channel or playlist returns to where you were.
 - Phones and tablets: the page for making a theme opens inside Nuvio, so your theme is there as soon as you add it.
 - Phones and tablets: Home Screen Rows and Addons use the full width, so long names fit.
 - Phones and tablets: a nuTube channel's Subscribe and Pin buttons are back beside Play.
