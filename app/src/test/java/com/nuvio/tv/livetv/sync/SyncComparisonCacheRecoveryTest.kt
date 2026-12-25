@@ -325,6 +325,36 @@ class SyncComparisonCacheRecoveryTest {
         assertNull(read(cloud, "account-b"))
     }
 
+    @Test fun `coming back to the app checks once, and a failed check is tried again`() {
+        val server = FakeDrive(remote())
+        val cloud = newCloud(newDrive(server))
+        setField(cloud, "userId", "account-a")
+        cloudStore().edit().putBoolean("enabled_account-a", true).commit()
+        server.failReads = true
+        runBlocking { cloud.checkOnReturn(retryAfterMs = 0) }
+        assertTrue(applied.isEmpty())
+        server.failReads = false
+        runBlocking { cloud.checkOnReturn(retryAfterMs = 0) }
+        assertEquals(1, applied.size)
+        assertSourcesMerged(local)
+        // Checked a moment ago: coming back again asks Drive nothing.
+        server.onRequest = { fail("Drive was asked again") }
+        val before = cloudStore().getLong("last_sync", -1)
+        runBlocking { cloud.checkOnReturn(retryAfterMs = 0) }
+        assertEquals(before, cloudStore().getLong("last_sync", -1))
+        assertNull(cloud.state.value.message?.takeIf { it.startsWith("Couldn") })
+    }
+
+    @Test fun `coming back to the app checks nothing while syncing is off`() {
+        val server = FakeDrive(remote())
+        val cloud = newCloud(newDrive(server))
+        setField(cloud, "userId", "account-a")
+        cloudStore().edit().putBoolean("enabled_account-a", false).commit()
+        runBlocking { cloud.checkOnReturn(retryAfterMs = 0) }
+        assertTrue(applied.isEmpty())
+        assertEquals(0, server.saves)
+    }
+
     private fun newDrive(server: FakeDrive = FakeDrive(null)): LiveTvDriveSync {
         driveStore().edit().putString("refresh_token", "synthetic-refresh-token").remove("file_id").commit()
         val real = LiveTvDriveSync(context, prefs, mockk<LiveTvRepository>())

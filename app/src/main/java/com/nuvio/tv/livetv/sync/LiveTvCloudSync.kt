@@ -5,6 +5,7 @@ import com.nuvio.tv.settings.sharing.SharingPolicy
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import android.content.Context
+import android.os.SystemClock
 import androidx.annotation.StringRes
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
@@ -95,6 +96,8 @@ class LiveTvCloudSync @Inject constructor(
     @Volatile private var userId: String? = null
     /** Signed out at some point since Nuvio started: the next sign-in is happening now, not at start-up. */
     @Volatile private var signedInSinceStart = false
+    /** When this device last finished a round, on the clock that also runs in standby. */
+    @Volatile private var lastCheckMs: Long? = null
     /** True while a saved setup is being written here, so it isn't saved straight back. */
     @Volatile private var applying = false
 
@@ -126,6 +129,26 @@ class LiveTvCloudSync @Inject constructor(
                 com.nuvio.tv.core.launcher.LauncherInFront.await()
                 com.nuvio.tv.livetv.data.BackgroundWork.awaitLiveHold()
                 if (isOn()) syncNow()
+            }
+        }
+        // Back in the app, or the TV was woken: another device may have saved something meanwhile. The few seconds
+        // let the internet connection come back first.
+        scope.launch {
+            com.nuvio.tv.core.launcher.LauncherInFront.onScreen.drop(1).debounce(5_000).collect { if (it) checkOnReturn() }
+        }
+    }
+
+    /** One quiet check for other devices' changes, unless there was one in the last two minutes; tried once more if it fails. */
+    internal suspend fun checkOnReturn(retryAfterMs: Long = 20_000) {
+        com.nuvio.tv.livetv.data.BackgroundWork.awaitLiveHold()
+        repeat(2) { attempt ->
+            if (attempt > 0) delay(retryAfterMs)
+            mutex.withLock {
+                val uid = userId ?: return
+                if (!isAccount(uid) || !isEnabled(uid)) return
+                val last = lastCheckMs
+                if (last != null && SystemClock.elapsedRealtime() - last < RETURN_CHECK_GAP_MS) return
+                reconcileAndReport(uid)
             }
         }
     }
@@ -421,6 +444,7 @@ class LiveTvCloudSync @Inject constructor(
         _state.value = _state.value.copy(busy = true)
         val result = runCatching { reconcile(uid) }
         if (!isAccount(uid)) return
+        if (result.isSuccess) lastCheckMs = SystemClock.elapsedRealtime()
         _state.value = _state.value.copy(
             busy = false,
             lastSyncMs = store.getLong(KEY_LAST_SYNC, 0L),
@@ -683,6 +707,7 @@ class LiveTvCloudSync @Inject constructor(
         MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }
 
     private companion object {
+        private const val RETURN_CHECK_GAP_MS = 2 * 60_000L
         private const val KEY_ENABLED = "enabled_"
         private const val KEY_DECLINED = "declined_"
         private const val KEY_ASKED = "asked_drive"
