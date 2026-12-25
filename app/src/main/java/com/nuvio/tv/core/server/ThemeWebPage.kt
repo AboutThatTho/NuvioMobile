@@ -182,6 +182,8 @@ el('save').addEventListener('click', () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 10000);
 });
+// The keyboard took half the page: the box typed in goes back in view, above the bar.
+addEventListener('resize', () => { const at = document.activeElement; if (at && at.type === 'text') at.scrollIntoView({ block: 'center' }); });
 start();
 if (window.NuvioApp) el('about').hidden = true; // It speaks of the TV
 </script>
